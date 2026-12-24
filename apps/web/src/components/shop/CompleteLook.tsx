@@ -1,21 +1,22 @@
 "use client";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@/components/icons/Icon";
 import { useNotice } from "@/components/ui/Notices";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { type BagItem, useBag } from "@/components/bag/BagProvider";
+import { type BagItem, formatMoney, useBag } from "@/components/bag/BagProvider";
+import { useTogether } from "@/lib/together";
 
 export type LookPiece = { item: BagItem; price: string; category: string };
 
 /** «Complete the look»: the piece of the page and two or three pieces of other categories that go with it, one tap for all. */
 export function CompleteLook({ main, pieces, total }: { main: BagItem | null; pieces: LookPiece[]; total: string }) {
   const t = useTranslations("Shop.product");
-  const { add, has, setOpen, enabled } = useBag();
+  const { add, has, setOpen, enabled, currency, itemPrice } = useBag(), locale = useLocale(), tt = useTranslations("Together");
   const notice = useNotice();
+  const all = [...(main ? [main] : []), ...pieces.map((p) => p.item)], q = useTogether(all.map((i) => i.id), currency, enabled && all.length > 1), off = q && q.kind !== "soon" ? q.amount : 0, sum = all.reduce((s, i) => s + itemPrice(i), 0);
   if (!pieces.length) return null;
-  const all = [...(main ? [main] : []), ...pieces.map((p) => p.item)];
   const missing = all.filter((i) => !has(i.id));
   return (
     <section className="mx-auto max-w-[1440px] hov-x pt-24">
@@ -24,7 +25,8 @@ export function CompleteLook({ main, pieces, total }: { main: BagItem | null; pi
           <div className="max-w-xl">
             <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("lookKicker")}</p>
             <h2 className="mt-3 font-display text-[clamp(1.9rem,4vw,3rem)] leading-none">{t("lookTitle")}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{t("lookLead")}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">{t("lookLead")}</p>
+            {off > 0 && <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span className="rounded-full bg-plum px-3 py-1 text-[13px] text-white">{tt("kind")}{q?.kind === "look" ? ` · −${q.percent}%` : ""}</span><span className="text-[17px]">{tt("add", { price: formatMoney(Math.round((sum - off) * 100) / 100, currency, locale), was: formatMoney(sum, currency, locale) })}</span></p>}
           </div>
           {enabled && (
             <button
@@ -37,7 +39,7 @@ export function CompleteLook({ main, pieces, total }: { main: BagItem | null; pi
               }}
               className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-ink px-6 text-center text-[11px] leading-snug tracking-[0.22em] text-bg uppercase transition-colors hover:bg-plum dark:hover:bg-gold"
             >
-              <Icon name={missing.length ? "bag" : "check"} className="h-4 w-4 shrink-0" /> {missing.length ? t("lookAll", { total }) : t("lookIn")}
+              <Icon name={missing.length ? "bag" : "check"} className="h-4 w-4 shrink-0" /> {missing.length ? t("lookAll", { total: off > 0 ? formatMoney(Math.round((sum - off) * 100) / 100, currency, locale) : total }) : t("lookIn")}
             </button>
           )}
         </div>

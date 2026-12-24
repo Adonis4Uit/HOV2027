@@ -165,3 +165,11 @@ export function themeCss(t: SiteTheme): string {
   const decl = (x: Palette) => THEME_TOKENS.map((k) => `--hov-${k}:${x[k]}`).join(";");
   return `html:root{${decl(p.light)}}html[data-theme="dark"]{${decl(p.dark)}}${back}`;
 }
+
+/** The skin a member chose for herself (lib/my-look.ts): it is written after the skin of the house and replaces all of it, the background picture too. */
+export function memberSkinCss(id: string): string {
+  if (!SKINS.some((x) => x.id === id)) return "";
+  const t: SiteTheme = { ...THEME_DEFAULT, skin: id }, p = themePalettes(t);
+  const decl = (x: Palette) => THEME_TOKENS.map((k) => `--hov-${k}:${x[k]}`).join(";");
+  return `html:root{${decl(p.light)}}html[data-theme="dark"]{${decl(p.dark)}}${themeTexture(t) ? themeCss(t).slice(themeCss(t).indexOf("@media screen")) : "body::before{content:none!important}"}`;
+}

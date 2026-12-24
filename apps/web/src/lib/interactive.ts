@@ -124,6 +124,7 @@ diaryBook|3d|drag login|tarot|app-diary
 matrix3d|3d|drag tap birth|matrix|matrix#pro app-oracle#pro
 matrixTree|3d!|drag tap birth|matrix|matrix#tree app-play#tree
 matrixLesson|tool|tap birth|matrix|matrix#lesson app-oracle#lesson
+matrixDiary|tool|tap birth|matrix|matrix#questions app-oracle#questions
 matrixPoster|tool|birth save|matrix|matrix#poster app-oracle#poster
 kindMatrix|tool|birth|matrix|matrix#kind app-oracle#kind
 loveYear|tool|birth|matrix|matrix#love

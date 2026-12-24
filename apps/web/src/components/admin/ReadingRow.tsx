@@ -37,7 +37,7 @@ export function ReadingRow({ r, d }: { r: { test?: boolean; id: string; number: 
       router.refresh();
     });
   return (
-    <li className="p-4">
+    <li id={`r-${r.number}`} className="scroll-mt-24 p-4">
       <div className="flex flex-wrap items-center gap-4">
         <p className="w-16 font-mono text-sm">#{r.number}{r.test && <span className="mt-0.5 block w-fit rounded bg-amber-400/25 px-1.5 py-0.5 font-sans text-[9px] font-semibold tracking-[0.12em] text-amber-700 uppercase dark:text-amber-300">Test</span>}</p>
         <div className="min-w-[200px] flex-1">

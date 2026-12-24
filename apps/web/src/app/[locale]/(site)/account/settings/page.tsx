@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FacePicker } from "@/components/account/FacePicker";
 import { SettingsForm } from "@/components/account/SettingsForm";
 import { TarotDeckChoice } from "@/components/account/TarotDeckChoice";
+import { MyLookChoice } from "@/components/account/MyLookChoice";
 import { MyData } from "@/components/account/MyData";
 import { Panel } from "@/components/account/ui";
 import { MyTestMoney } from "@/components/admin/MyTestMoney";
@@ -14,7 +15,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
   const { supabase: sb, user, profile } = await getSession();
   const [tf, set] = await Promise.all([getTranslations("Face"), getSettings()]);
   const salon = !!user && !!set.sections.community && !!(await sb.from("community_profiles").select("id").eq("id", user.id).maybeSingle()).data;
-  const [t, tm, td] = await Promise.all([getTranslations("Account.settings"), getTranslations("MyData"), getTranslations("DeckChoice")]);
+  const [tl, t, tm, td] = await Promise.all([getTranslations("MyLook"), getTranslations("Account.settings"), getTranslations("MyData"), getTranslations("DeckChoice")]);
   return (
     <>
     <div id="face" className="scroll-mt-32"><Panel title={tf("title")} className="mb-6"><FacePicker salon={salon} /></Panel></div>
@@ -38,6 +39,9 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
         <MyTestMoney lang={locale} />
       </Panel>
     )}
+    {set.features.personalLook !== false && user && <div id="look" className="scroll-mt-32"><Panel title={tl("title")} className="mt-6">
+      <MyLookChoice allowed={set.memberLook} house={set.siteTheme.skin} />
+    </Panel></div>}
     <div id="tarot" className="scroll-mt-32"><Panel title={td("title")} className="mt-6">
       <TarotDeckChoice />
     </Panel></div>

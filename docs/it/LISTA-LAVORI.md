@@ -1,18 +1,21 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 16:40, sessione 41 aperta.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 18:00, sessione 41 aperta.
 
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
 
 **Sì di Adonis (24/12 ore 16:40), in lavorazione, sito e HOV APP insieme**
-- [ ] N31. V18, la slot dell'outfit: tre rulli che compongono un look per la tua Venere
-- [ ] N32. Negozio: 17 vetrina «Ultima possibilità» · 34 email gentile per il carrello abbandonato · 35 look completo a prezzo pacchetto
-- [ ] N33. Numeri: 24 mini corso in sette lezioni · 25 nome di nascita contro nome attuale · 26 domande guidate della matrice nel diario
-- [ ] N34. Account: 36 regalo quando sali di livello · 38 emblema del segno come foto del profilo · 40 tema e carattere personali
-- [ ] N35. Report: 48 rifarlo ogni anno con lo sconto · 49 statistiche per chi scrive (aspettano l'aggiornamento del database) · **54 punteggio di qualità automatico: FATTO** (Admin › Report di HOV › Qualità)
-- [ ] N18c. Lookbook: 36 foto di STOCK (serve Unsplash collegato in questo account)
+- [x] N31. V18, la slot dell'outfit: tre rulli che compongono un look per la tua Venere
+- [x] N32. Negozio: 17 vetrina «Ultima possibilità» · 34 email gentile per il carrello abbandonato · 35 look completo a prezzo pacchetto
+- [x] N33. Numeri: 24 mini corso in sette lezioni · 25 nome di nascita contro nome attuale · 26 domande guidate della matrice nel diario
+- [x] N34. Account: 36 regalo quando sali di livello · 38 emblema del segno come foto del profilo · 40 tema e carattere personali
+- [x] N35. Report: 48 rifarlo ogni anno con lo sconto · 49 statistiche per chi scrive  · **54 punteggio di qualità automatico: FATTO** (Admin › Report di HOV › Qualità)
+- [x] N18c. Lookbook: 36 foto di STOCK (fatte da Pexels, online il 24/12)
+
+- [x] N36. (24/12 17:50) Supabase oltre il limite gratuito (traffico delle immagini): causa trovata e corretta, le immagini partono dal server del sito. Da ricontrollare dopo il 15 gennaio (scadenza di Supabase: 22 gennaio 2027)
+- [ ] N37. Alone grigio attorno ai medaglioni delle serie 1 e 3 (ritagliare prima di usarli)
 
 **Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43
 
@@ -34,7 +37,7 @@
 - [x] ✅ N22. (24/12 11:31) Il mio armadio, scheda del capo: selettore di tutti i colori + palette personale (fino a 3 sul capo), più tipi e tessuti, «Altro» da scrivere (facoltativo) in tipo, tessuto, occasione; «Tutto l'anno» come scelta; più occasioni insieme.
 - [x] N21. FATTO 24/12 (dentro il ritratto). (24/12 11:25) Seconda ricerca più profonda su cosa manca (Venere, Ascendente, Medio Cielo, stile). Chi non sa l'ora di nascita: «non lo so» come scelta normale, fascia del giorno → Ascendenti possibili, gioco per indovinarlo, come trovare l'ora in Italia e in Polonia; l'ora si chiede solo dove serve.
 - [x] N20. FATTO 24/12: /portrait, 24 pagine dei segni, HOV APP. (24/12 11:10, richiesta della ragazza) Ritratto astrologico: Ascendente (come ti mostri), Venere (bellezza, amore, attrazione), Medio Cielo (lavoro e pubblico) al centro, con spiegazioni complete per i 12 segni; Marte in seconda fila. Prima ricerca su quali punti sono i più usati.
-- [ ] N18c. Lookbook di Venere (V22): la pagina è online con 36 posti in Admin › Immagini e video › Lookbook; mancano le foto di stock (Unsplash non risponde, riprovare) oppure quelle fatte da Adonis (preparargli i 36 prompt in un artifact, se vuole).
+- [x] N18c. Lookbook di Venere (V22): la pagina è online con 36 posti in Admin › Immagini e video › Lookbook; mancano le foto di stock (Unsplash non risponde, riprovare) oppure quelle fatte da Adonis (preparargli i 36 prompt in un artifact, se vuole).
 - [x] N18b. FATTO 24/12: V1–V17 e V19–V21 online. Pagine: /venus/looks, /venus/beauty, /venus/school, /portrait, /venus/lookbook. (V18 indecisa.)
 - [x] ✅ N19. (24/12 11:03, 11:05) Dashboard › «3D e interattivi»: tutte le cose 3D e interattive del sito, con dove sono, collegamento, acceso/spento con un clic, ricerca e filtri (come Novità).
 - [x] N18. (24/12 11:03) Ricerca profonda sul web su Venere e modo di vestire/apparire; proporre le idee ad Adonis (sì / no / forse) e poi completare le pagine delle Veneri.
@@ -128,7 +131,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 ### Sito e negozio
 
 16. «Cosa è cambiato dall'ultima volta»
-17. Vetrina «Ultima possibilità» per i pezzi che tornano liberi
+17. ✅ (24/12) Vetrina «Ultima possibilità» per i pezzi che tornano liberi
 18. ✅ Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa
 19. ✅ (24/12) Pagina «Venere in due minuti»
 20. ✅ (24/12) Ricerca per nome fra i personaggi famosi
@@ -145,8 +148,8 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 31. ✅ Transizioni più fluide fra le pagine (fatta il 23/12 sera con gli effetti nuovi)
 32. Pagina eventi e dirette con iscrizione
 33. ✅ (fatto 24/12) Lettura dal vivo da prenotare
-34. Email gentile per il carrello abbandonato
-35. «Look completo» a prezzo pacchetto
+34. ✅ (24/12) Email gentile per il carrello abbandonato
+35. ✅ (24/12) «Look completo» a prezzo pacchetto
 
 ### Account e app
 

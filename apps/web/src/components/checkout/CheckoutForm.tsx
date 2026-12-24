@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { checkDiscount, placeOrder } from "@/lib/actions/shop";
 import { TestPay } from "@/components/sim/TestPay";
 import { cn } from "@/lib/cn";
-import { supabaseBrowser } from "@/lib/supabase/client";
+import { useTogether } from "@/lib/together";
 import type { Payment, Shipping } from "@/lib/settings";
 
 type Method = "pl" | "eu" | "pickup";
@@ -58,20 +58,13 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
   const rate = priceOf;
   const ship = applied?.kind === "shipping" || method === "pickup" || subtotal >= rate(shipping.free_over) ? 0 : rate(method === "eu" ? shipping.eu : shipping.pl);
   // Sign capsule (Admin › Venus Lab): same-sign pieces together get a discount; the server applies the same rule.
-  const [capsule, setCapsule] = useState<{ sign: string; n: number; amount: number } | null>(null);
-  const ids = items.map((i) => i.id).join(",");
-  useEffect(() => {
-    if (!ids) { setCapsule(null); return; }
-    void supabaseBrowser().rpc("capsule_quote" as never, { p_product_ids: ids.split(","), p_currency: currency } as never).then(({ data }) => {
-      const d = data as { sign?: string; n?: number; amount?: number } | null;
-      setCapsule(d?.amount ? { sign: d.sign ?? "", n: d.n ?? 0, amount: Number(d.amount) } : null);
-    });
-  }, [ids, currency]);
+  // The whole look (three different kinds) is the other house discount: the higher of the two counts (lib/together.ts).
+  const joined = useTogether(items.map((i) => i.id), currency), capsule = joined && joined.kind !== "soon" ? joined : null;
   const codeOff = applied && applied.kind !== "shipping" ? Math.min(applied.discount, subtotal) : 0;
   const capsuleOff = capsule ? Math.min(capsule.amount, Math.max(subtotal - codeOff, 0)) : 0;
   const discount = codeOff + capsuleOff;
   const total = Math.max(subtotal - discount, 0) + ship;
-  const tsg = useTranslations("SignsIn");
+  const tsg = useTranslations("SignsIn"), tt = useTranslations("Together");
   const apply = () =>
     startCheck(async () => {
       setCodeMsg("");
@@ -226,7 +219,8 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
         <dl className="mt-4 space-y-2 border-t border-hairline pt-4 text-sm">
           <div className="flex justify-between"><dt className="text-muted">{t("subtotal")}</dt><dd className="font-mono">{money(subtotal)}</dd></div>
           {codeOff > 0 && <div className="flex justify-between text-plum dark:text-gold"><dt>{t("code.discount")} · <span className="font-mono">{applied?.code}</span></dt><dd className="font-mono">−{money(codeOff)}</dd></div>}
-          {capsuleOff > 0 && capsule && <div className="flex justify-between gap-3 text-plum dark:text-gold"><dt>{t("capsule", { n: capsule.n, sign: (() => { try { return tsg(capsule.sign as "aries"); } catch { return capsule.sign; } })() })}</dt><dd className="font-mono">−{money(capsuleOff)}</dd></div>}
+          {capsuleOff > 0 && capsule && <div className="flex justify-between gap-3 text-plum dark:text-gold"><dt>{capsule.kind === "look" ? tt("line", { n: capsule.n, p: capsule.percent }) : t("capsule", { n: capsule.n, sign: (() => { try { return tsg(capsule.sign as "aries"); } catch { return capsule.sign; } })() })}</dt><dd className="font-mono">−{money(capsuleOff)}</dd></div>}
+          {joined?.kind === "soon" && <p className="text-[14px] leading-relaxed text-muted">{tt("soon", { n: joined.missing, p: joined.percent })}</p>}
           <div className="flex justify-between"><dt className="text-muted">{t("shipping")}</dt><dd className="font-mono">{ship ? money(ship) : t("free")}</dd></div>
           <div className="flex justify-between border-t border-hairline pt-3 text-base"><dt>{t("total")}</dt><dd className="font-mono">{money(total)}</dd></div>
         </dl>

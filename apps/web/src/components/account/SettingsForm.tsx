@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { saveSettings, setMyTheme } from "@/lib/actions/account";
 import { useTheme } from "next-themes";
 import { useEffect } from "react";
+import { BagReminderChoice } from "@/components/bag/BagKeep";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Initial = { full_name: string; phone: string; locale: string; newsletter: boolean; venus_alerts?: boolean; notify_off?: string[]; address: Record<string, string>; gender?: string | null };
@@ -87,6 +88,7 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
           <input type="checkbox" name="venus_alerts" defaultChecked={!!initial.venus_alerts} className="mt-1" />
           <span>{t("venusAlerts")}<span className="mt-1 block text-xs text-muted">{t("venusAlertsHint")}</span></span>
         </label>
+        <BagReminderChoice />
         <fieldset className="md:col-span-2">
           <legend className={labelClass}>{t("notify")}</legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">

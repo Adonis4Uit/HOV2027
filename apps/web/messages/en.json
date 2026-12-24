@@ -3698,7 +3698,8 @@
         "ask": "Ask the card",
         "lesson": "Lesson",
         "course": "Course",
-        "change": "Two names"
+        "change": "Two names",
+        "questions": "Questions"
       }
     },
     "scanner": {
@@ -5658,6 +5659,22 @@
         "earth": "Leather, wool, tailoring.",
         "air": "Chiffon, prints, light layers.",
         "water": "Silk, velvet, lace."
+      },
+      "gifts": {
+        "title": "Your presents",
+        "lead": "Every circle has its present. You find it here as soon as you get there.",
+        "open": "Open the present",
+        "new": "New",
+        "code": "Code −{p}%",
+        "until": "Good until {date}, once",
+        "used": "Already used",
+        "over": "Expired",
+        "copy": "Copy",
+        "copied": "Copied",
+        "points": "+{n} Venus Points, already in your account",
+        "coming": "Present: −{p}% and {n} Venus Points",
+        "comingP": "Present: −{p}%",
+        "comingN": "Present: {n} Venus Points"
       }
     },
     "cards": {
@@ -7637,6 +7654,14 @@
       "hint": "Tap a spine: the book comes forward.",
       "open": "Open",
       "back": "Put it back"
+    },
+    "again": {
+      "title": "A year later",
+      "lead": "A year has gone by. Your details are already filled in: check them, choose, and the new report costs less.",
+      "last": "The last one: {date}",
+      "btn": "Order the new one",
+      "tag": "for you, a year later",
+      "filled": "We have filled in the details of your report of a year ago. Check them and change what you like."
     }
   },
   "Energy": {
@@ -9888,13 +9913,7 @@
     "kicker": "The whole sky, not just the sign",
     "title": "What your skies say together",
     "lead": "We compare all the planets of two people, or of a group of up to six. Birth dates are enough; with time and place it is more precise.",
-    "kind": {
-      "label": "What links you",
-      "couple": "Couple",
-      "friends": "Friends",
-      "family": "Family",
-      "work": "Work"
-    },
+    "kind": "Whole look price",
     "person": "Person {n}",
     "name": "Name",
     "date": "Date of birth",
@@ -9906,7 +9925,7 @@
     "timeNeedsCity": "The time needs the city too, otherwise we use the date only.",
     "me": "Me",
     "saved": "From my passports",
-    "add": "Add a person",
+    "add": "Together {price} instead of {was}",
     "remove": "Remove",
     "go": "See the result",
     "wait": "Working it out…",
@@ -9971,7 +9990,7 @@
       "mars-ascendant": "A spark: the presence of one stirs the other.",
       "ascendant-ascendant": "How you look side by side when you walk in together."
     },
-    "line": "{pa} ({a}) and {pb} ({b})",
+    "line": "The whole look · {n} different kinds · −{p}%",
     "none": "No close meetings: each of you keeps your own sky.",
     "wheel": "Two charts on one wheel: {a} inside, {b} outside",
     "inside": "inside",
@@ -9988,7 +10007,8 @@
     "openPair": "Tap a pair to see the details.",
     "note": "A game of style and sky, not a verdict on people.",
     "dateNight": "Dress for an evening together",
-    "matrix": "Affinity in the Matrix"
+    "matrix": "Affinity in the Matrix",
+    "soon": "{n, plural, one {One more piece of another kind} other {# more pieces of other kinds}} and the whole look costs {p}% less."
   },
   "SkyLine": {
     "title": "My sky over time",
@@ -10450,7 +10470,8 @@
     "aspects": "Aspects",
     "live": "A live reading",
     "course": "Course",
-    "change": "Two names"
+    "change": "Two names",
+    "questions": "Questions"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -15550,5 +15571,105 @@
     "savedX": "They stay on this device. Tap one to put it back on the reels.",
     "remove": "Remove this look",
     "door": "Spin them in the look machine"
+  },
+  "Rail": {
+    "title": "Back on the rail",
+    "lead": "Somebody put these pieces aside and has let them go. There is one of each, so they will not wait long.",
+    "held": "Free at {time}, unless it is bought first",
+    "now": "It has just come free",
+    "hours": "Free for {n, plural, one {# hour} other {# hours}}",
+    "days": "Free for {n, plural, one {# day} other {# days}}"
+  },
+  "BagKeep": {
+    "label": "Write to me if I leave something here",
+    "hint": "One e-mail after about {h} hours, never more than one a week. Without this yes we keep nothing.",
+    "settings": "Bag reminder",
+    "settingsHint": "One e-mail when a piece stays in your bag, never more than one a week. When you turn it off we delete the saved bag."
+  },
+  "MatrixDiary": {
+    "title": "The questions of your matrix",
+    "lead": "Eleven points, two questions for each. Take your time: the answers stay in your diary and only you can see them.",
+    "date": "Date of birth",
+    "start": "Type your date to begin.",
+    "energy": "Your energy here is {n}: {name}",
+    "words": "Words that may help",
+    "other": "Another question",
+    "placeholder": "Write whatever comes, even just two lines.",
+    "save": "Save in the diary",
+    "saved": "Saved in your diary.",
+    "failed": "It was not saved. Try again in a moment: the text stays here.",
+    "signIn": "Sign in to save your answers. What you wrote stays here while the page is open.",
+    "login": "Sign in",
+    "progress": "{n} of {total} points with an answer",
+    "diary": "Your diary",
+    "empty": "The diary is still empty. Your first answer will appear here.",
+    "edit": "Edit",
+    "remove": "Delete",
+    "sure": "Delete this answer?",
+    "yes": "Yes, delete",
+    "no": "No",
+    "print": "Print the diary",
+    "private": "Only you can read these pages.",
+    "prev": "Previous point",
+    "next": "Next point",
+    "q": {
+      "core": {
+        "a": "When do you truly feel at home? Where are you, who is there, what are you wearing?",
+        "b": "Which choice of this year looks most like you, and which looks like somebody else?"
+      },
+      "personality": {
+        "a": "What would you like people to understand about you in the first thirty seconds?",
+        "b": "When you walk into a room of strangers, what do you hide, and why?"
+      },
+      "talent": {
+        "a": "What comes so easily to you that you do not think of it as a talent?",
+        "b": "What could you do at ten that you no longer do?"
+      },
+      "material": {
+        "a": "Which purchase made you happy for a long time? And which for just a day?",
+        "b": "What does «having enough» mean to you?"
+      },
+      "karmic": {
+        "a": "Which habit always comes back, even when you think it is over?",
+        "b": "If you could let go of one single thing before the year ends, which would it be?"
+      },
+      "love": {
+        "a": "What do you do when you really like someone? What do you stop doing?",
+        "b": "What do you need in love and never say?"
+      },
+      "money": {
+        "a": "In which work does time go by without you noticing?",
+        "b": "What would you ask more for, if you were sure of a yes?"
+      },
+      "fatherAncestry": {
+        "a": "What did you take from your father, or from his family, that you are glad to keep?",
+        "b": "Which sentence from that house do you still hear in your head?"
+      },
+      "motherAncestry": {
+        "a": "Which gesture of your mother, or your grandmother, do you find in your own hands?",
+        "b": "What did they teach you about beauty, even without saying it?"
+      },
+      "fatherKarma": {
+        "a": "What was left half done in your father’s family? Does it still concern you?",
+        "b": "To which of them would you say something, and what?"
+      },
+      "motherKarma": {
+        "a": "Which fear of the women in your family do you no longer want to carry?",
+        "b": "What would you like the next generation to learn from you?"
+      }
+    }
+  },
+  "MyLook": {
+    "title": "Your theme and typeface",
+    "titleApp": "Your typeface",
+    "lead": "Pick the colours and the typeface you see House of Venus in. They change only for you, while you are signed in.",
+    "leadApp": "Pick the typeface you read in. It is only for you, in the app and on the site.",
+    "theme": "Theme of the site",
+    "font": "Typeface",
+    "house": "The one of the house",
+    "houseFont": "The one of the house",
+    "saved": "Saved in your account.",
+    "error": "Not saved. Try again.",
+    "reset": "Back to the look of the house"
   }
 }

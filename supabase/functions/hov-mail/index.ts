@@ -243,6 +243,21 @@ async function onEvent(event: string, ref: string) {
     });
   }
 
+  // One letter for a bag left alone (bag_tick decides who and when); here only what is still true at this minute counts.
+  if (kind === "bag_reminder") {
+    const [{ data: b }, { data: p }] = await Promise.all([
+      db.from("saved_bags").select("product_ids, locale").eq("user_id", ref).maybeSingle(),
+      db.from("profiles").select("email, locale, full_name, gender, bag_reminders, blocked").eq("id", ref).maybeSingle(),
+    ]);
+    if (!p?.email || !p.bag_reminders || p.blocked) throw new Error("not_subscribed");
+    const { data: list } = await db.from("products").select("slug, title, year, origin, price, images").in("id", (b?.product_ids as string[] | null) ?? []).eq("status", "available").limit(4);
+    if (!list?.length) throw new Error("bag_empty");
+    const locale = pickLocale(b?.locale, p.locale);
+    const pieces = list.map((x) => ({ title: x.title as string, meta: [x.year, x.origin, money(Number(x.price), "PLN", locale)].filter(Boolean).join(" · "), image: abs((x.images as string[] | null)?.[0] ?? `/media/products/${x.slug}.jpg`) ?? "", href: `${SITE}/${locale}/shop/${x.slug}` }));
+    return send({ kind, to: p.email, locale, ref, headers: { "List-Unsubscribe": `<${SITE}/${locale}/account/settings#bag>, <mailto:hov@houseofvenus.pl?subject=bag%20reminder%20off>` },
+      vars: { name: p.full_name, gender: p.gender, url: `${SITE}/${locale}/shop?bag=1`, newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces } } });
+  }
+
   if (kind === "newsletter_welcome") {
     const { data: n } = await db.from("newsletter").select("email, locale, token").eq("email", ref).maybeSingle();
     if (!n) throw new Error("subscriber_not_found");

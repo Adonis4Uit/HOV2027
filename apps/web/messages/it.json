@@ -3698,7 +3698,8 @@
         "ask": "Chiedi alla carta",
         "lesson": "Lezione",
         "course": "Corso",
-        "change": "Due nomi"
+        "change": "Due nomi",
+        "questions": "Domande"
       }
     },
     "scanner": {
@@ -5658,6 +5659,22 @@
         "earth": "Pelle, lana, sartoria.",
         "air": "Chiffon, stampe, strati leggeri.",
         "water": "Seta, velluto, pizzo."
+      },
+      "gifts": {
+        "title": "I tuoi regali",
+        "lead": "Ogni cerchio ha il suo regalo. Lo trovi qui appena ci arrivi.",
+        "open": "Apri il regalo",
+        "new": "Nuovo",
+        "code": "Codice −{p}%",
+        "until": "Vale fino al {date}, una volta",
+        "used": "Già usato",
+        "over": "Scaduto",
+        "copy": "Copia",
+        "copied": "Copiato",
+        "points": "+{n} Venus Point, già nel tuo conto",
+        "coming": "Regalo: −{p}% e {n} Venus Point",
+        "comingP": "Regalo: −{p}%",
+        "comingN": "Regalo: {n} Venus Point"
       }
     },
     "cards": {
@@ -7637,6 +7654,14 @@
       "hint": "Tocca un dorso: il libro viene in primo piano.",
       "open": "Apri",
       "back": "Rimettilo a posto"
+    },
+    "again": {
+      "title": "Un anno dopo",
+      "lead": "È passato un anno. I tuoi dati sono già scritti: controlla, scegli e il nuovo report costa meno.",
+      "last": "L’ultimo: {date}",
+      "btn": "Ordina quello nuovo",
+      "tag": "per te, un anno dopo",
+      "filled": "Abbiamo già scritto i dati del tuo report di un anno fa. Controllali e cambia quello che vuoi."
     }
   },
   "Energy": {
@@ -9888,13 +9913,7 @@
     "kicker": "Tutto il cielo, non solo il segno",
     "title": "Cosa dicono i vostri cieli insieme",
     "lead": "Confrontiamo tutti i pianeti di due persone, o di un gruppo fino a sei. Bastano le date di nascita; con ora e luogo è più preciso.",
-    "kind": {
-      "label": "Cosa vi lega",
-      "couple": "Coppia",
-      "friends": "Amicizia",
-      "family": "Famiglia",
-      "work": "Lavoro"
-    },
+    "kind": "Prezzo del look completo",
     "person": "Persona {n}",
     "name": "Nome",
     "date": "Data di nascita",
@@ -9906,7 +9925,7 @@
     "timeNeedsCity": "Con l'ora serve anche la città, altrimenti usiamo solo la data.",
     "me": "Io",
     "saved": "Dai miei passaporti",
-    "add": "Aggiungi una persona",
+    "add": "Insieme {price} invece di {was}",
     "remove": "Togli",
     "go": "Guarda il risultato",
     "wait": "Calcolo in corso…",
@@ -9971,7 +9990,7 @@
       "mars-ascendant": "Una scintilla: la presenza di uno smuove l'altro.",
       "ascendant-ascendant": "Come apparite insieme quando entrate."
     },
-    "line": "{pa} ({a}) e {pb} ({b})",
+    "line": "Look completo · {n} tipi diversi · −{p}%",
     "none": "Nessun incontro stretto: ognuno tiene il suo cielo.",
     "wheel": "Due temi su una sola ruota: dentro {a}, fuori {b}",
     "inside": "dentro",
@@ -9988,7 +10007,8 @@
     "openPair": "Tocca una coppia di nomi per vedere i dettagli.",
     "note": "È un gioco di stile e di cielo, non un giudizio sulle persone.",
     "dateNight": "Vestirsi per una serata insieme",
-    "matrix": "Affinità nella Matrice"
+    "matrix": "Affinità nella Matrice",
+    "soon": "{n, plural, one {Ancora un capo di un altro tipo} other {Ancora # capi di altri tipi}} e il look completo costa il {p}% in meno."
   },
   "SkyLine": {
     "title": "Il mio cielo nel tempo",
@@ -10450,7 +10470,8 @@
     "aspects": "Aspetti",
     "live": "Lettura dal vivo",
     "course": "Corso",
-    "change": "Due nomi"
+    "change": "Due nomi",
+    "questions": "Domande"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -15550,5 +15571,105 @@
     "savedX": "Restano su questo dispositivo. Toccane uno per rimetterlo nei rulli.",
     "remove": "Togli questo look",
     "door": "Falli girare nella macchina dei look"
+  },
+  "Rail": {
+    "title": "Di nuovo in vetrina",
+    "lead": "Qualcuno aveva messo da parte questi capi e li ha lasciati andare. Ce n’è uno solo di ognuno, quindi non aspettano a lungo.",
+    "held": "Libero {time}, se nessuno lo compra prima",
+    "now": "Si è appena liberato",
+    "hours": "Libero da {n, plural, one {# ora} other {# ore}}",
+    "days": "Libero da {n, plural, one {# giorno} other {# giorni}}"
+  },
+  "BagKeep": {
+    "label": "Scrivetemi se lascio qualcosa qui",
+    "hint": "Una sola email dopo circa {h} ore, mai più di una a settimana. Senza questo sì non conserviamo nulla.",
+    "settings": "Promemoria della borsa",
+    "settingsHint": "Una sola email quando un capo resta nella borsa, mai più di una a settimana. Se lo spegni cancelliamo la borsa salvata."
+  },
+  "MatrixDiary": {
+    "title": "Le domande della tua matrice",
+    "lead": "Undici punti, due domande per ognuno. Rispondi con calma: le risposte restano nel tuo diario e le vedi solo tu.",
+    "date": "Data di nascita",
+    "start": "Scrivi la tua data per cominciare.",
+    "energy": "Qui c’è la tua energia {n}: {name}",
+    "words": "Parole che possono aiutarti",
+    "other": "Un’altra domanda",
+    "placeholder": "Scrivi quello che ti viene, anche solo due righe.",
+    "save": "Salva nel diario",
+    "saved": "Salvato nel tuo diario.",
+    "failed": "Non si è salvato. Riprova tra poco: il testo resta qui.",
+    "signIn": "Accedi per salvare le risposte. Quello che hai scritto resta qui finché la pagina è aperta.",
+    "login": "Accedi",
+    "progress": "{n} di {total} punti con una risposta",
+    "diary": "Il tuo diario",
+    "empty": "Il diario è ancora vuoto. La prima risposta apparirà qui.",
+    "edit": "Modifica",
+    "remove": "Elimina",
+    "sure": "Eliminare questa risposta?",
+    "yes": "Sì, elimina",
+    "no": "No",
+    "print": "Stampa il diario",
+    "private": "Solo tu puoi leggere queste pagine.",
+    "prev": "Punto precedente",
+    "next": "Punto successivo",
+    "q": {
+      "core": {
+        "a": "Quando ti senti davvero a casa? Dove sei, chi c’è, che cosa hai addosso?",
+        "b": "Quale scelta di quest’anno assomiglia di più a te, e quale invece a qualcun altro?"
+      },
+      "personality": {
+        "a": "Che cosa vuoi che si capisca di te nei primi trenta secondi?",
+        "b": "Quando entri in una stanza di sconosciuti, che cosa nascondi e perché?"
+      },
+      "talent": {
+        "a": "Che cosa ti riesce facile, tanto che non lo consideri un talento?",
+        "b": "Che cosa sapevi fare a dieci anni e hai smesso di fare?"
+      },
+      "material": {
+        "a": "Quale spesa ti ha reso felice a lungo? E quale solo per un giorno?",
+        "b": "Che cosa significa per te «avere abbastanza»?"
+      },
+      "karmic": {
+        "a": "Quale abitudine torna sempre, anche quando credi di averla chiusa?",
+        "b": "Se potessi lasciare andare una sola cosa entro la fine dell’anno, quale sarebbe?"
+      },
+      "love": {
+        "a": "Che cosa fai quando qualcuno ti piace davvero? Che cosa smetti di fare?",
+        "b": "Di che cosa hai bisogno in amore e non lo dici?"
+      },
+      "money": {
+        "a": "In quale lavoro il tempo passa senza che te ne accorga?",
+        "b": "Che cosa chiederesti di più, se fossi sicura di un sì?"
+      },
+      "fatherAncestry": {
+        "a": "Che cosa hai preso da tuo padre, o dalla sua famiglia, e tieni volentieri?",
+        "b": "Quale frase di quella casa ti senti ancora in testa?"
+      },
+      "motherAncestry": {
+        "a": "Quale gesto di tua madre, o di tua nonna, ritrovi nelle tue mani?",
+        "b": "Che cosa ti hanno insegnato sulla bellezza, anche senza dirlo?"
+      },
+      "fatherKarma": {
+        "a": "Che cosa è rimasto a metà nella famiglia di tuo padre? Ti riguarda ancora?",
+        "b": "A chi di loro diresti una cosa, e quale?"
+      },
+      "motherKarma": {
+        "a": "Quale paura delle donne della tua famiglia non vuoi più portare?",
+        "b": "Che cosa vuoi che la prossima generazione impari da te?"
+      }
+    }
+  },
+  "MyLook": {
+    "title": "Il tuo tema e il tuo carattere",
+    "titleApp": "Il tuo carattere",
+    "lead": "Scegli i colori e il carattere con cui vedi House of Venus. Cambia solo per te, quando sei nel tuo account.",
+    "leadApp": "Scegli il carattere con cui leggi. Vale per te, nell'app e sul sito.",
+    "theme": "Tema del sito",
+    "font": "Carattere",
+    "house": "Quello della casa",
+    "houseFont": "Quello della casa",
+    "saved": "Salvato nel tuo account.",
+    "error": "Non salvato. Riprova.",
+    "reset": "Torna all'aspetto della casa"
   }
 }

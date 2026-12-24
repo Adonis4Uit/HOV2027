@@ -12,7 +12,7 @@ export default async function ClubPage({ params }: { params: Promise<{ locale: s
   const { signs } = await signNames();
   return (
     <div className="space-y-8">
-      <ElementClub />
+      <ElementClub gifts={settings.features.clubGifts === false ? undefined : settings.clubGifts} />
       {settings.lab.birthday && <SolarReturn signs={signs} shop={settings.shopEnabled} />}
     </div>
   );

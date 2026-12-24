@@ -1,4 +1,6 @@
 "use client";
+import { ClubGifts, useClubGifts } from "./ClubGifts";
+import type { ClubGiftsCfg } from "@/lib/perks";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
@@ -252,8 +254,8 @@ export function useBought() {
 }
 
 /** The club of the four elements: every piece bought feeds its elements; touching all four opens the highest circle. */
-export function ElementClub() {
-  const t = useTranslations("Lab.club");
+export function ElementClub({ gifts: promise }: { /** Admin › Venus Lab › Look, bag and club. */ gifts?: ClubGiftsCfg }) {
+  const t = useTranslations("Lab.club"), gifts = useClubGifts();
   const { user } = useAuth();
   const bought = useBought();
   const club = useMemo(() => clubOf((bought ?? []).map((b) => (b.venus ?? []).filter((s): s is Sign => (SIGNS as readonly string[]).includes(s))).filter((s) => s.length)), [bought]);
@@ -283,6 +285,7 @@ export function ElementClub() {
           </div>
         </div>
       </section>
+      <ClubGifts gifts={gifts} />
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {EL.map((e) => (
           <li key={e} className="rounded-3xl border border-hairline p-5">
@@ -299,6 +302,7 @@ export function ElementClub() {
             <p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("from", { n: min })}</p>
             <p className="mt-1 font-display text-xl leading-tight">{t(`tier.${i}.name`)}</p>
             <p className="mt-1 text-xs leading-relaxed text-muted">{t(`tier.${i}.perk`)}</p>
+            {gifts && promise && i > 0 && !gifts.some((g) => g.tier === i) && (promise.percent[i - 1]! > 0 || promise.points[i - 1]! > 0) && <p className="mt-3 flex items-start gap-2 text-[14px] leading-snug text-gold"><Icon name="gift" className="mt-0.5 h-4 w-4 shrink-0" />{t(promise.percent[i - 1]! > 0 && promise.points[i - 1]! > 0 ? "gifts.coming" : promise.percent[i - 1]! > 0 ? "gifts.comingP" : "gifts.comingN", { p: promise.percent[i - 1]!, n: promise.points[i - 1]! })}</p>}
           </li>
         ))}
       </ol>

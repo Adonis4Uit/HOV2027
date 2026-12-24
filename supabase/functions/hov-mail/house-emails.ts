@@ -26,6 +26,8 @@ export const KINDS = [
   "app_order_paid",
   // A new 1-of-1 piece for the member's Venus (opt-in alert)
   "venus_match",
+  // One letter for a bag left alone (only after the member's yes)
+  "bag_reminder",
   // Withdrawal from the contract received (the «Withdraw here» button): receipt on a durable medium
   "withdrawal_received",
   // Campaign layout (sent from Resend Broadcasts or Brevo)
@@ -35,7 +37,7 @@ export type Kind = (typeof KINDS)[number];
 
 export const GROUPS: { id: "account" | "house" | "campaign"; kinds: Kind[] }[] = [
   { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice"] },
-  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "withdrawal_received"] },
+  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "bag_reminder", "withdrawal_received"] },
   { id: "campaign", kinds: ["newsletter"] },
 ];
 
@@ -273,6 +275,11 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     en: (v) => ({ subject: `A new piece for your Venus: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "One piece, one of one. It has just arrived.", kicker: "Venus match", title: "It speaks to", italic: "your Venus.", text: `${cap(hi(v, "en"))}a 1 of 1 piece that resonates with your Venus has just come into the house. There is only one: if you love it, you can keep it aside for a few hours with "Hold it for me".`, button: "See the piece", small: `You turned these alerts on in your account settings. <a href="${esc(`${SITE}/en/account/settings`)}">Turn them off</a>.` }),
     it: (v) => ({ subject: `Un nuovo capo per la tua Venere: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "Un capo, uno solo. È appena arrivato.", kicker: "Venus match", title: "Parla alla", italic: "tua Venere.", text: `${cap(hi(v, "it"))}è appena entrato in casa un capo 1 of 1 in sintonia con la tua Venere. Ce n'è uno solo: se ti piace, puoi tenerlo da parte per qualche ora con "Tienilo per me".`, button: "Guarda il capo", small: `Hai attivato questi avvisi nelle impostazioni dell'account. <a href="${esc(`${SITE}/it/account/settings`)}">Disattivali</a>.` }),
   },
+  bag_reminder: {
+    pl: (v) => ({ subject: `Czeka w torbie: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "Jedna krótka wiadomość, o którą nas prosisz.", kicker: "Twoja torba", title: "Coś", italic: "na ciebie czeka.", text: `${cap(hi(v, "pl"))}w torbie ${(v.newsletter?.pieces?.length ?? 1) > 1 ? "zostały rzeczy" : "została rzecz"} 1 of 1. Nie trzymamy ich dla nikogo na stałe, więc jeśli coś jest dla ciebie, warto wrócić. Jeśli nie, nic się nie dzieje: to jedyny list w tej sprawie.`, button: "Wróć do torby", small: `Piszemy, bo w torbie jest zaznaczone przypomnienie. <a href="${esc(`${SITE}/pl/account/settings#bag`)}">Wyłącz je</a>, a usuniemy zapisaną torbę.` }),
+    en: (v) => ({ subject: `Waiting in your bag: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "The one short note you asked us for.", kicker: "Your bag", title: "Something", italic: "is waiting for you.", text: `${cap(hi(v, "en"))}you left ${(v.newsletter?.pieces?.length ?? 1) > 1 ? "some 1 of 1 pieces" : "a 1 of 1 piece"} in your bag. We do not keep them aside for good, so if one of them is yours, come back to it. If not, all is well: this is the only letter about it.`, button: "Back to my bag", small: `We write because the reminder is ticked in your bag. <a href="${esc(`${SITE}/en/account/settings#bag`)}">Turn it off</a> and we delete the saved bag.` }),
+    it: (v) => ({ subject: `Ti aspetta nella borsa: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "L'unica email breve che ci hai chiesto.", kicker: "La tua borsa", title: "Qualcosa", italic: "ti aspetta.", text: `${cap(hi(v, "it"))}nella tua borsa ${(v.newsletter?.pieces?.length ?? 1) > 1 ? "sono rimasti dei capi" : "è rimasto un capo"} 1 of 1. Non li teniamo da parte per sempre, quindi se uno è il tuo conviene tornare. Se no, va bene così: è l'unica email che ti mandiamo su questa borsa.`, button: "Torna alla borsa", small: `Ti scriviamo perché nella borsa è attivo il promemoria. <a href="${esc(`${SITE}/it/account/settings#bag`)}">Spegnilo</a> e cancelliamo la borsa salvata.` }),
+  },
   app_order_paid: {
     pl: (v) => ({ subject: `HOV APP · ${appWhat(v, "pl")} aktywne`, pre: "Płatność dotarła: wszystko jest już na twoim koncie.", kicker: `HOV APP · zamówienie A-${v.app?.number}`, title: "Aktywne", italic: "na twoim koncie.", text: `${cap(hi(v, "pl"))}płatność dotarła. <b>${appWhat(v, "pl")}</b> ${v.app?.kind === "credits" ? "czekają" : "czeka"} na twoim koncie.${appExtra(v, "pl")}`, button: "Otwórz HOV APP", small: `Kwota: ${money(v.app?.amount ?? 0, "PLN", "pl")}. Kredyty otwierają Matrycę, duże rozkłady i stylizację pary; z Premium wszystko jest otwarte.` }),
     en: (v) => ({ subject: `HOV APP · ${appWhat(v, "en")} active`, pre: "Your payment arrived: everything is on your account.", kicker: `HOV APP · order A-${v.app?.number}`, title: "Active", italic: "on your account.", text: `${cap(hi(v, "en"))}your payment has arrived. <b>${appWhat(v, "en")}</b> ${v.app?.kind === "credits" ? "are" : "is"} on your account now.${appExtra(v, "en")}`, button: "Open the HOV APP", small: `Amount: ${money(v.app?.amount ?? 0, "PLN", "en")}. Credits open the Matrix, the large spreads and the couple styling; with Premium everything is open.` }),
@@ -486,7 +493,7 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
     const lb = { pl: ["Numer", "Zamówienie", "Dotyczy", "Data"], en: ["Number", "Order", "Concerns", "Date"], it: ["Numero", "Ordine", "Riguarda", "Data"] }[locale];
     extra += `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;">${line(lb[0]!, w.number)}${w.ref ? line(lb[1]!, w.ref) : ""}${w.items ? line(lb[2]!, w.items) : ""}${line(lb[3]!, w.date)}</table>`;
   }
-  if (kind === "newsletter" || kind === "venus_match") extra += piecesGrid(p, vars);
+  if (kind === "newsletter" || kind === "venus_match" || kind === "bag_reminder") extra += piecesGrid(p, vars);
   const auth = ["signup", "invite", "magiclink", "recovery", "email_change_new", "email_change_current"].includes(kind);
 
   const kicker = `<div style="font:500 10px/1 ${SANS};letter-spacing:4px;text-transform:uppercase;color:${p.gold};">${esc(c.kicker)}</div>`;
@@ -525,7 +532,7 @@ export function sampleVars(kind: Kind, l: Locale, site = SITE, gender: MailVars[
       bank: { holder: "House of Venus", iban: "PL00 0000 0000 0000 0000 0000 0000", note: "" },
     };
   if (kind.startsWith("reading_")) base.reading = { number: 207, kind: "complete", price: 299, currency: "PLN" };
-  if (kind === "venus_match") base.newsletter = { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces: [{ title: "Silk Corset Gown", meta: "1987 · Paris · 4 200 zł", image: `${site}/media/products/1987-silk-corset-gown.jpg`, href: `${site}/${l}/shop/1987-silk-corset-gown` }] };
+  if (kind === "venus_match" || kind === "bag_reminder") base.newsletter = { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces: [{ title: "Silk Corset Gown", meta: "1987 · Paris · 4 200 zł", image: `${site}/media/products/1987-silk-corset-gown.jpg`, href: `${site}/${l}/shop/1987-silk-corset-gown` }] };
   if (kind === "app_order_paid") base.app = { number: 58, kind: "credits", credits: 60, amount: 49, balance: 72 };
   if (kind === "withdrawal_received") base.withdrawal = { number: "W-3F9A21", kind: "shop", ref: "HOV-1042", items: "Silk Corset Gown", date: new Date().toISOString().slice(0, 10) };
   return base;
@@ -553,6 +560,7 @@ export const KIND_NAMES: Record<Kind, Record<Locale, string>> = {
   reading_received: { pl: "Czytanie zamówione", en: "Reading ordered", it: "Lettura ordinata" },
   reading_ready: { pl: "Czytanie gotowe", en: "Reading ready", it: "Lettura pronta" },
   venus_match: { pl: "Venus match: nowa rzecz dla twojej Wenus", en: "Venus match: a new piece for your Venus", it: "Venus match: un nuovo capo per la tua Venere" },
+  bag_reminder: { pl: "Torba, która czeka (za zgodą)", en: "The bag that waits (with consent)", it: "La borsa che aspetta (con consenso)" },
   withdrawal_received: { pl: "Odstąpienie od umowy otrzymane", en: "Withdrawal from the contract received", it: "Recesso dal contratto ricevuto" },
   app_order_paid: { pl: "HOV APP: kredyty lub Premium aktywne", en: "HOV APP: credits or Premium active", it: "HOV APP: crediti o Premium attivi" },
   newsletter: { pl: "Newsletter (układ kampanii)", en: "Newsletter (campaign layout)", it: "Newsletter (layout campagna)" },

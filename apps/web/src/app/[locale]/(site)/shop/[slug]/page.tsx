@@ -1,3 +1,4 @@
+import { bagOf } from "@/lib/bag-item";
 import { GoldThread } from "@/components/shop/GoldThread";
 import { WishBalance } from "@/components/shop/WishBalance";
 import { MakeOffer } from "@/components/shop/MakeOffer";
@@ -92,7 +93,6 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const score = (r: (typeof pool)[number]) => (r.venus.includes(sign) ? 0 : r.venus.some((s) => els.has(ELEMENT_OF[s as LookSign])) ? 1 : 2);
   const look = wanted.map((c) => pool.filter((r) => r.category === c && score(r) < 2).sort((a, b) => score(a) - score(b))[0]).filter((r): r is (typeof pool)[number] => !!r).slice(0, 3);
   const cats = look.length ? await getCategories() : [];
-  const bagOf = (r: (typeof pool)[number]) => { const im = productImage(r); return { id: r.id ?? r.slug, slug: r.slug, title: r.title, price: r.price, priceEur: r.priceEur, image: typeof im === "string" ? im : (im?.src ?? null), meta: `${r.era} · ${r.origin} · ${r.size}` }; };
 
   const details: [string, string][] = [
     [t("product.fabric"), p.fabric],

@@ -1,4 +1,5 @@
 import { AskCard } from "@/components/tarot/AskCard";
+import { MatrixDiary } from "@/components/matrix/MatrixDiary";
 import { MatrixLesson } from "@/components/matrix/MatrixLesson";
 import { cardTalk } from "@/lib/card-talk";
 import { SiteDeck } from "@/components/matrix/OracleProvider";
@@ -40,13 +41,13 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
   const [pro, angel] = await Promise.all([sectionOn("matrixPro"), sectionOn("angelHours")]);
   const minor = settings.features.appMinor !== false && settings.sections.tarot;
   const themes = settings.features.themeSpreads !== false && settings.sections.tarot, two = settings.features.twoCards !== false && settings.sections.tarot, around = settings.features.aroundNumbers !== false && settings.sections.numerology, peaks = settings.features.lifePeaks !== false && settings.sections.numerology;
-  const ask = settings.features.askCard !== false && settings.sections.tarot, lesson = settings.features.matrixLesson !== false && settings.sections.matrix;
+  const ask = settings.features.askCard !== false && settings.sections.tarot, lesson = settings.features.matrixLesson !== false && settings.sections.matrix, questions = settings.features.matrixDiary !== false && settings.sections.matrix;
   const scratch = settings.features.scratchMoon !== false, yes = settings.features.yesNo !== false;
   const steps = settings.features.nineSteps !== false && settings.sections.numerology;
   const change = settings.features.nameChange !== false && settings.sections.numerology, course = settings.features.numbersCourse !== false && settings.sections.numerology;
   const dome = settings.features.cardDome !== false && settings.sections.tarot, poster = settings.features.matrixPoster !== false && settings.sections.matrix;
   const dice = settings.features.skyDice !== false, dates = settings.features.goodDates !== false && settings.sections.numerology, kind = settings.features.kindMatrix !== false && settings.sections.matrix;
-  const parts = ["tarot", ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(ask ? ["ask"] : []), ...(minor ? ["minor"] : []), ...(yes ? ["yesno"] : []), ...(dice ? ["dice"] : []), "matrix", ...(pro ? ["pro"] : []), ...(lesson ? ["lesson"] : []), ...(kind ? ["kind"] : []), ...(poster ? ["poster"] : []), "numbers", ...(change ? ["change"] : []), ...(peaks ? ["peaks"] : []), ...(steps ? ["steps"] : []), ...(dates ? ["dates"] : []), ...(around ? ["around"] : []), ...(angel ? ["angel"] : [])] as ("tarot" | "scratch" | "steps" | "themes" | "dice" | "dates" | "kind" | "change" | "two" | "peaks" | "around" | "minor" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
+  const parts = ["tarot", ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(ask ? ["ask"] : []), ...(minor ? ["minor"] : []), ...(yes ? ["yesno"] : []), ...(dice ? ["dice"] : []), "matrix", ...(pro ? ["pro"] : []), ...(lesson ? ["lesson"] : []), ...(questions ? ["questions"] : []), ...(kind ? ["kind"] : []), ...(poster ? ["poster"] : []), "numbers", ...(change ? ["change"] : []), ...(peaks ? ["peaks"] : []), ...(steps ? ["steps"] : []), ...(dates ? ["dates"] : []), ...(around ? ["around"] : []), ...(angel ? ["angel"] : [])] as ("tarot" | "scratch" | "steps" | "themes" | "dice" | "dates" | "kind" | "change" | "two" | "peaks" | "around" | "minor" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
   return (
     <div className="space-y-12 [&>section+section]:relative [&>section+section]:border-t [&>section+section]:border-white/10 [&>section+section]:pt-12 [&>section+section]:before:absolute [&>section+section]:before:-top-[5px] [&>section+section]:before:left-1/2 [&>section+section]:before:h-2.5 [&>section+section]:before:w-2.5 [&>section+section]:before:-translate-x-1/2 [&>section+section]:before:rotate-45 [&>section+section]:before:border [&>section+section]:before:border-[color:var(--app-gold)]/60 [&>section+section]:before:bg-[color:var(--app-bg)] [&>section+section]:before:content-['']">
       <header className="text-center">
@@ -74,6 +75,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       </section>
       {pro && <section id="pro" className="scroll-mt-32"><MatrixPro reportHref="/hovapp/oracle#matrix" /></section>}
       {lesson && <section id="lesson" className="scroll-mt-32"><MatrixLesson app /></section>}
+      {questions && <section id="questions" className="scroll-mt-32"><MatrixDiary app /></section>}
       {kind && <section id="kind" className="scroll-mt-32"><KindMatrix /></section>}
       {poster && <section id="poster" className="scroll-mt-32"><MatrixPoster /></section>}
       <section id="numbers" className="scroll-mt-32">

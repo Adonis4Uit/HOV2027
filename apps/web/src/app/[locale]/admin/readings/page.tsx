@@ -1,5 +1,7 @@
 import { getFormatter, setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
+import { ReadingStats } from "@/components/admin/ReadingStats";
+import { getSettings } from "@/lib/settings";
 import { ReadingRow } from "@/components/admin/ReadingRow";
 import { Empty, PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
@@ -10,10 +12,20 @@ export default async function AdminReadings({ params }: { params: Promise<{ loca
   const { supabase, d, allowed } = await getAdmin();
   if (!allowed("readings")) return <NoAccess text={d.common.noAccess} />;
   const fmt = await getFormatter();
-  const { data } = await supabase.from("readings").select("id, number, kind, status, price, currency, subject, created_at, astrologer_note, body, contact_email, note, is_test, profiles(email, full_name)").order("created_at", { ascending: false }).limit(300);
+  // `profiles!…user_id…`: a reading points at two profiles, the client and who wrote it (written_by).
+  const [{ data }, { features }] = await Promise.all([
+    supabase.from("readings").select("id, number, kind, status, price, currency, subject, created_at, astrologer_note, body, body_at, written_by, contact_email, note, is_test, profiles!readings_user_id_fkey(email, full_name)").order("created_at", { ascending: false }).limit(300),
+    getSettings(),
+  ]);
+  const writers = [...new Set((data ?? []).map((r) => r.written_by as string | null).filter((x): x is string => !!x))];
+  const { data: names } = writers.length ? await supabase.from("profiles").select("id, full_name, email").in("id", writers) : { data: [] };
   return (
     <>
       <PageHead title={d.readings.title} lead={d.readings.lead} />
+      {features.readingStats !== false && !!data?.length && (
+        <ReadingStats now={new Date().toISOString()} kinds={d.readings.kinds as Record<string, string>} names={Object.fromEntries((names ?? []).map((n) => [n.id, n.full_name || n.email || ""]))}
+          rows={data.map((r) => ({ number: r.number, kind: r.kind, status: r.status, price: Number(r.price), currency: r.currency, created: r.created_at, done: r.body ? ((r.body_at as string | null) ?? r.created_at) : null, words: r.body ? r.body.replace(/<[^>]+>|[#*_>`]/g, " ").trim().split(/\s+/).length : 0, by: r.written_by as string | null, test: !!r.is_test }))} />
+      )}
       {!data?.length ? (
         <Empty>{d.common.none}</Empty>
       ) : (

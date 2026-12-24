@@ -1,6 +1,8 @@
 "use client";
 import { FacePicker } from "@/components/account/FacePicker";
 import { MyFace } from "@/components/ui/Face";
+import { MyLookChoice } from "@/components/account/MyLookChoice";
+import type { MemberLook } from "@/lib/my-look";
 import { TarotDeckChoice } from "@/components/account/TarotDeckChoice";
 import { SiteBanner } from "./SiteBanner";
 import { TestReturn } from "@/components/admin/TestReturn";
@@ -30,10 +32,10 @@ import { SiteLink } from "@/components/hovapp/SiteLink";
 type Reading = { kind: string; price: string; priceEur?: string };
 
 /** HOV app › Me: your profile and sky, Premium, credit packs, the paid readings, language and the boutique. */
-export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign; at?: string }) {
+export function MeView({ plans, readings, pay, moonSign: made, at, memberLook }: { memberLook?: MemberLook; plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign; at?: string }) {
   const moonSign = useLiveSky<Sign>(made, at, (m, now) => m.skyNow(now).planets.find((p) => p.body === "Moon")!.sign);
   const t = useTranslations("HovApp.me");
-  const tr = useTranslations("Readings"), td = useTranslations("DeckChoice");
+  const tr = useTranslations("Readings"), td = useTranslations("DeckChoice"), tl = useTranslations("MyLook"), fontsOn = useFeature("personalLook");
   const ts = useTranslations("Signs");
   const locale = useLocale();
   const router = useRouter();
@@ -153,6 +155,14 @@ export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: Wa
             })}
           </div>
           {current !== houseSkin && <button type="button" onClick={resetSkin} className="mt-3 min-h-10 rounded-full border border-white/15 px-4 text-center text-[10px] leading-snug tracking-[0.16em] uppercase hover:border-[color:var(--app-gold)]">{t("lookReset")}</button>}
+        </section>
+      )}
+
+      {/* Her own typeface, the same on the site (idea 40) */}
+      {memberLook && fontsOn && (
+        <section id="font" className="scroll-mt-24">
+          <h2 className="font-display text-3xl">{tl("titleApp")}</h2>
+          <div className="mt-3"><MyLookChoice app allowed={memberLook} /></div>
         </section>
       )}
 

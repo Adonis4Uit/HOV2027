@@ -33,6 +33,12 @@ export async function genPremium(): Promise<GenPremium | null> {
   const { data, error } = await supabaseBrowser().rpc("gen_premium");
   return error ? null : (data as GenPremium);
 }
+/** Idea 48: the reports of a year ago that can be ordered again for less (empty while the switch is off). */
+export type GenAgain = { product: string; id: string; at: string; percent: number };
+export async function genAgain(): Promise<GenAgain[]> {
+  const { data, error } = await supabaseBrowser().rpc("gen_again" as never);
+  return error || !Array.isArray(data) ? [] : (data as unknown as GenAgain[]);
+}
 export const genStart = (id: string, again = false, model?: string) => fn<{ ok: boolean; status?: string; error?: string }>({ op: "generate", id, again, model });
 /** The house (Admin › Generators › Problems): tell the buyer, refund (Venus Point at once, money marked done), mark handled. */
 /** «Explain it simply»: a part of the buyer's own report in plain words (14 a day per report). */

@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
+import { MemberLookCard } from "@/components/admin/MemberLookCard";
 import { ThemeManager } from "@/components/admin/ThemeManager";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
@@ -23,6 +24,7 @@ export default async function AdminTheme({ params }: { params: Promise<{ locale:
     <>
       <PageHead title={d.nav.theme ?? "Theme Site"} lead={LEAD[locale] ?? LEAD.en} />
       <ThemeManager initial={s.siteTheme} icons={s.bottomIconSet} />
+      <MemberLookCard initial={s.memberLook} />
     </>
   );
 }

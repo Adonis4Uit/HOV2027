@@ -13,7 +13,8 @@ import { Icon } from "@/components/icons/Icon";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { genCalc, gl, type GenProduct } from "@/lib/gen";
-import { genOrder, genPremium, genStart, type GenPremium } from "@/lib/gen-client";
+import { genAgain, genGet, genOrder, genPremium, genStart, type GenAgain, type GenPremium } from "@/lib/gen-client";
+import { YearLater } from "./YearLater";
 
 type Item = [string, GenProduct];
 const SITE = {
@@ -45,16 +46,31 @@ export function ReportShop({ items, currency = "PLN", app = false, launch = true
   const t = useTranslations("Reports");
   const locale = useLocale();
   const K = app ? APP : SITE;
-  const [open, setOpen] = useState<Item | null>(null);
+  const [open, setOpen] = useState<Item | null>(null), { user } = useAuth(), uid = user?.id;
+  // Idea 48: what the member ordered a year ago costs less today; /reports?again=<id> (from the notice) opens the form by itself.
+  const [again, setAgain] = useState<GenAgain[]>([]);
+  useEffect(() => {
+    if (!uid) return setAgain([]);
+    let live = true;
+    void genAgain().then((l) => {
+      if (!live) return;
+      setAgain(l);
+      const id = new URLSearchParams(window.location.search).get("again"), hit = id ? l.find((x) => x.id === id) : undefined, it = hit && items.find(([k]) => k === hit.product);
+      if (it) setOpen((o) => o ?? it);
+    });
+    return () => { live = false; };
+  }, [uid, items]);
+  const lessOf = (k: string) => again.find((x) => x.product === k)?.percent ?? 0, less = (n: number, pc: number) => Math.round((n * (100 - pc)) / 100);
   const money = (n: number, c: string) => new Intl.NumberFormat(locale, { style: "currency", currency: c, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
   const price = (p: GenProduct) => (currency === "EUR" ? p.price.eur : p.price.pln);
   const old = (p: GenProduct) => (currency === "EUR" ? p.price.oldEur : p.price.oldPln);
   if (!items.length) return null;
   return (
     <>
+      <YearLater app={app} list={again.flatMap((x) => { const it = items.find(([k]) => k === x.product); if (!it) return []; const p = it[1], free = p.access !== "paid" || price(p) === 0; return [{ ...x, title: gl(p.title, locale), image: p.image || p.icon, was: free ? null : money(price(p), currency), now: free ? null : money(less(price(p), x.percent), currency), open: () => setOpen(it) }]; })} />
       <ul className={cn("grid gap-5", compact ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")}>
         {items.map(([k, p]) => {
-          const free = p.access !== "paid" || price(p) === 0;
+          const free = p.access !== "paid" || price(p) === 0, pc = free ? 0 : lessOf(k);
           return (
             <li key={k} className={K.card} data-report={k}>
               <div className="relative aspect-[16/10] overflow-hidden bg-[radial-gradient(circle_at_30%_20%,#3a2350,#120d1a)]">
@@ -80,9 +96,10 @@ export function ReportShop({ items, currency = "PLN", app = false, launch = true
                       <p className={cn("font-display text-2xl", K.ink)}>{t("free")}</p>
                     ) : (
                       <>
-                        {launch && old(p) > price(p) && <p className={cn("text-[11px]", K.mute)}><span className="line-through">{money(old(p), currency)}</span> · {t("launch")}</p>}
-                        <p className={cn("font-display text-2xl", K.ink)}>{money(price(p), currency)}</p>
-                        {p.credits > 0 && <p className={cn("text-[11px]", K.mute)}>{t("orPay")} {t("credits", { n: p.credits })}</p>}
+                        {pc > 0 && <p className={cn("text-[13px]", K.mute)}><span className="line-through">{money(price(p), currency)}</span> · −{pc}% {t("again.tag")}</p>}
+                        {!pc && launch && old(p) > price(p) && <p className={cn("text-[11px]", K.mute)}><span className="line-through">{money(old(p), currency)}</span> · {t("launch")}</p>}
+                        <p className={cn("font-display text-2xl", K.ink)}>{money(less(price(p), pc), currency)}</p>
+                        {p.credits > 0 && <p className={cn("text-[13px]", K.mute)}>{t("orPay")} {t("credits", { n: less(p.credits, pc) })}</p>}
                       </>
                     )}
                   </div>
@@ -93,20 +110,20 @@ export function ReportShop({ items, currency = "PLN", app = false, launch = true
           );
         })}
       </ul>
-      {open && <OrderSheet item={open} currency={currency} app={app} onClose={() => setOpen(null)} />}
+      {open && <OrderSheet key={open[0]} item={open} again={again.find((x) => x.product === open[0])} currency={currency} app={app} onClose={() => setOpen(null)} />}
     </>
   );
 }
 
-function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; currency: "PLN" | "EUR"; app: boolean; onClose: () => void }) {
+function OrderSheet({ item: [key, p], again, currency, app, onClose }: { item: Item; again?: GenAgain; currency: "PLN" | "EUR"; app: boolean; onClose: () => void }) {
   const t = useTranslations("Reports");
   const locale = useLocale();
   const router = useRouter();
   const path = usePathname();
   const { user, profile } = useAuth();
   const K = app ? APP : SITE;
-  const pr = currency === "EUR" ? p.price.eur : p.price.pln;
-  const free = p.access !== "paid" || (pr === 0 && p.credits === 0);
+  const pc = again?.percent ?? 0, cut = (n: number) => Math.round((n * (100 - pc)) / 100), full = currency === "EUR" ? p.price.eur : p.price.pln, pr = cut(full), credits = cut(p.credits);
+  const free = p.access !== "paid" || (pr === 0 && credits === 0);
   const [v, setV] = useState<Record<string, string>>({});
   const [voice, setVoice] = useState("f");
   // The report is written in the language of the site; the reader may pick another.
@@ -116,7 +133,7 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
   const [inv, setInv] = useState(false);
   const [iv, setIv] = useState({ name: "", tax: "", address: "" });
   const [email, setEmail] = useState("");
-  const [method, setMethod] = useState(app && p.credits > 0 ? "credits" : "transfer");
+  const [method, setMethod] = useState(app && credits > 0 ? "credits" : "transfer");
   const [consent, setConsent] = useState(false);
   // Premium: the reports included this month. Chosen by itself when one is left.
   const [prem, setPrem] = useState<GenPremium | null>(null);
@@ -135,6 +152,22 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
     document.documentElement.style.overflow = "hidden";
     return () => { window.removeEventListener("keydown", k); document.documentElement.style.overflow = ""; };
   }, [user, profile, onClose]);
+
+  // The details of last year's report, already in the form (the year is always the current one).
+  const [filled, setFilled] = useState(false), old = again?.id;
+  useEffect(() => {
+    if (!old) return;
+    let live = true;
+    void genGet(old).then((o) => {
+      if (!live || !o?.input) return;
+      const keep = Object.fromEntries(Object.entries(o.input as Record<string, unknown>).filter(([k, x]) => k !== "calc" && k !== "year" && (typeof x === "string" || typeof x === "number") && String(x).trim()).map(([k, x]) => [k, String(x)]));
+      setV((c) => ({ ...c, ...keep }));
+      if (["pl", "en", "it"].includes(o.lang)) setLang(o.lang);
+      if (["f", "m", "n"].includes(String((o as { voice?: string }).voice))) setVoice(String((o as { voice?: string }).voice));
+      setFilled(Object.keys(keep).length > 0);
+    });
+    return () => { live = false; };
+  }, [old]);
 
   const missing = useMemo(() => p.fields.find((f) => f.req && !String(v[f.k] ?? "").trim()), [p.fields, v]);
   const send = async () => {
@@ -177,6 +210,7 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
         ) : (
           <div className="mt-5 space-y-4">
             <p className={cn("text-[11px] tracking-[0.2em] uppercase", K.mute)}>{t("form.title")}</p>
+            {filled && <p className="rounded-xl border border-[#C6A15B]/50 bg-[#C6A15B]/10 px-4 py-3 text-[15px] leading-relaxed">{t("again.filled")}</p>}
             {p.fields.map((f) => (
               <label key={f.k} className="block">
                 {label(gl(f.l, locale), f.req)}
@@ -242,7 +276,7 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
                 <div>
                   {label(t("form.method"))}
                   <div className="flex flex-wrap gap-2">
-                    {[...(prem && prem.left > 0 ? ["premium"] : []), ...(pr > 0 ? ["transfer", "blik"] : []), ...(p.credits > 0 ? ["credits"] : [])].map((m) => (
+                    {[...(prem && prem.left > 0 ? ["premium"] : []), ...(pr > 0 ? ["transfer", "blik"] : []), ...(credits > 0 ? ["credits"] : [])].map((m) => (
                       <button key={m} type="button" onClick={() => setMethod(m)} className={cn("min-h-10 px-4 text-[12px]", method === m ? K.chipOn : K.chip)}>{t(m === "premium" ? "form.mPremium" : m === "transfer" ? "form.mTransfer" : m === "blik" ? "form.mBlik" : "form.mCredits")}</button>
                     ))}
                   </div>
@@ -268,7 +302,7 @@ function OrderSheet({ item: [key, p], currency, app, onClose }: { item: Item; cu
             {!free && (
               <p className="flex items-baseline justify-between border-t border-current/10 pt-3 text-sm">
                 <span className={K.mute}>{t("form.total")}</span>
-                <span className="font-display text-xl">{included ? t("form.included") : method === "credits" ? t("credits", { n: p.credits }) : new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(pr)}</span>
+                <span className="font-display text-xl">{pc > 0 && !included && <span className={cn("mr-2 text-[15px] line-through", K.mute)}>{method === "credits" ? p.credits : new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(full)}</span>}{included ? t("form.included") : method === "credits" ? t("credits", { n: credits }) : new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(pr)}</span>
               </p>
             )}
             {err && <p className="text-sm text-[#d9477a]" aria-live="polite">{err}</p>}

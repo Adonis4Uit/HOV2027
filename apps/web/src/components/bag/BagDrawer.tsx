@@ -10,6 +10,8 @@ import { cn } from "@/lib/cn";
 import { formatMoney, useBag } from "./BagProvider";
 import { RecentMini } from "@/components/shop/Recent";
 import { BagPulse } from "@/components/shop/PieceExtras";
+import { useTogether } from "@/lib/together";
+import { BagKeepBox, useBagKeep } from "./BagKeep";
 
 /** Slide-in bag panel, portalled to <body> (the header's backdrop-filter would trap it). */
 export function BagDrawer() {
@@ -17,7 +19,8 @@ export function BagDrawer() {
   const t = useTranslations("Bag");
   const locale = useLocale();
   const { items, open, setOpen, remove, currency, priceOf, itemPrice } = useBag();
-  const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = useState(false), keep = useBagKeep(), tt = useTranslations("Together"), tc = useTranslations("Checkout"), ts = useTranslations("SignsIn");
+  const joined = useTogether(items.map((i) => i.id), currency, open);
   const pathname = usePathname();
   useEffect(() => setMounted(true), []);
   useEffect(() => setOpen(false), [pathname, setOpen]);
@@ -100,7 +103,10 @@ export function BagDrawer() {
                 <span className="text-[11px] tracking-[0.24em] uppercase">{t("subtotal")}</span>
                 <span className="font-mono text-lg">{formatMoney(total, currency, locale)}</span>
               </div>
-              <p className="mt-2 text-[12px] text-muted">{t("note")}</p>
+              {joined && joined.kind !== "soon" && <p className="mt-2 flex items-baseline justify-between gap-4 text-[15px] text-plum dark:text-gold"><span>{joined.kind === "look" ? tt("line", { n: joined.n, p: joined.percent }) : tc("capsule", { n: joined.n, sign: ts(joined.sign as "aries") })}</span><span className="shrink-0 font-mono">−{formatMoney(joined.amount, currency, locale)}</span></p>}
+              {joined?.kind === "soon" && <p className="mt-2 text-[14px] leading-relaxed text-muted">{tt("soon", { n: joined.missing, p: joined.percent })}</p>}
+              <p className="mt-2 text-[14px] leading-relaxed text-muted">{t("note")}</p>
+              <BagKeepBox keep={keep} />
               <Link
                 href="/checkout"
                 className="mt-6 flex h-14 w-full items-center justify-center gap-3 bg-ink text-[11px] tracking-[0.28em] text-bg uppercase transition-colors hover:bg-plum"

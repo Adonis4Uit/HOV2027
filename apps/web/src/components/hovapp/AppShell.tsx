@@ -19,6 +19,8 @@ import { AppLogo } from "./AppLogo";
 import { Starfield } from "./Starfield";
 import { SKIN_MAT } from "@/lib/app-skins";
 import { AppSystem } from "./extras/AppSystem";
+import { useMyLook } from "@/components/layout/MyLook";
+import { myFontVars } from "@/lib/my-look";
 import { NavMotion } from "@/components/layout/NavMotion";
 import { TapMark } from "@/components/layout/TouchFx";
 import { ImpersonateBar } from "@/components/admin/ImpersonateBar";
@@ -56,7 +58,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
   const TAB_AREA: Record<string, string> = { venus: "venus", oracle: "oracle", fitting: "fitting", scanner: "scanner" };
   const tabs = brand.tabs.filter((x) => x.on && areas.rules[TAB_AREA[x.key] ?? ""]?.mode !== "hidden");
   const label = (x: AppTab) => say3(x.label, locale) || t(`tabs.${x.key}`);
-  const style = { "--app-r": String(look.radius), ...fontVars(look.display, look.body), ...colorVars(brand.colors) } as CSSProperties;
+  const style = { "--app-r": String(look.radius), ...(myFontVars(useMyLook().font) ?? fontVars(look.display, look.body)), ...colorVars(brand.colors) } as CSSProperties;
   const isAdmin = profile?.role === "admin";
   const center = look.header === "center";
   const premium = brand.premium && (

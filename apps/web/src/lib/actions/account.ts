@@ -1,4 +1,5 @@
 "use server";
+import { normalizeMyLook } from "@/lib/my-look";
 import { computeChart } from "@hov/astro";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
@@ -103,6 +104,15 @@ export async function setMyTheme(theme: string): Promise<Result> {
   const { supabase, user } = await me();
   if (!user) return { ok: false, error: "auth" };
   const { error } = await supabase.from("profiles").update({ theme }).eq("id", user.id);
+  return error ? { ok: false, error: "save" } : { ok: true };
+}
+
+/** The look a member chose for herself (lib/my-look.ts); an empty one gives back the look of the house. */
+export async function setMyLook(look: unknown): Promise<Result> {
+  const { supabase, user } = await me();
+  if (!user) return { ok: false, error: "auth" };
+  const n = normalizeMyLook(look);
+  const { error } = await supabase.from("profiles").update({ look: n.skin || n.font ? n : null } as never).eq("id", user.id);
   return error ? { ok: false, error: "save" } : { ok: true };
 }
 

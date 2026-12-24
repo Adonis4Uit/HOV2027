@@ -13,7 +13,7 @@ import { setSetting } from "@/lib/save-setting";
 import { aiModels, aiPing } from "@/lib/ai-client";
 import { AI_PROVIDERS } from "@/lib/ai-settings";
 import { cn } from "@/lib/cn";
-import { GEN_DEFAULT, GEN_STATUS, LOOK_DEFAULT, gl, type GenLook, type GenField, type GenOrder, type GenProduct, type GenSettings, type GL } from "@/lib/gen";
+import { GEN_AGAIN, GEN_DEFAULT, GEN_STATUS, LOOK_DEFAULT, gl, type GenLook, type GenField, type GenOrder, type GenProduct, type GenSettings, type GL } from "@/lib/gen";
 import { genChain, genStart, genTest } from "@/lib/gen-client";
 import { DefOpt, GenPolicyEditor, HX, ModelList, ModelPicker, optimizedModels } from "./GenPolicyEditor";
 import { ReportTalks } from "./ReportTalks";
@@ -23,7 +23,7 @@ import { ReportPreview } from "./ReportPreview";
 import { useLocale as useLc } from "next-intl";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
-import { btnDanger, btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
+import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, labelClass, textareaClass } from "./ui";
 import { NumInput } from "@/components/ui/NumInput";
 
 type Lang = "pl" | "en" | "it";
@@ -97,6 +97,7 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
           <Sw on={g.showReviews} set={(showReviews) => setG({ ...g, showReviews })} label={t.reviews} />
           <Sw on={g.launch} set={(launch) => setG({ ...g, launch })} label={t.launch} />
         </div>
+        <AgainFields g={g} set={(again) => setG({ ...g, again })} locale={locale} />
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" disabled={pending} onClick={() => save()} className={btnPrimary}>{t.save}</button>
           <button type="button" onClick={() => { if (confirm(t.sure)) { setG(GEN_DEFAULT); save(GEN_DEFAULT); } }} className={btnGhost}>{t.resetAll}</button>
@@ -632,3 +633,20 @@ const FX = {
   en: { ph: "Example inside the field", help: "Help line under the field" },
   it: { ph: "Esempio dentro il campo", help: "Aiuto sotto il campo" },
 } as const;
+
+/** Idea 48: the same report a year later (switch: Options › Reports › «The same report a year later»). */
+function AgainFields({ g, set, locale }: { g: GenSettings; set: (a: NonNullable<GenSettings["again"]>) => void; locale: Lang }) {
+  const t = { it: { h: "Lo stesso report, un anno dopo", n: "La cliente trova il suo vecchio report con i dati già scritti e lo sconto. 0% = nessuno sconto e nessun avviso.", d: "Dopo quanti giorni", p: "Sconto %", r: "Torna al predefinito" }, en: { h: "The same report, a year later", n: "The customer finds her old report with the details already filled in and the discount. 0% = no discount and no notice.", d: "After how many days", p: "Discount %", r: "Back to default" }, pl: { h: "Ten sam raport rok później", n: "Klientka widzi swój stary raport z wpisanymi już danymi i rabatem. 0% = bez rabatu i bez powiadomienia.", d: "Po ilu dniach", p: "Rabat %", r: "Wróć do domyślnych" } }[locale];
+  const a = g.again ?? GEN_AGAIN;
+  return (
+    <div className="mt-5 border-t border-black/[0.06] pt-4 dark:border-white/10">
+      <p className="text-[15px] font-medium">{t.h}</p>
+      <p className="mt-1 max-w-3xl text-[14px] leading-relaxed text-black/60 dark:text-white/60">{t.n}</p>
+      <div className="mt-3 flex flex-wrap items-end gap-3">
+        <div className="w-40"><Field label={t.d}><NumInput type="number" min={30} max={730} value={a.days} onChange={(e) => set({ ...a, days: Math.min(730, Math.max(0, Math.round(Number(e.target.value) || 0))) })} className={inputClass} /></Field></div>
+        <div className="w-32"><Field label={t.p}><NumInput type="number" min={0} max={90} value={a.percent} onChange={(e) => set({ ...a, percent: Math.min(90, Math.max(0, Math.round(Number(e.target.value) || 0))) })} className={inputClass} /></Field></div>
+        <button type="button" onClick={() => set(GEN_AGAIN)} className={btnGhost}>{t.r}</button>
+      </div>
+    </div>
+  );
+}

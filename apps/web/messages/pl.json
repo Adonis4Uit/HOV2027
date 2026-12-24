@@ -3698,7 +3698,8 @@
         "ask": "Zapytaj kartę",
         "lesson": "Lekcja",
         "course": "Kurs",
-        "change": "Dwa imiona"
+        "change": "Dwa imiona",
+        "questions": "Pytania"
       }
     },
     "scanner": {
@@ -5658,6 +5659,22 @@
         "earth": "Skóra, wełna, krawiectwo.",
         "air": "Szyfon, nadruki, lekkie warstwy.",
         "water": "Jedwab, aksamit, koronka."
+      },
+      "gifts": {
+        "title": "Twoje prezenty",
+        "lead": "Każdy krąg ma swój prezent. Pojawia się tutaj, gdy tylko do niego dojdziesz.",
+        "open": "Otwórz prezent",
+        "new": "Nowy",
+        "code": "Kod −{p}%",
+        "until": "Ważny do {date}, jeden raz",
+        "used": "Już wykorzystany",
+        "over": "Po terminie",
+        "copy": "Kopiuj",
+        "copied": "Skopiowano",
+        "points": "+{n} Venus Points, już na Twoim koncie",
+        "coming": "Prezent: −{p}% i {n} Venus Points",
+        "comingP": "Prezent: −{p}%",
+        "comingN": "Prezent: {n} Venus Points"
       }
     },
     "cards": {
@@ -7637,6 +7654,14 @@
       "hint": "Dotknij grzbietu: książka wyjdzie na pierwszy plan.",
       "open": "Otwórz",
       "back": "Odłóż"
+    },
+    "again": {
+      "title": "Rok później",
+      "lead": "Minął rok. Dane są już wpisane: sprawdź je, wybierz, a nowy raport kosztuje mniej.",
+      "last": "Ostatni: {date}",
+      "btn": "Zamów nowy",
+      "tag": "dla Ciebie, rok później",
+      "filled": "Wpisaliśmy już dane z raportu sprzed roku. Sprawdź je i zmień, co chcesz."
     }
   },
   "Energy": {
@@ -9888,13 +9913,7 @@
     "kicker": "Całe niebo, nie tylko znak",
     "title": "Co mówią wasze nieba, gdy są razem",
     "lead": "Porównujemy wszystkie planety dwóch osób, albo grupy do sześciu. Wystarczą daty urodzenia; z godziną i miejscem wynik jest dokładniejszy.",
-    "kind": {
-      "label": "Co was łączy",
-      "couple": "Para",
-      "friends": "Przyjaźń",
-      "family": "Rodzina",
-      "work": "Praca"
-    },
+    "kind": "Cena całego looku",
     "person": "Osoba {n}",
     "name": "Imię",
     "date": "Data urodzenia",
@@ -9906,7 +9925,7 @@
     "timeNeedsCity": "Do godziny potrzebne jest też miasto, inaczej liczymy tylko z daty.",
     "me": "Ja",
     "saved": "Z moich paszportów",
-    "add": "Dodaj osobę",
+    "add": "Razem {price} zamiast {was}",
     "remove": "Usuń",
     "go": "Zobacz wynik",
     "wait": "Liczymy…",
@@ -9971,7 +9990,7 @@
       "mars-ascendant": "Iskra: obecność jednego porusza drugie.",
       "ascendant-ascendant": "Jak wyglądacie obok siebie, gdy wchodzicie razem."
     },
-    "line": "{pa} ({a}) i {pb} ({b})",
+    "line": "Cały look · {n} różne rodzaje · −{p}%",
     "none": "Brak ścisłych spotkań: każde z was zachowuje swoje niebo.",
     "wheel": "Dwa horoskopy na jednym kole: w środku {a}, na zewnątrz {b}",
     "inside": "w środku",
@@ -9988,7 +10007,8 @@
     "openPair": "Dotknij dwójki, aby zobaczyć szczegóły.",
     "note": "To zabawa ze stylem i niebem, nie wyrok o ludziach.",
     "dateNight": "Stylizacja na wieczór we dwoje",
-    "matrix": "Zgodność w Matrycy"
+    "matrix": "Zgodność w Matrycy",
+    "soon": "{n, plural, one {Jeszcze jedna rzecz innego rodzaju} few {Jeszcze # rzeczy innego rodzaju} other {Jeszcze # rzeczy innego rodzaju}} i cały look kosztuje {p}% mniej."
   },
   "SkyLine": {
     "title": "Moje niebo w czasie",
@@ -10450,7 +10470,8 @@
     "aspects": "Aspekty",
     "live": "Czytanie na żywo",
     "course": "Kurs",
-    "change": "Dwa imiona"
+    "change": "Dwa imiona",
+    "questions": "Pytania"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -15550,5 +15571,105 @@
     "savedX": "Zostają na tym urządzeniu. Dotknij jednego, żeby wrócił na bębny.",
     "remove": "Usuń ten look",
     "door": "Zakręć nimi w maszynie looków"
+  },
+  "Rail": {
+    "title": "Znów na wieszaku",
+    "lead": "Ktoś odłożył te rzeczy i już ich nie trzyma. Każda jest jedna, więc szybciej znów znikną.",
+    "held": "Wolna {time}, jeśli ktoś jej nie kupi",
+    "now": "Właśnie się zwolniła",
+    "hours": "Wolna od {n, plural, one {# godziny} other {# godzin}}",
+    "days": "Wolna od {n, plural, one {# dnia} other {# dni}}"
+  },
+  "BagKeep": {
+    "label": "Napiszcie do mnie, jeśli coś tu zostawię",
+    "hint": "Jeden e-mail po mniej więcej {h} godz., nie częściej niż raz w tygodniu. Bez tej zgody nic nie zapisujemy.",
+    "settings": "Przypomnienie o torbie",
+    "settingsHint": "Jeden e-mail, gdy w torbie zostanie rzecz, i nie częściej niż raz w tygodniu. Po wyłączeniu usuwamy zapisaną torbę."
+  },
+  "MatrixDiary": {
+    "title": "Pytania Twojej matrycy",
+    "lead": "Jedenaście punktów, po dwa pytania do każdego. Odpowiadaj bez pośpiechu: odpowiedzi zostają w Twoim dzienniku i widzisz je tylko Ty.",
+    "date": "Data urodzenia",
+    "start": "Wpisz datę, aby zacząć.",
+    "energy": "Twoja energia w tym miejscu to {n}: {name}",
+    "words": "Słowa, które mogą pomóc",
+    "other": "Inne pytanie",
+    "placeholder": "Napisz, co przychodzi, choćby dwie linijki.",
+    "save": "Zapisz w dzienniku",
+    "saved": "Zapisano w Twoim dzienniku.",
+    "failed": "Nie zapisało się. Spróbuj za chwilę: tekst zostaje tutaj.",
+    "signIn": "Zaloguj się, aby zapisać odpowiedzi. To, co jest napisane, zostaje tu, dopóki strona jest otwarta.",
+    "login": "Zaloguj się",
+    "progress": "Punkty z odpowiedzią: {n} z {total}",
+    "diary": "Twój dziennik",
+    "empty": "Dziennik jest jeszcze pusty. Pierwsza odpowiedź pojawi się tutaj.",
+    "edit": "Zmień",
+    "remove": "Usuń",
+    "sure": "Usunąć tę odpowiedź?",
+    "yes": "Tak, usuń",
+    "no": "Nie",
+    "print": "Wydrukuj dziennik",
+    "private": "Te strony czytasz tylko Ty.",
+    "prev": "Poprzedni punkt",
+    "next": "Następny punkt",
+    "q": {
+      "core": {
+        "a": "Kiedy naprawdę czujesz się u siebie? Gdzie jesteś, kto jest obok, co masz na sobie?",
+        "b": "Która decyzja z tego roku jest najbardziej Twoja, a która należy do kogoś innego?"
+      },
+      "personality": {
+        "a": "Co ludzie mają o Tobie zrozumieć w pierwsze trzydzieści sekund?",
+        "b": "Gdy wchodzisz do pokoju pełnego obcych, co ukrywasz i dlaczego?"
+      },
+      "talent": {
+        "a": "Co przychodzi Ci tak łatwo, że nie nazywasz tego talentem?",
+        "b": "Co robiłaś w wieku dziesięciu lat, a dziś już nie robisz?"
+      },
+      "material": {
+        "a": "Który zakup cieszył Cię długo? A który tylko jeden dzień?",
+        "b": "Co dla Ciebie znaczy „mieć dość”?"
+      },
+      "karmic": {
+        "a": "Jaki nawyk zawsze wraca, nawet gdy myślisz, że to już koniec?",
+        "b": "Gdyby do końca roku można było puścić jedną rzecz, co by to było?"
+      },
+      "love": {
+        "a": "Co robisz, gdy ktoś naprawdę Ci się podoba? Czego przestajesz robić?",
+        "b": "Czego potrzebujesz w miłości, a o tym nie mówisz?"
+      },
+      "money": {
+        "a": "Przy jakiej pracy czas mija niezauważenie?",
+        "b": "O co więcej byś poprosiła, mając pewność, że usłyszysz „tak”?"
+      },
+      "fatherAncestry": {
+        "a": "Co masz po ojcu albo po jego rodzinie i chętnie to zatrzymujesz?",
+        "b": "Które zdanie z tamtego domu wciąż słyszysz w głowie?"
+      },
+      "motherAncestry": {
+        "a": "Jaki gest mamy albo babci odnajdujesz we własnych rękach?",
+        "b": "Czego nauczyły Cię o pięknie, nawet bez słów?"
+      },
+      "fatherKarma": {
+        "a": "Co w rodzinie ojca zostało w połowie drogi? Czy wciąż Cię to dotyczy?",
+        "b": "Komu z nich coś byś powiedziała i co?"
+      },
+      "motherKarma": {
+        "a": "Którego lęku kobiet z Twojej rodziny nie chcesz już nosić?",
+        "b": "Czego następne pokolenie ma się nauczyć od Ciebie?"
+      }
+    }
+  },
+  "MyLook": {
+    "title": "Twój motyw i krój pisma",
+    "titleApp": "Twój krój pisma",
+    "lead": "Wybierz kolory i krój pisma, w których widzisz House of Venus. Zmieniają się tylko u Ciebie, gdy jesteś zalogowana.",
+    "leadApp": "Wybierz krój pisma, którym czytasz. Działa tylko u Ciebie, w aplikacji i na stronie.",
+    "theme": "Motyw strony",
+    "font": "Krój pisma",
+    "house": "Motyw domu",
+    "houseFont": "Krój domu",
+    "saved": "Zapisano na Twoim koncie.",
+    "error": "Nie zapisano. Spróbuj ponownie.",
+    "reset": "Wróć do wyglądu domu"
   }
 }

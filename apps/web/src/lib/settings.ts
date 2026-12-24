@@ -1,3 +1,5 @@
+import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
+import { BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeBagMail, normalizeClubGifts, normalizeLookPrice } from "./perks";
 import { normalizeCampaigns, type Campaign } from "./campaigns";
 import { normalizePageLook, PAGE_LOOK_DEFAULT, type PageLook } from "./page-look";
 import { normalizePodcast, PODCAST_DEFAULT, type Podcast } from "./podcast";
@@ -168,6 +170,11 @@ export type SiteSettings = {
   podcast: Podcast;
   /** Cosmic Hold (Admin › Venus Lab): members keep a piece aside for some hours. */
   hold: { enabled: boolean; hours: number; max: number };
+  lookPrice: LookPrice;
+  bagMail: BagMail;
+  clubGifts: ClubGiftsCfg;
+  /** Skins and typefaces a member may choose for herself (lib/my-look.ts). */
+  memberLook: MemberLook;
   authProviders: AuthProviders;
   /** The tab bar at the foot of the phone: which tabs, in which order (Admin › Sections). */
   bottomNav: BottomNav;
@@ -240,6 +247,10 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   plus: PLUS_DEFAULT,
   podcast: PODCAST_DEFAULT,
   hold: { enabled: true, hours: 24, max: 1 },
+  lookPrice: LOOK_PRICE,
+  bagMail: BAG_MAIL,
+  clubGifts: CLUB_GIFTS,
+  memberLook: MEMBER_LOOK,
   authProviders: { google: false, facebook: false, apple: false },
   bottomNav: normalizeBottomNav(null),
   bottomIconSet: "classic",
@@ -322,6 +333,10 @@ async function readSettings(): Promise<SiteSettings> {
       plus: normalizePlus(m.venus_plus),
       podcast: normalizePodcast(m.podcast),
       hold: normalizeHold(m.hold),
+      lookPrice: normalizeLookPrice(m.look_price),
+      bagMail: normalizeBagMail(m.bag_mail),
+      clubGifts: normalizeClubGifts(m.club_gifts),
+      memberLook: normalizeMemberLook(m.member_look),
       authProviders: normalizeProviders(m.auth_providers),
       bottomNav: normalizeBottomNav(m.bottom_nav),
       siteTheme: normalizeTheme(m.site_theme),
