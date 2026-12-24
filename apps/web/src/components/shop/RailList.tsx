@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
-export type RailPiece = { slug: string; title: string; price: string; image: string | StaticImageData; state: "held" | "free"; at: string };
+export type RailPiece = { slug: string; title: string; price: React.ReactNode; image: string | StaticImageData; state: "held" | "free"; at: string };
 
 /** A brass rail with the pieces hanging from it. The hours are the visitor's own; a hold that ends while she looks turns into «free again». */
 export function RailList({ pieces }: { pieces: RailPiece[] }) {

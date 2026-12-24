@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import { pageOn } from "@/lib/places";
 import { PopUpBook } from "@/components/venus/PopUpBook";
 import { HeroBackSlot } from "@/components/ui/PageHero";
@@ -297,7 +298,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         {wardrobeOn && pieces.length > 0 && (
           <SignWardrobe
             className="mt-10"
-            pieces={pieces.slice(0, 6).map((p) => ({ slug: p.slug, title: p.title, price: fmt.format(p.price), fabric: p.fabric, image: productImage(p) }))}
+            pieces={pieces.slice(0, 6).map((p) => ({ slug: p.slug, title: p.title, price: <Price pln={p.price} eur={p.priceEur} />, fabric: p.fabric, image: productImage(p) }))}
             labels={{ title: tw("title"), open: tw("open"), close: tw("close"), turn: tw("turn"), view: tw("view") }}
           />
         )}

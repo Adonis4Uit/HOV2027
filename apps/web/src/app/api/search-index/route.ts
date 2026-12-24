@@ -13,7 +13,7 @@ import { ARCANA } from "@/lib/tarot";
 import { COLOURS } from "@/lib/style";
 
 /** `text`, `price`, `colours` and `image` are the preview (idea 92). */
-export type SearchItem = { type: "piece" | "sign" | "article" | "page"; title: string; sub: string; href: string; image?: string; text?: string; price?: string; colours?: string[]; keys: string };
+export type SearchItem = { type: "piece" | "sign" | "article" | "page"; title: string; sub: string; href: string; image?: string; text?: string; price?: string; pln?: number; eur?: number; colours?: string[]; keys: string };
 /** The descriptions of the pieces are in one language: the fabric is found in all three. */
 const FABRIC_WORDS: Record<string, string> = { silk: "seta jedwab silk", wool: "lana wełna wool", cashmere: "cashmere kaszmir", linen: "lino len linen", cotton: "cotone bawełna cotton", velvet: "velluto aksamit velvet", leather: "pelle skóra leather", fur: "pelliccia futro fur", lace: "pizzo koronka lace", beads: "paillettes perline cekiny koraliki sequins beads", denim: "denim jeans", synthetic: "metallico metalik metallic" };
 const src = (x: unknown): string | undefined => (typeof x === "string" ? x : (x as { src?: string } | null)?.src) || undefined;
@@ -28,7 +28,7 @@ export async function GET(req: Request) {
   const items: SearchItem[] = [];
   if (s.shopEnabled) {
     for (const p of await available()) {
-      items.push({ type: "piece", title: p.title, sub: [p.maker, p.era, p.size].filter(Boolean).join(" · "), href: `/shop/${p.slug}`, image: src(p.images?.[0]), price: fmt.format(p.price), text: [p.fabric, p.color].filter(Boolean).join(" · "), keys: [p.title, p.maker, p.origin, p.era, p.category, p.fabric, p.color, p.size, FABRIC_WORDS[fabricOf(p.fabric) ?? ""], ...p.venus].filter(Boolean).join(" ") });
+      items.push({ type: "piece", title: p.title, sub: [p.maker, p.era, p.size].filter(Boolean).join(" · "), href: `/shop/${p.slug}`, image: src(p.images?.[0]), price: fmt.format(p.price), pln: p.price, eur: p.priceEur, text: [p.fabric, p.color].filter(Boolean).join(" · "), keys: [p.title, p.maker, p.origin, p.era, p.category, p.fabric, p.color, p.size, FABRIC_WORDS[fabricOf(p.fabric) ?? ""], ...p.venus].filter(Boolean).join(" ") });
     }
   }
   if (s.sections.venus !== false) for (const sg of SIGNS) items.push({ type: "sign", title: tp("venusIn", { sign: tsi(sg) }), sub: tst(`${sg}.archetype`), text: tg(`${sg}.intro`), colours: COLOURS[sg], image: src(im.portraits[sg]), href: `/venus/${sg}`, keys: `${sg} ${tsign(sg)} ${tsi(sg)} venus wenus venere ${tst(`${sg}.fabrics`)}` });

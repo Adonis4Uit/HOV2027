@@ -1,5 +1,6 @@
 "use client";
 // New idea 8 (22/12): a member proposes a price for a piece. It arrives in Admin › Venus Lab › Requests; the answer comes back here.
+import { useMoneyCurrency } from "@/components/bag/BagProvider";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -9,7 +10,8 @@ import { track } from "@/lib/track";
 
 type Mine = { id: string; title: string; details: Record<string, string>; status: string; reply: string | null };
 
-export function MakeOffer({ slug, title, price, currency }: { slug: string; title: string; price: number; currency: string }) {
+export function MakeOffer({ slug, title, pln, eur }: { slug: string; title: string; pln: number; eur: number }) {
+  const currency = useMoneyCurrency(), price = currency === "EUR" ? eur : pln;
   const t = useTranslations("MakeOffer");
   const locale = useLocale();
   const { user } = useAuth();

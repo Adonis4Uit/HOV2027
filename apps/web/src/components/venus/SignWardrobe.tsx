@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
-type Piece = { slug: string; title: string; price: string; fabric?: string; image?: string | StaticImageData | null };
+type Piece = { slug: string; title: string; price: React.ReactNode; fabric?: string; image?: string | StaticImageData | null };
 
 export function SignWardrobe({ pieces, labels, className }: { pieces: Piece[]; labels: { title: string; open: string; close: string; turn: string; view: string }; className?: string }) {
   const box = useRef<HTMLDivElement>(null);

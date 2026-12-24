@@ -15,7 +15,7 @@ import { askVision, toDataUrl, type VisionAnswer, type VisionGarment } from "@/l
 import { ScanRing } from "@/components/tools/ScanRing";
 import { SiteLink } from "@/components/hovapp/SiteLink";
 
-export type PalettePiece = { slug: string; title: string; colour: string | null; price: string; img: string | null };
+export type PalettePiece = { slug: string; title: string; colour: string | null; price: React.ReactNode; img: string | null };
 
 const card = "rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-6";
 const kicker = "text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase";

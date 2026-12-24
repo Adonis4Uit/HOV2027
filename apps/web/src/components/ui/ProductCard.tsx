@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -112,8 +113,8 @@ export function ProductCard({
           <h3 className="mt-1 font-display text-lg leading-snug">{p.title}</h3>
         </div>
         <p className={cn("flex flex-col items-end font-mono text-xs whitespace-nowrap", p.sold && "text-muted line-through")}>
-          <span className={cn(off > 0 && !p.sold && "font-semibold text-plum dark:text-gold")}>{price}</span>
-          {off > 0 && !p.sold && was && <span className="text-[10px] text-muted line-through">{was}</span>}
+          <span className={cn(off > 0 && !p.sold && "font-semibold text-plum dark:text-gold")}>{p.priceEur ? <Price pln={p.price} eur={p.priceEur} /> : price}</span>
+          {off > 0 && !p.sold && was && <span className="text-[10px] text-muted line-through">{p.was && p.wasEur ? <Price pln={p.was} eur={p.wasEur} /> : was}</span>}
         </p>
       </div>
     </Link>

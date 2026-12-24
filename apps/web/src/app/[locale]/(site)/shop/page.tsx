@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import { NextPages } from "@/components/ui/NextPages";
 import { ShopClosed } from "@/components/shop/ShopClosed";
 import { getSettings } from "@/lib/settings";
@@ -50,7 +51,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
   const tsw = await getTranslations("ShopWindow");
   const monday = Math.floor((Date.now() / 86_400_000 + 3) / 7);
   const shown = products.filter((p) => productImage(p));
-  const week = Array.from({ length: Math.min(5, shown.length) }, (_, i) => shown[(monday * 5 + i) % shown.length]!).map((p) => ({ slug: p.slug, title: p.title, price: fmt.format(p.price), detail: [p.year, p.size].filter(Boolean).join(" · ") || p.fabric, image: productImage(p)! }));
+  const week = Array.from({ length: Math.min(5, shown.length) }, (_, i) => shown[(monday * 5 + i) % shown.length]!).map((p) => ({ slug: p.slug, title: p.title, price: <Price pln={p.price} eur={p.priceEur} />, detail: [p.year, p.size].filter(Boolean).join(" · ") || p.fabric, image: productImage(p)! }));
 
 
   const heroImg = (await getSiteImages()).pages;

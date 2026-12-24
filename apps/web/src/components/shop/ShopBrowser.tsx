@@ -1,4 +1,5 @@
 "use client";
+import { useBag } from "@/components/bag/BagProvider";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import { atEnd } from "@/components/layout/ScrollHints";
 import { ArrowStrip } from "@/components/ui/ArrowStrip";
@@ -46,7 +47,6 @@ export function ShopBrowser({
   labels,
   editorial,
   categories,
-  currency = "PLN",
   signedChip = true,
 }: {
   products: Product[];
@@ -58,11 +58,10 @@ export function ShopBrowser({
   labels: ProductCardLabels;
   editorial: { image: StaticImageData | string; quote: string; caption: string };
   categories: { slug: string; label: string; count: number }[];
-  currency?: string;
   /** Venus Plus › «Signed pieces only». */
   signedChip?: boolean;
 }) {
-  const t = useTranslations("Shop");
+  const t = useTranslations("Shop"), { currency, priceOf } = useBag();
   const { profile } = useAuth();
   const myVenus = (profile?.venus_sign ?? null) as Sign | null;
   const [f, setF] = useState<Filters>(initial);
@@ -206,19 +205,19 @@ export function ShopBrowser({
                   <input value={f.q} onChange={(e) => setF((p) => ({ ...p, q: e.target.value }))} placeholder={t("searchPh")} className="h-11 w-full border-b border-hairline bg-transparent pl-7 text-[15px] placeholder:text-muted focus:border-ink focus:outline-none" />
                 </label>
                 <fieldset className="md:col-span-5">
-                  <legend className="mb-3 text-[11px] tracking-[0.28em] text-muted uppercase">{t("price")} · zł</legend>
+                  <legend className="mb-3 text-[11px] tracking-[0.28em] text-muted uppercase">{t("price")} · {currency === "EUR" ? "€" : "zł"}</legend>
                   <div className="flex flex-wrap gap-2">
                     {bands.map((b, i) => {
                       const lo = i === 0 ? null : bands[i - 1]!;
                       return (
                         <Chip key={b} active={f.min === lo && f.max === b} onClick={() => setF((p) => (p.min === lo && p.max === b ? { ...p, min: null, max: null } : { ...p, min: lo, max: b }))}>
-                          {lo ? `${lo}–${b}` : `≤ ${b}`}
+                          {lo ? `${priceOf(lo)}–${priceOf(b)}` : `≤ ${priceOf(b)}`}
                         </Chip>
                       );
                     })}
                     {bands.length > 0 && (
                       <Chip active={f.min === bands.at(-1)! && f.max == null} onClick={() => setF((p) => (p.min === bands.at(-1)! && p.max == null ? { ...p, min: null } : { ...p, min: bands.at(-1)!, max: null }))}>
-                        {bands.at(-1)}+
+                        {priceOf(bands.at(-1)!)}+
                       </Chip>
                     )}
                   </div>

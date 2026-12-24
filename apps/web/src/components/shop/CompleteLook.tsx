@@ -8,10 +8,10 @@ import { cn } from "@/lib/cn";
 import { type BagItem, formatMoney, useBag } from "@/components/bag/BagProvider";
 import { useTogether } from "@/lib/together";
 
-export type LookPiece = { item: BagItem; price: string; category: string };
+export type LookPiece = { item: BagItem; price: React.ReactNode; category: string };
 
 /** «Complete the look»: the piece of the page and two or three pieces of other categories that go with it, one tap for all. */
-export function CompleteLook({ main, pieces, total }: { main: BagItem | null; pieces: LookPiece[]; total: string }) {
+export function CompleteLook({ main, pieces }: { main: BagItem | null; pieces: LookPiece[] }) {
   const t = useTranslations("Shop.product");
   const { add, has, setOpen, enabled, currency, itemPrice } = useBag(), locale = useLocale(), tt = useTranslations("Together");
   const notice = useNotice();
@@ -39,7 +39,7 @@ export function CompleteLook({ main, pieces, total }: { main: BagItem | null; pi
               }}
               className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-ink px-6 text-center text-[11px] leading-snug tracking-[0.22em] text-bg uppercase transition-colors hover:bg-plum dark:hover:bg-gold"
             >
-              <Icon name={missing.length ? "bag" : "check"} className="h-4 w-4 shrink-0" /> {missing.length ? t("lookAll", { total: off > 0 ? formatMoney(Math.round((sum - off) * 100) / 100, currency, locale) : total }) : t("lookIn")}
+              <Icon name={missing.length ? "bag" : "check"} className="h-4 w-4 shrink-0" /> {missing.length ? t("lookAll", { total: formatMoney(Math.round((sum - off) * 100) / 100, currency, locale) }) : t("lookIn")}
             </button>
           )}
         </div>

@@ -1,9 +1,9 @@
+import { Price } from "@/components/shop/Price";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Countdown } from "@/components/home/Countdown";
 import { Link } from "@/i18n/navigation";
 import { productBySlug } from "@/lib/catalog";
-import { priceFormatter } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -16,7 +16,6 @@ export async function PieceOfDay({ locale, className }: { locale: string; classN
   const p = await productBySlug(cur.slug);
   if (!p || p.sold || p.reserved) return null;
   const t = await getTranslations("PieceDay");
-  const price = priceFormatter(locale);
   const im = productImage(p);
   return (
     <section className={className}>
@@ -26,7 +25,7 @@ export async function PieceOfDay({ locale, className }: { locale: string; classN
           <span aria-hidden className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#C6A15B]/15 blur-3xl" />
           <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-[#C6A15B] px-3 py-1 text-[10px] tracking-[0.24em] text-[#0F0C16] uppercase">★ {t("kicker")} · −{cur.percent ?? ""}%</span>
           <span className="relative font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.02]">{p.title}</span>
-          <span className="relative flex flex-wrap items-baseline gap-3"><span className="font-display text-3xl text-[#C6A15B]">{price.format(p.price)}</span>{p.was && <span className="text-white/50 line-through">{price.format(p.was)}</span>}</span>
+          <span className="relative flex flex-wrap items-baseline gap-3"><span className="font-display text-3xl text-[#C6A15B]"><Price pln={p.price} eur={p.priceEur} /></span>{p.was && <span className="text-white/50 line-through"><Price pln={p.was} eur={p.wasEur} /></span>}</span>
           <span className="relative text-[12px] tracking-[0.14em] text-white/70 uppercase">{t("ends")} <Countdown to={cur.until} units={{ d: "d", h: "h", m: "m", s: "s" }} /></span>
           <span className="relative mt-2 text-[11px] tracking-[0.22em] uppercase group-hover:text-[#C6A15B]">{t("cta")} →</span>
         </span>

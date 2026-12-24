@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import { PageTitle } from "@/components/ui/InnerHead";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -9,7 +10,7 @@ import type { Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { available } from "@/lib/catalog";
-import { priceFormatter, signNames } from "@/lib/i18n-helpers";
+import { signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { BODY, COLOURS, GLYPH, isPlanet, pathAhead, planetLight, PLANETS, RULES } from "@/lib/planets";
 import { PlanetGlobe } from "@/components/sky/PlanetGlobe";
@@ -45,7 +46,6 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
   const mine = (chart?.[planet]?.sign ?? (profile?.birth_date ? toZodiac(eclipticLongitude(body, new Date(`${profile.birth_date}T12:00:00Z`))).sign : null)) as Sign | null;
   const products = settings.shopEnabled ? await available() : [];
   const pieces = products.filter((p) => p.venus.some((s) => RULES[planet].includes(s as Sign))).slice(0, 8);
-  const price = priceFormatter(locale);
   const img = ui[`planet.${planet}`];
   const col = COLOURS[planet];
   const light = planetLight(planet);
@@ -170,7 +170,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
                     <Link href={`/shop/${p.slug}`} className="group block">
                       <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-[#0C0B0D]">{im && <Image src={im} alt={p.title} fill sizes="224px" className="object-cover transition duration-700 group-hover:scale-105" />}</span>
                       <span className="mt-2 block truncate text-sm">{p.title}</span>
-                      <span className="block text-xs text-muted">{price.format(p.price)}</span>
+                      <span className="block text-xs text-muted"><Price pln={p.price} eur={p.priceEur} /></span>
                     </Link>
                   </li>
                 );

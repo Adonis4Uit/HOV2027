@@ -1,9 +1,11 @@
 "use client";
 // New idea 7 (22/12): what a piece costs every time it is worn. Two sliders, a real division, nothing else.
+import { useMoneyCurrency } from "@/components/bag/BagProvider";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
-export function PricePerWear({ price, currency }: { price: number; currency: string }) {
+export function PricePerWear({ pln, eur }: { pln: number; eur: number }) {
+  const currency = useMoneyCurrency(), price = currency === "EUR" ? eur : pln;
   const t = useTranslations("PricePerWear");
   const locale = useLocale();
   const [times, setTimes] = useState(2);

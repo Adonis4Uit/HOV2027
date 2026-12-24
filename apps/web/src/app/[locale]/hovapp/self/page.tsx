@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FigureScan } from "@/components/hovapp/FigureScan";
 import { SelfScanner } from "@/components/hovapp/SelfScanner";
@@ -7,7 +8,6 @@ import { getSettings } from "@/lib/settings";
 import { ScanExtras, type PalettePiece } from "@/components/hovapp/ScanExtras";
 import { available } from "@/lib/catalog";
 import { productImage } from "@/lib/media";
-import { priceFormatter } from "@/lib/i18n-helpers";
 
 export const revalidate = 300;
 
@@ -16,9 +16,8 @@ export default async function AppSelf({ params }: { params: Promise<{ locale: st
   const { locale } = await params;
   setRequestLocale(locale);
   const [t, ta, s] = await Promise.all([getTranslations("HovApp.self"), getTranslations("HovApp.scanner"), getSettings("app-scan")]);
-  const fmt = priceFormatter(locale);
   const pieces: PalettePiece[] = s.shopEnabled && s.features.paletteShop
-    ? (await available()).filter((p) => !p.sold).map((p) => { const im = productImage(p); return { slug: p.slug, title: p.title, colour: p.color || null, price: fmt.format(p.price), img: typeof im === "string" ? im : im?.src ?? null }; })
+    ? (await available()).filter((p) => !p.sold).map((p) => { const im = productImage(p); return { slug: p.slug, title: p.title, colour: p.color || null, price: <Price pln={p.price} eur={p.priceEur} />, img: typeof im === "string" ? im : im?.src ?? null }; })
     : [];
   return (
     <div className="space-y-8">

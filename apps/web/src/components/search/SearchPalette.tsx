@@ -1,4 +1,5 @@
 "use client";
+import { Price } from "@/components/shop/Price";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -9,7 +10,7 @@ import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-type Item = { type: "piece" | "sign" | "article" | "page"; title: string; sub: string; href: string; image?: string; text?: string; price?: string; colours?: string[]; keys: string };
+type Item = { type: "piece" | "sign" | "article" | "page"; title: string; sub: string; href: string; image?: string; text?: string; price?: string; pln?: number; eur?: number; colours?: string[]; keys: string };
 const RECENT = "hov.search.recent";
 const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").toLowerCase();
 const ICON: Record<Item["type"], IconName> = { piece: "shop", sign: "venus", article: "journal", page: "star" };
@@ -175,7 +176,7 @@ export function SearchPalette() {
                       <span className={cn("block text-[13px] leading-snug text-muted", rich ? "line-clamp-2" : "truncate")}>{it.sub}</span>
                       {rich && it.colours && <span aria-hidden className="mt-1.5 flex gap-1">{it.colours.map((c) => <span key={c} className="h-3 w-3 rounded-full ring-1 ring-black/10 dark:ring-white/20" style={{ background: c }} />)}</span>}
                     </span>
-                    {rich && it.price ? <span className="shrink-0 text-[15px]">{it.price}</span> : active === me && <span aria-hidden className="text-gold">↵</span>}
+                    {rich && it.price ? <span className="shrink-0 text-[15px]">{it.pln && it.eur ? <Price pln={it.pln} eur={it.eur} /> : it.price}</span> : active === me && <span aria-hidden className="text-gold">↵</span>}
                   </button>
                 );
               })}
@@ -191,7 +192,7 @@ export function SearchPalette() {
                     {seen.image ? <Image unoptimized={seen.image.startsWith("/files/")} src={seen.image} alt="" fill sizes="380px" className="object-cover object-top" /> : <span className="absolute inset-0 grid place-items-center text-gold"><Icon name={ICON[seen.type]} className="h-14 w-14" /></span>}
                   </span>
                   <span className="block p-5">
-                    <span className="flex items-baseline justify-between gap-3"><span className="font-display text-2xl leading-tight">{seen.title}</span>{seen.price && <span className="shrink-0 text-lg">{seen.price}</span>}</span>
+                    <span className="flex items-baseline justify-between gap-3"><span className="font-display text-2xl leading-tight">{seen.title}</span>{seen.price && <span className="shrink-0 text-lg">{seen.pln && seen.eur ? <Price pln={seen.pln} eur={seen.eur} /> : seen.price}</span>}</span>
                     {seen.sub && seen.sub !== seen.text && <span className="mt-1 block text-sm text-muted">{seen.sub}</span>}
                     {seen.text && <span className="mt-3 line-clamp-4 text-sm leading-relaxed">{seen.text}</span>}
                     {seen.colours && <span aria-hidden className="mt-3 flex gap-1.5">{seen.colours.map((c) => <span key={c} className="h-6 w-6 rounded-full ring-1 ring-black/10 dark:ring-white/20" style={{ background: c }} />)}</span>}

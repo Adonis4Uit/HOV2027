@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import { HeroBackSlot } from "@/components/ui/PageHero";
 import { NextPages } from "@/components/ui/NextPages";
 import { ShopClosed } from "@/components/shop/ShopClosed";
@@ -10,7 +11,7 @@ import { HoldButton } from "@/components/shop/HoldButton";
 import { CosmicBackdrop } from "@/components/ui/CosmicBackdrop";
 import { VelvetCode } from "@/components/velvet/VelvetCode";
 import { isRoped, listAllProducts, ropeOpen } from "@/lib/catalog";
-import { priceFormatter, signNames } from "@/lib/i18n-helpers";
+import { signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
@@ -35,7 +36,6 @@ export default async function VelvetPage({ params }: { params: Promise<{ locale:
   const roped = all.filter((p) => isRoped(p) && !p.sold);
   const open = roped.filter((p) => ropeOpen(p, codes, venus));
   const closed = roped.length - open.length;
-  const fmt = priceFormatter(locale);
 
   return (
     <>
@@ -70,7 +70,7 @@ export default async function VelvetPage({ params }: { params: Promise<{ locale:
                   </div>
                   <p className="mt-5 text-[11px] tracking-[0.24em] text-muted uppercase">{p.era} · {p.origin} · {p.size}</p>
                   <h2 className="mt-2 font-display text-3xl">{p.title}</h2>
-                  <p className="mt-1 font-mono text-sm">{fmt.format(p.price)}</p>
+                  <p className="mt-1 font-mono text-sm"><Price pln={p.price} eur={p.priceEur} /></p>
                   {p.note && <p className="mt-3 text-sm text-muted italic">{p.note}</p>}
                   <div className="mt-5">
                     <AddToBag state={p.reserved ? "reserved" : "available"} item={{ id: p.id ?? p.slug, slug: p.slug, title: p.title, price: p.price, priceEur: p.priceEur, image: typeof img === "string" ? img : (img?.src ?? null), meta: `${p.era} · ${p.origin} · ${p.size}` }} />

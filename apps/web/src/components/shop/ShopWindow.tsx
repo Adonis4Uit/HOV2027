@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { Tilt } from "@/components/ui/Tilt";
 
-export type WindowPiece = { slug: string; title: string; price: string; detail: string; image: string | StaticImageData };
+export type WindowPiece = { slug: string; title: string; price: React.ReactNode; detail: string; image: string | StaticImageData };
 // Back row higher (further on the floor) and smaller, the front piece in the middle.
 const PLACE = [{ x: -27, z: -120, b: 45 }, { x: 27, z: -120, b: 45 }, { x: -31, z: -30, b: 17 }, { x: 31, z: -30, b: 17 }, { x: 0, z: 40, b: 5 }];
 

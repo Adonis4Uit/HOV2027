@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import { MinorPage } from "@/components/tarot/MinorPage";
 import { parseMinor } from "@/lib/minor";
 import { minorCard } from "@/lib/minor-server";
@@ -11,7 +12,6 @@ import { Icon } from "@/components/icons/Icon";
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import { Link } from "@/i18n/navigation";
 import { available } from "@/lib/catalog";
-import { priceFormatter } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { getOracleHelpers } from "@/lib/oracle";
 import { getSettings, sectionOn } from "@/lib/settings";
@@ -56,7 +56,6 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
   const dist = (x: string, y: string) => { const p = rgb(x), q = rgb(y); return Math.hypot(p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!); };
   const score = (signs: string[]) => Math.min(...signs.flatMap((s) => (PALETTES[s as keyof typeof PALETTES] ?? []).flatMap((c) => a.palette.map((d) => dist(c, d)))), 999);
   const pieces = [...products].sort((x, y) => score(x.venus) - score(y.venus)).slice(0, 4);
-  const price = priceFormatter(locale);
   const field = (label: string, text: string) => (
     <div className="border-t border-hairline pt-4">
       <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{label}</p>
@@ -110,7 +109,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
                     <Link href={`/shop/${p.slug}`} className="group block">
                       <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-[#0C0B0D]">{im && <Image src={im} alt={p.title} fill sizes="(min-width:768px) 25vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />}</span>
                       <span className="mt-2 block truncate text-sm">{p.title}</span>
-                      <span className="block text-xs text-muted">{price.format(p.price)}</span>
+                      <span className="block text-xs text-muted"><Price pln={p.price} eur={p.priceEur} /></span>
                     </Link>
                   </li>
                 );

@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -6,7 +7,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Sign } from "@hov/astro/zodiac";
 import { ColourTry } from "@/components/shop/ColourTry";
 import { available } from "@/lib/catalog";
-import { priceFormatter } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { getSettings } from "@/lib/settings";
 import { PALETTES } from "@/lib/style";
@@ -24,8 +24,7 @@ export default async function ColoursPage({ params }: { params: Promise<{ locale
   const s = await getSettings();
   if (!s.plus.tools.colours) notFound();
   const t = await getTranslations("ColourTry");
-  const price = priceFormatter(locale);
-  const pieces = (s.shopEnabled ? await available() : []).map((p) => { const im = productImage(p); return { slug: p.slug, title: p.title, image: typeof im === "string" ? im : (im?.src ?? null), price: price.format(p.price), colours: p.venus.flatMap((v) => [...(PALETTES[v as Sign] ?? [])]) }; });
+  const pieces = (s.shopEnabled ? await available() : []).map((p) => { const im = productImage(p); return { slug: p.slug, title: p.title, image: typeof im === "string" ? im : (im?.src ?? null), price: <Price pln={p.price} eur={p.priceEur} />, colours: p.venus.flatMap((v) => [...(PALETTES[v as Sign] ?? [])]) }; });
   return (
     <>
       <InnerHead up={["shop"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} />

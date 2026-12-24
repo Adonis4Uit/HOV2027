@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import Image from "next/image";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ELEMENT_ICONS, Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -5,7 +6,7 @@ import { PageTitle } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import { Link } from "@/i18n/navigation";
 import { available } from "@/lib/catalog";
-import { priceFormatter, signNames } from "@/lib/i18n-helpers";
+import { signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { minorName, minorSky, minorSlug, SUIT, SUITS, type Suit } from "@/lib/minor";
 import { CardZoom } from "./CardZoom";
@@ -23,7 +24,6 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
   const want = sky ? [sky.sign, ...S.signs] : S.signs;
   const score = (v: string[]) => { const i = want.findIndex((x) => v.includes(x)); return i < 0 ? 9 : i; };
   const pieces = settings.shopEnabled ? [...(await available())].filter((p) => score(p.venus) < 9).sort((a, b) => score(a.venus) - score(b.venus)).slice(0, 4) : [];
-  const price = priceFormatter(locale);
   // The neighbours in the suit; after the King comes the Ace of the next suit.
   const i = SUITS.indexOf(suit) * 14 + rank - 1;
   const at = (n: number) => { const k = (n + 56) % 56; const s = SUITS[Math.floor(k / 14)]!, r = (k % 14) + 1; return { href: `/tarot/${minorSlug(s, r)}`, name: minorName(s, r)[lang] }; };
@@ -87,7 +87,7 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
                     <Link href={`/shop/${p.slug}`} className="group block">
                       <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-[#0C0B0D]">{im && <Image src={im} alt={p.title} fill sizes="(min-width:768px) 25vw, 50vw" className="object-cover transition duration-700 group-hover:scale-105" />}</span>
                       <span className="mt-2 block truncate text-sm">{p.title}</span>
-                      <span className="block text-xs text-muted">{price.format(p.price)}</span>
+                      <span className="block text-xs text-muted"><Price pln={p.price} eur={p.priceEur} /></span>
                     </Link>
                   </li>
                 );

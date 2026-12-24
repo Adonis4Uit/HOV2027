@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -34,7 +35,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
   const price = priceFormatter(locale);
   const pair = [A, B];
   const rows: [string, (p: Product) => React.ReactNode][] = [
-    [t("price"), (p) => <span className="font-display text-2xl">{price.format(p.price)}{p.onSale && p.was ? <span className="ml-2 text-sm text-muted line-through">{price.format(p.was)}</span> : null}</span>],
+    [t("price"), (p) => <span className="font-display text-2xl"><Price pln={p.price} eur={p.priceEur} />{p.onSale && p.was ? <span className="ml-2 text-sm text-muted line-through"><Price pln={p.was} eur={p.wasEur} /></span> : null}</span>],
     [t("category"), (p) => categoryLabel(cats.find((c) => c.slug === p.category), p.category, locale)],
     [t("maker"), (p) => p.maker || "—"],
     [ts("product.era"), (p) => `${p.era}${p.year ? ` · ${p.year}` : ""}`],

@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { FACE_OVAL, classify, colourAt, getLandmarker, hairMask, photoColours, type Pt, type RGB } from "@/lib/face-scan";
 import { hex } from "@/lib/season";
 
-type Piece = { slug: string; title: string; image: string | null; price: string; colours: string[] };
+type Piece = { slug: string; title: string; image: string | null; price: React.ReactNode; colours: string[] };
 type Season = "spring" | "summer" | "autumn" | "winter";
 const SEASON: Record<Season, string[]> = {
   spring: ["#F4A88A", "#F7D27A", "#9CCB8B", "#7FC4C9", "#F28C6B", "#E8C99B", "#C9A46A", "#FBE7C6"],

@@ -90,6 +90,19 @@ export function useBag() {
   return ctx;
 }
 
+/** The chosen currency, also where there is no bag (the HOV APP): PLN at first, then the visitor's choice or the guess. */
+export function useMoneyCurrency(): Currency {
+  const ctx = useContext(Ctx), inside = !!ctx, [cur, setCur] = useState<Currency>("PLN");
+  useEffect(() => {
+    if (inside) return;
+    setCur(startCurrency(true));
+    const on = (e: Event) => setCur((e as CustomEvent<Currency>).detail);
+    window.addEventListener("hov-currency", on);
+    return () => window.removeEventListener("hov-currency", on);
+  }, [inside]);
+  return ctx ? ctx.currency : cur;
+}
+
 export function formatMoney(amount: number, currency: Currency, locale: string) {
   return new Intl.NumberFormat(locale === "pl" ? "pl-PL" : locale === "it" ? "it-IT" : "en-GB", {
     style: "currency",

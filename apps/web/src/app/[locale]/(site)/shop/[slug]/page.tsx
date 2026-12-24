@@ -1,3 +1,4 @@
+import { Price } from "@/components/shop/Price";
 import { bagOf } from "@/lib/bag-item";
 import { GoldThread } from "@/components/shop/GoldThread";
 import { WishBalance } from "@/components/shop/WishBalance";
@@ -73,7 +74,6 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const { signs, signsIn } = await signNames();
   const labels = await productCardLabels();
   const pln = priceFormatter(locale, "PLN");
-  const eur = priceFormatter(locale, "EUR");
   const siteSettings = await getSettings("piece");
   const houseMail = siteSettings.contact.email;
   const lab = siteSettings.lab;
@@ -172,9 +172,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               <span className="hov-mask"><span>{p.title}</span></span>
             </h1>
             <p className="hov-rise mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 [animation-delay:200ms]">
-              <span className={p.sold ? "font-mono text-xl text-muted line-through" : p.onSale ? "font-mono text-2xl font-semibold text-plum dark:text-gold" : "font-mono text-xl"}>{pln.format(p.price)}</span>
-              {p.onSale && p.was && !p.sold && <span className="font-mono text-sm text-muted line-through">{pln.format(p.was)}</span>}
-              <span className="font-mono text-xs text-muted">{p.eurFixed ? "" : "≈ "}{eur.format(p.priceEur)}</span>
+              <span className={p.sold ? "font-mono text-xl text-muted line-through" : p.onSale ? "font-mono text-2xl font-semibold text-plum dark:text-gold" : "font-mono text-xl"}><Price pln={p.price} eur={p.priceEur} /></span>
+              {p.onSale && p.was && !p.sold && <span className="font-mono text-sm text-muted line-through"><Price pln={p.was} eur={p.wasEur} /></span>}
+              <span className="font-mono text-xs text-muted"><Price pln={p.price} eur={p.priceEur} other about={!p.eurFixed} /></span>
             </p>
             {!p.onSale && p.upcomingOff && p.saleStartsAt && !p.sold && (
               <p className="hov-rise mt-4 inline-flex items-center gap-3 border border-plum/40 px-4 py-2 text-[11px] tracking-[0.18em] text-plum uppercase dark:border-gold/40 dark:text-gold">
@@ -261,13 +261,13 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               </div>
             )}
             {siteSettings.features.fabric3d !== false && cloth && <FabricPicker fold className="mt-6" list={[cloth]} names={{ [cloth]: tcare(`f.${cloth}.name`) }} labels={{ hint: tf("hint"), touch: tf("touch"), close: tf("close") }} />}
-            <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price) }} />
+            <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price), pln: p.price, eur: p.priceEur }} />
 
             {!p.sold && (siteSettings.features.pricePerWear !== false || siteSettings.features.wishBalance !== false || siteSettings.features.makeOffer) && (
               <div className="mt-8 border-b border-hairline">
-                {siteSettings.features.pricePerWear !== false && <PricePerWear price={locale === "pl" ? p.price : p.priceEur} currency={locale === "pl" ? "PLN" : "EUR"} />}
+                {siteSettings.features.pricePerWear !== false && <PricePerWear pln={p.price} eur={p.priceEur} />}
                 {siteSettings.features.wishBalance !== false && <WishBalance />}
-                {siteSettings.features.makeOffer && !p.reserved && siteSettings.shopEnabled && <MakeOffer slug={p.slug} title={p.title} price={locale === "pl" ? p.price : p.priceEur} currency={locale === "pl" ? "PLN" : "EUR"} />}
+                {siteSettings.features.makeOffer && !p.reserved && siteSettings.shopEnabled && <MakeOffer slug={p.slug} title={p.title} pln={p.price} eur={p.priceEur} />}
               </div>
             )}
             <dl className="mt-10 border-t border-hairline">
@@ -325,8 +325,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
       {lab.look && look.length > 0 && (
         <CompleteLook
           main={!p.sold && !p.reserved ? bagOf(p) : null}
-          pieces={look.map((r) => ({ item: bagOf(r), price: pln.format(r.price), category: categoryLabel(cats.find((c) => c.slug === r.category), r.category, locale) }))}
-          total={pln.format(look.reduce((a, r) => a + r.price, !p.sold && !p.reserved ? p.price : 0))}
+          pieces={look.map((r) => ({ item: bagOf(r), price: <Price pln={r.price} eur={r.priceEur} />, category: categoryLabel(cats.find((c) => c.slug === r.category), r.category, locale) }))}
         />
       )}
 
