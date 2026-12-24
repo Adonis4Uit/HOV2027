@@ -1,10 +1,21 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 23/12/2026, sessione 40 in corso.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 16:30, sessione 40 chiusa.
 
 
-## ADESSO (sì di Adonis del 24/12 ore 02:30)
+## ADESSO (chiusura della sessione 40, 24/12 ore 16:30)
+
+**Aspettano una risposta di Adonis**
+- [ ] Foto del lookbook (N18c): 36 prompt pronti da copiare, oppure foto di stock quando Unsplash torna a rispondere?
+- [ ] V18, la slot dell'outfit: sì o no?
+- [ ] Elenco numerato: 2, 14, 15, 16, 17, 22, 23, 24, 25, 26, 29, 32, 34, 35, 36, 38, 39, 40, 43, 48, 49, 54 (non cominciarle senza il suo sì)
+
+**Da provare (Adonis, con il suo accesso o il telefono)**
+- [ ] «La mia Venere» nell'account; foto caricata nel lookbook; salvataggi in 3D e interattivi, Astro…, menu, retro delle carte
+- [ ] Una spiegazione e una domanda vere su un report; voce del report; modalità «una mano»; manichino 3D sul telefono
+
+## Richieste della sessione 40 (sì di Adonis del 24/12 ore 02:30)
 
 - [ ] (Adonis) Provare: un salvataggio in Dashboard › Palette e texture di Venere; un account con ruolo «Solo letture / Solo negozio / Solo social»; la matrice nuova nella HOV APP dal telefono.
 - [x] N30. (24/12 12:39) Tarocchi: il mazzo scelto deve cambiare anche la lista dei 22 arcani maggiori e la figura nella pagina di ogni carta (gli arcani minori restano di Venere).
@@ -41,8 +52,8 @@
 - [x] (24/12 notte) Menu divisi in due nell'editor: desktop e telefono (hamburger, anche tablet), con sottomenu, 5 effetti di apertura, simbolo che gira, caratteri e misure, parte bassa del menu personalizzabile
 - [x] (24/12) Scheda di stile della tua Venere: 12 segni × 12 case, con colori, tessuti, fantasie, capi, accessori, trucco, unghie e capelli, da salvare come immagine; «quando vestire la tua Venere»; le tre porte Ascendente, Venere, Medio Cielo
 - [x] (24/12) Matrice: seconda scuola per i punti degli antenati (forza della famiglia), con interruttore in Admin
-- [ ] Idee approvate: 19, 20, 21, 27, 28, 30, 33, 37, 41, 42, 44, 45, 46, 47, 50, 51, 52, 53, 55, 56, 57 (le altre aspettano)
-- [ ] Poi finire e rifinire quello che è rimasto a metà
+- [x] (24/12, tutte fatte) Idee approvate: 19, 20, 21, 27, 28, 30, 33, 37, 41, 42, 44, 45, 46, 47, 50, 51, 52, 53, 55, 56, 57 (le altre aspettano)
+- [x] (24/12) Poi finire e rifinire quello che è rimasto a metà
 
 ## FATTO (23/12 ore 18:40, richieste di Adonis con 6 screenshot)
 
@@ -316,7 +327,7 @@ Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05�
 5. Dati fiscali veri (NIP / REGON) in Impostazioni.
 6. File manager › privato › «Copia il vault sul server» (serve la password del vault: 7 immagini sono ancora solo su Supabase).
 7. Nuova chiave NanoGPT (rotazione), Stripe per i pagamenti con carta (hov-pay), Furgonetka per le etichette di spedizione.
-8. Rendere privato il repository HOV2027 (oggi è pubblico).
+8. Rendere privato il repository HOV2027 (oggi è pubblico). Attenzione: prima vanno ripubblicate intere le funzioni edge, che leggono il codice dal repository pubblico.
 9. Provare l'APK, l'app Windows e l'AppImage Linux su dispositivi veri.
 10. Controllare dal telefono il video `n_home` della pagina Venere.
 11. Gemini: scegliere in Costi il tipo (gratuito / credito API), visto che ora l'account ha la fatturazione.

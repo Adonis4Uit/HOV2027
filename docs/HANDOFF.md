@@ -3123,3 +3123,8 @@ why some numbers differ, where our calculation comes from, a check against that 
   V9 is covered by the portrait. V18 (slot machine) is still undecided. All the other V ideas are online.
 - 24/12 14:55 — Venus menus: short names for the new pages; in the wide computer panel the last group goes in a strip under the columns when the main pages fill the left side (`SiteHeader.tsx`). Checked at 1280×720 and 1600×900, phone menu checked live.
 - 24/12 15:00 — guides for the owner: `docs/VENUS-GUIDE.md` and `docs/it/GUIDA-VENERE.md` (new pages, lookbook pictures, menus, Astro hub, card backs, palettes, options, wardrobe). In the index `docs/README.md`.
+
+- **24/12 16:21 — owner: he moves to another Claude account. Session 40 CLOSED at 16:30.** Everything is published (last code commit 0d18ce5); /venus/looks, /beauty, /school, /lookbook, /portrait and /hovapp/portrait answer 200 on the live site.
+  Edge functions today: hov-gen v20, hov-ask v2, hov-ai v23, hov-vision v15, hov-deep v11. Unsplash connector still not reachable at 16:25.
+  **Next (session 41):** (1) ask the owner the two open questions: 36 lookbook pictures (prompts to copy or stock), V18 slot machine yes / no; (2) fix what his own tests show (real login, real saves, phone); (3) grey ring on medallions v1 / v3;
+  (4) only the numbered ideas he says yes to. The edge functions import code from the public repository: do not make it private before publishing them whole.
