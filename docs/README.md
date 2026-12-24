@@ -13,6 +13,7 @@
 | Legal pages, cookie banner, test notices, withdrawal, PDF generator — *Pagine legali, cookie, avvisi di prova, recesso, generatore PDF* | [LEGAL.md](LEGAL.md) | [it/LEGALE.md](it/LEGALE.md) |
 | Page effects, tarot decks, planetarium — *Effetti delle pagine, mazzi dei tarocchi, planetario* | [EFFECTS.md](EFFECTS.md) | [it/EFFETTI.md](it/EFFETTI.md) |
 | The world of Venus: new pages, lookbook, menus, decks, options — *Il mondo di Venere: pagine nuove, lookbook, menu, mazzi, opzioni* | [VENUS-GUIDE.md](VENUS-GUIDE.md) | [it/GUIDA-VENERE.md](it/GUIDA-VENERE.md) |
+| Whole look, bag reminder, club presents, own theme, matrix diary — *Look completo, promemoria, regali del club, tema personale, diario* | [SHOP-CLUB.md](SHOP-CLUB.md) | [it/NEGOZIO-E-CLUB.md](it/NEGOZIO-E-CLUB.md) |
 | Native apps: Android APK, Windows / Linux — *App native: APK Android, Windows / Linux* | [NATIVE-APPS.md](NATIVE-APPS.md) | [it/APP-NATIVE.md](it/APP-NATIVE.md) |
 
 Technical references (English, for developers and Claude):

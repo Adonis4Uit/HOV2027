@@ -309,3 +309,12 @@ New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.t
 - `/portrait` (+ `/portrait/[rising|midheaven]/[sign]`): `computePortrait` in `packages/astro/src/portrait.ts`, `/api/portrait`, `components/portrait/*`. Works without the time of birth (possible Ascendants with their hours).
 - `/venus/looks`, `/venus/[sign]/looks` (occasions, volume, capsule, seasons, accessories, ages, for him, aesthetics), `/venus/beauty`, `/venus/[sign]/beauty` (point of the body on the 3D mannequin, make-up, hair, photos), `/venus/school/[topic]` (eight lessons), `/venus/lookbook` (36 replaceable pictures).
 - `/account/venus` «My Venus» = everything about the member's own Venus. All of it also under `/hovapp/…`, with the same components and `app`.
+
+## Shop, club, own look, diary (24/12/2026, session 41)
+- Guide for the owner: [SHOP-CLUB.md](SHOP-CLUB.md). SQL: `supabase/sql/2026-12-24_shop_club_reports_41.sql`.
+- **Percentages and hours** live in `site_settings` (`look_price`, `bag_mail`, `club_gifts`, `member_look`, `ai_gen.again`), shapes and defaults in `lib/perks.ts`, `lib/my-look.ts`, `lib/gen.ts`. The database reads the same settings: `together_quote` / `place_order` (whole look or capsule, the higher one), `club_give` / `club_mine`, `bag_tick`, `gen_again` / `gen_order`.
+- **Guests** may call only `freed_pieces` and `together_quote`. `piece_freed` and `gen_again_sent` are for the server only.
+- **Cron**: `hov-bags` (every hour at :47) → `mail_event('bag_reminder', user)` → hov-mail; `hov-club` (07:19) → presents and yearly reports.
+- **Own look**: `profiles.look` {skin, font}; `components/layout/MyLook.tsx` writes `<style id="hov-mine">`, kept ready in `hov.look` so that the page does not flash; never on /admin; the HOV APP takes the typeface only.
+- **`readings` has two links to `profiles`** (`user_id`, `written_by`): name the relation in every query (`profiles!readings_user_id_fkey(…)`).
+- **Pictures under /gen**: a file missing on the site server is copied there once from Storage and then served from the server (Supabase free plan: 5 GB of cached traffic a month). Never point a component straight to the Supabase address of a picture.
