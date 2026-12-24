@@ -1752,7 +1752,7 @@
       "venus": "Wenus jest teraz w znaku {sign}.",
       "retro": "Retrogradacja teraz: {list}.",
       "noRetro": "Żadna planeta nie jest teraz retrogradacyjna.",
-      "next": "Następna zmiana: {planet} wchodzi w {sign}, {date}.",
+      "next": "Następna zmiana: {planet} wchodzi w znak {sign}, {date}.",
       "how": "Dotknij układu, aby otworzyć go na pełnym ekranie: obracaj palcem, przybliżaj dwoma palcami.",
       "all": "Wszystkie planety"
     },
@@ -3026,7 +3026,7 @@
   "Ingress": {
     "kicker": "Wkrótce",
     "title": "Planety zmieniają znak",
-    "enters": "{body} wchodzi w {sign}",
+    "enters": "{body} wchodzi w znak {sign}",
     "today": "Dziś",
     "inDays": "za {n} dni"
   },
@@ -3035,7 +3035,7 @@
     "title": "Wenus {sign}",
     "through": "{n}% drogi przez znak",
     "retro": "retrogradacja",
-    "next": "Wchodzi w {sign} {date}, za {n} dni.",
+    "next": "Wchodzi w znak {sign} {date}, za {n} dni.",
     "open": "Jej garderoba",
     "mood": {
       "aries": "Nastrój tych tygodni: odważna czerwień, ostre ramiona, pierwsza w drzwiach.",
@@ -3059,7 +3059,7 @@
     "full": "Pełnia",
     "quarter1": "Pierwsza kwadra",
     "quarter3": "Ostatnia kwadra",
-    "ingress": "{body} wchodzi w {sign}",
+    "ingress": "{body} wchodzi w znak {sign}",
     "inSign": "w znaku {sign}",
     "more": "Kalendarz Księżyca",
     "tip": {
@@ -4086,7 +4086,7 @@
     },
     "widget": {
       "title": "Twoja Wenus dziś",
-      "lead": "Twoja Wenus w {mine} · Wenus na niebie w {now}",
+      "lead": "Twoja Wenus w znaku {mine} · Wenus na niebie w znaku {now}",
       "mood": "Nastrój",
       "colour": "Kolor dnia",
       "moon": "Księżyc",
@@ -5766,8 +5766,14 @@
       "house": "Od domu",
       "message": "Wiadomość",
       "wall": "Tablica",
-      "like": "Polubienie"
-    }
+      "like": "Polubienie",
+      "reminder": "Przypomnienie",
+      "report": "Raport",
+      "club": "Klub 4 Żywiołów",
+      "price_drop": "Nowa cena",
+      "request": "Prośba"
+    },
+    "phone": "Przypomnienia i telefon"
   },
   "Zine": {
     "metaTitle": "Zin",
@@ -5905,7 +5911,7 @@
     "noPieces": "W sklepie nie ma teraz rzeczy dla tej pary: zajrzyj wkrótce.",
     "bdayKicker": "Urodziny",
     "bdayTitle": "Najbliższe urodziny",
-    "bdayLead": "Z niebem dla nich na dziś: Księżyc w {sign} na ich Wenus.",
+    "bdayLead": "Z niebem dla nich na dziś: Księżyc w znaku {sign} na ich Wenus.",
     "today": "Dziś kończy {n}!",
     "tomorrow": "Jutro kończy {n}",
     "inDays": "Za {d} dni · kończy {n}",
@@ -5922,7 +5928,7 @@
     "copyLink": "Skopiuj link do paszportu",
     "giftNote": "Pocztówka powstaje w twojej przeglądarce. Link otwiera paszport w kalkulatorze, bez zakładania konta.",
     "cardKicker": "Paszport Wenus",
-    "cardVenus": "Wenus w {sign}"
+    "cardVenus": "Wenus w znaku {sign}"
   },
   "LunarShop": {
     "kicker": "Zakupy z Księżycem",
@@ -9806,7 +9812,7 @@
     "month": "W tym miesiącu",
     "quiet": "Spokojny dzień, bez wydarzeń na niebie.",
     "path": "Dzień w zgodzie z Twoją ścieżką życia.",
-    "moonIn": "Księżyc w {sign}",
+    "moonIn": "Księżyc w znaku {sign}",
     "ics": "Dodaj do telefonu",
     "icsLead": "Najbliższe 12 miesięcy jako plik do kalendarza telefonu. Dodany raz, nie odświeża się sam.",
     "legend": {
@@ -9818,15 +9824,15 @@
       "parcel": "paczka"
     },
     "new": {
-      "title": "Nów w {sign}",
+      "title": "Nów w znaku {sign}",
       "note": "Zacznij spokojnie: jedna nowa rzecz."
     },
     "full": {
-      "title": "Pełnia w {sign}",
+      "title": "Pełnia w znaku {sign}",
       "note": "Wieczór na strój, który czeka na okazję."
     },
     "venus": {
-      "title": "Wenus wchodzi w {sign}",
+      "title": "Wenus wchodzi w znak {sign}",
       "note": "Nowy smak na najbliższe tygodnie."
     },
     "transit": {
@@ -9856,7 +9862,7 @@
     "banner": "Podsumowanie, karta roku i pierwsze spojrzenie na następny.",
     "shareTitle": "Rok: {name}",
     "share": "Obraz do relacji",
-    "venusIn": "Wenus w {sign}",
+    "venusIn": "Wenus w znaku {sign}",
     "path": "ścieżka życia {n}",
     "cardOf": "Karta roku {year}",
     "nextTitle": "A w {year}?",
@@ -10155,7 +10161,7 @@
   "SeasonOrbit": {
     "title": "Ziemia wokół Słońca",
     "lead": "Oś Ziemi jest pochylona zawsze w tę samą stronę: stąd pory roku. Znak Słońca to ten, który widać za nim.",
-    "sunIn": "Słońce w {sign}",
+    "sunIn": "Słońce w znaku {sign}",
     "season": {
       "spring": "Wiosna na północy",
       "summer": "Lato na północy",
@@ -10177,8 +10183,8 @@
   "AstralClock": {
     "title": "Zegar nieba",
     "lead": "W środku Twoja godzina, na obrzeżu dwanaście znaków ze Słońcem i Księżycem tam, gdzie są teraz.",
-    "sun": "Słońce w {at}",
-    "moon": "Księżyc w {at}",
+    "sun": "Słońce w znaku {at}",
+    "moon": "Księżyc w znaku {at}",
     "hint": "Obracasz palcem. Księżyc zmienia znak mniej więcej co dwa i pół dnia."
   },
   "HouseRooms": {
@@ -10205,7 +10211,7 @@
       "label": "Galeria ikon stylu",
       "prev": "Poprzednia ramka",
       "next": "Następna ramka",
-      "venus": "Wenus w {sign}",
+      "venus": "Wenus w znaku {sign}",
       "born": "ur. {date}"
     },
     "memory": {
@@ -10281,7 +10287,7 @@
     },
     "introNight": "To niebo nad miastem {town} w tej chwili.",
     "introDay": "Nad miastem {town} jest jeszcze jasno. Zobacz, co kryje światło.",
-    "line": "{body}: kierunek {dir}, w {sign}. {tip}",
+    "line": "{body}: kierunek {dir}, w znaku {sign}. {tip}",
     "tip": {
       "Sun": "Dziś daje światło Twojemu stylowi.",
       "Moon": "Mówi o tym, co miękkie i bliskie skórze.",
@@ -10348,7 +10354,7 @@
     "card": {
       "up": "{alt}° nad horyzontem, {dir}",
       "down": "Pod horyzontem",
-      "in": "Teraz w {sign}",
+      "in": "Teraz w znaku {sign}",
       "sets": "zachodzi o {time}",
       "rises": "wschodzi o {time}",
       "never": "tutaj nigdy nie zachodzi",
@@ -10363,7 +10369,7 @@
       "figure": "Konstelacja",
       "brightest": "Jej najjaśniejsza gwiazda to {star}.",
       "faint": "Ma słabe gwiazdy: widać ją dobrze tylko z dala od świateł miasta.",
-      "venus": "Wenus w {sign}"
+      "venus": "Wenus w znaku {sign}"
     },
     "star": {
       "b": "Gorąca, niebieska gwiazda.",
@@ -12360,7 +12366,7 @@
       "c": "Znajdź prezent"
     },
     "scentT": "Zapach dzisiejszej Wenus",
-    "scentX": "Wenus jest teraz w {sign}: oto nuty, które do niej pasują."
+    "scentX": "Wenus jest teraz w znaku {sign}: oto nuty, które do niej pasują."
   },
   "Sheet": {
     "metaTitle": "Karta stylu Twojej Wenus: znak i dom",
@@ -13267,7 +13273,7 @@
   },
   "Remind": {
     "title": "Przypomnienia",
-    "lead": "Wybierz, o czym i o której godzinie mamy Ci przypomnieć. Przychodzą do dzwonka na stronie i w aplikacji.",
+    "lead": "Wybierz, o czym i o której przypomnieć: w dzwonku i, jeśli chcesz, na telefonie.",
     "add": "Dodaj przypomnienie",
     "what": "O czym",
     "kinds": {
@@ -13292,7 +13298,10 @@
     "err": "Nie udało się zapisać. Spróbuj ponownie.",
     "tz": "Godziny według strefy: {tz}",
     "bell": "Zobaczysz je, gdy otworzysz stronę lub aplikację: telefon sam nie zadzwoni.",
-    "pick": "Wybierz choć jeden dzień"
+    "pick": "Wybierz choć jeden dzień",
+    "show": "Pokaż kartę już w powiadomieniu",
+    "shown": "z odkrytą kartą",
+    "bellPhone": "Znajdziesz je w dzwonku i na urządzeniach, na których włączysz powiadomienia."
   },
   "Live": {
     "title": "Czytanie na żywo",
@@ -15683,5 +15692,57 @@
     "line": "Cały look · {n} różne rodzaje · −{p}%",
     "soon": "{n, plural, one {Jeszcze jedna rzecz innego rodzaju} few {Jeszcze # rzeczy innego rodzaju} other {Jeszcze # rzeczy innego rodzaju}} i cały look kosztuje {p}% mniej.",
     "after": "Po rabacie"
+  },
+  "Push": {
+    "title": "Na telefonie, także gdy strona jest zamknięta",
+    "lead": "Włącz raz na tym urządzeniu: przypomnienia przyjdą o wybranej godzinie.",
+    "on": "Włączone na tym urządzeniu.",
+    "onNative": "Włączone: telefon przypomni nawet bez internetu. Zamówienia i wiadomości zobaczysz po otwarciu aplikacji.",
+    "denied": "Powiadomienia z tej strony są zablokowane. Kliknij ikonę obok adresu strony, zezwól na powiadomienia i wróć tutaj.",
+    "deniedNative": "Powiadomienia aplikacji są wyłączone. Włączysz je w ustawieniach telefonu: Aplikacje › HOV Venus App › Powiadomienia.",
+    "everything": "Także zamówienia, wiadomości i nowości",
+    "devices": "Twoje urządzenia",
+    "this": "to urządzenie",
+    "since": "od {date}",
+    "remove": "Usuń",
+    "way": {
+      "iphone": "Na iPhonie działają w zainstalowanej aplikacji: otwórz tę stronę w Safari, wybierz Udostępnij › Do ekranu początkowego, uruchom ją z nowej ikony i włącz powiadomienia tutaj.",
+      "update": "Do powiadomień potrzebna jest nowsza wersja aplikacji na Androida (1.0.3).",
+      "none": "Ta przeglądarka ich nie obsługuje. Otwórz stronę w Chrome, Edge albo Firefoksie."
+    },
+    "err": {
+      "denied": "Przeglądarka nie dostała zgody na powiadomienia.",
+      "auth": "Zaloguj się jeszcze raz.",
+      "net": "Nie udało się włączyć. Spróbuj za chwilę.",
+      "blocked": "Ta przeglądarka nie pozwala na powiadomienia (na przykład w oknie prywatnym)."
+    },
+    "test": {
+      "go": "Wypróbuj teraz",
+      "ok": "Wysłane: za chwilę się pojawi.",
+      "wait": "Poczekaj kilka sekund i spróbuj ponownie.",
+      "err": "Nie dotarło. Wyłącz i włącz powiadomienia na tym urządzeniu."
+    },
+    "morning": {
+      "offer": "Otrzymuj ją co rano na telefon",
+      "guest": "Zaloguj się, a przyjdzie co rano na telefon",
+      "on": "Codziennie o {time}",
+      "onDays": "W wybrane dni o {time}",
+      "change": "Zmień",
+      "hour": "O której godzinie?",
+      "how": "Jak ma przyjść?",
+      "show": "Od razu odkryta",
+      "showText": "Widzisz kartę w powiadomieniu.",
+      "hide": "Jako niespodzianka",
+      "hideText": "Odkrywasz ją tutaj.",
+      "start": "Włącz",
+      "save": "Zapisz",
+      "stop": "Wyłącz",
+      "all": "Wszystkie przypomnienia",
+      "done": "Gotowe. Do zobaczenia o {time}.",
+      "bellOnly": "Godzina zapisana: przypomnienie znajdziesz w dzwonku.",
+      "notHere": "Na tym urządzeniu powiadomienia są wyłączone: przypomnienie znajdziesz w dzwonku.",
+      "max": "Masz już dwanaście przypomnień: usuń jedno.",
+      "err": "Nie udało się zapisać. Spróbuj ponownie."
+    }
   }
 }

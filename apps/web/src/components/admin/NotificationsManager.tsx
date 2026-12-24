@@ -29,7 +29,7 @@ const T = {
     el: { fire: "Ogień", earth: "Ziemia", air: "Powietrze", water: "Woda" } },
 };
 
-export function NotificationsManager({ batches, member, team }: { batches: Batch[]; member: Record<string, boolean>; team: Record<string, boolean> }) {
+export function NotificationsManager({ batches, member, team, extra }: { batches: Batch[]; member: Record<string, boolean>; team: Record<string, boolean>; extra?: React.ReactNode }) {
   const loc = useLocale();
   const t = T[(loc in T ? loc : "en") as keyof typeof T];
   const toast = useToast();
@@ -107,6 +107,7 @@ export function NotificationsManager({ batches, member, team }: { batches: Batch
       </div>
 
       <div className="space-y-8">
+        {extra}
         <Card title={t.auto}>
           <p className="mb-4 text-xs text-black/50 dark:text-white/50">{t.autoLead}</p>
           <div className="space-y-3">

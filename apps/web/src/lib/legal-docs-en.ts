@@ -18,6 +18,7 @@ For anything about your data, write to {{email}}{{phone_line}}. We have not appo
 - **Community (Salon)**: posts, comments, photos, ratings and messages you publish.
 - **Contact**: the messages you send us and our replies.
 - **Newsletter**: e-mail address and the record of your consent.
+- **Phone notifications** (only if you switch them on): the technical address of the browser, the name of the device and the hours of your reminders.
 - **Technical data**: IP address and browser information in the server logs (security), and, if you agree, anonymous visit statistics. Details in the [Cookie policy](/cookies).
 
 Giving data is voluntary, but without some of it we cannot make or perform a contract (without an address we cannot ship a parcel).
@@ -42,6 +43,7 @@ Some features (AI reports, text generators) use artificial intelligence models. 
 Only those who help us run the site, under data processing agreements, and only as far as needed:
 
 - database and login provider (Supabase), hosting provider (Hostinger), e-mail delivery (Resend);
+- the notification service of your browser (Google, Apple, Mozilla or Microsoft), if you switch notifications on: it delivers an encrypted message it cannot read;
 - payment operators (such as Stripe, Przelewy24) and couriers, when you buy and we ship;
 - AI model providers, when you use AI features;
 - Meta (Instagram) and TikTok, only if you consent to outside content;
@@ -60,6 +62,7 @@ Some providers are based or have servers outside the EEA (for example in the USA
 - complaints and withdrawals: until the limitation periods for claims expire;
 - readings and reports: as long as you have an account or until you delete them;
 - newsletter and other consents: until you withdraw consent;
+- phone notifications: until you switch them off, or the browser stops answering;
 - proof of your cookie choice: up to 3 years;
 - server logs: up to 90 days.
 

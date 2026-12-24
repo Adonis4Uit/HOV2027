@@ -23,7 +23,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   (in fondo), scorri la 40.
 - docs/it/LISTA-LAVORI.md (la parte «ADESSO» in cima e l'elenco numerato), docs/it/IDEE.md, questo docs/it/RIPRESA.md.
 - Guide (inglese in docs/, italiano in docs/it/), indice docs/README.md. Le più utili ora: GUIDA-VENERE / VENUS-GUIDE,
-  CARATTERISTICHE-VENERI, HOV-APP, REPORT, NEGOZIO-E-CLUB / SHOP-CLUB, EFFETTI, IA, FILE, LEGALE, APP-NATIVE, PAGAMENTI-E-SPEDIZIONI, DEPLOY.
+  CARATTERISTICHE-VENERI, HOV-APP, REPORT, NEGOZIO-E-CLUB / SHOP-CLUB, NOTIFICHE / NOTIFICATIONS, EFFETTI, IA, FILE, LEGALE, APP-NATIVE, PAGAMENTI-E-SPEDIZIONI, DEPLOY.
 
 3) COME SI LAVORA
 - Prima di pubblicare: `pnpm build` in apps/web deve passare. In un clone nuovo, prima `pnpm build` in packages/astro
@@ -41,7 +41,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Prezzi: sempre <Price pln eur />, che segue la moneta scelta da chi visita.
 - Pagina nuova: la lista dei file da toccare è in PROJECT.md e HANDOFF (places, features, option-topics, app-catalog,
   PAGES in api/hovapp/pack/route.ts, sitemap, venus-world, astro-hub, interactive, whats-new).
-- App native: versione in native/VERSION (oggi 1.0.2), sempre +0.0.1.
+- App native: versione in native/VERSION (oggi 1.0.3), sempre +0.0.1.
 - Mai nominare l'IA nelle funzioni per le clienti (si dice «Report di HOV»).
 - Tutto modificabile dalla dashboard, con «torna al predefinito», e con un interruttore. Rispetta gli interruttori che ho
   spento io.

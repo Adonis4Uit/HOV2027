@@ -3,6 +3,20 @@
 One version for the Android app («HOV Venus App») and the computer app («House of Venus»), from `native/VERSION`.
 The pages are the live site: everything new on houseofvenus.pl is already in the apps without a new version.
 
+## 1.0.3
+**EN** — **The card of the day comes to you.** On Android the reminders now also arrive when the app is closed: the card of the day
+(already turned, if you like), pendulum, moon ritual and beauty, at the hour you choose; the phone plans them by itself for the next
+30 days, also without a network. Turn them on in the app under the card of the day, or in Account › Reminders. The phone asks for
+permission the first time. The computer apps are unchanged.
+**IT** — **La carta del giorno arriva da te.** Su Android i promemoria arrivano anche ad app chiusa: la carta del giorno (già girata, se
+vuoi), il pendolo, il rituale della luna e la bellezza, all'ora che scegli; il telefono li programma da solo per i prossimi 30 giorni,
+anche senza rete. Si accendono nell'app, sotto la carta del giorno, o in Account › Promemoria. La prima volta il telefono chiede il
+permesso. Le app per computer non cambiano.
+**PL** — **Karta dnia przychodzi do Ciebie.** Na Androidzie przypomnienia docierają także przy zamkniętej aplikacji: karta dnia (od razu
+odkryta, jeśli chcesz), wahadło, rytuał księżycowy i uroda, o wybranej godzinie; telefon sam planuje je na następne 30 dni, także bez
+sieci. Włączysz je w aplikacji pod kartą dnia albo w Konto › Przypomnienia. Za pierwszym razem telefon poprosi o zgodę. Aplikacje na
+komputer pozostają bez zmian.
+
 ## 1.0.2
 **EN** — **Works without internet.** The Android app carries a first copy of the app inside (Polish, English, Italian): Today, the
 twelve Venus signs, oracle, matrix, numbers, rituals, diary, course and more open even the first time without a signal; the sky is

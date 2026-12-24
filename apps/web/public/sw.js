@@ -174,3 +174,30 @@ self.addEventListener("message", (e) => {
     ),
   );
 });
+
+/* Notifications of the phone (supabase/functions/hov-push): t title, b text, u page to open, g group, i wide picture, l language.
+   They arrive with the site closed; a touch opens the page in the window that is already there, else in a new one. */
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { /* a message without a text */ }
+  e.waitUntil(self.registration.showNotification(d.t || "House of Venus", {
+    body: d.b || "", lang: d.l || undefined, tag: d.g || undefined, renotify: !!d.g, image: d.i || undefined,
+    icon: "/brand/icon-192.png", badge: "/brand/badge-96.png", data: { u: d.u || "/" },
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  let to = new URL((e.notification.data && e.notification.data.u) || "/", self.location.origin);
+  // The messages carry the address of the live site; a test copy opens its own page.
+  if (SITE.test(to.href)) to = new URL(to.pathname + to.search + to.hash, self.location.origin);
+  e.waitUntil((async () => {
+    const same = to.origin === self.location.origin;
+    const list = same ? await self.clients.matchAll({ type: "window", includeUncontrolled: true }) : [];
+    const app = (u) => APP.test(new URL(u).pathname);
+    const w = list.find((c) => new URL(c.url).pathname === to.pathname) || list.find((c) => app(c.url) === app(to.href));
+    if (w) {
+      try { await w.focus(); await w.navigate(to.href); return; } catch { /* a page the worker may not move: a new window */ }
+    }
+    await self.clients.openWindow(to.href);
+  })());
+});

@@ -320,3 +320,13 @@ New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.t
 - **`readings` has two links to `profiles`** (`user_id`, `written_by`): name the relation in every query (`profiles!readings_user_id_fkey(…)`).
 - **Prices**: always `<Price pln eur />` (`components/shop/Price.tsx`): it follows the currency chosen by the visitor (site and app). `priceFormatter` only for e-mails, JSON-LD and `<option>`.
 - **Pictures under /gen**: a file missing on the site server is copied there once from Storage and then served from the server (Supabase free plan: 5 GB of cached traffic a month). Never point a component straight to the Supabase address of a picture. Addresses saved in settings or decks are turned into `/gen/…` when they are read (`lib/home-url.ts`, `lightUrl` in `lib/light-img.ts`, 24/12).
+
+## Phone notifications (24/12/2026, session 41)
+- Guide for the owner: [NOTIFICATIONS.md](NOTIFICATIONS.md). SQL: `supabase/sql/2026-12-24_phone_notifications.sql`. Switches: `phonePush` (account), `cardPush` (HOV APP).
+- **Three ways**, chosen by `pushWay()` in `lib/push.ts`: `web` (Web Push: browsers, installed web app, iPhone only from the Home Screen), `native` (Android app ≥ 1.0.3:
+  local notifications planned on the phone), `none`/`iphone`/`update` (explained in words).
+- **Web Push**: `public/sw.js` (`push`, `notificationclick`) ← edge function `hov-push` (`webpush.ts` = RFC 8291/8292 with WebCrypto, `card.ts` = the same card as `lib/day-card.ts`) ←
+  trigger `push_send` on `notifications` (reads its key from `push_keys`, sends with pg_net). `push_devices.everything` = also orders, messages, prices; otherwise only reminders.
+- **The card of the day is one**: `lib/day-card.ts` (`dayCard(day, seed)`); `scripts/check-push.ts` compares it with the function's copy: run it after touching either.
+- Reminders: `member_reminders.opts` {show, born}; `run_member_reminders()` writes the notice with `reminder_text()` (words in `site_settings.reminder_texts`, defaults in `lib/reminder-texts.ts` and in SQL: change both).
+- Picture of the card in the notice: `/api/hovapp/card/image`. Signing out removes the device (`pushOff`).

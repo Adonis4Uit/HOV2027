@@ -30,6 +30,12 @@ https://github.com/Adonis4Uit/HOV2027/releases/latest
   le offerte «installa l'app».
 * Permesso della fotocamera per lo scanner. Pagina offline in PL / EN / IT.
 
+* **Notifiche (dalla 1.0.3).** Nella finestra dell'app non c'è il Web Push, quindi si usa `@capacitor/local-notifications`: la pagina
+  (`components/notifications/NativeReminders.tsx`) programma sul telefono i promemoria della cliente per i prossimi 30 giorni (al massimo 400) e li
+  riprogramma a ogni visita o modifica; un tocco apre la pagina giusta dentro l'app. Canale `reminders`, icona bianca
+  `res/drawable-*/ic_stat_hov.png`. La prima volta il telefono chiede il permesso. Gli avvisi del negozio (ordini, prezzi in calo…) arrivano
+  sul telefono solo dal sito aperto in Chrome o dalla web app installata (Web Push). Una APK più vecchia dice «aggiorna».
+
 ## La chiave di firma (importante)
 Il repository è **pubblico**, quindi la chiave di Android non è mai nel repository. Sta nel **Vault di Supabase**
 (segreti `hov_android_ks` e `hov_android_pass`). La build chiede a GitHub un token firmato e lo manda alla funzione

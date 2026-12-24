@@ -35,6 +35,7 @@ import { OracleProvider } from "@/components/matrix/OracleProvider";
 import { tintsOf } from "@/lib/venus-traits-server";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { SearchPalette } from "@/components/search/SearchPalette";
+import { PushKeeper } from "@/components/notifications/PushKeeper";
 import { MyLook } from "@/components/layout/MyLook";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import type { Metadata } from "next";
@@ -117,6 +118,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <ScrollHints />
       <HandMode />
       <MyLook allowed={settings.memberLook} />
+      {settings.features.phonePush !== false && <PushKeeper />}
       {settings.features.welcomeVenus !== false && settings.sections.venus && <WelcomeVenus />}
       {settings.features.siteTour !== false && <SiteTour />}
       <MotionRoot viewLabel={t("view")} cursor={fx.pointer === "default"} />

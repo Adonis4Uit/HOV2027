@@ -5766,8 +5766,14 @@
       "house": "From the house",
       "message": "Message",
       "wall": "Wall",
-      "like": "Like"
-    }
+      "like": "Like",
+      "reminder": "Reminder",
+      "report": "Report",
+      "club": "The 4 Elements club",
+      "price_drop": "New price",
+      "request": "Request"
+    },
+    "phone": "Reminders and phone"
   },
   "Zine": {
     "metaTitle": "Zine",
@@ -13267,7 +13273,7 @@
   },
   "Remind": {
     "title": "Reminders",
-    "lead": "Choose what we should remind you of and at what time. They arrive in the bell, on the site and in the app.",
+    "lead": "Choose what to be reminded of and when: in the bell and, if you like, on your phone.",
     "add": "Add a reminder",
     "what": "About what",
     "kinds": {
@@ -13292,7 +13298,10 @@
     "err": "It could not be saved. Try again.",
     "tz": "Times in the zone: {tz}",
     "bell": "You see them when you open the site or the app: the phone does not ring by itself.",
-    "pick": "Choose at least one day"
+    "pick": "Choose at least one day",
+    "show": "Show the card in the notification",
+    "shown": "with the card turned",
+    "bellPhone": "You find them in the bell and on the devices where you switch the notifications on."
   },
   "Live": {
     "title": "A live reading",
@@ -15683,5 +15692,57 @@
     "line": "The whole look · {n} different kinds · −{p}%",
     "soon": "{n, plural, one {One more piece of another kind} other {# more pieces of other kinds}} and the whole look costs {p}% less.",
     "after": "With the discount"
+  },
+  "Push": {
+    "title": "On your phone, also with the site closed",
+    "lead": "Switch it on once on this device: your reminders will arrive at the hour you chose.",
+    "on": "On for this device.",
+    "onNative": "On: the phone rings even without internet. Orders and messages wait for you in the app.",
+    "denied": "Notifications from this site are blocked. Touch the icon next to the address, allow notifications and come back here.",
+    "deniedNative": "The notifications of the app are off. Allow them in the settings of the phone: Apps › HOV Venus App › Notifications.",
+    "everything": "Orders, messages and news too",
+    "devices": "Your devices",
+    "this": "this one",
+    "since": "since {date}",
+    "remove": "Remove",
+    "way": {
+      "iphone": "On the iPhone they work in the installed app: open this page in Safari, choose Share › Add to Home Screen, start it from the new icon and switch them on here.",
+      "update": "Notifications need the newer version of the Android app (1.0.3).",
+      "none": "This browser cannot receive them. Open the site in Chrome, Edge or Firefox."
+    },
+    "err": {
+      "denied": "The permission for notifications was not given.",
+      "auth": "Sign in again.",
+      "net": "It did not switch on. Try again in a moment.",
+      "blocked": "This browser does not allow notifications (in a private window, for example)."
+    },
+    "test": {
+      "go": "Try it now",
+      "ok": "Sent: it will appear in a moment.",
+      "wait": "Wait a few seconds and try again.",
+      "err": "It did not arrive. Switch the notifications off and on again on this device."
+    },
+    "morning": {
+      "offer": "Receive it every morning on your phone",
+      "guest": "Sign in and it will come to your phone every morning",
+      "on": "Every day at {time}",
+      "onDays": "On your days at {time}",
+      "change": "Change",
+      "hour": "At what time?",
+      "how": "How should it arrive?",
+      "show": "Already turned",
+      "showText": "You see the card in the notification.",
+      "hide": "As a surprise",
+      "hideText": "You turn it here.",
+      "start": "Switch on",
+      "save": "Save",
+      "stop": "Switch off",
+      "all": "All your reminders",
+      "done": "Done. See you at {time}.",
+      "bellOnly": "The hour is saved: you will find the reminder in the bell.",
+      "notHere": "Notifications are off on this device: you find the reminder in the bell.",
+      "max": "You already have twelve reminders: delete one.",
+      "err": "It was not saved. Try again."
+    }
   }
 }

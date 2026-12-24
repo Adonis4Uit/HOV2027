@@ -3201,3 +3201,15 @@ why some numbers differ, where our calculation comes from, a check against that 
   «skórzany») and four-letter words that change the last letter («nera» → «nero»). Same search in the Documents of the account.
 - **24/12 evening, dialog with the ten waiting ideas:** the owner chose **43 card of the day with a notification** (N45) and **16 «what changed since last time»**
   (N46). The question on games and 3D (2 carillon, 14 candle, 15 compass, 29 music) was skipped: not a yes. 22, 23, 32, 39 not chosen: do NOT start.
+
+- **20:07** 50 new ideas sent to the owner in the chat and saved in `docs/it/IDEE.md` (N47 done, waiting for his numbers).
+- **20:12** N45 started («card of the day with a real notification»). Design: Web Push of our own (RFC 8291 + 8292 with WebCrypto, no outside service) in a new
+  edge function `supabase/functions/hov-push`; tables `push_keys` (key pair made by the function itself, only service_role can read it) and `push_devices`
+  (one row for each phone/computer, own rows only); a trigger on `notifications` calls the function; `push`/`notificationclick` in `public/sw.js`; the switch, the hour and
+  «show the card / surprise» under the card of the day in the HOV APP and in Account › Reminders; the Android app (no Web Push in a WebView) uses
+  `@capacitor/local-notifications` (native 1.0.3). SQL in `supabase/sql/2026-12-24_phone_notifications.sql`, sent to the owner in ONE file with the texts of the pieces.
+- 20:32 **Owner's answer on the 50 ideas**: yes to 7, 13–16, 19–28, 30, 32, 33, 35, 36, 41, 42, 44, 45, 46, 48, 49, 50 (28 ideas, work N48 in LISTA-LAVORI);
+  the other 22 are «undecided» (maybe later, maybe deleted: do not start). He also asked for 50 more ideas on Venus, astrology, the member's area and the
+  dashboard: written as B1–B50 in `docs/it/IDEE.md`, waiting for his numbers.
+- 20:35 N45 finished in code: fixed Polish «w znaku …» with the genitive of the signs (13 texts), headline of the Venus card in the app in the nominative, native apps 1.0.3 with
+  `@capacitor/local-notifications` 8.3.2 (channel `reminders`, icon `ic_stat_hov`). Service worker push + click tried in Chromium with a real push message (DevTools): notice shown, tap opens the card.

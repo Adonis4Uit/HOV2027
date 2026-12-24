@@ -2,6 +2,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { useFeature } from "@/components/ui/SiteUi";
 import { Link, usePathname } from "@/i18n/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
@@ -11,7 +12,7 @@ const tx = (o: Record<string, string> | null | undefined, l: string) => (o && (o
 /** The house's notifications: orders, readings, Salon replies, Venus matches and messages from the house. */
 export function NotificationsBell() {
   const t = useTranslations("Notifications");
-  const locale = useLocale();
+  const locale = useLocale(), reminders = useFeature("reminders");
   const { user } = useAuth();
   const path = usePathname();
   const [list, setList] = useState<N[]>([]);
@@ -68,7 +69,7 @@ export function NotificationsBell() {
                   <span className="flex items-start gap-3">
                     <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.read_at ? "bg-hairline" : "bg-gold"}`} />
                     <span className="min-w-0">
-                      <span className="block text-[9px] tracking-[0.22em] text-muted uppercase">{t(`kinds.${["order", "reading", "reply", "message", "wall", "like", "venus", "house"].includes(n.kind) ? n.kind : "house"}`)}</span>
+                      <span className="block text-[9px] tracking-[0.22em] text-muted uppercase">{t(`kinds.${["order", "reading", "reply", "message", "wall", "like", "venus", "house", "reminder", "report", "club", "price_drop", "request"].includes(n.kind) ? n.kind : "house"}`)}</span>
                       <span className="block font-medium">{tx(n.title, locale)}</span>
                       {tx(n.body, locale) && <span className="mt-0.5 block text-[13px] text-muted">{tx(n.body, locale)}</span>}
                       <span className="mt-1 block text-[11px] text-muted">{new Date(n.created_at).toLocaleString(locale)}</span>
@@ -87,6 +88,7 @@ export function NotificationsBell() {
               );
             })}
           </ul>
+          {reminders && <Link href="/account/reminders" onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between gap-3 border-t border-hairline px-5 text-[14px] hover:bg-surface">{t("phone")}<span aria-hidden>→</span></Link>}
         </div>
       )}
     </div>

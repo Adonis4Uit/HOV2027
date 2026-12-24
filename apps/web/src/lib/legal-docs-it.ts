@@ -18,6 +18,7 @@ Per qualsiasi domanda sui dati scrivi a {{email}}{{phone_line}}. Non abbiamo nom
 - **Community (Salotto)**: post, commenti, foto, valutazioni e messaggi che pubblichi.
 - **Contatti**: i messaggi che ci mandi e le nostre risposte.
 - **Newsletter**: indirizzo e-mail e la registrazione del consenso.
+- **Notifiche sul telefono** (solo se le accendi): l'indirizzo tecnico del browser, il nome del dispositivo e gli orari dei tuoi promemoria.
 - **Dati tecnici**: indirizzo IP e informazioni sul browser nei log del server (sicurezza) e, se sei d'accordo, statistiche anonime delle visite. Dettagli nell'[Informativa cookie](/cookies).
 
 Fornire i dati è facoltativo, ma senza alcuni non possiamo concludere o eseguire il contratto (senza indirizzo non possiamo spedire un pacco).
@@ -42,6 +43,7 @@ Alcune funzioni (report IA, generatori di testi) usano modelli di intelligenza a
 Solo a chi ci aiuta a gestire il sito, con accordi di trattamento dei dati e solo nella misura necessaria:
 
 - fornitore del database e dell'accesso (Supabase), fornitore dell'hosting (Hostinger), invio delle e-mail (Resend);
+- servizio di notifiche del tuo browser (Google, Apple, Mozilla o Microsoft), se accendi le notifiche: consegna un messaggio cifrato che non può leggere;
 - operatori di pagamento (come Stripe, Przelewy24) e corrieri, quando acquisti e spediamo;
 - fornitori di modelli IA, quando usi le funzioni IA;
 - Meta (Instagram) e TikTok, solo se acconsenti ai contenuti esterni;
@@ -60,6 +62,7 @@ Alcuni fornitori hanno sede o server fuori dal SEE (per esempio negli USA). I da
 - reclami e recessi: fino alla prescrizione dei diritti;
 - letture e report: finché hai l'account o finché non li elimini;
 - newsletter e altri consensi: fino alla revoca;
+- notifiche sul telefono: finché non le spegni, o quando il browser non risponde più;
 - prova della tua scelta sui cookie: fino a 3 anni;
 - log del server: fino a 90 giorni.
 

@@ -7,5 +7,5 @@ export default async function RemindersPage({ params }: { params: Promise<{ loca
   setRequestLocale((await params).locale);
   const s = await getSettings();
   if (s.features.reminders === false) notFound();
-  return <Reminders off={[s.features.closet === false && "outfit", s.features.closet === false && "care", !s.sections.tarot && "card", s.features.cardDiary === false && "diary"].filter((x): x is string => !!x)} />;
+  return <Reminders phone={s.features.phonePush !== false} off={[s.features.closet === false && "outfit", s.features.closet === false && "care", !s.sections.tarot && "card", s.features.cardDiary === false && "diary"].filter((x): x is string => !!x)} />;
 }

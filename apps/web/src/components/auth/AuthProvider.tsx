@@ -127,6 +127,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signOut: async () => {
         // Browser session, server cookies, then a clean reload: nothing can bring the old session back.
         await forgetMine();
+        // The notifications of this phone go with the account.
+        try { if (localStorage.getItem("hov.push")) await (await import("@/lib/push")).pushOff(); } catch { /* none here */ }
         await supabaseBrowser().auth.signOut({ scope: "global" }).catch(() => undefined);
         await fetch("/api/auth/signout", { method: "POST", credentials: "same-origin" }).catch(() => undefined);
         for (const c of document.cookie.split(";")) {

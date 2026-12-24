@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 20:06, sessione 41 aperta.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 20:36, sessione 41 aperta.
 
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
@@ -27,7 +27,37 @@
 - [x] N44. (24/12 19:50, trovato controllando il sito) Ricerche: ora «spedizione» trova «spedizioni», «abito seta» trova gli abiti di seta nelle tre lingue, gli accenti non contano; nel glossario del Giornale non si riusciva a scrivere più di una lettera
 - [ ] N45. (sì di Adonis 24/12 ore 20:05) **43 Carta del giorno con notifica**: all'ora che sceglie la cliente, sito e HOV APP
 - [ ] N46. (sì di Adonis 24/12) **16 «Cosa è cambiato dall'ultima volta»**: una riga in Home con capi, articoli e cielo nuovi
-- [x] N47. (richiesta di Adonis 24/12 ore 20:06) Altre 50 idee per tutto il sito e la HOV APP, escluse le cose 3D e i giochi: scritte in `docs/it/IDEE.md`, **aspettano i suoi sì**
+- [x] N47. (richiesta di Adonis 24/12 ore 20:06) Altre 50 idee, escluse le cose 3D e i giochi: scritte in `docs/it/IDEE.md`. **Risposta alle 20:32: 28 sì, 22 indecise.**
+- [ ] N48. (sì di Adonis 24/12 ore 20:32) **28 idee approvate** (numeri della prima lista del 24/12), sito e HOV APP, tre lingue, ognuna con il suo interruttore:
+  - [ ] 7. Pronto soccorso macchie
+  - [ ] 13. La tua Luna, dodici pagine
+  - [ ] 14. Il ritorno di Saturno
+  - [ ] 15. Lilith e Chirone nel tema
+  - [ ] 16. Il ritorno di Venere
+  - [ ] 19. Luna vuota
+  - [ ] 20. Scegli il tuo oroscopo (Sole, Ascendente, Venere)
+  - [ ] 21. Oroscopo a due della settimana
+  - [ ] 22. Il fiore del tuo mese
+  - [ ] 23. Zodiaco cinese e Venere
+  - [ ] 24. La mappa delle stelle di una notte, poster
+  - [ ] 25. Com'è andata? un mese dopo una lettura
+  - [ ] 26. La domanda giusta
+  - [ ] 27. La stesa della stagione
+  - [ ] 28. I numeri che ti seguono
+  - [ ] 30. La matrice dei prossimi dodici mesi
+  - [ ] 32. Il tema del tuo animale
+  - [ ] 33. Il tuo anno con Venere, immagini per le Storie
+  - [ ] 35. Il libro del mio anno in PDF
+  - [ ] 36. Con che voce ti parliamo
+  - [ ] 41. Tutti i miei salvati, a cartelle
+  - [ ] 42. La domanda della settimana nel Salotto
+  - [ ] 44. Vintage vicino a te, guida per la Polonia
+  - [ ] 45. Percorsi di lettura nel Journal
+  - [ ] 46. Ordini e messaggi sul telefono (pannello)
+  - [ ] 48. Fermi in vetrina (pannello)
+  - [ ] 49. Modalità mercatino (pannello)
+  - [ ] 50. Vetrina su Google e Pinterest
+- [x] N49. (richiesta di Adonis 24/12 ore 20:32) Altre 50 idee su Venere, astrologia, area utente e pannello: in `docs/it/IDEE.md`, numeri B1–B50, **aspettano i suoi sì**. Le 22 non scelte della prima lista sono «indecise».
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 

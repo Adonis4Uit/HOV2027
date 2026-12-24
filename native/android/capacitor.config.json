@@ -32,6 +32,10 @@
       "style": "DARK",
       "backgroundColor": "#0A0710",
       "overlaysWebView": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_hov",
+      "iconColor": "#7A1E4E"
     }
   }
 }

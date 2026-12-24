@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { useFeature } from "@/components/ui/SiteUi";
+import { dayCard } from "@/lib/day-card";
 import { useLiveSky } from "@/lib/offline/live";
 import { cn } from "@/lib/cn";
 import { personalCycles } from "@/lib/numerology";
@@ -89,9 +90,7 @@ export function Studio({ at, ...made }: Day & { at?: string }) {
   const [busy, setBusy] = useState(false);
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const myVenus = (chart?.venus?.sign as Sign | undefined) ?? null;
-  let h = 2166136261;
-  for (const c of `${today}|${birth.date || "guest"}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  const card = arcanum((Math.abs(h) % 22) + 1);
+  const card = arcanum(dayCard(today, birth.date || "guest"));
   const cyc = birth.date ? personalCycles(birth.date) : null;
 
   useEffect(() => {

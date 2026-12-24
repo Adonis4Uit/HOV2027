@@ -18,6 +18,7 @@ W sprawach danych osobowych napisz do nas: {{email}}{{phone_line}}. Nie wyznaczy
 - **Społeczność (Salon)**: wpisy, komentarze, zdjęcia, oceny i wiadomości, które publikujesz.
 - **Kontakt**: treść wiadomości, które do nas wysyłasz, i nasze odpowiedzi.
 - **Newsletter**: adres e-mail i informacja o zgodzie.
+- **Powiadomienia na telefonie** (tylko jeśli je włączysz): adres techniczny przeglądarki, nazwa urządzenia i godziny Twoich przypomnień.
 - **Dane techniczne**: adres IP i informacje o przeglądarce w dziennikach serwera (bezpieczeństwo), a za Twoją zgodą także anonimowe statystyki odwiedzin. Szczegóły w [Polityce cookies](/cookies).
 
 Podanie danych jest dobrowolne, ale bez niektórych nie możemy zawrzeć ani wykonać umowy (np. bez adresu nie wyślemy paczki).
@@ -42,6 +43,7 @@ Część funkcji (raporty AI, generatory tekstów) korzysta z modeli sztucznej i
 Tylko tym, którzy pomagają nam prowadzić serwis, na podstawie umów powierzenia, i tylko w potrzebnym zakresie:
 
 - dostawca bazy danych i logowania (Supabase), dostawca hostingu (Hostinger), wysyłka e-maili (Resend);
+- usługa powiadomień Twojej przeglądarki (Google, Apple, Mozilla lub Microsoft), jeśli włączysz powiadomienia: dostarcza zaszyfrowaną wiadomość, której nie może przeczytać;
 - operatorzy płatności (np. Stripe, Przelewy24) i firmy kurierskie, gdy kupujesz i wysyłamy paczkę;
 - dostawcy modeli AI, gdy korzystasz z funkcji AI;
 - Meta (Instagram) i TikTok, wyłącznie gdy wyrazisz zgodę na treści zewnętrzne;
@@ -60,6 +62,7 @@ Niektórzy dostawcy mają siedzibę lub serwery poza EOG (np. w USA). Wtedy dane
 - reklamacje i odstąpienia: do upływu terminów przedawnienia roszczeń;
 - odczyty i raporty: dopóki masz konto lub do czasu, gdy je usuniesz;
 - newsletter i inne zgody: do wycofania zgody;
+- powiadomienia na telefonie: do ich wyłączenia lub gdy przeglądarka przestanie odpowiadać;
 - dowód Twojej decyzji o cookies: do 3 lat;
 - dzienniki serwera: do 90 dni.
 

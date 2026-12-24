@@ -37,6 +37,12 @@ https://github.com/Adonis4Uit/HOV2027/releases/latest
   the page (service worker, `docs/HOV-APP.md` › Without internet) comes first. If the site does not answer during the build, the APK is made
   without the copy, with a warning. On the computer the copy is the service worker's one: it needs one visit with a network.
 
+* **Notifications (from 1.0.3).** The WebView has no Web Push, so the app uses `@capacitor/local-notifications`: the page
+  (`components/notifications/NativeReminders.tsx`) plans the member's reminders of the next 30 days on the phone (at most 400) and plans them
+  again at every visit or change; a tap opens the page of the notice inside the app. Channel `reminders`, white icon
+  `res/drawable-*/ic_stat_hov.png`. The phone asks for permission the first time. Shop notices (orders, price drops…) reach the phone only
+  through the site opened in Chrome or the installed web app (Web Push, `docs/PROJECT.md` › Phone notifications). An older APK says «update».
+
 ## The signing key (important)
 The repository is **public**, so the Android key is never in it (`.gitignore` blocks `*.p12`, `*.jks`,
 `keystore.properties`). It lives in **Supabase Vault** (secrets `hov_android_ks` = PKCS12 in base64 and

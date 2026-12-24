@@ -79,7 +79,7 @@ export function TodayView({ sky: made }: { sky: TodaySky }) {
         <p className="mt-1 font-display text-3xl">{fmt.dateTime(now, { weekday: "long", day: "numeric", month: "long" })}</p>
         <VenusOrb className="mx-auto my-10 w-36 sm:w-44" />
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("venusNow")}</p>
-        <p className="mt-2 font-display text-4xl leading-none">{tin(sky.venus.sign)} <span className="text-2xl text-[color:var(--app-ink)]/60">{sky.venus.degree}°</span></p>
+        <p className="mt-2 font-display text-4xl leading-none">{ts(sky.venus.sign)} <span className="text-2xl text-[color:var(--app-ink)]/60">{sky.venus.degree}°</span></p>
         {sky.venus.retro && <p className="mt-2 text-xs text-[color:var(--app-rose)]">℞ {t("retro")}</p>}
         {sky.venus.next && days !== null && (
           <p className="mt-3 text-sm text-[color:var(--app-ink)]/70">{t("nextSign", { sign: tin(sky.venus.next.sign), n: days })}</p>

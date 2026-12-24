@@ -2,40 +2,58 @@
 import { useAuth } from "@/components/auth/AuthProvider";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { useOracle } from "@/components/matrix/OracleProvider";
+import { dayCard, dayKey } from "@/lib/day-card";
 import { pickLang } from "@/lib/tarot";
 import { useFeature } from "@/components/ui/SiteUi";
 import { Flip3D } from "./extras/Flip3D";
+import { MorningCard } from "./MorningCard";
 
 /** The card of the day: face down until you turn it; the same card all day for the same person. */
 export function DailyCard({ seed }: { seed: string }) {
   const t = useTranslations("HovApp.daily");
   const lang = pickLang(useLocale());
   const { arcanum } = useOracle();
-  const today = new Date().toISOString().slice(0, 10);
-  const { user } = useAuth();
+  const today = dayKey();
+  const { user, profile, loading } = useAuth();
   const [open, setOpen] = useState(false);
-  const fancy = useFeature("cards3d");
+  const fancy = useFeature("cards3d"), morning = useFeature("cardPush"), phone = useFeature("phonePush"), bells = useFeature("reminders");
+  // From the notification of the morning: `?card=open` turns it by itself, `?card=1` only brings it on the screen.
+  const box = useRef<HTMLElement>(null), [asked, setAsked] = useState(false);
+  useEffect(() => {
+    const u = new URL(window.location.href), c = u.searchParams.get("card");
+    if (!c) return;
+    setAsked(c === "open");
+    u.searchParams.delete("card");
+    window.history.replaceState(window.history.state, "", u);
+    // Twice: the opening curtain and the blocks above may still move the page.
+    for (const ms of [500, 2600]) setTimeout(() => { const r = box.current?.getBoundingClientRect(); if (r && (r.top < 0 || r.bottom > window.innerHeight)) box.current?.scrollIntoView({ block: "center", behavior: "smooth" }); }, ms);
+  }, []);
   useEffect(() => {
     try {
       setOpen(localStorage.getItem("hov.app.daily") === `${today}|${seed}`);
     } catch { /* storage blocked */ }
   }, [today, seed]);
-  let h = 2166136261;
-  for (const c of `${today}|${seed}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  const a = arcanum((Math.abs(h) % 22) + 1);
+  const n = dayCard(today, seed), a = arcanum(n);
   const turn = () => {
     setOpen(true);
     try {
       localStorage.setItem("hov.app.daily", `${today}|${seed}`);
     } catch { /* storage blocked */ }
     // Signed in: the day's card is kept in the app's own diary.
-    if (user) void supabaseBrowser().from("app_daily_cards").upsert({ user_id: user.id, day: today, card: (Math.abs(h) % 22) + 1 }, { onConflict: "user_id,day", ignoreDuplicates: true }).then(() => {}, () => {});
+    if (user) void supabaseBrowser().from("app_daily_cards").upsert({ user_id: user.id, day: today, card: n }, { onConflict: "user_id,day", ignoreDuplicates: true }).then(() => {}, () => {});
   };
+  // Only once the account is known: before, the card would be the one of a guest.
+  useEffect(() => {
+    if (!asked || loading) return;
+    const id = setTimeout(turn, 900);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [asked, loading, seed]);
   return (
-    <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">
+    <section ref={box} className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">
       <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
       <div className="mt-4 grid grid-cols-[130px_1fr] items-center gap-5 sm:grid-cols-[160px_1fr]">
         <div className="[perspective:900px]">
@@ -69,6 +87,7 @@ export function DailyCard({ seed }: { seed: string }) {
           )}
         </div>
       </div>
+      {morning && phone && bells && <div className="mt-5 border-t border-white/10 pt-2"><MorningCard born={!profile?.birth_date && seed !== "guest" ? seed : undefined} /></div>}
     </section>
   );
 }

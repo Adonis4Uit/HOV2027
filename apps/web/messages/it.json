@@ -5766,8 +5766,14 @@
       "house": "Dalla casa",
       "message": "Messaggio",
       "wall": "Bacheca",
-      "like": "Mi piace"
-    }
+      "like": "Mi piace",
+      "reminder": "Promemoria",
+      "report": "Report",
+      "club": "Club «I 4 Elementi»",
+      "price_drop": "Nuovo prezzo",
+      "request": "Richiesta"
+    },
+    "phone": "Promemoria e telefono"
   },
   "Zine": {
     "metaTitle": "Zine",
@@ -13267,7 +13273,7 @@
   },
   "Remind": {
     "title": "Promemoria",
-    "lead": "Scegli che cosa ricordarti e a che ora. Arrivano nella campanella, sul sito e nell'app.",
+    "lead": "Scegli che cosa ricordarti e a che ora: nella campanella e, se vuoi, sul telefono.",
     "add": "Aggiungi un promemoria",
     "what": "Che cosa",
     "kinds": {
@@ -13292,7 +13298,10 @@
     "err": "Salvataggio non riuscito. Riprova.",
     "tz": "Orari del fuso: {tz}",
     "bell": "Li vedi quando apri il sito o l'app: il telefono non suona da solo.",
-    "pick": "Scegli almeno un giorno"
+    "pick": "Scegli almeno un giorno",
+    "show": "Mostra la carta già nella notifica",
+    "shown": "con la carta scoperta",
+    "bellPhone": "Li trovi nella campanella e sui dispositivi dove accendi le notifiche."
   },
   "Live": {
     "title": "Lettura dal vivo",
@@ -15683,5 +15692,57 @@
     "line": "Look completo · {n} tipi diversi · −{p}%",
     "soon": "{n, plural, one {Ancora un capo di un altro tipo} other {Ancora # capi di altri tipi}} e il look completo costa {p, select, 8 {l'8} 11 {l'11} other {il {p}}}% in meno.",
     "after": "Con lo sconto"
+  },
+  "Push": {
+    "title": "Sul telefono, anche a sito chiuso",
+    "lead": "Accendile una volta su questo dispositivo: i promemoria arrivano all'ora che hai scelto.",
+    "on": "Accese su questo dispositivo.",
+    "onNative": "Accese: il telefono suona anche senza internet. Ordini e messaggi li trovi aprendo l'app.",
+    "denied": "Le notifiche di questo sito sono bloccate. Tocca l'icona accanto all'indirizzo, consenti le notifiche e torna qui.",
+    "deniedNative": "Le notifiche dell'app sono spente. Le riaccendi nelle impostazioni del telefono: App › HOV Venus App › Notifiche.",
+    "everything": "Anche ordini, messaggi e novità",
+    "devices": "I tuoi dispositivi",
+    "this": "questo",
+    "since": "dal {date}",
+    "remove": "Togli",
+    "way": {
+      "iphone": "Sull'iPhone funzionano nell'app installata: apri questa pagina in Safari, scegli Condividi › Aggiungi alla schermata Home, aprila dalla nuova icona e accendile qui.",
+      "update": "Per le notifiche serve la versione più nuova dell'app Android (1.0.3).",
+      "none": "Questo browser non le riceve. Apri il sito in Chrome, Edge o Firefox."
+    },
+    "err": {
+      "denied": "Il permesso per le notifiche non è stato dato.",
+      "auth": "Accedi di nuovo.",
+      "net": "Non si sono accese. Riprova tra poco.",
+      "blocked": "Questo browser non permette le notifiche (per esempio in una finestra privata)."
+    },
+    "test": {
+      "go": "Prova adesso",
+      "ok": "Inviata: arriva tra un attimo.",
+      "wait": "Aspetta qualche secondo e riprova.",
+      "err": "Non è arrivata. Spegni e riaccendi le notifiche su questo dispositivo."
+    },
+    "morning": {
+      "offer": "Ricevila ogni mattina sul telefono",
+      "guest": "Accedi e ti arriva ogni mattina sul telefono",
+      "on": "Ogni giorno alle {time}",
+      "onDays": "Nei tuoi giorni alle {time}",
+      "change": "Modifica",
+      "hour": "A che ora?",
+      "how": "Come vuoi riceverla?",
+      "show": "Già scoperta",
+      "showText": "Vedi la carta nella notifica.",
+      "hide": "A sorpresa",
+      "hideText": "La giri tu, qui.",
+      "start": "Attiva",
+      "save": "Salva",
+      "stop": "Spegni",
+      "all": "Tutti i promemoria",
+      "done": "Fatto. Ci vediamo alle {time}.",
+      "bellOnly": "Ora salvata: trovi il promemoria nella campanella.",
+      "notHere": "Su questo dispositivo le notifiche sono spente: il promemoria è nella campanella.",
+      "max": "Hai già dodici promemoria: eliminane uno.",
+      "err": "Salvataggio non riuscito. Riprova."
+    }
   }
 }
