@@ -38,10 +38,10 @@ async function bytesOf(store: Store, p: string): Promise<Uint8Array> {
 }
 
 export async function POST(req: Request) {
-  const me = await staff();
-  if (!me) return j({ ok: false, error: "forbidden" }, 403);
   const u = new URL(req.url);
   const qop = u.searchParams.get("op");
+  const me = await staff(qop === "auto");
+  if (!me) return j({ ok: false, error: "forbidden" }, 403);
 
   if (qop === "zip") {
     const form = await req.formData();
@@ -71,6 +71,7 @@ export async function POST(req: Request) {
     const rel = clean(String(form.get("path") ?? ""));
     const area = form.get("area") === "app" ? "app" : "site";
     if (!(f instanceof File) || !rel || f.size > 60 * 1024 * 1024) return j({ ok: false, error: "file" }, 400);
+    if (me.role === "shop_only" && !(area === "site" && /^products\//.test(rel) && /^(image|video)\//.test(f.type))) return j({ ok: false, error: "forbidden" }, 403);
     const data = new Uint8Array(await f.arrayBuffer());
     const { getSettings } = await import("@/lib/settings");
     const where = (await getSettings()).files[area];

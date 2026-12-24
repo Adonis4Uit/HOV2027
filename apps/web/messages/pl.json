@@ -7377,6 +7377,14 @@
       "planetary": {
         "title": "Cel planetarny",
         "text": "Najszerszy krąg: co wnosisz w świat."
+      },
+      "family": {
+        "title": "Siła rodu",
+        "text": "Suma czterech rogów kwadratu przodków: co obie rodziny dają ci razem, jako wsparcie."
+      },
+      "common": {
+        "title": "Siła wspólna",
+        "text": "Twój środek i siła rodu razem: energia, na której możesz się oprzeć, gdy wszystko inne się chwieje."
       }
     },
     "chakras": {

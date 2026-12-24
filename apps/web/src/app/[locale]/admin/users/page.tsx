@@ -4,6 +4,7 @@ import { PageHead } from "@/components/admin/ui";
 import { PrivacyRequests, type PrivacyRow } from "@/components/admin/PrivacyRequests";
 import { UsersTable } from "@/components/admin/UsersTable";
 import { getAdmin } from "@/lib/admin";
+import { roleOf } from "@/lib/team";
 import { getSettings } from "@/lib/settings";
 import { TestLab } from "@/components/admin/TestLab";
 import { TestMode } from "@/components/admin/TestMode";
@@ -15,7 +16,7 @@ export default async function AdminUsers({ params }: { params: Promise<{ locale:
   const { supabase, user, d, allowed, role, profile } = await getAdmin();
   if (!allowed("users")) return <NoAccess text={d.common.noAccess} />;
   const [full, { data: orders }] = await Promise.all([
-    supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at, blocked, newsletter, locale, super").order("created_at", { ascending: false }).limit(1000),
+    supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at, blocked, newsletter, locale, super, team_scope").order("created_at", { ascending: false }).limit(1000),
     supabase.from("orders").select("user_id"),
   ]);
   const { data: privacy } = role === "admin" ? await supabase.from("privacy_requests" as never).select("*").order("created_at", { ascending: false }).limit(200) : { data: null };
@@ -25,7 +26,7 @@ export default async function AdminUsers({ params }: { params: Promise<{ locale:
     : full.data;
   const counts = (orders ?? []).reduce<Record<string, number>>((m, o) => (o.user_id ? ((m[o.user_id] = (m[o.user_id] ?? 0) + 1), m) : m), {});
   const s = role === "admin" ? await getSettings() : null;
-  const rows = (data ?? []).map((u) => ({ ...u, email: u.email ?? "", orders: counts[u.id] ?? 0 }));
+  const rows = (data ?? []).map((u) => ({ ...u, role: roleOf({ ...u, blocked: false }), email: u.email ?? "", orders: counts[u.id] ?? 0 }));
   const list = (
     <>
       {role === "admin" && <PrivacyRequests initial={(privacy as PrivacyRow[] | null) ?? []} />}

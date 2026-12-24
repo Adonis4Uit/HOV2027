@@ -1,4 +1,5 @@
 "use client";
+import { isTeam } from "@/lib/team";
 import type { Sign } from "@hov/astro/zodiac";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -39,7 +40,7 @@ export function AccountMenu() {
   const name = profile?.full_name || user.email || "";
   const initial = name.trim().charAt(0).toUpperCase();
   const venus = profile?.venus_sign as Sign | null;
-  const staff = profile && profile.role !== "customer";
+  const staff = isTeam(profile);
   return (
     <div ref={box} className="relative">
       <button

@@ -8,7 +8,9 @@
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { ALL_ROLES } from "@/lib/admin-i18n";
+import { setUserRole } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
+import { isScopeRole } from "@/lib/team";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { Link } from "@/i18n/navigation";
 import { useToast } from "./Toaster";
@@ -183,8 +185,10 @@ export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
                   <div className="flex flex-wrap gap-2">
                     <button type="button" className={btnPrimary} onClick={async () => {
                       setBusy("save");
-                      const r = await call({ action: "realUpdate", user: cur.id, name: f.name, email: f.email, locale: f.locale, ...(f.role !== cur.role ? { role: f.role } : {}) });
+                      const r = await call({ action: "realUpdate", user: cur.id, name: f.name, email: f.email, locale: f.locale });
+                      const rr = r?.ok && f.role !== cur.role ? await setUserRole(cur.id, f.role) : null;
                       setBusy("");
+                      if (rr && !rr.ok) { toast(rr.error === "self" ? t.self : rr.error, "error"); return; }
                       if (r?.ok) { setRows(rows.map((u) => (u.id === cur.id ? { ...u, full_name: f.name || null, email: f.email.trim().toLowerCase(), locale: f.locale, role: f.role } : u))); toast(t.saved, "ok"); }
                     }}>{t.save}</button>
                     <button type="button" className={btnGhost} onClick={async () => {
@@ -225,11 +229,14 @@ export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
           <div className="mt-5">
             <button type="button" className={btnPrimary} disabled={!!busy || !n.email.trim()} onClick={async () => {
               if (n.password && n.password.length < 8) { toast(t.shortPass, "error"); return; }
-              setBusy("new"); const r = await call({ action: "realCreate", ...n }); setBusy("");
+              setBusy("new"); const r = await call({ action: "realCreate", ...n, role: isScopeRole(n.role) ? "customer" : n.role });
+              const rr = r?.ok && isScopeRole(n.role) ? await setUserRole(String(r.id), n.role) : null;
+              setBusy("");
+              if (rr && !rr.ok) toast(rr.error, "error");
               if (r?.ok) {
                 toast(t.created, "ok");
                 setMade({ email: String(r.email), url: r.url ? String(r.url) : null, id: String(r.id) });
-                setRows([{ id: String(r.id), email: String(r.email), full_name: n.name || null, role: n.role, locale: n.locale, created_at: new Date().toISOString() }, ...rows]);
+                setRows([{ id: String(r.id), email: String(r.email), full_name: n.name || null, role: rr && !rr.ok ? "customer" : n.role, locale: n.locale, created_at: new Date().toISOString() }, ...rows]);
                 setN({ ...n, name: "", email: "", password: "" });
               }
             }}>{t.create}</button>

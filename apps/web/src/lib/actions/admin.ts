@@ -4,13 +4,14 @@ import type { Deck } from "@/lib/decks";
 import { revalidatePath } from "next/cache";
 import { ALL_ROLES, can, type ACCESS } from "@/lib/admin-i18n";
 import { getSession } from "@/lib/supabase/server";
+import { isScopeRole, roleOf, SCOPE_ROLES } from "@/lib/team";
 
 type Result = { ok: true; id?: string } | { ok: false; error: string };
 
 async function guard(section: keyof typeof ACCESS) {
   const { supabase, user, profile } = await getSession();
-  if (!user || !can(profile?.role, section)) return { ok: false as const, supabase };
-  return { ok: true as const, supabase, user, role: profile!.role as string };
+  if (!user || !can(roleOf(profile), section)) return { ok: false as const, supabase };
+  return { ok: true as const, supabase, user, role: roleOf(profile) };
 }
 
 /** Public pages are cached; refresh them all after a change. */
@@ -245,7 +246,7 @@ export async function setUserRole(id: string, role: string): Promise<Result> {
   if (!g.ok) return { ok: false, error: "forbidden" };
   if (!(ALL_ROLES as readonly string[]).includes(role)) return { ok: false, error: "role" };
   if (id === g.user.id && role !== "admin") return { ok: false, error: "self" };
-  const { error } = await g.supabase.from("profiles").update({ role }).eq("id", id);
+  const { error } = await g.supabase.from("profiles").update((isScopeRole(role) ? { role: "customer", team_scope: SCOPE_ROLES[role] } : { role, team_scope: null }) as never).eq("id", id);
   // Admins are made and changed only by the super administrator (database rule guard_profile_role).
   if (error) return { ok: false, error: /super only/.test(error.message) ? "Solo il super amministratore / Only the super administrator / Tylko super administratorka" : error.message };
   revalidatePath("/[locale]/admin/users", "page");

@@ -3,13 +3,16 @@ const it = {
   brand: "Studio",
   backToSite: "Torna al sito",
   nav: { files: "Gestione file", overview: "Panoramica", today: "Oggi", inbox: "Centro avvisi", stats: "Statistiche", site: "Editor del sito", menus: "Menu", theme: "Tema del sito", notices: "Avvisi a comparsa", zine: "Zine", help: "Centro assistenza", more: "Altre voci", sitemap: "Mappa del sito e SEO", sections: "Sezioni e moduli", discounts: "Sconti e referral", notifications: "Notifiche", emails: "Email", social: "Social", community: "Salotto", guides: "Guide", hovapp: "HOV APP", aieasy: "IA semplice", ai: "AI Venus Mini", aistudio: "AI Venus Studio", lab: "Venus Lab", plus: "Venus Plus", podcast: "Podcast e voce", extras: "Extra", categories: "Categorie", content: "Testi", media: "Immagini e video", oracle: "Oracolo", pages: "Pagine", products: "Capi", orders: "Ordini", readings: "Letture", reports: "Report di HOV", users: "Utenti", journal: "Journal", newsletter: "Newsletter", settings: "Impostazioni", legal: "Legale e cookie", news: "Novità", labtest: "Lab Test", venustraits: "Caratteristiche delle Veneri", paneleditor: "Editor del pannello" },
-  roles: { customer: "Venus User", moderator: "Moderatore", editor: "Redattore", shop_manager: "Shop manager", astrologer: "Astrologa", admin: "Admin", super: "Super amministratore" },
+  roles: { customer: "Venus User", moderator: "Moderatore", editor: "Redattore", shop_manager: "Shop manager", astrologer: "Astrologa", readings_only: "Solo letture", shop_only: "Solo negozio", social_only: "Solo social", admin: "Admin", super: "Super amministratore" },
   roleHelp: {
     customer: "Cliente del sito: ordini, profilo, letture.",
     moderator: "Gestisce ordini, letture e vede gli utenti.",
     editor: "Scrive e pubblica il Journal.",
     shop_manager: "Gestisce capi, foto e ordini.",
     astrologer: "Gestisce le letture a pagamento.",
+    readings_only: "Vede e gestisce solo le letture dei clienti.",
+    shop_only: "Vede solo capi, categorie e ordini.",
+    social_only: "Vede solo i post dei social.",
     admin: "Accesso completo, ruoli e impostazioni.",
   },
   status: {
@@ -77,13 +80,16 @@ const en: Dict = {
   brand: "Studio",
   backToSite: "Back to site",
   nav: { files: "File manager", overview: "Overview", today: "Today", inbox: "Notice centre", stats: "Statistics", site: "Site editor", menus: "Menus", theme: "Theme Site", notices: "Pop-up notices", zine: "Zine", help: "Help centre", more: "More below", sitemap: "Site map & SEO", sections: "Sections & modules", discounts: "Discounts & referrals", notifications: "Notifications", emails: "E-mails", social: "Social", community: "Salon", guides: "Guides", hovapp: "HOV APP", aieasy: "AI made simple", ai: "AI Venus Mini", aistudio: "AI Venus Studio", lab: "Venus Lab", plus: "Venus Plus", podcast: "Podcast & voice", extras: "Extras", categories: "Categories", content: "Texts", media: "Images and video", oracle: "Oracle", pages: "Pages", products: "Pieces", orders: "Orders", readings: "Readings", reports: "HOV reports", users: "Users", journal: "Journal", newsletter: "Newsletter", settings: "Settings", legal: "Legal & cookies", news: "What's new", labtest: "Lab Test", venustraits: "Venus features", paneleditor: "Admin Panel Editor" },
-  roles: { customer: "Venus User", moderator: "Moderator", editor: "Editor", shop_manager: "Shop manager", astrologer: "Astrologer", admin: "Admin", super: "Super administrator" },
+  roles: { customer: "Venus User", moderator: "Moderator", editor: "Editor", shop_manager: "Shop manager", astrologer: "Astrologer", readings_only: "Readings only", shop_only: "Shop only", social_only: "Social only", admin: "Admin", super: "Super administrator" },
   roleHelp: {
     customer: "Site customer: orders, profile, readings.",
     moderator: "Handles orders and readings, sees users.",
     editor: "Writes and publishes the Journal.",
     shop_manager: "Manages pieces, photos and orders.",
     astrologer: "Handles paid readings.",
+    readings_only: "Sees and handles only the clients' readings.",
+    shop_only: "Sees only pieces, categories and orders.",
+    social_only: "Sees only the social posts.",
     admin: "Full access, roles and settings.",
   },
   status: {
@@ -149,13 +155,16 @@ const pl: Dict = {
   brand: "Studio",
   backToSite: "Wróć do strony",
   nav: { files: "Menedżer plików", overview: "Podsumowanie", today: "Dziś", inbox: "Centrum powiadomień", stats: "Statystyki", site: "Edytor strony", menus: "Menu", theme: "Motyw strony", notices: "Powiadomienia wyskakujące", zine: "Zin", help: "Centrum pomocy", more: "Więcej niżej", sitemap: "Mapa strony i SEO", sections: "Sekcje i moduły", discounts: "Rabaty i polecenia", notifications: "Powiadomienia", emails: "E-maile", social: "Social", community: "Salon", guides: "Poradniki", hovapp: "HOV APP", aieasy: "AI w prostych słowach", ai: "AI Venus Mini", aistudio: "AI Venus Studio", lab: "Venus Lab", plus: "Venus Plus", podcast: "Podcast i głos", extras: "Dodatki", categories: "Kategorie", content: "Teksty", media: "Obrazy i wideo", oracle: "Wyrocznia", pages: "Strony", products: "Rzeczy", orders: "Zamówienia", readings: "Odczyty", reports: "Raporty HOV", users: "Użytkownicy", journal: "Journal", newsletter: "Newsletter", settings: "Ustawienia", legal: "Prawne i cookies", news: "Nowości", labtest: "Lab Test", venustraits: "Cechy Wenus", paneleditor: "Edytor panelu" },
-  roles: { customer: "Venus User", moderator: "Moderator", editor: "Redaktorka", shop_manager: "Shop manager", astrologer: "Astrolożka", admin: "Admin", super: "Super administratorka" },
+  roles: { customer: "Venus User", moderator: "Moderator", editor: "Redaktorka", shop_manager: "Shop manager", astrologer: "Astrolożka", readings_only: "Tylko odczyty", shop_only: "Tylko sklep", social_only: "Tylko social media", admin: "Admin", super: "Super administratorka" },
   roleHelp: {
     customer: "Klientka strony: zamówienia, profil, odczyty.",
     moderator: "Obsługuje zamówienia i odczyty, widzi użytkowników.",
     editor: "Pisze i publikuje Journal.",
     shop_manager: "Zarządza rzeczami, zdjęciami i zamówieniami.",
     astrologer: "Obsługuje płatne odczyty.",
+    readings_only: "Widzi i obsługuje tylko odczyty klientek.",
+    shop_only: "Widzi tylko rzeczy, kategorie i zamówienia.",
+    social_only: "Widzi tylko posty z social mediów.",
     admin: "Pełny dostęp, role i ustawienia.",
   },
   status: {
@@ -220,7 +229,7 @@ const pl: Dict = {
 export type AdminDict = Dict;
 export const adminDict = (locale: string): Dict => (locale === "pl" ? pl : locale === "en" ? en : it);
 
-export const ALL_ROLES = ["customer", "moderator", "editor", "shop_manager", "astrologer", "admin"] as const;
+export const ALL_ROLES = ["customer", "moderator", "editor", "shop_manager", "astrologer", "readings_only", "shop_only", "social_only", "admin"] as const;
 export type AppRole = (typeof ALL_ROLES)[number];
 
 /** Which dashboard sections each role may open (admins see everything). */
@@ -229,11 +238,11 @@ export const ACCESS: Record<string, AppRole[]> = {
   today: ["moderator", "editor", "shop_manager", "astrologer", "admin"],
   inbox: ["moderator", "editor", "shop_manager", "astrologer", "admin"],
   stats: ["editor", "shop_manager", "admin"],
-  products: ["shop_manager", "admin"],
-  categories: ["shop_manager", "admin"],
+  products: ["shop_manager", "shop_only", "admin"],
+  categories: ["shop_manager", "shop_only", "admin"],
   discounts: ["shop_manager", "admin"],
-  orders: ["shop_manager", "moderator", "admin"],
-  readings: ["astrologer", "moderator", "admin"],
+  orders: ["shop_manager", "moderator", "shop_only", "admin"],
+  readings: ["astrologer", "moderator", "readings_only", "admin"],
   reports: ["shop_manager", "admin"],
   users: ["moderator", "admin"],
   journal: ["editor", "admin"],
@@ -253,7 +262,7 @@ export const ACCESS: Record<string, AppRole[]> = {
   newsletter: ["moderator", "admin"],
   settings: ["admin"],
   emails: ["admin", "moderator", "shop_manager"],
-  social: ["editor", "shop_manager", "admin"],
+  social: ["editor", "shop_manager", "social_only", "admin"],
   community: ["moderator", "shop_manager", "admin"],
   guides: ["moderator", "editor", "shop_manager", "astrologer", "admin"],
   hovapp: ["shop_manager", "admin"],

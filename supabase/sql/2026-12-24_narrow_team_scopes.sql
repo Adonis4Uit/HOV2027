@@ -1,0 +1,7 @@
+-- Applied 24/12/2026 (migrations narrow_team_scopes, narrow_team_scopes_resend_mail). Idea 56: three narrow roles.
+-- The account keeps role = customer and gets profiles.team_scope (readings | shop | social); has_scope() opens only that part.
+-- Full text in supabase_migrations.schema_migrations; summary of what was created:
+--   profiles.team_scope + check; has_scope(text); guard_profile_role() (only an admin changes team_scope)
+--   policies: readings (select, update) · products (select, insert, update), product_categories (all), orders (select, update),
+--             order_items (select), storage media (insert) · social_posts (all), storage social (insert, update, delete)
+--   set_order_status(), admin_social_status(), resend_mail(): also for the matching scope

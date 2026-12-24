@@ -24,6 +24,9 @@ const ROLE_TONE: Record<string, string> = {
   editor: "bg-sky-100 text-sky-900 dark:bg-sky-500/20 dark:text-sky-200",
   astrologer: "bg-violet-100 text-violet-900 dark:bg-violet-500/20 dark:text-violet-200",
   moderator: "bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200",
+  readings_only: "bg-violet-50 text-violet-900 dark:bg-violet-500/10 dark:text-violet-200",
+  shop_only: "bg-emerald-50 text-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-200",
+  social_only: "bg-rose-50 text-rose-900 dark:bg-rose-500/10 dark:text-rose-200",
   customer: "bg-black/5 text-black/70 dark:bg-white/10 dark:text-white/70",
 };
 

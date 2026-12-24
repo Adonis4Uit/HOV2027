@@ -3001,3 +3001,22 @@ was added, plus search and filters (date added and other useful ones).
 - 51 `components/layout/UsefulBox.tsx`, Admin › Help `?tab=questions`. 52 `lib/admin-inbox.ts`, `components/admin/InboxCentre.tsx`, `/admin/inbox`, linked from the bell.
 - Checked: SQL in a rolled-back transaction as a client; all the screens with a simulated database at 390 and 1280 px, 0 errors.
   NOT checked: a real question answered by hov-ask (needs a member's session), real photos from a phone.
+
+**24/12 02:55 — owner (3 screenshots of /venus/gemini):** the palette of Gemini hurts his eyes: are those colours right? He wants a research on the web, then to
+see which ones Claude would choose. Measured (OKLCH chroma): Gemini mean 0.163, the highest of the twelve (next Leo 0.127, Sagittarius 0.098; most 0.03–0.08); Aquarius has one
+colour at 0.28. Shown to him: A (same hues, lowered) #C24C86 #E88B5C #E9D66B #3D5FA6; B, recommended (ink #2B4470, sky #8FB5DA, butter #F2DF96, raspberry #C65A7E);
+C (mint #BFDCCB, lavender #B9AEDB, lemon #EADB5A, blue #3B5FC0). WAIT for his choice, then change `GUIDE_PALETTE.gemini` and `PALETTES.gemini` (lib/venus-traits*.ts).
+
+**24/12 03:00 — owner (screenshot of matrix-destiny.com, date 30/04/1978):** his girlfriend says our Matrix is not calculated well and that this one is right. He wants:
+why some numbers differ, where our calculation comes from, a check against that site and other 10–20 sources, and maybe a matrix page organised like that site (ideas only, no texts or pictures copied).
+
+- 24/12 03:05, **Matrix, found and corrected**: (1) REAL MISTAKE in `destinyMatrix()` (lib/numerology.ts, since the first version): love and money used C+D instead of the balance
+  (C+E)+(D+E); wrong on about 9 dates out of 10 in the basic matrix, HOV APP, account, poster, couple, picture of the reports (Matrix Pro and the texts of the reports were right).
+  (2) `yearOf()` did not reduce the day first: now = `yearArcanum()`. (3) School of the small circles on the ancestors' diagonals: now «family» (corner + F+G+H+I), as
+  matrix-destiny.com; switch `matrixFamily` ON in code and in the database. (4) New points `family`, `common`. (5) `scripts/check-matrix.ts`: 32 points + 64 ages of 30.04.1978 equal to
+  the site's screenshot; basic and Pro equal on 36,525 days. (6) Couple: love and money from `couplePro`.
+- 24/12 03:05, **three narrow roles (idea 56)**: `lib/team.ts` (`roleOf`, `isTeam`), `profiles.team_scope`, SQL in `supabase/sql/2026-12-24_narrow_team_scopes.sql`; access tried in the database
+  with a rolled-back transaction (each scope sees only its part, cannot promote itself). NOT tried: a real person signed in with one of these roles.
+- **24/12 03:07 — owner:** explain everything about the matrix (what we had, sources, schools, why numbers differ). Build a NEW matrix in the style of the screenshot, nicer and complete with
+  all its details, in our style (basic, Pro, 3D); it replaces the present ones, which stay as the «classic» look, with a switch in the options. Also: the options in the dashboard must be easier to find
+  (search), not only from What's new.

@@ -10,6 +10,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import { getAdminNav } from "@/lib/admin-nav-server";
 import { getAdmin } from "@/lib/admin";
 import { gl } from "@/lib/gen";
+import { isScopeRole } from "@/lib/team";
 import { getSettings } from "@/lib/settings";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 
@@ -22,7 +23,9 @@ type Stats = {
 export default async function AdminOverview({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ home?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { supabase, profile, d, allowed } = await getAdmin();
+  const { supabase, profile, d, allowed, role } = await getAdmin();
+  // The narrow roles have no overview: they start from their own part.
+  if (isScopeRole(role)) return redirect({ href: `/admin/${(await getAdminNav()).sections[0] ?? ""}`, locale });
   // The first page chosen in Admin › Admin Panel Editor («home=1» = the Overview entry of the menu, always the overview).
   if (!(await searchParams).home) {
     const n = await getAdminNav();

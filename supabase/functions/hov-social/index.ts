@@ -25,8 +25,8 @@ async function allowed(req: Request): Promise<boolean> {
   if (!jwt) return false;
   const { data: u } = await db.auth.getUser(jwt);
   if (!u?.user) return false;
-  const { data: p } = await db.from("profiles").select("role").eq("id", u.user.id).maybeSingle();
-  return ["admin", "editor", "shop_manager"].includes(p?.role ?? "");
+  const { data: p } = await db.from("profiles").select("role, team_scope, blocked").eq("id", u.user.id).maybeSingle();
+  return ["admin", "editor", "shop_manager"].includes(p?.role ?? "") || (p?.role === "customer" && p?.team_scope === "social" && !p?.blocked);
 }
 
 function parse(raw: string) {

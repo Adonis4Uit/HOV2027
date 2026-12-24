@@ -8,13 +8,14 @@
  *   A day · B month · C digits of the year · D = A+B+C · E (centre) = A+B+C+D
  *   corners F = A+B · G = B+C · H = C+D · I = D+A (ancestral square)
  *   on every line from an outer point X to the centre: X2 = X+E, X1 = X+X2, X3 = X2+E (outside → inside: X, X1, X2, X3, E)
+ *   strength of the family = F+G+H+I; common strength = E + strength of the family (the two small circles beside the centre)
  *   money point = C2 + balance, love point = D2 + balance, where balance = C2 + D2
  *   purposes: sky = B+D, earth = A+C, personal = sky+earth; male = F+H, female = G+I, social = male+female;
  *   spiritual = personal+social; planetary = social+spiritual
  *   age line: A at 0, F 10, B 20, G 30, C 40, H 50, D 60, I 70 (back to A at 80); between two of them the middle
  *   (5 years) is their sum, then the quarters and eighths the same way: one arcanum every 1¼ years.
  */
-import { arcana } from "./numerology";
+import { arcana, yearArcanum } from "./numerology";
 
 export const OUTER = ["A", "B", "C", "D"] as const;
 export const CORNERS = ["F", "G", "H", "I"] as const;
@@ -24,6 +25,7 @@ export type ProKey =
   | "F" | "G" | "H" | "I"
   | "F1" | "F2" | "G1" | "G2" | "H1" | "H2" | "I1" | "I2"
   | "balance" | "money" | "love"
+  | "family" | "common"
   | "sky" | "earth" | "personal" | "male" | "female" | "social" | "spiritual" | "planetary";
 
 export type ProMatrix = Record<ProKey, number>;
@@ -37,7 +39,7 @@ export const ROLE: Record<ProKey, string> = {
   E: "centre",
   F: "father", F1: "father", F2: "father", H: "father", H1: "father", H2: "father",
   G: "mother", G1: "mother", G2: "mother", I: "mother", I1: "mother", I2: "mother",
-  balance: "balance", money: "moneyPoint", love: "lovePoint",
+  family: "family", common: "common", balance: "balance", money: "moneyPoint", love: "lovePoint",
   sky: "sky", earth: "earth", personal: "personal", male: "male", female: "female", social: "social", spiritual: "spiritual", planetary: "planetary",
 };
 
@@ -62,19 +64,20 @@ export function matrixPro(date: string): ProMatrix {
 }
 
 /**
- * Two schools for the small circles between the ancestral corners and the middle (F1, F2 … I1, I2). «centre» (most books and
- * calculators): corner + centre E. «family»: corner + strength of the family, the sum of the four corners. Everything else is
+ * Two schools for the small circles between the ancestral corners and the middle (F1, F2 … I1, I2). «centre»: corner + centre E
+ * (mind.university, axvii.ru, calcrio.com). «family», the choice of the house since 24/12/2026: corner + strength of the family, the
+ * sum of the four corners (matrix-destiny.com, mymatrix22.com, astrolloai.ru, destinymatrixreading.com, the public calculators). Everything else is
  * the same in both. Chosen in Admin › HOV APP › Features (matrixFamily); set by getSettings on the server and SiteUiProvider.
  */
-let SCHOOL: "centre" | "family" = "centre";
-export const setMatrixSchool = (family: boolean | undefined) => { SCHOOL = family ? "family" : "centre"; };
+let SCHOOL: "centre" | "family" = "family";
+export const setMatrixSchool = (family: boolean | undefined) => { SCHOOL = family === false ? "centre" : "family"; };
 
 /** The whole matrix from its five pillars (also used by the couple matrix, where the pillars are sums). */
 export function build({ A, B, C, D, E }: { A: number; B: number; C: number; D: number; E: number }): ProMatrix {
   const line = (X: number) => { const x2 = arcana(X + E); return { x1: arcana(X + x2), x2, x3: arcana(x2 + E) }; };
   const a = line(A), b = line(B), c = line(C), d = line(D);
   const F = arcana(A + B), G = arcana(B + C), H = arcana(C + D), I = arcana(D + A);
-  const mid = SCHOOL === "family" ? arcana(F + G + H + I) : E;
+  const family = arcana(F + G + H + I), mid = SCHOOL === "family" ? family : E;
   const corner = (X: number) => { const x2 = arcana(X + mid); return { x1: arcana(X + x2), x2 }; };
   const f = corner(F), g = corner(G), h = corner(H), i = corner(I);
   const balance = arcana(c.x2 + d.x2);
@@ -85,6 +88,7 @@ export function build({ A, B, C, D, E }: { A: number; B: number; C: number; D: n
     A, B, C, D, E,
     A1: a.x1, A2: a.x2, A3: a.x3, B1: b.x1, B2: b.x2, B3: b.x3, C1: c.x1, C2: c.x2, C3: c.x3, D1: d.x1, D2: d.x2, D3: d.x3,
     F, G, H, I, F1: f.x1, F2: f.x2, G1: g.x1, G2: g.x2, H1: h.x1, H2: h.x2, I1: i.x1, I2: i.x2,
+    family, common: arcana(E + family),
     balance, money: arcana(c.x2 + balance), love: arcana(d.x2 + balance),
     sky, earth, personal, male, female, social, spiritual, planetary: arcana(social + spiritual),
   };
@@ -146,8 +150,7 @@ export function codeOf(m: ProMatrix): { repeated: { n: number; times: number }[]
 
 /** Personal year in the matrix: day + month + that year's digits (the arcanum of the year). */
 export function yearOf(date: string, year: number): number {
-  const [, mo, d] = date.split("-").map(Number) as [number, number, number];
-  return arcana(d + mo + String(year).split("").reduce((s, x) => s + Number(x), 0));
+  return yearArcanum(date, year);
 }
 
 /** Age in completed years on a day (defaults to today). */

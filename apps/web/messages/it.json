@@ -7377,6 +7377,14 @@
       "planetary": {
         "title": "Scopo planetario",
         "text": "Il cerchio più ampio: ciò che porti al mondo."
+      },
+      "family": {
+        "title": "Forza della famiglia",
+        "text": "La somma dei quattro angoli del quadrato degli antenati: ciò che le due famiglie ti danno insieme, come sostegno."
+      },
+      "common": {
+        "title": "Forza comune",
+        "text": "Il tuo centro e la forza della famiglia insieme: l'energia su cui appoggiarti quando tutto il resto vacilla."
       }
     },
     "chakras": {

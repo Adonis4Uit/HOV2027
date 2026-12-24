@@ -1,4 +1,5 @@
 "use client";
+import { couplePro } from "@/lib/matrix-pro";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useBirth } from "@/components/auth/useBirth";
@@ -29,7 +30,9 @@ export function MatrixCompat() {
   const res = shown ? (() => {
     const ma = destinyMatrix(shown[0]);
     const mb = destinyMatrix(shown[1]);
-    return { ma, mb, pair: arcana(ma.core + mb.core), love: arcana(ma.love + mb.love), money: arcana(ma.money + mb.money) };
+    // The couple's line is built from the couple's own pillars, as in Matrix Pro.
+    const couple = couplePro(shown[0], shown[1]);
+    return { ma, mb, pair: arcana(ma.core + mb.core), love: couple.love, money: couple.money };
   })() : null;
   return (
     <div className="relative overflow-hidden border border-hairline">

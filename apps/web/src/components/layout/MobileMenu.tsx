@@ -1,4 +1,5 @@
 "use client";
+import { isTeam } from "@/lib/team";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -65,7 +66,7 @@ export function MobileMenu({
   const { user, profile } = useAuth();
   const tm = useTranslations("AccountMenu");
   const locale = useLocale();
-  const staff = !!profile && profile.role !== "customer";
+  const staff = isTeam(profile);
   const { hovApp, userMenu } = useSiteUi();
   const um = userMenu ?? USER_MENU_DEFAULT;
   const [mounted, setMounted] = useState(false);

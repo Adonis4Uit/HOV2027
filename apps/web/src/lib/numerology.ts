@@ -43,9 +43,11 @@ export function destinyMatrix(date: string): Matrix {
   const G = arcana(B + C);
   const H = arcana(C + D);
   const I = arcana(D + A);
-  const cd = arcana(C + D);
+  // The love and money line: the points next to the centre on D and C, their sum (the balance), then each point + the balance.
+  // Same numbers as matrixPro() in lib/matrix-pro.ts (checked for every day from 1930 to 2030, scripts/check-matrix.ts).
   const de = arcana(D + E);
   const ce = arcana(C + E);
+  const balance = arcana(ce + de);
   const sky = arcana(B + D);
   const earth = arcana(A + C);
   const personal = arcana(sky + earth);
@@ -62,8 +64,8 @@ export function destinyMatrix(date: string): Matrix {
     motherAncestry: G,
     fatherKarma: H,
     motherKarma: I,
-    love: arcana(de + cd),
-    money: arcana(ce + cd),
+    love: arcana(de + balance),
+    money: arcana(ce + balance),
     sky,
     earth,
     personal,

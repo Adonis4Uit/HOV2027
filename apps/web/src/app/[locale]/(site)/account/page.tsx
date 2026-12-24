@@ -1,3 +1,4 @@
+import { isTeam } from "@/lib/team";
 import { lightImg } from "@/lib/light-img";
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import { getOracleHelpers } from "@/lib/oracle";
@@ -68,7 +69,7 @@ export default async function AccountOverview({ params, searchParams }: { params
   const tyr = await getTranslations("MyYear");
   const tpo = await getTranslations("Scenes2.portal");
   const firstName = String(profile?.full_name ?? "").trim().split(" ")[0];
-  const staff = profile?.role && profile.role !== "customer";
+  const staff = isTeam(profile);
   // «My profile as PDF»: the sky, the numbers and the matrix in one document (idea 50).
   const tst = await getTranslations("Style");
   const tm = await getTranslations("Matrix.points");

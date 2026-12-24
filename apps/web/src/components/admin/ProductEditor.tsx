@@ -1,4 +1,6 @@
 "use client";
+import { isScopeRole, roleOf } from "@/lib/team";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { NumInput } from "@/components/ui/NumInput";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useEffect, useMemo, useState, useTransition } from "react";
@@ -33,6 +35,8 @@ export function ProductEditor({
   eurRate?: number;
   categories: { slug: string; label: string }[];
 }) {
+  // «Shop only» has neither the AI nor the notices to the members.
+  const narrow = isScopeRole(roleOf(useAuth().profile));
   const [p, setP] = useState<ProductInput>(initial);
   const [eurManual, setEurManual] = useState(initial.price_eur != null);
   const [msg, setMsg] = useState("");
@@ -99,7 +103,7 @@ export function ProductEditor({
           <ImageUploader value={p.images} onChange={(v) => set("images", v)} folder="products" labels={{ upload: d.common.upload, uploading: d.common.uploading, help: t.imagesHelp, setCover: t.setCover, dropHere: t.dropHere }} />
         </Card>
 
-        <PhotoFill p={p} onApply={(x) => { setMsg(""); setP((s) => ({ ...s, ...x })); }} categories={categories} signNames={signNames} />
+        {!narrow && <PhotoFill p={p} onApply={(x) => { setMsg(""); setP((s) => ({ ...s, ...x })); }} categories={categories} signNames={signNames} />}
 
         <Card title={t.sDetails}>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -341,6 +345,7 @@ const VL = {
 };
 
 function VelvetCard({ p, set }: { p: ProductInput; set: <K extends keyof ProductInput>(k: K, v: ProductInput[K]) => void }) {
+  const narrow = isScopeRole(roleOf(useAuth().profile));
   const loc = useLocale();
   const L = VL[(loc in VL ? loc : "en") as keyof typeof VL];
   const toast = useToast();
@@ -383,7 +388,7 @@ function VelvetCard({ p, set }: { p: ProductInput; set: <K extends keyof Product
             </Field>
           </>
         )}
-        <div className="border-t border-black/10 pt-4 dark:border-white/10">
+        {!narrow && <div className="border-t border-black/10 pt-4 dark:border-white/10">
           <p className="text-sm">{L.alerts}</p>
           <p className="mt-1 text-[11px] text-black/45 dark:text-white/45">{L.alertsHint}</p>
           {p.id && p.status === "available" ? (
@@ -404,7 +409,7 @@ function VelvetCard({ p, set }: { p: ProductInput; set: <K extends keyof Product
           ) : (
             <p className="mt-3 text-xs text-black/45 dark:text-white/45">{L.save}</p>
           )}
-        </div>
+        </div>}
       </div>
     </Card>
   );

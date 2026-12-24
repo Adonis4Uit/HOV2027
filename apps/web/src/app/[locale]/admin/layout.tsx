@@ -7,6 +7,7 @@ import { redirect } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { getAdminNav } from "@/lib/admin-nav-server";
 import { getSettings } from "@/lib/settings";
+import { isScopeRole } from "@/lib/team";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Studio · House of Venus", robots: { index: false, follow: false } };
@@ -23,7 +24,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
   const st = await getSettings();
   const { sections, names, off, bound, isSuper, shared, mine } = await getAdminNav();
   // The AI helper exists only with the AI total, the AI in the dashboard and its own switch on.
-  const aiHelp = st.ai.on !== false && st.ai.adminSite !== false && st.features.aiHelper !== false && (!bound || !off.includes("ai"));
+  const aiHelp = !isScopeRole(role) && st.ai.on !== false && st.ai.adminSite !== false && st.features.aiHelper !== false && (!bound || !off.includes("ai"));
   return (
     <AdminShell notices={st.notices} sections={sections} hidden={isSuper && !bound ? off : []} blocked={bound ? off : []} cfg={mine ?? shared} d={{ nav: names, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
       {children}

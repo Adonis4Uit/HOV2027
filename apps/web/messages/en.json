@@ -7377,6 +7377,14 @@
       "planetary": {
         "title": "Planetary purpose",
         "text": "The widest circle: what you bring to the world."
+      },
+      "family": {
+        "title": "Strength of the family",
+        "text": "The sum of the four corners of the ancestral square: what both families give you together, as support."
+      },
+      "common": {
+        "title": "Common strength",
+        "text": "Your centre and the strength of the family together: the energy to lean on when everything else sways."
       }
     },
     "chakras": {

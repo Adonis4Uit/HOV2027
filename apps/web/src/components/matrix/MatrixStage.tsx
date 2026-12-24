@@ -30,6 +30,7 @@ const POS: Partial<Record<ProKey, [number, number, number]>> = (() => {
   }
   const c2 = p.C2!, d2 = p.D2!;
   const bal: [number, number, number] = [(c2[0] + d2[0]) / 2 + 18, (c2[1] + d2[1]) / 2 + 18, 34];
+  p.family = [C + 33, C, 46]; p.common = [C + 53, C, 44];
   p.balance = bal;
   p.money = [(c2[0] + bal[0]) / 2 + 22, (c2[1] + bal[1]) / 2 - 4, 30];
   p.love = [(d2[0] + bal[0]) / 2 - 4, (d2[1] + bal[1]) / 2 + 22, 30];
@@ -39,7 +40,7 @@ const BIG = new Set<ProKey>(["A", "B", "C", "D", "E", "F", "G", "H", "I"]);
 /** One colour for each line, so a path reads at a glance. */
 const LINE_COLOUR: Record<string, string> = { personality: "#E8C547", talent: "#9B6BFF", money: "#3FBF7F", karma: "#D9463B", love: "#F07BA8", father: "#4B8BFF", mother: "#3FB6E0", heart: "#F08A3C", work: "#C6A15B" };
 /** The order the points light up in the opening animation: centre, the cross, the square, then the inner points. */
-const ORDER: ProKey[] = ["E", "A", "B", "C", "D", "F", "G", "H", "I", "A1", "B1", "C1", "D1", "F1", "G1", "H1", "I1", "A2", "B2", "C2", "D2", "F2", "G2", "H2", "I2", "A3", "B3", "C3", "D3", "balance", "money", "love"];
+const ORDER: ProKey[] = ["E", "family", "common", "A", "B", "C", "D", "F", "G", "H", "I", "A1", "B1", "C1", "D1", "F1", "G1", "H1", "I1", "A2", "B2", "C2", "D2", "F2", "G2", "H2", "I2", "A3", "B3", "C3", "D3", "balance", "money", "love"];
 
 /**
  * The Venus Matrix full screen: a 3D octagram (real projection, pivot on the centre) you tilt by dragging (or that turns slowly by itself), points

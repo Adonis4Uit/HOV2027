@@ -35,6 +35,8 @@ const POS: Partial<Record<ProKey, [number, number]>> = (() => {
   }
   const c2 = p.C2!, d2 = p.D2!;
   const bal: [number, number] = [(c2[0] + d2[0]) / 2 + 18, (c2[1] + d2[1]) / 2 + 18];
+  // The strength of the family and the common strength, beside the centre.
+  p.family = [C + 33, C]; p.common = [C + 53, C];
   p.balance = bal;
   p.money = [(c2[0] + bal[0]) / 2 + 22, (c2[1] + bal[1]) / 2 - 4];
   p.love = [(d2[0] + bal[0]) / 2 - 4, (d2[1] + bal[1]) / 2 + 22];
@@ -201,7 +203,7 @@ function Octagram({ m, sel, onSel }: { m: ProMatrix; sel: ProKey; onSel: (k: Pro
       {(Object.keys(POS) as ProKey[]).map((k) => {
         const [x, y] = p(k);
         const big = BIG.has(k);
-        const r = k === "E" ? 22 : big ? 16 : 11;
+        const r = k === "E" ? 22 : big ? 16 : k === "family" || k === "common" ? 9.5 : 11;
         const on = sel === k;
         return (
           <g key={k} role="button" tabIndex={0} aria-label={`${k} ${m[k]}`} onClick={() => onSel(k)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSel(k)} className="cursor-pointer outline-none">

@@ -1,4 +1,5 @@
 "use client";
+import { isTeam } from "@/lib/team";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -21,7 +22,7 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
   useEffect(() => setOpen(false), [path]);
   const router = useRouter();
   const { signOut, profile } = useAuth();
-  const staff = !!profile && profile.role !== "customer";
+  const staff = isTeam(profile);
   // The strip follows where you are: the open tab is brought into view (at once on arrival, gliding after).
   const nav = useRef<HTMLElement>(null);
   const moved = useRef(false);

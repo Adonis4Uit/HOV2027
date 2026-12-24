@@ -258,7 +258,7 @@ export async function getSettings(): Promise<SiteSettings> {
     // The palettes of the signs, for everything that reads PALETTES and COLOURS on the server.
     const venusTraits = normalizeTraits(m.venus_traits);
     setTints(tintsOf(venusTraits));
-    setMatrixSchool((m.features as Record<string, unknown> | undefined)?.matrixFamily === true);
+    setMatrixSchool((m.features as Record<string, unknown> | undefined)?.matrixFamily !== false);
     return aiGate({
       shopEnabled: m.shop_enabled !== false,
       announcement: (m.announcement as Announcement) ?? DEFAULT_SETTINGS.announcement,

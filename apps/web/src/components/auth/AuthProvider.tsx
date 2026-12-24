@@ -59,7 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
     const { data } = await supabaseBrowser()
       .from("profiles")
-      .select("id, email, full_name, role, super, venus_sign, sun_sign, theme, birth_date, birth_time, birth_city_id, birth_city_name, birth_tz, mobile_nav")
+      .select("id, email, full_name, role, team_scope, super, venus_sign, sun_sign, theme, birth_date, birth_time, birth_city_id, birth_city_name, birth_tz, mobile_nav")
       .eq("id", u.id)
       .single();
     // Paused accounts (column added by the user_flags migration; ignored if it is not there yet).
@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (data && !(data as Profile).birth_date && m?.birth_date) {
       const r = await saveAstroProfile({ date: m.birth_date, time: m.birth_time ?? undefined, cityId: m.birth_city_id ?? null, cityName: m.birth_city_name ?? undefined });
       if (r.ok) {
-        const { data: fresh } = await supabaseBrowser().from("profiles").select("id, email, full_name, role, super, venus_sign, sun_sign, theme, birth_date, birth_time, birth_city_id, birth_city_name, birth_tz, mobile_nav").eq("id", u.id).single();
+        const { data: fresh } = await supabaseBrowser().from("profiles").select("id, email, full_name, role, team_scope, super, venus_sign, sun_sign, theme, birth_date, birth_time, birth_city_id, birth_city_name, birth_tz, mobile_nav").eq("id", u.id).single();
         if (fresh) setProfile((p) => ({ ...(p ?? {}), ...(fresh as Profile) }));
       }
     }

@@ -2,6 +2,7 @@
 import { createClient as sb } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import { getSession } from "@/lib/supabase/server";
+import { roleOf } from "@/lib/team";
 
 const anon = () => sb(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 const okKeys = new Map<string, number>();
@@ -22,11 +23,11 @@ export async function signOk(path: string, exp: number, sig: string) {
   return data === true;
 }
 
-/** Staff who may manage files (admin, shop manager, editor); `hovappOnly` for the shop manager in the app admin. */
-export async function staff() {
+/** Staff who may manage files (admin, shop manager, editor); «Shop only» may just upload the photos of a piece (`upload`); `hovappOnly` for the shop manager in the app admin. */
+export async function staff(upload = false) {
   const { supabase, user, profile } = await getSession();
-  const role = profile?.role as string | undefined;
-  if (!user || !role || !["admin", "shop_manager", "editor"].includes(role)) return null;
+  const role = roleOf(profile);
+  if (!user || !role || !(["admin", "shop_manager", "editor"].includes(role) || (upload && role === "shop_only"))) return null;
   return { supabase, user, role };
 }
 

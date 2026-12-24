@@ -6,6 +6,10 @@
 
 ## ADESSO (sì di Adonis del 24/12 ore 02:30)
 
+- [ ] N16. (24/12 03:07) Dashboard: tutte le opzioni e gli interruttori in un posto solo, con ricerca e gruppi.
+- [ ] N15. (24/12 03:07) Matrice nuova e completa (età intorno, colori dei chakra, linee, denaro e amore, carta della salute) nel nostro stile per base, Pro e 3D; quelle di prima restano come «classica» con interruttore.
+- [ ] N14. (24/12 03:00) Matrice: confronto con matrix-destiny.com (30/04/1978) e altre 10–20 fonti, spiegare le differenze, correggere; pagina matrice più completa.
+- [ ] N13. (24/12 02:55) Palette dei Gemelli troppo accesa: ricerca fatta, tre proposte mostrate, aspetto la scelta di Adonis.
 - [x] (24/12) N12. Admin › Novità: ricerca e filtri (data di aggiunta, zona, si può spegnere o no, acceso/spento, dove) e dentro TUTTO il nuovo, anche ciò che non si spegne.
 - [x] (24/12) 33 e 47: richieste di lettura dal vivo e di report stampato (prezzo e tipografia li decide Adonis).
 - [x] (24/12) 37 e 41: quando hai indossato un capo, cura, outfit del giorno.

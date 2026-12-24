@@ -1,3 +1,4 @@
+import { roleOf } from "@/lib/team";
 import type { Sign } from "@hov/astro/zodiac";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -55,7 +56,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
       <Link href="/admin/users" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {t.back}</Link>
       <PageHead
         title={p.full_name || p.email || "—"}
-        lead={`${p.email ?? ""} · ${d.roles[p.role as keyof typeof d.roles] ?? p.role}`}
+        lead={`${p.email ?? ""} · ${d.roles[roleOf(p) as keyof typeof d.roles] ?? p.role}`}
         action={p.email ? <a href={`mailto:${p.email}`} className="inline-flex h-10 items-center gap-2 rounded-md border border-black/10 px-4 text-sm hover:bg-black/[0.04] dark:border-white/15"><Icon name="mail" className="h-4 w-4" /> {t.mail}</a> : undefined}
       />
 
