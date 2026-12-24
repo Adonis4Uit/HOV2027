@@ -129,7 +129,7 @@ export function HeroInteractive({
           style={image.focus ? { objectPosition: image.focus } : undefined}
         />
         {image.video && <HeroVideo src={image.video} focus={image.focus} />}
-        <div className="hov-grain absolute inset-0 opacity-[0.07]" />
+        <div className="hov-grain absolute max-md:hidden inset-0 opacity-[0.07]" />
         {/* Left fade blends the photo into the type column; bottom fade keeps the form legible on mobile. */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#0C0B0D] via-[#0C0B0D]/40 to-transparent md:via-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/70 to-transparent md:inset-x-0 md:top-auto md:h-1/3 md:via-[#0C0B0D]/30" />
@@ -138,7 +138,7 @@ export function HeroInteractive({
             venusLongitude={lon}
             activeSign={result?.sign ?? now.sign}
             labels={labels}
-            className="absolute top-1/2 left-1/2 w-[120%] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#EDE6DA]/30 mix-blend-screen md:w-[95%] md:text-[#EDE6DA]/55"
+            className="absolute top-1/2 left-1/2 w-[120%] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#EDE6DA]/30 md:mix-blend-screen md:w-[95%] md:text-[#EDE6DA]/55"
           />
         </div>
         <p className="absolute right-6 bottom-6 hidden font-mono text-[10px] tracking-widest text-[#EDE6DA]/50 uppercase md:block">

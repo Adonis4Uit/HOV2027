@@ -104,6 +104,7 @@ export function BagDrawer() {
                 <span className="font-mono text-lg">{formatMoney(total, currency, locale)}</span>
               </div>
               {joined && joined.kind !== "soon" && <p className="mt-2 flex items-baseline justify-between gap-4 text-[15px] text-plum dark:text-gold"><span>{joined.kind === "look" ? tt("line", { n: joined.n, p: joined.percent }) : tc("capsule", { n: joined.n, sign: ts(joined.sign as "aries") })}</span><span className="shrink-0 font-mono">−{formatMoney(joined.amount, currency, locale)}</span></p>}
+              {joined && joined.kind !== "soon" && <p className="mt-2 flex items-baseline justify-between gap-4 border-t border-hairline pt-3"><span className="text-[11px] tracking-[0.24em] uppercase">{tt("after")}</span><span className="shrink-0 font-mono text-lg">{formatMoney(total - joined.amount, currency, locale)}</span></p>}
               {joined?.kind === "soon" && <p className="mt-2 text-[14px] leading-relaxed text-muted">{tt("soon", { n: joined.missing, p: joined.percent })}</p>}
               <p className="mt-2 text-[14px] leading-relaxed text-muted">{t("note")}</p>
               <BagKeepBox keep={keep} />

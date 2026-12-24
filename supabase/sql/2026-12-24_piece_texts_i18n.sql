@@ -88,4 +88,16 @@ with t(slug, x) as (
 update public.products p set i18n = jsonb_build_object('lang', 'en', 'check', jsonb_build_array('pl', 'it')) || t.x
 from t where p.slug = t.slug and not (p.i18n ? 'pl' or p.i18n ? 'it');
 
+-- ---------------------------------------------------------------------------------------------------------------------------
+-- Security (found on 24/12/2026 with the Supabase advisors): two internal functions could be called from outside with the
+-- public key. With `notify` anyone who knew a member's id could have put a made-up message, with a link, among her
+-- notifications; with `admin_event` a line in the dashboard's list. Only the database and the server may call them now
+-- (every function that uses them runs as the owner of the database, so nothing else changes). No made-up message was found.
+revoke execute on function public.notify(uuid, text, jsonb, jsonb, text, text) from public, anon, authenticated;
+revoke execute on function public.admin_event(text, text, text) from public, anon, authenticated;
+grant execute on function public.notify(uuid, text, jsonb, jsonb, text, text) to service_role;
+grant execute on function public.admin_event(text, text, text) to service_role;
+alter function public.hov_replace_all(text, jsonb) set search_path = '';
+alter function public.sign_name(text, text) set search_path = '';
+
 select 'OK: i testi dei capi sono in tre lingue' as risultato, count(*) filter (where i18n ? 'pl' and i18n ? 'it') as capi_pronti, count(*) as capi_in_tutto from public.products;

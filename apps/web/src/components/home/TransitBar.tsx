@@ -13,7 +13,6 @@ export async function TransitBar() {
   const n = await getTranslations("Signs");
   const v = venusNow();
   const shopOn = (await getSettings()).shopEnabled;
-  const units = { d: "d", h: "h", m: "m", s: "s" };
   return (
     <div className="border-b border-hairline bg-ink text-bg">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 hov-x py-2 text-[9px] tracking-[0.14em] uppercase sm:gap-8 sm:py-2.5 sm:text-[11px] sm:tracking-[0.2em]">
@@ -31,8 +30,8 @@ export async function TransitBar() {
               <span aria-hidden>→</span>
               <SignGlyph sign={v.nextSign as Sign} className="h-3 w-3" title={n(v.nextSign)} />
             </span>
-            <Countdown to={v.nextDate} units={units} compact className="font-mono tracking-normal tabular-nums md:hidden" />
-            <Countdown to={v.nextDate} units={units} className="hidden font-mono tabular-nums md:inline" />
+            <Countdown to={v.nextDate} compact className="font-mono tracking-normal tabular-nums md:hidden" />
+            <Countdown to={v.nextDate} className="hidden font-mono tabular-nums md:inline" />
           </Link>
         )}
       </div>

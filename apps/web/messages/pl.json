@@ -15681,6 +15681,7 @@
     "kind": "Cena całego looku",
     "add": "Razem {price} zamiast {was}",
     "line": "Cały look · {n} różne rodzaje · −{p}%",
-    "soon": "{n, plural, one {Jeszcze jedna rzecz innego rodzaju} few {Jeszcze # rzeczy innego rodzaju} other {Jeszcze # rzeczy innego rodzaju}} i cały look kosztuje {p}% mniej."
+    "soon": "{n, plural, one {Jeszcze jedna rzecz innego rodzaju} few {Jeszcze # rzeczy innego rodzaju} other {Jeszcze # rzeczy innego rodzaju}} i cały look kosztuje {p}% mniej.",
+    "after": "Po rabacie"
   }
 }

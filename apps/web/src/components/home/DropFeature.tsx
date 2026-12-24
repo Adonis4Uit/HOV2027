@@ -45,7 +45,7 @@ export async function DropFeature() {
               {t("opens")} · {date.toLocaleDateString(locale, { day: "2-digit", month: "short", year: "numeric", timeZone: "Europe/Warsaw" })}
             </p>
             <p className="mt-3 text-3xl md:text-4xl">
-              <Countdown to={v.nextDate} units={{ d: "d", h: "h", m: "m", s: "s" }} />
+              <Countdown to={v.nextDate} />
             </p>
             <Button href="/drops" variant="outline" className="mt-10 border-[#F4EFE6] hover:bg-[#F4EFE6] hover:text-plum">
               {t("cta")}

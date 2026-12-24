@@ -41,7 +41,7 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
         {settings.features.siteTour !== false && <p className="mb-8 text-center"><TourButton className="min-h-12 rounded-full border border-gold px-7 text-[15px] transition-colors hover:bg-gold/15" /></p>}
         <HelpCentre
           cats={cats}
-          labels={{ search: t("search"), all: t("all"), empty: t("empty"), helpful: t("helpful"), yes: t("yes"), no: t("no"), thanks: t("thanks"), copy: t("copy"), copied: t("copied"), results: t("results") }}
+          labels={{ search: t("search"), all: t("all"), empty: t("empty"), helpful: t("helpful"), yes: t("yes"), no: t("no"), thanks: t("thanks"), copy: t("copy"), copied: t("copied"), results: t.raw("results") as string }}
         />
         {help.contact && (
           <div className="mx-auto mt-16 max-w-3xl rounded-2xl border border-current/10 p-8 text-center md:p-12">

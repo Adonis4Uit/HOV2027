@@ -21,7 +21,7 @@ export async function FlashAuction({ locale, className }: { locale: string; clas
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2 text-[10px] tracking-[0.24em] text-[#B4442F] uppercase dark:text-[#E07A4E]"><span className="h-2 w-2 animate-ping rounded-full bg-current" /> {t("kicker")}</span>
           <span className="mt-1 block truncate font-display text-xl leading-tight">{a.title}</span>
-          <span className="mt-0.5 block text-[12px] text-muted">{t("from", { price: fmt.format(a.start_price) })} · <Countdown to={a.ends_at} units={{ d: "d", h: "h", m: "m", s: "s" }} compact /></span>
+          <span className="mt-0.5 block text-[12px] text-muted">{t("from", { price: fmt.format(a.start_price) })} · <Countdown to={a.ends_at} compact /></span>
         </span>
         <span className="hidden shrink-0 text-[10px] tracking-[0.22em] uppercase group-hover:text-[#B4442F] sm:block">{t("cta")} →</span>
       </Link>

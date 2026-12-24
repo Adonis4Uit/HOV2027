@@ -19,15 +19,18 @@
 
 - [x] N38. (24/12 18:10, trovato controllando il sito) Scegliendo € i capi dello shop restavano in zł: ora i prezzi seguono la moneta scelta ovunque (schede, capo, vetrine, ricerca, tarocchi, pianeti, offerte, filtri, app)
 
-- [ ] N39. (sì di Adonis 24/12 18:58) Testi dei capi in tre lingue: **codice pronto il 24/12 alle 19:40**; manca un passo di Adonis: lanciare in Supabase › SQL Editor il file `supabase/sql/2026-12-24_piece_texts_i18n.sql` e scrivere «fatto». Poi rileggere le traduzioni polacche e italiane dei 15 capi (Admin › Capi › «Testi da completare»). Guida: `docs/it/NEGOZIO-E-CLUB.md`.
+- [ ] N39. (sì di Adonis 24/12 18:58) Testi dei capi in tre lingue: **codice pronto il 24/12 alle 19:05**; manca un passo di Adonis: lanciare in Supabase › SQL Editor il file `supabase/sql/2026-12-24_piece_texts_i18n.sql` e scrivere «fatto». Poi rileggere le traduzioni polacche e italiane dei 15 capi (Admin › Capi › «Testi da completare»). Guida: `docs/it/NEGOZIO-E-CLUB.md`.
 - [x] N40. (24/12, trovato lavorando a N39) «Visti di recente» si cancellava da solo quando il cliente accettava le statistiche; nelle email «un capo per la tua Venere» e «promemoria della borsa» usciva il prezzo pieno anche con il saldo.
 - [x] N41. (24/12 19:15, trovato nel registro di pubblicazione) Astrologia › Due oroscopi a confronto: al posto di «Coppia, Amicizia, Famiglia, Lavoro» uscivano nomi in codice dal pomeriggio del 24/12. Corretto, con un controllo automatico nuovo da fare prima di ogni pubblicazione.
+- [ ] N42. (24/12 19:50, trovato controllando la sicurezza) Due funzioni interne del database si potevano chiamare da fuori: qualcuno avrebbe potuto mettere un messaggio finto tra le notifiche di un'iscritta. Nessun caso trovato. La correzione è **nello stesso file SQL di N39** (la versione delle 19:50 sostituisce la prima).
+- [x] N43. (24/12 19:45) Giro di tutte le 354 pagine del sito in cerca di errori: corretto il Centro assistenza (la riga «Risposte trovate»), i conti alla rovescia («g» per i giorni in italiano, niente «0d»), gli articoli davanti alle percentuali («l'8%»); nella borsa la riga «Con lo sconto»; pagine subito pronte anche se il database non risponde; copertina della Home più leggera sul telefono.
 
 **Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43
 
 **Da provare (Adonis, con il suo accesso o il telefono)** — guida: `docs/it/NEGOZIO-E-CLUB.md`
 - [ ] Account › Club: i regali di livello (codice e Venus Points); Account › Impostazioni: tema, carattere, emblema del segno come foto
-- [ ] Borsa: la casella «ricordamelo per email» (con l'accesso) e il look completo con tre capi di tipo diverso
+- [ ] Borsa: la casella «ricordamelo per email» (con l'accesso)
+- [x] (24/12, provato dal vivo in tre lingue) Borsa: il look completo con tre capi di tipo diverso, −8%
 - [ ] Matrice › Le domande della tua matrice: scrivi una risposta e ritrovala nel Diario
 - [ ] Report: «Un anno dopo» con lo sconto del 20%; Admin › Letture: le statistiche di chi scrive; Admin › Report di HOV › Qualità
 - [ ] «La mia Venere» nell'account; foto caricata nel lookbook; salvataggi in 3D e interattivi, Astro…, menu, retro delle carte

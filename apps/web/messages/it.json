@@ -1152,8 +1152,8 @@
     },
     "referral": {
       "kicker": "Invita le amiche",
-      "title": "Regala il {friend}%, ricevi il {owner}%.",
-      "lead": "Condividi il tuo codice: le tue amiche hanno il {friend}% sul primo capo, e tu ricevi un codice del {owner}% quando il loro ordine è pagato.",
+      "title": "Regala {friend, select, 8 {l'8} 11 {l'11} other {il {friend}}}%, ricevi {owner, select, 8 {l'8} 11 {l'11} other {il {owner}}}%.",
+      "lead": "Condividi il tuo codice: le tue amiche hanno {friend, select, 8 {l'8} 11 {l'11} other {il {friend}}}% sul primo capo, e tu ricevi un codice da −{owner}% quando il loro ordine è pagato.",
       "copy": "Copia",
       "copied": "Copiato",
       "copyLink": "Copia il link",
@@ -1677,7 +1677,7 @@
     "skyLead": "Dove sono adesso i pianeti, e cosa chiede ciascuno al tuo guardaroba.",
     "retro": "retrogrado",
     "moonTitle": "La Luna",
-    "moonLit": "illuminata al {n}%",
+    "moonLit": "illuminata: {n}%",
     "phases": [
       "Luna nuova",
       "Falce crescente",
@@ -2606,7 +2606,7 @@
     "kicker": "Il cielo di oggi",
     "title": "La giornata in tre segni",
     "moon": "La Luna",
-    "moonText": "Illuminata al {n}%. Vestiti con lei: morbido con la luna nuova, audace con la piena.",
+    "moonText": "Illuminata: {n}%. Vestiti con lei: morbido con la luna nuova, audace con la piena.",
     "number": "Numero del giorno",
     "venus": "Venere oggi",
     "venusIn": "Venere in {sign}",
@@ -2979,7 +2979,7 @@
     "next": "Mese successivo",
     "today": "Oggi",
     "key": "Luna nuova e piena brillano",
-    "lit": "Illuminata al {n}%",
+    "lit": "Illuminata: {n}%",
     "moonIn": "La Luna attraversa",
     "wear": "Cosa indossare",
     "sphere": "Trascina per girare il cielo · tocca un segno",
@@ -3033,7 +3033,7 @@
   "VenusNow": {
     "kicker": "Venere ora",
     "title": "Venere {sign}",
-    "through": "al {n}% del segno",
+    "through": "{n}% del segno",
     "retro": "retrograda",
     "next": "Entra in {sign} il {date}, tra {n} giorni.",
     "open": "Il suo guardaroba",
@@ -4428,7 +4428,7 @@
       },
       "ai": {
         "busy": "L'IA sta controllando i colori della tua foto…",
-        "done": "Colori controllati dall'IA · sicura al {n}%",
+        "done": "Colori controllati dall'IA · sicurezza {n}%",
         "issues": "Sulla foto",
         "weak": "L'IA non era sicura di questa foto (luce, filtro o trucco): resta la lettura del telefono. Riprova alla luce del giorno."
       }
@@ -9581,7 +9581,7 @@
       "slider": "Giorni, da 15 fa a tra 30",
       "today": "Oggi",
       "next": "Prossime fasi",
-      "lit": "illuminata al {n}%",
+      "lit": "illuminata: {n}%",
       "play": "Fai scorrere il mese",
       "stop": "Ferma",
       "hint": "Girala con un dito",
@@ -11893,7 +11893,7 @@
     "today": "Torna a oggi",
     "day": "Giorno",
     "tide": "forza della marea {n}%",
-    "lit": "disco illuminato al {n}%",
+    "lit": "disco illuminato: {n}%",
     "p": {
       "new": {
         "t": "Luna nuova",
@@ -15681,6 +15681,7 @@
     "kind": "Prezzo del look completo",
     "add": "Insieme {price} invece di {was}",
     "line": "Look completo · {n} tipi diversi · −{p}%",
-    "soon": "{n, plural, one {Ancora un capo di un altro tipo} other {Ancora # capi di altri tipi}} e il look completo costa il {p}% in meno."
+    "soon": "{n, plural, one {Ancora un capo di un altro tipo} other {Ancora # capi di altri tipi}} e il look completo costa {p, select, 8 {l'8} 11 {l'11} other {il {p}}}% in meno.",
+    "after": "Con lo sconto"
   }
 }

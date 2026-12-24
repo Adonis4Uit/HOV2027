@@ -20,6 +20,8 @@ for (const f of files(join(root, "src"))) {
   for (const m of s.matchAll(/\b(\w+)\s*=\s*(?:await\s+)?(?:useTranslations|getTranslations)\(\s*(?!"|\{[^}]*namespace:\s*")/g)) ns.delete(m[1]);
   for (const [v, set] of ns) for (const m of s.matchAll(new RegExp(`(?<![\\w.$])${v}(?:\\.(?:rich|markup))?\\(\\s*"([\\w.-]+)"`, "g"))) {
     seen++;
+    // t("a") with nothing else, for a text that has {places} to fill: the page would show the name of the text.
+    if (set.size === 1 && s[m.index + m[0].length] === ")" && !/^(?:rich|markup)/.test(m[0].slice(v.length + 1)) && /\{\w+[,}]/.test(String(at(M.en, `${[...set][0]}.${m[1]}`)))) { bad++; console.log(`${f.slice(root.length)}: ${[...set][0]}.${m[1]} needs its values`); }
     for (const l of L) if (![...set].some((n) => typeof at(M[l], `${n}.${m[1]}`) === "string")) { bad++; console.log(`${f.slice(root.length)}: ${[...set].join("|")}.${m[1]} (${l})`); }
   }
 }

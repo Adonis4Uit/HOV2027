@@ -65,7 +65,7 @@ export default async function DropsPage({ params }: { params: Promise<{ locale: 
                   <div className="mt-3 flex items-center gap-5">
                     {/* Venus stays about four weeks in a sign: the glass empties in that time. */}
                     {i === 0 && <Hourglass from={new Date(d.date).getTime() - 28 * 864e5} to={d.date} className="-ml-3 h-44 w-28 shrink-0" />}
-                    <p className="text-3xl md:text-4xl"><Countdown to={d.date} units={{ d: "d", h: "h", m: "m", s: "s" }} /></p>
+                    <p className="text-3xl md:text-4xl"><Countdown to={d.date} /></p>
                   </div>
                   <div className="mt-8 flex flex-wrap items-center gap-3">
                     <Button href={`/venus/${d.sign}`} variant="outline">

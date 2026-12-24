@@ -49,7 +49,7 @@ export default async function AuctionsPage({ params }: { params: Promise<{ local
       {note(r) && <p className="mt-1 line-clamp-2 text-sm text-muted">{note(r)}</p>}
       <p className="mt-2 flex flex-wrap items-center gap-x-3 font-mono text-sm">
         <span>{on ? t("from", { price: money(r.start_price, r.currency) }) : r.win_amount != null ? money(r.win_amount, r.currency) : "—"}</span>
-        {on && <span className="text-muted"><Countdown to={new Date(r.starts_at).getTime() > now ? r.starts_at : r.ends_at} units={{ d: "d", h: "h", m: "m", s: "s" }} compact /></span>}
+        {on && <span className="text-muted"><Countdown to={new Date(r.starts_at).getTime() > now ? r.starts_at : r.ends_at} compact /></span>}
       </p>
     </Link>
   );

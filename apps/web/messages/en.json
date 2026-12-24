@@ -15681,6 +15681,7 @@
     "kind": "Whole look price",
     "add": "Together {price} instead of {was}",
     "line": "The whole look · {n} different kinds · −{p}%",
-    "soon": "{n, plural, one {One more piece of another kind} other {# more pieces of other kinds}} and the whole look costs {p}% less."
+    "soon": "{n, plural, one {One more piece of another kind} other {# more pieces of other kinds}} and the whole look costs {p}% less.",
+    "after": "With the discount"
   }
 }

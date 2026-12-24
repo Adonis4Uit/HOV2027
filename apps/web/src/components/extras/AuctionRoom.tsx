@@ -63,7 +63,7 @@ export function AuctionRoom({ id }: { id: string }) {
         </div>
         <div className="text-right">
           <p className="text-[11px] tracking-[0.24em] text-muted uppercase">{notYet ? t("startsIn") : ended ? t("ended") : t("endsIn")}</p>
-          {!ended && <Countdown to={notYet ? s.starts : s.ends} units={{ d: "d", h: "h", m: "m", s: "s" }} className="mt-1 font-mono text-2xl" />}
+          {!ended && <Countdown to={notYet ? s.starts : s.ends} className="mt-1 font-mono text-2xl" />}
         </div>
       </div>
 

@@ -187,7 +187,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                 <span>{p.saleLabel || t("product.saleLabel")}</span>
                 {p.saleEndsAt && (
                   <span className="border-l border-white/30 pl-3 normal-case tracking-normal">
-                    {t("product.saleEnds")} <Countdown to={p.saleEndsAt} units={{ d: "d", h: "h", m: "m", s: "s" }} />
+                    {t("product.saleEnds")} <Countdown to={p.saleEndsAt} />
                   </span>
                 )}
               </div>
