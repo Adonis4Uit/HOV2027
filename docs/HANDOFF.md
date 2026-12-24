@@ -3128,3 +3128,9 @@ why some numbers differ, where our calculation comes from, a check against that 
   Edge functions today: hov-gen v20, hov-ask v2, hov-ai v23, hov-vision v15, hov-deep v11. Unsplash connector still not reachable at 16:25.
   **Next (session 41):** (1) ask the owner the two open questions: 36 lookbook pictures (prompts to copy or stock), V18 slot machine yes / no; (2) fix what his own tests show (real login, real saves, phone); (3) grey ring on medallions v1 / v3;
   (4) only the numbered ideas he says yes to. The edge functions import code from the public repository: do not make it private before publishing them whole.
+
+## Session 41 (2026-12-24 16:25 →) — realignment from session 40, «let's do everything»
+- **24/12 16:25 — owner:** usage is back to 0 and he can reset once more until tomorrow: go wild and do everything that is to do. He pasted the hand-over message of session 40.
+- Realigned: repo at 2aacc32, typecheck clean, site on (maintenance off), Higgsfield 174.63 credits (plan Plus). On this Claude account the **Unsplash connector is not installed** (offered to him); GitHub, Supabase,
+  Hostinger, Higgsfield, Resend, Chrome are there.
+- The two open questions and the 22 numbered ideas without an answer were asked again (dialog).
