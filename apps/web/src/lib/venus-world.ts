@@ -61,6 +61,8 @@ export const VENUS_GROUPS: VenusGroup[] = [
       { href: "/venus#star", icon: "star", label: l("Gwiazda poranna i wieczorna", "Morning and evening star", "Stella del mattino e della sera") },
       { href: "/astrology/planets/venus", icon: "globe", label: l("Planeta Wenus w 3D", "The planet Venus in 3D", "Il pianeta Venere in 3D") },
       { href: "/astrology/calendar", icon: "check", label: l("Najlepsze dni na zakupy i randki", "Best days to shop and to go out", "Giorni migliori per comprare e uscire") },
+      { href: "/astrology/returns", icon: "venus", label: l("Twój rok Wenus: kiedy wraca na swoje miejsce", "Your Venus year: when she comes back to her place", "Il tuo anno di Venere: quando torna al suo posto") },
+      { href: "/astrology/chinese", icon: "star", label: l("Chiński zodiak i Wenus", "Chinese zodiac and Venus", "Zodiaco cinese e Venere") },
       { href: "/horoscope", icon: "sun", label: l("Horoskop miesiąca", "Horoscope of the month", "Oroscopo del mese") },
     ],
   },

@@ -3221,3 +3221,8 @@ why some numbers differ, where our calculation comes from, a check against that 
   N39, N42, N45 closed. Still to be tried by the owner: a real notification («Prova adesso»), the pl/it texts of the pieces.
 - 21:05 N48 block A started: `packages/astro/src/cycles.ts` (returns of Saturn and Venus, void Moon, mean Lilith, Chiron 1920–2050 from `chiron-data.ts`, Chinese new year; 4 tests),
   export `@hov/astro/cycles`. Chiron: one state vector of NASA JPL Horizons + gravity simulation, checked on the known dates of its changes of sign.
+- **21:40 — N48 block A done (13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 32).** Pages `/astrology/{moon,moon/[sign],returns,lilith,chinese,pet,star-map,flower}` and
+  `/hovapp/{moon,returns,lilith,animal,pet,starmap,flower}`; blocks `VoidMoon` (astrology, calendar, app sky), `HoroThree` (horoscope, sign, app audio), `CoupleWeek` (together, never with a
+  minor). Code: `components/cycles/*` (`kit.tsx` = dark opening + birth form + cards, `save.ts` = card as picture), `lib/born.ts` (birth data of the visitor), `lib/sky-data.ts` (stars, lines and Milky
+  Way of d3-celestial, BSD), `lib/star-map.ts` (poster, PNG and A3 PDF), `lib/flower-art.ts` (12 flowers drawn in SVG). Switches: moonSign, planetReturns, lilithChiron, chineseVenus, petChart, starMap,
+  birthFlower, voidMoon, horoscopeThree, coupleWeek. Also fixed: `I18nProvider` (React warning «use() …» on every page). No database change.

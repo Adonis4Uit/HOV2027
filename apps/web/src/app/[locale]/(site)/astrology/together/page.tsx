@@ -21,12 +21,12 @@ export default async function TogetherPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const s = await getSettings("together");
   if (s.sections.astrology === false || s.features.together === false) notFound();
-  const [t, { signs }] = await Promise.all([getTranslations("Together"), signNames()]);
+  const [t, { signs, signsIn }] = await Promise.all([getTranslations("Together"), signNames()]);
   return (
     <>
       <InnerHead width="mid" up={["astrology"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
       <div className="hov-x mx-auto max-w-[1200px]">
-        <Together signs={signs} links={{ dateNight: !!s.lab.datenight, matrix: s.sections.matrix !== false }} />
+        <Together signs={signs} signsIn={signsIn} links={{ dateNight: !!s.lab.datenight, matrix: s.sections.matrix !== false }} />
       </div>
       <NextPages page="together" here="/astrology/together" />
     </>

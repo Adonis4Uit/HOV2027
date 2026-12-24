@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppHead } from "@/components/hovapp/extras/AppHead";
 import { WeeklyAudio, type WeekEvent } from "@/components/hovapp/extras/WeeklyAudio";
+import { AppHoroThree } from "@/components/hovapp/AppHoroThree";
+import { signNames } from "@/lib/i18n-helpers";
 import { isoWeek } from "@/lib/extras";
 import { getSettings } from "@/lib/settings";
 import { skyNow, weekAhead } from "@/lib/sky";
@@ -20,6 +22,7 @@ export default async function AppAudio({ params }: { params: Promise<{ locale: s
     <div className="space-y-6">
       <AppHead kicker={t("kicker")} title={t("title")} lead={t("lead")} />
       <WeeklyAudio at={now.toISOString()} events={events} venusSign={signOf("Venus")} sunSign={signOf("Sun")} rate={s.extras.audioRate} week={isoWeek(now)} />
+      <AppHoroThree signs={(await signNames()).signs} />
     </div>
   );
 }

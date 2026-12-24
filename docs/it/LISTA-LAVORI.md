@@ -30,22 +30,22 @@
 - [x] N47. (richiesta di Adonis 24/12 ore 20:06) Altre 50 idee, escluse le cose 3D e i giochi: scritte in `docs/it/IDEE.md`. **Risposta alle 20:32: 28 sì, 22 indecise.**
 - [ ] N48. (sì di Adonis 24/12 ore 20:32) **28 idee approvate** (numeri della prima lista del 24/12), sito e HOV APP, tre lingue, ognuna con il suo interruttore:
   - [ ] 7. Pronto soccorso macchie
-  - [ ] 13. La tua Luna, dodici pagine
-  - [ ] 14. Il ritorno di Saturno
-  - [ ] 15. Lilith e Chirone nel tema
-  - [ ] 16. Il ritorno di Venere
-  - [ ] 19. Luna vuota
-  - [ ] 20. Scegli il tuo oroscopo (Sole, Ascendente, Venere)
-  - [ ] 21. Oroscopo a due della settimana
-  - [ ] 22. Il fiore del tuo mese
-  - [ ] 23. Zodiaco cinese e Venere
-  - [ ] 24. La mappa delle stelle di una notte, poster
+  - [x] 13. La tua Luna, dodici pagine
+  - [x] 14. Il ritorno di Saturno
+  - [x] 15. Lilith e Chirone nel tema
+  - [x] 16. Il ritorno di Venere
+  - [x] 19. Luna vuota
+  - [x] 20. Scegli il tuo oroscopo (Sole, Ascendente, Venere)
+  - [x] 21. Oroscopo a due della settimana
+  - [x] 22. Il fiore del tuo mese
+  - [x] 23. Zodiaco cinese e Venere
+  - [x] 24. La mappa delle stelle di una notte, poster
   - [ ] 25. Com'è andata? un mese dopo una lettura
   - [ ] 26. La domanda giusta
   - [ ] 27. La stesa della stagione
   - [ ] 28. I numeri che ti seguono
   - [ ] 30. La matrice dei prossimi dodici mesi
-  - [ ] 32. Il tema del tuo animale
+  - [x] 32. Il tema del tuo animale
   - [ ] 33. Il tuo anno con Venere, immagini per le Storie
   - [ ] 35. Il libro del mio anno in PDF
   - [ ] 36. Con che voce ti parliamo

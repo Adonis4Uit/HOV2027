@@ -32,6 +32,13 @@ export const AREA_DEFS = [
   { key: "audio", path: "/hovapp/audio", label: { pl: "Audio tygodnia", en: "Weekly audio", it: "Audio della settimana" } },
   { key: "twin", path: "/hovapp/twin", label: { pl: "Bliźniaczki Wenus", en: "Venus twins", it: "Gemelle di Venere" } },
   { key: "solar", path: "/hovapp/solar", label: { pl: "Powrót Słońca", en: "Solar return", it: "Ritorno solare" } },
+  { key: "moon", path: "/hovapp/moon", label: { pl: "Twój Księżyc", en: "Your Moon", it: "La tua Luna" } },
+  { key: "returns", path: "/hovapp/returns", label: { pl: "Powroty Wenus i Saturna", en: "Venus and Saturn return", it: "I ritorni di Venere e Saturno" } },
+  { key: "lilith", path: "/hovapp/lilith", label: { pl: "Lilith i Chiron", en: "Lilith and Chiron", it: "Lilith e Chirone" } },
+  { key: "animal", path: "/hovapp/animal", label: { pl: "Chiński zodiak", en: "Chinese zodiac", it: "Zodiaco cinese" } },
+  { key: "pet", path: "/hovapp/pet", label: { pl: "Horoskop zwierzaka", en: "The chart of your pet", it: "Il tema del tuo animale" } },
+  { key: "starmap", path: "/hovapp/starmap", label: { pl: "Mapa gwiazd", en: "Star map", it: "Mappa delle stelle" } },
+  { key: "flower", path: "/hovapp/flower", label: { pl: "Kwiat Twojego miesiąca", en: "The flower of your month", it: "Il fiore del tuo mese" } },
   { key: "sky", path: "/hovapp/sky", label: { pl: "Niebo na żywo", en: "The live sky", it: "Il cielo dal vivo" } },
 ] as const;
 export type AreaKey = (typeof AREA_DEFS)[number]["key"];

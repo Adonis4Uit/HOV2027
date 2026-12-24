@@ -91,18 +91,18 @@ Numeri di QUESTA lista. 🟢 = sì di Adonis il 24/12 alle 20:32 (lavori N48 in 
 12. ❔ **Vieni a provarlo**: prenoti giorno e ora per vedere i capi a Varsavia.
 
 **Venere, stile e astrologia**
-13. 🟢 ⭐ **La tua Luna**: dodici pagine su comfort, casa e vestiti che ti calmano.
-14. 🟢 **Il ritorno di Saturno**: quando arriva per te (verso i 29 e i 58 anni) e che cosa chiede.
-15. 🟢 **Lilith e Chirone** nel tuo tema: il lato ribelle e il punto delicato, anche nello stile.
-16. 🟢 **Il ritorno di Venere**: ogni anno il tema del giorno in cui torna al suo posto, con il gusto dell'anno.
+13. ✅ ⭐ **La tua Luna**: dodici pagine su comfort, casa e vestiti che ti calmano.
+14. ✅ **Il ritorno di Saturno**: quando arriva per te (verso i 29 e i 58 anni) e che cosa chiede.
+15. ✅ **Lilith e Chirone** nel tuo tema: il lato ribelle e il punto delicato, anche nello stile.
+16. ✅ **Il ritorno di Venere**: ogni anno il tema del giorno in cui torna al suo posto, con il gusto dell'anno.
 17. ❔ ⭐ **Perché oggi mi sento così?** Scegli l'umore e vedi quali pianeti lo spiegano.
 18. ❔ **Eclissi su di te**: in quale casa del tuo tema cadono le prossime.
-19. 🟢 **Luna vuota**: le ore in cui è meglio non comprare e non firmare.
-20. 🟢 **Scegli il tuo oroscopo**: dal Sole, dall'Ascendente o da Venere.
-21. 🟢 **Oroscopo a due**: la settimana della coppia o di due amiche.
-22. 🟢 **Il fiore del tuo mese**: fiore di nascita, colori e profumo.
-23. 🟢 **Zodiaco cinese e Venere**: il tuo animale e il suo stile.
-24. 🟢 ⭐ **La mappa delle stelle di una notte**: nascita, incontro o nozze, in un poster da stampare.
+19. ✅ **Luna vuota**: le ore in cui è meglio non comprare e non firmare.
+20. ✅ **Scegli il tuo oroscopo**: dal Sole, dall'Ascendente o da Venere.
+21. ✅ **Oroscopo a due**: la settimana della coppia o di due amiche.
+22. ✅ **Il fiore del tuo mese**: fiore di nascita, colori e profumo.
+23. ✅ **Zodiaco cinese e Venere**: il tuo animale e il suo stile.
+24. ✅ ⭐ **La mappa delle stelle di una notte**: nascita, incontro o nozze, in un poster da stampare.
 
 **Tarocchi, numeri e matrice**
 25. 🟢 ⭐ **Com'è andata?** Un mese dopo una lettura ti chiediamo se si è avverata, e il diario lo ricorda.
@@ -112,7 +112,7 @@ Numeri di QUESTA lista. 🟢 = sì di Adonis il 24/12 alle 20:32 (lavori N48 in 
 29. ❔ ⭐ **La linea delle donne**: nonna, mamma e te nella stessa matrice.
 30. 🟢 **La matrice dei prossimi dodici mesi**: un'energia e un consiglio per ogni mese.
 31. ❔ **Lavorare insieme**: due date di nascita, come vi capite sul lavoro.
-32. 🟢 **Il tema del tuo animale**: segno, Venere e numero del tuo gatto o cane.
+32. ✅ **Il tema del tuo animale**: segno, Venere e numero del tuo gatto o cane.
 
 **Account e HOV APP**
 33. 🟢 ⭐ **Il tuo anno con Venere**: carte, letture, colori e capi dell'anno in immagini per le Storie.

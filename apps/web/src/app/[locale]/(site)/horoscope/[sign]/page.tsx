@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { eclipticLongitude, toZodiac } from "@hov/astro";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
+import { HoroThree } from "@/components/cycles/HoroThree";
 import { PiecesRail } from "@/components/guide/PiecesRail";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -101,6 +102,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
       </section>
 
       <div className="mx-auto max-w-[1440px] space-y-16 hov-x pt-14 md:pt-20">
+        <HoroThree signs={signs} here={sign} />
         <section>
           <h2 className="font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-none">{t("secMonth")}</h2>
           <ul className="mt-6 grid gap-3 md:grid-cols-3">

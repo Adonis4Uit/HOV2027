@@ -38,6 +38,7 @@ import { getSiteImages, getUiMedia, ph, type Img } from "@/lib/site-media";
 import { BODY_GLYPH, ingresses, moonMonth, retrograde, skyNow } from "@/lib/sky";
 import { eclipticLongitude, moonPhase } from "@hov/astro";
 import { MoonCalendar } from "@/components/sky/MoonCalendar";
+import { VoidMoon } from "@/components/cycles/VoidMoon";
 import { AstralClock } from "@/components/sky/AstralClock";
 import { SeasonOrbit } from "@/components/sky/SeasonOrbit";
 import { VenusStar } from "@/components/sky/VenusStar";
@@ -289,6 +290,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
         <h2 className="mt-4 mb-10 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{tm("title")}</h2>
         {settings.features.moon3d !== false && <Moon3D className="mb-12" labels={scenes.moon as never} phases={t.raw("phases") as string[]} signs={signs} />}
         <MoonCalendar months={months} image={ui["decor.moon-window"]} signs={signs} />
+        <VoidMoon signsIn={signsIn} className="mt-14" />
       </section>
 
       {/* ——— Retrogrades ——— */}

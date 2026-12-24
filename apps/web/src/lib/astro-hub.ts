@@ -44,11 +44,12 @@ export const AREAS: Area[] = [
     ],
     media: ["planets", "moon", "elements", "emblems", "portraits", "looks", "lookbook", "stills", "passport", "lab"],
     pages: [
-      p("/astrology", l("Astrologia", "Astrology", "Astrologia"), "Astrology SkyToday MoonCal Retro Ingress WeekAhead Seasons SkyStage SkyCard PlanetHour Eclipses SignsIn Quiz StainedChart SignMemory TimeSpiral AstralClock VenusAtlas VenusYear VenusStar Constellation WeekRing RetroLoop SeasonOrbit SkyDome SkyDice SkyMusic MoonTide Astrolabe Pigments PaletteFan ColourGame Kaleidoscope Armillary"),
+      p("/astrology", l("Astrologia", "Astrology", "Astrologia"), "Astrology SkyToday MoonCal VoidMoon Retro Ingress WeekAhead Seasons SkyStage SkyCard PlanetHour Eclipses SignsIn Quiz StainedChart SignMemory TimeSpiral AstralClock VenusAtlas VenusYear VenusStar Constellation WeekRing RetroLoop SeasonOrbit SkyDome SkyDice SkyMusic MoonTide Astrolabe Pigments PaletteFan ColourGame Kaleidoscope Armillary"),
       p("/astrology/planets", l("Planety", "Planets", "Pianeti"), "Planets PlanetChandelier PlanetRecords"), p("/astrology/houses", l("Domy", "Houses", "Case"), "Houses HouseRooms"),
-      p("/astrology/aspects", l("Aspekty", "Aspects", "Aspetti"), "Aspects"), p("/astrology/together", l("Dwa horoskopy razem", "Two charts together", "Affinità tra i temi"), "Together"),
+      p("/astrology/aspects", l("Aspekty", "Aspects", "Aspetti"), "Aspects"), p("/astrology/together", l("Dwa horoskopy razem", "Two charts together", "Affinità tra i temi"), "Together CoupleWeek"),
+      p("/astrology/moon", l("Twój Księżyc", "Your Moon", "La tua Luna"), "MoonIn Born"), p("/astrology/returns", l("Powroty Wenus i Saturna", "Venus and Saturn return", "I ritorni di Venere e Saturno"), "Returns"), p("/astrology/lilith", l("Lilith i Chiron", "Lilith and Chiron", "Lilith e Chirone"), "Lilith"), p("/astrology/chinese", l("Chiński zodiak i Wenus", "Chinese zodiac and Venus", "Zodiaco cinese e Venere"), "Chinese"), p("/astrology/pet", l("Horoskop zwierzaka", "The chart of your pet", "Il tema del tuo animale"), "PetChart"), p("/astrology/star-map", l("Mapa gwiazd", "Star map", "Mappa delle stelle"), "StarMap"), p("/astrology/flower", l("Kwiat miesiąca", "Flower of the month", "Il fiore del mese"), "BirthFlower"),
       p("/astrology/calendar", l("Najlepsze dni", "Best days", "Giorni migliori"), "BestDays"), p("/astrology/glossary", l("Słownik nieba", "Glossary of the sky", "Glossario del cielo"), "Glossary"), p("/astrology/icons", l("Ikony stylu", "Style icons", "Icone di stile"), "Icons"),
-      p("/horoscope", l("Horoskop miesiąca", "Monthly horoscope", "Oroscopo del mese"), "Horoscope"), p("/today", l("Co dziś założyć", "What to wear today", "Cosa indossare oggi"), "Lab YourDay"),
+      p("/horoscope", l("Horoskop miesiąca", "Monthly horoscope", "Oroscopo del mese"), "Horoscope HoroThree"), p("/today", l("Co dziś założyć", "What to wear today", "Cosa indossare oggi"), "Lab YourDay"),
       p("/calculator", l("Kalkulator i paszport", "Calculator and passport", "Calcolatore e passaporto"), "Calculator Passports PassportTools PassportX"), p("/calculators", l("Wszystkie kalkulatory", "All the calculators", "Tutti i calcolatori"), "Calculators"),
       p("/venus", l("Wenus: przewodnik", "Venus: the guide", "Venere: la guida"), "Guide VenusPage VenusNow VenusSystem GuideSigns Signs VenusCompat Decans Perfume PopUpBook ZodiacRing"), p("/venus/libra", l("Strona każdego znaku Wenus", "The page of every Venus sign", "La pagina di ogni segno di Venere"), "SignPage SignDeep SignDNA SignRitual SignWardrobe SignTapestry Traits"),
       p("/account/venus", l("Konto › Moja Wenus", "Account › My Venus", "Account › La mia Venere"), "MyVenus AddTime"), p("/portrait", l("Portret astrologiczny", "Astrological portrait", "Ritratto astrologico"), "Portrait"), p("/portrait/rising/leo", l("Portret: 12 Ascendentów i 12 Medium Coeli", "Portrait: 12 Ascendants and 12 Midheavens", "Ritratto: 12 Ascendenti e 12 Medi Cieli"), "Rising MidSky"), p("/venus/looks", l("Looki Wenus", "Looks of Venus", "I look di Venere"), "VenusLooks LooksOf Aesthetics"), p("/venus/machine", l("Maszyna looków", "The look machine", "La macchina dei look"), "LookMachine Closet"), p("/venus/lookbook", l("Lookbook", "Lookbook", "Lookbook"), "VenusLooks"), p("/venus/beauty", l("Uroda i prezencja", "Beauty and presence", "Bellezza e presenza"), "VenusBeauty BeautyOf"), p("/venus/school", l("Szkoła Wenus", "The school of Venus", "La scuola di Venere"), "VenusSchool"), p("/venus/style", l("Karta stylu", "Style sheet", "Scheda di stile"), "Sheet"), p("/venus/famous", l("Słynne Wenus", "Famous Venuses", "Veneri famose"), "Famous"), p("/venus/two-minutes", l("Wenus w dwie minuty", "Venus in two minutes", "Venere in due minuti"), "TwoMinutes"), p("/venus-quiz", l("Quiz Wenus", "Venus quiz", "Quiz di Venere"), "VenusQuiz"),
@@ -113,6 +114,17 @@ Rising|12 Ascendentów|12 Ascendants|12 Ascendenti
 MidSky|12 Medium Coeli|12 Midheavens|12 Medi Cieli
 Astrology|Strona Astrologia|The Astrology page|Pagina Astrologia
 SkyToday|Niebo dziś|The sky today|Il cielo di oggi
+MoonIn|Twój Księżyc: 12 stron|Your Moon: the 12 pages|La tua Luna: le 12 pagine
+Born|Formularz daty, godziny i miasta|The form with date, time and city|Il modulo con data, ora e città
+Returns|Powroty Wenus i Saturna|Returns of Venus and Saturn|I ritorni di Venere e Saturno
+Lilith|Lilith i Chiron|Lilith and Chiron|Lilith e Chirone
+Chinese|Chiński zodiak i Wenus|Chinese zodiac and Venus|Zodiaco cinese e Venere
+PetChart|Horoskop zwierzaka|The chart of your pet|Il tema del tuo animale
+StarMap|Mapa gwiazd|Star map|Mappa delle stelle
+VoidMoon|Pusty Księżyc|The void Moon|La Luna vuota
+HoroThree|Wybierz swój horoskop|Choose your horoscope|Scegli il tuo oroscopo
+CoupleWeek|Tydzień dla dwojga|The week for two|La settimana a due
+BirthFlower|Kwiat miesiąca urodzenia|The flower of the birth month|Il fiore del mese di nascita
 MoonCal|Kalendarz Księżyca|Moon calendar|Calendario della Luna
 Retro|Retrogradacje|Retrogrades|Retrogradi
 Ingress|Planety zmieniają znak|Planets changing sign|Pianeti che cambiano segno

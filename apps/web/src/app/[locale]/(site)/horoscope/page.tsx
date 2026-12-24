@@ -6,6 +6,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { eclipticLongitude, toZodiac } from "@hov/astro";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { HoroThree } from "@/components/cycles/HoroThree";
 import { PageHero } from "@/components/ui/PageHero";
 import { Link } from "@/i18n/navigation";
 import { houseOf } from "@/lib/horoscope";
@@ -44,6 +45,7 @@ export default async function HoroscopePage({ params }: { params: Promise<{ loca
         )}
       </PageHero>
       <div className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
+        <HoroThree signs={signs} className="mb-16 md:mb-24" />
         <div className="max-w-2xl">
           <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{monthName}</p>
           <h2 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[0.98]">{t("pick")}</h2>

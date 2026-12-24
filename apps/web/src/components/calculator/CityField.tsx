@@ -140,7 +140,7 @@ export function CityField({
           onFocus={() => options.length > 0 && setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           onKeyDown={onKey}
-          className={cn("h-12 w-full bg-transparent text-base focus:outline-none", L ? "text-ink placeholder:text-muted/60" : "text-[#EDE6DA] placeholder:text-[#EDE6DA]/30")}
+          className={cn("h-12 w-full bg-transparent text-base focus:outline-none", L ? "text-ink placeholder:text-muted/60" : "text-[#EDE6DA] placeholder:text-[#EDE6DA]/60")}
         />
         {loading && <span className="h-3 w-3 animate-spin rounded-full border border-[#C9A46A] border-t-transparent" aria-hidden />}
         {value && !loading && (

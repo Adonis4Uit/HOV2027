@@ -40,11 +40,15 @@ export function saturnReturns(birth: Date, lon: number, years = 92): Return[] {
   return out;
 }
 
-/** The Venus year: the last time Venus came back to her place at birth, and the next one. */
+/** The Venus years between two dates: each begins with the first passage of Venus over her place at birth (three passages when she is retrograde there). */
+export function venusYears(lon: number, from: Date, to: Date): Return[] {
+  const sets: Return[] = [];
+  for (const h of passages("Venus", lon, from, to, 3)) { const l = sets.at(-1); if (l && h.getTime() - l.exact.at(-1)!.getTime() < 120 * DAY) { l.exact.push(h); l.to = h; } else sets.push({ exact: [h], from: h, to: h }); }
+  return sets;
+}
+/** The last time Venus came back to her place at birth, and the next one. */
 export function venusReturns(lon: number, now = new Date()): { last: Return; next: Return } {
-  const hits = passages("Venus", lon, new Date(now.getTime() - 640 * DAY), new Date(now.getTime() + 640 * DAY), 3), sets: Return[] = [];
-  for (const h of hits) { const l = sets.at(-1); if (l && h.getTime() - l.exact.at(-1)!.getTime() < 120 * DAY) { l.exact.push(h); l.to = h; } else sets.push({ exact: [h], from: h, to: h }); }
-  // The year begins with the first of the passages.
+  const sets = venusYears(lon, new Date(now.getTime() - 640 * DAY), new Date(now.getTime() + 640 * DAY));
   const i = Math.max(0, sets.filter((s) => s.from.getTime() <= now.getTime()).length - 1);
   return { last: sets[i]!, next: sets[i + 1]! };
 }

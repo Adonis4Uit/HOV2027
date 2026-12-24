@@ -90,6 +90,13 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/astrology/houses", "globe", l("Domy", "The houses", "Le case")),
     c("/astrology/calendar", "star", l("Najlepsze dni", "Best days", "Giorni migliori")),
     c("/astrology/together", "heart", l("We dwoje", "The two of you", "In due")),
+    c("/astrology/moon", "moon", l("Twój Księżyc", "Your Moon", "La tua Luna")),
+    c("/astrology/returns", "venus", l("Powroty Wenus i Saturna", "Venus and Saturn return", "I ritorni di Venere e Saturno")),
+    c("/astrology/lilith", "moon", l("Lilith i Chiron", "Lilith and Chiron", "Lilith e Chirone")),
+    c("/astrology/star-map", "star", l("Mapa gwiazd", "Star map", "Mappa delle stelle")),
+    c("/astrology/chinese", "star", l("Chiński zodiak", "Chinese zodiac", "Zodiaco cinese")),
+    c("/astrology/flower", "gift", l("Kwiat miesiąca", "Flower of the month", "Il fiore del mese")),
+    c("/astrology/pet", "heart", l("Horoskop zwierzaka", "The chart of your pet", "Il tema del tuo animale")),
     c("/astrology/glossary", "journal", l("Słowniczek", "Glossary", "Glossario")),
   ]),
   m("matrix", "/matrix", "matrix", l("Matryca", "Matrix", "Matrice"), [

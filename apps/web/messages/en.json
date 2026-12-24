@@ -6700,6 +6700,34 @@
         "numcourse": {
           "t": "The numbers course",
           "s": "Seven lessons and a certificate"
+        },
+        "moon": {
+          "t": "Your Moon",
+          "s": "What calms you, at home and in the wardrobe"
+        },
+        "returns": {
+          "t": "Venus and Saturn return",
+          "s": "Your Venus year, and what Saturn asks"
+        },
+        "lilith": {
+          "t": "Lilith and Chiron",
+          "s": "The rebel side and the tender point"
+        },
+        "animal": {
+          "t": "Chinese zodiac",
+          "s": "Your animal and its style"
+        },
+        "pet": {
+          "t": "The chart of your pet",
+          "s": "Sign, Venus and number of a cat or a dog"
+        },
+        "starmap": {
+          "t": "Star map",
+          "s": "The sky of one night, as a poster"
+        },
+        "flower": {
+          "t": "The flower of your month",
+          "s": "Meaning, scent and colours"
         }
       }
     },
@@ -9383,6 +9411,34 @@
       "together": {
         "n": "Two charts together",
         "d": "All the planets of two people or a group."
+      },
+      "moonSign": {
+        "n": "Your Moon",
+        "d": "Home, clothes and what calms you."
+      },
+      "returns": {
+        "n": "Venus and Saturn return",
+        "d": "Your Venus year and the years of Saturn."
+      },
+      "lilith": {
+        "n": "Lilith and Chiron",
+        "d": "The rebel side and the tender point."
+      },
+      "chinese": {
+        "n": "Chinese zodiac",
+        "d": "Your animal and its style."
+      },
+      "pet": {
+        "n": "The chart of your pet",
+        "d": "Sign and Venus of a cat or a dog."
+      },
+      "starMap": {
+        "n": "Star map",
+        "d": "The sky of one night, to print."
+      },
+      "flower": {
+        "n": "Flower of the month",
+        "d": "Meaning, scent and colours."
       }
     },
     "next": "Go on from here"
@@ -15774,6 +15830,759 @@
       "Moon": {
         "new": "There was a new Moon in {sign}",
         "full": "There was a full Moon in {sign}"
+      }
+    }
+  },
+  "MoonIn": {
+    "metaTitle": "Your Moon: comfort, home and clothes that calm",
+    "metaDescription": "Which sign the Moon was in when you were born and what really calms you: home, fabrics, evenings, difficult days. Twelve pages, one for each Moon.",
+    "title": "Your Moon",
+    "lead": "Venus says what you like. The Moon says what calms you: home, cloth on your skin, the evening after a difficult day.",
+    "go": "Find my Moon",
+    "yours": "Your Moon is in {sign}",
+    "ofSign": "Moon in {sign}",
+    "degree": "{deg}°",
+    "born": "The sky of that night: {phase}",
+    "either": "That day the Moon changed sign at {time}. Write your time of birth to know which of the two is yours.",
+    "first": "Before {time}",
+    "after": "After {time}",
+    "calm": "What calms you",
+    "home": "Your home",
+    "wear": "Clothes that calm",
+    "night": "The evening",
+    "storm": "On difficult days",
+    "gift": "What to give you",
+    "read": "Read the whole page",
+    "all": "The twelve Moons",
+    "allLead": "Read the Moon of somebody you love too: it often explains more than the Sun sign.",
+    "colours": "The colours that rest you",
+    "with": "The Moon and your Venus",
+    "withText": "Dress to go out with Venus in {venus}; come home with the Moon in {moon}. Something soft under something beautiful holds the two together.",
+    "phases": {
+      "new": "new Moon",
+      "waxC": "waxing crescent",
+      "first": "first quarter",
+      "waxG": "waxing gibbous",
+      "full": "full Moon",
+      "wanG": "waning gibbous",
+      "last": "last quarter",
+      "wanC": "waning crescent"
+    },
+    "signs": {
+      "aries": {
+        "calm": "Movement. A fast walk, a choice made at once, a door that opens: when the body lets go, the mind sits down.",
+        "home": "Free space in the middle of the room, one chair but a beautiful one, a hook for the jacket near the door. Other people's mess sets you off.",
+        "wear": "A soft tracksuit with a clean cut, cotton that breathes, a worn red jumper. Nothing tight at the waist when you are on edge.",
+        "night": "Cold water on the wrists, ten minutes of stretching, the phone in another room.",
+        "storm": "You snap, then you are sorry. Say it in one sentence, not three: those who love you understand it short.",
+        "gift": "An invitation to do something now, not to talk about it."
+      },
+      "taurus": {
+        "calm": "Things that stay the same. The same table, the same scent, a meal made well and no hurry to get up.",
+        "home": "A corner of your own with a heavy armchair, wool, wood, a plant that grows slowly. You buy little and keep it for ever.",
+        "wear": "Cashmere, smooth velvet, linen washed many times. Cloth matters more than shape: if it itches, the day has already gone wrong.",
+        "night": "A thick cream on the hands, the same music, ironed sheets.",
+        "storm": "You close up and will not change your mind. Eat something warm first, then talk.",
+        "gift": "Something to touch: a blanket, a good soap, a well-worn jumper."
+      },
+      "gemini": {
+        "calm": "Words. A phone call, a list, a book left open halfway: you understand what you feel while you tell it.",
+        "home": "Books within reach, two lamps instead of one, a table for writing and for chatting. Complete silence makes you restless.",
+        "wear": "Light layers to take off and put back on, a striped shirt, real pockets. In two minutes you must be able to change air.",
+        "night": "Write three lines, even dull ones, and close the notebook. The thoughts stay there.",
+        "storm": "You explain everything instead of saying it hurt. Try with one word.",
+        "gift": "A letter, a long voice message, a story they did not know."
+      },
+      "cancer": {
+        "calm": "Feeling at home. A kitchen with the light on, somebody coming back, a photograph in its place.",
+        "home": "Curtains, low light, the family crockery. Your home always has a drawer full of memories, and that is fine.",
+        "wear": "A big cardigan, old cotton, the dressing gown of somebody you love. What already has a story calms you.",
+        "night": "A warm cup, a light left on, a message to somebody you miss.",
+        "storm": "You withdraw and wait for them to guess. Nobody guesses: ask for a hug in words.",
+        "gift": "Something home-made, or the memory of a day they thought was only theirs."
+      },
+      "leo": {
+        "calm": "Being seen well. A sincere compliment, a little applause, something made with your own hands.",
+        "home": "A warm lamp, a mirror with a fine frame, one brave colour on a single wall. Your home loves guests.",
+        "wear": "Beautiful pyjamas even if nobody sees them, soft gold, a honey-coloured jumper. When you look untidy you feel switched off.",
+        "night": "Brush your hair slowly in front of the mirror and say one thing that went well today.",
+        "storm": "If they do not see you, you turn cold. Say it with a laugh: today I needed applause.",
+        "gift": "Full attention for an hour, without a phone."
+      },
+      "virgo": {
+        "calm": "Order. A drawer put right, a finished list, hands busy with something useful.",
+        "home": "Clear surfaces, jars with labels, white sheets. A simple home lets you sleep better than a rich one.",
+        "wear": "Clean cotton, an ironed shirt, shoes you have looked after yourself. It calms you to know that everything is in place, hem included.",
+        "night": "Lay out tomorrow's clothes: the mind stops making lists.",
+        "storm": "You become critical, first of all with yourself. Ask what you would tell a friend.",
+        "gift": "Practical help, given without being asked."
+      },
+      "libra": {
+        "calm": "Harmony. A beautiful room, a kind voice, somebody beside you even in silence.",
+        "home": "Colours that talk to each other, fresh flowers, two chairs close together. One ugly object in sight tires you more than a day at work.",
+        "wear": "Silk, a kimono, shades that suit your skin. Even alone you dress for the room you are in.",
+        "night": "A candle, fifteen minutes of slow music, a little cream on your face.",
+        "storm": "You say all is well and keep count. Tell the small thing before it becomes a big one.",
+        "gift": "An afternoon for two, chosen with care."
+      },
+      "scorpio": {
+        "calm": "The truth, said quietly. And a door you can close when you wish.",
+        "home": "A dark, soft room, heavy curtains, a drawer with a key. Few people have really seen your home.",
+        "wear": "Soft black, silk on the skin, a coat that covers. What does not show everything calms you.",
+        "night": "Hot water, lights out, one thought let go by name.",
+        "storm": "You go silent and watch. A direct question costs you less than a sleepless night.",
+        "gift": "Trust: a secret kept, a promise kept."
+      },
+      "sagittarius": {
+        "calm": "The horizon. A ticket, a new road, a loud laugh, an idea that opens up the week.",
+        "home": "Windows without curtains, a map, things brought back from travels. Homes that are too full leave you short of air.",
+        "wear": "A sweatshirt from a far-off place, old jeans, bare feet. What you could leave in tomorrow calms you.",
+        "night": "Look at the sky for two minutes, then read a page about a place you have not seen.",
+        "storm": "You joke so as not to say it hurts. After the joke, say the true sentence too.",
+        "gift": "A day out with no plan."
+      },
+      "capricorn": {
+        "calm": "Having a plan. Something finished well, a clear diary, somebody you can rely on.",
+        "home": "Solid furniture, few things of quality, a work lamp. You rest better where everything lasts.",
+        "wear": "Good wool, a coat made to last for years, grey and dark brown. Quality reassures you more than advice does.",
+        "night": "Write down tomorrow's three things and close the diary. That is enough for today.",
+        "storm": "You do everything yourself, and then it weighs. Let somebody carry a bag.",
+        "gift": "Reliability: arriving at the time you said."
+      },
+      "aquarius": {
+        "calm": "Air and freedom. An afternoon without explanations, an unusual friend, a new idea.",
+        "home": "A slightly odd room, a coloured light, technology beside an old object. Nobody has to understand your home at once.",
+        "wear": "Straight lines, a technical cloth, a found piece that nobody else has. Not looking like anybody calms you.",
+        "night": "Switch off notifications, open the window, listen to a whole record.",
+        "storm": "You move away to think. Say so: back in an hour, it is not about you.",
+        "gift": "Space, and a curious question instead of advice."
+      },
+      "pisces": {
+        "calm": "A little dreaming. Music, water, a film half watched, somebody who does not ask you to be practical.",
+        "home": "Cloth that falls, blue light, a bath or even just a basin. Your home needs a place where nothing gets done.",
+        "wear": "Loose knits, the colours of water, a dress that slides. What does not draw outlines calms you.",
+        "night": "A warm bath or a foot soak, then one song in the dark.",
+        "storm": "You soak up other people's moods. Ask yourself: is this mine, or did I pick it up somewhere?",
+        "gift": "Tenderness without questions, and a song."
+      }
+    }
+  },
+  "Born": {
+    "date": "Date of birth",
+    "time": "Time, if you know it",
+    "city": "City",
+    "optional": "Time and city only make it more exact.",
+    "change": "Change the details",
+    "busy": "Reading the sky…",
+    "bad": "Write a date from 1920 to today.",
+    "badCity": "With the time, choose the city too: we need it for the time zone."
+  },
+  "Returns": {
+    "metaTitle": "Your returns: the Venus year and Saturn",
+    "metaDescription": "The day Venus comes back to her birth place opens your year of taste. Saturn returns around 29 and 58: the exact dates and what it asks.",
+    "title": "Your returns",
+    "lead": "Planets come back to where you left them at birth. Venus does it every year and changes your taste. Saturn two or three times in a life, and asks what you want to keep.",
+    "go": "Find my dates",
+    "venusT": "Your Venus year",
+    "venusX": "It begins the day Venus passes over the degree of your birth, in {sign}. It lasts until the next passage: sometimes ten months, sometimes more than a year.",
+    "began": "It began on {date}",
+    "ends": "The next one begins on {date}",
+    "left": "{n, plural, one {# day to go} other {# days to go}}",
+    "thrice": "Venus was retrograde: she passed three times over your degree ({dates}). A year like this is prepared slowly.",
+    "tasteT": "The taste of this year",
+    "tasteBy": "That day the Moon was in {sign}",
+    "whereT": "Where it shows",
+    "whereBy": "Venus in house {n} of that day's chart",
+    "whereNo": "Add your city too: you will see in which part of life it shows most.",
+    "diary": "The years before",
+    "diaryX": "Think back to the clothes of those months: you can usually recognise the taste.",
+    "current": "now",
+    "upcoming": "next",
+    "saturnT": "The return of Saturn",
+    "saturnX": "Saturn takes about twenty-nine and a half years to go round. When it comes back to {sign}, where it stood at your birth, it closes a chapter and asks for one that is more yours.",
+    "nth": "{n, select, 1 {The first} 2 {The second} other {The third}}",
+    "season": "{from} – {to}",
+    "exact": "{n, plural, one {Exact day: {dates}} other {Exact days: {dates}}}",
+    "age": "at {n}",
+    "stage": {
+      "1": "What do I really want, now that I am the one choosing? Borrowed work, homes and loves begin to feel tight.",
+      "2": "What do I keep and what do I let go? You travel lighter again: fewer duties, more time of your own.",
+      "3": "What do I tell? What you have built becomes a gift for those who come after."
+    },
+    "state": {
+      "past": "Behind you",
+      "now": "You are in it",
+      "next": "Still to come"
+    },
+    "until": "{years, plural, =0 {In less than a year} one {In a year} other {In # years}}",
+    "askT": "What it asks of you",
+    "giftT": "What it leaves you",
+    "line": "Your life and the rounds of Saturn",
+    "born": "Birth",
+    "today": "Today",
+    "taste": {
+      "aries": "A year of quick decisions: bright colours, clean cuts, the first one you like is the right one.",
+      "taurus": "A year of good cloth: you buy little, touch everything, choose what will last ten years.",
+      "gemini": "A year of combinations: layers, small prints, two styles on the same day. Lend and swap.",
+      "cancer": "A year of memories: family clothes, knitwear, anything that already has a story.",
+      "leo": "A leading-role year: one piece that shows, gold, a warm colour near the face.",
+      "virgo": "A year of precision: you sort the wardrobe, have things mended, finally wear what you already had.",
+      "libra": "A year of balance: proportions, shades that agree, dressing well as a pair.",
+      "scorpio": "A year of depth: fewer things and stronger ones, black, burgundy, a scent that stays.",
+      "sagittarius": "A year of travel: fabrics from far away, comfortable boots, a hat you would never have worn.",
+      "capricorn": "A year of quality: the right coat, the good shoes, a wardrobe that works for you.",
+      "aquarius": "A strange and beautiful year: a piece nobody understands at once, technical cloth, unusual cuts.",
+      "pisces": "A soft year: cloth that slides, the colours of water, clothes to feel in and not to explain."
+    },
+    "where": {
+      "1": "On you: face, hair, the way you walk into a room. People notice you sooner.",
+      "2": "In your purse and wardrobe: you learn what the things you like are worth.",
+      "3": "In words and daily errands: new friends, neighbours, sisters, messages that warm you.",
+      "4": "At home: a corner made new, fresh fabrics, the wish to invite people.",
+      "5": "In love and play: you dress for fun, you create, you let yourself be seen.",
+      "6": "In care: skin, sleep, order. Everyday work becomes nicer to do.",
+      "7": "In relationships: a couple that grows stronger, an alliance, somebody who acts as your mirror.",
+      "8": "In intimacy and in what is shared: trust, a dress that only one person sees.",
+      "9": "In travel and study: a new taste comes from another country or from a book.",
+      "10": "At work: people know you by your style. Look after one that is like you.",
+      "11": "Among friends and in projects: a group does you good and gives you ideas for dressing.",
+      "12": "In secret: a year for yourself, small luxuries you do not mention, fabrics for the night."
+    },
+    "ask": {
+      "aries": "To be brave without asking permission, and to finish what you start.",
+      "taurus": "To know what you are worth, in figures too, and to stop holding on to what is only comfortable.",
+      "gemini": "To choose one road among many and say things once, clearly.",
+      "cancer": "To make a home your own way and not carry other people's on your shoulders.",
+      "leo": "To create even when nobody applauds, and to take your talents seriously.",
+      "virgo": "To let perfection go and care for your body as you care for your work.",
+      "libra": "To say no kindly, and to choose relationships between equals.",
+      "scorpio": "To look one fear in the face and leave control halfway.",
+      "sagittarius": "To find what you really believe in, and live it instead of explaining it.",
+      "capricorn": "To own your ambition, without shame and without hardness.",
+      "aquarius": "To be different together with others, not far from them.",
+      "pisces": "To give your sensitivity a border and your dreams a shape."
+    },
+    "gift": {
+      "aries": "A quiet firmness: you act because you want to, not to react.",
+      "taurus": "A confidence that does not depend on what you own.",
+      "gemini": "A voice of your own that others listen to.",
+      "cancer": "Roots you choose, and peace with the family.",
+      "leo": "A light that needs no confirmation.",
+      "virgo": "Skilled hands and a gentler judgement.",
+      "libra": "Relationships that hold, and a taste people recognise.",
+      "scorpio": "A strength that is not seen but felt.",
+      "sagittarius": "A direction, and the freedom to change your mind.",
+      "capricorn": "Real authority: people follow because you trust yourself.",
+      "aquarius": "A place in the group that nobody else can take.",
+      "pisces": "Compassion with its feet on the ground."
+    },
+    "note": "The dates come from the real sky, worked out for your birth. Without the time they may move by a day."
+  },
+  "Lilith": {
+    "metaTitle": "Lilith and Chiron: the rebel side and the tender point",
+    "metaDescription": "Lilith, the Black Moon, shows where you do not bend. Chiron shows where you are tender and where you can heal others. The two points in your chart, in style too.",
+    "title": "Lilith and Chiron",
+    "lead": "Two points people rarely talk about. Lilith is the side that does not bend. Chiron is the tender point, the one that, once cared for, cares for others too.",
+    "go": "Show me my two points",
+    "lilithIn": "Lilith in {sign}",
+    "chironIn": "Chiron in {sign}",
+    "lilithWhat": "The rebel side",
+    "chironWhat": "The tender point",
+    "rebelT": "Where you do not bend",
+    "styleT": "How it shows in your style",
+    "tenderT": "Where you are most tender",
+    "careT": "How to look after it",
+    "what": "What they are",
+    "whatL": "Lilith, or the Black Moon, is not a planet: it is the point of the orbit where the Moon is farthest from the Earth. We use the mean one, as nearly all ephemerides do. It goes round the signs in almost nine years.",
+    "whatC": "Chiron is a small icy body discovered in 1977, between Saturn and Uranus. It takes about fifty years to go round, so people born in the same years share its sign.",
+    "together": "The two together",
+    "close": "They are close in your chart: what makes you angry and what hurts you speak of the same thing. Caring for one calms the other.",
+    "tense": "They look at each other from afar: at times you rebel exactly where you need tenderness. First a breath, then the answer.",
+    "easy": "They get on well: your rebel side protects the tender one. Trust it when it says no.",
+    "free": "Each goes its own way: you can work on one without touching the other.",
+    "all": "Lilith and Chiron in the twelve signs",
+    "year": "Today Chiron is in {sign}, Lilith in {sign2}.",
+    "rebel": {
+      "aries": "You do not wait your turn. When they tell you to calm down, you light up.",
+      "taurus": "Nobody tells you what you are worth or what to eat. Your body is yours.",
+      "gemini": "You say what everybody is thinking. Polite silence is not for you.",
+      "cancer": "You are not everybody's mother. You care for whom you want, when you want.",
+      "leo": "You do not apologise for the light you take. If it bothers them, they can move.",
+      "virgo": "You are at nobody's service. You can do everything, and that is why you choose.",
+      "libra": "You do not smile to keep the peace. False kindness makes you run.",
+      "scorpio": "You are not afraid of forbidden subjects. What others hide, you look at.",
+      "sagittarius": "You do not accept a single truth. To you a closed door is an invitation.",
+      "capricorn": "You do not ask permission to lead. You respect rules when you understand them.",
+      "aquarius": "You fit into no box. As soon as they define you, you change.",
+      "pisces": "You do not explain what you feel. You vanish when the world gets too hard."
+    },
+    "style": {
+      "aries": "Red where nobody expects it, strong shoulders, heels that make a noise.",
+      "taurus": "Leather, velvet, a heavy ring. You show the body or cover it, but you decide.",
+      "gemini": "A slogan, a match wrong on purpose, tights that argue with the shoes.",
+      "cancer": "A slip worn by day, grandmother's lace with boots.",
+      "leo": "Too much, done well: leopard, gold, a huge faux fur.",
+      "virgo": "A white shirt open one button more. Rigour coming undone.",
+      "libra": "A perfect dress with one detail out of place, put there for yourself.",
+      "scorpio": "Sheer black, a corset over a jumper, dark lipstick.",
+      "sagittarius": "A slit, road boots, a jewel from another continent.",
+      "capricorn": "A man's suit on bare skin.",
+      "aquarius": "Metal, plastic, a haircut decided in an afternoon.",
+      "pisces": "Veils, make-up smudged on purpose, bare feet at an elegant party."
+    },
+    "tender": {
+      "aries": "The right to exist and to say I. At times you apologise before you come in.",
+      "taurus": "Worth. A price, a pair of scales, a comparison can spoil your day.",
+      "gemini": "Your voice. Somebody made you believe you could not explain yourself.",
+      "cancer": "Belonging. A home that was not there, or that asked too much.",
+      "leo": "Being seen. Applause that never came, long ago, can still be felt.",
+      "virgo": "Not making mistakes. A small error feels like a big one.",
+      "libra": "Being chosen. You take care to please, and lose yourself a little.",
+      "scorpio": "Trust. You know how it ends, so you do not begin.",
+      "sagittarius": "Meaning. When you cannot see why, the ground goes from under your feet.",
+      "capricorn": "Being enough. A goal once reached stops counting at once.",
+      "aquarius": "Your place in the group. You feel one too many even among friends.",
+      "pisces": "Borders. You feel everybody's pain and your own arrives last."
+    },
+    "care": {
+      "aries": "Do one thing of your own every day, even for five minutes, without explaining it.",
+      "taurus": "Wear the most beautiful piece today, not for an occasion.",
+      "gemini": "Read aloud, write, tell: a voice grows stronger with use.",
+      "cancer": "Make a home ritual that is only yours, and invite those who do you good.",
+      "leo": "Put on a colour you love and let somebody notice. Then say thank you, and that is all.",
+      "virgo": "Leave one hem imperfect. Nobody notices, and you learn to breathe.",
+      "libra": "Dress for yourself on a day when you see nobody.",
+      "scorpio": "Tell one true thing to one person.",
+      "sagittarius": "Leave for a nearby place without quite knowing why.",
+      "capricorn": "Write down what you have already done. Read it again at the end of the month.",
+      "aquarius": "Bring the strange idea. It is usually the one the group was waiting for.",
+      "pisces": "Before helping, ask how you are. Then help."
+    }
+  },
+  "Chinese": {
+    "metaTitle": "Chinese zodiac and your Venus",
+    "metaDescription": "The animal and element of your birth year, counted from the real date of the Chinese New Year, and how they meet your Venus.",
+    "title": "Your Chinese animal and Venus",
+    "lead": "The Chinese year does not begin on 1 January. Write your date of birth: we work out the real New Year's day, the animal, the element and what they do to your style.",
+    "go": "Show my animal",
+    "year": "Year {year}: {element}, {animal}",
+    "before": "This date falls before the Chinese New Year ({date}), so the year {year} still counts.",
+    "after": "That year began on {date}.",
+    "yang": "Yang: energy that goes outwards",
+    "yin": "Yin: energy that works quietly",
+    "whoT": "Character",
+    "styleT": "Style",
+    "pieceT": "The piece to hunt for",
+    "elementT": "Your element: {element}",
+    "elementX": "Colours: {colours}. In clothes {text}.",
+    "venusT": "And your Venus?",
+    "venusX": "Your Venus is in {sign}: in Chinese her element is {element}.",
+    "friends": "Best friends",
+    "opposite": "Opposite in the wheel",
+    "oppositeX": "As different as day and night: a good pair for shopping, because each sees what the other misses.",
+    "now": "Now it is the year of the {animal}. The year of the {next} begins on {date}.",
+    "all": "The twelve animals",
+    "years": "Years: {list}",
+    "note": "The Chinese zodiac is an old tradition, not science. Read it like a good story about yourself.",
+    "animals": {
+      "a0": {
+        "name": "Rat",
+        "who": "Sees the bargain before others have taken their coat off. Remembers prices, names and where the good cloth is.",
+        "style": "Few things, all clever: pockets, layers, a detail you see only up close.",
+        "piece": "A jacket with a hidden pocket"
+      },
+      "a1": {
+        "name": "Ox",
+        "who": "Calm strength. Does not change its mind for a trend, and for this reason ages well in its clothes.",
+        "style": "Things for years: heavy wool, leather, a plain cut. One good pair of shoes, repaired for the third time.",
+        "piece": "A coat in heavy wool"
+      },
+      "a2": {
+        "name": "Tiger",
+        "who": "Walks in and is already there. Brave, generous, bored after two identical days.",
+        "style": "One thing that speaks loudly, and silence around it. Pattern, colour or shoulders, never all together.",
+        "piece": "A shirt with a strong print"
+      },
+      "a3": {
+        "name": "Rabbit",
+        "who": "Soft outside, very precise inside. Feels the air of a room before sitting down.",
+        "style": "Soft fabrics, light colours, a tidy wardrobe. Elegance that makes no noise.",
+        "piece": "A cream cashmere jumper"
+      },
+      "a4": {
+        "name": "Dragon",
+        "who": "Thinks big and makes no excuse for it. People follow because it seems to know the way.",
+        "style": "Length, volume, shine in the evening. A piece people remember years later.",
+        "piece": "A long dress that rustles"
+      },
+      "a5": {
+        "name": "Snake",
+        "who": "Says little, sees a lot. Chooses once and well, and keeps the reason to itself.",
+        "style": "Smooth, close to the body, one colour from top to toe. The sheen of silk instead of decorations.",
+        "piece": "A silk dress without one seam too many"
+      },
+      "a6": {
+        "name": "Horse",
+        "who": "Has to move. Honest, fast, leaves when things get tight.",
+        "style": "Things you can run for a train in: wide trousers, a flat shoe, an open coat.",
+        "piece": "Leather ankle boots"
+      },
+      "a7": {
+        "name": "Goat",
+        "who": "An artist who needs a good home. Gentle, until someone criticises its taste.",
+        "style": "Embroidery, knitwear, handmade things. Colours like a garden after rain.",
+        "piece": "An embroidered blouse"
+      },
+      "a8": {
+        "name": "Monkey",
+        "who": "Learns on the fly and jokes when others' voices shake. Finds a third way out of two.",
+        "style": "Mixes what should not be mixed: sport with silk, menswear with lace. And it works.",
+        "piece": "A suit waistcoat on bare shoulders"
+      },
+      "a9": {
+        "name": "Rooster",
+        "who": "Spots a missing button from the other end of the street. On time, frank, proud of its work.",
+        "style": "Everything pressed, everything to measure. Jewellery that is chosen, not thrown on.",
+        "piece": "A white shirt with a stiff collar"
+      },
+      "a10": {
+        "name": "Dog",
+        "who": "Loyal to people and to its things. Defends the weaker and cannot stand pretence.",
+        "style": "Natural fibres, a favourite darned jumper, nothing you have to pretend in.",
+        "piece": "A wool cardigan with elbow patches"
+      },
+      "a11": {
+        "name": "Pig",
+        "who": "Knows how to enjoy life and invites others to the table. Trusts people, and is usually right.",
+        "style": "Comfort that looks rich: velvet, a soft collar, warm reds and browns.",
+        "piece": "A velvet jacket"
+      }
+    },
+    "elements": {
+      "e0": {
+        "name": "Wood",
+        "colours": "Leaf green and blue",
+        "text": "it grows slowly, loves linen, cotton and plant prints"
+      },
+      "e1": {
+        "name": "Fire",
+        "colours": "Red, coral, pink",
+        "text": "it warms and shines, loves silk, satin and a strong colour near the face"
+      },
+      "e2": {
+        "name": "Earth",
+        "colours": "Ochre, honey, terracotta",
+        "text": "it holds and feeds, loves wool, suede and warm browns"
+      },
+      "e3": {
+        "name": "Metal",
+        "colours": "White, silver, gold",
+        "text": "it cuts straight, loves sharp lines, white and real jewellery"
+      },
+      "e4": {
+        "name": "Water",
+        "colours": "Black, navy, ink",
+        "text": "it flows and remembers, loves black, chiffon and things that move"
+      }
+    },
+    "rel": {
+      "same": "Venus and the year speak the same language. Your style is very clear; now and then allow yourself something completely different.",
+      "gets": "The element of the year feeds your Venus. The colours and fabrics of your birth year make her stronger: wear them near the face.",
+      "gives": "It is Venus who feeds the element of the year. You give a lot, in style too, so choose pieces that hold you up, not only ones that look good.",
+      "rules": "Venus keeps the element of the year in check. You know how to tame strong things: pattern, volume, a difficult colour suit you more than others.",
+      "ruled": "The element of the year holds Venus back. At times you dress more plainly than you would like: leave one place where Venus rules alone, the earrings for instance."
+    }
+  },
+  "PetChart": {
+    "metaTitle": "The chart of your cat or dog",
+    "metaDescription": "Sign, Venus and number of your pet from the real positions of the planets, and a card with its name to save.",
+    "title": "The chart of your pet",
+    "lead": "It was born under a sky too. If you do not know the date, write the day it came home: that is its second birthday.",
+    "name": "Name",
+    "kind": "Who is it?",
+    "kinds": {
+      "cat": "Cat",
+      "dog": "Dog",
+      "other": "Other"
+    },
+    "date": "Birthday, or the day it came home",
+    "go": "Read the sky",
+    "badName": "Write the name.",
+    "line": "Sun in {sun}, Venus in {venus}",
+    "sunT": "What it is like",
+    "venusT": "What it loves most",
+    "moonT": "How to calm it",
+    "numT": "Number {n}",
+    "youT": "You and {name}",
+    "you": {
+      "same": "Your two Venuses share an element: you like the same things, the same places and the same silence.",
+      "friends": "Your two Venuses complete each other: one begins, the other finishes. You travel well together.",
+      "far": "You have different tastes, and that is why you are never bored. Once your way, once its way."
+    },
+    "youNo": "Add your date of birth on the page of your Venus and we will tell you how you two get on.",
+    "collar": "A collar and a bed in these colours",
+    "save": "Save the card",
+    "again": "Another pet",
+    "next": "Next birthday: {date}",
+    "sun": {
+      "aries": "First at the door, at the bowl and in trouble. Needs to run before thinking.",
+      "taurus": "Has its place, its hour and its blanket. Does not like it when you move the furniture.",
+      "gemini": "Understands more words than it shows. Gets bored with one toy, so keep three.",
+      "cancer": "Follows you to the bathroom and sees nothing odd in it. Home is you.",
+      "leo": "Knows its better side. Likes to be talked about in front of guests.",
+      "virgo": "Washes at a set time and will notice you changed the food. Bring in changes slowly.",
+      "libra": "Cannot stand quarrels at home: stands in the middle. Loves company and pretty cushions.",
+      "scorpio": "Looks at you as if it knew a secret. Truly loves one person and tolerates the rest.",
+      "sagittarius": "Every open door is an invitation. Needs new routes and new smells.",
+      "capricorn": "Serious even as a baby. Watches over the house, the hours and you.",
+      "aquarius": "Does things no other animal does. Will cuddle when it decides to.",
+      "pisces": "Feels your mood through a wall. Sleeps a lot and dreams even more."
+    },
+    "venus": {
+      "aries": "Fast play and a strong scratch, short but often.",
+      "taurus": "Food, a warm radiator and a blanket of real wool.",
+      "gemini": "Your voice. Tell it how your day went.",
+      "cancer": "Your lap. Yours, in the evening, without the phone.",
+      "leo": "Praise out loud and a colour that makes it seen: red or gold.",
+      "virgo": "Brushing. Careful, calm, always with the same brush.",
+      "libra": "Soft cushions, and the two of you side by side.",
+      "scorpio": "Hide and seek, and one hiding place nobody touches.",
+      "sagittarius": "A long walk, or a window over a busy street.",
+      "capricorn": "Fixed rituals. The same treat at the same time.",
+      "aquarius": "Odd toys: a box, a string, something that glows.",
+      "pisces": "Quiet music in the background and sleeping with a paw on you."
+    },
+    "moon": {
+      "fire": "After stress it needs to move: play first, quiet later.",
+      "earth": "Routine calms it: the same place, the same hand, the same smell.",
+      "air": "Speak in a calm voice and show it what is happening. Curiosity beats fear.",
+      "water": "Do not pull it out of its hiding place. Sit nearby and wait: it will come."
+    },
+    "num": {
+      "n1": "The boss. Teaches you who really lives in this house.",
+      "n2": "The shadow. Happiest when you do everything together.",
+      "n3": "The comedian. Knows when you are having a bad day, and falls over.",
+      "n4": "The keeper of order. Dinner at six means six.",
+      "n5": "The traveller. Loves the carrier more than the sofa.",
+      "n6": "The carer. Lies down next to whoever is ill.",
+      "n7": "The philosopher. Stares at one spot and gets something out of it.",
+      "n8": "The manager. Negotiates treats and usually wins.",
+      "n9": "The old soul. Makes friends with everyone, the courier included."
+    }
+  },
+  "StarMap": {
+    "metaTitle": "Star map of one night",
+    "metaDescription": "The sky above a city on the day of a birth, a meeting or a wedding, with the real stars and planets. A poster to save and print.",
+    "title": "The star map of one night",
+    "lead": "A day, an hour and a place: we draw the sky that was above you then. Every star is where it really was.",
+    "what": "Which night is it?",
+    "kinds": {
+      "birth": "A birth",
+      "meet": "A meeting",
+      "wedding": "A wedding",
+      "other": "Another night"
+    },
+    "words": {
+      "birth": "The night you were born",
+      "meet": "The night we met",
+      "wedding": "The night we said yes",
+      "other": "The sky of that night"
+    },
+    "date": "Day",
+    "time": "Time",
+    "city": "City",
+    "text": "Words on the poster",
+    "names": "Names, or a small line",
+    "style": "Colours",
+    "styles": {
+      "night": "Night",
+      "wine": "Wine",
+      "ivory": "Ivory",
+      "forest": "Forest"
+    },
+    "lines": "Constellation lines",
+    "labels": "Names",
+    "milky": "Milky Way",
+    "png": "Save the picture",
+    "pdf": "PDF to print (A3)",
+    "busy": "Drawing…",
+    "seen": "What was shining that night",
+    "up": "Above the horizon: {list}",
+    "none": "No planet was above the horizon.",
+    "moonUp": "Moon: {phase}, above the horizon",
+    "moonDown": "Moon: {phase}, below the horizon",
+    "day": "At that hour it was light: this is how the sky would look without the Sun. For the poster an evening hour is better.",
+    "need": "Choose the day and the city.",
+    "side": "On a map of the sky the east is on the left: you are looking up, not down.",
+    "data": "Stars: the d3-celestial catalogue (© Olaf Frohn, BSD licence). Planets and Moon are worked out by us.",
+    "dirs": {
+      "n": "N",
+      "e": "E",
+      "s": "S",
+      "w": "W"
+    }
+  },
+  "VoidMoon": {
+    "title": "The void Moon",
+    "lead": "A few times a week the Moon has finished talking to the planets and has not yet entered the next sign. In astrology it is a pause: good for tidying and resting, bad for buying and signing.",
+    "now": "The Moon is void now, until {time}",
+    "next": "Next pause: {time}",
+    "span": "{from} – {to}",
+    "into": "Then she enters {sign}",
+    "for": "{n, plural, one {about # hour} other {about # hours}}",
+    "short": "less than an hour",
+    "yesT": "A good time for",
+    "yes": "tidying the wardrobe, hand washing, sleep, a walk, finishing what is already begun",
+    "noT": "Better to wait for",
+    "no": "a big purchase, a contract, a first date, sending an important message",
+    "list": "The next two weeks",
+    "zone": "Hours in Warsaw time."
+  },
+  "HoroThree": {
+    "title": "Which horoscope is yours?",
+    "lead": "You have three good horoscopes, not one. Write the date and, with time and city, you get the Ascendant too.",
+    "go": "Find my three",
+    "sun": "Sun",
+    "rising": "Ascendant",
+    "venus": "Venus",
+    "sunX": "How you feel and what you want this month.",
+    "risingX": "What happens: work, meetings, the houses. For many people the most accurate.",
+    "venusX": "Love, money, clothes and pleasures.",
+    "read": "Read: {sign}",
+    "need": "Time and city needed",
+    "you": "This is the horoscope of your {point}"
+  },
+  "CoupleWeek": {
+    "title": "The week of the two of you",
+    "lead": "For seven days the Moon touches now one Venus, now the other. See which evening is for talking and which for quiet.",
+    "best": "The best evening: {day}",
+    "moon": "Moon in {sign}",
+    "k": {
+      "both": {
+        "t": "Together",
+        "x": "The Moon is on both your sides. Go out, invite someone, say the kind thing."
+      },
+      "a": {
+        "t": "A day for {a}",
+        "x": "Today {a} has more warmth to give. {b} should accept it and say thank you."
+      },
+      "b": {
+        "t": "A day for {b}",
+        "x": "Today {b} leads: let {b} choose the film, the dinner or the road."
+      },
+      "tense": {
+        "t": "Careful with words",
+        "x": "The Moon teases both Venuses. Not today about money or family; a walk is better than a talk."
+      },
+      "desire": {
+        "t": "A spark",
+        "x": "The Moon stands right next to one of the Venuses. Wear something the other one likes."
+      },
+      "calm": {
+        "t": "Quiet",
+        "x": "Nothing pulls and nothing pushes. A good day for ordinary things done together."
+      }
+    }
+  },
+  "BirthFlower": {
+    "metaTitle": "The flower of your month",
+    "metaDescription": "The twelve birth flowers: meaning, colours, scent and how to wear them. With a card to save.",
+    "title": "The flower of your month",
+    "lead": "Every month has its flower, its meaning and its scent. Choose the month you were born in.",
+    "pick": "Month",
+    "meaningT": "Meaning",
+    "scentT": "Scent",
+    "wearT": "How to wear it",
+    "secondT": "The second flower of the month",
+    "coloursT": "Colours",
+    "save": "Save the card",
+    "all": "All twelve",
+    "note": "The list comes from nineteenth-century English tradition; in other countries it can differ a little.",
+    "open": "See your flower",
+    "m": {
+      "m1": {
+        "name": "Carnation",
+        "second": "Snowdrop",
+        "meaning": "Loyalty and warmth in the middle of winter. It blooms for a long time and makes no fuss about it.",
+        "scent": "Clove, pepper, a little vanilla",
+        "wear": "Red on the lapel, a frill at the neck, wool the colour of snow"
+      },
+      "m2": {
+        "name": "Violet",
+        "second": "Primrose",
+        "meaning": "Modesty with a character. You have to bend down to smell it.",
+        "scent": "Powdery violet, iris, dry grass",
+        "wear": "Violet with grey, a velvet ribbon, small earrings"
+      },
+      "m3": {
+        "name": "Daffodil",
+        "second": "Tulip",
+        "meaning": "A new beginning. The first yellow after a long grey.",
+        "scent": "Green stem, honey, cold air",
+        "wear": "A yellow scarf, a white shirt, a light trench coat"
+      },
+      "m4": {
+        "name": "Daisy",
+        "second": "Sweet pea",
+        "meaning": "Honesty. The flower everyone asks the same question.",
+        "scent": "Freshly cut grass, milk, sweet pea",
+        "wear": "Cotton with a tiny print, white linen, a straw hat"
+      },
+      "m5": {
+        "name": "Lily of the valley",
+        "second": "Hawthorn",
+        "meaning": "The return of happiness. Small bells you hear with your nose.",
+        "scent": "Lily of the valley, wet leaves, grandmother's soap",
+        "wear": "White with bottle green, pearls, gloves"
+      },
+      "m6": {
+        "name": "Rose",
+        "second": "Honeysuckle",
+        "meaning": "Love, of course. And thorns, to remind you it has limits.",
+        "scent": "Rose, pink pepper, warm skin",
+        "wear": "Pink silk, a deep neckline or a single fabric rose"
+      },
+      "m7": {
+        "name": "Larkspur",
+        "second": "Water lily",
+        "meaning": "Lightness and an open heart. It grows tall, as if it wanted to see the sea.",
+        "scent": "Salt, melon, linen from the line",
+        "wear": "Blue from top to toe, linen, something that flutters"
+      },
+      "m8": {
+        "name": "Gladiolus",
+        "second": "Poppy",
+        "meaning": "Strength of character. Stands straight even in the heat.",
+        "scent": "Tomato leaf, amber, dry hay",
+        "wear": "Coral or scarlet, a long line, a bare back"
+      },
+      "m9": {
+        "name": "Aster",
+        "second": "Morning glory",
+        "meaning": "Wisdom and patience. It blooms when other flowers have finished.",
+        "scent": "Tea, plum, paper",
+        "wear": "A lilac jumper, a navy skirt, glasses in a good frame"
+      },
+      "m10": {
+        "name": "Marigold",
+        "second": "Cosmos",
+        "meaning": "Warmth that heals. It opens with the sun and closes with it.",
+        "scent": "Orange peel, saffron, smoke",
+        "wear": "Rust and honey, suede, chunky knitwear"
+      },
+      "m11": {
+        "name": "Chrysanthemum",
+        "second": "Peony",
+        "meaning": "Long life and friendship. In Japan it is the flower of emperors.",
+        "scent": "Green tea, incense, cool earth",
+        "wear": "A kimono, or a coat like one, old gold, burgundy"
+      },
+      "m12": {
+        "name": "Paperwhite",
+        "second": "Holly",
+        "meaning": "Hope on the shortest day of the year. It grows in water, on a windowsill.",
+        "scent": "White flower, pine, mandarin",
+        "wear": "Cream wool, holly green, one red thing"
       }
     }
   }

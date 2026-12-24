@@ -54,6 +54,16 @@ export const PLACES = [
   { id: "venus-lesson", group: "site", name: l("Szkoła Wenus › jedna lekcja", "School of Venus › one lesson", "Scuola di Venere › una lezione"), route: "/venus/school/[topic]", link: "/venus/school/test" },
   { id: "portrait", group: "site", name: l("Portret astrologiczny", "Astrological portrait", "Ritratto astrologico"), route: "/portrait" },
   { id: "portrait-sign", group: "site", name: l("Portret › jeden znak", "Portrait › one sign", "Ritratto › un segno"), route: "/portrait/[point]/[sign]", link: "/portrait/rising/leo" },
+  { id: "moon", group: "site", name: l("Twój Księżyc", "Your Moon", "La tua Luna"), route: "/astrology/moon" },
+  { id: "moon-sign", group: "site", name: l("Księżyc › jeden znak", "Moon › one sign", "Luna › un segno"), route: "/astrology/moon/[sign]", link: "/astrology/moon/cancer" },
+  { id: "returns", group: "site", name: l("Powroty Wenus i Saturna", "Returns of Venus and Saturn", "Ritorni di Venere e Saturno"), route: "/astrology/returns" },
+  { id: "lilith", group: "site", name: l("Lilith i Chiron", "Lilith and Chiron", "Lilith e Chirone"), route: "/astrology/lilith" },
+  { id: "chinese", group: "site", name: l("Chiński zodiak i Wenus", "Chinese zodiac and Venus", "Zodiaco cinese e Venere"), route: "/astrology/chinese" },
+  { id: "pet", group: "site", name: l("Horoskop Twojego zwierzaka", "The chart of your pet", "Il tema del tuo animale"), route: "/astrology/pet" },
+  { id: "star-map", group: "site", name: l("Mapa gwiazd jednej nocy", "Star map of one night", "Mappa delle stelle di una notte"), route: "/astrology/star-map" },
+  { id: "horoscope", group: "site", name: l("Horoskop", "Horoscope", "Oroscopo"), route: "/horoscope" },
+  { id: "horoscope-sign", group: "site", name: l("Horoskop › jeden znak", "Horoscope › one sign", "Oroscopo › un segno"), route: "/horoscope/[sign]", link: "/horoscope/libra" },
+  { id: "flower", group: "site", name: l("Kwiat Twojego miesiąca", "The flower of your month", "Il fiore del tuo mese"), route: "/astrology/flower" },
   { id: "account-area", group: "account", name: l("Konto, na górze każdej strony", "Account, at the top of every page", "Account, in cima a ogni pagina"), route: "/account/[...]", link: "/account" },
   { id: "account", group: "account", name: l("Konto", "Account", "Account"), route: "/account" },
   { id: "profile", group: "account", name: l("Konto › Profil", "Account › Profile", "Account › Profilo"), route: "/account/profile" },
@@ -74,6 +84,14 @@ export const PLACES = [
   { id: "app-sign-beauty", group: "app", name: l("HOV APP › Uroda jednego znaku", "HOV APP › Beauty of one sign", "HOV APP › Bellezza di un segno"), route: "/hovapp/venus/[sign]/beauty", link: "/hovapp/venus/leo/beauty" },
   { id: "app-school", group: "app", name: l("HOV APP › Szkoła Wenus", "HOV APP › The school of Venus", "HOV APP › La scuola di Venere"), route: "/hovapp/venus/school" },
   { id: "app-lesson", group: "app", name: l("HOV APP › Szkoła Wenus, lekcja", "HOV APP › School of Venus, a lesson", "HOV APP › Scuola di Venere, una lezione"), route: "/hovapp/venus/school/[topic]", link: "/hovapp/venus/school/test" },
+  { id: "app-moon", group: "app", name: l("HOV APP › Twój Księżyc", "HOV APP › Your Moon", "HOV APP › La tua Luna"), route: "/hovapp/moon" },
+  { id: "app-returns", group: "app", name: l("HOV APP › Powroty Wenus i Saturna", "HOV APP › Returns of Venus and Saturn", "HOV APP › Ritorni di Venere e Saturno"), route: "/hovapp/returns" },
+  { id: "app-lilith", group: "app", name: l("HOV APP › Lilith i Chiron", "HOV APP › Lilith and Chiron", "HOV APP › Lilith e Chirone"), route: "/hovapp/lilith" },
+  { id: "app-animal", group: "app", name: l("HOV APP › Chiński zodiak i Wenus", "HOV APP › Chinese zodiac and Venus", "HOV APP › Zodiaco cinese e Venere"), route: "/hovapp/animal" },
+  { id: "app-pet", group: "app", name: l("HOV APP › Horoskop zwierzaka", "HOV APP › The chart of your pet", "HOV APP › Il tema del tuo animale"), route: "/hovapp/pet" },
+  { id: "app-starmap", group: "app", name: l("HOV APP › Mapa gwiazd", "HOV APP › Star map", "HOV APP › Mappa delle stelle"), route: "/hovapp/starmap" },
+  { id: "app-horoscope", group: "app", name: l("HOV APP › Horoskop do słuchania", "HOV APP › Horoscope to listen to", "HOV APP › Oroscopo da ascoltare"), route: "/hovapp/audio" },
+  { id: "app-flower", group: "app", name: l("HOV APP › Kwiat miesiąca", "HOV APP › Flower of your month", "HOV APP › Il fiore del tuo mese"), route: "/hovapp/flower" },
   { id: "app-portrait", group: "app", name: l("HOV APP › Portret astrologiczny", "HOV APP › Astrological portrait", "HOV APP › Ritratto astrologico"), route: "/hovapp/portrait" },
   { id: "app-my-venus", group: "app", name: l("HOV APP › Moja Wenus", "HOV APP › My Venus", "HOV APP › La mia Venere"), route: "/hovapp/venus/mine" },
   { id: "app-sign", group: "app", name: l("HOV APP › znak Wenus", "HOV APP › a Venus sign", "HOV APP › un segno di Venere"), route: "/hovapp/venus/[sign]", link: "/hovapp/venus/libra" },
@@ -114,8 +132,10 @@ export function atPlace<T extends object>(values: T, set: PlaceSet, off: PlaceOf
 const PAGE_SWITCH: Record<string, string> = {
   "/venus/style": "styleSheet", "/venus/famous": "famousVenus", "/venus/two-minutes": "twoMinutes", "/venus-quiz": "quiz", "/astrology/together": "together", "/press": "pressPage", "/care": "careGuide", "/live": "liveReading", "/auctions": "auction",
   "/account/venus": "myVenus", "/hovapp/venus/mine": "myVenus", "/portrait": "portrait", "/hovapp/portrait": "portrait", "/venus/looks": "venusLooks", "/hovapp/venus/looks": "venusLooks", "/venus/machine": "lookMachine", "/hovapp/venus/machine": "lookMachine", "/venus/lookbook": "venusLookbook", "/hovapp/venus/lookbook": "venusLookbook", "/venus/beauty": "venusBeauty", "/venus/school": "venusSchool", "/numerology/course": "numbersCourse", "/hovapp/course/numbers": "numbersCourse", "/hovapp/venus/school": "venusSchool", "/hovapp/venus/beauty": "venusBeauty", "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
+  "/astrology/moon": "moonSign", "/hovapp/moon": "moonSign", "/astrology/returns": "planetReturns", "/hovapp/returns": "planetReturns", "/astrology/lilith": "lilithChiron", "/hovapp/lilith": "lilithChiron", "/astrology/chinese": "chineseVenus", "/hovapp/animal": "chineseVenus",
+  "/astrology/pet": "petChart", "/hovapp/pet": "petChart", "/astrology/star-map": "starMap", "/hovapp/starmap": "starMap", "/astrology/flower": "birthFlower", "/hovapp/flower": "birthFlower",
 };
-export const pageOn = (href: string, features: object, off?: PlaceOff): boolean => { const p = href.split(/[?#]/)[0]!, k = PAGE_SWITCH[p.startsWith("/portrait/") ? "/portrait" : /^(?:\/hovapp)?\/venus\/school\//.test(p) ? "/venus/school" : /^(?:\/hovapp)?\/venus\/[a-z]+\/(looks|beauty)$/.test(p) ? `/venus/${p.split("/").pop()}` : p]; return !k || (atPlace(features, "feature", off, placesAt(p)) as Record<string, boolean | undefined>)[k] !== false; };
+export const pageOn = (href: string, features: object, off?: PlaceOff): boolean => { const p = href.split(/[?#]/)[0]!, k = PAGE_SWITCH[p.startsWith("/portrait/") ? "/portrait" : p.startsWith("/astrology/moon/") ? "/astrology/moon" : /^(?:\/hovapp)?\/venus\/school\//.test(p) ? "/venus/school" : /^(?:\/hovapp)?\/venus\/[a-z]+\/(looks|beauty)$/.test(p) ? `/venus/${p.split("/").pop()}` : p]; return !k || (atPlace(features, "feature", off, placesAt(p)) as Record<string, boolean | undefined>)[k] !== false; };
 
 /** Links whose page or part of a page follows other switches: «set:key», one or more of which must all be on («|» = at least one). */
 const LINK_SWITCH: Record<string, string> = {

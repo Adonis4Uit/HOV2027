@@ -8,6 +8,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { useBirth } from "@/components/auth/useBirth";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { ELEMENT_ICONS, Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { CoupleWeek } from "@/components/cycles/CoupleWeek";
 import { bridgeColour } from "@/components/venus/DateNight";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -27,7 +28,7 @@ const ELS: Element[] = ["fire", "earth", "air", "water"];
 const EL_COLOUR: Record<Element, string> = { fire: "#C9562B", earth: "#7A8B4F", air: "#9FB0BF", water: "#6FA3B5" };
 
 /** Two charts, or a group of up to six: every planet against every planet, by area of life, and how to dress together. */
-export function Together({ signs, links }: { signs: Record<Sign, string>; links: { dateNight: boolean; matrix: boolean } }) {
+export function Together({ signs, signsIn, links }: { signs: Record<Sign, string>; signsIn: Record<Sign, string>; links: { dateNight: boolean; matrix: boolean } }) {
   const t = useTranslations("Together");
   const ts2 = useTranslations("Scenes2.room");
   const room = useFeature("mirrorRoom");
@@ -138,6 +139,8 @@ export function Together({ signs, links }: { signs: Record<Sign, string>; links:
           {done.length > 2 && <Group done={done} pairs={pairs} cur={cur} onPick={(i, j) => setPick([i, j])} t={t} te={te} />}
           {room && <MirrorRoom key={`${cur.i}-${cur.j}`} a={{ name: done[cur.i]!.name, colours: PALETTES[done[cur.i]!.chart.venus!.sign] }} b={{ name: done[cur.j]!.name, colours: PALETTES[done[cur.j]!.chart.venus!.sign] }} score={cur.r.score} label={ts2("label", { n: cur.r.score })} />}
           <Pair key={`${cur.i}-${cur.j}-${eff}`} a={done[cur.i]!} b={done[cur.j]!} r={cur.r} kind={eff} signs={signs} t={t} />
+          {/* The week for two (idea 21): only for a couple or two friends, never with a minor. */}
+          {!young && (eff === "couple" || eff === "friends") && done[cur.i]!.chart.venus && done[cur.j]!.chart.venus && <CoupleWeek a={{ name: done[cur.i]!.name, venus: done[cur.i]!.chart.venus!.sign }} b={{ name: done[cur.j]!.name, venus: done[cur.j]!.chart.venus!.sign }} signsIn={signsIn} />}
           <div className="mt-10 flex flex-wrap gap-3">
             {eff === "couple" && links.dateNight && <Link href="/date-night" className="inline-flex min-h-11 items-center rounded-full border border-hairline px-5 text-[13px] hover:border-gold">{t("dateNight")} →</Link>}
             {links.matrix && <Link href="/matrix#pair" className="inline-flex min-h-11 items-center rounded-full border border-hairline px-5 text-[13px] hover:border-gold">{t("matrix")} →</Link>}

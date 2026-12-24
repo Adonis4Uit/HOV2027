@@ -1,5 +1,6 @@
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
+import { VoidMoon } from "@/components/cycles/VoidMoon";
 import { VenusYear } from "@/components/sky/VenusYear";
 import { venusYear } from "@/lib/venus-year";
 import { PALETTES } from "@/lib/style";
@@ -61,6 +62,7 @@ export default async function BestDaysPage({ params, searchParams }: { params: P
         <BestDaysCalendar days={days} first={first} acts={ACTS} today={today} signs={signs} labels={{ all: t("all"), acts, why, week: t.raw("week") as string[], mercuryRx: t("mercuryRx"), venusRx: t("venusRx"), moonIn: t.raw("moonIn") as string, pickDay: t("pickDay"), nothing: t("nothing") }} />
       </div>
       <p className="mt-8 max-w-2xl text-xs leading-relaxed text-muted">{t("note")}</p>
+      <VoidMoon signsIn={signsIn} className="mt-14" />
       </div>
       <NextPages page="calendar" here="/astrology/calendar" />
     </>

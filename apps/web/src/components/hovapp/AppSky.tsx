@@ -14,6 +14,7 @@ import { RetroLoop } from "@/components/sky/RetroLoop";
 import { SeasonOrbit } from "@/components/sky/SeasonOrbit";
 import { SkyDomeButton } from "@/components/sky/SkyDome";
 import { VenusStar } from "@/components/sky/VenusStar";
+import { VoidMoon } from "@/components/cycles/VoidMoon";
 import { useFeature } from "@/components/ui/SiteUi";
 import { StainedChart } from "@/components/astrology/StainedChart";
 import { Kaleidoscope } from "@/components/venus/Kaleidoscope";
@@ -77,6 +78,7 @@ export function AppSky() {
         {tab === "game" && boardOn && <PlanetBoard pawns={PLANETS.map((p) => ({ slug: p, name: tb(BODY[p] as "Sun"), glyph: GLYPH[p], colour: COLOURS[p][p === "saturn" ? 1 : 0], homes: RULES[p] }))} signs={signs} labels={{ title: board("title"), lead: board("lead"), pick: board("pick"), put: board("put"), wrong: board.raw("wrong") as string, right: board.raw("right") as string, done: board.raw("done") as string, again: board("again"), moves: board("moves") }} />}
         {tab === "game" && memory && <div className="border-t border-white/10 pt-8"><SignMemory /></div>}
       </div>
+      <VoidMoon app signsIn={signsIn as Record<Sign, string>} />
       <div className="grid gap-2 sm:grid-cols-2">
         <SiteLink href="/account/sky" className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-white/15 px-5 text-[15px]">{t("overTime")} <span aria-hidden>→</span></SiteLink>
         <SiteLink href="/astrology/together" className="flex min-h-14 items-center justify-between gap-3 rounded-2xl border border-white/15 px-5 text-[15px]">{t("together")} <span aria-hidden>→</span></SiteLink>

@@ -168,6 +168,16 @@ playRoom|game|tap|look|app-play
 timeSpiral|3d|scroll|look|journal
 birthdayStars|motion|auto birth|look|birthday
 valueCards|3d|tap|look|about#values
+moonSign|tool|birth tap save|sky|moon moon-sign app-moon
+planetReturns|tool|birth live|sky|returns app-returns
+lilithChiron|tool|birth tap|sky|lilith app-lilith
+chineseVenus|tool|birth tap|sky|chinese app-animal
+petChart|tool|type choose save|sky|pet app-pet
+starMap|tool|choose type save|sky|star-map app-starmap
+birthFlower|tool|birth tap save|sky|flower birthday app-flower
+voidMoon|tool|live|sky|astrology calendar app-sky
+horoscopeThree|tool|birth choose|sky|horoscope horoscope-sign app-horoscope
+coupleWeek|tool|birth live|sky|together
 tiltCards|3d|tilt|look|venus-sign#icons icons acc-passports birthday gift journal
 heroTilt|3d|tilt|look|*
 `;

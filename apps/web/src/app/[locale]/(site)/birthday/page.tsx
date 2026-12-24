@@ -17,6 +17,7 @@ import { solarReturn } from "@/lib/sky";
 import { eclipticLongitude } from "@hov/astro";
 import { toZodiac, type Sign } from "@hov/astro/zodiac";
 import { listProducts } from "@/lib/catalog";
+import { FlowerLink } from "@/components/cycles/BirthFlower";
 import { signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { COLOURS } from "@/lib/style";
@@ -183,6 +184,7 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
         </section>
       )}
     </div>
+      {settings.features.birthFlower !== false && settings.sections.astrology && <div className="mx-auto max-w-[1200px] hov-x pt-16"><FlowerLink /></div>}
       <NextPages page="birthday" here="/birthday" />
     </>
   );

@@ -36,7 +36,9 @@ function ask(v: string): Promise<Texts> {
 
 function read(v: string): Texts {
   if (typeof window === "undefined") return (globalThis as unknown as { __hovI18n?: Map<string, { messages: Texts }> }).__hovI18n?.get(v)?.messages ?? {};
-  return (window as { __hovI18n?: Shelf }).__hovI18n?.[v] ?? use(ask(v));
+  // Whoever has begun to wait goes on asking in the same way (React wants use() again after a wait).
+  const ready = waiting.has(v) ? undefined : (window as { __hovI18n?: Shelf }).__hovI18n?.[v];
+  return ready ?? use(ask(v));
 }
 
 export function I18nProvider({ locale, v, timeZone, children }: { locale: string; v: string; timeZone: string; children: React.ReactNode }) {

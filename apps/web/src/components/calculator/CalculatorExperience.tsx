@@ -207,7 +207,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
     </>
   );
   const fieldLine = "mt-3 flex items-center border-b border-[#EDE6DA]/40 transition-colors focus-within:border-[#C9A46A]";
-  const inputCls = "h-12 w-full bg-transparent font-mono text-base text-[#EDE6DA] [color-scheme:dark] placeholder:text-[#EDE6DA]/30 focus:outline-none";
+  const inputCls = "h-12 w-full bg-transparent font-mono text-base text-[#EDE6DA] [color-scheme:dark] placeholder:text-[#EDE6DA]/60 focus:outline-none";
   const labelCls = "block text-[11px] tracking-[0.28em] text-[#EDE6DA]/60 uppercase";
 
   const chart = result?.chart;

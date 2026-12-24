@@ -6700,6 +6700,34 @@
         "numcourse": {
           "t": "Il corso dei numeri",
           "s": "Sette lezioni e un diploma"
+        },
+        "moon": {
+          "t": "La tua Luna",
+          "s": "Che cosa ti calma, in casa e nell'armadio"
+        },
+        "returns": {
+          "t": "I ritorni di Venere e Saturno",
+          "s": "Il tuo anno di Venere e che cosa chiede Saturno"
+        },
+        "lilith": {
+          "t": "Lilith e Chirone",
+          "s": "Il lato ribelle e il punto tenero"
+        },
+        "animal": {
+          "t": "Zodiaco cinese",
+          "s": "Il tuo animale e il suo stile"
+        },
+        "pet": {
+          "t": "Il tema del tuo animale",
+          "s": "Segno, Venere e numero di gatto o cane"
+        },
+        "starmap": {
+          "t": "Mappa delle stelle",
+          "s": "Il cielo di una notte, in un poster"
+        },
+        "flower": {
+          "t": "Il fiore del tuo mese",
+          "s": "Significato, profumo e colori"
         }
       }
     },
@@ -9383,6 +9411,34 @@
       "together": {
         "n": "Affinità tra i temi",
         "d": "Tutti i pianeti di due persone o di un gruppo."
+      },
+      "moonSign": {
+        "n": "La tua Luna",
+        "d": "Casa, abiti e quello che ti calma."
+      },
+      "returns": {
+        "n": "I ritorni",
+        "d": "Il tuo anno di Venere e gli anni di Saturno."
+      },
+      "lilith": {
+        "n": "Lilith e Chirone",
+        "d": "Il lato ribelle e il punto tenero."
+      },
+      "chinese": {
+        "n": "Zodiaco cinese",
+        "d": "Il tuo animale e il suo stile."
+      },
+      "pet": {
+        "n": "Il tema del tuo animale",
+        "d": "Segno e Venere di gatto o cane."
+      },
+      "starMap": {
+        "n": "Mappa delle stelle",
+        "d": "Il cielo di una notte, da stampare."
+      },
+      "flower": {
+        "n": "Il fiore del mese",
+        "d": "Significato, profumo e colori."
       }
     },
     "next": "Continua da qui"
@@ -15774,6 +15830,759 @@
       "Moon": {
         "new": "C'è stata la luna nuova in {sign}",
         "full": "C'è stata la luna piena in {sign}"
+      }
+    }
+  },
+  "MoonIn": {
+    "metaTitle": "La tua Luna: conforto, casa e vestiti che calmano",
+    "metaDescription": "In che segno era la Luna quando sei nata e che cosa ti calma davvero: la casa, i tessuti, la sera, i giorni storti. Dodici pagine, una per ogni Luna.",
+    "title": "La tua Luna",
+    "lead": "Venere dice che cosa ti piace. La Luna dice che cosa ti calma: la casa, le stoffe sulla pelle, la sera dopo una giornata storta.",
+    "go": "Trova la mia Luna",
+    "yours": "La tua Luna è in {sign}",
+    "ofSign": "Luna in {sign}",
+    "degree": "{deg}°",
+    "born": "Il cielo di quella notte: {phase}",
+    "either": "Quel giorno la Luna ha cambiato segno alle {time}. Scrivi l'ora di nascita per sapere quale delle due è la tua.",
+    "first": "Prima delle {time}",
+    "after": "Dopo le {time}",
+    "calm": "Che cosa ti calma",
+    "home": "La tua casa",
+    "wear": "Vestiti che calmano",
+    "night": "La sera",
+    "storm": "Nei giorni storti",
+    "gift": "Che cosa regalarti",
+    "read": "Leggi la pagina intera",
+    "all": "Le dodici Lune",
+    "allLead": "Leggi anche la Luna di chi ami: spesso spiega più del segno del Sole.",
+    "colours": "I colori che ti riposano",
+    "with": "La Luna e la tua Venere",
+    "withText": "Vestiti per uscire con Venere in {venus}; torna a casa con la Luna in {moon}. Un pezzo morbido sotto uno bello tiene insieme le due.",
+    "phases": {
+      "new": "Luna nuova",
+      "waxC": "falce crescente",
+      "first": "primo quarto",
+      "waxG": "gibbosa crescente",
+      "full": "Luna piena",
+      "wanG": "gibbosa calante",
+      "last": "ultimo quarto",
+      "wanC": "falce calante"
+    },
+    "signs": {
+      "aries": {
+        "calm": "Muoverti. Una camminata veloce, una scelta fatta subito, una porta che si apre: quando il corpo si scarica, la testa si siede.",
+        "home": "Spazio libero al centro della stanza, una sedia sola ma bella, un gancio per la giacca vicino alla porta. Il disordine degli altri ti accende.",
+        "wear": "Tuta morbida con un taglio netto, cotone che respira, una maglia rossa consumata. Niente che stringa in vita quando sei nervosa.",
+        "night": "Acqua fredda sui polsi, dieci minuti di stiramenti, telefono in un'altra stanza.",
+        "storm": "Scatti e poi ti dispiace. Dillo in una frase, non in tre: chi ti ama la capisce anche corta.",
+        "gift": "Un invito a fare qualcosa adesso, non a parlarne."
+      },
+      "taurus": {
+        "calm": "Le cose che restano uguali. Lo stesso tavolo, lo stesso profumo, un pasto fatto bene e nessuna fretta di alzarsi.",
+        "home": "Un angolo tutto tuo con una poltrona pesante, lana, legno, una pianta che cresce piano. Compri poco e lo tieni per sempre.",
+        "wear": "Cashmere, velluto liscio, lino lavato tante volte. Il tessuto conta più del modello: se punge, la giornata è già storta.",
+        "night": "Una crema densa sulle mani, la stessa musica, le lenzuola stirate.",
+        "storm": "Ti chiudi e non cambi idea. Prima mangia qualcosa di caldo, poi parla.",
+        "gift": "Qualcosa da toccare: una coperta, un sapone buono, una maglia usata bene."
+      },
+      "gemini": {
+        "calm": "Le parole. Una telefonata, una lista, un libro aperto a metà: capisci quello che senti mentre lo racconti.",
+        "home": "Libri a portata di mano, due lampade invece di una, un tavolo dove si può scrivere e chiacchierare. Il silenzio totale ti agita.",
+        "wear": "Strati leggeri che si tolgono e si rimettono, una camicia a righe, tasche vere. In due minuti devi poter cambiare aria.",
+        "night": "Scrivi tre righe, anche banali, e chiudi il quaderno. I pensieri restano lì.",
+        "storm": "Spieghi tutto invece di dire che ti ha fatto male. Prova con una parola sola.",
+        "gift": "Una lettera, un audio lungo, una storia che non conosceva."
+      },
+      "cancer": {
+        "calm": "Sentirti a casa. Una cucina accesa, qualcuno che torna, una fotografia al suo posto.",
+        "home": "Tende, luce bassa, stoviglie di famiglia. La tua casa ha sempre un cassetto pieno di ricordi, e va bene così.",
+        "wear": "Cardigan grande, cotone vecchio, la vestaglia di qualcuno che ami. Ti calma quello che ha già una storia.",
+        "night": "Una tazza calda, una luce lasciata accesa, un messaggio a chi manca.",
+        "storm": "Ti ritiri e aspetti che indovinino. Nessuno indovina: chiedi un abbraccio con le parole.",
+        "gift": "Qualcosa fatto in casa, o il ricordo di un giorno che credeva solo suo."
+      },
+      "leo": {
+        "calm": "Sentirti guardata bene. Un complimento sincero, un applauso piccolo, una cosa creata con le tue mani.",
+        "home": "Una lampada calda, uno specchio con una bella cornice, un colore coraggioso su una sola parete. La tua casa ama gli ospiti.",
+        "wear": "Un pigiama bello anche se non lo vede nessuno, oro tenue, un maglione color miele. In disordine ti senti spenta.",
+        "night": "Pettinati piano davanti allo specchio e dì una cosa che oggi ti è riuscita.",
+        "storm": "Se non ti vedono diventi fredda. Dillo ridendo: oggi avevo bisogno di un applauso.",
+        "gift": "Attenzione intera per un'ora, senza telefono."
+      },
+      "virgo": {
+        "calm": "L'ordine. Un cassetto messo a posto, un elenco finito, le mani occupate in qualcosa di utile.",
+        "home": "Superfici libere, barattoli con l'etichetta, lenzuola bianche. Una casa semplice ti fa dormire meglio di una casa ricca.",
+        "wear": "Cotone pulito, una camicia stirata, scarpe che hai curato tu. Ti calma sapere che tutto è a posto, anche l'orlo.",
+        "night": "Prepara i vestiti di domani: la testa smette di fare liste.",
+        "storm": "Diventi critica, prima di tutto con te. Chiediti che cosa diresti a un'amica.",
+        "gift": "Un aiuto pratico, fatto senza che lo chieda."
+      },
+      "libra": {
+        "calm": "L'armonia. Una stanza bella, una voce gentile, qualcuno accanto anche in silenzio.",
+        "home": "Colori che si parlano, fiori freschi, due sedie vicine. Un oggetto brutto in vista ti stanca più di una giornata di lavoro.",
+        "wear": "Seta, un kimono, tinte che stanno bene con la tua pelle. Anche da sola ti vesti per la stanza in cui sei.",
+        "night": "Una candela, un quarto d'ora di musica lenta, un po' di crema sul viso.",
+        "storm": "Dici che va tutto bene e tieni il conto. Racconta la cosa piccola prima che diventi grande.",
+        "gift": "Un pomeriggio in due, scelto con cura."
+      },
+      "scorpio": {
+        "calm": "La verità, detta piano. E una porta che puoi chiudere quando vuoi.",
+        "home": "Una stanza scura e morbida, tende pesanti, un cassetto con la chiave. Pochi hanno visto davvero casa tua.",
+        "wear": "Nero morbido, seta sulla pelle, un cappotto che copre. Ti calma quello che non mostra tutto.",
+        "night": "Acqua calda, luce spenta, un pensiero lasciato andare per nome.",
+        "storm": "Taci e controlli. Una domanda diretta ti costa meno di una notte sveglia.",
+        "gift": "Fiducia: un segreto tenuto, una promessa mantenuta."
+      },
+      "sagittarius": {
+        "calm": "L'orizzonte. Un biglietto, una strada nuova, una risata forte, un'idea che apre la settimana.",
+        "home": "Finestre senza tende, una mappa, oggetti presi in viaggio. Le case troppo piene ti fanno mancare l'aria.",
+        "wear": "Una felpa di un posto lontano, jeans vecchi, piedi nudi. Ti calma quello con cui potresti partire domani.",
+        "night": "Guarda il cielo due minuti, poi leggi una pagina di un posto dove non sei stata.",
+        "storm": "Scherzi per non dire che fa male. Dopo la battuta, dì anche la frase vera.",
+        "gift": "Una gita senza programma."
+      },
+      "capricorn": {
+        "calm": "Avere un piano. Una cosa finita bene, un'agenda chiara, qualcuno di cui ti puoi fidare.",
+        "home": "Mobili solidi, poche cose di qualità, una lampada da lavoro. Ti riposi meglio dove tutto dura.",
+        "wear": "Lana buona, un cappotto fatto per anni, grigio e testa di moro. La qualità ti dà sicurezza più di un consiglio.",
+        "night": "Scrivi le tre cose di domani e chiudi l'agenda. Per oggi basta.",
+        "storm": "Fai tutto da sola e poi pesa. Lascia che qualcuno porti una borsa.",
+        "gift": "Affidabilità: arrivare all'ora detta."
+      },
+      "aquarius": {
+        "calm": "Aria e libertà. Un pomeriggio senza spiegazioni, un amico strano, un'idea nuova.",
+        "home": "Una stanza un po' insolita, una luce colorata, tecnologia e un oggetto vecchio accanto. Nessuno deve capire subito casa tua.",
+        "wear": "Linee dritte, un tessuto tecnico, un pezzo trovato che non ha nessun altro. Ti calma non assomigliare a nessuno.",
+        "night": "Spegni le notifiche, apri la finestra, ascolta un disco intero.",
+        "storm": "Ti allontani per pensare. Avvisa: torno fra un'ora, non ce l'ho con te.",
+        "gift": "Spazio, e una domanda curiosa invece di un consiglio."
+      },
+      "pisces": {
+        "calm": "Sognare un po'. Musica, acqua, un film visto a metà, qualcuno che non ti chiede di essere concreta.",
+        "home": "Tessuti che cadono, luce azzurra, una vasca o anche solo un catino. La tua casa ha bisogno di un posto dove non si fa niente.",
+        "wear": "Maglie larghe, colori d'acqua, un vestito che scivola. Ti calma quello che non segna i contorni.",
+        "night": "Un bagno caldo o un pediluvio, poi una canzone sola, al buio.",
+        "storm": "Assorbi l'umore degli altri. Chiediti: questo è mio o l'ho preso in giro?",
+        "gift": "Dolcezza senza domande, e una canzone."
+      }
+    }
+  },
+  "Born": {
+    "date": "Data di nascita",
+    "time": "Ora, se la sai",
+    "city": "Città",
+    "optional": "Ora e città servono solo per essere precise.",
+    "change": "Cambia i dati",
+    "busy": "Leggiamo il cielo…",
+    "bad": "Scrivi una data dal 1920 a oggi.",
+    "badCity": "Con l'ora scegli anche la città: serve per il fuso orario."
+  },
+  "Returns": {
+    "metaTitle": "I tuoi ritorni: l'anno di Venere e Saturno",
+    "metaDescription": "Il giorno in cui Venere torna al suo posto di nascita apre il tuo anno di gusto. Saturno torna intorno ai 29 e ai 58 anni: le date esatte e che cosa chiede.",
+    "title": "I tuoi ritorni",
+    "lead": "I pianeti tornano dove li hai lasciati alla nascita. Venere lo fa ogni anno e cambia il tuo gusto. Saturno due o tre volte nella vita, e ti chiede che cosa vuoi tenere.",
+    "go": "Trova le mie date",
+    "venusT": "Il tuo anno di Venere",
+    "venusX": "Comincia il giorno in cui Venere passa sul grado della tua nascita, in {sign}. Dura fino al passaggio dopo: a volte dieci mesi, a volte più di un anno.",
+    "began": "È cominciato: {date}",
+    "ends": "Inizio del prossimo: {date}",
+    "left": "{n, plural, one {manca # giorno} other {mancano # giorni}}",
+    "thrice": "Venere era retrograda: è passata tre volte sul tuo grado ({dates}). Un anno così si prepara con calma.",
+    "tasteT": "Il gusto di quest'anno",
+    "tasteBy": "Quel giorno la Luna era in {sign}",
+    "whereT": "Dove si vede",
+    "whereBy": "Venere nella casa {n} della carta di quel giorno",
+    "whereNo": "Scrivi anche la città: vedrai in quale parte della vita si vede di più.",
+    "diary": "Gli anni prima",
+    "diaryX": "Rileggi i vestiti di quei mesi: di solito il gusto si riconosce.",
+    "current": "adesso",
+    "upcoming": "il prossimo",
+    "saturnT": "Il ritorno di Saturno",
+    "saturnX": "Saturno impiega circa ventinove anni e mezzo a fare il giro. Quando torna in {sign}, dove stava alla tua nascita, chiude un capitolo e ne chiede uno più tuo.",
+    "nth": "{n, select, 1 {Il primo} 2 {Il secondo} other {Il terzo}}",
+    "season": "{from} – {to}",
+    "exact": "{n, plural, one {Giorno esatto: {dates}} other {Giorni esatti: {dates}}}",
+    "age": "a {n} anni",
+    "stage": {
+      "1": "Che cosa voglio davvero, adesso che scelgo io? Lavoro, casa e amori presi in prestito cominciano a stare stretti.",
+      "2": "Che cosa tengo e che cosa lascio andare? Si torna leggere: meno doveri, più tempo tuo.",
+      "3": "Che cosa racconto? Quello che hai costruito diventa un dono per chi viene dopo."
+    },
+    "state": {
+      "past": "È passato",
+      "now": "Ci sei dentro",
+      "next": "Deve arrivare"
+    },
+    "until": "{years, plural, =0 {Meno di un anno} one {Fra un anno} other {Fra # anni}}",
+    "askT": "Che cosa ti chiede",
+    "giftT": "Che cosa ti lascia",
+    "line": "La tua vita e i giri di Saturno",
+    "born": "Nascita",
+    "today": "Oggi",
+    "taste": {
+      "aries": "Un anno di decisioni rapide: colori accesi, tagli netti, il primo che ti piace è quello giusto.",
+      "taurus": "Un anno di buone stoffe: compri poco, tocchi tutto, scegli quello che durerà dieci anni.",
+      "gemini": "Un anno di combinazioni: strati, stampe piccole, due stili nello stesso giorno. Presta e scambia.",
+      "cancer": "Un anno di ricordi: capi di famiglia, maglieria, tutto quello che ha già una storia.",
+      "leo": "Un anno da protagonista: un pezzo che si vede, oro, un colore caldo vicino al viso.",
+      "virgo": "Un anno di precisione: sistemi l'armadio, fai aggiustare, porti finalmente quello che avevi già.",
+      "libra": "Un anno di equilibrio: proporzioni, tinte che si accordano, vestirsi bene in due.",
+      "scorpio": "Un anno di profondità: meno cose e più intense, nero, bordeaux, un profumo che resta.",
+      "sagittarius": "Un anno di viaggi: tessuti da lontano, stivali comodi, un cappello che non avresti messo.",
+      "capricorn": "Un anno di qualità: il cappotto giusto, le scarpe buone, un guardaroba che lavora per te.",
+      "aquarius": "Un anno strano e bello: un pezzo che nessuno capisce subito, tessuti tecnici, tagli insoliti.",
+      "pisces": "Un anno morbido: tessuti che scivolano, colori d'acqua, vestiti per sentirsi e non per spiegarsi."
+    },
+    "where": {
+      "1": "Su di te: viso, capelli, modo di entrare in una stanza. Gli altri ti notano prima.",
+      "2": "Nel portafoglio e nell'armadio: impari quanto vale quello che ti piace.",
+      "3": "Nelle parole e nei giri di ogni giorno: nuove amiche, vicine, sorelle, messaggi che scaldano.",
+      "4": "In casa: un angolo rifatto, stoffe nuove, la voglia di invitare.",
+      "5": "Nell'amore e nel gioco: ti vesti per divertirti, crei, ti fai guardare.",
+      "6": "Nella cura: pelle, sonno, ordine. Il lavoro di tutti i giorni diventa più bello da fare.",
+      "7": "Nei legami: una coppia che si rafforza, un'alleanza, qualcuno che ti fa da specchio.",
+      "8": "Nell'intimità e nelle cose condivise: fiducia, un vestito che vede una persona sola.",
+      "9": "Nei viaggi e negli studi: un gusto nuovo arriva da un altro Paese o da un libro.",
+      "10": "Nel lavoro: ti riconoscono per il tuo stile. Curane uno che ti somigli.",
+      "11": "Fra gli amici e nei progetti: un gruppo ti fa bene, e ti porta idee per vestirti.",
+      "12": "In segreto: un anno per te, piccoli lussi che non racconti, tessuti da notte."
+    },
+    "ask": {
+      "aries": "Avere coraggio senza chiedere permesso, e finire quello che inizi.",
+      "taurus": "Sapere quanto vali, anche in cifre, e smettere di aggrapparti a ciò che è solo comodo.",
+      "gemini": "Scegliere una strada fra tante e dire le cose una volta sola, chiare.",
+      "cancer": "Fare casa a modo tuo e non portare sulle spalle quella degli altri.",
+      "leo": "Creare anche quando nessuno applaude, e prendere sul serio i tuoi talenti.",
+      "virgo": "Lasciar andare la perfezione e curare il corpo come curi il lavoro.",
+      "libra": "Dire di no con gentilezza, e scegliere legami alla pari.",
+      "scorpio": "Guardare in faccia una paura e lasciare il controllo a metà strada.",
+      "sagittarius": "Trovare in che cosa credi davvero, e viverlo invece di spiegarlo.",
+      "capricorn": "Prenderti la responsabilità della tua ambizione, senza vergogna e senza durezza.",
+      "aquarius": "Essere diversa insieme agli altri, non lontano da loro.",
+      "pisces": "Dare un confine alla tua sensibilità e una forma ai tuoi sogni."
+    },
+    "gift": {
+      "aries": "Una fermezza tranquilla: agisci perché vuoi, non per reagire.",
+      "taurus": "Una sicurezza che non dipende da quello che possiedi.",
+      "gemini": "Una voce tua, che gli altri ascoltano.",
+      "cancer": "Radici che scegli, e la pace con la famiglia.",
+      "leo": "Una luce che non ha bisogno di conferme.",
+      "virgo": "Mani esperte e un giudizio più dolce.",
+      "libra": "Rapporti che reggono, e un gusto riconoscibile.",
+      "scorpio": "Una forza che non si vede ma si sente.",
+      "sagittarius": "Una direzione, e la libertà di cambiare idea.",
+      "capricorn": "Autorità vera: ti seguono perché ti fidi di te.",
+      "aquarius": "Un posto nel gruppo che nessun altro può occupare.",
+      "pisces": "Compassione con i piedi per terra."
+    },
+    "note": "Le date vengono dal cielo vero, calcolate per la tua nascita. Senza l'ora possono spostarsi di un giorno."
+  },
+  "Lilith": {
+    "metaTitle": "Lilith e Chirone: il lato ribelle e il punto tenero",
+    "metaDescription": "Lilith, la Luna nera, mostra dove non ti pieghi. Chirone mostra dove sei tenera e dove sai curare gli altri. I due punti nella tua carta, anche nello stile.",
+    "title": "Lilith e Chirone",
+    "lead": "Due punti di cui si parla poco. Lilith è il lato che non si piega. Chirone è il punto tenero, quello che, curato, cura anche gli altri.",
+    "go": "Mostrami i miei due punti",
+    "lilithIn": "Lilith in {sign}",
+    "chironIn": "Chirone in {sign}",
+    "lilithWhat": "Il lato ribelle",
+    "chironWhat": "Il punto tenero",
+    "rebelT": "Dove non ti pieghi",
+    "styleT": "Come si vede nello stile",
+    "tenderT": "Dove sei più tenera",
+    "careT": "Come te ne prendi cura",
+    "what": "Che cosa sono",
+    "whatL": "Lilith, o Luna nera, non è un pianeta: è il punto dell'orbita in cui la Luna è più lontana dalla Terra. Usiamo quella media, come quasi tutte le effemeridi. Fa il giro dei segni in quasi nove anni.",
+    "whatC": "Chirone è un piccolo corpo ghiacciato scoperto nel 1977, fra Saturno e Urano. Impiega circa cinquant'anni a fare il giro, quindi chi è nata negli stessi anni ha lo stesso segno.",
+    "together": "I due insieme",
+    "close": "Sono vicini nella tua carta: quello che ti fa arrabbiare e quello che ti fa male parlano della stessa cosa. Curarne uno calma l'altro.",
+    "tense": "Si guardano da lontano: a volte ti ribelli proprio dove avresti bisogno di dolcezza. Prima il respiro, poi la risposta.",
+    "easy": "Vanno d'accordo: la tua parte ribelle protegge quella tenera. Fidati di lei quando dice di no.",
+    "free": "Ognuno va per la sua strada: puoi lavorare su uno senza toccare l'altro.",
+    "all": "Lilith e Chirone nei dodici segni",
+    "year": "Chirone oggi è in {sign}, Lilith in {sign2}.",
+    "rebel": {
+      "aries": "Non aspetti il tuo turno. Quando ti dicono di calmarti, ti accendi.",
+      "taurus": "Non ti fai dire quanto costi né che cosa mangiare. Il tuo corpo è tuo.",
+      "gemini": "Dici la cosa che tutti pensano. Il silenzio educato non fa per te.",
+      "cancer": "Non sei la madre di tutti. Curi chi vuoi tu, quando vuoi tu.",
+      "leo": "Non chiedi scusa per la luce che prendi. Se dà fastidio, si spostino loro.",
+      "virgo": "Non sei al servizio di nessuno. Sai fare tutto, e proprio per questo scegli.",
+      "libra": "Non sorridi per mantenere la pace. La gentilezza finta ti fa scappare.",
+      "scorpio": "Non hai paura dei temi proibiti. Quello che gli altri nascondono tu lo guardi.",
+      "sagittarius": "Non accetti una sola verità. Una porta chiusa per te è un invito.",
+      "capricorn": "Non chiedi il permesso di comandare. Le regole le rispetti se le capisci.",
+      "aquarius": "Non entri in nessuna casella. Appena ti definiscono, cambi.",
+      "pisces": "Non spieghi quello che senti. Sparisci quando il mondo diventa troppo duro."
+    },
+    "style": {
+      "aries": "Rosso dove nessuno se lo aspetta, spalle decise, tacco che fa rumore.",
+      "taurus": "Pelle, velluto, un anello pesante. Mostri il corpo o lo copri, ma decidi tu.",
+      "gemini": "Una scritta, un abbinamento sbagliato apposta, calze che discutono con le scarpe.",
+      "cancer": "Una sottoveste portata di giorno, il pizzo della nonna con gli stivali.",
+      "leo": "Troppo, fatto bene: leopardo, oro, una pelliccia finta enorme.",
+      "virgo": "Una camicia bianca aperta di un bottone in più. Il rigore che si slaccia.",
+      "libra": "Un vestito perfetto con un dettaglio fuori posto, messo lì per te.",
+      "scorpio": "Nero trasparente, un corsetto sopra la maglia, un rossetto scuro.",
+      "sagittarius": "Uno spacco, stivali da strada, un gioiello di un altro continente.",
+      "capricorn": "Un completo da uomo sulla pelle, senza niente sotto.",
+      "aquarius": "Metallo, plastica, un taglio di capelli deciso in un pomeriggio.",
+      "pisces": "Veli, trucco sbavato con intenzione, piedi nudi a una festa elegante."
+    },
+    "tender": {
+      "aries": "Il diritto di esistere e di dire io. A volte chiedi scusa prima di entrare.",
+      "taurus": "Il valore. Un prezzo, una bilancia, un paragone possono rovinarti la giornata.",
+      "gemini": "La voce. Qualcuno ti ha fatto credere di non saperti spiegare.",
+      "cancer": "L'appartenenza. Una casa che non c'era, o che chiedeva troppo.",
+      "leo": "Il farti vedere. Un applauso mancato, tanto tempo fa, si sente ancora.",
+      "virgo": "Il non sbagliare. Un errore piccolo ti sembra grande.",
+      "libra": "L'essere scelta. Stai attenta a piacere, e ti perdi un po'.",
+      "scorpio": "La fiducia. Sai come finisce, quindi non cominci.",
+      "sagittarius": "Il senso. Quando non capisci perché, ti manca la terra sotto i piedi.",
+      "capricorn": "L'essere abbastanza. Un traguardo raggiunto smette subito di contare.",
+      "aquarius": "Il posto nel gruppo. Ti senti di troppo anche fra amici.",
+      "pisces": "I confini. Senti il dolore di tutti e il tuo arriva per ultimo."
+    },
+    "care": {
+      "aries": "Fai una cosa tua ogni giorno, anche di cinque minuti, senza spiegarla.",
+      "taurus": "Porta il capo più bello oggi, non per un'occasione.",
+      "gemini": "Leggi ad alta voce, scrivi, racconta: la tua voce si rinforza usandola.",
+      "cancer": "Crea un rito di casa solo tuo, e invita chi ti fa bene.",
+      "leo": "Metti un colore che ami e lascia che qualcuno lo noti. Poi ringrazia, e basta.",
+      "virgo": "Lascia un orlo imperfetto. Nessuno se ne accorge, e tu impari a respirare.",
+      "libra": "Vestiti per te in un giorno in cui non vedi nessuno.",
+      "scorpio": "Racconta una cosa vera a una persona sola.",
+      "sagittarius": "Parti per un posto vicino senza sapere bene perché.",
+      "capricorn": "Scrivi quello che hai già fatto. Rileggilo a fine mese.",
+      "aquarius": "Porta l'idea strana. Di solito è quella che il gruppo aspettava.",
+      "pisces": "Prima di aiutare, chiediti come stai tu. Poi aiuta."
+    }
+  },
+  "Chinese": {
+    "metaTitle": "Zodiaco cinese e la tua Venere",
+    "metaDescription": "L'animale e l'elemento del tuo anno di nascita, contati dalla vera data del capodanno cinese, e come incontrano la tua Venere.",
+    "title": "Il tuo animale cinese e Venere",
+    "lead": "L'anno cinese non comincia il 1° gennaio. Scrivi la data di nascita: calcoliamo il vero giorno di capodanno, l'animale, l'elemento e che cosa fanno al tuo stile.",
+    "go": "Mostra il mio animale",
+    "year": "Anno {year}: {element}, {animal}",
+    "before": "Questa data cade prima del capodanno cinese ({date}), quindi vale ancora l'anno {year}.",
+    "after": "Inizio di quell'anno: {date}.",
+    "yang": "Yang: energia che va verso fuori",
+    "yin": "Yin: energia che lavora in silenzio",
+    "whoT": "Carattere",
+    "styleT": "Stile",
+    "pieceT": "Il capo da cercare",
+    "elementT": "Il tuo elemento: {element}",
+    "elementX": "Colori: {colours}. Nei vestiti {text}.",
+    "venusT": "E la tua Venere?",
+    "venusX": "La tua Venere è in {sign}: in cinese il suo elemento è {element}.",
+    "friends": "I suoi amici migliori",
+    "opposite": "Di fronte nella ruota",
+    "oppositeX": "Diversi come il giorno e la notte: una buona coppia per gli acquisti, perché ognuno vede quello che l'altro non vede.",
+    "now": "Adesso è l'anno del segno {animal}. Poi viene {next}: {date}.",
+    "all": "I dodici animali",
+    "years": "Anni: {list}",
+    "note": "Lo zodiaco cinese è una tradizione antica, non una scienza. Leggilo come una bella storia su di te.",
+    "animals": {
+      "a0": {
+        "name": "Topo",
+        "who": "Vede l'occasione prima che gli altri si tolgano il cappotto. Ricorda prezzi, nomi e dove sta la stoffa buona.",
+        "style": "Poche cose, tutte furbe: tasche, strati, un dettaglio che si vede solo da vicino.",
+        "piece": "Una giacca con la tasca nascosta"
+      },
+      "a1": {
+        "name": "Bue",
+        "who": "Forza calma. Non cambia idea per una moda, e proprio per questo invecchia bene nei suoi vestiti.",
+        "style": "Cose per anni: lana grossa, pelle, taglio semplice. Un buon paio di scarpe risuolato per la terza volta.",
+        "piece": "Un cappotto di lana pesante"
+      },
+      "a2": {
+        "name": "Tigre",
+        "who": "Entra ed è già lì. Coraggiosa, generosa, si annoia dopo due giorni uguali.",
+        "style": "Una cosa che parla forte e silenzio intorno. Fantasia, colore o spalle, mai tutto insieme.",
+        "piece": "Una camicia dalla fantasia decisa"
+      },
+      "a3": {
+        "name": "Coniglio",
+        "who": "Morbido fuori, molto preciso dentro. Sente l'aria di una stanza prima di sedersi.",
+        "style": "Tessuti morbidi, colori chiari, armadio in ordine. Un'eleganza che non fa rumore.",
+        "piece": "Un maglione di cashmere color panna"
+      },
+      "a4": {
+        "name": "Drago",
+        "who": "Pensa in grande e non se ne scusa. La gente lo segue perché sembra sapere la strada.",
+        "style": "Lunghezze, volumi, luce di sera. Un capo che si ricorda dopo anni.",
+        "piece": "Un abito lungo che fruscia"
+      },
+      "a5": {
+        "name": "Serpente",
+        "who": "Dice poco, vede molto. Sceglie una volta e bene, e il motivo se lo tiene.",
+        "style": "Liscio, vicino al corpo, un colore solo dalla testa ai piedi. Il lucido della seta al posto degli ornamenti.",
+        "piece": "Un abito di seta senza una cucitura di troppo"
+      },
+      "a6": {
+        "name": "Cavallo",
+        "who": "Deve muoversi. Sincero, veloce, se ne va quando si sta stretti.",
+        "style": "Cose con cui si può correre al treno: pantaloni larghi, scarpa bassa, cappotto aperto.",
+        "piece": "Stivaletti di pelle"
+      },
+      "a7": {
+        "name": "Capra",
+        "who": "Un'anima d'artista che ha bisogno di una buona casa. Dolce, finché nessuno critica il suo gusto.",
+        "style": "Ricami, maglia, cose fatte a mano. Colori da giardino dopo la pioggia.",
+        "piece": "Una blusa ricamata"
+      },
+      "a8": {
+        "name": "Scimmia",
+        "who": "Impara al volo e scherza quando agli altri trema la voce. Trova la terza uscita su due.",
+        "style": "Mescola quello che non si potrebbe: sport e seta, maschile e pizzo. E funziona.",
+        "piece": "Un gilet da completo sulle spalle nude"
+      },
+      "a9": {
+        "name": "Gallo",
+        "who": "Nota il bottone mancante dall'altra parte della strada. Puntuale, franco, fiero del suo lavoro.",
+        "style": "Tutto stirato, tutto su misura. Gioielli scelti, non aggiunti.",
+        "piece": "Una camicia bianca dal colletto rigido"
+      },
+      "a10": {
+        "name": "Cane",
+        "who": "Fedele alle persone e alle sue cose. Difende i più deboli e non sopporta le finzioni.",
+        "style": "Fibre naturali, il maglione preferito con il rammendo, niente in cui si debba fingere.",
+        "piece": "Un cardigan di lana con le toppe ai gomiti"
+      },
+      "a11": {
+        "name": "Maiale",
+        "who": "Sa godersi la vita e invita gli altri a tavola. Si fida della gente e di solito ha ragione.",
+        "style": "Comodità che sembra lusso: velluto, un collo morbido, rossi e marroni caldi.",
+        "piece": "Una giacca di velluto"
+      }
+    },
+    "elements": {
+      "e0": {
+        "name": "Legno",
+        "colours": "Verde foglia e azzurro",
+        "text": "cresce piano, ama lino, cotone e fantasie di piante"
+      },
+      "e1": {
+        "name": "Fuoco",
+        "colours": "Rosso, corallo, rosa",
+        "text": "scalda e brilla, ama seta, raso e un colore forte vicino al viso"
+      },
+      "e2": {
+        "name": "Terra",
+        "colours": "Ocra, miele, terracotta",
+        "text": "regge e nutre, ama lana, camoscio e marroni caldi"
+      },
+      "e3": {
+        "name": "Metallo",
+        "colours": "Bianco, argento, oro",
+        "text": "taglia dritto, ama linee nette, bianco e gioielli veri"
+      },
+      "e4": {
+        "name": "Acqua",
+        "colours": "Nero, blu notte, inchiostro",
+        "text": "scorre e ricorda, ama nero, chiffon e cose che si muovono"
+      }
+    },
+    "rel": {
+      "same": "Venere e l'anno parlano la stessa lingua. Il tuo stile è molto chiaro; ogni tanto concediti qualcosa di completamente diverso.",
+      "gets": "L'elemento dell'anno nutre la tua Venere. I colori e i tessuti del tuo anno di nascita la rendono più forte: portali vicino al viso.",
+      "gives": "È Venere a nutrire l'elemento dell'anno. Dai molto, anche nello stile: scegli capi che ti sostengano, non solo che facciano bella figura.",
+      "rules": "Venere tiene a bada l'elemento dell'anno. Sai addomesticare le cose forti: fantasie, volumi e colori difficili ti riescono meglio che ad altri.",
+      "ruled": "L'elemento dell'anno frena Venere. A volte ti vesti più sobria di come vorresti: lascia un posto in cui comanda solo lei, per esempio gli orecchini."
+    }
+  },
+  "PetChart": {
+    "metaTitle": "Il tema del tuo gatto o del tuo cane",
+    "metaDescription": "Segno, Venere e numero del tuo animale dalle vere posizioni dei pianeti, e una carta con il suo nome da salvare.",
+    "title": "Il tema del tuo animale",
+    "lead": "Anche lui è nato sotto un cielo. Se non conosci la data, scrivi il giorno in cui è arrivato a casa: è il suo secondo compleanno.",
+    "name": "Nome",
+    "kind": "Chi è?",
+    "kinds": {
+      "cat": "Gatto",
+      "dog": "Cane",
+      "other": "Altro"
+    },
+    "date": "Compleanno, o giorno in cui è arrivato a casa",
+    "go": "Leggi il cielo",
+    "badName": "Scrivi il nome.",
+    "line": "Sole in {sun}, Venere in {venus}",
+    "sunT": "Com'è fatto",
+    "venusT": "Che cosa ama di più",
+    "moonT": "Come calmarlo",
+    "numT": "Numero {n}",
+    "youT": "Tu e {name}",
+    "you": {
+      "same": "Le vostre due Veneri hanno lo stesso elemento: vi piacciono le stesse cose, gli stessi posti e lo stesso silenzio.",
+      "friends": "Le vostre due Veneri si completano: uno comincia, l'altro finisce. Viaggiate bene insieme.",
+      "far": "Avete gusti diversi, e per questo non vi annoiate. Una volta a modo tuo, una volta a modo suo."
+    },
+    "youNo": "Aggiungi la tua data di nascita nella pagina della tua Venere e ti diremo come andate d'accordo.",
+    "collar": "Collare e cuccia in questi colori",
+    "save": "Salva la carta",
+    "again": "Un altro animale",
+    "next": "Prossimo compleanno: {date}",
+    "sun": {
+      "aries": "Primo alla porta, alla ciotola e nei guai. Ha bisogno di correre prima di pensare.",
+      "taurus": "Ha il suo posto, la sua ora e la sua coperta. Non ama quando sposti i mobili.",
+      "gemini": "Capisce più parole di quante ne mostri. Con un gioco solo si annoia: tienine tre.",
+      "cancer": "Ti segue in bagno e non ci trova niente di strano. La casa sei tu.",
+      "leo": "Sa qual è il suo profilo migliore. Gli piace che si parli di lui davanti agli ospiti.",
+      "virgo": "Si lava a orari fissi e si accorge se cambi crocchette. I cambiamenti, piano piano.",
+      "libra": "Non sopporta le liti in casa: si mette in mezzo. Adora la compagnia e i cuscini belli.",
+      "scorpio": "Guarda come se sapesse un segreto. Ama davvero una persona, gli altri li tollera.",
+      "sagittarius": "Ogni porta aperta è un invito. Ha bisogno di strade e odori nuovi.",
+      "capricorn": "Serio già da cucciolo. Fa la guardia alla casa, agli orari e a te.",
+      "aquarius": "Fa cose che non fa nessun altro. Le coccole le decide lui.",
+      "pisces": "Sente il tuo umore attraverso il muro. Dorme molto e sogna ancora di più."
+    },
+    "venus": {
+      "aries": "Gioco veloce e grattate decise, brevi ma spesso.",
+      "taurus": "Il cibo, il termosifone caldo e una coperta di vera lana.",
+      "gemini": "La tua voce. Raccontagli com'è andata la giornata.",
+      "cancer": "Le ginocchia. Le tue, la sera, senza telefono.",
+      "leo": "I complimenti ad alta voce e un colore che lo faccia notare: rosso od oro.",
+      "virgo": "La spazzola. Con cura, con calma, sempre la stessa.",
+      "libra": "I cuscini morbidi e stare seduti uno accanto all'altra.",
+      "scorpio": "Nascondino, e un nascondiglio che nessuno tocca.",
+      "sagittarius": "Una passeggiata lunga, o una finestra su una strada piena di vita.",
+      "capricorn": "I riti fissi. Lo stesso premio alla stessa ora.",
+      "aquarius": "Giochi strani: una scatola, uno spago, qualcosa che brilla.",
+      "pisces": "La musica bassa in sottofondo e dormire con una zampa su di te."
+    },
+    "moon": {
+      "fire": "Dopo uno spavento ha bisogno di muoversi: prima il gioco, poi la calma.",
+      "earth": "Lo calma la routine: stesso posto, stessa mano, stesso odore.",
+      "air": "Parlagli con voce calma e fagli vedere che cosa succede. La curiosità batte la paura.",
+      "water": "Non tirarlo fuori dal nascondiglio. Siediti vicino e aspetta: verrà da solo."
+    },
+    "num": {
+      "n1": "Il capo. Ti insegna chi abita davvero in casa.",
+      "n2": "L'ombra. Felicissimo quando fate tutto insieme.",
+      "n3": "Il comico. Sa quando hai una brutta giornata, e si butta per terra.",
+      "n4": "Il custode dell'ordine. Cena alle sei vuol dire alle sei.",
+      "n5": "Il viaggiatore. Ama il trasportino più del divano.",
+      "n6": "Il premuroso. Si sdraia accanto a chi sta male.",
+      "n7": "Il filosofo. Fissa un punto e ne ricava qualcosa.",
+      "n8": "Il dirigente. Tratta sui premi e di solito vince.",
+      "n9": "L'anima antica. Fa amicizia con tutti, corriere compreso."
+    }
+  },
+  "StarMap": {
+    "metaTitle": "Mappa delle stelle di una notte",
+    "metaDescription": "Il cielo sopra una città nel giorno di una nascita, di un incontro o di un matrimonio, con le vere stelle e i veri pianeti. Un poster da salvare e stampare.",
+    "title": "La mappa delle stelle di una notte",
+    "lead": "Un giorno, un'ora e un luogo: disegniamo il cielo che c'era sopra di voi. Ogni stella è dove stava davvero.",
+    "what": "Che notte è?",
+    "kinds": {
+      "birth": "Una nascita",
+      "meet": "Un incontro",
+      "wedding": "Un matrimonio",
+      "other": "Un'altra notte"
+    },
+    "words": {
+      "birth": "La notte della tua nascita",
+      "meet": "La notte in cui ci siamo conosciuti",
+      "wedding": "La notte in cui abbiamo detto sì",
+      "other": "Il cielo di quella notte"
+    },
+    "date": "Giorno",
+    "time": "Ora",
+    "city": "Città",
+    "text": "Parole sul poster",
+    "names": "Nomi, o una riga piccola",
+    "style": "Colori",
+    "styles": {
+      "night": "Notte",
+      "wine": "Vino",
+      "ivory": "Avorio",
+      "forest": "Bosco"
+    },
+    "lines": "Linee delle costellazioni",
+    "labels": "Nomi",
+    "milky": "Via Lattea",
+    "png": "Salva l'immagine",
+    "pdf": "PDF da stampare (A3)",
+    "busy": "Disegno…",
+    "seen": "Che cosa brillava quella notte",
+    "up": "Sopra l'orizzonte: {list}",
+    "none": "Nessun pianeta era sopra l'orizzonte.",
+    "moonUp": "Luna: {phase}, sopra l'orizzonte",
+    "moonDown": "Luna: {phase}, sotto l'orizzonte",
+    "day": "A quell'ora era chiaro: così sarebbe il cielo senza la luce del Sole. Per il poster meglio un'ora della sera.",
+    "need": "Scegli il giorno e la città.",
+    "side": "Nella mappa del cielo l'est è a sinistra: stai guardando in su, non in giù.",
+    "data": "Stelle: catalogo d3-celestial (© Olaf Frohn, licenza BSD). Pianeti e Luna li calcoliamo noi.",
+    "dirs": {
+      "n": "N",
+      "e": "E",
+      "s": "S",
+      "w": "O"
+    }
+  },
+  "VoidMoon": {
+    "title": "La Luna vuota",
+    "lead": "Qualche volta a settimana la Luna ha finito di parlare con i pianeti e non è ancora entrata nel segno dopo. In astrologia è una pausa: buona per riordinare e riposare, cattiva per comprare e firmare.",
+    "now": "La Luna adesso è vuota, fino a {time}",
+    "next": "Prossima pausa: {time}",
+    "span": "{from} – {to}",
+    "into": "Poi entra in {sign}",
+    "for": "{n, plural, one {circa # ora} other {circa # ore}}",
+    "short": "meno di un'ora",
+    "yesT": "Un buon momento per",
+    "yes": "riordinare l'armadio, lavare a mano, dormire, passeggiare, sistemare quello che è già cominciato",
+    "noT": "Meglio aspettare per",
+    "no": "un acquisto importante, un contratto, un primo appuntamento, un messaggio che conta",
+    "list": "Le prossime due settimane",
+    "zone": "Orari di Varsavia."
+  },
+  "HoroThree": {
+    "title": "Quale oroscopo è il tuo?",
+    "lead": "Hai tre oroscopi buoni, non uno. Scrivi la data e, con ora e città, anche l'Ascendente.",
+    "go": "Trova i miei tre",
+    "sun": "Sole",
+    "rising": "Ascendente",
+    "venus": "Venere",
+    "sunX": "Come ti senti e che cosa vuoi questo mese.",
+    "risingX": "Che cosa succede: lavoro, incontri, case. Per molti il più preciso.",
+    "venusX": "Amore, soldi, vestiti e piaceri.",
+    "read": "Leggi: {sign}",
+    "need": "Servono ora e città",
+    "you": "Questo è l'oroscopo del tuo punto: {point}"
+  },
+  "CoupleWeek": {
+    "title": "La settimana in due",
+    "lead": "Per sette giorni la Luna tocca ora una Venere, ora l'altra. Guarda quale sera è per parlare e quale per il silenzio.",
+    "best": "La sera migliore: {day}",
+    "moon": "Luna in {sign}",
+    "k": {
+      "both": {
+        "t": "Insieme",
+        "x": "La Luna è dalla parte di tutti e due. Uscite, invitate qualcuno, dite la cosa gentile."
+      },
+      "a": {
+        "t": "Il giorno di {a}",
+        "x": "Oggi {a} ha più calore da dare. {b} lo prenda e dica grazie."
+      },
+      "b": {
+        "t": "Il giorno di {b}",
+        "x": "Oggi guida {b}: scelga il film, la cena o la strada."
+      },
+      "tense": {
+        "t": "Attenti alle parole",
+        "x": "La Luna punge tutte e due le Veneri. Oggi niente soldi e niente parenti: meglio una passeggiata di una discussione."
+      },
+      "desire": {
+        "t": "Scintilla",
+        "x": "La Luna sta proprio accanto a una delle Veneri. Mettetevi qualcosa che piace all'altro."
+      },
+      "calm": {
+        "t": "Calma",
+        "x": "Niente tira e niente spinge. Un buon giorno per le cose normali fatte in due."
+      }
+    }
+  },
+  "BirthFlower": {
+    "metaTitle": "Il fiore del tuo mese",
+    "metaDescription": "I dodici fiori di nascita: significato, colori, profumo e come portarli. Con una carta da salvare.",
+    "title": "Il fiore del tuo mese",
+    "lead": "Ogni mese ha il suo fiore, il suo significato e il suo profumo. Scegli il mese in cui sei nata.",
+    "pick": "Mese",
+    "meaningT": "Significato",
+    "scentT": "Profumo",
+    "wearT": "Come portarlo",
+    "secondT": "Il secondo fiore del mese",
+    "coloursT": "Colori",
+    "save": "Salva la carta",
+    "all": "Tutti e dodici",
+    "note": "L'elenco viene dalla tradizione inglese dell'Ottocento; in altri Paesi può cambiare un poco.",
+    "open": "Guarda il tuo fiore",
+    "m": {
+      "m1": {
+        "name": "Garofano",
+        "second": "Bucaneve",
+        "meaning": "Fedeltà e calore in pieno inverno. Fiorisce a lungo e non ne fa un evento.",
+        "scent": "Chiodi di garofano, pepe, un po' di vaniglia",
+        "wear": "Rosso sul risvolto, un volant al collo, lana color neve"
+      },
+      "m2": {
+        "name": "Violetta",
+        "second": "Primula",
+        "meaning": "Modestia con carattere. Bisogna chinarsi per sentirne il profumo.",
+        "scent": "Violetta cipriata, iris, erba secca",
+        "wear": "Viola con il grigio, un nastro di velluto, orecchini piccoli"
+      },
+      "m3": {
+        "name": "Narciso",
+        "second": "Tulipano",
+        "meaning": "Un nuovo inizio. Il primo giallo dopo tanto grigio.",
+        "scent": "Gambo verde, miele, aria fredda",
+        "wear": "Un foulard giallo, una camicia bianca, un trench chiaro"
+      },
+      "m4": {
+        "name": "Margherita",
+        "second": "Pisello odoroso",
+        "meaning": "Sincerità. Il fiore a cui tutti fanno la stessa domanda.",
+        "scent": "Erba appena tagliata, latte, pisello odoroso",
+        "wear": "Cotone a fantasia minuta, lino bianco, un cappello di paglia"
+      },
+      "m5": {
+        "name": "Mughetto",
+        "second": "Biancospino",
+        "meaning": "Il ritorno della felicità. Piccole campane che si sentono con il naso.",
+        "scent": "Mughetto, foglie bagnate, il sapone della nonna",
+        "wear": "Bianco con verde bottiglia, perle, guanti"
+      },
+      "m6": {
+        "name": "Rosa",
+        "second": "Caprifoglio",
+        "meaning": "L'amore, naturalmente. E le spine, per ricordare che ha dei limiti.",
+        "scent": "Rosa, pepe rosa, pelle calda",
+        "wear": "Seta rosa, uno scollo profondo o una sola rosa di stoffa"
+      },
+      "m7": {
+        "name": "Speronella",
+        "second": "Ninfea",
+        "meaning": "Leggerezza e cuore aperto. Cresce alta, come se volesse vedere il mare.",
+        "scent": "Sale, melone, lino steso",
+        "wear": "Azzurro dalla testa ai piedi, lino, qualcosa che svolazza"
+      },
+      "m8": {
+        "name": "Gladiolo",
+        "second": "Papavero",
+        "meaning": "Forza di carattere. Sta dritto anche con il caldo.",
+        "scent": "Foglia di pomodoro, ambra, fieno secco",
+        "wear": "Corallo o scarlatto, una linea lunga, schiena scoperta"
+      },
+      "m9": {
+        "name": "Aster",
+        "second": "Campanella",
+        "meaning": "Saggezza e pazienza. Fiorisce quando gli altri fiori hanno finito.",
+        "scent": "Tè, prugna, carta",
+        "wear": "Un maglione lilla, una gonna blu, occhiali con una bella montatura"
+      },
+      "m10": {
+        "name": "Calendula",
+        "second": "Cosmea",
+        "meaning": "Un calore che cura. Si apre con il sole e con lui si chiude.",
+        "scent": "Scorza d'arancia, zafferano, fumo",
+        "wear": "Ruggine e miele, camoscio, maglia grossa"
+      },
+      "m11": {
+        "name": "Crisantemo",
+        "second": "Peonia",
+        "meaning": "Lunga vita e amicizia. In Giappone è il fiore degli imperatori.",
+        "scent": "Tè verde, incenso, terra fresca",
+        "wear": "Un kimono o un cappotto come un kimono, oro antico, bordeaux"
+      },
+      "m12": {
+        "name": "Narciso bianco",
+        "second": "Agrifoglio",
+        "meaning": "Speranza nel giorno più corto dell'anno. Cresce nell'acqua, sul davanzale.",
+        "scent": "Fiore bianco, pino, mandarino",
+        "wear": "Lana color panna, verde agrifoglio, una cosa rossa"
       }
     }
   }
