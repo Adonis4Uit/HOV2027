@@ -98,6 +98,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
   ]),
   m("numerology", "/numerology", "numerology", l("Numerologia", "Numerology", "Numerologia"), [
     c("/numerology", "numerology", l("Twoje liczby", "Your numbers", "I tuoi numeri")),
+    c("/numerology/course", "journal", l("Kurs w siedmiu lekcjach", "Course in seven lessons", "Corso in sette lezioni")),
     c("/numbers", "search", l("Znaczenie liczb", "Meaning of numbers", "Significato dei numeri")),
   ]),
   m("tarot", "/tarot", "tarot", l("Tarot", "Tarot", "Tarocchi"), []),

@@ -67,7 +67,8 @@ export const AREAS: Area[] = [
     ],
     media: ["numbers", "purposes"],
     pages: [
-      p("/numerology", l("Numerologia", "Numerology", "Numerologia"), "Numerology NumerologyMore NumberCompat Cycles ArcanaQuiz Angel Square NameNumber NineSteps LifePeaks AroundNumbers GoodDates CoupleNumbers MissingNumbers NameStars SigilMaker"),
+      p("/numerology", l("Numerologia", "Numerology", "Numerologia"), "Numerology NumerologyMore NumberCompat Cycles ArcanaQuiz Angel Square NameNumber NameChange NineSteps LifePeaks AroundNumbers GoodDates CoupleNumbers MissingNumbers NameStars SigilMaker"),
+      p("/numerology/course", l("Kurs w siedmiu lekcjach", "The course in seven lessons", "Il corso in sette lezioni"), "NumbersCourse"),
       p("/matrix", l("Matryca przeznaczenia", "Destiny Matrix", "Matrice del destino"), "Matrix MatrixPro MatrixFull MatrixCompat MatrixLesson MatrixPoster MatrixTree KindMatrix LoveYear YearArcanum ShadowCard"),
       p("/matrix/energy", l("22 energie", "The 22 energies", "Le 22 energie"), "Energy"), p("/numbers", l("Znaczenie dowolnej liczby", "Meaning of any number", "Significato di qualsiasi numero"), "NumberSearch"), p("/calculators", l("Wszystkie kalkulatory", "All the calculators", "Tutti i calcolatori"), "Calculators"),
       p("/hovapp/oracle", l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), "HovApp Angel", true), p("/hovapp/play", l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), "PlayRoom", true),

@@ -26,6 +26,8 @@ import { NineSteps } from "@/components/numerology/NineSteps";
 import { LifePeaks } from "@/components/numerology/LifePeaks";
 import { NameNumber } from "@/components/numerology/NameNumber";
 import { getSettings } from "@/lib/settings";
+import { NameChange } from "@/components/numerology/NameChange";
+import { CourseDoor } from "@/components/numerology/CourseDoor";
 import { Cycles, NumberCompat } from "@/components/numerology/Cycles";
 import { CoupleNumbers } from "@/components/numerology/CoupleNumbers";
 
@@ -50,7 +52,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
   const today = dayNumber();
   const tn = await getTranslations("PageNav");
   const f = (await getSettings("numerology")).features;
-  const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["missing", f.missingNumbers !== false], ["around", f.aroundNumbers !== false], ["peaks", f.lifePeaks !== false], ["steps", f.nineSteps !== false], ["dates", f.goodDates !== false], ["couple", true], ["square", true], ["stars", f.nameStars !== false], ["sigil", f.sigilMaker !== false]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
+  const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["change", f.nameChange !== false], ["missing", f.missingNumbers !== false], ["around", f.aroundNumbers !== false], ["peaks", f.lifePeaks !== false], ["steps", f.nineSteps !== false], ["dates", f.goodDates !== false], ["couple", true], ["square", true], ["stars", f.nameStars !== false], ["sigil", f.sigilMaker !== false]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const todayMeaning = meaning(today);
   return (
     <>
@@ -85,6 +87,10 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       </section>
 
       {(await getSettings("numerology")).features.nameNumber !== false && <section id="name" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32"><NameNumber /></section>}
+
+      {f.nameChange !== false && <section id="change" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><NameChange /></section>}
+
+      {f.numbersCourse !== false && <CourseDoor />}
 
       {f.missingNumbers !== false && <section id="missing" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><MissingNumbers /></section>}
 

@@ -3696,7 +3696,9 @@
         "dome": "The hall",
         "poster": "Matrix poster",
         "ask": "Ask the card",
-        "lesson": "Lesson"
+        "lesson": "Lesson",
+        "course": "Course",
+        "change": "Two names"
       }
     },
     "scanner": {
@@ -6667,6 +6669,10 @@
         "venusschool": {
           "t": "The school of Venus",
           "s": "Eight short lessons on Venus and style: the wardrobe test, two Venuses compared, second-hand hunting, look first aid, Venus retrograde, art and fashion, questions and answers."
+        },
+        "numcourse": {
+          "t": "The numbers course",
+          "s": "Seven lessons and a certificate"
         }
       }
     },
@@ -10438,7 +10444,9 @@
     "ask": "Ask the card",
     "lesson": "Lesson",
     "aspects": "Aspects",
-    "live": "A live reading"
+    "live": "A live reading",
+    "course": "Course",
+    "change": "Two names"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -15217,6 +15225,240 @@
         "Cannot be saved: silk that tears by itself, leather flaking off, old stains."
       ],
       "shop": "The pieces of the House"
+    }
+  },
+  "NumbersCourse": {
+    "kicker": "Course",
+    "title": "Numerology in seven lessons",
+    "lead": "Each lesson takes three minutes and is worked out on your own date. At the end, eight questions and a certificate with your name.",
+    "metaTitle": "Numerology course in seven lessons",
+    "metaDescription": "A free mini course in numerology: life path, master numbers, name, personal year, square and colours. You count with your own date, then a quiz and a certificate.",
+    "lesson": "Lesson {n} of {of}",
+    "next": "Next",
+    "prev": "Back",
+    "toQuiz": "To the questions",
+    "quizT": "Eight questions",
+    "quizX": "{pass} right answers out of {n} and the certificate is yours.",
+    "check": "Check my answers",
+    "passed": "{n} out of {of}. You have finished the course!",
+    "again": "{n} out of {of}. The certificate needs {pass}.",
+    "retry": "Try again",
+    "guest": "Without an account your progress goes when you close the page.",
+    "signIn": "Sign in to keep it",
+    "cert": {
+      "t": "Certificate",
+      "title": "Numerology in seven lessons",
+      "text": "finished the course and can read any date in numbers",
+      "score": "Score",
+      "anon": "House of Venus guest",
+      "save": "Download the certificate"
+    },
+    "try": {
+      "date": "Your birth date",
+      "name": "First and last name",
+      "nameEg": "Anna Kowalska",
+      "needDate": "Type the date and the sums do themselves.",
+      "needName": "Type a name and the letters turn into digits.",
+      "d": "Day",
+      "m": "Month",
+      "y": "Year",
+      "all": "Together",
+      "slide": "Any number",
+      "stop": "Here you stop: {n} is a master number. Inside it there is a plain {low}.",
+      "goOn": "You get to {n}. That is a single digit.",
+      "expression": "The whole name: how you act",
+      "soul": "The vowels: what you want",
+      "persona": "The consonants: the first impression",
+      "today": "Today you are in personal month {m} and personal day {d}.",
+      "once": "You have it once: it comes naturally to you.",
+      "many": "You have it {n} times: it is a strength, at times too strong.",
+      "sPath": "Life path: the base",
+      "sDay": "Birth day: the favourite accessory",
+      "sYear": "Personal year: the accent for now",
+      "sName": "Whole name: when you want to be seen",
+      "missing": "Colours for small doses, for the digits your date leaves out: {list}."
+    },
+    "l": {
+      "digits": {
+        "t": "Nine digits, nine voices",
+        "p": [
+          "In numerology every number comes down to one of nine digits, and each digit has a character. One begins, two listens, three speaks.",
+          "Ten goes back to one, because 1 + 0 = 1. So nine meanings are enough to read any date.",
+          "Each digit has a planet too. Six belongs to Venus, which is why you meet it so often in this house."
+        ],
+        "try": "Tap a digit and hear what it says"
+      },
+      "path": {
+        "t": "The life path",
+        "p": [
+          "This is the number that matters most. It comes from the whole birth date: add the digits of the day, the month and the year separately, then the three results together.",
+          "It does not say what will happen. It says how you walk: fast or slow, alone or with people, straight on or with stops."
+        ],
+        "try": "Work it out with your date"
+      },
+      "masters": {
+        "t": "When to stop: 11, 22, 33",
+        "p": [
+          "You keep adding until one digit is left. There are three exceptions: 11, 22 and 33. They are the master numbers and they stay whole.",
+          "Inside they carry the small digit: 11 is also a 2, 22 is also a 4, 33 is also a 6. On quiet days you live the small one, on big days the big one."
+        ],
+        "try": "Choose a number and watch it shrink"
+      },
+      "name": {
+        "t": "Your name has numbers too",
+        "p": [
+          "Every letter is worth 1 to 9. A is 1, B is 2, I is 9, and from J you start again at 1. Accents change nothing: É is worth as much as E.",
+          "All the letters together say how you act. The vowels alone, what you want. The consonants alone, the first impression you make. Here Y counts as a vowel."
+        ],
+        "try": "Turn your name into digits"
+      },
+      "year": {
+        "t": "The year you are in",
+        "p": [
+          "The personal year is the day and month of your birthday plus the year of the calendar. It goes from 1 to 9, then starts again.",
+          "One sows, nine says goodbye. So you know when to do what: a new haircut in a one or a five, a coat for years in a four."
+        ],
+        "try": "Find your year and look at the next ones"
+      },
+      "square": {
+        "t": "The digits you have and the ones you lack",
+        "p": [
+          "Write out your birth date and count the digits. The ones that are there come easily to you. The ones that repeat are strong. Zeros do not count.",
+          "An empty place is not a flaw. It is something you learn on the way, often from people who have that digit."
+        ],
+        "try": "See your square"
+      },
+      "wear": {
+        "t": "Wear your numbers",
+        "p": [
+          "Each digit has a colour. The colour of your life path is the base of the wardrobe, the colour of your personal year is the accent of this season.",
+          "Try the colour of a missing digit in small doses: a lipstick, a scarf, a bag. That is how you add what your date did not bring."
+        ],
+        "try": "Your palette in numbers"
+      }
+    },
+    "quiz": [
+      {
+        "q": "Which digit belongs to Venus?",
+        "o": [
+          "3",
+          "6",
+          "9"
+        ],
+        "a": 1,
+        "w": "Six: love, home and beauty."
+      },
+      {
+        "q": "What does the life path come from?",
+        "o": [
+          "The whole birth date",
+          "The day of birth only",
+          "First and last name"
+        ],
+        "a": 0,
+        "w": "Day, month and year: first apart, then together."
+      },
+      {
+        "q": "Someone is born on 14 July 1990. What is the life path?",
+        "o": [
+          "5",
+          "7",
+          "4"
+        ],
+        "a": 2,
+        "w": "14 gives 5, July is 7, 1990 gives 1. Together 13, so 4."
+      },
+      {
+        "q": "You add the digits and get 11. What do you do?",
+        "o": [
+          "Go on to 2",
+          "Leave it at 11",
+          "Start again"
+        ],
+        "a": 1,
+        "w": "11, 22 and 33 are master numbers: they stay whole."
+      },
+      {
+        "q": "What is the letter J worth?",
+        "o": [
+          "1",
+          "9",
+          "10"
+        ],
+        "a": 0,
+        "w": "I is 9, and from J you start again at 1."
+      },
+      {
+        "q": "What do the vowels of a name tell?",
+        "o": [
+          "The first impression",
+          "The personal year",
+          "What you want"
+        ],
+        "a": 2,
+        "w": "Vowels are the heart, consonants the first impression."
+      },
+      {
+        "q": "A personal year 9 is good for...",
+        "o": [
+          "saying goodbye to what is over",
+          "starting everything anew",
+          "buying pieces for years"
+        ],
+        "a": 0,
+        "w": "Nine closes. The new beginning comes with one."
+      },
+      {
+        "q": "What about a digit your date leaves out?",
+        "o": [
+          "It brings bad luck",
+          "You learn it on the way",
+          "You must avoid it"
+        ],
+        "a": 1,
+        "w": "And you can add it with a colour, in a small dose."
+      }
+    ],
+    "door": {
+      "t": "The course in seven lessons",
+      "x": "Three minutes a lesson, worked out on your date, with a certificate at the end."
+    }
+  },
+  "NameChange": {
+    "title": "Your birth name and the name you use",
+    "lead": "With a wedding, a stage name or a nickname the name changes, and its numbers with it. See what stayed and what is new.",
+    "birth": "Name on your birth certificate",
+    "birthEg": "Joanna Nowak",
+    "now": "The name you use today",
+    "nowEg": "Asia Kowalska",
+    "rows": {
+      "expression": [
+        "The whole name",
+        "how you act"
+      ],
+      "soul": [
+        "The vowels",
+        "what you want"
+      ],
+      "persona": [
+        "The consonants",
+        "the first impression"
+      ]
+    },
+    "was": "was",
+    "is": "is",
+    "same": "No change. The new name says the same as the old one.",
+    "gain": "New in your name: {list}",
+    "lose": "No longer heard: {list}",
+    "none": "Both versions have the same digits.",
+    "empty": "Type both versions and the scales will move.",
+    "root": "The numbers of the birth name stay for life: they are the foundation. Those of the name you use are the clothes you wear on top.",
+    "wear": "Today your name asks for this style:",
+    "fit": {
+      "same": "Both names weigh the same.",
+      "friends": "The new name helps the old one.",
+      "challenge": "The new name pulls another way: good for a change.",
+      "neutral": "The names walk side by side, with no tension."
     }
   }
 }

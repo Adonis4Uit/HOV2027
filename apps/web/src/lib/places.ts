@@ -27,6 +27,7 @@ export const PLACES = [
   { id: "tarot", group: "site", name: l("Tarot", "Tarot", "Tarocchi"), route: "/tarot" },
   { id: "matrix", group: "site", name: l("Matryca", "Matrix", "Matrice"), route: "/matrix" },
   { id: "numerology", group: "site", name: l("Numerologia", "Numerology", "Numerologia"), route: "/numerology" },
+  { id: "numbers-course", group: "site", name: l("Numerologia › Kurs", "Numerology › The course", "Numerologia › Il corso"), route: "/numerology/course" },
   { id: "shop", group: "site", name: l("Sklep", "Shop", "Negozio"), route: "/shop" },
   { id: "piece", group: "site", name: l("Strona każdej rzeczy", "The page of every piece", "La pagina di ogni capo"), route: "/shop/[slug]", link: "/shop" },
   { id: "wardrobe", group: "site", name: l("Astralna garderoba", "Astral wardrobe", "Guardaroba astrale"), route: "/wardrobe" },
@@ -75,6 +76,7 @@ export const PLACES = [
   { id: "app-my-venus", group: "app", name: l("HOV APP › Moja Wenus", "HOV APP › My Venus", "HOV APP › La mia Venere"), route: "/hovapp/venus/mine" },
   { id: "app-sign", group: "app", name: l("HOV APP › znak Wenus", "HOV APP › a Venus sign", "HOV APP › un segno di Venere"), route: "/hovapp/venus/[sign]", link: "/hovapp/venus/libra" },
   { id: "app-oracle", group: "app", name: l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), route: "/hovapp/oracle" },
+  { id: "app-numbers-course", group: "app", name: l("HOV APP › Kurs numerologii", "HOV APP › Numerology course", "HOV APP › Corso di numerologia"), route: "/hovapp/course/numbers" },
   { id: "app-sky", group: "app", name: l("HOV APP › Niebo", "HOV APP › The sky", "HOV APP › Il cielo"), route: "/hovapp/sky" },
   { id: "app-play", group: "app", name: l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), route: "/hovapp/play" },
   { id: "app-fitting", group: "app", name: l("HOV APP › Przymierzalnia", "HOV APP › Fitting room", "HOV APP › Camerino"), route: "/hovapp/fitting" },
@@ -109,7 +111,7 @@ export function atPlace<T extends object>(values: T, set: PlaceSet, off: PlaceOf
 /** Pages that exist only while their switch is on: links to them leave the menus, the footer and the lists of the app too. */
 const PAGE_SWITCH: Record<string, string> = {
   "/venus/style": "styleSheet", "/venus/famous": "famousVenus", "/venus/two-minutes": "twoMinutes", "/venus-quiz": "quiz", "/astrology/together": "together", "/press": "pressPage", "/care": "careGuide", "/live": "liveReading", "/auctions": "auction",
-  "/account/venus": "myVenus", "/hovapp/venus/mine": "myVenus", "/portrait": "portrait", "/hovapp/portrait": "portrait", "/venus/looks": "venusLooks", "/hovapp/venus/looks": "venusLooks", "/venus/lookbook": "venusLookbook", "/hovapp/venus/lookbook": "venusLookbook", "/venus/beauty": "venusBeauty", "/venus/school": "venusSchool", "/hovapp/venus/school": "venusSchool", "/hovapp/venus/beauty": "venusBeauty", "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
+  "/account/venus": "myVenus", "/hovapp/venus/mine": "myVenus", "/portrait": "portrait", "/hovapp/portrait": "portrait", "/venus/looks": "venusLooks", "/hovapp/venus/looks": "venusLooks", "/venus/lookbook": "venusLookbook", "/hovapp/venus/lookbook": "venusLookbook", "/venus/beauty": "venusBeauty", "/venus/school": "venusSchool", "/numerology/course": "numbersCourse", "/hovapp/course/numbers": "numbersCourse", "/hovapp/venus/school": "venusSchool", "/hovapp/venus/beauty": "venusBeauty", "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
 };
 export const pageOn = (href: string, features: object, off?: PlaceOff): boolean => { const p = href.split(/[?#]/)[0]!, k = PAGE_SWITCH[p.startsWith("/portrait/") ? "/portrait" : /^(?:\/hovapp)?\/venus\/school\//.test(p) ? "/venus/school" : /^(?:\/hovapp)?\/venus\/[a-z]+\/(looks|beauty)$/.test(p) ? `/venus/${p.split("/").pop()}` : p]; return !k || (atPlace(features, "feature", off, placesAt(p)) as Record<string, boolean | undefined>)[k] !== false; };
 

@@ -3696,7 +3696,9 @@
         "dome": "Sala kart",
         "poster": "Plakat matrycy",
         "ask": "Zapytaj kartę",
-        "lesson": "Lekcja"
+        "lesson": "Lekcja",
+        "course": "Kurs",
+        "change": "Dwa imiona"
       }
     },
     "scanner": {
@@ -6667,6 +6669,10 @@
         "venusschool": {
           "t": "Szkoła Wenus",
           "s": "Osiem krótkich lekcji o Wenus i stylu: test szafy, dwie Wenus obok siebie, łowy w second-handach, pierwsza pomoc dla stylizacji, Wenus w retrogradacji, sztuka i moda, pytania i odpowiedzi."
+        },
+        "numcourse": {
+          "t": "Kurs liczb",
+          "s": "Siedem lekcji i dyplom"
         }
       }
     },
@@ -10438,7 +10444,9 @@
     "ask": "Zapytaj kartę",
     "lesson": "Lekcja",
     "aspects": "Aspekty",
-    "live": "Czytanie na żywo"
+    "live": "Czytanie na żywo",
+    "course": "Kurs",
+    "change": "Dwa imiona"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -15217,6 +15225,240 @@
         "Nie da się: jedwab, który sam się drze, łuszcząca się skóra, stare plamy."
       ],
       "shop": "Rzeczy z naszego domu"
+    }
+  },
+  "NumbersCourse": {
+    "kicker": "Kurs",
+    "title": "Numerologia w siedmiu lekcjach",
+    "lead": "Każda lekcja trwa trzy minuty i liczy się na Twojej dacie. Na końcu osiem pytań i dyplom z Twoim imieniem.",
+    "metaTitle": "Kurs numerologii w siedmiu lekcjach",
+    "metaDescription": "Darmowy mini kurs numerologii: liczba drogi życia, liczby mistrzowskie, imię, rok osobisty, kwadrat i kolory. Liczysz na własnej dacie, na końcu quiz i dyplom.",
+    "lesson": "Lekcja {n} z {of}",
+    "next": "Dalej",
+    "prev": "Wstecz",
+    "toQuiz": "Do pytań",
+    "quizT": "Osiem pytań",
+    "quizX": "{pass} dobrych odpowiedzi z {n} i dyplom jest Twój.",
+    "check": "Sprawdź odpowiedzi",
+    "passed": "{n} z {of}. Kurs ukończony!",
+    "again": "{n} z {of}. Do dyplomu trzeba {pass}.",
+    "retry": "Jeszcze raz",
+    "guest": "Bez konta postępy znikną po zamknięciu strony.",
+    "signIn": "Zaloguj się, żeby je zachować",
+    "cert": {
+      "t": "Dyplom",
+      "title": "Numerologia w siedmiu lekcjach",
+      "text": "kurs ukończony, liczby przeczytane",
+      "score": "Wynik",
+      "anon": "Gość House of Venus",
+      "save": "Pobierz dyplom"
+    },
+    "try": {
+      "date": "Twoja data urodzenia",
+      "name": "Imię i nazwisko",
+      "nameEg": "Anna Kowalska",
+      "needDate": "Wpisz datę, a liczby policzą się same.",
+      "needName": "Wpisz imię, a litery zamienią się w cyfry.",
+      "d": "Dzień",
+      "m": "Miesiąc",
+      "y": "Rok",
+      "all": "Razem",
+      "slide": "Dowolna liczba",
+      "stop": "Tu się zatrzymujesz: {n} to liczba mistrzowska. W środku ma zwykłe {low}.",
+      "goOn": "Dochodzisz do {n}. To już jedna cyfra.",
+      "expression": "Całe imię: jak działasz",
+      "soul": "Samogłoski: czego chcesz",
+      "persona": "Spółgłoski: pierwsze wrażenie",
+      "today": "Dziś masz miesiąc osobisty {m} i dzień osobisty {d}.",
+      "once": "Masz ją raz: przychodzi Ci naturalnie.",
+      "many": "Masz ją {n} razy: to Twoja mocna strona, czasem aż za mocna.",
+      "sPath": "Droga życia: baza",
+      "sDay": "Dzień urodzin: ulubiony dodatek",
+      "sYear": "Rok osobisty: akcent na teraz",
+      "sName": "Całe imię: gdy chcesz się pokazać",
+      "missing": "Kolory do małych dawek, za cyfry, których brakuje w dacie: {list}."
+    },
+    "l": {
+      "digits": {
+        "t": "Dziewięć cyfr, dziewięć głosów",
+        "p": [
+          "W numerologii każda liczba sprowadza się do jednej z dziewięciu cyfr, a każda cyfra ma charakter. Jedynka zaczyna, dwójka słucha, trójka mówi.",
+          "Dziesiątka wraca do jedynki, bo 1 + 0 = 1. Dlatego wystarczy znać dziewięć znaczeń, żeby przeczytać każdą datę.",
+          "Każda cyfra ma też planetę. Szóstka należy do Wenus, więc w tym domu spotkasz ją często."
+        ],
+        "try": "Dotknij cyfry i posłuchaj, co mówi"
+      },
+      "path": {
+        "t": "Droga życia",
+        "p": [
+          "To najważniejsza liczba. Powstaje z całej daty urodzenia: osobno dodajesz cyfry dnia, miesiąca i roku, potem trzy wyniki razem.",
+          "Nie mówi, co się wydarzy. Mówi, jak idziesz: szybko czy powoli, w pojedynkę czy z ludźmi, prosto czy z przystankami."
+        ],
+        "try": "Policz ją na swojej dacie"
+      },
+      "masters": {
+        "t": "Kiedy się zatrzymać: 11, 22, 33",
+        "p": [
+          "Dodajesz, aż zostanie jedna cyfra. Są trzy wyjątki: 11, 22 i 33. To liczby mistrzowskie i zostawiasz je w całości.",
+          "W środku noszą małą cyfrę: 11 to także 2, 22 to także 4, 33 to także 6. W spokojne dni żyjesz tą małą, w ważne dni tą dużą."
+        ],
+        "try": "Wybierz liczbę i patrz, jak maleje"
+      },
+      "name": {
+        "t": "Imię też ma liczby",
+        "p": [
+          "Każda litera ma wartość od 1 do 9. A to 1, B to 2, I to 9, a od J liczysz znowu od 1. Znaki nic nie zmieniają: Ł waży tyle co L.",
+          "Wszystkie litery razem mówią, jak działasz. Same samogłoski: czego chcesz. Same spółgłoski: jakie robisz pierwsze wrażenie. Y liczymy tu jako samogłoskę."
+        ],
+        "try": "Zamień swoje imię w cyfry"
+      },
+      "year": {
+        "t": "Rok, w którym jesteś",
+        "p": [
+          "Rok osobisty to dzień i miesiąc Twoich urodzin plus rok z kalendarza. Idzie od 1 do 9, a potem zaczyna się od nowa.",
+          "Jedynka sieje, dziewiątka się żegna. Dzięki temu wiesz, kiedy co robić: nowa fryzura w jedynce albo piątce, płaszcz na lata w czwórce."
+        ],
+        "try": "Znajdź swój rok i zajrzyj do następnych"
+      },
+      "square": {
+        "t": "Cyfry, które masz, i te, których brakuje",
+        "p": [
+          "Wypisz datę urodzenia i policz cyfry. Te, które są, przychodzą Ci łatwo. Te, które się powtarzają, są mocne. Zer nie liczymy.",
+          "Puste miejsce to nie wada. To coś, czego uczysz się po drodze, często od ludzi, którzy tę cyfrę mają."
+        ],
+        "try": "Zobacz swój kwadrat"
+      },
+      "wear": {
+        "t": "Załóż swoje liczby",
+        "p": [
+          "Każda cyfra ma kolor. Kolor drogi życia to baza szafy, kolor roku osobistego to akcent na ten sezon.",
+          "Kolor cyfry, której brakuje, próbuj w małych dawkach: szminka, apaszka, torebka. Tak dokładasz to, czego nie dała Ci data."
+        ],
+        "try": "Twoja paleta z liczb"
+      }
+    },
+    "quiz": [
+      {
+        "q": "Która cyfra należy do Wenus?",
+        "o": [
+          "3",
+          "6",
+          "9"
+        ],
+        "a": 1,
+        "w": "Szóstka: miłość, dom i piękno."
+      },
+      {
+        "q": "Z czego liczysz drogę życia?",
+        "o": [
+          "Z całej daty urodzenia",
+          "Z samego dnia urodzin",
+          "Z imienia i nazwiska"
+        ],
+        "a": 0,
+        "w": "Dzień, miesiąc i rok: najpierw osobno, potem razem."
+      },
+      {
+        "q": "Ktoś urodził się 14 lipca 1990. Jaka to droga życia?",
+        "o": [
+          "5",
+          "7",
+          "4"
+        ],
+        "a": 2,
+        "w": "14 daje 5, lipiec to 7, 1990 daje 1. Razem 13, czyli 4."
+      },
+      {
+        "q": "Dodajesz cyfry i wychodzi 11. Co robisz?",
+        "o": [
+          "Liczę dalej do 2",
+          "Zostawiam 11",
+          "Zaczynam od nowa"
+        ],
+        "a": 1,
+        "w": "11, 22 i 33 to liczby mistrzowskie: zostają w całości."
+      },
+      {
+        "q": "Jaką wartość ma litera J?",
+        "o": [
+          "1",
+          "9",
+          "10"
+        ],
+        "a": 0,
+        "w": "I to 9, a od J liczysz znowu od 1."
+      },
+      {
+        "q": "O czym mówią same samogłoski imienia?",
+        "o": [
+          "O pierwszym wrażeniu",
+          "O roku osobistym",
+          "O tym, czego chcesz"
+        ],
+        "a": 2,
+        "w": "Samogłoski to serce, spółgłoski to pierwsze wrażenie."
+      },
+      {
+        "q": "Rok osobisty 9 jest dobry, żeby...",
+        "o": [
+          "pożegnać to, co minęło",
+          "zacząć wszystko od nowa",
+          "kupić rzeczy na lata"
+        ],
+        "a": 0,
+        "w": "Dziewiątka zamyka. Nowy początek przychodzi z jedynką."
+      },
+      {
+        "q": "Co z cyfrą, której nie ma w Twojej dacie?",
+        "o": [
+          "Przynosi pecha",
+          "Uczysz się jej po drodze",
+          "Trzeba ją pominąć"
+        ],
+        "a": 1,
+        "w": "I możesz ją dołożyć kolorem, w małej dawce."
+      }
+    ],
+    "door": {
+      "t": "Kurs w siedmiu lekcjach",
+      "x": "Trzy minuty na lekcję, liczysz na swojej dacie, na końcu dyplom."
+    }
+  },
+  "NameChange": {
+    "title": "Imię z metryki i imię, którego używasz",
+    "lead": "Po ślubie, na scenie albo przez zdrobnienie nazwisko się zmienia, a z nim liczby. Zobacz, co zostało i co przyszło nowego.",
+    "birth": "Imię i nazwisko z metryki",
+    "birthEg": "Joanna Nowak",
+    "now": "Jak nazywasz się dziś",
+    "nowEg": "Asia Kowalska",
+    "rows": {
+      "expression": [
+        "Całe imię",
+        "jak działasz"
+      ],
+      "soul": [
+        "Samogłoski",
+        "czego chcesz"
+      ],
+      "persona": [
+        "Spółgłoski",
+        "pierwsze wrażenie"
+      ]
+    },
+    "was": "było",
+    "is": "jest",
+    "same": "Bez zmian. Nowe imię mówi to samo co stare.",
+    "gain": "Nowe w Twoim imieniu: {list}",
+    "lose": "Już ich nie słychać: {list}",
+    "none": "Obie wersje mają te same cyfry.",
+    "empty": "Wpisz obie wersje, a szale się poruszą.",
+    "root": "Liczby z metryki zostają na całe życie: to fundament. Liczby używanego imienia to ubranie, które nosisz na wierzchu.",
+    "wear": "Dziś Twoje imię prosi o ten styl:",
+    "fit": {
+      "same": "Oba imiona ważą tyle samo.",
+      "friends": "Nowe imię pomaga staremu.",
+      "challenge": "Nowe imię ciągnie w inną stronę: dobre na zmianę.",
+      "neutral": "Imiona idą obok siebie, bez napięć."
     }
   }
 }

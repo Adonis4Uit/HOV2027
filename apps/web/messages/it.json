@@ -3696,7 +3696,9 @@
         "dome": "La sala",
         "poster": "Poster della matrice",
         "ask": "Chiedi alla carta",
-        "lesson": "Lezione"
+        "lesson": "Lezione",
+        "course": "Corso",
+        "change": "Due nomi"
       }
     },
     "scanner": {
@@ -6667,6 +6669,10 @@
         "venusschool": {
           "t": "La scuola di Venere",
           "s": "Otto lezioni brevi su Venere e stile: il test dell'armadio, due Veneri a confronto, caccia all'usato, pronto soccorso look, Venere retrograda, arte e moda, domande frequenti."
+        },
+        "numcourse": {
+          "t": "Il corso dei numeri",
+          "s": "Sette lezioni e un diploma"
         }
       }
     },
@@ -10438,7 +10444,9 @@
     "ask": "Chiedi alla carta",
     "lesson": "Lezione",
     "aspects": "Aspetti",
-    "live": "Lettura dal vivo"
+    "live": "Lettura dal vivo",
+    "course": "Corso",
+    "change": "Due nomi"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -15217,6 +15225,240 @@
         "Non si salva: seta che si strappa da sola, pelle screpolata a scaglie, aloni vecchi."
       ],
       "shop": "I pezzi della House"
+    }
+  },
+  "NumbersCourse": {
+    "kicker": "Corso",
+    "title": "La numerologia in sette lezioni",
+    "lead": "Ogni lezione dura tre minuti e si calcola sulla tua data. Alla fine otto domande e un diploma con il tuo nome.",
+    "metaTitle": "Corso di numerologia in sette lezioni",
+    "metaDescription": "Mini corso gratuito di numerologia: numero di vita, numeri maestri, nome, anno personale, quadrato e colori. Si calcola sulla propria data, poi quiz e diploma.",
+    "lesson": "Lezione {n} di {of}",
+    "next": "Avanti",
+    "prev": "Indietro",
+    "toQuiz": "Alle domande",
+    "quizT": "Otto domande",
+    "quizX": "{pass} risposte giuste su {n} e il diploma è tuo.",
+    "check": "Controlla le risposte",
+    "passed": "{n} su {of}. Hai finito il corso!",
+    "again": "{n} su {of}. Per il diploma ne servono {pass}.",
+    "retry": "Riprova",
+    "guest": "Senza account i progressi spariscono quando chiudi la pagina.",
+    "signIn": "Accedi per conservarli",
+    "cert": {
+      "t": "Diploma",
+      "title": "La numerologia in sette lezioni",
+      "text": "ha finito il corso e sa leggere una data nei numeri",
+      "score": "Punteggio",
+      "anon": "Ospite di House of Venus",
+      "save": "Scarica il diploma"
+    },
+    "try": {
+      "date": "La tua data di nascita",
+      "name": "Nome e cognome",
+      "nameEg": "Anna Kowalska",
+      "needDate": "Scrivi la data e i conti si fanno da soli.",
+      "needName": "Scrivi un nome e le lettere diventano cifre.",
+      "d": "Giorno",
+      "m": "Mese",
+      "y": "Anno",
+      "all": "Insieme",
+      "slide": "Un numero qualsiasi",
+      "stop": "Qui ti fermi: {n} è un numero maestro. Dentro ha un semplice {low}.",
+      "goOn": "Arrivi a {n}. È già una cifra sola.",
+      "expression": "Tutto il nome: come agisci",
+      "soul": "Le vocali: che cosa vuoi",
+      "persona": "Le consonanti: la prima impressione",
+      "today": "Oggi sei nel mese personale {m} e nel giorno personale {d}.",
+      "once": "Ce l'hai una volta: ti viene naturale.",
+      "many": "Ce l'hai {n} volte: è un punto di forza, a volte anche troppo.",
+      "sPath": "Numero di vita: la base",
+      "sDay": "Giorno di nascita: l'accessorio preferito",
+      "sYear": "Anno personale: l'accento di adesso",
+      "sName": "Tutto il nome: quando vuoi farti vedere",
+      "missing": "Colori a piccole dosi, per le cifre che mancano nella data: {list}."
+    },
+    "l": {
+      "digits": {
+        "t": "Nove cifre, nove voci",
+        "p": [
+          "In numerologia ogni numero si riduce a una di nove cifre, e ogni cifra ha un carattere. L'uno comincia, il due ascolta, il tre parla.",
+          "Il dieci torna a uno, perché 1 + 0 = 1. Per questo bastano nove significati per leggere qualsiasi data.",
+          "Ogni cifra ha anche un pianeta. Il sei è di Venere, per questo in questa casa lo incontri spesso."
+        ],
+        "try": "Tocca una cifra e senti che cosa dice"
+      },
+      "path": {
+        "t": "Il numero di vita",
+        "p": [
+          "È il numero più importante. Nasce da tutta la data di nascita: si sommano a parte le cifre del giorno, del mese e dell'anno, poi i tre risultati insieme.",
+          "Non dice che cosa succederà. Dice come cammini: veloce o piano, in solitudine o con gli altri, dritto o con qualche sosta."
+        ],
+        "try": "Calcolalo sulla tua data"
+      },
+      "masters": {
+        "t": "Quando fermarsi: 11, 22, 33",
+        "p": [
+          "Si somma finché resta una cifra sola. Le eccezioni sono tre: 11, 22 e 33. Sono i numeri maestri e restano interi.",
+          "Dentro portano la cifra piccola: 11 è anche un 2, 22 è anche un 4, 33 è anche un 6. Nei giorni tranquilli vivi quella piccola, nei giorni importanti quella grande."
+        ],
+        "try": "Scegli un numero e guardalo rimpicciolire"
+      },
+      "name": {
+        "t": "Anche il nome ha i suoi numeri",
+        "p": [
+          "Ogni lettera vale da 1 a 9. La A è 1, la B è 2, la I è 9, e dalla J si ricomincia da 1. Gli accenti non cambiano nulla: È vale quanto E.",
+          "Tutte le lettere insieme dicono come agisci. Le sole vocali, che cosa vuoi. Le sole consonanti, la prima impressione che fai. Qui la Y conta come vocale."
+        ],
+        "try": "Trasforma il tuo nome in cifre"
+      },
+      "year": {
+        "t": "L'anno in cui sei",
+        "p": [
+          "L'anno personale è il giorno e il mese del tuo compleanno più l'anno del calendario. Va da 1 a 9, poi ricomincia.",
+          "L'uno semina, il nove saluta. Così sai quando fare le cose: un nuovo taglio di capelli in un uno o in un cinque, un cappotto che dura anni in un quattro."
+        ],
+        "try": "Trova il tuo anno e guarda i prossimi"
+      },
+      "square": {
+        "t": "Le cifre che hai e quelle che mancano",
+        "p": [
+          "Scrivi la data di nascita e conta le cifre. Quelle che ci sono ti vengono facili. Quelle che si ripetono sono forti. Gli zeri non contano.",
+          "Un posto vuoto non è un difetto. È qualcosa che impari per strada, spesso da chi quella cifra ce l'ha."
+        ],
+        "try": "Guarda il tuo quadrato"
+      },
+      "wear": {
+        "t": "Indossa i tuoi numeri",
+        "p": [
+          "Ogni cifra ha un colore. Quello del numero di vita è la base dell'armadio, quello dell'anno personale è l'accento di questa stagione.",
+          "Il colore di una cifra che manca si prova a piccole dosi: un rossetto, un foulard, una borsa. Così aggiungi quello che la data non ti ha dato."
+        ],
+        "try": "La tua palette in numeri"
+      }
+    },
+    "quiz": [
+      {
+        "q": "Quale cifra è di Venere?",
+        "o": [
+          "3",
+          "6",
+          "9"
+        ],
+        "a": 1,
+        "w": "Il sei: amore, casa e bellezza."
+      },
+      {
+        "q": "Da che cosa nasce il numero di vita?",
+        "o": [
+          "Da tutta la data di nascita",
+          "Solo dal giorno di nascita",
+          "Da nome e cognome"
+        ],
+        "a": 0,
+        "w": "Giorno, mese e anno: prima a parte, poi insieme."
+      },
+      {
+        "q": "Una persona nasce il 14 luglio 1990. Qual è il numero di vita?",
+        "o": [
+          "5",
+          "7",
+          "4"
+        ],
+        "a": 2,
+        "w": "14 dà 5, luglio è 7, 1990 dà 1. Insieme 13, cioè 4."
+      },
+      {
+        "q": "Sommi le cifre e viene 11. Che cosa fai?",
+        "o": [
+          "Continuo fino a 2",
+          "Lascio 11",
+          "Ricomincio"
+        ],
+        "a": 1,
+        "w": "11, 22 e 33 sono numeri maestri: restano interi."
+      },
+      {
+        "q": "Quanto vale la lettera J?",
+        "o": [
+          "1",
+          "9",
+          "10"
+        ],
+        "a": 0,
+        "w": "La I è 9, e dalla J si ricomincia da 1."
+      },
+      {
+        "q": "Che cosa raccontano le vocali del nome?",
+        "o": [
+          "La prima impressione",
+          "L'anno personale",
+          "Che cosa vuoi"
+        ],
+        "a": 2,
+        "w": "Le vocali sono il cuore, le consonanti la prima impressione."
+      },
+      {
+        "q": "Un anno personale 9 va bene per...",
+        "o": [
+          "salutare quello che è finito",
+          "ricominciare tutto da capo",
+          "comprare capi che durano anni"
+        ],
+        "a": 0,
+        "w": "Il nove chiude. Il nuovo inizio arriva con l'uno."
+      },
+      {
+        "q": "E la cifra che manca nella tua data?",
+        "o": [
+          "Porta sfortuna",
+          "La impari per strada",
+          "Va evitata"
+        ],
+        "a": 1,
+        "w": "E puoi aggiungerla con un colore, a piccole dosi."
+      }
+    ],
+    "door": {
+      "t": "Il corso in sette lezioni",
+      "x": "Tre minuti a lezione, si calcola sulla tua data, alla fine il diploma."
+    }
+  },
+  "NameChange": {
+    "title": "Il nome di nascita e il nome che usi",
+    "lead": "Con un matrimonio, un nome d'arte o un diminutivo il nome cambia, e con lui i numeri. Guarda che cosa è rimasto e che cosa è nuovo.",
+    "birth": "Nome e cognome di nascita",
+    "birthEg": "Joanna Nowak",
+    "now": "Il nome che usi oggi",
+    "nowEg": "Asia Kowalska",
+    "rows": {
+      "expression": [
+        "Tutto il nome",
+        "come agisci"
+      ],
+      "soul": [
+        "Le vocali",
+        "che cosa vuoi"
+      ],
+      "persona": [
+        "Le consonanti",
+        "la prima impressione"
+      ]
+    },
+    "was": "era",
+    "is": "è",
+    "same": "Nessun cambiamento. Il nome nuovo dice le stesse cose di quello vecchio.",
+    "gain": "Nuove nel tuo nome: {list}",
+    "lose": "Non si sentono più: {list}",
+    "none": "Le due versioni hanno le stesse cifre.",
+    "empty": "Scrivi le due versioni e la bilancia si muove.",
+    "root": "I numeri del nome di nascita restano per tutta la vita: sono le fondamenta. Quelli del nome che usi sono il vestito che porti sopra.",
+    "wear": "Oggi il tuo nome chiede questo stile:",
+    "fit": {
+      "same": "I due nomi pesano uguale.",
+      "friends": "Il nome nuovo aiuta quello vecchio.",
+      "challenge": "Il nome nuovo tira da un'altra parte: buono per un cambiamento.",
+      "neutral": "I due nomi camminano fianco a fianco, senza tensioni."
     }
   }
 }

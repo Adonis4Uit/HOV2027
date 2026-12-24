@@ -19,6 +19,7 @@ export const APP_ITEMS: AppItem[] = [
   { key: "minor", cat: "oracle", href: "/hovapp/oracle#minor", icon: "tarot", t: "more.minor", feature: "appMinor", img: "decor.letters" },
   { key: "matrix", cat: "oracle", href: "/hovapp/oracle#matrix", icon: "matrix", t: "tools.matrix", img: "kind.matrix", star: true },
   { key: "numbers", cat: "oracle", href: "/hovapp/oracle#numbers", icon: "numerology", t: "tools.numbers", img: "kind.numerology" },
+  { key: "numcourse", cat: "oracle", href: "/hovapp/course/numbers", icon: "journal", t: "more.numcourse", feature: "numbersCourse", img: "kind.numerology", star: true },
   { key: "reports", cat: "oracle", href: "/hovapp/reports", icon: "journal", t: "more.reports", feature: "appReports", img: "kind.complete", star: true },
   { key: "wheel", cat: "oracle", href: "/hovapp/wheel", icon: "ascendant", t: "more.wheel", feature: "natalWheel", img: "decor.orrery" },
   { key: "solar", cat: "oracle", href: "/hovapp/solar", icon: "sun", t: "more.solar", feature: "solarReturn", img: "planet.sun", star: true },

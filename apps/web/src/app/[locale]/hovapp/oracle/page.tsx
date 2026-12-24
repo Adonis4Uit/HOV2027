@@ -12,6 +12,8 @@ import { CardDome } from "@/components/tarot/CardDome";
 import { MatrixPoster } from "@/components/matrix/MatrixPoster";
 import { KindMatrix } from "@/components/matrix/KindMatrix";
 import { GoodDates } from "@/components/numerology/GoodDates";
+import { NameChange } from "@/components/numerology/NameChange";
+import { CourseDoor } from "@/components/numerology/CourseDoor";
 import { NineSteps } from "@/components/numerology/NineSteps";
 import { LifePeaks } from "@/components/numerology/LifePeaks";
 import { TwoCards } from "@/components/tarot/TwoCards";
@@ -41,9 +43,10 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
   const ask = settings.features.askCard !== false && settings.sections.tarot, lesson = settings.features.matrixLesson !== false && settings.sections.matrix;
   const scratch = settings.features.scratchMoon !== false, yes = settings.features.yesNo !== false;
   const steps = settings.features.nineSteps !== false && settings.sections.numerology;
+  const change = settings.features.nameChange !== false && settings.sections.numerology, course = settings.features.numbersCourse !== false && settings.sections.numerology;
   const dome = settings.features.cardDome !== false && settings.sections.tarot, poster = settings.features.matrixPoster !== false && settings.sections.matrix;
   const dice = settings.features.skyDice !== false, dates = settings.features.goodDates !== false && settings.sections.numerology, kind = settings.features.kindMatrix !== false && settings.sections.matrix;
-  const parts = ["tarot", ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(ask ? ["ask"] : []), ...(minor ? ["minor"] : []), ...(yes ? ["yesno"] : []), ...(dice ? ["dice"] : []), "matrix", ...(pro ? ["pro"] : []), ...(lesson ? ["lesson"] : []), ...(kind ? ["kind"] : []), ...(poster ? ["poster"] : []), "numbers", ...(peaks ? ["peaks"] : []), ...(steps ? ["steps"] : []), ...(dates ? ["dates"] : []), ...(around ? ["around"] : []), ...(angel ? ["angel"] : [])] as ("tarot" | "scratch" | "steps" | "themes" | "dice" | "dates" | "kind" | "two" | "peaks" | "around" | "minor" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
+  const parts = ["tarot", ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(ask ? ["ask"] : []), ...(minor ? ["minor"] : []), ...(yes ? ["yesno"] : []), ...(dice ? ["dice"] : []), "matrix", ...(pro ? ["pro"] : []), ...(lesson ? ["lesson"] : []), ...(kind ? ["kind"] : []), ...(poster ? ["poster"] : []), "numbers", ...(change ? ["change"] : []), ...(peaks ? ["peaks"] : []), ...(steps ? ["steps"] : []), ...(dates ? ["dates"] : []), ...(around ? ["around"] : []), ...(angel ? ["angel"] : [])] as ("tarot" | "scratch" | "steps" | "themes" | "dice" | "dates" | "kind" | "change" | "two" | "peaks" | "around" | "minor" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
   return (
     <div className="space-y-12 [&>section+section]:relative [&>section+section]:border-t [&>section+section]:border-white/10 [&>section+section]:pt-12 [&>section+section]:before:absolute [&>section+section]:before:-top-[5px] [&>section+section]:before:left-1/2 [&>section+section]:before:h-2.5 [&>section+section]:before:w-2.5 [&>section+section]:before:-translate-x-1/2 [&>section+section]:before:rotate-45 [&>section+section]:before:border [&>section+section]:before:border-[color:var(--app-gold)]/60 [&>section+section]:before:bg-[color:var(--app-bg)] [&>section+section]:before:content-['']">
       <header className="text-center">
@@ -77,6 +80,8 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
         <h2 className="mb-4 font-display text-3xl">{t("nav.numbers")}</h2>
         <Suspense><NumerologyExperience signNames={signs} /></Suspense>
       </section>
+      {course && <CourseDoor app />}
+      {change && <section id="change" className="scroll-mt-32"><NameChange /></section>}
       {peaks && <section id="peaks" className="scroll-mt-32"><LifePeaks /></section>}
       {steps && <section id="steps" className="scroll-mt-32"><NineSteps /></section>}
       {dates && <section id="dates" className="scroll-mt-32"><GoodDates /></section>}

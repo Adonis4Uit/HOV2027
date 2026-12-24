@@ -4,7 +4,6 @@
 -- 34 the bag that waits + 40 the look of the site chosen by the member ------------------------------------------------
 alter table public.profiles add column if not exists bag_reminders boolean not null default false;
 alter table public.profiles add column if not exists look jsonb;
-alter table public.profiles drop constraint if exists profiles_look_size;
 alter table public.profiles add constraint profiles_look_size check (look is null or length(look::text) <= 400);
 
 create table if not exists public.saved_bags (
@@ -17,9 +16,7 @@ create table if not exists public.saved_bags (
   check (coalesce(array_length(product_ids, 1), 0) <= 40)
 );
 alter table public.saved_bags enable row level security;
-drop policy if exists "bags: own" on public.saved_bags;
 create policy "bags: own" on public.saved_bags for select to authenticated using (user_id = (select auth.uid()));
-drop policy if exists "bags: own delete" on public.saved_bags;
 create policy "bags: own delete" on public.saved_bags for delete to authenticated using (user_id = (select auth.uid()));
 revoke insert, update on public.saved_bags from anon, authenticated;
 
@@ -93,9 +90,7 @@ begin
   return null;
 end $f$;
 revoke all on function public.piece_freed_mark() from public, anon, authenticated;
-drop trigger if exists piece_freed_products on public.products;
 create trigger piece_freed_products after update of status on public.products for each row execute function public.piece_freed_mark();
-drop trigger if exists piece_freed_holds on public.piece_holds;
 create trigger piece_freed_holds after delete on public.piece_holds for each row execute function public.piece_freed_mark();
 
 create or replace function public.freed_pieces(p_days integer default 10)
@@ -156,7 +151,6 @@ create table if not exists public.matrix_notes (
 );
 create index if not exists matrix_notes_user on public.matrix_notes (user_id, created_at desc);
 alter table public.matrix_notes enable row level security;
-drop policy if exists "matrix notes: own" on public.matrix_notes;
 create policy "matrix notes: own" on public.matrix_notes for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 revoke all on public.matrix_notes from anon;
 
@@ -169,7 +163,6 @@ create table if not exists public.club_gifts (
   primary key (user_id, tier)
 );
 alter table public.club_gifts enable row level security;
-drop policy if exists "club gifts: own" on public.club_gifts;
 create policy "club gifts: own" on public.club_gifts for select to authenticated using (user_id = (select auth.uid()) or (select public.is_staff()));
 revoke all on public.club_gifts from anon;
 revoke insert, update, delete on public.club_gifts from authenticated;
@@ -301,154 +294,30 @@ begin
   return new;
 end $f$;
 revoke all on function public.reading_writer() from public, anon, authenticated;
-drop trigger if exists reading_writer on public.readings;
 create trigger reading_writer before update of body on public.readings for each row execute function public.reading_writer();
 
 -- Two clocks: every hour the bags, every morning the club and the reports of a year ago.
 select cron.schedule('hov-bags', '47 * * * *', 'select public.bag_tick()');
 select cron.schedule('hov-club', '19 7 * * *', 'select public.club_tick(), public.gen_again_tick()');
 
--- place_order: the better of the two together prices. gen_order: the price of a year later.
-CREATE OR REPLACE FUNCTION public.place_order(p_product_ids uuid[], p_address jsonb, p_shipping_method text, p_notes text, p_currency text DEFAULT 'PLN'::text, p_code text DEFAULT NULL::text)
- RETURNS TABLE(order_id uuid, order_number bigint)
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
-declare
-  v_uid uuid := auth.uid();
-  v_email text;
-  v_count int;
-  v_rate numeric := case when p_currency = 'EUR' then public.eur_rate() else 1 end;
-  v_subtotal numeric(10,2);
-  v_shipping numeric(10,2);
-  v_discount numeric(10,2) := 0;
-  v_rates jsonb;
-  v_order uuid;
-  v_number bigint;
-  v_code_id uuid;
-  v_code text;
-  v_kind text;
-  v_amount numeric;
-  v_error text;
-  v_capsule numeric := 0;
+-- place_order: the better of the two together prices. gen_order: the price of a year later. Only these lines change.
+do $x$
+declare a text; b text;
 begin
-  if v_uid is null then raise exception 'auth_required'; end if;
-  if p_currency not in ('PLN', 'EUR') then raise exception 'bad_currency'; end if;
-  if p_product_ids is null or array_length(p_product_ids, 1) is null then raise exception 'empty_cart'; end if;
-  if not coalesce((select (value)::text::boolean from public.site_settings where key = 'shop_enabled'), true) then
-    raise exception 'shop_closed';
-  end if;
-  select email into v_email from public.profiles where id = v_uid;
-
-  perform 1 from public.products where id = any(p_product_ids) for update;
-  if exists (select 1 from public.piece_holds h where h.product_id = any(p_product_ids) and h.user_id <> v_uid and h.expires_at > now()) then
-    raise exception 'held';
-  end if;
-  select count(*), coalesce(sum(public.piece_price(p, p_currency, v_rate)), 0)
-    into v_count, v_subtotal
-    from public.products p where p.id = any(p_product_ids) and p.status = 'available';
-  if v_count <> (select count(distinct x) from unnest(p_product_ids) x) then raise exception 'unavailable'; end if;
-
-  select value into v_rates from public.site_settings where key = 'shipping';
-  v_shipping := case
-    when p_shipping_method = 'pickup' then 0
-    when v_subtotal >= round(coalesce((v_rates ->> 'free_over')::numeric, 1e9) / v_rate) then 0
-    when p_shipping_method = 'eu' then round(coalesce((v_rates ->> 'eu')::numeric, 60) / v_rate)
-    else round(coalesce((v_rates ->> 'pl')::numeric, 25) / v_rate) end;
-
-  if nullif(trim(coalesce(p_code, '')), '') is not null then
-    select f.code_id, f.code, f.kind, f.amount, f.error into v_code_id, v_code, v_kind, v_amount, v_error
-      from public.discount_for(p_code, v_uid, v_subtotal, p_currency, v_rate) f;
-    if v_error is not null then raise exception 'code_%', v_error; end if;
-    if v_kind = 'shipping' then v_shipping := 0; else v_discount := v_amount; end if;
-  end if;
-
-  -- Together prices: the sign capsule (Admin › Venus Lab) or the whole look (three kinds of pieces); the better one, never both.
-  select greatest(coalesce((select max(c.amount) from public.capsule_discount(p_product_ids, p_currency, v_rate) c), 0), coalesce((select max(l.amount) from public.look_discount(p_product_ids, p_currency, v_rate) l), 0)) into v_capsule;
-  v_discount := least(v_subtotal, v_discount + v_capsule);
-
-  insert into public.orders (user_id, email, currency, fx_rate, subtotal, shipping, discount, discount_code, total, shipping_method, shipping_address, notes)
-  values (v_uid, v_email, p_currency, case when p_currency = 'EUR' then v_rate end, v_subtotal, v_shipping, v_discount, v_code, greatest(v_subtotal - v_discount, 0) + v_shipping, p_shipping_method, p_address, left(p_notes, 2000))
-  returning id, number into v_order, v_number;
-
-  if v_code_id is not null then
-    insert into public.discount_redemptions (code_id, user_id, order_id, amount, currency) values (v_code_id, v_uid, v_order, greatest(v_discount - v_capsule, 0), p_currency);
-    update public.discount_codes set uses = uses + 1 where id = v_code_id;
-    update public.profiles set referred_by = (select owner_id from public.discount_codes where id = v_code_id)
-      where id = v_uid and referred_by is null and exists (select 1 from public.discount_codes where id = v_code_id and source = 'referral');
-  end if;
-
-  insert into public.order_items (order_id, product_id, slug, title, price, image)
-  select v_order, p.id, p.slug, p.title, public.piece_price(p, p_currency, v_rate), p.images[1]
-  from public.products p where p.id = any(p_product_ids);
-
-  update public.products set status = 'reserved' where id = any(p_product_ids);
-  delete from public.piece_holds where product_id = any(p_product_ids);
-  return query select v_order, v_number;
-end;
-$function$;
-
-CREATE OR REPLACE FUNCTION public.gen_order(p_product text, p_input jsonb, p_lang text DEFAULT 'pl'::text, p_voice text DEFAULT 'f'::text, p_gift jsonb DEFAULT NULL::jsonb, p_invoice jsonb DEFAULT NULL::jsonb, p_consent boolean DEFAULT false, p_method text DEFAULT 'transfer'::text, p_currency text DEFAULT 'PLN'::text, p_email text DEFAULT NULL::text)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
-AS $function$
-declare u uuid := auth.uid(); pr jsonb; pln numeric; eurf numeric; cr int; rate numeric; price numeric; st text := 'pending';
-  meth text; test boolean := false; bal int; again int; oid uuid; num bigint; em text; acc text;
-begin
-  if u is null then raise exception 'auth'; end if;
-  if p_product !~ '^[a-z0-9_]{2,40}$' then raise exception 'product'; end if;
-  select value -> 'products' -> p_product into pr from site_settings where key = 'ai_gen';
-  if pr is null then raise exception 'product'; end if;
-  if coalesce((pr ->> 'active')::boolean, true) = false then raise exception 'off'; end if;
-  if length(coalesce(p_input, '{}')::text) > 20000 then raise exception 'input'; end if;
-  if p_currency not in ('PLN', 'EUR') then raise exception 'currency'; end if;
-  if not (public.is_staff() and coalesce((select (value ->> 'staffUnlimited')::boolean from site_settings where key = 'ai'), true))
-     and (select count(*) from gen_orders where user_id = u and product = p_product and created_at > now() - interval '1 day') >= coalesce(nullif(pr ->> 'perDay', '')::int, 12) then
-    raise exception 'limit';
-  end if;
-  acc := coalesce(pr ->> 'access', 'paid');
-  pln := coalesce(nullif(pr -> 'price' ->> 'pln', '')::numeric, 0);
-  eurf := nullif(pr -> 'price' ->> 'eur', '')::numeric;
-  cr := coalesce(nullif(pr ->> 'credits', '')::int, 0);
-  rate := case when p_currency = 'EUR' then public.eur_rate() else 1 end;
-  price := case when p_currency = 'EUR' then coalesce(nullif(eurf, 0), round(pln / rate)) else pln end;
-  if acc = 'free' then price := 0; cr := 0; end if;
+  a := pg_get_functiondef('public.place_order(uuid[],jsonb,text,text,text,text)'::regprocedure);
+  b := replace(a, 'select coalesce(max(c.amount), 0) into v_capsule from public.capsule_discount(p_product_ids, p_currency, v_rate) c;',
+    'select greatest(coalesce((select max(c.amount) from public.capsule_discount(p_product_ids, p_currency, v_rate) c), 0), coalesce((select max(l.amount) from public.look_discount(p_product_ids, p_currency, v_rate) l), 0)) into v_capsule;');
+  if a = b then raise exception 'place_order: line not found'; end if;
+  execute b;
+  a := pg_get_functiondef((select p.oid from pg_proc p where p.proname = 'gen_order' and p.pronamespace = 'public'::regnamespace));
+  b := replace(replace(a, 'bal int; oid uuid;', 'bal int; again int; oid uuid;'), 'if acc = ''free'' then price := 0; cr := 0; end if;',
+    'if acc = ''free'' then price := 0; cr := 0; end if;
   -- The same report a year later costs less (ai_gen.again).
   again := public.gen_again_for(u, p_product);
-  if again > 0 then price := round(price * (100 - again) / 100.0); cr := round(cr * (100 - again) / 100.0); end if;
-  if public.is_admin() or public.is_tester(u, 'site') or public.is_tester(u, 'app') then
-    st := 'paid'; meth := 'test'; test := true;
-  elsif price = 0 and cr = 0 then
-    st := 'paid'; meth := 'free';
-  elsif p_method = 'premium' then
-    if not p_consent then raise exception 'consent'; end if;
-    -- One at a time per member: two quick taps can never take two reports.
-    perform pg_advisory_xact_lock(hashtextextended('gen_premium:' || u::text, 0));
-    if coalesce((public.gen_premium() ->> 'left')::int, 0) < 1 then raise exception 'premium'; end if;
-    st := 'paid'; meth := 'premium';
-  elsif p_method = 'credits' then
-    if cr <= 0 then raise exception 'method'; end if;
-    if not p_consent then raise exception 'consent'; end if;
-    update app_profiles set credits = credits - cr, updated_at = now() where id = u and credits >= cr returning credits into bal;
-    if bal is null then return jsonb_build_object('ok', false, 'need', 'credits', 'cost', cr); end if;
-    st := 'paid'; meth := 'credits';
-  else
-    if price <= 0 then raise exception 'method'; end if;
-    if not p_consent then raise exception 'consent'; end if;
-    meth := case when p_method in ('transfer', 'blik') then p_method else 'transfer' end;
-  end if;
-  em := nullif(lower(trim(coalesce(p_email, ''))), '');
-  if em is not null and (length(em) > 200 or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then raise exception 'email'; end if;
-  insert into gen_orders (user_id, email, product, lang, input, voice, gift, invoice, consent_at, status, method, price, currency, credits, is_test, paid_at)
-  values (u, coalesce(em, (select email from auth.users where id = u)), p_product,
-    case when p_lang in ('pl', 'en', 'it') then p_lang else 'pl' end, coalesce(p_input, '{}'),
-    case when p_voice in ('f', 'm', 'n') then p_voice else 'f' end, p_gift, p_invoice, case when p_consent then now() end,
-    st, meth, case when meth in ('test', 'free', 'credits', 'premium') then 0 else price end, p_currency,
-    case when meth = 'credits' then cr else 0 end, test, case when st = 'paid' then now() end)
-  returning id, number into oid, num;
-  if meth = 'credits' then insert into app_ledger (user_id, delta, balance, reason, ref) values (u, -cr, bal, 'report', 'gen:' || oid); end if;
-  return jsonb_build_object('ok', true, 'id', oid, 'number', num, 'status', st, 'price', price, 'currency', p_currency, 'method', meth);
-end $function$;
+  if again > 0 then price := round(price * (100 - again) / 100.0); cr := round(cr * (100 - again) / 100.0); end if;');
+  if position('again int;' in b) = 0 or position('gen_again_for(u, p_product)' in b) = 0 then raise exception 'gen_order: line not found'; end if;
+  execute b;
+end $x$;
+
+-- The last line answers with one row: if it is there, everything went well.
+select 'OK: database aggiornato' as esito, count(*) as tabelle_nuove from information_schema.tables where table_schema = 'public' and table_name in ('saved_bags', 'piece_freed', 'matrix_notes', 'club_gifts', 'gen_again_sent');

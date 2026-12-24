@@ -131,6 +131,8 @@ digitsFall|motion|auto birth|numbers|numerology#numbers app-oracle#numbers
 nineSteps|3d!|birth drag|numbers|numerology#steps app-oracle#steps
 lifePeaks|3d!|birth drag|numbers|numerology#peaks app-oracle#peaks
 nameNumber|tool|type|numbers|numerology#name
+numbersCourse|tool game|type choose birth|numbers|numbers-course app-numbers-course numerology app-oracle
+nameChange|tool|type|numbers|numerology#change app-oracle#change
 nameStars|game|type save|numbers|numerology#stars app-play#stars
 sigilMaker|game|type save|numbers|numerology#sigil app-play#sigil
 missingNumbers|game|type|numbers|numerology#missing app-play#missing

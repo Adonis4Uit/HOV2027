@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("venus") && settings.features.venusLooks !== false) paths.push({ p: "/venus/looks", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/venus/${s}/looks`, prio: 0.6, freq: "monthly" as const })));
   if (on("venus") && settings.features.venusLookbook !== false) paths.push({ p: "/venus/lookbook", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusBeauty !== false) paths.push({ p: "/venus/beauty", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/venus/${s}/beauty`, prio: 0.6, freq: "monthly" as const })));
+  if (on("numerology") && settings.features.numbersCourse !== false) paths.push({ p: "/numerology/course", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusSchool !== false) paths.push({ p: "/venus/school", prio: 0.7, freq: "monthly" }, ...LESSONS.map((x) => ({ p: `/venus/school/${x}`, prio: 0.6, freq: "monthly" as const })));
   if (settings.features.portrait !== false) paths.push({ p: "/portrait", prio: 0.8, freq: "monthly" }, ...["rising", "midheaven"].flatMap((x) => SIGNS.map((s) => ({ p: `/portrait/${x}/${s}`, prio: 0.6, freq: "monthly" as const }))));
   if (on("venus")) for (const s of SIGNS) paths.push({ p: `/venus/${s}`, prio: 0.7, freq: "monthly" });
