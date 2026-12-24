@@ -43,6 +43,8 @@ export const PLACES = [
   { id: "article", group: "site", name: l("Artykuł w Journalu", "A Journal article", "Un articolo del Journal"), route: "/journal/[slug]", link: "/journal" },
   { id: "zine", group: "site", name: l("Zin", "Zine", "Zine"), route: "/zine/[slug]", link: "/zine" },
   { id: "about", group: "site", name: l("O nas", "About us", "Chi siamo"), route: "/about" },
+  { id: "portrait", group: "site", name: l("Portret astrologiczny", "Astrological portrait", "Ritratto astrologico"), route: "/portrait" },
+  { id: "portrait-sign", group: "site", name: l("Portret › jeden znak", "Portrait › one sign", "Ritratto › un segno"), route: "/portrait/[point]/[sign]", link: "/portrait/rising/leo" },
   { id: "account-area", group: "account", name: l("Konto, na górze każdej strony", "Account, at the top of every page", "Account, in cima a ogni pagina"), route: "/account/[...]", link: "/account" },
   { id: "account", group: "account", name: l("Konto", "Account", "Account"), route: "/account" },
   { id: "profile", group: "account", name: l("Konto › Profil", "Account › Profile", "Account › Profilo"), route: "/account/profile" },
@@ -55,6 +57,7 @@ export const PLACES = [
   { id: "acc-sky", group: "account", name: l("Konto › Moje niebo w czasie", "Account › My sky over time", "Account › Il mio cielo nel tempo"), route: "/account/sky" },
   { id: "app", group: "app", name: l("HOV APP › Dziś", "HOV APP › Today", "HOV APP › Oggi"), route: "/hovapp" },
   { id: "app-venus", group: "app", name: l("HOV APP › Wenus", "HOV APP › Venus", "HOV APP › Venere"), route: "/hovapp/venus" },
+  { id: "app-portrait", group: "app", name: l("HOV APP › Portret astrologiczny", "HOV APP › Astrological portrait", "HOV APP › Ritratto astrologico"), route: "/hovapp/portrait" },
   { id: "app-my-venus", group: "app", name: l("HOV APP › Moja Wenus", "HOV APP › My Venus", "HOV APP › La mia Venere"), route: "/hovapp/venus/mine" },
   { id: "app-sign", group: "app", name: l("HOV APP › znak Wenus", "HOV APP › a Venus sign", "HOV APP › un segno di Venere"), route: "/hovapp/venus/[sign]", link: "/hovapp/venus/libra" },
   { id: "app-oracle", group: "app", name: l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), route: "/hovapp/oracle" },
@@ -92,9 +95,9 @@ export function atPlace<T extends object>(values: T, set: PlaceSet, off: PlaceOf
 /** Pages that exist only while their switch is on: links to them leave the menus, the footer and the lists of the app too. */
 const PAGE_SWITCH: Record<string, string> = {
   "/venus/style": "styleSheet", "/venus/famous": "famousVenus", "/venus/two-minutes": "twoMinutes", "/venus-quiz": "quiz", "/astrology/together": "together", "/press": "pressPage", "/care": "careGuide", "/live": "liveReading", "/auctions": "auction",
-  "/account/venus": "myVenus", "/hovapp/venus/mine": "myVenus", "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
+  "/account/venus": "myVenus", "/hovapp/venus/mine": "myVenus", "/portrait": "portrait", "/hovapp/portrait": "portrait", "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
 };
-export const pageOn = (href: string, features: object, off?: PlaceOff): boolean => { const p = href.split(/[?#]/)[0]!, k = PAGE_SWITCH[p]; return !k || (atPlace(features, "feature", off, placesAt(p)) as Record<string, boolean | undefined>)[k] !== false; };
+export const pageOn = (href: string, features: object, off?: PlaceOff): boolean => { const p = href.split(/[?#]/)[0]!, k = PAGE_SWITCH[p.startsWith("/portrait/") ? "/portrait" : p]; return !k || (atPlace(features, "feature", off, placesAt(p)) as Record<string, boolean | undefined>)[k] !== false; };
 
 /** Links whose page or part of a page follows other switches: «set:key», one or more of which must all be on («|» = at least one). */
 const LINK_SWITCH: Record<string, string> = {

@@ -1,4 +1,6 @@
+import { Pillars } from "@/components/portrait/Pillars";
 import { NextPages } from "@/components/ui/NextPages";
+import { pageOn } from "@/lib/places";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { pageVideoOf } from "@/lib/page-videos";
 import { notFound } from "next/navigation";
@@ -32,6 +34,7 @@ export default async function CalculatorPage({ params }: { params: Promise<{ loc
       traits={allLocalTraits((await getSettings("calculator")).venusTraits, locale)}
       shop={(await getSettings("calculator")).shopEnabled}
     />
+      {pageOn("/portrait", (await getSettings("calculator")).features, (await getSettings("calculator")).placeOff) && <Pillars cta className="mx-auto max-w-[1200px] hov-x pt-16 md:pt-24" />}
       <NextPages page="passport" here="/calculator" />
     </>
   );

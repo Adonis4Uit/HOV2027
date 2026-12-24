@@ -13,6 +13,7 @@ export type VenusGroup = { id: string; href: string; icon: IconName; label: L3; 
 export const VENUS_MAIN: VenusLink[] = [
   { href: "/venus", icon: "venus", label: l("Twoja Wenus", "Your Venus", "La tua Venere") },
   { href: "/calculator", icon: "calculator", label: l("Oblicz swoją Wenus", "Find your Venus", "Calcola la tua Venere") },
+  { href: "/portrait", icon: "ascendant", label: l("Portret: Ascendent, Wenus, Medium Coeli", "Portrait: Ascendant, Venus, Midheaven", "Ritratto: Ascendente, Venere, Medio Cielo") },
   { href: "/venus/style", icon: "atelier", label: l("Karta stylu Wenus", "Style sheet of your Venus", "La scheda di stile") },
   { href: "/venus#signs", icon: "star", label: l("Dwanaście Wenus", "The twelve Venuses", "Le dodici Veneri") },
 ];

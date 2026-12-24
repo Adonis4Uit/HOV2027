@@ -1,4 +1,5 @@
 import { LabStrip } from "@/components/lab/LabStrip";
+import { Pillars } from "@/components/portrait/Pillars";
 import { VenusWorld } from "@/components/venus/VenusWorld";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { HubTiles } from "@/components/ui/HubTiles";
@@ -22,6 +23,7 @@ import { productImage } from "@/lib/media";
 import { PALETTES } from "@/lib/style";
 import { VenusCompat } from "@/components/venus/VenusCompat";
 import { VenusSheet } from "@/components/venus/VenusSheet";
+import { pageOn } from "@/lib/places";
 import { sheetData } from "@/lib/venus-sheet";
 import { Icon } from "@/components/icons/Icon";
 import { VenusSelf } from "@/components/venus/VenusSelf";
@@ -139,6 +141,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
         </section>
       )}
       <HouseDivider className="pt-16 md:pt-24" />
+      {pageOn("/portrait", f) && <Pillars cta className="mx-auto max-w-[1200px] hov-x pt-16 md:pt-24" />}
       <section id="signs" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-14">
         <ol className="grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
           {SIGNS.map((s, i) => (

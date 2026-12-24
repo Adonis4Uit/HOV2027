@@ -1,4 +1,4 @@
-import { ascendant, eclipticLongitude, ELEMENT_OF, norm360, toZodiac, type Body } from "@hov/astro";
+import { ascendant, eclipticLongitude, ELEMENT_OF, midheaven, norm360, toZodiac, type Body } from "@hov/astro";
 import { DateTime } from "luxon";
 import { NextResponse } from "next/server";
 import { cityById } from "@/lib/cities";
@@ -38,12 +38,7 @@ export async function POST(req: Request) {
   let mc: ReturnType<typeof toZodiac> | null = null;
   if (exact) {
     asc = toZodiac(ascendant(when, city!.latitude, city!.longitude));
-    // Midheaven from the local sidereal time and the obliquity (good to a fraction of a degree).
-    const A = await import("astronomy-engine");
-    const t = A.MakeTime(when);
-    const ramc = norm360(A.SiderealTime(t) * 15 + city!.longitude) * (Math.PI / 180);
-    const eps = A.e_tilt(t).tobl * (Math.PI / 180);
-    mc = toZodiac(norm360((Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(eps)) * 180) / Math.PI));
+    mc = toZodiac(midheaven(when, city!.longitude));
   }
   // Whole-sign houses from the ascendant sign (only with an exact time and place).
   const SIGNS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];

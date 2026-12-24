@@ -6651,6 +6651,10 @@
         "myvenus": {
           "t": "My Venus",
           "s": "Clothes, colours, beauty and sky of your Venus in one place."
+        },
+        "portrait": {
+          "t": "Your portrait",
+          "s": "Ascendant, Venus and Midheaven in one look, even without the time of birth."
         }
       }
     },
@@ -13395,7 +13399,8 @@
       "sign": "Everything about Venus in {sign}",
       "lab": "The astral wardrobe: wheel, scent, colours",
       "world": "The whole world of Venus",
-      "twin": "Who has a Venus like yours"
+      "twin": "Who has a Venus like yours",
+      "portrait": "The portrait: Ascendant, Venus and Midheaven"
     },
     "emptyT": "First, your date of birth",
     "emptyX": "With it we work out the sign of your Venus. The time and the city are welcome, but not needed.",
@@ -13416,5 +13421,409 @@
     },
     "keptAccount": "Kept in your account: we will not ask you twice.",
     "keptBrowser": "It stays in this browser. With an account we will not ask you twice."
+  },
+  "Portrait": {
+    "metaTitle": "Your astrological portrait: Ascendant, Venus and Midheaven",
+    "metaDescription": "How they see you, what you love, what you are remembered for: a complete look from your date of birth, even if you do not know the time.",
+    "title": "Your astrological portrait",
+    "lead": "Three points of the sky for three questions: how they see you, what you love, what you are remembered for. Together they make a complete look.",
+    "form": {
+      "date": "Date of birth",
+      "city": "City of birth",
+      "when": "The time of birth",
+      "yes": "I know it",
+      "part": "More or less",
+      "no": "I don't know it",
+      "time": "Time",
+      "parts": {
+        "night": "Night",
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
+      "go": "Make my portrait",
+      "busy": "Reading the sky…",
+      "edit": "Change the data",
+      "noMatter": "That is fine: you will see everything that can be said without it, and the possible Ascendants.",
+      "bad": {
+        "date": "Write a date from 1900 to today.",
+        "time": "Write the time, e.g. 07:40.",
+        "part": "Choose a part of the day.",
+        "net": "We cannot read the sky right now. Try again in a moment."
+      }
+    },
+    "p": {
+      "rising": {
+        "name": "Ascendant",
+        "ask": "How they see you",
+        "dresses": "Cut, hair, make-up",
+        "text": "It is the sign that was rising on the horizon as you were born. It is the first impression, so it decides the line: shoulders, lengths, hair, face. You wear it every day."
+      },
+      "venus": {
+        "name": "Venus",
+        "ask": "What you love",
+        "dresses": "Colours, fabrics, jewellery",
+        "text": "It is your taste and the way you attract. It decides what to put on that line: colours, cloth, jewels, scent. It shows most when you want to be liked."
+      },
+      "mc": {
+        "name": "Midheaven",
+        "ask": "What you are remembered for",
+        "dresses": "Work and public life",
+        "text": "It is the highest point of the sky at your birth: your image from afar. It decides the version for work, the stage, the profile picture."
+      }
+    },
+    "pillarsT": "Three points, one look",
+    "pillarsX": "None of the three rules alone: the Ascendant draws, Venus colours, the Midheaven puts it on stage.",
+    "unknown": "to be found",
+    "chosen": "chosen by you",
+    "look": "Your complete look",
+    "lookX": "The line comes from the Ascendant, what you put on it comes from Venus.",
+    "lookNo": "Without the Ascendant the line stays open: here is everything Venus says.",
+    "rows": {
+      "line": "Line",
+      "cloth": "Colours and fabrics",
+      "jewel": "Jewellery and accessories",
+      "hair": "Hair",
+      "face": "Make-up",
+      "scent": "Scent"
+    },
+    "from": {
+      "rising": "Ascendant",
+      "venus": "Venus",
+      "mc": "Midheaven",
+      "moon": "Moon",
+      "mars": "Mars"
+    },
+    "pair": "Ascendant in {a} with Venus in {v}",
+    "moments": "For every moment",
+    "when": {
+      "day": "Every day",
+      "please": "When you want to be liked",
+      "work": "At work",
+      "home": "At home and travelling",
+      "move": "Sport and hard days"
+    },
+    "firstT": "The first impression",
+    "entry": "When you walk in",
+    "trap": "What hides you",
+    "pubT": "At work and in public",
+    "talk": "The interview",
+    "call": "The video call",
+    "uniform": "The uniform",
+    "pubTrap": "Watch out for",
+    "back": "Behind the scenes",
+    "ruler": "Who leads your Ascendant",
+    "firstH": "In the first house",
+    "element": "Your strongest element",
+    "others": "The other points",
+    "turns": "{body} may be in {a} or in {b}: it changes sign that day.",
+    "turnsAt": "{body} may be in {a} or in {b}: it changes sign that day at about {at}.",
+    "guess": {
+      "title": "Which Ascendant you might have",
+      "lead": "Each sign rises on the horizon for a couple of hours. Without the exact time more than one is possible: choose the one that sounds like you.",
+      "room": "You walk into a room. What happens?",
+      "like": "Which sentence sounds most like you?",
+      "back": "Back to the question before",
+      "hours": "if you were born between {from} and {to}",
+      "yours": "For you: Ascendant in {sign}",
+      "again": "Choose again",
+      "game": "It is a game, not a calculation: when you find the real time, write it and the portrait corrects itself.",
+      "city": "Add the city of birth: it tells which Ascendants are possible that day."
+    },
+    "find": {
+      "title": "Don't know the time? Here is where to find it",
+      "pl": {
+        "t": "Born in Poland",
+        "x": "Ask for the full copy of the birth certificate (odpis zupełny), at the registry office or on gov.pl. The short one does not have the time."
+      },
+      "it": {
+        "t": "Born in Italy",
+        "x": "Ask the town hall for the «estratto dell'atto di nascita», not the simple certificate. For older records the full copy is sometimes needed."
+      },
+      "other": {
+        "t": "Anywhere",
+        "x": "The hospital record, the child health book, the bracelet, the back of a photo, whoever was there."
+      },
+      "sun": "A hint: people born at dawn often have the Ascendant in the same sign as the Sun; people born at sunset, in the opposite one."
+    },
+    "risingAll": "The twelve Ascendants",
+    "risingAllX": "How people see you at first glance, and the cut that tells it.",
+    "mcAll": "The twelve Midheavens",
+    "mcAllX": "What you are remembered for, and how to wear it at work.",
+    "risingOf": "Ascendant in {sign}",
+    "mcOf": "Midheaven in {sign}",
+    "day": "Every day",
+    "pairsT": "With your Venus",
+    "pairsX": "The same Ascendant changes with every Venus. Open yours.",
+    "coloursRising": "The colours of every day",
+    "coloursMc": "The colours for work",
+    "make": "Make your portrait",
+    "makeX": "Date, city and, if you know it, the time: in a moment you have all three signs.",
+    "sheet": "The full style sheet",
+    "sameVenus": "Venus in {sign}",
+    "links": {
+      "venus": "My Venus",
+      "sheet": "The style sheet of your Venus",
+      "rising": "Everything about your Ascendant",
+      "mc": "Everything about your Midheaven",
+      "passport": "Your Venus passport",
+      "all": "Ascendants and Midheavens, sign by sign"
+    },
+    "moreT": "Go on from here",
+    "navName": "Your portrait",
+    "moon": {
+      "aries": "A good tracksuit and shoes to jump into: at home you keep moving, on a trip you leave with one bag.",
+      "taurus": "Cashmere, washed linen, good socks. On a trip, a blanket of your own changes the plane.",
+      "gemini": "Three light layers and a book. On a trip everything goes with everything.",
+      "cancer": "A dressing gown, the jumper of someone you love, real slippers. On a trip take a pillowcase from home.",
+      "leo": "Beautiful pyjamas, even if nobody sees them. On a trip, big glasses and a warm colour.",
+      "virgo": "Clean cotton, tidy drawers. On a trip, packing cubes and a spare shirt.",
+      "libra": "A silk kimono, a candle, colours that suit the room. On a trip, a scarf that does everything.",
+      "scorpio": "Soft black, silk on the skin, the door closed. On a trip, a hood, glasses, no questions.",
+      "sagittarius": "A sweatshirt from far away and bare feet. On a trip you are already home: rucksack and boots.",
+      "capricorn": "A wool jumper that lasts twenty years. On a trip, a blazer that does not crease.",
+      "aquarius": "Clothes without season and without rules. On a trip, technical fabrics and hidden pockets.",
+      "pisces": "All loose, all soft, water nearby. On a trip, a big veil to sleep anywhere."
+    },
+    "mars": {
+      "aries": "Red, technical leggings, a race against time. On hard days: the biker jacket.",
+      "taurus": "A long, slow walk, heavy cotton. On hard days: boots with a thick sole.",
+      "gemini": "Tennis, dance, two sports at once. On hard days: trainers in two colours.",
+      "cancer": "Swimming and walks, a knit that protects. On hard days: a jacket like a shell.",
+      "leo": "You dance, and with a mirror. On hard days: gold in broad daylight.",
+      "virgo": "Pilates, technique, a matching set. On hard days: a white shirt buttoned to the top.",
+      "libra": "Yoga in company, colours that match. On hard days: heels and a perfect line.",
+      "scorpio": "Boxing, long swims, all black. On hard days: leather, or lace under the jacket.",
+      "sagittarius": "Mountains, horses, running outdoors. On hard days: a wide belt and a long stride.",
+      "capricorn": "Climbing, weights, the same time every day. On hard days: a military coat.",
+      "aquarius": "Cycling, strange sports, technical clothes. On hard days: a material nobody else wears.",
+      "pisces": "Water and dance, fabrics that follow the body. On hard days: a colour as deep as the sea."
+    },
+    "rul": {
+      "Sun": "The Sun leads it: one piece that shines and an open posture matter most.",
+      "Moon": "The Moon leads it: your look changes with your mood. Keep two versions of yourself ready.",
+      "Mercury": "Mercury leads it: what counts are details, hands, accessories read from close up.",
+      "Venus": "Venus leads it: colour and fabric come before everything else.",
+      "Mars": "Mars leads it: the cut must be sharp and the shoes ready to go.",
+      "Jupiter": "Jupiter leads it: a generous volume and something from far away.",
+      "Saturn": "Saturn leads it: few things, good ones, well cut, worn for years."
+    },
+    "inFirst": {
+      "Sun": "The Sun here makes you visible: full colours suit you better than half tones.",
+      "Moon": "The Moon here shows on your face: soft fabrics near it.",
+      "Mercury": "Mercury here gives a quick, young look: glasses, earrings, lettering.",
+      "Venus": "Venus here is a gift: you are liked at first sight, and your style is your introduction.",
+      "Mars": "Mars here gives energy: red, firm lines, something sporty.",
+      "Jupiter": "Jupiter here makes you look bigger: wear it with wide coats and wide smiles.",
+      "Saturn": "Saturn here gives gravity: structure and dark colours make you look at home."
+    },
+    "el": {
+      "fire": "Fire: you need a warm colour and room to move. When you fade, add red or gold.",
+      "earth": "Earth: weight, quality, things that last. When you fade, add a cloth to touch.",
+      "air": "Air: lightness, layers, ideas. When you fade, add a detail that starts a conversation.",
+      "water": "Water: softness and depth. When you fade, add silk or a deep blue."
+    },
+    "room": {
+      "fire": "It turns round. Your energy arrives before your words.",
+      "earth": "It calms down. You look like someone to count on.",
+      "air": "It starts talking. With you, conversation begins by itself.",
+      "water": "It feels you. People know how you are before you say so."
+    }
+  },
+  "Rising": {
+    "aries": {
+      "seen": "You arrive fast and get to the point. People think you already know where you are going.",
+      "cut": "a short jacket with a sharp shoulder, legs free",
+      "day": "straight trousers, a close knit, one red accent",
+      "hair": "Short, or pulled off the face: the forehead is your strong point.",
+      "face": "Strong brows and red lips. Five minutes, no more.",
+      "entry": "Walk a little slower than you would like: the jacket does the rest.",
+      "trap": "Too many layers: they hide the line and slow you down."
+    },
+    "taurus": {
+      "seen": "You look calm, solid, in no hurry. People want to sit next to you.",
+      "cut": "soft lines that rest on the body, an open neck, a waist gently marked",
+      "day": "a heavy jumper, a wide skirt or trousers, a real leather bag",
+      "hair": "Full, shiny, with a natural wave; long enough to touch the shoulder.",
+      "face": "Cared-for skin and warm cheeks. The neck shows: cream and a little light there too.",
+      "entry": "Let people touch something: a beautiful cloth invites them closer.",
+      "trap": "Fabrics that itch or squeeze: everyone sees you are uncomfortable."
+    },
+    "gemini": {
+      "seen": "You look young at every age, with quick eyes and hands that tell stories.",
+      "cut": "light layers, sleeves that roll up, playful proportions",
+      "day": "an open shirt over a T-shirt, cropped trousers, flat shoes",
+      "hair": "A cut that moves: a bob, a fringe, two hairstyles in one day.",
+      "face": "Eyes first: thin eyeliner, lashes, a light gloss.",
+      "entry": "Wear one detail that starts a conversation: a brooch, a sock, an odd ring.",
+      "trap": "A look that is all the same: it switches you off before you speak."
+    },
+    "cancer": {
+      "seen": "You put people at ease. Your face changes with your mood, and whoever looks can tell.",
+      "cut": "round lines, knits that wrap, a soft neckline",
+      "day": "a cardigan, a wrap dress, a piece of family jewellery",
+      "hair": "Soft, long, tied without pulling, a few strands loose.",
+      "face": "Skin glowing like mother-of-pearl, pale eyeshadow, natural pink lips.",
+      "entry": "Go in and greet one person first: the room will follow.",
+      "trap": "Dressing to disappear when you are low: one light colour near the face is enough to change it."
+    },
+    "leo": {
+      "seen": "You are noticed, even standing in a corner. Your posture arrives before you.",
+      "cut": "important shoulders, a high waist, one theatrical volume",
+      "day": "one warm colour from head to toe, a long coat, big earrings",
+      "hair": "Your crown: volume, shine, lifted roots. Never flat.",
+      "face": "Light on the cheekbones, bronze, a clean gaze.",
+      "entry": "Stop for a second at the door. It is not vanity: it gives others time to look.",
+      "trap": "Three strong pieces together: one reigns, the others are the court."
+    },
+    "virgo": {
+      "seen": "You look tidy even after a journey. People trust you within a minute.",
+      "cut": "a precise cut, the waist where it belongs, perfect hems",
+      "day": "an ironed shirt, creased trousers, a thin belt",
+      "hair": "Clean and cared for: a sharp parting, a low bun, a cut redone often.",
+      "face": "Real skin, tidy brows, a rosy beige on the lips.",
+      "entry": "Details speak: polished shoes, neat nails, no lint.",
+      "trap": "Waiting until it is perfect before you go out. Leave one single thing out of place."
+    },
+    "libra": {
+      "seen": "You look kind and well dressed without effort. People tell you things.",
+      "cut": "symmetrical lines, a marked waist, skirts and trousers that fall well",
+      "day": "a soft suit or a midi dress, two colours that talk to each other, elegant shoes",
+      "hair": "A gentle wave, the same on both sides, or a low, shiny knot.",
+      "face": "Rosy cheeks, petal lips, everything in balance.",
+      "entry": "Smile before you speak and keep your hands free: that is your invitation.",
+      "trap": "Asking everyone if it is all right. Choose in ten minutes, then go out."
+    },
+    "scorpio": {
+      "seen": "You say little and are remembered. Your gaze does half the work.",
+      "cut": "close lines, all closed in front and a surprise at the back",
+      "day": "black on black in different fabrics, boots, a dark ring",
+      "hair": "Smooth and dark in effect, or a side parting that just covers one eye.",
+      "face": "Smoky eyes or plum lips: one of the two.",
+      "entry": "Keep your coat on one minute longer: mystery suits you.",
+      "trap": "Covering everything: a wrist or a collarbone is enough to let the look breathe."
+    },
+    "sagittarius": {
+      "seen": "You look as if you had just come back from somewhere lovely. You bring good humour and a little wind.",
+      "cut": "long, easy lines, open coats, legs on show",
+      "day": "jeans, boots, a shirt from a journey, a belt with a story",
+      "hair": "Long and wavy, or tied up high in a second. A little messy is fine.",
+      "face": "Sun-kissed skin, blush worn high, moisturised lips and that is all.",
+      "entry": "Tell people where one of your pieces comes from: that is your introduction.",
+      "trap": "Wearing all your journeys together: one souvenir at a time."
+    },
+    "capricorn": {
+      "seen": "You look serious and capable, and you grow younger with the years.",
+      "cut": "structure, straight shoulders, vertical lines, proper lengths",
+      "day": "a blazer, a roll-neck, tailored trousers, a watch",
+      "hair": "A sharp cut, a low knot, grey hair worn with pride.",
+      "face": "A clean outline, a drawn cheekbone, matte brick lipstick.",
+      "entry": "One beautiful coat is worth more than ten dresses: it is the first thing people see.",
+      "trap": "Grey as armour: a single warm note and people smile back."
+    },
+    "aquarius": {
+      "seen": "You look different from the others and not at all worried about it.",
+      "cut": "clean, unusual shapes, asymmetric cuts, technical fabrics",
+      "day": "a simple silhouette and one object nobody can place",
+      "hair": "A colour or a cut that stands apart; short on one side, straight on the other.",
+      "face": "Bare skin and one unexpected touch: blue, silver, pale lashes.",
+      "entry": "Wear the strange piece as if it were normal: that is the secret.",
+      "trap": "Strange on principle: if you do not truly like it, it shows."
+    },
+    "pisces": {
+      "seen": "You seem to come from a dream: gentle, a little elsewhere, hard to describe.",
+      "cut": "fabrics that glide, uneven hems, nothing stiff",
+      "day": "a fluid dress, a fine knit, comfortable shoes, a veil of scent",
+      "hair": "Sea waves, long, wet in effect, a small hidden plait or two.",
+      "face": "Glossy lids, shades of violet and sea green, soft edges.",
+      "entry": "Your scent arrives before you: choose it with care and wear little of it.",
+      "trap": "Getting lost in sizes too large: a belt brings you back."
+    }
+  },
+  "MidSky": {
+    "aries": {
+      "known": "For the things you start. At work they look for you when it is time to go.",
+      "work": "a lean jacket, straight trousers, shoes you could run in",
+      "talk": "Red in one place only, and an answer ready for «what would you do on your first day?».",
+      "call": "A full colour, sharp shoulders, light in front of you. Never an untidy background.",
+      "trap": "Looking as if you were always racing: a soft fabric makes people listen."
+    },
+    "taurus": {
+      "known": "For quality and for keeping your word. What you build stays.",
+      "work": "a fine knit under a soft blazer, earth colours, a good bag",
+      "talk": "Clothes you already know: calm shows. A beautiful cloth, small gold jewellery.",
+      "call": "Forest green or caramel, a free neck, a plant behind you.",
+      "trap": "Wearing the same comfortable jacket for years: have it made again, identical and new."
+    },
+    "gemini": {
+      "known": "For the way you explain things. You are the number everyone calls to understand.",
+      "work": "an interesting shirt, simple trousers, a beautiful notebook",
+      "talk": "A detail that opens the conversation, and three examples ready to tell.",
+      "call": "Wide stripes or a light colour, well-chosen glasses, hands in the frame.",
+      "trap": "Changing style at every meeting: choose one fixed sign, always the same."
+    },
+    "cancer": {
+      "known": "For how you treat people. Wherever you work, it feels better.",
+      "work": "a soft dress with a knitted jacket, a pearl, light colours",
+      "talk": "Midnight blue near the face and a keepsake in your pocket: it steadies your voice.",
+      "call": "Ivory or milky blue, light from the side, a lamp on behind you.",
+      "trap": "Dressing as you do at home: a built shoulder gives you the place you deserve."
+    },
+    "leo": {
+      "known": "For your presence. They remember you on stage, at the microphone, at the head of the table.",
+      "work": "a suit in a warm colour, real shoulders, one big jewel",
+      "talk": "One leading piece. Tell a success and name the people who worked with you.",
+      "call": "Gold, coral or royal blue, full light on the face, the whole bust in frame.",
+      "trap": "Covering others with your clothes: when you introduce someone, take one jewel off."
+    },
+    "virgo": {
+      "known": "For precision. If you have checked it, it works.",
+      "work": "a perfect shirt, tailored trousers, neutral colours, a good pen",
+      "talk": "Everything ironed the evening before. Bring a written example: it is your best accessory.",
+      "call": "Off-white or sage, a tidy collar, a desk almost empty.",
+      "trap": "Making yourself invisible out of modesty: a small signature, but yours, every day."
+    },
+    "libra": {
+      "known": "For your taste and for how you bring people to agree.",
+      "work": "a soft suit, silk at the neck, elegant shoes, two colours in harmony",
+      "talk": "Symmetry and a pink or pale blue note. Look at everyone, not only at who asks.",
+      "call": "Powder pink or dusty blue, an even neckline, a straight picture behind you.",
+      "trap": "Dressing to please each person: decide who you want to convince and dress for that room."
+    },
+    "scorpio": {
+      "known": "For depth and discretion. They trust you with the difficult things.",
+      "work": "well-cut black, matte fabrics, one precious object",
+      "talk": "Dark colours and few words. A pause before you answer is worth more than a jewel.",
+      "call": "Burgundy or petrol, light from one side, eyes straight into the lens.",
+      "trap": "Keeping a distance: a fabric to touch, such as velvet, brings people closer."
+    },
+    "sagittarius": {
+      "known": "For your vision. You make people want to leave, to study, to try.",
+      "work": "an easy blazer, dark denim, clean boots, one piece from far away",
+      "talk": "A wide colour, such as blue or burnt orange, and a story that ends well.",
+      "call": "A window behind the camera, warm colours, big but slow gestures.",
+      "trap": "Arriving as if you were just passing: well-kept shoes say you are staying."
+    },
+    "capricorn": {
+      "known": "For authority. They give you the keys, and you know which one opens what.",
+      "work": "a dark suit, a long coat, a watch, resoled shoes",
+      "talk": "One step above the role you are asking for. Numbers, results, silence at the right moment.",
+      "call": "Charcoal or dark green, a straight shoulder line, a plain background.",
+      "trap": "Dressing out of duty: a coloured lining is a pleasure just for you."
+    },
+    "aquarius": {
+      "known": "For the ideas others will have in two years.",
+      "work": "clean shapes, an unusual material, designer shoes",
+      "talk": "One original object and the rest simple: they should remember the idea, not the costume.",
+      "call": "Electric blue or light grey, a clean background, one curious object in view.",
+      "trap": "Looking outside the group: pick up a colour worn by the person in front of you."
+    },
+    "pisces": {
+      "known": "For sensitivity and imagination. You see what is missing in the room.",
+      "work": "silk and fine knit, water colours, a jacket that falls softly",
+      "talk": "A light structure over a fluid fabric. Write down the three things to say first.",
+      "call": "Sea green or lilac, soft light, no small patterns that flicker.",
+      "trap": "Staying out of focus: one sharp outline, even just your glasses, makes you clear."
+    }
   }
 }

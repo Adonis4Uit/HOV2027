@@ -53,8 +53,22 @@ export function offerBirth(date: string) {
   rememberBirth({ date });
 }
 
+/** What somebody without the exact time already told us (part of the day, the Ascendant chosen in the portrait), for that date: never asked twice. */
+export type Rough = { date: string; know: "part" | "no"; part?: string; sign?: string };
+const ROUGH = "hov.rising.v1";
+export function readRough(date: string): Rough | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(ROUGH) ?? "null") as (Rough & { u?: string }) | null;
+    return v && v.date === date && (!v.u || v.u === OWNER) ? v : null;
+  } catch { return null; }
+}
+export function rememberRough(v: Rough) {
+  try { localStorage.setItem(ROUGH, JSON.stringify({ u: OWNER, ...v })); } catch { /* storage blocked */ }
+}
+
 export function forgetBirth() {
   try {
+    localStorage.removeItem(ROUGH);
     localStorage.removeItem(KEY);
   } catch {
     /* storage blocked */

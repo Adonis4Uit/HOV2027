@@ -6651,6 +6651,10 @@
         "myvenus": {
           "t": "La mia Venere",
           "s": "Vestiti, colori, bellezza e cielo della tua Venere in un posto solo."
+        },
+        "portrait": {
+          "t": "Il tuo ritratto",
+          "s": "Ascendente, Venere e Medio Cielo in un look solo, anche senza l'ora di nascita."
         }
       }
     },
@@ -13395,7 +13399,8 @@
       "sign": "Tutto su Venere in {sign}",
       "lab": "Il guardaroba astrale: ruota, profumo, colori",
       "world": "Tutto il mondo di Venere",
-      "twin": "Chi ha una Venere come la tua"
+      "twin": "Chi ha una Venere come la tua",
+      "portrait": "Il ritratto: Ascendente, Venere e Medio Cielo"
     },
     "emptyT": "Prima la data di nascita",
     "emptyX": "Con quella calcoliamo il segno della tua Venere. Ora e città sono benvenute, ma non necessarie.",
@@ -13416,5 +13421,409 @@
     },
     "keptAccount": "Resta nel tuo account: non te lo chiediamo due volte.",
     "keptBrowser": "Resta in questo browser. Con un account non te lo chiediamo due volte."
+  },
+  "Portrait": {
+    "metaTitle": "Il tuo ritratto astrologico: Ascendente, Venere e Medio Cielo",
+    "metaDescription": "Come ti vedono, che cosa ami, per che cosa ti ricordano: un look completo dalla tua data di nascita, anche se non sai l'ora.",
+    "title": "Il tuo ritratto astrologico",
+    "lead": "Tre punti del cielo per tre domande: come ti vedono, che cosa ami, per che cosa ti ricordano. Insieme fanno un look completo.",
+    "form": {
+      "date": "Data di nascita",
+      "city": "Città di nascita",
+      "when": "L'ora di nascita",
+      "yes": "La so",
+      "part": "Più o meno",
+      "no": "Non la so",
+      "time": "Ora",
+      "parts": {
+        "night": "Notte",
+        "morning": "Mattina",
+        "afternoon": "Pomeriggio",
+        "evening": "Sera"
+      },
+      "go": "Fai il mio ritratto",
+      "busy": "Leggiamo il cielo…",
+      "edit": "Cambia i dati",
+      "noMatter": "Va benissimo: vedrai tutto quello che si può dire senza, e gli Ascendenti possibili.",
+      "bad": {
+        "date": "Scrivi una data dal 1900 a oggi.",
+        "time": "Scrivi l'ora, per esempio 07:40.",
+        "part": "Scegli un momento del giorno.",
+        "net": "Non riusciamo a leggere il cielo adesso. Riprova tra poco."
+      }
+    },
+    "p": {
+      "rising": {
+        "name": "Ascendente",
+        "ask": "Come ti vedono",
+        "dresses": "Taglio, capelli, trucco",
+        "text": "È il segno che saliva all'orizzonte mentre nascevi. È la prima impressione, quindi decide la linea: spalle, lunghezze, capelli, viso. Lo indossi tutti i giorni."
+      },
+      "venus": {
+        "name": "Venere",
+        "ask": "Che cosa ami",
+        "dresses": "Colori, tessuti, gioielli",
+        "text": "È il tuo gusto e il modo in cui attrai. Decide che cosa mettere su quella linea: colori, stoffe, gioielli, profumo. Si vede di più quando vuoi piacere."
+      },
+      "mc": {
+        "name": "Medio Cielo",
+        "ask": "Per che cosa ti ricordano",
+        "dresses": "Lavoro e pubblico",
+        "text": "È il punto più alto del cielo alla tua nascita: la tua immagine da lontano. Decide la versione per il lavoro, il palco, la foto del profilo."
+      }
+    },
+    "pillarsT": "Tre punti, un look",
+    "pillarsX": "Nessuno dei tre comanda da solo: l'Ascendente disegna, Venere colora, il Medio Cielo mette in scena.",
+    "unknown": "da scoprire",
+    "chosen": "scelto da te",
+    "look": "Il tuo look completo",
+    "lookX": "La linea viene dall'Ascendente, quello che ci metti sopra viene da Venere.",
+    "lookNo": "Senza Ascendente la linea resta aperta: ecco tutto quello che dice Venere.",
+    "rows": {
+      "line": "Linea",
+      "cloth": "Colori e tessuti",
+      "jewel": "Gioielli e accessori",
+      "hair": "Capelli",
+      "face": "Trucco",
+      "scent": "Profumo"
+    },
+    "from": {
+      "rising": "Ascendente",
+      "venus": "Venere",
+      "mc": "Medio Cielo",
+      "moon": "Luna",
+      "mars": "Marte"
+    },
+    "pair": "Ascendente in {a} con Venere in {v}",
+    "moments": "Per ogni momento",
+    "when": {
+      "day": "Ogni giorno",
+      "please": "Quando vuoi piacere",
+      "work": "Al lavoro",
+      "home": "A casa e in viaggio",
+      "move": "Sport e giornate difficili"
+    },
+    "firstT": "La prima impressione",
+    "entry": "Quando entri",
+    "trap": "Che cosa ti nasconde",
+    "pubT": "Al lavoro e in pubblico",
+    "talk": "Il colloquio",
+    "call": "La videochiamata",
+    "uniform": "La divisa",
+    "pubTrap": "Attenzione a",
+    "back": "Dietro le quinte",
+    "ruler": "Chi guida il tuo Ascendente",
+    "firstH": "In prima casa",
+    "element": "Il tuo elemento più forte",
+    "others": "Gli altri punti",
+    "turns": "{body} può essere in {a} o in {b}: quel giorno cambia segno.",
+    "turnsAt": "{body} può essere in {a} o in {b}: quel giorno cambia segno verso le {at}.",
+    "guess": {
+      "title": "Quale Ascendente potresti avere",
+      "lead": "Ogni segno sale all'orizzonte per un paio d'ore. Senza l'ora esatta ce n'è più di uno possibile: scegli quello che ti somiglia.",
+      "room": "Entri in una stanza. Che cosa succede?",
+      "like": "Quale frase ti somiglia di più?",
+      "back": "Torna alla domanda di prima",
+      "hours": "per chi nasce tra le {from} e le {to}",
+      "yours": "Per te: Ascendente in {sign}",
+      "again": "Scegli di nuovo",
+      "game": "È un gioco, non un calcolo: quando trovi l'ora vera, scrivila e il ritratto si corregge da solo.",
+      "city": "Aggiungi la città di nascita: dice quali Ascendenti sono possibili quel giorno."
+    },
+    "find": {
+      "title": "Non sai l'ora? Ecco dove trovarla",
+      "pl": {
+        "t": "Nato in Polonia",
+        "x": "Chiedi la copia integrale dell'atto di nascita (odpis zupełny): all'ufficio di stato civile o su gov.pl. In quella breve l'ora non c'è."
+      },
+      "it": {
+        "t": "Nato in Italia",
+        "x": "Chiedi al Comune l'estratto dell'atto di nascita, non il certificato semplice. Per gli atti più vecchi a volte serve la copia integrale."
+      },
+      "other": {
+        "t": "Ovunque",
+        "x": "Cartella dell'ospedale, libretto sanitario, braccialetto, il retro di una foto, la persona che c'era."
+      },
+      "sun": "Un indizio: chi nasce all'alba ha spesso l'Ascendente nello stesso segno del Sole; chi nasce al tramonto, nel segno opposto."
+    },
+    "risingAll": "I dodici Ascendenti",
+    "risingAllX": "Come ti vedono al primo sguardo, e il taglio che lo racconta.",
+    "mcAll": "I dodici Medi Cieli",
+    "mcAllX": "Per che cosa ti ricordano, e come vestirlo al lavoro.",
+    "risingOf": "Ascendente in {sign}",
+    "mcOf": "Medio Cielo in {sign}",
+    "day": "Ogni giorno",
+    "pairsT": "Con la tua Venere",
+    "pairsX": "Lo stesso Ascendente cambia con ogni Venere. Apri la tua.",
+    "coloursRising": "I colori di ogni giorno",
+    "coloursMc": "I colori per il lavoro",
+    "make": "Fai il tuo ritratto",
+    "makeX": "Data, città e, se la sai, l'ora: in un attimo hai tutti e tre i segni.",
+    "sheet": "La scheda di stile completa",
+    "sameVenus": "Venere in {sign}",
+    "links": {
+      "venus": "La mia Venere",
+      "sheet": "La scheda di stile della tua Venere",
+      "rising": "Tutto sul tuo Ascendente",
+      "mc": "Tutto sul tuo Medio Cielo",
+      "passport": "Il tuo Passaporto di Venere",
+      "all": "Ascendenti e Medi Cieli, segno per segno"
+    },
+    "moreT": "Continua da qui",
+    "navName": "Il tuo ritratto",
+    "moon": {
+      "aries": "Tuta bella e scarpe da infilare al volo: in casa ti muovi, in viaggio parti con una borsa sola.",
+      "taurus": "Cashmere, lino lavato, calze buone. In viaggio una coperta tua cambia l'aereo.",
+      "gemini": "Tre strati leggeri e un libro. In viaggio tutto si combina con tutto.",
+      "cancer": "Vestaglia, maglia di qualcuno che ami, pantofole vere. In viaggio porta una federa di casa.",
+      "leo": "Un pigiama bello, anche se non lo vede nessuno. In viaggio occhiali grandi e un colore caldo.",
+      "virgo": "Cotone pulito, cassetti in ordine. In viaggio cubi per la valigia e una camicia di riserva.",
+      "libra": "Kimono di seta, candela, colori che stanno bene con la stanza. In viaggio un foulard che fa tutto.",
+      "scorpio": "Nero morbido, seta sulla pelle, porta chiusa. In viaggio cappuccio, occhiali, nessuna domanda.",
+      "sagittarius": "Felpa di un posto lontano e piedi nudi. In viaggio sei già a casa: zaino e stivali.",
+      "capricorn": "Maglia di lana che dura vent'anni. In viaggio un blazer che non si stropiccia.",
+      "aquarius": "Abiti senza stagione e senza regole. In viaggio tessuti tecnici e tasche nascoste.",
+      "pisces": "Tutto largo, tutto morbido, acqua vicino. In viaggio un velo grande per dormire ovunque."
+    },
+    "mars": {
+      "aries": "Rosso, leggings tecnici, gara contro il tempo. Nei giorni difficili: il chiodo.",
+      "taurus": "Passo lento e lungo, cotone pesante. Nei giorni difficili: stivali con la suola spessa.",
+      "gemini": "Tennis, danza, due sport insieme. Nei giorni difficili: sneaker di due colori.",
+      "cancer": "Nuoto e camminate, maglia che protegge. Nei giorni difficili: una giacca che fa da guscio.",
+      "leo": "Si balla, e con uno specchio. Nei giorni difficili: oro in pieno giorno.",
+      "virgo": "Pilates, tecnica, completo coordinato. Nei giorni difficili: camicia bianca abbottonata fino in cima.",
+      "libra": "Yoga in compagnia, colori abbinati. Nei giorni difficili: tacco e linea perfetta.",
+      "scorpio": "Boxe, nuoto lungo, tutto nero. Nei giorni difficili: pelle, o pizzo sotto la giacca.",
+      "sagittarius": "Montagna, cavallo, corsa all'aperto. Nei giorni difficili: cintura larga e passo lungo.",
+      "capricorn": "Scalata, pesi, lo stesso orario ogni giorno. Nei giorni difficili: cappotto militare.",
+      "aquarius": "Bici, sport strani, abiti tecnici. Nei giorni difficili: un materiale che nessuno porta.",
+      "pisces": "Acqua e danza, tessuti che seguono il corpo. Nei giorni difficili: un colore profondo come il mare."
+    },
+    "rul": {
+      "Sun": "Lo guida il Sole: un pezzo che brilla e una postura aperta valgono più di tutto.",
+      "Moon": "Lo guida la Luna: il tuo look cambia con l'umore. Tieni pronte due versioni di te.",
+      "Mercury": "Lo guida Mercurio: contano i dettagli, le mani, gli accessori che si leggono da vicino.",
+      "Venus": "Lo guida Venere: colore e tessuto vengono prima di tutto il resto.",
+      "Mars": "Lo guida Marte: il taglio dev'essere netto e le scarpe pronte a partire.",
+      "Jupiter": "Lo guida Giove: un volume generoso e qualcosa che viene da lontano.",
+      "Saturn": "Lo guida Saturno: poche cose, buone, tagliate bene, portate a lungo."
+    },
+    "inFirst": {
+      "Sun": "Il Sole qui ti rende visibile: i colori pieni ti stanno meglio dei mezzi toni.",
+      "Moon": "La Luna qui ti si legge in faccia: tessuti morbidi vicino al viso.",
+      "Mercury": "Mercurio qui dà un'aria sveglia e giovane: occhiali, orecchini, scritte.",
+      "Venus": "Venere qui è un dono: piaci al primo sguardo, e il tuo stile è la tua presentazione.",
+      "Mars": "Marte qui dà energia: rosso, linee decise, un'aria sportiva.",
+      "Jupiter": "Giove qui ti fa sembrare più grande: portalo con cappotti ampi e sorrisi larghi.",
+      "Saturn": "Saturno qui dà serietà: struttura e colori scuri ti fanno sembrare a casa."
+    },
+    "el": {
+      "fire": "Fuoco: hai bisogno di un colore caldo e di muoverti. Se ti spegni, aggiungi rosso o oro.",
+      "earth": "Terra: contano peso, qualità, cose che durano. Se ti spegni, aggiungi una stoffa da toccare.",
+      "air": "Aria: leggerezza, strati, idee. Se ti spegni, aggiungi un dettaglio che faccia parlare.",
+      "water": "Acqua: morbidezza e profondità. Se ti spegni, aggiungi seta o un blu profondo."
+    },
+    "room": {
+      "fire": "Si gira. L'energia arriva prima delle parole.",
+      "earth": "Si calma. Dai l'idea di una persona su cui contare.",
+      "air": "Comincia a parlare. Con te la conversazione parte da sola.",
+      "water": "Ti sente. Le persone capiscono come stai prima che tu lo dica."
+    }
+  },
+  "Rising": {
+    "aries": {
+      "seen": "Arrivi in fretta e vai al punto. Chi ti incontra pensa che tu sappia già dove andare.",
+      "cut": "giacca corta con la spalla netta, gamba libera",
+      "day": "pantalone dritto, maglia aderente, un solo accento rosso",
+      "hair": "Corti, o tirati via dal viso: la fronte è il tuo punto forte.",
+      "face": "Sopracciglia decise e labbra rosse. Cinque minuti, non di più.",
+      "entry": "Cammina un po' più piano di quanto vorresti: il resto lo fa la giacca.",
+      "trap": "Troppi strati: nascondono la linea e ti rallentano."
+    },
+    "taurus": {
+      "seen": "Sembri una persona calma, solida, che non ha fretta. Viene voglia di sederti accanto.",
+      "cut": "linee morbide che appoggiano, collo aperto, vita segnata piano",
+      "day": "maglione pesante, gonna o pantalone ampio, una borsa di pelle vera",
+      "hair": "Pieni, lucidi, con un'onda naturale; lunghi abbastanza da toccare la spalla.",
+      "face": "Pelle curata e guance calde. Il collo si vede: crema e un filo di luce anche lì.",
+      "entry": "Fai toccare qualcosa: una stoffa bella invita le persone ad avvicinarsi.",
+      "trap": "Tessuti che pizzicano o stringono: si vede subito che stai scomodo."
+    },
+    "gemini": {
+      "seen": "Sembri giovane a ogni età, con gli occhi svegli e le mani che raccontano.",
+      "cut": "strati leggeri, maniche che si arrotolano, proporzioni che giocano",
+      "day": "camicia aperta sopra una maglietta, pantalone corto alla caviglia, scarpe basse",
+      "hair": "Un taglio che si muove: caschetto, frangia, due pettinature nello stesso giorno.",
+      "face": "Occhi in primo piano: eyeliner sottile, ciglia, un gloss leggero.",
+      "entry": "Porta un dettaglio che faccia parlare: una spilla, un calzino, un anello strano.",
+      "trap": "Il look tutto uguale: ti spegne prima che tu apra bocca."
+    },
+    "cancer": {
+      "seen": "Metti le persone a loro agio. Il viso cambia con l'umore, e chi guarda se ne accorge.",
+      "cut": "linee tonde, maglie che avvolgono, scollo morbido",
+      "day": "cardigan, vestito a portafoglio, un gioiello di famiglia",
+      "hair": "Morbidi, lunghi, raccolti senza stringere, con qualche ciocca fuori.",
+      "face": "Pelle luminosa come madreperla, ombretto chiaro, labbra rosa naturale.",
+      "entry": "Entra e saluta prima una persona sola: la stanza ti segue.",
+      "trap": "Vestirti per sparire quando sei giù: un colore chiaro vicino al viso basta a cambiare."
+    },
+    "leo": {
+      "seen": "Ti si nota, anche quando stai in un angolo. La postura arriva prima di te.",
+      "cut": "spalle importanti, vita alta, un volume solo e teatrale",
+      "day": "tutto in un colore caldo, cappotto lungo, orecchini grandi",
+      "hair": "La tua corona: volume, lucentezza, radici sollevate. Mai piatti.",
+      "face": "Luce sugli zigomi, bronzo, uno sguardo pulito.",
+      "entry": "Fermati un secondo sulla porta. Non è vanità: dà agli altri il tempo di guardarti.",
+      "trap": "Tre pezzi forti insieme: uno regna, gli altri fanno corte."
+    },
+    "virgo": {
+      "seen": "Sembri in ordine anche dopo un viaggio. Le persone si fidano di te in un minuto.",
+      "cut": "taglio preciso, vita al posto giusto, orli perfetti",
+      "day": "camicia stirata, pantalone con la piega, cintura sottile",
+      "hair": "Puliti e curati: riga netta, chignon basso, taglio rifatto spesso.",
+      "face": "Pelle vera, sopracciglia in ordine, un beige rosato sulle labbra.",
+      "entry": "I dettagli parlano: scarpe lucide, unghie a posto, niente pelucchi.",
+      "trap": "Aspettare che sia perfetto prima di uscire. Lascia una cosa sola fuori posto."
+    },
+    "libra": {
+      "seen": "Sembri gentile e ben vestito senza sforzo. La gente ti racconta le cose.",
+      "cut": "linee simmetriche, vita segnata, gonne e pantaloni che cadono",
+      "day": "tailleur morbido o vestito midi, due colori che si parlano, scarpe eleganti",
+      "hair": "Una piega dolce e uguale ai lati, oppure un raccolto basso e lucido.",
+      "face": "Guance rosate, labbra petalo, tutto in equilibrio.",
+      "entry": "Sorridi prima di parlare e tieni le mani libere: è il tuo invito.",
+      "trap": "Chiedere a tutti se va bene. Scegli in dieci minuti, poi esci."
+    },
+    "scorpio": {
+      "seen": "Parli poco e ti si ricorda. Lo sguardo fa metà del lavoro.",
+      "cut": "linee aderenti, tutto chiuso davanti e una sorpresa dietro",
+      "day": "nero su nero con stoffe diverse, stivali, un anello scuro",
+      "hair": "Lisci e scuri nell'effetto, o una riga di lato che copre appena un occhio.",
+      "face": "Occhi sfumati oppure labbra prugna: uno dei due.",
+      "entry": "Lascia il cappotto addosso ancora un minuto: il mistero ti sta bene.",
+      "trap": "Coprirti tutto: un polso o una clavicola bastano a dare respiro."
+    },
+    "sagittarius": {
+      "seen": "Sembri appena tornato da un posto bello. Porti buonumore e un po' di vento.",
+      "cut": "linee lunghe e comode, cappotti aperti, gambe in vista",
+      "day": "jeans, stivali, camicia di un viaggio, cintura con una storia",
+      "hair": "Lunghi e mossi, o legati alti in un attimo. Un po' spettinati va bene.",
+      "face": "Pelle da sole, blush alto, labbra idratate e basta.",
+      "entry": "Racconta da dove viene un pezzo che indossi: è la tua presentazione.",
+      "trap": "Mettere insieme tutti i viaggi: un ricordo per volta."
+    },
+    "capricorn": {
+      "seen": "Sembri una persona seria e capace, e con gli anni diventi più giovane.",
+      "cut": "struttura, spalle dritte, linee verticali, lunghezze vere",
+      "day": "blazer, dolcevita, pantalone sartoriale, un orologio",
+      "hair": "Taglio netto, raccolto basso, brizzolato portato con orgoglio.",
+      "face": "Contorno pulito, zigomo disegnato, rossetto opaco color mattone.",
+      "entry": "Un cappotto bellissimo vale più di dieci vestiti: è la prima cosa che si vede.",
+      "trap": "Il grigio che protegge: una sola nota calda e gli altri ti sorridono."
+    },
+    "aquarius": {
+      "seen": "Sembri diverso dagli altri e per niente preoccupato di esserlo.",
+      "cut": "forme pulite e insolite, tagli asimmetrici, tessuti tecnici",
+      "day": "una silhouette semplice e un oggetto che nessuno sa dire da dove viene",
+      "hair": "Un colore o un taglio fuori dal coro; corto da un lato, dritto dall'altro.",
+      "face": "Pelle nuda e un solo tocco inatteso: blu, argento, ciglia chiare.",
+      "entry": "Porta il pezzo strano come se fosse normale: è quello il segreto.",
+      "trap": "Lo strano per principio: se non ti piace davvero, si vede."
+    },
+    "pisces": {
+      "seen": "Sembri venire da un sogno: dolce, un po' altrove, difficile da descrivere.",
+      "cut": "tessuti che scivolano, orli irregolari, niente di rigido",
+      "day": "abito fluido, maglia sottile, scarpe comode, un velo di profumo",
+      "hair": "Onde da mare, lunghi, umidi nell'effetto, qualche treccina nascosta.",
+      "face": "Palpebre lucide, sfumature viola e verde acqua, contorni morbidi.",
+      "entry": "Il profumo arriva prima di te: sceglilo con cura e mettine poco.",
+      "trap": "Perderti nelle taglie troppo grandi: una cintura ti riporta qui."
+    }
+  },
+  "MidSky": {
+    "aries": {
+      "known": "Per le cose che cominci. Al lavoro ti cercano quando c'è da partire.",
+      "work": "giacca asciutta, pantalone dritto, scarpe con cui potresti correre",
+      "talk": "Rosso in un punto solo, e una risposta pronta alla domanda «che cosa farebbe il primo giorno?».",
+      "call": "Colore pieno, spalle nette, luce davanti. Mai un fondo disordinato.",
+      "trap": "Sembrare sempre in gara: una stoffa morbida ti fa ascoltare."
+    },
+    "taurus": {
+      "known": "Per la qualità e per la parola data. Quello che costruisci resta.",
+      "work": "maglia fine sotto un blazer morbido, colori della terra, una borsa buona",
+      "talk": "Vestiti che conosci già: la calma si vede. Tocca di stoffa bella, gioielli d'oro piccoli.",
+      "call": "Verde bosco o caramello, collo libero, una pianta dietro.",
+      "trap": "Portare per anni la stessa giacca comoda: falla rifare, uguale e nuova."
+    },
+    "gemini": {
+      "known": "Per come spieghi le cose. Sei il numero che tutti chiamano per capire.",
+      "work": "camicia interessante, pantalone semplice, un quaderno bello",
+      "talk": "Un dettaglio che apra la conversazione, e tre esempi pronti da raccontare.",
+      "call": "Righe larghe o un colore chiaro, occhiali curati, mani nell'inquadratura.",
+      "trap": "Cambiare stile a ogni riunione: scegli un segno fisso, sempre lo stesso."
+    },
+    "cancer": {
+      "known": "Per come tratti le persone. Dove lavori tu si sta meglio.",
+      "work": "vestito morbido con giacca di maglia, perla, colori chiari",
+      "talk": "Blu notte vicino al viso e un ricordo in tasca: ti tiene ferma la voce.",
+      "call": "Avorio o azzurro latte, luce di lato, una lampada accesa dietro.",
+      "trap": "Vestirti come a casa: una spalla costruita ti dà il posto che meriti."
+    },
+    "leo": {
+      "known": "Per la presenza. Ti ricordano sul palco, al microfono, a capotavola.",
+      "work": "completo di un colore caldo, spalle vere, un gioiello grande",
+      "talk": "Un pezzo solo da protagonista. Racconta un successo e nomina chi lavorava con te.",
+      "call": "Oro, corallo o blu reale, luce piena sul viso, busto intero.",
+      "trap": "Coprire gli altri con i vestiti: quando presenti qualcuno, togli un gioiello."
+    },
+    "virgo": {
+      "known": "Per la precisione. Se l'hai controllato tu, funziona.",
+      "work": "camicia perfetta, pantalone sartoriale, colori neutri, una penna bella",
+      "talk": "Tutto stirato la sera prima. Porta un esempio scritto: è il tuo accessorio migliore.",
+      "call": "Bianco sporco o salvia, colletto in ordine, scrivania quasi vuota.",
+      "trap": "Renderti invisibile per modestia: una firma piccola, ma tua, ogni giorno."
+    },
+    "libra": {
+      "known": "Per il gusto e per come metti d'accordo le persone.",
+      "work": "tailleur morbido, seta al collo, scarpe eleganti, due colori in accordo",
+      "talk": "Simmetria e una nota rosa o azzurra. Guarda tutti, non solo chi fa le domande.",
+      "call": "Rosa cipria o blu polvere, scollo regolare, un quadro diritto alle spalle.",
+      "trap": "Vestirti per piacere a ognuno: scegli chi vuoi convincere e vestiti per quella stanza."
+    },
+    "scorpio": {
+      "known": "Per la profondità e per la discrezione. Ti affidano le cose difficili.",
+      "work": "nero ben tagliato, stoffe opache, un solo oggetto prezioso",
+      "talk": "Colori scuri e poche parole. Una pausa prima di rispondere vale più di un gioiello.",
+      "call": "Bordeaux o petrolio, luce da un lato, sguardo dritto nella lente.",
+      "trap": "Mettere distanza: un tessuto da toccare, come il velluto, avvicina."
+    },
+    "sagittarius": {
+      "known": "Per la visione. Fai venire voglia di partire, di studiare, di provare.",
+      "work": "blazer comodo, denim scuro, stivali puliti, un pezzo da lontano",
+      "talk": "Un colore largo, come il blu o l'arancio bruciato, e una storia che finisce bene.",
+      "call": "Finestra dietro la camera, colori caldi, gesti grandi ma lenti.",
+      "trap": "Arrivare con l'aria di chi è di passaggio: scarpe curate dicono che resti."
+    },
+    "capricorn": {
+      "known": "Per l'autorità. Ti danno le chiavi, e tu sai quale apre che cosa.",
+      "work": "completo scuro, cappotto lungo, orologio, scarpe risuolate",
+      "talk": "Un gradino sopra il ruolo che chiedi. Numeri, risultati, silenzio al momento giusto.",
+      "call": "Carbone o verde scuro, linea delle spalle dritta, fondo semplice.",
+      "trap": "Vestirti di dovere: una fodera colorata è un piacere solo tuo."
+    },
+    "aquarius": {
+      "known": "Per le idee che agli altri verranno tra due anni.",
+      "work": "forme pulite, un materiale insolito, scarpe d'autore",
+      "talk": "Un oggetto originale e il resto semplice: devono ricordare l'idea, non il costume.",
+      "call": "Blu elettrico o grigio chiaro, fondo pulito, un oggetto curioso in vista.",
+      "trap": "Sembrare fuori dal gruppo: riprendi un colore di chi hai davanti."
+    },
+    "pisces": {
+      "known": "Per la sensibilità e per l'immaginazione. Vedi quello che manca nella stanza.",
+      "work": "seta e maglia fine, colori d'acqua, una giacca che cade morbida",
+      "talk": "Una struttura leggera sopra un tessuto fluido. Scrivi prima le tre cose da dire.",
+      "call": "Verde acqua o lilla, luce morbida, niente disegni piccoli che tremano.",
+      "trap": "Restare sfocato: un contorno netto, anche solo gli occhiali, ti mette a fuoco."
+    }
   }
 }

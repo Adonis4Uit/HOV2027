@@ -51,7 +51,7 @@ export const AREAS: Area[] = [
       p("/horoscope", l("Horoskop miesiąca", "Monthly horoscope", "Oroscopo del mese"), "Horoscope"), p("/today", l("Co dziś założyć", "What to wear today", "Cosa indossare oggi"), "Lab YourDay"),
       p("/calculator", l("Kalkulator i paszport", "Calculator and passport", "Calcolatore e passaporto"), "Calculator Passports PassportTools PassportX"), p("/calculators", l("Wszystkie kalkulatory", "All the calculators", "Tutti i calcolatori"), "Calculators"),
       p("/venus", l("Wenus: przewodnik", "Venus: the guide", "Venere: la guida"), "Guide VenusPage VenusNow VenusSystem GuideSigns Signs VenusCompat Decans Perfume PopUpBook ZodiacRing"), p("/venus/libra", l("Strona każdego znaku Wenus", "The page of every Venus sign", "La pagina di ogni segno di Venere"), "SignPage SignDeep SignDNA SignRitual SignWardrobe SignTapestry Traits"),
-      p("/account/venus", l("Konto › Moja Wenus", "Account › My Venus", "Account › La mia Venere"), "MyVenus AddTime"), p("/venus/style", l("Karta stylu", "Style sheet", "Scheda di stile"), "Sheet"), p("/venus/famous", l("Słynne Wenus", "Famous Venuses", "Veneri famose"), "Famous"), p("/venus/two-minutes", l("Wenus w dwie minuty", "Venus in two minutes", "Venere in due minuti"), "TwoMinutes"), p("/venus-quiz", l("Quiz Wenus", "Venus quiz", "Quiz di Venere"), "VenusQuiz"),
+      p("/account/venus", l("Konto › Moja Wenus", "Account › My Venus", "Account › La mia Venere"), "MyVenus AddTime"), p("/portrait", l("Portret astrologiczny", "Astrological portrait", "Ritratto astrologico"), "Portrait"), p("/portrait/rising/leo", l("Portret: 12 Ascendentów i 12 Medium Coeli", "Portrait: 12 Ascendants and 12 Midheavens", "Ritratto: 12 Ascendenti e 12 Medi Cieli"), "Rising MidSky"), p("/venus/style", l("Karta stylu", "Style sheet", "Scheda di stile"), "Sheet"), p("/venus/famous", l("Słynne Wenus", "Famous Venuses", "Veneri famose"), "Famous"), p("/venus/two-minutes", l("Wenus w dwie minuty", "Venus in two minutes", "Venere in due minuti"), "TwoMinutes"), p("/venus-quiz", l("Quiz Wenus", "Venus quiz", "Quiz di Venere"), "VenusQuiz"),
       p("/wardrobe", l("Astralna garderoba", "Astral wardrobe", "Guardaroba astrale"), "Lab"), p("/date-night", l("Wieczór we dwoje", "Date night", "Serata a due"), "DateNight"), p("/birthday", l("Urodziny", "Birthday", "Compleanno"), "Birthday"),
       p("/hovapp/venus", l("HOV APP › Wenus", "HOV APP › Venus", "HOV APP › Venere"), "HovApp", true), p("/hovapp/sky", l("HOV APP › Niebo", "HOV APP › The sky", "HOV APP › Il cielo"), "AppSky", true), p("/hovapp/wheel", l("HOV APP › Horoskop urodzeniowy", "HOV APP › Birth chart", "HOV APP › Tema natale"), "HovApp", true),
     ],
@@ -99,6 +99,11 @@ export type HubTab = (typeof HUB_TABS)[number];
 /** Names of the text groups that are not the group of a switch (those take the name of their switch). */
 const N = (s: string): Record<string, L3> => Object.fromEntries(s.trim().split("\n").map((r) => { const [k, pl, en, it] = r.split("|").map((x) => x.trim()); return [k!, { pl: pl!, en: en!, it: it! }]; }));
 export const NS_NAMES = N(`
+MyVenus|Moja Wenus|My Venus|La mia Venere
+AddTime|Godzina urodzenia|Time of birth|Ora di nascita
+Portrait|Portret astrologiczny|Astrological portrait|Ritratto astrologico
+Rising|12 Ascendentów|12 Ascendants|12 Ascendenti
+MidSky|12 Medium Coeli|12 Midheavens|12 Medi Cieli
 Astrology|Strona Astrologia|The Astrology page|Pagina Astrologia
 SkyToday|Niebo dziś|The sky today|Il cielo di oggi
 MoonCal|Kalendarz Księżyca|Moon calendar|Calendario della Luna

@@ -11,6 +11,8 @@ import { VenusStar } from "@/components/sky/VenusStar";
 import { VenusPerfume } from "@/components/astrology/VenusPerfume";
 import { venusStarYear } from "@/lib/venus-star";
 import { AppCompat } from "@/components/hovapp/AppUnlocks";
+import { Pillars } from "@/components/portrait/Pillars";
+import { pageOn } from "@/lib/places";
 import { getSettings } from "@/lib/settings";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
@@ -37,6 +39,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
       </div>}
       {settings.features.moon3d !== false && <Moon3D labels={scenes.raw("moon") as never} phases={tas.raw("phases") as string[]} signs={signs} />}
       <MyVenus emblems={imgs.emblems} />
+      {pageOn("/hovapp/portrait", f) && <Pillars app cta className="pt-4" />}
       {more && f.popUpBook !== false && <PopUpBook />}
       <section>
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("twelve")}</p>

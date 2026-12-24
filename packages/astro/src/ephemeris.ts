@@ -31,6 +31,14 @@ export function ascendant(date: Date, latitude: number, longitude: number): numb
   return norm360(asc * (180 / Math.PI));
 }
 
+/** Midheaven: the ecliptic degree at the highest point of the sky (longitude east positive). */
+export function midheaven(date: Date, longitude: number): number {
+  const time = A.MakeTime(date);
+  const ramc = norm360(A.SiderealTime(time) * 15 + longitude) * (Math.PI / 180);
+  const eps = A.e_tilt(time).tobl * (Math.PI / 180);
+  return norm360(Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(eps)) * (180 / Math.PI));
+}
+
 /**
  * Next time after `from` when `body` enters a new sign (used for Venus Transit Drops).
  * Coarse 1-day scan, then bisection to ~1 minute.

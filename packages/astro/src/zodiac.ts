@@ -35,3 +35,9 @@ export function toZodiac(longitude: number): ZodiacPosition {
     decan: (Math.min(2, Math.floor(degree / 10)) + 1) as 1 | 2 | 3,
   };
 }
+
+/** The traditional ruler of each sign (chart ruler = ruler of the Ascendant). */
+export const RULER_OF: Record<Sign, "Sun" | "Moon" | "Mercury" | "Venus" | "Mars" | "Jupiter" | "Saturn"> = {
+  aries: "Mars", taurus: "Venus", gemini: "Mercury", cancer: "Moon", leo: "Sun", virgo: "Mercury",
+  libra: "Venus", scorpio: "Mars", sagittarius: "Jupiter", capricorn: "Saturn", aquarius: "Saturn", pisces: "Jupiter",
+};
