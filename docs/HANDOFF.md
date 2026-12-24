@@ -3137,3 +3137,7 @@ why some numbers differ, where our calculation comes from, a check against that 
 - **24/12 16:40 — owner's answers:** lookbook = STOCK pictures (he connects Unsplash to this account); V18 outfit slot machine = YES; numbered ideas YES: 17, 34, 35 (shop), 24, 25, 26 (numbers), 36, 38, 40 (account), 48, 49, 54
   (reports). Not chosen, they keep waiting: 2, 14, 15, 16, 22, 23, 29, 32, 39, 43.
   Order: database plan told to him first (one migration) → shop → numbers → account → reports → slot → lookbook (as soon as Unsplash answers) → grey ring on medallions.
+- **24/12 16:43 — owner said yes to the database change** (ideas 17, 26, 34, 35, 36, 40, 48, 49). Values: club gift = BOTH (code 5/7/10/15 % and 20/40/80/150 Venus Points at 1/3/6/10 pieces), complete look 8 %, same report after a year 20 %.
+- **24/12 16:44 — owner:** the Unsplash connector does not connect: use ANOTHER service for the stock pictures (no more Unsplash).
+- **24/12 16:49 — owner:** use Pexels for the lookbook, through his Chrome (already signed in). Pexels licence: free for commercial use.
+- **24/12 16:55 — database file ready, NOT applied yet:** `supabase/sql/2026-12-24_shop_club_reports_41.sql` (ideas 17, 26, 34, 35, 36, 40, 48, 49). The confirmation window of Supabase could not be shown and was cancelled by itself: relaunch only after he writes again («ok database»). Check first with `select to_regclass('public.saved_bags')`.
