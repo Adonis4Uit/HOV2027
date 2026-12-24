@@ -6,6 +6,7 @@
  * `MediaLibrary` is the page (AI Venus Studio › Library, AI Venus Mini › Library); `MediaPickerHost` opens the same
  * library as a picker from anywhere (pickMedia()). Light and dark.
  */
+import { TakePhoto } from "@/components/ui/PhotoButtons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { aiImgDelete, photoData } from "@/lib/ai-client";
@@ -76,7 +77,7 @@ function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: {
   };
   useEffect(load, [cat, from, album]); // eslint-disable-line react-hooks/exhaustive-deps
   const keyOf = (x: LibImg) => x.id ?? x.path ?? x.url;
-  const upload = async (files: FileList | null) => {
+  const upload = async (files: FileList | File[] | null) => {
     if (!files?.length) return;
     setUpBusy(true);
     const priv = vaultOn();
@@ -120,6 +121,7 @@ function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: {
         {!pick && <button type="button" onClick={() => s.setOn(!s.on)} className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs whitespace-nowrap ${s.on ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 dark:border-white/15"}`}><Icon name="checkSquare" size={15} />{s.on ? gt.done : gt.select}</button>}
         {!pick && <PrivateToggle />}
         <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { void upload(e.target.files); e.target.value = ""; }} />
+        <TakePhoto disabled={upBusy} cls="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#B08D57] px-4 text-sm whitespace-nowrap disabled:opacity-60" onFiles={(f) => void upload(f)} />
         <button type="button" onClick={() => file.current?.click()} disabled={upBusy} className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#B08D57] px-4 text-sm whitespace-nowrap text-white disabled:opacity-60"><Icon name="upload" size={15} />{upBusy ? t.uploading : t.upload}</button>
       </form>
       {s.on && list && (

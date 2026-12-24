@@ -1,4 +1,5 @@
 "use client";
+import { ChoosePhoto, TakePhoto } from "@/components/ui/PhotoButtons";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Sign } from "@hov/astro/zodiac";
@@ -575,7 +576,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
           {denied && <p className="mx-auto mt-4 max-w-sm rounded-xl bg-black/30 px-4 py-3 text-xs leading-relaxed text-[color:var(--app-glow)]">{tl("camDenied")}</p>}
           <div className="mt-5 grid gap-2 sm:flex sm:flex-wrap sm:justify-center">
             <button type="button" onClick={() => void startCam()} className={cn(btn, gold, "h-12 px-7")}>{t("intro.start")}</button>
-            <label className={cn(btn, ghost, "h-12 cursor-pointer")} onPointerDown={warm}>
+            <label className={cn(btn, ghost, "h-12 cursor-pointer pointer-fine:hidden")} onPointerDown={warm}>
               {tl("selfie")}
               <input type="file" accept="image/*" capture="user" className="sr-only" onChange={(e) => load(e.target.files?.[0])} />
             </label>
@@ -631,10 +632,8 @@ export function SelfScannerV2(_props: { cost?: number }) {
             <p className="mx-auto mt-2 max-w-sm text-sm text-[color:var(--app-ink)]/70">{t("noface.text")}</p>
             <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap sm:justify-center">
               <button type="button" onClick={() => void startCam()} className={cn(btn, gold)}>{t("noface.retry")}</button>
-              <label className={cn(btn, ghost, "cursor-pointer")}>
-                {t("noface.other")}
-                <input type="file" accept="image/*" className="sr-only" onChange={(e) => load(e.target.files?.[0])} />
-              </label>
+              <TakePhoto selfie cls={cn(btn, ghost, "gap-2")} onFiles={(f) => load(f[0])} />
+              <ChoosePhoto cls={cn(btn, ghost, "gap-2")} label={t("noface.other")} onFiles={(f) => load(f[0])} />
               <button type="button" onClick={readAnyway} className={cn(btn, ghost)}>{t("noface.anyway")}</button>
             </div>
           </div>

@@ -1,4 +1,5 @@
 "use client";
+import { TakePhoto } from "@/components/ui/PhotoButtons";
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -139,6 +140,7 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
           <button type="button" disabled={pending} onClick={() => file.current?.click()} className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md bg-[#17151A] text-xs text-white disabled:opacity-50 dark:bg-[#C6A15B] dark:text-black">
             <Icon name="upload" className="h-3.5 w-3.5" /> {t.replace}
           </button>
+          <TakePhoto icon disabled={pending} cls="flex h-8 w-9 items-center justify-center rounded-md border border-black/10 dark:border-white/15" onFiles={(f) => upload(f[0])} />
           <button type="button" disabled={pending} onClick={() => setLib(true)} title={libText} aria-label={libText} className="flex h-8 w-9 items-center justify-center rounded-md border border-black/10 dark:border-white/15">
             <Icon name="dashboard" className="h-3.5 w-3.5" />
           </button>

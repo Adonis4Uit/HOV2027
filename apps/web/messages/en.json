@@ -13280,7 +13280,7 @@
     "label": "Your question",
     "ph": "e.g. How does this show in my work?",
     "send": "Ask",
-    "close": "Close",
+    "close": "Fold",
     "writing": "Writing the answer…",
     "free": "No Venus Points for you",
     "cost": "Cost: {n} Venus Point. You have {have}.",
@@ -13293,7 +13293,18 @@
       "question": "Write a little more, 400 characters at most.",
       "off": "Questions are switched off for now.",
       "other": "The question could not be sent. Try again."
-    }
+    },
+    "explained": "Explained simply",
+    "asked": "Your question",
+    "again": "See it again",
+    "del": "Delete",
+    "sure": "Delete for good? To have it back you would have to ask again.",
+    "yes": "Yes, delete",
+    "no": "No",
+    "list": "Your questions and explanations",
+    "intro": "Opening of the report",
+    "lost": "These are about parts of the report that changed afterwards.",
+    "kept": "They stay saved here, on every device. They do not go into the print or the PDF."
   },
   "Useful": {
     "q": "Was this page useful?",

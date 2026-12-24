@@ -1,5 +1,6 @@
 "use client";
 // My wardrobe › the form of one piece: type, colours (basic, own palette, every colour), fabric, season, occasions; everything can also be written by hand.
+import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
@@ -50,7 +51,7 @@ export function ClosetForm({ start, user, used, busy, msg, setMsg, onSave, onCan
       {!d.id && !!bought?.length && !d.thumb && <div><p className="text-[15px] opacity-70">{t("bought")}</p><div className="hov-noscrollbar mt-2 flex gap-3 overflow-x-auto pb-2">{bought.map((b) => <button key={b.id} type="button" onClick={() => put({ name: b.title.slice(0, 80), thumb: b.image && /^(\/media\/|https:\/\/)/.test(b.image) ? b.image : null, venus: (b.venus ?? []).slice(0, 12) })} className="w-28 shrink-0 text-left text-[13px] leading-snug"><Pic x={{ thumb: b.image, name: b.title, colors: [] }} className="mb-1.5 aspect-[3/4]" />{b.title}</button>)}</div></div>}
       <div className="flex items-center gap-4">
         <Pic x={{ ...d, name: d.name || t("photo") }} className="h-36 w-28 shrink-0" />
-        <div className="min-w-0"><label className="inline-flex min-h-12 cursor-pointer items-center rounded-full border border-gold px-5 text-[15px] focus-within:outline-2 focus-within:outline-gold">{t("take")}<input type="file" accept="image/*" className="sr-only" onChange={(e) => { void file(e.target.files?.[0]); e.target.value = ""; }} /></label><p className={hint}>{t("photoHint")}</p></div>
+        <div className="min-w-0"><PhotoButtons onFiles={(f) => void file(f[0])} /><p className={hint}>{t("photoHint")}</p></div>
       </div>
       <label className="block text-[15px]">{t("name")}<input required maxLength={80} value={d.name} onChange={(e) => put({ name: e.target.value })} placeholder={t("namePh")} className={box} /></label>
 

@@ -186,7 +186,7 @@ export function ColourTry({ pieces }: { pieces: Piece[] }) {
     <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
       <div>
         <div className="flex flex-wrap gap-3">
-          <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum">
+          <label className="inline-flex min-h-12 cursor-pointer items-center gap-2 bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum pointer-fine:hidden">
             {t("take")}
             <input type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => { load(e.target.files?.[0]); e.target.value = ""; }} />
           </label>

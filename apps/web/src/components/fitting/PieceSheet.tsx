@@ -76,8 +76,8 @@ export function PieceSheet({ onClose, onAdd }: { onClose: () => void; onAdd: (g:
             <ol className="mt-5 space-y-2 text-sm text-muted">
               {(t.raw("mineTips") as string[]).map((x, i) => <li key={i} className="flex gap-3"><span className="font-mono text-[11px] text-gold">0{i + 1}</span>{x}</li>)}
             </ol>
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <button type="button" onClick={() => cam.current?.click()} className="flex h-14 items-center justify-center gap-2 bg-ink text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum">{t("mineCamera")}</button>
+            <div className="mt-6 grid gap-3 pointer-coarse:grid-cols-2">
+              <button type="button" onClick={() => cam.current?.click()} className="flex h-14 pointer-fine:hidden items-center justify-center gap-2 bg-ink text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum">{t("mineCamera")}</button>
               <button type="button" onClick={() => lib.current?.click()} className="flex h-14 items-center justify-center gap-2 border border-ink text-[11px] tracking-[0.22em] uppercase hover:bg-ink hover:text-bg">{t("mineLibrary")}</button>
             </div>
             <p className="mt-4 text-xs text-muted">{t("minePrivacy")}</p>

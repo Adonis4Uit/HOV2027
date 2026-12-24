@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { photoWords } from "@/components/ui/PhotoButtons";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
@@ -163,12 +164,12 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
           <h2 className="mt-4 font-display text-[clamp(2.2rem,4vw,3.6rem)] leading-none">{t("title")}</h2>
           <p className="mt-5 text-[15px] leading-relaxed text-muted">{t("lead")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" onClick={() => file.current?.click()} className="inline-flex h-12 items-center gap-3 bg-ink px-7 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">
-              <Icon name="camera" className="h-4 w-4" /> {src ? t("another") : t("choose")}
+            <button type="button" onClick={() => file.current?.click()} className="inline-flex h-12 items-center gap-3 bg-ink px-7 pointer-fine:hidden text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">
+              <Icon name="camera" className="h-4 w-4" /> {photoWords(locale).take}
             </button>
             {/* R27: the camera above, the phone's gallery / the computer's files here (no «capture»). */}
             <button type="button" onClick={() => gallery.current?.click()} className="inline-flex h-12 items-center gap-3 border border-ink px-7 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg">
-              <Icon name="upload" className="h-4 w-4" /> {t("gallery")}
+              <Icon name="upload" className="h-4 w-4" /> {photoWords(locale).choose}
             </button>
           </div>
           <input ref={file} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { load(e.target.files?.[0]); e.target.value = ""; }} />

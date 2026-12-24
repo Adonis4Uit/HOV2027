@@ -17,6 +17,7 @@ export async function readAiLive(db: SupabaseClient): Promise<{ rows: LiveRow[];
 type L = "pl" | "en" | "it";
 const KIND: Record<string, Record<L, string>> = {
   report: { pl: "Raport HOV", en: "HOV report", it: "Report di HOV" }, explain: { pl: "„Wyjaśnij prosto” w raporcie", en: "«Explain it simply» in a report", it: "«Spiegamelo semplice» in un report" },
+  reportask: { pl: "Pytanie do raportu", en: "Question about a report", it: "Domanda su un report" },
   deep: { pl: "Głęboki odczyt w aplikacji", en: "Deep reading in the app", it: "Lettura profonda nell'app" }, garment: { pl: "Skaner ubrania", en: "Garment scanner", it: "Scanner di un capo" },
   face: { pl: "Skaner kolorów twarzy", en: "Face colour scanner", it: "Scanner dei colori del viso" }, outfit: { pl: "Skaner stylizacji", en: "Outfit scanner", it: "Scanner di un look" },
   venus: { pl: "Znak Wenus ubrania", en: "Venus sign of a piece", it: "Segno di Venere di un capo" }, ask: { pl: "Pytanie do zdjęcia", en: "Question about a photo", it: "Domanda su una foto" },
@@ -27,7 +28,7 @@ const KIND: Record<string, Record<L, string>> = {
 /** The job in plain words. `titles` = the names of the report products. */
 export function kindName(kind: string | null, l: L, titles: Record<string, string> = {}): string {
   const k = kind ?? "", [a, b, c] = k.split(":");
-  if (a === "gen") return c === "explain" ? KIND.explain![l] : `${KIND.report![l]}${b && titles[b] ? `: ${titles[b]}` : ""}`;
+  if (a === "gen") return c === "explain" ? KIND.explain![l] : c === "ask" ? KIND.reportask![l] : `${KIND.report![l]}${b && titles[b] ? `: ${titles[b]}` : ""}`;
   if (a === "deep") return KIND.deep![l];
   return KIND[k]?.[l] ?? KIND[k.replace(/\+img$/, "")]?.[l] ?? (k || "AI");
 }

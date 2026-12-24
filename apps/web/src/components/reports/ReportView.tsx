@@ -6,7 +6,7 @@
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useFeature } from "@/components/ui/SiteUi";
 import { ReportListen } from "./ReportListen";
-import { AskPart, AskScope } from "./AskPart";
+import { AskPart, AskScope, ExplainPart, NotesList } from "./AskPart";
 import { PrintAsk } from "@/components/lab/HouseAsk";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -39,16 +39,11 @@ export function splitTitle(title: string, name?: string): { title: string; name:
 }
 export const splitBlocks = (text: string) => cleanReport(text).split(/\n{2,}|\n(?=## )/).filter((x) => x.trim());
 
-/** «Explain it simply» under a section: asks the writer (hov-gen op explain) and shows the answer. */
-function Explain({ part, ask, labels, app }: { part: string; ask: (p: string) => Promise<{ ok: boolean; text?: string; error?: string }>; labels: { btn: string; busy: string; fail: string; limit: string; close: string }; app?: boolean }) {
-  const [st, setSt] = useState<{ busy?: boolean; text?: string; err?: string } | null>(null);
-  if (!st) return <button type="button" onClick={async () => { setSt({ busy: true }); const r = await ask(part); setSt(r.ok ? { text: r.text } : { err: r.error === "limit" ? labels.limit : labels.fail }); }} className={cn("mt-1 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase transition", app ? "border-[color:var(--app-gold)]/40 text-[color:var(--app-ink)]/75" : "border-hairline text-muted hover:border-gold hover:text-ink")}>✦ {labels.btn}</button>;
-  return (
-    <div className={cn("mt-2 rounded-xl border p-4 text-[14.5px] leading-relaxed", app ? "border-[color:var(--app-gold)]/40" : "border-gold/40 bg-[#fbf6ee] dark:bg-white/[0.04]")}>
-      {st.busy ? <p className="animate-pulse text-sm opacity-70">{labels.busy}</p> : st.err ? <p className="text-sm text-red-700 dark:text-red-300">{st.err}</p> : <p className="whitespace-pre-line">{st.text}</p>}
-      {!st.busy && <button type="button" onClick={() => setSt(null)} className="mt-2 text-[11px] underline opacity-60">{labels.close}</button>}
-    </div>
-  );
+/** The parts of a report as the reader sees them: the title of each and its text (the same text sent with a question). */
+export function reportParts(text: string): { title: string; text: string }[] {
+  const out: { title: string; text: string[] }[] = [{ title: "", text: [] }];
+  for (const b of splitBlocks(text)) { const s = b.trim(); if (s.startsWith("## ")) out.push({ title: s.slice(3), text: [] }); else if (!/^!\[/.test(s)) out.at(-1)!.text.push(s); }
+  return out.filter((x) => x.text.length).map((x) => ({ title: x.title, text: x.text.join("\n\n") }));
 }
 
 /** Where the small pictures go: at the start of sections, skipping the first one and the middle picture. */
@@ -83,7 +78,7 @@ export function ReportBody({ text, ask, app = false, middle, explain, explainL, 
         }
         const endOfSec = (ask || (explain && explainL)) && !s.startsWith("## ") && (i === blocks.length - 1 || isHead(blocks[i + 1]));
         const part = endOfSec ? secText(i) : "";
-        const ex = endOfSec && explain && explainL && part.length >= 60 ? <Explain key={`x${i}`} part={part.slice(0, 5000)} ask={explain!} labels={explainL!} app={app} /> : null;
+        const ex = endOfSec && explain && explainL && part.length >= 60 ? <ExplainPart key={`x${i}`} part={part.slice(0, 5000)} ask={explain!} labels={explainL!} app={app} /> : null;
         const qu = endOfSec && ask && part.length >= 60 ? <AskPart key={`q${i}`} part={part} app={app} /> : null;
         return [before, el, fig, ex, qu].filter(Boolean);
       })}
@@ -287,7 +282,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
             <>
               {listen && <ReportListen blocks={splitBlocks(o.body)} lang={o.lang || locale} app={app} />}
               <ReportToc text={o.body} app={app} label={t("toc")} />
-              <AskScope order={o.id} cost={askCost} on={asks && !!user && (o as { user_id?: string | null }).user_id === user.id}><ReportBody ask={asks} text={o.body} app={app} pics={look?.inText === false || (o.layout as { inText?: boolean } | null)?.inText === false ? [] : pics} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={look?.explain === false ? undefined : (part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} /></AskScope>
+              <AskScope order={o.id} cost={askCost} app={app} on={!!user && (o as { user_id?: string | null }).user_id === user.id}><NotesList parts={reportParts(o.body)} /><ReportBody ask={asks} text={o.body} app={app} pics={look?.inText === false || (o.layout as { inText?: boolean } | null)?.inText === false ? [] : pics} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={look?.explain === false ? undefined : (part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} /></AskScope>
               {v.banner && <ReportClosing banner={banner ?? null} />}
               {o.method === "free" && !app && (
                 <div className="mt-8 rounded-2xl border border-gold/40 p-6 text-center">

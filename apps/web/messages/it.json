@@ -13293,7 +13293,18 @@
       "question": "Scrivi un po' di più, al massimo 400 caratteri.",
       "off": "Le domande per ora sono spente.",
       "other": "La domanda non è partita. Riprova."
-    }
+    },
+    "explained": "Spiegato semplice",
+    "asked": "La tua domanda",
+    "again": "Rivedi",
+    "del": "Elimina",
+    "sure": "Eliminare per sempre? Per riaverla dovresti chiederla di nuovo.",
+    "yes": "Sì, elimina",
+    "no": "No",
+    "list": "Le tue domande e spiegazioni",
+    "intro": "Inizio del report",
+    "lost": "Queste riguardano parti del report cambiate dopo la tua richiesta.",
+    "kept": "Restano salvate qui, su ogni dispositivo. Non entrano nella stampa né nel PDF."
   },
   "Useful": {
     "q": "Ti è stata utile questa pagina?",

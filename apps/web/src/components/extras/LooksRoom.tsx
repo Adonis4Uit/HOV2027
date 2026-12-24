@@ -1,8 +1,9 @@
 "use client";
+import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon } from "@/components/icons/Icon";
 import { useFeature } from "@/components/ui/SiteUi";
@@ -31,7 +32,6 @@ export function LooksRoom({ week, prev, month, challenge }: { week: string; prev
   const [caption, setCaption] = useState("");
   const [busy, setBusy] = useState("");
   const [err, setErr] = useState("");
-  const file = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
     const sb = supabaseBrowser();
@@ -149,8 +149,7 @@ export function LooksRoom({ week, prev, month, challenge }: { week: string; prev
               {user && (
                 <div className="flex flex-wrap items-center gap-2">
                   <input value={caption} onChange={(e) => setCaption(e.target.value)} maxLength={140} placeholder={t("caption")} className="h-11 w-56 max-w-full rounded-full border border-hairline bg-transparent px-5 text-sm focus:border-gold focus:outline-none" />
-                  <button type="button" disabled={busy === "up"} onClick={() => file.current?.click()} className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[10px] tracking-[0.2em] text-bg uppercase disabled:opacity-60"><Icon name="upload" className="h-4 w-4" /> {busy === "up" ? t("sending") : t("post")}</button>
-                  <input ref={file} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(f); }} />
+                  <PhotoButtons busy={busy === "up" && t("sending")} onFiles={(f) => void upload(f[0]!)} />
                 </div>
               )}
             </div>

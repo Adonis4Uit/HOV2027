@@ -1,4 +1,5 @@
 "use client";
+import { TakePhoto } from "@/components/ui/PhotoButtons";
 import { SourceBadge } from "@/components/admin/SourceBadge";
 import { NumInput } from "@/components/ui/NumInput";
 import Image from "next/image";
@@ -488,6 +489,7 @@ function CreatePost({ t, onDone }: { t: (k: K) => string; onDone: () => void }) 
           <button type="button" onClick={() => input.current?.click()} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); setFiles([...files, ...Array.from(e.dataTransfer.files)]); }} className="flex min-h-[120px] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-black/15 p-4 text-sm text-black/55 transition hover:border-[#B08D57] dark:border-white/20 dark:text-white/55">
             <span className="text-2xl text-[#B08D57]">＋</span>{t("pick")}
           </button>
+          <TakePhoto cls={cn(btnGhost, "mt-2 inline-flex items-center gap-2")} onFiles={(f) => setFiles([...files, ...f])} />
           {files.length > 0 && (
             <ul className="mt-3 grid grid-cols-3 gap-2">
               {files.map((f, i) => (
@@ -570,6 +572,7 @@ function PostCard({ p, t, call, onUp, onDown }: { p: SocialPost; t: (k: K) => st
         </div>
         <div className="flex flex-wrap gap-1.5">
           <input ref={file} type="file" accept="image/*" hidden onChange={(e) => upload(e.target.files?.[0])} />
+          <TakePhoto icon cls={cn(btnGhost, "inline-flex h-8 items-center px-2.5")} onFiles={(f) => upload(f[0])} />
           <button type="button" onClick={() => file.current?.click()} className={cn(btnGhost, "h-8 px-2.5 text-xs")}>{t("cover")}</button>
           {p.network !== "house" && <button type="button" onClick={async () => { setBusy(true); try { await call({ action: "refresh", id: p.id }); router.refresh(); } catch (e) { toast(String((e as Error).message), "error"); } setBusy(false); }} className={cn(btnGhost, "h-8 px-2.5 text-xs")}>{t("refresh")}</button>}
           {href && <a href={href} target="_blank" rel="noopener noreferrer" className={cn(btnGhost, "h-8 px-2.5 text-xs")}>{t("open")} ↗</a>}

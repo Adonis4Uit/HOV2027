@@ -506,6 +506,7 @@ const DI = {
   thinking: { pl: "Rozumowanie modelu", en: "Model reasoning", it: "Ragionamento del modello" },
   none: { pl: "Ten model nie wysłał rozumowania.", en: "This model sent no reasoning.", it: "Questo modello non ha mandato il ragionamento." },
   explain: { pl: "„Wyjaśnij prosto”", en: "«Explain it simply»", it: "«Spiegamelo semplice»" },
+  asked: { pl: "Pytanie", en: "Question", it: "Domanda" },
   part: { pl: "Fragment", en: "Part", it: "Parte" },
   answer: { pl: "Odpowiedź", en: "Answer", it: "Risposta" },
   copy: { pl: "Kopiuj", en: "Copy", it: "Copia" },
@@ -516,11 +517,11 @@ const DI = {
   chars: { pl: "znaków w raporcie", en: "characters in the report", it: "caratteri nel report" },
 } as const;
 
-/** What the writer really sent and received for this order (gen_events «chain», «written», «explain»). */
+/** What the writer really sent and received for this order (gen_events «chain», «written», «explain», «ask»). */
 function DetailedInfo({ evs, L, toast }: { evs: Ev[]; L: Lang; toast: (s: string) => void }) {
   const chain = [...evs].reverse().find((e) => e.step === "chain" && e.detail?.prompt);
   const done = [...evs].reverse().find((e) => e.step === "written" && e.detail?.raw);
-  const ex = evs.filter((e) => e.step === "explain" && e.detail?.answer);
+  const ex = evs.filter((e) => (e.step === "explain" || e.step === "ask") && e.detail?.answer);
   const box = (label: string, text: unknown) => {
     const v = typeof text === "string" ? text : "";
     return (
@@ -554,7 +555,7 @@ function DetailedInfo({ evs, L, toast }: { evs: Ev[]; L: Lang; toast: (s: string
           {done && (done.detail?.thinking ? box(DI.thinking[L], done.detail.thinking) : <p className="px-1 text-[11px] text-black/45 dark:text-white/45">{DI.thinking[L]}: {DI.none[L]}</p>)}
           {ex.map((e) => (
             <div key={e.id} className="space-y-1.5 rounded-xl bg-black/[0.02] p-2 dark:bg-white/[0.03]">
-              <p className="px-1 font-mono text-[11px]">{DI.explain[L]} · {new Date(e.at).toLocaleString()} · {e.model} · {DI.tokens[L]} {String(e.detail?.tokensIn ?? "?")}/{String(e.detail?.tokensOut ?? "?")}</p>
+              <p className="px-1 font-mono text-[11px]">{e.step === "ask" ? `${DI.asked[L]}: ${String(e.detail?.question ?? "")}` : DI.explain[L]} · {new Date(e.at).toLocaleString()} · {e.model} · {DI.tokens[L]} {String(e.detail?.tokensIn ?? "?")}/{String(e.detail?.tokensOut ?? "?")}</p>
               {box(DI.part[L], e.detail?.part)}
               {box(DI.answer[L], e.detail?.answer)}
             </div>

@@ -1,4 +1,5 @@
 "use client";
+import { TakePhoto } from "@/components/ui/PhotoButtons";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -130,6 +131,7 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
             {busy === 0 && labels.dropHere && <span className="hidden text-[10px] leading-snug opacity-70 md:block">{labels.dropHere}</span>}
           </button>
         )}
+        {value.length < max && <TakePhoto disabled={busy > 0} cls="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-md border border-dashed border-black/20 p-3 text-center text-xs font-medium text-black/55 disabled:opacity-60 dark:border-white/20 dark:text-white/55" onFiles={(f) => void upload(f)} />}
         {value.length < max && (
           <button
             type="button"

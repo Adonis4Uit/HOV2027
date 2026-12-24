@@ -1,4 +1,5 @@
 "use client";
+import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -57,11 +58,8 @@ export function ReviewForm({ productId, photos = false }: { productId?: string |
       {photos && (
         <div className="flex flex-wrap items-center gap-3">
           {photo ? <img src={photo} alt="" className="h-20 w-16 rounded-lg object-cover" /> : null}
-          <label className="inline-flex h-10 cursor-pointer items-center rounded-full border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase hover:border-gold">
-            {up ? "…" : photo ? t("photoChange") : t("photoAdd")}
-            <input type="file" accept="image/*" className="hidden" onChange={(e) => { void addPhoto(e.target.files?.[0]); e.target.value = ""; }} />
-          </label>
-          <span className="text-[11px] text-muted">{t("photoHint")}</span>
+          <PhotoButtons busy={up && "…"} onFiles={(f) => void addPhoto(f[0])} />
+          <span className="text-[13px] text-muted">{t("photoHint")}</span>
         </div>
       )}
       <button type="submit" disabled={!rating || state === "busy" || up} className="inline-flex h-11 items-center bg-ink px-7 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum disabled:opacity-40">{state === "busy" ? "…" : t("submit")}</button>

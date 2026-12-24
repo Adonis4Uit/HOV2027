@@ -6,6 +6,7 @@
  * (src/lib/vision-settings.ts); calls are the table `vision_calls`; the work is done by the Supabase
  * Edge Function `hov-vision` with the secrets NANOGPT_API_KEY and ARLIAI_API_KEY_TEXT.
  */
+import { ChoosePhoto, TakePhoto } from "@/components/ui/PhotoButtons";
 import { AiKeysCard } from "./AiKeysCard";
 import { useLocale } from "next-intl";
 import { Icon as SIcon } from "@/components/aistudio/Icon";
@@ -612,9 +613,8 @@ export function AiManager({ initial, aiInitial, calls, startTab, genInitial }: {
             <p className="mt-2 text-[11px] text-black/45 dark:text-white/45">{t.labX.none}</p>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <label className={cn(btnGhost, "cursor-pointer")}>
-              <input type="file" accept="image/*" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />{t.lab.photo}
-            </label>
+            <TakePhoto cls={cn(btnGhost, "inline-flex items-center gap-2")} onFiles={(f) => pick(f[0])} />
+            <ChoosePhoto cls={cn(btnGhost, "inline-flex items-center gap-2")} onFiles={(f) => pick(f[0])} />
             <button type="button" onClick={async () => { const l = await pickMedia({ max: 1, source: "lab" }); if (l[0]) { const d = await photoData(l[0].url, 1280); if (d) setLab((o) => ({ ...o, img: d })); } }} className={btnGhost}><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.tabs.library}</button>
             <button type="button" onClick={() => void runLab()} disabled={!lab.img || labBusy || (lab.kind === "ask" && !lab.question.trim())} className={btnPrimary}>{labBusy ? t.lab.running : lab.pick.length > 1 ? `${t.labX.compare} (${lab.pick.length})` : t.lab.run}</button>
           </div>

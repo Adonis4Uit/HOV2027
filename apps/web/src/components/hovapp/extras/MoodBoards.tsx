@@ -1,6 +1,7 @@
 "use client";
+import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon } from "@/components/icons/Icon";
 import { useFeature } from "@/components/ui/SiteUi";
@@ -43,7 +44,6 @@ export function MoodBoards() {
   const [color, setColor] = useState("#b23a48");
   const [busy, setBusy] = useState("");
   const [sure, setSure] = useState("");
-  const file = useRef<HTMLInputElement>(null);
   const sb = useMemo(() => supabaseBrowser(), []);
 
   const loadBoards = useCallback(async () => {
@@ -242,8 +242,7 @@ export function MoodBoards() {
           )}
           {add === "image" && (
             <div className={cn(tile, "p-4 text-center")}>
-              <button type="button" disabled={busy === "up"} onClick={() => file.current?.click()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[color:var(--app-gold)] px-5 text-[10px] tracking-[0.18em] text-[color:var(--app-bg)] uppercase disabled:opacity-60"><Icon name="upload" className="h-4 w-4" />{busy === "up" ? t("sending") : t("choosePhoto")}</button>
-              <input ref={file} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(f); }} />
+              <PhotoButtons className="justify-center" busy={busy === "up" && t("sending")} onFiles={(f) => void upload(f[0]!)} />
               <p className="mt-2 text-xs opacity-60">{t("photoNote")}</p>
             </div>
           )}

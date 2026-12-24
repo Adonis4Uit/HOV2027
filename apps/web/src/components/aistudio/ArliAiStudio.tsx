@@ -11,6 +11,7 @@
  * a queue of jobs, saved presets, before/after slider, send a result to the other modes, library and prompt archive.
  * Images are saved in the library (source "arliai"). Light and dark.
  */
+import { TakePhoto } from "@/components/ui/PhotoButtons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon as SIcon } from "./Icon";
 import { useLocale } from "next-intl";
@@ -422,6 +423,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
             <section className="rounded-2xl border border-black/[0.08] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
               <span className={lbl}>{t.photo}</span>
               <div className="mt-2 flex flex-wrap gap-2">
+                <TakePhoto cls={`${pill(false)} inline-flex items-center gap-1.5`} onFiles={(f) => void loadFile(f[0]!, "img")} />
                 <button type="button" onClick={() => { fileFor.current = "img"; file.current?.click(); }} className={pill(false)}><SIcon name="upload" size={14} className="mr-1 inline-block align-[-2px]" />{t.upload}</button>
                 <button type="button" onClick={() => void fromLib("img")} className={pill(false)}><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.lib}</button>
                 {init && <button type="button" onClick={() => void promptFromPhoto()} disabled={aiBusy} className={pill(false)}><SIcon name="sparkles" size={14} className="mr-1 inline-block align-[-2px]" />{t.fromPhoto}</button>}
@@ -446,6 +448,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
             <section className="rounded-2xl border border-black/[0.08] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
               <span className={lbl}>{t.photo}</span>
               <div className="mt-2 flex flex-wrap gap-2">
+                <TakePhoto cls={`${pill(false)} inline-flex items-center gap-1.5`} onFiles={(f) => void loadFile(f[0]!, "up")} />
                 <button type="button" onClick={() => { fileFor.current = "up"; file.current?.click(); }} className={pill(false)}><SIcon name="upload" size={14} className="mr-1 inline-block align-[-2px]" />{t.upload}</button>
                 <button type="button" onClick={() => void fromLib("up")} className={pill(false)}><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.lib}</button>
                 {upSrc && <button type="button" onClick={() => setUpSrc(null)} className={pill(false)}>✕ {t.rm}</button>}

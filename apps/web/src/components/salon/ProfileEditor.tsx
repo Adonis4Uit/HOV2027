@@ -1,6 +1,7 @@
 "use client";
+import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { Member } from "@/lib/community";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -16,8 +17,6 @@ export function ProfileEditor({ m }: { m: Member }) {
   const [f, setF] = useState({ handle: m.handle, display_name: m.display_name, bio: m.bio ?? "", visible: m.visible, show_purchases: m.show_purchases, show_signs: m.show_signs ?? true, avatar_url: m.avatar_url, cover_url: m.cover_url });
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
-  const av = useRef<HTMLInputElement>(null);
-  const cv = useRef<HTMLInputElement>(null);
   const upload = async (file: File | undefined, kind: "avatar" | "cover") => {
     if (!file) return;
     setBusy(true);
@@ -39,19 +38,14 @@ export function ProfileEditor({ m }: { m: Member }) {
   return (
     <div className="space-y-8">
       <div className="relative overflow-hidden rounded-2xl border border-hairline">
-        <button type="button" onClick={() => cv.current?.click()} className="group relative block h-44 w-full bg-[radial-gradient(ellipse_at_30%_20%,#3B2A3F,#0C0B0D)]">
+        <div className="relative block h-44 w-full bg-[radial-gradient(ellipse_at_30%_20%,#3B2A3F,#0C0B0D)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {f.cover_url && <img src={f.cover_url} alt="" className="h-full w-full object-cover" />}
-          <span className="absolute right-3 bottom-3 rounded-full bg-black/60 px-3 py-1.5 text-[10px] tracking-[0.2em] text-white uppercase opacity-80 group-hover:opacity-100">{t("cover")} · {t("pick")}</span>
-        </button>
-        <div className="flex items-end gap-4 px-6 pb-6">
-          <button type="button" onClick={() => av.current?.click()} className="-mt-12 rounded-full ring-4 ring-bg transition-transform hover:scale-105" aria-label={t("avatar")}>
-            <Avatar src={f.avatar_url} name={f.display_name} size={96} />
-          </button>
-          <p className="pb-2 text-[11px] tracking-[0.2em] text-muted uppercase">{t("avatar")} · {t("pick")}</p>
         </div>
-        <input ref={av} type="file" accept="image/*" hidden onChange={(e) => upload(e.target.files?.[0], "avatar")} />
-        <input ref={cv} type="file" accept="image/*" hidden onChange={(e) => upload(e.target.files?.[0], "cover")} />
+        <div className="flex items-end gap-4 px-6 pb-6">
+          <span className="relative -mt-12 rounded-full ring-4 ring-bg"><Avatar src={f.avatar_url} name={f.display_name} size={96} /></span>
+        </div>
+        <div className="grid gap-5 border-t border-hairline px-6 py-5 sm:grid-cols-2">{(["avatar", "cover"] as const).map((k) => <div key={k}><p className="mb-2 text-[15px]">{t(k)}</p><PhotoButtons disabled={busy} selfie={k === "avatar"} onFiles={(x) => void upload(x[0], k)} /></div>)}</div>
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block">

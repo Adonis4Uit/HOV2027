@@ -13280,7 +13280,7 @@
     "label": "Twoje pytanie",
     "ph": "np. Jak to widać w mojej pracy?",
     "send": "Zapytaj",
-    "close": "Zamknij",
+    "close": "Zwiń",
     "writing": "Piszemy odpowiedź…",
     "free": "Dla Ciebie bez Venus Pointów",
     "cost": "Koszt: {n} Venus Point. Masz {have}.",
@@ -13293,7 +13293,18 @@
       "question": "Napisz trochę więcej, najwyżej 400 znaków.",
       "off": "Pytania są teraz wyłączone.",
       "other": "Nie udało się wysłać pytania. Spróbuj ponownie."
-    }
+    },
+    "explained": "Wyjaśnione prosto",
+    "asked": "Twoje pytanie",
+    "again": "Zobacz znowu",
+    "del": "Usuń",
+    "sure": "Usunąć na zawsze? Aby to odzyskać, trzeba zapytać od nowa.",
+    "yes": "Tak, usuń",
+    "no": "Nie",
+    "list": "Twoje pytania i wyjaśnienia",
+    "intro": "Początek raportu",
+    "lost": "Te dotyczą części raportu, które się potem zmieniły.",
+    "kept": "Zostają zapisane tutaj, na każdym urządzeniu. Nie trafiają do druku ani do PDF."
   },
   "Useful": {
     "q": "Czy ta strona była pomocna?",

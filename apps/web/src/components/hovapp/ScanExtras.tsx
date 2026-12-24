@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { lightImg } from "@/lib/light-img";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -259,15 +260,15 @@ function Couple() {
         {([0, 1] as const).map((k) => {
           const r = res[k];
           return (
-            <label key={k} className="flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/20 p-3 text-center">
-              <input type="file" accept="image/*" className="sr-only" onChange={(e) => void pick(k, e.target.files?.[0])} />
+            <div key={k} className="flex min-h-36 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/20 p-3 text-center">
               {busy === k ? <span className="text-xs">…</span> : r ? (
                 <>
                   <span className="flex -space-x-1.5">{sw(r.reading.skin, "h-7 w-7")}{sw(r.reading.hair, "h-7 w-7")}{sw(r.reading.eyes, "h-7 w-7")}</span>
                   <span className="font-display text-base leading-tight">{ts(`nuance.${r.reading.season}.${r.nuance}.name`)}</span>
                 </>
-              ) : <span className="text-[10px] tracking-[0.18em] uppercase">{k === 0 ? t("couple.you") : t("couple.them")}</span>}
-            </label>
+              ) : <span className="text-[15px]">{k === 0 ? t("couple.you") : t("couple.them")}</span>}
+              <PhotoButtons className="justify-center" disabled={busy !== null} onFiles={(f) => void pick(k, f[0])} />
+            </div>
           );
         })}
       </div>
@@ -335,7 +336,7 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
       <p className={kicker}>{t("garment.title")}</p>
       <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{hasScan ? t("garment.lead", { season: t(`season.${season}`) }) : t("garment.noScan")}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <label className={cn(btn, gold, "cursor-pointer")}>
+        <label className={cn(btn, gold, "cursor-pointer pointer-fine:hidden")}>
           <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => void go(e.target.files?.[0])} />
           {t("garment.pick")}
         </label>

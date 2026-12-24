@@ -215,7 +215,7 @@ export function SelfScanner({ cost }: { cost: number }) {
           {cam !== "on" && (
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               <button type="button" onClick={() => void startCam()} className="inline-flex h-12 items-center rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-6 text-[10px] font-medium tracking-[0.22em] text-[#1A0410] uppercase">{has ? t("camAgain") : t("camOpen")}</button>
-              <label className="inline-flex h-12 cursor-pointer items-center rounded-full border border-white/20 px-6 text-[10px] tracking-[0.22em] uppercase">
+              <label className="inline-flex h-12 cursor-pointer items-center rounded-full border border-white/20 px-6 text-[10px] tracking-[0.22em] uppercase pointer-fine:hidden">
                 {t("selfie")}
                 <input type="file" accept="image/*" capture="user" className="sr-only" onChange={(e) => load(e.target.files?.[0])} />
               </label>

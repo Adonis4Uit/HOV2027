@@ -3082,3 +3082,12 @@ why some numbers differ, where our calculation comes from, a check against that 
 - **24/12 11:44 — owner, standing rule (CLAUDE.md rule 18):** wherever a picture is uploaded, always two separate buttons, «Take a photo» (camera) and «Choose a photo» (gallery / files). One button always opens the camera on his phone.
 - 24/12 13:30 — N23 + N25: `hov-gen` op explain saves the answer in `gen_questions` (kind «explain») and never writes twice the same part; `hov-ask` writes the diary `gen_events` step «ask»; migration `supabase/sql/2026-12-24_report_notes.sql`
   (kind, folded, RPC gen_note fold / open / delete, old explanations brought back). Deploy as stubs at the commit of this note.
+- 24/12 13:50 — functions deployed at 904c128 (hov-gen v20, hov-ask v2, both answer 401 without login), migration report_notes applied, three old explanations brought back. UI in `components/reports/AskPart.tsx` (NoteCard, ExplainPart, NotesList).
+- **24/12 11:47 — owner (screenshot of «Ask the card»):** (1) wherever a card lies FACE DOWN use the back of the deck chosen (Venus, Angels have their own back); the original deck keeps the striped back with ♀; the striped one is also an
+  alternative for every deck, chosen in the dashboard. (2) New dashboard section to manage ASTROLOGY, NUMEROLOGY / MATRIX and TAROT: one page with three doors, each opens a section with all its functions, settings, decks… Nothing is moved or
+  removed from the other places: this one sums up and helps to find. «Do it well.»
+  Queue told: reports + diary → photo buttons (N26) → card backs (N27) → three doors (N28) → My Venus (N24) → portrait (N20, N21) → Venus ideas (N18b).
+- 24/12 11:50 — owner: the name of the new section must be SHORT in the menu, one line: **«Astro, Num, Matrix & Tarot»**.
+- 24/12 ~12:40 — **N23, N25, N26 done**: report notes (`reports/AskPart.tsx`: AskScope, NoteCard, ExplainPart, NotesList; `reportParts()` in ReportView), diary in Admin › HOV reports › «Questions and explanations» (`admin/ReportTalks.tsx`, tab `talks`, source `gen_events`
+  steps explain/ask), two photo buttons (`ui/PhotoButtons.tsx`: TakePhoto only with `pointer-coarse`, ChoosePhoto, PhotoButtons) in wardrobe, looks, reviews, profile, scanners, couple, mood boards, products, media, social, assistant, studios.
+  Tried with a fake login (390 + 1280, fold/open/delete/reload/print, no errors). NOT tried: a real explanation with a real login, the real camera of a phone. Next: N27 card backs.

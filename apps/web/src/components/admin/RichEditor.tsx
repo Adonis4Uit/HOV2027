@@ -1,4 +1,5 @@
 "use client";
+import { TakePhoto } from "@/components/ui/PhotoButtons";
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
@@ -96,6 +97,7 @@ export function RichEditor({ value, onChange, labels, folder = "journal", rows =
             {content}
           </button>
         ))}
+        <TakePhoto icon disabled={busy} cls="flex h-8 min-w-8 items-center justify-center rounded px-2 text-black/70 hover:bg-black/5 disabled:opacity-40 dark:text-white/70 dark:hover:bg-white/10" onFiles={(f) => { pending.current = "image"; void upload(f); }} />
         {busy && <span className="ml-2 text-xs text-[#8A6A33]">{labels.uploading}</span>}
         <div className="ml-auto flex gap-0.5 text-xs">
           {(["write", "split", "preview"] as const).map((m) => (

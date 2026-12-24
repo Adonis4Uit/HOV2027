@@ -6,6 +6,7 @@
  * (Venus + AI) or raw (Pure AI), effects saved as a new image, upscale, prompts saved in the archive with their
  * results. Light and dark.
  */
+import { TakePhoto } from "@/components/ui/PhotoButtons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon as SIcon } from "./Icon";
 import { useLocale } from "next-intl";
@@ -208,6 +209,7 @@ export function ImageStudio({ ai, seed, refUrl }: { ai: AiSettings; seed?: strin
           ) : (
             <div className="mt-2 flex flex-wrap gap-2 text-xs">
               <input ref={file} type="file" accept="image/*" hidden onChange={(e) => { void setRefFile(e.target.files?.[0]); e.target.value = ""; }} />
+              <TakePhoto cls="inline-flex h-9 items-center gap-1.5 rounded-full border border-black/10 px-3 dark:border-white/15" onFiles={(f) => void setRefFile(f[0])} />
               <button type="button" onClick={() => file.current?.click()} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15"><SIcon name="upload" size={14} className="mr-1 inline-block align-[-2px]" />{t.up}</button>
               <button type="button" onClick={async () => { const l = await pickMedia({ max: 1, source: "images" }); if (l[0]) { const d = await photoData(l[0].url, 1280); if (d) setRef({ data: d, url: l[0].url }); } }} className="h-9 rounded-full border border-black/10 px-3 dark:border-white/15"><SIcon name="images" size={14} className="mr-1 inline-block align-[-2px]" />{t.lib}</button>
             </div>

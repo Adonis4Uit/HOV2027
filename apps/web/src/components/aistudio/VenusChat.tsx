@@ -9,6 +9,7 @@
  * compare up to three models; images made in the chat (also private, see Vault.tsx); export; numbers of the chat.
  * Photos are not kept in the saved chat (too big): only a mark that there were some.
  */
+import { TakePhoto } from "@/components/ui/PhotoButtons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { Md } from "@/components/admin/AiAssistant";
@@ -552,6 +553,7 @@ export function VenusChat({ ai, onMakeImage }: { ai: AiSettings; onMakeImage?: (
           />
           <div className="flex flex-wrap items-center gap-1">
             <input ref={file} type="file" accept="image/*" multiple hidden onChange={(e) => { void addPhotos(e.target.files); e.target.value = ""; }} />
+            <TakePhoto icon cls={ico} onFiles={(f) => void addPhotos(f)} />
             <button type="button" onClick={() => file.current?.click()} title={t.attach} aria-label={t.attach} className={ico}><Icon name="clip" /></button>
             <button type="button" onClick={() => void fromLib()} title={t.lib} aria-label={t.lib} className={ico}><Icon name="images" /></button>
             <button type="button" onClick={async () => { const p = await pickPrompt(); if (p) setText((x) => (x ? `${x}\n${p.prompt}` : p.prompt)); }} title={t.prompts} aria-label={t.prompts} className={ico}><Icon name="file" /></button>
