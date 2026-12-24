@@ -11,7 +11,7 @@
 - [ ] N32. Negozio: 17 vetrina «Ultima possibilità» · 34 email gentile per il carrello abbandonato · 35 look completo a prezzo pacchetto
 - [ ] N33. Numeri: 24 mini corso in sette lezioni · 25 nome di nascita contro nome attuale · 26 domande guidate della matrice nel diario
 - [ ] N34. Account: 36 regalo quando sali di livello · 38 emblema del segno come foto del profilo · 40 tema e carattere personali
-- [ ] N35. Report: 48 rifarlo ogni anno con lo sconto · 49 statistiche per chi scrive · 54 punteggio di qualità automatico
+- [ ] N35. Report: 48 rifarlo ogni anno con lo sconto · 49 statistiche per chi scrive (aspettano l'aggiornamento del database) · **54 punteggio di qualità automatico: FATTO** (Admin › Report di HOV › Qualità)
 - [ ] N18c. Lookbook: 36 foto di STOCK (serve Unsplash collegato in questo account)
 
 **Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43

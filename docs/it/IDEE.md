@@ -224,7 +224,7 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
 
 V22: per ora foto di stock come riferimento, niente generazioni; le foto vere arrivano dopo e si cambiano dal pannello.
 
-**Stato 24/12 ore 14:50:** ✅ online V1–V17, V19–V21 (V9 = ritratto astrologico). ◐ V22: pagina lookbook online, mancano le 36 foto di stock (Unsplash non risponde) o quelle di Adonis. V18 indecisa.
+**Stato 24/12 ore 18:35:** ✅ online tutte, V1–V22 (V9 = ritratto astrologico; V22 = lookbook con 36 foto di Pexels; V18 = la macchina dei look, `/venus/machine`).
 
 V1. Look per ogni occasione (giorno, lavoro, appuntamento, festa, viaggio, matrimonio) per ogni Venere
 V2. Sottovoce / normale / a voce alta: cursore di intensità della stessa Venere
@@ -326,7 +326,7 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 8. Esportazione CSV / Excel di ordini, report, clienti e Venus Point per la contabilità.
 9. Avvisi in tempo reale (suono + notifica) per un nuovo ordine o un report bloccato.
 10. Prova A/B di testi e immagini della home, con i risultati.
-11. Controllo di qualità dei report: punteggio automatico su lunghezza, lingua e titoli, e segnalazione dei peggiori.
+11. ✅ (24/12) Controllo di qualità dei report: punteggio automatico su lunghezza, lingua e titoli, e segnalazione dei peggiori. Admin › Report di HOV › Qualità.
 12. Riscrittura in blocco: rigenerare tutti i report di un prodotto con un modello nuovo (solo i test).
 13. Budget IA mensile con avviso al 80% e stop automatico dei modelli a pagamento.
 14. ✅ (22/12) Pagina «salute del sito»: build, errori dei clienti, email fallite, funzioni Supabase, spazio dei file.
