@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "interactive", date: "2026-12-24", area: "admin", admin: "/admin/interactive",
+    title: { pl: "Panel: 3D i interaktywne", en: "Dashboard: 3D and interactive", it: "Pannello: 3D e interattivi" },
+    what: { pl: "130 scen 3D, gier, narzędzi i animacji strony i HOV APP w jednym miejscu: co robią, jak się ich używa, gdzie są, link i przełącznik. Gdy ta sama rzecz jest w kilku miejscach, każde ma swój przełącznik. Szukanie, filtry i lista według strony.", en: "130 3D scenes, games, tools and animations of the site and of the HOV APP in one place: what they do, how they are used, where they are, the link and the switch. When the same thing is in several places, each has its own switch. Search, filters and a list by page.", it: "130 scene 3D, giochi, strumenti e animazioni del sito e della HOV APP in un posto solo: cosa fanno, come si usano, dove sono, il link e l'interruttore. Quando la stessa cosa è in più posti, ogni posto ha il suo interruttore. Ricerca, filtri ed elenco per pagina." },
+    where: { pl: "Panel › Na co dzień › 3D i interaktywne.", en: "Dashboard › Every day › 3D and interactive.", it: "Pannello › Ogni giorno › 3D e interattivi." } },
   { id: "palette-models", date: "2026-12-24", area: "admin", admin: "/admin/venustraits", page: "/venus/gemini",
     title: l("Palety i tkaniny Wenus: modele i miks", "Palettes and textures of Venus: models and mix", "Palette e texture di Venere: modelli e mix"),
     what: l("Do 5 modeli palet dla 12 znaków. Model 1 = kolory sprzed 24/12, model 2 = przejrzane, łagodniejsze dla oczu (domyślny). Każdy znak może wziąć dużą paletę, małą paletę, połączenia, tkaniny 3D i sylwetkę z innego modelu, z podglądem.", "Up to 5 models of palettes for the 12 signs. Model 1 = the colours before 24/12, model 2 = reviewed, gentler on the eyes (default). Each sign can take big palette, small palette, mixes, 3D fabrics and silhouette from another model, with a preview.", "Fino a 5 modelli di palette per i 12 segni. Modello 1 = i colori prima del 24/12, modello 2 = rivisti e più riposanti (predefinito). Ogni segno può prendere palette grande, palette piccola, abbinamenti, tessuti 3D e silhouette da un altro modello, con l'anteprima."),
@@ -1208,10 +1212,6 @@ const ALL: NewsItem[] = [
 ];
 /** Always newest first, wherever a line was written in the list (owner, 22/12: the new ones were hidden below the old). */
 export const NEWS: NewsItem[] = ALL.map((x, i) => ({ x, i })).sort((a, b) => b.x.date.localeCompare(a.x.date) || a.i - b.i).map(({ x }) => x);
-  { id: "interactive", date: "2026-12-24", area: "admin", admin: "/admin/interactive",
-    title: { pl: "Panel: 3D i interaktywne", en: "Dashboard: 3D and interactive", it: "Pannello: 3D e interattivi" },
-    what: { pl: "130 scen 3D, gier, narzędzi i animacji strony i HOV APP w jednym miejscu: co robią, jak się ich używa, gdzie są, link i przełącznik. Gdy ta sama rzecz jest w kilku miejscach, każde ma swój przełącznik. Szukanie, filtry i lista według strony.", en: "130 3D scenes, games, tools and animations of the site and of the HOV APP in one place: what they do, how they are used, where they are, the link and the switch. When the same thing is in several places, each has its own switch. Search, filters and a list by page.", it: "130 scene 3D, giochi, strumenti e animazioni del sito e della HOV APP in un posto solo: cosa fanno, come si usano, dove sono, il link e l'interruttore. Quando la stessa cosa è in più posti, ogni posto ha il suo interruttore. Ricerca, filtri ed elenco per pagina." },
-    where: { pl: "Panel › Na co dzień › 3D i interaktywne.", en: "Dashboard › Every day › 3D and interactive.", it: "Pannello › Ogni giorno › 3D e interattivi." } },
 
 export const AREAS: Record<NewsArea, L3> = {
   astro: l("Astrologia", "Astrology", "Astrologia"),
