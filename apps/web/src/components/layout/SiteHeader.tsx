@@ -42,7 +42,8 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
     // A sub-menu always opens with the entry itself, so its own page stays one click away.
     // Room for four columns (a long one takes two): a short last group that would fall on a second row goes under the main pages instead.
     const room = cols.reduce((n, c, k) => n + (c.items.length > 8 && cols.findIndex((y) => y.items.length > 8) === k ? 2 : 1), 0), last = cols.at(-1);
-    const side = room > 4 && last && last.items.length < 5 ? cols.pop() : undefined;
+    // (not when the main pages already fill that side: then it goes under the other columns)
+    const side = room > 4 && kids.length < 7 && last && last.items.length < 5 ? cols.pop() : undefined;
     return { ...own, cols, side, children: (kids.length || cols.length) && !kids.some((c) => c.href === x.href) ? [own, ...kids] : kids };
   });
   const groupsOn = st.features.menuGroups !== false;
@@ -100,10 +101,12 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
                       {it.side && <div className="mt-5 border-t border-hairline pt-5"><p className="flex items-center gap-2.5 text-[15px] font-medium"><NavIcon name={it.side.icon} url={it.side.iconUrl} className="h-4 w-4 shrink-0 text-gold" />{it.side.label}</p><ul className="mt-1.5">{it.side.items.map((x) => <li key={x.href}><Link href={x.href} className="flex min-h-9 items-center py-1 text-[14px] leading-snug text-muted transition-colors hover:text-ink">{x.label}</Link></li>)}</ul></div>}
                     </div>
                     <div className="grid gap-x-8 gap-y-7 px-8 py-8" style={{ gridTemplateColumns: `repeat(${Math.min(4, it.cols.length + (it.cols.some((c) => c.items.length > 8) ? 1 : 0))}, minmax(0, 1fr))` }}>
-                      {it.cols.map((c, k) => { const long = c.items.length > 8 && it.cols.findIndex((x) => x.items.length > 8) === k; return (
-                        <div key={c.href + c.label} className={cn("min-w-0", long && "col-span-2")}>
+                      {it.cols.map((c, k) => { const long = c.items.length > 8 && it.cols.findIndex((x) => x.items.length > 8) === k;
+                        // The fifth column alone on a second row: a strip as wide as the panel, its links side by side.
+                        const alone = !long && k === it.cols.length - 1 && it.cols.reduce((n, x) => n + (x.items.length > 8 ? 2 : 1), 0) === 5; return (
+                        <div key={c.href + c.label} className={cn("min-w-0", long && "col-span-2", alone && "col-span-full")}>
                           <Link href={c.href} className="flex items-center gap-2.5 border-b border-hairline pb-3 text-[15px] font-medium transition-colors hover:text-gold"><NavIcon name={c.icon} url={c.iconUrl} className="h-4 w-4 shrink-0 text-gold" />{c.label}</Link>
-                          <ul className={cn("mt-2", long && "grid grid-cols-2 gap-x-8")}>{c.items.map((x) => <li key={x.href}><Link href={x.href} className="flex min-h-9 items-center py-1 text-[14px] leading-snug text-muted transition-colors hover:text-ink">{x.label}</Link></li>)}</ul>
+                          <ul className={cn("mt-2", long && "grid grid-cols-2 gap-x-8", alone && "grid grid-cols-4 gap-x-8")}>{c.items.map((x) => <li key={x.href}><Link href={x.href} className="flex min-h-9 items-center py-1 text-[14px] leading-snug text-muted transition-colors hover:text-ink">{x.label}</Link></li>)}</ul>
                         </div>
                       ); })}
                     </div>

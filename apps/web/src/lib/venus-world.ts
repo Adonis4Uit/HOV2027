@@ -13,11 +13,11 @@ export type VenusGroup = { id: string; href: string; icon: IconName; label: L3; 
 export const VENUS_MAIN: VenusLink[] = [
   { href: "/venus", icon: "venus", label: l("Twoja Wenus", "Your Venus", "La tua Venere") },
   { href: "/calculator", icon: "calculator", label: l("Oblicz swoją Wenus", "Find your Venus", "Calcola la tua Venere") },
-  { href: "/portrait", icon: "ascendant", label: l("Portret: Ascendent, Wenus, Medium Coeli", "Portrait: Ascendant, Venus, Midheaven", "Ritratto: Ascendente, Venere, Medio Cielo") },
-  { href: "/venus/looks", icon: "shop", label: l("Looki: okazje, pory roku, kapsuła", "Looks: occasions, seasons, capsule", "I look: occasioni, stagioni, capsula") },
-  { href: "/venus/lookbook", icon: "camera", label: l("Lookbook: trzy looki na znak", "Lookbook: three looks for each sign", "Lookbook: tre look per segno") },
-  { href: "/venus/beauty", icon: "eye", label: l("Uroda, zdjęcia, Twój punkt ciała", "Beauty, photos, your point of the body", "Bellezza, foto, il tuo punto del corpo") },
-  { href: "/venus/school", icon: "journal", label: l("Szkoła Wenus: osiem krótkich lekcji", "The school of Venus: eight short lessons", "La scuola di Venere: otto lezioni brevi") },
+  { href: "/portrait", icon: "ascendant", label: l("Twój portret", "Your portrait", "Il tuo ritratto") },
+  { href: "/venus/looks", icon: "shop", label: l("Looki Wenus", "The looks of Venus", "I look di Venere") },
+  { href: "/venus/lookbook", icon: "camera", label: l("Lookbook", "Lookbook", "Lookbook") },
+  { href: "/venus/beauty", icon: "eye", label: l("Uroda i prezencja", "Beauty and presence", "Bellezza e presenza") },
+  { href: "/venus/school", icon: "journal", label: l("Szkoła Wenus", "The school of Venus", "La scuola di Venere") },
   { href: "/venus/style", icon: "atelier", label: l("Karta stylu Wenus", "Style sheet of your Venus", "La scheda di stile") },
   { href: "/venus#signs", icon: "star", label: l("Dwanaście Wenus", "The twelve Venuses", "Le dodici Veneri") },
 ];
