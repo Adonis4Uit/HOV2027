@@ -22,6 +22,22 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "matrix-lesson", date: "2026-12-24", area: "oracle", page: "/matrix#lesson", toggle: { set: "feature", key: "matrixLesson" },
+    title: l("Lekcja matrycy krok po kroku", "Matrix lesson step by step", "Lezione della matrice passo passo"),
+    what: l("Dziesięć kroków z własną datą: zasada, rachunek i znaczenie, na podświetlonym rysunku.", "Ten steps with your own date: rule, sum and meaning, on a drawing that lights up.", "Dieci passi con la propria data: regola, conto e significato, sul disegno che si illumina."),
+    where: l("Matryca › Lekcja.", "Matrix › Lesson.", "Matrice › Lezione.") },
+  { id: "ask-card", date: "2026-12-24", area: "oracle", page: "/tarot#ask", toggle: { set: "feature", key: "askCard" },
+    title: l("Zapytaj kartę", "Ask the card", "Chiedi alla carta"),
+    what: l("Jedna karta i dowolne pytania: miłość, praca, styl, czego unikać. Bez wysyłania pytań na serwer.", "One card and any question: love, work, style, what to avoid. Questions are never sent to the server.", "Una carta e tutte le domande: amore, lavoro, stile, che cosa evitare. Le domande non vengono inviate al server."),
+    where: l("Tarot › Zapytaj kartę. Teksty: Admin › Wyrocznia.", "Tarot › Ask the card. Texts: Admin › Oracle.", "Tarocchi › Chiedi alla carta. Testi: Admin › Oracolo.") },
+  { id: "report-listen", date: "2026-12-24", area: "account", toggle: { set: "feature", key: "reportListen" },
+    title: l("Posłuchaj raportu", "Listen to the report", "Ascolta il report"),
+    what: l("Głos urządzenia czyta raport część po części, z wyborem tempa i głosu.", "The device's voice reads the report part by part, with speed and voice to choose.", "La voce del dispositivo legge il report una parte alla volta, con velocità e voce a scelta."),
+    where: l("Gotowy raport, nad spisem treści (strona i HOV APP).", "A finished report, above the contents (site and HOV APP).", "Report pronto, sopra l'indice (sito e HOV APP).") },
+  { id: "hand-mode", date: "2026-12-24", area: "site",
+    title: l("Tryb jednej ręki", "One-hand mode", "Modalità una mano"),
+    what: l("Na telefonie uchwyt z lewej lub prawej zsuwa górę strony pod kciuk.", "On the phone a handle on the left or right brings the top of the page to the thumb.", "Sul telefono una maniglia a destra o a sinistra porta la parte alta della pagina a portata di pollice."),
+    where: l("Stopka › Wygoda czytania. Na początku wyłączony.", "Footer › Reading comfort. Off to begin with.", "Piè di pagina › Comodità di lettura. All'inizio è spenta.") },
   { id: "text-search", date: "2026-12-24", area: "admin", admin: "/admin/content?tab=search",
     title: l("Szukaj we wszystkich tekstach", "Search in all the texts", "Cerca in tutti i testi"),
     what: l("Jedno pole przeszukuje stronę, panel, artykuły, rzeczy, ustawienia, raporty i odczyty. Przy każdym zdaniu: język, tłumaczenia, strony, na których je widać, i przycisk zmiany.", "One field searches the site, dashboard, articles, pieces, settings, reports and readings. With every sentence: language, translations, the pages that show it and the button to change it.", "Un solo campo cerca nel sito, nel pannello, negli articoli, nei capi, nelle impostazioni, nei report e nelle letture. Per ogni frase: lingua, traduzioni, pagine dove si vede e pulsante per cambiarla."),

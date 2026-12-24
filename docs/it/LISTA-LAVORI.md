@@ -92,8 +92,8 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 24. Mini corso di numerologia in sette lezioni
 25. Nome di nascita contro nome attuale
 26. Domande guidate della matrice salvate nel diario
-27. 👍 (sì del 23/12) Modalità lezione della matrice
-28. 👍 (sì del 23/12) «Chiedi alla carta»
+27. ✅ (fatto 24/12) Modalità lezione della matrice
+28. ✅ (fatto 24/12) «Chiedi alla carta»
 29. Musica d'atmosfera, spenta di partenza
 30. ✅ (24/12) Popup di benvenuto con il calcolo di Venere
 31. ✅ Transizioni più fluide fra le pagine (fatta il 23/12 sera con gli effetti nuovi)
@@ -112,11 +112,11 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 41. 👍 (sì del 23/12) Outfit del giorno dai capi del tuo armadio
 42. 👍 (sì del 23/12) Promemoria all'ora che scegli tu
 43. Carta del giorno con notifica
-44. 👍 (sì del 23/12) Modalità «una mano»
+44. ✅ (fatto 24/12) Modalità «una mano»
 
 ### Report e letture
 
-45. 👍 (sì del 23/12) Ascoltare il report a voce
+45. ✅ (fatto 24/12) Ascoltare il report a voce
 46. 👍 (sì del 23/12) Domande su un paragrafo del report, a Venus Point
 47. 👍 (sì del 23/12) Edizione stampata del report
 48. Rifare lo stesso report ogni anno con lo sconto

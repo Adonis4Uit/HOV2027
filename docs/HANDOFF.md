@@ -2961,3 +2961,12 @@ virgo	21.5	Brigitte Bardot	1934-09-28
   - 19 `/venus/two-minutes`: `components/venus/TwoMinutes.tsx`, texts `TwoMinutes`. Switch `twoMinutes`.
   - 30 `components/venus/WelcomeVenus.tsx` in the site layout, texts `Welcome`, storage key `hov.welcome` (when closed, 30 days). Switch `welcomeVenus`.
 - 24/12, idea 53 DONE: `scripts/text-index.mjs` (build step, writes `src/lib/text-index.json`, ignored by git: run it by hand before `tsc` on a fresh clone), `lib/text-search.ts`, `GET /api/admin/textsearch`, `components/admin/TextSearch.tsx` in Admin > Content > `?tab=search`; last line of the dashboard search. Tried with the public data; reports and readings need his account (rights by role).
+
+**24/12 — ideas 27, 28, 44, 45 (no database change).**
+- 27 `components/matrix/MatrixLesson.tsx` (`/matrix#lesson`, switch `matrixLesson`, texts `MatrixLesson`): ten steps, the sums come from `matrixPro`.
+- 28 `components/tarot/AskCard.tsx` + `lib/card-talk.ts` (`/tarot#ask`, switch `askCard`): the subject of a typed question is guessed from
+  words (`WORDS`); answers = energies + tarot style/shadow. No AI, nothing sent. Not yet in the HOV APP.
+- 45 `components/reports/ReportListen.tsx` inside `ReportView` (site and app, switch `reportListen`): speechSynthesis in pieces of ~200 characters.
+- 44 `components/layout/HandMode.tsx`: choice in Reading comfort (`hov.hand` in localStorage, only after the visitor picks it), CSS `data-pulled`. No feature switch: off until chosen.
+- Tried at 390 and 1280 px without page errors. NOT tried: the spoken voice (the test browser has none), a real phone.
+- Next: 21 (pages of the aspects), then the ideas that need the database (ask the owner first): 33, 42, 46, 51, 52, 56.

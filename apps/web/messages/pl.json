@@ -10391,7 +10391,9 @@
     "tree": "Drzewo matrycy",
     "globe": "Szlaki tkanin",
     "chandelier": "Żyrandol planet",
-    "book": "Książka pop-up"
+    "book": "Książka pop-up",
+    "ask": "Zapytaj kartę",
+    "lesson": "Lekcja"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -12592,5 +12594,91 @@
     "privacy": "Data służy tylko do obliczenia. Nie zapisujemy jej na serwerze.",
     "bad": "Sprawdź datę.",
     "wait": "Liczę…"
+  },
+  "Listen": {
+    "title": "Posłuchaj raportu",
+    "lead": "Czyta go głos Twojego telefonu lub komputera, nic nie wysyłamy.",
+    "play": "Słuchaj",
+    "pause": "Pauza",
+    "resume": "Dalej",
+    "stop": "Zakończ",
+    "prev": "Poprzednia część",
+    "next": "Następna część",
+    "speed": "Tempo",
+    "voice": "Głos",
+    "part": "Część {n} z {total}",
+    "noVoice": "Na tym urządzeniu nie ma głosu w języku raportu, więc może brzmieć inaczej."
+  },
+  "AskCard": {
+    "title": "Zapytaj kartę",
+    "lead": "Wyciągnij jedną kartę i zadaj jej pytania. Odpowiada swoimi słowami: miłość, praca, styl, to, czego unikać.",
+    "draw": "Wyciągnij kartę",
+    "again": "Inna karta",
+    "ph": "Napisz pytanie, na przykład: co założyć na rozmowę?",
+    "ask": "Zapytaj",
+    "you": "Ty",
+    "q": {
+      "day": "Co mówisz mi dziś?",
+      "love": "A w miłości?",
+      "work": "A w pracy i pieniądzach?",
+      "style": "Co mam założyć?",
+      "avoid": "Czego unikać?",
+      "phrase": "Daj mi zdanie na drogę"
+    },
+    "more": "Weź to jako inspirację, nie jako wyrocznię.",
+    "openers": {
+      "day": "Dziś niosę Ci to:",
+      "love": "W miłości mówię tak:",
+      "work": "W pracy szukaj tego:",
+      "style": "Na sobie poczuj to:",
+      "avoid": "Uważaj na jedno:",
+      "phrase": "Powtarzaj:"
+    }
+  },
+  "MatrixLesson": {
+    "title": "Lekcja: jak powstaje Twoja matryca",
+    "lead": "Dziesięć kroków z Twoją datą. Przy każdym widzisz rachunek i sens, więc możesz sprawdzić go z książką.",
+    "date": "Data urodzenia",
+    "start": "Zacznij lekcję",
+    "prev": "Wstecz",
+    "next": "Dalej",
+    "end": "Od początku",
+    "step": "Krok {n} z {total}",
+    "rule": "Zasada",
+    "yours": "U Ciebie",
+    "example": "Przykład: 23 czerwca 1992. Wpisz swoją datę.",
+    "rules": {
+      "A": "Dzień urodzenia. Powyżej 22 dodajesz cyfry.",
+      "B": "Miesiąc urodzenia.",
+      "C": "Suma cyfr roku.",
+      "D": "Dzień + miesiąc + rok.",
+      "E": "Suma czterech rogów: środek matrycy.",
+      "F": "Sąsiednie rogi dodane do siebie: linia ojca (góra lewo i dół prawo) i matki (góra prawo i dół lewo).",
+      "money": "Rok + środek, a potem ten wynik + równowaga.",
+      "love": "Dolny róg + środek, a potem ten wynik + równowaga.",
+      "personal": "Niebo (miesiąc + dolny róg) + ziemia (dzień + rok). Do około 40 lat.",
+      "social": "Linia ojca + linia matki. Od 40 do 60 lat. Dodane do osobistego daje cel duchowy."
+    },
+    "names": {
+      "A": "Portret: jak widzą Cię inni",
+      "B": "Talent",
+      "C": "Sprawy materialne",
+      "D": "Karmiczny ogon: lekcja",
+      "E": "Środek: strefa komfortu",
+      "F": "Przodkowie: cztery rogi rodu",
+      "money": "Punkt pieniędzy",
+      "love": "Punkt miłości",
+      "personal": "Cel osobisty",
+      "social": "Cel społeczny i duchowy"
+    }
+  },
+  "HandMode": {
+    "label": "Tryb jednej ręki",
+    "off": "Wyłączony",
+    "left": "Lewa",
+    "right": "Prawa",
+    "hint": "Mały uchwyt z boku zsuwa górę strony na dół, w zasięg kciuka.",
+    "pull": "Zsuń górę strony",
+    "back": "Wróć"
   }
 }

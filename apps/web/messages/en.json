@@ -10391,7 +10391,9 @@
     "tree": "Matrix tree",
     "globe": "Ways of the fabrics",
     "chandelier": "Planet chandelier",
-    "book": "Pop-up book"
+    "book": "Pop-up book",
+    "ask": "Ask the card",
+    "lesson": "Lesson"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -12592,5 +12594,91 @@
     "privacy": "We use the date only for this calculation. We don't save it on our server.",
     "bad": "Check the date.",
     "wait": "Working it out…"
+  },
+  "Listen": {
+    "title": "Listen to the report",
+    "lead": "Your phone or computer reads it aloud, nothing is sent anywhere.",
+    "play": "Listen",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "prev": "Previous part",
+    "next": "Next part",
+    "speed": "Speed",
+    "voice": "Voice",
+    "part": "Part {n} of {total}",
+    "noVoice": "This device has no voice in the language of the report, so it may sound odd."
+  },
+  "AskCard": {
+    "title": "Ask the card",
+    "lead": "Draw one card and ask it questions. It answers in its own words: love, work, style, what to avoid.",
+    "draw": "Draw a card",
+    "again": "Another card",
+    "ph": "Write a question, for example: what do I wear to the interview?",
+    "ask": "Ask",
+    "you": "You",
+    "q": {
+      "day": "What do you tell me today?",
+      "love": "And in love?",
+      "work": "And at work and with money?",
+      "style": "What should I wear?",
+      "avoid": "What should I avoid?",
+      "phrase": "Give me a sentence to carry"
+    },
+    "more": "Take it as inspiration, not as an oracle.",
+    "openers": {
+      "day": "Today I bring you this:",
+      "love": "In love I say this:",
+      "work": "At work look for this:",
+      "style": "On you, feel this:",
+      "avoid": "Watch out for one thing:",
+      "phrase": "Repeat:"
+    }
+  },
+  "MatrixLesson": {
+    "title": "Lesson: how your matrix is made",
+    "lead": "Ten steps with your own date. With each you see the sum and its meaning, so you can check it against a book.",
+    "date": "Date of birth",
+    "start": "Start the lesson",
+    "prev": "Back",
+    "next": "Next",
+    "end": "Start again",
+    "step": "Step {n} of {total}",
+    "rule": "The rule",
+    "yours": "For you",
+    "example": "Example: 23 June 1992. Type your own date.",
+    "rules": {
+      "A": "The day of birth. Above 22 you add the digits.",
+      "B": "The month of birth.",
+      "C": "The sum of the digits of the year.",
+      "D": "Day + month + year.",
+      "E": "The sum of the four corners: the centre of the matrix.",
+      "F": "Neighbouring corners added together: the father's line (top left and bottom right) and the mother's (top right and bottom left).",
+      "money": "Year + centre, then that result + the balance.",
+      "love": "Bottom corner + centre, then that result + the balance.",
+      "personal": "Sky (month + bottom corner) + earth (day + year). Until about 40.",
+      "social": "The father's line + the mother's line. From 40 to 60. Added to the personal one it gives the spiritual purpose."
+    },
+    "names": {
+      "A": "Portrait: how others see you",
+      "B": "Talent",
+      "C": "Material matters",
+      "D": "Karmic tail: the lesson",
+      "E": "Centre: comfort zone",
+      "F": "Ancestors: the four corners of the family",
+      "money": "Money point",
+      "love": "Love point",
+      "personal": "Personal purpose",
+      "social": "Social and spiritual purpose"
+    }
+  },
+  "HandMode": {
+    "label": "One-hand mode",
+    "off": "Off",
+    "left": "Left",
+    "right": "Right",
+    "hint": "A small handle at the side brings the top of the page down to your thumb.",
+    "pull": "Bring the top down",
+    "back": "Put it back"
   }
 }

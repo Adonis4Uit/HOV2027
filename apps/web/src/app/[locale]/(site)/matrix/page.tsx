@@ -3,6 +3,7 @@ import { MatrixPoster } from "@/components/matrix/MatrixPoster";
 import { KindMatrix } from "@/components/matrix/KindMatrix";
 import { LoveYear } from "@/components/matrix/LoveYear";
 import { getSettings, sectionOn } from "@/lib/settings";
+import { MatrixLesson } from "@/components/matrix/MatrixLesson";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
 import { ShadowCard } from "@/components/play/ShadowCard";
 import { OracleNav } from "@/components/oracle/OracleNav";
@@ -41,7 +42,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const pro = await sectionOn("matrixPro");
   const tn = await getTranslations("PageNav");
   const f = (await getSettings()).features;
-  const chapters = ([["calc", true], ["pro", pro], ["year", true], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["tree", f.matrixTree !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
+  const chapters = ([["calc", true], ["pro", pro], ["lesson", f.matrixLesson !== false], ["year", true], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["tree", f.matrixTree !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
     <>
       <PageHero page="matrix" image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
@@ -62,6 +63,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
           <MatrixPro />
         </section>
       )}
+      {f.matrixLesson !== false && <section id="lesson" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><MatrixLesson /></section>}
       <section id="year" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <YearArcanum cover={(await getUiMedia())["decor.year"]} />
       </section>

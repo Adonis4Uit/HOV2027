@@ -10391,7 +10391,9 @@
     "tree": "Albero della matrice",
     "globe": "La via dei tessuti",
     "chandelier": "Lampadario dei pianeti",
-    "book": "Libro pop-up"
+    "book": "Libro pop-up",
+    "ask": "Chiedi alla carta",
+    "lesson": "Lezione"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -12592,5 +12594,91 @@
     "privacy": "Usiamo la data solo per questo calcolo. Non la salviamo sul server.",
     "bad": "Controlla la data.",
     "wait": "Calcolo…"
+  },
+  "Listen": {
+    "title": "Ascolta il report",
+    "lead": "Lo legge la voce del tuo telefono o computer, non inviamo nulla.",
+    "play": "Ascolta",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "stop": "Ferma",
+    "prev": "Parte precedente",
+    "next": "Parte successiva",
+    "speed": "Velocità",
+    "voice": "Voce",
+    "part": "Parte {n} di {total}",
+    "noVoice": "Su questo dispositivo manca una voce nella lingua del report, quindi può suonare strana."
+  },
+  "AskCard": {
+    "title": "Chiedi alla carta",
+    "lead": "Pesca una carta e falle le tue domande. Risponde con le sue parole: amore, lavoro, stile, che cosa evitare.",
+    "draw": "Pesca una carta",
+    "again": "Un'altra carta",
+    "ph": "Scrivi una domanda, per esempio: che cosa metto al colloquio?",
+    "ask": "Chiedi",
+    "you": "Tu",
+    "q": {
+      "day": "Che cosa mi dici oggi?",
+      "love": "E in amore?",
+      "work": "E nel lavoro e nei soldi?",
+      "style": "Che cosa mi metto?",
+      "avoid": "Che cosa devo evitare?",
+      "phrase": "Dammi una frase da portare con me"
+    },
+    "more": "Prendilo come ispirazione, non come una sentenza.",
+    "openers": {
+      "day": "Oggi ti porto questo:",
+      "love": "In amore dico così:",
+      "work": "Nel lavoro cerca questo:",
+      "style": "Addosso, senti questo:",
+      "avoid": "Attenta a una cosa:",
+      "phrase": "Ripeti:"
+    }
+  },
+  "MatrixLesson": {
+    "title": "Lezione: come nasce la tua matrice",
+    "lead": "Dieci passi con la tua data. A ogni passo vedi il conto e il significato, così puoi controllarlo con un libro.",
+    "date": "Data di nascita",
+    "start": "Comincia la lezione",
+    "prev": "Indietro",
+    "next": "Avanti",
+    "end": "Ricomincia",
+    "step": "Passo {n} di {total}",
+    "rule": "La regola",
+    "yours": "Nel tuo caso",
+    "example": "Esempio: 23 giugno 1992. Scrivi la tua data.",
+    "rules": {
+      "A": "Il giorno di nascita. Sopra il 22 si sommano le cifre.",
+      "B": "Il mese di nascita.",
+      "C": "La somma delle cifre dell'anno.",
+      "D": "Giorno + mese + anno.",
+      "E": "La somma dei quattro angoli: il centro della matrice.",
+      "F": "Gli angoli vicini sommati: la linea del padre (in alto a sinistra e in basso a destra) e della madre (in alto a destra e in basso a sinistra).",
+      "money": "Anno + centro, poi quel risultato + l'equilibrio.",
+      "love": "Angolo in basso + centro, poi quel risultato + l'equilibrio.",
+      "personal": "Cielo (mese + angolo in basso) + terra (giorno + anno). Fino a circa 40 anni.",
+      "social": "Linea del padre + linea della madre. Dai 40 ai 60 anni. Sommato a quello personale dà lo scopo spirituale."
+    },
+    "names": {
+      "A": "Ritratto: come ti vedono gli altri",
+      "B": "Talento",
+      "C": "Le cose materiali",
+      "D": "Coda karmica: la lezione",
+      "E": "Centro: zona di comfort",
+      "F": "Gli antenati: i quattro angoli della famiglia",
+      "money": "Il punto del denaro",
+      "love": "Il punto dell'amore",
+      "personal": "Scopo personale",
+      "social": "Scopo sociale e spirituale"
+    }
+  },
+  "HandMode": {
+    "label": "Modalità una mano",
+    "off": "Spenta",
+    "left": "Sinistra",
+    "right": "Destra",
+    "hint": "Una piccola maniglia sul lato porta giù la parte alta della pagina, a portata di pollice.",
+    "pull": "Porta giù la parte alta",
+    "back": "Rimetti a posto"
   }
 }

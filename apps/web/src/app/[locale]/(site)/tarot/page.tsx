@@ -15,6 +15,8 @@ import { LearnCard } from "@/components/play/LearnCard";
 import { ScratchMoon } from "@/components/oracle/ScratchMoon";
 import { TwoCards } from "@/components/tarot/TwoCards";
 import { ThemeSpreads } from "@/components/tarot/ThemeSpreads";
+import { AskCard } from "@/components/tarot/AskCard";
+import { cardTalk } from "@/lib/card-talk";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { HubTiles } from "@/components/ui/HubTiles";
@@ -56,8 +58,9 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <OracleNav current="/tarot" />
-      {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), "yesno", ...(f.labyrinth !== false ? ["labyrinth"] : []), "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(f.nightSpread !== false ? ["night"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["compare"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
+      {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", ...(f.askCard !== false ? ["ask"] : []), "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), "yesno", ...(f.labyrinth !== false ? ["labyrinth"] : []), "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(f.nightSpread !== false ? ["night"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["compare"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
       <TarotDeck signs={signs} />
+      {f.askCard !== false && <section id="ask" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><AskCard talk={await cardTalk(locale)} /></section>}
 
       {learn && <section id="learn" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SiteDeck><LearnCard /></SiteDeck></section>}
       {dome && <section id="dome" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SiteDeck><CardDome /></SiteDeck></section>}

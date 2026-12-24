@@ -1128,3 +1128,12 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 @keyframes hov-two-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 .hov-wv { animation: hov-two-up .6s var(--hov-ease, ease) both; }
 @media (prefers-reduced-motion: reduce) { .hov-two-in, .hov-wv { animation: none; } }
+
+/* One-hand mode: the top of the page comes down to the thumb for a moment (components/layout/HandMode.tsx). */
+@media (max-width: 767px) {
+  #hov-header, main[data-shop] { transition: translate .45s var(--hov-ease, ease); }
+  html[data-pulled] #hov-header, html[data-pulled] main[data-shop] { translate: 0 44svh; }
+}
+.hov-askcard { animation: hov-askcard .9s var(--hov-ease, ease) both; }
+@keyframes hov-askcard { from { transform: rotateY(180deg) scale(.92); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hov-askcard { animation: none; } }

@@ -3,6 +3,8 @@
  * One report of the member (gen_orders row): follows the writing (the page reads the row again every few seconds),
  * shows the text with its "## " headings, saves it as PDF, copies or shares it, and asks for a review when ready.
  */
+import { useFeature } from "@/components/ui/SiteUi";
+import { ReportListen } from "./ReportListen";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -137,7 +139,7 @@ export async function reportPdf(o: GenOrder, kicker: string, locale: string, ban
 
 export function ReportView({ id, initial, app = false, kicker, aiLabel = true, banner, signs, look, art, arts, pics: picsIn, picSrc, eta, curtain = true }: { id: string; /** The velvet curtain that opens on the cover the first time (Admin › Features). */ curtain?: boolean; /** Minutes shown while it is written (Admin › reports › Recovery rules). */ eta?: [number, number]; initial: GenOrder | null; app?: boolean; /** HOV APP: the order is read in the browser, so the small pictures are worked out here from these sources. */ picSrc?: { ui: Record<string, string>; emblems: Record<string, string> }; kicker: string; aiLabel?: boolean; banner?: string | null; signs?: Record<string, string>; look?: GenLook; art?: string | null; /** Product → picture (the HOV APP, which loads the order in the browser). */ arts?: Record<string, string>; pics?: ReportPic[] }) {
   const t = useTranslations("Reports");
-  const tl = useTranslations("Legal");
+  const tl = useTranslations("Legal"), listen = useFeature("reportListen");
   const locale = useLocale();
   const [o, setO] = useState<GenOrder | null>(initial);
   // Small pictures in the text: given by the site page (worked out on the server), or worked out here in the app.
@@ -279,6 +281,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
           ); })()}
           {(() => { const v = reportVisuals(o, locale, signs, kicker, look); return (
             <>
+              {listen && <ReportListen blocks={splitBlocks(o.body)} lang={o.lang || locale} app={app} />}
               <ReportToc text={o.body} app={app} label={t("toc")} />
               <ReportBody text={o.body} app={app} pics={look?.inText === false || (o.layout as { inText?: boolean } | null)?.inText === false ? [] : pics} middle={v.chart ? <ReportChart svg={v.chart.svg} caption={v.chart.caption} /> : undefined} explain={look?.explain === false ? undefined : (part) => genExplain(o.id, part)} explainL={{ btn: t("explain"), busy: t("explainBusy"), fail: t("explainFail"), limit: t("explainLimit"), close: t("explainClose") }} />
               {v.banner && <ReportClosing banner={banner ?? null} />}

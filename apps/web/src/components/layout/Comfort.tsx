@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
+import { HandChoice } from "./HandMode";
 
 export type Comfort = { size: 0 | 1 | 2 | 3; contrast: boolean; motion: boolean; readable: boolean; links: boolean; spacing: boolean };
 const DEF: Comfort = { size: 0, contrast: false, motion: false, readable: false, links: false, spacing: false };
@@ -87,6 +88,7 @@ export function ComfortButton({ labels, className }: { labels: Labels; className
                 <Row k="readable" label={labels.readable} />
                 <Row k="links" label={labels.links} />
                 <Row k="spacing" label={labels.spacing} />
+                <HandChoice />
               </div>
               <p className="mt-4 text-xs text-muted">{labels.note}</p>
               <button type="button" onClick={() => update(DEF)} className="mt-5 h-11 w-full rounded-full border border-current/20 text-xs tracking-[0.14em] uppercase">{labels.reset}</button>
