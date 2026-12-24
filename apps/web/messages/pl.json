@@ -6662,6 +6662,10 @@
           "t": "Looki Wenus",
           "s": "Okazje, pory roku, kapsuła 12 rzeczy, dodatki, dla niego."
         },
+        "lookmachine": {
+          "t": "Maszyna looków",
+          "s": "Trzy bębny, dwanaście rzeczy Twojej Wenus: zakręć, zatrzymaj, zapisz."
+        },
         "venusbeauty": {
           "t": "Uroda i prezencja",
           "s": "Punkt ciała, który warto pokazać, makijaż w pięć minut, włosy, paznokcie, pozy do zdjęć i jak wejść do pokoju."
@@ -15460,5 +15464,91 @@
       "challenge": "Nowe imię ciągnie w inną stronę: dobre na zmianę.",
       "neutral": "Imiona idą obok siebie, bez napięć."
     }
+  },
+  "Face": {
+    "title": "Zdjęcie profilu",
+    "lead": "Wybierz złoty medalion znaku, własne zdjęcie albo inicjał. Zobaczysz je w nagłówku strony, w menu i w HOV APP.",
+    "leadPhoto": "Wybierz własne zdjęcie albo inicjał. Zobaczysz je w nagłówku strony, w menu i w HOV APP.",
+    "signs": "Medaliony znaków",
+    "yours": "Twoja Wenus",
+    "colour": "Kolor tła",
+    "bg": {
+      "night": "Noc",
+      "ivory": "Kość słoniowa",
+      "wine": "Wino",
+      "blue": "Granat",
+      "own": "Kolory znaku"
+    },
+    "initial": "Tylko inicjał",
+    "save": "Zapisz zdjęcie",
+    "salon": "Użyj też w Salonie",
+    "fail": "Nie udało się zapisać. Spróbuj jeszcze raz za chwilę.",
+    "or": "Albo medalion znaku zamiast zdjęcia"
+  },
+  "LookMachine": {
+    "metaTitle": "Maszyna looków",
+    "metaDescription": "Trzy bębny z dwunastoma rzeczami Twojej Wenus: pociągnij dźwignię i znajdź cały look. Zatrzymaj jedną rzecz, zakręć resztą, zapisz to, co Ci się podoba.",
+    "title": "Maszyna looków",
+    "lead": "Pociągnij dźwignię, a Twoja Wenus ubierze się sama. Coś Ci się podoba? Zatrzymaj to i zakręć resztą.",
+    "pick": "Która Wenus?",
+    "venusIn": "Wenus w znaku {sign}",
+    "mine": "Moja szafa",
+    "toMine": "Zakręć moimi ubraniami",
+    "toCapsule": "Wróć do ubrań Wenus",
+    "needMore": "Chcesz zakręcić swoimi ubraniami? Dodaj je do szafy",
+    "reel": {
+      "0": "Góra",
+      "1": "Dół, sukienka",
+      "2": "Detal"
+    },
+    "next": "{x}: następna rzecz",
+    "prev": "{x}: poprzednia rzecz",
+    "hold": "Zatrzymaj",
+    "held": "Zostaje",
+    "spin": "Pociągnij dźwignię",
+    "spinning": "Kręci się…",
+    "again": "Jeszcze raz",
+    "count": "Look {n} z {all}",
+    "mood": {
+      "trio": {
+        "t": "Trójka Wenus",
+        "x": "Trzy rzeczy, jeden kolor. Nic więcej nie trzeba: resztę zrobią tkaniny."
+      },
+      "calm": {
+        "t": "Wszystko po cichu",
+        "x": "Trzy spokojne tony. Tu mówi tkanina: wybierz najpiękniejszą, jaką masz."
+      },
+      "accent": {
+        "t": "Jeden głos",
+        "x": "Jeden kolor śpiewa, dwa pozostałe słuchają. Niech będzie jedyny, także w makijażu."
+      },
+      "tone": {
+        "t": "Ton w ton",
+        "x": "Kolory z jednej rodziny. Zmieniaj tkaninę z rzeczy na rzecz, a look nabierze głębi."
+      },
+      "contrast": {
+        "t": "Zwrot akcji",
+        "x": "Dwa przeciwne kolory rozświetlają się nawzajem. Biżuteria i włosy niech będą proste."
+      },
+      "voices": {
+        "t": "Trzy głosy",
+        "x": "Różne kolory, które ze sobą rozmawiają. Powtórz jeden z nich w małym detalu i wszystko się zgadza."
+      }
+    },
+    "note": {
+      "dressTop": "Do sukienki górę noś rozpiętą albo zawiązaną w talii.",
+      "dressOuter": "Sukienka i okrycie: niech widać cały dekolt sukienki.",
+      "outer": "Pod okryciem wystarczy gładki top w najjaśniejszym z trzech kolorów."
+    },
+    "save": "Zapisz",
+    "saved": "Zapisany",
+    "share": "Udostępnij",
+    "picture": "Pobierz",
+    "shop": "Szukaj takich rzeczy w butiku",
+    "capsule": "Wszystkie dwanaście rzeczy Wenus w znaku {sign}",
+    "savedT": "Looki, które zostawiasz",
+    "savedX": "Zostają na tym urządzeniu. Dotknij jednego, żeby wrócił na bębny.",
+    "remove": "Usuń ten look",
+    "door": "Zakręć nimi w maszynie looków"
   }
 }

@@ -1,4 +1,6 @@
 "use client";
+import { EmblemChoice } from "@/components/account/FacePicker";
+import { useFeature } from "@/components/ui/SiteUi";
 import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -17,6 +19,8 @@ export function ProfileEditor({ m }: { m: Member }) {
   const [f, setF] = useState({ handle: m.handle, display_name: m.display_name, bio: m.bio ?? "", visible: m.visible, show_purchases: m.show_purchases, show_signs: m.show_signs ?? true, avatar_url: m.avatar_url, cover_url: m.cover_url });
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const tf = useTranslations("Face");
+  const emblems = useFeature("signFace");
   const upload = async (file: File | undefined, kind: "avatar" | "cover") => {
     if (!file) return;
     setBusy(true);
@@ -46,6 +50,7 @@ export function ProfileEditor({ m }: { m: Member }) {
           <span className="relative -mt-12 rounded-full ring-4 ring-bg"><Avatar src={f.avatar_url} name={f.display_name} size={96} /></span>
         </div>
         <div className="grid gap-5 border-t border-hairline px-6 py-5 sm:grid-cols-2">{(["avatar", "cover"] as const).map((k) => <div key={k}><p className="mb-2 text-[15px]">{t(k)}</p><PhotoButtons disabled={busy} selfie={k === "avatar"} onFiles={(x) => void upload(x[0], k)} /></div>)}</div>
+        {emblems && <div className="border-t border-hairline px-6 py-6"><p className="mb-4 text-[15px]">{tf("or")}</p><EmblemChoice value={f.avatar_url} venus={m.venus_sign} onPick={(v) => setF((p) => ({ ...p, avatar_url: v }))} /></div>}
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block">

@@ -1,18 +1,23 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FacePicker } from "@/components/account/FacePicker";
 import { SettingsForm } from "@/components/account/SettingsForm";
 import { TarotDeckChoice } from "@/components/account/TarotDeckChoice";
 import { MyData } from "@/components/account/MyData";
 import { Panel } from "@/components/account/ui";
 import { MyTestMoney } from "@/components/admin/MyTestMoney";
+import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
 
 export default async function SettingsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { user, profile } = await getSession();
+  const { supabase: sb, user, profile } = await getSession();
+  const [tf, set] = await Promise.all([getTranslations("Face"), getSettings()]);
+  const salon = !!user && !!set.sections.community && !!(await sb.from("community_profiles").select("id").eq("id", user.id).maybeSingle()).data;
   const [t, tm, td] = await Promise.all([getTranslations("Account.settings"), getTranslations("MyData"), getTranslations("DeckChoice")]);
   return (
     <>
+    <div id="face" className="scroll-mt-32"><Panel title={tf("title")} className="mb-6"><FacePicker salon={salon} /></Panel></div>
     <Panel title={t("title")}>
       <SettingsForm
         email={user?.email ?? ""}

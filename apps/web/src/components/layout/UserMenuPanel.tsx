@@ -1,4 +1,5 @@
 "use client";
+import { MyFace } from "@/components/ui/Face";
 import { TestReturn } from "@/components/admin/TestReturn";
 import type { Sign } from "@hov/astro/zodiac";
 import { Icon, type IconName, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -54,7 +55,7 @@ export function UserMenuPanel({
     <div style={{ fontSize: menu.size }}>
       {menu.head && (
         <div className="flex items-center gap-3 border-b border-hairline p-4">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink font-display text-lg text-bg">{initial}</span>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink font-display text-lg text-bg">{preview ? initial : <MyFace sizes="48px">{initial}</MyFace>}</span>
           <div className="min-w-0">
             <p className="truncate font-display text-lg leading-tight">{name}</p>
             {(menu.role || (menu.sign && venus)) && (

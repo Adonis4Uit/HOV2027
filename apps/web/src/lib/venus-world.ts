@@ -15,6 +15,7 @@ export const VENUS_MAIN: VenusLink[] = [
   { href: "/calculator", icon: "calculator", label: l("Oblicz swoją Wenus", "Find your Venus", "Calcola la tua Venere") },
   { href: "/portrait", icon: "ascendant", label: l("Twój portret", "Your portrait", "Il tuo ritratto") },
   { href: "/venus/looks", icon: "shop", label: l("Looki Wenus", "The looks of Venus", "I look di Venere") },
+  { href: "/venus/machine", icon: "star", label: l("Maszyna looków", "The look machine", "La macchina dei look") },
   { href: "/venus/lookbook", icon: "camera", label: l("Lookbook", "Lookbook", "Lookbook") },
   { href: "/venus/beauty", icon: "eye", label: l("Uroda i prezencja", "Beauty and presence", "Bellezza e presenza") },
   { href: "/venus/school", icon: "journal", label: l("Szkoła Wenus", "The school of Venus", "La scuola di Venere") },

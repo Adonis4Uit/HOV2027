@@ -1,10 +1,13 @@
+import { EmblemFace } from "@/components/ui/Face";
 import { cn } from "@/lib/cn";
+import { parseFace } from "@/lib/face";
 
 /** A member's picture, or their initial on the house gradient; a gold ring for staff. */
 export function Avatar({ src, name, size = 40, className, ring }: { src?: string | null; name: string; size?: number; className?: string; ring?: boolean }) {
+  const e = parseFace(src);
   return (
     <span className={cn("relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_30%_25%,#F3E3BC,#C9A46A_45%,#6E2340)] font-display text-[#0C0B0D]", ring && "ring-2 ring-gold ring-offset-2 ring-offset-bg", className)} style={{ width: size, height: size, fontSize: size * 0.42 }}>
-      {src ? (
+      {e ? <EmblemFace {...e} sizes={`${size}px`} /> : src ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
       ) : (

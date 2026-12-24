@@ -8,6 +8,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { useSiteUi } from "@/components/ui/SiteUi";
+import { MyFace } from "@/components/ui/Face";
 import { USER_MENU_DEFAULT } from "@/lib/user-menu";
 import { UserMenuPanel } from "./UserMenuPanel";
 
@@ -52,7 +53,7 @@ export function AccountMenu() {
         onClick={() => setOpen((v) => !v)}
         className="group relative ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-gold sm:ml-0 sm:h-9 sm:w-9 font-display text-[15px] text-gold transition-colors hover:bg-gold hover:text-bg"
       >
-        {initial}
+        <MyFace sizes="40px">{initial}</MyFace>
         {venus && (
           <span className="absolute -right-1 -bottom-1 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-bg ring-2 ring-bg">
             <Icon name={ZODIAC_ICONS[venus]} className="h-2.5 w-2.5" />

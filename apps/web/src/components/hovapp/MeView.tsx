@@ -1,4 +1,6 @@
 "use client";
+import { FacePicker } from "@/components/account/FacePicker";
+import { MyFace } from "@/components/ui/Face";
 import { TarotDeckChoice } from "@/components/account/TarotDeckChoice";
 import { SiteBanner } from "./SiteBanner";
 import { TestReturn } from "@/components/admin/TestReturn";
@@ -42,7 +44,8 @@ export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: Wa
   const { skins, skinPicker, current, setSkin, resetSkin, skin: houseSkin } = useAppConfig();
   const [cur] = useCurrency(plans.geo !== false, !!plans.eur);
   const name = profile?.full_name || t("guest");
-  const face = <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--app-orb1),var(--app-orb2)_60%,var(--app-orb3))] font-display text-2xl text-[color:var(--app-glow)] shadow-[0_0_30px_rgb(var(--app-halo)/.5)]">{name[0]}</span>;
+  const tf = useTranslations("Face");
+  const face = <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--app-orb1),var(--app-orb2)_60%,var(--app-orb3))] font-display text-2xl text-[color:var(--app-glow)] shadow-[0_0_30px_rgb(var(--app-halo)/.5)]"><MyFace sizes="64px">{name[0]}</MyFace></span>;
   return (
     <div className="space-y-8">
       <TestReturn variant="card" app />
@@ -80,6 +83,12 @@ export function MeView({ plans, readings, pay, moonSign: made, at }: { plans: Wa
         </div>
       </section>
 
+      {user && (
+        <details id="face" className="group scroll-mt-24 rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-display text-xl [&::-webkit-details-marker]:hidden">{tf("title")}<span aria-hidden className="transition-transform group-open:rotate-90">→</span></summary>
+          <div className="mt-5"><FacePicker app /></div>
+        </details>
+      )}
       <AppTodo />
       <Badges />
       <WidgetLink />

@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { MyFace } from "@/components/ui/Face";
 import { useLocale, useTranslations } from "next-intl";
 import { AppInstall } from "./AppInstall";
 import { Suspense, type CSSProperties } from "react";
@@ -65,7 +66,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
   );
   const me = (
     <Link href="/hovapp/me" aria-label={t("tabs.me")} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 font-display text-sm">
-      {first ? first[0] : <Icon name="account" className="h-4 w-4" />}
+      <MyFace sizes="40px">{first ? first[0] : <Icon name="account" className="h-4 w-4" />}</MyFace>
     </Link>
   );
   const more = (

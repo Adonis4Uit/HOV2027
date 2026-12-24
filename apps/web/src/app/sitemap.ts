@@ -47,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("tarot")) for (const s of SUITS) for (const r of RANKS) paths.push({ p: `/tarot/${minorSlug(s, r)}`, prio: 0.4, freq: "monthly" });
   if (on("venus")) paths.push({ p: "/venus/style", prio: 0.8, freq: "monthly" }, { p: "/venus/famous", prio: 0.7, freq: "monthly" }, { p: "/venus/two-minutes", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusLooks !== false) paths.push({ p: "/venus/looks", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/venus/${s}/looks`, prio: 0.6, freq: "monthly" as const })));
+  if (on("venus") && settings.features.lookMachine !== false) paths.push({ p: "/venus/machine", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusLookbook !== false) paths.push({ p: "/venus/lookbook", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusBeauty !== false) paths.push({ p: "/venus/beauty", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/venus/${s}/beauty`, prio: 0.6, freq: "monthly" as const })));
   if (on("numerology") && settings.features.numbersCourse !== false) paths.push({ p: "/numerology/course", prio: 0.7, freq: "monthly" });

@@ -6662,6 +6662,10 @@
           "t": "I look di Venere",
           "s": "Occasioni, stagioni, capsula di 12 capi, accessori, per lui."
         },
+        "lookmachine": {
+          "t": "Macchina dei look",
+          "s": "Tre rulli, dodici capi della tua Venere: gira, blocca, salva."
+        },
         "venusbeauty": {
           "t": "Bellezza e presenza",
           "s": "Il punto del corpo da mostrare, il trucco in cinque minuti, capelli, unghie, pose per le foto e come entrare in una stanza."
@@ -15460,5 +15464,91 @@
       "challenge": "Il nome nuovo tira da un'altra parte: buono per un cambiamento.",
       "neutral": "I due nomi camminano fianco a fianco, senza tensioni."
     }
+  },
+  "Face": {
+    "title": "Foto del profilo",
+    "lead": "Scegli il medaglione d'oro di un segno, una tua foto o la tua iniziale. La vedi in alto nel sito, nel menu e nella HOV APP.",
+    "leadPhoto": "Scegli una tua foto o la tua iniziale. La vedi in alto nel sito, nel menu e nella HOV APP.",
+    "signs": "Medaglioni dei segni",
+    "yours": "La tua Venere",
+    "colour": "Colore dello sfondo",
+    "bg": {
+      "night": "Notte",
+      "ivory": "Avorio",
+      "wine": "Vino",
+      "blue": "Blu notte",
+      "own": "Colori del segno"
+    },
+    "initial": "Solo la mia iniziale",
+    "save": "Salva la foto",
+    "salon": "Usala anche nel Salone",
+    "fail": "La foto non è stata salvata. Riprova tra un momento.",
+    "or": "Oppure il medaglione di un segno al posto della foto"
+  },
+  "LookMachine": {
+    "metaTitle": "La macchina dei look",
+    "metaDescription": "Tre rulli con i dodici capi della tua Venere: tira la leva e trova un look completo. Blocca un pezzo, gira gli altri, salva quello che ti piace.",
+    "title": "La macchina dei look",
+    "lead": "Tira la leva e la tua Venere si veste da sola. Un pezzo ti piace? Bloccalo e gira gli altri.",
+    "pick": "Di quale Venere?",
+    "venusIn": "Venere in {sign}",
+    "mine": "Il mio armadio",
+    "toMine": "Gira con i miei capi",
+    "toCapsule": "Torna ai capi di Venere",
+    "needMore": "Vuoi girare con i tuoi capi? Aggiungili all'armadio",
+    "reel": {
+      "0": "Sopra",
+      "1": "Sotto o abito",
+      "2": "Dettaglio"
+    },
+    "next": "{x}: capo dopo",
+    "prev": "{x}: capo prima",
+    "hold": "Blocca",
+    "held": "Bloccato",
+    "spin": "Tira la leva",
+    "spinning": "Gira…",
+    "again": "Ancora una volta",
+    "count": "Look {n} di {all}",
+    "mood": {
+      "trio": {
+        "t": "Tris di Venere",
+        "x": "Tre capi, un solo colore. Non serve altro: il resto lo fanno le stoffe."
+      },
+      "calm": {
+        "t": "Tutto in silenzio",
+        "x": "Tre toni quieti. Qui parla la stoffa: scegli quella più bella che hai."
+      },
+      "accent": {
+        "t": "Una voce sola",
+        "x": "Un colore canta, gli altri due ascoltano. Lascia che sia l'unico, anche nel trucco."
+      },
+      "tone": {
+        "t": "Tono su tono",
+        "x": "Colori della stessa famiglia. Cambia la stoffa tra un capo e l'altro e il look prende profondità."
+      },
+      "contrast": {
+        "t": "Colpo di scena",
+        "x": "Due colori opposti si accendono a vicenda. Tieni semplici gioielli e capelli."
+      },
+      "voices": {
+        "t": "Tre voci",
+        "x": "Colori diversi che si parlano. Ripetine uno in un dettaglio piccolo e tutto torna."
+      }
+    },
+    "note": {
+      "dressTop": "Con l'abito, il capo sopra si porta aperto o annodato in vita.",
+      "dressOuter": "Abito e capospalla: lascia vedere tutto il collo dell'abito.",
+      "outer": "Sotto il capospalla basta un top liscio, del colore più chiaro dei tre."
+    },
+    "save": "Salva",
+    "saved": "Salvato",
+    "share": "Condividi",
+    "picture": "Scarica",
+    "shop": "Cerca questi capi nel negozio",
+    "capsule": "Tutti i dodici capi di Venere in {sign}",
+    "savedT": "I look che hai tenuto",
+    "savedX": "Restano su questo dispositivo. Toccane uno per rimetterlo nei rulli.",
+    "remove": "Togli questo look",
+    "door": "Falli girare nella macchina dei look"
   }
 }

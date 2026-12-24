@@ -39,8 +39,8 @@ export async function LooksIndex({ locale, app }: { locale: string; app?: boolea
 
 /** /venus/[sign]/looks: one Venus dressed for real life. */
 export async function VenusLooks({ sign: s, locale, app }: { sign: Sign; locale: string; app?: boolean }) {
-  const [t, x, { signs, signsIn }, d, tst] = await Promise.all([getTranslations("VenusLooks"), getTranslations("LooksOf"), signNames(), sheetData(locale), getTranslations("Style")]);
-  const book = (await getSettings(app ? "app-sign-looks" : "venus-sign-looks")).features.venusLookbook !== false, base = app ? "/hovapp/venus" : "/venus", line = app ? "border-white/15" : "border-hairline", tr = d.traits[s], pic = d.pics[s], cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1), say = (k: string) => cap(x(`${s}.${k}`)), seasons = seasonColours(tr.colours.slice(0, 6)), near = Object.keys(AESTHETICS).filter((k) => AESTHETICS[k]!.includes(s));
+  const [t, x, { signs, signsIn }, d, tst, tm, set] = await Promise.all([getTranslations("VenusLooks"), getTranslations("LooksOf"), signNames(), sheetData(locale), getTranslations("Style"), getTranslations("LookMachine"), getSettings(app ? "app-sign-looks" : "venus-sign-looks")]);
+  const book = set.features.venusLookbook !== false, machine = set.features.lookMachine !== false, base = app ? "/hovapp/venus" : "/venus", line = app ? "border-white/15" : "border-hairline", tr = d.traits[s], pic = d.pics[s], cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1), say = (k: string) => cap(x(`${s}.${k}`)), seasons = seasonColours(tr.colours.slice(0, 6)), near = Object.keys(AESTHETICS).filter((k) => AESTHETICS[k]!.includes(s));
   const cta = "inline-flex min-h-12 items-center gap-2.5 text-[16px] text-gold underline underline-offset-[6px]";
   return (
     <div className="space-y-16 md:space-y-24">
@@ -56,7 +56,7 @@ export async function VenusLooks({ sign: s, locale, app }: { sign: Sign; locale:
 
       <section><h2 className={H2}>{t("volT")}</h2><p className="mt-3 text-[17px] opacity-80">{t("volX")}</p><div className="mt-7"><Loudness key={s} colours={tr.colours.slice(0, 6)} words={VOLUMES.map((k) => say(`vol.${k}`))} names={VOLUMES.map((k) => t(`vol.${k}`))} label={t("volT")} app={app} /></div></section>
 
-      <section id="capsule" className="scroll-mt-32"><h2 className={H2}>{t("capT")}</h2><p className="mt-3 max-w-2xl text-[17px] leading-relaxed opacity-80">{t("capX")}</p><div className="mt-7"><Capsule key={s} sign={s} pieces={capsuleOf(s)} colours={tr.colours.slice(0, 6)} shop={d.shop} app={app} /></div></section>
+      <section id="capsule" className="scroll-mt-32"><h2 className={H2}>{t("capT")}</h2><p className="mt-3 max-w-2xl text-[17px] leading-relaxed opacity-80">{t("capX")}</p><div className="mt-7"><Capsule key={s} sign={s} pieces={capsuleOf(s)} colours={tr.colours.slice(0, 6)} shop={d.shop} app={app} /></div>{machine && <Link href={`${base}/machine?sign=${s}`} className={cn("group mt-6 flex items-center justify-between gap-5 rounded-[24px] p-6 sm:p-8", DARK)}><span className="font-display text-[clamp(1.6rem,5vw,2.4rem)] leading-[1.05]">{tm("door")}</span><span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#C9A46A] text-[#1A0A14] transition-transform group-hover:translate-x-1"><Icon name="arrow" className="h-5 w-5" /></span></Link>}</section>
 
       <section><h2 className={H2}>{t("seaT")}</h2><ul className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-4">{SEASONS4.map((k) => <li key={k} className={cn("overflow-hidden rounded-[22px] border", line)}><span aria-hidden className="flex h-28 sm:h-36">{seasons[k].map((c, i) => <span key={i} className={i ? "flex-1" : "flex-[1.7]"} style={swatchStyle(c)} />)}</span><div className="p-4 sm:p-5"><h3 className="font-display text-2xl leading-tight">{t(`sea.${k}`)}</h3><p className="mt-1.5 text-[16px] leading-relaxed">{say(`sea.${k}`)}.</p></div></li>)}</ul></section>
 

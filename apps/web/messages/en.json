@@ -6662,6 +6662,10 @@
           "t": "Looks of Venus",
           "s": "Occasions, seasons, a capsule of 12, accessories, for him."
         },
+        "lookmachine": {
+          "t": "Look machine",
+          "s": "Three reels, the twelve pieces of your Venus: spin, hold, keep."
+        },
         "venusbeauty": {
           "t": "Beauty and presence",
           "s": "The point of the body to show, make-up in five minutes, hair, nails, poses for photos and how to walk into a room."
@@ -15460,5 +15464,91 @@
       "challenge": "The new name pulls another way: good for a change.",
       "neutral": "The names walk side by side, with no tension."
     }
+  },
+  "Face": {
+    "title": "Profile picture",
+    "lead": "Choose the golden medallion of a sign, your own photo or your initial. You will see it at the top of the site, in the menu and in the HOV APP.",
+    "leadPhoto": "Choose your own photo or your initial. You will see it at the top of the site, in the menu and in the HOV APP.",
+    "signs": "Medallions of the signs",
+    "yours": "Your Venus",
+    "colour": "Background colour",
+    "bg": {
+      "night": "Night",
+      "ivory": "Ivory",
+      "wine": "Wine",
+      "blue": "Deep blue",
+      "own": "Colours of the sign"
+    },
+    "initial": "Only my initial",
+    "save": "Save the picture",
+    "salon": "Use it in the Salon too",
+    "fail": "The picture was not saved. Try again in a moment.",
+    "or": "Or the medallion of a sign instead of a photo"
+  },
+  "LookMachine": {
+    "metaTitle": "The look machine",
+    "metaDescription": "Three reels with the twelve pieces of your Venus: pull the lever and find a complete look. Hold a piece, spin the others, keep the one you like.",
+    "title": "The look machine",
+    "lead": "Pull the lever and your Venus gets dressed by herself. You like a piece? Hold it and spin the others.",
+    "pick": "Which Venus?",
+    "venusIn": "Venus in {sign}",
+    "mine": "My wardrobe",
+    "toMine": "Spin with my own clothes",
+    "toCapsule": "Back to the clothes of Venus",
+    "needMore": "Want to spin your own clothes? Add them to your wardrobe",
+    "reel": {
+      "0": "Top",
+      "1": "Bottom, dress",
+      "2": "Detail"
+    },
+    "next": "{x}: next piece",
+    "prev": "{x}: previous piece",
+    "hold": "Hold",
+    "held": "Held",
+    "spin": "Pull the lever",
+    "spinning": "Spinning…",
+    "again": "One more time",
+    "count": "Look {n} of {all}",
+    "mood": {
+      "trio": {
+        "t": "Venus three of a kind",
+        "x": "Three pieces, one colour. Nothing else is needed: the fabrics do the rest."
+      },
+      "calm": {
+        "t": "All quiet",
+        "x": "Three calm tones. Here the fabric speaks: choose the most beautiful one you own."
+      },
+      "accent": {
+        "t": "One voice",
+        "x": "One colour sings, the other two listen. Let it be the only one, in your make-up too."
+      },
+      "tone": {
+        "t": "Tone on tone",
+        "x": "Colours of one family. Change the fabric from piece to piece and the look gains depth."
+      },
+      "contrast": {
+        "t": "Plot twist",
+        "x": "Two opposite colours light each other up. Keep jewellery and hair simple."
+      },
+      "voices": {
+        "t": "Three voices",
+        "x": "Different colours in conversation. Repeat one of them in a small detail and it all fits."
+      }
+    },
+    "note": {
+      "dressTop": "With a dress, wear the top piece open or tied at the waist.",
+      "dressOuter": "Dress and coat: let the whole neckline of the dress show.",
+      "outer": "Under the coat, a plain top is enough, in the lightest colour of the three."
+    },
+    "save": "Keep it",
+    "saved": "Kept",
+    "share": "Share",
+    "picture": "Download",
+    "shop": "Look for these pieces in the shop",
+    "capsule": "All twelve pieces of Venus in {sign}",
+    "savedT": "The looks you kept",
+    "savedX": "They stay on this device. Tap one to put it back on the reels.",
+    "remove": "Remove this look",
+    "door": "Spin them in the look machine"
   }
 }

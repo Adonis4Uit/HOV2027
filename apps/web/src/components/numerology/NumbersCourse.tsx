@@ -43,7 +43,7 @@ export function NumbersCourse({ app, signIn }: { app?: boolean; /** Where the si
   return (
     <div ref={top} className="scroll-mt-28">
       <ol className="relative flex items-center justify-between gap-1 before:absolute before:inset-x-4 before:top-1/2 before:h-px before:bg-gold/50 sm:gap-2">
-        {beads.map((b) => <li key={b.i} className="relative"><button type="button" disabled={b.off} onClick={() => go(b.i)} aria-current={at === b.i ? "step" : undefined} aria-label={b.l} title={b.l} className={cn("grid h-[clamp(2.1rem,9.2vw,3.6rem)] w-[clamp(2.1rem,9.2vw,3.6rem)] place-items-center rounded-full border font-display text-[clamp(1.05rem,4.4vw,1.6rem)] leading-none transition duration-300", at === b.i ? "scale-110 border-gold bg-[#7A1E4E] text-white" : b.done ? "border-gold bg-gold text-[#1A0A14]" : cn("border-gold/50", app ? "bg-[color:var(--app-bg)]" : "bg-bg"), b.off && "opacity-70")}>{b.n}</button></li>)}
+        {beads.map((b) => <li key={b.i} className="relative"><button type="button" disabled={b.off} onClick={() => go(b.i)} aria-current={at === b.i ? "step" : undefined} aria-label={b.l} title={b.l} className={cn("relative grid h-[clamp(1.75rem,8.2vw,3.6rem)] w-[clamp(1.75rem,8.2vw,3.6rem)] place-items-center rounded-full after:absolute after:-inset-x-0.5 after:-inset-y-2.5 border font-display text-[clamp(1rem,4.2vw,1.6rem)] leading-none transition duration-300", at === b.i ? "scale-110 border-gold bg-[#7A1E4E] text-white" : b.done ? "border-gold bg-gold text-[#1A0A14]" : cn("border-gold/50", app ? "bg-[color:var(--app-bg)]" : "bg-bg"), b.off && "opacity-70")}>{b.n}</button></li>)}
       </ol>
       <div className="mt-9 md:mt-14">
         {NUM_LESSONS.map((k, i) => (
