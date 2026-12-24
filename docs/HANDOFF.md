@@ -3074,3 +3074,11 @@ why some numbers differ, where our calculation comes from, a check against that 
   them again without asking (and paying) again; keep track of all of them. Told him: closing only folds them, list on top, «delete» with a confirmation.
 - 24/12 12:40 — N22 wardrobe form built: `components/closet/ClosetForm.tsx`, `ColourPicker.tsx`, `lib/closet.ts` (types, fabrics in families, occasions), migration `supabase/sql/2026-12-24_closet_types_palette.sql` APPLIED
   (closet_items.type, kinds under / sport / other, profiles.palette). Tried with a fake login at 390 and 1280.
+- 24/12 13:05 — N22 wardrobe form PUBLISHED (821183a), with 37 colour names.
+- **24/12 11:40 — owner (screenshot of Account › Astral profile):** a new section «My Venus» between Overview and Astral profile: everything saved from one's own profile about VENUS only (clothes, colours of one's own Venus…), with links to
+  the astral passport and all the Venus things. «Do it well.»
+- **24/12 11:42 — owner:** every AI interaction with a report («Explain it simply», «Ask a question») must also be LOGGED in the AI part of the dashboard, as for the reports: what was asked, what was done, all the technical information.
+  Order told: N23 + N25 together, then N24, then the portrait (N20, N21), then the other V ideas.
+- **24/12 11:44 — owner, standing rule (CLAUDE.md rule 18):** wherever a picture is uploaded, always two separate buttons, «Take a photo» (camera) and «Choose a photo» (gallery / files). One button always opens the camera on his phone.
+- 24/12 13:30 — N23 + N25: `hov-gen` op explain saves the answer in `gen_questions` (kind «explain») and never writes twice the same part; `hov-ask` writes the diary `gen_events` step «ask»; migration `supabase/sql/2026-12-24_report_notes.sql`
+  (kind, folded, RPC gen_note fold / open / delete, old explanations brought back). Deploy as stubs at the commit of this note.

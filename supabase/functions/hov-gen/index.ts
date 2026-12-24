@@ -490,6 +490,10 @@ Deno.serve(async (req) => {
     const part = String(body.part ?? "").slice(0, 5000).trim();
     const norm = (x: string) => x.replace(/\s+/g, " ").trim();
     if (part.length < 40 || !norm(o.body).includes(norm(part).slice(0, 300))) return json({ ok: false, error: "part" });
+    // Already explained once (owner, 24/12/2026): the saved answer comes back, nothing is written again. It is kept in gen_questions (kind «explain»).
+    const mine = o.user_id === uid, saved = mine ? (await db.from("gen_questions").select("id, quote, answer").eq("order_id", o.id).eq("user_id", uid).eq("kind", "explain").eq("status", "ready")).data ?? [] : [];
+    const had = saved.find((x) => norm(String(x.quote)).slice(0, 200) === norm(part).slice(0, 200));
+    if (had) { await db.from("gen_questions").update({ folded: false }).eq("id", had.id); return json({ ok: true, text: had.answer, id: had.id, saved: true }); }
     const since = new Date(Date.now() - 86400_000).toISOString();
     const { count } = await db.from("gen_events").select("id", { count: "exact", head: true }).eq("order_id", o.id).eq("step", "explain").gte("at", since);
     if ((count ?? 0) >= 14 && !(staff && (ai as { staffUnlimited?: boolean }).staffUnlimited !== false)) return json({ ok: false, error: "limit" });
@@ -517,12 +521,14 @@ Deno.serve(async (req) => {
         if (cut() || !/[.!?…»”")]\s*$/.test(text)) throw new Error("cut: the answer stops in the middle of a sentence");
         const c = await costOf(model, r.tin, r.tout, r.cost, subs).catch(() => null);
         await db.from("vision_calls").insert({ who: `u:${uid}`, user_id: uid, kind: `gen:${o.product}:explain`, model, ms: Date.now() - t0, provider: route(model).p, ok: true, tokens_in: r.tin, tokens_out: r.tout, real_model: r.real, billing: c?.billing ?? null, cost_usd: c?.real ?? null, est_usd: c?.est ?? null }).then(() => {}, () => {});
-        await ev(o.id, `gen:${o.product}`, "ok", "explain", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters · ${r.tout ?? "?"} tokens out`, detail: { system: sys, part, answer: text, raw: r.text.slice(0, 20000), tokensIn: r.tin, tokensOut: r.tout, cost: c?.real ?? c?.est ?? null } });
-        return json({ ok: true, text });
+        const { data: kept } = mine ? await db.from("gen_questions").insert({ order_id: o.id, user_id: uid, kind: "explain", quote: part.slice(0, 3000), question: "", answer: text, status: "ready", credits: 0 }).select("id").maybeSingle() : { data: null };
+        await ev(o.id, `gen:${o.product}`, "ok", "explain", { model: r.real || model, ms: Date.now() - t0, msg: `${text.length} characters · ${r.tout ?? "?"} tokens out`, detail: { note: kept?.id ?? null, by: uid, asked: model, provider: route(model).p, billing: c?.billing ?? null, system: sys, part, answer: text, raw: r.text.slice(0, 20000), tokensIn: r.tin, tokensOut: r.tout, cost: c?.real ?? c?.est ?? null } });
+        return json({ ok: true, text, id: kept?.id ?? null });
       } catch (e) {
-        await ev(o.id, `gen:${o.product}`, "warn", "explain", { model, ms: Date.now() - t0, msg: String((e as Error).message ?? e).slice(0, 160) });
+        await ev(o.id, `gen:${o.product}`, "warn", "explain", { model, ms: Date.now() - t0, msg: String((e as Error).message ?? e).slice(0, 160), detail: { by: uid, provider: route(model).p, part } });
       }
     }
+    await ev(o.id, `gen:${o.product}`, "error", "explain", { msg: `no model answered (${chain.length} tried)`, detail: { by: uid, part, chain: chain.slice(0, 4) } });
     return json({ ok: false, error: "ai" });
   }
 

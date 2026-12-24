@@ -66,3 +66,6 @@ done and what comes next) before touching anything.
       English (`docs/`) and Italian (`docs/it/`).
     - When the owner says the session is almost over (e.g. «siamo al 9x%»), stop the work and do the end-of-session
       routine (rules 1, 15, 16) first.
+18. **Uploading a picture: always two buttons (owner's rule, 24/12/2026).** «Take a photo» (opens the camera) and «Choose a photo» (opens the
+    gallery / file manager), never one button for both. On a computer only «Choose a photo». Use `components/ui/PhotoButtons.tsx`. Same rule for the
+    HOV APP and the owner's other apps.
