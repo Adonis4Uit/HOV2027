@@ -73,13 +73,16 @@ export async function VenusLooks({ sign: s, locale, app }: { sign: Sign; locale:
   );
 }
 
-/** The door to the looks of a Venus, on her page (site and HOV APP). */
-export async function LooksDoor({ sign: s, app, className }: { sign: Sign; app?: boolean; className?: string }) {
-  const [t, { signsIn }] = await Promise.all([getTranslations("VenusLooks"), signNames()]), base = `${app ? "/hovapp" : ""}/venus/${s}/looks`;
-  return (
-    <section className={className}><Link href={base} className={cn("group block rounded-[24px] p-6 sm:p-9", DARK)}>
-      <span className="flex items-center justify-between gap-6"><span className="min-w-0 font-display text-[clamp(1.9rem,5.4vw,3rem)] leading-[1]">{t("of", { sign: signsIn[s] })}</span><span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#C9A46A] text-[#1A0A14] transition-transform group-hover:translate-x-1"><Icon name="arrow" className="h-5 w-5" /></span></span>
-      <span className="mt-5 block max-w-2xl text-[16.5px] leading-relaxed text-white/80">{[t("occT"), t("seaT"), t("capT"), t("accT"), t("ageT"), t("himT")].join(" · ")}</span>
-    </Link></section>
-  );
+/** The doors to the looks and to the beauty of a Venus, on her page (site and HOV APP). */
+export async function LooksDoor({ sign: s, app, looks = true, beauty = true, className }: { sign: Sign; app?: boolean; looks?: boolean; beauty?: boolean; className?: string }) {
+  const [t, tb, { signsIn }] = await Promise.all([getTranslations("VenusLooks"), getTranslations("VenusBeauty"), signNames()]), base = `${app ? "/hovapp" : ""}/venus/${s}`;
+  const doors = [...(looks ? [["looks", t("of", { sign: signsIn[s] }), [t("occT"), t("seaT"), t("capT"), t("ageT"), t("himT")].join(" · ")]] : []), ...(beauty ? [["beauty", tb("of", { sign: signsIn[s] }), [tb("mkT"), tb("hairT"), tb("photoT"), tb("enterT")].join(" · ")]] : [])] as [string, string, string][];
+  return doors.length ? (
+    <section className={className}><div className={cn("grid gap-4", !app && doors.length > 1 && "md:grid-cols-2")}>{doors.map(([k, n, x]) => (
+      <Link key={k} href={`${base}/${k}`} className={cn("group flex h-full flex-col justify-between rounded-[24px] p-6 sm:p-9", DARK)}>
+        <span className="flex items-start justify-between gap-5"><span className="min-w-0 font-display text-[clamp(1.8rem,4.6vw,2.6rem)] leading-[1.02]">{n}</span><span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#C9A46A] text-[#1A0A14] transition-transform group-hover:translate-x-1"><Icon name="arrow" className="h-5 w-5" /></span></span>
+        <span className="mt-6 block text-[16px] leading-relaxed text-white/80">{x}</span>
+      </Link>
+    ))}</div></section>
+  ) : null;
 }

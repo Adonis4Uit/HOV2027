@@ -6659,6 +6659,10 @@
         "venuslooks": {
           "t": "Looks of Venus",
           "s": "Occasions, seasons, a capsule of 12, accessories, for him."
+        },
+        "venusbeauty": {
+          "t": "Beauty and presence",
+          "s": "The point of the body to show, make-up in five minutes, hair, nails, poses for photos and how to walk into a room."
         }
       }
     },
@@ -13405,7 +13409,8 @@
       "world": "The whole world of Venus",
       "twin": "Who has a Venus like yours",
       "portrait": "The portrait: Ascendant, Venus and Midheaven",
-      "looks": "The looks: occasions, seasons, capsule of 12"
+      "looks": "The looks: occasions, seasons, capsule of 12",
+      "beauty": "Beauty and presence: make-up, photos, your point of the body"
     },
     "emptyT": "First, your date of birth",
     "emptyX": "With it we work out the sign of your Venus. The time and the city are welcome, but not needed.",
@@ -14434,6 +14439,333 @@
       "name": "Avant-garde",
       "line": "Unusual shapes and new materials.",
       "wear": "an asymmetric top, a metallic skirt, sculptural shoes"
+    }
+  },
+  "VenusBeauty": {
+    "metaTitle": "Beauty and presence, Venus by Venus",
+    "metaDescription": "The point of the body to show, make-up in five minutes, hair, nails, poses for photos and how to walk into a room.",
+    "title": "Beauty and presence",
+    "lead": "Every sign rules a part of the body: that is where Venus wants to be looked at. Touch a sign and see it light up.",
+    "of": "Beauty and presence of Venus in {sign}",
+    "pointT": "Your point: {point}",
+    "hint": "Drag to turn",
+    "day": "By day",
+    "night": "In the evening",
+    "quiet": "If you would rather keep it to yourself",
+    "mkT": "Make-up in five minutes",
+    "hairT": "Hair in three moves",
+    "nailsT": "Nails",
+    "photoT": "In photos",
+    "photo": {
+      "pose": "The pose",
+      "eyes": "The gaze",
+      "hands": "The hands",
+      "light": "The light"
+    },
+    "enterT": "When you walk in",
+    "open": "Make-up, hair, photos: open the page",
+    "mine": "Your Venus: {sign}"
+  },
+  "BeautyOf": {
+    "aries": {
+      "mk": [
+        "light cream, no foundation where you don't need it",
+        "brows brushed up",
+        "red lipstick, tapped on, then full",
+        "mascara on the tips only, and go"
+      ],
+      "hair": [
+        "dry upside down",
+        "push everything back with your hands",
+        "a little gel at the sides, a wet look"
+      ],
+      "nails": "short, soft square, full red",
+      "photo": {
+        "pose": "one foot forward, weight ahead, as if leaving",
+        "eyes": "chin straight, eyes in the lens",
+        "hands": "one hand in a pocket, the other free",
+        "light": "hard light, strong shadows"
+      },
+      "enter": "Your gaze goes in first, then your step.",
+      "point": "the head",
+      "day": "big earrings and hair up",
+      "night": "a hat or a sculptural headband",
+      "quiet": "a red hair clip"
+    },
+    "taurus": {
+      "mk": [
+        "rich cream, massaged on the neck too",
+        "terracotta cream blush, blended high",
+        "warm brown eyeshadow with your fingers",
+        "tinted balm on the lips"
+      ],
+      "hair": [
+        "oil on damp ends",
+        "wide waves with a brush",
+        "a low soft bun, a few strands out"
+      ],
+      "nails": "short almond, rosy beige or olive",
+      "photo": {
+        "pose": "sit or lean: calm is your pose",
+        "eyes": "look down, then slowly up",
+        "hands": "touch the cloth or the necklace",
+        "light": "warm light of late afternoon"
+      },
+      "enter": "Arrive without hurry and choose the best seat yourself.",
+      "point": "the throat",
+      "day": "a fine choker and a V-neck",
+      "night": "an important necklace on bare shoulders",
+      "quiet": "a small knotted scarf"
+    },
+    "gemini": {
+      "mk": [
+        "fresh skin, concealer only under the eyes",
+        "a thin line of eyeliner, a little longer",
+        "a touch of colour at the corner of the eye",
+        "clear gloss"
+      ],
+      "hair": [
+        "the parting on the other side",
+        "two different clips",
+        "a fringe ruffled with your fingers"
+      ],
+      "nails": "short, each in a colour or with a dot",
+      "photo": {
+        "pose": "move: the best photo is the one between two poses",
+        "eyes": "look at someone outside the frame and laugh",
+        "hands": "your hands talk: let them be seen",
+        "light": "clear morning light"
+      },
+      "enter": "Walk in already halfway through a sentence.",
+      "point": "hands and arms",
+      "day": "thin rings, more than one",
+      "night": "long gloves or a high bracelet",
+      "quiet": "sleeves rolled with care"
+    },
+    "cancer": {
+      "mk": [
+        "a glowing base, light as a veil",
+        "mother-of-pearl eyeshadow on the lids",
+        "brown mascara",
+        "natural pink on lips and cheeks"
+      ],
+      "hair": [
+        "let it dry in the air",
+        "a soft plait, a little undone",
+        "a pearl pin"
+      ],
+      "nails": "oval, milk white or pearl",
+      "photo": {
+        "pose": "three-quarter view, loose shoulders",
+        "eyes": "think of someone you love, then look",
+        "hands": "one hand on the heart or the wrist",
+        "light": "window light, a white curtain"
+      },
+      "enter": "Greet one person only: the room warms up.",
+      "point": "the chest",
+      "day": "a locket at the height of the heart",
+      "night": "a sweetheart neckline, light lace",
+      "quiet": "a cardigan buttoned halfway"
+    },
+    "leo": {
+      "mk": [
+        "a satin base, never matt",
+        "highlighter on cheekbones and nose",
+        "gold eyeshadow in the centre of the lid",
+        "coral or red lips"
+      ],
+      "hair": [
+        "volume at the roots with your fingers",
+        "big waves, brushed out",
+        "light hairspray and head high"
+      ],
+      "nails": "as long as you like, gold or cherry red",
+      "photo": {
+        "pose": "shoulders back, chest open, take all the space",
+        "eyes": "a real smile, teeth included",
+        "hands": "one hand on the hip",
+        "light": "the sun behind your hair"
+      },
+      "enter": "Stop on the threshold for a second. Then go in.",
+      "point": "heart and back",
+      "day": "a long pendant on the chest",
+      "night": "a bare back and hair up",
+      "quiet": "a gold brooch on the left"
+    },
+    "virgo": {
+      "mk": [
+        "clean skin, cream, a veil of powder in the centre",
+        "tidy brows, one stroke of gel",
+        "taupe eyeshadow, one blended line",
+        "a nude lipstick slightly darker than your lips"
+      ],
+      "hair": [
+        "a straight parting made with the comb",
+        "a low tail or a smooth bun",
+        "one drop of oil on the rebels"
+      ],
+      "nails": "short, filed alike, clear or pale pink",
+      "photo": {
+        "pose": "standing, back straight, feet together",
+        "eyes": "a quiet look, half a smile",
+        "hands": "adjust a cuff: that is your move",
+        "light": "even light, a plain background"
+      },
+      "enter": "Arrive on time: that is already half of elegance.",
+      "point": "the waist",
+      "day": "a tucked shirt and a thin belt",
+      "night": "a high-waisted skirt, a short top",
+      "quiet": "a ribbon at the waist over the knit"
+    },
+    "libra": {
+      "mk": [
+        "velvet skin, pink blush on the apples",
+        "peach eyeshadow, the same on both eyes",
+        "curled lashes, mascara",
+        "petal lips, soft edges"
+      ],
+      "hair": [
+        "a soft blow-dry, the same on both sides",
+        "half up with a bow",
+        "two strands framing the face"
+      ],
+      "nails": "almond, powder pink or a thin French",
+      "photo": {
+        "pose": "in profile, then turn only your head",
+        "eyes": "smile with your eyes before your mouth",
+        "hands": "light hands, fingers close",
+        "light": "diffused light, pale colours"
+      },
+      "enter": "Go in with someone, or bring a flower: it is your gesture.",
+      "point": "the lower back and the skin",
+      "day": "a dress that slides over the hips",
+      "night": "a deep neckline at the back",
+      "quiet": "silk showing under the jacket"
+    },
+    "scorpio": {
+      "mk": [
+        "a matt base, cheekbones barely sculpted",
+        "black pencil smudged with a finger",
+        "a second coat of mascara",
+        "plum lips, or nude: never two strong things"
+      ],
+      "hair": [
+        "smooth the lengths well",
+        "a side parting, a strand over the eyes",
+        "a thread of shining oil"
+      ],
+      "nails": "almond, black or wine",
+      "photo": {
+        "pose": "freeze: move very little",
+        "eyes": "look into the lens and don't smile",
+        "hands": "one hand on the neck or in the coat",
+        "light": "little light, from one side only"
+      },
+      "enter": "Go in slowly and let their eyes look for you.",
+      "point": "the hips",
+      "day": "a wide belt on a dark dress",
+      "night": "a corset or a close skirt",
+      "quiet": "a lining only you know about"
+    },
+    "sagittarius": {
+      "mk": [
+        "cream with a little colour",
+        "blush on cheeks and nose, like the sun",
+        "bronze eyeshadow with your fingers",
+        "lip balm and that is all"
+      ],
+      "hair": [
+        "dry in the air with a little salt",
+        "a quick high tail or a side plait",
+        "a hat, and you are done"
+      ],
+      "nails": "short, brick or blue",
+      "photo": {
+        "pose": "walk: the photographer will stop you",
+        "eyes": "laugh looking far away",
+        "hands": "thumbs in the belt loops or a bag across",
+        "light": "open air, wind"
+      },
+      "enter": "Tell them where you have come from: the door opens by itself.",
+      "point": "the thighs",
+      "day": "high-waisted trousers, a wide leg",
+      "night": "a skirt with a slit that walks",
+      "quiet": "knee boots and a short skirt"
+    },
+    "capricorn": {
+      "mk": [
+        "a perfect, light base",
+        "contour under the cheekbone",
+        "brown pencil, blended with precision",
+        "matt brick lipstick, with a liner"
+      ],
+      "hair": [
+        "smooth it or tie it low",
+        "a sharp centre parting",
+        "fix everything: it lasts until night"
+      ],
+      "nails": "short, dark or nude, always in order",
+      "photo": {
+        "pose": "standing, three-quarter, shoulders straight",
+        "eyes": "a steady gaze, a relaxed mouth",
+        "hands": "still hands: only one visible",
+        "light": "black and white, architectural lines"
+      },
+      "enter": "Shake hands, say your name, then silence works for you.",
+      "point": "knees and bones",
+      "day": "a knee-length skirt, a perfect cut",
+      "night": "sculpted shoulders, a boat neck",
+      "quiet": "tall boots and a long coat"
+    },
+    "aquarius": {
+      "mk": [
+        "bare skin, just a concealer",
+        "a blue or silver line, graphic",
+        "pale lashes or no mascara",
+        "clear lips"
+      ],
+      "hair": [
+        "a sharp cut, combed back",
+        "a single coloured strand",
+        "gel and comb: clean lines"
+      ],
+      "nails": "short, silver, electric blue or a graphic design",
+      "photo": {
+        "pose": "an unusual pose: the chair back to front, your shoulders",
+        "eyes": "a neutral face, like a painting",
+        "hands": "a strange object in your hand",
+        "light": "neon light or direct flash"
+      },
+      "enter": "Walk in as if you had invented the party.",
+      "point": "the ankles",
+      "day": "ankle-length trousers, an unusual shoe",
+      "night": "an anklet and a metallic sandal",
+      "quiet": "a coloured sock peeping out"
+    },
+    "pisces": {
+      "mk": [
+        "a dewy base, never powder",
+        "glossy lilac or sea-green eyeshadow",
+        "blush blended up to the temples",
+        "gloss like water"
+      ],
+      "hair": [
+        "sea waves with salt spray",
+        "a few hidden plaits",
+        "leave it free, even messy"
+      ],
+      "nails": "oval, pearly or shell-coloured",
+      "photo": {
+        "pose": "lie down, float, let your arms fall",
+        "eyes": "eyes half closed or closed",
+        "hands": "soft fingers in the hair or the cloth",
+        "light": "filtered light, reflections, water"
+      },
+      "enter": "Your scent arrives first. Then you do.",
+      "point": "the feet",
+      "day": "a beautiful sandal and a short hem",
+      "night": "bare feet under a long dress",
+      "quiet": "satin ballet flats with jeans"
     }
   }
 }

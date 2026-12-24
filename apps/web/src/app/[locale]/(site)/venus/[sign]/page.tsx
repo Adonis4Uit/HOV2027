@@ -186,7 +186,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
         </section>
       )}
 
-      {pageOn("/venus/looks", stg.features, stg.placeOff) && <LooksDoor sign={sign as Sign} className="mx-auto max-w-[1200px] hov-x pt-12 md:pt-16" />}
+      <LooksDoor sign={sign as Sign} looks={pageOn("/venus/looks", stg.features, stg.placeOff)} beauty={pageOn("/venus/beauty", stg.features, stg.placeOff)} className="mx-auto max-w-[1200px] hov-x pt-12 md:pt-16" />
 
       {/* The wardrobe: words on the left, a bento of images on the right. */}
       <section id="wardrobe" className="mx-auto grid max-w-[1440px] scroll-mt-32 grid-cols-12 gap-x-6 gap-y-12 hov-x py-20 md:py-28">

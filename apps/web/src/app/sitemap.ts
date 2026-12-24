@@ -46,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("tarot")) for (const s of SUITS) for (const r of RANKS) paths.push({ p: `/tarot/${minorSlug(s, r)}`, prio: 0.4, freq: "monthly" });
   if (on("venus")) paths.push({ p: "/venus/style", prio: 0.8, freq: "monthly" }, { p: "/venus/famous", prio: 0.7, freq: "monthly" }, { p: "/venus/two-minutes", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusLooks !== false) paths.push({ p: "/venus/looks", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/venus/${s}/looks`, prio: 0.6, freq: "monthly" as const })));
+  if (on("venus") && settings.features.venusBeauty !== false) paths.push({ p: "/venus/beauty", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/venus/${s}/beauty`, prio: 0.6, freq: "monthly" as const })));
   if (settings.features.portrait !== false) paths.push({ p: "/portrait", prio: 0.8, freq: "monthly" }, ...["rising", "midheaven"].flatMap((x) => SIGNS.map((s) => ({ p: `/portrait/${x}/${s}`, prio: 0.6, freq: "monthly" as const }))));
   if (on("venus")) for (const s of SIGNS) paths.push({ p: `/venus/${s}`, prio: 0.7, freq: "monthly" });
   if (on("readings")) for (const k of READING_KINDS) paths.push({ p: `/readings/${k}`, prio: 0.6, freq: "monthly" });

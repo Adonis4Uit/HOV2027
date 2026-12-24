@@ -51,6 +51,7 @@ zodiacRing|3d!|drag tap|venus|venus#ring
 signWardrobe|3d|auto tap|venus|venus-sign#pieces
 signTapestry|motion|tap|venus|venus-sign
 venusLooks|tool|drag tap|venus|venus-looks venus-sign-looks app-looks app-sign-looks
+venusBeauty|3d!|drag tap|venus|venus-beauty venus-sign-beauty app-beauty app-sign-beauty
 portrait|tool|birth choose|venus|portrait app-portrait
 styleSheet|tool|choose save|venus|home venus#sheet venus-style venus-sign#style app-sheet
 paletteLab|tool|tap|venus|venus-sign#lab

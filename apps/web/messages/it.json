@@ -6659,6 +6659,10 @@
         "venuslooks": {
           "t": "I look di Venere",
           "s": "Occasioni, stagioni, capsula di 12 capi, accessori, per lui."
+        },
+        "venusbeauty": {
+          "t": "Bellezza e presenza",
+          "s": "Il punto del corpo da mostrare, il trucco in cinque minuti, capelli, unghie, pose per le foto e come entrare in una stanza."
         }
       }
     },
@@ -13405,7 +13409,8 @@
       "world": "Tutto il mondo di Venere",
       "twin": "Chi ha una Venere come la tua",
       "portrait": "Il ritratto: Ascendente, Venere e Medio Cielo",
-      "looks": "I look: occasioni, stagioni, capsula di 12 capi"
+      "looks": "I look: occasioni, stagioni, capsula di 12 capi",
+      "beauty": "Bellezza e presenza: trucco, foto, il tuo punto del corpo"
     },
     "emptyT": "Prima la data di nascita",
     "emptyX": "Con quella calcoliamo il segno della tua Venere. Ora e città sono benvenute, ma non necessarie.",
@@ -14434,6 +14439,333 @@
       "name": "Avanguardia",
       "line": "Forme insolite e materiali nuovi.",
       "wear": "top asimmetrico, gonna metallizzata, scarpe scultura"
+    }
+  },
+  "VenusBeauty": {
+    "metaTitle": "Bellezza e presenza, Venere per Venere",
+    "metaDescription": "Il punto del corpo da mostrare, il trucco in cinque minuti, capelli, unghie, pose per le foto e come entrare in una stanza.",
+    "title": "Bellezza e presenza",
+    "lead": "Ogni segno governa una parte del corpo: è lì che Venere vuole essere guardata. Tocca un segno e la vedi accendersi.",
+    "of": "Bellezza e presenza di Venere in {sign}",
+    "pointT": "Il tuo punto: {point}",
+    "hint": "Trascina per girare",
+    "day": "Di giorno",
+    "night": "Di sera",
+    "quiet": "Se preferisci che lo sappia solo tu",
+    "mkT": "Trucco in cinque minuti",
+    "hairT": "Capelli in tre mosse",
+    "nailsT": "Unghie",
+    "photoT": "In foto",
+    "photo": {
+      "pose": "La posa",
+      "eyes": "Lo sguardo",
+      "hands": "Le mani",
+      "light": "La luce"
+    },
+    "enterT": "Quando entri",
+    "open": "Trucco, capelli, foto: apri la pagina",
+    "mine": "La tua Venere: {sign}"
+  },
+  "BeautyOf": {
+    "aries": {
+      "mk": [
+        "crema leggera, niente fondotinta dove non serve",
+        "sopracciglia pettinate in su",
+        "rossetto rosso picchiettato, poi pieno",
+        "mascara solo in cima, e via"
+      ],
+      "hair": [
+        "asciuga a testa in giù",
+        "tira tutto indietro con le mani",
+        "un po' di gel ai lati, effetto bagnato"
+      ],
+      "nails": "corte, quadrate morbide, rosso pieno",
+      "photo": {
+        "pose": "un piede avanti, peso davanti, come se partissi",
+        "eyes": "mento dritto, occhi nell'obiettivo",
+        "hands": "una mano in tasca, l'altra libera",
+        "light": "luce netta, ombre forti"
+      },
+      "enter": "Prima entra lo sguardo, poi il passo.",
+      "point": "la testa",
+      "day": "orecchini grandi e capelli raccolti",
+      "night": "cappello o cerchietto scultura",
+      "quiet": "un ferma-capelli rosso"
+    },
+    "taurus": {
+      "mk": [
+        "crema ricca, massaggiata anche sul collo",
+        "blush in crema color terracotta, sfumato alto",
+        "ombretto marrone caldo con le dita",
+        "balsamo colorato sulle labbra"
+      ],
+      "hair": [
+        "olio sulle punte umide",
+        "onde larghe con la spazzola",
+        "chignon basso, morbido, qualche ciocca fuori"
+      ],
+      "nails": "a mandorla corta, beige rosato o oliva",
+      "photo": {
+        "pose": "siediti o appoggiati: la calma è la tua posa",
+        "eyes": "sguardo basso, poi su piano",
+        "hands": "tocca la stoffa o la collana",
+        "light": "luce calda del tardo pomeriggio"
+      },
+      "enter": "Arriva senza fretta e scegli tu il posto migliore.",
+      "point": "la gola",
+      "day": "girocollo sottile e scollo a V",
+      "night": "collana importante su spalle nude",
+      "quiet": "foulard annodato piccolo"
+    },
+    "gemini": {
+      "mk": [
+        "pelle fresca, correttore solo sotto gli occhi",
+        "riga sottile di eyeliner, un po' più lunga",
+        "un tocco di colore all'angolo dell'occhio",
+        "gloss trasparente"
+      ],
+      "hair": [
+        "riga spostata dall'altra parte",
+        "due mollette diverse",
+        "frangia mossa con le dita"
+      ],
+      "nails": "corte, ognuna di un colore o con un puntino",
+      "photo": {
+        "pose": "muoviti: la foto migliore è quella tra due pose",
+        "eyes": "guarda qualcuno fuori campo e ridi",
+        "hands": "le mani parlano: falle vedere",
+        "light": "luce chiara di mattina"
+      },
+      "enter": "Entra già a metà di una frase.",
+      "point": "mani e braccia",
+      "day": "anelli sottili, più di uno",
+      "night": "guanti lunghi o un bracciale alto",
+      "quiet": "maniche arrotolate con cura"
+    },
+    "cancer": {
+      "mk": [
+        "base luminosa, leggera come un velo",
+        "ombretto madreperla sulle palpebre",
+        "mascara marrone",
+        "rosa naturale su labbra e guance"
+      ],
+      "hair": [
+        "asciuga all'aria",
+        "treccia morbida, disfatta un po'",
+        "una forcina di perla"
+      ],
+      "nails": "ovali, bianco latte o perla",
+      "photo": {
+        "pose": "di tre quarti, spalle sciolte",
+        "eyes": "pensa a qualcuno che ami, poi guarda",
+        "hands": "una mano sul cuore o sul polso",
+        "light": "luce di finestra, tenda bianca"
+      },
+      "enter": "Saluta una persona sola: la stanza si scalda.",
+      "point": "il petto",
+      "day": "medaglione all'altezza del cuore",
+      "night": "scollo a cuore, pizzo leggero",
+      "quiet": "cardigan abbottonato a metà"
+    },
+    "leo": {
+      "mk": [
+        "base satinata, mai opaca",
+        "illuminante su zigomi e naso",
+        "ombretto oro al centro della palpebra",
+        "labbra corallo o rosse"
+      ],
+      "hair": [
+        "volume alle radici con le dita",
+        "onde grandi, spazzolate",
+        "lacca leggera e testa alta"
+      ],
+      "nails": "lunghe quanto vuoi, oro o rosso ciliegia",
+      "photo": {
+        "pose": "spalle indietro, petto aperto, tutto lo spazio per te",
+        "eyes": "sorriso vero, denti compresi",
+        "hands": "una mano sul fianco",
+        "light": "sole dietro ai capelli"
+      },
+      "enter": "Fermati sulla soglia un secondo. Poi entra.",
+      "point": "cuore e schiena",
+      "day": "pendente lungo sul petto",
+      "night": "schiena nuda e capelli raccolti",
+      "quiet": "una spilla dorata a sinistra"
+    },
+    "virgo": {
+      "mk": [
+        "pelle pulita, crema, un velo di cipria solo al centro",
+        "sopracciglia ordinate, una passata di gel",
+        "ombretto tortora, una linea sfumata",
+        "rossetto nude appena più scuro delle labbra"
+      ],
+      "hair": [
+        "riga dritta fatta con il pettine",
+        "coda bassa o chignon liscio",
+        "una goccia di olio sui capelli ribelli"
+      ],
+      "nails": "corte, limate uguali, trasparenti o rosa pallido",
+      "photo": {
+        "pose": "in piedi, schiena dritta, piedi vicini",
+        "eyes": "sguardo tranquillo, mezzo sorriso",
+        "hands": "sistema un polsino: è la tua mossa",
+        "light": "luce uniforme, sfondo semplice"
+      },
+      "enter": "Arriva puntuale: è già metà dell'eleganza.",
+      "point": "la vita",
+      "day": "camicia infilata e cintura sottile",
+      "night": "gonna a vita alta, top corto",
+      "quiet": "un nastro in vita sopra la maglia"
+    },
+    "libra": {
+      "mk": [
+        "pelle vellutata, blush rosa sulle mele",
+        "ombretto pesca, uguale sui due occhi",
+        "ciglia curvate, mascara",
+        "labbra petalo, contorno morbido"
+      ],
+      "hair": [
+        "piega morbida, uguale ai lati",
+        "mezza coda con un fiocco",
+        "due ciocche che incorniciano il viso"
+      ],
+      "nails": "a mandorla, rosa cipria o french sottile",
+      "photo": {
+        "pose": "di profilo, poi gira solo la testa",
+        "eyes": "sorriso con gli occhi prima che con la bocca",
+        "hands": "mani leggere, dita vicine",
+        "light": "luce diffusa, colori chiari"
+      },
+      "enter": "Entra con qualcuno, o porta un fiore: è il tuo gesto.",
+      "point": "schiena bassa e pelle",
+      "day": "abito che scivola sui fianchi",
+      "night": "scollo profondo dietro",
+      "quiet": "seta che si intravede sotto la giacca"
+    },
+    "scorpio": {
+      "mk": [
+        "base opaca, zigomo appena scolpito",
+        "matita nera sfumata con il dito",
+        "un secondo strato di mascara",
+        "labbra prugna, oppure nude: mai due forti"
+      ],
+      "hair": [
+        "liscia bene le lunghezze",
+        "riga di lato, una ciocca sugli occhi",
+        "un filo di olio lucidante"
+      ],
+      "nails": "a mandorla, nero o vinaccia",
+      "photo": {
+        "pose": "fermo immagine: muoviti pochissimo",
+        "eyes": "guarda nell'obiettivo e non sorridere",
+        "hands": "una mano sul collo o nel cappotto",
+        "light": "poca luce, da un lato solo"
+      },
+      "enter": "Entra piano e lascia che ti cerchino con gli occhi.",
+      "point": "i fianchi",
+      "day": "cintura larga su abito scuro",
+      "night": "corsetto o gonna aderente",
+      "quiet": "una fodera che conosci solo tu"
+    },
+    "sagittarius": {
+      "mk": [
+        "crema con un po' di colore",
+        "blush su guance e naso, effetto sole",
+        "ombretto bronzo con le dita",
+        "balsamo labbra e basta"
+      ],
+      "hair": [
+        "asciuga all'aria con un po' di sale",
+        "coda alta veloce o treccia laterale",
+        "cappello, e hai finito"
+      ],
+      "nails": "corte, color mattone o blu",
+      "photo": {
+        "pose": "cammina: ti ferma chi scatta",
+        "eyes": "ridi guardando lontano",
+        "hands": "pollici nei passanti o borsa a tracolla",
+        "light": "aria aperta, vento"
+      },
+      "enter": "Racconta da dove arrivi: la porta si apre da sola.",
+      "point": "le cosce",
+      "day": "pantaloni a vita alta, gamba ampia",
+      "night": "gonna con lo spacco che cammina",
+      "quiet": "stivali al ginocchio e gonna corta"
+    },
+    "capricorn": {
+      "mk": [
+        "base perfetta e leggera",
+        "contorno sotto lo zigomo",
+        "matita marrone, sfumata precisa",
+        "rossetto opaco mattone, con la matita"
+      ],
+      "hair": [
+        "liscia o raccogli basso",
+        "riga centrale netta",
+        "fissa tutto: dura fino a sera"
+      ],
+      "nails": "corte, scure o nude, sempre in ordine",
+      "photo": {
+        "pose": "in piedi, tre quarti, spalle dritte",
+        "eyes": "sguardo fermo, bocca rilassata",
+        "hands": "mani ferme: una sola visibile",
+        "light": "bianco e nero, linee architettoniche"
+      },
+      "enter": "Dai la mano, di' il tuo nome, poi il silenzio lavora per te.",
+      "point": "ginocchia e ossa",
+      "day": "gonna al ginocchio, taglio perfetto",
+      "night": "spalle scolpite, scollo a barca",
+      "quiet": "stivali alti e cappotto lungo"
+    },
+    "aquarius": {
+      "mk": [
+        "pelle nuda, solo un correttore",
+        "riga blu o argento, grafica",
+        "ciglia chiare o senza mascara",
+        "labbra trasparenti"
+      ],
+      "hair": [
+        "taglio netto, pettinato all'indietro",
+        "una sola ciocca di colore",
+        "gel e pettine: linee pulite"
+      ],
+      "nails": "corte, argento, blu elettrico o disegno grafico",
+      "photo": {
+        "pose": "una posa insolita: la sedia al contrario, le spalle",
+        "eyes": "espressione neutra, come un quadro",
+        "hands": "un oggetto strano in mano",
+        "light": "luce al neon o flash diretto"
+      },
+      "enter": "Entra come se la festa l'avessi inventata tu.",
+      "point": "le caviglie",
+      "day": "pantalone alla caviglia, scarpa insolita",
+      "night": "cavigliera e sandalo metallico",
+      "quiet": "calza colorata che spunta"
+    },
+    "pisces": {
+      "mk": [
+        "base umida, mai cipria",
+        "ombretto lucido lilla o verde acqua",
+        "blush sfumato fino alle tempie",
+        "gloss come acqua"
+      ],
+      "hair": [
+        "onde da mare con lo spray al sale",
+        "qualche treccina nascosta",
+        "lasciali liberi, anche spettinati"
+      ],
+      "nails": "ovali, perlate o color conchiglia",
+      "photo": {
+        "pose": "sdraiati, galleggia, lascia cadere le braccia",
+        "eyes": "occhi socchiusi o chiusi",
+        "hands": "dita morbide tra i capelli o nella stoffa",
+        "light": "luce filtrata, riflessi, acqua"
+      },
+      "enter": "Il profumo arriva per primo. Poi arrivi tu.",
+      "point": "i piedi",
+      "day": "sandalo bellissimo e orlo corto",
+      "night": "piedi nudi sotto un abito lungo",
+      "quiet": "ballerine di raso con i jeans"
     }
   }
 }

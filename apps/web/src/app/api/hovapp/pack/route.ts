@@ -19,7 +19,7 @@ import { isTexture, texUrl } from "@/lib/textures";
 export const dynamic = "force-dynamic";
 
 /** The pages of the app that work without internet (after the language and /hovapp). */
-const PAGES = ["", "/venus", "/venus/mine", "/portrait", "/venus/looks", ...SIGNS.flatMap((s) => [`/venus/${s}`, `/venus/${s}/looks`]), "/sheet", "/aspects", "/closet", "/oracle", "/me", "/more", "/rituals", "/diary", "/course", "/sos", "/plan", "/suitcase", "/week", "/play", "/wheel", "/audio", "/boards", "/solar", "/sky", "/widget", "/twin", "/scanner", "/scanner/wardrobe", "/self", "/studio", "/reports", "/login"];
+const PAGES = ["", "/venus", "/venus/mine", "/portrait", "/venus/looks", "/venus/beauty", ...SIGNS.flatMap((s) => [`/venus/${s}`, `/venus/${s}/looks`, `/venus/${s}/beauty`]), "/sheet", "/aspects", "/closet", "/oracle", "/me", "/more", "/rituals", "/diary", "/course", "/sos", "/plan", "/suitcase", "/week", "/play", "/wheel", "/audio", "/boards", "/solar", "/sky", "/widget", "/twin", "/scanner", "/scanner/wardrobe", "/self", "/studio", "/reports", "/login"];
 
 let build: { id: string; files: string[]; pics?: string[]; bytes: number } | null = null;
 async function programFiles() {
