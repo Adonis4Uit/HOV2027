@@ -3691,7 +3691,9 @@
         "memory": "Memory",
         "steps": "The nine steps",
         "dome": "The hall",
-        "poster": "Matrix poster"
+        "poster": "Matrix poster",
+        "ask": "Ask the card",
+        "lesson": "Lesson"
       }
     },
     "scanner": {
@@ -12862,5 +12864,15 @@
         "w": "A classic with one bold detail: a lining in a colour nobody expects."
       }
     }
+  },
+  "Campaign": {
+    "tab": "Campaigns",
+    "left": "Time left",
+    "d": "d",
+    "h": "h",
+    "m": "m",
+    "s": "s",
+    "see": "See",
+    "draft": "Draft: only the team can see this page."
   }
 }

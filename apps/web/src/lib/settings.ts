@@ -1,3 +1,4 @@
+import { normalizeCampaigns, type Campaign } from "./campaigns";
 import { normalizePageLook, PAGE_LOOK_DEFAULT, type PageLook } from "./page-look";
 import { normalizePodcast, PODCAST_DEFAULT, type Podcast } from "./podcast";
 import { normalizePlus, PLUS_DEFAULT, type VenusPlus } from "./venus-plus";
@@ -183,6 +184,7 @@ export type SiteSettings = {
   venusTraits: VenusTraits;
   /** Public page of the novelties (Admin › What's new). */
   clientNews: ClientNews;
+  campaigns: Campaign[];
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -243,6 +245,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   extras: EXTRAS_DEFAULT,
   venusTraits: TRAITS_DEFAULT,
   clientNews: CLIENT_NEWS_DEFAULT,
+  campaigns: [],
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -276,6 +279,7 @@ export async function getSettings(): Promise<SiteSettings> {
       extras: normalizeExtras(m.extras),
       venusTraits,
       clientNews: normalizeClientNews(m.client_news),
+      campaigns: normalizeCampaigns(m.campaigns),
       appBrand: normalizeAppBrand(m.app_brand),
       contact: { ...DEFAULT_SETTINGS.contact, ...((m.contact as Contact) ?? {}) },
       sections: normalizeSections(m.sections),

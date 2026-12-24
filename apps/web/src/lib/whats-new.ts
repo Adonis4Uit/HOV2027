@@ -22,6 +22,18 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "campaigns", date: "2026-12-24", area: "admin", admin: "/admin/pages?tab=campaigns",
+    title: l("Strona kampanii w kilka minut", "A campaign page in minutes", "Pagina di campagna in pochi minuti"),
+    what: l("Pięć szablonów z tekstami w trzech językach: zdjęcie, tytuł, przycisk, odliczanie i rzeczy dobrane same (nowe, w promocji, dla znaku, z kategorii). Szkic widzi tylko zespół.", "Five templates with texts in three languages: picture, title, button, countdown and pieces chosen by themselves (new, on sale, for a sign, from a category). A draft is seen only by the team.", "Cinque modelli con i testi nelle tre lingue: foto, titolo, pulsante, conto alla rovescia e capi scelti da soli (nuovi, in saldo, per un segno, di una categoria). La bozza la vede solo il team."),
+    where: l("Admin › Strony › Kampanie.", "Admin › Pages › Campaigns.", "Admin › Pagine › Campagne.") },
+  { id: "photo-fill", date: "2026-12-24", area: "admin", admin: "/admin/products",
+    title: l("Karta rzeczy ze zdjęcia", "Product sheet from the photo", "Scheda del capo dalla foto"),
+    what: l("AI ogląda zdjęcie i proponuje tytuł, kategorię, epokę, tkaninę, kolor, opis i znaki Wenus. Wpisuje tylko to, co zaznaczysz.", "The AI looks at the photo and proposes title, category, era, fabric, colour, description and Venus signs. Only what you tick is filled in.", "L'IA guarda la foto e propone titolo, categoria, epoca, tessuto, colore, descrizione e segni di Venere. Inserisce solo quello che spunti."),
+    where: l("Admin › Rzeczy › rzecz, pod zdjęciami.", "Admin › Products › a piece, below the photos.", "Admin › Prodotti › un capo, sotto le foto.") },
+  { id: "bulk-tests", date: "2026-12-24", area: "admin", admin: "/admin/reports",
+    title: l("Raporty testowe jeszcze raz, wszystkie naraz", "Test reports again, all in one go", "Report di prova rigenerati in blocco"),
+    what: l("Zaznacz raporty testowe i napisz je ponownie po kolei. Kupionych raportów tu nie ma.", "Tick the test reports and write them again one after the other. Bought reports are not in this list.", "Spunta i report di prova e falli riscrivere uno dopo l'altro. I report comprati qui non compaiono."),
+    where: l("Admin › Raporty HOV › Zamówienia.", "Admin › HOV reports › Orders.", "Admin › Report HOV › Ordini.") },
   { id: "aspects", date: "2026-12-24", area: "astro", page: "/astrology/aspects", toggle: { set: "feature", key: "aspectPages" },
     title: l("Aspekty planet", "Aspects of the planets", "Aspetti dei pianeti"),
     what: l("94 strony, Wenus na początku: rysunek kąta, znaczenie, jak to nosić, najbliższe daty na niebie i sprawdzenie, czy masz ten aspekt.", "94 pages, Venus first: the drawing of the angle, the meaning, how to wear it, the next dates in the sky and a check whether you have it.", "94 pagine, Venere per prima: il disegno dell'angolo, il significato, come si porta, le prossime date in cielo e il controllo per sapere se ce l'hai."),

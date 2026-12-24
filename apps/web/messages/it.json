@@ -3691,7 +3691,9 @@
         "memory": "Memory",
         "steps": "I nove gradini",
         "dome": "La sala",
-        "poster": "Poster della matrice"
+        "poster": "Poster della matrice",
+        "ask": "Chiedi alla carta",
+        "lesson": "Lezione"
       }
     },
     "scanner": {
@@ -12862,5 +12864,15 @@
         "w": "Un classico con un dettaglio audace: la fodera di un colore che nessuno si aspetta."
       }
     }
+  },
+  "Campaign": {
+    "tab": "Campagne",
+    "left": "Mancano",
+    "d": "g",
+    "h": "h",
+    "m": "min",
+    "s": "s",
+    "see": "Guarda",
+    "draft": "Bozza: questa pagina la vede solo il team."
   }
 }

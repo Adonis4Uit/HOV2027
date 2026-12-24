@@ -2975,3 +2975,11 @@ virgo	21.5	Brigitte Bardot	1934-09-28
 Mercury–Venus make only the angles possible from the Earth), `lib/aspect-dates.ts` (next dates in the sky), `components/aspects/*`,
 pages `/astrology/aspects` and `/astrology/aspects/<a>-<b>-<kind>`, app `/hovapp/aspects`, texts `Aspects`, switch `aspectPages`, sitemap.
 Checked: 390/1280 px, 0 errors, dates against known ones (Jupiter–Saturn 31.10.2040, Venus–Sun 12.08.2027).
+
+**24/12 — ideas 50, 55, 57, and 27/28 in the HOV APP (no database change).**
+- 50 `lib/campaigns.ts` (setting key `campaigns`, a list; section «pages»), page `/c/<slug>`, `components/admin/CampaignsManager.tsx`, Admin › Pages `?tab=campaigns`.
+- 55 `BulkTests` in `components/admin/GenManager.tsx` (Orders tab): only rows with `is_test`, one every 2.5 s, with Stop.
+- 57 `components/admin/PhotoFill.tsx` in `ProductEditor`: `hov-vision` kinds `garment` + `venus`; fields already filled are not ticked.
+- App Oracle: sections `ask` and `lesson`.
+- Tried with sample data at 390 and 1280 px. NOT tried: real saving with the owner's account, a real answer of the vision AI, a real regeneration.
+- Left, all waiting for the owner's yes on the database: 33 and 47 (new kinds in `house_requests`: its check allows only hunt/tradein/offer), 37, 41, 42, 46, 51, 52, 56.

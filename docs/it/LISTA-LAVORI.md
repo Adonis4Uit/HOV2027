@@ -124,14 +124,14 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 
 ### Pannello
 
-50. 👍 (sì del 23/12) Pagina di campagna in pochi minuti
+50. ✅ (fatto 24/12) Pagina di campagna in pochi minuti
 51. 👍 (sì del 23/12) «Ti è stata utile?» con le domande irrisolte nel pannello
 52. 👍 (sì del 23/12) Centro avvisi unico con «già visto»
 53. ✅ (24/12, in tutti i testi del sito e del pannello) Ricerca dentro i testi di report e letture
 54. Punteggio automatico di qualità dei report
-55. 👍 (sì del 23/12) Rigenerare in blocco i report di prova
+55. ✅ (fatto 24/12) Rigenerare in blocco i report di prova
 56. 👍 (sì del 23/12) Ruoli più fini: solo letture, solo shop, solo social
-57. 👍 (sì del 23/12) Scheda del capo compilata dalla foto
+57. ✅ (fatto 24/12) Scheda del capo compilata dalla foto
 
 La 18 (occasioni sui capi) ha avuto il suo sì il 23/12 alle 18:40: fatta.
 

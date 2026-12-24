@@ -8,7 +8,7 @@
  * Saved in site_settings key `ai_gen` (setSetting). Defaults: lib/gen-defaults.json.
  */
 import { useLocale } from "next-intl";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { setSetting } from "@/lib/save-setting";
 import { aiModels, aiPing } from "@/lib/ai-client";
 import { AI_PROVIDERS } from "@/lib/ai-settings";
@@ -291,6 +291,7 @@ function Orders({ g, t, banner }: { g: GenSettings; t: T; banner?: string }) {
       <div className="hov-scroll-x -mx-1 mb-4 flex gap-2 overflow-x-auto px-1">
         {["", ...GEN_STATUS].map((s) => <button key={s} type="button" onClick={() => setSt(s)} className={cn("h-9 shrink-0 rounded-full border px-3 text-xs", st === s ? "border-[#B08D57] bg-[#B08D57] text-white" : "border-black/10 dark:border-white/15")}>{s || t.all}</button>)}
       </div>
+      <BulkTests rows={rows} name={(r) => gl(g.products[r.product]?.title, lcO as "en") || r.product} reload={load} />
       {!rows.length && <p className="text-sm text-black/50">{t.empty}</p>}
       <ul className="space-y-2">
         {rows.map((r) => (
@@ -318,6 +319,45 @@ function Orders({ g, t, banner }: { g: GenSettings; t: T; banner?: string }) {
       </ul>
       {pv && <ReportPreview o={pv} g={g} banner={banner} onClose={() => setPv(null)} onSaved={() => void load()} />}
     </Card>
+  );
+}
+
+const BT = {
+  open: { pl: "Napisz ponownie raporty testowe", en: "Write the test reports again", it: "Rigenera i report di prova" },
+  lead: { pl: "Tylko raporty testowe, nigdy te kupione. Pisane są po kolei, a stary tekst zostaje zastąpiony.", en: "Only test reports, never bought ones. They are written one after the other and the old text is replaced.", it: "Solo i report di prova, mai quelli comprati. Vengono riscritti uno dopo l'altro e il testo vecchio viene sostituito." },
+  all: { pl: "Zaznacz wszystkie", en: "Tick all", it: "Spunta tutti" }, go: { pl: "Napisz ponownie", en: "Write again", it: "Rigenera" }, stop: { pl: "Zatrzymaj", en: "Stop", it: "Ferma" },
+  sure: { pl: "Napisać ponownie wybrane raporty testowe? Obecny tekst zostanie zastąpiony.", en: "Write the chosen test reports again? The present text will be replaced.", it: "Rigenerare i report di prova scelti? Il testo attuale verrà sostituito." },
+  done: { pl: "Wysłane", en: "Sent", it: "Avviati" }, err: { pl: "błędy", en: "errors", it: "errori" },
+} as const;
+/** Idea 55: several test reports again in one go. Orders that are not tests never appear here. */
+function BulkTests({ rows, name, reload }: { rows: GenOrder[]; name: (r: GenOrder) => string; reload: () => Promise<void> }) {
+  const lc = useLc(), L = (["pl", "en", "it"].includes(lc) ? lc : "en") as "en";
+  const list = rows.filter((r) => r.is_test === true && ["ready", "failed", "retry", "paid", "cancelled"].includes(r.status));
+  const [open, setOpen] = useState(false), [sel, setSel] = useState<string[]>([]), [run, setRun] = useState<{ n: number; of: number; bad: number; on: boolean } | null>(null), halt = useRef(false);
+  if (!list.length && !run) return null;
+  const picked = list.filter((r) => sel.includes(r.id));
+  const go = async () => {
+    if (!picked.length || !confirm(BT.sure[L])) return;
+    halt.current = false; let bad = 0;
+    for (let i = 0; i < picked.length && !halt.current; i++) {
+      setRun({ n: i, of: picked.length, bad, on: true });
+      const r = await genStart(picked[i]!.id, true).catch(() => null);
+      if (!r || r.ok === false) bad++;
+      setRun({ n: i + 1, of: picked.length, bad, on: true });
+      await new Promise((f) => setTimeout(f, 2500)); // Leaves the free models room to breathe.
+    }
+    setRun((x) => x && { ...x, on: false }); setSel([]); void reload();
+  };
+  return (
+    <div className="mb-4 rounded-lg border border-black/10 p-3 dark:border-white/10">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-10 w-full items-center justify-between gap-3 text-left text-sm">{BT.open[L]} ({list.length})<span aria-hidden>{open ? "−" : "+"}</span></button>
+      {open && <>
+        <p className="mb-3 text-sm text-black/60 dark:text-white/60">{BT.lead[L]}</p>
+        <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5 accent-[#B08D57]" checked={!!list.length && picked.length === list.length} onChange={(e) => setSel(e.target.checked ? list.map((r) => r.id) : [])} />{BT.all[L]}</label>
+        <div className="max-h-64 overflow-y-auto border-y border-black/10 py-1 dark:border-white/10">{list.map((r) => <label key={r.id} className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5 shrink-0 accent-[#B08D57]" checked={sel.includes(r.id)} onChange={(e) => setSel(e.target.checked ? [...sel, r.id] : sel.filter((x) => x !== r.id))} /><span className="min-w-0 truncate">#{r.number} {name(r)} · {r.lang} · {r.status}</span></label>)}</div>
+        <div className="mt-3 flex flex-wrap items-center gap-3"><button type="button" disabled={!picked.length || run?.on} onClick={() => void go()} className={btnPrimary}>{BT.go[L]} ({picked.length})</button>{run?.on && <button type="button" className={btnGhost} onClick={() => { halt.current = true; }}>{BT.stop[L]}</button>}{run && <span role="status" className="text-sm">{BT.done[L]}: {run.n}/{run.of}{run.bad ? ` · ${BT.err[L]}: ${run.bad}` : ""}</span>}</div>
+      </>}
+    </div>
   );
 }
 

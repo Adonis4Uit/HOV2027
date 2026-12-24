@@ -10,6 +10,7 @@ import { adminLang } from "@/lib/admin-print-text";
 import { ERAS, OCCASIONS, OCCASION_NAMES, SIZES } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { ImageUploader } from "./ImageUploader";
+import { PhotoFill } from "./PhotoFill";
 import { PieceStoryCard } from "./PieceStoryCard";
 import { useToast } from "./Toaster";
 import { useLocale } from "next-intl";
@@ -97,6 +98,8 @@ export function ProductEditor({
         <Card title={f.images}>
           <ImageUploader value={p.images} onChange={(v) => set("images", v)} folder="products" labels={{ upload: d.common.upload, uploading: d.common.uploading, help: t.imagesHelp, setCover: t.setCover, dropHere: t.dropHere }} />
         </Card>
+
+        <PhotoFill p={p} onApply={(x) => { setMsg(""); setP((s) => ({ ...s, ...x })); }} categories={categories} signNames={signNames} />
 
         <Card title={t.sDetails}>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

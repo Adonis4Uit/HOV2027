@@ -3691,7 +3691,9 @@
         "memory": "Memory",
         "steps": "Dziewięć stopni",
         "dome": "Sala kart",
-        "poster": "Plakat matrycy"
+        "poster": "Plakat matrycy",
+        "ask": "Zapytaj kartę",
+        "lesson": "Lekcja"
       }
     },
     "scanner": {
@@ -12862,5 +12864,15 @@
         "w": "Klasyka z jednym śmiałym szczegółem: podszewka w kolorze, którego nikt się nie spodziewa."
       }
     }
+  },
+  "Campaign": {
+    "tab": "Kampanie",
+    "left": "Zostało",
+    "d": "d",
+    "h": "h",
+    "m": "min",
+    "s": "s",
+    "see": "Zobacz",
+    "draft": "Szkic: tę stronę widzi tylko zespół."
   }
 }

@@ -15,7 +15,7 @@ const HOT: Record<Step, ProKey[]> = { A: ["A"], B: ["B"], C: ["C"], D: ["A", "B"
 /** «7 + 7 + 19 = 33 → 3 + 3 = 6» */
 function sum(...x: number[]) { let s = x.reduce((a, b) => a + b, 0), out = x.length > 1 ? `${x.join(" + ")} = ${s}` : String(s); while (s > 22) { const d = String(s).split("").map(Number); s = d.reduce((a, b) => a + b, 0); out += ` → ${d.join(" + ")} = ${s}`; } return out; }
 
-export function MatrixLesson() {
+export function MatrixLesson({ app }: { app?: boolean }) {
   const t = useTranslations("MatrixLesson"), tr = useTranslations("MatrixPro.roles"), te = useTranslations("MatrixPro.energy");
   const birth = useBirth();
   const [date, setDate] = useState(""), [i, setI] = useState(0);
@@ -33,7 +33,7 @@ export function MatrixLesson() {
       <div className="mt-8 grid items-center gap-8 rounded-[24px] border border-hairline bg-surface p-5 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:gap-14 md:p-10">
         <svg viewBox="0 0 300 300" role="img" aria-label={t(`names.${k}`)} className="mx-auto w-full max-w-[420px]">
           <g fill="none" stroke="var(--color-gold)" strokeOpacity=".4"><path d="M30 150 150 30 270 150 150 270Z" /><path d="M65 65H235V235H65Z" /><path d="M30 150H270M150 30V270M65 65 235 235M235 65 65 235" strokeOpacity=".18" /><path d="M205 150 150 205" strokeDasharray="3 3" /></g>
-          {XY.map(([p, x, yv]) => { const on = hot.includes(p), small = ["C2", "D2", "balance", "money", "love"].includes(p), main = p === k || (k === "F" && "FGHI".includes(p)), r = p === "E" ? 21 : small ? 10.5 : 17; if (small && !on) return null; return <g key={p} style={{ transition: "opacity .5s" }} opacity={on ? 1 : 0.32}><circle cx={x} cy={yv} r={r} fill={main ? "#7A1E4E" : "var(--color-bg)"} stroke="var(--color-gold)" strokeWidth={on ? 1.8 : 1} /><text x={x} y={yv} dy=".35em" textAnchor="middle" fontSize={small ? 9.5 : 14} fill={main ? "#fff" : "currentColor"} className="font-display">{m[p]}</text></g>; })}
+          {XY.map(([p, x, yv]) => { const on = hot.includes(p), small = ["C2", "D2", "balance", "money", "love"].includes(p), main = p === k || (k === "F" && "FGHI".includes(p)), r = p === "E" ? 21 : small ? 10.5 : 17; if (small && !on) return null; return <g key={p} style={{ transition: "opacity .5s" }} opacity={on ? 1 : 0.32}><circle cx={x} cy={yv} r={r} fill={main ? "#7A1E4E" : app ? "#10131F" : "var(--color-bg)"} stroke="var(--color-gold)" strokeWidth={on ? 1.8 : 1} /><text x={x} y={yv} dy=".35em" textAnchor="middle" fontSize={small ? 9.5 : 14} fill={main ? "#fff" : "currentColor"} className="font-display">{m[p]}</text></g>; })}
         </svg>
         <div key={k} aria-live="polite" className="hov-two-in min-w-0">
           <p className="text-[15px] text-muted">{t("step", { n: i + 1, total: STEPS.length })}</p>
