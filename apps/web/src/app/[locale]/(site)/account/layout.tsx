@@ -19,11 +19,12 @@ export default async function AccountLayout({ children, params }: { children: Re
   const set = await getSettings();
   const lab = set.lab;
   // A section switched off in the dashboard has no page: its entry goes away too.
-  const hide = [!pageOn("/account/closet", set.features, set.placeOff) && "closet", set.features.reminders === false && "reminders", set.features.skyLine === false && "sky", (!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
+  const hide = [!pageOn("/account/venus", set.features, set.placeOff) && "venus", !pageOn("/account/closet", set.features, set.placeOff) && "closet", set.features.reminders === false && "reminders", set.features.skyLine === false && "sky", (!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
   const ts = await getTranslations("SignsIn");
   const first = (profile?.full_name ?? user.email ?? "").split(" ")[0];
   const venus = profile?.venus_sign as Sign | null;
   const [td, tp, tcal, tclub, tcert, tcom] = await Promise.all([getTranslations("Documents"), getTranslations("Passports"), getTranslations("MyCalendar"), getTranslations("Lab.club"), getTranslations("Lab.certificate"), getTranslations("Community")]);
+  const tmv = await getTranslations("MyVenus");
   const [tsky, tcl, trm] = await Promise.all([getTranslations("SkyLine"), getTranslations("Closet"), getTranslations("Remind")]);
   const heads = {
     orders: { title: t("nav.orders"), lead: t("leads.orders") },
@@ -35,6 +36,7 @@ export default async function AccountLayout({ children, params }: { children: Re
     settings: { title: t("nav.settings"), lead: t("leads.settings") },
     messages: { title: t("nav.messages"), lead: t("leads.messages") },
     size: { title: t("nav.size") }, // its form carries the explanation
+    venus: { title: t("nav.venus"), lead: tmv("lead") },
     profile: { title: t("profile.title"), lead: t("profile.lead") },
     documents: { title: td("title"), lead: td("lead") },
     passports: { title: tp("title"), lead: tp("lead") },

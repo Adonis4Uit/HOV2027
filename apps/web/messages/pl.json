@@ -952,7 +952,8 @@
       "year": "Mój rok",
       "sky": "Moje niebo w czasie",
       "closet": "Moja szafa",
-      "reminders": "Przypomnienia"
+      "reminders": "Przypomnienia",
+      "venus": "Moja Wenus"
     },
     "planets": {
       "sun": "Słońce",
@@ -6646,6 +6647,10 @@
         "closet": {
           "t": "Moja szafa",
           "s": "Strój dnia z Twoich ubrań"
+        },
+        "myvenus": {
+          "t": "Moja Wenus",
+          "s": "Ubrania, kolory, uroda i niebo Twojej Wenus w jednym miejscu."
         }
       }
     },
@@ -13332,5 +13337,84 @@
   "VenusWorld": {
     "title": "Cały świat Wenus",
     "lead": "Każda strona i każde narzędzie domu, które mówi o Wenus. Wszystko w jednym miejscu."
+  },
+  "MyVenus": {
+    "nav": {
+      "wear": "Jak się ubierać",
+      "pairs": "Połączenia",
+      "mine": "Z Twojej szafy",
+      "shop": "Z butiku",
+      "beauty": "Uroda",
+      "love": "Miłość",
+      "sky": "Na niebie"
+    },
+    "inside": "Na tej stronie",
+    "title": "Wenus w znaku {sign}",
+    "decan": "dekan {n}",
+    "toSheet": "Pełna karta stylu",
+    "toSign": "Strona Twojego znaku",
+    "wearT": "Jak się ubiera",
+    "silhouette": "Sylwetka",
+    "pairsT": "Twoje połączenia",
+    "pairsX": "Trzy gotowe zestawy: kolory, tkanina i rzecz, od której zacząć.",
+    "ownPalette": "Zapisane kolory",
+    "agrees": "Twojej Wenus",
+    "accent": "jako akcent",
+    "mineT": "Z Twojej szafy",
+    "mineX": "{n} z {all} rzeczy pasuje do Twojej Wenus. Najlepsze są na początku.",
+    "mineNone": "Żadna z {n} rzeczy nie trafia jeszcze w kolory ani tkaniny Twojej Wenus. Zacznij od jednej: szala, koszuli, torebki.",
+    "mineEmpty": "Dodaj swoje ubrania: pokażemy, które już mówią językiem Twojej Wenus.",
+    "mineGuest": "Zaloguj się i dodaj swoje ubrania: pokażemy, które pasują do Twojej Wenus.",
+    "why": {
+      "named": "dla Twojego znaku",
+      "colour": "Twój kolor",
+      "fabric": "Twoja tkanina"
+    },
+    "toCloset": "Otwórz szafę",
+    "addPiece": "Dodaj pierwszą rzecz",
+    "shopT": "W butiku dla Wenus w znaku {sign}",
+    "toShop": "Wszystkie dla Twojego znaku",
+    "beautyT": "Uroda",
+    "bodyT": "Twój punkt ciała",
+    "loveT": "W miłości",
+    "toTwo": "Twoja Wenus i czyjaś",
+    "toNight": "Zaplanuj wieczór we dwoje",
+    "skyT": "Twoja Wenus na niebie",
+    "here": "Wenus jest teraz w znaku {sign}: to Twój czas",
+    "hereX": "Zostaje tu do {date}. Najlepszy moment, żeby się pokazać, kupić coś na lata i zacząć nową miłość.",
+    "back": "Kiedy wraca do Twojego znaku",
+    "backX": "Od {from} do {to}. To Twój najlepszy czas na zakupy, nowy wygląd i randki.",
+    "noTimeT": "Brakuje godziny urodzenia",
+    "noTimeX": "Wszystko powyżej jest prawdziwe także bez niej. Z godziną i miastem dodamy dom Twojej Wenus (gdzie w życiu działa i kiedy ją nosić) oraz Ascendent.",
+    "noTimeWhere": "Gdzie ją znaleźć: w odpisie zupełnym aktu urodzenia (urząd stanu cywilnego lub gov.pl; w skróconym jej nie ma), na karcie ze szpitala, w książeczce zdrowia albo u mamy.",
+    "moreT": "Dalej o Twojej Wenus",
+    "links": {
+      "passport": "Twój Paszport Wenus",
+      "passports": "Zapisane paszporty",
+      "sheet": "Karta stylu, dom po domu",
+      "sign": "Wszystko o Wenus w znaku {sign}",
+      "lab": "Astralna garderoba: koło, zapach, kolory",
+      "world": "Cały świat Wenus",
+      "twin": "Czyja Wenus jest taka jak Twoja"
+    },
+    "emptyT": "Najpierw data urodzenia",
+    "emptyX": "Z nią policzymy, w jakim znaku jest Twoja Wenus. Godzina i miasto są mile widziane, ale niekonieczne.",
+    "emptyC": "Dodaj datę urodzenia",
+    "lead": "Ubrania, kolory, uroda i niebo Twojej Wenus, z danych, które już masz w profilu.",
+    "metaTitle": "Moja Wenus",
+    "beside": "Tkanina do zestawienia: {f}"
+  },
+  "AddTime": {
+    "time": "Godzina urodzenia",
+    "city": "Miasto urodzenia",
+    "save": "Zapisz",
+    "saving": "Liczymy…",
+    "bad": {
+      "time": "Wpisz godzinę, np. 07:40.",
+      "city": "Wybierz miasto z listy, która się pojawia.",
+      "save": "Nie udało się zapisać. Spróbuj jeszcze raz."
+    },
+    "keptAccount": "Zapisujemy w Twoim koncie: nie zapytamy o to drugi raz.",
+    "keptBrowser": "Zostaje w tej przeglądarce. Z kontem nie zapytamy o to drugi raz."
   }
 }

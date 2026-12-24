@@ -13,6 +13,7 @@ import { getSiteImages, ph } from "@/lib/site-media";
 import { destinyMatrix, numerology } from "@/lib/numerology";
 import type { AccountBlockKey } from "@/lib/account-page";
 import { gl } from "@/lib/gen";
+import { pageOn } from "@/lib/places";
 import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
@@ -162,9 +163,10 @@ export default async function AccountOverview({ params, searchParams }: { params
       <Panel title={t("overview.astro")} className="xl:col-span-2" action={<span className="flex items-center gap-4">{profilePdf && <MarkdownPdfButton label="PDF" title={profile?.full_name || t("overview.astro")} kicker={`House of Venus · ${t("overview.astro")}`} subtitle={fmt.dateTime(new Date(`${birth}T12:00:00Z`), { dateStyle: "long" })} body={profilePdf} lang={locale} file="house-of-venus-profile" />}<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link></span>}>
         {birth && venus ? (
           <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-[180px_1fr_160px] md:items-center md:gap-8">
-            <div className="relative aspect-[3/4] overflow-hidden bg-[#0C0B0D]">
-              <Image src={portraits[venus]!} alt="" fill sizes="180px" className="object-cover" placeholder={ph(portraits[venus]!)} />
-            </div>
+            <Link href={pageOn("/account/venus", set.features, set.placeOff) ? "/account/venus" : `/venus/${venus}`} aria-label={t("nav.venus")} className="group relative block aspect-[3/4] overflow-hidden bg-[#0C0B0D]">
+              <Image src={portraits[venus]!} alt="" fill sizes="180px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" placeholder={ph(portraits[venus]!)} />
+              {pageOn("/account/venus", set.features, set.placeOff) && <span className="absolute inset-x-0 bottom-0 flex min-h-12 items-end justify-between gap-2 bg-gradient-to-t from-black/85 to-transparent p-3 pt-10 text-[15px] text-[#F3E9DD]">{t("nav.venus")}<Icon name="arrow" className="mb-1 h-4 w-4 shrink-0" /></span>}
+            </Link>
             <dl className="order-last col-span-2 grid grid-cols-2 gap-x-6 gap-y-5 md:order-none md:col-span-1">
               {(["sun", "moon", "venus", "ascendant"] as const).map((k) => {
                 const s = profile?.[`${k}_sign`] as Sign | null;

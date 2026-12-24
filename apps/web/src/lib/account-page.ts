@@ -4,7 +4,8 @@ import type { IconName } from "@/components/icons/Icon";
 export type AccountGroup = "home" | "sky" | "texts" | "shop" | "people" | "me";
 export const ACCOUNT_TABS: { href: string; key: string; icon: IconName; group: AccountGroup }[] = [
   { href: "/account", key: "overview", icon: "dashboard", group: "home" },
-  { href: "/account/profile", key: "profile", icon: "venus", group: "sky" },
+  { href: "/account/venus", key: "venus", icon: "venus", group: "sky" },
+  { href: "/account/profile", key: "profile", icon: "globe", group: "sky" },
   { href: "/account/passports", key: "passports", icon: "calculator", group: "sky" },
   { href: "/account/calendar", key: "calendar", icon: "moon", group: "sky" },
   { href: "/account/sky", key: "sky", icon: "sun", group: "sky" },

@@ -952,7 +952,8 @@
       "year": "My year",
       "sky": "My sky over time",
       "closet": "My wardrobe",
-      "reminders": "Reminders"
+      "reminders": "Reminders",
+      "venus": "My Venus"
     },
     "planets": {
       "sun": "Sun",
@@ -6646,6 +6647,10 @@
         "closet": {
           "t": "My wardrobe",
           "s": "The outfit of the day from your clothes"
+        },
+        "myvenus": {
+          "t": "My Venus",
+          "s": "Clothes, colours, beauty and sky of your Venus in one place."
         }
       }
     },
@@ -13332,5 +13337,84 @@
   "VenusWorld": {
     "title": "The whole world of Venus",
     "lead": "Every page and every tool of the house that speaks of Venus. All in one place."
+  },
+  "MyVenus": {
+    "nav": {
+      "wear": "How to dress",
+      "pairs": "Pairings",
+      "mine": "From your wardrobe",
+      "shop": "From the shop",
+      "beauty": "Beauty",
+      "love": "Love",
+      "sky": "In the sky"
+    },
+    "inside": "On this page",
+    "title": "Venus in {sign}",
+    "decan": "decan {n}",
+    "toSheet": "The full style sheet",
+    "toSign": "The page of your sign",
+    "wearT": "How she dresses",
+    "silhouette": "Silhouette",
+    "pairsT": "Your pairings",
+    "pairsX": "Three ready ideas: the colours, the fabric and the piece to start from.",
+    "ownPalette": "The colours you saved",
+    "agrees": "of your Venus",
+    "accent": "as an accent",
+    "mineT": "From your wardrobe",
+    "mineX": "{n} of {all} pieces agree with your Venus. The best come first.",
+    "mineNone": "None of your {n} pieces has the colours or the fabrics of your Venus yet. Start with one: a scarf, a shirt, a bag.",
+    "mineEmpty": "Add your clothes: we will show which ones already speak the language of your Venus.",
+    "mineGuest": "Sign in and add your clothes: we will show which ones agree with your Venus.",
+    "why": {
+      "named": "for your sign",
+      "colour": "your colour",
+      "fabric": "your fabric"
+    },
+    "toCloset": "Open your wardrobe",
+    "addPiece": "Add the first piece",
+    "shopT": "In the shop for Venus in {sign}",
+    "toShop": "All for your sign",
+    "beautyT": "Beauty",
+    "bodyT": "Your point of the body",
+    "loveT": "In love",
+    "toTwo": "Your Venus and someone else’s",
+    "toNight": "Plan a date night",
+    "skyT": "Your Venus in the sky",
+    "here": "Venus is in {sign} now: this is your time",
+    "hereX": "She stays until {date}. The best moment to be seen, to buy something for years and to begin a love.",
+    "back": "When she comes back to your sign",
+    "backX": "From {from} to {to}. Your best time for shopping, a new look and dates.",
+    "noTimeT": "The time of birth is missing",
+    "noTimeX": "Everything above is true without it too. With the time and the city we add the house of your Venus (where in life she acts and when to wear her) and the Ascendant.",
+    "noTimeWhere": "Where to find it: on the full copy of the birth certificate (the short one often does not have it), on the hospital card, in the child health book, or ask your mother.",
+    "moreT": "More about your Venus",
+    "links": {
+      "passport": "Your Venus passport",
+      "passports": "Saved passports",
+      "sheet": "The style sheet, house by house",
+      "sign": "Everything about Venus in {sign}",
+      "lab": "The astral wardrobe: wheel, scent, colours",
+      "world": "The whole world of Venus",
+      "twin": "Who has a Venus like yours"
+    },
+    "emptyT": "First, your date of birth",
+    "emptyX": "With it we work out the sign of your Venus. The time and the city are welcome, but not needed.",
+    "emptyC": "Add your date of birth",
+    "lead": "Clothes, colours, beauty and sky of your Venus, from the data already in your profile.",
+    "metaTitle": "My Venus",
+    "beside": "Fabric to put beside it: {f}"
+  },
+  "AddTime": {
+    "time": "Time of birth",
+    "city": "City of birth",
+    "save": "Save",
+    "saving": "Working it out…",
+    "bad": {
+      "time": "Write the time, e.g. 07:40.",
+      "city": "Choose the city from the list that appears.",
+      "save": "It could not be saved. Please try again."
+    },
+    "keptAccount": "Kept in your account: we will not ask you twice.",
+    "keptBrowser": "It stays in this browser. With an account we will not ask you twice."
   }
 }

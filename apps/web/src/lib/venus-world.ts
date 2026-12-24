@@ -59,8 +59,9 @@ export const VENUS_GROUPS: VenusGroup[] = [
     ],
   },
   {
-    id: "venus-mine", href: "/account/passports", icon: "account", label: l("Tylko dla Ciebie", "Just for you", "Solo per te"), lead: l("To, co zapisałaś w swoim koncie.", "What you keep in your account.", "Quello che tieni nel tuo account."),
+    id: "venus-mine", href: "/account/venus", icon: "account", label: l("Tylko dla Ciebie", "Just for you", "Solo per te"), lead: l("To, co zapisałaś w swoim koncie.", "What you keep in your account.", "Quello che tieni nel tuo account."),
     items: [
+      { href: "/account/venus", icon: "venus", label: l("Moja Wenus", "My Venus", "La mia Venere") },
       { href: "/account/passports", icon: "calculator", label: l("Moje paszporty Wenus", "My Venus passports", "I miei passaporti di Venere") },
       { href: "/account/closet", icon: "shop", label: l("Moja szafa", "My wardrobe", "Il mio armadio") },
       { href: "/account/profile", icon: "star", label: l("Mój profil astralny", "My astral profile", "Il mio profilo astrale") },

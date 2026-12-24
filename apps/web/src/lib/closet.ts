@@ -1,5 +1,6 @@
 // The member's own wardrobe (ideas 37 and 41): colours, outfit of the day, when a piece needs care. Pure functions, no network.
 import type { Sign } from "@hov/astro/zodiac";
+import { SIGN_FABRICS } from "./venus-wear";
 
 export const CLOSET_KINDS = ["dress", "top", "bottom", "outer", "shoes", "bag", "accessory", "under", "sport", "other"] as const;
 /** The precise type under each group; the member may also write her own (column «type»: one of these keys or her words). */
@@ -95,3 +96,12 @@ export async function shrink(file: Blob): Promise<{ thumb: string; colors: strin
   return { thumb, colors: [...count].sort((a, b) => b[1] - a[1]).filter(([, v], i) => !i || v / n > 0.22).slice(0, 2).map(([h]) => h) };
 }
 export type Tones = Record<Sign, string[]>;
+
+/** How far one of her pieces agrees with a Venus: written for that sign, one of its colours, one of its fabrics. */
+export function venusFit(x: Pick<ClosetItem, "venus" | "colors" | "fabric">, sign: Sign, colours: string[]): { score: number; why: ("named" | "colour" | "fabric")[] } {
+  const why: ("named" | "colour" | "fabric")[] = [], hex = (c: string) => /^#[0-9a-f]{6}/i.test(c);
+  if (x.venus.includes(sign)) why.push("named");
+  if (x.colors.some((c) => hex(c) && colours.some((k) => hex(k) && near(c, k.slice(0, 7)) < 64))) why.push("colour");
+  if (x.fabric && (SIGN_FABRICS[sign] as readonly string[]).includes(x.fabric)) why.push("fabric");
+  return { score: (why.includes("named") ? 3 : 0) + (why.includes("colour") ? 2 : 0) + (why.includes("fabric") ? 2 : 0), why };
+}

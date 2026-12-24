@@ -952,7 +952,8 @@
       "year": "Il mio anno",
       "sky": "Il mio cielo nel tempo",
       "closet": "Il mio armadio",
-      "reminders": "Promemoria"
+      "reminders": "Promemoria",
+      "venus": "La mia Venere"
     },
     "planets": {
       "sun": "Sole",
@@ -6646,6 +6647,10 @@
         "closet": {
           "t": "Il mio armadio",
           "s": "L'outfit del giorno con i tuoi vestiti"
+        },
+        "myvenus": {
+          "t": "La mia Venere",
+          "s": "Vestiti, colori, bellezza e cielo della tua Venere in un posto solo."
         }
       }
     },
@@ -13332,5 +13337,84 @@
   "VenusWorld": {
     "title": "Tutto il mondo di Venere",
     "lead": "Ogni pagina e ogni strumento della casa che parla di Venere. Tutto in un posto solo."
+  },
+  "MyVenus": {
+    "nav": {
+      "wear": "Come vestirti",
+      "pairs": "Abbinamenti",
+      "mine": "Dal tuo armadio",
+      "shop": "Dal negozio",
+      "beauty": "Bellezza",
+      "love": "Amore",
+      "sky": "Nel cielo"
+    },
+    "inside": "In questa pagina",
+    "title": "Venere in {sign}",
+    "decan": "decano {n}",
+    "toSheet": "La scheda di stile completa",
+    "toSign": "La pagina del tuo segno",
+    "wearT": "Come si veste",
+    "silhouette": "Linea",
+    "pairsT": "I tuoi abbinamenti",
+    "pairsX": "Tre idee pronte: i colori, il tessuto e il capo da cui partire.",
+    "ownPalette": "I colori che hai salvato",
+    "agrees": "della tua Venere",
+    "accent": "come accento",
+    "mineT": "Dal tuo armadio",
+    "mineX": "{n} capi su {all} vanno d'accordo con la tua Venere. I migliori sono i primi.",
+    "mineNone": "Nessuno dei tuoi {n} capi ha ancora i colori o i tessuti della tua Venere. Comincia da uno: una sciarpa, una camicia, una borsa.",
+    "mineEmpty": "Aggiungi i tuoi vestiti: ti mostriamo quali parlano già la lingua della tua Venere.",
+    "mineGuest": "Entra e aggiungi i tuoi vestiti: ti mostriamo quali vanno d'accordo con la tua Venere.",
+    "why": {
+      "named": "per il tuo segno",
+      "colour": "un tuo colore",
+      "fabric": "un tuo tessuto"
+    },
+    "toCloset": "Apri il tuo armadio",
+    "addPiece": "Aggiungi il primo capo",
+    "shopT": "In negozio per Venere in {sign}",
+    "toShop": "Tutti quelli del tuo segno",
+    "beautyT": "Bellezza",
+    "bodyT": "Il tuo punto del corpo",
+    "loveT": "In amore",
+    "toTwo": "La tua Venere e quella di un'altra persona",
+    "toNight": "Prepara una serata a due",
+    "skyT": "La tua Venere nel cielo",
+    "here": "Venere adesso è in {sign}: è il tuo momento",
+    "hereX": "Ci resta fino al {date}. Il momento migliore per farti vedere, comprare qualcosa che dura anni e cominciare un amore.",
+    "back": "Quando torna nel tuo segno",
+    "backX": "Dal {from} al {to}. È il tuo periodo migliore per lo shopping, un nuovo look e gli appuntamenti.",
+    "noTimeT": "Manca l'ora di nascita",
+    "noTimeX": "Tutto quello che hai letto qui sopra è vero anche senza. Con l'ora e la città aggiungiamo la casa della tua Venere (dove agisce nella vita e quando indossarla) e l'Ascendente.",
+    "noTimeWhere": "Dove trovarla: nell'estratto dell'atto di nascita del Comune (il certificato semplice non la riporta), nella cartella dell'ospedale, oppure chiedi a tua madre.",
+    "moreT": "Ancora sulla tua Venere",
+    "links": {
+      "passport": "Il tuo Passaporto di Venere",
+      "passports": "I passaporti salvati",
+      "sheet": "La scheda di stile, casa per casa",
+      "sign": "Tutto su Venere in {sign}",
+      "lab": "Il guardaroba astrale: ruota, profumo, colori",
+      "world": "Tutto il mondo di Venere",
+      "twin": "Chi ha una Venere come la tua"
+    },
+    "emptyT": "Prima la data di nascita",
+    "emptyX": "Con quella calcoliamo il segno della tua Venere. Ora e città sono benvenute, ma non necessarie.",
+    "emptyC": "Aggiungi la data di nascita",
+    "lead": "Vestiti, colori, bellezza e cielo della tua Venere, dai dati che hai già nel profilo.",
+    "metaTitle": "La mia Venere",
+    "beside": "Tessuto da accostare: {f}"
+  },
+  "AddTime": {
+    "time": "Ora di nascita",
+    "city": "Città di nascita",
+    "save": "Salva",
+    "saving": "Calcoliamo…",
+    "bad": {
+      "time": "Scrivi l'ora, per esempio 07:40.",
+      "city": "Scegli la città dall'elenco che compare.",
+      "save": "Non si è salvato. Riprova."
+    },
+    "keptAccount": "Resta nel tuo account: non te lo chiediamo due volte.",
+    "keptBrowser": "Resta in questo browser. Con un account non te lo chiediamo due volte."
   }
 }
