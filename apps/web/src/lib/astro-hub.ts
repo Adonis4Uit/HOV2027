@@ -1,0 +1,170 @@
+/**
+ * Admin › «Astro, Num, Matrix & Tarot» (owner, 24/12/2026): one page with three doors, each with everything of its subject. Nothing lives only here: every
+ * setting is the same one of the other sections, only gathered. A new page or tool of these subjects = one line here (switches and 3D things arrive by themselves
+ * from lib/features.ts + lib/option-topics.ts and from lib/interactive.ts).
+ */
+import type { IconName } from "@/components/icons/Icon";
+import type { LabKey } from "./lab";
+import type { HomeBlockKey, SectionKey } from "./sections";
+import type { PlusTool } from "./venus-plus";
+
+type L3 = { pl: string; en: string; it: string };
+const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
+export type AreaId = "astrology" | "numerology" | "tarot";
+/** A page: address, name, what it holds, its texts (groups of Admin › Texts, the first is the main one) and its cover in Admin › Images. */
+export type HubPage = { path: string; name: L3; texts: string[]; app?: boolean };
+export type HubTool = { sec: string; href: string; icon: IconName; name: L3; info: L3 };
+export type Area = {
+  id: AreaId; icon: IconName; name: L3; lead: L3; words: string;
+  topics: string[]; themes: string[]; sections: SectionKey[]; plus: PlusTool[]; lab: LabKey[]; home: HomeBlockKey[];
+  /** What its «Settings» tab holds, for the search. */ settings: { tab: string; name: L3; info: L3; words: string }[];
+  /** Tabs of the oracle editor shown here. */ oracle: ("decks" | "tarot" | "minor" | "numbers" | "energies")[];
+  media: string[]; pages: HubPage[]; tools: HubTool[];
+};
+const p = (path: string, name: L3, texts: string, app = false): HubPage => ({ path, name, texts: texts.split(" "), app });
+const REPORTS: HubTool = { sec: "reports", href: "/admin/reports?tab=products", icon: "star", name: l("Raporty: produkty i ceny", "Reports: products and prices", "Report: prodotti e prezzi"), info: l("Raporty o niebie, liczbach i kartach: włącz, cena, teksty, długość.", "The reports about sky, numbers and cards: on or off, price, texts, length.", "I report su cielo, numeri e carte: acceso o spento, prezzo, testi, lunghezza.") };
+const RULES: HubTool = { sec: "reports", href: "/admin/reports?tab=rules", icon: "edit", name: l("Raporty: zasady AI", "Reports: AI rules", "Report: regole dell'IA"), info: l("Jakie modele piszą raporty i jak.", "Which models write the reports, and how.", "Quali modelli scrivono i report e come.") };
+const READINGS: HubTool = { sec: "readings", href: "/admin/readings", icon: "reading", name: l("Odczyty osobiste", "Personal readings", "Letture personali"), info: l("Zamówione odczyty i odpowiedzi.", "The readings ordered and their answers.", "Le letture ordinate e le risposte.") };
+const PRICES: HubTool = { sec: "settings", href: "/admin/settings", icon: "settings", name: l("Ceny odczytów", "Prices of the readings", "Prezzi delle letture"), info: l("W Ustawieniach, razem z płatnościami.", "In Settings, next to the payments.", "In Impostazioni, vicino ai pagamenti.") };
+const SEO: HubTool = { sec: "sitemap", href: "/admin/sitemap", icon: "search", name: l("Google: tytuły i opisy stron", "Google: titles and descriptions of the pages", "Google: titoli e descrizioni delle pagine"), info: l("Mapa strony i SEO.", "Site map and SEO.", "Mappa del sito e SEO.") };
+const MENU: HubTool = { sec: "menus", href: "/admin/menus", icon: "menu", name: l("Menu strony", "Menus of the site", "Menu del sito"), info: l("Gdzie te strony pojawiają się w menu i stopce.", "Where these pages appear in menus and footer.", "Dove queste pagine compaiono nei menu e nel footer.") };
+const VIDEO: HubTool = { sec: "media", href: "/admin/media?v=video", icon: "camera", name: l("Wideo na górze stron", "Videos at the top of the pages", "Video in cima alle pagine"), info: l("Wybierz wideo lub zdjęcie dla każdej strony.", "Choose a video or a picture for each page.", "Scegli un video o un'immagine per ogni pagina.") };
+const APP: HubTool = { sec: "hovapp", href: "/admin/hovapp", icon: "star", name: l("HOV APP: ustawienia", "HOV APP: settings", "HOV APP: impostazioni"), info: l("Kto widzi co, plany, wygląd aplikacji.", "Who sees what, plans, look of the app.", "Chi vede cosa, piani, aspetto dell'app.") };
+
+export const AREAS: Area[] = [
+  {
+    id: "astrology", icon: "moon", name: l("Astrologia", "Astrology", "Astrologia"), words: "astro sky cielo niebo venus venere wenus planets pianeti planety moon luna ksiezyc horoscope oroscopo horoskop natal tema passport passaporto paszport signs segni znaki houses case domy",
+    lead: l("Niebo, planety, znaki, Wenus i jej styl, kalkulator i paszport.", "Sky, planets, signs, Venus and her style, the calculator and the passport.", "Cielo, pianeti, segni, Venere e il suo stile, calcolatore e passaporto."),
+    topics: ["sky", "venus", "passport"], themes: ["sky", "venus"], sections: ["astrology", "venus", "calculator"],
+    plus: ["planets", "houses", "glossary", "calendar", "hour", "seasons", "sky3d", "icons"], lab: ["horoscope", "today", "wheel", "tension", "decans", "scent", "palette", "sound", "light", "datenight", "birthday", "birthdayCapsule", "story"],
+    home: ["transit", "skyToday", "venusNow", "weekAhead", "venusSystem", "signs", "styleSheet", "calculator", "quiz"], oracle: [],
+    settings: [
+      { tab: "palette", name: l("Palety i tkaniny znaków", "Palettes and fabrics of the signs", "Palette e tessuti dei segni"), info: l("Kolory i tkaniny 12 Wenus, w całej witrynie i w aplikacji.", "Colours and fabrics of the 12 Venuses, on the whole site and in the app.", "Colori e tessuti delle 12 Veneri, in tutto il sito e nell'app."), words: "colori colours kolory texture tkaniny fabrics" },
+      { tab: "symbols", name: l("Symbole znaków", "Symbols of the signs", "Simboli dei segni"), info: l("Cienkie linie albo złote emblematy.", "Fine lines or gold emblems.", "Linee sottili oppure emblemi d'oro."), words: "zodiac zodiaco zodiak emblem emblemi" },
+    ],
+    media: ["planets", "moon", "elements", "emblems", "portraits", "looks", "stills", "passport", "lab"],
+    pages: [
+      p("/astrology", l("Astrologia", "Astrology", "Astrologia"), "Astrology SkyToday MoonCal Retro Ingress WeekAhead Seasons SkyStage SkyCard PlanetHour Eclipses SignsIn Quiz StainedChart SignMemory TimeSpiral AstralClock VenusAtlas VenusYear VenusStar Constellation WeekRing RetroLoop SeasonOrbit SkyDome SkyDice SkyMusic MoonTide Astrolabe Pigments PaletteFan ColourGame Kaleidoscope Armillary"),
+      p("/astrology/planets", l("Planety", "Planets", "Pianeti"), "Planets PlanetChandelier PlanetRecords"), p("/astrology/houses", l("Domy", "Houses", "Case"), "Houses HouseRooms"),
+      p("/astrology/aspects", l("Aspekty", "Aspects", "Aspetti"), "Aspects"), p("/astrology/together", l("Dwa horoskopy razem", "Two charts together", "Affinità tra i temi"), "Together"),
+      p("/astrology/calendar", l("Najlepsze dni", "Best days", "Giorni migliori"), "BestDays"), p("/astrology/glossary", l("Słownik nieba", "Glossary of the sky", "Glossario del cielo"), "Glossary"), p("/astrology/icons", l("Ikony stylu", "Style icons", "Icone di stile"), "Icons"),
+      p("/horoscope", l("Horoskop miesiąca", "Monthly horoscope", "Oroscopo del mese"), "Horoscope"), p("/today", l("Co dziś założyć", "What to wear today", "Cosa indossare oggi"), "Lab YourDay"),
+      p("/calculator", l("Kalkulator i paszport", "Calculator and passport", "Calcolatore e passaporto"), "Calculator Passports PassportTools PassportX"), p("/calculators", l("Wszystkie kalkulatory", "All the calculators", "Tutti i calcolatori"), "Calculators"),
+      p("/venus", l("Wenus: przewodnik", "Venus: the guide", "Venere: la guida"), "Guide VenusPage VenusNow VenusSystem GuideSigns Signs VenusCompat Decans Perfume PopUpBook ZodiacRing"), p("/venus/libra", l("Strona każdego znaku Wenus", "The page of every Venus sign", "La pagina di ogni segno di Venere"), "SignPage SignDeep SignDNA SignRitual SignWardrobe SignTapestry Traits"),
+      p("/venus/style", l("Karta stylu", "Style sheet", "Scheda di stile"), "Sheet"), p("/venus/famous", l("Słynne Wenus", "Famous Venuses", "Veneri famose"), "Famous"), p("/venus/two-minutes", l("Wenus w dwie minuty", "Venus in two minutes", "Venere in due minuti"), "TwoMinutes"), p("/venus-quiz", l("Quiz Wenus", "Venus quiz", "Quiz di Venere"), "VenusQuiz"),
+      p("/wardrobe", l("Astralna garderoba", "Astral wardrobe", "Guardaroba astrale"), "Lab"), p("/date-night", l("Wieczór we dwoje", "Date night", "Serata a due"), "DateNight"), p("/birthday", l("Urodziny", "Birthday", "Compleanno"), "Birthday"),
+      p("/hovapp/venus", l("HOV APP › Wenus", "HOV APP › Venus", "HOV APP › Venere"), "HovApp", true), p("/hovapp/sky", l("HOV APP › Niebo", "HOV APP › The sky", "HOV APP › Il cielo"), "AppSky", true), p("/hovapp/wheel", l("HOV APP › Horoskop urodzeniowy", "HOV APP › Birth chart", "HOV APP › Tema natale"), "HovApp", true),
+    ],
+    tools: [{ sec: "plus", href: "/admin/plus", icon: "star", name: l("Venus Plus", "Venus Plus", "Venus Plus"), info: l("Narzędzia nieba i historie domów mody.", "The tools of the sky and the stories of the houses.", "Gli strumenti del cielo e le storie delle maison.") }, { sec: "lab", href: "/admin/lab", icon: "matrix", name: l("Venus Lab", "Venus Lab", "Venus Lab"), info: l("Eksperymenty astro-stylu i zniżka urodzinowa.", "The astro-style experiments and the birthday discount.", "Gli esperimenti di astro-stile e lo sconto di compleanno.") }, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
+  },
+  {
+    id: "numerology", icon: "matrix", name: l("Numerologia i Matryca", "Numerology and Matrix", "Numerologia e Matrice"), words: "numbers numeri liczby numerology numerologia matrix matrice matryca destiny destino energies energie angel angeli",
+    lead: l("Liczby, imię, godziny lustrzane, Matryca przeznaczenia i 22 energie.", "Numbers, name, mirror hours, the Destiny Matrix and the 22 energies.", "Numeri, nome, ore doppie, la Matrice del destino e le 22 energie."),
+    topics: ["numbers", "matrix"], themes: ["numbers", "matrix"], sections: ["numerology", "matrix", "matrixPro", "energies", "angelHours", "numbers", "calculators"], plus: [], lab: [], home: ["skyToday", "oracleTrio"], oracle: ["numbers", "energies"],
+    settings: [
+      { tab: "numbers", name: l("Znaczenie liczb", "Meanings of the numbers", "Significato dei numeri"), info: l("Nazwa i teksty liczb 1–9, 11, 22, 33 w trzech językach.", "Name and texts of the numbers 1–9, 11, 22, 33 in three languages.", "Nome e testi dei numeri 1–9, 11, 22, 33 in tre lingue."), words: "meaning significati znaczenia" },
+      { tab: "energies", name: l("22 energie Matrycy", "The 22 energies of the Matrix", "Le 22 energie della Matrice"), info: l("Plus, minus, miłość, pieniądze, afirmacja każdej energii.", "Plus, minus, love, money, affirmation of each energy.", "Più, meno, amore, soldi, affermazione di ogni energia."), words: "energy energia arcana arcani" },
+    ],
+    media: ["numbers", "purposes"],
+    pages: [
+      p("/numerology", l("Numerologia", "Numerology", "Numerologia"), "Numerology NumerologyMore NumberCompat Cycles ArcanaQuiz Angel Square NameNumber NineSteps LifePeaks AroundNumbers GoodDates CoupleNumbers MissingNumbers NameStars SigilMaker"),
+      p("/matrix", l("Matryca przeznaczenia", "Destiny Matrix", "Matrice del destino"), "Matrix MatrixPro MatrixFull MatrixCompat MatrixLesson MatrixPoster MatrixTree KindMatrix LoveYear YearArcanum ShadowCard"),
+      p("/matrix/energy", l("22 energie", "The 22 energies", "Le 22 energie"), "Energy"), p("/numbers", l("Znaczenie dowolnej liczby", "Meaning of any number", "Significato di qualsiasi numero"), "NumberSearch"), p("/calculators", l("Wszystkie kalkulatory", "All the calculators", "Tutti i calcolatori"), "Calculators"),
+      p("/hovapp/oracle", l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), "HovApp Angel", true), p("/hovapp/play", l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), "PlayRoom", true),
+    ],
+    tools: [REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
+  },
+  {
+    id: "tarot", icon: "tarot", name: l("Tarot", "Tarot", "Tarocchi"), words: "tarot tarocchi carte karty cards decks mazzi talie oracle oracolo wyrocznia arcana arcani arkana",
+    lead: l("Talie, rewersy, 78 kart i ich znaczenia, rozkłady, gry i pytania.", "Decks, backs, the 78 cards and their meanings, spreads, games and questions.", "Mazzi, retro, le 78 carte e i loro significati, stese, giochi e domande."),
+    topics: ["tarot"], themes: ["tarot"], sections: ["tarot"], plus: [], lab: [], home: ["dailyOracle", "oracleTrio", "readings"], oracle: ["decks", "tarot", "minor"],
+    settings: [
+      { tab: "decks", name: l("Talie i rewers kart", "Decks and back of the cards", "Mazzi e retro delle carte"), info: l("Talia domyślna, aktywne talie, okładki, rewers, nazwy kart.", "Default deck, active decks, covers, back, names of the cards.", "Mazzo predefinito, mazzi attivi, copertine, retro, nomi delle carte."), words: "back retro dorso rewers cover copertina angeli venere rider" },
+      { tab: "tarot", name: l("22 Arkana Wielkie", "The 22 Major Arcana", "I 22 Arcani Maggiori"), info: l("Obraz, nazwa i znaczenie każdej karty.", "Picture, name and meaning of each card.", "Immagine, nome e significato di ogni carta."), words: "meaning significato znaczenie major maggiori wielkie" },
+      { tab: "minor", name: l("56 Arkanów Mniejszych", "The 56 Minor Arcana", "I 56 Arcani Minori"), info: l("Teksty i obrazy: Buławy, Kielichy, Miecze, Denary.", "Texts and pictures: Wands, Cups, Swords, Pentacles.", "Testi e immagini: Bastoni, Coppe, Spade, Denari."), words: "minor minori mniejsze bastoni coppe spade denari" },
+    ],
+    media: ["oracle"],
+    pages: [
+      p("/tarot", l("Tarot", "Tarot", "Tarocchi"), "Tarot TarotGuide AskCard YesNo ArcanaGrid CardOfWeek ThemeSpreads TwoCards CelticCross Cross78 CardDome LearnCard CardPuzzle DeckCompare NightSpread ScratchMoon Labyrinth MinorArcana"),
+      p("/tarot/3", l("Strona każdej karty", "The page of every card", "La pagina di ogni carta"), "ArcanumPage"), p("/account/settings", l("Konto › wybór talii", "Account › choice of the deck", "Account › scelta del mazzo"), "DeckChoice"),
+      p("/hovapp/oracle", l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), "HovApp", true), p("/hovapp/play", l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), "PlayRoom WishCandle", true), p("/hovapp/diary", l("HOV APP › Dziennik kart", "HOV APP › Card diary", "HOV APP › Diario delle carte"), "DiaryBook", true), p("/hovapp/sos", l("HOV APP › Karta SOS", "HOV APP › SOS card", "HOV APP › Carta SOS"), "Sos", true),
+    ],
+    tools: [REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
+  },
+];
+export const areaOf = (id: string) => AREAS.find((a) => a.id === id);
+export const HUB_TABS = ["set", "on", "3d", "pages", "media"] as const;
+export type HubTab = (typeof HUB_TABS)[number];
+
+/** Names of the text groups that are not the group of a switch (those take the name of their switch). */
+const N = (s: string): Record<string, L3> => Object.fromEntries(s.trim().split("\n").map((r) => { const [k, pl, en, it] = r.split("|").map((x) => x.trim()); return [k!, { pl: pl!, en: en!, it: it! }]; }));
+export const NS_NAMES = N(`
+Astrology|Strona Astrologia|The Astrology page|Pagina Astrologia
+SkyToday|Niebo dziś|The sky today|Il cielo di oggi
+MoonCal|Kalendarz Księżyca|Moon calendar|Calendario della Luna
+Retro|Retrogradacje|Retrogrades|Retrogradi
+Ingress|Planety zmieniają znak|Planets changing sign|Pianeti che cambiano segno
+WeekAhead|Najbliższe dni na niebie|The next days in the sky|I prossimi giorni in cielo
+Seasons|Koło pór roku|Wheel of the seasons|Ruota delle stagioni
+SkyStage|Niebo w 3D|Sky in 3D|Cielo in 3D
+SkyCard|Karta „Niebo dziś” do udostępnienia|The sky card to share|Carta del cielo da condividere
+PlanetHour|Godzina planetarna|Planetary hour|Ora planetaria
+Eclipses|Zaćmienia|Eclipses|Eclissi
+SignsIn|Nazwy znaków w zdaniach („w Lwie”)|Names of the signs inside sentences|Nomi dei segni dentro le frasi
+Planets|Strony planet|Planet pages|Pagine dei pianeti
+Houses|Strony domów|House pages|Pagine delle case
+Aspects|Aspekty|Aspects|Aspetti
+BestDays|Najlepsze dni|Best days|Giorni migliori
+Glossary|Słownik nieba|Glossary of the sky|Glossario del cielo
+Icons|Ikony stylu|Style icons|Icone di stile
+Horoscope|Horoskop miesiąca|Monthly horoscope|Oroscopo del mese
+Lab|Venus Lab: garderoba, zapach, światło|Venus Lab: wardrobe, scent, light|Venus Lab: guardaroba, profumo, luce
+YourDay|Twój dzień|Your day|La tua giornata
+Calculator|Kalkulator|Calculator|Calcolatore
+Passports|Paszporty Wenus|Venus passports|Passaporti di Venere
+PassportTools|Porównanie dwóch paszportów|Comparing two passports|Confronto tra due passaporti
+PassportX|Ranking dopasowania|Ranking of affinities|Classifica delle affinità
+Calculators|Wszystkie kalkulatory|All the calculators|Tutti i calcolatori
+Guide|Przewodnik po 12 Wenus|Guide to the 12 Venuses|Guida alle 12 Veneri
+VenusPage|Menu strony Wenus|Menu of the Venus page|Menu della pagina Venere
+VenusNow|Wenus teraz|Venus now|Venere adesso
+VenusSystem|Układ Wenus|The Venus system|Il sistema di Venere
+GuideSigns|Długie opisy 12 znaków|Long texts of the 12 signs|Testi lunghi dei 12 segni
+Signs|Nazwy znaków|Names of the signs|Nomi dei segni
+VenusCompat|Dwie Wenus razem|Two Venuses together|Due Veneri insieme
+Decans|Dekany|Decans|Decani
+SignPage|Strona znaku Wenus|Page of a Venus sign|Pagina di un segno di Venere
+SignDeep|Znak w skrócie|The sign in short|Il segno in breve
+SignDNA|Styl znaku w dwóch słowach|Style of the sign in two words|Lo stile del segno in due parole
+SignRitual|Miłość, uroda, rytuał znaku|Love, beauty, ritual of the sign|Amore, bellezza, rito del segno
+Traits|Paleta i tkaniny na stronie|Palette and fabrics on the page|Palette e tessuti nella pagina
+Sheet|Karta stylu|Style sheet|Scheda di stile
+Famous|Słynne Wenus|Famous Venuses|Veneri famose
+VenusQuiz|Quiz Wenus|Venus quiz|Quiz di Venere
+DateNight|Wieczór we dwoje|Date night|Serata a due
+Birthday|Urodziny|Birthday|Compleanno
+HovApp|Wszystkie teksty HOV APP|All the texts of the HOV APP|Tutti i testi della HOV APP
+Numerology|Strona Numerologia|The Numerology page|Pagina Numerologia
+NumerologyMore|Pozostałe liczby (dusza, dojrzałość…)|The other numbers (soul, maturity…)|Gli altri numeri (anima, maturità…)
+NumberCompat|Dwie drogi życia|Two life paths|Due sentieri di vita
+Cycles|Rok, miesiąc i dzień osobisty|Personal year, month and day|Anno, mese e giorno personali
+ArcanaQuiz|Quiz „Którym arkanem jesteś?”|Quiz «Which arcanum are you?»|Quiz «Che arcano sei?»
+Angel|Liczby anielskie i lustrzane godziny|Angel numbers and mirror hours|Numeri angelici e ore specchio
+Square|Kwadrat Pitagorasa|Pythagoras square|Quadrato di Pitagora
+Matrix|Strona Matryca|The Matrix page|Pagina Matrice
+MatrixPro|Pełna Matryca|The full Matrix|La Matrice completa
+MatrixFull|Matryca: tabele i odczyt|Matrix: tables and reading|Matrice: tabelle e lettura
+MatrixCompat|Matryca pary|Couple matrix|Matrice di coppia
+YearArcanum|Karta roku|Card of the year|La carta dell'anno
+Energy|Strony 22 energii|Pages of the 22 energies|Pagine delle 22 energie
+NumberSearch|Znaczenie dowolnej liczby|Meaning of any number|Significato di qualsiasi numero
+Tarot|Strona Tarot i rozkłady|The Tarot page and the spreads|Pagina Tarocchi e stese
+TarotGuide|Trzy rozkłady|Three spreads|Tre stese
+ArcanaGrid|Wszystkie karty|All the cards|Tutte le carte
+CardOfWeek|Karta tygodnia|Card of the week|Carta della settimana
+CelticCross|Krzyż celtycki|Celtic cross|Croce celtica
+MinorArcana|Arkana Mniejsze|Minor Arcana|Arcani Minori
+ArcanumPage|Strona karty|Page of a card|Pagina di una carta
+DeckChoice|Wybór talii w koncie|Choice of the deck in the account|Scelta del mazzo nell'account
+Sos|Karta SOS|SOS card|Carta SOS
+`);

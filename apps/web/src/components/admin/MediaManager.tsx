@@ -26,7 +26,7 @@ const X = {
 } as const;
 
 /** Every editorial image, grouped; each can be replaced by an upload or returned to the original. */
-export function MediaManager({ slots, overrides, signNames, d, defaults }: { slots: Slot[]; overrides: Record<string, string>; signNames: Record<string, string>; d: AdminDict; defaults: MediaDefaults }) {
+export function MediaManager({ slots, overrides, signNames, d, defaults, plain }: { /** Only the pictures, without the choice of the set for the whole site. */ plain?: boolean; slots: Slot[]; overrides: Record<string, string>; signNames: Record<string, string>; d: AdminDict; defaults: MediaDefaults }) {
   const t = d.media;
   const router = useRouter();
   const toast = useToast();
@@ -45,7 +45,7 @@ export function MediaManager({ slots, overrides, signNames, d, defaults }: { slo
   const [g, setG] = useState(groups[0]!);
   return (
     <div className="space-y-4">
-      <section className="rounded-xl border border-black/[0.06] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
+      {!plain && <section className="rounded-xl border border-black/[0.06] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0 flex-1 basis-64">
             <p className="text-sm font-semibold">{t.defTitle}</p>
@@ -62,7 +62,7 @@ export function MediaManager({ slots, overrides, signNames, d, defaults }: { slo
           <input type="checkbox" checked={def.custom} disabled={saving} onChange={(e) => saveDef({ ...def, custom: e.target.checked })} className="mt-1 h-4 w-4 accent-[#C6A15B]" />
           <span><span className="block text-sm font-medium">{x.custom}</span><span className="block text-xs text-black/55 dark:text-white/55">{x.customH}</span></span>
         </label>
-      </section>
+      </section>}
       <div className="-mx-1 flex gap-1 overflow-x-auto hov-noscrollbar px-1">
         {groups.map((x) => {
           const n = slots.filter((s) => s.group === x && overrides[s.key]).length;

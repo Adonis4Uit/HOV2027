@@ -296,3 +296,9 @@ and `docs/HANDOFF.md` session 29.
 Admin › 3D and interactive (`/admin/interactive`) reads `apps/web/src/lib/interactive.ts` (one line for each thing: kinds, how it is used, subject, places) and `lib/places.ts` (the places). A switch has its general value (`features`,
 `venus_plus`, `lab`, `sections`, `home_blocks`) and, for things met in several places, exceptions in `site_settings.place_off` («feature:pigments@venus»). Every page calls `getSettings("<place>")`; client components keep using `useFeature`.
 New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.ts`, line in `interactive.ts`, `getSettings("<place>")` in its page, then `npx tsx scripts/check-interactive.ts` (0 mistakes).
+
+### Card backs and the three doors (24/12/2026)
+- Any card lying face down uses `<DeckBack />` / `<CardBack src />` (`components/matrix/CardBack.tsx`): the back of the deck in use; no back = stripes with ♀; `site_settings.card_back` own|stripes|frame.
+- Admin › «Astro, Num, Matrix & Tarot» (`/admin/astro`) gathers everything about sky, numbers, cards: catalogue `lib/astro-hub.ts`. Nothing is stored there: same settings of the other sections.
+- Uploading a picture: `components/ui/PhotoButtons.tsx` (TakePhoto only on touch devices, ChoosePhoto).
+- Report notes: `gen_questions.kind` ask|explain + `gen_note()`; diary in `gen_events` (steps explain, ask), shown by `components/admin/ReportTalks.tsx`.

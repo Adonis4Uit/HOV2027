@@ -9,7 +9,7 @@ import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
 
 type L = "pl" | "en" | "it";
 const W = (pl: string, en: string, it: string) => ({ pl, en, it });
-const TOOL: Record<PlusTool, { name: ReturnType<typeof W>; where: string }> = {
+export const TOOL: Record<PlusTool, { name: ReturnType<typeof W>; where: string }> = {
   planets: { name: W("Strony planet", "Planet pages", "Pagine dei pianeti"), where: "/astrology/planets" },
   houses: { name: W("Strony domów", "House pages", "Pagine delle case"), where: "/astrology/houses" },
   glossary: { name: W("Słownik nieba", "Glossary of the sky", "Glossario del cielo"), where: "/astrology/glossary" },

@@ -23,22 +23,25 @@ const LANGS: Lang[] = ["pl", "en", "it"];
 type T = Record<Lang, string>;
 type Patch = Record<string, unknown>;
 
+export const OTABS = ["decks", "tarot", "minor", "numbers", "energies", "matrix"] as const;
+export type OTab = (typeof OTABS)[number];
+
 /** Venus Tarot and numbers: images, names and meanings in three languages, over the built-in texts. */
-export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, features, cardBack = "own" }: { cardBack?: "own" | "stripes" | "frame"; features?: Features; /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
+export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, features, cardBack = "own", only }: { /** Only these tabs (Admin › Astro, Num, Matrix & Tarot). */ only?: readonly OTab[]; cardBack?: "own" | "stripes" | "frame"; features?: Features; /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
   const t = d.oracle;
-  const [tab, setTab] = useState<"decks" | "tarot" | "minor" | "numbers" | "energies" | "matrix">("decks");
+  const tabs = only ?? OTABS, [tab, setTab] = useState<OTab>(tabs[0]!);
   // ?tab=<name> (admin search): open that tab.
   useEffect(() => {
     const k = new URLSearchParams(window.location.search).get("tab");
-    if (k === "decks" || k === "tarot" || k === "minor" || k === "numbers" || k === "energies" || k === "matrix") setTab(k);
-  }, []);
+    if (k && (tabs as readonly string[]).includes(k)) setTab(k as OTab);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [card, setCard] = useState(1);
   const [num, setNum] = useState(6);
   const [en, setEn] = useState(1);
   return (
     <div className="space-y-4">
       <div className="hov-scroll-x flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit dark:bg-white/10">
-        {(["decks", "tarot", "minor", "numbers", "energies", "matrix"] as const).map((k) => (
+        {tabs.map((k) => (
           <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{t[k]}</button>
         ))}
       </div>

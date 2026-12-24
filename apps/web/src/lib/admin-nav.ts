@@ -29,7 +29,7 @@ const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 export const ADMIN_NAV_GROUPED: AdminNavGroup[] = [
   { id: "g-home", name: l("Na co dzień", "Every day", "Ogni giorno"), items: ["overview", "today", "inbox", "news", "options", "interactive", "stats", "orders", "readings", "reports", "users"] },
   { id: "g-shop", name: l("Sklep", "Shop", "Negozio"), items: ["products", "categories", "discounts", "extras"] },
-  { id: "g-write", name: l("Treści", "Contents", "Contenuti"), items: ["journal", "zine", "podcast", "pages", "content", "venustraits", "oracle", "help", "media", "files"] },
+  { id: "g-write", name: l("Treści", "Contents", "Contenuti"), items: ["astro", "journal", "zine", "podcast", "pages", "content", "venustraits", "oracle", "help", "media", "files"] },
   { id: "g-talk", name: l("Kontakt z klientami", "Talking to clients", "Contatto con i clienti"), items: ["notifications", "emails", "newsletter", "social", "community"] },
   { id: "g-ai", name: l("AI i aplikacja", "AI and app", "IA e app"), items: ["aieasy", "ai", "aistudio", "hovapp", "plus", "lab"] },
   { id: "g-look", name: l("Wygląd strony", "Look of the site", "Aspetto del sito"), items: ["site", "sections", "menus", "theme", "notices", "sitemap"] },

@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons/Icon";
 import { leaveAdmin } from "@/lib/admin-back";
 import { cn } from "@/lib/cn";
 import type { Features } from "@/lib/features";
-import { ELSEWHERE, HOW, INTERACTIVE, KINDS, splits, THEMES, type Interactive, type Kind, type Spot } from "@/lib/interactive";
+import { ELSEWHERE, HOW, INTERACTIVE as EVERY, KINDS, splits, THEMES as SUBJECTS, type Interactive, type Kind, type Spot } from "@/lib/interactive";
 import type { LabSettings } from "@/lib/lab";
 import { offId, PLACES, type PlaceOff, type PlaceSet } from "@/lib/places";
 import { setSetting } from "@/lib/save-setting";
@@ -36,7 +36,6 @@ const T = {
 const PAGE = 24;
 type F = { q: string; kind: Kind | "all" | "gl"; theme: string; place: string; state: "all" | "on" | "off" | "some" | "many"; group: "theme" | "place" | "az" | "new" };
 const F0: F = { q: "", kind: "all", theme: "all", place: "all", state: "all", group: "theme" };
-const VIEW = "hov-3d-view";
 const plain = (x: string) => x.toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[̀-ͯ]/g, "");
 type State = { features: Features; plus: VenusPlus; lab: LabSettings; sections: Sections; home: HomeBlock[]; off: PlaceOff };
 
@@ -50,7 +49,8 @@ function Switch({ on, part, busy, label, small, disabled, onClick }: { on: boole
   );
 }
 
-export function InteractiveManager({ initial }: { initial: State }) {
+export function InteractiveManager({ initial, only }: { initial: State; /** Only these subjects (Admin › Astro, Num, Matrix & Tarot). */ only?: string[] }) {
+  const INTERACTIVE = useMemo(() => (only ? EVERY.filter((x) => only.includes(x.theme)) : EVERY), [only]), THEMES = useMemo(() => (only ? Object.fromEntries(Object.entries(SUBJECTS).filter(([k]) => only.includes(k))) : SUBJECTS), [only]), VIEW = only ? `hov-3d-view-${only.join("-")}` : "hov-3d-view";
   const loc = useLocale(), L = (["pl", "en", "it"].includes(loc) ? loc : "en") as L, toast = useToast();
   const [st, setSt] = useState(initial), [busy, setBusy] = useState<string | null>(null);
   const [f, setF] = useState<F>(F0), [more, setMore] = useState(false), [max, setMax] = useState(PAGE), [ask, setAsk] = useState<null | boolean>(null), [back, setBack] = useState(false);
@@ -59,11 +59,11 @@ export function InteractiveManager({ initial }: { initial: State }) {
     try { const s = JSON.parse(sessionStorage.getItem(VIEW) ?? "null") as Partial<F> | null; if (s) setF({ ...F0, ...s }); } catch { /* storage blocked */ }
     if (innerWidth >= 768) setMore(true);
     // From the search of the dashboard: #x-pigments opens on that one.
-    const h = location.hash.match(/^#x-([\w-]+)$/)?.[1], x = INTERACTIVE.find((i) => i.id === h);
-    if (x) setF({ ...F0, q: x.title[L] });
-    setBack(true);
-  }, [L]);
-  useEffect(() => { if (back) try { sessionStorage.setItem(VIEW, JSON.stringify(f)); } catch { /* storage blocked */ } }, [back, f]);
+    const go = () => { const h = location.hash.match(/^#x-([\w-]+)$/)?.[1], x = INTERACTIVE.find((i) => i.id === h); if (x) setF({ ...F0, q: x.title[L] }); };
+    go(); setBack(true); window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, [L, INTERACTIVE, VIEW]);
+  useEffect(() => { if (back) try { sessionStorage.setItem(VIEW, JSON.stringify(f)); } catch { /* storage blocked */ } }, [back, f, VIEW]);
 
   const main = (x: Interactive): boolean => {
     const { set, key } = x.toggle;
@@ -204,7 +204,7 @@ export function InteractiveManager({ initial }: { initial: State }) {
         </div>
         {more && (
           <div className="grid grid-cols-2 gap-3 rounded-xl border border-black/10 p-4 text-sm sm:gap-4 xl:grid-cols-4 dark:border-white/10">
-            <label className="block"><span className="mb-1.5 block text-black/65 dark:text-white/65">{T.theme[L]}</span><select value={f.theme} onChange={(e) => put({ theme: e.target.value })} className={inputClass}><option value="all">{T.all[L]}</option>{Object.entries(THEMES).map(([k, t]) => <option key={k} value={k}>{t.name[L]}</option>)}</select></label>
+            {Object.keys(THEMES).length > 1 && <label className="block"><span className="mb-1.5 block text-black/65 dark:text-white/65">{T.theme[L]}</span><select value={f.theme} onChange={(e) => put({ theme: e.target.value })} className={inputClass}><option value="all">{T.all[L]}</option>{Object.entries(THEMES).map(([k, t]) => <option key={k} value={k}>{t.name[L]}</option>)}</select></label>}
             <label className="block"><span className="mb-1.5 block text-black/65 dark:text-white/65">{T.place[L]}</span><select value={f.place} onChange={(e) => put({ place: e.target.value })} className={inputClass}><option value="all">{T.all[L]}</option>{(["site", "account", "app"] as const).map((g) => <optgroup key={g} label={T[g][L]}><option value={`*${g}`}>{{ site: T.allSite, account: T.allAcc, app: T.allApp }[g][L]}</option>{PLACES.filter((p) => p.group === g && INTERACTIVE.some((x) => x.spots.some((s) => s.place === p.id))).map((p) => <option key={p.id} value={p.id}>{p.name[L]}</option>)}</optgroup>)}</select></label>
             <label className="block"><span className="mb-1.5 block text-black/65 dark:text-white/65">{T.state[L]}</span><select value={f.state} onChange={(e) => put({ state: e.target.value as F["state"] })} className={inputClass}><option value="all">{T.all[L]}</option><option value="on">{T.sOn[L]}</option><option value="off">{T.sOff[L]}</option><option value="some">{T.sSome[L]}</option><option value="many">{T.sMany[L]}</option></select></label>
             <label className="block"><span className="mb-1.5 block text-black/65 dark:text-white/65">{T.group[L]}</span><select value={f.group} onChange={(e) => put({ group: e.target.value as F["group"] })} className={inputClass}><option value="theme">{T.gTheme[L]}</option><option value="place">{T.gPlace[L]}</option><option value="az">{T.gAz[L]}</option><option value="new">{T.gNew[L]}</option></select></label>
@@ -216,7 +216,7 @@ export function InteractiveManager({ initial }: { initial: State }) {
           {dirty && list.length > 1 && (ask === null
             ? <span className="flex flex-wrap gap-2"><button type="button" onClick={() => setAsk(false)} className={btnGhost}>{n(T.bulkOff[L], list.length)}</button><button type="button" onClick={() => setAsk(true)} className={btnGhost}>{n(T.bulkOn[L], list.length)}</button></span>
             : <span role="alert" className="flex flex-wrap items-center gap-2 text-black dark:text-white"><b className="font-medium">{n(ask ? T.bulkOn[L] : T.bulkOff[L], list.length)}. {T.sure[L]}</b><button type="button" disabled={busy !== null} onClick={() => { void save("bulk", list, ask, st.off).then(() => setAsk(null)); }} className={btnPrimary}>{T.yes[L]}</button><button type="button" onClick={() => setAsk(null)} className={btnGhost}>{T.no[L]}</button></span>)}
-          {st.off.length > 0 && <button type="button" disabled={busy !== null} onClick={() => void save("places", [], true, [])} className={btnGhost}>{n(T.reset[L], st.off.length)}</button>}
+          {!only && st.off.length > 0 && <button type="button" disabled={busy !== null} onClick={() => void save("places", [], true, [])} className={btnGhost}>{n(T.reset[L], st.off.length)}</button>}
         </div>
       </div>
 
@@ -233,12 +233,12 @@ export function InteractiveManager({ initial }: { initial: State }) {
       })}
       {total > max && <p className="text-center"><button type="button" onClick={() => setMax((m) => m + PAGE)} className={btnGhost}>{T.more[L]} ({total - max})</button></p>}
 
-      <section className="border-t border-black/10 pt-6 dark:border-white/10">
+      {!only && <section className="border-t border-black/10 pt-6 dark:border-white/10">
         <h2 className="font-display text-2xl">{T.else[L]}</h2>
         <ul className="mt-3 grid gap-3 md:grid-cols-3">
           {ELSEWHERE.map((x) => <li key={x.href}><a href={`/${L}${x.href}`} className="flex h-full flex-col rounded-xl border border-black/10 p-4 transition hover:border-[#B08D57] dark:border-white/10"><span className="flex items-center gap-2 font-medium"><Icon name={x.icon} className="h-4 w-4 text-[#8A6A33] dark:text-[#C6A15B]" />{x.name[L]}</span><span className="mt-1.5 text-[13.5px] leading-relaxed text-black/65 dark:text-white/65">{x.what[L]}</span></a></li>)}
         </ul>
-      </section>
+      </section>}
     </div>
   );
 }

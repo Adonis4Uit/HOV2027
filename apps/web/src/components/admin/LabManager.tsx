@@ -13,8 +13,8 @@ import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from
 export type LabRequest = { id: string; user_id: string; kind: "hunt" | "tradein" | "offer" | "live" | "print"; title: string; details: Record<string, string>; status: string; reply: string | null; admin_note: string | null; created_at: string; email?: string | null; name?: string | null };
 type L3 = Record<"pl" | "en" | "it", string>;
 const STATUSES = ["open", "found", "offered", "accepted", "declined", "closed"] as const;
-const WHERE: Record<LabKey, string> = { birthdayCapsule: "/birthday#capsule", wheel: "/wardrobe#wheel", tension: "/wardrobe#tension", decans: "/wardrobe#decans", scent: "/wardrobe#scent", palette: "/wardrobe#palette", sound: "/wardrobe#sound", light: "/wardrobe#light", story: "/wardrobe#story", today: "/today", datenight: "/date-night", certificate: "/account/certificates", measures: "/shop/…", hunt: "/hunt", tradein: "/trade-in", club: "/account/club", birthday: "/wardrobe#birthday", horoscope: "/horoscope", look: "/shop/…" };
-const NAMES: Record<LabKey, L3> = {
+export const WHERE: Record<LabKey, string> = { birthdayCapsule: "/birthday#capsule", wheel: "/wardrobe#wheel", tension: "/wardrobe#tension", decans: "/wardrobe#decans", scent: "/wardrobe#scent", palette: "/wardrobe#palette", sound: "/wardrobe#sound", light: "/wardrobe#light", story: "/wardrobe#story", today: "/today", datenight: "/date-night", certificate: "/account/certificates", measures: "/shop/…", hunt: "/hunt", tradein: "/trade-in", club: "/account/club", birthday: "/wardrobe#birthday", horoscope: "/horoscope", look: "/shop/…" };
+export const NAMES: Record<LabKey, L3> = {
   wheel: { pl: "Koło astralnej garderoby", en: "Astral wardrobe wheel", it: "Ruota del guardaroba astrale" },
   tension: { pl: "Napięcie Wenus / Ascendent", en: "Venus / Ascendant tension", it: "Tensione Venere / Ascendente" },
   decans: { pl: "Trzy dekany Wenus", en: "The three decans of Venus", it: "I tre decani di Venere" },

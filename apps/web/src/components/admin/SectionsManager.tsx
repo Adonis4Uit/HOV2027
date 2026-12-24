@@ -19,7 +19,7 @@ import { btnPrimary, Card, inputClass } from "./ui";
 import type { AppPlans, DockItem, FloatDock, Maintenance } from "@/lib/settings";
 
 type T3 = { pl: string; en: string; it: string };
-const S: Record<SectionKey, { icon: IconName; name: T3; help: T3; ns?: string; media?: boolean }> = {
+export const S: Record<SectionKey, { icon: IconName; name: T3; help: T3; ns?: string; media?: boolean }> = {
   venus: { icon: "venus", name: { pl: "Przewodnik Wenus", en: "Venus guide", it: "Guida di Venere" }, help: { pl: "12 Wenus i ich garderoby.", en: "The twelve Venuses and their wardrobes.", it: "Le dodici Veneri e i loro guardaroba." }, ns: "Guide", media: true },
   matrix: { icon: "matrix", name: { pl: "Matryca przeznaczenia", en: "Destiny Matrix", it: "Matrice del destino" }, help: { pl: "Kalkulator Matrycy z kartami.", en: "The Matrix calculator with the cards.", it: "Il calcolo della Matrice con le carte." }, ns: "Matrix" },
   astrology: { icon: "star", name: { pl: "Astrologia (hub)", en: "Astrology hub", it: "Astrologia (hub)" }, help: { pl: "Strona łącząca Wenus, Matrycę, tarota, liczby i niebo.", en: "The page joining Venus, Matrix, tarot, numbers and the sky.", it: "La pagina che unisce Venere, Matrice, tarocchi, numeri e cielo." }, ns: "Astrology" },
@@ -49,7 +49,7 @@ const S: Record<SectionKey, { icon: IconName; name: T3; help: T3; ns?: string; m
   gifts: { icon: "gift", name: { pl: "Pomysły na prezent (beta)", en: "Gift finder (beta)", it: "Trova regalo (beta)" }, help: { pl: "Prezent według znaku Wenus osoby obdarowanej.", en: "A gift by the recipient's Venus sign.", it: "Un regalo in base alla Venere di chi lo riceve." } },
 };
 
-const B: Record<HomeBlockKey, T3> = {
+export const B: Record<HomeBlockKey, T3> = {
   transit: { pl: "Pasek tranzytu Wenus", en: "Venus transit bar", it: "Barra del transito di Venere" },
   skyToday: { pl: "Niebo dziś (Księżyc, liczba dnia, Wenus)", en: "Today’s sky (Moon, number of the day, Venus)", it: "Il cielo di oggi (Luna, numero del giorno, Venere)" },
   install: { pl: "Pasek „Zainstaluj web app House of Venus” (tylko gdy nie jest zainstalowana)", en: "«Install the House of Venus web app» strip (only when not installed)", it: "Striscia «Installa la web app di House of Venus» (solo se non è installata)" },

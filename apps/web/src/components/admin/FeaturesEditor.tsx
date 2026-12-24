@@ -28,7 +28,8 @@ const T = {
 const NEWS = new Map(NEWS_ALL.flatMap((n) => (n.toggle?.set === "feature" ? [[n.toggle.key, n] as const] : [])));
 const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
 
-export function FeaturesEditor({ initial }: { initial: Features }) {
+export function FeaturesEditor({ initial, only }: { initial: Features; /** Only these subjects (Admin › Astro, Num, Matrix & Tarot). */ only?: string[] }) {
+  const topicsHere = only ? TOPICS.filter((t) => only.includes(t.id)) : TOPICS;
   const loc = useLocale(), L = (["pl", "en", "it"].includes(loc) ? loc : "en") as Loc;
   const [f, setF] = useState<Features>(initial);
   const [q, setQ] = useState("");
@@ -39,9 +40,13 @@ export function FeaturesEditor({ initial }: { initial: Features }) {
   const toast = useToast();
   // #f-<switch> (search, What's new): that switch comes into view. #t-<subject>: only that subject.
   useEffect(() => {
-    const h = window.location.hash;
-    if (h.startsWith("#t-") && TOPICS.some((t) => t.id === h.slice(3))) setTopic(h.slice(3));
-    if (h.startsWith("#f-")) window.setTimeout(() => document.getElementById(h.slice(1))?.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+    const go = () => {
+      const h = window.location.hash;
+      if (h.startsWith("#t-") && TOPICS.some((t) => t.id === h.slice(3))) setTopic(h.slice(3));
+      if (h.startsWith("#f-")) window.setTimeout(() => document.getElementById(h.slice(1))?.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
+    };
+    go(); window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
   }, []);
   const save = (next: Features) => {
     const before = f;
@@ -54,15 +59,15 @@ export function FeaturesEditor({ initial }: { initial: Features }) {
   };
   const words = plain(q).split(/\s+/).filter(Boolean);
   const hit = (hay: string) => { const h = plain(hay); return words.every((w) => h.includes(w)); };
-  const rows = useMemo(() => FEATURE_DEFS.map((d) => { const t = topicOf(d.key); return { d, t, hay: `${d.label.pl} ${d.label.en} ${d.label.it} ${d.hint.pl} ${d.hint.en} ${d.hint.it} ${d.key} ${t.name.pl} ${t.name.en} ${t.name.it} ${t.words}` }; }), []);
+  const rows = useMemo(() => FEATURE_DEFS.filter((d) => !only || only.includes(topicOf(d.key).id)).map((d) => { const t = topicOf(d.key); return { d, t, hay: `${d.label.pl} ${d.label.en} ${d.label.it} ${d.hint.pl} ${d.hint.en} ${d.hint.it} ${d.key} ${t.name.pl} ${t.name.en} ${t.name.it} ${t.words}` }; }), [only]);
   const list = rows.filter((r) => hit(r.hay) && (state === "all" || (state === "on" ? f[r.d.key] : state === "off" ? !f[r.d.key] : f[r.d.key] !== r.d.on)));
   const shown = list.filter((r) => !topic || r.t.id === topic);
-  const tools = words.length ? ADMIN_TOOLS.filter((x) => hit(`${x.title.pl} ${x.title.en} ${x.title.it} ${x.info[L]} ${x.crumb.map((c) => c[L]).join(" ")} ${x.kw ?? ""}`)).slice(0, 12) : [];
+  const tools = words.length && !only ? ADMIN_TOOLS.filter((x) => hit(`${x.title.pl} ${x.title.en} ${x.title.it} ${x.info[L]} ${x.crumb.map((c) => c[L]).join(" ")} ${x.kw ?? ""}`)).slice(0, 12) : [];
   const chip = (on: boolean) => cn("inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 text-sm transition", on ? "border-transparent bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "border-black/10 hover:bg-black/[0.04] dark:border-white/15 dark:hover:bg-white/10");
   const row = "hov-noscrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:flex-wrap";
-  const n = FEATURE_DEFS.filter((d) => f[d.key] !== d.on).length;
+  const n = rows.filter(({ d }) => f[d.key] !== d.on).length;
   return (
-    <Card title={`${T.title[L]} (${FEATURE_DEFS.length})`}>
+    <Card title={`${T.title[L]} (${rows.length})`}>
       <p className="mb-4 text-sm text-black/60 dark:text-white/60">{T.lead[L]}</p>
       <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={T.find[L]} aria-label={T.find[L]} className={cn(inputClass, "h-12 w-full text-base")} />
       <div role="group" aria-label={T.state[L]} className={cn(row, "mt-3")}>
@@ -70,7 +75,7 @@ export function FeaturesEditor({ initial }: { initial: Features }) {
       </div>
       <div role="group" aria-label={T.topics[L]} className={cn(row, "mt-2")}>
         <button type="button" aria-pressed={!topic} onClick={() => setTopic("")} className={chip(!topic)}>{T.all[L]} <span className="font-mono text-xs opacity-60">{list.length}</span></button>
-        {TOPICS.map((t) => { const c = list.filter((r) => r.t.id === t.id).length; return <button key={t.id} type="button" aria-pressed={topic === t.id} disabled={!c && topic !== t.id} onClick={() => setTopic(topic === t.id ? "" : t.id)} className={cn(chip(topic === t.id), "disabled:opacity-35")}><Icon name={t.icon} className="h-4 w-4" />{t.name[L]} <span className="font-mono text-xs opacity-60">{c}</span></button>; })}
+        {topicsHere.length > 1 && topicsHere.map((t) => { const c = list.filter((r) => r.t.id === t.id).length; return <button key={t.id} type="button" aria-pressed={topic === t.id} disabled={!c && topic !== t.id} onClick={() => setTopic(topic === t.id ? "" : t.id)} className={cn(chip(topic === t.id), "disabled:opacity-35")}><Icon name={t.icon} className="h-4 w-4" />{t.name[L]} <span className="font-mono text-xs opacity-60">{c}</span></button>; })}
       </div>
 
       {tools.length > 0 && (
@@ -84,7 +89,7 @@ export function FeaturesEditor({ initial }: { initial: Features }) {
       {!shown.length && (!tools.length || topic || state !== "all") && <div className="mt-6 text-sm"><p>{T.none[L]}</p><button type="button" onClick={() => { setQ(""); setTopic(""); setState("all"); }} className={cn(btnGhost, "mt-3")}>{T.clear[L]}</button></div>}
 
       <div className="mt-6 gap-6 lg:columns-2">
-        {TOPICS.filter((t) => shown.some((r) => r.t.id === t.id)).map((t) => (
+        {topicsHere.filter((t) => shown.some((r) => r.t.id === t.id)).map((t) => (
           <section key={t.id} id={`t-${t.id}`} className="mb-6 break-inside-avoid-page rounded-xl border border-black/10 p-4 dark:border-white/10">
             <h3 className="flex items-center gap-2 text-base font-medium"><Icon name={t.icon} className="h-5 w-5 text-[#B08D57]" />{t.name[L]}</h3>
             {shown.filter((r) => r.t.id === t.id).map(({ d }) => {
@@ -105,7 +110,7 @@ export function FeaturesEditor({ initial }: { initial: Features }) {
           </section>
         ))}
       </div>
-      <button type="button" disabled={pending || !n} className={cn(btnGhost, "disabled:opacity-40")} onClick={() => { if (!sure) { setSure(true); window.setTimeout(() => setSure(false), 4000); return; } setSure(false); save(FEATURES_DEFAULT); }}>{sure ? T.sure[L].replace("{n}", String(n)) : T.reset[L]}</button>
+      <button type="button" disabled={pending || !n} className={cn(btnGhost, "disabled:opacity-40")} onClick={() => { if (!sure) { setSure(true); window.setTimeout(() => setSure(false), 4000); return; } setSure(false); save(only ? { ...f, ...Object.fromEntries(rows.map(({ d }) => [d.key, d.on])) } : FEATURES_DEFAULT); }}>{sure ? T.sure[L].replace("{n}", String(n)) : T.reset[L]}</button>
     </Card>
   );
 }
