@@ -6,13 +6,17 @@ import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { categoryLabel, getCategories } from "@/lib/categories";
+import { pieceMissing } from "@/lib/piece-i18n";
+import { isScopeRole } from "@/lib/team";
 
 export default async function AdminProducts({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { supabase, d, allowed } = await getAdmin();
+  const { supabase, d, allowed, role } = await getAdmin();
   if (!allowed("products")) return <NoAccess text={d.common.noAccess} />;
-  const { data } = await supabase.from("products").select("id, slug, title, era, category, size, price, status, venus, images, is_new, sale_price, sale_ends_at, created_at").order("sort").order("created_at", { ascending: false });
+  const { data } = await supabase.from("products").select("*").order("sort").order("created_at", { ascending: false });
+  // The list needs few columns; of the texts only which languages are missing or still to be read.
+  const rows: Row[] = (data ?? []).map((r) => ({ id: r.id, slug: r.slug, title: r.title, era: r.era, category: r.category, size: r.size, price: r.price, status: r.status, venus: r.venus, images: r.images, is_new: r.is_new, sale_price: r.sale_price, sale_ends_at: r.sale_ends_at, created_at: r.created_at, missing: r.i18n ? pieceMissing(r) : [], check: r.i18n?.check?.length > 0 }));
   return (
     <>
       <PageHead
@@ -25,7 +29,7 @@ export default async function AdminProducts({ params }: { params: Promise<{ loca
           </div>
         }
       />
-      <ProductsTable rows={(data ?? []) as Row[]} d={{ search: d.common.search, all: d.common.all, none: d.common.none, status: d.status, categories: Object.fromEntries((await getCategories()).map((c) => [c.slug, categoryLabel(c, c.slug, locale)])) }} />
+      <ProductsTable ai={!isScopeRole(role)} rows={rows} d={{ search: d.common.search, all: d.common.all, none: d.common.none, status: d.status, categories: Object.fromEntries((await getCategories()).map((c) => [c.slug, categoryLabel(c, c.slug, locale)])) }} />
     </>
   );
 }

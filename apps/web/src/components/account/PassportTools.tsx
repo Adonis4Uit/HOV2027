@@ -9,6 +9,7 @@ import { harmony } from "@/components/venus/VenusCompat";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { isSign, nextBirthday, passportQs, signAspect, type PassportCard } from "@/lib/passports";
+import { usePieceNames } from "@/lib/piece-names";
 import { PALETTES } from "@/lib/style";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { AffinityRank, BirthdayVideoButton } from "./PassportExtras";
@@ -32,6 +33,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
   const [a, setA] = useState(withVenus[0]?.id ?? "");
   const [b, setB] = useState(withVenus[1]?.id ?? withVenus[0]?.id ?? "");
   const [pieces, setPieces] = useState<Piece[] | null>(null);
+  const names = usePieceNames(!!pieces?.length);
   const [gift, setGift] = useState<PassportCard | null>(null);
   const A = withVenus.find((c) => c.id === a);
   const B = withVenus.find((c) => c.id === b);
@@ -121,7 +123,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
                             {p.images?.[0] && <img {...lightImg(p.images[0], 256)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
                             {both && <span className="absolute top-2 left-2 rounded-full bg-[#C9A46A] px-2 py-0.5 text-[8px] tracking-[0.16em] text-[#0C0B0D] uppercase">{t("both")}</span>}
                           </span>
-                          <span className="mt-2 block truncate text-[13px]">{p.title}</span>
+                          <span className="mt-2 block truncate text-[13px]">{names?.[p.slug]?.[0] ?? p.title}</span>
                           <span className="block font-mono text-[11px] text-[#EDE6DA]/55">{Math.round(p.price)} zł</span>
                         </Link>
                       </li>

@@ -23,7 +23,7 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
   const sky = minorSky(suit, rank);
   const want = sky ? [sky.sign, ...S.signs] : S.signs;
   const score = (v: string[]) => { const i = want.findIndex((x) => v.includes(x)); return i < 0 ? 9 : i; };
-  const pieces = settings.shopEnabled ? [...(await available())].filter((p) => score(p.venus) < 9).sort((a, b) => score(a.venus) - score(b.venus)).slice(0, 4) : [];
+  const pieces = settings.shopEnabled ? [...(await available(locale))].filter((p) => score(p.venus) < 9).sort((a, b) => score(a.venus) - score(b.venus)).slice(0, 4) : [];
   // The neighbours in the suit; after the King comes the Ace of the next suit.
   const i = SUITS.indexOf(suit) * 14 + rank - 1;
   const at = (n: number) => { const k = (n + 56) % 56; const s = SUITS[Math.floor(k / 14)]!, r = (k % 14) + 1; return { href: `/tarot/${minorSlug(s, r)}`, name: minorName(s, r)[lang] }; };

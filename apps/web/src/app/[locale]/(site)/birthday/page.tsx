@@ -76,7 +76,7 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
     const vr = toZodiac(eclipticLongitude("Venus", ret)).sign as Sign;
     const mr = toZodiac(eclipticLongitude("Moon", ret)).sign as Sign;
     const natal = (profile?.venus_sign as Sign | null) ?? null;
-    const all = (await listProducts()).filter((p) => !p.sold && !p.reserved);
+    const all = (await listProducts(locale)).filter((p) => !p.sold && !p.reserved);
     const score = (p: { venus: Sign[] }) => (p.venus.includes(vr) ? 2 : 0) + (natal && p.venus.includes(natal) ? 1 : 0);
     const pieces = all.filter((p) => score(p) > 0).sort((a, b) => score(b) - score(a) || a.venus.indexOf(vr) - b.venus.indexOf(vr)).slice(0, 6);
     return { vr, mr, natal, pieces, score, names: (await signNames()).signs };

@@ -1,28 +1,36 @@
 "use client";
 import { Price } from "@/components/shop/Price";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { usePieceNames } from "@/lib/piece-names";
 
-type Seen = { slug: string; title: string; image: string | null; price: string; pln?: number; eur?: number; at: number };
-const KEY = "hov.seen";
+type Seen = { slug: string; title: string; image: string | null; price: string; pln?: number; eur?: number; at: number; lang?: string };
+/** Not «hov.seen»: the visit counter keeps the day there and the two used to erase each other (24/12). */
+const KEY = "hov.recent";
 
 /** Remembers a piece as seen (this browser only). */
-export function TrackView({ item }: { item: Omit<Seen, "at"> }) {
+export function TrackView({ item }: { item: Omit<Seen, "at" | "lang"> }) {
+  const lang = useLocale();
   useEffect(() => {
     try {
       const list = (JSON.parse(localStorage.getItem(KEY) ?? "[]") as Seen[]).filter((x) => x.slug !== item.slug);
-      localStorage.setItem(KEY, JSON.stringify([{ ...item, at: Date.now() }, ...list].slice(0, 12)));
+      localStorage.setItem(KEY, JSON.stringify([{ ...item, at: Date.now(), lang }, ...list].slice(0, 12)));
     } catch { /* storage blocked */ }
-  }, [item]);
+  }, [item, lang]);
   return null;
+}
+/** The pieces with their names in the language of the page. */
+function useNamed(list: Seen[]): Seen[] {
+  const lang = useLocale(), names = usePieceNames(list.some((x) => x.lang !== lang));
+  return names ? list.map((x) => (names[x.slug] ? { ...x, title: names[x.slug]![0] } : x)) : list;
 }
 
 /** The pieces you looked at lately, as a sideways strip. */
 export function RecentlyViewed({ exclude, className }: { exclude?: string; className?: string }) {
   const t = useTranslations("Recent");
-  const [list, setList] = useState<Seen[]>([]);
+  const [saved, setList] = useState<Seen[]>([]), list = useNamed(saved);
   useEffect(() => {
     try {
       setList((JSON.parse(localStorage.getItem(KEY) ?? "[]") as Seen[]).filter((x) => x.slug !== exclude));
@@ -55,7 +63,7 @@ export function RecentlyViewed({ exclude, className }: { exclude?: string; class
 /** A small grid of the last pieces seen, for empty states (bag, wishlist). */
 export function RecentMini({ max = 4, className }: { max?: number; className?: string }) {
   const t = useTranslations("Recent");
-  const [list, setList] = useState<Seen[]>([]);
+  const [saved, setList] = useState<Seen[]>([]), list = useNamed(saved);
   useEffect(() => {
     try {
       setList((JSON.parse(localStorage.getItem(KEY) ?? "[]") as Seen[]).slice(0, max));

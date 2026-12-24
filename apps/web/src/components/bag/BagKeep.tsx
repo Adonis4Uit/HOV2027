@@ -46,10 +46,10 @@ export function useBagKeep(): Keep {
     asked.current = true;
     void (async () => {
       const { data } = await supabaseBrowser().from("saved_bags" as never).select("product_ids").eq("user_id", k.user!).maybeSingle(), saved = ((data as { product_ids?: string[] } | null)?.product_ids ?? []).filter((x) => !ids.includes(x));
-      if (saved.length) for (const i of (await fetch(`/api/bag?ids=${saved.join(",")}`).then((r) => r.json()).catch(() => [])) as BagItem[]) add(i);
+      if (saved.length) for (const i of (await fetch(`/api/bag?ids=${saved.join(",")}&locale=${locale}`).then((r) => r.json()).catch(() => [])) as BagItem[]) add(i);
       setOpen(true);
     })();
-  }, [k.user, ids, add, setOpen]);
+  }, [k.user, ids, add, setOpen, locale]);
   return k;
 }
 

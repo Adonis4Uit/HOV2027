@@ -32,7 +32,7 @@ export default async function WardrobePage({ params }: { params: Promise<{ local
   const lab = settings.lab;
   const keys = (["wheel", "tension", "decans", "scent", "palette", "sound", "light", "story", "birthday"] as const).filter((k) => lab[k]);
   if (!keys.length) notFound();
-  const [t, { signs }, ui, cats, products] = await Promise.all([getTranslations("Lab"), signNames(), getUiMedia(), getCategories(), settings.shopEnabled && lab.light ? available() : Promise.resolve([])]);
+  const [t, { signs }, ui, cats, products] = await Promise.all([getTranslations("Lab"), signNames(), getUiMedia(), getCategories(), settings.shopEnabled && lab.light ? available(locale) : Promise.resolve([])]);
   const catNames = Object.fromEntries(cats.map((c) => [c.slug, categoryLabel(c, c.slug, locale)]));
   const pieces: LightPiece[] = products.filter((p) => p.fabric && productImage(p)).slice(0, 10).map((p) => ({ slug: p.slug, title: p.title, fabric: p.fabric, image: productImage(p)! }));
   const wheelOn = lab.wheel || lab.tension || lab.decans;

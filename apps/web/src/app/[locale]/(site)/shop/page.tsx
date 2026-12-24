@@ -39,7 +39,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
   const { signs, signsIn } = await signNames();
   const labels = await productCardLabels();
   const fmt = priceFormatter(locale);
-  const products = await available();
+  const products = await available(locale);
   const prices = Object.fromEntries(products.map((p) => [p.slug, fmt.format(p.price)]));
   const was = Object.fromEntries(products.filter((p) => p.onSale && p.was).map((p) => [p.slug, fmt.format(p.was!)]));
   const cats = (await getCategories())

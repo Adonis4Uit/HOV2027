@@ -30,7 +30,7 @@ export default async function VelvetPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   if (!(await getSettings()).shopEnabled) return <ShopClosed />;
   const t = await getTranslations("Velvet");
-  const [{ profile }, jar, settings, all, { signsIn }] = await Promise.all([getSession(), cookies(), getSettings(), listAllProducts(), signNames()]);
+  const [{ profile }, jar, settings, all, { signsIn }] = await Promise.all([getSession(), cookies(), getSettings(), listAllProducts(locale), signNames()]);
   const codes = (jar.get("hov_velvet")?.value ?? "").split(",").filter(Boolean);
   const venus = (profile?.venus_sign as string | null) ?? null;
   const roped = all.filter((p) => isRoped(p) && !p.sold);

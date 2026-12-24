@@ -12,7 +12,7 @@ export default async function AppWardrobeScanner({ params }: { params: Promise<{
   setRequestLocale(locale);
   const [t, tStyle, settings, { signs, signsIn }] = await Promise.all([getTranslations("HovApp.scanner"), getTranslations("Style"), getSettings(), signNames()]);
   const fmt = priceFormatter(locale);
-  const products = settings.shopEnabled ? await available() : [];
+  const products = settings.shopEnabled ? await available(locale) : [];
   const data = {
     products,
     prices: Object.fromEntries(products.map((p) => [p.slug, fmt.format(p.price)])),

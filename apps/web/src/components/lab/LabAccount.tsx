@@ -9,6 +9,7 @@ import { ELEMENT_OF, SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
+import { usePieceNames } from "@/lib/piece-names";
 import { cn } from "@/lib/cn";
 import { cleanMeasures, loadMeasures, MEASURE_KEYS, saveMeasures, type Measures } from "@/lib/figure";
 import { CLUB_TIERS, clubOf, EASE, fitWord, parseMeasures, type FitWord } from "@/lib/lab";
@@ -232,7 +233,7 @@ export function Requests({ kind }: { kind: "hunt" | "tradein" }) {
   );
 }
 
-type Bought = { id: string; title: string; image: string | null; venus: string[] | null; date: string };
+type Bought = { id: string; slug: string | null; title: string; image: string | null; venus: string[] | null; date: string };
 const EL: Element[] = ["fire", "earth", "air", "water"];
 const EL_COLOUR: Record<Element, string> = { fire: "#B4442F", earth: "#7C6A46", air: "#8FA6B8", water: "#3F5E7A" };
 
@@ -242,12 +243,12 @@ export function useBought() {
   const [rows, setRows] = useState<Bought[] | null>(null);
   useEffect(() => {
     if (!user) return setRows(null);
-    void supabaseBrowser().from("orders").select("created_at, status, order_items(id, title, image, product_id)").eq("user_id", user.id).in("status", ["paid", "shipped", "delivered"]).order("created_at", { ascending: false }).then(async ({ data }) => {
-      const items = (data ?? []).flatMap((o) => ((o as { order_items?: { id: string; title: string; image: string | null; product_id: string | null }[] }).order_items ?? []).map((i) => ({ ...i, date: (o as { created_at: string }).created_at })));
+    void supabaseBrowser().from("orders").select("created_at, status, order_items(id, slug, title, image, product_id)").eq("user_id", user.id).in("status", ["paid", "shipped", "delivered"]).order("created_at", { ascending: false }).then(async ({ data }) => {
+      const items = (data ?? []).flatMap((o) => ((o as { order_items?: { id: string; slug: string | null; title: string; image: string | null; product_id: string | null }[] }).order_items ?? []).map((i) => ({ ...i, date: (o as { created_at: string }).created_at })));
       const ids = [...new Set(items.map((i) => i.product_id).filter(Boolean))] as string[];
       const { data: prods } = ids.length ? await supabaseBrowser().from("products").select("id, venus").in("id", ids) : { data: [] };
       const venus = new Map((prods ?? []).map((p) => [(p as { id: string }).id, (p as { venus: string[] | null }).venus]));
-      setRows(items.map((i) => ({ id: i.id, title: i.title, image: i.image, date: i.date, venus: i.product_id ? (venus.get(i.product_id) ?? null) : null })));
+      setRows(items.map((i) => ({ id: i.id, slug: i.slug, title: i.title, image: i.image, date: i.date, venus: i.product_id ? (venus.get(i.product_id) ?? null) : null })));
     });
   }, [user]);
   return rows;
@@ -312,8 +313,9 @@ export function ElementClub({ gifts: promise }: { /** Admin › Venus Lab › Lo
 
 /** The member's certificates: one card for each piece bought. */
 export function MyCertificates({ empty, open }: { empty: string; open: string }) {
-  const bought = useBought();
+  const rows = useBought(), names = usePieceNames(!!rows?.length);
   const loc = useLocale();
+  const bought = rows && names ? rows.map((b) => ({ ...b, title: (b.slug && names[b.slug]?.[0]) || b.title })) : rows;
   if (bought === null) return <p className="text-sm text-muted">…</p>;
   if (!bought.length) return <EmptyBox icon="shield" title={empty} />;
   return (

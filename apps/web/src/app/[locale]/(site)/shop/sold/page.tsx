@@ -25,7 +25,7 @@ export default async function SoldPage({ params }: { params: Promise<{ locale: s
   const { signsIn } = await signNames();
   const labels = await productCardLabels();
   const fmt = priceFormatter(locale);
-  const sold = await soldProducts();
+  const sold = await soldProducts(locale);
   return (
     <>
       <InnerHead up={["shop"]} kicker={t("kicker")} title={t("soldArchive")} lead={t("soldLead")} />

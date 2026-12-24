@@ -38,7 +38,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
   const sky = skyNow(now);
   const moon = sky.planets.find((p) => p.body === "Moon")!.sign as Sign;
   const el = ELEMENT_OF[moon];
-  const [t, ts, { signs, signsIn }, ui, fmt, oracle, products] = await Promise.all([getTranslations("Lab.today"), getTranslations("Style"), signNames(), getUiMedia(), getFormatter(), getOracle(), settings.shopEnabled ? available() : Promise.resolve([])]);
+  const [t, ts, { signs, signsIn }, ui, fmt, oracle, products] = await Promise.all([getTranslations("Lab.today"), getTranslations("Style"), signNames(), getUiMedia(), getFormatter(), getOracle(), settings.shopEnabled ? available(locale) : Promise.resolve([])]);
   const lang = pickLang(locale);
   // The card of the day: the same for everyone, it turns at midnight (UTC).
   const day = Math.floor(now.getTime() / 864e5);

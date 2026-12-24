@@ -53,8 +53,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  const p = await productBySlug(slug);
+  const { locale, slug } = await params;
+  const p = await productBySlug(slug, locale);
   if (!p) return {};
   const img = abs(productImage(p));
   return { title: `${p.title} · ${p.year} · House of Venus`, description: p.note, openGraph: { type: "website", title: `${p.title} · ${p.year}`, description: p.note, images: img ? [img] : undefined }, twitter: { card: "summary_large_image", images: img ? [img] : undefined } };
@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const { looks: GUIDE_LOOKS } = await getSiteImages();
-  const p = await productBySlugAll(slug);
+  const p = await productBySlugAll(slug, locale);
   if (!p) notFound();
   if (isRoped(p)) return <VelvetTeaser product={p} />;
   const t = await getTranslations("Shop");
@@ -84,11 +84,11 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const image = productImage(p);
   const credit = typeof image === "string" ? undefined : PRODUCT_CREDITS[p.slug];
   const gallery = [image, ...(p.images ?? []).slice(1)].filter((x): x is NonNullable<typeof image> => !!x);
-  const related = (await forSign(sign)).filter((r) => r.slug !== p.slug).slice(0, 4);
+  const related = (await forSign(sign, locale)).filter((r) => r.slug !== p.slug).slice(0, 4);
   // «Complete the look»: pieces of other categories that go with this one (same element first), at most one per category.
   const GOES: Record<string, string[]> = { dresses: ["coats", "accessories", "knitwear"], coats: ["dresses", "tailoring", "accessories"], tailoring: ["tops", "coats", "accessories"], tops: ["tailoring", "accessories", "knitwear"], knitwear: ["tailoring", "coats", "accessories"], accessories: ["dresses", "coats", "tops"] };
   const els = new Set(p.venus.map((s) => ELEMENT_OF[s as LookSign]));
-  const pool = (await available()).filter((r) => r.slug !== p.slug && !r.reserved && r.category !== p.category);
+  const pool = (await available(locale)).filter((r) => r.slug !== p.slug && !r.reserved && r.category !== p.category);
   const wanted = GOES[p.category] ?? [...new Set(pool.map((r) => r.category))];
   const score = (r: (typeof pool)[number]) => (r.venus.includes(sign) ? 0 : r.venus.some((s) => els.has(ELEMENT_OF[s as LookSign])) ? 1 : 2);
   const look = wanted.map((c) => pool.filter((r) => r.category === c && score(r) < 2).sort((a, b) => score(a) - score(b))[0]).filter((r): r is (typeof pool)[number] => !!r).slice(0, 3);

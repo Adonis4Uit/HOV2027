@@ -34,7 +34,7 @@ export default async function CampaignPage({ params }: P) {
   if (!c) notFound();
   if (!c.on) { const { profile } = await getSession(); if (!["admin", "shop_manager", "editor"].includes(String(profile?.role))) notFound(); }
   const [tc, labels, { signsIn }] = await Promise.all([getTranslations("Campaign"), productCardLabels(), signNames()]);
-  const pieces = s.shopEnabled ? choose(c, await available()) : [], fmt = priceFormatter(locale), left = c.until && Date.parse(c.until) > Date.now();
+  const pieces = s.shopEnabled ? choose(c, await available(locale)) : [], fmt = priceFormatter(locale), left = c.until && Date.parse(c.until) > Date.now();
   const words = (dark: boolean) => (
     <div className="min-w-0">
       <h1 className="font-display text-[clamp(2.8rem,8vw,6.4rem)] leading-[0.94]"><span className="hov-mask"><span>{say(c.title, locale)}</span></span></h1>

@@ -13,6 +13,16 @@ Novità del 24/12/2026. Ogni parte ha il suo interruttore in **Admin › Opzioni
 | **Lo stesso report un anno dopo** — dati già scritti, 20% in meno | Report e HOV APP, quando è passato un anno | Admin › Report di HOV › Impostazioni | Opzioni › Report |
 | **Numeri di chi scrive le letture** | solo voi: Admin › Letture | — | Opzioni › Pannello |
 
+## I testi di un capo in tre lingue
+**Admin › Capi › un capo › Testi in tre lingue.** I campi in alto (titolo, descrizione, tessuto, colore, condizioni, misure, provenienza, nome del saldo, storia) si scrivono in UNA lingua, quella indicata in cima alla scheda; la scheda contiene le altre due.
+1. Scrivi il capo nella tua lingua e sceglila in «I campi qui sopra sono scritti in».
+2. Premi **Traduci quello che manca**. Condizioni, misure, colori e città vengono da un piccolo dizionario; il resto lo traduce la macchina.
+3. Rileggi le due lingue, correggi, premi **Riletta, va bene**, salva.
+- Tanti capi insieme: nell'elenco apri il riquadro **Testi da completare**, selezionali, **Traduci i mancanti**; dopo averli riletti, **Testi riletti**. Un «− PL IT» rosso accanto al capo = mancano quelle lingue; «da rileggere» = traduzione automatica che nessuno ha ancora controllato.
+- Se poi cambi un testo, la sua traduzione torna «da rileggere». Un nuovo nome del saldo va tradotto di nuovo (fino ad allora la cliente lo legge come l'hai scritto).
+- Un testo senza traduzione non è mai vuoto: la cliente legge la lingua principale.
+- Anche Admin › Oggi › Contenuti elenca i capi a cui manca una lingua.
+
 ## Da sapere
 - **Gli sconti non si sommano.** Look completo e capsula del segno: vale il più alto. Il codice del club vale una volta, per un ordine, e solo nell'account che l'ha ricevuto.
 - **Il promemoria arriva solo a chi lo chiede.** Senza la spunta non si salva e non si manda niente; mai più di una email a settimana; ogni email ha il link per spegnerlo.

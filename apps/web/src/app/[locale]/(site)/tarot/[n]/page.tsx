@@ -51,7 +51,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
   const prev = k === 1 ? 22 : k - 1;
   const next = k === 22 ? 1 : k + 1;
   // Pieces closest in colour to the card's palette (the same idea as «Today»).
-  const products = settings.shopEnabled ? await available() : [];
+  const products = settings.shopEnabled ? await available(locale) : [];
   const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const dist = (x: string, y: string) => { const p = rgb(x), q = rgb(y); return Math.hypot(p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!); };
   const score = (signs: string[]) => Math.min(...signs.flatMap((s) => (PALETTES[s as keyof typeof PALETTES] ?? []).flatMap((c) => a.palette.map((d) => dist(c, d)))), 999);

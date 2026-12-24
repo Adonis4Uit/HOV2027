@@ -13,7 +13,7 @@ export async function PieceOfDay({ locale, className }: { locale: string; classN
   const m = Object.fromEntries((data ?? []).map((r: { key: string; value: unknown }) => [r.key, r.value])) as { piece_day?: { on?: boolean }; piece_day_current?: { slug?: string; until?: string; percent?: number } };
   const cur = m.piece_day_current;
   if (!m.piece_day?.on || !cur?.slug || !cur.until || Date.parse(cur.until) < Date.now()) return null;
-  const p = await productBySlug(cur.slug);
+  const p = await productBySlug(cur.slug, locale);
   if (!p || p.sold || p.reserved) return null;
   const t = await getTranslations("PieceDay");
   const im = productImage(p);

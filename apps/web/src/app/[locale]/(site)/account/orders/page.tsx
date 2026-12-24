@@ -8,6 +8,7 @@ import { TestPay } from "@/components/sim/TestPay";
 import { Link } from "@/i18n/navigation";
 import { getSession } from "@/lib/supabase/server";
 import { getUiMedia } from "@/lib/site-media";
+import { pieceNames } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { OrderTimeline } from "@/components/extras/OrderTimeline";
 import { OrderPdfButton } from "@/components/account/OrderPdfButton";
@@ -32,7 +33,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
     // The staff may read every order: here only their own.
     .eq("user_id", user?.id ?? "")
     .order("created_at", { ascending: false });
-  const orders = (data ?? []) as Order[];
+  const names = await pieceNames(locale), orders = ((data ?? []) as Order[]).map((o) => ({ ...o, order_items: o.order_items.map((i) => ({ ...i, title: names.of(i.slug, i.title) })) }));
   const mail = (await getSettings()).contact.email;
   const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
   if (!orders.length)

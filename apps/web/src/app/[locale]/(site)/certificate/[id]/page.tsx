@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CertificateCard, type CertData } from "@/components/lab/Certificate";
 import { Link } from "@/i18n/navigation";
+import { listAllProducts } from "@/lib/catalog";
 import { signNames } from "@/lib/i18n-helpers";
 import { getSettings } from "@/lib/settings";
 import { getUiMedia } from "@/lib/site-media";
@@ -20,8 +21,11 @@ export default async function CertificatePage({ params }: { params: Promise<{ lo
   const settings = await getSettings();
   if (!settings.lab.certificate || !UUID.test(id)) notFound();
   const { data } = await createPublicClient().rpc("garment_certificate" as never, { p_item: id } as never);
-  const c = data as CertData | null;
-  if (!c?.id) notFound();
+  const kept = data as CertData | null;
+  if (!kept?.id) notFound();
+  // The words of the piece in the language of the page; what the order kept stays when the piece is no longer in the shop.
+  const p = kept.slug ? (await listAllProducts(locale)).find((x) => x.slug === kept.slug) : null;
+  const c: CertData = p ? { ...kept, title: p.title, origin: p.origin || kept.origin, fabric: p.fabric || kept.fabric, color: p.color || kept.color, condition: p.condition || kept.condition, measurements: p.measurements || kept.measurements, note: p.note || kept.note } : kept;
   const [t, { signs }, ui] = await Promise.all([getTranslations("Lab.certificate"), signNames(), getUiMedia()]);
   return (
     <div className="mx-auto max-w-[1440px] hov-x pt-10 pb-24 md:pt-16">

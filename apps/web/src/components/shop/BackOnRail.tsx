@@ -10,7 +10,7 @@ export async function BackOnRail({ locale, className }: { locale: string; classN
   const { data, error } = await createPublicClient().rpc("freed_pieces" as never, { p_days: 10 } as never);
   const rows = (data as unknown as { product_id: string; state: "held" | "free"; at: string }[] | null) ?? [];
   if (error || !rows.length) return null;
-  const all = new Map((await listProducts()).map((p) => [p.id, p]));
+  const all = new Map((await listProducts(locale)).map((p) => [p.id, p]));
   const pieces = rows.flatMap((r): RailPiece[] => { const p = all.get(r.product_id), im = p && productImage(p); return p && im && !p.sold && !p.reserved && !p.velvet ? [{ slug: p.slug, title: p.title, price: <Price pln={p.price} eur={p.priceEur} />, image: im, state: r.state, at: r.at }] : []; }).slice(0, 8);
   if (!pieces.length) return null;
   const t = await getTranslations("Rail");

@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
   // Pieces in the mood of the story: a sign named in it, otherwise the newest arrivals.
   const text = `${a.slug} ${tr(a.title, "en")} ${tr(a.body, "en")}`.toLowerCase();
   const named = SIGNS.find((sg) => text.includes(sg));
-  const stock = await available();
+  const stock = await available(locale);
   const related = (named ? stock.filter((p) => p.venus.includes(named)) : stock.filter((p) => p.isNew)).slice(0, 8);
   const fmtP = priceFormatter(locale);
   const { signsIn } = await signNames();

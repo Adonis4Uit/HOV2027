@@ -22,7 +22,7 @@ Auth URL config: Site URL `https://houseofvenus.pl`; redirect allow-list must co
 
 Tables (all RLS): `profiles` (role, locale, theme, venus…), `site_settings` (key/value JSON:
 shop_enabled, announcement, shipping, reading_prices, payment, contact, payment_methods, fx, nav,
-nav_extra, footer, hero_video), `products` (price PLN, optional price_eur), `product_categories`,
+nav_extra, footer, hero_video), `products` (price PLN, optional price_eur; `i18n jsonb` = texts in the other languages, see `lib/piece-i18n.ts`: always read a piece with `listProducts(locale)`/`localizePiece`, names alone with `pieceNames(locale)`), `product_categories`,
 `wishlist`, `orders`, `order_items`, `readings`, `articles`, `newsletter`, `site_pages`,
 `site_media` (image overrides), `site_messages` (text overrides per locale),
 `site_content` (oracle patches `tarot.N`, `number.N`), `tarot_decks`, `saved_charts`, `discount_codes`,

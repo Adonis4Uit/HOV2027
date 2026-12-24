@@ -29,8 +29,8 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
   const settings = await getSettings();
   if (!settings.shopEnabled) notFound();
   const { a, b } = await searchParams;
-  const [t, ts, { signs }, all, cats] = await Promise.all([getTranslations("Compare"), getTranslations("Shop"), signNames(), listProducts(), getCategories()]);
-  const pool = await available();
+  const [t, ts, { signs }, all, cats] = await Promise.all([getTranslations("Compare"), getTranslations("Shop"), signNames(), listProducts(locale), getCategories()]);
+  const pool = await available(locale);
   const A = all.find((p) => p.slug === a) ?? null, B = all.find((p) => p.slug === b) ?? null;
   const price = priceFormatter(locale);
   const pair = [A, B];

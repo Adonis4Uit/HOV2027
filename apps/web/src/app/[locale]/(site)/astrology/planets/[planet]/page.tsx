@@ -44,7 +44,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
   // Your own placement: from the saved chart, else from the birth date (noon).
   const chart = (profile?.chart ?? null) as Record<string, { sign: string } | null> | null;
   const mine = (chart?.[planet]?.sign ?? (profile?.birth_date ? toZodiac(eclipticLongitude(body, new Date(`${profile.birth_date}T12:00:00Z`))).sign : null)) as Sign | null;
-  const products = settings.shopEnabled ? await available() : [];
+  const products = settings.shopEnabled ? await available(locale) : [];
   const pieces = products.filter((p) => p.venus.some((s) => RULES[planet].includes(s as Sign))).slice(0, 8);
   const img = ui[`planet.${planet}`];
   const col = COLOURS[planet];

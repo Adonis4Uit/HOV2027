@@ -4,6 +4,7 @@ import en from "../../messages/en.json";
 import it from "../../messages/it.json";
 import pl from "../../messages/pl.json";
 import { can } from "./admin-i18n";
+import { mainLang, PIECE_FIELDS, STORY_FIELDS, type PieceI18n } from "./piece-i18n";
 import index from "./text-index.json";
 
 /** Admin › Content › Search everywhere: every text of the site, the dashboard, the contents and the reports, with its language and where it is. */
@@ -20,6 +21,12 @@ function flat(t: Tree, p = "", out: Record<string, string> = {}) {
 }
 let BASE: Record<Lg, Record<string, string>> | null = null;
 const base = () => (BASE ??= { pl: flat(pl as Tree), en: flat(en as Tree), it: flat(it as Tree) });
+
+/** The texts of a garment by language, as `row` below wants them. */
+function pieceTexts(r: Record<string, unknown>): [string, unknown][] {
+  const x = (r.i18n ?? {}) as PieceI18n, own = mainLang(x), all = x as Partial<Record<Lg, Record<string, unknown>>>;
+  return [...PIECE_FIELDS, ...STORY_FIELDS].map((f) => [f, Object.fromEntries(LANGS.map((l) => [l, l === own ? r[f] : all[l]?.[f]]).filter(([, v]) => typeof v === "string" && v))]);
+}
 
 /** An address that opens, for the pages written with a variable part. */
 const SAMPLE: Record<string, string> = { "[sign]": "taurus", "[planet]": "venus", "[n]": "3", "[kind]": "complete" };
@@ -76,7 +83,7 @@ export async function textSearch(sb: SupabaseClient, a: Ask): Promise<{ hits: Te
     const S = (x: unknown) => String(x ?? "");
     const jobs: Promise<unknown>[] = [
       T("articles", "id, slug, title, excerpt, body", (r) => row("articles", S(r.id), `Journal: ${S(r.slug)}`, [["title", r.title], ["excerpt", r.excerpt], ["body", r.body]], [`/journal/${S(r.slug)}`], `/admin/journal/${S(r.id)}`)),
-      T("products", "id, slug, title, maker, note, condition, fabric, color, story", (r) => row("products", S(r.id), S(r.title), [["title", r.title], ["maker", r.maker], ["note", r.note], ["condition", r.condition], ["fabric", r.fabric], ["colour", r.color], ["story", r.story]], [`/shop/${S(r.slug)}`], `/admin/products/${S(r.id)}`)),
+      T("products", "*", (r) => row("products", S(r.id), S(r.title), [...pieceTexts(r), ["maker", r.maker], ["story", r.story]], [`/shop/${S(r.slug)}`], `/admin/products/${S(r.id)}`)),
       T("site_pages", "slug, title, body", (r) => row("site_pages", S(r.slug), S(r.slug), [["title", r.title], ["body", r.body]], [`/p/${S(r.slug)}`], "/admin/pages")),
       T("reviews", "id, title, body, reply", (r) => row("reviews", S(r.id), "Reviews", [["title", r.title], ["body", r.body], ["reply", r.reply]], [], "/admin/community")),
       T("social_posts", "*", (r) => row("social_posts", S(r.id), "Social", [["post", r]], ["/social"], "/admin/social")),

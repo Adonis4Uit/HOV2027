@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import type { ProductInput } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
+import type { PieceI18n } from "@/lib/piece-i18n";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { ImageUploader } from "./ImageUploader";
 import { btnGhost, Card, inputClass, textareaClass } from "./ui";
@@ -107,7 +108,7 @@ export function PieceStoryCard({ p, set }: { p: ProductInput; set: Set }) {
           <div key={i} className="flex items-start gap-2">
             <input value={x.year} onChange={(e) => put({ timeline: tl.map((y, j) => (j === i ? { ...y, year: e.target.value } : y)) })} placeholder={T.year} maxLength={20} className={cn(inputClass, "w-24 shrink-0")} />
             <input value={x.text} onChange={(e) => put({ timeline: tl.map((y, j) => (j === i ? { ...y, text: e.target.value } : y)) })} placeholder={T.text} maxLength={400} className={cn(inputClass, "min-w-0 flex-1")} />
-            <button type="button" aria-label="×" onClick={() => put({ timeline: tl.filter((_, j) => j !== i) })} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/10 hover:border-red-400 hover:text-red-500 dark:border-white/15">
+            <button type="button" aria-label="×" onClick={() => { put({ timeline: tl.filter((_, j) => j !== i) }); if (p.i18n) set("i18n", Object.fromEntries(Object.entries(p.i18n).map(([k, v]) => [k, v && typeof v === "object" && "timeline" in v && v.timeline ? { ...v, timeline: v.timeline.filter((_: string, j: number) => j !== i) } : v])) as PieceI18n); }} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-black/10 hover:border-red-400 hover:text-red-500 dark:border-white/15">
               <Icon name="trash" className="h-4 w-4" />
             </button>
           </div>

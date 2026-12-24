@@ -9,6 +9,7 @@ import { adminLang } from "@/lib/admin-print-text";
 import { aiErrText, photoData } from "@/lib/ai-client";
 import { askVision, type VisionGarment } from "@/lib/vision";
 import { cn } from "@/lib/cn";
+import { mainLang } from "@/lib/piece-i18n";
 import { btnGhost, btnPrimary, Card } from "./ui";
 
 type L3 = { pl: string; en: string; it: string };
@@ -38,7 +39,7 @@ function categoryFrom(g: VisionGarment, slugs: string[]) {
 }
 export function PhotoFill({ p, onApply, categories, signNames }: { p: ProductInput; onApply: (x: Partial<ProductInput>) => void; categories: { slug: string; label: string }[]; signNames: Record<string, string> }) {
   const L = adminLang(useLocale()), t = (k: Exclude<keyof typeof X, "f">) => X[k][L];
-  const [lang, setLang] = useState("en"), [busy, setBusy] = useState(false), [msg, setMsg] = useState(""), [rows, setRows] = useState<Row[]>([]);
+  const [own, setLang] = useState<string | null>(null), lang = own ?? mainLang(p.i18n), [busy, setBusy] = useState(false), [msg, setMsg] = useState(""), [rows, setRows] = useState<Row[]>([]);
   const look = async () => {
     setBusy(true); setMsg(""); setRows([]);
     try {

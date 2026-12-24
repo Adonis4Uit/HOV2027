@@ -14,6 +14,8 @@ import { cn } from "@/lib/cn";
 import { ImageUploader } from "./ImageUploader";
 import { PhotoFill } from "./PhotoFill";
 import { PieceStoryCard } from "./PieceStoryCard";
+import { PieceTextsCard } from "./PieceTextsCard";
+import { CONDITIONS, mainLang, pieceStale } from "@/lib/piece-i18n";
 import { useToast } from "./Toaster";
 import { useLocale } from "next-intl";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
@@ -65,10 +67,13 @@ export function ProductEditor({
 
   const save = () =>
     start(async () => {
-      const r = await saveProduct({ ...p, price_eur: eurManual ? p.price_eur ?? autoEur : null });
+      const late = pieceStale(p, initial), i18n = late.length ? { ...p.i18n, check: [...new Set([...(p.i18n?.check ?? []), ...late])] } : p.i18n;
+      if (i18n !== p.i18n) setP((s) => ({ ...s, i18n }));
+      const r = await saveProduct({ ...p, i18n, price_eur: eurManual ? p.price_eur ?? autoEur : null });
       if (r.ok) {
         setMsg(d.common.saved);
         toast(`${p.title || "—"} · ${d.common.saved}${p.images.length ? ` · ${p.images.length} foto` : ""}`);
+        if (r.note === "i18n") toast({ pl: "Teksty w pozostałych językach nie zostały zapisane: baza danych czeka na aktualizację.", en: "The texts in the other languages were not saved: the database is waiting for its update.", it: "I testi nelle altre lingue non sono stati salvati: il database aspetta l'aggiornamento." }[adminLang(occLang)], "error");
         if (!p.id && r.id) router.replace(`/admin/products/${r.id}`);
         else router.refresh();
       } else {
@@ -139,12 +144,14 @@ export function ProductEditor({
             <Field label={f.color}><input value={p.color} onChange={(e) => set("color", e.target.value)} className={inputClass} /></Field>
             <Field label={f.condition}>
               <input value={p.condition} onChange={(e) => set("condition", e.target.value)} className={inputClass} list="hov-conditions" />
-              <datalist id="hov-conditions"><option value="Excellent" /><option value="Very good" /><option value="Good" /><option value="New with tags" /></datalist>
+              <datalist id="hov-conditions">{CONDITIONS.map((c) => <option key={c.en} value={c[mainLang(p.i18n)]} />)}</datalist>
             </Field>
             <Field label={f.measurements}><input value={p.measurements} onChange={(e) => set("measurements", e.target.value)} placeholder="B 86 · W 66 · H 92 · L 140 cm" className={inputClass} /></Field>
             <Field label={f.note} className="sm:col-span-2"><textarea rows={4} value={p.note} onChange={(e) => set("note", e.target.value)} className={textareaClass} /></Field>
           </div>
         </Card>
+
+        <PieceTextsCard p={p} initial={initial} onChange={(x) => { setMsg(""); setP((s) => ({ ...s, ...x })); }} ai={!narrow} />
 
         <Card title={f.venus}>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">

@@ -158,6 +158,14 @@ async function onHook(user: HookUser, d: HookData) {
 
 // ———————————————————————————————————————————————— 2. Database events
 
+/** The name (or the place) of a garment in the language of the letter: products.i18n, else its main text. */
+type PieceRow = Record<string, unknown> & { i18n?: Record<string, { title?: string; origin?: string } | undefined> | null };
+const said = (p: PieceRow, f: "title" | "origin", locale: string) => p.i18n?.[locale]?.[f] || (p[f] as string | null) || "";
+/** What it costs today (the sale counts while it lasts). */
+const priceNow = (p: PieceRow) => {
+  const at = (k: string) => (p[k] ? new Date(p[k] as string).getTime() : null), now = Date.now(), full = Number(p.price), sale = Number(p.sale_price ?? NaN);
+  return sale < full && (at("sale_starts_at") ?? 0) <= now && (at("sale_ends_at") ?? Infinity) > now ? sale : full;
+};
 const abs = (u: string | null | undefined) => (!u ? null : u.startsWith("http") ? u : `${SITE}${u.startsWith("/") ? "" : "/"}${u}`);
 
 async function onEvent(event: string, ref: string) {
@@ -165,19 +173,21 @@ async function onEvent(event: string, ref: string) {
   const kind = event as Kind;
 
   if (kind.startsWith("order_")) {
-    const { data: o } = await db.from("orders").select("*, order_items(title, price, image)").eq("id", ref).maybeSingle();
+    const { data: o } = await db.from("orders").select("*, order_items(slug, title, price, image)").eq("id", ref).maybeSingle();
     if (!o) throw new Error("order_not_found");
     const { data: p } = o.user_id ? await db.from("profiles").select("locale, full_name, gender").eq("id", o.user_id).maybeSingle() : { data: null };
     const { data: pay } = await db.from("site_settings").select("value").eq("key", "payment").maybeSingle();
     const b = (pay?.value ?? {}) as { iban?: string; holder?: string; blik_phone?: string; note?: string };
     const locale = pickLocale(p?.locale, (o.shipping_address as { locale?: string } | null)?.locale);
+    const lines = (o.order_items ?? []) as { slug: string | null; title: string; price: number; image: string | null }[];
+    const { data: names } = await db.from("products").select("*").in("slug", lines.map((i) => i.slug).filter(Boolean) as string[]);
     const vars: MailVars = {
       name: p?.full_name || (o.shipping_address as { name?: string } | null)?.name || null,
       gender: (p?.gender ?? null) as MailVars["gender"],
       order: {
         number: o.number, currency: o.currency, subtotal: Number(o.subtotal), shipping: Number(o.shipping), discount: Number(o.discount ?? 0), total: Number(o.total),
         method: o.shipping_method, tracking: o.tracking,
-        items: (o.order_items ?? []).map((i: { title: string; price: number; image: string | null }) => ({ title: i.title, price: Number(i.price), image: abs(i.image) })),
+        items: lines.map((i) => ({ title: (names as PieceRow[] | null)?.find((x) => x.slug === i.slug && x.title === i.title)?.i18n?.[locale]?.title || i.title, price: Number(i.price), image: abs(i.image) })),
         bank: { iban: b.iban, holder: b.holder, blik: b.blik_phone, note: b.note },
       },
     };
@@ -228,7 +238,7 @@ async function onEvent(event: string, ref: string) {
   if (kind === "venus_match") {
     const [productId, userId] = ref.split(":");
     const [{ data: pr }, { data: p }] = await Promise.all([
-      db.from("products").select("slug, title, year, origin, price, images, status").eq("id", productId).maybeSingle(),
+      db.from("products").select("*").eq("id", productId).maybeSingle(),
       db.from("profiles").select("email, locale, full_name, gender, venus_alerts, blocked").eq("id", userId).maybeSingle(),
     ]);
     if (!pr || pr.status !== "available") throw new Error("product_unavailable");
@@ -236,10 +246,10 @@ async function onEvent(event: string, ref: string) {
     const locale = pickLocale(p.locale);
     const href = `${SITE}/${locale}/shop/${pr.slug}`;
     const image = abs((pr.images as string[] | null)?.[0] ?? `/media/products/${pr.slug}.jpg`) ?? "";
-    const meta = [pr.year, pr.origin, money(Number(pr.price), "PLN", locale)].filter(Boolean).join(" · ");
+    const meta = [pr.year, said(pr, "origin", locale), money(priceNow(pr), "PLN", locale)].filter(Boolean).join(" · ");
     return send({
       kind, to: p.email, locale, ref,
-      vars: { name: p.full_name, gender: p.gender, url: href, newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href, pieces: [{ title: pr.title, meta, image, href }] } },
+      vars: { name: p.full_name, gender: p.gender, url: href, newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href, pieces: [{ title: said(pr, "title", locale), meta, image, href }] } },
     });
   }
 
@@ -250,10 +260,10 @@ async function onEvent(event: string, ref: string) {
       db.from("profiles").select("email, locale, full_name, gender, bag_reminders, blocked").eq("id", ref).maybeSingle(),
     ]);
     if (!p?.email || !p.bag_reminders || p.blocked) throw new Error("not_subscribed");
-    const { data: list } = await db.from("products").select("slug, title, year, origin, price, images").in("id", (b?.product_ids as string[] | null) ?? []).eq("status", "available").limit(4);
+    const { data: list } = await db.from("products").select("*").in("id", (b?.product_ids as string[] | null) ?? []).eq("status", "available").limit(4);
     if (!list?.length) throw new Error("bag_empty");
     const locale = pickLocale(b?.locale, p.locale);
-    const pieces = list.map((x) => ({ title: x.title as string, meta: [x.year, x.origin, money(Number(x.price), "PLN", locale)].filter(Boolean).join(" · "), image: abs((x.images as string[] | null)?.[0] ?? `/media/products/${x.slug}.jpg`) ?? "", href: `${SITE}/${locale}/shop/${x.slug}` }));
+    const pieces = (list as PieceRow[]).map((x) => ({ title: said(x, "title", locale), meta: [x.year, said(x, "origin", locale), money(priceNow(x), "PLN", locale)].filter(Boolean).join(" · "), image: abs((x.images as string[] | null)?.[0] ?? `/media/products/${x.slug}.jpg`) ?? "", href: `${SITE}/${locale}/shop/${x.slug}` }));
     return send({ kind, to: p.email, locale, ref, headers: { "List-Unsubscribe": `<${SITE}/${locale}/account/settings#bag>, <mailto:hov@houseofvenus.pl?subject=bag%20reminder%20off>` },
       vars: { name: p.full_name, gender: p.gender, url: `${SITE}/${locale}/shop?bag=1`, newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces } } });
   }

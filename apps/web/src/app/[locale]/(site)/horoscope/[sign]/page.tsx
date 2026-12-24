@@ -44,7 +44,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
     signNames(),
     getSiteImages(),
     getFormatter(),
-    settings.shopEnabled ? available() : Promise.resolve([]),
+    settings.shopEnabled ? available(locale) : Promise.resolve([]),
     productCardLabels(),
   ]);
   const day = (iso: string) => fmt.dateTime(new Date(iso), { day: "numeric", month: "long" });

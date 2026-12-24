@@ -6,7 +6,11 @@ import { useMemo, useState, useTransition } from "react";
 import { StatusBadge } from "@/components/account/ui";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import { bulkProducts } from "@/lib/actions/admin";
+import { bulkProducts, savePieceTexts } from "@/lib/actions/admin";
+import { aiErrText } from "@/lib/ai-client";
+import type { PieceI18n, PieceLang } from "@/lib/piece-i18n";
+import { translatePiece } from "@/lib/piece-translate";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import { printLabels } from "@/lib/admin-print";
 import { adminLang, PRINT_TEXT } from "@/lib/admin-print-text";
 import { cn } from "@/lib/cn";
@@ -17,6 +21,8 @@ import { inputClass } from "./ui";
 export type Row = {
   id: string; slug: string; title: string; era: string | null; category: string; size: string | null; price: number; status: string;
   venus: string[]; images: string[]; is_new: boolean; sale_price?: number | null; sale_ends_at?: string | null; created_at?: string;
+  /** Languages where some text is missing; `check` = translated by the machine and not read yet. */
+  missing?: PieceLang[]; check?: boolean;
 };
 
 const X = {
@@ -25,25 +31,28 @@ const X = {
     selected: "zaznaczone", setStatus: "Status…", markNew: "Oznacz jako nowe", unmarkNew: "Usuń „nowe”", sale: "Promocja", apply: "Zastosuj", endSale: "Zakończ promocję", until: "do", label: "Etykieta (np. Zima)",
     clear: "Odznacz", done: "Zaktualizowano", hint: "Zaznacz rzeczy, aby zmienić je razem.", quick: "Szybkie filtry", isNew: "Nowe", photos: "zdj.",
     confirmSold: "Oznaczyć zaznaczone jako sprzedane?",
+    langs: "Teksty do dopracowania", tr: "Przetłumacz brakujące", trBusy: "Tłumaczę", trDone: "Przetłumaczone rzeczy", trRead: "przeczytaj je w karcie rzeczy", read: "Teksty przeczytane", toRead: "do przeczytania", old: "Baza danych czeka na aktualizację dla tekstów w trzech językach.", none: "Zaznaczone rzeczy mają już wszystkie teksty.",
   },
   en: {
     stock: "Available stock value", onSale: "On sale", fewPhotos: "≤ 1 photo", noSign: "No Venus sign", drafts: "Drafts",
     selected: "selected", setStatus: "Status…", markNew: "Mark as new", unmarkNew: "Remove “new”", sale: "Sale", apply: "Apply", endSale: "End sale", until: "until", label: "Label (e.g. Winter)",
     clear: "Clear", done: "Updated", hint: "Tick pieces to change them together.", quick: "Quick filters", isNew: "New", photos: "photos",
     confirmSold: "Mark the selected pieces as sold?",
+    langs: "Texts to finish", tr: "Translate what is missing", trBusy: "Translating", trDone: "Pieces translated", trRead: "read them in the piece", read: "Texts read", toRead: "to be read", old: "The database is waiting for its update for the texts in three languages.", none: "The selected pieces already have all their texts.",
   },
   it: {
     stock: "Valore capi disponibili", onSale: "In saldo", fewPhotos: "≤ 1 foto", noSign: "Senza segno di Venere", drafts: "Bozze",
     selected: "selezionati", setStatus: "Stato…", markNew: "Segna come nuovi", unmarkNew: "Togli “nuovo”", sale: "Saldo", apply: "Applica", endSale: "Termina saldo", until: "fino al", label: "Etichetta (es. Inverno)",
     clear: "Deseleziona", done: "Aggiornati", hint: "Spunta i capi per modificarli insieme.", quick: "Filtri rapidi", isNew: "Nuovi", photos: "foto",
     confirmSold: "Segnare i capi selezionati come venduti?",
+    langs: "Testi da completare", tr: "Traduci i mancanti", trBusy: "Traduco", trDone: "Capi tradotti", trRead: "rileggili nella scheda del capo", read: "Testi riletti", toRead: "da rileggere", old: "Il database aspetta l'aggiornamento per i testi in tre lingue.", none: "I capi selezionati hanno già tutti i testi.",
   },
 };
 
-type Quick = "none" | "sale" | "photos" | "nosign" | "new";
+type Quick = "none" | "sale" | "photos" | "nosign" | "new" | "langs";
 
 /** All pieces: insight tiles, quick filters, multi-select with bulk status / new / sale, CSV. */
-export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: string; all: string; none: string; status: Record<string, string>; categories: Record<string, string> } }) {
+export function ProductsTable({ rows: initial, d, ai = false }: { /** The role may use the AI (translations). */ ai?: boolean; rows: Row[]; d: { search: string; all: string; none: string; status: Record<string, string>; categories: Record<string, string> } }) {
   const loc = useLocale();
   const x = X[(loc in X ? loc : "en") as keyof typeof X];
   const toast = useToast();
@@ -60,7 +69,7 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
 
   const onSale = (r: Row) => r.sale_price != null && (!r.sale_ends_at || Date.parse(r.sale_ends_at) > Date.now());
   const quickOk = (r: Row) =>
-    quick === "none" || (quick === "sale" ? onSale(r) : quick === "photos" ? r.images.length <= 1 : quick === "nosign" ? r.venus.length === 0 : r.is_new);
+    quick === "none" || (quick === "sale" ? onSale(r) : quick === "photos" ? r.images.length <= 1 : quick === "nosign" ? r.venus.length === 0 : quick === "langs" ? !!r.missing?.length || !!r.check : r.is_new);
   const list = useMemo(
     () =>
       rows.filter(
@@ -77,6 +86,7 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
     { k: "sale", label: x.onSale, v: String(rows.filter(onSale).length) },
     { k: "photos", label: x.fewPhotos, v: String(rows.filter((r) => r.images.length <= 1).length), warn: rows.some((r) => r.images.length <= 1 && r.status === "available") },
     { k: "nosign", label: x.noSign, v: String(rows.filter((r) => r.venus.length === 0).length), warn: rows.some((r) => r.venus.length === 0) },
+    { k: "langs", label: x.langs, v: String(rows.filter((r) => r.missing?.length || r.check).length), warn: rows.some((r) => r.missing?.length) },
     { k: "drafts", label: x.drafts, v: String(counts.draft ?? 0) },
   ];
 
@@ -94,21 +104,52 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
     });
   };
 
+  const [tr, setTr] = useState<string | null>(null);
+  /** One piece after the other, so that a slow answer never loses the ones already done. */
+  const translate = async () => {
+    const ids = [...sel].filter((id) => rows.find((r) => r.id === id)?.missing?.length);
+    if (!ids.length) return toast(x.none);
+    let done = 0;
+    for (const id of ids) {
+      setTr(`${x.trBusy} ${done + 1}/${ids.length}…`);
+      const { data: p } = await supabaseBrowser().from("products").select("*").eq("id", id).maybeSingle();
+      const r = p ? await translatePiece(p as unknown as Parameters<typeof translatePiece>[0]).catch(() => null) : null;
+      if (!r?.ok) { toast(r?.error && r.error !== "json" ? r.error : aiErrText("net"), "error"); break; }
+      const s = await savePieceTexts(id, r.i18n);
+      if (!s.ok) { toast(s.error === "i18n" ? x.old : s.error, "error"); break; }
+      done++;
+      setRows((rs) => rs.map((y) => (y.id === id ? { ...y, missing: [], check: true } : y)));
+    }
+    setTr(null);
+    if (done) toast(`${x.trDone}: ${done} · ${x.trRead}`);
+  };
+  const markRead = () => start(async () => {
+    const ids = [...sel].filter((id) => rows.find((r) => r.id === id)?.check);
+    for (const id of ids) {
+      const { data: p } = await supabaseBrowser().from("products").select("*").eq("id", id).maybeSingle(), i18n = (p as { i18n?: PieceI18n } | null)?.i18n;
+      if (!i18n) continue;
+      const s = await savePieceTexts(id, { ...i18n, check: [] });
+      if (!s.ok) return toast(s.error === "i18n" ? x.old : s.error, "error");
+      setRows((rs) => rs.map((y) => (y.id === id ? { ...y, check: false } : y)));
+    }
+    toast(`${x.done}: ${ids.length}`);
+  });
+
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {tiles.map((t) => (
           <button
             key={t.k}
             type="button"
             onClick={() => (t.k === "drafts" ? setStatus(status === "draft" ? "all" : "draft") : t.k !== "none" && setQuick(quick === t.k ? "none" : t.k))}
             className={cn(
-              "rounded-xl border p-4 text-left transition",
+              "flex flex-col justify-between rounded-xl border p-4 text-left transition",
               (t.k === quick && t.k !== "none") || (t.k === "drafts" && status === "draft") ? "border-[#B08D57] bg-[#B08D57]/5" : "border-black/[0.06] bg-white hover:border-black/20 dark:border-white/10 dark:bg-white/[0.03]",
             )}
           >
             <p className="flex items-center gap-2 text-[10px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">
-              {t.label} {t.warn && <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />}
+              {t.label} {t.warn && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />}
             </p>
             <p className="mt-2 font-display text-2xl leading-none md:text-3xl">{t.v}</p>
           </button>
@@ -136,6 +177,8 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
             <button type="button" disabled={pending} onClick={() => run({ is_new: true }, (r) => ({ ...r, is_new: true }))} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{x.markNew}</button>
             <button type="button" disabled={pending} onClick={() => run({ is_new: false }, (r) => ({ ...r, is_new: false }))} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{x.unmarkNew}</button>
             <button type="button" onClick={() => { if (!printLabels(rows.filter((r) => sel.has(r.id)), adminLang(loc))) toast(PRINT_TEXT[adminLang(loc)].blocked, "error"); }} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{PRINT_TEXT[adminLang(loc)].labels}</button>
+            {ai && <button type="button" disabled={!!tr || pending} onClick={() => void translate()} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20 disabled:opacity-60">{tr ?? x.tr}</button>}
+            {rows.some((r) => sel.has(r.id) && r.check) && <button type="button" disabled={!!tr || pending} onClick={markRead} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20 disabled:opacity-60">{x.read}</button>}
             <CsvButton label="CSV" filename="pieces-selected.csv" rows={rows.filter((r) => sel.has(r.id)).map((r) => ({ title: r.title, slug: r.slug, status: r.status, category: r.category, size: r.size ?? "", price: String(r.price), sale: r.sale_price != null ? String(r.sale_price) : "", photos: String(r.images.length), venus: r.venus.join(" ") }))} />
             <button type="button" onClick={() => setSel(new Set())} className="ml-auto px-3 py-1.5 text-white/60 hover:text-white">{x.clear}</button>
           </div>
@@ -178,7 +221,7 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
             ))}
             {quick !== "none" && (
               <button type="button" onClick={() => setQuick("none")} className="rounded-full bg-[#B08D57]/15 px-3 py-1.5 text-xs text-[#8A6A33]">
-                {quick === "sale" ? x.onSale : quick === "photos" ? x.fewPhotos : quick === "nosign" ? x.noSign : x.isNew} ×
+                {quick === "sale" ? x.onSale : quick === "photos" ? x.fewPhotos : quick === "nosign" ? x.noSign : quick === "langs" ? x.langs : x.isNew} ×
               </button>
             )}
           </div>
@@ -218,7 +261,7 @@ export function ProductsTable({ rows: initial, d }: { rows: Row[]; d: { search: 
                       </td>
                       <td className="min-w-0 py-3 pl-3 md:pl-0">
                         <Link href={`/admin/products/${r.id}`} className="font-medium hover:text-[#B08D57]">{r.title}</Link>
-                        <p className="text-xs text-black/45 dark:text-white/45">{[r.era, d.categories[r.category] ?? r.category, r.size].filter(Boolean).join(" · ")}</p>
+                        <p className="text-xs text-black/45 dark:text-white/45">{[r.era, d.categories[r.category] ?? r.category, r.size].filter(Boolean).join(" · ")}{r.missing?.length ? <span className="ml-2 font-mono text-[11px] text-red-600 uppercase dark:text-red-300" title={x.langs}>− {r.missing.join(" ")}</span> : r.check ? <span className="ml-2 text-[11px] text-amber-700 dark:text-amber-300">{x.toRead}</span> : null}</p>
                         <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 md:hidden">
                           <StatusBadge status={r.status} label={d.status[r.status] ?? r.status} />
                           <span className={cn("font-mono text-[13px]", sale && "font-semibold text-[#6E2340] dark:text-[#E3B8C9]")}>{Number(sale ? r.sale_price : r.price).toLocaleString("pl-PL")} zł</span>

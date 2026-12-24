@@ -13,6 +13,16 @@ New on 24/12/2026. Every part has its own switch in **Admin › Options**, and e
 | **The same report a year later** — details already filled in, 20% less | Reports and HOV APP, when a year has passed | Admin › HOV reports › Settings | Options › Reports |
 | **Figures of who writes the readings** | only you: Admin › Readings | — | Options › Dashboard |
 
+## The texts of a piece in three languages
+**Admin › Pieces › a piece › Texts in three languages.** The fields above (title, description, fabric, colour, condition, measures, origin, sale name, story) are written in ONE language, the one shown at the top of the card; the card holds the other two.
+1. Write the piece in your language and choose it in «The fields above are written in».
+2. Press **Translate what is missing**. Condition, measures, colours and cities come from a small dictionary; the rest is translated by the machine.
+3. Read both languages, correct, press **Read, it is fine**, save.
+- Many pieces at once: in the list open the tile **Texts to finish**, select them, **Translate what is missing**; after reading them, **Texts read**. A red «− PL IT» beside a piece = these languages are missing; «to be read» = machine translation nobody has checked.
+- If you change a text later, its translation goes back to «to be read». A new sale name must be translated again (until then the customer reads it as you wrote it).
+- A text without a translation is never empty: the customer reads the main language.
+- Also Admin › Today › Contents lists the pieces with a missing language.
+
 ## Good to know
 - **Discounts do not pile up.** The whole look and the capsule of the sign: the higher one counts. A code of the club works once, for one order, and only in the account that received it.
 - **The bag reminder is only for who asks for it.** Without the tick nothing is stored and nothing is sent; never more than one e-mail a week; every e-mail has the link to switch it off.

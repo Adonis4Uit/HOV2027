@@ -65,7 +65,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   const st = await getSettings("venus");
   const grid = st.features.venusSignGrid !== false;
   const ringOn = (st.features as unknown as Record<string, boolean>).zodiacRing !== false;
-  const pieces = ringOn && st.shopEnabled ? await available() : [];
+  const pieces = ringOn && st.shopEnabled ? await available(locale) : [];
   const tr = await getTranslations("ZodiacRing");
   // The richer page (23/12): what is about Venus elsewhere in the house, and small bridges between one block and the next.
   const f = st.features, v = await getTranslations("VenusPage"), sec = st.sections, more = f.venusMore !== false, bridges = f.venusBridges !== false, day = new Date();

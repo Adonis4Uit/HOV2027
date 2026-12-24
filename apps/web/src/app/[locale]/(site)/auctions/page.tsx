@@ -10,6 +10,7 @@ import { Countdown } from "@/components/home/Countdown";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getSettings } from "@/lib/settings";
+import { pieceNames } from "@/lib/catalog";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +31,7 @@ export default async function AuctionsPage({ params }: { params: Promise<{ local
   if (!s.features.auction) notFound();
   const t = await getTranslations("Extras.auction");
   const { data } = await createPublicClient().from("auctions").select("id, title, image, note, start_price, currency, starts_at, ends_at, status, win_amount").neq("status", "draft").order("ends_at", { ascending: false }).limit(40);
-  const rows = (data ?? []) as Row[];
+  const names = await pieceNames(locale), rows = ((data ?? []) as Row[]).map((r) => ({ ...r, title: names.of(null, r.title) }));
   const now = Date.now();
   const live = rows.filter((r) => r.status === "live" && new Date(r.ends_at).getTime() > now).sort((a, b) => a.ends_at.localeCompare(b.ends_at));
   const running = live.filter((r) => new Date(r.starts_at).getTime() <= now);

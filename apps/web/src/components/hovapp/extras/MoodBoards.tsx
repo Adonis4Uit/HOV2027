@@ -6,6 +6,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon } from "@/components/icons/Icon";
 import { useFeature } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
+import { usePieceNames } from "@/lib/piece-names";
 import { cn } from "@/lib/cn";
 import { productImage } from "@/lib/media";
 import { shrinkImage } from "@/lib/shrink-image";
@@ -28,7 +29,7 @@ const imgSrc = (x: unknown) => (typeof x === "string" ? x : (x as { src?: string
 /** Mood boards: wishlist pieces, colours, tarot cards, quotes, notes and photos on one board, with a shareable collage. */
 export function MoodBoards() {
   const t = useTranslations("Extras.boards");
-  const loc = useLocale();
+  const loc = useLocale(), names = usePieceNames(true), nameOf = (p: Piece) => names?.[p.slug]?.[0] ?? p.title;
   const lang = pickLang(loc);
   const on = useFeature("moodBoards");
   const { arcanum, arcana } = useOracle();
@@ -215,7 +216,7 @@ export function MoodBoards() {
               {wish.length === 0 ? <p className="p-2 text-center text-sm opacity-70">{t("noWish")} <SiteLink href="/shop" className="underline">{t("toShop")}</SiteLink></p> : (
                 <ul className="grid grid-cols-3 gap-2">
                   {wish.map((p) => (
-                    <li key={p.id}><button type="button" onClick={() => void addItem("piece", p.id)} className="block w-full overflow-hidden rounded-xl text-left"><img src={pImg(p)} alt="" className="aspect-[4/5] w-full object-cover" /><span className="mt-1 line-clamp-2 block text-[11px] leading-snug">{p.title}</span></button></li>
+                    <li key={p.id}><button type="button" onClick={() => void addItem("piece", p.id)} className="block w-full overflow-hidden rounded-xl text-left"><img src={pImg(p)} alt="" className="aspect-[4/5] w-full object-cover" /><span className="mt-1 line-clamp-2 block text-[11px] leading-snug">{nameOf(p)}</span></button></li>
                   ))}
                 </ul>
               )}
@@ -253,7 +254,7 @@ export function MoodBoards() {
                 const a = it.kind === "card" ? arcanum(Number(it.ref)) : null;
                 return (
                   <li key={it.id} className={cn(tile, "break-inside-avoid overflow-hidden")}>
-                    {it.kind === "piece" && p && <SiteLink keep href={`/shop/${p.slug}`} className="block"><img src={pImg(p)} alt="" className="aspect-[4/5] w-full object-cover" /><span className="block p-2 text-[11px] leading-snug">{p.title}</span></SiteLink>}
+                    {it.kind === "piece" && p && <SiteLink keep href={`/shop/${p.slug}`} className="block"><img src={pImg(p)} alt="" className="aspect-[4/5] w-full object-cover" /><span className="block p-2 text-[11px] leading-snug">{nameOf(p)}</span></SiteLink>}
                     {it.kind === "card" && a && <div><img src={imgSrc(a.image)} alt="" className="aspect-[2/3] w-full object-cover" /><span className="block p-2 text-center text-[11px]">{a.numeral} · {a.name[lang]}</span></div>}
                     {it.kind === "image" && <img src={it.ref} alt="" className="w-full object-cover" />}
                     {it.kind === "color" && <div className="flex aspect-square items-end p-3" style={{ background: it.ref }}><span className="rounded-full bg-black/40 px-2 py-0.5 text-[10px] text-white">{it.note || it.ref}</span></div>}

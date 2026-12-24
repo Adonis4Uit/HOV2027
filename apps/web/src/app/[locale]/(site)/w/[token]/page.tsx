@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ExtrasHead } from "@/components/extras/ExtrasHead";
 import { Link } from "@/i18n/navigation";
+import { pieceNames } from "@/lib/catalog";
 import { priceFormatter } from "@/lib/i18n-helpers";
 import { getSettings } from "@/lib/settings";
 import { createPublicClient } from "@/lib/supabase/public";
@@ -22,6 +23,8 @@ export default async function SharedWishlist({ params }: { params: Promise<{ loc
   const { data } = await createPublicClient().rpc("shared_wishlist", { p_token: token });
   const w = data as { name: string; items: Item[] } | null;
   if (!w) notFound();
+  const names = await pieceNames(locale);
+  w.items = w.items.map((i) => ({ ...i, title: names.of(i.slug, i.title) }));
   const t = await getTranslations("Extras.wishShare");
   const fmt = priceFormatter(locale);
   return (

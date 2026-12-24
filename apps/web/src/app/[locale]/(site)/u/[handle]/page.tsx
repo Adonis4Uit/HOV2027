@@ -11,6 +11,7 @@ import { me, type Member, type Signs } from "@/lib/community";
 import { SkyRow } from "@/components/salon/SkyRow";
 import { RichText } from "@/components/salon/RichText";
 import { sectionOn } from "@/lib/settings";
+import { pieceNames } from "@/lib/catalog";
 import { getSiteImages } from "@/lib/site-media";
 import type { Sign } from "@hov/astro/zodiac";
 
@@ -41,7 +42,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
   const { data: sg } = await sb.rpc("member_signs", { p_member: m.id }).maybeSingle();
   const prodIds = [...new Set((reviews ?? []).map((r) => r.product_id).filter(Boolean))] as string[];
   const { data: prods } = prodIds.length ? await sb.from("products").select("id, slug, title").in("id", prodIds) : { data: [] };
-  const sign = m.venus_sign as Sign | null;
+  const names = await pieceNames(locale), sign = m.venus_sign as Sign | null;
   const cover = m.cover_url || (sign ? (imgs.looks[sign] as string) : imgs.pages.venus);
   type W = { id: string; body: string; hidden: boolean; created_at: string; author_id: string; author: { handle: string; display_name: string; avatar_url: string | null } | null };
   const tabs = [
@@ -120,7 +121,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
               return (
                 <li key={r.id} className="border border-hairline p-5">
                   <div className="flex items-center justify-between"><Stars n={r.rating} />{r.verified && <span className="text-[9px] tracking-[0.14em] text-gold uppercase">✓ {tr("verified")}</span>}</div>
-                  {p && <Link href={`/shop/${p.slug}`} className="mt-2 block text-[11px] tracking-[0.16em] text-muted uppercase hover:text-gold">{p.title} →</Link>}
+                  {p && <Link href={`/shop/${p.slug}`} className="mt-2 block text-[11px] tracking-[0.16em] text-muted uppercase hover:text-gold">{names.of(p.slug, p.title)} →</Link>}
                   {r.title && <p className="mt-2 font-display text-xl">{r.title}</p>}
                   {r.body && <p className="mt-1 text-sm text-muted">{r.body}</p>}
                 </li>
@@ -137,7 +138,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
                 <li key={b.slug}>
                   <Link href={`/shop/${b.slug}`} className="group block">
                     <span className="relative block aspect-[3/4] overflow-hidden bg-[#0C0B0D]">{b.image && <Image src={b.image} alt="" fill sizes="25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}</span>
-                    <span className="mt-2 block text-sm">{b.title}</span>
+                    <span className="mt-2 block text-sm">{names.of(b.slug, b.title)}</span>
                   </Link>
                 </li>
               ))}

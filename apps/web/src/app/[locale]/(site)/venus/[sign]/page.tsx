@@ -96,9 +96,9 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const tapEmblem = (await getSiteImages()).emblems[sign] ?? null;
   const traits = localTraits(stg.venusTraits, sign, locale);
   const ttr = await getTranslations("Traits");
-  const pieces = (await forSign(sign)).slice(0, 12);
+  const pieces = (await forSign(sign, locale)).slice(0, 12);
   const kin = SIGNS.filter((x) => x !== sign && ELEMENT_OF[x] === element);
-  const also = (await available()).filter((p) => !p.venus.includes(sign) && p.venus.some((v) => kin.includes(v))).slice(0, 8);
+  const also = (await available(locale)).filter((p) => !p.venus.includes(sign) && p.venus.some((v) => kin.includes(v))).slice(0, 8);
   const priceOf = (list: typeof pieces) => Object.fromEntries(list.map((p) => [p.slug, fmt.format(p.price)]));
   const wasOf = (list: typeof pieces) => Object.fromEntries(list.filter((p) => p.onSale && p.was).map((p) => [p.slug, fmt.format(p.was!)]));
   const RULER_DAY: Record<string, { day: number; planet: string }> = {

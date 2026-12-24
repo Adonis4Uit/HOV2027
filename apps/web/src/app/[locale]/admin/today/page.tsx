@@ -1,3 +1,4 @@
+import { pieceMissing } from "@/lib/piece-i18n";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { ChangesLog, type LogLine } from "@/components/admin/ChangesLog";
 import { Reminders } from "@/components/admin/Reminders";
@@ -92,13 +93,13 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
     type L = Record<string, string | null> | null;
     const LANGS = ["pl", "en", "it"] as const, m = more.miss, has = (v?: string | null) => !!String(v ?? "").trim();
     const [{ data: ps }, { data: as }, { data: pg }] = await Promise.all([
-      supabase.from("products").select("id, title, slug, note, images, measurements, fabric, venus, status").eq("status", "available").limit(500),
+      supabase.from("products").select("*").eq("status", "available").limit(500),
       supabase.from("articles").select("id, slug, title, excerpt, body, cover, status").eq("status", "published").limit(500),
       supabase.from("site_pages").select("slug, title, body").limit(200),
     ]);
     const say = (s: string, l: (typeof LANGS)[number]) => s.replace("{l}", more.lang[l]);
     const groups = [
-      { k: "product" as const, list: (ps ?? []).map((p) => ({ name: p.title as string, href: `/admin/products/${p.id}`, miss: [!(p.images as string[] | null)?.length ? m.pic : (p.images as string[]).length === 1 ? m.onePic : "", String(p.note ?? "").trim().length < 40 ? m.desc : "", !has(p.measurements as string) ? m.size : "", !has(p.fabric as string) ? m.fabric : "", !(p.venus as string[] | null)?.length ? m.venus : "", String(p.slug).length > 75 ? m.slug : ""] })) },
+      { k: "product" as const, list: (ps ?? []).map((p) => ({ name: p.title as string, href: `/admin/products/${p.id}`, miss: [!(p.images as string[] | null)?.length ? m.pic : (p.images as string[]).length === 1 ? m.onePic : "", String(p.note ?? "").trim().length < 40 ? m.desc : "", !has(p.measurements as string) ? m.size : "", !has(p.fabric as string) ? m.fabric : "", !(p.venus as string[] | null)?.length ? m.venus : "", String(p.slug).length > 75 ? m.slug : "", ...(p.i18n ? pieceMissing(p as Parameters<typeof pieceMissing>[0]).map((l) => say(m.lang, l)) : [])] })) },
       { k: "article" as const, list: (as ?? []).map((a) => { const ti = a.title as L, bo = a.body as L, ex = a.excerpt as L; return { name: ti?.[locale] || ti?.en || (a.slug as string), href: `/admin/journal/${a.id}`, miss: [!has(a.cover as string) ? m.cover : "", ...LANGS.map((l) => (!has(ti?.[l]) || !has(bo?.[l]) ? say(m.lang, l) : !has(ex?.[l]) ? say(m.excerpt, l) : String(ti?.[l]).length > 70 ? say(m.long, l) : ""))] }; }) },
       { k: "page" as const, list: (pg ?? []).map((a) => { const ti = a.title as L, bo = a.body as L; return { name: ti?.[locale] || ti?.en || (a.slug as string), href: "/admin/pages", miss: LANGS.map((l) => (!has(ti?.[l]) || !has(bo?.[l]) ? say(m.lang, l) : "")) }; }) },
     ].map((g) => ({ ...g, list: g.list.map((x) => ({ ...x, miss: x.miss.filter(Boolean) })).filter((x) => x.miss.length) }));

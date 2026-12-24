@@ -1,5 +1,6 @@
 import type { Sign } from "@hov/astro/zodiac";
 import { getSettings, toEur } from "./settings";
+import { localizePiece, type PieceI18n } from "./piece-i18n";
 import { createPublicClient } from "./supabase/public";
 
 /** Every piece is a 1 of 1. Pieces live in the database; the list below is the offline fallback. */
@@ -68,6 +69,10 @@ export interface Product {
   story?: PieceStory | null;
   /** 30-second atelier voice note about the piece. */
   audioUrl?: string | null;
+  /** The other languages, as saved (see lib/piece-i18n); gone once the piece has been read in the language of the visitor. */
+  i18n?: PieceI18n | null;
+  /** Its names in every language, for the search. */
+  words?: string;
 }
 
 export type PieceStory = { intro?: string; restorations?: string; before?: string; after?: string; timeline?: { year: string; text: string }[] };
@@ -83,7 +88,7 @@ type Row = {
   sale_price?: number | string | null; sale_price_eur?: number | string | null; sale_ends_at?: string | null;
   sale_starts_at?: string | null; sale_label?: string | null;
   velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[] | null; velvet_until?: string | null;
-  story?: PieceStory | null; audio_url?: string | null;
+  story?: PieceStory | null; audio_url?: string | null; i18n?: PieceI18n | null;
 };
 
 export const fromRow = (r: Row): Product => ({
@@ -123,6 +128,7 @@ export const fromRow = (r: Row): Product => ({
   velvetUntil: r.velvet_until ?? null,
   story: r.story && typeof r.story === "object" ? r.story : null,
   audioUrl: r.audio_url ?? null,
+  i18n: r.i18n && typeof r.i18n === "object" ? r.i18n : null,
 });
 
 /** A Velvet Rope piece still behind the rope (its public date not reached). */
@@ -165,13 +171,16 @@ export const CATEGORIES: Category[] = ["dresses", "coats", "tailoring", "tops", 
 export const ERAS: Era[] = ["Pre-1950", "50s", "60s", "70s", "80s", "90s", "Y2K", "2010s", "Contemporary"];
 export const SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "One size"] as const;
 
-/** Every published piece the public may see (no drafts, no piece still behind the Velvet Rope), in shop order. */
-export async function listProducts(): Promise<Product[]> {
-  return (await listAllProducts()).filter((p) => !isRoped(p));
+/**
+ * Every published piece the public may see (no drafts, no piece still behind the Velvet Rope), in shop order.
+ * `locale` = the language of the visitor: always pass it where the names or the texts of the pieces are shown.
+ */
+export async function listProducts(locale?: string): Promise<Product[]> {
+  return (await listAllProducts(locale)).filter((p) => !isRoped(p));
 }
 
 /** Every published piece, Velvet Rope pieces included. Falls back to the built-in list offline. */
-export async function listAllProducts(): Promise<Product[]> {
+export async function listAllProducts(locale?: string): Promise<Product[]> {
   // Shop switched off in the dashboard: no piece, price or suggestion anywhere on the site.
   if (!(await getSettings()).shopEnabled) return [];
   try {
@@ -186,16 +195,25 @@ export async function listAllProducts(): Promise<Product[]> {
     return (data as Row[])
       .map(fromRow)
       .map((p) => (p.priceEur > 0 ? { ...p, eurFixed: true } : { ...p, priceEur: toEur(p.price, fx.eur_pln) }))
-      .map((p) => withSale(p, fx.eur_pln));
+      .map((p) => localizePiece(withSale(p, fx.eur_pln), locale));
   } catch {
-    return FALLBACK.map((p) => ({ ...p, images: [`/media/products/${p.slug}.jpg`], status: p.sold ? "sold" : "available" }));
+    return FALLBACK.map((p) => localizePiece<Product>({ ...p, images: [`/media/products/${p.slug}.jpg`], status: p.sold ? "sold" : "available" }, locale));
   }
 }
 
-export const available = async () => (await listProducts()).filter((p) => !p.sold);
-export const soldProducts = async () => (await listProducts()).filter((p) => p.sold);
-export const forSign = async (sign: Sign) => (await available()).filter((p) => p.venus.includes(sign));
-export const onSaleProducts = async () => (await available()).filter((p) => p.onSale);
-export const productBySlug = async (slug: string) => (await listProducts()).find((p) => p.slug === slug) ?? null;
+export const available = async (locale?: string) => (await listProducts(locale)).filter((p) => !p.sold);
+export const soldProducts = async (locale?: string) => (await listProducts(locale)).filter((p) => p.sold);
+export const forSign = async (sign: Sign, locale?: string) => (await available(locale)).filter((p) => p.venus.includes(sign));
+export const onSaleProducts = async (locale?: string) => (await available(locale)).filter((p) => p.onSale);
+export const productBySlug = async (slug: string, locale?: string) => (await listProducts(locale)).find((p) => p.slug === slug) ?? null;
 /** Includes pieces behind the Velvet Rope (the page shows them a teaser instead). */
-export const productBySlugAll = async (slug: string) => (await listAllProducts()).find((p) => p.slug === slug) ?? null;
+export const productBySlugAll = async (slug: string, locale?: string) => (await listAllProducts(locale)).find((p) => p.slug === slug) ?? null;
+/**
+ * The names of the pieces in a language, for what keeps only the name of the day (orders, certificates, shared lists, the bag, auctions).
+ * Found by address, by id or, as the last chance, by the name in the main language: `names.of(slug ?? id, title)`.
+ */
+export async function pieceNames(locale: string): Promise<{ of: (key: string | null | undefined, title: string) => string; map: Record<string, string> }> {
+  const [base, here] = await Promise.all([listAllProducts(), listAllProducts(locale)]), map: Record<string, string> = {}, byTitle: Record<string, string> = {};
+  here.forEach((p, i) => { map[p.slug] = p.title; if (p.id) map[p.id] = p.title; byTitle[base[i]?.title ?? ""] = p.title; });
+  return { of: (key, title) => (key && map[key]) || byTitle[title] || title, map };
+}

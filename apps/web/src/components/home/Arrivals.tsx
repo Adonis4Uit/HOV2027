@@ -10,7 +10,7 @@ export async function Arrivals({ locale }: { locale: string }) {
   const { signsIn } = await signNames();
   const labels = await productCardLabels();
   // A few more than shown, so the visitor's own Venus can rise to the front.
-  const pieces = (await available()).filter((p) => p.isNew).slice(0, 8);
+  const pieces = (await available(locale)).filter((p) => p.isNew).slice(0, 8);
   if (!pieces.length) return null;
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-transparent via-surface to-transparent pt-24 pb-10">

@@ -19,7 +19,8 @@
 
 - [x] N38. (24/12 18:10, trovato controllando il sito) Scegliendo € i capi dello shop restavano in zł: ora i prezzi seguono la moneta scelta ovunque (schede, capo, vetrine, ricerca, tarocchi, pianeti, offerte, filtri, app)
 
-- [ ] ❓ N39. (proposta 24/12 18:20, aspetta il sì) Testi dei capi in tre lingue: oggi nome, tessuto, colore, stato e «perché risuona» si scrivono in una lingua sola e la cliente polacca o italiana li legge così. Tre campi per lingua in Admin › Prodotti, con «Traduci» automatico da rivedere. Serve una modifica al database.
+- [ ] N39. (sì di Adonis 24/12 18:58) Testi dei capi in tre lingue: **codice pronto il 24/12 alle 19:40**; manca un passo di Adonis: lanciare in Supabase › SQL Editor il file `supabase/sql/2026-12-24_piece_texts_i18n.sql` e scrivere «fatto». Poi rileggere le traduzioni polacche e italiane dei 15 capi (Admin › Capi › «Testi da completare»). Guida: `docs/it/NEGOZIO-E-CLUB.md`.
+- [x] N40. (24/12, trovato lavorando a N39) «Visti di recente» si cancellava da solo quando il cliente accettava le statistiche; nelle email «un capo per la tua Venere» e «promemoria della borsa» usciva il prezzo pieno anche con il saldo.
 
 **Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43
 

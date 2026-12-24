@@ -3,8 +3,9 @@ import qrcode from "qrcode-generator";
 import type { AdminLang } from "./admin-print-text";
 import { PRINT_TEXT } from "./admin-print-text";
 import { lightUrl } from "./light-img";
+import { pieceText, type PieceI18n } from "./piece-i18n";
 
-export type PrintPiece = { slug: string; title: string; size?: string | null; price: number; price_eur?: number | null; maker?: string | null; origin?: string | null; year?: number | null; era?: string | null; fabric?: string | null; color?: string | null; condition?: string | null; measurements?: string | null; note?: string | null; images?: string[]; venus?: string[] };
+export type PrintPiece = { slug: string; title: string; size?: string | null; price: number; price_eur?: number | null; maker?: string | null; origin?: string | null; year?: number | null; era?: string | null; fabric?: string | null; color?: string | null; condition?: string | null; measurements?: string | null; note?: string | null; images?: string[]; venus?: string[]; i18n?: PieceI18n | null };
 const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const full = (u: string) => new URL(u, location.origin).href;
 const link = (slug: string, lang: string) => `${location.origin}/${lang}/shop/${slug}`;
@@ -35,7 +36,9 @@ export function printLabels(list: PrintPiece[], lang: AdminLang): boolean {
 }
 
 /** One piece on an A4 sheet: photos, details, note, price and QR. */
-export function printSheet(p: PrintPiece, lang: AdminLang, signs: Record<string, string>): boolean {
+export function printSheet(x: PrintPiece, lang: AdminLang, signs: Record<string, string>): boolean {
+  const say = (f: "title" | "origin" | "fabric" | "color" | "condition" | "measurements" | "note") => pieceText(f, x[f], x.i18n, lang);
+  const p = { ...x, title: say("title"), origin: say("origin"), fabric: say("fabric"), color: say("color"), condition: say("condition"), measurements: say("measurements"), note: say("note") };
   const t = PRINT_TEXT[lang], pics = (p.images ?? []).slice(0, 3).map((u) => full(lightUrl(u, 828, 85)));
   const rows = ([[t.maker, p.maker], [t.origin, p.origin], [t.year, p.year ?? p.era], [t.size, p.size], [t.measures, p.measurements], [t.fabric, p.fabric], [t.colour, p.color], [t.condition, p.condition], [t.venus, (p.venus ?? []).map((s) => signs[s] ?? s).join(", ")]] as [string, unknown][]).filter(([, v]) => v);
   return out(p.title, `@page{size:A4;margin:14mm}h1{font-size:26pt;font-weight:400;line-height:1.08}header{display:flex;justify-content:space-between;gap:8mm;border-bottom:.4mm solid #b08d57;padding-bottom:5mm;margin-bottom:6mm}header p{color:#8a6a3c;font-size:10pt;margin-bottom:1.5mm}.q{flex:0 0 26mm;text-align:center;font-size:7pt}.q svg{width:26mm;height:26mm;display:block;margin-bottom:1mm}.p{display:grid;grid-template-columns:${pics.length > 1 ? "2fr 1fr" : "1fr"};gap:4mm;height:112mm;margin-bottom:7mm}.p img{width:100%;height:100%;object-fit:contain;background:#f6f1e8;min-height:0}.p div{display:grid;gap:4mm;min-height:0}.p>*{min-height:0;overflow:hidden}dl{columns:2;column-gap:10mm}dl div{break-inside:avoid;display:flex;gap:3mm;padding:1.6mm 0;border-bottom:.2mm solid #ddd2bf}dt{flex:0 0 28mm;color:#8a6a3c;font-size:9.5pt}dd{min-width:0}.n{margin-top:6mm;white-space:pre-line}.c{margin-top:6mm;font-size:20pt}`,

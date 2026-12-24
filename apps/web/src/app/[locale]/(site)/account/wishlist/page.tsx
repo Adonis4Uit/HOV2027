@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { fromRow } from "@/lib/catalog";
+import { localizePiece } from "@/lib/piece-i18n";
 import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers";
 import { getSession } from "@/lib/supabase/server";
 import { getUiMedia } from "@/lib/site-media";
@@ -23,7 +24,7 @@ export default async function WishlistPage({ params }: { params: Promise<{ local
   const fmt = priceFormatter(locale);
   const { data } = await supabase.from("wishlist").select("created_at, products(*)").order("created_at", { ascending: false });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const items = (data ?? []).map((r: any) => r.products).filter(Boolean).map(fromRow);
+  const items = (data ?? []).map((r: any) => r.products).filter(Boolean).map((r) => localizePiece(fromRow(r), locale));
   if (!items.length)
     return (
       <EmptyBox image={(await getUiMedia())["empty.wishlist"]!} title={t("wishlistEmpty")} href="/shop" cta={t("orders.browse")} />

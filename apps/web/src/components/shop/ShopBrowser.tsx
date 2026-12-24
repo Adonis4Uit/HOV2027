@@ -126,7 +126,7 @@ export function ShopBrowser({
         (!f.signed || isSigned(p.maker)) &&
         (f.min == null || p.price >= f.min) &&
         (f.max == null || p.price <= f.max) &&
-        (!f.q || `${p.title} ${p.maker} ${p.origin} ${p.fabric} ${p.color} ${p.year}`.toLowerCase().includes(f.q.toLowerCase())),
+        (!f.q || `${p.title} ${p.maker} ${p.origin} ${p.fabric} ${p.color} ${p.year} ${p.words ?? ""}`.toLowerCase().includes(f.q.toLowerCase())),
     );
     if (f.sort === "asc") r.sort((a, b) => a.price - b.price);
     else if (f.sort === "desc") r.sort((a, b) => b.price - a.price);

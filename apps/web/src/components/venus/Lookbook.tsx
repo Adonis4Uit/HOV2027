@@ -15,7 +15,7 @@ const TITLES = ["day", "work", "date"] as const;
 
 /** The three looks of each Venus: an own upload (Admin › Images › Lookbook), otherwise the stock photos with their own words, or (switch «lookbookPhotos» off) the pictures of the sign and a piece of the shop. */
 async function frames(locale: string, only?: Sign): Promise<Frame[]> {
-  const [im, t, x, s, st, d] = await Promise.all([getSiteImages(), getTranslations("VenusLooks"), getTranslations("LooksOf"), getSettings(), getTranslations("Style"), sheetData(locale)]), shop = await available(), stock = s.features.lookbookPhotos, cap = (v: string) => `${v.charAt(0).toUpperCase()}${v.slice(1)}.`;
+  const [im, t, x, s, st, d] = await Promise.all([getSiteImages(), getTranslations("VenusLooks"), getTranslations("LooksOf"), getSettings(), getTranslations("Style"), sheetData(locale)]), shop = await available(locale), stock = s.features.lookbookPhotos, cap = (v: string) => `${v.charAt(0).toUpperCase()}${v.slice(1)}.`;
   return (only ? [only] : [...SIGNS]).flatMap((sign) => {
     const p = shop.filter((q) => q.venus.includes(sign) && productImage(q)).sort((a, b) => a.venus.indexOf(sign) - b.venus.indexOf(sign))[0], own = im.lookbook[sign]!, base = [url(im.looks[sign]), url(im.portraits[sign]), p ? url(productImage(p)) : url(im.drops[sign])];
     // The words of an occasion only under a picture made for it; under the house pictures, the character of the sign and the name of the piece.

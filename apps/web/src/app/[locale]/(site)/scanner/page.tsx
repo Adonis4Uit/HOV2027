@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const tStyle = await getTranslations("Style");
   const { signs, signsIn } = await signNames();
   const fmt = priceFormatter(locale);
-  const products = settings.shopEnabled ? await available() : [];
+  const products = settings.shopEnabled ? await available(locale) : [];
   const data = {
     products,
     prices: Object.fromEntries(products.map((p) => [p.slug, fmt.format(p.price)])),

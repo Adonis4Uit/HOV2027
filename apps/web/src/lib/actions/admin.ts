@@ -2,6 +2,7 @@
 import { OCCASIONS } from "@/lib/catalog";
 import type { Deck } from "@/lib/decks";
 import { revalidatePath } from "next/cache";
+import { cleanPieceI18n, type PieceI18n } from "@/lib/piece-i18n";
 import { ALL_ROLES, can, type ACCESS } from "@/lib/admin-i18n";
 import { getSession } from "@/lib/supabase/server";
 import { isScopeRole, roleOf, SCOPE_ROLES } from "@/lib/team";
@@ -66,6 +67,8 @@ export type ProductInput = {
   velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[]; velvet_until?: string | null;
   story?: { intro?: string; restorations?: string; before?: string; after?: string; timeline?: { year: string; text: string }[] } | null;
   audio_url?: string | null;
+  /** The texts in the other two languages (lib/piece-i18n). */
+  i18n?: PieceI18n | null;
 };
 
 const mediaUrl = (u: unknown) => typeof u === "string" && (u.startsWith("/media/") || u.startsWith("https://")) ? u.slice(0, 600) : "";
@@ -81,7 +84,7 @@ function cleanStory(v: ProductInput["story"]) {
   return s.intro || s.restorations || s.before || s.after || s.timeline.length ? s : null;
 }
 
-export async function saveProduct(p: ProductInput): Promise<Result> {
+export async function saveProduct(p: ProductInput): Promise<Result & { note?: "i18n" }> {
   const g = await guard("products");
   if (!g.ok) return { ok: false, error: "forbidden" };
   if (!str(p.title)) return { ok: false, error: "title" };
@@ -121,12 +124,26 @@ export async function saveProduct(p: ProductInput): Promise<Result> {
     story: cleanStory(p.story),
     audio_url: mediaUrl(p.audio_url) || null,
   };
-  const q = p.id ? g.supabase.from("products").update(row).eq("id", p.id).select("id").single() : g.supabase.from("products").insert(row).select("id").single();
-  const { data, error } = await q;
-  if (error) return { ok: false, error: error.code === "23505" ? "slug" : error.message };
+  const write = (r: Record<string, unknown>) => p.id ? g.supabase.from("products").update(r).eq("id", p.id).select("id").single() : g.supabase.from("products").insert(r).select("id").single();
+  let { data, error } = await write({ ...row, i18n: cleanPieceI18n(p.i18n, row.sale_label) }), old = false;
+  // The database without the column of the other languages yet: everything else is saved all the same, and the dashboard says it.
+  if (error && noI18n(error)) { old = true; ({ data, error } = await write(row)); }
+  if (error || !data) return { ok: false, error: error?.code === "23505" ? "slug" : error?.message ?? "error" };
   refresh();
-  return { ok: true, id: data.id };
+  return { ok: true, id: data.id, ...(old && Object.keys(cleanPieceI18n(p.i18n, row.sale_label)).length > 1 ? { note: "i18n" as const } : {}) };
 }
+
+/** The texts of one piece in the other languages, written from the list («translate the missing ones», «read and fine»). */
+export async function savePieceTexts(id: string, i18n: PieceI18n): Promise<Result> {
+  const g = await guard("products");
+  if (!g.ok || !/^[0-9a-f-]{36}$/.test(id)) return { ok: false, error: "forbidden" };
+  const { data: now } = await g.supabase.from("products").select("sale_label").eq("id", id).maybeSingle();
+  const { error } = await g.supabase.from("products").update({ i18n: cleanPieceI18n(i18n, now?.sale_label) }).eq("id", id);
+  if (error) return { ok: false, error: noI18n(error) ? "i18n" : error.message };
+  refresh();
+  return { ok: true };
+}
+const noI18n = (e: { code?: string; message?: string }) => e.code === "PGRST204" || e.code === "42703" || /'i18n' column|column .*i18n/i.test(e.message ?? "");
 
 /** One change for many pieces at once: status, "new" flag, a sale in percent, or the end of a sale. */
 export async function bulkProducts(

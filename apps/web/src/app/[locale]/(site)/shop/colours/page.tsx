@@ -24,7 +24,7 @@ export default async function ColoursPage({ params }: { params: Promise<{ locale
   const s = await getSettings();
   if (!s.plus.tools.colours) notFound();
   const t = await getTranslations("ColourTry");
-  const pieces = (s.shopEnabled ? await available() : []).map((p) => { const im = productImage(p); return { slug: p.slug, title: p.title, image: typeof im === "string" ? im : (im?.src ?? null), price: <Price pln={p.price} eur={p.priceEur} />, colours: p.venus.flatMap((v) => [...(PALETTES[v as Sign] ?? [])]) }; });
+  const pieces = (s.shopEnabled ? await available(locale) : []).map((p) => { const im = productImage(p); return { slug: p.slug, title: p.title, image: typeof im === "string" ? im : (im?.src ?? null), price: <Price pln={p.price} eur={p.priceEur} />, colours: p.venus.flatMap((v) => [...(PALETTES[v as Sign] ?? [])]) }; });
   return (
     <>
       <InnerHead up={["shop"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} />

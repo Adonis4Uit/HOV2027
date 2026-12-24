@@ -1,9 +1,11 @@
 "use client";
+import { usePieceNames } from "@/lib/piece-names";
+import { useLocale } from "next-intl";
 import { saveCurrency, startCurrency } from "@/lib/money";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 export type Currency = "PLN" | "EUR";
-export type BagItem = { id: string; slug: string; title: string; price: number; priceEur: number; image: string | null; meta: string };
+export type BagItem = { id: string; slug: string; title: string; price: number; priceEur: number; image: string | null; meta: string; /** The language of `title` and `meta`. */ lang?: string };
 
 type BagState = {
   items: BagItem[];
@@ -41,6 +43,10 @@ export function BagProvider({ children, enabled, eurRate = 4.3, geo = true }: { 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // A piece added on the Polish page is named in Italian on the Italian one.
+  const locale = useLocale(), names = usePieceNames(enabled && items.some((i) => i.lang !== locale));
+  const shown = useMemo(() => (names ? items.map((i) => (i.lang === locale || !names[i.slug] ? i : { ...i, title: names[i.slug]![0], meta: names[i.slug]![1], lang: locale })) : items), [items, names, locale]);
+
   const persist = (next: BagItem[]) => {
     setItems(next);
     try {
@@ -50,18 +56,18 @@ export function BagProvider({ children, enabled, eurRate = 4.3, geo = true }: { 
 
   const add = useCallback((item: BagItem) => {
     setItems((prev) => {
-      const next = prev.some((i) => i.id === item.id) ? prev : [...prev, item];
+      const next = prev.some((i) => i.id === item.id) ? prev : [...prev, { ...item, lang: item.lang ?? locale }];
       try {
         localStorage.setItem(BAG_KEY, JSON.stringify(next));
       } catch {}
       return next;
     });
     setOpen(true);
-  }, []);
+  }, [locale]);
 
   const value = useMemo<BagState>(
     () => ({
-      items: enabled ? items : [],
+      items: enabled ? shown : [],
       open: enabled && open,
       setOpen,
       add,
@@ -79,7 +85,7 @@ export function BagProvider({ children, enabled, eurRate = 4.3, geo = true }: { 
       itemPrice: (i: BagItem) => (currency === "EUR" ? i.priceEur || Math.round(i.price / eurRate) : i.price),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [items, open, currency, enabled, add, eurRate],
+    [items, shown, open, currency, enabled, add, eurRate],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
