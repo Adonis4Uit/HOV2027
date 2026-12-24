@@ -13924,6 +13924,68 @@
       "zoom": "Ingrandisci",
       "piece": "In negozio",
       "all": "Tutti i look"
+    },
+    "bookPhotos": {
+      "aries": {
+        "day": "Chiodo rosso, jeans grigi, scarpe basse e passo svelto.",
+        "work": "Blazer di tweed rosso sui jeans. Il resto è nero e sta zitto.",
+        "date": "Un lungo abito rosso. Non serve aggiungere altro."
+      },
+      "taurus": {
+        "day": "Un dolcevita grosso color caramello, morbido come una coperta.",
+        "work": "Un lungo cappotto cammello, pantaloni chiari, buoni stivaletti bassi.",
+        "date": "Raso marrone su spalline sottili: liscio, pesante, bello da toccare."
+      },
+      "gemini": {
+        "day": "Trench corto, mini e sneakers bianche: un look per tre programmi.",
+        "work": "Camicia fantasia, cravatta e pantaloni blu: la conversazione parte da qui.",
+        "date": "Un abito bianco a pois, qualcosa di fresco da bere e tante domande."
+      },
+      "cancer": {
+        "day": "Un lungo cardigan menta sul dolcevita, jeans e un libro.",
+        "work": "Blusa bianca con una ruche e vita alta, scura.",
+        "date": "Uno slip dress di raso avorio e un filo corto di perle."
+      },
+      "leo": {
+        "day": "Giacca arancione, top bianco, cintura con la fibbia grande.",
+        "work": "Un tailleur ruggine con la cintura e una collana che si vede dal fondo della sala.",
+        "date": "Un abito d'oro fino a terra, fatto per le scale."
+      },
+      "virgo": {
+        "day": "Una tuta color sabbia legata in vita, niente di superfluo.",
+        "work": "Un completo in due colori: beige da una parte, bianco dall'altra.",
+        "date": "Un lungo abito nero a pieghe sottili: il dettaglio si vede solo da vicino."
+      },
+      "libra": {
+        "day": "Un abito rosa a fiori con il colletto bianco, accanto a una magnolia.",
+        "work": "Giacca di tweed rosa e foulard crema: due toni che vanno d'accordo.",
+        "date": "Raso salmone, scollo drappeggiato, spacco laterale."
+      },
+      "scorpio": {
+        "day": "Trench di pelle nera e occhiali scuri: il resto si indovina.",
+        "work": "Blazer nero e dolcevita color vino.",
+        "date": "Velluto bordeaux, maniche lunghe e uno spacco."
+      },
+      "sagittarius": {
+        "day": "Giacca scamosciata, pantaloni comodi e un berretto per la strada.",
+        "work": "Camicia di jeans infilata in un'ampia gonna marrone.",
+        "date": "Un abito senape fino alle caviglie, a piedi nudi sulla spiaggia."
+      },
+      "capricorn": {
+        "day": "Lungo cappotto grigio, pantaloni grigi, scarpe nere: tutto fatto per durare.",
+        "work": "Un completo nero e una sola catena d'oro.",
+        "date": "Un lungo abito nero con qualche scintilla in fondo."
+      },
+      "aquarius": {
+        "day": "Una giacca argento con il cappuccio, arrivata da domani.",
+        "work": "Completo celeste, borsa gialla e occhiali di cui tutti chiedono.",
+        "date": "Paillettes argento, maniche ampie e occhiali bianchi, anche di sera."
+      },
+      "pisces": {
+        "day": "Un morbido cardigan viola e una gonna a pieghe vicino all'acqua.",
+        "work": "Camicia bianca aperta sul beige, pantaloni crema, uno studio pieno di gessi.",
+        "date": "Chiffon rosa che balla con il vento."
+      }
     }
   },
   "LooksOf": {

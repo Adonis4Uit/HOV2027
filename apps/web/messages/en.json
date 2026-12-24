@@ -13924,6 +13924,68 @@
       "zoom": "Zoom in",
       "piece": "In the shop",
       "all": "All the looks"
+    },
+    "bookPhotos": {
+      "aries": {
+        "day": "A red biker jacket, grey jeans, flat shoes and a quick step.",
+        "work": "A red tweed blazer over jeans. Everything else is black and keeps quiet.",
+        "date": "A long red dress. Nothing else to add."
+      },
+      "taurus": {
+        "day": "A thick caramel roll-neck, soft as a blanket.",
+        "work": "A long camel coat, pale trousers, good flat boots.",
+        "date": "Brown satin on thin straps: smooth, heavy, good to touch."
+      },
+      "gemini": {
+        "day": "A short trench, a mini and white trainers: one outfit for three plans.",
+        "work": "A printed shirt, a tie and navy trousers: the conversation starts here.",
+        "date": "A white polka-dot dress, a cold drink and plenty of questions."
+      },
+      "cancer": {
+        "day": "A long mint cardigan over a roll-neck, jeans and a book.",
+        "work": "A white blouse with a ruffle and a dark, high waist.",
+        "date": "An ivory satin slip dress and a short string of pearls."
+      },
+      "leo": {
+        "day": "An orange jacket, a white top, a belt with a big buckle.",
+        "work": "A rust suit with a belt and a necklace you can see from the back of the room.",
+        "date": "A floor-length gold gown, made for stairs."
+      },
+      "virgo": {
+        "day": "A sand jumpsuit tied at the waist, nothing extra.",
+        "work": "A suit in two colours: beige on one side, white on the other.",
+        "date": "A long black dress in fine pleats: you see the detail only up close."
+      },
+      "libra": {
+        "day": "A pink floral dress with a white collar, beside a magnolia.",
+        "work": "A pink tweed jacket and a cream headscarf: two shades that agree.",
+        "date": "Salmon satin, a draped neckline, a slit at the side."
+      },
+      "scorpio": {
+        "day": "A black leather trench and dark glasses: guess the rest.",
+        "work": "A black blazer and a wine-coloured roll-neck.",
+        "date": "Burgundy velvet, long sleeves and a slit."
+      },
+      "sagittarius": {
+        "day": "A suede jacket, easy trousers and a cap for the road.",
+        "work": "A denim shirt tucked into a wide brown skirt.",
+        "date": "A mustard dress to the ankles, barefoot on the beach."
+      },
+      "capricorn": {
+        "day": "A long grey coat, grey trousers, black shoes: all of it for years.",
+        "work": "A black suit and one gold chain.",
+        "date": "A long black dress with a few sparks near the hem."
+      },
+      "aquarius": {
+        "day": "A silver hooded jacket, straight from tomorrow.",
+        "work": "A pale-blue suit, a yellow bag and glasses everyone asks about.",
+        "date": "Silver sequins, wide sleeves and white sunglasses, after dark too."
+      },
+      "pisces": {
+        "day": "A soft purple cardigan and a pleated skirt by the water.",
+        "work": "A white shirt open over beige, cream trousers, a studio full of plaster.",
+        "date": "Pink chiffon dancing with the wind."
+      }
     }
   },
   "LooksOf": {

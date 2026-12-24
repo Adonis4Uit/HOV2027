@@ -13924,6 +13924,68 @@
       "zoom": "Powiększ",
       "piece": "W butiku",
       "all": "Wszystkie looki"
+    },
+    "bookPhotos": {
+      "aries": {
+        "day": "Czerwona ramoneska, szare dżinsy, płaskie buty i szybki krok.",
+        "work": "Czerwony tweedowy żakiet do dżinsów. Reszta jest czarna i milczy.",
+        "date": "Długa czerwona suknia. Nic więcej nie trzeba dodawać."
+      },
+      "taurus": {
+        "day": "Gruby golf w kolorze karmelu, miękki jak koc.",
+        "work": "Długi płaszcz camel, jasne spodnie, porządne buty na płaskim.",
+        "date": "Brązowy satyn na cienkich ramiączkach: gładki, ciężki, dobry w dotyku."
+      },
+      "gemini": {
+        "day": "Krótki trencz, mini i białe sneakersy: jeden strój na trzy plany.",
+        "work": "Wzorzysta koszula, krawat i granatowe spodnie: od tego zaczyna się rozmowa.",
+        "date": "Biała sukienka w kropki, coś zimnego do picia i dużo pytań."
+      },
+      "cancer": {
+        "day": "Długi miętowy kardigan na golfie, dżinsy i książka.",
+        "work": "Biała bluzka z falbanką i ciemny, wysoki stan.",
+        "date": "Satyna w kolorze kości słoniowej na cienkich ramiączkach i krótki sznur pereł."
+      },
+      "leo": {
+        "day": "Pomarańczowa marynarka, biały top, pasek z dużą klamrą.",
+        "work": "Rdzawy garnitur z paskiem i naszyjnik, który widać z końca sali.",
+        "date": "Złota suknia do ziemi, stworzona do schodów."
+      },
+      "virgo": {
+        "day": "Piaskowy kombinezon wiązany w talii, nic zbędnego.",
+        "work": "Garnitur w dwóch kolorach: beż po jednej stronie, biel po drugiej.",
+        "date": "Długa czarna sukienka z drobnym plisowaniem: szczegół widać dopiero z bliska."
+      },
+      "libra": {
+        "day": "Różowa sukienka w kwiaty z białym kołnierzem, obok magnolii.",
+        "work": "Różowy tweedowy żakiet i kremowa chusta: dwa odcienie w zgodzie.",
+        "date": "Łososiowy satyn, drapowany dekolt, rozcięcie z boku."
+      },
+      "scorpio": {
+        "day": "Czarny skórzany trencz i ciemne okulary: resztę trzeba zgadnąć.",
+        "work": "Czarny żakiet i golf w kolorze wina.",
+        "date": "Bordowy aksamit, długi rękaw i rozcięcie."
+      },
+      "sagittarius": {
+        "day": "Zamszowa kurtka, wygodne spodnie i czapka na drogę.",
+        "work": "Dżinsowa koszula włożona w szeroką brązową spódnicę.",
+        "date": "Musztardowa sukienka do kostek, boso po plaży."
+      },
+      "capricorn": {
+        "day": "Długi szary płaszcz, szare spodnie, czarne buty: wszystko na lata.",
+        "work": "Czarny garnitur i jeden złoty łańcuszek.",
+        "date": "Długa czarna suknia z kilkoma iskrami u dołu."
+      },
+      "aquarius": {
+        "day": "Srebrna kurtka z kapturem, prosto z jutra.",
+        "work": "Błękitny garnitur, żółta torebka i okulary, o które wszyscy pytają.",
+        "date": "Srebrne cekiny, szerokie rękawy i białe okulary, także wieczorem."
+      },
+      "pisces": {
+        "day": "Miękki fioletowy kardigan i plisowana spódnica nad wodą.",
+        "work": "Biała koszula rozpięta na beżu, kremowe spodnie, pracownia pełna gipsu.",
+        "date": "Różowy szyfon, który tańczy z wiatrem."
+      }
     }
   },
   "LooksOf": {

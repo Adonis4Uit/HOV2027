@@ -33,6 +33,8 @@ export type PageHeroKey = (typeof PAGE_HERO_KEYS)[number];
 export type PlanetKey = (typeof PLANET_KEYS)[number];
 const MOON_LABELS = ["new moon", "waxing crescent", "first quarter", "waxing gibbous", "full moon", "waning gibbous", "last quarter", "waning crescent"];
 const gen = (folder: string, k: string) => `${GEN}/${folder}/${k}.png`;
+/** The 36 stock photos of the lookbook (Pexels licence): n = 1 day, 2 work, 3 date. */
+export const lookPhoto = (sign: string, n: number) => `${GEN}/lookbook/${sign}-${n}.jpg`;
 
 export const SIGN_KEYS = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"] as const;
 
@@ -48,8 +50,9 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...(["repair", "fitting", "archive", "packaging"] as const).map((k) => ({ group: "atelier", key: `atelier.${k}`, label: k, original: ATELIER_IMAGES[k] })),
   ...SIGN_KEYS.map((s) => ({ group: "portraits", key: `portrait.${s}`, label: s, original: VENUS_PORTRAITS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "looks", key: `look.${s}`, label: s, original: GUIDE_LOOKS[s]! })),
-  // The lookbook: three looks for each Venus (V22). The page shows an own upload, otherwise the house pictures of the sign and a piece of the shop.
-  ...SIGN_KEYS.flatMap((s) => [1, 2, 3].map((n) => ({ group: "lookbook", key: `lookbook.${s}.${n}`, label: `${s} ${n}`, original: (n === 1 ? GUIDE_LOOKS[s]! : n === 2 ? VENUS_PORTRAITS[s]! : (DROP_CAPSULES[s] ?? gen("drops", s))) as Img }))),
+  // The lookbook: three looks for each Venus (V22): an own upload, otherwise the stock photos chosen on 24/12/2026 (docs/media/lookbook-pexels.md), or, with the
+  // switch «lookbookPhotos» off, the house pictures of the sign and a piece of the shop.
+  ...SIGN_KEYS.flatMap((s) => [1, 2, 3].map((n) => ({ group: "lookbook", key: `lookbook.${s}.${n}`, label: `${s} ${n}`, original: lookPhoto(s, n) as Img }))),
   ...SIGN_KEYS.map((s) => ({ group: "stills", key: `still.${s}`, label: s, original: GUIDE_STILLS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "oracle", key: `oracle.${s}`, label: s, original: ORACLE_CARDS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "emblems", key: `emblem.${s}`, label: s, original: EMBLEMS[s] })),
