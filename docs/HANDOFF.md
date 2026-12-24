@@ -3063,3 +3063,14 @@ why some numbers differ, where our calculation comes from, a check against that 
   The owner has these OFF today: pigments, labyrinth, popUpBook, matrixTree, magicMirror, kaleidoscope (saved 24/12 03:08): respect it.
 - **24/12 11:25 — owner:** deeper research again, look for more that may be missing; always think that a visitor may NOT know the birth time: tools that need the Ascendant ask for it, the others work without, everything says clearly what is
   missing. Told him: «I don't know» as a normal answer, part of the day → 2–4 possible Ascendants, a guessing game, how to find the time in Italy and Poland, never ask twice.
+- **24/12 12:00 — second research done (15 more web calls), plan for the ASTROLOGICAL PORTRAIT told to the owner:** page `/portrait` + `/portrait/rising/[sign]` + `/portrait/midheaven/[sign]` + the same in the HOV APP. Formula: Ascendant =
+  cut, Venus = fabric, colour, jewels, Midheaven = work version, Moon = home and travel, Mars = sport and grit (theeholisticmystic, thejewelsjar, nylon, ellenbowles). 144 pairs Ascendant + Venus (agree / argue, how to make them live together).
+  Chart ruler and planets in the first house. Hair and make-up from the Ascendant (Bustle, byemilyrose, dailyvanity). Dominant element. Birth time unknown: all the possible Ascendants of the day with their hours (as shymea,
+  exploreastrology, cosmicmeridian do), part of the day, a guessing GAME (say it is a game), where the time is written: PL = «odpis zupełny aktu urodzenia» (the short one does not have it), IT = «estratto dell'atto di nascita»
+  (before 1997 not always). A longer window is not a proof (calculatorcorp).
+- **24/12 11:31 — owner (two screenshots of Account › My wardrobe, the form of a piece):** colours are fine, but add a full colour picker (all colours, move the finger on them) and a personal palette, still up to 3; fabrics: some are missing,
+  and «Other» must ask to write it (optional); season: «All year» as a real choice next to the four seasons (not «leave empty»); occasion: more than one, plus «Other» to write; type: something is missing, plus «Other» to write.
+- **24/12 11:36 — owner (screenshot of an open report):** «Explain it simply» and «Ask a question about this part»: once made and closed they disappear. They must be SAVED in the report by default (only on screen, not in print), so that one can see
+  them again without asking (and paying) again; keep track of all of them. Told him: closing only folds them, list on top, «delete» with a confirmation.
+- 24/12 12:40 — N22 wardrobe form built: `components/closet/ClosetForm.tsx`, `ColourPicker.tsx`, `lib/closet.ts` (types, fabrics in families, occasions), migration `supabase/sql/2026-12-24_closet_types_palette.sql` APPLIED
+  (closet_items.type, kinds under / sport / other, profiles.palette). Tried with a fake login at 390 and 1280.

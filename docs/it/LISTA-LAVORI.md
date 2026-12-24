@@ -7,6 +7,8 @@
 ## ADESSO (sì di Adonis del 24/12 ore 02:30)
 
 - [ ] (Adonis) Provare: un salvataggio in Dashboard › Palette e texture di Venere; un account con ruolo «Solo letture / Solo negozio / Solo social»; la matrice nuova nella HOV APP dal telefono.
+- [ ] N23. (24/12 11:36) Report: «Spiegamelo semplice» e le domande restano salvate sotto la loro parte (chiudi = ripiega), elenco in cima, elimina con conferma, fuori dalla stampa.
+- [x] ✅ N22. (24/12 11:31) Il mio armadio, scheda del capo: selettore di tutti i colori + palette personale (fino a 3 sul capo), più tipi e tessuti, «Altro» da scrivere (facoltativo) in tipo, tessuto, occasione; «Tutto l'anno» come scelta; più occasioni insieme.
 - [ ] N21. (24/12 11:25) Seconda ricerca più profonda su cosa manca (Venere, Ascendente, Medio Cielo, stile). Chi non sa l'ora di nascita: «non lo so» come scelta normale, fascia del giorno → Ascendenti possibili, gioco per indovinarlo, come trovare l'ora in Italia e in Polonia; l'ora si chiede solo dove serve.
 - [ ] N20. (24/12 11:10, richiesta della ragazza) Ritratto astrologico: Ascendente (come ti mostri), Venere (bellezza, amore, attrazione), Medio Cielo (lavoro e pubblico) al centro, con spiegazioni complete per i 12 segni; Marte in seconda fila. Prima ricerca su quali punti sono i più usati.
 - [ ] N18b. Venere, idee approvate alle 11:07: V1–V17 e V19–V22 (V18 indecisa). Lookbook con foto di stock.

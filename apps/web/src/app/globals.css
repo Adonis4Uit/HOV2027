@@ -1137,3 +1137,11 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 .hov-askcard { animation: hov-askcard .9s var(--hov-ease, ease) both; }
 @keyframes hov-askcard { from { transform: rotateY(180deg) scale(.92); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hov-askcard { animation: none; } }
+
+/* The band of hues of the colour picker (My wardrobe, 24/12/2026). */
+.hov-hue { appearance: none; background: transparent; }
+.hov-hue::-webkit-slider-runnable-track { height: 18px; border-radius: 99px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.hov-hue::-moz-range-track { height: 18px; border-radius: 99px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.hov-hue::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -6px; border-radius: 99px; background: #fff; border: 1px solid rgba(0, 0, 0, .25); box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.hov-hue::-moz-range-thumb { width: 28px; height: 28px; border-radius: 99px; background: #fff; border: 1px solid rgba(0, 0, 0, .25); box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.hov-hue:focus-visible { outline: 2px solid var(--color-gold, #b08d57); outline-offset: 4px; border-radius: 99px; }

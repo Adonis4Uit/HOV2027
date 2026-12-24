@@ -1,18 +1,42 @@
 // The member's own wardrobe (ideas 37 and 41): colours, outfit of the day, when a piece needs care. Pure functions, no network.
 import type { Sign } from "@hov/astro/zodiac";
 
-export const CLOSET_KINDS = ["dress", "top", "bottom", "outer", "shoes", "bag", "accessory"] as const;
+export const CLOSET_KINDS = ["dress", "top", "bottom", "outer", "shoes", "bag", "accessory", "under", "sport", "other"] as const;
+/** The precise type under each group; the member may also write her own (column «type»: one of these keys or her words). */
+export const CLOSET_TYPES: Record<(typeof CLOSET_KINDS)[number], readonly string[]> = {
+  dress: ["daydress", "evening", "shirtdress", "knitdress", "slipdress", "jumpsuit", "suit", "coord"],
+  top: ["tshirt", "shirt", "blouse", "polo", "tank", "body", "corset", "sweater", "turtleneck", "cardigan", "sweatshirt", "vest"],
+  bottom: ["trousers", "jeans", "miniskirt", "midiskirt", "maxiskirt", "shorts", "leggings", "joggers"],
+  outer: ["coat", "trench", "blazer", "jacket", "biker", "denimjacket", "puffer", "furcoat", "cape", "raincoat"],
+  shoes: ["sneakers", "boots", "ankleboots", "heels", "sandals", "flats", "loafers", "laceups", "espadrilles", "slippers"],
+  bag: ["handbag", "shoulderbag", "crossbody", "tote", "clutch", "backpack", "beltbag", "travelbag"],
+  accessory: ["belt", "scarf", "silkscarf", "hat", "gloves", "sunglasses", "jewellery", "watch", "tights", "socks", "tie", "hairpiece", "umbrella"],
+  under: ["bra", "briefs", "lingerie", "shapewear", "pyjamas", "nightdress", "robe"],
+  sport: ["sporttop", "sportleggings", "sportset", "swimsuit", "bikini", "coverup", "skiwear"],
+  other: [],
+};
 export type ClosetKind = (typeof CLOSET_KINDS)[number];
-export const CLOSET_FABRICS = ["cotton", "linen", "wool", "knit", "silk", "velvet", "denim", "leather", "suede", "fur", "synthetic", "other"] as const;
+/** All the fabrics of the form, in families. A fabric not in the list is written by the member and kept as she wrote it. */
+export const FABRIC_GROUPS = { light: ["cotton", "jersey", "linen", "viscose", "canvas", "seersucker"], fine: ["silk", "satin", "chiffon", "lace", "tulle", "organza", "sequin"], warm: ["wool", "knit", "cashmere", "mohair", "tweed", "flannel", "fleece", "velvet", "corduroy"], strong: ["denim", "leather", "fauxleather", "suede", "fur", "patent"], modern: ["synthetic", "technical", "elastic", "straw", "metal", "mixed"] } as const;
+const CARE_AS: Record<string, string> = { jersey: "cotton", viscose: "synthetic", canvas: "cotton", seersucker: "cotton", satin: "silk", chiffon: "silk", lace: "silk", tulle: "silk", organza: "silk", sequin: "sequin", cashmere: "knit", mohair: "knit", tweed: "wool", flannel: "wool", fleece: "synthetic", corduroy: "cotton", patent: "fauxleather", elastic: "synthetic", mixed: "other" };
+const KNOWN = new Set<string>(Object.values(FABRIC_GROUPS).flat());
 export const SEASONS = ["spring", "summer", "autumn", "winter"] as const;
+/** All year = the four seasons (older pieces have none: it means the same). */
+export const allYear = (s: string[]) => s.length === 0 || s.length === 4;
+/** The occasions of a member's own piece: those of the shop and a few more; others are written by her. */
+export const CLOSET_OCCASIONS = ["everyday", "office", "study", "date", "dinner", "party", "wedding", "ceremony", "theatre", "travel", "weekend", "beach", "sport", "home"] as const;
 export type Feel = "cold" | "mild" | "warm";
-export type ClosetItem = { id: string; name: string; kind: ClosetKind; colors: string[]; fabric: string | null; seasons: string[]; occasions: string[]; venus: string[]; thumb: string | null; slug: string | null; worn: string[]; cared_at: string | null; created_at: string };
+export type ClosetItem = { id: string; name: string; kind: ClosetKind; colors: string[]; fabric: string | null; /** The precise type: a key of CLOSET_TYPES or her own words. */ type?: string | null; seasons: string[]; occasions: string[]; venus: string[]; thumb: string | null; slug: string | null; worn: string[]; cared_at: string | null; created_at: string };
 /** The colours to choose from, by hex (names are said by the swatch itself). */
 export const SWATCHES = ["#111113", "#5b5b60", "#b9b6b1", "#f7f4ee", "#e9dcc3", "#b98a55", "#5e3b26", "#7a1e2e", "#c3222f", "#e4703a", "#e2b33c", "#6d7b3a", "#1f5a43", "#2f8f94", "#7fb1dc", "#1f3b77", "#5b3a8c", "#b98cc9", "#e8a9b8", "#c9386f"];
+/** Only to say the name of a colour (messages › Closet.hues, same order): the basic ones and a few more. */
+const NAMED = [...SWATCHES, "#2fce99", "#a8e0c6", "#a9d63a", "#ff7f6a", "#f7c3a0", "#a9472a", "#f6e99a", "#00a9dc", "#2f62e8", "#d5e0f2", "#9a7285", "#cfa0a0", "#f3ead2", "#9aa588", "#4d2a3a", "#7a1e4e", "#cfa638"];
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
 const near = (a: string, b: string) => { const [r, g, bl] = rgb(a), [x, y, z] = rgb(b), m = (r + x) / 2; return Math.sqrt((2 + m / 256) * (r - x) ** 2 + 4 * (g - y) ** 2 + (2 + (255 - m) / 256) * (bl - z) ** 2); };
 export const closest = (h: string) => SWATCHES.reduce((a, b) => (near(h, b) < near(h, a) ? b : a));
-const neutral = (h: string) => { const c = rgb(h), d = Math.max(...c) - Math.min(...c); return d < 30 || h === "#e9dcc3" || h === "#5e3b26" || h === "#1f3b77"; };
+/** Which name of Closet.hues is nearest. */
+export const hueIndex = (h: string) => NAMED.indexOf(NAMED.reduce((a, b) => (near(h, b) < near(h, a) ? b : a)));
+const neutral = (h: string) => { const c = rgb(h), d = Math.max(...c) - Math.min(...c); return d < 30 || Math.max(...c) < 70 || h === "#e9dcc3" || h === "#5e3b26" || h === "#1f3b77"; };
 
 export const dayOf = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export const daysSince = (iso: string) => Math.round((Date.parse(`${dayOf()}T12:00:00Z`) - Date.parse(`${iso}T12:00:00Z`)) / 864e5);
@@ -48,10 +72,11 @@ export function outfits(all: ClosetItem[], o: { feel: Feel; occasion: string; mi
 }
 
 /** After how many wears a piece asks for care, by fabric. */
-const WEARS: Record<string, number> = { cotton: 2, linen: 2, wool: 8, knit: 5, silk: 2, velvet: 8, denim: 8, leather: 20, suede: 12, fur: 15, synthetic: 2, other: 4 };
-export const careKey = (x: ClosetItem) => (x.kind === "shoes" ? "shoes" : (x.fabric ?? "other"));
+const WEARS: Record<string, number> = { cotton: 2, linen: 2, wool: 8, knit: 5, silk: 2, velvet: 8, denim: 8, leather: 20, suede: 12, fur: 15, synthetic: 2, technical: 3, fauxleather: 15, straw: 15, metal: 30, sequin: 4, other: 4 };
+const family = (f: string | null) => (!f ? "other" : (CARE_AS[f] ?? (f in WEARS || KNOWN.has(f) ? f : "other")));
+export const careKey = (x: ClosetItem) => (x.kind === "shoes" ? "shoes" : family(x.fabric));
 export const wearsSince = (x: ClosetItem) => x.worn.filter((d) => !x.cared_at || d > x.cared_at).length;
-export const careLimit = (x: ClosetItem) => (x.kind === "shoes" ? 10 : x.kind === "bag" || x.kind === "accessory" ? 30 : x.kind === "outer" ? Math.max(12, WEARS[x.fabric ?? "other"] ?? 4) : (WEARS[x.fabric ?? "other"] ?? 4));
+export const careLimit = (x: ClosetItem) => (x.kind === "shoes" ? 10 : x.kind === "bag" || x.kind === "accessory" ? 30 : x.kind === "under" || x.kind === "sport" ? 1 : x.kind === "outer" ? Math.max(12, WEARS[family(x.fabric)] ?? 4) : (WEARS[family(x.fabric)] ?? 4));
 export const careDue = (x: ClosetItem) => wearsSince(x) >= careLimit(x);
 
 /** A small picture (longest side 360 px) and its main colours, worked out on the device. The corners give the background. */
