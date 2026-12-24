@@ -6774,6 +6774,42 @@
         "stains": {
           "t": "First aid for stains",
           "s": "The right steps for the stain and the fabric"
+        },
+        "tonight": {
+          "t": "What to see in the sky tonight",
+          "s": "The planets above your city, time and direction."
+        },
+        "jupiter": {
+          "t": "Your Jupiter this year",
+          "s": "Where he brings luck, and until when."
+        },
+        "ruler": {
+          "t": "Your ruling planet",
+          "s": "Who leads you and how it dresses you."
+        },
+        "empty": {
+          "t": "The empty houses",
+          "s": "Nothing is missing: see who keeps the keys."
+        },
+        "sidereal": {
+          "t": "Your Venus in India",
+          "s": "Your sign in India, and why it differs."
+        },
+        "transits": {
+          "t": "The diary of transits",
+          "s": "Which planets really move you."
+        },
+        "chapter": {
+          "t": "The eight chapters of Venus",
+          "s": "Were you born at her dawn or at dusk?"
+        },
+        "goddesses": {
+          "t": "The Venuses of the world",
+          "s": "Inanna, Freyja, Lakshmi: myths and colours."
+        },
+        "change": {
+          "t": "The change of season with Venus",
+          "s": "What stays, what to mend, what goes on."
         }
       }
     },
@@ -9513,6 +9549,42 @@
       "stains": {
         "n": "First aid for stains",
         "d": "The stain and the fabric: the right steps."
+      },
+      "tonight": {
+        "n": "What to see in the sky tonight",
+        "d": "The planets above your city, time and direction."
+      },
+      "jupiter": {
+        "n": "Your Jupiter this year",
+        "d": "Where he brings luck, and until when."
+      },
+      "ruler": {
+        "n": "Your ruling planet",
+        "d": "Who leads you and how it dresses you."
+      },
+      "emptyHouses": {
+        "n": "The empty houses",
+        "d": "Nothing is missing: see who keeps the keys."
+      },
+      "sidereal": {
+        "n": "Your Venus in India",
+        "d": "Your sign in India, and why it differs."
+      },
+      "transitDiary": {
+        "n": "The diary of transits",
+        "d": "Which planets really move you."
+      },
+      "venusChapter": {
+        "n": "The eight chapters of Venus",
+        "d": "Were you born at her dawn or at dusk?"
+      },
+      "goddesses": {
+        "n": "The Venuses of the world",
+        "d": "Inanna, Freyja, Lakshmi: myths and colours."
+      },
+      "seasonChange": {
+        "n": "The change of season with Venus",
+        "d": "What stays, what to mend, what goes on."
       }
     },
     "next": "Go on from here"
@@ -17423,6 +17495,811 @@
       "wetFur": "Wetting it down to the skin. When it dries it turns stiff and tears.",
       "beads": "Alcohol, vinegar and heat near sequins. They lose their colour and bend.",
       "hotWax": "Scraping warm wax. It only smears."
+    }
+  },
+  "Skies": {
+    "planet": {
+      "Sun": "The Sun",
+      "Moon": "The Moon",
+      "Mercury": "Mercury",
+      "Venus": "Venus",
+      "Mars": "Mars",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn",
+      "Uranus": "Uranus",
+      "Neptune": "Neptune",
+      "Pluto": "Pluto"
+    },
+    "house": {
+      "1": "you and how you look",
+      "2": "money and what you value",
+      "3": "words and the city",
+      "4": "home and family",
+      "5": "love and pleasure",
+      "6": "daily life and health",
+      "7": "partner and agreements",
+      "8": "closeness and shared money",
+      "9": "travel and study",
+      "10": "work and your name",
+      "11": "friends and plans",
+      "12": "rest and secrets"
+    },
+    "houseN": "House {n}",
+    "fromAsc": "The houses are counted from your Ascendant, sign by sign.",
+    "fromSun": "Without the hour and the city of your birth we count the houses from the sign of the Sun, as horoscopes do. Add them and we will count from your Ascendant.",
+    "addTime": "Add the hour and the city",
+    "ring": "The wheel of the twelve houses"
+  },
+  "Chapter": {
+    "metaTitle": "The eight chapters of Venus: the one you were born in",
+    "metaDescription": "Venus takes nineteen months for a turn: she vanishes, comes back at dawn, vanishes again and returns in the evening. Find the chapter of your birth and today's.",
+    "title": "The chapter of Venus you were born in",
+    "lead": "Venus takes nineteen months for a full turn: she vanishes, comes back at dawn, vanishes again and returns in the evening. Eight chapters, and one of them is yours.",
+    "go": "Find my chapter",
+    "yours": "You were born in chapter {n}",
+    "todayT": "Today",
+    "today": "Venus is in chapter {n}, until {date}.",
+    "same": "Venus is in your chapter right now, until {date}. These are weeks you have known since birth.",
+    "back": "Your chapter comes back from {from} to {to}.",
+    "skyT": "What the sky shows",
+    "bornT": "If you were born in it",
+    "styleT": "How she dresses",
+    "nowT": "While it lasts, for everyone",
+    "orbit": "The turn of Venus around the Sun, seen from the Earth. Touch a chapter.",
+    "sun": "Sun",
+    "earth": "Earth",
+    "you": "You",
+    "now": "Now",
+    "morning": "morning star",
+    "evening": "evening star",
+    "hidden": "hidden",
+    "dates": "This turn, day by day",
+    "dMeet": "She meets the Sun",
+    "dWest": "Highest at dawn",
+    "dBehind": "Behind the Sun",
+    "dEast": "Highest in the evening",
+    "dNext": "A new meeting, a new turn",
+    "note": "The dates come from the real positions of the planets. The days she vanishes and returns change a little with the place and the weather.",
+    "ch": {
+      "1": {
+        "name": "In the heart of the Sun",
+        "sky": "Venus passes between us and the Sun. For a few days nobody can see her.",
+        "born": "You love with all of yourself or not at all. You change on the inside, and others notice only later.",
+        "style": "One thing close to the skin that nobody knows of: a silk lining, a locket, a scent.",
+        "now": "Do not decide and do not stock up. Ask yourself what you truly want."
+      },
+      "2": {
+        "name": "The rebirth",
+        "sky": "She comes back just before dawn, low in the east, brighter every morning.",
+        "born": "You fall in love at once and you say it first. Few people can start over as you do.",
+        "style": "Fresh and bold: red lipstick with a white shirt, shoes you can run in.",
+        "now": "A good time for first steps, new hair and the message you keep putting off."
+      },
+      "3": {
+        "name": "The morning star",
+        "sky": "She shines high before sunrise, brighter than anything but the Moon.",
+        "born": "You know what you want and you go for it. In love you prefer truth to peace.",
+        "style": "Clean lines and one strong note: a jacket with shoulders, a belt, a gold cuff.",
+        "now": "Ask, negotiate, show yourself. What you say clearly now will last."
+      },
+      "4": {
+        "name": "The long road",
+        "sky": "A little lower every morning, until she is lost in the light of the Sun.",
+        "born": "You are loyal and patient. You ask what makes sense, and you stay with what does.",
+        "style": "Things you have known for years: a good coat, a soft bag, a jumper mended twice.",
+        "now": "Choose less and better. Finish what you began at dawn."
+      },
+      "5": {
+        "name": "Behind the Sun",
+        "sky": "She is on the far side of the Sun, out of sight for more than two months.",
+        "born": "Your charm works in silence. You feel people without words, and you need time of your own.",
+        "style": "Soft, tone on tone: cashmere, satin without shine, colours of one family.",
+        "now": "Tend, mend, put in order. What you prepare now, everybody will see in the evening."
+      },
+      "6": {
+        "name": "The return",
+        "sky": "She appears after sunset, low in the west, for a few minutes. Then longer each week.",
+        "born": "You like to come to know people slowly. For you love begins with talk and a table.",
+        "style": "Dusk: plum, navy, earrings that catch candlelight.",
+        "now": "Call people, invite them, go back to places you liked."
+      },
+      "7": {
+        "name": "The evening star",
+        "sky": "The first in the evening sky, high up, long after sunset.",
+        "born": "You know how to make people feel good. You like beauty that is shared.",
+        "style": "For the evening: velvet, a low back, one large stone.",
+        "now": "Celebrate. A good time for parties, dates and shopping together."
+      },
+      "8": {
+        "name": "The descent",
+        "sky": "She is at her brightest, then drops fast and turns back. Soon she will vanish.",
+        "born": "You know how to leave with grace and you see what people hide. Nothing shallow holds you.",
+        "style": "Take off one ornament before you go out. Black, leather, something that belonged to someone you loved.",
+        "now": "Give away, sell, forgive. A light wardrobe, a light head."
+      }
+    }
+  },
+  "JupiterYear": {
+    "metaTitle": "Your Jupiter this year: where he brings luck",
+    "metaDescription": "Which part of your life Jupiter is crossing, until when, and the good days. Dates worked out for you.",
+    "title": "Your Jupiter this year",
+    "lead": "Jupiter spends about a year in each sign. Where he passes, there is more room. See which part of your life he is opening now, and until when.",
+    "go": "Show me my Jupiter",
+    "until": "Jupiter crosses your house {n} until {date}.",
+    "luckT": "What opens",
+    "doT": "One thing to do",
+    "path": "His way through the coming months",
+    "stay": "from {from} to {to}",
+    "backTo": "comes back for a while",
+    "rxT": "When he turns back",
+    "rx": "From {from} to {to} Jupiter goes backwards. Luck does not vanish: you have time to correct, finish and choose.",
+    "daysT": "Your days with Jupiter",
+    "daysX": "When he touches the place of a planet on the day you were born.",
+    "noDays": "In the coming months he touches none of your planets: the house is what counts.",
+    "good": {
+      "Sun": "You are seen. Ask, introduce yourself, apply.",
+      "Moon": "Light at home and at heart. A good day for your people.",
+      "Mercury": "Good news, signatures, exams.",
+      "Venus": "Love, meetings, lovely finds.",
+      "Mars": "You have the strength. Begin what scared you."
+    },
+    "much": "A lot at once: mind spending and promises.",
+    "retT": "The return of Jupiter",
+    "ret": "Every twelve years Jupiter comes back to where he was when you were born. For you: {date}. A new circle begins, and it is a good time for a large wish.",
+    "luck": {
+      "1": "People look at you kindly. It is easier to start again, change your style, walk into a strange room and feel at home.",
+      "2": "Money comes more easily, and goes more easily too. A good year to raise the price of your work.",
+      "3": "The phone rings, you learn fast, one talk opens the next. Luck lives near, on your own street.",
+      "4": "The home grows: a move, some work on the house, a new person at the table. Family helps more than usual.",
+      "5": "A year for love, play and children, the ones made of paper and paint too. People like you because you are enjoying yourself.",
+      "6": "Work runs better, the body listens. Small habits bring large results now.",
+      "7": "You meet the right people. Couples grow or become serious, partners keep their word.",
+      "8": "Help comes from others: an inheritance, a refund, a loan on fair terms. Closeness goes deeper.",
+      "9": "This is Jupiter's own house. Travel, study, publishing, love from far away: the world becomes larger.",
+      "10": "Your work is noticed. A promotion, a new role, your name said in the right place.",
+      "11": "Friends bring chances. What you have dreamed of for years finds its people.",
+      "12": "Luck works quietly. A year to rest, close old matters and sleep well."
+    },
+    "do": {
+      "1": "Have a new photo taken, and dress the way you want to be remembered.",
+      "2": "Buy one thing for years instead of five for a season.",
+      "3": "Sign up for that course, and talk to the neighbour.",
+      "4": "Choose one room and make space in it for something new.",
+      "5": "Once a week do something only for pleasure.",
+      "6": "Book the check-up and move twenty minutes a day.",
+      "7": "Say out loud what you want from the other person.",
+      "8": "Put shared money and papers in order.",
+      "9": "Buy the ticket or send the form. The date first, then the rest.",
+      "10": "Ask in writing for what you have earned.",
+      "11": "Bring three people together around one idea.",
+      "12": "One evening a week without the phone."
+    }
+  },
+  "EmptyHouses": {
+    "metaTitle": "Empty houses in the birth chart: why nothing is missing",
+    "metaDescription": "Ten planets and twelve houses: some always stay empty. See yours, who rules them and when Venus visits.",
+    "title": "The empty houses",
+    "lead": "There are ten planets and twelve houses: each of us has a few empty ones. Nothing is missing in them. Life runs smoothly there, and the planet that rules the house keeps the keys.",
+    "go": "Find my empty houses",
+    "count": "{n, plural, one {# empty house out of twelve} other {# empty houses out of twelve}}",
+    "usual": "It is like this for almost everyone: planets like company.",
+    "keys": "{planet} keeps the keys, and lives in your house {n}.",
+    "road": "When you want to move this part of your life, begin {via}.",
+    "venus": "Venus visits from {from} to {to}.",
+    "venusNow": "Venus is here now, until {to}.",
+    "fullT": "The houses with someone in them",
+    "fullX": "Here things happen, and here you learn by living.",
+    "lives": "{list}",
+    "whyT": "What people ask",
+    "q1": "Does an empty seventh house mean I will not marry?",
+    "a1": "No. It means that being a couple is not a battlefield for you. How you love is told by Venus and by the ruler of the seventh house.",
+    "q2": "Will an empty house ever fill up?",
+    "a2": "Yes, for a time. The planets in the sky cross every house: the Sun for a month each year, Venus for a few weeks.",
+    "calm": {
+      "1": "You need not introduce yourself again to anyone: you are who you are, and it shows.",
+      "2": "Money is a tool, not a topic. You know how much is enough.",
+      "3": "You speak when you have something to say. Small matters settle themselves.",
+      "4": "Home is simply home. You need not run to it or away from it.",
+      "5": "You play without a plan. A romance or a game can be good without meaning anything.",
+      "6": "Routine neither tires you nor swallows you. You do your part and move on.",
+      "7": "You can be with someone and you can be alone. Being a couple is not your exam.",
+      "8": "You do not look for drama. Trust comes slowly and stays.",
+      "9": "The world interests you, but you need not chase it. You believe what you have tested.",
+      "10": "Work pays for life, it is not life. Titles on a door do not move you.",
+      "11": "You have a few people, not a crowd. You make plans with those who stay.",
+      "12": "You sleep and you forget. Old matters seldom knock at night."
+    },
+    "via": {
+      "1": "with yourself: the way you walk in and what you wear",
+      "2": "with money, and with what you are worth",
+      "3": "with a talk, a call, a short message",
+      "4": "at home, with your family",
+      "5": "with whatever gives you joy",
+      "6": "with the order of your day and with your body",
+      "7": "with the other person",
+      "8": "with honesty, about money too",
+      "9": "with a trip, a book or a course",
+      "10": "at work, with what you are known for",
+      "11": "with a friend and a shared plan",
+      "12": "with silence and sleep"
+    }
+  },
+  "ChartRuler": {
+    "metaTitle": "Your ruling planet: who leads your birth chart",
+    "metaDescription": "The planet that rules your Ascendant: what it is like, the house it lives in and how it dresses you.",
+    "title": "Your ruling planet",
+    "lead": "One planet rules the sign that was rising when you were born, and that planet leads you. See what it is like, where it lives and how it dresses you.",
+    "go": "Who leads me?",
+    "byAsc": "Your Ascendant is in {sign}. You are led by:",
+    "bySun": "Your Sun is in {sign}. You are led by:",
+    "lives": "It lives in your house {n}",
+    "inSign": "It speaks the language of {sign}",
+    "whoT": "What it is like",
+    "dressT": "How it dresses you",
+    "fabrics": "Materials",
+    "day": "Its day",
+    "metal": "Metal",
+    "nowT": "Today",
+    "now": "Today it is in {sign}, in your house {n}.",
+    "nowRx": "It is going backwards now: a good time to return to things you began.",
+    "modern": {
+      "scorpio": "Modern astrology gives Scorpio Pluto too.",
+      "aquarius": "Modern astrology gives Aquarius Uranus too.",
+      "pisces": "Modern astrology gives Pisces Neptune too."
+    },
+    "allT": "The seven guides",
+    "rules": "Leads the Ascendant in {signs}",
+    "who": {
+      "Sun": "You go where the light is. You need to do things your way and sign them with your own name.",
+      "Moon": "Mood leads you, and that is good: you sense people and places before anyone speaks.",
+      "Mercury": "Curiosity leads you. You learn on the run, you connect people and you always have a second question.",
+      "Venus": "Taste leads you. You look for harmony, beauty and people one can breathe with.",
+      "Mars": "Movement leads you. You act first and explain later, and fear feels like an invitation.",
+      "Jupiter": "The wide view leads you. You believe it will work, and so it works more often.",
+      "Saturn": "Time leads you. You build slowly, you keep your word, and every year feels lighter."
+    },
+    "dress": {
+      "Sun": "One strong point: gold near the face, a warm colour, the piece people ask about.",
+      "Moon": "Soft, in layers. Clothes that remember: your mother's jumper, a string of pearls, silk.",
+      "Mercury": "Many details, little weight: a print, glasses, a scarf, a bag for everything.",
+      "Venus": "Proportion and touch. A well-cut dress, a muted pink, shoes made by hand.",
+      "Mars": "Sharp and easy to move in: leather, a belt, red, a heel you can hear.",
+      "Jupiter": "Generous: a long coat, a large ring, something brought from far away.",
+      "Saturn": "Few things, for years: dark wool, a good watch, your grandmother's coat."
+    },
+    "place": {
+      "1": "It leads you straight to yourself. You need no permission to begin.",
+      "2": "It leads you through what you can do and what that is worth. You like things of your own.",
+      "3": "It leads you through words: you write, teach, tell, connect.",
+      "4": "It leads you to your roots. Home and family are where you start and where you return.",
+      "5": "It leads you through joy: making things, romance, children, a stage.",
+      "6": "It leads you through work with your hands and daily care. You know how to mend.",
+      "7": "It leads you through the other person. You grow in a couple, in a duo, at a table where people talk.",
+      "8": "It leads you deep. Where others change the subject, you ask the question.",
+      "9": "It leads you far: a journey, a degree, another language.",
+      "10": "It leads you into view. Work and your name matter to you.",
+      "11": "It leads you among people. Your ideas need a group.",
+      "12": "It leads you inwards. You need silence, sleep and time without witnesses."
+    },
+    "speaks": {
+      "aries": "fast and direct",
+      "taurus": "calmly, through the senses",
+      "gemini": "lightly, in several languages at once",
+      "cancer": "tenderly, through memory",
+      "leo": "warmly, with a gesture",
+      "virgo": "precisely, through small things",
+      "libra": "politely, looking for balance",
+      "scorpio": "few words, much meaning",
+      "sagittarius": "with humour and a wide sweep",
+      "capricorn": "to the point, with a plan",
+      "aquarius": "in its own way, a little from the future",
+      "pisces": "in pictures and music"
+    }
+  },
+  "Sidereal": {
+    "metaTitle": "Sidereal Venus: your sign in Indian astrology",
+    "metaDescription": "In India the zodiac is counted from the stars, not from the equinox. See the sign of your Venus there, her lunar mansion and why the two differ.",
+    "title": "Your Venus in India",
+    "lead": "Indian astrology counts the zodiac from the stars, the Western one from the spring equinox. Today they are twenty-four degrees apart, so your Venus may have another sign there.",
+    "go": "Show me my Venus",
+    "moved": "Here {west}, in India {east}",
+    "same": "{east} in both worlds",
+    "movedX": "Your Venus stands at {deg}° of the sign and the shift is {gap}°, so she goes back to the sign before.",
+    "sameX": "Your Venus stands at {deg}° of the sign, beyond the shift ({gap}°), so she stays. It happens to one person in five.",
+    "ring": "Two zodiacs on one wheel: the Western outside, the Indian inside.",
+    "west": "West",
+    "india": "India",
+    "readT": "How Indian astrology reads her",
+    "readX": "There Venus is called Shukra, the bright one. She rules love, the arts, perfume and the diamond.",
+    "houseT": "Her lunar mansion",
+    "houseX": "India divides the sky into twenty-seven mansions, one for each night of the Moon.",
+    "venusIn": "Venus: {name}",
+    "moonIn": "Moon: {name}",
+    "symbol": "Symbol: {x}",
+    "moonNo": "Without the hour of birth the Moon's mansion may be one off.",
+    "whyT": "Why they differ",
+    "why1": "The axis of the Earth sways slowly, like a top. So the point of the spring equinox slides against the stars by one degree every seventy-two years.",
+    "why2": "Around the year 285 the two zodiacs matched. Since then the West has followed the seasons, and India the stars.",
+    "whichT": "Which one is true?",
+    "which": "Both, each in its own language. Do not mix them in one reading. At House of Venus clothes and reports follow the Western zodiac.",
+    "ayan": "The Lahiri shift, the one most used in India.",
+    "read": {
+      "aries": "You love fast and bravely, then you learn patience. Things that begin something suit you.",
+      "taurus": "It is her own sign. The senses, comfort, voice and good food: you attract with calm.",
+      "gemini": "You charm by talking. You have two tastes at once and know how to join them.",
+      "cancer": "You love by caring. You find beauty at home, in water, in old photographs.",
+      "leo": "Love likes a stage with you. Generous, proud, loyal to those whose applause is sincere.",
+      "virgo": "Tradition says Venus is modest here: you love with deeds, choose with care, notice every crease.",
+      "libra": "Her other own sign. Balance, grace, the art of conversation: people grow gentler near you.",
+      "scorpio": "Feelings like a river underground. You love deeply and you do not forget.",
+      "sagittarius": "You love freedom and truth. Teachers, travellers and things from afar attract you.",
+      "capricorn": "Love ripens with time. You respect what lasts, in the wardrobe too.",
+      "aquarius": "Friendship comes before love. Your style is your own, a little ahead of fashion.",
+      "pisces": "Here Venus is exalted: tenderness without borders, music, imagination, compassion."
+    },
+    "m": {
+      "0": {
+        "n": "Ashwini",
+        "s": "a horse's head",
+        "x": "a quick start, hands that heal"
+      },
+      "1": {
+        "n": "Bharani",
+        "s": "a womb",
+        "x": "the strength to carry and bring forth"
+      },
+      "2": {
+        "n": "Krittika",
+        "s": "a blade",
+        "x": "the cut that makes things clean"
+      },
+      "3": {
+        "n": "Rohini",
+        "s": "a cart",
+        "x": "beauty, plenty, the Moon's favourite"
+      },
+      "4": {
+        "n": "Mrigashira",
+        "s": "a deer's head",
+        "x": "a gentle search"
+      },
+      "5": {
+        "n": "Ardra",
+        "s": "a teardrop",
+        "x": "the storm after which you see better"
+      },
+      "6": {
+        "n": "Punarvasu",
+        "s": "a quiver",
+        "x": "the return of light and of lost things"
+      },
+      "7": {
+        "n": "Pushya",
+        "s": "a flower",
+        "x": "nourishing, care, a good sign for buying"
+      },
+      "8": {
+        "n": "Ashlesha",
+        "s": "a coiled serpent",
+        "x": "insight, and an embrace"
+      },
+      "9": {
+        "n": "Magha",
+        "s": "a throne",
+        "x": "ancestors, dignity, family heirlooms"
+      },
+      "10": {
+        "n": "Purva Phalguni",
+        "s": "a hammock",
+        "x": "rest, love, the arts"
+      },
+      "11": {
+        "n": "Uttara Phalguni",
+        "s": "a bed",
+        "x": "a promise kept, friendship"
+      },
+      "12": {
+        "n": "Hasta",
+        "s": "a hand",
+        "x": "skill, sewing, craft"
+      },
+      "13": {
+        "n": "Chitra",
+        "s": "a jewel",
+        "x": "beauty that someone made"
+      },
+      "14": {
+        "n": "Swati",
+        "s": "a shoot in the wind",
+        "x": "freedom, suppleness"
+      },
+      "15": {
+        "n": "Vishakha",
+        "s": "a gateway in flower",
+        "x": "a goal and perseverance"
+      },
+      "16": {
+        "n": "Anuradha",
+        "s": "a lotus",
+        "x": "devotion, friendship from afar"
+      },
+      "17": {
+        "n": "Jyeshtha",
+        "s": "an earring",
+        "x": "seniority, courage, a talisman"
+      },
+      "18": {
+        "n": "Mula",
+        "s": "roots",
+        "x": "a question asked to the end"
+      },
+      "19": {
+        "n": "Purva Ashadha",
+        "s": "a fan",
+        "x": "freshness, faith in yourself"
+      },
+      "20": {
+        "n": "Uttara Ashadha",
+        "s": "an elephant's tusk",
+        "x": "a victory that lasts"
+      },
+      "21": {
+        "n": "Shravana",
+        "s": "an ear",
+        "x": "listening, stories"
+      },
+      "22": {
+        "n": "Dhanishta",
+        "s": "a drum",
+        "x": "rhythm, plenty"
+      },
+      "23": {
+        "n": "Shatabhisha",
+        "s": "an empty circle",
+        "x": "mystery, healing"
+      },
+      "24": {
+        "n": "Purva Bhadrapada",
+        "s": "two faces",
+        "x": "fervour, change"
+      },
+      "25": {
+        "n": "Uttara Bhadrapada",
+        "s": "a serpent of the deep",
+        "x": "calm, wisdom, rain"
+      },
+      "26": {
+        "n": "Revati",
+        "s": "a fish",
+        "x": "a safe journey, tenderness"
+      }
+    }
+  },
+  "Tonight": {
+    "metaTitle": "What you can see in the sky tonight from your city",
+    "metaDescription": "The planets you can see tonight without a telescope: when, in which direction and how high. Worked out for your city.",
+    "title": "What I can see tonight",
+    "lead": "The planets you can see from your city without a telescope: when, in which direction and how high.",
+    "city": "Your city",
+    "cityPh": "Start typing…",
+    "cityNo": "No city found.",
+    "noCity": "We could not read that city. Try again.",
+    "night": "The night from {from} to {to}, {day}",
+    "time": "Time",
+    "at": "At {time}",
+    "nowB": "Now",
+    "sky": "The sky at {time}: {list}",
+    "skyNone": "The sky at {time}: no planet up now.",
+    "seenT": "{n, plural, one {One to see tonight} other {# to see tonight}}",
+    "fromTo": "from {from} to {to}",
+    "allNight": "all night, from {from} to {to}",
+    "best": "Best at {time}: look {dir}, {high}.",
+    "show": "Show it in the sky",
+    "high": {
+      "low": "just above the horizon",
+      "fists": "{n, plural, one {one fist above the horizon} other {# fists above the horizon}}",
+      "top": "almost overhead"
+    },
+    "fist": "A fist at arm's length covers about ten degrees of sky: that is how you measure height without instruments.",
+    "hiddenT": "Not to be seen tonight",
+    "hidden": "{list}. Too close to the Sun, or below the horizon.",
+    "noneT": "No planet tonight",
+    "none": "They are all too close to the Sun. Look again in a few days.",
+    "whiteT": "Here the Sun does not set or does not rise today",
+    "white": "There is no ordinary night in this place today. Choose another city.",
+    "moon": "The disc is {n}% lit.",
+    "clear": "All you need is a clear sky and five minutes for your eyes to get used to the dark.",
+    "dome": "Open the planetarium",
+    "busy": "Working out the night…",
+    "dir": {
+      "N": "north",
+      "NE": "north-east",
+      "E": "east",
+      "SE": "south-east",
+      "S": "south",
+      "SW": "south-west",
+      "W": "west",
+      "NW": "north-west"
+    },
+    "ax": {
+      "N": "N",
+      "E": "E",
+      "S": "S",
+      "W": "W"
+    },
+    "look": {
+      "Moon": "You will find it at once. Near it the fainter stars disappear.",
+      "Mercury": "Small and shy, low above the horizon. Seeing it is luck: many people never do.",
+      "Venus": "The brightest point in the sky. A white, steady light that does not twinkle.",
+      "Mars": "A rusty, steady fire. You can tell it from the stars by its colour.",
+      "Jupiter": "A strong cream light, brighter than any star. Binoculars show four moons.",
+      "Saturn": "Yellowish and quiet, it does not twinkle. The rings need a small telescope."
+    }
+  },
+  "TransitDiary": {
+    "metaTitle": "Transit diary: which planets really move you",
+    "metaDescription": "Write how the day went and we add the sky. After a few weeks you see which planets change your days.",
+    "title": "The diary of transits",
+    "lead": "You write how the day went. We add the planets that touched your chart that day. After a few weeks you see which ones really move you, and which you can ignore.",
+    "go": "Start the diary",
+    "howT": "How did the day go?",
+    "day": "Day",
+    "today": "Today",
+    "note": "One sentence, if you like",
+    "notePh": "For example: a talk that calmed me",
+    "save": "Save the day",
+    "change": "Save the changes",
+    "saved": "Saved.",
+    "pick": "Choose how the day went.",
+    "skyT": "The sky over you that day",
+    "calm": "No planet touches your chart that day. A day all your own.",
+    "after": "Write how it went first, then look at the sky: the result is more honest that way.",
+    "show": "Show the sky of that day",
+    "findT": "The planets that move you",
+    "wait": "{left, plural, one {One more day to the first results.} other {# more days to the first results.}}",
+    "waitX": "After three months the picture is reliable. You need not write every day.",
+    "up": "better days than usual",
+    "down": "harder days than usual",
+    "flat": "almost no difference",
+    "days": "{n, plural, one {# day} other {# days}}",
+    "top": "{planet} moves you the most.",
+    "quiet": "For now no planet stands out. That is an answer too.",
+    "fair": "It is an average of your days, not a law. The planets only help you look.",
+    "listT": "Your days",
+    "edit": "Change",
+    "more": "Show all ({n})",
+    "hit": "{planet} {angle} {point}",
+    "mood": {
+      "1": "heavy",
+      "2": "uphill",
+      "3": "usual",
+      "4": "good",
+      "5": "lovely"
+    },
+    "angle": {
+      "0": "conjunct",
+      "60": "sextile",
+      "90": "square",
+      "120": "trine",
+      "180": "opposite"
+    },
+    "point": {
+      "Sun": "your Sun",
+      "Moon": "your Moon",
+      "Mercury": "your Mercury",
+      "Venus": "your Venus",
+      "Mars": "your Mars",
+      "Asc": "your Ascendant"
+    }
+  },
+  "Goddesses": {
+    "metaTitle": "The Venuses of the world: ten goddesses of love and their myths",
+    "metaDescription": "Inanna, Hathor, Aphrodite, Freyja, Lakshmi, Oshun and others: where they come from, their stories, symbols and colours.",
+    "title": "The Venuses of the world",
+    "lead": "Every people that looked at the sky gave love a name. Here are ten: their story, their signs and the colours you can wear today.",
+    "yoursT": "Which one is closest to you?",
+    "yoursX": "Touch the sign of your Venus. It is a game of ours, not an old tradition.",
+    "yours": "Venus in {sign}: {name}",
+    "go": "Read her story",
+    "signs": "Her signs",
+    "colours": "Her colours",
+    "wear": "Wear her today",
+    "index": "The goddesses in order",
+    "ladaT": "And in Poland?",
+    "lada": "Fifteenth-century notes mention Łada, and later writers made her a goddess of love. Today historians think the word was the refrain of spring songs. Here love had a voice before it had a face.",
+    "live": "Oshun and Lakshmi have millions of worshippers today: we speak of them with respect.",
+    "g": {
+      "inanna": {
+        "n": "Inanna",
+        "where": "Sumer, about 5,000 years ago",
+        "who": "Lady of heaven, of love and of war. The Sumerians saw her in the planet Venus.",
+        "myth": "She went down to the land of the dead through seven gates and at each gave up one thing: her crown, her beads, her robe. She stood there naked, and came back, taking everything again on the way. So the planet Venus vanishes and returns.",
+        "signs": "the eight-pointed star, the lion, lapis lazuli",
+        "wear": "The one thing you take off last: a string of blue stones on bare skin.",
+        "col": "lapis, gold, ochre"
+      },
+      "hathor": {
+        "n": "Hathor",
+        "where": "Egypt, the temple of Dendera",
+        "who": "The Golden One. Lady of dance, music, perfume and make-up.",
+        "myth": "When her father Ra took offence at the gods and lay down on his back, nothing could move him. Hathor came, danced and made him laugh. He got up, and the sun went on.",
+        "signs": "cow horns with the sun disc, the sistrum rattle, the mirror, turquoise",
+        "wear": "A black line on the eyelid and something that chimes when you walk.",
+        "col": "turquoise, gold, malachite"
+      },
+      "astarte": {
+        "n": "Astarte",
+        "where": "Phoenicia: Sidon, Tyre, Byblos",
+        "who": "Goddess of love and of sailors. She travelled on the prows of ships.",
+        "myth": "Few of her myths survive, but we know her route. The Phoenicians carried her to Cyprus, Malta and Carthage together with purple, the dearest dye in the world. In Cyprus she met the Greeks and became, in part, Aphrodite.",
+        "signs": "the crescent and the star, the dove, the ship",
+        "wear": "Something brought back from a journey, and a touch of purple.",
+        "col": "purple, sea green, sand"
+      },
+      "aphrodite": {
+        "n": "Aphrodite",
+        "where": "Greece, Paphos in Cyprus",
+        "who": "Born from the foam of the sea. Even the gods could not refuse her.",
+        "myth": "She wore an embroidered band in which tenderness, desire and sweet words lived. In the Iliad Hera borrows it to charm Zeus. It may be the first borrowed garment in the history of fashion.",
+        "signs": "the shell, the rose, myrtle, the dove",
+        "wear": "A belt or a sash that makes the whole dress. And lend something to a friend.",
+        "col": "pearl pink, foam, coral"
+      },
+      "turan": {
+        "n": "Turan",
+        "where": "Etruria, Vulci, over 2,500 years ago",
+        "who": "The Etruscan lady of love. Her name means something like “mistress”.",
+        "myth": "Etruscan women received bronze mirrors for their wedding, and on the back it was often she: young, winged, among her attendants. One of them, Tusna, was a swan. The month of July bore her name.",
+        "signs": "the bronze mirror, the swan, the dove",
+        "wear": "An old mirror in your bag and earrings of granulated gold.",
+        "col": "bronze, swan white, terracotta"
+      },
+      "venus": {
+        "n": "Venus",
+        "where": "Rome, from the gardens to Caesar",
+        "who": "First she looked after gardens, then love, and in the end the whole of Rome.",
+        "myth": "The Romans held her to be the mother of Aeneas, and so their own great-grandmother. Caesar built her a temple and gave her a breastplate made of British pearls. The planet bears her name, and April was her month.",
+        "signs": "myrtle, the rose, pearls",
+        "wear": "Pearls every day: with jeans, with a white shirt, with a jumper.",
+        "col": "myrtle green, pearl, rose"
+      },
+      "lakshmi": {
+        "n": "Lakshmi",
+        "where": "India, worshipped to this day",
+        "who": "She brings plenty, beauty and good fortune. She comes where it is clean and bright.",
+        "myth": "Gods and demons churned the ocean of milk together. Treasures rose from the waves and at last she did, on a lotus, a garland in her hand, and chose her own husband: Vishnu. At Diwali people light lamps so that she can find the house.",
+        "signs": "the lotus, coins, elephants, the owl",
+        "wear": "Red with a gold thread, and a tidy wardrobe: she likes that.",
+        "col": "red, gold, lotus pink"
+      },
+      "freyja": {
+        "n": "Freyja",
+        "where": "Scandinavia, the Viking age",
+        "who": "Lady of love, gold and magic. Two cats pull her chariot.",
+        "myth": "She owned the necklace Brísingamen, made by four dwarfs, and a cloak of falcon feathers in which she flew between the worlds. When her husband went far away she looked for him everywhere and wept gold.",
+        "signs": "the necklace, cats, falcon feathers, amber",
+        "wear": "A necklace people talk about and a warm coat. Amber, if you come from the Baltic.",
+        "col": "amber, gold, ice blue"
+      },
+      "oshun": {
+        "n": "Oshun",
+        "where": "The Yoruba, Nigeria, worshipped to this day",
+        "who": "She is a river: sweet water, honey, laughter and motherhood.",
+        "myth": "When the gods were arranging the world they did not ask her to the council. The rivers dried up and nothing they did worked. Only then did they understand: they apologised, asked for her help, and the water came back. Her sacred grove at Osogbo is on the UNESCO list.",
+        "signs": "the river, the mirror, the fan, honey, brass",
+        "wear": "A yellow that smiles first, and five thin bracelets.",
+        "col": "honey yellow, brass, river green"
+      },
+      "xochiquetzal": {
+        "n": "Xochiquetzal",
+        "where": "Mexico, the Nahua people",
+        "who": "“Flower of precious feathers”: love, flowers and the work of hands.",
+        "myth": "She taught women to spin and weave, and so weavers and embroiderers had her as their protector. Butterflies and birds went with her, and on her feast craftspeople brought their tools and flowers.",
+        "signs": "the marigold, the butterfly, the spindle",
+        "wear": "Embroidery done by hand, however small. A thing somebody made with her fingers.",
+        "col": "marigold orange, fuchsia, quetzal green"
+      }
+    }
+  },
+  "SeasonChange": {
+    "metaTitle": "Changing the wardrobe over with Venus: what to keep, mend and pass on",
+    "metaDescription": "Four times a year: three questions for each piece, the good days of the waning Moon and how to store your clothes.",
+    "title": "The change of season with Venus",
+    "lead": "Four times a year you take everything out and ask each piece whether it stays. Three questions for each, and at the end you know what to wear, what to mend and what to pass on.",
+    "now": "{season} {year}",
+    "until": "Until {date}",
+    "addT": "Take one piece in your hands",
+    "kindT": "What is it?",
+    "name": "How will you know it?",
+    "namePh": "e.g. grandmother's green coat",
+    "q": {
+      "worn": "Have you worn it in the last year?",
+      "good": "Is it in good shape?",
+      "love": "Is it still you?"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "put": "Decide",
+    "answer": "Answer the three questions.",
+    "pickKind": "Choose what it is.",
+    "v": {
+      "keep": {
+        "n": "It stays",
+        "d": "You love it, you wear it, it is fine. Nothing else to do."
+      },
+      "front": {
+        "n": "To the front",
+        "d": "You like it, yet it waits. Hang it in front and wear it by {date}. If you do not, you have your answer."
+      },
+      "mend": {
+        "n": "To mend",
+        "d": "Worth saving. Write down what it needs and call the tailor this week."
+      },
+      "house": {
+        "n": "For someone else",
+        "d": "It is good, but no longer yours. Offer it to the house: we value it and give you boutique credit.",
+        "off": "It is good, but no longer yours. Give it to someone it will make happy."
+      },
+      "go": {
+        "n": "Goodbye",
+        "d": "It has done its part. Say thank you, cut off the buttons and recycle the cloth."
+      }
+    },
+    "rail": "Your wardrobe this season",
+    "railX": "{n, plural, one {# piece} other {# pieces}}",
+    "empty": "The rail is empty. Begin with the piece you are not sure about.",
+    "next": "The next piece",
+    "remove": "Remove",
+    "toHouse": "Offer them to the house",
+    "toMend": "How we mend and care",
+    "toStain": "First aid for stains",
+    "beforeT": "Last time",
+    "before": "You had hung these in front: {list}. Did you wear them? If not, let them go today without regret.",
+    "whenT": "Good days to clear out",
+    "when": "From {from} to {to} the Moon wanes: what you give away then is easier to let go.",
+    "whenNow": "The Moon wanes until {to}: a good time to begin at once.",
+    "venusT": "Venus this season",
+    "venusX": "She passes from sign to sign and asks your wardrobe something different each time.",
+    "storeT": "Before you put things away",
+    "in": "Take out",
+    "out": "Put away",
+    "s": {
+      "1": "Spring",
+      "2": "Summer",
+      "3": "Autumn",
+      "4": "Winter"
+    },
+    "bring": {
+      "1": "Trench coat, cotton, light jeans, loafers, a silk scarf.",
+      "2": "Linen, dresses, sandals, a hat, the swimsuit.",
+      "3": "Wool, jumpers, jackets, ankle boots, a leather bag.",
+      "4": "The heavy coat, cashmere, velvet, warm boots, gloves."
+    },
+    "away": {
+      "1": "Heavy coats, thick wool, furs, tall boots.",
+      "2": "Jumpers, jackets, tights, the trench.",
+      "3": "Linen, sandals, swimwear, straw bags.",
+      "4": "Light dresses, pale shoes, thin cotton."
+    },
+    "tip": {
+      "1": "Wash everything first: moths eat the stains, not the wool.",
+      "2": "Fold knitwear, hang coats on wide hangers.",
+      "3": "Cedar and lavender help, plastic harms: clothes need to breathe.",
+      "4": "Fill shoes and bags with paper, and wrap metal parts apart."
+    },
+    "venus": {
+      "aries": "What is too tight for your stride? Keep what you can run in.",
+      "taurus": "Touch everything. What feels good on the skin stays.",
+      "gemini": "Combine again: three new outfits from old pieces.",
+      "cancer": "Put the pieces with a memory in a box of their own, not on the rail.",
+      "leo": "Which piece lights you up? Hang it in the middle.",
+      "virgo": "Buttons, seams, pilling: a week for small repairs.",
+      "libra": "Do they go together? Keep the colours that like each other.",
+      "scorpio": "Let go of what reminds you of someone no longer in your life.",
+      "sagittarius": "Make room for travel: fewer things, each good for three occasions.",
+      "capricorn": "Quality before quantity. Ask what will last five years.",
+      "aquarius": "Keep one strange piece, the one nobody else has.",
+      "pisces": "Soft, flowing, easy. Give away whatever pinches."
     }
   }
 }

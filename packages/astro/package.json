@@ -17,6 +17,10 @@
     "./cycles": {
       "types": "./dist/cycles.d.ts",
       "default": "./dist/cycles.js"
+    },
+    "./skies": {
+      "types": "./dist/skies.d.ts",
+      "default": "./dist/skies.js"
     }
   },
   "scripts": {

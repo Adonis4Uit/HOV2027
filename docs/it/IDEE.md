@@ -21,27 +21,27 @@ Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Rispo
 - B3. ⭐ **Venere e i soldi**: come spendi, quando compri d'impulso, e un tetto mensile scelto da te che ti avvisa nella borsa.
 - B4. **La casa della tua Venere**: colori, fiori, candele e tessuti per la tua stanza.
 - B5. **Il venerdì di Venere**: un gesto di cinque minuti ogni venerdì, il suo giorno, con la serie delle settimane.
-- 🟢 B6. **Le Veneri del mondo**: Inanna, Afrodite, Freyja, Lakshmi e le altre: miti, simboli e colori.
+- ✅ B6. **Le Veneri del mondo**: Inanna, Afrodite, Freyja, Lakshmi e le altre: miti, simboli e colori.
 - B7. **La tavola di Venere**: una cena per ogni segno, con menu, tavola e vestito.
 - B8. **La musica della tua Venere**: una raccolta di brani per segno, che si apre fuori dal sito solo se vuoi.
-- 🟢 B9. **In che capitolo di Venere sei nata**: gli otto momenti del suo ciclo di diciannove mesi, il tuo e quello di adesso.
+- ✅ B9. **In che capitolo di Venere sei nata**: gli otto momenti del suo ciclo di diciannove mesi, il tuo e quello di adesso.
 - B10. **Sette giorni allo specchio**: una foto al giorno con i tuoi colori e alla fine un collage. Le foto restano sul telefono.
 - B11. **Un fine settimana per la tua Venere**: una città in Polonia o in Italia, che cosa vedere e che cosa mettere in valigia.
-- 🟢 B12. ⭐ **Il cambio di stagione con Venere**: quattro volte l'anno, una guida per decidere che cosa tenere, aggiustare o rivendere alla casa.
+- ✅ B12. ⭐ **Il cambio di stagione con Venere**: quattro volte l'anno, una guida per decidere che cosa tenere, aggiustare o rivendere alla casa.
 
 **Astrologia**
-- 🟢 B13. ⭐ **Il tuo Giove quest'anno**: in quale parte della vita porta fortuna, con le date.
+- ✅ B13. ⭐ **Il tuo Giove quest'anno**: in quale parte della vita porta fortuna, con le date.
 - B14. ⭐ **Il Nodo Nord**: da dove parti e dove stai andando.
 - B15. **La tua firma astrale**: elemento, ritmo e pianeta dominante in una frase e un emblema.
 - B16. **Il cielo della domanda**: scrivi una domanda e il cielo di quel minuto risponde.
 - B17. ⭐ **Il tema della coppia**: un solo tema per due persone, che cosa siete insieme.
 - B18. **Il cielo del gruppo**: fino a sei persone, chi porta fuoco e che cosa manca.
-- 🟢 B19. **Le case vuote**: perché non sono un problema e chi le governa.
-- 🟢 B20. **Il tuo pianeta guida**: qual è, dove si trova e come ti veste.
-- 🟢 B21. ⭐ **Che cosa vedo stasera**: i pianeti visibili a occhio nudo dalla tua città, con ora e direzione.
+- ✅ B19. **Le case vuote**: perché non sono un problema e chi le governa.
+- ✅ B20. **Il tuo pianeta guida**: qual è, dove si trova e come ti veste.
+- ✅ B21. ⭐ **Che cosa vedo stasera**: i pianeti visibili a occhio nudo dalla tua città, con ora e direzione.
 - B22. ⭐ **Leggi il tuo tema da sola**: un percorso guidato di sette passi dentro il tuo cielo vero.
-- 🟢 B23. **Il diario dei transiti**: scrivi com'è andata e dopo tre mesi scopri quali pianeti ti toccano davvero.
-- 🟢 B24. **La Venere siderale**: il tuo segno nell'astrologia indiana e perché può essere diverso.
+- ✅ B23. **Il diario dei transiti**: scrivi com'è andata e dopo tre mesi scopri quali pianeti ti toccano davvero.
+- ✅ B24. **La Venere siderale**: il tuo segno nell'astrologia indiana e perché può essere diverso.
 
 **Area utente**
 - B25. ⭐ **La mia home**: scegli e ordini i riquadri dell'account e della HOV APP.

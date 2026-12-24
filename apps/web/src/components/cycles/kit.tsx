@@ -55,14 +55,14 @@ export function Night({ b, title, lead, button, dateOnly, art, children, glow = 
   const t = useTranslations("Born"), form = <BornForm b={b} button={button} dateOnly={dateOnly} />;
   return (
     <div className="relative overflow-hidden rounded-[26px] p-6 text-[#F3E9DD] sm:p-10 lg:p-14" style={{ background: `radial-gradient(120% 90% at 85% 0%, ${glow} 0%, #160d14 60%)` }}>
-      <div className={cn("grid items-center gap-10", !!art && "lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]")}>
+      <div className={cn("grid grid-cols-1 items-center gap-10", !!art && "lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]")}>
         <div className="min-w-0">
           {children ? <><h1 className="text-[17px] text-white/75">{title}</h1>{children}</> : <>
             <h1 className="max-w-3xl font-display text-[clamp(2.7rem,8.5vw,5rem)] leading-[0.95] text-balance">{title}</h1>
             <p className="mt-5 max-w-xl text-[17.5px] leading-relaxed text-white/80">{lead}</p>
             {form}
           </>}
-          {children && (b.edit ? <div className="mt-8 border-t border-white/12">{form}</div> : <button type="button" onClick={() => b.setEdit(true)} className="mt-6 inline-flex min-h-12 items-center gap-2.5 text-[16px] text-[#E8CB8F] underline underline-offset-[6px]">{t("change")}</button>)}
+          {children && (b.edit ? <div className="mt-8 border-t border-white/12">{form}</div> : <button type="button" onClick={() => b.setEdit(true)} className="mt-6 flex min-h-12 items-center gap-2.5 text-[16px] text-[#E8CB8F] underline underline-offset-[6px]">{t("change")}</button>)}
         </div>
         {art}
       </div>

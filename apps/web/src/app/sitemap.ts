@@ -42,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("astrology")) {
     const f = settings.features;
     if (f.moonSign !== false) paths.push({ p: "/astrology/moon", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/astrology/moon/${s}`, prio: 0.6, freq: "monthly" as const })));
-    for (const [k, p] of [["planetReturns", "returns"], ["lilithChiron", "lilith"], ["chineseVenus", "chinese"], ["petChart", "pet"], ["starMap", "star-map"], ["birthFlower", "flower"]] as const) if (f[k] !== false) paths.push({ p: `/astrology/${p}`, prio: 0.6, freq: "monthly" });
+    for (const [k, p] of [["planetReturns", "returns"], ["tonightSky", "tonight"], ["jupiterYear", "jupiter"], ["chartRuler", "ruler"], ["emptyHouses", "empty-houses"], ["siderealVenus", "sidereal"], ["lilithChiron", "lilith"], ["chineseVenus", "chinese"], ["petChart", "pet"], ["starMap", "star-map"], ["birthFlower", "flower"]] as const) if (f[k] !== false) paths.push({ p: `/astrology/${p}`, prio: 0.6, freq: "monthly" });
   }
   paths.push({ p: "/astrology/calendar", prio: 0.5, freq: "weekly" });
   paths.push({ p: "/astrology/icons", prio: 0.4, freq: "monthly" });
@@ -61,6 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("tarot")) for (const [k, p] of [["seasonSpread", "season"], ["cameTrue", "after"]] as const) if (settings.features[k] !== false) paths.push({ p: `/tarot/${p}`, prio: 0.6, freq: "monthly" });
   if (on("numerology") && settings.features.numberDiary !== false) paths.push({ p: "/numerology/diary", prio: 0.6, freq: "monthly" });
   if (on("numerology") && settings.features.numbersCourse !== false) paths.push({ p: "/numerology/course", prio: 0.7, freq: "monthly" });
+  if (on("venus")) for (const [k, p] of [["venusChapter", "chapter"], ["venusGoddesses", "goddesses"], ["seasonChange", "season"]] as const) if (settings.features[k] !== false) paths.push({ p: `/venus/${p}`, prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusSchool !== false) paths.push({ p: "/venus/school", prio: 0.7, freq: "monthly" }, ...LESSONS.map((x) => ({ p: `/venus/school/${x}`, prio: 0.6, freq: "monthly" as const })));
   if (settings.features.portrait !== false) paths.push({ p: "/portrait", prio: 0.8, freq: "monthly" }, ...["rising", "midheaven"].flatMap((x) => SIGNS.map((s) => ({ p: `/portrait/${x}/${s}`, prio: 0.6, freq: "monthly" as const }))));
   if (on("venus")) for (const s of SIGNS) paths.push({ p: `/venus/${s}`, prio: 0.7, freq: "monthly" });

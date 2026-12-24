@@ -49,6 +49,15 @@ export const AREA_DEFS = [
   { key: "question", path: "/hovapp/question", label: { pl: "Pytanie tygodnia", en: "The question of the week", it: "La domanda della settimana" } },
   { key: "vintage", path: "/hovapp/vintage", label: { pl: "Vintage blisko Ciebie", en: "Vintage near you", it: "Vintage vicino a te" } },
   { key: "paths", path: "/hovapp/paths", label: { pl: "Ścieżki czytania", en: "Reading paths", it: "Percorsi di lettura" } },
+  { key: "tonight", path: "/hovapp/tonight", label: { pl: "Co widać dziś na niebie", en: "What to see in the sky tonight", it: "Che cosa si vede stasera" } },
+  { key: "jupiter", path: "/hovapp/jupiter", label: { pl: "Twój Jowisz w tym roku", en: "Your Jupiter this year", it: "Il tuo Giove quest'anno" } },
+  { key: "ruler", path: "/hovapp/ruler", label: { pl: "Twoja planeta przewodnia", en: "Your ruling planet", it: "Il tuo pianeta guida" } },
+  { key: "empty", path: "/hovapp/empty", label: { pl: "Puste domy", en: "The empty houses", it: "Le case vuote" } },
+  { key: "sidereal", path: "/hovapp/sidereal", label: { pl: "Wenus syderyczna (Indie)", en: "Sidereal Venus (India)", it: "Venere siderale (India)" } },
+  { key: "transits", path: "/hovapp/transits", label: { pl: "Dziennik tranzytów", en: "The diary of transits", it: "Il diario dei transiti" } },
+  { key: "chapter", path: "/hovapp/chapter", label: { pl: "Osiem rozdziałów Wenus", en: "The eight chapters of Venus", it: "Gli otto capitoli di Venere" } },
+  { key: "goddesses", path: "/hovapp/goddesses", label: { pl: "Wenus świata", en: "The Venuses of the world", it: "Le Veneri del mondo" } },
+  { key: "change", path: "/hovapp/change", label: { pl: "Zmiana szafy z Wenus", en: "The change of season with Venus", it: "Il cambio di stagione con Venere" } },
   { key: "sky", path: "/hovapp/sky", label: { pl: "Niebo na żywo", en: "The live sky", it: "Il cielo dal vivo" } },
 ] as const;
 export type AreaKey = (typeof AREA_DEFS)[number]["key"];

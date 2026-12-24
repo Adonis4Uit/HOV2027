@@ -60,15 +60,15 @@
   - [x] 50. Vetrina su Google e Pinterest
 - [x] N49. (richiesta di Adonis 24/12 ore 20:32) Altre 50 idee su Venere, astrologia, area utente e pannello: in `docs/it/IDEE.md`, numeri B1–B50, **aspettano i suoi sì**. Le 22 non scelte della prima lista sono «indecise».
 - [ ] N50. (sì di Adonis 24/12 ore 23:57) **21 idee della seconda lista (B)**, sito e HOV APP, tre lingue, ognuna con il suo interruttore:
-  - [ ] B6. Le Veneri del mondo
-  - [ ] B9. In che capitolo di Venere sei nata
-  - [ ] B12. Il cambio di stagione con Venere
-  - [ ] B13. Il tuo Giove quest'anno
-  - [ ] B19. Le case vuote
-  - [ ] B20. Il tuo pianeta guida
-  - [ ] B21. Che cosa vedo stasera
-  - [ ] B23. Il diario dei transiti
-  - [ ] B24. La Venere siderale
+  - [x] B6. Le Veneri del mondo
+  - [x] B9. In che capitolo di Venere sei nata
+  - [x] B12. Il cambio di stagione con Venere
+  - [x] B13. Il tuo Giove quest'anno
+  - [x] B19. Le case vuote
+  - [x] B20. Il tuo pianeta guida
+  - [x] B21. Che cosa vedo stasera
+  - [x] B23. Il diario dei transiti
+  - [x] B24. La Venere siderale
   - [ ] B29. I miei indirizzi
   - [ ] B30. I miei dispositivi
   - [ ] B31. Il cestino dell'account

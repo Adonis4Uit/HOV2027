@@ -6774,6 +6774,42 @@
         "stains": {
           "t": "Pierwsza pomoc na plamy",
           "s": "Właściwe kroki dla plamy i tkaniny"
+        },
+        "tonight": {
+          "t": "Co widać dziś na niebie",
+          "s": "Planety nad Twoim miastem, godzina i kierunek."
+        },
+        "jupiter": {
+          "t": "Twój Jowisz w tym roku",
+          "s": "Gdzie przynosi szczęście i do kiedy."
+        },
+        "ruler": {
+          "t": "Twoja planeta przewodnia",
+          "s": "Kto Cię prowadzi i jak Cię ubiera."
+        },
+        "empty": {
+          "t": "Puste domy",
+          "s": "Nic nie brakuje: zobacz, kto ma klucze."
+        },
+        "sidereal": {
+          "t": "Twoja Wenus w Indiach",
+          "s": "Twój znak w Indiach i skąd różnica."
+        },
+        "transits": {
+          "t": "Dziennik tranzytów",
+          "s": "Które planety naprawdę Cię poruszają."
+        },
+        "chapter": {
+          "t": "Osiem rozdziałów Wenus",
+          "s": "Urodziłaś się o świcie czy wieczorem?"
+        },
+        "goddesses": {
+          "t": "Wenus świata",
+          "s": "Inanna, Freja, Lakszmi: mity i kolory."
+        },
+        "change": {
+          "t": "Zmiana szafy z Wenus",
+          "s": "Co zostaje, co do naprawy, co dalej."
         }
       }
     },
@@ -9513,6 +9549,42 @@
       "stains": {
         "n": "Pierwsza pomoc na plamy",
         "d": "Plama i tkanina: właściwe kroki."
+      },
+      "tonight": {
+        "n": "Co widać dziś na niebie",
+        "d": "Planety nad Twoim miastem, godzina i kierunek."
+      },
+      "jupiter": {
+        "n": "Twój Jowisz w tym roku",
+        "d": "Gdzie przynosi szczęście i do kiedy."
+      },
+      "ruler": {
+        "n": "Twoja planeta przewodnia",
+        "d": "Kto Cię prowadzi i jak Cię ubiera."
+      },
+      "emptyHouses": {
+        "n": "Puste domy",
+        "d": "Nic nie brakuje: zobacz, kto ma klucze."
+      },
+      "sidereal": {
+        "n": "Twoja Wenus w Indiach",
+        "d": "Twój znak w Indiach i skąd różnica."
+      },
+      "transitDiary": {
+        "n": "Dziennik tranzytów",
+        "d": "Które planety naprawdę Cię poruszają."
+      },
+      "venusChapter": {
+        "n": "Osiem rozdziałów Wenus",
+        "d": "Urodziłaś się o świcie czy wieczorem?"
+      },
+      "goddesses": {
+        "n": "Wenus świata",
+        "d": "Inanna, Freja, Lakszmi: mity i kolory."
+      },
+      "seasonChange": {
+        "n": "Zmiana szafy z Wenus",
+        "d": "Co zostaje, co do naprawy, co dalej."
       }
     },
     "next": "Co dalej"
@@ -17423,6 +17495,811 @@
       "wetFur": "Moczenie do samej skóry. Po wyschnięciu sztywnieje i się rwie.",
       "beads": "Alkohol, ocet i ciepło przy cekinach. Tracą kolor i się wyginają.",
       "hotWax": "Zdrapywanie ciepłego wosku. Rozsmarowuje się."
+    }
+  },
+  "Skies": {
+    "planet": {
+      "Sun": "Słońce",
+      "Moon": "Księżyc",
+      "Mercury": "Merkury",
+      "Venus": "Wenus",
+      "Mars": "Mars",
+      "Jupiter": "Jowisz",
+      "Saturn": "Saturn",
+      "Uranus": "Uran",
+      "Neptune": "Neptun",
+      "Pluto": "Pluton"
+    },
+    "house": {
+      "1": "Ty i Twój wizerunek",
+      "2": "pieniądze i to, co cenisz",
+      "3": "rozmowy i miasto",
+      "4": "dom i rodzina",
+      "5": "miłość i przyjemność",
+      "6": "codzienność i zdrowie",
+      "7": "związek i umowy",
+      "8": "bliskość i wspólne pieniądze",
+      "9": "podróże i nauka",
+      "10": "praca i nazwisko",
+      "11": "przyjaciółki i plany",
+      "12": "odpoczynek i sekrety"
+    },
+    "houseN": "{n}. dom",
+    "fromAsc": "Domy liczymy od Twojego Ascendentu, znak po znaku.",
+    "fromSun": "Bez godziny i miasta urodzenia liczymy domy od znaku Słońca, jak w horoskopach. Dodaj je, a policzymy od Ascendentu.",
+    "addTime": "Dodaj godzinę i miasto",
+    "ring": "Koło dwunastu domów"
+  },
+  "Chapter": {
+    "metaTitle": "Osiem rozdziałów Wenus: w którym się urodziłaś",
+    "metaDescription": "Wenus krąży dziewiętnaście miesięcy: znika, wraca jako gwiazda poranna, znika i wraca wieczorem. Sprawdź rozdział swoich urodzin i ten dzisiejszy.",
+    "title": "W którym rozdziale Wenus się urodziłaś",
+    "lead": "Obieg Wenus trwa dziewiętnaście miesięcy: znika, wraca o świcie, znowu znika i wraca wieczorem. To osiem rozdziałów, a jeden z nich jest Twój.",
+    "go": "Znajdź mój rozdział",
+    "yours": "Urodziłaś się w rozdziale {n}",
+    "todayT": "Dzisiaj",
+    "today": "Wenus jest w rozdziale {n}, do {date}.",
+    "same": "Wenus jest w Twoim rozdziale właśnie teraz, do {date}. Te tygodnie znasz od urodzenia.",
+    "back": "Twój rozdział wraca od {from} do {to}.",
+    "skyT": "Co widać na niebie",
+    "bornT": "Jeśli się w nim urodziłaś",
+    "styleT": "Jak się ubiera",
+    "nowT": "Kiedy trwa, dla wszystkich",
+    "orbit": "Obieg Wenus wokół Słońca widziany z Ziemi. Dotknij rozdziału.",
+    "sun": "Słońce",
+    "earth": "Ziemia",
+    "you": "Ty",
+    "now": "Dziś",
+    "morning": "gwiazda poranna",
+    "evening": "gwiazda wieczorna",
+    "hidden": "niewidoczna",
+    "dates": "Ten obieg, dzień po dniu",
+    "dMeet": "Spotkanie ze Słońcem",
+    "dWest": "Najwyżej o świcie",
+    "dBehind": "Za Słońcem",
+    "dEast": "Najwyżej wieczorem",
+    "dNext": "Nowe spotkanie, nowy obieg",
+    "note": "Daty liczymy z prawdziwego położenia planet. Dni, w których Wenus znika i wraca, zależą trochę od miejsca i pogody.",
+    "ch": {
+      "1": {
+        "name": "W sercu Słońca",
+        "sky": "Wenus przechodzi między nami a Słońcem. Przez kilka dni nikt jej nie widzi.",
+        "born": "Kochasz całą sobą albo wcale. Zmieniasz się od środka, a inni zauważają to dopiero później.",
+        "style": "Jedna rzecz blisko skóry, której nikt nie zna: jedwabna podszewka, medalion, zapach.",
+        "now": "Nie decyduj i nie kupuj na zapas. Zapytaj siebie, czego naprawdę chcesz."
+      },
+      "2": {
+        "name": "Odrodzenie",
+        "sky": "Wraca tuż przed świtem, nisko na wschodzie, z każdym rankiem jaśniejsza.",
+        "born": "Zakochujesz się od razu i mówisz to pierwsza. Umiesz zaczynać od nowa jak mało kto.",
+        "style": "Świeże i odważne: czerwona szminka do białej koszuli, buty, w których można biec.",
+        "now": "Dobry czas na pierwsze kroki, nowe włosy i wiadomość, którą odkładasz."
+      },
+      "3": {
+        "name": "Gwiazda poranna",
+        "sky": "Świeci wysoko przed wschodem Słońca, jaśniejsza niż wszystko oprócz Księżyca.",
+        "born": "Wiesz, czego chcesz, i idziesz po to. W miłości wolisz prawdę niż spokój.",
+        "style": "Czyste linie i jeden mocny akcent: marynarka z ramionami, pasek, złota bransoleta.",
+        "now": "Proś, negocjuj, pokazuj się. To, co teraz powiesz jasno, zostanie."
+      },
+      "4": {
+        "name": "Długa droga",
+        "sky": "Co rano trochę niżej, aż zniknie w blasku Słońca.",
+        "born": "Jesteś wierna i cierpliwa. Pytasz, co ma sens, i zostajesz przy tym, co je ma.",
+        "style": "Rzeczy, które znasz od lat: dobry płaszcz, miękka torba, sweter naprawiony dwa razy.",
+        "now": "Wybieraj mniej i lepiej. Kończ to, co zaczęłaś o świcie."
+      },
+      "5": {
+        "name": "Za Słońcem",
+        "sky": "Jest po drugiej stronie Słońca i przez ponad dwa miesiące jej nie widać.",
+        "born": "Twój urok działa w ciszy. Czujesz ludzi bez słów i potrzebujesz czasu dla siebie.",
+        "style": "Miękko i ton w ton: kaszmir, satyna bez połysku, kolory tej samej rodziny.",
+        "now": "Dbaj, naprawiaj, układaj. To, co przygotujesz teraz, zobaczą wszyscy wieczorem."
+      },
+      "6": {
+        "name": "Powrót",
+        "sky": "Pojawia się po zachodzie, nisko na zachodzie, na kilka minut. Potem coraz dłużej.",
+        "born": "Lubisz poznawać ludzi powoli. Miłość zaczyna się u Ciebie od rozmowy i od stołu.",
+        "style": "Zmierzch: śliwka, granat, kolczyki, które łapią światło świec.",
+        "now": "Dzwoń do ludzi, zapraszaj, wracaj do miejsc, które lubiłaś."
+      },
+      "7": {
+        "name": "Gwiazda wieczorna",
+        "sky": "Pierwsza na wieczornym niebie, wysoko i długo po zachodzie Słońca.",
+        "born": "Wiesz, jak sprawić, by ludzie poczuli się dobrze. Lubisz piękno, które się dzieli.",
+        "style": "Na wieczór: aksamit, dekolt na plecach, jeden duży kamień.",
+        "now": "Świętuj. Dobry czas na przyjęcia, randki i wspólne zakupy."
+      },
+      "8": {
+        "name": "Zejście",
+        "sky": "Jest najjaśniejsza, potem szybko opada i zawraca. Wkrótce zniknie.",
+        "born": "Umiesz odchodzić z klasą i widzisz, co ludzie ukrywają. Nic płytkiego Cię nie trzyma.",
+        "style": "Zdejmij jedną ozdobę przed wyjściem. Czerń, skóra, rzecz po kimś, kogo kochałaś.",
+        "now": "Oddaj, sprzedaj, wybacz. Lekka szafa, lekka głowa."
+      }
+    }
+  },
+  "JupiterYear": {
+    "metaTitle": "Twój Jowisz w tym roku: gdzie przynosi szczęście",
+    "metaDescription": "Przez którą część Twojego życia przechodzi Jowisz, do kiedy i w jakie dni. Z datami liczonymi dla Ciebie.",
+    "title": "Twój Jowisz w tym roku",
+    "lead": "Jowisz spędza w każdym znaku około roku. Tam, gdzie przechodzi, robi się więcej miejsca. Zobacz, którą część Twojego życia teraz otwiera i do kiedy.",
+    "go": "Pokaż, gdzie jest mój Jowisz",
+    "until": "Jowisz idzie przez Twój {n}. dom do {date}.",
+    "luckT": "Co się otwiera",
+    "doT": "Jedna rzecz do zrobienia",
+    "path": "Jego droga przez najbliższe miesiące",
+    "stay": "od {from} do {to}",
+    "backTo": "wraca na chwilę",
+    "rxT": "Kiedy się cofa",
+    "rx": "Od {from} do {to} Jowisz się cofa. Szczęście nie znika: masz czas, by poprawić, dokończyć i wybrać.",
+    "daysT": "Twoje dni z Jowiszem",
+    "daysX": "Kiedy dotyka miejsca planety z dnia Twoich urodzin.",
+    "noDays": "W najbliższych miesiącach nie dotyka żadnej z Twoich planet: liczy się dom.",
+    "good": {
+      "Sun": "Widać Cię. Poproś, przedstaw się, zgłoś.",
+      "Moon": "Lekko w domu i w sercu. Dobry dzień dla bliskich.",
+      "Mercury": "Dobre wiadomości, podpisy, egzaminy.",
+      "Venus": "Miłość, spotkania, piękne znaleziska.",
+      "Mars": "Masz siłę. Zacznij to, czego się bałaś."
+    },
+    "much": "Dużo naraz: uważaj na wydatki i obietnice.",
+    "retT": "Powrót Jowisza",
+    "ret": "Co dwanaście lat Jowisz wraca tam, gdzie był w dniu Twoich urodzin. U Ciebie: {date}. Wtedy zaczyna się nowy krąg i dobrze jest zażyczyć sobie czegoś dużego.",
+    "luck": {
+      "1": "Patrzą na Ciebie przychylnie. Łatwiej zacząć od nowa, zmienić styl, wejść do obcego pokoju i czuć się u siebie.",
+      "2": "Pieniądze płyną łatwiej, ale też łatwiej je wydać. To dobry rok, by podnieść cenę swojej pracy.",
+      "3": "Telefon dzwoni, uczysz się szybko, jedna rozmowa otwiera następną. Szczęście mieszka blisko, na Twojej ulicy.",
+      "4": "Dom się powiększa: przeprowadzka, remont, nowa osoba przy stole. Rodzina pomaga bardziej niż zwykle.",
+      "5": "Rok na miłość, zabawę i dzieci, także te z papieru i farby. Podobasz się, bo się cieszysz.",
+      "6": "Praca układa się lepiej, ciało słucha. Małe nawyki dają teraz duży wynik.",
+      "7": "Spotykasz właściwych ludzi. Związki rosną albo stają się poważne, wspólnicy dotrzymują słowa.",
+      "8": "Pomoc przychodzi od innych: spadek, zwrot, kredyt na dobrych warunkach. Bliskość staje się głębsza.",
+      "9": "To dom samego Jowisza. Podróże, studia, wydawnictwa, daleka miłość: świat robi się większy.",
+      "10": "Zauważają Twoją pracę. Awans, nowa rola, nazwisko wypowiadane w dobrym miejscu.",
+      "11": "Przyjaciele przynoszą okazje. To, o czym marzysz od dawna, znajduje swoich ludzi.",
+      "12": "Szczęście pracuje po cichu. Rok na odpoczynek, zamknięcie starych spraw i dobre sny."
+    },
+    "do": {
+      "1": "Zrób nowe zdjęcie i ubierz się tak, jak chcesz być zapamiętana.",
+      "2": "Kup jedną rzecz na lata zamiast pięciu na sezon.",
+      "3": "Zapisz się na ten kurs i odezwij do sąsiadki.",
+      "4": "Wybierz jeden pokój i zrób w nim miejsce na nowe.",
+      "5": "Raz w tygodniu rób coś tylko dla przyjemności.",
+      "6": "Umów badania i ruszaj się dwadzieścia minut dziennie.",
+      "7": "Powiedz głośno, czego chcesz od drugiej osoby.",
+      "8": "Uporządkuj wspólne pieniądze i dokumenty.",
+      "9": "Kup bilet albo złóż papiery. Najpierw data, potem reszta.",
+      "10": "Poproś o to, na co zapracowałaś, na piśmie.",
+      "11": "Zbierz trzy osoby wokół jednego pomysłu.",
+      "12": "Raz w tygodniu wieczór bez telefonu."
+    }
+  },
+  "EmptyHouses": {
+    "metaTitle": "Puste domy w horoskopie: dlaczego nic nie brakuje",
+    "metaDescription": "Dziesięć planet i dwanaście domów: jakiś zawsze zostaje pusty. Zobacz swoje, kto nimi rządzi i kiedy odwiedza je Wenus.",
+    "title": "Puste domy",
+    "lead": "Planet jest dziesięć, domów dwanaście: u każdej z nas kilka zostaje pustych. Niczego w nich nie brakuje. Życie toczy się tam spokojnie, a klucze ma planeta, która danym domem rządzi.",
+    "go": "Znajdź moje puste domy",
+    "count": "{n, plural, one {# pusty dom z dwunastu} few {# puste domy z dwunastu} other {# pustych domów z dwunastu}}",
+    "usual": "Tak jest prawie u wszystkich: planety lubią się gromadzić.",
+    "keys": "Klucze ma {planet}. Mieszka w Twoim {n}. domu.",
+    "road": "Gdy chcesz ruszyć tę część życia, zacznij {via}.",
+    "venus": "Wenus zagląda tu od {from} do {to}.",
+    "venusNow": "Wenus jest tu teraz, do {to}.",
+    "fullT": "Domy zamieszkane",
+    "fullX": "Tu dzieje się najwięcej i tu uczysz się na żywo.",
+    "lives": "{list}",
+    "whyT": "Pytania, które zadajecie",
+    "q1": "Pusty siódmy dom oznacza, że nie wyjdę za mąż?",
+    "a1": "Nie. Oznacza, że związek nie jest dla Ciebie polem bitwy. Jak kochasz, mówi Wenus i planeta, która rządzi siódmym domem.",
+    "q2": "Czy pusty dom kiedyś się zapełni?",
+    "a2": "Tak, na jakiś czas. Planety na niebie przechodzą przez wszystkie domy: Słońce co roku na miesiąc, Wenus na kilka tygodni.",
+    "calm": {
+      "1": "Nie musisz się nikomu przedstawiać na nowo: jesteś, jaka jesteś, i to widać.",
+      "2": "Pieniądze są narzędziem, nie tematem. Wiesz, ile Ci wystarcza.",
+      "3": "Mówisz wtedy, kiedy masz coś do powiedzenia. Drobne sprawy załatwiają się same.",
+      "4": "Dom jest po prostu domem. Nie musisz do niego uciekać ani z niego.",
+      "5": "Bawisz się bez planu. Romans i zabawa nie muszą nic znaczyć, żeby były dobre.",
+      "6": "Rutyna Cię nie męczy i nie pochłania. Robisz swoje i idziesz dalej.",
+      "7": "Możesz być z kimś i możesz być sama. Związek nie jest Twoim egzaminem.",
+      "8": "Nie szukasz dramatów. Zaufanie przychodzi powoli i zostaje.",
+      "9": "Świat Cię ciekawi, ale nie musisz go gonić. Wierzysz w to, co sprawdziłaś.",
+      "10": "Kariera jest środkiem do życia, nie życiem. Tytuły na drzwiach Cię nie ruszają.",
+      "11": "Masz kilka osób, nie tłum. Plany robisz z tymi, którzy zostają.",
+      "12": "Śpisz i zapominasz. Dawne sprawy rzadko pukają nocą."
+    },
+    "via": {
+      "1": "od siebie: od tego, jak wchodzisz i co masz na sobie",
+      "2": "od pieniędzy i od tego, ile jesteś warta",
+      "3": "od rozmowy, telefonu, krótkiej wiadomości",
+      "4": "od domu i od rodziny",
+      "5": "od tego, co sprawia Ci radość",
+      "6": "od porządku w ciągu dnia i od ciała",
+      "7": "od drugiej osoby",
+      "8": "od szczerości, także w sprawach pieniędzy",
+      "9": "od wyjazdu, książki albo nauki",
+      "10": "od pracy i od tego, z czego Cię znają",
+      "11": "od przyjaciółki i wspólnego planu",
+      "12": "od ciszy i snu"
+    }
+  },
+  "ChartRuler": {
+    "metaTitle": "Twoja planeta przewodnia: kto prowadzi Twój horoskop",
+    "metaDescription": "Planeta, która rządzi Twoim Ascendentem: jaka jest, w którym domu mieszka i jak Cię ubiera.",
+    "title": "Twoja planeta przewodnia",
+    "lead": "Znakiem, który wschodził, gdy się urodziłaś, rządzi jedna planeta. To ona Cię prowadzi. Zobacz, jaka jest, gdzie mieszka i jak Cię ubiera.",
+    "go": "Kto mnie prowadzi?",
+    "byAsc": "Twój Ascendent jest w znaku {sign}. Prowadzi Cię:",
+    "bySun": "Twoje Słońce jest w znaku {sign}. Prowadzi Cię:",
+    "lives": "Mieszka w Twoim {n}. domu",
+    "inSign": "Mówi językiem {sign}",
+    "whoT": "Jaka jest",
+    "dressT": "Jak Cię ubiera",
+    "fabrics": "Materiały",
+    "day": "Jej dzień",
+    "metal": "Metal",
+    "nowT": "Dzisiaj",
+    "now": "Dziś jest w znaku {sign}, w Twoim {n}. domu.",
+    "nowRx": "Idzie teraz wstecz: dobry czas, by wrócić do rozpoczętych spraw.",
+    "modern": {
+      "scorpio": "Współczesna astrologia dodaje Skorpionowi Plutona.",
+      "aquarius": "Współczesna astrologia dodaje Wodnikowi Urana.",
+      "pisces": "Współczesna astrologia dodaje Rybom Neptuna."
+    },
+    "allT": "Siedmiu przewodników",
+    "rules": "Prowadzi Ascendent w znaku {signs}",
+    "who": {
+      "Sun": "Idziesz tam, gdzie jest światło. Potrzebujesz robić rzeczy po swojemu i podpisywać je własnym imieniem.",
+      "Moon": "Prowadzi Cię nastrój, i to dobrze: wyczuwasz ludzi i miejsca, zanim ktoś coś powie.",
+      "Mercury": "Prowadzi Cię ciekawość. Uczysz się w biegu, łączysz ludzi i zawsze masz drugie pytanie.",
+      "Venus": "Prowadzi Cię smak. Szukasz zgody, piękna i ludzi, przy których można odetchnąć.",
+      "Mars": "Prowadzi Cię ruch. Najpierw robisz, potem tłumaczysz, a strach działa na Ciebie jak zaproszenie.",
+      "Jupiter": "Prowadzi Cię szeroki widok. Wierzysz, że się uda, i dlatego udaje się częściej.",
+      "Saturn": "Prowadzi Cię czas. Budujesz powoli, dotrzymujesz słowa i z każdym rokiem jest Ci lżej."
+    },
+    "dress": {
+      "Sun": "Jeden mocny punkt: złoto przy twarzy, ciepły kolor, rzecz, o którą pytają.",
+      "Moon": "Miękko i warstwami. Ubrania, które pamiętają: sweter mamy, sznur pereł, jedwab.",
+      "Mercury": "Dużo detali, mało wagi: druk, okulary, chusta, torba na wszystko.",
+      "Venus": "Proporcje i dotyk. Dobrze skrojona sukienka, zgaszony róż, buty zrobione ręcznie.",
+      "Mars": "Ostro i wygodnie: skóra, pasek, czerwień, but, który słychać.",
+      "Jupiter": "Szeroko: długi płaszcz, duży pierścień, rzecz przywieziona z daleka.",
+      "Saturn": "Mało i na lata: ciemna wełna, dobry zegarek, płaszcz po babci."
+    },
+    "place": {
+      "1": "Prowadzi Cię prosto do siebie. Nie potrzebujesz pozwolenia, żeby zacząć.",
+      "2": "Prowadzi Cię przez to, co umiesz i ile to jest warte. Lubisz mieć własne.",
+      "3": "Prowadzi Cię przez słowa: piszesz, uczysz, opowiadasz, łączysz.",
+      "4": "Prowadzi Cię do korzeni. Dom i rodzina to Twój punkt wyjścia i powrotu.",
+      "5": "Prowadzi Cię przez radość: twórczość, romans, dzieci, scenę.",
+      "6": "Prowadzi Cię przez pracę rąk i codzienną troskę. Umiesz naprawiać.",
+      "7": "Prowadzi Cię przez drugą osobę. Rośniesz w parze, w duecie, przy stole rozmów.",
+      "8": "Prowadzi Cię w głąb. Tam, gdzie inni zmieniają temat, Ty zadajesz pytanie.",
+      "9": "Prowadzi Cię daleko: w podróż, na studia, do innego języka.",
+      "10": "Prowadzi Cię na widok. Praca i nazwisko mają dla Ciebie znaczenie.",
+      "11": "Prowadzi Cię między ludzi. Twoje pomysły potrzebują grupy.",
+      "12": "Prowadzi Cię do środka. Potrzebujesz ciszy, snu i czasu bez świadków."
+    },
+    "speaks": {
+      "aries": "szybko i wprost",
+      "taurus": "spokojnie, przez zmysły",
+      "gemini": "lekko, w kilku językach naraz",
+      "cancer": "czule, przez pamięć",
+      "leo": "ciepło i z gestem",
+      "virgo": "dokładnie, przez drobiazgi",
+      "libra": "uprzejmie, szukając równowagi",
+      "scorpio": "mało słów, dużo znaczenia",
+      "sagittarius": "z humorem i rozmachem",
+      "capricorn": "rzeczowo, z planem",
+      "aquarius": "po swojemu, trochę z przyszłości",
+      "pisces": "obrazami i muzyką"
+    }
+  },
+  "Sidereal": {
+    "metaTitle": "Wenus syderyczna: Twój znak w astrologii indyjskiej",
+    "metaDescription": "W Indiach zodiak liczy się od gwiazd, a nie od równonocy. Zobacz, w którym znaku jest tam Twoja Wenus, jej dom księżycowy i skąd bierze się różnica.",
+    "title": "Twoja Wenus w Indiach",
+    "lead": "Astrologia indyjska liczy zodiak od gwiazd, zachodnia od wiosennej równonocy. Dziś dzielą je dwadzieścia cztery stopnie, więc Twoja Wenus może tam mieć inny znak.",
+    "go": "Pokaż mi moją Wenus",
+    "moved": "U nas {west}, w Indiach {east}",
+    "same": "{east} w obu światach",
+    "movedX": "Twoja Wenus stoi na {deg}° znaku, a przesunięcie wynosi {gap}°: dlatego cofa się do poprzedniego.",
+    "sameX": "Twoja Wenus stoi na {deg}° znaku, dalej niż przesunięcie ({gap}°): zostaje na miejscu. Zdarza się to jednej osobie na pięć.",
+    "ring": "Dwa zodiaki na jednym kole: na zewnątrz zachodni, w środku indyjski.",
+    "west": "Zachód",
+    "india": "Indie",
+    "readT": "Jak czyta ją astrologia indyjska",
+    "readX": "Wenus nazywa się tam Śukra: jasna. Rządzi miłością, sztuką, perfumami i diamentem.",
+    "houseT": "Jej dom księżycowy",
+    "houseX": "Indie dzielą niebo na dwadzieścia siedem domów, po jednym na każdą noc Księżyca.",
+    "venusIn": "Wenus: {name}",
+    "moonIn": "Księżyc: {name}",
+    "symbol": "Symbol: {x}",
+    "moonNo": "Bez godziny urodzenia dom Księżyca może się różnić o jeden.",
+    "whyT": "Skąd ta różnica",
+    "why1": "Oś Ziemi kołysze się powoli jak bąk. Punkt wiosennej równonocy przesuwa się przez to względem gwiazd o jeden stopień na siedemdziesiąt dwa lata.",
+    "why2": "Około roku 285 oba zodiaki się pokrywały. Od tamtej pory Zachód idzie za porami roku, a Indie za gwiazdami.",
+    "whichT": "Który jest prawdziwy?",
+    "which": "Oba, każdy we własnym języku. Nie mieszaj ich w jednym czytaniu. W House of Venus ubrania i raporty idą za zodiakiem zachodnim.",
+    "ayan": "Przesunięcie Lahiri, najczęściej używane w Indiach.",
+    "read": {
+      "aries": "Kochasz szybko i odważnie, a potem uczysz się cierpliwości. Dobrze Ci w rzeczach, które coś zaczynają.",
+      "taurus": "To jej własny znak. Zmysły, wygoda, głos i dobre jedzenie: przyciągasz spokojem.",
+      "gemini": "Uwodzisz rozmową. Masz dwa gusta naraz i umiesz je połączyć.",
+      "cancer": "Kochasz opieką. Piękno znajdujesz w domu, w wodzie, w starych zdjęciach.",
+      "leo": "Miłość lubi u Ciebie scenę. Hojna, dumna, wierna tym, którzy klaszczą szczerze.",
+      "virgo": "Tradycja mówi, że tu Wenus jest skromna: kochasz czynem, wybierasz uważnie, widzisz każdą fałdkę.",
+      "libra": "Drugi jej własny znak. Równowaga, wdzięk, sztuka rozmowy: ludzie przy Tobie łagodnieją.",
+      "scorpio": "Uczucia jak rzeka pod ziemią. Kochasz mocno i nie zapominasz.",
+      "sagittarius": "Kochasz wolność i prawdę. Pociągają Cię nauczyciele, podróżni i rzeczy z daleka.",
+      "capricorn": "Miłość dojrzewa z czasem. Szanujesz to, co trwa, także w szafie.",
+      "aquarius": "Przyjaźń przychodzi przed miłością. Styl masz osobny i trochę wyprzedzasz modę.",
+      "pisces": "Tu Wenus jest w swoim wywyższeniu: czułość bez granic, muzyka, wyobraźnia, współczucie."
+    },
+    "m": {
+      "0": {
+        "n": "Aświni",
+        "s": "głowa konia",
+        "x": "szybki początek, dłonie, które leczą"
+      },
+      "1": {
+        "n": "Bharani",
+        "s": "łono",
+        "x": "siła, by nosić i urodzić coś nowego"
+      },
+      "2": {
+        "n": "Krittika",
+        "s": "ostrze",
+        "x": "cięcie, które oczyszcza"
+      },
+      "3": {
+        "n": "Rohini",
+        "s": "wóz",
+        "x": "uroda, płodność, ulubienica Księżyca"
+      },
+      "4": {
+        "n": "Mrigaśira",
+        "s": "głowa jelenia",
+        "x": "łagodne szukanie"
+      },
+      "5": {
+        "n": "Ardra",
+        "s": "łza",
+        "x": "burza, po której widać lepiej"
+      },
+      "6": {
+        "n": "Punarvasu",
+        "s": "kołczan",
+        "x": "powrót światła i rzeczy zgubionych"
+      },
+      "7": {
+        "n": "Puszja",
+        "s": "kwiat",
+        "x": "karmienie, opieka, dobry znak na zakupy"
+      },
+      "8": {
+        "n": "Aślesza",
+        "s": "zwinięty wąż",
+        "x": "przenikliwość i uścisk"
+      },
+      "9": {
+        "n": "Magha",
+        "s": "tron",
+        "x": "przodkowie, godność, rzeczy po rodzinie"
+      },
+      "10": {
+        "n": "Purwa Phalguni",
+        "s": "hamak",
+        "x": "odpoczynek, miłość, sztuka"
+      },
+      "11": {
+        "n": "Uttara Phalguni",
+        "s": "łoże",
+        "x": "umowa dotrzymana, przyjaźń"
+      },
+      "12": {
+        "n": "Hasta",
+        "s": "dłoń",
+        "x": "zręczność, szycie, rzemiosło"
+      },
+      "13": {
+        "n": "Czitra",
+        "s": "klejnot",
+        "x": "piękno, które ktoś zrobił"
+      },
+      "14": {
+        "n": "Swati",
+        "s": "młody pęd na wietrze",
+        "x": "wolność, giętkość"
+      },
+      "15": {
+        "n": "Wiśakha",
+        "s": "brama triumfalna",
+        "x": "cel i wytrwałość"
+      },
+      "16": {
+        "n": "Anuradha",
+        "s": "lotos",
+        "x": "oddanie, przyjaźń na odległość"
+      },
+      "17": {
+        "n": "Dźjesztha",
+        "s": "kolczyk",
+        "x": "starszeństwo, odwaga, talizman"
+      },
+      "18": {
+        "n": "Mula",
+        "s": "korzenie",
+        "x": "pytanie do końca"
+      },
+      "19": {
+        "n": "Purwa Aszadha",
+        "s": "wachlarz",
+        "x": "świeżość, wiara w siebie"
+      },
+      "20": {
+        "n": "Uttara Aszadha",
+        "s": "kieł słonia",
+        "x": "zwycięstwo, które trwa"
+      },
+      "21": {
+        "n": "Śrawana",
+        "s": "ucho",
+        "x": "słuchanie, opowieści"
+      },
+      "22": {
+        "n": "Dhaniszta",
+        "s": "bęben",
+        "x": "rytm, dostatek"
+      },
+      "23": {
+        "n": "Śatabhisza",
+        "s": "pusty krąg",
+        "x": "tajemnica, leczenie"
+      },
+      "24": {
+        "n": "Purwa Bhadrapada",
+        "s": "dwie twarze",
+        "x": "żar, przemiana"
+      },
+      "25": {
+        "n": "Uttara Bhadrapada",
+        "s": "wąż z głębin",
+        "x": "spokój, mądrość, deszcz"
+      },
+      "26": {
+        "n": "Rewati",
+        "s": "ryba",
+        "x": "bezpieczna podróż, czułość"
+      }
+    }
+  },
+  "Tonight": {
+    "metaTitle": "Co widać dziś na niebie z Twojego miasta",
+    "metaDescription": "Planety widoczne dziś gołym okiem: o której, w którym kierunku i jak wysoko. Policzone dla Twojego miasta.",
+    "title": "Co widzę dziś wieczorem",
+    "lead": "Planety, które zobaczysz gołym okiem ze swojego miasta: o której, w którym kierunku i jak wysoko.",
+    "city": "Twoje miasto",
+    "cityPh": "Zacznij pisać…",
+    "cityNo": "Nie znaleziono miasta.",
+    "noCity": "Nie udało się odczytać miasta. Spróbuj jeszcze raz.",
+    "night": "Noc od {from} do {to}, {day}",
+    "time": "Godzina",
+    "at": "Godzina {time}",
+    "nowB": "Teraz",
+    "sky": "Niebo o godzinie {time}: {list}",
+    "skyNone": "Niebo o godzinie {time}: teraz żadnej planety.",
+    "seenT": "{n, plural, one {Dziś w nocy widać jedną} few {Dziś w nocy widać #} other {Dziś w nocy widać #}}",
+    "fromTo": "od {from} do {to}",
+    "allNight": "całą noc, od {from} do {to}",
+    "best": "Najlepiej o {time}: patrz na {dir}, {high}.",
+    "show": "Pokaż na niebie",
+    "high": {
+      "low": "tuż nad horyzontem",
+      "fists": "{n, plural, one {jedną pięść nad horyzontem} few {# pięści nad horyzontem} other {# pięści nad horyzontem}}",
+      "top": "prawie nad głową"
+    },
+    "fist": "Pięść wyciągniętej ręki zasłania około dziesięciu stopni nieba: tak mierzysz wysokość bez przyrządów.",
+    "hiddenT": "Dziś ich nie zobaczysz",
+    "hidden": "{list}. Są zbyt blisko Słońca albo pod horyzontem.",
+    "noneT": "Dziś w nocy żadnej planety",
+    "none": "Wszystkie są za blisko Słońca. Zajrzyj za kilka dni.",
+    "whiteT": "Tu Słońce dziś nie zachodzi albo nie wschodzi",
+    "white": "W tym miejscu nie ma dziś zwykłej nocy. Wybierz inne miasto.",
+    "moon": "Tarcza oświetlona w {n}%.",
+    "clear": "Potrzebujesz tylko czystego nieba i pięciu minut, by oczy przywykły do ciemności.",
+    "dome": "Otwórz planetarium",
+    "busy": "Liczymy noc…",
+    "dir": {
+      "N": "północ",
+      "NE": "północny wschód",
+      "E": "wschód",
+      "SE": "południowy wschód",
+      "S": "południe",
+      "SW": "południowy zachód",
+      "W": "zachód",
+      "NW": "północny zachód"
+    },
+    "ax": {
+      "N": "Pn",
+      "E": "Wsch",
+      "S": "Pd",
+      "W": "Zach"
+    },
+    "look": {
+      "Moon": "Znajdziesz go od razu. W jego pobliżu słabsze gwiazdy znikają.",
+      "Mercury": "Mały i nieśmiały, nisko nad horyzontem. Kto go zobaczy, ma szczęście: wielu nie widzi go nigdy.",
+      "Venus": "Najjaśniejszy punkt na niebie. Białe, spokojne światło, które nie migocze.",
+      "Mars": "Rdzawy, stały ogień. Odróżnisz go od gwiazd po kolorze.",
+      "Jupiter": "Mocne kremowe światło, jaśniejsze od każdej gwiazdy. W lornetce widać cztery księżyce.",
+      "Saturn": "Żółtawy i cichy, nie migocze. Pierścienie pokaże dopiero mały teleskop."
+    }
+  },
+  "TransitDiary": {
+    "metaTitle": "Dziennik tranzytów: które planety naprawdę Cię poruszają",
+    "metaDescription": "Zapisz, jak minął dzień, a my dodamy niebo. Po kilku tygodniach zobaczysz, które planety zmieniają Twoje dni.",
+    "title": "Dziennik tranzytów",
+    "lead": "Ty piszesz, jak minął dzień. My dodajemy planety, które tego dnia dotykały Twojego horoskopu. Po kilku tygodniach widać, które naprawdę Cię poruszają, a które możesz pominąć.",
+    "go": "Zacznij dziennik",
+    "howT": "Jak minął dzień?",
+    "day": "Dzień",
+    "today": "Dziś",
+    "note": "Jedno zdanie, jeśli chcesz",
+    "notePh": "Na przykład: rozmowa, która mnie uspokoiła",
+    "save": "Zapisz dzień",
+    "change": "Zapisz zmiany",
+    "saved": "Zapisane.",
+    "pick": "Wybierz, jak minął dzień.",
+    "skyT": "Niebo nad Tobą tego dnia",
+    "calm": "Żadna planeta nie dotyka tego dnia Twojego horoskopu. Dzień tylko Twój.",
+    "after": "Najpierw napisz, jak minął dzień, potem zajrzyj w niebo: tak wynik jest uczciwszy.",
+    "show": "Pokaż niebo tego dnia",
+    "findT": "Planety, które Cię poruszają",
+    "wait": "{left, plural, one {Jeszcze jeden dzień do pierwszych wyników.} few {Jeszcze # dni do pierwszych wyników.} other {Jeszcze # dni do pierwszych wyników.}}",
+    "waitX": "Po trzech miesiącach obraz jest wiarygodny. Nie musisz pisać codziennie.",
+    "up": "lepsze dni niż zwykle",
+    "down": "trudniejsze dni niż zwykle",
+    "flat": "prawie bez różnicy",
+    "days": "{n, plural, one {# dzień} few {# dni} other {# dni}}",
+    "top": "Najbardziej porusza Cię {planet}.",
+    "quiet": "Na razie żadna planeta się nie wyróżnia. To też jest odpowiedź.",
+    "fair": "To średnia Twoich dni, nie prawo. Pytanie jest Twoje, planety tylko pomagają patrzeć.",
+    "listT": "Twoje dni",
+    "edit": "Zmień",
+    "more": "Pokaż wszystkie ({n})",
+    "hit": "{planet}: {angle} {point}",
+    "mood": {
+      "1": "ciężko",
+      "2": "pod górę",
+      "3": "zwykle",
+      "4": "dobrze",
+      "5": "pięknie"
+    },
+    "angle": {
+      "0": "koniunkcja z",
+      "60": "sekstyl z",
+      "90": "kwadratura z",
+      "120": "trygon z",
+      "180": "opozycja z"
+    },
+    "point": {
+      "Sun": "Twoim Słońcem",
+      "Moon": "Twoim Księżycem",
+      "Mercury": "Twoim Merkurym",
+      "Venus": "Twoją Wenus",
+      "Mars": "Twoim Marsem",
+      "Asc": "Twoim Ascendentem"
+    }
+  },
+  "Goddesses": {
+    "metaTitle": "Wenus świata: dziesięć bogiń miłości i ich mity",
+    "metaDescription": "Inanna, Hathor, Afrodyta, Freja, Lakszmi, Oszun i inne: skąd są, co się o nich opowiada, ich symbole i kolory.",
+    "title": "Wenus świata",
+    "lead": "Każdy lud, który patrzył w niebo, dał miłości imię. Oto dziesięć: ich historia, znaki i kolory, które możesz dziś założyć.",
+    "yoursT": "Która jest Ci najbliższa?",
+    "yoursX": "Dotknij znaku swojej Wenus. To nasza zabawa, nie dawna tradycja.",
+    "yours": "Wenus w znaku {sign}: {name}",
+    "go": "Przeczytaj jej historię",
+    "signs": "Jej znaki",
+    "colours": "Jej kolory",
+    "wear": "Załóż ją dziś",
+    "index": "Boginie po kolei",
+    "ladaT": "A w Polsce?",
+    "lada": "W piętnastowiecznych zapiskach pojawia się Łada, a późniejsi pisarze zrobili z niej boginię miłości. Dziś historycy sądzą, że to raczej refren wiosennych pieśni. Miłość miała tu głos, zanim dostała twarz.",
+    "live": "Oszun i Lakszmi mają dziś miliony wiernych: opowiadamy o nich z szacunkiem.",
+    "g": {
+      "inanna": {
+        "n": "Inanna",
+        "where": "Sumer, około 5000 lat temu",
+        "who": "Pani nieba, miłości i wojny. Sumerowie widzieli ją w planecie Wenus.",
+        "myth": "Zeszła do świata umarłych przez siedem bram i przy każdej oddała jedną rzecz: koronę, naszyjnik, szatę. Stanęła naga i wróciła, odzyskując wszystko po drodze. Tak planeta Wenus znika z nieba i wraca.",
+        "signs": "ośmioramienna gwiazda, lew, lapis lazuli",
+        "wear": "Jedna rzecz, którą zdejmujesz ostatnią: naszyjnik z niebieskich kamieni na nagiej skórze.",
+        "col": "lapis, złoto, ochra"
+      },
+      "hathor": {
+        "n": "Hathor",
+        "where": "Egipt, świątynia w Denderze",
+        "who": "Złota. Pani tańca, muzyki, perfum i makijażu.",
+        "myth": "Kiedy jej ojciec Re obraził się na bogów i położył na plecach, nic nie mogło go poruszyć. Przyszła Hathor, zatańczyła i rozśmieszyła go. Wstał, a słońce ruszyło dalej.",
+        "signs": "krowie rogi z tarczą słońca, grzechotka sistrum, lustro, turkus",
+        "wear": "Czarna kreska na powiece i coś, co dźwięczy, gdy idziesz.",
+        "col": "turkus, złoto, malachit"
+      },
+      "astarte": {
+        "n": "Asztarte",
+        "where": "Fenicja: Sydon, Tyr, Byblos",
+        "who": "Bogini miłości i żeglarzy. Podróżowała na dziobach statków.",
+        "myth": "Niewiele jej mitów przetrwało, za to znamy jej drogę. Fenicjanie zawieźli ją na Cypr, na Maltę i do Kartaginy razem z purpurą, najdroższą barwą świata. Na Cyprze spotkała Greków i stała się po trosze Afrodytą.",
+        "signs": "półksiężyc i gwiazda, gołębica, statek",
+        "wear": "Coś przywiezionego z podróży i odrobina purpury.",
+        "col": "purpura, morska zieleń, piasek"
+      },
+      "aphrodite": {
+        "n": "Afrodyta",
+        "where": "Grecja, Pafos na Cyprze",
+        "who": "Zrodzona z morskiej piany. Nawet bogowie nie umieli jej odmówić.",
+        "myth": "Nosiła haftowaną przepaskę, w której mieszkały czułość, pragnienie i słodkie słowa. W Iliadzie pożycza ją od niej Hera, by oczarować Zeusa. To chyba pierwsza pożyczona rzecz w historii mody.",
+        "signs": "muszla, róża, mirt, gołębica",
+        "wear": "Pasek albo szarfa, które robią całą sukienkę. I pożycz coś przyjaciółce.",
+        "col": "perłowy róż, piana, koral"
+      },
+      "turan": {
+        "n": "Turan",
+        "where": "Etruria, Vulci, ponad 2500 lat temu",
+        "who": "Etruska pani miłości. Jej imię znaczy tyle co „pani”.",
+        "myth": "Etruski dostawały na ślub lustra z brązu, a na odwrocie często była ona: młoda, ze skrzydłami, w otoczeniu swoich panien. Jedna z nich, Tusna, była łabędziem. Lipiec nosił jej imię.",
+        "signs": "lustro z brązu, łabędź, gołębica",
+        "wear": "Stare lusterko w torebce i kolczyki z granulowanego złota.",
+        "col": "brąz, biel łabędzia, terakota"
+      },
+      "venus": {
+        "n": "Wenus",
+        "where": "Rzym, od ogrodów do Cezara",
+        "who": "Najpierw opiekowała się ogrodami, potem miłością, w końcu całym Rzymem.",
+        "myth": "Rzymianie uważali ją za matkę Eneasza, więc za własną prababkę. Cezar zbudował jej świątynię i ofiarował pancerz z brytyjskich pereł. Od niej ma imię planeta, a kwiecień był jej miesiącem.",
+        "signs": "mirt, róża, perły",
+        "wear": "Perły na co dzień: do dżinsów, do białej koszuli, do swetra.",
+        "col": "mirtowa zieleń, perła, róża"
+      },
+      "lakshmi": {
+        "n": "Lakszmi",
+        "where": "Indie, czczona do dziś",
+        "who": "Przynosi dostatek, piękno i dobry los. Przychodzi tam, gdzie jest czysto i jasno.",
+        "myth": "Bogowie i demony ubijali razem ocean mleka. Z fal wyszły skarby, a na końcu ona, na kwiecie lotosu, z girlandą w dłoni, i sama wybrała męża: Wisznu. W święto Diwali zapala się lampki, żeby trafiła do domu.",
+        "signs": "lotos, monety, słonie, sowa",
+        "wear": "Czerwień ze złotą nitką i porządek w szafie: ona to lubi.",
+        "col": "czerwień, złoto, róż lotosu"
+      },
+      "freyja": {
+        "n": "Freja",
+        "where": "Skandynawia, czasy wikingów",
+        "who": "Pani miłości, złota i czarów. Jeździ wozem zaprzężonym w koty.",
+        "myth": "Miała naszyjnik Brisingamen, dzieło czterech krasnoludów, i płaszcz z sokolich piór, w którym latała między światami. Gdy mąż wyruszył daleko, szukała go wszędzie i płakała złotem.",
+        "signs": "naszyjnik, koty, sokole pióra, bursztyn",
+        "wear": "Naszyjnik, o którym się mówi, i ciepły płaszcz. Bursztyn, jeśli jesteś znad Bałtyku.",
+        "col": "bursztyn, złoto, lodowy błękit"
+      },
+      "oshun": {
+        "n": "Oszun",
+        "where": "Joruba, Nigeria, czczona do dziś",
+        "who": "Jest rzeką: słodka woda, miód, śmiech i macierzyństwo.",
+        "myth": "Gdy bogowie urządzali świat, nie zaprosili jej do rady. Rzeki wyschły i nic im się nie udawało. Zrozumieli dopiero wtedy: przeprosili, poprosili ją o pomoc, i woda wróciła. Jej święty gaj w Osogbo jest na liście UNESCO.",
+        "signs": "rzeka, lustro, wachlarz, miód, mosiądz",
+        "wear": "Żółty, który uśmiecha się pierwszy, i pięć cienkich bransolet.",
+        "col": "miodowa żółć, mosiądz, rzeczna zieleń"
+      },
+      "xochiquetzal": {
+        "n": "Xochiquetzal",
+        "where": "Meksyk, lud Nahua",
+        "who": "„Kwiat o cennych piórach”: miłość, kwiaty i praca rąk.",
+        "myth": "Nauczyła kobiety prząść i tkać, dlatego hafciarki i tkaczki miały w niej swoją opiekunkę. Chodziła w towarzystwie motyli i ptaków, a w jej święto rzemieślnicy przynosili narzędzia i kwiaty.",
+        "signs": "aksamitka, motyl, wrzeciono",
+        "wear": "Ręczny haft, nawet mały. Rzecz, którą ktoś zrobił palcami.",
+        "col": "pomarańcz aksamitki, fuksja, zieleń kwezala"
+      }
+    }
+  },
+  "SeasonChange": {
+    "metaTitle": "Zmiana szafy z Wenus: co zostawić, naprawić i oddać",
+    "metaDescription": "Cztery razy w roku: trzy pytania na każdą rzecz, dobre dni ubywającego Księżyca i rady, jak przechować ubrania.",
+    "title": "Zmiana szafy z Wenus",
+    "lead": "Cztery razy w roku wyjmujesz wszystko i pytasz każdą rzecz, czy zostaje. Trzy pytania na sztukę, a na końcu wiesz, co nosić, co naprawić i co oddać dalej.",
+    "now": "{season} {year}",
+    "until": "Do {date}",
+    "addT": "Weź jedną rzecz do ręki",
+    "kindT": "Co to jest?",
+    "name": "Jak ją poznasz?",
+    "namePh": "np. zielony płaszcz babci",
+    "q": {
+      "worn": "Miałaś ją na sobie w ostatnim roku?",
+      "good": "Jest w dobrym stanie?",
+      "love": "Jest jeszcze o Tobie?"
+    },
+    "yes": "Tak",
+    "no": "Nie",
+    "put": "Zdecyduj",
+    "answer": "Odpowiedz na trzy pytania.",
+    "pickKind": "Wybierz, co to jest.",
+    "v": {
+      "keep": {
+        "n": "Zostaje",
+        "d": "Kochasz ją, nosisz, jest w porządku. Nic więcej nie trzeba."
+      },
+      "front": {
+        "n": "Na przód",
+        "d": "Podoba Ci się, a czeka. Powieś ją z przodu i załóż do {date}. Jeśli się nie uda, masz odpowiedź."
+      },
+      "mend": {
+        "n": "Do naprawy",
+        "d": "Warto ją uratować. Zapisz, co trzeba zrobić, i umów krawcową w tym tygodniu."
+      },
+      "house": {
+        "n": "Dla kogoś innego",
+        "d": "Jest dobra, ale już nie Twoja. Zaproponuj ją domowi: ocenimy ją i damy Ci kredyt w butiku.",
+        "off": "Jest dobra, ale już nie Twoja. Podaruj ją komuś, kto się nią ucieszy."
+      },
+      "go": {
+        "n": "Żegnaj",
+        "d": "Zrobiła swoje. Podziękuj, odetnij guziki i oddaj materiał do recyklingu."
+      }
+    },
+    "rail": "Twoja szafa tego sezonu",
+    "railX": "{n, plural, one {# rzecz} few {# rzeczy} other {# rzeczy}}",
+    "empty": "Drążek jest pusty. Zacznij od rzeczy, której nie jesteś pewna.",
+    "next": "Następna rzecz",
+    "remove": "Usuń",
+    "toHouse": "Zaproponuj domowi",
+    "toMend": "Jak naprawiamy i dbamy",
+    "toStain": "Pierwsza pomoc na plamy",
+    "beforeT": "Poprzednim razem",
+    "before": "Na przód powiesiłaś: {list}. Założyłaś je? Jeśli nie, dziś pożegnaj się bez żalu.",
+    "whenT": "Dobre dni na porządki",
+    "when": "Od {from} do {to} Księżyc ubywa: to, co wtedy oddajesz, łatwiej puścić.",
+    "whenNow": "Księżyc ubywa do {to}: dobry czas, by zacząć od razu.",
+    "venusT": "Wenus w tym sezonie",
+    "venusX": "Idzie przez kolejne znaki i o co innego pyta Twoją szafę.",
+    "storeT": "Zanim schowasz",
+    "in": "Wyjmij",
+    "out": "Schowaj",
+    "s": {
+      "1": "Wiosna",
+      "2": "Lato",
+      "3": "Jesień",
+      "4": "Zima"
+    },
+    "bring": {
+      "1": "Trencz, bawełna, jasne jeansy, półbuty, jedwabna chustka.",
+      "2": "Len, sukienki, sandały, kapelusz, kostium kąpielowy.",
+      "3": "Wełna, swetry, marynarki, botki, skórzana torba.",
+      "4": "Ciężki płaszcz, kaszmir, aksamit, ciepłe buty, rękawiczki."
+    },
+    "away": {
+      "1": "Ciężkie płaszcze, grubą wełnę, futra, kozaki.",
+      "2": "Swetry, marynarki, rajstopy, trencz.",
+      "3": "Len, sandały, stroje kąpielowe, słomkowe torby.",
+      "4": "Lekkie sukienki, jasne buty, cienką bawełnę."
+    },
+    "tip": {
+      "1": "Wypierz wszystko: mole jedzą plamy, nie wełnę.",
+      "2": "Dzianiny składaj, płaszcze wieszaj na szerokich wieszakach.",
+      "3": "Cedr i lawenda pomagają, folia szkodzi: ubrania muszą oddychać.",
+      "4": "Do butów i torebek włóż papier, metalowe części owiń osobno."
+    },
+    "venus": {
+      "aries": "Co jest za ciasne dla Twojego kroku? Zostaw to, w czym można biec.",
+      "taurus": "Dotknij wszystkiego. Zostaje to, co przyjemne dla skóry.",
+      "gemini": "Połącz inaczej: trzy nowe zestawy ze starych rzeczy.",
+      "cancer": "Rzeczy z pamięcią do osobnego pudełka, nie na drążek.",
+      "leo": "Która rzecz Cię rozświetla? Powieś ją pośrodku.",
+      "virgo": "Guziki, szwy, zmechacenia: tydzień na drobne naprawy.",
+      "libra": "Czy to do siebie pasuje? Zostaw kolory, które się lubią.",
+      "scorpio": "Oddaj to, co przypomina kogoś, kogo już nie ma w Twoim życiu.",
+      "sagittarius": "Zrób miejsce na podróż: mniej rzeczy, każda na trzy okazje.",
+      "capricorn": "Jakość ponad ilość. Zapytaj, co przetrwa pięć lat.",
+      "aquarius": "Zostaw jedną rzecz dziwną, taką, której nikt nie ma.",
+      "pisces": "Miękkie, płynne, wygodne. Oddaj to, co uwiera."
     }
   }
 }

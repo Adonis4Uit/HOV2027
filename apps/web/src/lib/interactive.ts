@@ -179,6 +179,15 @@ seasonSpread|3d tool|tap type|tarot|season-spread app-season
 numberDiary|tool|type tap|numbers|number-diary app-numbers numerology#angel app-oracle#angel
 twelveMonths|tool|birth save|matrix|matrix#months app-months
 moonSign|tool|birth tap save|sky|moon moon-sign app-moon
+tonightSky|tool|tap type live|sky|tonight app-tonight
+jupiterYear|tool|birth live|sky|jupiter app-jupiter
+chartRuler|tool|birth|sky|ruler app-ruler
+emptyHouses|tool|birth tap|sky|empty-houses app-empty
+siderealVenus|tool|birth|sky|sidereal app-sidereal
+transitDiary|tool|birth tap type save|sky|transit-diary app-transits
+venusChapter|tool|birth tap|venus|venus-chapter app-chapter
+venusGoddesses|tool|tap birth|venus|venus-goddesses app-goddesses
+seasonChange|tool|tap type save live|venus|venus-season app-change
 planetReturns|tool|birth live|sky|returns app-returns
 lilithChiron|tool|birth tap|sky|lilith app-lilith
 chineseVenus|tool|birth tap|sky|chinese app-animal

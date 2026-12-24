@@ -6774,6 +6774,42 @@
         "stains": {
           "t": "Pronto soccorso macchie",
           "s": "I passi giusti per macchia e tessuto"
+        },
+        "tonight": {
+          "t": "Che cosa si vede stasera",
+          "s": "I pianeti sopra la tua città, ora e direzione."
+        },
+        "jupiter": {
+          "t": "Il tuo Giove quest'anno",
+          "s": "Dove porta fortuna e fino a quando."
+        },
+        "ruler": {
+          "t": "Il tuo pianeta guida",
+          "s": "Chi ti guida e come ti veste."
+        },
+        "empty": {
+          "t": "Le case vuote",
+          "s": "Non manca niente: guarda chi tiene le chiavi."
+        },
+        "sidereal": {
+          "t": "La tua Venere in India",
+          "s": "Il tuo segno in India e perché è diverso."
+        },
+        "transits": {
+          "t": "Il diario dei transiti",
+          "s": "Quali pianeti ti toccano davvero."
+        },
+        "chapter": {
+          "t": "Gli otto capitoli di Venere",
+          "s": "Sei nata alla sua alba o al tramonto?"
+        },
+        "goddesses": {
+          "t": "Le Veneri del mondo",
+          "s": "Inanna, Freyja, Lakshmi: miti e colori."
+        },
+        "change": {
+          "t": "Il cambio di stagione con Venere",
+          "s": "Che cosa resta, che cosa va rammendato."
         }
       }
     },
@@ -9513,6 +9549,42 @@
       "stains": {
         "n": "Pronto soccorso macchie",
         "d": "La macchia e il tessuto: i passi giusti."
+      },
+      "tonight": {
+        "n": "Che cosa si vede stasera",
+        "d": "I pianeti sopra la tua città, ora e direzione."
+      },
+      "jupiter": {
+        "n": "Il tuo Giove quest'anno",
+        "d": "Dove porta fortuna e fino a quando."
+      },
+      "ruler": {
+        "n": "Il tuo pianeta guida",
+        "d": "Chi ti guida e come ti veste."
+      },
+      "emptyHouses": {
+        "n": "Le case vuote",
+        "d": "Non manca niente: guarda chi tiene le chiavi."
+      },
+      "sidereal": {
+        "n": "La tua Venere in India",
+        "d": "Il tuo segno in India e perché è diverso."
+      },
+      "transitDiary": {
+        "n": "Il diario dei transiti",
+        "d": "Quali pianeti ti toccano davvero."
+      },
+      "venusChapter": {
+        "n": "Gli otto capitoli di Venere",
+        "d": "Sei nata alla sua alba o al tramonto?"
+      },
+      "goddesses": {
+        "n": "Le Veneri del mondo",
+        "d": "Inanna, Freyja, Lakshmi: miti e colori."
+      },
+      "seasonChange": {
+        "n": "Il cambio di stagione con Venere",
+        "d": "Che cosa resta, che cosa va rammendato."
       }
     },
     "next": "Continua da qui"
@@ -17423,6 +17495,811 @@
       "wetFur": "Bagnarla fino alla pelle. Quando asciuga diventa rigida e si strappa.",
       "beads": "Alcol, aceto e calore vicino alle paillettes. Perdono il colore e si piegano.",
       "hotWax": "Raschiare la cera calda. Si spalma e basta."
+    }
+  },
+  "Skies": {
+    "planet": {
+      "Sun": "Sole",
+      "Moon": "Luna",
+      "Mercury": "Mercurio",
+      "Venus": "Venere",
+      "Mars": "Marte",
+      "Jupiter": "Giove",
+      "Saturn": "Saturno",
+      "Uranus": "Urano",
+      "Neptune": "Nettuno",
+      "Pluto": "Plutone"
+    },
+    "house": {
+      "1": "tu e la tua immagine",
+      "2": "soldi e quello che vale",
+      "3": "parole e città",
+      "4": "casa e famiglia",
+      "5": "amore e piacere",
+      "6": "ogni giorno e salute",
+      "7": "coppia e accordi",
+      "8": "intimità e soldi condivisi",
+      "9": "viaggi e studio",
+      "10": "lavoro e nome",
+      "11": "amiche e progetti",
+      "12": "riposo e segreti"
+    },
+    "houseN": "Casa {n}",
+    "fromAsc": "Contiamo le case dal tuo Ascendente, segno per segno.",
+    "fromSun": "Senza ora e città di nascita contiamo le case dal segno del Sole, come negli oroscopi. Se le aggiungi, partiamo dal tuo Ascendente.",
+    "addTime": "Aggiungi ora e città",
+    "ring": "La ruota delle dodici case"
+  },
+  "Chapter": {
+    "metaTitle": "Gli otto capitoli di Venere: in quale sei nata",
+    "metaDescription": "Venere fa un giro di diciannove mesi: sparisce, torna all'alba, sparisce ancora e torna la sera. Trova il capitolo della tua nascita e quello di oggi.",
+    "title": "In che capitolo di Venere sei nata",
+    "lead": "Venere impiega diciannove mesi a fare il giro: sparisce, torna all'alba, sparisce di nuovo e torna la sera. Sono otto capitoli, e uno è tuo.",
+    "go": "Trova il mio capitolo",
+    "yours": "Sei nata nel capitolo {n}",
+    "todayT": "Oggi",
+    "today": "Venere è nel capitolo {n}, fino al {date}.",
+    "same": "Venere è nel tuo capitolo proprio adesso, fino al {date}. Queste settimane le conosci da quando sei nata.",
+    "back": "Il tuo capitolo torna dal {from} al {to}.",
+    "skyT": "Che cosa si vede in cielo",
+    "bornT": "Se ci sei nata",
+    "styleT": "Come si veste",
+    "nowT": "Mentre dura, per tutte",
+    "orbit": "Il giro di Venere intorno al Sole, visto dalla Terra. Tocca un capitolo.",
+    "sun": "Sole",
+    "earth": "Terra",
+    "you": "Tu",
+    "now": "Oggi",
+    "morning": "stella del mattino",
+    "evening": "stella della sera",
+    "hidden": "nascosta",
+    "dates": "Questo giro, giorno per giorno",
+    "dMeet": "Incontra il Sole",
+    "dWest": "Più alta all'alba",
+    "dBehind": "Dietro il Sole",
+    "dEast": "Più alta la sera",
+    "dNext": "Nuovo incontro, nuovo giro",
+    "note": "Le date vengono dalle posizioni vere dei pianeti. I giorni in cui sparisce e torna cambiano un po' con il posto e il tempo.",
+    "ch": {
+      "1": {
+        "name": "Nel cuore del Sole",
+        "sky": "Venere passa fra noi e il Sole. Per qualche giorno nessuno la vede.",
+        "born": "Ami con tutta te stessa oppure per niente. Cambi da dentro, e gli altri se ne accorgono solo dopo.",
+        "style": "Una cosa vicina alla pelle che nessuno sa: una fodera di seta, un medaglione, un profumo.",
+        "now": "Non decidere e non fare scorte. Chiediti che cosa vuoi davvero."
+      },
+      "2": {
+        "name": "La rinascita",
+        "sky": "Torna poco prima dell'alba, bassa a est, ogni mattina più luminosa.",
+        "born": "Ti innamori subito e lo dici per prima. Sai ricominciare come poche.",
+        "style": "Fresco e audace: rossetto rosso con la camicia bianca, scarpe con cui si può correre.",
+        "now": "Buon momento per i primi passi, i capelli nuovi e il messaggio che rimandi."
+      },
+      "3": {
+        "name": "La stella del mattino",
+        "sky": "Brilla alta prima del sole, più luminosa di tutto tranne la Luna.",
+        "born": "Sai che cosa vuoi e vai a prendertelo. In amore preferisci la verità alla quiete.",
+        "style": "Linee pulite e un accento forte: giacca con le spalle, cintura, bracciale d'oro.",
+        "now": "Chiedi, tratta, fatti vedere. Quello che adesso dici chiaro resta."
+      },
+      "4": {
+        "name": "La strada lunga",
+        "sky": "Ogni mattina un po' più bassa, finché si perde nella luce del Sole.",
+        "born": "Sei leale e paziente. Ti chiedi che cosa ha senso, e resti con quello che ce l'ha.",
+        "style": "Cose che conosci da anni: un buon cappotto, una borsa morbida, un maglione rammendato due volte.",
+        "now": "Scegli meno e meglio. Finisci quello che hai cominciato all'alba."
+      },
+      "5": {
+        "name": "Dietro il Sole",
+        "sky": "È dall'altra parte del Sole e per più di due mesi non si vede.",
+        "born": "Il tuo fascino lavora in silenzio. Senti le persone senza parole e hai bisogno di tempo tuo.",
+        "style": "Morbido, tono su tono: cashmere, raso opaco, colori della stessa famiglia.",
+        "now": "Cura, ripara, metti in ordine. Quello che prepari adesso lo vedranno tutti la sera."
+      },
+      "6": {
+        "name": "Il ritorno",
+        "sky": "Ricompare dopo il tramonto, bassa a ovest, per qualche minuto. Poi sempre più a lungo.",
+        "born": "Ti piace conoscere le persone piano. Per te l'amore comincia da una chiacchierata e da una tavola.",
+        "style": "Il crepuscolo: prugna, blu notte, orecchini che prendono la luce delle candele.",
+        "now": "Chiama, invita, torna nei posti che ti piacevano."
+      },
+      "7": {
+        "name": "La stella della sera",
+        "sky": "La prima nel cielo della sera, alta, a lungo dopo il tramonto.",
+        "born": "Sai far stare bene le persone. Ti piace la bellezza che si divide con qualcuno.",
+        "style": "Da sera: velluto, schiena scoperta, una sola pietra grande.",
+        "now": "Festeggia. Buon momento per cene, appuntamenti e acquisti insieme."
+      },
+      "8": {
+        "name": "La discesa",
+        "sky": "È al massimo della luce, poi scende in fretta e torna indietro. Presto sparirà.",
+        "born": "Sai andartene con classe e vedi quello che gli altri nascondono. Niente di superficiale ti trattiene.",
+        "style": "Togli un ornamento prima di uscire. Nero, pelle, qualcosa di una persona amata.",
+        "now": "Dai via, vendi, perdona. Armadio leggero, testa leggera."
+      }
+    }
+  },
+  "JupiterYear": {
+    "metaTitle": "Il tuo Giove quest'anno: dove porta fortuna",
+    "metaDescription": "Quale parte della tua vita attraversa Giove, fino a quando e in quali giorni. Con le date calcolate per te.",
+    "title": "Il tuo Giove quest'anno",
+    "lead": "Giove resta in ogni segno circa un anno. Dove passa, si fa più spazio. Guarda quale parte della tua vita apre adesso e fino a quando.",
+    "go": "Mostrami il mio Giove",
+    "until": "Giove attraversa la tua casa {n} fino al {date}.",
+    "luckT": "Che cosa si apre",
+    "doT": "Una cosa da fare",
+    "path": "La sua strada nei prossimi mesi",
+    "stay": "dal {from} al {to}",
+    "backTo": "torna per un po'",
+    "rxT": "Quando torna indietro",
+    "rx": "Dal {from} al {to} Giove torna indietro. La fortuna non sparisce: hai tempo per correggere, finire e scegliere.",
+    "daysT": "I tuoi giorni con Giove",
+    "daysX": "Quando tocca il posto di un pianeta del giorno in cui sei nata.",
+    "noDays": "Nei prossimi mesi non tocca nessuno dei tuoi pianeti: conta la casa.",
+    "good": {
+      "Sun": "Ti vedono. Chiedi, presentati, candidati.",
+      "Moon": "Leggera in casa e nel cuore. Buon giorno per i tuoi.",
+      "Mercury": "Buone notizie, firme, esami.",
+      "Venus": "Amore, incontri, ritrovamenti belli.",
+      "Mars": "Hai forza. Comincia quello che ti faceva paura."
+    },
+    "much": "Tutto insieme: attenta a spese e promesse.",
+    "retT": "Il ritorno di Giove",
+    "ret": "Ogni dodici anni Giove torna dov'era quando sei nata. Per te: {date}. Comincia un giro nuovo, ed è il momento di un desiderio grande.",
+    "luck": {
+      "1": "Ti guardano con simpatia. È più facile ricominciare, cambiare stile, entrare in una stanza di sconosciuti e sentirti a casa.",
+      "2": "I soldi arrivano più facilmente, e più facilmente escono. Buon anno per alzare il prezzo del tuo lavoro.",
+      "3": "Il telefono suona, impari in fretta, una chiacchierata ne apre un'altra. La fortuna abita vicino, nella tua via.",
+      "4": "La casa si allarga: un trasloco, dei lavori, una persona nuova a tavola. La famiglia aiuta più del solito.",
+      "5": "Anno di amore, gioco e figli, anche quelli di carta e colore. Piaci perché ti diverti.",
+      "6": "Il lavoro gira meglio, il corpo ti ascolta. Le piccole abitudini adesso danno grandi risultati.",
+      "7": "Incontri le persone giuste. Le coppie crescono o diventano serie, i soci mantengono la parola.",
+      "8": "L'aiuto arriva dagli altri: un'eredità, un rimborso, un prestito a buone condizioni. L'intimità si fa più profonda.",
+      "9": "È la casa di Giove. Viaggi, studi, libri, amori lontani: il mondo diventa più grande.",
+      "10": "Il tuo lavoro si nota. Una promozione, un ruolo nuovo, il tuo nome detto nel posto giusto.",
+      "11": "Le amicizie portano occasioni. Quello che sogni da anni trova le sue persone.",
+      "12": "La fortuna lavora in silenzio. Anno per riposare, chiudere vecchie faccende e dormire bene."
+    },
+    "do": {
+      "1": "Fatti una foto nuova, vestita come vuoi essere ricordata.",
+      "2": "Compra una cosa che duri anni invece di cinque per una stagione.",
+      "3": "Iscriviti a quel corso e parla con la vicina.",
+      "4": "Scegli una stanza e facci spazio per il nuovo.",
+      "5": "Una volta a settimana fai qualcosa solo per piacere.",
+      "6": "Prenota le visite e muoviti venti minuti al giorno.",
+      "7": "Di' ad alta voce che cosa vuoi dall'altra persona.",
+      "8": "Metti in ordine soldi e carte in comune.",
+      "9": "Compra il biglietto o manda la domanda. Prima la data, poi il resto.",
+      "10": "Chiedi per iscritto quello che ti sei guadagnata.",
+      "11": "Riunisci tre persone intorno a un'idea.",
+      "12": "Una sera a settimana senza telefono."
+    }
+  },
+  "EmptyHouses": {
+    "metaTitle": "Case vuote nel tema natale: perché non manca niente",
+    "metaDescription": "Dieci pianeti e dodici case: qualcuna resta sempre vuota. Guarda le tue, chi le governa e quando ci passa Venere.",
+    "title": "Le case vuote",
+    "lead": "I pianeti sono dieci, le case dodici: a ognuna di noi ne resta vuota qualcuna. Non manca niente. Lì la vita scorre tranquilla, e le chiavi le tiene il pianeta che governa quella casa.",
+    "go": "Trova le mie case vuote",
+    "count": "{n, plural, one {# casa vuota su dodici} other {# case vuote su dodici}}",
+    "usual": "È così per quasi tutte: ai pianeti piace stare in compagnia.",
+    "keys": "Le chiavi le tiene {planet}, che abita nella tua casa {n}.",
+    "road": "Quando vuoi muovere questa parte della vita, comincia {via}.",
+    "venus": "Venere ci passa dal {from} al {to}.",
+    "venusNow": "Venere è qui adesso, fino al {to}.",
+    "fullT": "Le case abitate",
+    "fullX": "Qui succede di più, e qui impari vivendo.",
+    "lives": "{list}",
+    "whyT": "Le domande di sempre",
+    "q1": "Se la settima casa è vuota non mi sposerò?",
+    "a1": "No. Vuol dire che la coppia per te non è un campo di battaglia. Come ami lo dicono Venere e il pianeta che governa la settima.",
+    "q2": "Una casa vuota si riempie mai?",
+    "a2": "Sì, per un po'. I pianeti in cielo attraversano tutte le case: il Sole un mese all'anno, Venere qualche settimana.",
+    "calm": {
+      "1": "Non devi ripresentarti a nessuno: sei quella che sei, e si vede.",
+      "2": "I soldi sono uno strumento, non un argomento. Sai quanto ti basta.",
+      "3": "Parli quando hai qualcosa da dire. Le piccole faccende si sistemano da sole.",
+      "4": "La casa è casa e basta. Non devi rifugiartici né scapparne.",
+      "5": "Ti diverti senza programma. Un flirt o un gioco possono essere belli senza voler dire niente.",
+      "6": "La routine non ti stanca e non ti divora. Fai la tua parte e vai avanti.",
+      "7": "Puoi stare con qualcuno e puoi stare da sola. La coppia non è il tuo esame.",
+      "8": "Non cerchi drammi. La fiducia arriva piano e resta.",
+      "9": "Il mondo ti incuriosisce, ma non devi inseguirlo. Credi a quello che hai provato.",
+      "10": "Il lavoro serve a vivere, non è la vita. I titoli sulla porta non ti fanno effetto.",
+      "11": "Hai poche persone, non una folla. I progetti li fai con chi resta.",
+      "12": "Dormi e dimentichi. Le vecchie storie bussano di rado, di notte."
+    },
+    "via": {
+      "1": "da te: da come entri e da che cosa indossi",
+      "2": "dai soldi e da quanto vali",
+      "3": "da una chiacchierata, una telefonata, un messaggio",
+      "4": "da casa e dalla famiglia",
+      "5": "da quello che ti dà gioia",
+      "6": "dall'ordine della giornata e dal corpo",
+      "7": "dall'altra persona",
+      "8": "dalla sincerità, anche sui soldi",
+      "9": "da un viaggio, un libro o un corso",
+      "10": "dal lavoro e da ciò per cui ti conoscono",
+      "11": "da un'amica e da un progetto comune",
+      "12": "dal silenzio e dal sonno"
+    }
+  },
+  "ChartRuler": {
+    "metaTitle": "Il tuo pianeta guida: chi conduce il tuo tema",
+    "metaDescription": "Il pianeta che governa il tuo Ascendente: com'è, in quale casa abita e come ti veste.",
+    "title": "Il tuo pianeta guida",
+    "lead": "Il segno che sorgeva quando sei nata ha un pianeta che lo governa, ed è lui a condurti. Guarda com'è, dove abita e come ti veste.",
+    "go": "Chi mi guida?",
+    "byAsc": "Il tuo Ascendente è in {sign}. Ti guida:",
+    "bySun": "Il tuo Sole è in {sign}. Ti guida:",
+    "lives": "Abita nella tua casa {n}",
+    "inSign": "Parla la lingua del segno: {sign}",
+    "whoT": "Com'è",
+    "dressT": "Come ti veste",
+    "fabrics": "Materiali",
+    "day": "Il suo giorno",
+    "metal": "Metallo",
+    "nowT": "Oggi",
+    "now": "Oggi è in {sign}, nella tua casa {n}.",
+    "nowRx": "Adesso torna indietro: buon momento per riprendere le cose cominciate.",
+    "modern": {
+      "scorpio": "L'astrologia moderna dà allo Scorpione anche Plutone.",
+      "aquarius": "L'astrologia moderna dà all'Acquario anche Urano.",
+      "pisces": "L'astrologia moderna dà ai Pesci anche Nettuno."
+    },
+    "allT": "Le sette guide",
+    "rules": "Guida l'Ascendente in {signs}",
+    "who": {
+      "Sun": "Vai dove c'è luce. Hai bisogno di fare le cose a modo tuo e di firmarle con il tuo nome.",
+      "Moon": "Ti guida l'umore, ed è un bene: senti le persone e i posti prima che qualcuno parli.",
+      "Mercury": "Ti guida la curiosità. Impari di corsa, metti in contatto le persone e hai sempre una seconda domanda.",
+      "Venus": "Ti guida il gusto. Cerchi armonia, bellezza e persone con cui si respira bene.",
+      "Mars": "Ti guida il movimento. Prima fai e poi spieghi, e la paura per te è un invito.",
+      "Jupiter": "Ti guida lo sguardo largo. Credi che andrà bene, e per questo va bene più spesso.",
+      "Saturn": "Ti guida il tempo. Costruisci piano, mantieni la parola, e ogni anno è più leggero."
+    },
+    "dress": {
+      "Sun": "Un punto forte: oro vicino al viso, un colore caldo, il capo di cui ti chiedono.",
+      "Moon": "Morbido, a strati. Vestiti che ricordano: il maglione di tua madre, un filo di perle, la seta.",
+      "Mercury": "Tanti dettagli, poco peso: una stampa, gli occhiali, un foulard, una borsa per tutto.",
+      "Venus": "Proporzioni e tatto. Un abito ben tagliato, un rosa spento, scarpe fatte a mano.",
+      "Mars": "Netto e comodo: pelle, cintura, rosso, un tacco che si sente.",
+      "Jupiter": "In grande: cappotto lungo, anello importante, qualcosa portato da lontano.",
+      "Saturn": "Poche cose, per anni: lana scura, un buon orologio, il cappotto della nonna."
+    },
+    "place": {
+      "1": "Ti porta dritta a te. Non ti serve il permesso per cominciare.",
+      "2": "Ti porta attraverso quello che sai fare e quanto vale. Ti piace avere del tuo.",
+      "3": "Ti porta attraverso le parole: scrivi, insegni, racconti, metti in contatto.",
+      "4": "Ti porta alle radici. Casa e famiglia sono il punto da cui parti e a cui torni.",
+      "5": "Ti porta attraverso la gioia: creare, amare, i figli, un palco.",
+      "6": "Ti porta attraverso il lavoro delle mani e la cura di ogni giorno. Sai riparare.",
+      "7": "Ti porta attraverso l'altra persona. Cresci in coppia, in due, a una tavola dove si parla.",
+      "8": "Ti porta in profondità. Dove gli altri cambiano discorso, tu fai la domanda.",
+      "9": "Ti porta lontano: un viaggio, uno studio, un'altra lingua.",
+      "10": "Ti porta dove ti vedono. Il lavoro e il tuo nome per te contano.",
+      "11": "Ti porta fra le persone. Le tue idee hanno bisogno di un gruppo.",
+      "12": "Ti porta dentro. Hai bisogno di silenzio, sonno e tempo senza testimoni."
+    },
+    "speaks": {
+      "aries": "veloce e diretto",
+      "taurus": "con calma, attraverso i sensi",
+      "gemini": "leggero, in più lingue insieme",
+      "cancer": "con tenerezza, attraverso i ricordi",
+      "leo": "caldo, con un gesto",
+      "virgo": "preciso, attraverso i particolari",
+      "libra": "gentile, in cerca di equilibrio",
+      "scorpio": "poche parole, molto significato",
+      "sagittarius": "con umorismo e respiro largo",
+      "capricorn": "concreto, con un piano",
+      "aquarius": "a modo suo, un po' dal futuro",
+      "pisces": "per immagini e musica"
+    }
+  },
+  "Sidereal": {
+    "metaTitle": "Venere siderale: il tuo segno nell'astrologia indiana",
+    "metaDescription": "In India lo zodiaco si conta dalle stelle, non dall'equinozio. Guarda in che segno è lì la tua Venere, la sua dimora lunare e perché i due cieli sono diversi.",
+    "title": "La tua Venere in India",
+    "lead": "L'astrologia indiana conta lo zodiaco dalle stelle, quella occidentale dall'equinozio di primavera. Oggi li separano ventiquattro gradi, e lì la tua Venere può avere un altro segno.",
+    "go": "Mostrami la mia Venere",
+    "moved": "Qui {west}, in India {east}",
+    "same": "{east} in tutti e due i mondi",
+    "movedX": "La tua Venere è a {deg}° del segno e lo spostamento è di {gap}°: per questo torna al segno prima.",
+    "sameX": "La tua Venere è a {deg}° del segno, oltre lo spostamento ({gap}°): resta dov'è. Succede a una persona su cinque.",
+    "ring": "Due zodiaci su una ruota: fuori quello occidentale, dentro quello indiano.",
+    "west": "Occidente",
+    "india": "India",
+    "readT": "Come la legge l'astrologia indiana",
+    "readX": "Lì Venere si chiama Shukra, la luminosa. Governa amore, arti, profumi e diamante.",
+    "houseT": "La sua dimora lunare",
+    "houseX": "L'India divide il cielo in ventisette dimore, una per ogni notte della Luna.",
+    "venusIn": "Venere: {name}",
+    "moonIn": "Luna: {name}",
+    "symbol": "Simbolo: {x}",
+    "moonNo": "Senza l'ora di nascita la dimora della Luna può sbagliare di una.",
+    "whyT": "Perché sono diversi",
+    "why1": "L'asse della Terra oscilla piano, come una trottola. Così il punto dell'equinozio scivola rispetto alle stelle di un grado ogni settantadue anni.",
+    "why2": "Intorno al 285 i due zodiaci coincidevano. Da allora l'Occidente segue le stagioni e l'India le stelle.",
+    "whichT": "Qual è quello vero?",
+    "which": "Tutti e due, ognuno nella sua lingua. Non mescolarli nella stessa lettura. Da House of Venus capi e report seguono lo zodiaco occidentale.",
+    "ayan": "Spostamento di Lahiri, il più usato in India.",
+    "read": {
+      "aries": "Ami in fretta e con coraggio, poi impari la pazienza. Ti stanno bene le cose che cominciano qualcosa.",
+      "taurus": "È il suo segno. I sensi, la comodità, la voce, la buona tavola: attiri con la calma.",
+      "gemini": "Seduci parlando. Hai due gusti insieme e sai unirli.",
+      "cancer": "Ami prendendoti cura. Trovi la bellezza in casa, nell'acqua, nelle foto vecchie.",
+      "leo": "In te l'amore vuole un palco. Generosa, fiera, fedele a chi applaude sul serio.",
+      "virgo": "La tradizione dice che qui Venere è modesta: ami con i fatti, scegli con attenzione, vedi ogni piega.",
+      "libra": "L'altro suo segno. Equilibrio, grazia, l'arte di parlare: vicino a te la gente si addolcisce.",
+      "scorpio": "Sentimenti come un fiume sotto terra. Ami forte e non dimentichi.",
+      "sagittarius": "Ami la libertà e la verità. Ti attirano maestri, viaggiatori e cose venute da lontano.",
+      "capricorn": "L'amore matura con il tempo. Rispetti quello che dura, anche nell'armadio.",
+      "aquarius": "L'amicizia viene prima dell'amore. Hai uno stile tuo, un po' in anticipo sulla moda.",
+      "pisces": "Qui Venere è esaltata: tenerezza senza confini, musica, immaginazione, compassione."
+    },
+    "m": {
+      "0": {
+        "n": "Ashwini",
+        "s": "una testa di cavallo",
+        "x": "un inizio veloce, mani che curano"
+      },
+      "1": {
+        "n": "Bharani",
+        "s": "un grembo",
+        "x": "la forza di portare e far nascere"
+      },
+      "2": {
+        "n": "Krittika",
+        "s": "una lama",
+        "x": "il taglio che pulisce"
+      },
+      "3": {
+        "n": "Rohini",
+        "s": "un carro",
+        "x": "bellezza, abbondanza, la preferita della Luna"
+      },
+      "4": {
+        "n": "Mrigashira",
+        "s": "una testa di cervo",
+        "x": "una ricerca gentile"
+      },
+      "5": {
+        "n": "Ardra",
+        "s": "una lacrima",
+        "x": "la tempesta dopo cui si vede meglio"
+      },
+      "6": {
+        "n": "Punarvasu",
+        "s": "una faretra",
+        "x": "il ritorno della luce e delle cose perse"
+      },
+      "7": {
+        "n": "Pushya",
+        "s": "un fiore",
+        "x": "nutrire, curare, buon segno per gli acquisti"
+      },
+      "8": {
+        "n": "Ashlesha",
+        "s": "un serpente arrotolato",
+        "x": "intuito e abbraccio"
+      },
+      "9": {
+        "n": "Magha",
+        "s": "un trono",
+        "x": "antenati, dignità, cose di famiglia"
+      },
+      "10": {
+        "n": "Purva Phalguni",
+        "s": "un'amaca",
+        "x": "riposo, amore, arte"
+      },
+      "11": {
+        "n": "Uttara Phalguni",
+        "s": "un letto",
+        "x": "patto mantenuto, amicizia"
+      },
+      "12": {
+        "n": "Hasta",
+        "s": "una mano",
+        "x": "abilità, cucito, artigianato"
+      },
+      "13": {
+        "n": "Chitra",
+        "s": "un gioiello",
+        "x": "la bellezza fatta da qualcuno"
+      },
+      "14": {
+        "n": "Swati",
+        "s": "un germoglio nel vento",
+        "x": "libertà, flessibilità"
+      },
+      "15": {
+        "n": "Vishakha",
+        "s": "un arco di festa",
+        "x": "una meta e la costanza"
+      },
+      "16": {
+        "n": "Anuradha",
+        "s": "un loto",
+        "x": "dedizione, amicizia da lontano"
+      },
+      "17": {
+        "n": "Jyeshtha",
+        "s": "un orecchino",
+        "x": "anzianità, coraggio, un talismano"
+      },
+      "18": {
+        "n": "Mula",
+        "s": "radici",
+        "x": "la domanda fino in fondo"
+      },
+      "19": {
+        "n": "Purva Ashadha",
+        "s": "un ventaglio",
+        "x": "freschezza, fiducia in te"
+      },
+      "20": {
+        "n": "Uttara Ashadha",
+        "s": "una zanna d'elefante",
+        "x": "una vittoria che dura"
+      },
+      "21": {
+        "n": "Shravana",
+        "s": "un orecchio",
+        "x": "ascolto, racconti"
+      },
+      "22": {
+        "n": "Dhanishta",
+        "s": "un tamburo",
+        "x": "ritmo, abbondanza"
+      },
+      "23": {
+        "n": "Shatabhisha",
+        "s": "un cerchio vuoto",
+        "x": "mistero, cura"
+      },
+      "24": {
+        "n": "Purva Bhadrapada",
+        "s": "due volti",
+        "x": "ardore, cambiamento"
+      },
+      "25": {
+        "n": "Uttara Bhadrapada",
+        "s": "un serpente degli abissi",
+        "x": "calma, saggezza, pioggia"
+      },
+      "26": {
+        "n": "Revati",
+        "s": "un pesce",
+        "x": "viaggio sicuro, tenerezza"
+      }
+    }
+  },
+  "Tonight": {
+    "metaTitle": "Che cosa si vede stasera nel cielo della tua città",
+    "metaDescription": "I pianeti che si vedono stasera a occhio nudo: a che ora, in che direzione e quanto in alto. Calcolato per la tua città.",
+    "title": "Che cosa vedo stasera",
+    "lead": "I pianeti che puoi vedere a occhio nudo dalla tua città: a che ora, in che direzione e quanto in alto.",
+    "city": "La tua città",
+    "cityPh": "Comincia a scrivere…",
+    "cityNo": "Nessuna città trovata.",
+    "noCity": "Non siamo riusciti a leggere la città. Riprova.",
+    "night": "La notte dalle {from} alle {to}, {day}",
+    "time": "Ora",
+    "at": "Ore {time}",
+    "nowB": "Adesso",
+    "sky": "Il cielo alle {time}: {list}",
+    "skyNone": "Il cielo alle {time}: nessun pianeta, adesso.",
+    "seenT": "{n, plural, one {Stanotte se ne vede uno} other {Stanotte se ne vedono #}}",
+    "fromTo": "dalle {from} alle {to}",
+    "allNight": "tutta la notte, dalle {from} alle {to}",
+    "best": "Meglio alle {time}: guarda verso {dir}, {high}.",
+    "show": "Mostramelo nel cielo",
+    "high": {
+      "low": "appena sopra l'orizzonte",
+      "fists": "{n, plural, one {un pugno sopra l'orizzonte} other {# pugni sopra l'orizzonte}}",
+      "top": "quasi sopra la testa"
+    },
+    "fist": "Un pugno con il braccio teso copre circa dieci gradi di cielo: così misuri l'altezza senza strumenti.",
+    "hiddenT": "Stanotte non si vedono",
+    "hidden": "{list}. Sono troppo vicini al Sole o sotto l'orizzonte.",
+    "noneT": "Stanotte nessun pianeta",
+    "none": "Sono tutti troppo vicini al Sole. Riprova fra qualche giorno.",
+    "whiteT": "Qui oggi il Sole non tramonta o non sorge",
+    "white": "In questo posto oggi non c'è una notte normale. Scegli un'altra città.",
+    "moon": "Il disco è illuminato al {n}%.",
+    "clear": "Serve solo un cielo sereno e cinque minuti perché gli occhi si abituino al buio.",
+    "dome": "Apri il planetario",
+    "busy": "Calcoliamo la notte…",
+    "dir": {
+      "N": "nord",
+      "NE": "nord-est",
+      "E": "est",
+      "SE": "sud-est",
+      "S": "sud",
+      "SW": "sud-ovest",
+      "W": "ovest",
+      "NW": "nord-ovest"
+    },
+    "ax": {
+      "N": "N",
+      "E": "E",
+      "S": "S",
+      "W": "O"
+    },
+    "look": {
+      "Moon": "La trovi subito. Vicino a lei le stelle più deboli spariscono.",
+      "Mercury": "Piccolo e timido, basso sull'orizzonte. Vederlo è una fortuna: molti non ci riescono mai.",
+      "Venus": "Il punto più luminoso del cielo. Una luce bianca e ferma, che non trema.",
+      "Mars": "Un fuoco color ruggine, fermo. Lo riconosci dalle stelle per il colore.",
+      "Jupiter": "Una luce crema, forte, più di ogni stella. Con un binocolo si vedono quattro lune.",
+      "Saturn": "Giallino e silenzioso, non trema. Per gli anelli serve un piccolo telescopio."
+    }
+  },
+  "TransitDiary": {
+    "metaTitle": "Diario dei transiti: quali pianeti ti toccano davvero",
+    "metaDescription": "Scrivi com'è andata la giornata, il cielo lo aggiungiamo noi. Dopo qualche settimana vedi quali pianeti cambiano i tuoi giorni.",
+    "title": "Il diario dei transiti",
+    "lead": "Tu scrivi com'è andata la giornata. Noi aggiungiamo i pianeti che quel giorno toccavano la tua carta. Dopo qualche settimana vedi quali ti muovono davvero e quali puoi ignorare.",
+    "go": "Comincia il diario",
+    "howT": "Com'è andata la giornata?",
+    "day": "Giorno",
+    "today": "Oggi",
+    "note": "Una frase, se vuoi",
+    "notePh": "Per esempio: una telefonata che mi ha calmata",
+    "save": "Salva la giornata",
+    "change": "Salva le modifiche",
+    "saved": "Salvato.",
+    "pick": "Scegli com'è andata.",
+    "skyT": "Il cielo su di te quel giorno",
+    "calm": "Quel giorno nessun pianeta tocca la tua carta. Una giornata tutta tua.",
+    "after": "Prima scrivi com'è andata, poi guarda il cielo: così il risultato è più onesto.",
+    "show": "Mostra il cielo di quel giorno",
+    "findT": "I pianeti che ti toccano",
+    "wait": "{left, plural, one {Ancora un giorno per i primi risultati.} other {Ancora # giorni per i primi risultati.}}",
+    "waitX": "Dopo tre mesi il quadro è affidabile. Non serve scrivere ogni giorno.",
+    "up": "giornate migliori del solito",
+    "down": "giornate più dure del solito",
+    "flat": "quasi nessuna differenza",
+    "days": "{n, plural, one {# giorno} other {# giorni}}",
+    "top": "Chi ti muove di più: {planet}.",
+    "quiet": "Per ora nessun pianeta spicca. Anche questa è una risposta.",
+    "fair": "È una media delle tue giornate, non una legge. I pianeti aiutano solo a guardare.",
+    "listT": "Le tue giornate",
+    "edit": "Modifica",
+    "more": "Mostra tutte ({n})",
+    "hit": "{planet}: {angle} {point}",
+    "mood": {
+      "1": "pesante",
+      "2": "in salita",
+      "3": "normale",
+      "4": "buona",
+      "5": "ottima"
+    },
+    "angle": {
+      "0": "congiunzione con",
+      "60": "sestile con",
+      "90": "quadrato con",
+      "120": "trigono con",
+      "180": "opposizione con"
+    },
+    "point": {
+      "Sun": "il tuo Sole",
+      "Moon": "la tua Luna",
+      "Mercury": "il tuo Mercurio",
+      "Venus": "la tua Venere",
+      "Mars": "il tuo Marte",
+      "Asc": "il tuo Ascendente"
+    }
+  },
+  "Goddesses": {
+    "metaTitle": "Le Veneri del mondo: dieci dee dell'amore e i loro miti",
+    "metaDescription": "Inanna, Hathor, Afrodite, Freyja, Lakshmi, Oshun e le altre: da dove vengono, che cosa si racconta, simboli e colori.",
+    "title": "Le Veneri del mondo",
+    "lead": "Ogni popolo che ha guardato il cielo ha dato un nome all'amore. Eccone dieci: la loro storia, i segni e i colori che puoi indossare oggi.",
+    "yoursT": "Qual è la più vicina a te?",
+    "yoursX": "Tocca il segno della tua Venere. È un gioco nostro, non una tradizione antica.",
+    "yours": "Venere in {sign}: {name}",
+    "go": "Leggi la sua storia",
+    "signs": "I suoi segni",
+    "colours": "I suoi colori",
+    "wear": "Portala oggi",
+    "index": "Le dee in ordine",
+    "ladaT": "E in Polonia?",
+    "lada": "In note del Quattrocento compare Łada, e gli scrittori venuti dopo ne hanno fatto una dea dell'amore. Oggi gli storici pensano che fosse piuttosto il ritornello di canti di primavera. Qui l'amore ha avuto una voce prima di un volto.",
+    "live": "Oshun e Lakshmi hanno oggi milioni di fedeli: ne parliamo con rispetto.",
+    "g": {
+      "inanna": {
+        "n": "Inanna",
+        "where": "Sumer, circa 5000 anni fa",
+        "who": "Signora del cielo, dell'amore e della guerra. I Sumeri la vedevano nel pianeta Venere.",
+        "myth": "Scese nel mondo dei morti attraverso sette porte, e a ognuna lasciò una cosa: la corona, la collana, la veste. Arrivò nuda, poi tornò riprendendo tutto lungo la strada. Così il pianeta Venere sparisce e ritorna.",
+        "signs": "stella a otto punte, leone, lapislazzuli",
+        "wear": "L'ultima cosa che ti togli: una collana di pietre blu sulla pelle nuda.",
+        "col": "lapislazzuli, oro, ocra"
+      },
+      "hathor": {
+        "n": "Hathor",
+        "where": "Egitto, tempio di Dendera",
+        "who": "La Dorata. Signora della danza, della musica, dei profumi e del trucco.",
+        "myth": "Quando suo padre Ra si offese con gli dei e si sdraiò sulla schiena, niente riusciva a smuoverlo. Arrivò Hathor, danzò e lo fece ridere. Lui si alzò, e il sole ripartì.",
+        "signs": "corna di mucca con il disco del sole, il sistro, lo specchio, il turchese",
+        "wear": "Una riga nera sulla palpebra e qualcosa che tintinna quando cammini.",
+        "col": "turchese, oro, malachite"
+      },
+      "astarte": {
+        "n": "Astarte",
+        "where": "Fenicia: Sidone, Tiro, Biblo",
+        "who": "Dea dell'amore e dei marinai. Viaggiava sulle prue delle navi.",
+        "myth": "Dei suoi miti resta poco, ma conosciamo la sua rotta. I Fenici la portarono a Cipro, a Malta e a Cartagine insieme alla porpora, il colore più caro del mondo. A Cipro incontrò i Greci e diventò, un po', Afrodite.",
+        "signs": "mezzaluna e stella, colomba, nave",
+        "wear": "Qualcosa portato da un viaggio e un tocco di porpora.",
+        "col": "porpora, verde mare, sabbia"
+      },
+      "aphrodite": {
+        "n": "Afrodite",
+        "where": "Grecia, Pafo a Cipro",
+        "who": "Nata dalla schiuma del mare. Nemmeno gli dei sapevano dirle di no.",
+        "myth": "Portava una fascia ricamata dove abitavano tenerezza, desiderio e parole dolci. Nell'Iliade gliela chiede in prestito Era, per incantare Zeus. Forse è il primo capo prestato della storia della moda.",
+        "signs": "conchiglia, rosa, mirto, colomba",
+        "wear": "Una cintura o una fascia che fa tutto il vestito. E presta qualcosa a un'amica.",
+        "col": "rosa perla, schiuma, corallo"
+      },
+      "turan": {
+        "n": "Turan",
+        "where": "Etruria, Vulci, oltre 2500 anni fa",
+        "who": "La signora etrusca dell'amore. Il suo nome vuol dire più o meno «signora».",
+        "myth": "Le donne etrusche ricevevano per le nozze specchi di bronzo, e sul retro spesso c'era lei: giovane, con le ali, fra le sue ancelle. Una, Tusna, era un cigno. Il mese di luglio portava il suo nome.",
+        "signs": "specchio di bronzo, cigno, colomba",
+        "wear": "Uno specchietto antico in borsa e orecchini d'oro granulato.",
+        "col": "bronzo, bianco cigno, terracotta"
+      },
+      "venus": {
+        "n": "Venere",
+        "where": "Roma, dagli orti a Cesare",
+        "who": "Prima badava agli orti, poi all'amore, alla fine a tutta Roma.",
+        "myth": "I Romani la credevano madre di Enea, e quindi loro bisnonna. Cesare le costruì un tempio e le offrì una corazza di perle di Britannia. Il pianeta porta il suo nome, e aprile era il suo mese.",
+        "signs": "mirto, rosa, perle",
+        "wear": "Perle tutti i giorni: con i jeans, con la camicia bianca, con il maglione.",
+        "col": "verde mirto, perla, rosa"
+      },
+      "lakshmi": {
+        "n": "Lakshmi",
+        "where": "India, venerata ancora oggi",
+        "who": "Porta abbondanza, bellezza e buona sorte. Arriva dove è pulito e c'è luce.",
+        "myth": "Dei e demoni frullarono insieme l'oceano di latte. Dalle onde uscirono tesori e alla fine lei, su un fiore di loto, con una ghirlanda in mano, e scelse da sé il marito: Vishnu. A Diwali si accendono le lampade perché trovi la casa.",
+        "signs": "loto, monete, elefanti, gufo",
+        "wear": "Rosso con un filo d'oro, e l'armadio in ordine: a lei piace.",
+        "col": "rosso, oro, rosa loto"
+      },
+      "freyja": {
+        "n": "Freyja",
+        "where": "Scandinavia, tempo dei Vichinghi",
+        "who": "Signora dell'amore, dell'oro e della magia. Il suo carro è tirato da due gatti.",
+        "myth": "Aveva la collana Brísingamen, opera di quattro nani, e un mantello di piume di falco con cui volava fra i mondi. Quando il marito partì lontano lo cercò dappertutto, e piangeva oro.",
+        "signs": "collana, gatti, piume di falco, ambra",
+        "wear": "Una collana che fa parlare e un mantello caldo. Ambra, se vieni dal Baltico.",
+        "col": "ambra, oro, azzurro ghiaccio"
+      },
+      "oshun": {
+        "n": "Oshun",
+        "where": "Yoruba, Nigeria, venerata ancora oggi",
+        "who": "È un fiume: acqua dolce, miele, risate e maternità.",
+        "myth": "Quando gli dei sistemavano il mondo, non la chiamarono al consiglio. I fiumi si seccarono e niente riusciva più. Solo allora capirono: chiesero scusa, chiesero il suo aiuto, e l'acqua tornò. Il suo bosco sacro a Osogbo è patrimonio UNESCO.",
+        "signs": "fiume, specchio, ventaglio, miele, ottone",
+        "wear": "Un giallo che sorride per primo e cinque bracciali sottili.",
+        "col": "giallo miele, ottone, verde fiume"
+      },
+      "xochiquetzal": {
+        "n": "Xochiquetzal",
+        "where": "Messico, popolo nahua",
+        "who": "«Fiore dalle piume preziose»: amore, fiori e lavoro delle mani.",
+        "myth": "Insegnò alle donne a filare e a tessere: per questo tessitrici e ricamatrici l'avevano per protettrice. Andava in compagnia di farfalle e uccelli, e alla sua festa gli artigiani portavano gli attrezzi e i fiori.",
+        "signs": "tagete, farfalla, fuso",
+        "wear": "Un ricamo a mano, anche piccolo. Una cosa che qualcuno ha fatto con le dita.",
+        "col": "arancio tagete, fucsia, verde quetzal"
+      }
+    }
+  },
+  "SeasonChange": {
+    "metaTitle": "Il cambio di stagione con Venere: che cosa tenere, rammendare e dare",
+    "metaDescription": "Quattro volte l'anno: tre domande per ogni capo, i giorni buoni della Luna calante e i consigli per riporre i vestiti.",
+    "title": "Il cambio di stagione con Venere",
+    "lead": "Quattro volte l'anno tiri fuori tutto e chiedi a ogni capo se resta. Tre domande l'uno, e alla fine sai che cosa mettere, che cosa rammendare e che cosa lasciar andare.",
+    "now": "{season} {year}",
+    "until": "Fino al {date}",
+    "addT": "Prendi in mano un capo",
+    "kindT": "Che cos'è?",
+    "name": "Come lo riconosci?",
+    "namePh": "es. il cappotto verde della nonna",
+    "q": {
+      "worn": "L'hai indossato nell'ultimo anno?",
+      "good": "È in buono stato?",
+      "love": "Parla ancora di te?"
+    },
+    "yes": "Sì",
+    "no": "No",
+    "put": "Decidi",
+    "answer": "Rispondi alle tre domande.",
+    "pickKind": "Scegli che cos'è.",
+    "v": {
+      "keep": {
+        "n": "Resta",
+        "d": "Lo ami, lo metti, è a posto. Non serve altro."
+      },
+      "front": {
+        "n": "Davanti",
+        "d": "Ti piace, eppure aspetta. Appendilo davanti e mettilo entro il {date}. Se non succede, hai la risposta."
+      },
+      "mend": {
+        "n": "Da rammendare",
+        "d": "Vale la pena salvarlo. Scrivi che cosa serve e chiama la sarta questa settimana."
+      },
+      "house": {
+        "n": "Per qualcun'altra",
+        "d": "È buono, ma non è più tuo. Proponilo alla casa: lo valutiamo e ricevi credito boutique.",
+        "off": "È buono, ma non è più tuo. Regalalo a qualcuna che ne sarà felice."
+      },
+      "go": {
+        "n": "Addio",
+        "d": "Ha fatto la sua parte. Ringrazia, taglia via i bottoni e dai la stoffa al riciclo."
+      }
+    },
+    "rail": "Il tuo armadio di questa stagione",
+    "railX": "{n, plural, one {# capo} other {# capi}}",
+    "empty": "L'appendiabiti è vuoto. Comincia dal capo di cui non sei sicura.",
+    "next": "Il prossimo capo",
+    "remove": "Togli",
+    "toHouse": "Proponili alla casa",
+    "toMend": "Come ripariamo e curiamo",
+    "toStain": "Pronto soccorso macchie",
+    "beforeT": "L'altra volta",
+    "before": "Avevi messo davanti: {list}. Li hai indossati? Se no, oggi lasciali andare senza rimpianti.",
+    "whenT": "I giorni buoni per svuotare",
+    "when": "Dal {from} al {to} la Luna cala: quello che dai via allora si lascia andare più facilmente.",
+    "whenNow": "La Luna cala fino al {to}: buon momento per cominciare subito.",
+    "venusT": "Venere in questa stagione",
+    "venusX": "Passa da un segno all'altro e ogni volta chiede al tuo armadio una cosa diversa.",
+    "storeT": "Prima di riporre",
+    "in": "Tira fuori",
+    "out": "Metti via",
+    "s": {
+      "1": "Primavera",
+      "2": "Estate",
+      "3": "Autunno",
+      "4": "Inverno"
+    },
+    "bring": {
+      "1": "Trench, cotone, jeans chiari, mocassini, un foulard di seta.",
+      "2": "Lino, abiti, sandali, cappello, costume.",
+      "3": "Lana, maglioni, giacche, stivaletti, borsa di pelle.",
+      "4": "Cappotto pesante, cashmere, velluto, scarpe calde, guanti."
+    },
+    "away": {
+      "1": "Cappotti pesanti, lana grossa, pellicce, stivali alti.",
+      "2": "Maglioni, giacche, collant, trench.",
+      "3": "Lino, sandali, costumi, borse di paglia.",
+      "4": "Abiti leggeri, scarpe chiare, cotone sottile."
+    },
+    "tip": {
+      "1": "Lava tutto: le tarme mangiano le macchie, non la lana.",
+      "2": "Piega la maglieria, appendi i cappotti su grucce larghe.",
+      "3": "Cedro e lavanda aiutano, la plastica fa male: i vestiti devono respirare.",
+      "4": "Riempi scarpe e borse di carta e avvolgi a parte i metalli."
+    },
+    "venus": {
+      "aries": "Che cosa è troppo stretto per il tuo passo? Tieni quello con cui puoi correre.",
+      "taurus": "Tocca tutto. Resta quello che è piacevole sulla pelle.",
+      "gemini": "Combina di nuovo: tre outfit nuovi con capi vecchi.",
+      "cancer": "I capi con un ricordo in una scatola a parte, non sull'appendiabiti.",
+      "leo": "Quale capo ti accende? Appendilo al centro.",
+      "virgo": "Bottoni, cuciture, pallini: una settimana di piccole riparazioni.",
+      "libra": "Stanno bene insieme? Tieni i colori che si piacciono.",
+      "scorpio": "Lascia andare quello che ti ricorda chi non c'è più nella tua vita.",
+      "sagittarius": "Fai posto al viaggio: meno cose, ognuna per tre occasioni.",
+      "capricorn": "Qualità prima della quantità. Chiediti che cosa durerà cinque anni.",
+      "aquarius": "Tieni una cosa strana, quella che non ha nessuna.",
+      "pisces": "Morbido, fluido, comodo. Dai via quello che stringe."
     }
   }
 }

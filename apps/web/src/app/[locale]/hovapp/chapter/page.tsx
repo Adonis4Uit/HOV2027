@@ -1,0 +1,14 @@
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import { VenusChapter } from "@/components/cycles/VenusChapter";
+import { pageOn } from "@/lib/places";
+import { getSettings } from "@/lib/settings";
+
+export const revalidate = 3600;
+export default async function AppVenusChapter({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const s = await getSettings("app-chapter");
+  if (!pageOn("/hovapp/chapter", s.features, s.placeOff)) notFound();
+  return <VenusChapter app />;
+}
