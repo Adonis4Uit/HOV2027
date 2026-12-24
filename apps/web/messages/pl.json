@@ -13912,7 +13912,19 @@
     "aesAll": "Wszystkie estetyki",
     "aesFor": "Bliskie Wenus",
     "deeper": "Wszystko o tej Wenus",
-    "sheet": "Karta stylu"
+    "sheet": "Karta stylu",
+    "book": {
+      "title": "Lookbook",
+      "metaTitle": "Lookbook: trzy looki dla każdej Wenus",
+      "lead": "Dwanaście Wenus, po trzy looki. Dotknij zdjęcia, żeby je powiększyć i przeglądać.",
+      "open": "Otwórz zdjęcie",
+      "close": "Zamknij",
+      "prev": "Poprzednie zdjęcie",
+      "next": "Następne zdjęcie",
+      "zoom": "Powiększ",
+      "piece": "W butiku",
+      "all": "Wszystkie looki"
+    }
   },
   "LooksOf": {
     "aries": {

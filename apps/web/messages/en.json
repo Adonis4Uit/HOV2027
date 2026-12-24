@@ -13912,7 +13912,19 @@
     "aesAll": "All the aesthetics",
     "aesFor": "Close Venuses",
     "deeper": "Everything about this Venus",
-    "sheet": "The style sheet"
+    "sheet": "The style sheet",
+    "book": {
+      "title": "Lookbook",
+      "metaTitle": "Lookbook: three looks for every Venus",
+      "lead": "Twelve Venuses, three looks each. Tap a photo to see it large and leaf through.",
+      "open": "Open the photo",
+      "close": "Close",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "zoom": "Zoom in",
+      "piece": "In the shop",
+      "all": "All the looks"
+    }
   },
   "LooksOf": {
     "aries": {

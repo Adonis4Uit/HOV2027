@@ -75,7 +75,7 @@ export function MediaManager({ slots, overrides, signNames, d, defaults, plain }
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
         {slots.filter((s) => s.group === g).map((s) => (
-          <Tile key={s.key} slot={s} url={def.custom ? overrides[s.key] : undefined} label={signNames[s.label] ?? s.label} d={d} pin={def.slots[s.key]} site={def.pick} saving={saving} onPin={(v) => { const slots2 = { ...def.slots }; if (v) slots2[s.key] = v; else delete slots2[s.key]; saveDef({ ...def, slots: slots2 }); }} />
+          <Tile key={s.key} slot={s} url={def.custom ? overrides[s.key] : undefined} label={signNames[s.label] ?? s.label.replace(/^[a-z]+(?= \d$)/, (k) => signNames[k] ?? k)} d={d} pin={def.slots[s.key]} site={def.pick} saving={saving} onPin={(v) => { const slots2 = { ...def.slots }; if (v) slots2[s.key] = v; else delete slots2[s.key]; saveDef({ ...def, slots: slots2 }); }} />
         ))}
       </div>
     </div>

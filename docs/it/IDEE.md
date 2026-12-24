@@ -224,6 +224,8 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
 
 V22: per ora foto di stock come riferimento, niente generazioni; le foto vere arrivano dopo e si cambiano dal pannello.
 
+**Stato 24/12 ore 14:50:** ✅ online V1–V17, V19–V21 (V9 = ritratto astrologico). ◐ V22: pagina lookbook online, mancano le 36 foto di stock (Unsplash non risponde) o quelle di Adonis. V18 indecisa.
+
 V1. Look per ogni occasione (giorno, lavoro, appuntamento, festa, viaggio, matrimonio) per ogni Venere
 V2. Sottovoce / normale / a voce alta: cursore di intensità della stessa Venere
 V3. Capsula di 12 capi per segno con «ce l'ho / mi manca» (oggi solo per elemento), collegata a armadio e negozio

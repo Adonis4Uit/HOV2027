@@ -303,3 +303,9 @@ New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.t
 - Uploading a picture: `components/ui/PhotoButtons.tsx` (TakePhoto only on touch devices, ChoosePhoto).
 - Report notes: `gen_questions.kind` ask|explain + `gen_note()`; diary in `gen_events` (steps explain, ask), shown by `components/admin/ReportTalks.tsx`.
 - Menus: three levels (entry › sub-menu › group). Venus = `lib/venus-world.ts`; `world:true` on a saved entry = its children follow that list. `linkOn(href, settings)` (`lib/places.ts`) decides if a menu link shows.
+
+## The world of Venus and the portrait (24/12/2026, session 40)
+- One list of everything about Venus: `lib/venus-world.ts` (menus and the index on /venus follow it). Whole pages hang on their switch through `PAGE_SWITCH` in `lib/places.ts` (`pageOn`), pages of signs included.
+- `/portrait` (+ `/portrait/[rising|midheaven]/[sign]`): `computePortrait` in `packages/astro/src/portrait.ts`, `/api/portrait`, `components/portrait/*`. Works without the time of birth (possible Ascendants with their hours).
+- `/venus/looks`, `/venus/[sign]/looks` (occasions, volume, capsule, seasons, accessories, ages, for him, aesthetics), `/venus/beauty`, `/venus/[sign]/beauty` (point of the body on the 3D mannequin, make-up, hair, photos), `/venus/school/[topic]` (eight lessons), `/venus/lookbook` (36 replaceable pictures).
+- `/account/venus` «My Venus» = everything about the member's own Venus. All of it also under `/hovapp/…`, with the same components and `app`.

@@ -48,6 +48,8 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...(["repair", "fitting", "archive", "packaging"] as const).map((k) => ({ group: "atelier", key: `atelier.${k}`, label: k, original: ATELIER_IMAGES[k] })),
   ...SIGN_KEYS.map((s) => ({ group: "portraits", key: `portrait.${s}`, label: s, original: VENUS_PORTRAITS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "looks", key: `look.${s}`, label: s, original: GUIDE_LOOKS[s]! })),
+  // The lookbook: three looks for each Venus (V22). The page shows an own upload, otherwise the house pictures of the sign and a piece of the shop.
+  ...SIGN_KEYS.flatMap((s) => [1, 2, 3].map((n) => ({ group: "lookbook", key: `lookbook.${s}.${n}`, label: `${s} ${n}`, original: (n === 1 ? GUIDE_LOOKS[s]! : n === 2 ? VENUS_PORTRAITS[s]! : (DROP_CAPSULES[s] ?? gen("drops", s))) as Img }))),
   ...SIGN_KEYS.map((s) => ({ group: "stills", key: `still.${s}`, label: s, original: GUIDE_STILLS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "oracle", key: `oracle.${s}`, label: s, original: ORACLE_CARDS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "emblems", key: `emblem.${s}`, label: s, original: EMBLEMS[s] })),
@@ -150,6 +152,7 @@ export async function getSiteImages() {
     portraits: bySign("portrait", VENUS_PORTRAITS),
     looks: bySign("look", GUIDE_LOOKS),
     stills: bySign("still", GUIDE_STILLS),
+    lookbook: Object.fromEntries(SIGN_KEYS.map((s) => [s, [1, 2, 3].map((n) => o[`lookbook.${s}.${n}`] ?? null)])) as Record<string, (string | null)[]>,
     oracle: bySign("oracle", ORACLE_CARDS),
     emblems: bySign("emblem", EMBLEMS),
     register: (o["page.register"] || o["portrait.taurus"] || VENUS_PORTRAITS.taurus) as Img,

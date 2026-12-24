@@ -13912,7 +13912,19 @@
     "aesAll": "Tutte le estetiche",
     "aesFor": "Veneri vicine",
     "deeper": "Tutto su questa Venere",
-    "sheet": "La scheda di stile"
+    "sheet": "La scheda di stile",
+    "book": {
+      "title": "Lookbook",
+      "metaTitle": "Lookbook: tre look per ogni Venere",
+      "lead": "Dodici Veneri, tre look ciascuna. Tocca una foto per vederla grande e sfogliare.",
+      "open": "Apri la foto",
+      "close": "Chiudi",
+      "prev": "Foto prima",
+      "next": "Foto dopo",
+      "zoom": "Ingrandisci",
+      "piece": "In negozio",
+      "all": "Tutti i look"
+    }
   },
   "LooksOf": {
     "aries": {

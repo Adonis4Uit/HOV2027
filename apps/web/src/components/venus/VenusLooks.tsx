@@ -7,8 +7,10 @@ import { cn } from "@/lib/cn";
 import { signNames } from "@/lib/i18n-helpers";
 import { lightImg } from "@/lib/light-img";
 import { ACCESSORIES, AESTHETICS, AGES, capsuleOf, HIM, OCCASIONS, SEASONS4, seasonColours, VOLUMES } from "@/lib/venus-looks";
+import { getSettings } from "@/lib/settings";
 import { sheetData } from "@/lib/venus-sheet";
 import { swatchStyle } from "@/lib/venus-traits";
+import { LookbookOf } from "./Lookbook";
 import { Capsule, Loudness, MyLooks } from "./LooksParts";
 
 const H2 = "font-display text-[clamp(2rem,5.6vw,3.2rem)] leading-[1]", DARK = "bg-[radial-gradient(120%_90%_at_85%_0%,#3a1230_0%,#160d14_60%)] text-[#F3E9DD]";
@@ -38,7 +40,7 @@ export async function LooksIndex({ locale, app }: { locale: string; app?: boolea
 /** /venus/[sign]/looks: one Venus dressed for real life. */
 export async function VenusLooks({ sign: s, locale, app }: { sign: Sign; locale: string; app?: boolean }) {
   const [t, x, { signs, signsIn }, d, tst] = await Promise.all([getTranslations("VenusLooks"), getTranslations("LooksOf"), signNames(), sheetData(locale), getTranslations("Style")]);
-  const base = app ? "/hovapp/venus" : "/venus", line = app ? "border-white/15" : "border-hairline", tr = d.traits[s], pic = d.pics[s], cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1), say = (k: string) => cap(x(`${s}.${k}`)), seasons = seasonColours(tr.colours.slice(0, 6)), near = Object.keys(AESTHETICS).filter((k) => AESTHETICS[k]!.includes(s));
+  const book = (await getSettings(app ? "app-sign-looks" : "venus-sign-looks")).features.venusLookbook !== false, base = app ? "/hovapp/venus" : "/venus", line = app ? "border-white/15" : "border-hairline", tr = d.traits[s], pic = d.pics[s], cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1), say = (k: string) => cap(x(`${s}.${k}`)), seasons = seasonColours(tr.colours.slice(0, 6)), near = Object.keys(AESTHETICS).filter((k) => AESTHETICS[k]!.includes(s));
   const cta = "inline-flex min-h-12 items-center gap-2.5 text-[16px] text-gold underline underline-offset-[6px]";
   return (
     <div className="space-y-16 md:space-y-24">
@@ -50,7 +52,7 @@ export async function VenusLooks({ sign: s, locale, app }: { sign: Sign; locale:
         <div className="border-t border-white/12 p-4 sm:px-10 sm:py-6"><Strip now={s} base={base} names={signs} label={t("other")} /></div>
       </div>
 
-      <section><h2 className={H2}>{t("occT")}</h2><ul className="mt-7 grid gap-x-12 md:grid-cols-2">{OCCASIONS.map((k) => <li key={k} className={cn("grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 border-t py-5", line)}><Icon name={ICONS[k]} className="mt-1 h-6 w-6 text-gold" /><div className="min-w-0"><h3 className="font-display text-[clamp(1.45rem,4vw,1.8rem)] leading-tight">{t(`occ.${k}`)}</h3><p className="mt-1.5 text-[17px] leading-relaxed">{say(`occ.${k}`)}.</p></div></li>)}</ul></section>
+      <section><h2 className={H2}>{t("occT")}</h2>{book && <div className="mt-7 empty:hidden"><LookbookOf sign={s} locale={locale} app={app} /></div>}<ul className="mt-7 grid gap-x-12 md:grid-cols-2">{OCCASIONS.map((k) => <li key={k} className={cn("grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 border-t py-5", line)}><Icon name={ICONS[k]} className="mt-1 h-6 w-6 text-gold" /><div className="min-w-0"><h3 className="font-display text-[clamp(1.45rem,4vw,1.8rem)] leading-tight">{t(`occ.${k}`)}</h3><p className="mt-1.5 text-[17px] leading-relaxed">{say(`occ.${k}`)}.</p></div></li>)}</ul></section>
 
       <section><h2 className={H2}>{t("volT")}</h2><p className="mt-3 text-[17px] opacity-80">{t("volX")}</p><div className="mt-7"><Loudness key={s} colours={tr.colours.slice(0, 6)} words={VOLUMES.map((k) => say(`vol.${k}`))} names={VOLUMES.map((k) => t(`vol.${k}`))} label={t("volT")} app={app} /></div></section>
 
