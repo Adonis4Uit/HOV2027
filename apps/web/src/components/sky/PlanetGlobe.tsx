@@ -153,7 +153,7 @@ function clouds(W = 1024, H = 512) {
  * Real surface maps (Solar System Scope, CC BY 4.0, based on NASA imagery), copied to Storage media/gen/planets/ by
  * hov-import (session 38). The painted surface shows at once; the real map replaces it when it has loaded.
  */
-const MAPS_BASE = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/";
+const MAPS_BASE = "/gen/planets/";
 const MAP: Record<PlanetSlug, string> = { sun: "sun.jpg", moon: "moon.jpg", mercury: "mercury.jpg", venus: "venus_atmosphere.jpg", mars: "mars.jpg", jupiter: "jupiter.jpg", saturn: "saturn.jpg" };
 /** The thin glow of the atmosphere seen from space (colour, strength); none for the airless bodies. */
 const AIR: Partial<Record<PlanetSlug, [number, number]>> = { mars: [0xff9a6a, 0.45], jupiter: [0xd9c7a8, 0.35], saturn: [0xe8d6a8, 0.3] };

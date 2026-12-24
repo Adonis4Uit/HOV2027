@@ -17,7 +17,7 @@ export type StageParts = {
   release?: () => void;
   dispose?: () => void;
 };
-export const PLANET_MAPS = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/";
+export const PLANET_MAPS = "/gen/planets/";
 
 type Job = { el: HTMLElement; since: number; run: () => Promise<void> };
 const jobs = new Set<Job>();

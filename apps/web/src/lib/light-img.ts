@@ -5,10 +5,12 @@
  */
 const WIDTHS = [64, 96, 128, 192, 256, 384, 390, 640, 828, 1080, 1440, 1920]; // next.config.ts: imageSizes + deviceSizes
 const HOUSE = "https://houseofvenus.pl";
+/** The house's pictures in Storage: asked through /gen, which gives the copy of the site server (lib/home-url.ts). */
+const GEN_FAR = /^https:\/\/kwtphyuywrnlxulanqsd\.supabase\.co\/storage\/v1\/object\/public\/media\/gen\//;
 const CAN = /^(?:\/(?:media|_next\/static\/media)\/|https:\/\/houseofvenus\.pl\/(?:files|gen)\/|https:\/\/kwtphyuywrnlxulanqsd\.supabase\.co\/storage\/v1\/object\/public\/)[^?#]+\.(?:jpe?g|png|webp)$/i;
 
 export function lightUrl(src: string, width: number, q: 40 | 75 | 85 | 90 = 75): string {
-  const u = src.replace(/^https:\/\/www\.houseofvenus\.pl/, HOUSE).replace(/^\/(files|gen)\//, `${HOUSE}/$1/`);
+  const u = src.replace(/^https:\/\/www\.houseofvenus\.pl/, HOUSE).replace(/^\/(files|gen)\//, `${HOUSE}/$1/`).replace(GEN_FAR, `${HOUSE}/gen/`);
   return CAN.test(u) ? `/_next/image?url=${encodeURIComponent(u)}&w=${WIDTHS.find((w) => w >= width) ?? 1920}&q=${q}` : src;
 }
 

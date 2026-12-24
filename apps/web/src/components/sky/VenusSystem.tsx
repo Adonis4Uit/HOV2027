@@ -26,7 +26,7 @@ const EL: Record<Key, { L0: number; n: number; w: number; e: number; a: number; 
   earth: { L0: 100.46, n: 0.985609, w: 102.94, e: 0.0167, a: 1, col: ["#BFE3F2", "#2C6B8F"], r: 13 },
 };
 /** Real surface maps (Solar System Scope, CC BY 4.0) in Storage, as on the 3D planet pages. */
-const MAPS = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/";
+const MAPS = "/gen/planets/";
 const SURF: Record<Key | "sun", string> = { mercury: "mercury.jpg", venus: "venus_atmosphere.jpg", earth: "earth.jpg", sun: "sun.jpg"
 };
 const J2000 = Date.UTC(2000, 0, 1, 12);

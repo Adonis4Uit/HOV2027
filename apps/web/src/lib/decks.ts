@@ -1,3 +1,4 @@
+import { homeUrl } from "./home-url";
 import { createPublicClient } from "./supabase/public";
 import type { Arcanum } from "./tarot";
 
@@ -27,7 +28,7 @@ export async function getDecks(): Promise<Deck[]> {
   try {
     const { data, error } = await createPublicClient().from("tarot_decks").select("*").order("sort").order("slug");
     if (error || !data?.length) return FALLBACK;
-    return data as Deck[];
+    return (data as Deck[]).map((d) => ({ ...d, cover: homeUrl(d.cover), back: homeUrl(d.back) }));
   } catch {
     return FALLBACK;
   }

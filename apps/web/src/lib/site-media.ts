@@ -6,6 +6,7 @@ import { ELEMENT_ART } from "./style";
 import { MEDIA, VENUS_PORTRAITS } from "./media";
 import { createPublicClient } from "./supabase/public";
 import { SITE_URL } from "./site-url";
+import { homeUrls } from "./home-url";
 import { MODERN_PATHS, normalizeMediaDefaults, pathOf, SERVER_ONLY, setOf, SET_PATHS } from "./media-defaults";
 
 export type Img = StaticImageData | string;
@@ -138,7 +139,7 @@ export const getMediaOverrides = cache(async function getMediaOverrides(): Promi
     const modern = Object.fromEntries([...keys].filter((k) => !own[k]).map((k) => [k, pick(k)]).filter(([, p]) => !!p).map(([k, p]) => [k, `${GEN}/${p}`]));
     // «Default 4»: the owner's saved set wins over the built-in sets (slots it doesn't have fall back to «1»).
     const d4 = d.pick === "d4" ? Object.fromEntries(Object.entries(d.d4 ?? {}).filter(([k]) => !own[k] && !d.slots[k])) : {};
-    return { ...modern, ...d4, ...own };
+    return homeUrls({ ...modern, ...d4, ...own });
   } catch {
     return {};
   }

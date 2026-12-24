@@ -7,7 +7,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 
 export type NecklacePearl = { key: string; name: string; sign: string; signKey: string; degree: number; lon: number; role: string };
-const MAPS = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/";
+const MAPS = "/gen/planets/";
 const MAP: Record<string, string> = { sun: "sun.jpg", moon: "moon.jpg", mercury: "mercury.jpg", venus: "venus_atmosphere.jpg", mars: "mars.jpg", jupiter: "jupiter.jpg", saturn: "saturn.jpg" };
 const SIZE: Record<string, number> = { sun: 1.25, venus: 1.4, moon: 1, mercury: 0.78, mars: 0.88, jupiter: 1.2, saturn: 1.1, ascendant: 1.12 };
 

@@ -9,7 +9,7 @@ import { ATLAS_CITIES } from "@/lib/atlas-cities";
 import { cityName } from "@/lib/city-names";
 import { cn } from "@/lib/cn";
 
-const EARTH = "https://kwtphyuywrnlxulanqsd.supabase.co/storage/v1/object/public/media/gen/planets/earth.jpg";
+const EARTH = "/gen/planets/earth.jpg";
 const D = Math.PI / 180;
 type Labels = { title: string; lead: string; rising: string; setting: string; overhead: string; none: string; now: string; hours: string; hint: string; high: string; credit: string };
 type City = { name: string; country: string; lat: number; lon: number; alt: number; up: boolean };
