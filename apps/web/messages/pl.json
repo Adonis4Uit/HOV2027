@@ -12500,5 +12500,97 @@
         "tip": "Zostaw jeden strój tylko na chwile, gdy nikt nie patrzy."
       }
     }
+  },
+  "Famous": {
+    "title": "Sławni i ich Wenus",
+    "lead": "Wpisz imię albo wybierz znak: zobaczysz, kto ma taką samą Wenus jak Ty, i otworzysz kartę stylu tej Wenus.",
+    "ph": "Imię i nazwisko, na przykład Audrey Hepburn",
+    "all": "Wszystkie",
+    "f": "Moda",
+    "m": "Modelki",
+    "s": "Muzyka",
+    "a": "Kino i scena",
+    "venusIn": "Wenus w znaku {sign}",
+    "orIn": "albo {sign}",
+    "sun": "Słońce: {sign}",
+    "mine": "Z moją Wenus",
+    "count": "{n, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}}",
+    "more": "Pokaż więcej",
+    "none": "Nie ma tej osoby na naszej liście.",
+    "look": "Szukaj „{q}” w Wikidata",
+    "looking": "Szukam…",
+    "web": "Z Wikidata",
+    "webNone": "Nie znaleźliśmy znanej osoby o tym imieniu z pewną datą urodzenia.",
+    "sheet": "Karta stylu",
+    "note": "Daty urodzenia pochodzą z Wikidata. Godziny nie znamy, więc liczymy w południe; gdy Wenus zmieniała znak tego dnia, podajemy oba.",
+    "band": "Kto ma Twoją Wenus?"
+  },
+  "TwoMinutes": {
+    "title": "Wenus w dwie minuty",
+    "lead": "Osiem krótkich kart. Na końcu wiesz, czym jest Twoja Wenus i jak ją założyć.",
+    "prev": "Wstecz",
+    "next": "Dalej",
+    "play": "Odtwórz",
+    "pause": "Pauza",
+    "again": "Od początku",
+    "of": "{n} z {total}",
+    "calc": "Oblicz moją Wenus",
+    "sheet": "Karta stylu",
+    "band": "Nie wiesz, czym jest Wenus w horoskopie? Dwie minuty i wiesz.",
+    "steps": [
+      {
+        "icon": "venus",
+        "t": "Słońce to Ty. Wenus to Twój gust.",
+        "x": "Znak, który znasz z horoskopu, to Słońce. Wenus stoi często w innym znaku i mówi, co uważasz za piękne: kolory, dotyk tkanin, sposób, w jaki się podobasz."
+      },
+      {
+        "icon": "star",
+        "t": "Nigdy daleko od Słońca",
+        "x": "Wenus oddala się od Słońca najwyżej o 48 stopni. Dlatego Twoja Wenus jest w Twoim znaku, w jednym z dwóch sąsiednich albo o dwa znaki dalej. Nigdzie indziej."
+      },
+      {
+        "icon": "fire",
+        "t": "Ogień: chce być zauważona",
+        "x": "Baran, Lew, Strzelec. Mocny kolor, wyraźna linia, jedna rzecz, która mówi pierwsza."
+      },
+      {
+        "icon": "earth",
+        "t": "Ziemia: chce dotknąć",
+        "x": "Byk, Panna, Koziorożec. Dobra tkanina, krój, który trwa, mniej rzeczy i lepszych."
+      },
+      {
+        "icon": "air",
+        "t": "Powietrze: chce się bawić",
+        "x": "Bliźnięta, Waga, Wodnik. Zestawienia, dodatki, pomysł ważniejszy od metki."
+      },
+      {
+        "icon": "water",
+        "t": "Woda: chce czuć",
+        "x": "Rak, Skorpion, Ryby. Miękkość, tajemnica, rzeczy z historią i z zapachem."
+      },
+      {
+        "icon": "ascendant",
+        "t": "Dom mówi, kiedy",
+        "x": "Znak to styl, dom to okazja: praca, randka, podróż, wieczór w domu. Do domu potrzebna jest godzina i miejsce urodzenia."
+      },
+      {
+        "icon": "heart",
+        "t": "Teraz Twoja kolej",
+        "x": "Oblicz swoją Wenus i otwórz jej kartę stylu. A jutro załóż jeden jej kolor blisko twarzy."
+      }
+    ]
+  },
+  "Welcome": {
+    "title": "W jakim znaku jest Twoja Wenus?",
+    "lead": "Wystarczy data urodzenia. Pokażemy kolory, które do Ciebie pasują.",
+    "date": "Data urodzenia",
+    "go": "Pokaż moją Wenus",
+    "close": "Zamknij",
+    "later": "Nie teraz",
+    "result": "Twoja Wenus jest w znaku {sign}",
+    "sheet": "Otwórz kartę stylu",
+    "privacy": "Data służy tylko do obliczenia. Nie zapisujemy jej na serwerze.",
+    "bad": "Sprawdź datę.",
+    "wait": "Liczę…"
   }
 }

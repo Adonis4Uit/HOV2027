@@ -64,9 +64,11 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/venus", "venus", l("Twoja Wenus", "Your Venus", "La tua Venere")),
     c("/calculator", "calculator", l("Oblicz swoją Wenus", "Find your Venus", "Calcola la tua Venere")),
     c("/venus/style", "atelier", l("Karta stylu Wenus", "Style sheet of your Venus", "La scheda di stile")),
+    c("/venus/two-minutes", "moon", l("Wenus w dwie minuty", "Venus in two minutes", "Venere in due minuti")),
     c("/venus#signs", "star", l("Dwanaście Wenus", "The twelve Venuses", "Le dodici Veneri")),
     c("/venus-quiz", "heart", l("Quiz Wenus", "The Venus quiz", "Il quiz di Venere")),
-    c("/astrology/icons", "users", l("Ikony stylu i ich Wenus", "Style icons and their Venus", "Icone di stile e la loro Venere")),
+    c("/venus/famous", "search", l("Sławni i ich Wenus", "Famous people and their Venus", "I famosi e la loro Venere")),
+    c("/astrology/icons", "users", l("Ikony mody", "Fashion icons", "Icone della moda")),
   ], { start: true }),
   m("style", "/looks", "heart", l("Styl i kolory", "Style and colours", "Stile e colori"), [
     c("/looks", "atelier", l("Stylizacje", "Looks", "I look")),

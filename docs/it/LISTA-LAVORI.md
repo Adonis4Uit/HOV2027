@@ -84,8 +84,8 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 16. «Cosa è cambiato dall'ultima volta»
 17. Vetrina «Ultima possibilità» per i pezzi che tornano liberi
 18. ✅ Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa
-19. 👍 (sì del 23/12) Pagina «Venere in due minuti»
-20. 👍 (sì del 23/12) Ricerca per nome fra i personaggi famosi
+19. ✅ (24/12) Pagina «Venere in due minuti»
+20. ✅ (24/12) Ricerca per nome fra i personaggi famosi
 21. 👍 (sì del 23/12) Una pagina per ogni aspetto fra pianeti
 22. Mappa «dove vivere bene»
 23. Stesa di carte condivisa con un'amica
@@ -95,7 +95,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 27. 👍 (sì del 23/12) Modalità lezione della matrice
 28. 👍 (sì del 23/12) «Chiedi alla carta»
 29. Musica d'atmosfera, spenta di partenza
-30. 👍 (sì del 23/12) Popup di benvenuto con il calcolo di Venere
+30. ✅ (24/12) Popup di benvenuto con il calcolo di Venere
 31. ✅ Transizioni più fluide fra le pagine (fatta il 23/12 sera con gli effetti nuovi)
 32. Pagina eventi e dirette con iscrizione
 33. 👍 (sì del 23/12) Lettura dal vivo da prenotare

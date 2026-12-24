@@ -22,6 +22,7 @@ import { PALETTES } from "@/lib/style";
 import { VenusCompat } from "@/components/venus/VenusCompat";
 import { VenusSheet } from "@/components/venus/VenusSheet";
 import { sheetData } from "@/lib/venus-sheet";
+import { Icon } from "@/components/icons/Icon";
 import { VenusSelf } from "@/components/venus/VenusSelf";
 import { venusNow } from "@/lib/sky";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
@@ -66,7 +67,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   // The richer page (23/12): what is about Venus elsewhere in the house, and small bridges between one block and the next.
   const f = st.features, v = await getTranslations("VenusPage"), sec = st.sections, more = f.venusMore !== false, bridges = f.venusBridges !== false, day = new Date();
   const empress = bridges && sec.tarot ? applyArcanaPatches((await getOracle()).patches.tarot).find((a) => a.n === 3) : null;
-  const sheetOn = f.styleSheet !== false, [sd, tsh] = await Promise.all([sheetOn ? sheetData(locale) : null, getTranslations("Sheet")]);
+  const sheetOn = f.styleSheet !== false, [sd, tsh, ttm, tfa] = await Promise.all([sheetOn ? sheetData(locale) : null, getTranslations("Sheet"), getTranslations("TwoMinutes"), getTranslations("Famous")]);
   const chapters = [...(sheetOn ? ["sheet"] : []), "signs", ...(more && f.pigments !== false ? ["pigments"] : []), ...(ringOn ? ["ring"] : []), ...(more && f.perfume !== false ? ["scent"] : []), "now", ...(more && f.popUpBook !== false ? ["book"] : []), "compat", ...(more && f.venusStar !== false ? ["star"] : [])].map((id) => ({ id, label: v(`nav.${id}` as "nav.now") }));
   const box = "mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-16 md:pt-24";
   return (
@@ -129,7 +130,11 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
           <h2 className="font-display text-[clamp(2.3rem,6vw,4.4rem)] leading-[0.96]">{tsh("title")}</h2>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted">{tsh("lead")}</p>
           <VenusSheet className="mt-8" traits={sd.traits} pics={sd.pics} signs={signs} signsIn={signsIn} shop={st.shopEnabled} />
-          <Link href="/venus/style" className="mt-6 inline-flex min-h-11 items-center text-[15px] text-gold underline underline-offset-4">{tsh("whenTitle")} →</Link>
+          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            {([["/venus/two-minutes", ttm("title"), "moon", f.twoMinutes], ["/venus/famous", tfa("band"), "users", f.famousVenus], ["/venus/style", tsh("whenTitle"), "star", true]] as const).filter((x) => x[3] !== false).map(([href, n, ic]) => (
+              <Link key={href} href={href} className="group flex min-h-[72px] items-center gap-4 rounded-2xl border border-hairline bg-surface px-5 py-4 transition-colors hover:border-gold"><Icon name={ic} className="h-6 w-6 shrink-0 text-gold" /><span className="min-w-0 flex-1 font-display text-xl leading-tight">{n}</span><Icon name="arrow" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" /></Link>
+            ))}
+          </div>
         </section>
       )}
       <HouseDivider className="pt-16 md:pt-24" />

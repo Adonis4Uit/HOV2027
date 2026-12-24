@@ -1,3 +1,4 @@
+import { WelcomeVenus } from "@/components/venus/WelcomeVenus";
 import { NoticeProvider } from "@/components/ui/Notices";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BlockedGate } from "@/components/auth/BlockedGate";
@@ -111,6 +112,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <CardSparkles kind={fx.cursor} />
       <TapMark kind={fx.tap} />
       <ScrollHints />
+      {settings.features.welcomeVenus !== false && settings.sections.venus && <WelcomeVenus />}
       {settings.features.siteTour !== false && <SiteTour />}
       <MotionRoot viewLabel={t("view")} cursor={fx.pointer === "default"} />
       {note && (

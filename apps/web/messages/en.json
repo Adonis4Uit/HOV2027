@@ -12500,5 +12500,97 @@
         "tip": "Keep one outfit only for the moments when nobody is watching."
       }
     }
+  },
+  "Famous": {
+    "title": "Famous people and their Venus",
+    "lead": "Type a name or pick a sign: see who shares your Venus and open the style sheet of that Venus.",
+    "ph": "A name, for example Audrey Hepburn",
+    "all": "All",
+    "f": "Fashion",
+    "m": "Models",
+    "s": "Music",
+    "a": "Film and stage",
+    "venusIn": "Venus in {sign}",
+    "orIn": "or {sign}",
+    "sun": "Sun: {sign}",
+    "mine": "With my Venus",
+    "count": "{n, plural, one {# person} other {# people}}",
+    "more": "Show more",
+    "none": "This person is not on our list.",
+    "look": "Look for “{q}” on Wikidata",
+    "looking": "Searching…",
+    "web": "From Wikidata",
+    "webNone": "We found no well-known person of this name with a certain date of birth.",
+    "sheet": "Style sheet",
+    "note": "Dates of birth come from Wikidata. We don't know the hour, so we count at noon; when Venus changed sign that day we give both.",
+    "band": "Who shares your Venus?"
+  },
+  "TwoMinutes": {
+    "title": "Venus in two minutes",
+    "lead": "Eight short cards. By the end you know what your Venus is and how to wear it.",
+    "prev": "Back",
+    "next": "Next",
+    "play": "Play",
+    "pause": "Pause",
+    "again": "From the start",
+    "of": "{n} of {total}",
+    "calc": "Find my Venus",
+    "sheet": "Style sheet",
+    "band": "Don't know what Venus is in a birth chart? Two minutes and you do.",
+    "steps": [
+      {
+        "icon": "venus",
+        "t": "The Sun is you. Venus is your taste.",
+        "x": "The sign you know from horoscopes is the Sun. Venus is often in another sign and says what you find beautiful: colours, the touch of cloth, the way you please."
+      },
+      {
+        "icon": "star",
+        "t": "Never far from the Sun",
+        "x": "Venus is never more than 48 degrees from the Sun. So your Venus is in your own sign, in one of the two beside it or two signs away. Nowhere else."
+      },
+      {
+        "icon": "fire",
+        "t": "Fire: it wants to be seen",
+        "x": "Aries, Leo, Sagittarius. Strong colour, a clear line, one piece that speaks first."
+      },
+      {
+        "icon": "earth",
+        "t": "Earth: it wants to touch",
+        "x": "Taurus, Virgo, Capricorn. Good cloth, a cut that lasts, fewer and better things."
+      },
+      {
+        "icon": "air",
+        "t": "Air: it wants to play",
+        "x": "Gemini, Libra, Aquarius. Combinations, accessories, the idea before the label."
+      },
+      {
+        "icon": "water",
+        "t": "Water: it wants to feel",
+        "x": "Cancer, Scorpio, Pisces. Softness, mystery, things with a story and a scent."
+      },
+      {
+        "icon": "ascendant",
+        "t": "The house says when",
+        "x": "The sign is the style, the house is the occasion: work, a date, a journey, an evening in. For the house you need the hour and the place of birth."
+      },
+      {
+        "icon": "heart",
+        "t": "Now it's your turn",
+        "x": "Find your Venus and open its style sheet. Tomorrow wear one of its colours close to your face."
+      }
+    ]
+  },
+  "Welcome": {
+    "title": "What sign is your Venus in?",
+    "lead": "Your date of birth is enough. We'll show you the colours that suit you.",
+    "date": "Date of birth",
+    "go": "Show my Venus",
+    "close": "Close",
+    "later": "Not now",
+    "result": "Your Venus is in {sign}",
+    "sheet": "Open the style sheet",
+    "privacy": "We use the date only for this calculation. We don't save it on our server.",
+    "bad": "Check the date.",
+    "wait": "Working it out…"
   }
 }

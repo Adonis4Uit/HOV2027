@@ -22,6 +22,18 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "famous-venus", date: "2026-12-24", area: "astro", page: "/venus/famous", toggle: { set: "feature", key: "famousVenus" },
+    title: l("Sławni i ich Wenus", "Famous people and their Venus", "I famosi e la loro Venere"),
+    what: l("Ponad 450 osób z mody, muzyki i kina: szukaj po imieniu albo po znaku Wenus, zobacz, kto ma Twoją. Inne nazwiska znajdujemy w Wikidata.", "Over 450 people from fashion, music and film: search by name or by Venus sign, see who shares yours. Other names are looked up on Wikidata.", "Più di 450 persone di moda, musica e cinema: cerchi per nome o per segno di Venere e vedi chi ha la tua. Gli altri nomi li cerca su Wikidata."),
+    where: l("Menu › Wenus.", "Menu › Venus.", "Menu › Venere.") },
+  { id: "two-minutes", date: "2026-12-24", area: "astro", page: "/venus/two-minutes", toggle: { set: "feature", key: "twoMinutes" },
+    title: l("Wenus w dwie minuty", "Venus in two minutes", "Venere in due minuti"),
+    what: l("Osiem kart, które przewijają się same, dla osób, które zaczynają.", "Eight cards that go on by themselves, for beginners.", "Otto carte che scorrono da sole, per chi comincia."),
+    where: l("Menu › Wenus.", "Menu › Venus.", "Menu › Venere.") },
+  { id: "welcome-venus", date: "2026-12-24", area: "site", page: "/", admin: "/admin/hovapp", toggle: { set: "feature", key: "welcomeVenus" },
+    title: l("Okienko powitalne: W jakim znaku jest Twoja Wenus?", "Welcome window: what sign is your Venus in?", "Popup di benvenuto: in che segno è la tua Venere?"),
+    what: l("Tylko dla osób, które jeszcze nie znają swojej Wenus, raz na 30 dni, nigdy razem z oknem cookies. Wyłączysz je jednym przełącznikiem.", "Only for people who don't know their Venus yet, once in 30 days, never together with the cookie window. One switch turns it off.", "Solo per chi non conosce ancora la sua Venere, una volta ogni 30 giorni, mai insieme all'avviso dei cookie. Si spegne con un interruttore."),
+    where: l("Strona główna, Wenus, sklep, stylizacje, journal.", "Home, Venus, shop, looks, journal.", "Home, Venere, shop, look, journal.") },
   { id: "style-sheet", date: "2026-12-24", area: "astro", page: "/venus/style", admin: "/admin/content", toggle: { set: "feature", key: "styleSheet" },
     title: l("Karta stylu Twojej Wenus: 144 karty", "The style sheet of your Venus: 144 sheets", "La scheda di stile della tua Venere: 144 schede"),
     what: l("Znak Wenus i jej dom na jednej karcie: kolory, tkaniny, wzory, rzeczy, buty, biżuteria, makijaż, paznokcie, włosy i kiedy to założyć. Troje drzwi: Ascendent na co dzień, Wenus, Medium Coeli do pracy. Zapisuje się jako obraz na telefon. Strona główna i strona Wenus zaczynają się teraz od stylu.", "The sign of Venus and its house on one sheet: colours, fabrics, patterns, pieces, shoes, jewels, make-up, nails, hair and when to wear it. Three doors: Rising for every day, Venus, Midheaven for work. It is saved as a picture for the phone. The home and the Venus page now start from style.", "Il segno di Venere e la sua casa in una scheda sola: colori, tessuti, fantasie, capi, scarpe, gioielli, trucco, unghie, capelli e quando indossarla. Tre porte: Ascendente per tutti i giorni, Venere, Medio Cielo per il lavoro. Si salva come immagine per il telefono. La Home e la pagina Venere ora cominciano dallo stile."),

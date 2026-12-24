@@ -12500,5 +12500,97 @@
         "tip": "Tieni un look solo per i momenti in cui nessuno guarda."
       }
     }
+  },
+  "Famous": {
+    "title": "I famosi e la loro Venere",
+    "lead": "Scrivi un nome o scegli un segno: vedi chi ha la tua stessa Venere e apri la scheda di stile di quella Venere.",
+    "ph": "Un nome, per esempio Audrey Hepburn",
+    "all": "Tutti",
+    "f": "Moda",
+    "m": "Modelle",
+    "s": "Musica",
+    "a": "Cinema e scena",
+    "venusIn": "Venere in {sign}",
+    "orIn": "oppure {sign}",
+    "sun": "Sole: {sign}",
+    "mine": "Con la mia Venere",
+    "count": "{n, plural, one {# persona} other {# persone}}",
+    "more": "Mostra altri",
+    "none": "Questa persona non è nel nostro elenco.",
+    "look": "Cerca «{q}» su Wikidata",
+    "looking": "Cerco…",
+    "web": "Da Wikidata",
+    "webNone": "Non abbiamo trovato una persona nota con questo nome e una data di nascita certa.",
+    "sheet": "Scheda di stile",
+    "note": "Le date di nascita vengono da Wikidata. L'ora non la sappiamo, quindi calcoliamo a mezzogiorno; se quel giorno Venere cambiava segno, li indichiamo tutti e due.",
+    "band": "Chi ha la tua Venere?"
+  },
+  "TwoMinutes": {
+    "title": "Venere in due minuti",
+    "lead": "Otto carte brevi. Alla fine sai che cos'è la tua Venere e come indossarla.",
+    "prev": "Indietro",
+    "next": "Avanti",
+    "play": "Fai scorrere",
+    "pause": "Pausa",
+    "again": "Dall'inizio",
+    "of": "{n} di {total}",
+    "calc": "Calcola la mia Venere",
+    "sheet": "Scheda di stile",
+    "band": "Non sai che cos'è Venere nel tema natale? Due minuti e lo sai.",
+    "steps": [
+      {
+        "icon": "venus",
+        "t": "Il Sole sei tu. Venere è il tuo gusto.",
+        "x": "Il segno che conosci dall'oroscopo è il Sole. Venere sta spesso in un altro segno e dice che cosa trovi bello: i colori, il tocco dei tessuti, il tuo modo di piacere."
+      },
+      {
+        "icon": "star",
+        "t": "Mai lontana dal Sole",
+        "x": "Venere non si allontana dal Sole più di 48 gradi. Per questo la tua Venere è nel tuo segno, in uno dei due vicini o a due segni di distanza. Mai altrove."
+      },
+      {
+        "icon": "fire",
+        "t": "Fuoco: vuole farsi notare",
+        "x": "Ariete, Leone, Sagittario. Colore forte, linea netta, un capo che parla per primo."
+      },
+      {
+        "icon": "earth",
+        "t": "Terra: vuole toccare",
+        "x": "Toro, Vergine, Capricorno. Un buon tessuto, un taglio che dura, poche cose e migliori."
+      },
+      {
+        "icon": "air",
+        "t": "Aria: vuole giocare",
+        "x": "Gemelli, Bilancia, Acquario. Abbinamenti, accessori, l'idea prima dell'etichetta."
+      },
+      {
+        "icon": "water",
+        "t": "Acqua: vuole sentire",
+        "x": "Cancro, Scorpione, Pesci. Morbidezza, mistero, cose con una storia e un profumo."
+      },
+      {
+        "icon": "ascendant",
+        "t": "La casa dice quando",
+        "x": "Il segno è lo stile, la casa è l'occasione: il lavoro, un appuntamento, un viaggio, una sera in casa. Per la casa servono l'ora e il luogo di nascita."
+      },
+      {
+        "icon": "heart",
+        "t": "Adesso tocca a te",
+        "x": "Calcola la tua Venere e apri la sua scheda di stile. E domani porta un suo colore vicino al viso."
+      }
+    ]
+  },
+  "Welcome": {
+    "title": "In che segno è la tua Venere?",
+    "lead": "Basta la data di nascita. Ti mostriamo i colori che ti stanno bene.",
+    "date": "Data di nascita",
+    "go": "Mostra la mia Venere",
+    "close": "Chiudi",
+    "later": "Non ora",
+    "result": "La tua Venere è in {sign}",
+    "sheet": "Apri la scheda di stile",
+    "privacy": "Usiamo la data solo per questo calcolo. Non la salviamo sul server.",
+    "bad": "Controlla la data.",
+    "wait": "Calcolo…"
   }
 }
