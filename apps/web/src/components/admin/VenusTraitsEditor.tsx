@@ -1,30 +1,42 @@
 "use client";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useLocale } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { VenusTraits as TraitsView } from "@/components/venus/VenusTraits";
 import { cn } from "@/lib/cn";
 import { setSetting } from "@/lib/save-setting";
-import { FAB_EXTRAS, FAB_KINDS, swatchStyle, type Base, type Fab, type FabExtra, type FabKind, type FabricPart, type L3, type Layer, type PalettePart, type Swatch, type SwatchFx, type TraitPreset, type VenusTraits } from "@/lib/venus-traits";
-import { fabricOf, localTraits, paletteOf } from "@/lib/venus-traits-server";
+import { FAB_EXTRAS, FAB_KINDS, MIX_PARTS, MODEL_IDS, swatchStyle, type Base, type Fab, type FabExtra, type FabKind, type FabricPart, type L3, type MixPart, type ModelId, type PalettePart, type Swatch, type SwatchFx, type TraitModel, type VenusTraits } from "@/lib/venus-traits";
+import { coreHex, coreOf, fabricOf, localTraits, modelFabric, modelFor, modelPalette, paletteOf } from "@/lib/venus-traits-server";
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, labelClass, textareaClass } from "./ui";
 
 type L = "pl" | "en" | "it";
-type Scope = "palette" | "fabrics" | "both";
+type Tab = "mix" | "palette" | "fabrics" | "view";
 const T = {
   save: { pl: "Zapisz na stronie", en: "Save to the site", it: "Salva sul sito" }, saved: { pl: "Zapisano. Strona pokaże to za chwilę.", en: "Saved. The site shows it in a moment.", it: "Salvato. Il sito lo mostra tra un attimo." },
   dirty: { pl: "Niezapisane", en: "Not saved yet", it: "Da salvare" }, clean: { pl: "Wszystko zapisane", en: "Everything saved", it: "Tutto salvato" }, undo: { pl: "Cofnij", en: "Discard", it: "Annulla" },
-  start: { pl: "Od czego zacząć", en: "Where to start from", it: "Da dove partire" },
-  startLead: { pl: "Wybierz, co ma się zmienić, potem wersję. Nic nie trafia na stronę, dopóki nie zapiszesz.", en: "Choose what should change, then the version. Nothing reaches the site until you save.", it: "Scegli che cosa cambiare, poi la versione. Sul sito non arriva nulla finché non salvi." },
-  scope: { palette: { pl: "Tylko palety", en: "Palettes only", it: "Solo palette" }, fabrics: { pl: "Tylko tkaniny", en: "Fabrics only", it: "Solo tessuti" }, both: { pl: "Palety i tkaniny", en: "Palettes and fabrics", it: "Palette e tessuti" } },
-  guide: { pl: "Domyślna", en: "Default", it: "Predefinito" }, guideX: { pl: "12 kart «Edycja garderoby»: 6 kolorów i wzorów oraz 6 żywych tkanin na znak.", en: "The 12 «Wardrobe edition» sheets: 6 colours and patterns and 6 living fabrics per sign.", it: "Le 12 schede «Edizione guardaroba»: 6 colori e fantasie e 6 tessuti vivi per segno." },
-  origin: { pl: "Oryginał", en: "Origin", it: "Origine" }, originX: { pl: "Przywraca stronę dokładnie taką, jaka była do 22 grudnia 2026: 3 kolory i 3 tkaniny na znak, bez zdjęć.", en: "Brings back the site exactly as it was until 22 December 2026: 3 colours and 3 fabrics per sign, no photos.", it: "Riporta il sito esattamente com'era fino al 22 dicembre 2026: 3 colori e 3 tessuti per segno, senza foto." },
-  inUse: { pl: "w użyciu", en: "in use", it: "in uso" }, edited: { pl: "zmienione", en: "edited", it: "modificato" },
-  presets: { pl: "Twoje wersje", en: "Your presets", it: "I tuoi preset" }, noPresets: { pl: "Nie masz jeszcze zapisanych wersji.", en: "No presets yet.", it: "Non hai ancora preset." }, presetName: { pl: "Nazwa, np. Wiosna 2027", en: "Name, e.g. Spring 2027", it: "Nome, per esempio Primavera 2027" }, addPreset: { pl: "Zapisz obecny stan jako wersję", en: "Save the current state as a preset", it: "Salva lo stato attuale come preset" }, use: { pl: "Użyj", en: "Use", it: "Usa" }, del: { pl: "Usuń", en: "Delete", it: "Elimina" }, sure: { pl: "Na pewno usunąć?", en: "Delete for sure?", it: "Eliminare davvero?" },
-  loaded: { pl: "Wczytano. Sprawdź i zapisz.", en: "Loaded. Check it, then save.", it: "Caricato. Controlla e poi salva." },
+  models: { pl: "Modele palet", en: "Palette models", it: "Modelli di palette" },
+  modelsX: { pl: "Model to palety i tkaniny wszystkich 12 znaków. Wybierz ten, który widać na stronie; pojedynczy znak może wziąć coś z innego. Nic nie trafia na stronę, dopóki nie zapiszesz.", en: "A model is the palettes and fabrics of all 12 signs. Choose the one the site shows; a single sign can take something from another. Nothing reaches the site until you save.", it: "Un modello contiene palette e tessuti di tutti i 12 segni. Scegli quello che si vede sul sito; un singolo segno può prendere qualcosa da un altro. Sul sito non arriva nulla finché non salvi." },
+  model: { pl: "Model", en: "Model", it: "Modello" },
+  m1: { pl: "Karty z garderoby: kolory w pełnej sile. Tak było do 24 grudnia 2026.", en: "The wardrobe sheets: colours at full strength. How it was until 24 December 2026.", it: "Le schede guardaroba: colori a piena forza. Com'era fino al 24 dicembre 2026." },
+  m2: { pl: "Przejrzane kolory, łagodniejsze dla oczu. Bliźnięta: błękit, maślana żółć i atrament.", en: "Reviewed colours, gentler on the eyes. Gemini: sky, butter and ink.", it: "Colori rivisti, più riposanti. Gemelli: cielo, burro e inchiostro." },
+  mine: { pl: "Twój model.", en: "Your own model.", it: "Un modello tuo." },
+  inUse: { pl: "Na stronie", en: "On the site", it: "Sul sito" }, def: { pl: "Domyślny", en: "Default", it: "Predefinito" }, edited: { pl: "zmienione", en: "edited", it: "modificato" }, mixed: { pl: "mieszany", en: "mixed", it: "misto" },
+  useAll: { pl: "Użyj dla wszystkich znaków", en: "Use for all the signs", it: "Usa per tutti i segni" }, edit: { pl: "Edytuj", en: "Edit", it: "Modifica" }, copy: { pl: "Kopiuj do nowego", en: "Copy to a new one", it: "Copia in uno nuovo" }, reset: { pl: "Przywróć model", en: "Reset the model", it: "Ripristina il modello" }, del: { pl: "Usuń", en: "Delete", it: "Elimina" }, sure: { pl: "Na pewno?", en: "Are you sure?", it: "Sei sicuro?" },
+  modelName: { pl: "Nazwa modelu", en: "Name of the model", it: "Nome del modello" }, newModel: { pl: "Nowy model", en: "New model", it: "Nuovo modello" }, free: { pl: "wolne miejsca: {n}", en: "free places: {n}", it: "posti liberi: {n}" }, from: { pl: "Zacznij od", en: "Start from", it: "Parti da" }, fromNow: { pl: "To, co jest wybrane teraz (z miksem)", en: "What is chosen now (mix included)", it: "Quello scelto adesso (mix compreso)" }, fromOrigin: { pl: "Początki: 3 kolory na znak", en: "The beginning: 3 colours per sign", it: "Le origini: 3 colori per segno" }, create: { pl: "Utwórz", en: "Create", it: "Crea" }, full: { pl: "Masz już 5 modeli. Usuń jeden, aby dodać nowy.", en: "You already have 5 models. Delete one to add another.", it: "Hai già 5 modelli. Eliminane uno per aggiungerne un altro." },
+  loaded: { pl: "Gotowe. Sprawdź i zapisz.", en: "Done. Check it, then save.", it: "Fatto. Controlla e poi salva." },
+  tabM: { pl: "Wybierz i mieszaj", en: "Choose and mix", it: "Scegli e mescola" }, mixX: { pl: "Dla każdej części wybierz model. Zmienia się tylko ten znak.", en: "Choose a model for each part. Only this sign changes.", it: "Per ogni parte scegli il modello. Cambia solo questo segno." }, allFrom: { pl: "Wszystko z", en: "All from", it: "Tutto dal" },
+  parts: {
+    colours: { pl: ["Duża paleta", "Sześć kolorów i wzorów z nazwami: strony znaków, karta stylu, paszport, skaner."], en: ["Big palette", "The six colours and patterns with their names: pages of the signs, style sheet, passport, scanner."], it: ["Palette grande", "I sei colori e fantasie con i nomi: pagine dei segni, scheda di stile, passaporto, scanner."] },
+    core: { pl: ["Mała paleta", "Trzy główne kolory: tła, kropki, karty, elementy 3D, HOV APP."], en: ["Small palette", "The three main colours: backgrounds, dots, cards, 3D pieces, HOV APP."], it: ["Palette piccola", "I tre colori principali: sfondi, puntini, carte, elementi 3D, HOV APP."] },
+    mixes: { pl: ["Gotowe połączenia", "Paski «kolory, które lubią się razem» na stronie znaku."], en: ["Ready-made mixes", "The stripes of colours that go together on the page of the sign."], it: ["Abbinamenti pronti", "Le strisce dei colori che stanno bene insieme, nella pagina del segno."] },
+    fabrics: { pl: ["Tkaniny i 3D", "Sześć tkanin ze zdjęciem i ruchem w 3D."], en: ["Fabrics and 3D", "The six fabrics, with photo and 3D cloth."], it: ["Tessuti e 3D", "I sei tessuti, con foto e stoffa in 3D."] },
+    silhouette: { pl: ["Sylwetka", "Trzy słowa i opis kroju."], en: ["Silhouette", "The three phrases and the text on the cut."], it: ["Silhouette", "Le tre parole e il testo sul taglio."] },
+  },
+  editing: { pl: "Edytujesz", en: "You are editing", it: "Stai modificando" }, notShown: { pl: "Ta część znaku jest teraz brana z innego modelu, więc tej zmiany nie widać na stronie.", en: "This sign now takes this part from another model, so the change is not shown on the site.", it: "Questo segno prende questa parte da un altro modello: la modifica non si vede sul sito." },
+  before: { pl: "Teraz na stronie", en: "On the site now", it: "Adesso sul sito" }, after: { pl: "Po zapisaniu", en: "After saving", it: "Dopo il salvataggio" },
   sign: { pl: "Znak", en: "Sign", it: "Segno" }, tabP: { pl: "Paleta", en: "Palette", it: "Palette" }, tabF: { pl: "Tkaniny i sylwetka", en: "Fabrics and silhouette", it: "Tessuti e silhouette" }, tabV: { pl: "Podgląd", en: "Preview", it: "Anteprima" },
   textLang: { pl: "Język tekstów", en: "Language of the texts", it: "Lingua dei testi" },
   resetSign: { pl: "Przywróć ten znak", en: "Reset this sign", it: "Ripristina questo segno" },
@@ -58,7 +70,24 @@ function Colour({ value, onChange, label }: { value: string; onChange: (v: strin
   );
 }
 
-/** Palettes and fabrics of the twelve signs, with the default, the origin and named presets. */
+const FLEX = [6, 3, 1];
+/** The three main colours as an outfit wears them: 60, 30, 10. */
+const Bar = ({ hex, className }: { hex: string[]; className?: string }) => <span aria-hidden className={cn("flex overflow-hidden rounded-lg", className)}>{hex.map((h, i) => <span key={i} style={{ background: h, flexGrow: FLEX[i], flexBasis: 0 }} />)}</span>;
+/** All the twelve signs at a glance: one striped column each. */
+const Twelve = ({ of, signs, on }: { of: (s: Sign) => string[]; signs: Record<string, string>; on?: Sign }) => (
+  <span className="grid grid-cols-12 gap-1">{SIGNS.map((s) => <span key={s} title={signs[s]} className="min-w-0"><span aria-hidden className={cn("flex h-24 flex-col overflow-hidden rounded-md", on === s && "ring-2 ring-[#B08D57] ring-offset-1 dark:ring-offset-black")}>{of(s).map((h, i) => <span key={i} style={{ background: h, flexGrow: FLEX[i], flexBasis: 0 }} />)}</span><Icon name={ZODIAC_ICONS[s]} className="mx-auto mt-1.5 h-3.5 w-3.5 opacity-60" /></span>)}</span>
+);
+/** What one part of a sign looks like in a model. */
+function PartPreview({ part, m, s, g }: { part: MixPart; m: TraitModel; s: Sign; g: L }) {
+  const p = modelPalette(m, s), f = modelFabric(m, s);
+  if (part === "colours") return <span aria-hidden className="grid grid-cols-6 gap-1">{p.colours.slice(0, 6).map((c, i) => <span key={i} className="h-16 rounded-md border border-black/5 dark:border-white/10" style={swatchStyle(c)} />)}</span>;
+  if (part === "core") return <Bar hex={coreHex(p)} className="h-16" />;
+  if (part === "mixes") return <span aria-hidden className="grid grid-cols-2 gap-1.5">{p.mixes.slice(0, 4).map((x, i) => <span key={i} className="flex h-8 overflow-hidden rounded-md">{x.map((k, n) => <span key={n} style={{ ...swatchStyle(p.colours[k]!), flexGrow: [6, 3, 1.4, 1][n], flexBasis: 0 }} />)}</span>)}</span>;
+  if (part === "fabrics") return <span aria-hidden className="grid grid-cols-6 gap-1">{f.fabrics.slice(0, 6).map((x, i) => <span key={i} className="h-16 rounded-md bg-cover bg-center" style={{ backgroundColor: x.hex, ...(x.img ? { backgroundImage: `url("${x.img}")` } : {}) }} />)}</span>;
+  return <span className="block text-sm leading-snug">{f.silhouette[g] || f.silhouette.en}</span>;
+}
+
+/** Admin › Palettes and textures of Venus: up to five models for the twelve signs, a mix for each sign, and the editor of every part. */
 export function VenusTraitsEditor({ initial, signs }: { initial: VenusTraits; signs: Record<string, string> }) {
   const loc = useLocale();
   const g = (["pl", "en", "it"].includes(loc) ? loc : "en") as L;
@@ -66,18 +95,24 @@ export function VenusTraitsEditor({ initial, signs }: { initial: VenusTraits; si
   const [live, setLive] = useState(initial);
   const [v, setV] = useState(initial);
   const [sign, setSign] = useState<Sign>("aries");
-  const [tab, setTab] = useState<"palette" | "fabrics" | "view">("palette");
+  const [tab, setTab] = useState<Tab>("mix");
   const [tl, setTl] = useState<L>(g);
-  const [scope, setScope] = useState<Scope>("both");
-  const [name, setName] = useState("");
+  const [ed, setEd] = useState<ModelId>(initial.use);
+  const [from, setFrom] = useState("now");
+  const work = useRef<HTMLDivElement>(null);
   const [sure, setSure] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const dirty = useMemo(() => JSON.stringify(v) !== JSON.stringify(live), [v, live]);
   useEffect(() => { if (!dirty) return; const f = (e: BeforeUnloadEvent) => e.preventDefault(); window.addEventListener("beforeunload", f); return () => window.removeEventListener("beforeunload", f); }, [dirty]);
 
-  const p = paletteOf(v.palette, sign), f = fabricOf(v.fabrics, sign);
-  const setP = (x: Partial<PalettePart>) => setV((s) => ({ ...s, palette: { ...s.palette, signs: { ...s.palette.signs, [sign]: { ...paletteOf(s.palette, sign), ...x } } } }));
-  const setF = (x: Partial<FabricPart>) => setV((s) => ({ ...s, fabrics: { ...s.fabrics, signs: { ...s.fabrics.signs, [sign]: { ...fabricOf(s.fabrics, sign), ...x } } } }));
+  // The model whose colours and fabrics are being edited (not always the one on the site).
+  const cur = v.models.find((m) => m.id === ed) ?? v.models[0]!;
+  const p = modelPalette(cur, sign), f = modelFabric(cur, sign);
+  const patch = (id: ModelId, x: (m: TraitModel) => TraitModel) => setV((s) => ({ ...s, models: s.models.map((m) => (m.id === id ? x(m) : m)) }));
+  const setP = (x: Partial<PalettePart>) => patch(cur.id, (m) => ({ ...m, palette: { ...m.palette, [sign]: { ...modelPalette(m, sign), ...x } } }));
+  const setF = (x: Partial<FabricPart>) => patch(cur.id, (m) => ({ ...m, fabrics: { ...m.fabrics, [sign]: { ...modelFabric(m, sign), ...x } } }));
+  const drop = (k: "palette" | "fabrics") => patch(cur.id, (m) => { const n = { ...m[k] }; delete n[sign]; return { ...m, [k]: n }; });
+  const label = (m: TraitModel) => `${T.model[g]} ${m.id[1]}${m.name ? ` · ${m.name}` : ""}`;
   const col = (i: number, x: Partial<Swatch>) => setP({ colours: p.colours.map((c, n) => (n === i ? { ...c, ...x } : c)) });
   const fab = (i: number, x: Partial<Fab>) => setF({ fabrics: f.fabrics.map((c, n) => (n === i ? { ...c, ...x } : c)) });
   /** Colours are named by their place in mixes and main colours: these follow when one moves or goes away. */
@@ -93,12 +128,31 @@ export function VenusTraitsEditor({ initial, signs }: { initial: VenusTraits; si
     toast(r.ok ? T.saved[g] : (r.error ?? "error"), r.ok ? "ok" : "error");
     return r.ok;
   };
-  const base = (b: Base) => { setV((s) => ({ ...s, ...(scope !== "fabrics" ? { palette: { base: b, signs: {} } } : {}), ...(scope !== "palette" ? { fabrics: { base: b, signs: {} } } : {}) })); toast(T.loaded[g], "ok"); };
-  const usePreset = (x: TraitPreset) => { setV((s) => ({ ...s, ...(x.palette ? { palette: x.palette } : {}), ...(x.fabrics ? { fabrics: x.fabrics } : {}) })); toast(T.loaded[g], "ok"); };
-  // Presets are kept at once, without publishing the rest of what is being edited.
-  const presets = async (list: TraitPreset[]) => { const next = { ...live, presets: list }; setBusy(true); const r = await setSetting("venus_traits", next); setBusy(false); if (!r.ok) return toast(r.error ?? "error", "error"); setLive(next); setV((s) => ({ ...s, presets: list })); toast(T.saved[g], "ok"); };
-  const addPreset = () => { const n = name.trim(); if (!n) return; setName(""); void presets([{ id: Date.now().toString(36), name: n, date: new Date().toISOString(), kind: scope, ...(scope !== "fabrics" ? { palette: v.palette } : {}), ...(scope !== "palette" ? { fabrics: v.fabrics } : {}) }, ...v.presets]); };
-  const isBase = (b: Base) => { const ok = (x: Layer<unknown>) => x.base === b && !Object.keys(x.signs).length; return (scope === "fabrics" || ok(v.palette)) && (scope === "palette" || ok(v.fabrics)); };
+  const useAll = (id: ModelId) => { setV((s) => ({ ...s, use: id, mix: {} })); toast(T.loaded[g], "ok"); };
+  const take = (parts: readonly MixPart[], id: ModelId) => setV((s) => {
+    const one = { ...s.mix[sign] };
+    for (const k of parts) { if (id === s.use) delete one[k]; else one[k] = id; }
+    const mix = { ...s.mix };
+    if (Object.keys(one).length) mix[sign] = one; else delete mix[sign];
+    return { ...s, mix };
+  });
+  const spare = MODEL_IDS.find((id) => !v.models.some((m) => m.id === id));
+  /** A new model: a copy of another one, of what is chosen now with its mix, or the three colours of the beginning. */
+  const create = (src: string) => {
+    if (!spare) return toast(T.full[g], "error");
+    const m = v.models.find((x) => x.id === src), all = <X,>(x: (s: Sign) => X) => Object.fromEntries(SIGNS.map((s) => [s, x(s)])) as Record<Sign, X>;
+    const n: TraitModel = m ? { ...m, id: spare, name: "" } : src === "origin" ? { id: spare, name: "", from: "origin" as Base, palette: {}, fabrics: {} } : { id: spare, name: "", from: "soft" as Base, palette: all((s) => paletteOf(v, s)), fabrics: all((s) => fabricOf(v, s)) };
+    setV((s) => ({ ...s, models: [...s.models, n].sort((a, b) => a.id.localeCompare(b.id)) }));
+    setEd(spare); toast(T.loaded[g], "ok");
+  };
+  const remove = (id: ModelId) => {
+    if (sure !== id) { setSure(id); setTimeout(() => setSure(null), 4000); return; }
+    setSure(null);
+    if (id === "m1" || id === "m2") return patch(id, (m) => ({ ...m, palette: {}, fabrics: {} }));
+    setV((s) => ({ use: s.use === id ? "m2" : s.use, models: s.models.filter((m) => m.id !== id), mix: Object.fromEntries(Object.entries(s.mix).map(([k, x]) => [k, Object.fromEntries(Object.entries(x!).filter(([, y]) => y !== id))]).filter(([, x]) => Object.keys(x as object).length)) }));
+    if (ed === id) setEd("m2");
+  };
+  const open = (id: ModelId) => { setEd(id); setTab("palette"); setTimeout(() => work.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
 
   const up = { upload: T.upload[g], uploading: T.uploading[g], help: T.photoHelp[g] };
   const pill = (on: boolean) => cn("shrink-0 rounded-full border px-4 py-2 text-sm transition", on ? "border-transparent bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "border-black/10 hover:bg-black/[0.04] dark:border-white/15 dark:hover:bg-white/10");
@@ -113,59 +167,100 @@ export function VenusTraitsEditor({ initial, signs }: { initial: VenusTraits; si
 
   return (
     <div className="space-y-6 pb-24">
-      <Card title={T.start[g]}>
-        <p className="mb-4 text-sm text-black/60 dark:text-white/60">{T.startLead[g]}</p>
-        <div className="hov-noscrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">{(["both", "palette", "fabrics"] as Scope[]).map((k) => <button key={k} type="button" aria-pressed={scope === k} onClick={() => setScope(k)} className={pill(scope === k)}>{T.scope[k][g]}</button>)}</div>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
-          {([["guide", T.guide, T.guideX], ["origin", T.origin, T.originX]] as const).map(([b, n, x]) => (
-            <button key={b} type="button" onClick={() => base(b)} aria-pressed={isBase(b)} className={cn("rounded-xl border p-4 text-left transition hover:border-[#B08D57]", isBase(b) ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>
-              <span className="flex items-center justify-between gap-3"><span className="font-medium">{n[g]}</span>{isBase(b) && <span className="rounded-full bg-[#B08D57] px-2 py-0.5 text-[11px] text-black">{T.inUse[g]}</span>}</span>
-              <span className="mt-1 block text-sm text-black/60 dark:text-white/60">{x[g]}</span>
-              <span aria-hidden className="mt-3 flex h-5 overflow-hidden rounded">{SIGNS.map((s) => <span key={s} className="flex-1" style={{ background: paletteOf({ base: b, signs: {} }, s).colours[b === "guide" ? 0 : 1]!.hex }} />)}</span>
-            </button>
-          ))}
-        </div>
-        <p className={cn(labelClass, "mt-6")}>{T.presets[g]}</p>
-        {v.presets.length === 0 ? <p className="text-sm text-black/50 dark:text-white/50">{T.noPresets[g]}</p> : (
-          <ul className="space-y-2">
-            {v.presets.map((x) => (
-              <li key={x.id} className="flex flex-wrap items-center gap-2 rounded-lg border border-black/10 p-3 dark:border-white/15">
-                <span className="min-w-0 flex-1 basis-40"><span className="block truncate text-sm font-medium">{x.name}</span><span className="block text-xs text-black/50 dark:text-white/50">{T.scope[x.kind][g]}{x.date && ` · ${new Date(x.date).toLocaleDateString(g)}`}</span></span>
-                <button type="button" onClick={() => usePreset(x)} className={btnGhost}>{T.use[g]}</button>
-                <button type="button" disabled={busy} onClick={() => { if (sure !== x.id) { setSure(x.id); setTimeout(() => setSure(null), 4000); return; } setSure(null); void presets(v.presets.filter((y) => y.id !== x.id)); }} className={btnDanger}>{sure === x.id ? T.sure[g] : T.del[g]}</button>
+      <Card title={T.models[g]}>
+        <p className="mb-5 max-w-3xl text-sm leading-relaxed text-black/60 dark:text-white/60">{T.modelsX[g]}</p>
+        <ul className="grid gap-4 lg:grid-cols-2">
+          {v.models.map((m) => {
+            const on = v.use === m.id, own = m.id === "m1" || m.id === "m2", changed = Object.keys(m.palette).length + Object.keys(m.fabrics).length > 0;
+            return (
+              <li key={m.id} className={cn("rounded-2xl border p-4 transition", on ? "border-[#B08D57] bg-[#B08D57]/[0.07]" : "border-black/10 dark:border-white/15")}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-medium">{T.model[g]} {m.id[1]}</span>
+                  {live.use === m.id && <span className="rounded-full bg-[#B08D57] px-2.5 py-0.5 text-xs text-black">{T.inUse[g]}</span>}
+                  {on && live.use !== m.id && <span className="rounded-full border border-[#B08D57] px-2.5 py-0.5 text-xs text-[#8A6A33] dark:text-[#C6A15B]">{T.dirty[g]}</span>}
+                  {m.id === "m2" && <span className="rounded-full border border-current/25 px-2.5 py-0.5 text-xs">{T.def[g]}</span>}
+                  {own && changed && <span className="text-xs text-black/50 dark:text-white/50">{T.edited[g]}</span>}
+                  <input value={m.name} maxLength={60} onChange={(e) => patch(m.id, (x) => ({ ...x, name: e.target.value }))} placeholder={T.modelName[g]} aria-label={T.modelName[g]} className={cn(inputClass, "h-9 min-w-0 flex-1 basis-36")} />
+                </div>
+                <p className="mt-2 mb-3 text-sm leading-snug text-black/60 dark:text-white/60">{m.id === "m1" ? T.m1[g] : m.id === "m2" ? T.m2[g] : T.mine[g]}</p>
+                <Twelve of={(s) => coreHex(modelPalette(m, s))} signs={signs} on={sign} />
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button type="button" disabled={on && !Object.keys(v.mix).length} onClick={() => useAll(m.id)} className={cn(on ? btnGhost : btnPrimary, "disabled:opacity-40")}>{T.useAll[g]}</button>
+                  <button type="button" onClick={() => open(m.id)} className={btnGhost}>{T.edit[g]}</button>
+                  {spare && <button type="button" onClick={() => create(m.id)} className={btnGhost}>{T.copy[g]}</button>}
+                  {(!own || changed) && <button type="button" onClick={() => remove(m.id)} className={btnDanger}>{sure === m.id ? T.sure[g] : own ? T.reset[g] : T.del[g]}</button>}
+                </div>
               </li>
-            ))}
-          </ul>
-        )}
-        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-          <input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && addPreset()} placeholder={T.presetName[g]} className={inputClass} />
-          <button type="button" disabled={busy || !name.trim()} onClick={addPreset} className={cn(btnGhost, "h-auto min-h-10 shrink-0 py-2")}>{T.addPreset[g]}: {T.scope[scope][g].toLowerCase()}</button>
-        </div>
+            );
+          })}
+          <li className="flex flex-col justify-center gap-3 rounded-2xl border border-dashed border-black/20 p-4 dark:border-white/25">
+            <p className="font-medium">{T.newModel[g]} <span className="text-sm font-normal text-black/50 dark:text-white/50">({T.free[g].replace("{n}", String(MODEL_IDS.length - v.models.length))})</span></p>
+            {spare ? (
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+                <label className="min-w-0 flex-1"><span className={labelClass}>{T.from[g]}</span><select value={from} onChange={(e) => setFrom(e.target.value)} className={inputClass}><option value="now">{T.fromNow[g]}</option>{v.models.map((m) => <option key={m.id} value={m.id}>{label(m)}</option>)}<option value="origin">{T.fromOrigin[g]}</option></select></label>
+                <button type="button" onClick={() => create(from)} className={btnPrimary}>{T.create[g]}</button>
+              </div>
+            ) : <p className="text-sm text-black/60 dark:text-white/60">{T.full[g]}</p>}
+          </li>
+        </ul>
       </Card>
 
       <div>
         <p className={labelClass}>{T.sign[g]}</p>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
           {SIGNS.map((s) => {
-            const on = s === sign, ed = !!v.palette.signs[s] || !!v.fabrics.signs[s];
+            const on = s === sign, mx = !!v.mix[s];
             return (
               <button key={s} type="button" aria-pressed={on} onClick={() => setSign(s)} className={cn("min-w-0 rounded-xl border p-2.5 text-left transition", on ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 bg-white hover:border-[#B08D57] dark:border-white/15 dark:bg-white/[0.03]")}>
                 <span className="flex items-center gap-1.5 text-sm"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4 shrink-0 text-[#B08D57]" /><span className="truncate">{signs[s]}</span></span>
-                <span aria-hidden className="mt-2 flex h-4 overflow-hidden rounded">{paletteOf(v.palette, s).colours.map((c, i) => <span key={i} className="flex-1" style={swatchStyle(c)} />)}</span>
-                <span className="mt-1 block h-4 text-[11px] text-black/50 dark:text-white/50">{ed ? T.edited[g] : ""}</span>
+                <span aria-hidden className="mt-2 flex h-4 overflow-hidden rounded">{paletteOf(v, s).colours.map((c, i) => <span key={i} className="flex-1" style={swatchStyle(c)} />)}</span>
+                <span className="mt-1 block h-4 text-[11px] text-black/50 dark:text-white/50">{mx ? T.mixed[g] : ""}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        {([["palette", T.tabP], ["fabrics", T.tabF], ["view", T.tabV]] as const).map(([k, n]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={pill(tab === k)}>{n[g]}</button>)}
+      <div ref={work} className="flex scroll-mt-24 flex-wrap items-center gap-2">
+        {([["mix", T.tabM], ["palette", T.tabP], ["fabrics", T.tabF], ["view", T.tabV]] as const).map(([k, n]) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={pill(tab === k)}>{n[g]}</button>)}
         <span className="ml-auto flex items-center gap-1" role="group" aria-label={T.textLang[g]}>{LANGS.map((k) => <button key={k} type="button" aria-pressed={tl === k} onClick={() => setTl(k)} className={cn("h-9 rounded-md px-3 text-xs uppercase", tl === k ? "bg-[#B08D57] text-black" : "border border-black/10 dark:border-white/15")}>{k}</button>)}</span>
       </div>
 
+      {tab === "mix" && (
+        <Card title={`${T.tabM[g]} · ${signs[sign]}`}>
+          <p className="text-sm text-black/60 dark:text-white/60">{T.mixX[g]}</p>
+          <div className="mt-4 flex flex-wrap gap-2">{v.models.map((m) => { const on = MIX_PARTS.every((k) => modelFor(v, sign, k).id === m.id); return <button key={m.id} type="button" aria-pressed={on} onClick={() => take(MIX_PARTS, m.id)} className={pill(on)}>{T.allFrom[g]} {T.model[g].toLowerCase()} {m.id[1]}</button>; })}</div>
+          {MIX_PARTS.map((k) => (
+            <fieldset key={k} className="mt-8 border-t border-black/10 pt-5 dark:border-white/10">
+              <legend className="sr-only">{T.parts[k][g][0]}</legend>
+              <p className="font-medium">{T.parts[k][g][0]}</p>
+              <p className="mt-0.5 text-sm text-black/60 dark:text-white/60">{T.parts[k][g][1]}</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {v.models.map((m) => {
+                  const on = modelFor(v, sign, k).id === m.id;
+                  return (
+                    <button key={m.id} type="button" role="radio" aria-checked={on} aria-label={`${T.parts[k][g][0]}: ${label(m)}`} onClick={() => take([k], m.id)} className={cn("rounded-xl border p-3 text-left transition", on ? "border-[#B08D57] bg-[#B08D57]/10 ring-1 ring-[#B08D57]" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>
+                      <span className="mb-2.5 flex items-center gap-2 text-sm"><span aria-hidden className={cn("grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[11px]", on ? "border-[#B08D57] bg-[#B08D57] text-black" : "border-current/30")}>{on ? "✓" : ""}</span><span className="truncate">{label(m)}</span></span>
+                      <PartPreview part={k} m={m} s={sign} g={g} />
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
+        </Card>
+      )}
+
+      {(tab === "palette" || tab === "fabrics") && (
+        <div>
+          <p className={labelClass}>{T.editing[g]}</p>
+          <div className="flex flex-wrap gap-2">{v.models.map((m) => <button key={m.id} type="button" aria-pressed={ed === m.id} onClick={() => setEd(m.id)} className={pill(ed === m.id)}>{label(m)}</button>)}</div>
+          {modelFor(v, sign, tab === "palette" ? "colours" : "fabrics").id !== ed && <p className="mt-3 rounded-lg bg-amber-100 px-3 py-2 text-sm text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{T.notShown[g]}</p>}
+        </div>
+      )}
+
       {tab === "palette" && (
-        <Card title={`${T.tabP[g]} · ${signs[sign]}`} action={v.palette.signs[sign] ? <button type="button" onClick={() => setV((s) => { const n = { ...s.palette.signs }; delete n[sign]; return { ...s, palette: { ...s.palette, signs: n } }; })} className={btnGhost}>{T.resetSign[g]}</button> : undefined}>
+        <Card title={`${T.tabP[g]} · ${signs[sign]}`} action={cur.palette[sign] ? <button type="button" onClick={() => drop("palette")} className={btnGhost}>{T.resetSign[g]}</button> : undefined}>
           <ul className="space-y-3">
             {p.colours.map((c, i) => {
               const type = c.img !== undefined ? "photo" : (c.fx ?? "plain");
@@ -213,7 +308,7 @@ export function VenusTraitsEditor({ initial, signs }: { initial: VenusTraits; si
       )}
 
       {tab === "fabrics" && (
-        <Card title={`${T.tabF[g]} · ${signs[sign]}`} action={v.fabrics.signs[sign] ? <button type="button" onClick={() => setV((s) => { const n = { ...s.fabrics.signs }; delete n[sign]; return { ...s, fabrics: { ...s.fabrics, signs: n } }; })} className={btnGhost}>{T.resetSign[g]}</button> : undefined}>
+        <Card title={`${T.tabF[g]} · ${signs[sign]}`} action={cur.fabrics[sign] ? <button type="button" onClick={() => drop("fabrics")} className={btnGhost}>{T.resetSign[g]}</button> : undefined}>
           <ul className="grid gap-3 lg:grid-cols-2">
             {f.fabrics.map((c, i) => (
               <li key={i} className="rounded-xl border border-black/10 p-3 dark:border-white/15">
@@ -234,7 +329,7 @@ export function VenusTraitsEditor({ initial, signs }: { initial: VenusTraits; si
         </Card>
       )}
 
-      {tab === "view" && <Card title={`${T.tabV[g]} · ${signs[sign]}`}><TraitsView key={sign} traits={localTraits(v, sign, tl)} /></Card>}
+      {tab === "view" && <Card title={`${T.tabV[g]} · ${signs[sign]}`}><div className="mb-10 grid gap-4 sm:grid-cols-2">{([[T.before, live], [T.after, v]] as const).map(([n, x], i) => <div key={i}><p className="mb-1.5 text-sm">{n[g]}</p><Bar hex={coreOf(x, sign)} className="h-16" /><span aria-hidden className="mt-1.5 flex h-10 gap-1">{paletteOf(x, sign).colours.map((c, k) => <span key={k} className="flex-1 rounded-md" style={swatchStyle(c)} />)}</span></div>)}</div><TraitsView key={sign} traits={localTraits(v, sign, tl)} /></Card>}
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/10 bg-white/95 px-4 py-3 pb-[max(.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:left-64 dark:border-white/10 dark:bg-[#111014]/95">
         <div className="mx-auto flex max-w-5xl items-center gap-2">

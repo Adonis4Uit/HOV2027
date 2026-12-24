@@ -1,5 +1,6 @@
 // The features of the twelve Venus signs: colours and patterns, colour mixes, fabrics and silhouette.
-// GUIDE = the owner's wardrobe sheets of 22/12/2026 (colours read from the sheets), the default of the site.
+// GUIDE = the owner's wardrobe sheets of 22/12/2026 (colours read from the sheets), model 1.
+// SOFT = the review of 24/12/2026 (model 2, the default): the same characters, no colour at full blast; Gemini is new.
 // ORIGIN = what the site showed until that day (three colours and three fabrics per sign), kept to go back to.
 import type { Sign } from "@hov/astro/zodiac";
 import type { FabExtra, FabKind, FabricPart, Fab, L3, PalettePart, Swatch } from "./venus-traits";
@@ -159,6 +160,32 @@ export const GUIDE_FABRIC: Record<Sign, FabricPart> = {
     silhouette: l("Eteryczna · Płynna · Bohemijska", "Ethereal · Flowing · Bohemian", "Eterea · Fluida · Bohémien"),
     silText: l("Długie, falujące sukienki, warstwy, bufiaste rękawy i sweter zsuwający się z ramienia. Jak z baśni o świcie.", "Long, floating dresses, layers, full sleeves and a jumper slipping off one shoulder. Like a fairy tale at dawn.", "Abiti lunghi che fluttuano, strati, maniche ampie e un maglione che scivola da una spalla. Come una fiaba all'alba."),
   },
+};
+
+/** Model 2. The strongest colours of the sheets brought down to a medium saturation (rest for the eyes); the others stay as they are. */
+const soften = (s: Sign, change: Record<number, Swatch>, x: Partial<PalettePart> = {}): PalettePart => ({ ...GUIDE_PALETTE[s], colours: GUIDE_PALETTE[s].colours.map((v, i) => change[i] ?? v), ...x });
+export const SOFT_PALETTE: Record<Sign, PalettePart> = {
+  ...GUIDE_PALETTE,
+  aries: soften("aries", { 0: c("#BC2F38", "Czerwień", "Red", "Rosso"), 5: c("#3A5BA0", "Kobalt", "Cobalt", "Cobalto") }),
+  gemini: {
+    colours: [c("#8FB5DA", "Błękit nieba", "Sky blue", "Azzurro cielo"), c("#F2DF96", "Żółty maślany", "Butter yellow", "Giallo burro"), c("#C65A7E", "Malina", "Raspberry", "Lampone"), c("#2B4470", "Kolorowe paski", "Coloured stripes", "Righe colorate", pat("stripes-soft")), c("#2B4470", "Grochy", "Polka dots", "Pois", { fx: "dots", hex2: "#F6F1E6" }), c("#2B4470", "Atramentowy granat", "Ink blue", "Blu inchiostro")],
+    core: [5, 0, 1], mixes: [[5, 0, 1], [0, 1, 2], [5, 3, 1], [1, 4, 2]],
+    quote: l("Dwie myśli naraz, obie lekkie.", "Two thoughts at once, both of them light.", "Due pensieri insieme, tutti e due leggeri."),
+    text: l("Powietrze i atrament: błękit nieba i maślana żółć na granatowej bazie, a malina tylko jako mrugnięcie okiem. Paski i grochy robią resztę.", "Air and ink: sky blue and butter yellow on an ink base, with raspberry only as a wink. Stripes and dots do the rest.", "Aria e inchiostro: azzurro cielo e giallo burro su una base blu, con il lampone solo come una strizzata d'occhio. Righe e pois fanno il resto."),
+  },
+  leo: soften("leo", { 1: c("#C97B44", "Palony pomarańcz", "Burnt orange", "Arancio bruciato"), 2: c("#9C2F42", "Karmazyn", "Crimson", "Cremisi"), 3: c("#A84A74", "Fuksja", "Fuchsia", "Fucsia"), 4: c("#3F868C", "Turkus", "Turquoise", "Turchese") }),
+  scorpio: soften("scorpio", { 5: c("#8B2A2C", "Krwista czerwień", "Blood red", "Rosso sangue") }),
+  sagittarius: soften("sagittarius", { 0: c("#443B70", "Indygo", "Indigo", "Indaco"), 1: c("#D0A052", "Ochra", "Ochre", "Ocra") }),
+  aquarius: soften("aquarius", { 0: c("#4A66C4", "Błękit elektryczny, przygaszony", "Soft electric blue", "Blu elettrico morbido"), 3: c("#DDE79A", "Blada limonka", "Pale lime", "Lime chiaro") }, {
+    text: l("Srebro, błękit i blada limonka na głębokiej bazie. Eksperyment, który wyprzedza swój czas i nie męczy oczu.", "Silver, blue and a touch of pale lime on a deep base. An experiment ahead of its time that never tires the eyes.", "Argento, blu e un tocco di lime chiaro su una base profonda. Un esperimento in anticipo sul suo tempo, che non stanca gli occhi."),
+  }),
+};
+
+const gs = (n: number, kind: FabKind, hex: string, pl: string, en: string, it: string): Fab => ({ name: l(pl, en, it), kind, hex, img: `/media/fabrics/gemini-soft-${n}.webp` });
+/** Model 2: the fabrics of Gemini in the new colours (our photos, recoloured); the other signs as in model 1. */
+export const SOFT_FABRIC: Record<Sign, FabricPart> = {
+  ...GUIDE_FABRIC,
+  gemini: { ...GUIDE_FABRIC.gemini, fabrics: [gs(1, "sequin", "#7FA9D2", "Cekiny", "Sequins", "Paillettes"), ge(2, "denim", "#8FA4C2", "Jeans vintage", "Vintage jeans", "Jeans vintage"), gs(3, "print", "#D77C88", "Duże wzory", "Bold prints", "Stampe grandi"), gs(4, "velvet", "#2F4A7D", "Aksamit", "Velvet", "Velluto"), gs(5, "sheer", "#E8DA9C", "Prześwity", "Sheer layers", "Trasparenze"), gs(6, "wool", "#7FAAD4", "Color blocking", "Colour blocking", "Color blocking")] },
 };
 
 /** Until 22/12/2026: three colours per sign and three fabrics, in words. */

@@ -204,7 +204,7 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
                     {n.page && !page && <span className="inline-flex items-center px-1 font-mono text-[12px] text-black/45 dark:text-white/45">{n.page}</span>}
                     {n.admin && <a href={`/${L}${n.admin}`} className={btnGhost}><Icon name="settings" className="h-4 w-4" /> {n.admin === "/admin/labtest" ? T.tryIt[L] : T.settings[L]}</a>}
                     {cn2.on && forClients(n) && <button type="button" aria-pressed={!cn2.hide.includes(n.id)} onClick={() => void saveClient({ ...cn2, hide: cn2.hide.includes(n.id) ? cn2.hide.filter((x) => x !== n.id) : [...cn2.hide, n.id] })} className={cn(btnGhost, cn2.hide.includes(n.id) && "opacity-60")}><Icon name="users" className="h-4 w-4" /> {cn2.hide.includes(n.id) ? T.clHide[L] : T.clShow[L]}</button>}
-                    {n.toggle?.set === "feature" && <a href={`/${L}/admin/extras?tab=switches#f-${n.toggle.key}`} className={btnGhost}><Icon name="eye" className="h-4 w-4" /> {T.sw[L]}</a>}
+                    {n.toggle?.set === "feature" && <a href={`/${L}/admin/options#f-${n.toggle.key}`} className={btnGhost}><Icon name="eye" className="h-4 w-4" /> {T.sw[L]}</a>}
                   </div>
                 </li>
               );

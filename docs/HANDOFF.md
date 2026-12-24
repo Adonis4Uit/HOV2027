@@ -3028,3 +3028,12 @@ why some numbers differ, where our calculation comes from, a check against that 
 - In progress: new complete matrix (`components/matrix/MatrixFull.tsx`, `lib/matrix-look.ts`, switches `matrixClassic` off / `matrixChoice` on); then the palettes; then Admin › Options.
 - 24/12 03:20, **new complete matrix DONE**: `components/matrix/MatrixFull.tsx` (disc, `MatrixHealth`, `MatrixLookSwitch`, `MatrixMap` = short version for site and app), `lib/matrix-look.ts`, chakra colours and
   64 ages also in `MatrixStage.tsx` (3D); classic look untouched (`matrixClassic`). Looked at 390 and 1280 px with 30.04.1978, no errors. HOV APP version uses the same component, NOT looked at signed in.
+- 24/12 03:50, **palettes in models DONE** (Admin > Palettes and textures of Venus, `/admin/venustraits`, setting `venus_traits` = `{use, mix, models}`): `lib/venus-traits.ts` (types, `MODEL_IDS` m1-m5, `MIX_PARTS`
+  colours / core / mixes / fabrics / silhouette), `lib/venus-traits-data.ts` (`GUIDE_*` = model 1 untouched, `SOFT_PALETTE` / `SOFT_FABRIC` = model 2, default), `lib/venus-traits-server.ts` (`modelFor`, `modelPalette`,
+  `modelFabric`, `coreOf`), editor `components/admin/VenusTraitsEditor.tsx`. Model 2 changes: Gemini all (B), Aquarius blue #4A66C4 and lime #DDE79A, Aries red and cobalt, Leo four colours, Scorpio red, Sagittarius
+  indigo and ochre; Taurus, Cancer, Virgo, Libra, Capricorn, Pisces are the same as model 1 (already at medium or low saturation). Gemini fabrics recoloured from our own photos (no Higgsfield): `gemini-soft-1,3,4,5,6.webp`
+  (+ `flat/`) and `patterns/stripes-soft.webp`. NOT tried: a real save from the dashboard.
+- 24/12 03:50, **Admin > Options DONE** (`/admin/options`, `lib/option-topics.ts`, `components/admin/FeaturesEditor.tsx`): the 206 switches under 14 subjects, one search (switches + settings of `ADMIN_TOOLS`), filters
+  on / off / changed. The same component is used in Extras > Switches and HOV APP > Features. The admin search and What's new open it on the right switch.
+- `hov-social` redeployed (pinned to d742dc4): the role «Social only» may add a post from a link.
+- **Next:** try the three narrow roles with a real account; HOV APP matrix signed in; look at every sign with model 2 with the owner.

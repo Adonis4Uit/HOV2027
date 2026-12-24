@@ -1,11 +1,13 @@
 // The full features of the signs (server side, and the dashboard editor): bases, checks and the merge with the settings.
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
-import { FAB_EXTRAS, FAB_KINDS, type Base, type Fab, type FabKind, type FabricPart, type L3, type Layer, type LocalTraits, type PalettePart, type SignTraits, type Swatch, type Tints, type TraitPreset, type VenusTraits } from "./venus-traits";
-import { GUIDE_FABRIC, GUIDE_PALETTE, ORIGIN_FABRIC, ORIGIN_PALETTE } from "./venus-traits-data";
+import { FAB_EXTRAS, FAB_KINDS, type Base, type Fab, type FabKind, type FabricPart, type L3, type LocalTraits, type PalettePart, type SignTraits, type Swatch, type Tints, type MixPart, type ModelId, type TraitModel, type VenusTraits, MIX_PARTS, MODEL_IDS } from "./venus-traits";
+import { GUIDE_FABRIC, GUIDE_PALETTE, ORIGIN_FABRIC, ORIGIN_PALETTE, SOFT_FABRIC, SOFT_PALETTE } from "./venus-traits-data";
 
-export const PALETTE_BASE: Record<Base, Record<Sign, PalettePart>> = { guide: GUIDE_PALETTE, origin: ORIGIN_PALETTE };
-export const FABRIC_BASE: Record<Base, Record<Sign, FabricPart>> = { guide: GUIDE_FABRIC, origin: ORIGIN_FABRIC };
-export const TRAITS_DEFAULT: VenusTraits = { palette: { base: "guide", signs: {} }, fabrics: { base: "guide", signs: {} }, presets: [] };
+export const PALETTE_BASE: Record<Base, Record<Sign, PalettePart>> = { guide: GUIDE_PALETTE, soft: SOFT_PALETTE, origin: ORIGIN_PALETTE };
+export const FABRIC_BASE: Record<Base, Record<Sign, FabricPart>> = { guide: GUIDE_FABRIC, soft: SOFT_FABRIC, origin: ORIGIN_FABRIC };
+const house = (id: "m1" | "m2"): TraitModel => ({ id, name: "", from: id === "m1" ? "guide" : "soft", palette: {}, fabrics: {} });
+/** Model 2 is what the site shows until the owner chooses something else. */
+export const TRAITS_DEFAULT: VenusTraits = { use: "m2", mix: {}, models: [house("m1"), house("m2")] };
 
 type Raw = Record<string, unknown>;
 const obj = (v: unknown): Raw => (v && typeof v === "object" && !Array.isArray(v) ? (v as Raw) : {});
@@ -35,31 +37,48 @@ function fabricPart(v: unknown): FabricPart | null {
   });
   return { fabrics, text: l3(o.text, 900), silhouette: l3(o.silhouette, 200), silText: l3(o.silText, 900) };
 }
-function layer<T>(v: unknown, part: (x: unknown) => T | null): Layer<T> {
-  const o = obj(v), s = obj(o.signs), signs: Partial<Record<Sign, T>> = {};
-  for (const k of SIGNS) { const p = s[k] ? part(s[k]) : null; if (p) signs[k] = p; }
-  return { base: o.base === "origin" ? "origin" : "guide", signs };
+function signsOf<T>(v: unknown, part: (x: unknown) => T | null): Partial<Record<Sign, T>> {
+  const s = obj(v), out: Partial<Record<Sign, T>> = {};
+  for (const k of SIGNS) { const p = s[k] ? part(s[k]) : null; if (p) out[k] = p; }
+  return out;
 }
 export function normalizeTraits(v: unknown): VenusTraits {
-  const o = obj(v);
-  const presets = (Array.isArray(o.presets) ? o.presets : []).slice(0, 40).map((x): TraitPreset | null => {
-    const p = obj(x), kind = (["palette", "fabrics", "both"] as const).find((k) => k === p.kind);
-    if (!kind || !str(p.id, 40)) return null;
-    return { id: str(p.id, 40), name: str(p.name, 80) || "Preset", date: str(p.date, 30), kind, ...(kind !== "fabrics" ? { palette: layer(p.palette, palettePart) } : {}), ...(kind !== "palette" ? { fabrics: layer(p.fabrics, fabricPart) } : {}) };
-  }).filter((x): x is TraitPreset => !!x);
-  return { palette: layer(o.palette, palettePart), fabrics: layer(o.fabrics, fabricPart), presets };
+  const o = obj(v), raw = (Array.isArray(o.models) ? o.models : []).map(obj);
+  const models = MODEL_IDS.flatMap((id): TraitModel[] => {
+    const m = raw.find((x) => x.id === id), own = id === "m1" || id === "m2";
+    if (!m) return own ? [house(id)] : [];
+    const from: Base = own ? house(id).from : ((["guide", "soft", "origin"] as const).find((b) => b === m.from) ?? "guide");
+    return [{ id, name: str(m.name, 60), from, palette: signsOf(m.palette, palettePart), fabrics: signsOf(m.fabrics, fabricPart) }];
+  });
+  const known = (x: unknown): ModelId | undefined => models.find((m) => m.id === x)?.id;
+  const use = known(o.use) ?? "m2", mix: VenusTraits["mix"] = {};
+  for (const s of SIGNS) {
+    const r = obj(obj(o.mix)[s]), out: Partial<Record<MixPart, ModelId>> = {};
+    for (const p of MIX_PARTS) { const id = known(r[p]); if (id && id !== use) out[p] = id; }
+    if (Object.keys(out).length) mix[s] = out;
+  }
+  return { use, mix, models };
 }
 
-export const paletteOf = (c: Layer<PalettePart>, s: Sign): PalettePart => c.signs[s] ?? PALETTE_BASE[c.base][s];
-export const fabricOf = (c: Layer<FabricPart>, s: Sign): FabricPart => c.signs[s] ?? FABRIC_BASE[c.base][s];
-export const traitsOf = (c: VenusTraits, s: Sign): SignTraits => { const f = fabricOf(c.fabrics, s), p = paletteOf(c.palette, s); return { ...f, ...p, text: p.text }; };
+/** The palette and the fabrics of a sign inside one model: what was edited there, or its starting point. */
+export const modelPalette = (m: TraitModel, s: Sign): PalettePart => m.palette[s] ?? PALETTE_BASE[m.from][s];
+export const modelFabric = (m: TraitModel, s: Sign): FabricPart => m.fabrics[s] ?? FABRIC_BASE[m.from][s];
+/** The model a sign takes a part from. */
+export const modelFor = (c: VenusTraits, s: Sign, p: MixPart): TraitModel => { const id = c.mix[s]?.[p] ?? c.use; return c.models.find((m) => m.id === id) ?? c.models[1] ?? house("m2"); };
+export const coreHex = (p: PalettePart) => p.core.map((i) => p.colours[i]?.hex ?? p.colours[0]!.hex) as [string, string, string];
+
+/** What the site shows for a sign, the parts already mixed. */
+export const paletteOf = (c: VenusTraits, s: Sign): PalettePart => modelPalette(modelFor(c, s, "colours"), s);
+export const coreOf = (c: VenusTraits, s: Sign) => coreHex(modelPalette(modelFor(c, s, "core"), s));
+export const fabricOf = (c: VenusTraits, s: Sign): FabricPart => { const f = modelFabric(modelFor(c, s, "fabrics"), s), z = modelFabric(modelFor(c, s, "silhouette"), s); return { ...f, silhouette: z.silhouette, silText: z.silText }; };
+export const traitsOf = (c: VenusTraits, s: Sign): SignTraits => { const f = fabricOf(c, s), p = paletteOf(c, s); return { ...f, ...p, text: p.text }; };
 
 /** The light part for every component: three core colours and all the plain ones. */
 export function tintsOf(c: VenusTraits): Tints {
   const core = {} as Tints["core"], all = {} as Tints["all"];
   for (const s of SIGNS) {
-    const p = paletteOf(c.palette, s);
-    core[s] = p.core.map((i) => p.colours[i]?.hex ?? p.colours[0]!.hex) as [string, string, string];
+    const p = paletteOf(c, s);
+    core[s] = coreOf(c, s);
     all[s] = [...new Set(p.colours.filter((x) => !x.img && !x.fx).map((x) => x.hex))];
     if (!all[s].length) all[s] = core[s];
   }
@@ -71,9 +90,10 @@ const lang = (l: string): Lang => (l === "en" || l === "it" ? l : "pl");
 const say = (x: L3, l: Lang) => x[l] || x.en || x.pl || x.it;
 /** One sign, one language: what the pages show. */
 export function localTraits(c: VenusTraits, s: Sign, locale: string): LocalTraits {
-  const l = lang(locale), p = paletteOf(c.palette, s), f = fabricOf(c.fabrics, s);
+  const l = lang(locale), p = paletteOf(c, s), f = fabricOf(c, s);
+  const names = (a: Swatch[]) => a.map((x) => ({ ...x, name: say(x.name, l) })), q = modelPalette(modelFor(c, s, "mixes"), s);
   return {
-    colours: p.colours.map((x) => ({ ...x, name: say(x.name, l) })), mixes: p.mixes, quote: say(p.quote, l), text: say(p.text, l),
+    colours: names(p.colours), ...(q !== p ? { pool: names(q.colours) } : {}), mixes: q.mixes, quote: say(p.quote, l), text: say(p.text, l),
     fabrics: f.fabrics.map((x) => ({ ...x, name: say(x.name, l) })), fabricText: say(f.text, l), silhouette: say(f.silhouette, l), silText: say(f.silText, l),
   };
 }
@@ -82,10 +102,10 @@ export const allLocalTraits = (c: VenusTraits, locale: string) => Object.fromEnt
 /** The short lines used all over the site («Silk · Velvet · …»): laid over the text files by i18n/request.ts. */
 export function traitLines(c: VenusTraits, locale: string) {
   const l = lang(locale);
-  return Object.fromEntries(SIGNS.map((s) => { const f = fabricOf(c.fabrics, s); return [s, { fabrics: f.fabrics.slice(0, 4).map((x) => say(x.name, l)).join(" · "), silhouettes: say(f.silhouette, l) }]; })) as Record<Sign, { fabrics: string; silhouettes: string }>;
+  return Object.fromEntries(SIGNS.map((s) => { const f = fabricOf(c, s); return [s, { fabrics: f.fabrics.slice(0, 4).map((x) => say(x.name, l)).join(" · "), silhouettes: say(f.silhouette, l) }]; })) as Record<Sign, { fabrics: string; silhouettes: string }>;
 }
 /** The house guide of a sign in plain English, given to the generators and to the photo analysis. */
 export function traitBrief(c: VenusTraits, s: Sign) {
-  const p = paletteOf(c.palette, s), f = fabricOf(c.fabrics, s);
+  const p = paletteOf(c, s), f = fabricOf(c, s);
   return `House of Venus guide for Venus in ${s}: colours ${p.colours.map((x) => `${say(x.name, "en") || x.hex} (${x.hex})`).join(", ")}; fabrics ${f.fabrics.map((x) => say(x.name, "en")).join(", ")}; silhouette ${say(f.silhouette, "en")}.`;
 }

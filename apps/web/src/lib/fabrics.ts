@@ -12,7 +12,7 @@ const NEUTRAL: Record<FabKind, string> = { satin: "virgo-4", velvet: "gemini-4",
 
 /** The cloth of a fabric of the signs: our photos have a flat twin with the same name. */
 export function clothOf(f: { kind: FabKind; hex: string; img?: string; flat?: string; extra?: FabExtra }): ClothSpec {
-  const own = f.img?.match(/^\/media\/fabrics\/([a-z]+-\d)\.webp$/)?.[1];
+  const own = f.img?.match(/^\/media\/fabrics\/([a-z]+(?:-soft)?-\d)\.webp$/)?.[1];
   if (f.flat) return { kind: f.kind, hex: f.hex, flat: f.flat, extra: f.extra };
   if (own) return { kind: f.kind, hex: f.hex, flat: flat(own), extra: f.extra };
   if (f.img) return { kind: f.kind, hex: f.hex, photo: f.img, extra: f.extra };

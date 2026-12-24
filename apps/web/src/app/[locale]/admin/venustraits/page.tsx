@@ -8,9 +8,9 @@ import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 const LEAD: Record<string, string> = {
-  it: "Colori, fantasie, abbinamenti, tessuti e silhouette dei 12 segni. Quello che salvi qui cambia ovunque: pagine delle Veneri, passaporto, negozio, HOV APP, scanner e report.",
-  en: "Colours, patterns, mixes, fabrics and silhouette of the 12 signs. What you save here changes everywhere: Venus pages, passport, shop, HOV APP, scanner and reports.",
-  pl: "Kolory, wzory, połączenia, tkaniny i sylwetka 12 znaków. To, co zapiszesz, zmienia się wszędzie: strony Wenus, paszport, sklep, HOV APP, skaner i raporty.",
+  it: "I colori e i tessuti dei 12 segni, in modelli fra cui scegliere e da mescolare. Quello che salvi cambia ovunque: pagine delle Veneri, scheda di stile, passaporto, negozio, 3D, HOV APP, scanner e report.",
+  en: "The colours and fabrics of the 12 signs, in models to choose from and to mix. What you save changes everywhere: Venus pages, style sheet, passport, shop, 3D, HOV APP, scanner and reports.",
+  pl: "Kolory i tkaniny 12 znaków w modelach, które można wybierać i mieszać. To, co zapiszesz, zmienia się wszędzie: strony Wenus, karta stylu, paszport, sklep, 3D, HOV APP, skaner i raporty.",
 };
 
 /** Admin › Venus features: the editor of palettes and fabrics of the signs (setting venus_traits). */

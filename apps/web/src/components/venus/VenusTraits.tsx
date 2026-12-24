@@ -22,6 +22,7 @@ export function VenusTraits({ traits, parts = ["palette", "fabrics", "silhouette
   const notice = useNotice();
   const [copied, setCopied] = useState<number | null>(null);
   const [stage, setStage] = useState<number | null>(null);
+  const pool = traits.pool ?? traits.colours;
   const box = useRef<HTMLDivElement>(null);
   const copy = async (hex: string, i: number) => {
     try { await navigator.clipboard.writeText(hex); notice("copied", { value: hex }); setCopied(i); setTimeout(() => setCopied(null), 1400); } catch { /* clipboard refused */ }
@@ -57,8 +58,8 @@ export function VenusTraits({ traits, parts = ["palette", "fabrics", "silhouette
               <ul className={cn("mt-5 grid grid-cols-2 gap-3", !app && "lg:grid-cols-4 lg:gap-5")}>
                 {traits.mixes.map((m, i) => (
                   <li key={i} className={cn("overflow-hidden rounded-[14px] border", line)}>
-                    <span aria-hidden className="flex h-28 md:h-36">{m.map((k, n) => <span key={n} style={{ ...swatchStyle(traits.colours[k]!), flexGrow: [6, 3, 1.4, 1][n] ?? 1, flexBasis: 0 }} />)}</span>
-                    <span className="block px-3 py-3 text-[13px] leading-snug">{m.map((k) => traits.colours[k]!.name || traits.colours[k]!.hex).join(" + ")}</span>
+                    <span aria-hidden className="flex h-28 md:h-36">{m.map((k, n) => <span key={n} style={{ ...swatchStyle(pool[k]!), flexGrow: [6, 3, 1.4, 1][n] ?? 1, flexBasis: 0 }} />)}</span>
+                    <span className="block px-3 py-3 text-[13px] leading-snug">{m.map((k) => pool[k]!.name || pool[k]!.hex).join(" + ")}</span>
                   </li>
                 ))}
               </ul>
