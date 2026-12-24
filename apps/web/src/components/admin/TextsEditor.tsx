@@ -18,13 +18,13 @@ const NAMES: Record<L, string> = { pl: "Polski", en: "English", it: "Italiano" }
 export type TextEntry = { key: string; base: Record<L, string>; edit: Partial<Record<L, string>> };
 
 /** Every text of the site, searchable, editable in three languages over the original files. */
-export function TextsEditor({ entries, d, lang, initialNs = "all" }: { entries: TextEntry[]; d: AdminDict; lang: string; initialNs?: string }) {
+export function TextsEditor({ entries, d, lang, initialNs = "all", initialQ = "" }: { entries: TextEntry[]; d: AdminDict; lang: string; initialNs?: string; initialQ?: string }) {
   const t = d.content;
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(initialQ);
   const [ns, setNs] = useState(initialNs);
   const [onlyEdited, setOnlyEdited] = useState(false);
   const [limit, setLimit] = useState(40);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(entries.some((e) => e.key === initialQ) ? initialQ : null);
   const [langs, setLangs] = useState<L[]>([...LANGS]);
   const [onlyMissing, setOnlyMissing] = useState(false);
   const tl = LANG_UI[(lang in LANG_UI ? lang : "en") as L];

@@ -43,3 +43,6 @@ apps/web/public/app-pack.json
 
 # The copy of the app inside the APK (native/android/pack.mjs, made at build time)
 native/android/android/app/src/main/assets/pack/
+
+# Written by the build (scripts/text-index.mjs)
+apps/web/src/lib/text-index.json

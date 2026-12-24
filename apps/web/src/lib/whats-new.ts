@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "text-search", date: "2026-12-24", area: "admin", admin: "/admin/content?tab=search",
+    title: l("Szukaj we wszystkich tekstach", "Search in all the texts", "Cerca in tutti i testi"),
+    what: l("Jedno pole przeszukuje stronę, panel, artykuły, rzeczy, ustawienia, raporty i odczyty. Przy każdym zdaniu: język, tłumaczenia, strony, na których je widać, i przycisk zmiany.", "One field searches the site, dashboard, articles, pieces, settings, reports and readings. With every sentence: language, translations, the pages that show it and the button to change it.", "Un solo campo cerca nel sito, nel pannello, negli articoli, nei capi, nelle impostazioni, nei report e nelle letture. Per ogni frase: lingua, traduzioni, pagine dove si vede e pulsante per cambiarla."),
+    where: l("Admin › Teksty › Szukaj wszędzie, albo wyszukiwarka panelu (ostatnia linia).", "Admin › Texts › Search everywhere, or the dashboard search (last line).", "Admin › Testi › Cerca ovunque, oppure la ricerca del pannello (ultima riga).") },
   { id: "famous-venus", date: "2026-12-24", area: "astro", page: "/venus/famous", toggle: { set: "feature", key: "famousVenus" },
     title: l("Sławni i ich Wenus", "Famous people and their Venus", "I famosi e la loro Venere"),
     what: l("Ponad 450 osób z mody, muzyki i kina: szukaj po imieniu albo po znaku Wenus, zobacz, kto ma Twoją. Inne nazwiska znajdujemy w Wikidata.", "Over 450 people from fashion, music and film: search by name or by Venus sign, see who shares yours. Other names are looked up on Wikidata.", "Più di 450 persone di moda, musica e cinema: cerchi per nome o per segno di Venere e vedi chi ha la tua. Gli altri nomi li cerca su Wikidata."),

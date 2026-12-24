@@ -127,7 +127,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 50. 👍 (sì del 23/12) Pagina di campagna in pochi minuti
 51. 👍 (sì del 23/12) «Ti è stata utile?» con le domande irrisolte nel pannello
 52. 👍 (sì del 23/12) Centro avvisi unico con «già visto»
-53. 👍 (sì del 23/12) Ricerca dentro i testi di report e letture
+53. ✅ (24/12, in tutti i testi del sito e del pannello) Ricerca dentro i testi di report e letture
 54. Punteggio automatico di qualità dei report
 55. 👍 (sì del 23/12) Rigenerare in blocco i report di prova
 56. 👍 (sì del 23/12) Ruoli più fini: solo letture, solo shop, solo social
