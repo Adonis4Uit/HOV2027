@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
     db.from("gen_orders").select("lang, title, product, body").eq("id", q.order_id).maybeSingle(),
     db.from("site_settings").select("value").eq("key", "ai").maybeSingle(),
     db.rpc("ai_keys_for_functions"),
-    db.from("gen_questions").select("question, answer").eq("order_id", q.order_id).eq("status", "ready").order("created_at", { ascending: false }).limit(3),
+    db.from("gen_questions").select("question, answer").eq("order_id", q.order_id).eq("kind", "ask").eq("status", "ready").order("created_at", { ascending: false }).limit(3),
   ]);
   const ai = (set?.value ?? {}) as { on?: boolean; off?: string[]; keysrc?: Record<string, string>; models?: { write?: string[] }; subs?: { p: string; on: boolean; mode?: string }[] };
   const lang = LANG[o?.lang ?? ""] ?? "Polish", off = (ai.off ?? []).map(String);

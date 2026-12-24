@@ -34,3 +34,6 @@ select e.order_id, o.user_id, 'explain', left(e.detail ->> 'part', 3000), '', e.
 from public.gen_events e join public.gen_orders o on o.id = e.order_id
 where e.step = 'explain' and e.level = 'ok' and coalesce(e.detail ->> 'answer', '') <> '' and coalesce(e.detail ->> 'part', '') <> '' and o.user_id is not null
   and not exists (select 1 from public.gen_questions q where q.order_id = e.order_id and q.kind = 'explain' and q.answer = e.detail ->> 'answer');
+-- …and the diary knows which note each one became (so that deleting it also takes the words out).
+update public.gen_events e set detail = e.detail || jsonb_build_object('note', q.id) from public.gen_questions q
+where e.step = 'explain' and e.level = 'ok' and q.order_id = e.order_id and q.kind = 'explain' and q.answer = e.detail ->> 'answer' and e.detail ->> 'note' is null;

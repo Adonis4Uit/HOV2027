@@ -495,7 +495,7 @@ Deno.serve(async (req) => {
     const had = saved.find((x) => norm(String(x.quote)).slice(0, 200) === norm(part).slice(0, 200));
     if (had) { await db.from("gen_questions").update({ folded: false }).eq("id", had.id); return json({ ok: true, text: had.answer, id: had.id, saved: true }); }
     const since = new Date(Date.now() - 86400_000).toISOString();
-    const { count } = await db.from("gen_events").select("id", { count: "exact", head: true }).eq("order_id", o.id).eq("step", "explain").gte("at", since);
+    const { count } = await db.from("gen_events").select("id", { count: "exact", head: true }).eq("order_id", o.id).eq("step", "explain").eq("level", "ok").gte("at", since);
     if ((count ?? 0) >= 14 && !(staff && (ai as { staffUnlimited?: boolean }).staffUnlimited !== false)) return json({ ok: false, error: "limit" });
     // The switch and the model of «Explain it simply» (Admin › Reports › Look): empty model = like the report.
     if (gen.look?.explain === false) return json({ ok: false, error: "off" });
