@@ -3246,3 +3246,4 @@ why some numbers differ, where our calculation comes from, a check against that 
   New guides: `docs/SELLING.md`, `docs/it/VENDERE.md`. PROJECT.md: «The 28 ideas of 24/12».
   **Not tried live** (needs the owner's sign-in or phone): all the new Admin pages with real data, the camera on a printed label, a real sale and its undo, a real notification to the team, «My year», saved folders, `SinceLast` with a returning visitor.
   **Next**: his answers on B1–B50 and on the 22 undecided; nothing else approved is left.
+- **23:57 — owner's answer on the second list (B1–B50): yes to 6, 9, 12, 13, 19, 20, 21, 23, 24, 29, 30, 31, 34, 40, 41, 42, 43, 44, 45, 46, 50** (= N50). B36 (join two accounts): he wants it explained first; explanation sent, do not start before his ok (N51). He also asks to finish anything left behind (N52).

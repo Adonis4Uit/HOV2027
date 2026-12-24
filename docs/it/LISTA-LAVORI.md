@@ -59,6 +59,30 @@
   - [x] 49. Modalità mercatino (pannello)
   - [x] 50. Vetrina su Google e Pinterest
 - [x] N49. (richiesta di Adonis 24/12 ore 20:32) Altre 50 idee su Venere, astrologia, area utente e pannello: in `docs/it/IDEE.md`, numeri B1–B50, **aspettano i suoi sì**. Le 22 non scelte della prima lista sono «indecise».
+- [ ] N50. (sì di Adonis 24/12 ore 23:57) **21 idee della seconda lista (B)**, sito e HOV APP, tre lingue, ognuna con il suo interruttore:
+  - [ ] B6. Le Veneri del mondo
+  - [ ] B9. In che capitolo di Venere sei nata
+  - [ ] B12. Il cambio di stagione con Venere
+  - [ ] B13. Il tuo Giove quest'anno
+  - [ ] B19. Le case vuote
+  - [ ] B20. Il tuo pianeta guida
+  - [ ] B21. Che cosa vedo stasera
+  - [ ] B23. Il diario dei transiti
+  - [ ] B24. La Venere siderale
+  - [ ] B29. I miei indirizzi
+  - [ ] B30. I miei dispositivi
+  - [ ] B31. Il cestino dell'account
+  - [ ] B34. Regala i tuoi Venus Points
+  - [ ] B40. Pannello in tasca
+  - [ ] B41. Gruppi di clienti automatici
+  - [ ] B42. Programma tutto
+  - [ ] B43. Dal cielo ai contenuti
+  - [ ] B44. Resi passo passo
+  - [ ] B45. Controllo delle foto
+  - [ ] B46. Traduzioni invecchiate
+  - [ ] B50. Prezzo consigliato
+- [ ] N51. (24/12 ore 23:57) B36 **Unisci due account**: vuole prima la spiegazione (chi può, come). Mandata alle 23:59: **non iniziare senza il suo ok**.
+- [ ] N52. (24/12 ore 23:57) «Vedi tu se c'è qualcos'altro da finire o da completare»: giro delle cose rimaste indietro (avvisi del pannello senza i tipi privacy e recesso, pagine mai guardate, ricontrolli).
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 
