@@ -19,6 +19,8 @@
 
 - [x] N38. (24/12 18:10, trovato controllando il sito) Scegliendo € i capi dello shop restavano in zł: ora i prezzi seguono la moneta scelta ovunque (schede, capo, vetrine, ricerca, tarocchi, pianeti, offerte, filtri, app)
 
+- [ ] ❓ N39. (proposta 24/12 18:20, aspetta il sì) Testi dei capi in tre lingue: oggi nome, tessuto, colore, stato e «perché risuona» si scrivono in una lingua sola e la cliente polacca o italiana li legge così. Tre campi per lingua in Admin › Prodotti, con «Traduci» automatico da rivedere. Serve una modifica al database.
+
 **Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43
 
 **Da provare (Adonis, con il suo accesso o il telefono)** — guida: `docs/it/NEGOZIO-E-CLUB.md`
