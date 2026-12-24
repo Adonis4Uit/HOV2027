@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 18:00, sessione 41 aperta.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 18:15, sessione 41 aperta.
 
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
@@ -15,11 +15,17 @@
 - [x] N18c. Lookbook: 36 foto di STOCK (fatte da Pexels, online il 24/12)
 
 - [x] N36. (24/12 17:50) Supabase oltre il limite gratuito (traffico delle immagini): causa trovata e corretta, le immagini partono dal server del sito. Da ricontrollare dopo il 15 gennaio (scadenza di Supabase: 22 gennaio 2027)
-- [x] N37. Alone grigio attorno ai medaglioni delle serie 1 e 3: ritagliati e centrati, 26 immagini (24/12 ore 18:15)
+- [x] N37. Alone grigio attorno ai medaglioni delle serie 1 e 3: ritagliati e centrati, 26 immagini (24/12 ore 18:05)
+
+- [x] N38. (24/12 18:10, trovato controllando il sito) Scegliendo € i capi dello shop restavano in zł: ora i prezzi seguono la moneta scelta ovunque (schede, capo, vetrine, ricerca, tarocchi, pianeti, offerte, filtri, app)
 
 **Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43
 
-**Da provare (Adonis, con il suo accesso o il telefono)**
+**Da provare (Adonis, con il suo accesso o il telefono)** — guida: `docs/it/NEGOZIO-E-CLUB.md`
+- [ ] Account › Club: i regali di livello (codice e Venus Points); Account › Impostazioni: tema, carattere, emblema del segno come foto
+- [ ] Borsa: la casella «ricordamelo per email» (con l'accesso) e il look completo con tre capi di tipo diverso
+- [ ] Matrice › Le domande della tua matrice: scrivi una risposta e ritrovala nel Diario
+- [ ] Report: «Un anno dopo» con lo sconto del 20%; Admin › Letture: le statistiche di chi scrive; Admin › Report di HOV › Qualità
 - [ ] «La mia Venere» nell'account; foto caricata nel lookbook; salvataggi in 3D e interattivi, Astro…, menu, retro delle carte
 - [ ] Una spiegazione e una domanda vere su un report; voce del report; modalità «una mano»; manichino 3D sul telefono
 
@@ -138,9 +144,9 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 21. ✅ (fatto 24/12) Una pagina per ogni aspetto fra pianeti
 22. Mappa «dove vivere bene»
 23. Stesa di carte condivisa con un'amica
-24. Mini corso di numerologia in sette lezioni
-25. Nome di nascita contro nome attuale
-26. Domande guidate della matrice salvate nel diario
+24. ✅ (24/12) Mini corso di numerologia in sette lezioni
+25. ✅ (24/12) Nome di nascita contro nome attuale
+26. ✅ (24/12) Domande guidate della matrice salvate nel diario
 27. ✅ (fatto 24/12) Modalità lezione della matrice
 28. ✅ (fatto 24/12) «Chiedi alla carta»
 29. Musica d'atmosfera, spenta di partenza
@@ -153,11 +159,11 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 
 ### Account e app
 
-36. Regalo quando sali di livello nel club
+36. ✅ (24/12) Regalo quando sali di livello nel club
 37. ✅ (fatto 24/12) Il tuo armadio: quando hai indossato i capi e come curarli
-38. Emblema del segno come foto del profilo
+38. ✅ (24/12) Emblema del segno come foto del profilo
 39. Accesso con impronta o viso
-40. Tema e carattere personali
+40. ✅ (24/12) Tema e carattere personali
 41. ✅ (fatto 24/12) Outfit del giorno dai capi del tuo armadio
 42. ✅ (fatto 24/12) Promemoria all'ora che scegli tu
 43. Carta del giorno con notifica
@@ -168,8 +174,8 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 45. ✅ (fatto 24/12) Ascoltare il report a voce
 46. ✅ (fatto 24/12) Domande su un paragrafo del report, a Venus Point
 47. ✅ (fatto 24/12) Edizione stampata del report
-48. Rifare lo stesso report ogni anno con lo sconto
-49. Statistiche per chi scrive le letture
+48. ✅ (24/12) Rifare lo stesso report ogni anno con lo sconto
+49. ✅ (24/12) Statistiche per chi scrive le letture
 
 ### Pannello
 
@@ -177,7 +183,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 51. ✅ (fatto 24/12) «Ti è stata utile?» con le domande irrisolte nel pannello
 52. ✅ (fatto 24/12) Centro avvisi unico con «già visto»
 53. ✅ (24/12, in tutti i testi del sito e del pannello) Ricerca dentro i testi di report e letture
-54. Punteggio automatico di qualità dei report
+54. ✅ (24/12) Punteggio automatico di qualità dei report
 55. ✅ (fatto 24/12) Rigenerare in blocco i report di prova
 56. ✅ (24/12) Ruoli più fini: solo letture, solo shop, solo social
 57. ✅ (fatto 24/12) Scheda del capo compilata dalla foto

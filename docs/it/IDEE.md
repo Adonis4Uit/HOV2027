@@ -51,7 +51,7 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 2. Riga «Cosa è cambiato dall'ultima volta che sei venuta».
 3. ✅ Riquadro «In tre minuti»: una cosa da leggere, una da provare, una da guardare.
 4. ✅ Il numero del giorno accanto al cielo di oggi.
-5. Vetrina «Ultima possibilità»: i pezzi riservati che tornano liberi.
+5. ✅ (24/12) Vetrina «Ultima possibilità»: i pezzi riservati che tornano liberi.
 
 **Shop**
 6. ✅ Filtro per occasione: ufficio, cena, matrimonio, viaggio, casa. (fatto il 23/12)
@@ -85,13 +85,13 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 28. ✅ Il numero della tua attività o del tuo marchio.
 29. ✅ Matrice dei bambini, con parole dolci per i genitori.
 30. ✅ Poster della matrice da stampare. *(Matrice)*
-31. Mini corso di numerologia in sette lezioni.
+31. ✅ (24/12) Mini corso di numerologia in sette lezioni.
 
 **Account**
-32. Festa del club: un piccolo regalo quando sali di livello.
+32. ✅ (24/12) Festa del club: un piccolo regalo quando sali di livello.
 33. ✅ Un diario solo per carte, rituali, note e letture. *(app › Diario)*
 34. Il tuo armadio: capi comprati, quando li hai indossati, cura.
-35. Emblema del segno come foto del profilo.
+35. ✅ (24/12) Emblema del segno come foto del profilo.
 36. ✅ Notifiche da scegliere una per una. *(c'era già, Account › Impostazioni)*
 37. Accesso con impronta o viso.
 
@@ -203,7 +203,7 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
   combinazioni di due carte · 58 rituale di 3 minuti · 59 stesa in PDF · 60 stesa «outfit».
 - **Numerologia** 61 numero del nome / nome d'arte · 62 date buone · 63 numero della casa · 64 compatibilità di gruppo ·
   65 numeri karmici · 66 pinnacoli e sfide · 67 telefono e targa · 68 animazione del calcolo · 69 numero del giorno in
-  home · 70 numero → colore → capo · 71 mini-corso in 7 lezioni · 72 quiz · 73 nome di nascita vs nome attuale · 74 report
+  home · 70 numero → colore → capo · 71 mini-corso in 7 lezioni ✅ · 72 quiz · 73 nome di nascita vs nome attuale ✅ · 74 report
   dell'anno nuovo · 75 immagine da condividere.
 - **Account** 76 guardaroba personale · 77 calendario personale · 78 livelli del club · 79 sfide mensili · 80 export dei
   dati · 81 diario unico · 82 compleanni delle persone salvate con idea regalo · 83 avatar con l'emblema · 84 tema e font
@@ -336,7 +336,7 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 16. Codici sconto con regole (prima spesa, compleanno, segno del mese).
 17. Carrello abbandonato: email gentile dopo 24 ore, con l'oroscopo del capo.
 18. Liste dei desideri condivisibili («la mia wishlist di Venere»).
-19. Bundle «look completo» (capo + accessorio + report di stile) con prezzo pacchetto.
+19. ✅ (24/12) Bundle «look completo» (capo + accessorio + report di stile) con prezzo pacchetto.
 20. Avviso «torna disponibile» / «nuovo capo per il tuo segno».
 21. Pagina prodotto con «perché è per te»: segno, colori e arcano che lo accompagnano.
 22. Recensioni con foto dei clienti, moderate dall'admin.
@@ -367,7 +367,7 @@ Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per 
 43. Sfide del mese (es. «7 giorni di colori del tuo segno»), con premi in Venus Point.
 
 ### Report e letture
-44. Report «aggiornabile»: lo stesso report rigenerato ogni anno con lo sconto.
+44. ✅ (24/12) Report «aggiornabile»: lo stesso report rigenerato ogni anno con lo sconto.
 45. Report di coppia (sinastria + matrice di compatibilità) come prodotto nuovo.
 46. Indice cliccabile all'inizio dei report lunghi, nella pagina e nel PDF.
 47. Versione audio del report (voce IA) da ascoltare nell'app.
