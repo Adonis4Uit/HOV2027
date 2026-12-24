@@ -1,8 +1,10 @@
-import { setRequestLocale } from "next-intl/server";
+import { getFormatter, setRequestLocale } from "next-intl/server";
 import { CommunityManager } from "@/components/admin/CommunityManager";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
+import { getSettings } from "@/lib/settings";
+import { nextWeeks } from "@/lib/week-question";
 import type { Category, Member, Review, Thread } from "@/lib/community";
 
 const LEAD: Record<string, string> = {
@@ -26,7 +28,7 @@ export default async function AdminCommunity({ params }: { params: Promise<{ loc
   return (
     <>
       <PageHead title={d.nav.community ?? "Salon"} lead={LEAD[locale] ?? LEAD.en} />
-      <CommunityManager reports={(reports.data as never) ?? []} reviews={(reviews.data as Review[]) ?? []} rooms={(rooms.data as Category[]) ?? []} members={(members.data as Member[]) ?? []} threads={(threads.data as Thread[]) ?? []} />
+      <CommunityManager reports={(reports.data as never) ?? []} reviews={(reviews.data as Review[]) ?? []} rooms={(rooms.data as Category[]) ?? []} members={(members.data as Member[]) ?? []} threads={(threads.data as Thread[]) ?? []} questions={(await getSettings()).weekQuestions} weeks={nextWeeks(await getFormatter())} />
     </>
   );
 }

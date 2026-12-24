@@ -4540,6 +4540,9 @@
         "stop": "Ferma",
         "intro": "Buongiorno. Oggi è {date}.",
         "venus": "Venere è in {sign}."
+      },
+      "question": {
+        "go": "Rispondi"
       }
     },
     "badges": {
@@ -6747,8 +6750,26 @@
           "t": "I prossimi dodici mesi",
           "s": "Un'energia e un consiglio al mese"
         },
-        "year": "Il mio anno",
-        "saved": "Salvati"
+        "year": {
+          "t": "Il mio anno",
+          "s": "Il tuo anno in immagini e in un libro"
+        },
+        "saved": {
+          "t": "Salvati",
+          "s": "Capi, articoli, carte e look nelle cartelle"
+        },
+        "question": {
+          "t": "La domanda della settimana",
+          "s": "Una domanda per tutto il Salotto"
+        },
+        "vintage": {
+          "t": "Vintage vicino a te",
+          "s": "Negozi, mercati e sartorie in Polonia"
+        },
+        "paths": {
+          "t": "Percorsi di lettura",
+          "s": "Cinque articoli in fila"
+        }
       }
     },
     "rituals": {
@@ -9471,6 +9492,18 @@
       "numberDiary": {
         "n": "I numeri che ti seguono",
         "d": "Segna 11:11 e scopri quando torna."
+      },
+      "vintageNear": {
+        "n": "Vintage vicino a te",
+        "d": "Negozi, mercati e sartorie in Polonia."
+      },
+      "paths": {
+        "n": "Percorsi di lettura",
+        "d": "Cinque articoli in fila, con il segno di dove sei."
+      },
+      "weekQuestion": {
+        "n": "La domanda della settimana",
+        "d": "Una domanda per tutto il Salotto."
       }
     },
     "next": "Continua da qui"
@@ -17205,5 +17238,95 @@
     "noFolders": "Non hai ancora cartelle.",
     "drop": "Togli dai salvati",
     "close": "Chiudi"
+  },
+  "WeekQuestion": {
+    "title": "La domanda della settimana",
+    "lead": "Una domanda a settimana per tutto il Salotto. Leggi le risposte delle altre e lascia la tua.",
+    "kicker": "La domanda della settimana",
+    "answer": "Leggi e rispondi",
+    "past": "Questa settimana è passata. Le risposte restano da leggere.",
+    "wait": "Un attimo…",
+    "signIn": "Accedi e rispondi",
+    "signInX": "Leggere è aperto a tutte.",
+    "join": "Scegli il nome che vedranno le altre nel Salotto e puoi rispondere.",
+    "banned": "Da questo account non si può scrivere nel Salotto.",
+    "answered": "La tua risposta è la prima dell'elenco. Puoi correggerla quando vuoi.",
+    "yours": "La tua risposta",
+    "weeks": "Altre settimane",
+    "n": "{n, plural, one {# risposta} other {# risposte}}",
+    "answers": "Risposte",
+    "order": "Ordine",
+    "new": "Più recenti",
+    "loved": "Più amate",
+    "bad": "Le risposte non si sono caricate.",
+    "again": "Riprova",
+    "empty": "Nessuna ha ancora risposto. Comincia tu, le altre ti seguiranno.",
+    "emptyPast": "Quella settimana nessuna ha risposto.",
+    "needWords": "Scrivi almeno una parola.",
+    "failed": "Non si è salvata. Riprova.",
+    "save": "Salva",
+    "send": "Invia la risposta",
+    "cancel": "Annulla",
+    "left": "Caratteri rimasti: {n}",
+    "seen": "La vedrà chiunque entri nel Salotto.",
+    "you": "Tu",
+    "reported": "Grazie, la controlliamo.",
+    "edit": "Correggi",
+    "del": "Elimina",
+    "delSure": "Elimino davvero?",
+    "show": "Mostra",
+    "hide": "Nascondi",
+    "report": "Segnala"
+  },
+  "VintageNear": {
+    "metaTitle": "Vintage in Polonia: negozi, mercati e sartorie",
+    "title": "Vintage vicino a te",
+    "lead": "Negozi, mercati delle pulci e botteghe che danno ai vestiti una seconda vita. In nove zone della Polonia, con la prossima data di ogni mercato.",
+    "short": "Negozi, mercati e sartorie in Polonia, città per città.",
+    "open": "Trova la tua città",
+    "locate": "La città più vicina a me",
+    "asking": "Cerco…",
+    "private": "La posizione serve solo a trovare la città e non viene inviata da nessuna parte.",
+    "noPlace": "Non conosciamo la tua posizione. Scegli la città dall'elenco.",
+    "found": "La più vicina a te: {city}.",
+    "far": "La più vicina è {city}, a circa {km} km in linea d'aria.",
+    "cities": "Città",
+    "all": "Tutta la Polonia",
+    "next": "I prossimi mercati",
+    "nextLead": "A partire dal giorno più vicino. Nei giorni di festa di solito riposano.",
+    "today": "oggi",
+    "tomorrow": "domani",
+    "map": "Mappa",
+    "site": "Sito",
+    "market": "Mercati",
+    "shop": "Negozi",
+    "repair": "Riparazioni e modifiche",
+    "repairLead": "Un buco di tarma, una cerniera rotta, un tacco consumato: non è ancora la fine.",
+    "noRepair": "Qui non abbiamo ancora un indirizzo di fiducia. Ecco che cosa chiedere in ogni sartoria:",
+    "ask": [
+      "Hai già lavorato con questo tessuto? Seta, pelle e lana vogliono aghi diversi e mani diverse.",
+      "Lasci la stoffa in più nelle cuciture, così la prossima proprietaria può allargarlo?",
+      "Posso vedere una riparazione simile prima di lasciare il mio capo?",
+      "Quanto costa e per quando, scritto su un foglio?"
+    ],
+    "knowTitle": "Prima di uscire",
+    "know": "Abbiamo raccolto gli indirizzi a {date}. I negozi si spostano e la pioggia può far saltare un mercato: controlla ancora prima di partire.",
+    "free": "Nessuno di questi posti paga per essere qui.",
+    "tell": "Conosci un posto che manca? Scrivici"
+  },
+  "ReadingPaths": {
+    "metaTitle": "Percorsi di lettura",
+    "title": "Percorsi di lettura",
+    "lead": "Alcuni articoli da leggere in fila. Ognuno che finisci prende un segno d'oro e sai sempre a che punto sei.",
+    "stories": "{n, plural, one {# articolo} other {# articoli}}, {min} min",
+    "done": "Letti: {n} su {all}",
+    "start": "Comincia",
+    "go": "Continua",
+    "again": "Dall'inizio",
+    "here": "Sei qui",
+    "read": "Letto",
+    "minutes": "{n} min di lettura",
+    "all": "Tutti i percorsi",
+    "none": "Nuovi percorsi in arrivo."
   }
 }

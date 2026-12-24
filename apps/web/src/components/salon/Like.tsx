@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 /** A heart that fills and bursts; counts the members who liked a thread, a reply or a wall note. */
-export function Like({ type, id, count, liked, userId }: { type: "thread" | "post" | "wall"; id: string; count: number; liked: boolean; userId: string | null }) {
+export function Like({ type, id, count, liked, userId, big }: { type: "thread" | "post" | "wall" | "answer"; id: string; count: number; liked: boolean; userId: string | null; /** A larger heart, easy to touch. */ big?: boolean }) {
   const router = useRouter();
   const [on, setOn] = useState(liked);
   const [n, setN] = useState(count);
@@ -27,7 +27,7 @@ export function Like({ type, id, count, liked, userId }: { type: "thread" | "pos
           setN((x) => x + (next ? -1 : 1));
         }
       }}
-      className={cn("relative inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] transition-colors", on ? "border-plum/40 bg-plum/10 text-plum dark:border-gold/40 dark:bg-gold/10 dark:text-gold" : "border-hairline text-muted hover:text-ink")}
+      className={cn("relative inline-flex items-center gap-1.5 rounded-full border transition-colors", big ? "min-h-11 shrink-0 px-4 text-[16px]" : "px-3 py-1 text-[11px]", on ? "border-plum/40 bg-plum/10 text-plum dark:border-gold/40 dark:bg-gold/10 dark:text-gold" : "border-hairline text-muted hover:text-ink")}
     >
       <span key={burst} className={cn("inline-block", burst && on ? "animate-[hov-pop_.5s_both]" : "")}>{on ? "♥" : "♡"}</span>
       <span className="font-mono tabular-nums">{n}</span>

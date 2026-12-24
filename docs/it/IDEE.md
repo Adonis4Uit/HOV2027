@@ -126,10 +126,10 @@ Numeri di QUESTA lista. 🟢 = sì di Adonis il 24/12 alle 20:32 (lavori N48 in 
 41. ✅ **Tutti i miei salvati**: capi, articoli, carte e look in un posto solo, a cartelle.
 
 **Salotto e Journal**
-42. 🟢 **La domanda della settimana** nel Salotto.
+42. ✅ **La domanda della settimana** nel Salotto.
 43. ❔ **Le Veneri di HOV**: brevi interviste alle clienti, con il loro capo e il loro segno.
-44. 🟢 **Vintage vicino a te**: guida a negozi, mercatini e sarte in Polonia.
-45. 🟢 **Percorsi di lettura**: cinque articoli in fila, con il segno di dove sei arrivata.
+44. ✅ **Vintage vicino a te**: guida a negozi, mercatini e sarte in Polonia.
+45. ✅ **Percorsi di lettura**: cinque articoli in fila, con il segno di dove sei arrivata.
 
 **Pannello**
 46. 🟢 ⭐ **Ordini e messaggi sul tuo telefono**: una notifica vera anche con il sito chiuso.

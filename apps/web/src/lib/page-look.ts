@@ -14,6 +14,7 @@ export const TILE_HREF = {
   season: "/tarot/season", after: "/tarot/after", numberDiary: "/numerology/diary",
   moonSign: "/astrology/moon", returns: "/astrology/returns", lilith: "/astrology/lilith", chinese: "/astrology/chinese", pet: "/astrology/pet", starMap: "/astrology/star-map", flower: "/astrology/flower",
   numerology: "/numerology", matrix: "/matrix", energies: "/matrix/energy", tarot: "/tarot", numbers: "/numbers", calculators: "/calculators", reports: "/reports", readings: "/readings",
+  vintageNear: "/journal/vintage", paths: "/journal/paths", weekQuestion: "/salon/question",
   journal: "/journal", zine: "/zine", podcast: "/podcast", salon: "/salon", members: "/salon/members", social: "/social", atelier: "/atelier", about: "/about", help: "/help", shipping: "/shipping", documents: "/documents", extra: "/extra", news: "/whats-new", account: "/account",
 } as const;
 export type TileKey = keyof typeof TILE_HREF;
@@ -54,10 +55,10 @@ export const NEXT_DEFAULT = {
   calculators: ["passport", "matrix", "numerology", "reports"],
   readings: ["reports", "passport", "tarot", "matrix"],
   reports: ["readings", "passport", "matrix", "horoscope"],
-  journal: ["zine", "icons", "podcast", "salon"],
+  journal: ["paths", "vintageNear", "zine", "salon"],
   zine: ["journal", "icons", "social", "salon"],
   podcast: ["journal", "zine", "horoscope", "tarot"],
-  salon: ["looks", "journal", "passport", "social"],
+  salon: ["weekQuestion", "looks", "journal", "passport"],
   social: ["salon", "journal", "zine", "looks"],
   about: ["shop", "atelier", "journal", "help"],
   help: ["shipping", "documents", "salon", "about"],

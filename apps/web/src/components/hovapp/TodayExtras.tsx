@@ -19,19 +19,35 @@ const btn = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full
 const WATCH = "hov.app.venusWatch";
 const VOICE_LANG: Record<string, string> = { pl: "pl-PL", en: "en-GB", it: "it-IT" };
 
+/** The question of the week in the Salon; null when its page is closed. */
+export type TodayQuestion = { q: string; dates: string } | null;
+
 /** HOV app › Today, the extras with their own switches (Admin › HOV APP › Features): Venus changes sign, outfit of the day, voice, lunar shopping, perfume. */
-export function TodayExtras({ sky }: { sky: TodaySky }) {
-  const on = { alert: useFeature("venusAlerts"), voice: useFeature("voiceReading"), shop: useFeature("lunarShop"), perfume: useFeature("perfume") };
+export function TodayExtras({ sky, question }: { sky: TodaySky; question?: TodayQuestion }) {
+  const on = { question: useFeature("weekQuestion"),  alert: useFeature("venusAlerts"), voice: useFeature("voiceReading"), shop: useFeature("lunarShop"), perfume: useFeature("perfume") };
   const { chart } = useMyChart();
   const myVenus = (chart?.venus.sign ?? null) as Sign | null;
   useEffect(() => trackVisit(sky.moon.step), [sky.moon.step]);
   return (
     <div className="space-y-6">
+      {on.question && question && <WeekCard {...question} />}
       {on.voice && <VoiceReading sky={sky} myVenus={myVenus} />}
       {on.alert && <VenusChange sky={sky} />}
       {on.shop && <LunarToday sky={sky} />}
       {on.perfume && <VenusPerfume sign={myVenus ?? sky.venus.sign} dark />}
     </div>
+  );
+}
+
+/** The question of the week, one tap from the answers. */
+function WeekCard({ q, dates }: { q: string; dates: string }) {
+  const t = useTranslations("WeekQuestion"), x = useTranslations("HovApp.todayX");
+  return (
+    <Link href="/hovapp/question" className="group block rounded-3xl bg-[radial-gradient(120%_140%_at_100%_0%,#6E2340_0%,#2a1120_55%,#190c14_100%)] p-6 pt-7 text-[#F3E9DD]">
+      <span className="block text-[15px] text-[#E7CB93]">{t("kicker")}, <span className="whitespace-nowrap">{dates}</span></span>
+      <span className="mt-3 block font-display text-[31px] leading-[1.08] text-balance">{q}</span>
+      <span className="mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[#C9A46A]/60 px-5 text-[16px]">{x("question.go")}<span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
+    </Link>
   );
 }
 

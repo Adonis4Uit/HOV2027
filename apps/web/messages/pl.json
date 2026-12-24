@@ -4540,6 +4540,9 @@
         "stop": "Zatrzymaj",
         "intro": "Dzień dobry. Dziś jest {date}.",
         "venus": "Wenus jest w znaku {sign}."
+      },
+      "question": {
+        "go": "Odpowiedz"
       }
     },
     "badges": {
@@ -6747,8 +6750,26 @@
           "t": "Dwanaście miesięcy",
           "s": "Energia i rada na każdy miesiąc"
         },
-        "year": "Mój rok",
-        "saved": "Zapisane"
+        "year": {
+          "t": "Mój rok",
+          "s": "Twój rok w obrazach i w książce"
+        },
+        "saved": {
+          "t": "Zapisane",
+          "s": "Rzeczy, artykuły, karty i stylizacje w folderach"
+        },
+        "question": {
+          "t": "Pytanie tygodnia",
+          "s": "Jedno pytanie dla całego Salonu"
+        },
+        "vintage": {
+          "t": "Vintage blisko Ciebie",
+          "s": "Sklepy, targi i pracownie w Polsce"
+        },
+        "paths": {
+          "t": "Ścieżki czytania",
+          "s": "Pięć artykułów po kolei"
+        }
       }
     },
     "rituals": {
@@ -9471,6 +9492,18 @@
       "numberDiary": {
         "n": "Liczby, które za Tobą chodzą",
         "d": "Zapisz 11:11 i zobacz, kiedy wraca."
+      },
+      "vintageNear": {
+        "n": "Vintage blisko Ciebie",
+        "d": "Sklepy, targi i pracownie w Polsce."
+      },
+      "paths": {
+        "n": "Ścieżki czytania",
+        "d": "Pięć artykułów po kolei, ze znakiem, gdzie jesteś."
+      },
+      "weekQuestion": {
+        "n": "Pytanie tygodnia",
+        "d": "Jedno pytanie dla całego Salonu."
       }
     },
     "next": "Co dalej"
@@ -17205,5 +17238,95 @@
     "noFolders": "Nie masz jeszcze żadnego folderu.",
     "drop": "Usuń z zapisanych",
     "close": "Zamknij"
+  },
+  "WeekQuestion": {
+    "title": "Pytanie tygodnia",
+    "lead": "Jedno pytanie na tydzień dla całego Salonu. Przeczytaj odpowiedzi innych i zostaw swoją.",
+    "kicker": "Pytanie tygodnia",
+    "answer": "Przeczytaj i odpowiedz",
+    "past": "Ten tydzień już minął. Odpowiedzi zostają do czytania.",
+    "wait": "Chwila…",
+    "signIn": "Zaloguj się i odpowiedz",
+    "signInX": "Czytać może każda z nas.",
+    "join": "Wybierz imię, które zobaczą inni w Salonie, i możesz odpowiedzieć.",
+    "banned": "Z tego konta nie można pisać w Salonie.",
+    "answered": "Twoja odpowiedź jest pierwsza na liście. Możesz ją poprawić, kiedy chcesz.",
+    "yours": "Twoja odpowiedź",
+    "weeks": "Inne tygodnie",
+    "n": "{n, plural, one {# odpowiedź} few {# odpowiedzi} many {# odpowiedzi} other {# odpowiedzi}}",
+    "answers": "Odpowiedzi",
+    "order": "Kolejność",
+    "new": "Najnowsze",
+    "loved": "Najbardziej lubiane",
+    "bad": "Nie udało się wczytać odpowiedzi.",
+    "again": "Spróbuj ponownie",
+    "empty": "Nikt jeszcze nie odpowiedział. Zacznij Ty, inne pójdą za Tobą.",
+    "emptyPast": "W tym tygodniu nikt nie odpowiedział.",
+    "needWords": "Napisz choć jedno słowo.",
+    "failed": "Nie zapisało się. Spróbuj jeszcze raz.",
+    "save": "Zapisz",
+    "send": "Wyślij odpowiedź",
+    "cancel": "Anuluj",
+    "left": "Zostało znaków: {n}",
+    "seen": "Zobaczy ją każdy, kto wejdzie do Salonu.",
+    "you": "Ty",
+    "reported": "Dziękujemy, sprawdzimy to.",
+    "edit": "Popraw",
+    "del": "Usuń",
+    "delSure": "Na pewno usunąć?",
+    "show": "Pokaż",
+    "hide": "Ukryj",
+    "report": "Zgłoś"
+  },
+  "VintageNear": {
+    "metaTitle": "Vintage w Polsce: sklepy, targi i pracownie",
+    "title": "Vintage blisko Ciebie",
+    "lead": "Sklepy, targi staroci i pracownie, które dają ubraniom drugie życie. W dziewięciu miejscach w Polsce, z najbliższą datą każdego targu.",
+    "short": "Sklepy, targi i pracownie w Polsce, miasto po mieście.",
+    "open": "Znajdź swoje miasto",
+    "locate": "Najbliższe mi miasto",
+    "asking": "Szukam…",
+    "private": "Położenie służy tylko do znalezienia miasta i nigdzie nie jest wysyłane.",
+    "noPlace": "Nie znamy Twojego położenia. Wybierz miasto z listy.",
+    "found": "Najbliżej Ciebie: {city}.",
+    "far": "Najbliżej jest {city}, około {km} km w linii prostej.",
+    "cities": "Miasta",
+    "all": "Cała Polska",
+    "next": "Najbliższe targi",
+    "nextLead": "Od najbliższego dnia. W święta targi zwykle odpoczywają.",
+    "today": "dzisiaj",
+    "tomorrow": "jutro",
+    "map": "Mapa",
+    "site": "Strona",
+    "market": "Targi",
+    "shop": "Sklepy",
+    "repair": "Naprawy i przeróbki",
+    "repairLead": "Dziura po molu, zepsuty zamek, starty obcas: to jeszcze nie koniec.",
+    "noRepair": "Tu nie mamy jeszcze adresu, któremu ufamy. O to warto zapytać w każdej pracowni:",
+    "ask": [
+      "Czy pracowałaś już z takim materiałem? Jedwab, skóra i wełna potrzebują innej igły i innych rąk.",
+      "Czy zostawisz zapas w szwach, żeby następna właścicielka mogła rzecz poszerzyć?",
+      "Czy zobaczę podobną naprawę, zanim zostawię swoją rzecz?",
+      "Ile to kosztuje i na kiedy, zapisane na kartce?"
+    ],
+    "knowTitle": "Zanim wyjdziesz",
+    "know": "Adresy zebraliśmy: {date}. Sklepy się przenoszą, a targ może odwołać deszcz, więc sprawdź jeszcze raz przed drogą.",
+    "free": "Żadne z tych miejsc nie płaci za obecność tutaj.",
+    "tell": "Znasz miejsce, którego brakuje? Napisz do nas"
+  },
+  "ReadingPaths": {
+    "metaTitle": "Ścieżki czytania",
+    "title": "Ścieżki czytania",
+    "lead": "Kilka artykułów, które najlepiej czyta się po kolei. Każdy przeczytany dostaje złoty znak, a Ty zawsze wiesz, gdzie jesteś.",
+    "stories": "{n, plural, one {# artykuł} few {# artykuły} many {# artykułów} other {# artykułu}}, {min} min",
+    "done": "Przeczytane: {n} z {all}",
+    "start": "Zacznij",
+    "go": "Czytaj dalej",
+    "again": "Od początku",
+    "here": "Jesteś tutaj",
+    "read": "Przeczytane",
+    "minutes": "{n} min czytania",
+    "all": "Wszystkie ścieżki",
+    "none": "Nowe ścieżki już się układają."
   }
 }

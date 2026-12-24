@@ -21,7 +21,7 @@ import { useMyChart } from "./useMyChart";
 import { VenusOrb } from "./VenusOrb";
 import { VenusTodayWidget } from "./VenusTodayWidget";
 import { PassportsBlock } from "./PassportsBlock";
-import { TodayExtras } from "./TodayExtras";
+import { TodayExtras, type TodayQuestion } from "./TodayExtras";
 import { SinceLast } from "@/components/home/SinceLast";
 import { AppExploreBlock } from "./AppExplore";
 import type { AppHomeKey } from "@/lib/app-brand";
@@ -36,7 +36,7 @@ const ASPECT = ["same", "quiet", "sextile", "square", "trine", "quiet", "opposit
 const BODY_ICON: Record<string, IconName> = { Sun: "sun", Moon: "moon", Venus: "venus", Mercury: "star", Mars: "star" };
 
 /** Today in the app: Venus in the sky, your sky, the card of the day, what to wear and what comes next. */
-export function TodayView({ sky: made }: { sky: TodaySky }) {
+export function TodayView({ sky: made, question }: { sky: TodaySky; question?: TodayQuestion }) {
   const sky = useLiveSky<TodaySky>(made, made.at, (m, now) => {
     const s = m.skyNow(now), v = m.venusNow(now), moon = s.planets.find((p) => p.body === "Moon")!;
     return {
@@ -215,7 +215,7 @@ export function TodayView({ sky: made }: { sky: TodaySky }) {
     <div className="space-y-6">
       <SinceLast app />
       {brand.home.filter((b) => b.on).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
-      <TodayExtras sky={sky} />
+      <TodayExtras sky={sky} question={question} />
       <SiteBanner place="home" />
     </div>
   );

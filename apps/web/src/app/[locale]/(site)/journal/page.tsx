@@ -11,6 +11,9 @@ import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { ZineBand } from "@/components/zine/ZineBand";
 import { Glossary } from "@/components/journal/Glossary";
+import { JournalDoors } from "@/components/journal/JournalDoors";
+import { pageOn } from "@/lib/places";
+import { pathsFor } from "@/lib/reading-paths";
 import { JournalBrowser, type JournalItem } from "@/components/journal/JournalBrowser";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { Icon } from "@/components/icons/Icon";
@@ -65,6 +68,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
   const care = t.raw("care") as string[];
 
   const { pages: heroImg, guides: guideImgs } = await getSiteImages();
+  const market = all.find((a) => a.slug === "paris-flea-market"), mc = market ? coverOf(market) : null, marketCover = typeof mc === "string" ? mc : (mc?.src ?? null);
   return (
     <>
       <PageHero page="journal" image={heroImg.journal} kicker={<>{t("kicker")} · N° {String(all.length).padStart(2, "0")}</>} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16" />
@@ -112,6 +116,8 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
           </aside>
         </section>
       )}
+
+      <JournalDoors paths={pageOn("/journal/paths", stgs.features, stgs.placeOff) ? await pathsFor(stgs.readingPaths, locale) : []} near={pageOn("/journal/vintage", stgs.features, stgs.placeOff)} img={marketCover} />
 
       {/* Every story */}
       <section className="mx-auto mt-24 max-w-[1440px] hov-x">

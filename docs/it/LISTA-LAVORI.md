@@ -51,9 +51,9 @@
   - [x] 35. Il libro del mio anno in PDF
   - [x] 36. Con che voce ti parliamo
   - [x] 41. Tutti i miei salvati, a cartelle
-  - [ ] 42. La domanda della settimana nel Salotto
-  - [ ] 44. Vintage vicino a te, guida per la Polonia
-  - [ ] 45. Percorsi di lettura nel Journal
+  - [x] 42. La domanda della settimana nel Salotto
+  - [x] 44. Vintage vicino a te, guida per la Polonia
+  - [x] 45. Percorsi di lettura nel Journal
   - [ ] 46. Ordini e messaggi sul telefono (pannello)
   - [ ] 48. Fermi in vetrina (pannello)
   - [ ] 49. Modalità mercatino (pannello)

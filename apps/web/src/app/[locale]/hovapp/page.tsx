@@ -1,5 +1,8 @@
-import { setRequestLocale } from "next-intl/server";
+import { getFormatter, setRequestLocale } from "next-intl/server";
 import { TodayView, type TodaySky } from "@/components/hovapp/TodayView";
+import { pageOn } from "@/lib/places";
+import { getSettings } from "@/lib/settings";
+import { weekList } from "@/lib/week-question";
 import { skyNow, venusNow, weekAhead } from "@/lib/sky";
 
 export const revalidate = 1800;
@@ -18,5 +21,6 @@ export default async function AppToday({ params }: { params: Promise<{ locale: s
     venus: { sign: v.sign, degree: v.degree, retro: v.retro, next: v.next ? { date: v.next.date, sign: v.next.sign } : null },
     events: weekAhead(now, 21).map((e) => ({ kind: e.kind, date: e.date, body: e.body, sign: e.sign })),
   };
-  return <TodayView sky={sky} />;
+  const [set, fmt] = await Promise.all([getSettings("app"), getFormatter()]), w = weekList(set.weekQuestions, locale, fmt, 1)[0]!;
+  return <TodayView sky={sky} question={set.sections.community && pageOn("/hovapp/question", set.features, set.placeOff) ? { q: w.q, dates: w.dates } : null} />;
 }

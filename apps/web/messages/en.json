@@ -4540,6 +4540,9 @@
         "stop": "Stop",
         "intro": "Good day. Today is {date}.",
         "venus": "Venus is in {sign}."
+      },
+      "question": {
+        "go": "Answer"
       }
     },
     "badges": {
@@ -6747,8 +6750,26 @@
           "t": "Twelve months",
           "s": "One energy and one advice a month"
         },
-        "year": "My year",
-        "saved": "Saved"
+        "year": {
+          "t": "My year",
+          "s": "Your year in pictures and in a book"
+        },
+        "saved": {
+          "t": "Saved",
+          "s": "Pieces, articles, cards and looks in folders"
+        },
+        "question": {
+          "t": "The question of the week",
+          "s": "One question for the whole Salon"
+        },
+        "vintage": {
+          "t": "Vintage near you",
+          "s": "Shops, markets and menders in Poland"
+        },
+        "paths": {
+          "t": "Reading paths",
+          "s": "Five stories in a row"
+        }
       }
     },
     "rituals": {
@@ -9471,6 +9492,18 @@
       "numberDiary": {
         "n": "The numbers that follow you",
         "d": "Note 11:11 and see when it comes back."
+      },
+      "vintageNear": {
+        "n": "Vintage near you",
+        "d": "Shops, markets and menders in Poland."
+      },
+      "paths": {
+        "n": "Reading paths",
+        "d": "Five stories in a row, with a mark of where you are."
+      },
+      "weekQuestion": {
+        "n": "The question of the week",
+        "d": "One question for the whole Salon."
       }
     },
     "next": "Go on from here"
@@ -17205,5 +17238,95 @@
     "noFolders": "You have no folders yet.",
     "drop": "Remove from saved",
     "close": "Close"
+  },
+  "WeekQuestion": {
+    "title": "The question of the week",
+    "lead": "One question a week for the whole Salon. Read the answers of the others and leave yours.",
+    "kicker": "The question of the week",
+    "answer": "Read and answer",
+    "past": "This week is over. The answers stay here to be read.",
+    "wait": "One moment…",
+    "signIn": "Sign in and answer",
+    "signInX": "Everybody can read.",
+    "join": "Choose the name the others will see in the Salon, and you can answer.",
+    "banned": "This account cannot write in the Salon.",
+    "answered": "Your answer is the first of the list. You can change it whenever you like.",
+    "yours": "Your answer",
+    "weeks": "Other weeks",
+    "n": "{n, plural, one {# answer} other {# answers}}",
+    "answers": "Answers",
+    "order": "Order",
+    "new": "Newest",
+    "loved": "Most loved",
+    "bad": "The answers could not be loaded.",
+    "again": "Try again",
+    "empty": "Nobody has answered yet. Begin, and the others will follow.",
+    "emptyPast": "Nobody answered that week.",
+    "needWords": "Write at least one word.",
+    "failed": "It was not saved. Please try again.",
+    "save": "Save",
+    "send": "Send the answer",
+    "cancel": "Cancel",
+    "left": "{n} characters left",
+    "seen": "Everybody who comes to the Salon will see it.",
+    "you": "You",
+    "reported": "Thank you, we will look at it.",
+    "edit": "Change",
+    "del": "Delete",
+    "delSure": "Delete it for good?",
+    "show": "Show",
+    "hide": "Hide",
+    "report": "Report"
+  },
+  "VintageNear": {
+    "metaTitle": "Vintage in Poland: shops, markets and menders",
+    "title": "Vintage near you",
+    "lead": "Shops, flea markets and workshops that give clothes a second life. In nine places in Poland, with the next day of every market.",
+    "short": "Shops, markets and menders in Poland, city by city.",
+    "open": "Find your city",
+    "locate": "The city nearest to me",
+    "asking": "Looking…",
+    "private": "Your position is only used to find the city and is not sent anywhere.",
+    "noPlace": "We do not know your position. Choose the city from the list.",
+    "found": "Nearest to you: {city}.",
+    "far": "The nearest is {city}, about {km} km as the crow flies.",
+    "cities": "Cities",
+    "all": "All of Poland",
+    "next": "The next markets",
+    "nextLead": "From the nearest day on. On public holidays markets usually rest.",
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "map": "Map",
+    "site": "Website",
+    "market": "Markets",
+    "shop": "Shops",
+    "repair": "Repairs and alterations",
+    "repairLead": "A moth hole, a broken zip, a worn heel: it is not the end yet.",
+    "noRepair": "Here we have no address we trust yet. This is what to ask in any workshop:",
+    "ask": [
+      "Have you worked with this fabric before? Silk, leather and wool need different needles and different hands.",
+      "Will you leave the spare cloth in the seams, so that the next owner can let it out?",
+      "May I see a similar repair before I leave my piece?",
+      "What does it cost and when is it ready, in writing?"
+    ],
+    "knowTitle": "Before you go",
+    "know": "We gathered the addresses in {date}. Shops move and rain can call a market off, so check once more before you travel.",
+    "free": "None of these places pays to be here.",
+    "tell": "Do you know a place that is missing? Write to us"
+  },
+  "ReadingPaths": {
+    "metaTitle": "Reading paths",
+    "title": "Reading paths",
+    "lead": "A few stories that are best read in a row. Each one you finish gets a gold mark, and you always know where you are.",
+    "stories": "{n, plural, one {# story} other {# stories}}, {min} min",
+    "done": "{n} of {all} read",
+    "start": "Begin",
+    "go": "Go on",
+    "again": "From the start",
+    "here": "You are here",
+    "read": "Read",
+    "minutes": "{n} min read",
+    "all": "All the paths",
+    "none": "New paths are being made."
   }
 }

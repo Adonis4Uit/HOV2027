@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Avatar } from "@/components/salon/Avatar";
+import { WeekTeaser } from "@/components/salon/WeekTeaser";
 import { SalonJoin } from "@/components/salon/SalonJoin";
 import { PageHero } from "@/components/ui/PageHero";
 import { SignGlyph } from "@/components/ui/SignGlyph";
@@ -13,7 +14,7 @@ import { me, tx, type Category, type Member, type Signs, type Thread } from "@/l
 import Image from "next/image";
 import { SalonMe } from "@/components/salon/SalonMe";
 import { sectionOn } from "@/lib/settings";
-import { getSiteImages } from "@/lib/site-media";
+import { getSiteImages, getUiMedia } from "@/lib/site-media";
 import type { Sign } from "@hov/astro/zodiac";
 
 export const dynamic = "force-dynamic";
@@ -56,6 +57,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
           </div>
         )}
       </PageHero>
+      {!q && <WeekTeaser locale={locale} img={(await getUiMedia())["decor.salon-room"]} />}
 
       <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24">
         <div className="flex items-end justify-between gap-4">

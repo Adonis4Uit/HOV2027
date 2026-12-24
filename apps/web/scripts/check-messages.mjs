@@ -25,5 +25,7 @@ for (const f of files(join(root, "src"))) {
     for (const l of L) if (![...set].some((n) => typeof at(M[l], `${n}.${m[1]}`) === "string")) { bad++; console.log(`${f.slice(root.length)}: ${[...set].join("|")}.${m[1]} (${l})`); }
   }
 }
+// The tools of the app: the name is built while the page runs («more.x» needs a title .t and a line .s).
+for (const m of readFileSync(join(root, "src/lib/app-catalog.ts"), "utf8").matchAll(/\bt: "more\.(\w+)"/g)) for (const k of ["t", "s"]) { seen++; for (const l of L) if (typeof at(M[l], `Extras.app.more.${m[1]}.${k}`) !== "string") { bad++; console.log(`app-catalog: Extras.app.more.${m[1]}.${k} (${l})`); } }
 console.log(`check-messages: ${seen} texts, ${bad} missing`);
 process.exit(bad ? 1 : 0);

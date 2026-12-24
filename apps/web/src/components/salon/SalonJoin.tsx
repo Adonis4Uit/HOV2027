@@ -9,7 +9,7 @@ export const slugHandle = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/[^a-z0-9_.]+/g, ".").replace(/^\.+|\.+$/g, "").slice(0, 24);
 
 /** One step into the Salon: a name in the address and a display name (the rest later, in the account). */
-export function SalonJoin({ compact }: { compact?: boolean }) {
+export function SalonJoin({ compact, onDone }: { compact?: boolean; onDone?: () => void }) {
   const t = useTranslations("Salon");
   const tc = useTranslations("Community");
   const { user, profile } = useAuth();
@@ -33,6 +33,7 @@ export function SalonJoin({ compact }: { compact?: boolean }) {
         const { error } = await supabaseBrowser().from("community_profiles").insert({ id: user.id, handle, display_name: name.trim() || handle, venus_sign: (profile?.venus_sign as string | undefined) ?? null });
         setBusy(false);
         if (error) return setErr(error.code === "23505" ? tc("taken") : error.message);
+        onDone?.();
         router.refresh();
       }}
     >

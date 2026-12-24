@@ -7,7 +7,9 @@ import { Stars } from "@/components/salon/Avatar";
 import { cn } from "@/lib/cn";
 import type { Category, Member, Review, Thread } from "@/lib/community";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import type { WeekQuestions } from "@/lib/week-question";
 import { useToast } from "./Toaster";
+import { WeekQuestionCard } from "./WeekQuestionCard";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from "./ui";
 
 type L3 = { pl: string; en: string; it: string };
@@ -72,15 +74,16 @@ const T = {
   unhide: { pl: "Pokaż", en: "Show", it: "Mostra" },
   shown: { pl: "Widoczne", en: "Shown", it: "Visibili" },
   topRooms: { pl: "Najżywsze pokoje", en: "Busiest rooms", it: "Stanze più vive" },
+  question: { pl: "Pytanie tygodnia", en: "Question of the week", it: "Domanda della settimana" },
   topAuthors: { pl: "Najaktywniejsi autorzy", en: "Most active authors", it: "Autori più attivi" },
 } satisfies Record<string, L3>;
 type K = keyof typeof T;
-const TABLE: Record<string, string> = { thread: "forum_threads", post: "forum_posts", wall: "wall_posts", review: "reviews", profile: "community_profiles" };
+const TABLE: Record<string, string> = { thread: "forum_threads", post: "forum_posts", wall: "wall_posts", review: "reviews", profile: "community_profiles", answer: "week_answers" };
 
-export function CommunityManager({ reports, reviews, rooms, members, threads }: { reports: Report[]; reviews: Review[]; rooms: Category[]; members: Member[]; threads: Thread[] }) {
+export function CommunityManager({ reports, reviews, rooms, members, threads, questions, weeks }: { reports: Report[]; reviews: Review[]; rooms: Category[]; members: Member[]; threads: Thread[]; questions: WeekQuestions; weeks: { week: string; dates: string }[] }) {
   const lang = (useLocale() as keyof L3) ?? "en";
   const t = (k: K) => T[k][lang] ?? T[k].en;
-  const [tab, setTab] = useState<"overview" | "reports" | "reviews" | "rooms" | "members" | "content">(reports.some((r) => r.status === "open") ? "reports" : "overview");
+  const [tab, setTab] = useState<"overview" | "reports" | "reviews" | "rooms" | "members" | "content" | "question">(reports.some((r) => r.status === "open") ? "reports" : "overview");
   const [mq, setMq] = useState("");
   const [mf, setMf] = useState<"all" | "banned" | "private" | "nosign">("all");
   const [tq, setTq] = useState("");
@@ -128,6 +131,7 @@ export function CommunityManager({ reports, reviews, rooms, members, threads }: 
     ["rooms", t("rooms"), rooms.length],
     ["members", t("members"), members.length],
     ["content", t("content"), threads.length],
+    ["question", t("question"), 0],
   ];
   return (
     <div>
@@ -138,6 +142,8 @@ export function CommunityManager({ reports, reviews, rooms, members, threads }: 
           </button>
         ))}
       </div>
+
+      {tab === "question" && <WeekQuestionCard set={questions} weeks={weeks} />}
 
       {tab === "reports" && (
         <Card>

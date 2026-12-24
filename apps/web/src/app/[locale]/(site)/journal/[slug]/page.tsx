@@ -1,5 +1,7 @@
 import { NextPages } from "@/components/ui/NextPages";
-import { sectionOn } from "@/lib/settings";
+import { getSettings, sectionOn } from "@/lib/settings";
+import { PathStrip } from "@/components/journal/PathStrip";
+import { pathsFor } from "@/lib/reading-paths";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -62,6 +64,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
   const { signsIn } = await signNames();
   const cardLabels = await productCardLabels();
   const tag = (c: string) => (t.has(`tags.${c}`) ? t(`tags.${c}`) : c);
+  const set = await getSettings("article"), paths = set.features.readingPaths === false ? [] : await pathsFor(set.readingPaths, locale);
   const seo = await getSeo();
   return (
     <>
@@ -118,6 +121,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
         {body ? <Markdown source={body} /> : <p className="mt-6 text-muted">{t("soon")}</p>}
       </div>
       <div className="mx-auto mt-16 flex max-w-[680px] justify-center hov-x"><ShareBar title={tr(a.title, locale)} labels={{ share: t("share"), copy: t("copyLink"), copied: t("copied") }} /></div>
+
+      <PathStrip slug={a.slug} paths={paths.filter((p) => p.steps.some((x) => x.slug === a.slug))} />
 
       {(newer || older) && (
         <nav className="mx-auto mt-20 grid max-w-[1440px] grid-cols-2 border-y border-hairline">

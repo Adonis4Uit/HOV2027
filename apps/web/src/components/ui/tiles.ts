@@ -17,6 +17,7 @@ export function tilePictures(im: Awaited<ReturnType<typeof getSiteImages>>, sign
     passport: P.calculator!, signs: of(im.emblems, sign), quiz: of(im.portraits, "pisces"), wardrobe: of(im.stills, sign), fitting: imgSrc(im.atelier.fitting), scanner: P.scanner!, birthday: of(im.drops, sign), icons: of(im.portraits, "leo"), dateNight: of(im.looks, "scorpio"), together: of(im.portraits, "libra"),
     astrology: P.astrology!, today: pl.moon!, horoscope: pl.sun!, planets: pl.venus!, houses: pl.earth!, calendar: pl.saturn!, glossary: pl.mercury!, season: imgSrc(ARCANA[17]!.image), after: imgSrc(ARCANA[9]!.image), numberDiary: imgSrc(ARCANA[21]!.image), moonSign: of(im.oracle, "cancer"), returns: of(im.portraits, "capricorn"), lilith: of(im.portraits, "scorpio"), chinese: of(im.portraits, "sagittarius"), pet: of(im.portraits, "taurus"), starMap: of(im.portraits, "aquarius"), flower: of(im.portraits, "virgo"),
     numerology: P.numerology!, matrix: P.matrix!, energies: imgSrc(ARCANA[5]!.image), tarot: P.tarot!, numbers: imgSrc(ARCANA[9]!.image), calculators: imgSrc(ARCANA[1]!.image), reports: P.readings!, readings: of(im.oracle, sign),
+    vintageNear: imgSrc(im.atelier.archive), paths: of(im.oracle, "sagittarius"), weekQuestion: of(im.oracle, "gemini"),
     journal: P.journal!, zine: P.newsletter!, podcast: of(im.portraits, "gemini"), salon: P.warsaw!, members: of(im.portraits, "libra"), social: P.social!, atelier: imgSrc(im.atelier.fitting), about: P.mirror!, help: P.account!, shipping: imgSrc(im.atelier.packaging), documents: P.checkout!, extra: of(im.oracle, "aquarius"), news: of(im.stills, "aquarius"), account: P.account!,
   };
 }
@@ -36,6 +37,7 @@ export async function openTiles(): Promise<(k: TileKey) => boolean> {
     season: !sec("tarot") || f.seasonSpread === false, after: !sec("tarot") || f.cameTrue === false, numberDiary: !sec("numerology") || f.numberDiary === false,
     moonSign: !sec("astrology") || f.moonSign === false, returns: !sec("astrology") || f.planetReturns === false, lilith: !sec("astrology") || f.lilithChiron === false, chinese: !sec("astrology") || f.chineseVenus === false, pet: !sec("astrology") || f.petChart === false, starMap: !sec("astrology") || f.starMap === false, flower: !sec("astrology") || f.birthFlower === false,
     numerology: !sec("numerology"), matrix: !sec("matrix"), energies: !sec("energies"), tarot: !sec("tarot"), numbers: !sec("numbers"), calculators: !sec("calculators"), reports: !sec("reports"), readings: !sec("readings"),
+    vintageNear: !sec("journal") || f.vintageNear === false, paths: !sec("journal") || f.readingPaths === false, weekQuestion: !sec("community") || f.weekQuestion === false,
     journal: !sec("journal"), zine: !sec("zine") || !zine.enabled, podcast: !s.podcast.on, salon: !sec("community"), members: !sec("community"), social: !sec("social"), atelier: !sec("atelier"), about: !sec("about"), help: !sec("help"), news: !s.clientNews.on,
   };
   return (k) => TILE_KEYS.includes(k) && !off[k];

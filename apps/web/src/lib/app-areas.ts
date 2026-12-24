@@ -45,6 +45,9 @@ export const AREA_DEFS = [
   { key: "months", path: "/hovapp/months", label: { pl: "Dwanaście miesięcy", en: "Twelve months", it: "I prossimi dodici mesi" } },
   { key: "year", path: "/hovapp/year", label: { pl: "Mój rok", en: "My year", it: "Il mio anno" } },
   { key: "saved", path: "/hovapp/saved", label: { pl: "Zapisane", en: "Saved", it: "Salvati" } },
+  { key: "question", path: "/hovapp/question", label: { pl: "Pytanie tygodnia", en: "The question of the week", it: "La domanda della settimana" } },
+  { key: "vintage", path: "/hovapp/vintage", label: { pl: "Vintage blisko Ciebie", en: "Vintage near you", it: "Vintage vicino a te" } },
+  { key: "paths", path: "/hovapp/paths", label: { pl: "Ścieżki czytania", en: "Reading paths", it: "Percorsi di lettura" } },
   { key: "sky", path: "/hovapp/sky", label: { pl: "Niebo na żywo", en: "The live sky", it: "Il cielo dal vivo" } },
 ] as const;
 export type AreaKey = (typeof AREA_DEFS)[number]["key"];

@@ -42,6 +42,7 @@ export const THEMES: Record<string, { icon: IconName; name: L3 }> = {
   numbers: { icon: "numerology", name: l("Numerologia", "Numerology", "Numerologia") },
   shop: { icon: "shop", name: l("Sklep i ubrania", "Shop and clothes", "Negozio e vestiti") },
   account: { icon: "account", name: l("Konto i raporty", "Account and reports", "Account e report") },
+  journal: { icon: "journal", name: l("Journal i Salon", "Journal and Salon", "Journal e Salotto") },
   look: { icon: "eye", name: l("Cała strona", "The whole site", "Tutto il sito") },
 };
 
@@ -168,6 +169,9 @@ playRoom|game|tap|look|app-play
 timeSpiral|3d|scroll|look|journal
 birthdayStars|motion|auto birth|look|birthday
 valueCards|3d|tap|look|about#values
+weekQuestion|tool|type|journal|salon week-question app-question app
+vintageNear|tool|choose live|journal|journal vintage-near app-vintage
+readingPaths|tool|tap|journal|journal article reading-paths app-paths
 cameTrue|tool|choose type|tarot|reading-after app-after tarot#table app-oracle#tarot
 rightQuestion|tool|type live|tarot|tarot#question app-oracle#question
 seasonSpread|3d tool|tap type|tarot|season-spread app-season
