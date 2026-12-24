@@ -12,8 +12,9 @@ import { applyArcanaPatches, ARCANA, arcanumIn } from "@/lib/tarot";
  * Which tarot deck is seen (owner's request 23/12):
  *  - everywhere the deck of the house (the default one of the dashboard), or the one the member chose in the account
  *    (Settings › Tarot: kept in the account and on this device);
- *  - the deck picked at the top of the tarot page or of a reading changes only that page, until it is left;
- *  - the lists with the whole deck always show the deck of the site (SiteDeck), never half of another one.
+ *  - the deck picked at the top of the tarot page changes the whole tarot room: every card of that page, the list of the 22 major arcana and the page of
+ *    each card (owner, 24/12); picked in a reading elsewhere it changes only that page;
+ *  - the tools with all 78 cards keep the deck of the site (SiteDeck): the 56 minor arcana exist only in the house deck.
  * «Old system method» (feature `deckOldSystem`, off): the deck picked on a page changes the whole site, as before.
  */
 type Ctx = OracleData & { deck: Deck | undefined; setDeck: (slug: string) => void; /** The deck of the whole site, and how to change it (account). */ siteDeck: Deck | undefined; setSiteDeck: (slug: string | null) => Promise<boolean>; /** The arcana without any deck on them. */ plain: OracleData["arcana"]; old: boolean };
@@ -21,6 +22,9 @@ const C = createContext<Ctx>({ arcana: ARCANA, plain: ARCANA, numbers: NUMBERS, 
 const OLD = "hov-deck", OWN = "hov-deck-own";
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const keep = (k: string, v: string | null) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch { /* storage blocked */ } };
+
+/** /tarot and the page of each card (/tarot/3) are one room: the deck picked in one holds in the other. */
+const room = (p: string) => p.replace(/^(.*\/tarot)\/[^/]+\/?$/, "$1");
 
 /** Hands the edited deck, number meanings and the visitor's chosen tarot deck to the Oracle pages. */
 export function OracleProvider({ patches, decks, old = false, children }: { patches: OraclePatches; decks: Deck[]; old?: boolean; children: React.ReactNode }) {
@@ -35,8 +39,10 @@ export function OracleProvider({ patches, decks, old = false, children }: { patc
   }, [old, saved]);
   const find = useCallback((s: string | null | undefined) => value.decks.find((d) => d.slug === s), [value.decks]);
   const siteDeck = (old ? find(slug) : undefined) ?? find(own) ?? value.decks[0];
-  const deck = (!old && here?.path === path ? find(here.slug) : undefined) ?? siteDeck;
-  const setDeck = useCallback((s: string) => { if (old) { setSlug(s); keep(OLD, s); } else setHere({ slug: s, path }); }, [old, path]);
+  const deck = (!old && here?.path === room(path) ? find(here.slug) : undefined) ?? siteDeck;
+  const setDeck = useCallback((s: string) => { if (old) { setSlug(s); keep(OLD, s); } else setHere({ slug: s, path: room(path) }); }, [old, path]);
+  // A card opened in a new tab or reloaded keeps the deck it was opened with (?deck=).
+  useEffect(() => { const s = new URLSearchParams(window.location.search).get("deck"); if (s && !old && value.decks.some((d) => d.slug === s)) setHere({ slug: s, path: room(path) }); }, [path, old, value.decks]);
   const setSiteDeck = useCallback(async (s: string | null) => {
     setOwn(s); keep(OWN, s); setHere(null); if (old) { setSlug(s); keep(OLD, s); }
     if (!user) return true;
@@ -59,7 +65,7 @@ export function OracleProvider({ patches, decks, old = false, children }: { patc
   return <C.Provider value={ctx}>{children}</C.Provider>;
 }
 
-/** Around the lists with the whole deck: they keep the deck of the site even when the page shows another one. */
+/** Around the tools with all 78 cards: they keep the deck of the site even when the page shows another one. */
 export function SiteDeck({ children }: { children: React.ReactNode }) {
   const o = useContext(C);
   const ctx = useMemo<Ctx>(() => (o.deck === o.siteDeck ? o : { ...o, deck: o.siteDeck, arcana: withDeck(o.plain, o.siteDeck) }), [o]);

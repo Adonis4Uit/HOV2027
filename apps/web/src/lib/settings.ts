@@ -23,7 +23,7 @@ import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
 import { GEN_DEFAULT, normalizeGen, type GenSettings } from "./gen";
 import { normalizeVision, VISION_DEFAULT, type VisionSettings } from "./vision-settings";
 import { AI_DEFAULT, normalizeAi, type AiSettings } from "./ai-settings";
-import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
+import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, normalizeMethods, PAYMENT_DEFAULT, readNav, type FooterCol, type NavItem, type PaymentMethod } from "./site-structure";
 import { ACCOUNT_BLOCKS_DEFAULT, normalizeAccountBlocks, type AccountBlock } from "./account-page";
 import { normalizeHome, normalizeSections, SECTIONS_DEFAULT, HOME_DEFAULT, type HomeBlock, type Sections, type ZodiacStyle } from "./sections";
 import { createPublicClient } from "./supabase/public";
@@ -280,7 +280,7 @@ async function readSettings(): Promise<SiteSettings> {
       payment: { ...DEFAULT_SETTINGS.payment, ...((m.payment as Payment) ?? {}) },
       fx: { ...DEFAULT_SETTINGS.fx, ...((m.fx as Fx) ?? {}), eur_pln: Number((m.fx as Fx)?.eur_pln) || DEFAULT_SETTINGS.fx.eur_pln },
       paymentMethods: normalizeMethods(m.payment_methods),
-      nav: Array.isArray(m.nav) && m.nav.length ? (m.nav as NavItem[]) : NAV_DEFAULT,
+      nav: Array.isArray(m.nav) && m.nav.length ? readNav(m.nav as NavItem[]) : NAV_DEFAULT,
       navExtra: Array.isArray(m.nav_extra) && m.nav_extra.length ? (m.nav_extra as NavItem[]) : NAV_EXTRA_DEFAULT,
       footer: Array.isArray(m.footer) && m.footer.length ? (m.footer as FooterCol[]) : FOOTER_DEFAULT,
       heroVideo: HERO_KEYS.find((x) => x === m.hero_video) ?? "still",

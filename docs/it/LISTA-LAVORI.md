@@ -7,6 +7,8 @@
 ## ADESSO (sì di Adonis del 24/12 ore 02:30)
 
 - [ ] (Adonis) Provare: un salvataggio in Dashboard › Palette e texture di Venere; un account con ruolo «Solo letture / Solo negozio / Solo social»; la matrice nuova nella HOV APP dal telefono.
+- [x] N30. (24/12 12:39) Tarocchi: il mazzo scelto deve cambiare anche la lista dei 22 arcani maggiori e la figura nella pagina di ogni carta (gli arcani minori restano di Venere).
+- [x] N29. (24/12 12:24) Menu: tutto il mondo Venere sotto «Venere» (Venus Lab con guardaroba astrale, profumo, colori… come sottomenu che si apre), telefono e computer, anche in altre sezioni; editor dei menu e predefiniti aggiornati.
 - [x] N28. (24/12 11:47) Dashboard: nuova sezione, nel menu «Astro, Num, Matrix & Tarot» (corto, una riga sola: 11:50): tre porte, ognuna con tutte le funzioni, impostazioni, mazzi, testi e collegamenti; quello che c'è altrove resta.
 - [x] N27. (24/12 11:47) Retro delle carte coperte = quello del mazzo scelto, ovunque; mazzo originale = retro a righe con ♀; in Dashboard scelta per ogni mazzo tra il suo retro e quello a righe.
 - [x] N26. (24/12 11:44, regola fissa) Dove si carica un'immagine: sempre due pulsanti, «Scatta una foto» e «Scegli una foto» (sul computer solo il secondo). In tutto il sito, nella HOV APP e nella Dashboard.

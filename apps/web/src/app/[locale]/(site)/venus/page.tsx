@@ -1,4 +1,5 @@
 import { LabStrip } from "@/components/lab/LabStrip";
+import { VenusWorld } from "@/components/venus/VenusWorld";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { HubTiles } from "@/components/ui/HubTiles";
 import { VenusQuizTeaser } from "@/components/quiz/VenusQuizTeaser";
@@ -68,7 +69,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   const f = st.features, v = await getTranslations("VenusPage"), sec = st.sections, more = f.venusMore !== false, bridges = f.venusBridges !== false, day = new Date();
   const empress = bridges && sec.tarot ? applyArcanaPatches((await getOracle()).patches.tarot).find((a) => a.n === 3) : null;
   const sheetOn = f.styleSheet !== false, [sd, tsh, ttm, tfa] = await Promise.all([sheetOn ? sheetData(locale) : null, getTranslations("Sheet"), getTranslations("TwoMinutes"), getTranslations("Famous")]);
-  const chapters = [...(sheetOn ? ["sheet"] : []), "signs", ...(more && f.pigments !== false ? ["pigments"] : []), ...(ringOn ? ["ring"] : []), ...(more && f.perfume !== false ? ["scent"] : []), "now", ...(more && f.popUpBook !== false ? ["book"] : []), "compat", ...(more && f.venusStar !== false ? ["star"] : [])].map((id) => ({ id, label: v(`nav.${id}` as "nav.now") }));
+  const chapters = [...(sheetOn ? ["sheet"] : []), "signs", ...(more && f.pigments !== false ? ["pigments"] : []), ...(ringOn ? ["ring"] : []), ...(more && f.perfume !== false ? ["scent"] : []), "now", ...(more && f.popUpBook !== false ? ["book"] : []), "compat", ...(more && f.venusStar !== false ? ["star"] : []), ...(f.venusWorld !== false ? ["world"] : [])].map((id) => ({ id, label: v(`nav.${id}` as "nav.now") }));
   const box = "mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-16 md:pt-24";
   return (
     <>
@@ -211,6 +212,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
           <VenusBannerTile href="/astrology#atlas" title={v("atlas.t")} text={v("atlas.x")} cta={v("atlas.c")} image={uiV["decor.orrery"]} badge />
         </div>
       )}
+      {f.venusWorld !== false && <VenusWorld className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28" />}
       <LabStrip className="py-16 md:py-24" />
       <HubTiles hub="venus" here={"/venus"} />
     </>

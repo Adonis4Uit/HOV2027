@@ -18,7 +18,7 @@ const LANGS: L[] = ["pl", "en", "it"];
 const IT = {
   tabs: { items: "Voci", look: "Aspetto", fx: "Effetti", parts: "Parti del menu", classic: "Menu di prima" },
   save: "Salva", saved: "Salvato", unsaved: "Modifiche non salvate", reset: "Torna al predefinito", sure: "Tocca ancora per confermare", preview: "Anteprima", replay: "Riapri il menu", hide: "Chiudi anteprima",
-  itemsLead: "Tocca una voce per aprirla. Con le frecce cambi l'ordine; «Sposta sotto» la mette dentro un'altra voce o la riporta fra le principali.",
+  itemsLead: "Tocca una voce per aprirla. Con le frecce cambi l'ordine; «Sposta sotto» la mette dentro un'altra voce, dentro un suo sottomenu (per esempio Venere › Venus Lab) o la riporta fra le principali.",
   mode: "Quale menu mostrare", modes: { tree: "Voci con sottomenu", classic: "Menu di prima (elenco lungo)" },
   classicLead: "Il menu di prima mostra una dopo l'altra le voci del menu del computer, poi le categorie qui sotto. Queste impostazioni valgono solo se è scelto «Menu di prima» o se accendi la parte «Categorie».",
   add: "Aggiungi una voce", addSub: "Aggiungi una sottovoce", name: "Nome", link: "Pagina (link)", icon: "Simbolo", visible: "Visibile", shopOnly: "Solo con negozio aperto", start: "Aperta la prima volta", moveTo: "Sposta sotto", mainLevel: "Fra le principali", remove: "Elimina", removeAsk: "Tocca ancora per eliminare", ownSize: "Grandezza sua (vuoto = come le altre)", ownColor: "Colore suo", subs: "sottovoci", up: "Su", down: "Giù",
@@ -37,7 +37,7 @@ type Tx = typeof IT;
 const EN: Tx = {
   tabs: { items: "Entries", look: "Look", fx: "Effects", parts: "Parts of the menu", classic: "Earlier menu" },
   save: "Save", saved: "Saved", unsaved: "Unsaved changes", reset: "Back to the default", sure: "Tap again to confirm", preview: "Preview", replay: "Open the menu again", hide: "Close preview",
-  itemsLead: "Tap an entry to open it. The arrows change the order; «Move under» puts it inside another entry or back among the main ones.",
+  itemsLead: "Tap an entry to open it. The arrows change the order; «Move under» puts it inside another entry, inside one of its sub-menus (for example Venus › Venus Lab) or back among the main ones.",
   mode: "Which menu to show", modes: { tree: "Entries with sub-menus", classic: "Earlier menu (long list)" },
   classicLead: "The earlier menu lists the entries of the computer menu one after the other, then the categories below. These settings count only when «Earlier menu» is chosen or the part «Categories» is on.",
   add: "Add an entry", addSub: "Add a sub-entry", name: "Name", link: "Page (link)", icon: "Symbol", visible: "Visible", shopOnly: "Only with the shop open", start: "Open the first time", moveTo: "Move under", mainLevel: "Among the main ones", remove: "Delete", removeAsk: "Tap again to delete", ownSize: "Its own size (empty = like the others)", ownColor: "Its own colour", subs: "sub-entries", up: "Up", down: "Down",
@@ -55,7 +55,7 @@ const EN: Tx = {
 const PL: Tx = {
   tabs: { items: "Pozycje", look: "Wygląd", fx: "Efekty", parts: "Części menu", classic: "Poprzednie menu" },
   save: "Zapisz", saved: "Zapisano", unsaved: "Niezapisane zmiany", reset: "Przywróć domyślne", sure: "Dotknij ponownie, aby potwierdzić", preview: "Podgląd", replay: "Otwórz menu ponownie", hide: "Zamknij podgląd",
-  itemsLead: "Dotknij pozycji, aby ją otworzyć. Strzałki zmieniają kolejność; «Przenieś pod» wkłada ją do innej pozycji albo wraca do głównych.",
+  itemsLead: "Dotknij pozycji, aby ją otworzyć. Strzałki zmieniają kolejność; «Przenieś pod» wkłada ją do innej pozycji, do jej podmenu (na przykład Wenus › Venus Lab) albo wraca do głównych.",
   mode: "Które menu pokazać", modes: { tree: "Pozycje z podmenu", classic: "Poprzednie menu (długa lista)" },
   classicLead: "Poprzednie menu pokazuje kolejno pozycje menu komputera, a potem kategorie poniżej. Te ustawienia działają tylko przy wybranym «Poprzednim menu» albo włączonej części «Kategorie».",
   add: "Dodaj pozycję", addSub: "Dodaj podpozycję", name: "Nazwa", link: "Strona (link)", icon: "Symbol", visible: "Widoczna", shopOnly: "Tylko przy otwartym sklepie", start: "Otwarta za pierwszym razem", moveTo: "Przenieś pod", mainLevel: "Wśród głównych", remove: "Usuń", removeAsk: "Dotknij ponownie, aby usunąć", ownSize: "Własny rozmiar (puste = jak inne)", ownColor: "Własny kolor", subs: "podpozycji", up: "W górę", down: "W dół",
@@ -125,9 +125,9 @@ function TextLook({ title, v, set, pad, setPad, t }: { title: string; v: MMText;
 const sbtn = "grid h-9 w-9 shrink-0 place-items-center rounded-md text-black/50 transition hover:bg-black/5 disabled:opacity-20 dark:text-white/60 dark:hover:bg-white/10";
 
 /** One entry (main or sub): a closed line with the name; open, all its fields. */
-function EntryRow({ it, i, n, locale, t, set, up, down, remove, parents, onMoveTo, level, children }: {
+function EntryRow({ it, i, n, locale, t, set, up, down, remove, parents, onMoveTo, level, onSub, children }: {
   it: MMItem; i: number; n: number; locale: string; t: Tx; set: (x: MMItem) => void; up: () => void; down: () => void; remove: () => void;
-  parents: { id: string; name: string }[]; onMoveTo: (id: string) => void; level: 0 | 1; children?: ReactNode;
+  parents: { id: string; name: string }[]; onMoveTo: (id: string) => void; level: 0 | 1 | 2; /** Only for a sub-entry without anything inside: makes it a sub-menu. */ onSub?: () => void; children?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [ask, setAsk] = useState(false);
@@ -137,7 +137,7 @@ function EntryRow({ it, i, n, locale, t, set, up, down, remove, parents, onMoveT
       <div className="flex min-w-0 items-center gap-1 p-1.5">
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg px-2 text-left hover:bg-black/[0.03] dark:hover:bg-white/5">
           <NavIcon name={it.icon} url={it.iconUrl} className="h-5 w-5 shrink-0 text-[#B08D57]" />
-          <span className="min-w-0 flex-1"><span className={cn("block truncate", level === 0 ? "text-[15px] font-medium" : "text-sm")}>{name}</span><span className="block truncate font-mono text-[11px] text-black/45 dark:text-white/45">{it.href}{level === 0 && it.children?.length ? ` · ${it.children.length} ${t.subs}` : ""}</span></span>
+          <span className="min-w-0 flex-1"><span className={cn("block truncate", level === 0 ? "text-[15px] font-medium" : "text-sm")}>{name}</span><span className="block truncate font-mono text-[11px] text-black/45 dark:text-white/45">{it.href}{it.children?.length ? ` · ${it.children.length} ${t.subs}` : ""}</span></span>
         </button>
         <button type="button" disabled={i === 0} onClick={up} aria-label={t.up} className={sbtn}><Icon name="arrow" className="h-3.5 w-3.5 -rotate-90" /></button>
         <button type="button" disabled={i === n - 1} onClick={down} aria-label={t.down} className={sbtn}><Icon name="arrow" className="h-3.5 w-3.5 rotate-90" /></button>
@@ -155,11 +155,12 @@ function EntryRow({ it, i, n, locale, t, set, up, down, remove, parents, onMoveT
             <Colour label={t.ownColor} value={it.color ?? ""} onChange={(color) => set({ ...it, color: color || undefined })} />
           </div>
           <div className="flex flex-wrap items-end gap-3">
-            {(level === 1 || !it.children?.length) && (
+            {(level > 0 || !it.children?.length) && (
               <label className="block min-w-0 flex-1 text-xs"><span className="mb-1 block text-black/55 dark:text-white/55">{t.moveTo}</span>
-                <select value="" onChange={(e) => e.target.value && onMoveTo(e.target.value)} className={cn(inputClass, "h-10")}><option value="">—</option>{level === 1 && <option value=":main">{t.mainLevel}</option>}{parents.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+                <select value="" onChange={(e) => e.target.value && onMoveTo(e.target.value)} className={cn(inputClass, "h-10")}><option value="">—</option>{level > 0 && <option value=":main">{t.mainLevel}</option>}{parents.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
               </label>
             )}
+            {onSub && <button type="button" onClick={onSub} className={btnGhost}><Icon name="plus" className="h-4 w-4" /> {t.addSub}</button>}
             <button type="button" onClick={() => (ask ? remove() : setAsk(true))} onBlur={() => setAsk(false)} className={cn(btnGhost, "text-red-700 dark:text-red-300")}><Icon name="trash" className="h-4 w-4" /> {ask ? t.removeAsk : t.remove}</button>
           </div>
         </div>
@@ -169,7 +170,7 @@ function EntryRow({ it, i, n, locale, t, set, up, down, remove, parents, onMoveT
   );
 }
 
-const fresh = (level: 0 | 1): MMItem => ({ id: `n${Date.now().toString(36)}`, href: "/", icon: "star", visible: true, label: { pl: "Nowa pozycja", en: "New entry", it: "Nuova voce" }, ...(level === 0 ? { children: [] } : {}) });
+const fresh = (level: 0 | 1 | 2): MMItem => ({ id: `n${Date.now().toString(36)}`, href: "/", icon: "star", visible: true, label: { pl: "Nowa pozycja", en: "New entry", it: "Nuova voce" }, ...(level === 0 ? { children: [] } : {}) });
 
 /** Admin › Menus › Phone and tablet: entries with sub-menus, look, effects and parts, with a phone that really opens. */
 export function MobileMenuEditor({ initial, locale, shopEnabled, note, classic }: { initial: MobileMenuCfg; locale: string; shopEnabled: boolean; /** The site's own bottom line. */ note: string; /** Settings of the earlier menu. */ classic: ReactNode }) {
@@ -192,6 +193,16 @@ export function MobileMenuEditor({ initial, locale, shopEnabled, note, classic }
   };
   const setTree = (f: (a: MMItem[]) => MMItem[]) => setS((x) => ({ ...x, tree: f(x.tree) }));
   const setKids = (i: number, f: (a: MMItem[]) => MMItem[]) => setTree((a) => a.map((x, k) => (k === i ? { ...x, children: f(x.children ?? []) } : x)));
+  // Where an entry can go: among the main ones, under a main one, or inside a sub-menu («Venus › Venus Lab»). A sub-menu itself can only change main entry.
+  const places = (skip: string, group: boolean) => s.tree.flatMap((p) => [...(p.id === skip ? [] : [{ id: p.id, name: nameOf(p) }]), ...(group ? [] : (p.children ?? []).filter((c) => c.children?.length && `${p.id}/${c.id}` !== skip).map((c) => ({ id: `${p.id}/${c.id}`, name: `${nameOf(p)} › ${nameOf(c)}` })))]);
+  const uniq = (list: MMItem[], x: MMItem): MMItem => { let id = x.id; while (list.some((y) => y.id === id)) id += "-m"; return { ...x, id }; };
+  /** Takes an entry from its place (main/sub/inner) and puts it in another. */
+  const carry = (from: [string, string?], x: MMItem, to: string) => setTree((a) => {
+    const cut = a.map((m0) => (m0.id !== from[0] ? m0 : { ...m0, children: (m0.children ?? []).flatMap((c) => (from[1] ? (c.id === from[1] ? [{ ...c, children: (c.children ?? []).filter((g) => g.id !== x.id) }] : [c]) : c.id === x.id ? [] : [c])) }));
+    if (to === ":main") return [...cut, uniq(cut, x)];
+    const [main, sub] = to.split("/");
+    return cut.map((m0) => (m0.id !== main ? m0 : { ...m0, children: sub ? (m0.children ?? []).map((c) => (c.id === sub ? { ...c, children: [...(c.children ?? []), uniq(c.children ?? [], x)] } : c)) : [...(m0.children ?? []), uniq(m0.children ?? [], x)] }));
+  });
   const nameOf = (x: MMItem) => x.label?.[locale as L] || x.label?.en || x.href;
   const toggleFx = <K extends "open" | "sub">(k: K, v: MobileMenuCfg[K][number]) => setS((x) => { const a = x[k] as string[]; const n = a.includes(v) ? a.filter((y) => y !== v) : [...a, v]; return n.length ? { ...x, [k]: n } : x; });
   const phone = <PhonePreview cfg={s} locale={locale} shopEnabled={shopEnabled} note={note} t={t} />;
@@ -215,15 +226,27 @@ export function MobileMenuEditor({ initial, locale, shopEnabled, note, classic }
             <div className="space-y-2">
               {s.tree.map((it, i) => (
                 <EntryRow key={it.id} it={it} i={i} n={s.tree.length} level={0} locale={locale} t={t} set={(x) => setTree((a) => a.map((y, k) => (k === i ? x : y)))} up={() => setTree((a) => move(a, i, i - 1))} down={() => setTree((a) => move(a, i, i + 1))} remove={() => s.tree.length > 1 && setTree((a) => a.filter((_, k) => k !== i))}
-                  parents={s.tree.filter((p) => p.id !== it.id).map((p) => ({ id: p.id, name: nameOf(p) }))}
-                  onMoveTo={(id) => setTree((a) => a.filter((x) => x.id !== it.id).map((x) => (x.id === id ? { ...x, children: [...(x.children ?? []), { ...it, children: undefined }] } : x)))}>
+                  parents={places(it.id, false)}
+                  onMoveTo={(id) => { setTree((a) => a.filter((x) => x.id !== it.id)); carry([":none"], { ...it, children: undefined, start: undefined }, id); }}>
                   <details className="border-t border-black/5 dark:border-white/10">
                     <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 px-4 text-xs text-black/55 dark:text-white/55 [&::-webkit-details-marker]:hidden"><Icon name="plus" className="h-3.5 w-3.5" /> {(it.children ?? []).length} {t.subs}</summary>
                     <div className="space-y-2 p-2 pl-4 sm:pl-8">
                       {(it.children ?? []).map((c, j, all) => (
                         <EntryRow key={c.id} it={c} i={j} n={all.length} level={1} locale={locale} t={t} set={(x) => setKids(i, (a) => a.map((y, k) => (k === j ? x : y)))} up={() => setKids(i, (a) => move(a, j, j - 1))} down={() => setKids(i, (a) => move(a, j, j + 1))} remove={() => setKids(i, (a) => a.filter((_, k) => k !== j))}
-                          parents={s.tree.filter((p) => p.id !== it.id).map((p) => ({ id: p.id, name: nameOf(p) }))}
-                          onMoveTo={(id) => setTree((a) => { const cut = a.map((x) => (x.id === it.id ? { ...x, children: (x.children ?? []).filter((y) => y.id !== c.id) } : x)); return id === ":main" ? [...cut, { ...c, id: cut.some((x) => x.id === c.id) ? `${c.id}-m` : c.id }] : cut.map((x) => (x.id === id ? { ...x, children: [...(x.children ?? []), c] } : x)); })} />
+                          parents={places(it.id, !!c.children?.length)} onSub={c.children?.length ? undefined : () => setKids(i, (a) => a.map((y, k) => (k === j ? { ...y, children: [{ ...y, id: `${y.id}-own`, children: undefined }, fresh(2)] } : y)))}
+                          onMoveTo={(id) => carry([it.id], c, id)}>
+                          {!!c.children?.length && (
+                            <details className="border-t border-black/5 dark:border-white/10">
+                              <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 px-4 text-xs text-black/55 dark:text-white/55 [&::-webkit-details-marker]:hidden"><Icon name="plus" className="h-3.5 w-3.5" /> {c.children.length} {t.subs}</summary>
+                              <div className="space-y-2 p-2 pl-3 sm:pl-8">
+                                {c.children.map((g, n, inside) => { const put = (f: (a: MMItem[]) => MMItem[]) => setKids(i, (a) => a.map((y, k) => (k === j ? { ...y, children: f(y.children ?? []) } : y))); return (
+                                  <EntryRow key={g.id} it={g} i={n} n={inside.length} level={2} locale={locale} t={t} set={(x) => put((a) => a.map((y, k) => (k === n ? x : y)))} up={() => put((a) => move(a, n, n - 1))} down={() => put((a) => move(a, n, n + 1))} remove={() => put((a) => a.filter((_, k) => k !== n))} parents={places(`${it.id}/${c.id}`, false)} onMoveTo={(id) => carry([it.id, c.id], g, id)} />
+                                ); })}
+                                <button type="button" onClick={() => setKids(i, (a) => a.map((y, k) => (k === j ? { ...y, children: [...(y.children ?? []), fresh(2)] } : y)))} className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-black/20 text-xs dark:border-white/20"><Icon name="plus" className="h-3.5 w-3.5" /> {t.addSub}</button>
+                              </div>
+                            </details>
+                          )}
+                        </EntryRow>
                       ))}
                       <button type="button" onClick={() => setKids(i, (a) => [...a, fresh(1)])} className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-dashed border-black/20 text-xs dark:border-white/20"><Icon name="plus" className="h-3.5 w-3.5" /> {t.addSub}</button>
                     </div>

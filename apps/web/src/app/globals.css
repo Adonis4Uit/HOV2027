@@ -1087,6 +1087,25 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 .hov-mt-li:not([data-open]) .hov-mt-sub[data-fx="side"] li { transform: translateX(-34px); }
 .hov-mt-li:not([data-open]) .hov-mt-sub[data-fx="bloom"] li { transform: scale(.72); }
 .hov-mt-li[data-open] .hov-mt-sub[data-fx="ease"] li { transition-delay: 60ms; }
+/* Computer menu, wide panel (Venus): its entry is as tall as the header, so the mouse can go down to the panel without losing it. */
+.hov-hd-wide { height: var(--hov-header-h); }
+/* A sub-menu inside a sub-menu (Venus › Venus Lab): the group is a quiet row with its arrow; open, its entries hang from a gold thread. */
+.hov-mt-sub .hov-mt-grp { grid-column: 1 / -1; }
+.hov-mt-head { cursor: pointer; min-height: 46px; }
+.hov-mt-kid > .hov-mt-kt { flex: 1 1 auto; }
+.hov-mt-head > .hov-mt-a { width: 24px; height: 24px; }
+.hov-mt-head > .hov-mt-a svg { width: 11px; height: 11px; }
+.hov-mt-grp[data-open] > .hov-mt-head { color: var(--color-gold); }
+.hov-mt-grp[data-open] > .hov-mt-head .hov-mt-a { opacity: 1; color: var(--color-gold); }
+.hov-mt-grp[data-open] > .hov-mt-head .hov-mt-a[data-kind="chevron"] { transform: rotate(180deg); }
+.hov-mt-grp[data-open] > .hov-mt-head .hov-mt-a i::after { transform: rotate(0deg); }
+.hov-mt-in { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--mm-sub, 420ms) var(--hov-ease, ease); }
+.hov-mt-in > div { min-height: 0; overflow: hidden; }
+.hov-mt-grp[data-open] > .hov-mt-in { grid-template-rows: 1fr; }
+.hov-mt .hov-mt-sub ul.hov-mt-deep.hov-mt-deep:not([data-cols="2"]) { margin: 2px 0 12px 7px; padding: 0 0 0 20px; border-left: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent); }
+.hov-mt[data-align="center"] .hov-mt-sub ul.hov-mt-deep.hov-mt-deep:not([data-cols="2"]) { margin-inline: 0; padding-left: 0; border-left: 0; }
+.hov-mt[data-align="center"] .hov-mt-kid > .hov-mt-kt { flex: none; }
+.hov-mt-li[data-open] .hov-mt-grp:not([data-open]) .hov-mt-deep li { opacity: 0; transform: translateY(-8px); }
 /* the symbol at the left */
 .hov-mt-g[data-play="spin"] { animation: hov-mt-spin var(--mm-icon, 700ms) var(--hov-ease, ease); }
 .hov-mt-g[data-play="flip"] { animation: hov-mt-flip var(--mm-icon, 700ms) var(--hov-ease, ease); }
@@ -1115,7 +1134,7 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 .hov-mp[data-bg="noir"] { background: #0C0B0D; color: #EDE6DA; --color-bg: #0C0B0D; --color-ink: #EDE6DA; --color-muted: rgba(237, 230, 218, .62); --color-hairline: rgba(237, 230, 218, .16); }
 .hov-mp[data-bg="plum"] { background: #2A0F22; color: #F3E9DD; --color-bg: #2A0F22; --color-ink: #F3E9DD; --color-muted: rgba(243, 233, 221, .66); --color-hairline: rgba(243, 233, 221, .18); }
 .hov-mp[data-bg="blush"] { background: #F6E6E4; color: #2B1420; --color-bg: #F6E6E4; --color-ink: #2B1420; --color-muted: rgba(43, 20, 32, .64); --color-hairline: rgba(43, 20, 32, .14); }
-@media (prefers-reduced-motion: reduce) { .hov-mp, .hov-mt-li, .hov-mt-sub, .hov-mt-sub li, .hov-mt-a { transition-duration: 1ms !important; transition-delay: 0s !important; } .hov-mt-g { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hov-mp, .hov-mt-li, .hov-mt-sub, .hov-mt-in, .hov-mt-sub li, .hov-mt-a { transition-duration: 1ms !important; transition-delay: 0s !important; } .hov-mt-g { animation: none !important; } }
 
 /* The style sheet of a Venus (components/venus/VenusSheet.tsx): it comes in like a page laid on the table. */
 .hov-sheet { animation: hov-sheet-in .7s var(--hov-ease, ease) both; transform-origin: 50% 0; }

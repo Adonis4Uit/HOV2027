@@ -61,7 +61,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       {scratch && <section id="scratch" className="scroll-mt-32"><ScratchMoon /></section>}
       {themes && <section id="themes" className="scroll-mt-32"><ThemeSpreads /></section>}
       {two && <section id="two" className="scroll-mt-32"><TwoCards /></section>}
-      {ask && <section id="ask" className="scroll-mt-32"><SiteDeck><AskCard talk={await cardTalk(locale)} /></SiteDeck></section>}
+      {ask && <section id="ask" className="scroll-mt-32"><AskCard talk={await cardTalk(locale)} /></section>}
       {minor && <section id="minor" className="scroll-mt-32"><SiteDeck><AppMinor cards={await minorSheets(pickLang(locale))} lang={pickLang(locale)} /></SiteDeck></section>}
       {yes && <section id="yesno" className="scroll-mt-32"><YesNo cover={ui["decor.pendulum"]} /></section>}
       {dice && <section id="dice" className="scroll-mt-32"><SkyDice /></section>}

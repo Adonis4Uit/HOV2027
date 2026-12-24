@@ -93,3 +93,19 @@ const PAGE_SWITCH: Record<string, string> = {
   "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
 };
 export const pageOn = (href: string, features: object, off?: PlaceOff): boolean => { const p = href.split(/[?#]/)[0]!, k = PAGE_SWITCH[p]; return !k || (atPlace(features, "feature", off, placesAt(p)) as Record<string, boolean | undefined>)[k] !== false; };
+
+/** Links whose page or part of a page follows other switches: «set:key», one or more of which must all be on («|» = at least one). */
+const LINK_SWITCH: Record<string, string> = {
+  "/wardrobe": "lab:wheel|lab:tension|lab:decans|lab:scent|lab:palette|lab:sound|lab:light|lab:story|lab:birthday", "/wardrobe#wheel": "lab:wheel", "/wardrobe#tension": "lab:tension", "/wardrobe#decans": "lab:decans", "/wardrobe#scent": "lab:scent", "/wardrobe#palette": "lab:palette",
+  "/wardrobe#sound": "lab:sound", "/wardrobe#light": "lab:light", "/wardrobe#story": "lab:story", "/wardrobe#birthday": "lab:birthday", "/wardrobe#suitcase": "feature:suitcase",
+  "/today": "lab:today", "/date-night": "lab:datenight", "/horoscope": "lab:horoscope", "/hunt": "lab:hunt", "/trade-in": "lab:tradein", "/account/club": "lab:club", "/account/certificates": "lab:certificate",
+  "/venus#sheet": "feature:styleSheet", "/venus#compat": "feature:coupleCompat", "/venus#ring": "feature:zodiacRing", "/venus#pigments": "feature:venusMore feature:pigments", "/venus#scent": "feature:venusMore feature:perfume", "/venus#book": "feature:venusMore feature:popUpBook", "/venus#star": "feature:venusMore feature:venusStar",
+  "/astrology/planets": "plus:planets", "/astrology/houses": "plus:houses", "/astrology/glossary": "plus:glossary", "/astrology/calendar": "plus:calendar", "/astrology/icons": "plus:icons", "/shop/colours": "plus:colours",
+};
+/** Is the thing behind a link on? Its page (pageOn), the part of the page it points to, the switches of Venus Lab and Venus Plus, also when off only there. */
+export function linkOn(href: string, s: { features: object; lab: object; plus: { tools: object }; placeOff?: PlaceOff }): boolean {
+  if (!pageOn(href, s.features, s.placeOff)) return false;
+  const [page = "/", hash] = href.split("?")[0]!.split("#"), at = placesAt(page);
+  const on = (id: string) => { const [set, key] = id.split(":") as [PlaceSet, string], all = set === "lab" ? s.lab : set === "plus" ? s.plus.tools : s.features; return (atPlace(all, set, s.placeOff, at) as Record<string, unknown>)[key] !== false; };
+  return [LINK_SWITCH[page.startsWith("/astrology/planets/") ? "/astrology/planets" : page.startsWith("/astrology/houses/") ? "/astrology/houses" : page], hash ? LINK_SWITCH[`${page}#${hash}`] : undefined].every((r) => !r || r.split(" ").every((x) => x.split("|").some(on)));
+}

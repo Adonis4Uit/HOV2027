@@ -1567,7 +1567,7 @@
     "pickNote": "Il mazzo scelto cambia le carte in questa pagina e in tutto il sito House of Venus. Lo ricordiamo su questo dispositivo.",
     "pickDone": "Ora le carte di tutto il sito sono del mazzo «{deck}».",
     "pickHere": "La scelta cambia anche le carte in tutto il sito.",
-    "noteHere": "Il mazzo scelto cambia le carte solo in questa pagina. La lista con tutte le carte resta con il mazzo House of Venus.",
+    "noteHere": "Il mazzo scelto cambia le carte di questa pagina, la lista dei 22 Arcani Maggiori e la pagina di ogni carta. Gli Arcani Minori restano con il mazzo House of Venus.",
     "doneHere": "Ora le carte di questa pagina sono del mazzo «{deck}».",
     "readHere": "La scelta vale solo per questa lettura.",
     "everywhere": "Un mazzo per tutto il sito: nelle impostazioni del tuo account"
@@ -12256,7 +12256,8 @@
       "compat": "Due Veneri",
       "pigments": "Colori",
       "scent": "Profumo",
-      "signs": "Pagine dei segni"
+      "signs": "Pagine dei segni",
+      "world": "Tutto"
     },
     "passport": {
       "k": "Parti da qui",
@@ -13327,5 +13328,9 @@
     "hint": "Tocca un cerchio per il suo significato, o un numero sul bordo per vedere a che età corrisponde.",
     "ageRange": "Da {a} a {b} anni",
     "ageToday": "Adesso, a {n} anni (da {a} a {b})"
+  },
+  "VenusWorld": {
+    "title": "Tutto il mondo di Venere",
+    "lead": "Ogni pagina e ogni strumento della casa che parla di Venere. Tutto in un posto solo."
   }
 }

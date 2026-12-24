@@ -1567,7 +1567,7 @@
     "pickNote": "The deck you choose changes the cards on this page and on the whole House of Venus site. We remember it on this device.",
     "pickDone": "The cards of the whole site now come from «{deck}».",
     "pickHere": "Your choice also changes the cards across the site.",
-    "noteHere": "The deck you choose changes the cards on this page only. The list with all the cards stays with the House of Venus deck.",
+    "noteHere": "The deck you choose changes the cards of this page, the list of the 22 Major Arcana and the page of each card. The Minor Arcana stay in the House of Venus deck.",
     "doneHere": "The cards of this page now come from «{deck}».",
     "readHere": "Your choice counts for this reading only.",
     "everywhere": "A deck for the whole site: in your account settings"
@@ -12256,7 +12256,8 @@
       "compat": "Two Venuses",
       "pigments": "Colours",
       "scent": "Scent",
-      "signs": "Pages of the signs"
+      "signs": "Pages of the signs",
+      "world": "Everything"
     },
     "passport": {
       "k": "Start here",
@@ -13327,5 +13328,9 @@
     "hint": "Tap a circle for its meaning, or a number on the rim for the age it rules.",
     "ageRange": "From {a} to {b} years",
     "ageToday": "Now, at {n} (from {a} to {b} years)"
+  },
+  "VenusWorld": {
+    "title": "The whole world of Venus",
+    "lead": "Every page and every tool of the house that speaks of Venus. All in one place."
   }
 }

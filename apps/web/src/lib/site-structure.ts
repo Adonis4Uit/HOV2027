@@ -1,21 +1,24 @@
 import type { IconName } from "@/components/icons/Icon";
+import { VENUS_GROUPS, VENUS_MAIN, type VenusLink } from "./venus-world";
 
 /** Navigation and footer, editable in the dashboard (Site editor). Labels fall back to the site texts. */
 export type L = "pl" | "en" | "it";
 export type Label = Partial<Record<L, string>>;
-/** `children`: a sub-menu that opens under the entry on hover (computer); the phone menu lists them as ordinary entries after it. */
-export type NavItem = { href: string; key?: string; label?: Label; icon?: IconName; /** The owner's own icon (a picture in Storage); it wins over `icon`. */ iconUrl?: string; visible: boolean; shopOnly?: boolean; children?: NavItem[] };
+/** `children`: a sub-menu that opens under the entry on hover (computer). A child with its own `children` is a titled column of a wide panel. */
+export type NavItem = { href: string; key?: string; label?: Label; icon?: IconName; /** The owner's own icon (a picture in Storage); it wins over `icon`. */ iconUrl?: string; visible: boolean; shopOnly?: boolean; children?: NavItem[]; /** Saved in place of the children: the sub-menu is the whole world of Venus and follows lib/venus-world.ts by itself, until the owner changes it. */ world?: boolean };
+/** Saved menu entries as they are used. */
+export const readNav = (list: NavItem[]): NavItem[] => list.map(({ world, ...x }) => (world ? { ...x, children: venusNav() } : x));
 export type FooterCol = { key?: string; title?: Label; links: NavItem[]; visible: boolean; shopOnly?: boolean };
 export type PaymentMethod = { name: string; image?: string; visible: boolean };
 
+/** The world of Venus (lib/venus-world.ts) as a computer menu: her main pages and, in columns, Venus Lab, play, sky, account. */
+export function venusNav(): NavItem[] {
+  const one = (x: VenusLink): NavItem => ({ href: x.href, icon: x.icon, visible: true, label: x.label, ...(x.shopOnly ? { shopOnly: true } : {}) });
+  return [...VENUS_MAIN.map(one), ...VENUS_GROUPS.map((g): NavItem => ({ href: g.href, icon: g.icon, visible: true, label: g.label, children: g.items.map(one) }))];
+}
 /** Computer menu: Venus and style first, then the shop, then the sky (owner's request, 23/12/2026). */
 export const NAV_DEFAULT: NavItem[] = [
-  { href: "/venus", key: "venus", icon: "venus", visible: true, children: [
-    { href: "/venus/style", icon: "atelier", visible: true, label: { pl: "Karta stylu", en: "Style sheet", it: "La scheda di stile" } },
-    { href: "/calculator", key: "calculator", icon: "calculator", visible: true },
-    { href: "/venus-quiz", icon: "heart", visible: true, label: { pl: "Quiz Wenus", en: "The Venus quiz", it: "Il quiz di Venere" } },
-    { href: "/astrology/icons", icon: "users", visible: true, label: { pl: "Ikony stylu", en: "Style icons", it: "Icone di stile" } },
-  ] },
+  { href: "/venus", key: "venus", icon: "venus", visible: true, children: venusNav() },
   { href: "/looks", icon: "heart", visible: true, label: { pl: "Styl", en: "Style", it: "Stile" }, children: [
     { href: "/looks", icon: "atelier", visible: true, label: { pl: "Stylizacje", en: "Looks", it: "I look" } },
     { href: "/shop/colours", icon: "eye", visible: true, shopOnly: true, label: { pl: "Kolory na Tobie", en: "Colours on you", it: "I colori su di te" } },

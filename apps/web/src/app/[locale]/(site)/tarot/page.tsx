@@ -62,7 +62,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       <TarotDeck signs={signs} />
       {f.askCard !== false && <section id="ask" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><AskCard talk={await cardTalk(locale)} /></section>}
 
-      {learn && <section id="learn" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SiteDeck><LearnCard /></SiteDeck></section>}
+      {learn && <section id="learn" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><LearnCard /></section>}
       {dome && <section id="dome" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SiteDeck><CardDome /></SiteDeck></section>}
       {scratch && <section id="scratch" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><ScratchMoon /></section>}
       {f.yesNo !== false && <section id="yesno" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
@@ -80,7 +80,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       <section id="arcana" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{ta("galleryKicker")}</p>
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]" data-reveal="mask">{ta("all")}</h2>
-        <SiteDeck><ArcanaGallery /></SiteDeck>
+        <ArcanaGallery />
       </section>
       {compare && <section id="compare" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><DeckCompare /></section>}
       {/* The 56 minor arcana by suit, each with its own page */}

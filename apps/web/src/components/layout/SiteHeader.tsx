@@ -15,7 +15,7 @@ import { labelOf, type NavItem } from "@/lib/site-structure";
 import { HeaderScroll } from "./HeaderScroll";
 import { HEADER_DEFAULT, headerCss, headerFontsHref, type HeaderStyle } from "@/lib/header-style";
 import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
-import { pageOn } from "@/lib/places";
+import { linkOn, pageOn } from "@/lib/places";
 import { getSettings } from "@/lib/settings";
 import { mobileMenuFonts, resolveTree } from "@/lib/mobile-menu";
 import { ORACLE_TOOLS } from "@/components/oracle/OracleNav";
@@ -31,12 +31,19 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
   const t = await getTranslations("Nav");
   const tr = (k: string) => t(k as Parameters<typeof t>[0]);
   const st = await getSettings();
-  const keep = (x: NavItem) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections) && pageOn(x.href, st.features, st.placeOff);
+  const keep = (x: NavItem) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections) && linkOn(x.href, st);
+  type Hd = { href: string; label: string; icon: NavItem["icon"]; iconUrl?: string };
+  const face = (x: NavItem): Hd => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl });
   const nav = items.filter(keep).map((x) => {
-    const own = { href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl };
-    const kids = (x.children ?? []).filter(keep).map((c) => ({ href: c.href, label: labelOf(c, locale, tr), icon: c.icon, iconUrl: c.iconUrl }));
+    const own = face(x), all = x.children ?? [];
+    const kids = all.filter((c) => !c.children?.length && keep(c)).map(face);
+    // Children with their own children are the titled columns of a wide panel; one left without anything inside goes away.
+    const cols = all.filter((c) => c.children?.length && keep({ ...c, href: "/" })).map((c) => ({ ...face(c), items: c.children!.filter(keep).map(face) })).filter((c) => c.items.length);
     // A sub-menu always opens with the entry itself, so its own page stays one click away.
-    return { ...own, children: kids.length && !kids.some((c) => c.href === x.href) ? [own, ...kids] : kids };
+    // Room for four columns (a long one takes two): a short last group that would fall on a second row goes under the main pages instead.
+    const room = cols.reduce((n, c, k) => n + (c.items.length > 8 && cols.findIndex((y) => y.items.length > 8) === k ? 2 : 1), 0), last = cols.at(-1);
+    const side = room > 4 && last && last.items.length < 5 ? cols.pop() : undefined;
+    return { ...own, cols, side, children: (kids.length || cols.length) && !kids.some((c) => c.href === x.href) ? [own, ...kids] : kids };
   });
   const groupsOn = st.features.menuGroups !== false;
   // With groups on, «Astrology» on the computer opens every oracle tool (not only the two of its sub-menu).
@@ -51,7 +58,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
   const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl, group: groupsOn ? (GROUP_OF[x.href] ?? "grpMore") : undefined }));
   const groupNames = { grpOracle: t("grpOracle"), grpBoutique: t("grpBoutique"), grpHouse: t("grpHouse"), grpMore: t("grpMore") };
   const mm = st.mobileMenu;
-  const tree = resolveTree(mm.tree, locale, (x) => (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections) && pageOn(x.href, st.features, st.placeOff), tr);
+  const tree = resolveTree(mm.tree, locale, (x) => (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections) && linkOn(x.href, st), tr);
   const mmFonts = mm.mode === "tree" ? mobileMenuFonts(mm) : null;
   const roomy = nav.length <= 7;
   const fonts = headerFontsHref(look);
@@ -68,7 +75,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
       <div className={cn("hov-hd-in mx-auto grid h-[var(--hov-header-h)] max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6", roomy ? "md:max-2xl:grid-cols-[auto_auto_1fr] md:max-2xl:gap-x-5" : "md:grid-cols-[auto_auto_1fr] md:gap-x-5")}>
         <div className="hov-hd-left flex items-center gap-1.5 sm:gap-6">
           <MobileMenu
-            items={nav.flatMap((x) => [{ href: x.href, label: x.label, icon: x.icon, iconUrl: x.iconUrl }, ...x.children.filter((c) => c.href !== x.href)])}
+            items={nav.flatMap((x) => [{ href: x.href, label: x.label, icon: x.icon, iconUrl: x.iconUrl }, ...x.children.filter((c) => c.href !== x.href), ...[...x.cols, ...(x.side ? [x.side] : [])].map((c) => ({ href: c.href, label: c.label, icon: c.icon, iconUrl: c.iconUrl }))].filter((c, i, a) => a.findIndex((y) => y.href === c.href) === i))}
             secondary={secondary}
             groupNames={groupNames}
             label={t("menu")}
@@ -80,7 +87,30 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
           />
           <PrefsMenu className="md:hidden" />
           <nav className="hov-hd-nav hidden items-center gap-5 xl:flex 2xl:gap-7">
-            {nav.map((it, i) => it.children.length ? (
+            {nav.map((it, i) => it.cols.length ? (
+              // A wide panel: the main pages in large type, then one titled column for each group (Venus).
+              <div key={it.href} data-href={it.href} className="hov-hd-sub hov-hd-wide group/sub flex items-center">
+                <Link href={it.href} data-href={it.href} style={{ ["--i" as string]: i }} aria-haspopup="menu" className="hov-hd-link flex items-center gap-1.5 leading-none text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors hover:text-muted 2xl:tracking-[0.24em]">
+                  {it.label}
+                  <svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform duration-300 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
+                </Link>
+                <div className="hov-hd-mega invisible absolute inset-x-0 top-full z-[80] translate-y-1 px-6 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100">
+                  <div className="mx-auto grid max-h-[calc(100dvh-var(--hov-header-h)-24px)] w-full max-w-[1280px] grid-cols-[minmax(0,1.05fr)_minmax(0,3.4fr)] overflow-y-auto border border-t-0 border-hairline bg-bg text-ink normal-case shadow-[0_34px_70px_-24px_rgba(0,0,0,0.4)]" data-lenis-prevent>
+                    <div className="border-r border-hairline bg-surface px-7 py-8"><ul>{it.children.map((c) => <li key={c.href}><Link href={c.href} className="group/it flex min-h-12 items-center gap-3 py-1.5 font-display text-[21px] leading-tight transition-colors hover:text-gold"><NavIcon name={c.icon} url={c.iconUrl} className="h-5 w-5 shrink-0 text-gold" /><span className="min-w-0">{c.label}</span></Link></li>)}</ul>
+                      {it.side && <div className="mt-5 border-t border-hairline pt-5"><p className="flex items-center gap-2.5 text-[15px] font-medium"><NavIcon name={it.side.icon} url={it.side.iconUrl} className="h-4 w-4 shrink-0 text-gold" />{it.side.label}</p><ul className="mt-1.5">{it.side.items.map((x) => <li key={x.href}><Link href={x.href} className="flex min-h-9 items-center py-1 text-[14px] leading-snug text-muted transition-colors hover:text-ink">{x.label}</Link></li>)}</ul></div>}
+                    </div>
+                    <div className="grid gap-x-8 gap-y-7 px-8 py-8" style={{ gridTemplateColumns: `repeat(${Math.min(4, it.cols.length + (it.cols.some((c) => c.items.length > 8) ? 1 : 0))}, minmax(0, 1fr))` }}>
+                      {it.cols.map((c, k) => { const long = c.items.length > 8 && it.cols.findIndex((x) => x.items.length > 8) === k; return (
+                        <div key={c.href + c.label} className={cn("min-w-0", long && "col-span-2")}>
+                          <Link href={c.href} className="flex items-center gap-2.5 border-b border-hairline pb-3 text-[15px] font-medium transition-colors hover:text-gold"><NavIcon name={c.icon} url={c.iconUrl} className="h-4 w-4 shrink-0 text-gold" />{c.label}</Link>
+                          <ul className={cn("mt-2", long && "grid grid-cols-2 gap-x-8")}>{c.items.map((x) => <li key={x.href}><Link href={x.href} className="flex min-h-9 items-center py-1 text-[14px] leading-snug text-muted transition-colors hover:text-ink">{x.label}</Link></li>)}</ul>
+                        </div>
+                      ); })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : it.children.length ? (
               // An entry with a sub-menu: the panel opens under it on hover, and with the keyboard.
               <div key={it.href} data-href={it.href} className="hov-hd-sub group/sub relative flex items-center">
                 <Link href={it.href} data-href={it.href} style={{ ["--i" as string]: i }} aria-haspopup="menu" className="hov-hd-link flex items-center gap-1.5 leading-none text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors hover:text-muted 2xl:tracking-[0.24em]">

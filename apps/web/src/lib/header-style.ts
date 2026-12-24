@@ -321,7 +321,7 @@ export function headerCss(s: HeaderStyle): string {
   if (L === "logo-right") css.push(`${XL}{.hov-hd-in{grid-template-columns:auto 1fr auto !important;column-gap:${s.gap + 14}px}.hov-hd-logo{order:3}.hov-hd-act{justify-content:flex-end}}`);
   if (L === "stacked") {
     const h = s.height || 80;
-    css.push(`${XL}{:root{--hov-header-h:${h + 44}px}.hov-hd-in{height:auto !important;grid-template-columns:1fr auto 1fr !important;grid-template-rows:${h}px 44px;grid-template-areas:"pad logo act" "nav nav nav"}.hov-hd-logo{grid-area:logo;order:0}.hov-hd-act{grid-area:act}.hov-hd-left{grid-area:nav;justify-content:center;border-top:1px solid var(--color-hairline)}.hov-hd-nav{height:100%}}`);
+    css.push(`${XL}{:root{--hov-header-h:${h + 44}px}.hov-hd-in{height:auto !important;grid-template-columns:1fr auto 1fr !important;grid-template-rows:${h}px 44px;grid-template-areas:"pad logo act" "nav nav nav"}.hov-hd-logo{grid-area:logo;order:0}.hov-hd-act{grid-area:act}.hov-hd-left{grid-area:nav;justify-content:center;border-top:1px solid var(--color-hairline)}.hov-hd-nav{height:100%}.hov-hd-wide{height:44px}}`);
   }
   // Tablets and phones: where the logo sits.
   if (s.tabletLogo === "center") css.push(`${MD}{.hov-hd-in{grid-template-columns:1fr auto 1fr !important}.hov-hd-logo{order:0}}`);

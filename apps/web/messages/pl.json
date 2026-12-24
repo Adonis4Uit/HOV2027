@@ -1567,7 +1567,7 @@
     "pickNote": "Wybrana talia zmienia karty na tej stronie i na całej stronie House of Venus. Zapamiętamy ją na tym urządzeniu.",
     "pickDone": "Karty całej strony są teraz z talii «{deck}».",
     "pickHere": "Wybór zmienia też karty w całej witrynie.",
-    "noteHere": "Wybrana talia zmienia karty tylko na tej stronie. Lista ze wszystkimi kartami zostaje w talii House of Venus.",
+    "noteHere": "Wybrana talia zmienia karty na tej stronie, listę 22 Arkanów Wielkich i stronę każdej karty. Arkana Mniejsze zostają w talii House of Venus.",
     "doneHere": "Karty tej strony są teraz z talii «{deck}».",
     "readHere": "Wybór dotyczy tylko tego czytania.",
     "everywhere": "Talia dla całej witryny: w ustawieniach konta"
@@ -12256,7 +12256,8 @@
       "compat": "Dwie Wenus",
       "pigments": "Kolory",
       "scent": "Zapach",
-      "signs": "Strony znaków"
+      "signs": "Strony znaków",
+      "world": "Wszystko"
     },
     "passport": {
       "k": "Zacznij stąd",
@@ -13327,5 +13328,9 @@
     "hint": "Dotknij koła, aby poznać jego znaczenie, albo liczby na brzegu, aby zobaczyć wiek.",
     "ageRange": "Od {a} do {b} lat",
     "ageToday": "Teraz, w wieku {n} lat (od {a} do {b})"
+  },
+  "VenusWorld": {
+    "title": "Cały świat Wenus",
+    "lead": "Każda strona i każde narzędzie domu, które mówi o Wenus. Wszystko w jednym miejscu."
   }
 }

@@ -31,15 +31,18 @@ export function DeckText({ n, field, hideSame }: { n: number; field: "title" | "
   return <>{a.title[lang]}</>;
 }
 
+/** Where a card opens: with the deck picked on this page, when it is not the one of the whole site. */
+export function useCardHref() { const { deck, siteDeck } = useOracle(); return (n: number) => `/tarot/${n}${deck && deck.slug !== siteDeck?.slug ? `?deck=${deck.slug}` : ""}`; }
+
 /** The 22 arcana, each with its own page. */
 export function ArcanaGallery() {
-  const { arcana } = useOracle();
+  const { arcana } = useOracle(), to = useCardHref();
   const lang = pickLang(useLocale());
   return (
     <ul className="mt-10 grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-11">
       {arcana.map((a) => (
         <li key={a.n}>
-          <Link href={`/tarot/${a.n}`} className="group block">
+          <Link href={to(a.n)} className="group block">
             <span className="relative block aspect-[2/3] overflow-hidden rounded-xl ring-1 ring-hairline transition group-hover:-translate-y-1 group-hover:ring-gold"><DeckFace n={a.n} sizes="(min-width:1280px) 9vw, (min-width:768px) 16vw, 33vw" /></span>
             <span className="mt-2 block truncate text-center text-[11px]"><span className="font-mono text-gold">{a.mark ?? a.numeral}</span> {a.title[lang]}</span>
           </Link>

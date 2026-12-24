@@ -302,3 +302,4 @@ New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.t
 - Admin › «Astro, Num, Matrix & Tarot» (`/admin/astro`) gathers everything about sky, numbers, cards: catalogue `lib/astro-hub.ts`. Nothing is stored there: same settings of the other sections.
 - Uploading a picture: `components/ui/PhotoButtons.tsx` (TakePhoto only on touch devices, ChoosePhoto).
 - Report notes: `gen_questions.kind` ask|explain + `gen_note()`; diary in `gen_events` (steps explain, ask), shown by `components/admin/ReportTalks.tsx`.
+- Menus: three levels (entry › sub-menu › group). Venus = `lib/venus-world.ts`; `world:true` on a saved entry = its children follow that list. `linkOn(href, settings)` (`lib/places.ts`) decides if a menu link shows.

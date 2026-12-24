@@ -8,7 +8,9 @@ import type { AuthPages } from "@/lib/auth-pages-type";
 import { PageVideosEditor } from "./PageVideosEditor";
 import type { PageVideos } from "@/lib/page-videos";
 import { Icon, type IconName } from "@/components/icons/Icon";
+import { IconPicker } from "./IconPicker";
 import { IconUpload } from "./IconUpload";
+import { NavIcon } from "@/components/icons/NavIcon";
 import { Link } from "@/i18n/navigation";
 import { setSetting } from "@/lib/save-setting";
 import type { AdminDict } from "@/lib/admin-i18n";
@@ -96,7 +98,7 @@ export function SiteEditor({
             {menu !== "main" && <ItemsEditor title={t.extra} items={initial.navExtra} fallback={NAV_EXTRA_DEFAULT} defaults={defaults.nav} d={d} pending={pending} onSave={(v) => save("nav_extra", v)} withIcon />}
           </>
         )}
-        {tab === "footer" && <FooterEditor cols={initial.footer} defaults={defaults.footer} d={d} pending={pending} onSave={(v) => save("footer", v)} />}
+        {tab === "footer" && <FooterEditor cols={initial.footer} defaults={defaults.footer} d={d} pending={pending} onSave={(v) => save("footer", v)} locale={locale} />}
         {tab === "pay" && <PaymentsEditor methods={initial.payments} d={d} pending={pending} onSave={(v) => save("payment_methods", v)} />}
         {tab === "hero" && (
           <Card title={vs.title}>
@@ -202,7 +204,7 @@ function LabelInputs({ value, placeholder, onChange }: { value?: Partial<Record<
       {LANGS.map((l) => (
         <label key={l} className="relative">
           <span className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 font-mono text-[10px] text-black/35 uppercase">{l}</span>
-          <input value={value?.[l] ?? ""} placeholder={placeholder?.[l] ?? ""} onChange={(e) => onChange({ ...value, [l]: e.target.value })} className={cn(inputClass, "h-9 pl-8 text-sm")} />
+          <input value={value?.[l] ?? ""} placeholder={placeholder?.[l] ?? ""} onChange={(e) => onChange({ ...value, [l]: e.target.value })} className={cn(inputClass, "h-10 pl-8")} />
         </label>
       ))}
     </div>
@@ -215,26 +217,61 @@ function ItemFields({ item, set, defaults, d, withIcon, locale }: { item: NavIte
     <div className="space-y-2">
       <LabelInputs value={item.label} placeholder={item.key ? defaults[item.key] : undefined} onChange={(label) => set({ ...item, label })} />
       <div className="flex flex-wrap items-center gap-2">
-        <input value={item.href} onChange={(e) => set({ ...item, href: e.target.value.trim() })} placeholder="/shop" title={t.hrefHelp} className={cn(inputClass, "h-9 min-w-40 flex-1 font-mono text-xs")} />
+        <input value={item.href} onChange={(e) => set({ ...item, href: e.target.value.trim() })} placeholder="/shop" title={t.hrefHelp} className={cn(inputClass, "h-10 min-w-0 flex-1 basis-full font-mono sm:basis-40")} />
         {withIcon && (
-          <select value={item.icon ?? ""} onChange={(e) => set({ ...item, icon: (e.target.value || undefined) as IconName })} className={cn(inputClass, "h-9 w-32 text-xs")}>
-            <option value="">—</option>
-            {ICONS.map((i) => <option key={i} value={i}>{i}</option>)}
-          </select>
+          <IconPicker value={item.icon} label="" onChange={(v) => set({ ...item, icon: v as IconName, iconUrl: undefined })} />
         )}
         {withIcon && <IconUpload value={item.iconUrl} onChange={(iconUrl) => set({ ...item, iconUrl })} locale={locale} />}
-        <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={item.visible !== false} onChange={(e) => set({ ...item, visible: e.target.checked })} className="accent-[#B08D57]" /> {t.visible}</label>
-        <label className="flex items-center gap-1.5 text-xs"><input type="checkbox" checked={!!item.shopOnly} onChange={(e) => set({ ...item, shopOnly: e.target.checked })} className="accent-[#B08D57]" /> {t.shopOnly}</label>
+        <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={item.visible !== false} onChange={(e) => set({ ...item, visible: e.target.checked })} className="accent-[#B08D57]" /> {t.visible}</label>
+        <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={!!item.shopOnly} onChange={(e) => set({ ...item, shopOnly: e.target.checked })} className="accent-[#B08D57]" /> {t.shopOnly}</label>
       </div>
     </div>
   );
 }
 
 const SUB = {
-  it: { add: "Aggiungi una sottovoce", title: "Sottomenu", hint: "Le sottovoci si aprono sotto la voce quando ci passi sopra col mouse (computer); il menu del telefono ha le sue voci, in «Menu telefono e tablet»." },
-  en: { add: "Add a sub-entry", title: "Sub-menu", hint: "Sub-entries open under the entry on hover (computer); the phone menu has its own entries, in «Phone and tablet menu»." },
-  pl: { add: "Dodaj podpozycję", title: "Podmenu", hint: "Podpozycje otwierają się pod pozycją po najechaniu myszą (komputer); menu telefonu ma własne pozycje, w «Menu telefonu i tabletu»." },
+  it: { in: "dentro", del: "Elimina", sure: "Tocca ancora per eliminare", add: "Aggiungi una voce qui dentro", make: "Trasforma in colonna: aggiungi voci qui dentro", col: "Colonna", title: "Sottomenu", hint: "Una sottovoce con altre voci dentro diventa una colonna con titolo, in un pannello largo. Le sottovoci si aprono sotto la voce quando ci passi sopra col mouse (computer); il menu del telefono ha le sue voci, in «Menu telefono e tablet»." },
+  en: { in: "inside", del: "Delete", sure: "Tap again to delete", add: "Add an entry in here", make: "Make it a column: add entries in here", col: "Column", title: "Sub-menu", hint: "A sub-entry with entries inside becomes a titled column of a wide panel. Sub-entries open under the entry on hover (computer); the phone menu has its own entries, in «Phone and tablet menu»." },
+  pl: { in: "w środku", del: "Usuń", sure: "Dotknij ponownie, aby usunąć", add: "Dodaj pozycję tutaj", make: "Zamień w kolumnę: dodaj pozycje w środku", col: "Kolumna", title: "Podmenu", hint: "Podpozycja z pozycjami w środku staje się kolumną z tytułem w szerokim panelu. Podpozycje otwierają się pod pozycją po najechaniu myszą (komputer); menu telefonu ma własne pozycje, w «Menu telefonu i tabletu»." },
 } as const;
+
+type Shared = { defaults: Record<string, Record<L, string>>; d: AdminDict; withIcon?: boolean; locale?: string };
+/** One entry of a menu: a closed line with its name; open, its fields and what is inside it. */
+function Entry({ it, i, n, set, up, down, remove, children, ...p }: Shared & { it: NavItem; i: number; n: number; set: (v: NavItem) => void; up: () => void; down: () => void; remove: () => void; children?: React.ReactNode }) {
+  const [open, setOpen] = useState(false), [ask, setAsk] = useState(false), l = (p.locale ?? "en") as L, name = it.label?.[l]?.trim() || (it.key && p.defaults[it.key]?.[l]) || it.label?.en || it.href, ts = SUB[l] ?? SUB.en;
+  const b = "grid h-11 w-10 shrink-0 place-items-center rounded-md text-black/50 hover:bg-black/5 disabled:opacity-20 dark:text-white/60 dark:hover:bg-white/10";
+  return (
+    <div className={cn("min-w-0 rounded-xl border border-black/10 bg-white dark:border-white/15 dark:bg-white/[0.03]", it.visible === false && "opacity-55")}>
+      <div className="flex min-w-0 items-center gap-0.5 p-1">
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg px-2 text-left hover:bg-black/[0.03] dark:hover:bg-white/5">
+          {p.withIcon && <NavIcon name={it.icon} url={it.iconUrl} className="h-5 w-5 shrink-0 text-[#B08D57]" />}
+          <span className="min-w-0 flex-1"><span className="block truncate text-[15px] font-medium">{name}</span><span className="block truncate font-mono text-[11px] text-black/50 dark:text-white/50">{it.href}{it.children?.length ? ` · ${it.children.length} ${ts.in}` : ""}</span></span>
+        </button>
+        <button type="button" disabled={i === 0} onClick={up} className={b} aria-label="↑"><Icon name="arrow" className="h-3.5 w-3.5 -rotate-90" /></button>
+        <button type="button" disabled={i === n - 1} onClick={down} className={b} aria-label="↓"><Icon name="arrow" className="h-3.5 w-3.5 rotate-90" /></button>
+      </div>
+      {open && (
+        <div className="space-y-3 border-t border-black/10 p-3 dark:border-white/10">
+          <ItemFields item={it} set={set} {...p} />
+          {children}
+          <button type="button" onClick={() => (ask ? remove() : setAsk(true))} onBlur={() => setAsk(false)} className="inline-flex min-h-10 items-center gap-2 text-sm text-red-700 dark:text-red-300"><Icon name="trash" className="h-4 w-4" /> {ask ? ts.sure : ts.del}</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The entries inside an entry: a sub-menu, and inside it the titled columns of the wide panel. */
+function Inside({ list, set, deep, ...p }: Shared & { list: NavItem[]; set: (v: NavItem[]) => void; /** Its entries may hold others. */ deep: boolean }) {
+  const ts = SUB[(p.locale ?? "en") as keyof typeof SUB] ?? SUB.en;
+  return (
+    <div className="space-y-2 border-l-2 border-[#B08D57]/40 pl-2.5 sm:pl-4">
+      {list.length > 0 && <p className="text-[13px] text-black/60 dark:text-white/60">{deep ? ts.title : ts.col}</p>}
+      {list.map((c, j) => <Entry key={j} it={c} i={j} n={list.length} set={(v) => set(list.map((x, k) => (k === j ? v : x)))} up={() => set(move(list, j, j - 1))} down={() => set(move(list, j, j + 1))} remove={() => set(list.filter((_, k) => k !== j))} {...p}>{deep && <Inside {...p} deep={false} list={c.children ?? []} set={(kids) => set(list.map((x, k) => (k === j ? { ...x, children: kids.length ? kids : undefined } : x)))} />}</Entry>)}
+      <button type="button" onClick={() => set([...list, { href: "/", label: {}, visible: true }])} className="inline-flex min-h-10 items-center gap-1.5 text-left text-sm text-black/65 underline-offset-4 hover:underline dark:text-white/65"><Icon name="plus" className="h-3.5 w-3.5 shrink-0" /> {deep || list.length ? ts.add : ts.make}</button>
+    </div>
+  );
+}
 
 function ItemsEditor({ title, items: init, fallback, defaults, d, pending, onSave, withIcon, nested, locale }: { title: string; items: NavItem[]; fallback: NavItem[]; defaults: Record<string, Record<L, string>>; d: AdminDict; pending: boolean; onSave: (v: NavItem[]) => void; withIcon?: boolean; /** Entries may hold a sub-menu. */ nested?: boolean; locale?: string }) {
   const t = d.siteEd, ts = SUB[(locale ?? "en") as keyof typeof SUB] ?? SUB.en;
@@ -244,20 +281,9 @@ function ItemsEditor({ title, items: init, fallback, defaults, d, pending, onSav
     <Card title={title}>
       <div className="space-y-2">
         {items.map((it, i) => (
-          <Row key={i} first={i === 0} last={i === items.length - 1} onUp={() => setItems(move(items, i, i - 1))} onDown={() => setItems(move(items, i, i + 1))} onRemove={() => setItems(items.filter((_, k) => k !== i))}>
-            <ItemFields item={it} set={(v) => setItems(items.map((x, k) => (k === i ? v : x)))} defaults={defaults} d={d} withIcon={withIcon} locale={locale} />
-            {nested && (
-              <div className="mt-3 space-y-2 border-l-2 border-[#B08D57]/40 pl-3">
-                {(it.children ?? []).length > 0 && <p className="text-[10px] font-semibold tracking-[0.16em] text-black/45 uppercase dark:text-white/45">{ts.title}</p>}
-                {(it.children ?? []).map((c, j, all) => (
-                  <Row key={j} first={j === 0} last={j === all.length - 1} onUp={() => setKids(i, move(all, j, j - 1))} onDown={() => setKids(i, move(all, j, j + 1))} onRemove={() => setKids(i, all.filter((_, k) => k !== j))}>
-                    <ItemFields item={c} set={(v) => setKids(i, all.map((x, k) => (k === j ? v : x)))} defaults={defaults} d={d} withIcon={withIcon} locale={locale} />
-                  </Row>
-                ))}
-                <button type="button" onClick={() => setKids(i, [...(it.children ?? []), { href: "/", label: {}, visible: true }])} className="inline-flex h-9 items-center gap-1.5 rounded-md border border-dashed border-black/20 px-3 text-xs text-black/60 hover:border-black/40 hover:text-black dark:border-white/20 dark:text-white/60"><Icon name="plus" className="h-3.5 w-3.5" /> {ts.add}</button>
-              </div>
-            )}
-          </Row>
+          <Entry key={i} it={it} i={i} n={items.length} set={(v) => setItems(items.map((x, k) => (k === i ? v : x)))} up={() => setItems(move(items, i, i - 1))} down={() => setItems(move(items, i, i + 1))} remove={() => setItems(items.filter((_, k) => k !== i))} defaults={defaults} d={d} withIcon={withIcon} locale={locale}>
+            {nested && <Inside deep list={it.children ?? []} set={(kids) => setKids(i, kids)} defaults={defaults} d={d} withIcon={withIcon} locale={locale} />}
+          </Entry>
         ))}
         <p className="text-[11px] text-black/45 dark:text-white/45">{t.defaultHint} · {t.hrefHelp}{nested ? ` · ${ts.hint}` : ""}</p>
         <div className="flex flex-wrap gap-2 pt-2">
@@ -270,7 +296,7 @@ function ItemsEditor({ title, items: init, fallback, defaults, d, pending, onSav
   );
 }
 
-function FooterEditor({ cols: init, defaults, d, pending, onSave }: { cols: FooterCol[]; defaults: Record<string, Record<L, string>>; d: AdminDict; pending: boolean; onSave: (v: FooterCol[]) => void }) {
+function FooterEditor({ cols: init, defaults, d, pending, onSave, locale }: { locale?: string; cols: FooterCol[]; defaults: Record<string, Record<L, string>>; d: AdminDict; pending: boolean; onSave: (v: FooterCol[]) => void }) {
   const t = d.siteEd;
   const [cols, setCols] = useState(init);
   const setCol = (i: number, v: FooterCol) => setCols(cols.map((c, k) => (k === i ? v : c)));
@@ -287,9 +313,7 @@ function FooterEditor({ cols: init, defaults, d, pending, onSave }: { cols: Foot
               <button type="button" onClick={() => setCols(cols.filter((_, k) => k !== i))} className="rounded p-1.5 text-black/40 hover:text-red-700"><Icon name="trash" className="h-4 w-4" /></button>
             </div>
             {c.links.map((it, j) => (
-              <Row key={j} first={j === 0} last={j === c.links.length - 1} onUp={() => setCol(i, { ...c, links: move(c.links, j, j - 1) })} onDown={() => setCol(i, { ...c, links: move(c.links, j, j + 1) })} onRemove={() => setCol(i, { ...c, links: c.links.filter((_, k) => k !== j) })}>
-                <ItemFields item={it} set={(v) => setCol(i, { ...c, links: c.links.map((x, k) => (k === j ? v : x)) })} defaults={defaults} d={d} />
-              </Row>
+              <Entry key={j} it={it} i={j} n={c.links.length} set={(v) => setCol(i, { ...c, links: c.links.map((x, k) => (k === j ? v : x)) })} up={() => setCol(i, { ...c, links: move(c.links, j, j - 1) })} down={() => setCol(i, { ...c, links: move(c.links, j, j + 1) })} remove={() => setCol(i, { ...c, links: c.links.filter((_, k) => k !== j) })} defaults={defaults} d={d} locale={locale} />
             ))}
             <button type="button" onClick={() => setCol(i, { ...c, links: [...c.links, { href: "/", label: {}, visible: true }] })} className={btnGhost}><Icon name="plus" className="h-4 w-4" /> {t.addItem}</button>
           </div>

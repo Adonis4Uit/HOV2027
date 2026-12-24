@@ -6,6 +6,7 @@
 import type { IconName } from "@/components/icons/Icon";
 import { HEADER_FONTS, fontOf } from "./header-style";
 import type { L, Label } from "./site-structure";
+import { VENUS_GROUPS, VENUS_MAIN } from "./venus-world";
 
 export type MMItem = {
   id: string; href: string; key?: string; label?: Label; icon?: IconName; iconUrl?: string; visible: boolean; shopOnly?: boolean;
@@ -60,15 +61,10 @@ const m = (id: string, href: string, icon: IconName, label: Label, children: MMI
 
 /** Venus and dressing first, then the shop, then the sky (owner's request, 23/12/2026). */
 export const MM_TREE_DEFAULT: MMItem[] = [
+  // The whole world of Venus (lib/venus-world.ts): her main pages, then sub-menus that open inside (Venus Lab, play, sky, account).
   m("venus", "/venus", "venus", l("Wenus", "Venus", "Venere"), [
-    c("/venus", "venus", l("Twoja Wenus", "Your Venus", "La tua Venere")),
-    c("/calculator", "calculator", l("Oblicz swoją Wenus", "Find your Venus", "Calcola la tua Venere")),
-    c("/venus/style", "atelier", l("Karta stylu Wenus", "Style sheet of your Venus", "La scheda di stile")),
-    c("/venus/two-minutes", "moon", l("Wenus w dwie minuty", "Venus in two minutes", "Venere in due minuti")),
-    c("/venus#signs", "star", l("Dwanaście Wenus", "The twelve Venuses", "Le dodici Veneri")),
-    c("/venus-quiz", "heart", l("Quiz Wenus", "The Venus quiz", "Il quiz di Venere")),
-    c("/venus/famous", "search", l("Sławni i ich Wenus", "Famous people and their Venus", "I famosi e la loro Venere")),
-    c("/astrology/icons", "users", l("Ikony mody", "Fashion icons", "Icone della moda")),
+    ...VENUS_MAIN.map((x) => c(x.href, x.icon, x.label)),
+    ...VENUS_GROUPS.map((g) => m(g.id, g.href, g.icon, g.label, g.items.map((x) => c(x.href, x.icon, x.label, x.shopOnly ? { shopOnly: true } : {})))),
   ], { start: true }),
   m("style", "/looks", "heart", l("Styl i kolory", "Style and colours", "Stile e colori"), [
     c("/looks", "atelier", l("Stylizacje", "Looks", "I look")),
@@ -154,7 +150,8 @@ function item(v: unknown, depth: number, seen: Set<string>): MMItem | null {
   let id = (typeof o.id === "string" && o.id.replace(/[^\w-]/g, "").slice(0, 60)) || "item";
   while (seen.has(`${depth}:${id}`)) id += "x";
   seen.add(`${depth}:${id}`);
-  const kids = depth === 0 && Array.isArray(o.children) ? (o.children.slice(0, 40).map((x) => item(x, 1, seen)).filter(Boolean) as MMItem[]) : [];
+  // Three levels: an entry, its sub-menu, and a sub-menu inside it. `world` (saved in place of the children) = the whole world of Venus, always up to date.
+  const kids = depth === 0 && o.world === true ? MM_TREE_DEFAULT[0]!.children! : depth < 2 && Array.isArray(o.children) ? (o.children.slice(0, 40).map((x) => item(x, depth + 1, seen)).filter(Boolean) as MMItem[]) : [];
   return {
     id, href, label: label(o.label), visible: o.visible !== false,
     ...(typeof o.key === "string" ? { key: o.key.slice(0, 40) } : {}), ...(typeof o.icon === "string" ? { icon: o.icon.slice(0, 30) as IconName } : {}),
@@ -191,7 +188,10 @@ export function normalizeMobileMenu(v: unknown): MobileMenuCfg {
 export type MMRow = { id: string; href: string; label: string; icon?: IconName; iconUrl?: string; start?: boolean; size?: number; color?: string; children: MMRow[] };
 export function resolveTree(tree: MMItem[], locale: string, allowed: (x: MMItem) => boolean, tr?: (k: string) => string): MMRow[] {
   const name = (x: MMItem) => x.label?.[locale as L]?.trim() || (x.key && tr ? tr(x.key) : "") || x.label?.en || x.label?.pl || x.href;
-  const row = (x: MMItem): MMRow => ({ id: x.id, href: x.href, label: name(x), icon: x.icon, iconUrl: x.iconUrl, start: x.start, size: x.size, color: x.color, children: (x.children ?? []).filter((k) => k.visible !== false && allowed(k)).map(row) });
+  const row = (x: MMItem): MMRow => ({ id: x.id, href: x.href, label: name(x), icon: x.icon, iconUrl: x.iconUrl, start: x.start, size: x.size, color: x.color, children: tidy(x.children ?? []) });
+  /** Entries to draw at one level. A group without anything left inside disappears; with a single thing left it becomes that thing. */
+  const tidy = (list: MMItem[]): MMRow[] => list.filter((x) => x.visible !== false && ((x.children?.length ?? 0) > 0 ? shopOk(x) : allowed(x))).flatMap((x) => { const r = row(x); if (!x.children?.length) return [r]; if (!r.children.some((k) => k.href === r.href) && allowed(x) && r.children.length) r.children = [{ ...r, id: `${r.id}-own`, size: undefined, color: undefined, children: [] }, ...r.children]; return r.children.length > 1 ? [r] : r.children; });
+  const shopOk = (x: MMItem) => allowed({ ...x, href: "/" });
   return tree.filter((x) => x.visible !== false && allowed(x)).map(row).map((r) => {
     // Only its own page inside: no sub-menu needed. Otherwise the entry's page is always in its sub-menu.
     if (r.children.length === 1 && r.children[0]!.href === r.href) return { ...r, children: [] };
