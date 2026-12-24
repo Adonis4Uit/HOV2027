@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { getSettings } from "@/lib/settings";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { VenusSheet } from "@/components/venus/VenusSheet";
 import { signNames } from "@/lib/i18n-helpers";
@@ -9,6 +11,7 @@ export const revalidate = 3600;
 export default async function AppSheet({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  if ((await getSettings("app-sheet")).features.styleSheet === false) notFound();
   const [t, { signs, signsIn }, d] = await Promise.all([getTranslations("Sheet"), signNames(), sheetData(locale)]);
   return (
     <div>

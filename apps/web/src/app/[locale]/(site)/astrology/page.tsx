@@ -73,7 +73,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
   setRequestLocale(locale);
   const atlas = ((await getMessages()) as unknown as Record<string, unknown>).VenusAtlas;
   const scenes = ((await getMessages()) as unknown as Record<string, unknown>).Scenes as Record<string, unknown>;
-  const settings = await getSettings();
+  const settings = await getSettings("astrology");
   if (!settings.sections.astrology) notFound();
   const t = await getTranslations("Astrology");
   const { signs, signsIn } = await signNames();
@@ -148,7 +148,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
               </a>
             </div>
           </div>
-          <div className="col-span-12 text-[#EDE6DA] lg:col-span-5">
+          <div className="col-span-12 text-[#EDE6DA] empty:hidden lg:col-span-5">
             <Orbits className="mx-auto max-w-[720px]" aspect="aspect-[6/5]" label interactive names={bodyNames} labels={{ open: t("sky3d.open"), close: t("sky3d.close"), hint: t("sky3d.hint"), speed: t("sky3d.speed") }} />
           </div>
         </div>
@@ -316,10 +316,10 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       {/* ——— Coming sign changes + 3D sphere ——— */}
       <section className="mx-auto grid max-w-[1440px] items-center gap-12 hov-x pt-20 md:pt-28 lg:grid-cols-[1.4fr_1fr]">
         <div className="min-w-0"><IngressTimeline list={nextSigns} signs={signs} /></div>
-        <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-[2rem] p-4">
+        {f.armillary !== false && <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-[2rem] p-4">
           <Armillary venusLon={venusLon} sunLon={Math.round(eclipticLongitude("Sun", now))} moonLon={Math.round(eclipticLongitude("Moon", now))} />
           <p className="mt-2 text-center text-[10px] tracking-[0.24em] text-muted uppercase">{tm("sphere")}</p>
-        </div>
+        </div>}
       </section>
 
       {/* ——— Element quiz ——— */}
@@ -332,9 +332,9 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       {f.colourGame !== false && <section id="colours" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><ColourGame /></section>}
       {f.pigments !== false && <section id="pigments" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><Pigments /></section>}
       {f.paletteFan !== false && <section id="fan" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><PaletteFan /></section>}
-      <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
+      {f.elementQuiz !== false && <section id="quiz" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <ElementQuiz cover={ui["decor.elements"]} />
-      </section>
+      </section>}
 
       {/* ——— Tools ——— */}
       {tools.length > 0 && (

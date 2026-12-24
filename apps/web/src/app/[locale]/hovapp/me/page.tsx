@@ -10,7 +10,7 @@ import { skyNow } from "@/lib/sky";
 export default async function AppMe({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const s = await getSettings();
+  const s = await getSettings("app-me");
   const fmt = priceFormatter(locale, "PLN");
   const fe = priceFormatter(locale, "EUR");
   const rate = s.fx.eur_pln;

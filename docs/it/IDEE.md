@@ -220,7 +220,9 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
 
 ## «Le 50 idee per robe 3D» (21/12, sessione 36) — APPROVATE 1-10 (13:03), 11-50 da approvare
 
-### Venere: vestirsi e apparire (proposte il 24/12 alle 11:15, aspettano il sì di Adonis)
+### Venere: vestirsi e apparire (proposte il 24/12) — APPROVATE da Adonis alle 11:07: V1–V17 e V19–V22. V18 INDECISA
+
+V22: per ora foto di stock come riferimento, niente generazioni; le foto vere arrivano dopo e si cambiano dal pannello.
 
 V1. Look per ogni occasione (giorno, lavoro, appuntamento, festa, viaggio, matrimonio) per ogni Venere
 V2. Sottovoce / normale / a voce alta: cursore di intensità della stessa Venere
@@ -239,7 +241,7 @@ V14. Caccia all'usato per Venere: cosa cercare, cosa controllare, etichette
 V15. Test: quanto il tuo armadio ti somiglia (10 domande)
 V16. Venere retrograda e l'armadio, con le date vere
 V17. Pronto soccorso look: errori tipici e rimedi
-V18. La slot dell'outfit (tre rulli)
+V18. (INDECISA, 24/12) La slot dell'outfit (tre rulli)
 V19. Confronta due Veneri fianco a fianco
 V20. Venere nell'arte e nella moda
 V21. Domande frequenti su Venere e stile (anche per Google)

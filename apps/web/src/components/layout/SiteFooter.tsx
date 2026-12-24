@@ -7,6 +7,7 @@ import { getSettings, type Contact } from "@/lib/settings";
 import { labelOf, type FooterCol, type PaymentMethod } from "@/lib/site-structure";
 import { NewsletterForm } from "./NewsletterForm";
 import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
+import { pageOn } from "@/lib/places";
 import { PaymentMarks } from "./PaymentMarks";
 import { SocialIcon, SOCIAL_NAMES } from "@/components/icons/SocialIcons";
 import Image from "next/image";
@@ -50,7 +51,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
   const t = await getTranslations("Footer");
   const tc = await getTranslations("Comfort");
   const tcn = await getTranslations("ClientNews");
-  const news = (await getSettings()).clientNews.on;
+  const { clientNews, features, placeOff } = await getSettings(), news = clientNews.on;
   const [ta, tsg] = await Promise.all([getTranslations("Astrology"), getTranslations("Signs")]);
   const sky = skyNow();
   const tp = ta.raw("phases") as string[];
@@ -61,7 +62,7 @@ export async function SiteFooter({ shopEnabled = true, contact, paymentMethods =
     .filter((c) => c.visible !== false && (shopEnabled || !c.shopOnly))
     .map((c) => ({
       title: labelOf({ key: c.key, label: c.title }, locale, tr),
-      links: c.links.filter((x) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections)).map((x) => [x.href, labelOf(x, locale, tr)] as const),
+      links: c.links.filter((x) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections) && pageOn(x.href, features, placeOff)).map((x) => [x.href, labelOf(x, locale, tr)] as const),
     }))
     .filter((c) => c.links.length);
   return (

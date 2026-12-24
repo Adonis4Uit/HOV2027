@@ -7,6 +7,6 @@ import { getSettings } from "@/lib/settings";
 export default async function AppSuitcase({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if ((await getSettings()).features.suitcase === false) notFound();
+  if ((await getSettings("app-suitcase")).features.suitcase === false) notFound();
   return <Suitcase app />;
 }

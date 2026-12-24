@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function CarePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { features } = await getSettings();
+  const { features } = await getSettings("care");
   if (!features.careGuide) notFound();
   const tf = await getTranslations("Scenes.fabric");
   const t = await getTranslations("Extras.care");

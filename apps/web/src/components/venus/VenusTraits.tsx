@@ -2,6 +2,7 @@
 import { lightImg } from "@/lib/light-img";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
+import { useFeature } from "@/components/ui/SiteUi";
 import { useMemo, useRef, useState } from "react";
 import { useNotice } from "@/components/ui/Notices";
 import { cn } from "@/lib/cn";
@@ -21,7 +22,7 @@ export function VenusTraits({ traits, parts = ["palette", "fabrics", "silhouette
   const t = useTranslations("Traits");
   const notice = useNotice();
   const [copied, setCopied] = useState<number | null>(null);
-  const [stage, setStage] = useState<number | null>(null);
+  const [stage, setStage] = useState<number | null>(null), cloth3d = useFeature("fabric3d");
   const pool = traits.pool ?? traits.colours;
   const box = useRef<HTMLDivElement>(null);
   const copy = async (hex: string, i: number) => {
@@ -73,10 +74,10 @@ export function VenusTraits({ traits, parts = ["palette", "fabrics", "silhouette
           <p className={sub}>{traits.fabricText ? `${traits.fabricText} ` : ""}{t("fabricsHint")}</p>
           <div className={cn("mt-8 grid grid-cols-2 gap-3", !app && "sm:grid-cols-3 lg:grid-cols-6 lg:gap-4")}>
             {traits.fabrics.map((f, i) => (
-              <FabricCard key={`${f.name}${i}`} name={f.name} kind={f.kind} img={f.img} hex={f.hex} index={i} stageOn={stage === i} onStage={() => hang(i)} />
+              <FabricCard key={`${f.name}${i}`} name={f.name} kind={f.kind} img={f.img} hex={f.hex} index={i} stageOn={stage === i} onStage={cloth3d ? () => hang(i) : undefined} />
             ))}
           </div>
-          {on && cloth && (
+          {cloth3d && on && cloth && (
             <div ref={box} className="relative mx-auto mt-6 max-w-2xl scroll-mt-32">
               <FabricStage spec={cloth} label={on.name} hint={t("stageHint")} />
               <button type="button" onClick={() => setStage(null)} aria-label={t("close")} className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm">✕</button>

@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function BirthdayPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ stars?: string }> }) {
   const [{ locale }, { stars }] = await Promise.all([params, searchParams]);
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const settings = await getSettings("birthday");
   if (!settings.features.birthdaySurprise) notFound();
   const t = await getTranslations("Extras.birthday");
   const { supabase, user, profile } = await getSession();

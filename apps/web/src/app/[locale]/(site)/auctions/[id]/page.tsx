@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export default async function AuctionPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  if (!(await getSettings()).features.auction || !/^[0-9a-f-]{36}$/i.test(id)) notFound();
+  if (!(await getSettings("auction")).features.auction || !/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const t = await getTranslations("Extras.auction");
   const sb = createPublicClient();
   const { data: a } = await sb.from("auctions").select("id, title, image, note, product_id, status").eq("id", id).neq("status", "draft").maybeSingle();

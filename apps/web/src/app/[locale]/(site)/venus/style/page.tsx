@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function VenusStylePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | undefined>> }) {
   const [{ locale }, q] = await Promise.all([params, searchParams]);
   setRequestLocale(locale);
-  const s = await getSettings();
+  const s = await getSettings("venus-style");
   if (s.features.styleSheet === false || !(await sectionOn("venus"))) notFound();
   const [t, { signs, signsIn }, d] = await Promise.all([getTranslations("Sheet"), signNames(), sheetData(locale)]);
   const sign = oneSign(q.sign), n = Number(q.house), house = n >= 1 && n <= 12 ? Math.floor(n) : undefined;

@@ -3,7 +3,7 @@ import { NewsManager } from "@/components/admin/NewsManager";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
-import { getSettings } from "@/lib/settings";
+import { getSettings, savedFeatures } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +29,7 @@ export default async function AdminNews({ params }: { params: Promise<{ locale: 
   return (
     <>
       <PageHead title={T.title[L]} lead={T.lead[L]} />
-      <NewsManager plus={s.plus} lab={s.lab} podcast={s.podcast} capsule={raw.capsule ?? {}} pieceDay={raw.piece_day ?? {}} features={s.features} client={s.clientNews} />
+      <NewsManager plus={s.plus} lab={s.lab} podcast={s.podcast} capsule={raw.capsule ?? {}} pieceDay={raw.piece_day ?? {}} features={await savedFeatures()} client={s.clientNews} />
     </>
   );
 }

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
+import { useFeature } from "./SiteUi";
 
 type Planet = { name: string; a: number; period: number; r: number; light: string; dark: string; ring?: boolean; venus?: boolean; phase: number };
 
@@ -267,7 +268,8 @@ const SPEEDS = [0.25, 1, 4, 16];
  * pinch to zoom, speed up time, hover a planet to read its name.
  */
 export function Orbits({ className, label = false, aspect = "aspect-[2/1]", interactive = false, names, labels }: { className?: string; label?: boolean; aspect?: string; interactive?: boolean; names?: Record<string, string>; labels?: { open: string; close: string; hint: string; speed: string } }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), on = useFeature("orbits3d");
+  if (!on) return null;
   if (!interactive) return <SolarCanvas className={className} label={label} aspect={aspect} names={names} />;
   return (
     <>

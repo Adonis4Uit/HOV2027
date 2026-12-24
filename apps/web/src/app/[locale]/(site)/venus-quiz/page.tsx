@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function VenusQuizPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [s, imgs, ui] = await Promise.all([getSettings(), getSiteImages(), getUiMedia()]);
+  const [s, imgs, ui] = await Promise.all([getSettings("quiz"), getSiteImages(), getUiMedia()]);
   if (!s.features.quiz) notFound();
   const emblems = Object.fromEntries(Object.entries(imgs.emblems).map(([k, v]) => [k, typeof v === "string" ? v : v.src]));
   return (

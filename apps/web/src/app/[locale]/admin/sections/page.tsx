@@ -7,7 +7,7 @@ import { NoAccess } from "@/components/admin/NoAccess";
 import { SectionsManager } from "@/components/admin/SectionsManager";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
-import { getSettings } from "@/lib/settings";
+import { getSettings, savedSections } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +29,7 @@ export default async function AdminSections({ params }: { params: Promise<{ loca
     <>
       <PageHead title={d.nav.sections} lead={LEAD[locale] ?? LEAD.en} />
       <SectionsManager
-        initial={{ sections: s.sections, home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock, appPlans: s.appPlans }}
+        initial={{ sections: await savedSections(), home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock, appPlans: s.appPlans }}
         shopEnabled={s.shopEnabled}
         eurRate={s.fx.eur_pln}
         savedLabel={d.common.saved}

@@ -11,7 +11,7 @@ export const revalidate = 300;
 export default async function AppFitting({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, ta, garments, { hovApp }] = await Promise.all([getTranslations("Fitting"), getTranslations("HovApp.scanner"), getGarments(), getSettings()]);
+  const [t, ta, garments, { hovApp }] = await Promise.all([getTranslations("Fitting"), getTranslations("HovApp.scanner"), getGarments(), getSettings("app-fitting")]);
   return (
     <div className="space-y-8">
       {hovApp.curtain && <Curtain tone={hovApp.curtainTone} every={hovApp.curtainEvery} title={`${t("title1")} ${t("title2")}`} kicker="House of Venus" />}

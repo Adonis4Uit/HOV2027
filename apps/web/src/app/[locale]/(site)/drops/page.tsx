@@ -28,7 +28,7 @@ export default async function DropsPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   if (!(await sectionOn("drops"))) notFound();
-  if (!(await getSettings()).shopEnabled) return <ShopClosed />;
+  if (!(await getSettings("drops")).shopEnabled) return <ShopClosed />;
   const t = await getTranslations("Drops");
   const td = await getTranslations("Home.drop");
   const lang = await getLocale();

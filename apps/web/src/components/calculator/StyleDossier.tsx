@@ -1,7 +1,7 @@
 "use client";
 import { useNotice } from "@/components/ui/Notices";
 import Image from "next/image";
-import { useSiteUi } from "@/components/ui/SiteUi";
+import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import type { AstroChart } from "@hov/astro";
 import type { Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
@@ -23,7 +23,7 @@ type Key = "venus" | "sun" | "moon" | "ascendant";
  * fabrics, palette), a 60/30/10 colour mix to copy, capsule wardrobe, metals, do/avoid and the sky in 3D.
  */
 export function StyleDossier({ chart, names, shop }: { chart: AstroChart; names: Record<string, string>; shop?: boolean }) {
-  const { planets } = useSiteUi();
+  const { planets } = useSiteUi(), orbits = useFeature("orbits3d");
   const t = useTranslations("Dossier");
   const tStyle = useTranslations("Style");
   const tAstro = useTranslations("Astrology");
@@ -158,14 +158,14 @@ export function StyleDossier({ chart, names, shop }: { chart: AstroChart; names:
       <SignMore sign={venus} shop={shop} className="mt-20 md:mt-28" />
 
       {/* The sky in 3D */}
-      <div className="mt-20 grid grid-cols-1 items-center gap-8 overflow-hidden bg-[#0C0B0D] p-6 text-[#EDE6DA] md:grid-cols-[1fr_1.4fr] md:p-10">
+      {orbits && <div className="mt-20 grid grid-cols-1 items-center gap-8 overflow-hidden bg-[#0C0B0D] p-6 text-[#EDE6DA] md:grid-cols-[1fr_1.4fr] md:p-10">
         <div>
           <p className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("sky")}</p>
           <p className="mt-4 font-display text-3xl leading-tight">{tAstro("title1")} <em className="text-[#C9A46A]">{tAstro("title2")}</em></p>
           <p className="mt-4 text-sm text-[#EDE6DA]/70">{t("skyLead")}</p>
         </div>
         <Orbits aspect="aspect-[3/2]" label interactive names={bodyNames} labels={{ open: tAstro("sky3d.open"), close: tAstro("sky3d.close"), hint: tAstro("sky3d.hint"), speed: tAstro("sky3d.speed") }} />
-      </div>
+      </div>}
     </div>
   );
 }

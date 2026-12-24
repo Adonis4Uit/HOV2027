@@ -18,7 +18,7 @@ export default async function MyReport({ params }: { params: Promise<{ locale: s
   const { supabase } = await getSession();
   const t = await getTranslations("Reports");
   const fmt = await getFormatter();
-  const s = await getSettings();
+  const s = await getSettings("acc-report");
   const { data } = await supabase.from("gen_orders").select("*").eq("id", id).maybeSingle();
   const o = data as GenOrder | null;
   if (!o) notFound();

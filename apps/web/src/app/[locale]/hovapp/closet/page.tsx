@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { getSettings } from "@/lib/settings";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Closet } from "@/components/closet/Closet";
 import { signNames } from "@/lib/i18n-helpers";
@@ -8,6 +10,7 @@ export const revalidate = 3600;
 /** HOV app › My wardrobe: the same as Account › My wardrobe. */
 export default async function AppCloset({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale((await params).locale);
+  if ((await getSettings("app-closet")).features.closet === false) notFound();
   const [t, { signsIn }] = await Promise.all([getTranslations("Closet"), signNames()]);
   return (
     <div>

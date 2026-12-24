@@ -9,7 +9,7 @@ import { getSettings } from "@/lib/settings";
 export default async function AppSkyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if ((await getSettings()).features.appSky === false) notFound();
+  if ((await getSettings("app-sky")).features.appSky === false) notFound();
   const t = await getTranslations("AppSky");
   return (
     <div className="space-y-6">

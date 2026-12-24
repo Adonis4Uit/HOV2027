@@ -8,6 +8,6 @@ import { venusNow } from "@/lib/sky";
 /** Account › My wardrobe: outfit of the day, when each piece was worn, its care. */
 export default async function ClosetPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string }> }) {
   setRequestLocale((await params).locale);
-  if ((await getSettings()).features.closet === false) notFound();
+  if ((await getSettings("acc-closet")).features.closet === false) notFound();
   return <Closet sky={venusNow().sign} signsIn={(await signNames()).signsIn} tab={(await searchParams).tab} />;
 }

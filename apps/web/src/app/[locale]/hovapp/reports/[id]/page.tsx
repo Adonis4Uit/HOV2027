@@ -11,7 +11,7 @@ export default async function AppReport({ params }: { params: Promise<{ locale: 
   const { locale, id } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Reports");
-  const [ui, { signs }, s, imgs] = await Promise.all([getUiMedia(), signNames(), getSettings(), getSiteImages()]);
+  const [ui, { signs }, s, imgs] = await Promise.all([getUiMedia(), signNames(), getSettings("app-report"), getSiteImages()]);
   // The order is read in the browser (member's session): the small pictures are worked out there from these sources.
   const emblems = Object.fromEntries(Object.entries(imgs.emblems).map(([k, v]) => [k, typeof v === "string" ? v : v.src]));
   // Admin › Extra / HOV APP › Features: the new report with the small pictures, or the old one with the text only.

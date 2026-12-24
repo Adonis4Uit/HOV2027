@@ -82,7 +82,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
   const prev = SIGNS[(i + 11) % 12]!;
   const next = SIGNS[(i + 1) % 12]!;
   const element = ELEMENT_OF[sign];
-  const stg = await getSettings();
+  const stg = await getSettings("venus-sign");
   const shopOn = stg.shopEnabled;
   const wardrobeOn = (stg.features as unknown as Record<string, boolean>).signWardrobe !== false;
   const tw = await getTranslations("SignWardrobe");
@@ -231,11 +231,11 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
 
       {/* Wardrobe edition: colours and patterns, mixes, living fabrics, silhouette (the same block as in the passport). */}
       <div className="mx-auto max-w-[1440px] hov-x pb-16 md:pb-24"><VenusTraits traits={traits} parts={["palette"]} anchors /></div>
-      <section className="mx-auto max-w-[1440px] hov-x pb-20 md:pb-28">
+      {stg.features.paletteLab !== false && <section id="lab" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pb-20 md:pb-28">
         <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-none" data-reveal="mask">{tsp("paletteTitle")}</h2>
         <p className="mt-4 mb-10 max-w-xl text-sm text-muted">{tsp("paletteLead")}</p>
         <PaletteLab colors={[...PALETTES[sign]]} roles={tsp.raw("roles") as string[]} items={capsule} labels={{ formula: tsp("formula"), shuffle: tsp("shuffle"), copied: tsp("copied") }} />
-      </section>
+      </section>}
       {stg.features.magicMirror !== false && <section id="mirror" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pb-20 md:pb-28"><MagicMirror colours={PALETTES[sign]} labels={s2.raw("mirror") as never} /></section>}
       <div className="mx-auto max-w-[1440px] hov-x pb-20 md:pb-28">
         <VenusTraits traits={traits} parts={["fabrics", "silhouette"]} anchors />

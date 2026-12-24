@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function AuctionsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const s = await getSettings();
+  const s = await getSettings("auctions");
   if (!s.features.auction) notFound();
   const t = await getTranslations("Extras.auction");
   const { data } = await createPublicClient().from("auctions").select("id, title, image, note, start_price, currency, starts_at, ends_at, status, win_amount").neq("status", "draft").order("ends_at", { ascending: false }).limit(40);

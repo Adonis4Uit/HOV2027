@@ -27,7 +27,7 @@ export const NAV_KEEP = ["overview", "paneleditor"];
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 /** A ready order in groups, offered by the editor. */
 export const ADMIN_NAV_GROUPED: AdminNavGroup[] = [
-  { id: "g-home", name: l("Na co dzień", "Every day", "Ogni giorno"), items: ["overview", "today", "inbox", "news", "options", "stats", "orders", "readings", "reports", "users"] },
+  { id: "g-home", name: l("Na co dzień", "Every day", "Ogni giorno"), items: ["overview", "today", "inbox", "news", "options", "interactive", "stats", "orders", "readings", "reports", "users"] },
   { id: "g-shop", name: l("Sklep", "Shop", "Negozio"), items: ["products", "categories", "discounts", "extras"] },
   { id: "g-write", name: l("Treści", "Contents", "Contenuti"), items: ["journal", "zine", "podcast", "pages", "content", "venustraits", "oracle", "help", "media", "files"] },
   { id: "g-talk", name: l("Kontakt z klientami", "Talking to clients", "Contatto con i clienti"), items: ["notifications", "emails", "newsletter", "social", "community"] },

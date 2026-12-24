@@ -9,6 +9,7 @@ import { areaOf } from "@/lib/app-areas";
 import { APP_CATS, APP_ITEMS, type AppCat, type AppItem } from "@/lib/app-catalog";
 import { cn } from "@/lib/cn";
 import { FEATURES_DEFAULT } from "@/lib/features";
+import { pageOn } from "@/lib/places";
 import { useAppConfig } from "./AppConfig";
 import { AppTile } from "./AppTile";
 
@@ -27,6 +28,7 @@ export function useAppItems(): ShownItem[] {
     const out: ShownItem[] = [];
     for (const x of APP_ITEMS) {
       if (x.feature && f[x.feature] === false && !(x.key === "studio" && f.wallpaper !== false)) continue;
+      if (!pageOn(x.href, f, ui.placeOff)) continue;
       if (x.site && areas.siteLinks !== "all") continue;
       const area = areaOf(x.href.split("#")[0]!);
       const mode = area ? areas.rules[area.key]?.mode ?? "open" : "open";
@@ -37,7 +39,7 @@ export function useAppItems(): ShownItem[] {
       out.push({ ...x, title, text, badge: mode === "open" || mode === "account" ? undefined : ta(mode), pic: x.img ? ui.media?.[x.img] : undefined });
     }
     return out;
-  }, [ui.features, ui.media, areas, tt, tm, th, ta]);
+  }, [ui.features, ui.placeOff, ui.media, areas, tt, tm, th, ta]);
 }
 
 /** A big card with a picture, for the highlighted features. */

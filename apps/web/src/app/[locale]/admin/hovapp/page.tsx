@@ -4,7 +4,7 @@ import { HovAppManager } from "@/components/admin/HovAppManager";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
-import { getSettings } from "@/lib/settings";
+import { getSettings, savedFeatures } from "@/lib/settings";
 import { getAiCalls } from "@/lib/ai-admin";
 import { AiManager } from "@/components/admin/AiManager";
 import { getAllGarments } from "@/lib/tryon";
@@ -37,7 +37,7 @@ export default async function AdminHovApp({ params, searchParams }: { params: Pr
   return (
     <>
       <PageHead title={d.nav.hovapp ?? "HOV APP"} lead={LEAD[locale] ?? LEAD.en} />
-      <HovAppManager startTab={tab} fontClass={appFontClass} initial={{ brand: s.appBrand, features: s.features, app: s.hovApp, plans: s.appPlans, areas: s.appAreas, promo: s.appPromo, offline: s.appOffline, files: s.files, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} eurRate={s.fx.eur_pln} aiPanel={tab === "ai" ? <AiManager initial={s.vision} aiInitial={s.ai} calls={ai} genInitial={s.gen} /> : undefined} />
+      <HovAppManager startTab={tab} fontClass={appFontClass} initial={{ brand: s.appBrand, features: await savedFeatures(), app: s.hovApp, plans: s.appPlans, areas: s.appAreas, promo: s.appPromo, offline: s.appOffline, files: s.files, garments: g.list, saved: g.saved, providers: s.authProviders, testMode: s.testMode, myEmail: profile?.email ?? user?.email ?? "", admin: role === "admin", orders: (o.data ?? []) as AdminAppOrder[], members: (m.data ?? []) as AdminAppMember[] }} savedLabel={d.common.saved} errorLabel={d.common.error} eurRate={s.fx.eur_pln} aiPanel={tab === "ai" ? <AiManager initial={s.vision} aiInitial={s.ai} calls={ai} genInitial={s.gen} /> : undefined} />
     </>
   );
 }

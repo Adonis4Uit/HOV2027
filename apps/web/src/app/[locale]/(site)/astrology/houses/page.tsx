@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HousesPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ sign?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const settings = await getSettings("houses");
   if (!settings.plus.tools.houses) notFound();
   const { sign: q } = await searchParams;
   const [t, { signs, signsIn }, { profile }] = await Promise.all([getTranslations("Houses"), signNames(), getSession()]);
@@ -51,7 +51,7 @@ export default async function HousesPage({ params, searchParams }: { params: Pro
         lead={t("lead")}
         glow={{ light: "radial-gradient(50% 60% at 75% 40%, rgba(198,161,91,.2), transparent 70%)" }}
         asideWidth="minmax(0,520px)"
-        aside={
+        aside={settings.features.houseWheel === false ? undefined :
           <div className="flex flex-col items-center">
             <HouseWheel sign={sign} label={(n) => t("house", { n })} q={qs} />
             <p className="mt-3 text-xs text-white/50">{t("wheelHint")}</p>

@@ -15,6 +15,7 @@ import { labelOf, type NavItem } from "@/lib/site-structure";
 import { HeaderScroll } from "./HeaderScroll";
 import { HEADER_DEFAULT, headerCss, headerFontsHref, type HeaderStyle } from "@/lib/header-style";
 import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
+import { pageOn } from "@/lib/places";
 import { getSettings } from "@/lib/settings";
 import { mobileMenuFonts, resolveTree } from "@/lib/mobile-menu";
 import { ORACLE_TOOLS } from "@/components/oracle/OracleNav";
@@ -29,28 +30,28 @@ const GROUP_OF: Record<string, "grpOracle" | "grpBoutique" | "grpHouse"> = {
 export async function SiteHeader({ shopEnabled = true, items, extra, locale, sections = SECTIONS_DEFAULT, look = HEADER_DEFAULT }: { shopEnabled?: boolean; items: NavItem[]; extra: NavItem[]; locale: string; sections?: Sections; look?: HeaderStyle }) {
   const t = await getTranslations("Nav");
   const tr = (k: string) => t(k as Parameters<typeof t>[0]);
-  const keep = (x: NavItem) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections);
+  const st = await getSettings();
+  const keep = (x: NavItem) => x.visible !== false && (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections) && pageOn(x.href, st.features, st.placeOff);
   const nav = items.filter(keep).map((x) => {
     const own = { href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl };
     const kids = (x.children ?? []).filter(keep).map((c) => ({ href: c.href, label: labelOf(c, locale, tr), icon: c.icon, iconUrl: c.iconUrl }));
     // A sub-menu always opens with the entry itself, so its own page stays one click away.
     return { ...own, children: kids.length && !kids.some((c) => c.href === x.href) ? [own, ...kids] : kids };
   });
-  const st = await getSettings();
   const groupsOn = st.features.menuGroups !== false;
   // With groups on, «Astrology» on the computer opens every oracle tool (not only the two of its sub-menu).
   if (groupsOn) {
     const astro = nav.find((x) => x.href === "/astrology");
     if (astro) {
       const own = astro.children.length ? astro.children : [{ href: astro.href, label: astro.label, icon: astro.icon, iconUrl: astro.iconUrl }];
-      const more = ORACLE_TOOLS.filter((x) => linkAllowed(x.href, sections) && !own.some((c) => c.href === x.href) && !nav.some((n) => n.href === x.href)).map((x) => ({ href: x.href, label: tr(x.key), icon: x.icon, iconUrl: undefined as string | undefined }));
+      const more = ORACLE_TOOLS.filter((x) => linkAllowed(x.href, sections) && pageOn(x.href, st.features, st.placeOff) && !own.some((c) => c.href === x.href) && !nav.some((n) => n.href === x.href)).map((x) => ({ href: x.href, label: tr(x.key), icon: x.icon, iconUrl: undefined as string | undefined }));
       astro.children = [...own, ...more];
     }
   }
   const secondary = extra.filter(keep).map((x) => ({ href: x.href, label: labelOf(x, locale, tr), icon: x.icon, iconUrl: x.iconUrl, group: groupsOn ? (GROUP_OF[x.href] ?? "grpMore") : undefined }));
   const groupNames = { grpOracle: t("grpOracle"), grpBoutique: t("grpBoutique"), grpHouse: t("grpHouse"), grpMore: t("grpMore") };
   const mm = st.mobileMenu;
-  const tree = resolveTree(mm.tree, locale, (x) => (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections), tr);
+  const tree = resolveTree(mm.tree, locale, (x) => (shopEnabled || !x.shopOnly) && linkAllowed(x.href, sections) && pageOn(x.href, st.features, st.placeOff), tr);
   const mmFonts = mm.mode === "tree" ? mobileMenuFonts(mm) : null;
   const roomy = nav.length <= 7;
   const fonts = headerFontsHref(look);

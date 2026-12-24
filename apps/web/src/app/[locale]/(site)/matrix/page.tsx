@@ -41,7 +41,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const te = await getTranslations("Energy");
   const pro = await sectionOn("matrixPro");
   const tn = await getTranslations("PageNav");
-  const f = (await getSettings()).features;
+  const f = (await getSettings("matrix")).features;
   const chapters = ([["calc", true], ["pro", pro], ["lesson", f.matrixLesson !== false], ["year", true], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["tree", f.matrixTree !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
     <>
@@ -52,7 +52,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       </PageHero>
       <OracleNav current="/matrix" />
       {f.pageNav !== false && <SignChapterNav items={chapters} />}
-      <ArcanaRibbon locale={locale} className="mt-10" mobileArrows={(await getSettings()).floatDock.ribbonArrows} />
+      <ArcanaRibbon locale={locale} className="mt-10" mobileArrows={(await getSettings("matrix")).floatDock.ribbonArrows} />
       <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-8">
         <Suspense>
           <MatrixExperience />
@@ -76,7 +76,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
           </div>
         ))}
       </section>
-      {(await getSettings()).features.loveYear !== false && (
+      {(await getSettings("matrix")).features.loveYear !== false && (
         <section id="love" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
           <LoveYear />
         </section>

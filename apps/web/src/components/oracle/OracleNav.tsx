@@ -4,6 +4,7 @@ import type { IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { linkAllowed } from "@/lib/sections";
+import { pageOn } from "@/lib/places";
 import { getSettings } from "@/lib/settings";
 
 /** The astrology and oracle tools, in the order a visitor discovers them. Shared by the menu groups and the strip. */
@@ -35,7 +36,7 @@ export async function OracleNav({ current, className, dark = false }: { current:
   const t = await getTranslations("Nav");
   // The Venus Plus / Venus Lab switches hide their pages here too.
   const off = new Set([!s.lab.horoscope && "/horoscope", !s.plus.tools.planets && "/astrology/planets", !s.plus.tools.houses && "/astrology/houses", !s.plus.tools.calendar && "/astrology/calendar"].filter(Boolean) as string[]);
-  const tools = ORACLE_TOOLS.filter((x) => linkAllowed(x.href, s.sections) && !off.has(x.href));
+  const tools = ORACLE_TOOLS.filter((x) => linkAllowed(x.href, s.sections) && pageOn(x.href, s.features, s.placeOff) && !off.has(x.href));
   return (
     <nav aria-label={t("oracleTools")} className={cn("border-b", dark ? "border-white/10 bg-[#0C0B0D] text-[#EDE6DA]" : "border-hairline bg-bg", className)}>
       <div data-hscroll className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto hov-x py-3">

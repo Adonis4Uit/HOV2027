@@ -31,7 +31,7 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
   const [t, tst, te, imgs, { signs, signsIn }] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), signNames()]);
   const i = SIGNS.indexOf(s);
   const prev = SIGNS[(i + 11) % 12]!, next = SIGNS[(i + 1) % 12]!;
-  const [{ features, venusTraits }, scenes, tr] = await Promise.all([getSettings(), getTranslations("Scenes"), getTranslations("SignRitual")]);
+  const [{ features, venusTraits }, scenes, tr] = await Promise.all([getSettings("app-sign"), getTranslations("Scenes"), getTranslations("SignRitual")]);
   return (
     <div className="space-y-8">
       <Link href="/hovapp/venus" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-[10px] tracking-[0.2em] uppercase">← {t("back")}</Link>

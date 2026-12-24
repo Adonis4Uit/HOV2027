@@ -26,11 +26,11 @@ export default async function CalculatorPage({ params }: { params: Promise<{ loc
     <CalculatorExperience
       portraits={(await getSiteImages()).portraits}
       cover={(await getSiteImages()).pages.calculator}
-      video={pageVideoOf((await getSettings()).pageVideos, "calculator", (await getSettings()).videoSet)}
+      video={pageVideoOf((await getSettings("calculator")).pageVideos, "calculator", (await getSettings("calculator")).videoSet)}
       initial={{ date: "", time: "", cityId: null, name: "" }}
       initialCity={null}
-      traits={allLocalTraits((await getSettings()).venusTraits, locale)}
-      shop={(await getSettings()).shopEnabled}
+      traits={allLocalTraits((await getSettings("calculator")).venusTraits, locale)}
+      shop={(await getSettings("calculator")).shopEnabled}
     />
       <NextPages page="passport" here="/calculator" />
     </>

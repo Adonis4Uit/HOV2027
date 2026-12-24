@@ -21,7 +21,7 @@ export default async function FittingPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   if (!(await sectionOn("fitting"))) notFound();
-  const [t, garments, { hovApp }] = await Promise.all([getTranslations("Fitting"), getGarments(), getSettings()]);
+  const [t, garments, { hovApp }] = await Promise.all([getTranslations("Fitting"), getGarments(), getSettings("fitting")]);
   return (
     <>
     <div className="mx-auto max-w-[1440px] hov-x pt-6 md:pt-8">

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function WardrobePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const settings = await getSettings("wardrobe");
   const lab = settings.lab;
   const keys = (["wheel", "tension", "decans", "scent", "palette", "sound", "light", "story", "birthday"] as const).filter((k) => lab[k]);
   if (!keys.length) notFound();

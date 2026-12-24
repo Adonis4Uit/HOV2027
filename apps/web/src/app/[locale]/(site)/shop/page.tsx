@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ShopPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const st = await getSettings();
+  const st = await getSettings("shop");
   if (!st.shopEnabled) return <ShopClosed />;
   const t = await getTranslations("Shop");
   const tct = await getTranslations("ColourTry");

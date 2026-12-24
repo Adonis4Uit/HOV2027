@@ -32,7 +32,7 @@ export default async function AccountOverview({ params, searchParams }: { params
   const ts = await getTranslations("Signs");
   const fmt = await getFormatter();
   const lang = pickLang(locale);
-  const set = await getSettings();
+  const set = await getSettings("account");
   // Always the member's own rows: the staff may read everybody's, but this is their personal page.
   const [{ data: ordersD }, { count: wish }, { data: readingsD }, { data: vp }, { data: genD }, { count: unread }] = await Promise.all([
     supabase.from("orders").select("id, number, status, total, currency, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),

@@ -8,7 +8,7 @@ import { getSession } from "@/lib/supabase/server";
 export default async function SkyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const s = await getSettings();
+  const s = await getSettings("acc-sky");
   if (s.features.skyLine === false) notFound();
   const { user, profile } = await getSession();
   if (!user) return null;

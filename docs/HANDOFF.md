@@ -3043,3 +3043,23 @@ why some numbers differ, where our calculation comes from, a check against that 
   interactive things made for the site, each with where it is, a link, on/off with one click, search and filters, like What's new.
 - 24/12 11:15, research done (15 web calls: ashlinakaposta, byemilyrose, madaling, ameliesadvice, vogueadria, nylon, stylight, elle.pl, papilot, astroeleanor, homesandgardens…). **22 ideas V1–V22 proposed to the owner in chat (list in
   `docs/it/IDEE.md`), WAITING for his yes / no / maybe.** Meanwhile: section «3D and interactive» in the dashboard.
+- **24/12 11:05 — owner, on «3D and interactive»:** each item with a full description, what it does, where it is and in which section or sections; when the same thing is in several sections, a separate switch
+  for each section (off here, on there).
+- **24/12 11:07 — owner approves the Venus ideas: V1–V17 and V19–V22 YES; V18 (outfit slot machine) goes among the undecided ones.** V22 lookbook: build the whole thing with STOCK pictures as reference (no generation), he
+  makes the real ones later and they are replaced from the dashboard. Order: first «3D and interactive», then the Venus ideas in blocks.
+- **24/12 11:10 — request of his girlfriend (via the owner): the ASTROLOGICAL PORTRAIT.** «The most important is all the information about the rising sign and the Midheaven: Venus = beauty, how we love, how we attract; rising sign =
+  how we show ourselves to people; Midheaven = how we look at work and in public. Mars explained is okay, but check which points are the most popular to build an astrological portrait: I think rising, Venus and Midheaven.» → research, then
+  explain the three points everywhere (12 texts for each point × sign), make them the centre of the portrait (V9) and of the Venus pages; Mars second line.
+  - 24/12 11:20 research answer: she is right. Sources: byemilyrose.substack.com (Rising + Venus + Midheaven «equal weight»: base / editor / statement), dantebusimba.com (Rising = everyday wardrobe, Venus = beauty and attraction, Midheaven =
+    professional image), underworldastrology.com (rising, Sun, Venus first, then Midheaven for work; Mars for drive), Istituto Marangoni (Ascendant key in astrostyling), astro-basics.com (rising = first glance, MC = from afar),
+    lydiabachmeier.com (Mars = energy, sport), «Big Three» Sun/Moon/Rising = character. PLAN told to the owner: (1) page «Astrological portrait» with three pillars and one complete look, small Moon / Mars / Sun; (2) 12 pages for the
+    Ascendant and 12 for the Midheaven; (3) the three pillars explained in the calculator, the Venus pages and the HOV APP. Done right after «3D and interactive».
+- **24/12 11:35 — N19 «3D and interactive» DONE.** Files: `lib/places.ts` (58 places of the site / account / app, `placesAt(path)`, `atPlace`, `offId` = «set:key@place», `pageOn(href)` = a link to a page whose switch is off leaves menus, footer,
+  app lists), `lib/interactive.ts` (130 things, 224 places: ONE line for each new 3D / interactive thing), `components/admin/InteractiveManager.tsx`, page `/admin/interactive`, `scripts/check-interactive.ts` (compares the lines with the code:
+  run it after adding a tool). Setting `site_settings.place_off` (list). Server pages ask `getSettings("<place id>")`, the client side finds the place from the address in `SiteUiProvider`. 13 new switches for things that had none: orbits3d,
+  armillary, matrix3d, digitsFall, paletteLab, fabricAtelier, valueCards, houseWheel, yesNo, coupleCompat, affinityWheel, elementQuiz, tiltCards (219 switches in all). In the app «The sky» every tool now follows its own switch.
+  Also fixed: editors of the dashboard now start from the SAVED switches (`savedFeatures()`, `savedSections()`): with the AI total switch off, saving the others turned the AI ones off for good.
+  Tried with 12 places switched off on a local build: tarot/app oracle, app sky, astrology, icons, home, numerology, /venus/style (404 and link gone). NOT tried: a real save in the dashboard, the «account at the top» place (needs a login).
+  The owner has these OFF today: pigments, labyrinth, popUpBook, matrixTree, magicMirror, kaleidoscope (saved 24/12 03:08): respect it.
+- **24/12 11:25 — owner:** deeper research again, look for more that may be missing; always think that a visitor may NOT know the birth time: tools that need the Ascendant ask for it, the others work without, everything says clearly what is
+  missing. Told him: «I don't know» as a normal answer, part of the day → 2–4 possible Ascendants, a guessing game, how to find the time in Italy and Poland, never ask twice.

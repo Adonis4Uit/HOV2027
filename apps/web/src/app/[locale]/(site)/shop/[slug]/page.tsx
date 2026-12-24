@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const labels = await productCardLabels();
   const pln = priceFormatter(locale, "PLN");
   const eur = priceFormatter(locale, "EUR");
-  const siteSettings = await getSettings();
+  const siteSettings = await getSettings("piece");
   const houseMail = siteSettings.contact.email;
   const lab = siteSettings.lab;
   const cloth = fabricOf(p.fabric);

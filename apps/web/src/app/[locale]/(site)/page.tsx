@@ -45,7 +45,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations("Home");
   const ribbon = t.raw("ribbon") as string[];
-  const { shopEnabled, sections, home: homeOrder, hovApp, features, extras } = await getSettings();
+  const { shopEnabled, sections, home: homeOrder, hovApp, features, extras } = await getSettings("home");
   const hello = features.homeHello !== false;
   // A/B test of the home page (switch in Admin › Extras): the browser's lasting bucket decides the version.
   let ab: "a" | "b" | null = null;
@@ -79,7 +79,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <VenusNow v={vn} emblem={imgs.emblems[vn.sign]} signs={signs} signsIn={signsIn} />
       </section>
     ),
-    quiz: (
+    quiz: features.elementQuiz !== false && (
       <section className="mx-auto max-w-[1440px] hov-x py-16 md:py-20">
         <ElementQuiz cover={ui["decor.elements"]} />
       </section>

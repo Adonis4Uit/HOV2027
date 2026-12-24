@@ -59,7 +59,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   const { signs, signsIn } = await signNames();
   const [imgsV, uiV] = await Promise.all([getSiteImages(), getUiMedia()]);
   const vn = venusNow();
-  const st = await getSettings();
+  const st = await getSettings("venus");
   const grid = st.features.venusSignGrid !== false;
   const ringOn = (st.features as unknown as Record<string, boolean>).zodiacRing !== false;
   const pieces = ringOn && st.shopEnabled ? await available() : [];
@@ -201,8 +201,8 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
       </>}
       {empress && <div className={box}><VenusBannerLine href="/tarot/3" title={v("tarot.t", { card: empress.title[pickLang(locale)] })} text={v("tarot.x")} cta={v("tarot.c")} image={empress.image} tall className="mx-auto max-w-3xl" /></div>}
       <section id="compat" className="mx-auto max-w-[1440px] scroll-mt-[calc(var(--hov-header-h)+16px)] hov-x pt-16 md:pt-20">
-        <VenusCompat signs={signs} cover={uiV["decor.coupes"]} />
-        <VenusQuizTeaser className="mt-10" />
+        {f.coupleCompat !== false && <VenusCompat signs={signs} cover={uiV["decor.coupes"]} />}
+        <VenusQuizTeaser className={f.coupleCompat !== false ? "mt-10" : ""} />
       </section>
       {more && f.venusStar !== false && <section id="star" className={box}><VenusStar year={venusStarYear(day)} from={day.toISOString()} /></section>}
       {bridges && sec.astrology && (

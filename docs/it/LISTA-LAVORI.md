@@ -7,7 +7,10 @@
 ## ADESSO (sì di Adonis del 24/12 ore 02:30)
 
 - [ ] (Adonis) Provare: un salvataggio in Dashboard › Palette e texture di Venere; un account con ruolo «Solo letture / Solo negozio / Solo social»; la matrice nuova nella HOV APP dal telefono.
-- [ ] N19. (24/12 11:03) Dashboard › «3D e interattivi»: tutte le cose 3D e interattive del sito, con dove sono, collegamento, acceso/spento con un clic, ricerca e filtri (come Novità).
+- [ ] N21. (24/12 11:25) Seconda ricerca più profonda su cosa manca (Venere, Ascendente, Medio Cielo, stile). Chi non sa l'ora di nascita: «non lo so» come scelta normale, fascia del giorno → Ascendenti possibili, gioco per indovinarlo, come trovare l'ora in Italia e in Polonia; l'ora si chiede solo dove serve.
+- [ ] N20. (24/12 11:10, richiesta della ragazza) Ritratto astrologico: Ascendente (come ti mostri), Venere (bellezza, amore, attrazione), Medio Cielo (lavoro e pubblico) al centro, con spiegazioni complete per i 12 segni; Marte in seconda fila. Prima ricerca su quali punti sono i più usati.
+- [ ] N18b. Venere, idee approvate alle 11:07: V1–V17 e V19–V22 (V18 indecisa). Lookbook con foto di stock.
+- [x] ✅ N19. (24/12 11:03, 11:05) Dashboard › «3D e interattivi»: tutte le cose 3D e interattive del sito, con dove sono, collegamento, acceso/spento con un clic, ricerca e filtri (come Novità).
 - [ ] N18. (24/12 11:03) Ricerca profonda sul web su Venere e modo di vestire/apparire; proporre le idee ad Adonis (sì / no / forse) e poi completare le pagine delle Veneri.
 - [x] ✅ N17. (24/12 03:11) Dashboard › «Palette e texture di Venere»: modelli di palette (fino a 5) per tutti i segni. Modello 1 = come oggi, salvato; modello 2 = rivisto (Gemelli B, Acquario ammorbidito) e predefinito; mix per segno e per parte, anteprime belle, tutto modificabile.
 - [x] ✅ N16. (24/12 03:07) Dashboard: tutte le opzioni e gli interruttori in un posto solo, con ricerca e gruppi.

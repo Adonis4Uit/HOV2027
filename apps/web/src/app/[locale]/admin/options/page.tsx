@@ -3,7 +3,7 @@ import { FeaturesEditor } from "@/components/admin/FeaturesEditor";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
-import { getSettings } from "@/lib/settings";
+import { savedFeatures } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 const LEAD: Record<string, string> = {
@@ -21,7 +21,7 @@ export default async function AdminOptions({ params }: { params: Promise<{ local
   return (
     <>
       <PageHead title={(d.nav as Record<string, string>).options ?? "Options"} lead={LEAD[locale] ?? LEAD.en} />
-      <FeaturesEditor initial={(await getSettings()).features} />
+      <FeaturesEditor initial={await savedFeatures()} />
     </>
   );
 }

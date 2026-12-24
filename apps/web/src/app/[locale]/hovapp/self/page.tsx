@@ -15,7 +15,7 @@ export const revalidate = 300;
 export default async function AppSelf({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, ta, s] = await Promise.all([getTranslations("HovApp.self"), getTranslations("HovApp.scanner"), getSettings()]);
+  const [t, ta, s] = await Promise.all([getTranslations("HovApp.self"), getTranslations("HovApp.scanner"), getSettings("app-scan")]);
   const fmt = priceFormatter(locale);
   const pieces: PalettePiece[] = s.shopEnabled && s.features.paletteShop
     ? (await available()).filter((p) => !p.sold).map((p) => { const im = productImage(p); return { slug: p.slug, title: p.title, colour: p.color || null, price: fmt.format(p.price), img: typeof im === "string" ? im : im?.src ?? null }; })

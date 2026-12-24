@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const settings = await getSettings("gifts");
   // Shop off: only the gift of a reading stays (and the page goes when readings are off too).
   if (!settings.sections.gifts || (!settings.shopEnabled && settings.sections.readings === false)) notFound();
   const t = await getTranslations("Gifts");

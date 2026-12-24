@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HousePage({ params, searchParams }: { params: Promise<{ locale: string; n: string }>; searchParams: Promise<{ sign?: string }> }) {
   const { locale, n } = await params;
   setRequestLocale(locale);
-  if (!(await getSettings()).plus.tools.houses) notFound();
+  const { plus, features } = await getSettings("house"), wheel = features.houseWheel !== false;
+  if (!plus.tools.houses) notFound();
   const k = num(n);
   if (!k) notFound();
   const { sign: q } = await searchParams;
@@ -60,7 +61,7 @@ export default async function HousePage({ params, searchParams }: { params: Prom
             <p className="mt-7 mb-3 text-[10px] tracking-[0.24em] text-white/50 uppercase">{t("forSign")}</p>
             <SignPicker base={`/astrology/houses/${k}`} sign={sign} signs={signs} dark />
           </div>
-          <div className="flex flex-col items-center"><HouseWheel sign={sign} active={k} label={(x) => t("house", { n: x })} q={qs} /></div>
+          {wheel && <div className="flex flex-col items-center"><HouseWheel sign={sign} active={k} label={(x) => t("house", { n: x })} q={qs} /></div>}
         </div>
       </section>
 

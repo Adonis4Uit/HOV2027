@@ -51,23 +51,23 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
   const ta = await getTranslations("ArcanumPage");
   const tmi = await getTranslations("MinorArcana");
   const tn = await getTranslations("PageNav");
-  const f = (await getSettings()).features, themes = f.themeSpreads !== false, two = f.twoCards !== false, scratch = f.scratchMoon !== false, dome = f.cardDome !== false, learn = f.learnCard !== false, puzzle = f.cardPuzzle !== false, compare = f.deckCompare !== false && (await getDecks()).filter((d) => d.active).length > 1;
+  const f = (await getSettings("tarot")).features, themes = f.themeSpreads !== false, two = f.twoCards !== false, scratch = f.scratchMoon !== false, dome = f.cardDome !== false, learn = f.learnCard !== false, puzzle = f.cardPuzzle !== false, compare = f.deckCompare !== false && (await getDecks()).filter((d) => d.active).length > 1;
   return (
     <>
       <PageHero page="tarot" image={heroImg.tarot} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-16">
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <OracleNav current="/tarot" />
-      {(await getSettings()).features.pageNav !== false && <SignChapterNav items={["daily", ...(f.askCard !== false ? ["ask"] : []), "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), "yesno", ...(f.labyrinth !== false ? ["labyrinth"] : []), "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(f.nightSpread !== false ? ["night"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["compare"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
+      {(await getSettings("tarot")).features.pageNav !== false && <SignChapterNav items={["daily", ...(f.askCard !== false ? ["ask"] : []), "table", ...(learn ? ["learn"] : []), ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), ...(f.yesNo !== false ? ["yesno"] : []), ...(f.labyrinth !== false ? ["labyrinth"] : []), "week", ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(f.nightSpread !== false ? ["night"] : []), ...(puzzle ? ["puzzle"] : []), "arcana", ...(compare ? ["compare"] : []), "minor", "celtic-cross", "spreads"].map((id) => ({ id, label: tn(id) }))} />}
       <TarotDeck signs={signs} />
       {f.askCard !== false && <section id="ask" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><AskCard talk={await cardTalk(locale)} /></section>}
 
       {learn && <section id="learn" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SiteDeck><LearnCard /></SiteDeck></section>}
       {dome && <section id="dome" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><SiteDeck><CardDome /></SiteDeck></section>}
       {scratch && <section id="scratch" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><ScratchMoon /></section>}
-      <section id="yesno" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
+      {f.yesNo !== false && <section id="yesno" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
         <YesNo cover={uiT["decor.pendulum"]} />
-      </section>
+      </section>}
       {f.labyrinth !== false && <section id="labyrinth" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28"><Labyrinth /></section>}
       <section id="week" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-16 md:pt-20">
         <CardOfWeek signs={signs} />

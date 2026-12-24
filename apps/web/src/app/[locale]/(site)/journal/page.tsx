@@ -44,7 +44,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const tts = await getTranslations("TimeSpiral");
-  const stgs = await getSettings();
+  const stgs = await getSettings("journal");
   const spiralOn = stgs.features.timeSpiral !== false;
   const venusNow = toZodiac(eclipticLongitude("Venus", new Date())).sign as Sign;
   if (!(await sectionOn("journal"))) notFound();

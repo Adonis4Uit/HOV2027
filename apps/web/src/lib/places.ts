@@ -1,0 +1,95 @@
+/**
+ * The places of the site and of the HOV APP where a tool can be met (owner, 24/12/2026: the same thing in several sections, each with
+ * its own switch). A tool switched off in one place only is kept in the setting «place_off» as «set:key@place».
+ * Server pages ask getSettings("venus"); the client side finds the place from the address (SiteUiProvider).
+ */
+type L3 = { pl: string; en: string; it: string };
+const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
+export type PlaceGroup = "site" | "account" | "app";
+type Def = { id: string; group: PlaceGroup; name: L3; /** The address, with […] for a changing part. */ route: string; /** An example to open, when the address has a changing part. */ link?: string };
+
+export const PLACES = [
+  { id: "home", group: "site", name: l("Strona główna", "Home", "Home"), route: "/" },
+  { id: "venus", group: "site", name: l("Wenus", "Venus", "Venere"), route: "/venus" },
+  { id: "venus-style", group: "site", name: l("Wenus › Karta stylu", "Venus › Style sheet", "Venere › Scheda di stile"), route: "/venus/style" },
+  { id: "venus-sign", group: "site", name: l("Strona każdego znaku Wenus", "The page of every Venus sign", "La pagina di ogni segno di Venere"), route: "/venus/[sign]", link: "/venus/libra" },
+  { id: "quiz", group: "site", name: l("Quiz Wenus", "Venus quiz", "Quiz di Venere"), route: "/venus-quiz" },
+  { id: "datenight", group: "site", name: l("Wieczór we dwoje", "Date night", "Serata a due"), route: "/date-night" },
+  { id: "calculator", group: "site", name: l("Kalkulator Wenus (wynik)", "Venus calculator (result)", "Calcolatore di Venere (risultato)"), route: "/calculator" },
+  { id: "astrology", group: "site", name: l("Astrologia", "Astrology", "Astrologia"), route: "/astrology" },
+  { id: "calendar", group: "site", name: l("Astrologia › Najlepsze dni", "Astrology › Best days", "Astrologia › Giorni migliori"), route: "/astrology/calendar" },
+  { id: "planets", group: "site", name: l("Astrologia › Planety", "Astrology › Planets", "Astrologia › Pianeti"), route: "/astrology/planets" },
+  { id: "planet", group: "site", name: l("Strona każdej planety", "The page of every planet", "La pagina di ogni pianeta"), route: "/astrology/planets/[planet]", link: "/astrology/planets/venus" },
+  { id: "houses", group: "site", name: l("Astrologia › Domy", "Astrology › Houses", "Astrologia › Case"), route: "/astrology/houses" },
+  { id: "house", group: "site", name: l("Strona każdego domu", "The page of every house", "La pagina di ogni casa"), route: "/astrology/houses/[n]", link: "/astrology/houses/2" },
+  { id: "icons", group: "site", name: l("Astrologia › Ikony stylu", "Astrology › Style icons", "Astrologia › Icone di stile"), route: "/astrology/icons" },
+  { id: "together", group: "site", name: l("Astrologia › Dwa horoskopy razem", "Astrology › Two charts together", "Astrologia › Affinità tra i temi"), route: "/astrology/together" },
+  { id: "tarot", group: "site", name: l("Tarot", "Tarot", "Tarocchi"), route: "/tarot" },
+  { id: "matrix", group: "site", name: l("Matryca", "Matrix", "Matrice"), route: "/matrix" },
+  { id: "numerology", group: "site", name: l("Numerologia", "Numerology", "Numerologia"), route: "/numerology" },
+  { id: "shop", group: "site", name: l("Sklep", "Shop", "Negozio"), route: "/shop" },
+  { id: "piece", group: "site", name: l("Strona każdej rzeczy", "The page of every piece", "La pagina di ogni capo"), route: "/shop/[slug]", link: "/shop" },
+  { id: "wardrobe", group: "site", name: l("Astralna garderoba", "Astral wardrobe", "Guardaroba astrale"), route: "/wardrobe" },
+  { id: "fitting", group: "site", name: l("Przymierzalnia", "Fitting room", "Camerino"), route: "/fitting" },
+  { id: "care", group: "site", name: l("Pielęgnacja tkanin", "Fabric care", "Cura dei tessuti"), route: "/care" },
+  { id: "gifts", group: "site", name: l("Prezenty", "Gifts", "Regali"), route: "/gifts" },
+  { id: "gift", group: "site", name: l("Karta podarunkowa otwarta z linku", "A gift card opened from its link", "La carta regalo aperta dal link"), route: "/gift/[code]", link: "/gifts" },
+  { id: "auctions", group: "site", name: l("Aukcje", "Auctions", "Aste"), route: "/auctions" },
+  { id: "auction", group: "site", name: l("Strona aukcji", "The page of an auction", "La pagina di un'asta"), route: "/auctions/[id]", link: "/auctions" },
+  { id: "drops", group: "site", name: l("Dropy", "Drops", "Drop"), route: "/drops" },
+  { id: "looks", group: "site", name: l("Pokój stylizacji", "The room of looks", "La stanza dei look"), route: "/looks" },
+  { id: "birthday", group: "site", name: l("Urodziny", "Birthday", "Compleanno"), route: "/birthday" },
+  { id: "journal", group: "site", name: l("Journal", "Journal", "Journal"), route: "/journal" },
+  { id: "article", group: "site", name: l("Artykuł w Journalu", "A Journal article", "Un articolo del Journal"), route: "/journal/[slug]", link: "/journal" },
+  { id: "zine", group: "site", name: l("Zin", "Zine", "Zine"), route: "/zine/[slug]", link: "/zine" },
+  { id: "about", group: "site", name: l("O nas", "About us", "Chi siamo"), route: "/about" },
+  { id: "account-area", group: "account", name: l("Konto, na górze każdej strony", "Account, at the top of every page", "Account, in cima a ogni pagina"), route: "/account/[...]", link: "/account" },
+  { id: "account", group: "account", name: l("Konto", "Account", "Account"), route: "/account" },
+  { id: "profile", group: "account", name: l("Konto › Profil", "Account › Profile", "Account › Profilo"), route: "/account/profile" },
+  { id: "acc-passports", group: "account", name: l("Konto › Paszporty", "Account › Passports", "Account › Passaporti"), route: "/account/passports" },
+  { id: "acc-readings", group: "account", name: l("Konto › Odczyty", "Account › Readings", "Account › Letture"), route: "/account/readings" },
+  { id: "acc-reports", group: "account", name: l("Konto › Raporty", "Account › Reports", "Account › Report"), route: "/account/reports" },
+  { id: "acc-report", group: "account", name: l("Konto › otwarty raport", "Account › an open report", "Account › un report aperto"), route: "/account/reports/[id]", link: "/account/reports" },
+  { id: "acc-closet", group: "account", name: l("Konto › Moja szafa", "Account › My wardrobe", "Account › Il mio armadio"), route: "/account/closet" },
+  { id: "acc-sky", group: "account", name: l("Konto › Moje niebo w czasie", "Account › My sky over time", "Account › Il mio cielo nel tempo"), route: "/account/sky" },
+  { id: "app", group: "app", name: l("HOV APP › Dziś", "HOV APP › Today", "HOV APP › Oggi"), route: "/hovapp" },
+  { id: "app-venus", group: "app", name: l("HOV APP › Wenus", "HOV APP › Venus", "HOV APP › Venere"), route: "/hovapp/venus" },
+  { id: "app-sign", group: "app", name: l("HOV APP › znak Wenus", "HOV APP › a Venus sign", "HOV APP › un segno di Venere"), route: "/hovapp/venus/[sign]", link: "/hovapp/venus/libra" },
+  { id: "app-oracle", group: "app", name: l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), route: "/hovapp/oracle" },
+  { id: "app-sky", group: "app", name: l("HOV APP › Niebo", "HOV APP › The sky", "HOV APP › Il cielo"), route: "/hovapp/sky" },
+  { id: "app-play", group: "app", name: l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), route: "/hovapp/play" },
+  { id: "app-fitting", group: "app", name: l("HOV APP › Przymierzalnia", "HOV APP › Fitting room", "HOV APP › Camerino"), route: "/hovapp/fitting" },
+  { id: "app-scan", group: "app", name: l("HOV APP › Skaner", "HOV APP › Scanner", "HOV APP › Scanner"), route: "/hovapp/self" },
+  { id: "app-me", group: "app", name: l("HOV APP › Ja", "HOV APP › Me", "HOV APP › Io"), route: "/hovapp/me" },
+  { id: "app-diary", group: "app", name: l("HOV APP › Dziennik kart", "HOV APP › Card diary", "HOV APP › Diario delle carte"), route: "/hovapp/diary" },
+  { id: "app-wheel", group: "app", name: l("HOV APP › Horoskop urodzeniowy", "HOV APP › Birth chart", "HOV APP › Tema natale"), route: "/hovapp/wheel" },
+  { id: "app-sos", group: "app", name: l("HOV APP › Karta SOS", "HOV APP › SOS card", "HOV APP › Carta SOS"), route: "/hovapp/sos" },
+  { id: "app-suitcase", group: "app", name: l("HOV APP › Walizka", "HOV APP › Suitcase", "HOV APP › Valigia"), route: "/hovapp/suitcase" },
+  { id: "app-sheet", group: "app", name: l("HOV APP › Karta stylu", "HOV APP › Style sheet", "HOV APP › Scheda di stile"), route: "/hovapp/sheet" },
+  { id: "app-closet", group: "app", name: l("HOV APP › Moja szafa", "HOV APP › My wardrobe", "HOV APP › Il mio armadio"), route: "/hovapp/closet" },
+  { id: "app-report", group: "app", name: l("HOV APP › otwarty raport", "HOV APP › an open report", "HOV APP › un report aperto"), route: "/hovapp/reports/[id]", link: "/hovapp/reports" },
+] as const satisfies readonly Def[];
+export type PlaceId = (typeof PLACES)[number]["id"];
+export const PLACE_BY_ID = new Map<string, Def>(PLACES.map((p) => [p.id, p]));
+
+const RULES = PLACES.map((p) => ({ id: p.id as PlaceId, fixed: !p.route.includes("["), re: new RegExp(`^${p.route.replace("/[...]", "(/.*)?").replace(/\[[^\]]+\]/g, "[^/]+")}$`) })).sort((a, b) => Number(b.fixed) - Number(a.fixed));
+/** The places an address (without the language) belongs to: its own page (the exact address wins over the one with a changing part) and the area around it. */
+export const placesAt = (path: string): PlaceId[] => { const p = (path.split(/[?#]/)[0] ?? "/").replace(/(.)\/+$/, "$1"), hit = RULES.filter((r) => r.re.test(p)).map((r) => r.id); return [...new Set([hit.find((x) => x !== "account-area"), hit.find((x) => x === "account-area")])].filter((x): x is PlaceId => !!x); };
+
+export type PlaceSet = "feature" | "plus" | "lab";
+export type PlaceOff = string[];
+export const offId = (set: PlaceSet, key: string, place: string) => `${set}:${key}@${place}`;
+export const normalizePlaceOff = (v: unknown): PlaceOff => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === "string" && /^(feature|plus|lab):[A-Za-z0-9]{1,40}@[a-z-]{1,30}$/.test(x)))].slice(0, 600) : []);
+/** The switches of one kind as they are in this place: the general ones, minus those off only here. */
+export function atPlace<T extends object>(values: T, set: PlaceSet, off: PlaceOff | undefined, places: readonly string[]): T {
+  if (!places.length || !off?.length) return values;
+  const mine = off.filter((x) => x.startsWith(`${set}:`) && places.includes(x.slice(x.lastIndexOf("@") + 1))).map((x) => x.slice(set.length + 1, x.lastIndexOf("@")));
+  return mine.length ? ({ ...values, ...Object.fromEntries(mine.map((k) => [k, false])) } as T) : values;
+}
+
+/** Pages that exist only while their switch is on: links to them leave the menus, the footer and the lists of the app too. */
+const PAGE_SWITCH: Record<string, string> = {
+  "/venus/style": "styleSheet", "/venus/famous": "famousVenus", "/venus/two-minutes": "twoMinutes", "/venus-quiz": "quiz", "/astrology/together": "together", "/press": "pressPage", "/care": "careGuide", "/live": "liveReading", "/auctions": "auction",
+  "/account/closet": "closet", "/hovapp/closet": "closet", "/hovapp/sheet": "styleSheet", "/hovapp/suitcase": "suitcase", "/hovapp/play": "playRoom", "/hovapp/sky": "appSky",
+};
+export const pageOn = (href: string, features: object, off?: PlaceOff): boolean => { const p = href.split(/[?#]/)[0]!, k = PAGE_SWITCH[p]; return !k || (atPlace(features, "feature", off, placesAt(p)) as Record<string, boolean | undefined>)[k] !== false; };

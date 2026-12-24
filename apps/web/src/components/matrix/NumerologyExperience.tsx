@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useSiteUi } from "@/components/ui/SiteUi";
+import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
@@ -53,7 +53,7 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
   const n = useMemo(() => (shown ? numerology(shown.date, shown.name) : null), [shown]);
   const venus = profile?.venus_sign as Sign | null;
 
-  const { media } = useSiteUi();
+  const { media } = useSiteUi(), fall = useFeature("digitsFall");
   const NumberCard = ({ k, value, locked }: { k: string; value: number | null; locked?: boolean }) => {
     if (value == null) return null;
     const m = meaning(value);
@@ -110,7 +110,7 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
 
       {n && (
         <div ref={resultRef} key={`${shown?.date}${shown?.name}`} className="mt-16 scroll-mt-[var(--hov-header-h)] space-y-6">
-          {shown && <DigitsFall date={shown.date} result={n.lifePath} title={t("fall")} replay={t("fallAgain")} />}
+          {shown && fall && <DigitsFall date={shown.date} result={n.lifePath} title={t("fall")} replay={t("fallAgain")} />}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <NumberCard k="lifePath" value={n.lifePath} />
             <NumberCard k="birthday" value={n.birthday} />

@@ -3,13 +3,15 @@ import { lightImg } from "@/lib/light-img";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useEffect, useRef, useState } from "react";
 import { emblemSrc } from "@/components/ui/SignGlyph";
-import { useSiteUi } from "@/components/ui/SiteUi";
+import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { useRouter } from "@/i18n/navigation";
 
 type Rel = "self" | "harmony" | "complement" | "magnetic" | "other";
 
 /** The zodiac as a wheel of emblems: lines from this Venus to the signs it meets; hover tells how. */
-export function AffinityWheel({ sign, harmony, complement, opposite, names, labels }: { sign: Sign; harmony: Sign[]; complement: Sign[]; opposite: Sign; names: Record<string, string>; labels: { harmony: string; complement: string; magnetic: string; hint: string; hintTouch?: string; open?: string; again?: string } }) {
+type WheelProps = Parameters<typeof Wheel>[0];
+export function AffinityWheel(p: WheelProps) { return useFeature("affinityWheel") ? <Wheel {...p} /> : null; }
+function Wheel({ sign, harmony, complement, opposite, names, labels }: { sign: Sign; harmony: Sign[]; complement: Sign[]; opposite: Sign; names: Record<string, string>; labels: { harmony: string; complement: string; magnetic: string; hint: string; hintTouch?: string; open?: string; again?: string } }) {
   const router = useRouter();
   const { emblems } = useSiteUi();
   const [hover, setHover] = useState<Sign | null>(null);

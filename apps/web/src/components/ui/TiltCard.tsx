@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useFeature } from "./SiteUi";
 import { Tilt } from "./Tilt";
 
 /**
@@ -9,6 +10,8 @@ import { Tilt } from "./Tilt";
  * a little, a sheet of light slides over it and a veil of small stars sits deeper and moves the other way.
  */
 export function TiltCard({ children, className, stars = true, glare = true }: { children: ReactNode; className?: string; stars?: boolean; /** Off for cut-out pictures: the sheen would show as a square. */ glare?: boolean }) {
+  const on = useFeature("tiltCards");
+  if (!on) return <div className={cn("relative", className)}><div className="relative h-full w-full">{children}</div></div>;
   return (
     <div className={cn("relative [perspective:900px]", className)}>
       <Tilt />

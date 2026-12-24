@@ -26,7 +26,7 @@ const PROCESS_ICONS: IconName[] = ["search", "chart", "settings", "truck"];
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const settings = await getSettings("about"), cards = settings.features.valueCards !== false;
   if (!settings.sections.about) notFound();
   const t = await getTranslations("About"), tpr = await getTranslations("Press");
   const img = await getSiteImages();
@@ -97,11 +97,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* ——— Values: cards that turn (tap or hover) ——— */}
-      <section className="mx-auto max-w-[1440px] hov-x py-24 md:py-32">
+      {cards && <section id="values" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x py-24 md:py-32">
         <p className="text-[11px] tracking-[0.3em] text-muted uppercase">{t("valuesKicker")}</p>
         <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.95]" data-reveal="mask">{t("valuesTitle")}</h2>
         <FlipValues values={values} icons={VALUE_ICONS as IconName[]} images={[img.stills.taurus!, img.stills.libra!, img.stills.pisces!, img.atelier.packaging]} hint={t("flipHint")} />
-      </section>
+      </section>}
 
       {/* ——— Process: a gold line drawn through four steps ——— */}
       <section className="relative overflow-hidden bg-[#0C0B0D] py-24 text-[#EDE6DA] md:py-32">

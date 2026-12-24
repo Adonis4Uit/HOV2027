@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PlanetsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const settings = await getSettings("planets");
   if (!settings.plus.tools.planets) notFound();
   const [t, ta, { signs }, ui] = await Promise.all([getTranslations("Planets"), getTranslations("Astrology"), signNames(), getUiMedia()]);
   const sky = skyNow();

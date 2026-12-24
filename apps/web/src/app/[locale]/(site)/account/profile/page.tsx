@@ -22,13 +22,13 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
   const t = await getTranslations("Account.profile");
   const tmm = await getTranslations("MyMeasures");
   const tss = await getTranslations("SkyStage");
-  const plusOn = (await getSettings()).plus.tools;
+  const plusOn = (await getSettings("profile")).plus.tools;
   const tfig = await getTranslations("HovApp.figure");
   const ts = await getTranslations("Account.saved");
   const { signs } = await signNames();
   const ta = await getTranslations("Astrology");
   const tn = await getTranslations("PlanetNecklace");
-  const neckOn = (await getSettings()).features.planetNecklace !== false;
+  const neckOn = (await getSettings("profile")).features.planetNecklace !== false;
   const chart = (profile?.chart ?? null) as Record<string, { sign: Sign; degree: number } | null> | null;
   const placements = chart
     ? ([["Sun", "sun"], ["Moon", "moon"], ["Venus", "venus"], ["asc", "ascendant"], ["Mercury", "mercury"], ["Mars", "mars"]] as const)

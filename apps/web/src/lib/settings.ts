@@ -16,6 +16,7 @@ import { CLIENT_NEWS_DEFAULT, normalizeClientNews, type ClientNews } from "@/lib
 import { setTints, type VenusTraits } from "@/lib/venus-traits";
 import { normalizeTraits, tintsOf, TRAITS_DEFAULT } from "@/lib/venus-traits-server";
 import { FEATURES_DEFAULT, normalizeFeatures, type Features } from "@/lib/features";
+import { atPlace, normalizePlaceOff, type PlaceId, type PlaceOff } from "@/lib/places";
 import { EXTRAS_DEFAULT, normalizeExtras, type ExtrasSettings } from "@/lib/extras";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
 import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
@@ -178,6 +179,8 @@ export type SiteSettings = {
   testMode: { site: boolean; app: boolean };
   /** Extra features, each with a switch (Admin › HOV APP › Features). */
   features: Features;
+  /** Tools switched off in one place only (Admin › 3D and interactive). */
+  placeOff: PlaceOff;
   /** Settings of the extra features (Admin › Extras). */
   extras: ExtrasSettings;
   /** Colours, fabrics and silhouette of the twelve Venus signs (Admin › Venus features). */
@@ -242,6 +245,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   legal: LEGAL_DEFAULT,
   testMode: { site: false, app: false },
   features: FEATURES_DEFAULT,
+  placeOff: [],
   extras: EXTRAS_DEFAULT,
   venusTraits: TRAITS_DEFAULT,
   clientNews: CLIENT_NEWS_DEFAULT,
@@ -250,7 +254,13 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 };
 
 /** Site-wide switches, read on the server (cached, refreshed when the admin saves). */
-export async function getSettings(): Promise<SiteSettings> {
+/** All the settings. With a place (lib/places.ts), the tools switched off only there are already off in the answer. */
+export async function getSettings(place?: PlaceId): Promise<SiteSettings> {
+  const s = await readSettings();
+  if (!place || !s.placeOff.length) return s;
+  return { ...s, features: atPlace(s.features, "feature", s.placeOff, [place]), plus: { ...s.plus, tools: atPlace(s.plus.tools, "plus", s.placeOff, [place]) }, lab: atPlace(s.lab, "lab", s.placeOff, [place]) };
+}
+async function readSettings(): Promise<SiteSettings> {
   try {
     const { data, error } = await createPublicClient().from("site_settings").select("key, value");
     if (error || !data) throw error;
@@ -276,6 +286,7 @@ export async function getSettings(): Promise<SiteSettings> {
       menuGroups: normalizeMenuGroups(m.menu_groups),
       mobileMenu: normalizeMobileMenu(m.mobile_menu),
       features: normalizeFeatures(m.features),
+      placeOff: normalizePlaceOff(m.place_off),
       extras: normalizeExtras(m.extras),
       venusTraits,
       clientNews: normalizeClientNews(m.client_news),
@@ -318,6 +329,18 @@ export async function getSettings(): Promise<SiteSettings> {
   } catch {
     return DEFAULT_SETTINGS;
   }
+}
+
+/** The switches as they are saved, without the AI total switch applied: what an editor of the dashboard must start from (saving the others would switch the AI ones off for good). */
+export async function savedFeatures(): Promise<Features> {
+  const { data } = await createPublicClient().from("site_settings").select("value").eq("key", "features").maybeSingle();
+  return normalizeFeatures(data?.value);
+}
+
+/** The same for the sections (the AI total switch hides the one of the reports). */
+export async function savedSections(): Promise<Sections> {
+  const { data } = await createPublicClient().from("site_settings").select("value").eq("key", "sections").maybeSingle();
+  return normalizeSections(data?.value);
 }
 
 /** Features that need the AI: with Admin › AI «AI total» off they are off everywhere, as if they did not exist. */

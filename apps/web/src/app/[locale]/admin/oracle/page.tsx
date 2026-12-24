@@ -1,6 +1,6 @@
 import { minorSlug, RANKS, SUITS } from "@/lib/minor";
 import { minorBase } from "@/lib/minor-server";
-import { getSettings } from "@/lib/settings";
+import { getSettings, savedFeatures } from "@/lib/settings";
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { OracleEditor } from "@/components/admin/OracleEditor";
@@ -24,7 +24,7 @@ export default async function AdminOracle({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHead title={d.oracle.title} lead={d.oracle.lead} />
-      <OracleEditor patches={patches} minor={minor} d={d} decks={(decks ?? []) as Deck[]} decksLimit={(await getSettings()).decksLimit} features={(await getSettings()).features} />
+      <OracleEditor patches={patches} minor={minor} d={d} decks={(decks ?? []) as Deck[]} decksLimit={(await getSettings()).decksLimit} features={await savedFeatures()} />
     </>
   );
 }

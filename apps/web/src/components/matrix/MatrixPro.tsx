@@ -1,5 +1,6 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
+import { useFeature } from "@/components/ui/SiteUi";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useBirth } from "@/components/auth/useBirth";
 import { Icon } from "@/components/icons/Icon";
@@ -61,7 +62,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
   const [shown, setShown] = useState<{ a: string; b: string; rel: string; mode: "solo" | "pair" } | null>(null);
   const [sel, setSel] = useState<ProKey>("E");
   const [tab, setTab] = useState<Tab>("map");
-  const [stage, setStage] = useState(false);
+  const [stage, setStage] = useState(false), in3d = useFeature("matrix3d");
   const { look } = useMatrixLook();
   const [ref, scroll] = useScrollToResult<HTMLDivElement>();
   useEffect(() => {
@@ -134,10 +135,10 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
               <div className="flex flex-col items-center">
                 <MatrixLookSwitch className="mb-5" />
                 {look === "full" ? <MatrixFull m={m} date={pair ? undefined : shown.a} sel={sel} onSel={setSel} /> : <><Octagram m={m} sel={sel} onSel={setSel} /><p className="mt-3 text-xs text-muted">{t("tapHint")}</p></>}
-                <button type="button" onClick={() => setStage(true)} className="group mt-5 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum">
+                {in3d && <button type="button" onClick={() => setStage(true)} className="group mt-5 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum">
                   <span aria-hidden className="relative flex h-5 w-5 items-center justify-center"><span className="absolute inset-0 animate-ping rounded-full bg-[#9B6BFF]/40" /><Icon name="matrix" className="relative h-4 w-4 text-[#C6A15B]" /></span>
                   {t("stageOpen")}
-                </button>
+                </button>}
               </div>
               <PointPanel m={m} k={sel} onSel={setSel} lang={lang} card={arcanum(m[sel])} />
             </div>

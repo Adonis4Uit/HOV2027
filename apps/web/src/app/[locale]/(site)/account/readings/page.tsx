@@ -16,7 +16,7 @@ export default async function MyReadingsPage({ params }: { params: Promise<{ loc
   const t = await getTranslations("Account");
   const tr = await getTranslations("Readings.kinds");
   const fmt = await getFormatter();
-  const settings = await getSettings();
+  const settings = await getSettings("acc-readings");
   const { data } = await supabase.from("readings").select("id, number, kind, status, price, currency, created_at").eq("user_id", user?.id ?? "").order("created_at", { ascending: false });
   // The box of memories: readings already open and finished reports, newest first.
   const box = settings.features.memoryBox !== false;

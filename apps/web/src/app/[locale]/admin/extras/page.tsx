@@ -3,7 +3,7 @@ import { ExtrasAdmin } from "@/components/admin/ExtrasAdmin";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
-import { getSettings } from "@/lib/settings";
+import { getSettings, savedFeatures } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +23,7 @@ export default async function AdminExtras({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHead title={TITLE[locale] ?? TITLE.en!} lead={LEAD[locale] ?? LEAD.en} />
-      <ExtrasAdmin initial={settings.extras} features={settings.features} />
+      <ExtrasAdmin initial={settings.extras} features={await savedFeatures()} />
     </>
   );
 }

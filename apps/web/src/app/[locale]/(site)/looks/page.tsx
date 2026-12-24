@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function LooksPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const s = await getSettings();
+  const s = await getSettings("looks");
   if (!s.features.lookOfWeek && !s.features.challenges) notFound();
   const t = await getTranslations("Extras.looks");
   const now = new Date();

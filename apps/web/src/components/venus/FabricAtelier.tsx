@@ -3,11 +3,13 @@ import { ELEMENT_OF, type Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import { useFeature } from "@/components/ui/SiteUi";
 import { PALETTES } from "@/lib/style";
 
 /** The four fabrics of the element of a Venus sign, in the colours of the sign: tap to turn them. Under the passport and on the page of the sign. */
 export function FabricAtelier({ sign, className }: { sign: Sign; className?: string }) {
-  const t = useTranslations("Dossier");
+  const t = useTranslations("Dossier"), on = useFeature("fabricAtelier");
+  if (!on) return null;
   return (
     <div className={className}>
       <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("fabricsKicker")}</p>

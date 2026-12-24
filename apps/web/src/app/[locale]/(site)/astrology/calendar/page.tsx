@@ -23,13 +23,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function BestDaysPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ m?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if (!(await getSettings()).plus.tools.calendar) notFound();
+  if (!(await getSettings("calendar")).plus.tools.calendar) notFound();
   const { m } = await searchParams;
   const { year, month } = parseMonth(m);
   const [t, th, { signs, signsIn }, fmt] = await Promise.all([getTranslations("BestDays"), getTranslations("Horoscope"), signNames(), getFormatter()]);
   const days = bestDays(year, month);
   const tv = await getTranslations("VenusYear");
-  const yearOn = (await getSettings()).features.venusYear !== false;
+  const yearOn = (await getSettings("calendar")).features.venusYear !== false;
   const daysIn = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86_400_000;
   const first = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
   const now = new Date();

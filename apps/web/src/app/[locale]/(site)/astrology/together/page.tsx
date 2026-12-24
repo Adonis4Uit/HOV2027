@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function TogetherPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const s = await getSettings();
+  const s = await getSettings("together");
   if (s.sections.astrology === false || s.features.together === false) notFound();
   const [t, { signs }] = await Promise.all([getTranslations("Together"), signNames()]);
   return (

@@ -22,7 +22,7 @@ export const revalidate = 3600;
 export default async function AppVenus({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tst, te, imgs, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), getUiMedia(), signNames(), getSettings()]);
+  const [t, tst, te, imgs, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.venus"), getTranslations("Style"), getTranslations("Shop.element"), getSiteImages(), getUiMedia(), signNames(), getSettings("app-venus")]);
   const [scenes, tas] = await Promise.all([getTranslations("Scenes"), getTranslations("Astrology")]);
   const now = new Date(), f = settings.features, more = f.venusMore !== false;
   return (
@@ -31,10 +31,10 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
       </header>
-      <div className="mx-auto max-w-[420px]">
+      {f.armillary !== false && <div className="mx-auto max-w-[420px]">
         <AppSphere {...lonsNow(now)} at={now.toISOString()} />
         <p className="mt-1 text-center text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/50 uppercase">{t("sphereHint")}</p>
-      </div>
+      </div>}
       {settings.features.moon3d !== false && <Moon3D labels={scenes.raw("moon") as never} phases={tas.raw("phases") as string[]} signs={signs} />}
       <MyVenus emblems={imgs.emblems} />
       {more && f.popUpBook !== false && <PopUpBook />}
@@ -57,9 +57,9 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
       </section>
       {more && f.venusStar !== false && <VenusStar year={venusStarYear(now)} from={now.toISOString()} />}
       {more && f.perfume !== false && <VenusPerfume sign={venusNow(now).sign} dark />}
-      <section id="compat" className="scroll-mt-32 rounded-3xl border border-white/10 bg-white/[0.02] p-2">
+      {f.coupleCompat !== false && <section id="compat" className="scroll-mt-32 rounded-3xl border border-white/10 bg-white/[0.02] p-2">
         <AppCompat signs={signs} cover={ui["decor.coupes"]} cost={settings.appPlans.costs.compat} />
-      </section>
+      </section>}
       <AppRelated cats={["style", "sky"]} here="/hovapp/venus" />
     </div>
   );

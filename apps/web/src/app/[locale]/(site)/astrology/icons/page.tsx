@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function IconsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const settings = await getSettings("icons");
   if (!settings.plus.tools.icons) notFound();
   const [t, { signs, signsIn }, tg, { emblems }, fmt] = await Promise.all([getTranslations("Icons"), signNames(), getTranslations("Scenes2.gallery"), getSiteImages(), getFormatter()]);
   const list = styleIcons(t.raw("list"));

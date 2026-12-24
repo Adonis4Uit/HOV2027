@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function DateNightPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const settings = await getSettings();
+  const settings = await getSettings("datenight");
   if (!settings.lab.datenight) notFound();
   const [t, { signs }, ui] = await Promise.all([getTranslations("DateNight"), signNames(), getUiMedia()]);
   return (
