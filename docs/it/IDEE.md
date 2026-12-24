@@ -219,6 +219,32 @@ Regola: **non nominare mai l'IA** nelle funzioni per i clienti (es. «Completa i
   statistiche dell'IA · 119 note del team sugli ordini · 120 backup con un clic.
 
 ## «Le 50 idee per robe 3D» (21/12, sessione 36) — APPROVATE 1-10 (13:03), 11-50 da approvare
+
+### Venere: vestirsi e apparire (proposte il 24/12 alle 11:15, aspettano il sì di Adonis)
+
+V1. Look per ogni occasione (giorno, lavoro, appuntamento, festa, viaggio, matrimonio) per ogni Venere
+V2. Sottovoce / normale / a voce alta: cursore di intensità della stessa Venere
+V3. Capsula di 12 capi per segno con «ce l'ho / mi manca» (oggi solo per elemento), collegata a armadio e negozio
+V4. Le quattro stagioni di ogni Venere
+V5. Accessori completi: borse, occhiali, cinture, cappelli, calze, foulard
+V6. Estetiche (old money, coquette, boho, dark academia…) collegate alla Venere
+V7. Venere per lui
+V8. La stessa Venere a 20, 40, 60 anni
+V9. Chi ti veste oggi: Ascendente (linea), Venere (dettagli), Luna (comfort), Medio Cielo (lavoro), look completo dalla data di nascita
+V10. Il punto da mostrare: manichino 3D con la zona del corpo del segno illuminata
+V11. Bellezza passo passo: trucco 5 minuti, capelli, unghie
+V12. In foto e quando entri: pose, postura, prima impressione
+V13. Venere con gli altri pianeti: come cambia lo stile
+V14. Caccia all'usato per Venere: cosa cercare, cosa controllare, etichette
+V15. Test: quanto il tuo armadio ti somiglia (10 domande)
+V16. Venere retrograda e l'armadio, con le date vere
+V17. Pronto soccorso look: errori tipici e rimedi
+V18. La slot dell'outfit (tre rulli)
+V19. Confronta due Veneri fianco a fianco
+V20. Venere nell'arte e nella moda
+V21. Domande frequenti su Venere e stile (anche per Google)
+V22. Lookbook: 3 look per segno (36 immagini, prompt pronti per Adonis)
+
 Tutte per sito e HOV APP, con mouse e dita, zoom e pulsanti, versione ferma per chi ha «movimento ridotto». Si aggiungono alle altre idee.
 
 1. ✅ (21/12 sera) **Sistema solare di Venere** (Home): Sole, Mercurio, Venere, Terra in 3D con le orbite vere di oggi; tocchi un pianeta e si apre la sua scheda (segno di adesso, retrogrado sì/no).

@@ -3037,3 +3037,9 @@ why some numbers differ, where our calculation comes from, a check against that 
   on / off / changed. The same component is used in Extras > Switches and HOV APP > Features. The admin search and What's new open it on the right switch.
 - `hov-social` redeployed (pinned to d742dc4): the role «Social only» may add a post from a link.
 - **Next:** try the three narrow roles with a real account; HOV APP matrix signed in; look at every sign with model 2 with the owner.
+
+- **24/12 11:03 — owner:** (a) deep research on the web about the Venus sign and the way of dressing / appearing (not only astrology: fashion in general), complete the Venus pages with what is missing, as much as
+  possible («super mega upgrade», the site is centred on Venus); while researching, PROPOSE all the ideas, he answers yes / no / maybe. (b) Dashboard: a section «3D and interactive» that gathers only the 3D and
+  interactive things made for the site, each with where it is, a link, on/off with one click, search and filters, like What's new.
+- 24/12 11:15, research done (15 web calls: ashlinakaposta, byemilyrose, madaling, ameliesadvice, vogueadria, nylon, stylight, elle.pl, papilot, astroeleanor, homesandgardens…). **22 ideas V1–V22 proposed to the owner in chat (list in
+  `docs/it/IDEE.md`), WAITING for his yes / no / maybe.** Meanwhile: section «3D and interactive» in the dashboard.

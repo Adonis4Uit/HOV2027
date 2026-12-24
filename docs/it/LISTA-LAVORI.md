@@ -7,6 +7,8 @@
 ## ADESSO (sì di Adonis del 24/12 ore 02:30)
 
 - [ ] (Adonis) Provare: un salvataggio in Dashboard › Palette e texture di Venere; un account con ruolo «Solo letture / Solo negozio / Solo social»; la matrice nuova nella HOV APP dal telefono.
+- [ ] N19. (24/12 11:03) Dashboard › «3D e interattivi»: tutte le cose 3D e interattive del sito, con dove sono, collegamento, acceso/spento con un clic, ricerca e filtri (come Novità).
+- [ ] N18. (24/12 11:03) Ricerca profonda sul web su Venere e modo di vestire/apparire; proporre le idee ad Adonis (sì / no / forse) e poi completare le pagine delle Veneri.
 - [x] ✅ N17. (24/12 03:11) Dashboard › «Palette e texture di Venere»: modelli di palette (fino a 5) per tutti i segni. Modello 1 = come oggi, salvato; modello 2 = rivisto (Gemelli B, Acquario ammorbidito) e predefinito; mix per segno e per parte, anteprime belle, tutto modificabile.
 - [x] ✅ N16. (24/12 03:07) Dashboard: tutte le opzioni e gli interruttori in un posto solo, con ricerca e gruppi.
 - [x] ✅ N15. (24/12 03:07) Matrice nuova e completa (età intorno, colori dei chakra, linee, denaro e amore, carta della salute) nel nostro stile per base, Pro e 3D; quelle di prima restano come «classica» con interruttore.
