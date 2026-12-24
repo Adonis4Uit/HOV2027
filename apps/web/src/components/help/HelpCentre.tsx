@@ -2,11 +2,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
+import { finder, findParts } from "@/lib/find";
 
 export type HelpView = { id: string; icon: string; title: string; items: { id: string; q: string; a: string }[] };
 type Labels = { search: string; all: string; empty: string; helpful: string; yes: string; no: string; thanks: string; copy: string; copied: string; results: string };
-
-const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 /** Search, groups and answers that open one by one; a link to any answer (#id) opens it. */
 export function HelpCentre({ cats, labels }: { cats: HelpView[]; labels: Labels }) {
@@ -25,15 +24,18 @@ export function HelpCentre({ cats, labels }: { cats: HelpView[]; labels: Labels 
       setVote(JSON.parse(localStorage.getItem("hov.help.votes") || "{}"));
     } catch {}
   }, []);
-  const words = norm(q).split(/\s+/).filter((w) => w.length > 1);
-  const shown = useMemo(
-    () =>
-      cats
-        .filter((c) => !cat || c.id === cat)
-        .map((c) => ({ ...c, items: c.items.filter((it) => !words.length || words.every((w) => norm(`${it.q} ${it.a} ${c.title}`).includes(w))) }))
-        .filter((c) => c.items.length),
-    [cats, cat, q], // eslint-disable-line react-hooks/exhaustive-deps
-  );
+  const hit = useMemo(() => finder(q), [q]);
+  const shown = useMemo(() => {
+    const list = cats.filter((c) => !cat || c.id === cat);
+    if (!hit) return list;
+    // First the questions that hold the words, then the answers, then the rest of a group whose name holds them.
+    const rank = (it: HelpView["items"][number], c: HelpView) => (hit(it.q) ? 0 : hit(`${it.q} ${it.a}`) ? 1 : hit(`${it.q} ${it.a} ${c.title}`) ? 2 : 9);
+    return list
+      .map((c) => ({ ...c, items: c.items.map((it) => ({ it, r: rank(it, c) })).filter((x) => x.r < 9).sort((x, y) => x.r - y.r) }))
+      .filter((c) => c.items.length)
+      .sort((x, y) => x.items[0]!.r - y.items[0]!.r)
+      .map((c) => ({ ...c, items: c.items.map((x) => x.it) }));
+  }, [cats, cat, hit]);
   const count = shown.reduce((n, c) => n + c.items.length, 0);
   const rate = (id: string, v: 1 | -1) => {
     const next = { ...vote, [id]: v };
@@ -50,11 +52,7 @@ export function HelpCentre({ cats, labels }: { cats: HelpView[]; labels: Labels 
       setTimeout(() => setCopied(null), 1800);
     } catch {}
   };
-  const mark = (text: string) => {
-    if (!words.length) return text;
-    const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
-    return text.split(re).map((p, i) => (i % 2 ? <mark key={i} className="rounded bg-[#C9A35C]/35 px-0.5 text-inherit">{p}</mark> : p));
-  };
+  const mark = (text: string) => (hit ? findParts(text, q).map(([p, on], i) => (on ? <mark key={i} className="rounded bg-[#C9A35C]/35 px-0.5 text-inherit">{p}</mark> : p)) : text);
   return (
     <div>
       <div className="relative mx-auto max-w-2xl">
@@ -76,7 +74,7 @@ export function HelpCentre({ cats, labels }: { cats: HelpView[]; labels: Labels 
           </button>
         ))}
       </div>
-      {words.length > 0 && <p className="mt-6 text-center text-sm text-muted">{labels.results.replace("{n}", String(count))}</p>}
+      {hit && <p className="mt-6 text-center text-sm text-muted">{labels.results.replace("{n}", String(count))}</p>}
       {!count && <p className="mt-10 text-center text-muted">{labels.empty}</p>}
       <div className="mx-auto mt-10 grid max-w-4xl gap-10">
         {shown.map((c) => (
@@ -87,7 +85,7 @@ export function HelpCentre({ cats, labels }: { cats: HelpView[]; labels: Labels 
             </h2>
             <ul className="divide-y divide-current/10 border-y border-current/10">
               {c.items.map((it) => {
-                const isOpen = open === it.id || words.length > 0;
+                const isOpen = open === it.id || !!hit;
                 return (
                   <li key={it.id} id={`q-${it.id}`}>
                     <button type="button" aria-expanded={isOpen} onClick={() => setOpen(open === it.id ? null : it.id)} className="flex w-full items-center justify-between gap-4 py-5 text-left">

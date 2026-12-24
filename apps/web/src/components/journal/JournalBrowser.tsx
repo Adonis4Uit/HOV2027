@@ -6,6 +6,7 @@ import { readSaved } from "./ArticleTools";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { finder } from "@/lib/find";
 
 export type JournalItem = { slug: string; title: string; excerpt: string; category: string; catLabel: string; cover: StaticImageData | string | null; minutes: number; date: string };
 
@@ -21,7 +22,8 @@ export function JournalBrowser({ items, labels }: { items: JournalItem[]; labels
     for (const i of items) m.set(i.category, { label: i.catLabel, n: (m.get(i.category)?.n ?? 0) + 1 });
     return [...m.entries()];
   }, [items]);
-  const list = items.filter((i) => (!cat || (cat === "__saved" ? saved.includes(i.slug) : i.category === cat)) && (!q || `${i.title} ${i.excerpt} ${i.catLabel}`.toLowerCase().includes(q.toLowerCase())));
+  const hit = finder(q);
+  const list = items.filter((i) => (!cat || (cat === "__saved" ? saved.includes(i.slug) : i.category === cat)) && (!hit || hit(`${i.title} ${i.excerpt} ${i.catLabel}`)));
   return (
     <div>
       <div className="flex flex-col gap-4 border-y border-hairline py-4 md:flex-row md:items-center md:justify-between">

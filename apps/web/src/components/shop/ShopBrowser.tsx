@@ -13,6 +13,8 @@ import { ProductCard, type ProductCardLabels } from "@/components/ui/ProductCard
 import { Link } from "@/i18n/navigation";
 import { ERAS, OCCASIONS, SIZES, type Occasion, type Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
+import { finder } from "@/lib/find";
+import { pieceKeys } from "@/lib/piece-words";
 
 export type Filters = { occ?: Occasion | null; cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null; signed?: boolean };
 export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false, occ: null };
@@ -113,6 +115,7 @@ export function ShopBrowser({
   }, [f, ready]);
 
   const list = useMemo(() => {
+    const hit = finder(f.q);
     const r = products.filter(
       (p) =>
         (!f.cat || p.category === f.cat) &&
@@ -126,7 +129,7 @@ export function ShopBrowser({
         (!f.signed || isSigned(p.maker)) &&
         (f.min == null || p.price >= f.min) &&
         (f.max == null || p.price <= f.max) &&
-        (!f.q || `${p.title} ${p.maker} ${p.origin} ${p.fabric} ${p.color} ${p.year} ${p.words ?? ""}`.toLowerCase().includes(f.q.toLowerCase())),
+        (!hit || hit(pieceKeys(p, categories.find((c) => c.slug === p.category)?.label, signs))),
     );
     if (f.sort === "asc") r.sort((a, b) => a.price - b.price);
     else if (f.sort === "desc") r.sort((a, b) => b.price - a.price);
@@ -138,7 +141,7 @@ export function ShopBrowser({
     }
     else r.sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew));
     return r;
-  }, [products, f, myVenus]);
+  }, [products, f, myVenus, categories, signs]);
 
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setF((prev) => ({ ...prev, [k]: prev[k] === v ? (k === "sort" ? "new" : null) : v }));
   const active = [f.era, f.venus, f.size, f.q, f.isNew, f.occ].filter(Boolean).length + (f.sort !== "new" ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0);

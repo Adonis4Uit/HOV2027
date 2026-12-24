@@ -3,6 +3,7 @@ import { EmptyBox } from "@/components/ui/EmptyBox";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { finder } from "@/lib/find";
 
 export type Term = { key: string; cat: string; glyph: string; href: string; title: string; text: string };
 
@@ -12,8 +13,8 @@ export function Glossary({ terms, cats, labels }: { terms: Term[]; cats: Record<
   const [cat, setCat] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const list = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    return terms.filter((t) => (!cat || t.cat === cat) && (!s || `${t.title} ${t.text}`.toLowerCase().includes(s))).sort((a, b) => a.title.localeCompare(b.title));
+    const hit = finder(q);
+    return terms.filter((t) => (!cat || t.cat === cat) && (!hit || hit(`${t.title} ${t.text}`))).sort((a, b) => a.title.localeCompare(b.title));
   }, [terms, q, cat]);
   const random = () => {
     const t = terms[Math.floor(Math.random() * terms.length)]!;

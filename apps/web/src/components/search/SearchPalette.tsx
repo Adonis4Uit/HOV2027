@@ -8,11 +8,11 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { finder, findWords, flatText } from "@/lib/find";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Item = { type: "piece" | "sign" | "article" | "page"; title: string; sub: string; href: string; image?: string; text?: string; price?: string; pln?: number; eur?: number; colours?: string[]; keys: string };
 const RECENT = "hov.search.recent";
-const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").toLowerCase();
 const ICON: Record<Item["type"], IconName> = { piece: "shop", sign: "venus", article: "journal", page: "star" };
 
 export const openSearch = () => window.dispatchEvent(new Event("hov:search"));
@@ -79,13 +79,15 @@ export function SearchPalette() {
 
   const found = useMemo(() => {
     if (!items) return [];
-    const words = fold(q).split(/\s+/).filter(Boolean);
-    if (!words.length) return items.filter((i) => i.type === "page").slice(0, 8);
+    const hit = finder(q);
+    if (!hit) return items.filter((i) => i.type === "page").slice(0, 8);
+    const first = findWords(q);
     return items
       .map((i) => {
-        const hay = fold(`${i.title} ${i.sub} ${i.keys}`);
-        if (!words.every((w) => hay.includes(w))) return null;
-        const score = (fold(i.title).startsWith(words[0]!) ? 3 : 0) + (fold(i.title).includes(words[0]!) ? 2 : 0) + (i.type === "piece" ? 1 : 0);
+        if (!hit(`${i.title} ${i.sub} ${i.keys}`)) return null;
+        // First the titles that hold what was typed, word for word; then those with the same root; then the rest.
+        const title = flatText(i.title), w = first[0]!;
+        const score = (title.startsWith(` ${w}`) ? 3 : 0) + (title.includes(w) ? 2 : 0) + (hit(i.title) ? 1 : 0) + (i.type === "piece" ? 1 : 0);
         return { i, score };
       })
       .filter((x): x is { i: Item; score: number } => !!x)

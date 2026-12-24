@@ -9,6 +9,7 @@ import { areaOf } from "@/lib/app-areas";
 import { APP_CATS, APP_ITEMS, type AppCat, type AppItem } from "@/lib/app-catalog";
 import { cn } from "@/lib/cn";
 import { FEATURES_DEFAULT } from "@/lib/features";
+import { finder } from "@/lib/find";
 import { pageOn } from "@/lib/places";
 import { useAppConfig } from "./AppConfig";
 import { AppTile } from "./AppTile";
@@ -130,8 +131,8 @@ export function AppHubView() {
   const ui = useSiteUi();
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<AppCat | "all">("all");
-  const norm = (s: string) => s.toLocaleLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const found = q.trim() ? items.filter((x) => norm(`${x.title} ${x.text}`).includes(norm(q.trim()))) : null;
+  const hit = finder(q);
+  const found = hit ? items.filter((x) => hit(`${x.title} ${x.text}`)) : null;
   const stars = items.filter((x) => x.star && x.pic);
   return (
     <div className="space-y-7">

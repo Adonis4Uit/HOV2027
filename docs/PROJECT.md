@@ -295,6 +295,7 @@ and `docs/HANDOFF.md` session 29.
 ## 3D and interactive things, and switches for one place only (24/12/2026)
 Admin › 3D and interactive (`/admin/interactive`) reads `apps/web/src/lib/interactive.ts` (one line for each thing: kinds, how it is used, subject, places) and `lib/places.ts` (the places). A switch has its general value (`features`,
 `venus_plus`, `lab`, `sections`, `home_blocks`) and, for things met in several places, exceptions in `site_settings.place_off` («feature:pigments@venus»). Every page calls `getSettings("<place>")`; client components keep using `useFeature`.
+New search box: always `finder()` from `lib/find.ts` (accents, order and plurals do not matter) and, for garments, `pieceKeys()` from `lib/piece-words.ts`.
 New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.ts`, line in `interactive.ts`, `getSettings("<place>")` in its page, then `npx tsx scripts/check-interactive.ts` and `node scripts/check-messages.mjs` (0 mistakes).
 
 ### Card backs and the three doors (24/12/2026)

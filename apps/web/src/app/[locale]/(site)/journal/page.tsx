@@ -157,7 +157,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
           <div className="lg:col-span-5">
             <GuideCover src={guideImgs.glossary} n="01" title={t("glossaryTitle")} />
             <p className="mt-4 mb-6 text-sm text-muted">{t("glossaryLead")}</p>
-            <Glossary terms={glossary} placeholder={t("search")} />
+            <Glossary terms={glossary} placeholder={t("search")} none={t("noResults")} />
           </div>
           <div className="space-y-10 lg:col-span-6 lg:col-start-7">
             <div>

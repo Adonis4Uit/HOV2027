@@ -1168,3 +1168,15 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 /* The outfit machine (V18): gold sparks when three pieces share one colour. */
 .hov-lm-spark { transform: rotate(var(--a)) translateX(8px); animation: hov-lm-spark 1.1s cubic-bezier(.2, .7, .3, 1) both; }
 @keyframes hov-lm-spark { from { opacity: 1; transform: rotate(var(--a)) translateX(8px) scale(1); } to { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) scale(.2); } }
+
+/* The «clear» cross of the search boxes: a thin one in the colour of the text, not the blue one of the browser. */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-left: 8px;
+  cursor: pointer;
+  opacity: 0.55;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+}

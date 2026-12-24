@@ -13,6 +13,7 @@ import { useFeature } from "@/components/ui/SiteUi";
 import { OracleLantern } from "./OracleLantern";
 import { cn } from "@/lib/cn";
 import { ARCANA, pickLang } from "@/lib/tarot";
+import { finder } from "@/lib/find";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 
 // Yes, maybe or no, by arcanum (classic yes/no tarot reading), 1–22.
@@ -101,8 +102,8 @@ export function ArcanaGrid() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<number | null>(null);
   const list = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    return ARCANA.map((x) => arcanum(x.n)).filter((a) => !s || [a.title[lang], a.name[lang], a.numeral, ...a.keywords[lang], a.style[lang]].join(" ").toLowerCase().includes(s));
+    const hit = finder(q);
+    return ARCANA.map((x) => arcanum(x.n)).filter((a) => !hit || hit([a.title[lang], a.name[lang], a.numeral, ...a.keywords[lang], a.style[lang]].join(" ")));
   }, [q, arcanum, lang]);
   return (
     <div>

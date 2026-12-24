@@ -3,8 +3,14 @@
 > Le **idee da approvare** le propone Claude; Adonis dice sì o no. Le **approvate** passano nella coda di lavoro; le
 > **fatte** restano qui per memoria. Aggiornato alla fine di ogni sessione.
 
-## Da approvare, proposta del 24/12 (sessione 41)
-- **Testi dei capi in tre lingue** (N39 in LISTA-LAVORI): da fare prima dell'apertura dello shop. Nome, tessuto, colore, stato e nota oggi hanno una lingua sola.
+## Approvate il 24/12 (sessione 41)
+- **Testi dei capi in tre lingue** (N39): sì di Adonis il 24/12 alle 18:58. Codice online; manca solo il file SQL da lanciare.
+
+## In attesa di una risposta (dieci idee, numeri della lista del 23/12 in LISTA-LAVORI)
+2 carillon del segno con la melodia · 14 soffia sulla candela (costruita, spenta) · 15 bussola dell'outfit (costruita, spenta) ·
+16 «cosa è cambiato dall'ultima volta» · 22 mappa «dove vivere bene» · 23 stesa di carte condivisa con un'amica ·
+29 musica d'atmosfera, spenta di partenza · 32 pagina eventi e dirette con iscrizione · 39 accesso con impronta o viso ·
+43 carta del giorno con notifica.
 
 ## Idee nuove del 22/12 sera (19:06, chieste da Adonis) — 95 idee
 Tutte in tre lingue, per sito e HOV APP insieme, ognuna con il suo interruttore. ✅ = fatta il 22/12 sera. Le 3D hanno sempre la versione ferma per chi vuole meno movimento.
