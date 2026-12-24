@@ -1,15 +1,20 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 16:30, sessione 40 chiusa.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 16:40, sessione 41 aperta.
 
 
-## ADESSO (chiusura della sessione 40, 24/12 ore 16:30)
+## ADESSO (sessione 41, 24/12 dalle 16:25)
 
-**Aspettano una risposta di Adonis**
-- [ ] Foto del lookbook (N18c): 36 prompt pronti da copiare, oppure foto di stock quando Unsplash torna a rispondere?
-- [ ] V18, la slot dell'outfit: sì o no?
-- [ ] Elenco numerato: 2, 14, 15, 16, 17, 22, 23, 24, 25, 26, 29, 32, 34, 35, 36, 38, 39, 40, 43, 48, 49, 54 (non cominciarle senza il suo sì)
+**Sì di Adonis (24/12 ore 16:40), in lavorazione, sito e HOV APP insieme**
+- [ ] N31. V18, la slot dell'outfit: tre rulli che compongono un look per la tua Venere
+- [ ] N32. Negozio: 17 vetrina «Ultima possibilità» · 34 email gentile per il carrello abbandonato · 35 look completo a prezzo pacchetto
+- [ ] N33. Numeri: 24 mini corso in sette lezioni · 25 nome di nascita contro nome attuale · 26 domande guidate della matrice nel diario
+- [ ] N34. Account: 36 regalo quando sali di livello · 38 emblema del segno come foto del profilo · 40 tema e carattere personali
+- [ ] N35. Report: 48 rifarlo ogni anno con lo sconto · 49 statistiche per chi scrive · 54 punteggio di qualità automatico
+- [ ] N18c. Lookbook: 36 foto di STOCK (serve Unsplash collegato in questo account)
+
+**Non scelte, restano in attesa:** 2, 14, 15, 16, 22, 23, 29, 32, 39, 43
 
 **Da provare (Adonis, con il suo accesso o il telefono)**
 - [ ] «La mia Venere» nell'account; foto caricata nel lookbook; salvataggi in 3D e interattivi, Astro…, menu, retro delle carte

@@ -3134,3 +3134,6 @@ why some numbers differ, where our calculation comes from, a check against that 
 - Realigned: repo at 2aacc32, typecheck clean, site on (maintenance off), Higgsfield 174.63 credits (plan Plus). On this Claude account the **Unsplash connector is not installed** (offered to him); GitHub, Supabase,
   Hostinger, Higgsfield, Resend, Chrome are there.
 - The two open questions and the 22 numbered ideas without an answer were asked again (dialog).
+- **24/12 16:40 — owner's answers:** lookbook = STOCK pictures (he connects Unsplash to this account); V18 outfit slot machine = YES; numbered ideas YES: 17, 34, 35 (shop), 24, 25, 26 (numbers), 36, 38, 40 (account), 48, 49, 54
+  (reports). Not chosen, they keep waiting: 2, 14, 15, 16, 22, 23, 29, 32, 39, 43.
+  Order: database plan told to him first (one migration) → shop → numbers → account → reports → slot → lookbook (as soon as Unsplash answers) → grey ring on medallions.
