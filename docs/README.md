@@ -5,7 +5,9 @@
 | Working with the repository (change, check, publish, undo, move) — *Lavorare con la repository* | [REPOSITORY-GUIDE.md](REPOSITORY-GUIDE.md) | [it/GUIDA-REPOSITORY.md](it/GUIDA-REPOSITORY.md) |
 | Deploy and hosting (Hostinger, by hand, any server, Docker) — *Deploy e hosting* | [DEPLOY.md](DEPLOY.md) | [it/DEPLOY.md](it/DEPLOY.md) |
 | AI: photos, Venus Assistant, models and keys — *L'IA* | [AI.md](AI.md) | [it/IA.md](it/IA.md) |
-| Payments and shipping (Stripe, P24, Furgonetka, InPost…) — *Pagamenti e spedizioni* | [PAYMENTS-AND-SHIPPING.md](PAYMENTS-AND-SHIPPING.md) | [it/PAGAMENTI-E-SPEDIZIONI.md](it/PAGAMENTI-E-SPEDIZIONI.md) |
+| Payments and shipping: overview, what to choose — *Pagamenti e spedizioni: quadro generale* | [PAYMENTS-AND-SHIPPING.md](PAYMENTS-AND-SHIPPING.md) | [it/PAGAMENTI-E-SPEDIZIONI.md](it/PAGAMENTI-E-SPEDIZIONI.md) |
+| Stripe step by step: account, keys, tests, going live — *Stripe passo per passo* | [STRIPE.md](STRIPE.md) | [it/STRIPE.md](it/STRIPE.md) |
+| Shipping from Warsaw: Furgonetka, Apaczka, InPost, same day — *Spedizioni da Varsavia* | [SHIPPING.md](SHIPPING.md) | [it/SPEDIZIONI.md](it/SPEDIZIONI.md) |
 | HOV APP: areas and levels, deep readings, promotions — *Aree, letture profonde, promozioni* | [HOV-APP.md](HOV-APP.md) | [it/HOV-APP.md](it/HOV-APP.md) |
 | Dashboard › Today: to do, change log with undo, health — *Pannello › Oggi: da fare, registro con «annulla», salute* | [ADMIN-TODAY.md](ADMIN-TODAY.md) | [it/ADMIN-OGGI.md](it/ADMIN-OGGI.md) |
 | File manager, where files are saved, super admin — *Gestione file, dove si salvano, super admin* | [FILES.md](FILES.md) | [it/FILE.md](it/FILE.md) |
