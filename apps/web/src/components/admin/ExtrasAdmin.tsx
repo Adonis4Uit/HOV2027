@@ -7,6 +7,7 @@ import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { CHALLENGES_DEFAULT, EXTRAS_DEFAULT, type ExtrasSettings } from "@/lib/extras";
 import { FEATURE_DEFS, type Features } from "@/lib/features";
+import { usageName } from "@/lib/usage-names";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { FeaturesEditor } from "./FeaturesEditor";
 import { useToast } from "./Toaster";
@@ -149,7 +150,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
     const c = (k: string) => stats.filter((r) => r.feature === k).reduce((s, r) => s + Number(r.n), 0);
     return (["a", "b"] as const).map((v) => ({ v, view: c(`ab:${v}:view`), piece: c(`ab:${v}:piece`), shop: c(`ab:${v}:shop`), reading: c(`ab:${v}:reading`), venus: c(`ab:${v}:venus`) }));
   }, [stats]);
-  const label = (k: string) => FEATURE_DEFS.find((f) => f.key === k)?.label[l] ?? k;
+  const label = (k: string) => FEATURE_DEFS.find((f) => f.key === k)?.label[l] ?? usageName(k, l);
   // A readable bar: this feature's uses against the most used one, with its share of all uses and the days it was used.
   const spark = (byDay: Map<string, number>, n: number, max: number, all: number) => (
     <span className="flex w-full min-w-0 items-center gap-2 sm:w-56">
@@ -264,7 +265,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
     <div className="space-y-6">
       <div role="tablist" className="flex flex-wrap gap-2">
         {TABS.map(([k, lab]) => (
-          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("min-h-10 rounded-full border px-4 text-center text-xs leading-snug", tab === k ? "border-[#B08D57] bg-[#B08D57]/15 font-medium" : "border-black/10 dark:border-white/15")}>{tr(lab, l)}</button>
+          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("min-h-10 rounded-full border px-4 text-center text-xs leading-snug", tab === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/10 dark:border-white/15")}>{tr(lab, l)}</button>
         ))}
       </div>
 

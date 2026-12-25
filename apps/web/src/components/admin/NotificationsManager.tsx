@@ -48,7 +48,7 @@ export function NotificationsManager({ batches, member, team, extra }: { batches
   const [m, setM] = useState<Record<string, boolean>>(Object.fromEntries(MEMBER_KINDS.map((k) => [k, member[k] !== false])));
   const [tm, setTm] = useState<Record<string, boolean>>(Object.fromEntries(TEAM_KINDS.map((k) => [k, team[k] !== false])));
   const tog = (list: string[], v: string, set: (x: string[]) => void) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
-  const chip = (on: boolean) => cn("h-9 border px-3 text-xs transition", on ? "border-[#6E2340] bg-[#6E2340] text-white" : "border-black/15 dark:border-white/15");
+  const chip = (on: boolean) => cn("h-9 rounded-full border px-4 text-xs transition", on ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/15 dark:border-white/15");
   const audience = { all, signs, elements: els, roles, newsletter: news, emails: emails.split(/[\s,;]+/).filter((x) => x.includes("@")) };
   const hasAudience = all || signs.length || els.length || roles.length || news || audience.emails.length;
 

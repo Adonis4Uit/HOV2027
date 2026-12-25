@@ -126,7 +126,7 @@ export function AiVenusStudio({ ai, vision, calls, start }: { ai: AiSettings; vi
             </nav>
           </aside>
 
-          <main {...themeAttr(!k.light)} className={`min-w-0 flex-1 px-4 py-5 sm:px-6 lg:py-8 ${wide ? "lg:px-6" : "lg:px-10"}`}>
+          <main {...themeAttr(!k.light)} className={`hov-ticks min-w-0 flex-1 px-4 py-5 sm:px-6 lg:py-8 ${wide ? "lg:px-6" : "lg:px-10"}`}>
             {s === "home" ? (
               <>
                 <div className={`relative overflow-hidden rounded-2xl border ${k.banner}`}>

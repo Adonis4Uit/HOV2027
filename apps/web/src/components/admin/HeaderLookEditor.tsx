@@ -109,11 +109,11 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
   const N = ({ k, label, min, max, step = 1, unit = "px" }: { k: keyof HeaderStyle; label: string; min: number; max: number; step?: number; unit?: string }) => (
     <label key={k} className="block text-xs">
       <span className="mb-1 flex justify-between text-black/60 dark:text-white/60"><span>{label}</span><b>{String(s[k])}{unit}</b></span>
-      <NumInput type="range" min={min} max={max} step={step} value={Number(s[k])} onChange={(e) => set({ [k]: Number(e.target.value) } as Partial<HeaderStyle>)} className="w-full accent-[#7A1E4E]" />
+      <NumInput type="range" min={min} max={max} step={step} value={Number(s[k])} onChange={(e) => set({ [k]: Number(e.target.value) } as Partial<HeaderStyle>)} className="w-full accent-[#B08D57]" />
     </label>
   );
   const B = ({ k, label }: { k: keyof HeaderStyle; label: string }) => (
-    <label key={k} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={Boolean(s[k])} onChange={(e) => set({ [k]: e.target.checked } as Partial<HeaderStyle>)} className="accent-[#7A1E4E]" />{label}</label>
+    <label key={k} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={Boolean(s[k])} onChange={(e) => set({ [k]: e.target.checked } as Partial<HeaderStyle>)} className="accent-[#B08D57]" />{label}</label>
   );
   const Chips = ({ k, opts }: { k: keyof HeaderStyle; opts: Record<string, string> }) => (
     <div key={k} className="flex flex-wrap gap-2">{Object.entries(opts).map(([v, l]) => <button key={v} type="button" onClick={() => set({ [k]: v } as Partial<HeaderStyle>)} className={chip(String(s[k]) === v)}>{l}</button>)}</div>
@@ -241,8 +241,8 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
                   </select>
                   <input type="color" value={o.color && /^#[0-9a-f]{6}$/i.test(o.color) ? o.color : "#17151a"} onChange={(e) => setItem(it.href, { color: e.target.value })} title={t.color} className="h-9 w-10 rounded border border-black/15" />
                   <span className="flex items-center gap-3 text-xs">
-                    <label className="flex items-center gap-1"><input type="checkbox" checked={o.italic ?? false} onChange={(e) => setItem(it.href, { italic: e.target.checked || undefined })} className="accent-[#7A1E4E]" />{t.italic}</label>
-                    <label className="flex items-center gap-1"><input type="checkbox" checked={o.hide ?? false} onChange={(e) => setItem(it.href, { hide: e.target.checked || undefined })} className="accent-[#7A1E4E]" />{t.hide}</label>
+                    <label className="flex items-center gap-1"><input type="checkbox" checked={o.italic ?? false} onChange={(e) => setItem(it.href, { italic: e.target.checked || undefined })} className="accent-[#B08D57]" />{t.italic}</label>
+                    <label className="flex items-center gap-1"><input type="checkbox" checked={o.hide ?? false} onChange={(e) => setItem(it.href, { hide: e.target.checked || undefined })} className="accent-[#B08D57]" />{t.hide}</label>
                     {Object.keys(o).length > 0 && <button type="button" onClick={() => setS((x) => { const a = { ...x.items }; delete a[it.href]; return { ...x, items: a }; })} className="text-black/50">↺</button>}
                   </span>
                 </div>

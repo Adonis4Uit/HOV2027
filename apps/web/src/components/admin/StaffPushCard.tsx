@@ -45,7 +45,7 @@ export function StaffPushCard({ chosen }: { chosen: string[] }) {
       )}
       <p role="status" className={cn("text-[15px] leading-relaxed", (msg || state === "denied") && "mt-3")}>{msg || (state === "denied" ? t.e.denied : "")}</p>
       <fieldset className="mt-6"><legend className="mb-1 text-sm font-medium">{t.ring}</legend>
-        <div className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">{STAFF_PUSH.map((k) => <label key={k} className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] leading-snug"><input type="checkbox" checked={list.includes(k)} onChange={(e) => void save(e.target.checked ? [...list, k] : list.filter((x) => x !== k))} className="h-5 w-5 shrink-0 accent-[#6E2340]" />{t.kinds[k]}</label>)}</div>
+        <div className="grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">{STAFF_PUSH.map((k) => <label key={k} className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] leading-snug"><input type="checkbox" checked={list.includes(k)} onChange={(e) => void save(e.target.checked ? [...list, k] : list.filter((x) => x !== k))} className="h-5 w-5 shrink-0 accent-[#B08D57]" />{t.kinds[k]}</label>)}</div>
         {!list.length && <p className="mt-2 text-sm text-black/60 dark:text-white/60">{t.none}</p>}
       </fieldset>
     </Card>

@@ -84,8 +84,8 @@ export function ZineManager({ initial }: { initial: ZineSettings }) {
     return (
       <div className="space-y-6">
         <Card>
-          <label className="flex items-start gap-3"><input type="checkbox" checked={z.enabled} onChange={(e) => setZ({ ...z, enabled: e.target.checked })} className="mt-1 h-4 w-4 accent-[#7A1E4E]" /><span><span className="block text-sm font-medium">{t("on")}</span><span className="text-xs text-black/55 dark:text-white/55">{t("onHelp")}</span></span></label>
-          <label className="mt-3 flex items-center gap-3"><input type="checkbox" checked={z.promo} onChange={(e) => setZ({ ...z, promo: e.target.checked })} className="h-4 w-4 accent-[#7A1E4E]" /><span className="text-sm">{t("promo")}</span></label>
+          <label className="flex items-start gap-3"><input type="checkbox" checked={z.enabled} onChange={(e) => setZ({ ...z, enabled: e.target.checked })} className="mt-1 h-4 w-4 accent-[#B08D57]" /><span><span className="block text-sm font-medium">{t("on")}</span><span className="text-xs text-black/55 dark:text-white/55">{t("onHelp")}</span></span></label>
+          <label className="mt-3 flex items-center gap-3"><input type="checkbox" checked={z.promo} onChange={(e) => setZ({ ...z, promo: e.target.checked })} className="h-4 w-4 accent-[#B08D57]" /><span className="text-sm">{t("promo")}</span></label>
         </Card>
         <Card title={`${t("issues")} · ${z.issues.length}`} action={<button type="button" onClick={newIssue} className={btnGhost}>+ {t("newIssue")}</button>}>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -135,14 +135,14 @@ export function ZineManager({ initial }: { initial: ZineSettings }) {
         <div className="flex items-center gap-2">
           <span className={labelClass + " mb-0"}>{t("lang")}</span>
           {(["pl", "en", "it"] as const).map((l) => (
-            <button key={l} type="button" onClick={() => setLang(l)} className={cn("h-9 rounded-full px-3 text-xs uppercase", lang === l ? "bg-[#7A1E4E] text-white" : "border border-black/15 dark:border-white/15")}>{l}</button>
+            <button key={l} type="button" onClick={() => setLang(l)} className={cn("h-9 rounded-full px-3 text-xs uppercase", lang === l ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "border border-black/15 dark:border-white/15")}>{l}</button>
           ))}
         </div>
       </div>
 
       <Card title={`N° ${issue.no} · ${issue.title[ui] || issue.title.en || ""}`} action={issue.published ? <a href={`/${loc}/zine/${issue.slug}`} target="_blank" rel="noreferrer" className={btnGhost}>{t("open")} ↗</a> : undefined}>
         <div className="grid gap-4 md:grid-cols-4">
-          <label className="flex items-center gap-3 md:col-span-4"><input type="checkbox" checked={issue.published} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, published: e.target.checked }))} className="h-4 w-4 accent-[#7A1E4E]" /><span className="text-sm font-medium">{t("published")}</span></label>
+          <label className="flex items-center gap-3 md:col-span-4"><input type="checkbox" checked={issue.published} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, published: e.target.checked }))} className="h-4 w-4 accent-[#B08D57]" /><span className="text-sm font-medium">{t("published")}</span></label>
           <div><p className={labelClass}>{t("no")}</p><NumInput type="number" min={1} value={issue.no} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, no: Math.max(1, Number(e.target.value) || 1) }))} className={inputClass} /></div>
           <div><p className={labelClass}>{t("date")}</p><input type="date" value={issue.date} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, date: e.target.value }))} className={inputClass} /></div>
           <div><p className={labelClass}>{t("slug")}</p><input value={issue.slug} onChange={(e) => setIssue(issue.id, (i) => ({ ...i, slug: slugify(e.target.value) }))} className={inputClass} /></div>
@@ -178,7 +178,7 @@ export function ZineManager({ initial }: { initial: ZineSettings }) {
               <div className="flex flex-wrap items-end gap-3">
                 <div><p className={labelClass}>{t("kind")}</p><select value={cur.kind} onChange={(e) => setPg(cur.id, (p) => ({ ...p, kind: e.target.value as ZineKind }))} className={inputClass}>{ZINE_KINDS.map((k) => <option key={k} value={k}>{KIND[k][ui]}</option>)}</select></div>
                 <div><p className={labelClass}>{t("tone")}</p><select value={cur.tone} onChange={(e) => setPg(cur.id, (p) => ({ ...p, tone: e.target.value as ZinePage["tone"] }))} className={inputClass}>{(Object.keys(TONES) as ZinePage["tone"][]).map((k) => <option key={k} value={k}>{TONES[k][ui]}</option>)}</select></div>
-                <label className="flex h-10 items-center gap-2 text-sm"><input type="checkbox" checked={cur.on} onChange={(e) => setPg(cur.id, (p) => ({ ...p, on: e.target.checked }))} className="h-4 w-4 accent-[#7A1E4E]" />{cur.on ? t("shown") : t("hidden")}</label>
+                <label className="flex h-10 items-center gap-2 text-sm"><input type="checkbox" checked={cur.on} onChange={(e) => setPg(cur.id, (p) => ({ ...p, on: e.target.checked }))} className="h-4 w-4 accent-[#B08D57]" />{cur.on ? t("shown") : t("hidden")}</label>
                 <div className="ml-auto flex flex-wrap gap-1">
                   <button type="button" onClick={() => move(-1)} className={btnGhost}>↑ {t("up")}</button>
                   <button type="button" onClick={() => move(1)} className={btnGhost}>↓ {t("down")}</button>

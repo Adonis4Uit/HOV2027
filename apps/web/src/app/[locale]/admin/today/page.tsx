@@ -42,7 +42,7 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
       <PageHead title={t.title} lead={tab === "content" ? more.lead : tab === "morning" ? morn[1] : t.lead[tab]} />
       {boss && (
         <nav aria-label={t.title} className="mb-6 flex flex-wrap gap-2">
-          {(["todo", "morning", "content", "log", "health"] as const).map((k) => <Link key={k} href={k === "todo" ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{k === "content" ? more.tab : k === "morning" ? morn[0] : t.tabs[k]}</Link>)}
+          {(["todo", "morning", "content", "log", "health"] as const).map((k) => <Link key={k} href={k === "todo" ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{k === "content" ? more.tab : k === "morning" ? morn[0] : t.tabs[k]}</Link>)}
         </nav>
       )}
       {tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : tab === "content" ? <Content /> : tab === "morning" ? <Morning /> : <State />}

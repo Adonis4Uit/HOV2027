@@ -1234,3 +1234,29 @@ input[type="search"]::-webkit-search-cancel-button {
 /* The tassel of the fan of the twelve signs. */
 .hov-fan-tassel { animation: hov-swing 4.5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .hov-fan-tassel { animation: none; } }
+/* HOV APP: the edge of the window (scrollbar, pull beyond the end) takes the colour of the skin instead of the cream of the site. */
+html:has([data-app-skin]) { --hov-edge: #0A0710; background: var(--hov-edge); color-scheme: dark; }
+html:has([data-app-skin])::-webkit-scrollbar { background: var(--hov-edge); }
+html:has([data-app-skin])::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / .22); }
+html:has([data-app-skin="midnight"]) { --hov-edge: #060A14; }
+html:has([data-app-skin="emerald"]) { --hov-edge: #06100B; }
+html:has([data-app-skin="rosegold"]) { --hov-edge: #140A0D; }
+html:has([data-app-skin="obsidian"]) { --hov-edge: #070707; }
+html:has([data-app-skin="aurora"]) { --hov-edge: #050F10; }
+html:has([data-app-skin="cobalt"]) { --hov-edge: #04060C; }
+html:has([data-app-skin="garnet"]) { --hov-edge: #0D0406; }
+html:has([data-app-skin="pearl"]) { --hov-edge: #09090B; }
+html:has([data-app-skin="graphite"]) { --hov-edge: #0B0C0E; }
+html:has([data-app-skin="navy"]) { --hov-edge: #0A1220; }
+html:has([data-app-skin="stone"]) { --hov-edge: #121110; }
+html:has([data-app-skin="glassice"]) { --hov-edge: #0B1020; }
+html:has([data-app-skin="glassrose"]) { --hov-edge: #1A0F18; }
+html:has([data-app-skin="glasssmoke"]) { --hov-edge: #0D0E11; }
+html:has([data-app-skin="silk"]) { --hov-edge: #100A12; }
+html:has([data-app-skin="marble"]) { --hov-edge: #0A0A0B; }
+html:has([data-app-skin="nacre"]) { --hov-edge: #100E15; }
+html:has([data-app-skin="champagne"]) { --hov-edge: #130D09; }
+html:has([data-app-skin="damask"]) { --hov-edge: #14060B; }
+html:has([data-app-skin="linen"]) { --hov-edge: #0C110B; }
+/* Dashboard: ticks and sliders always in the gold of the house (they were blue in some pages and plum in others). */
+:is(.hov-admin-main, .hov-ticks) :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: #B08D57; }

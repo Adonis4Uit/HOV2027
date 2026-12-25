@@ -61,7 +61,7 @@ export function HelpManager({ initial }: { initial: HelpSettings }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-2">
         {(["pl", "en", "it"] as const).map((x) => (
-          <button key={x} type="button" onClick={() => setLang(x)} className={cn("h-8 rounded-full px-3 text-xs uppercase", lang === x ? "bg-[#7A1E4E] text-white" : "bg-black/5 dark:bg-white/10")}>{x}</button>
+          <button key={x} type="button" onClick={() => setLang(x)} className={cn("h-8 rounded-full px-3 text-xs uppercase", lang === x ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "bg-black/5 dark:bg-white/10")}>{x}</button>
         ))}
         <a href={`/${lang}/help`} target="_blank" rel="noreferrer" className={cn(btnGhost, "ml-auto")}>{T.open[l]} ↗</a>
         <button type="button" className={btnPrimary} disabled={pending} onClick={save}>{T.save[l]}</button>

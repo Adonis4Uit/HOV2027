@@ -88,10 +88,11 @@ export function FeaturesEditor({ initial, only }: { initial: Features; /** Only 
       )}
       {!shown.length && (!tools.length || topic || state !== "all") && <div className="mt-6 text-sm"><p>{T.none[L]}</p><button type="button" onClick={() => { setQ(""); setTopic(""); setState("all"); }} className={cn(btnGhost, "mt-3")}>{T.clear[L]}</button></div>}
 
-      <div className="mt-6 gap-6 lg:columns-2">
+      <div className="mt-6">
         {topicsHere.filter((t) => shown.some((r) => r.t.id === t.id)).map((t) => (
-          <section key={t.id} id={`t-${t.id}`} className="mb-6 break-inside-avoid-page rounded-xl border border-black/10 p-4 dark:border-white/10">
+          <section key={t.id} id={`t-${t.id}`} className="mb-6 rounded-xl border border-black/10 p-4 dark:border-white/10">
             <h3 className="flex items-center gap-2 text-base font-medium"><Icon name={t.icon} className="h-5 w-5 text-[#B08D57]" />{t.name[L]}</h3>
+            <div className="mt-1 grid gap-x-12 lg:grid-cols-2">
             {shown.filter((r) => r.t.id === t.id).map(({ d }) => {
               const on = f[d.key], news = NEWS.get(d.key), page = news?.page ?? t.page;
               return (
@@ -107,6 +108,7 @@ export function FeaturesEditor({ initial, only }: { initial: Features; /** Only 
                 </div>
               );
             })}
+            </div>
           </section>
         ))}
       </div>

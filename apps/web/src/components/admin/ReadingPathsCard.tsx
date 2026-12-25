@@ -42,7 +42,7 @@ export function ReadingPathsCard({ set, posts }: { set: ReadingPaths; posts: Pat
             {p.slugs.filter((s) => post(s)?.live).length < 2 && <p className="mt-3 text-xs text-black/60 dark:text-white/60">{t.few}</p>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <label className="mr-2 flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={!p.off} onChange={(e) => change({ off: !e.target.checked })} className="h-4 w-4 accent-[#6E2340]" />{t.on}</label>
+            <label className="mr-2 flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" checked={!p.off} onChange={(e) => change({ off: !e.target.checked })} className="h-4 w-4 accent-[#B08D57]" />{t.on}</label>
             <button type="button" onClick={() => { if (!sure) return setSure(true); setSure(false); setList(list.filter((_, i) => i !== at)); setAt(0); }} className={btnDanger}>{t.del}{sure ? "?" : ""}</button>
           </div>
         </div>}

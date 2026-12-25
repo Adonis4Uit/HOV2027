@@ -48,7 +48,7 @@ export function SeoEditor({ initial }: { initial: SeoSettings }) {
       <p className="mb-4 text-sm text-black/60 dark:text-white/60">{T.lead[l]}</p>
       <div className="mb-4 flex gap-1">
         {(["pl", "en", "it"] as const).map((x) => (
-          <button key={x} type="button" onClick={() => setLang(x)} className={cn("h-8 rounded-full px-3 text-xs uppercase", lang === x ? "bg-[#7A1E4E] text-white" : "bg-black/5 dark:bg-white/10")}>{x}</button>
+          <button key={x} type="button" onClick={() => setLang(x)} className={cn("h-8 rounded-full px-3 text-xs uppercase", lang === x ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "bg-black/5 dark:bg-white/10")}>{x}</button>
         ))}
       </div>
       <div className="grid gap-4 md:grid-cols-2">

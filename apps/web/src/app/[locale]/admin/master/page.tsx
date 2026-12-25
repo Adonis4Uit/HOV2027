@@ -15,5 +15,5 @@ export default async function MasterPage({ params }: { params: Promise<{ locale:
   if (!user || !(profile as { super?: boolean } | null)?.super) return redirect({ href: "/admin", locale });
   const m = await getMaster();
   const sections = Object.keys(ACCESS).filter((s) => s !== "overview" && s !== "master");
-  return <MasterOptions initial={m} sections={sections.map((s) => ({ k: s, name: (d.nav as Record<string, string>)[s] ?? s, roles: ACCESS[s] as string[] }))} />;
+  return <MasterOptions initial={m} sections={sections.map((s) => ({ k: s, name: (d.nav as Record<string, string>)[s] ?? s, roles: (ACCESS[s] as string[]).map((r) => (d.roles as Record<string, string>)[r] ?? r) }))} />;
 }
