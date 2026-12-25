@@ -3,7 +3,7 @@ import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { SpreadMap } from "@/components/tarot-room/kit";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
 import { GROUPS, SPREADS, type Room, type SpreadGroup } from "@/lib/spreads";
@@ -21,6 +21,7 @@ const X = {
   lead: l("Dwa pokoje na pełnym ekranie. Każdy ma swoje opcje i swoje rozkłady; nic nie wychodzi na stronę, dopóki nie zapiszesz.", "Two full-screen rooms. Each has its own options and its own spreads; nothing reaches the site until you save.", "Due sale a schermo intero. Ognuna ha le sue opzioni e le sue stese; niente arriva sul sito finché non salvi."),
   options: l("Opcje pokoju", "Options of the room", "Opzioni della sala"), picture: l("Zdjęcie na drzwiach pokoju", "Picture on the door of the room", "Immagine sulla porta della sala"), pictureHelp: l("Poziome, co najmniej 1600 px. Puste = malowane sukno domu.", "Landscape, at least 1600 px. Empty = the painted cloth of the house.", "Orizzontale, almeno 1600 px. Vuota = il drappo dipinto della casa."),
   reversed: l("Szansa na kartę odwróconą", "Chance of a reversed card", "Probabilità di una carta rovesciata"),
+  prices: l("Ceny w Venus Point: HOV APP › Dostęp › Głębokie odczyty", "Prices in Venus Point: HOV APP › Access › Deep readings", "Prezzi in Venus Point: HOV APP › Accesso › Letture profonde"),
   spreads: l("Rozkłady", "Spreads", "Stese"), own: l("Twoje rozkłady", "Your own spreads", "Le tue stese"), ownLead: l("Wymyśl rozkład: nazwa, miejsca kart i ich pytania. Pojawia się w pokoju obok innych, a karty czytają się same.", "Invent a spread: name, places of the cards and their questions. It shows in the room next to the others, and the cards read themselves.", "Inventa una stesa: nome, posti delle carte e le loro domande. Appare nella sala accanto alle altre, e le carte si leggono da sole."),
   cards: l("kart", "cards", "carte"), card1: l("karta", "card", "carta"), cards2: l("karty", "cards", "carte"), edit: l("Teksty", "Texts", "Testi"), close: l("Zamknij", "Close", "Chiudi"), add: l("Nowy rozkład", "New spread", "Nuova stesa"), addPos: l("Dodaj kartę", "Add a card", "Aggiungi una carta"), del: l("Usuń", "Delete", "Elimina"), delPos: l("Usuń kartę", "Remove the card", "Togli la carta"),
   name: l("Nazwa", "Name", "Nome"), when: l("Kiedy się go kładzie", "When to lay it", "Quando si usa"), place: l("Miejsce", "Place", "Posto"), hint: l("Pytanie tego miejsca", "Question of this place", "Domanda di questo posto"), group: l("Grupa", "Group", "Gruppo"), shape: l("Kształt", "Shape", "Forma"),
@@ -38,6 +39,9 @@ const OPT: [Exclude<keyof RoomCfg, "reversed" | "image">, L3, L3][] = [
   ["steps", l("Co możesz zrobić", "What you can do", "Che cosa puoi fare"), l("Trzy małe kroki z kart.", "Three small steps from the cards.", "Tre piccoli passi dalle carte.")],
   ["time", l("Kiedy", "When", "Quando"), l("Orientacyjny czas z żywiołów.", "A rough time from the elements.", "Un tempo indicativo dagli elementi.")],
   ["cross", l("Sprzymierzeniec i przeszkoda", "Ally and obstacle", "Alleato e ostacolo"), l("Najmocniejsza i najtrudniejsza karta.", "The strongest and the hardest card.", "La carta più forte e la più difficile.")],
+  ["deep", l("Czytanie pogłębione (płatne)", "Deeper reading (paid)", "Lettura approfondita (a pagamento)"), l("Pod bezpłatnym czytaniem: 900–1400 słów napisanych dla tej osoby.", "Under the free reading: 900–1400 words written for that person.", "Sotto la lettura gratuita: 900–1400 parole scritte per quella persona.")],
+  ["deeper", l("Czytanie najgłębsze (płatne)", "Deepest reading (paid)", "Lettura ancora più profonda (a pagamento)"), l("Dwa razy dłuższe, z niebem urodzenia i sześcioma tygodniami krok po kroku.", "Twice as long, with the birth sky and six weeks step by step.", "Lunga il doppio, con il cielo di nascita e sei settimane passo per passo.")],
+  ["talk", l("Rozmowa z kartami (płatna za pytanie)", "Talk with the cards (paid per question)", "Parla con le carte (a pagamento per domanda)"), l("Pytania o ten rozkład, najwyżej 40 dziennie na osobę. Pod spodem jest napisane, że odpowiada system automatyczny: wymaga tego unijne prawo.", "Questions about this spread, at most 40 a day per person. A line says that an automatic system answers: EU law asks for it.", "Domande su questa stesa, al massimo 40 al giorno per persona. Una riga dice che risponde un sistema automatico: lo chiede la legge europea.")],
   ["bridge", l("Most do drugiego tarota", "Bridge to the other tarot", "Ponte verso l'altro tarocco"), l("«A dla Twojego stylu?» pod klasycznym, «A w życiu?» pod Couture.", "«And for your style?» under the classic one, «And in life?» under Couture.", "«E per il tuo stile?» sotto i classici, «E nella vita?» sotto il Couture.")],
 ];
 const G: Record<SpreadGroup, L3> = { base: l("Na każdą okazję", "For every occasion", "Per ogni occasione"), love: l("Miłość i więzi", "Love and bonds", "Amore e legami"), work: l("Praca i pieniądze", "Work and money", "Lavoro e soldi"), choice: l("Wybory", "Choices", "Scelte"), time: l("W czasie", "In time", "Nel tempo"), deep: l("Głębiej", "Deeper", "Per andare a fondo"), look: l("Twój styl", "Your style", "Il tuo stile"), occasion: l("Na okazję", "For an occasion", "Per un'occasione"), wardrobe: l("Cała szafa", "The whole wardrobe", "Tutto l'armadio") };
@@ -84,9 +88,10 @@ export function TarotRoomsEditor({ initial }: { initial: TarotRooms }) {
       <div className="flex flex-wrap gap-2">{(["classic", "couture"] as const).map((r) => <button key={r} type="button" aria-pressed={room === r} onClick={() => { setRoom(r); setOpen(null); }} className={cn("min-h-11 rounded-full border px-5 text-[15px]", room === r ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/15 dark:border-white/20")}>{t(r)}</button>)}</div>
       <Card title={t("options")}>
         <div className="grid gap-x-10 lg:grid-cols-2">
-          <div>{OPT.slice(0, 6).map(([k, a, b]) => <Switch key={k} on={cfg[k]} set={(x) => opt({ [k]: x })} label={a[L]} help={b[L]} />)}</div>
-          <div>{OPT.slice(6).map(([k, a, b]) => <Switch key={k} on={cfg[k]} set={(x) => opt({ [k]: x })} label={a[L]} help={b[L]} />)}
+          <div>{OPT.slice(0, 7).map(([k, a, b]) => <Switch key={k} on={cfg[k]} set={(x) => opt({ [k]: x })} label={a[L]} help={b[L]} />)}</div>
+          <div>{OPT.slice(7).map(([k, a, b]) => <Switch key={k} on={cfg[k]} set={(x) => opt({ [k]: x })} label={a[L]} help={b[L]} />)}
             <label className="block pt-4"><span className="flex justify-between gap-4 text-[15px] font-medium"><span>{t("reversed")}</span><output>{cfg.reversed}%</output></span><input type="range" min={0} max={60} step={5} value={cfg.reversed} onChange={(e) => opt({ reversed: Number(e.target.value) })} className="mt-3 h-6 w-full accent-[#B08D57]" /></label>
+            <Link href="/admin/hovapp?tab=access" className="mt-5 inline-block text-[14px] underline underline-offset-4">{t("prices")}</Link>
           </div>
         </div>
         <div className="mt-6 border-t border-black/5 pt-5 dark:border-white/10"><p className="mb-3 text-[15px] font-medium">{t("picture")}</p><div className="max-w-sm"><ImageUploader value={cfg.image ? [cfg.image] : []} onChange={(x) => opt({ image: x[0] ?? "" })} folder="tarot" max={1} labels={{ upload: t("upload"), uploading: t("uploading"), help: t("pictureHelp") }} /></div></div>

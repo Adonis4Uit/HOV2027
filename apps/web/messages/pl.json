@@ -4759,7 +4759,12 @@
         "compat": "Zgodność",
         "tarot": "Tarot",
         "solar": "Powrót Słońca",
-        "scan": "Skan kolorów"
+        "scan": "Skan kolorów",
+        "tarotplus": "Tarot, najgłębszy odczyt",
+        "matrixplus": "Matryca, najgłębszy odczyt",
+        "number": "Numerologia",
+        "numberplus": "Numerologia, najgłębszy odczyt",
+        "talk": "Rozmowa"
       },
       "lead": {
         "matrix": "Długi odczyt napisany dla Ciebie z Twojej Matrycy: talenty, miłość, pieniądze, cel i jak widać je w Twoim stylu. Zapisany w Twoim profilu.",
@@ -22412,6 +22417,99 @@
         "Nie zadawaj tego samego pytania trzy razy pod rząd. Karty odpowiadają, ale przestajesz je słyszeć.",
         "Jeśli odpowiedź boli, zapytaj jeszcze: czego mnie to uczy."
       ]
+    },
+    "resume": "Wróć do rozpoczętego czytania: {s}"
+  },
+  "Levels": {
+    "title": "Chcesz wejść głębiej?",
+    "lead": "Czytanie powyżej jest pełne i zostaje bezpłatne. Jeśli chcesz, dom napisze jeszcze jedno, tylko dla Ciebie, albo odpowie na Twoje pytania.",
+    "join": "Wejdź lub załóż konto",
+    "joinText": "Konto jest bezpłatne, a na start dostajesz Venus Point. To czytanie poczeka: wrócisz dokładnie tutaj.",
+    "tester": "Konto testowe: wszystko jest otwarte.",
+    "balance": "Twoje Venus Point: {n}",
+    "free": "bez opłaty",
+    "cost": "{n} Venus Point",
+    "get": "Doładuj",
+    "write": "Napisz",
+    "writing": "Piszę…",
+    "wait": "Potrwa około pół minuty. Nie zamykaj strony.",
+    "waitLong": "To długi tekst: potrwa około minuty. Nie zamykaj strony.",
+    "pdf": "Zapisz jako PDF",
+    "saved": "Zapisane w Twoim profilu HOV APP",
+    "deep": {
+      "name": "Czytanie pogłębione",
+      "tarot": {
+        "life": "Każda karta czytana do głębi, historia, którą opowiadają razem, i co zrobić w najbliższych tygodniach.",
+        "style": "Każda karta czytana jako strój: sylwetka, tkaniny, kolory, i jak złożyć z nich to, co już masz w szafie."
+      },
+      "number": {
+        "life": "Każda Twoja liczba, jak sobie pomagają, a gdzie się spierają: miłość, praca, pieniądze i ten rok.",
+        "style": "Co Twoje liczby mówią o stylu: kroje, kolory i detale, które Ci sprzyjają."
+      },
+      "matrix": {
+        "life": "Charakter, dary, miłość, pieniądze i cel Twojej Matrycy, jednym ciągłym tekstem.",
+        "style": "Energie Twojej Matrycy przełożone na szafę: co nosić na co dzień, a co na ważne chwile."
+      }
+    },
+    "deeper": {
+      "name": "Czytanie najgłębsze",
+      "tarot": {
+        "life": "Dwa razy dłuższe: łączy karty z Twoim niebem urodzenia, prowadzi tydzień po tygodniu przez sześć tygodni, daje pięć pytań do zapisania i mały rytuał.",
+        "style": "Dwa razy dłuższe: karty, Twoja Wenus i cała szafa. Czego szukać, z czym się pożegnać, jak się ubierać przez najbliższe sześć tygodni."
+      },
+      "number": {
+        "life": "Dwa razy dłuższe: liczby powtórzone i brakujące, cztery wielkie okresy życia, rok miesiąc po miesiącu i codzienne ćwiczenia.",
+        "style": "Dwa razy dłuższe: styl każdej liczby, rok miesiąc po miesiącu w szafie, biżuteria i zapach."
+      },
+      "matrix": {
+        "life": "Dwa razy dłuższe: każdy punkt i każda linia, rody, lekcje do odwrócenia, cel w każdym wieku i plan na dwanaście miesięcy.",
+        "style": "Dwa razy dłuższe: styl na każdy etap życia, tkaniny, biżuteria i plan szafy na dwanaście miesięcy."
+      }
+    },
+    "talk": {
+      "tarot": "Porozmawiaj ze swoimi kartami",
+      "number": "Porozmawiaj ze swoimi liczbami",
+      "matrix": "Porozmawiaj ze swoją Matrycą",
+      "text": "Zapytaj o to, co widzisz przed sobą, i dopytuj dalej: rozmowa pamięta, co już padło, i zostaje w Twoim profilu.",
+      "auto": "Odpowiada automatyczny system domu, nie osoba.",
+      "label": "Twoje pytanie",
+      "send": "Zapytaj",
+      "busy": "Odpowiadam…",
+      "tarotAsk": {
+        "life1": "Od czego zacząć w tym tygodniu?",
+        "life2": "Która karta jest tu najważniejsza?",
+        "life3": "Czego w tym rozkładzie nie widzę?",
+        "style1": "Co z mojej szafy pasuje do tych kart?",
+        "style2": "Jak się ubrać na ważne spotkanie?",
+        "style3": "Z czym się pożegnać?"
+      },
+      "numberAsk": {
+        "life1": "Co jest moją najmocniejszą stroną?",
+        "life2": "Na co uważać w tym roku?",
+        "life3": "Dlaczego ciągle wracam do tego samego?",
+        "style1": "Jaki kolor nosić w tym roku?",
+        "style2": "Jaka biżuteria pasuje do moich liczb?",
+        "style3": "Co dodać do zwykłego stroju?"
+      },
+      "matrixAsk": {
+        "life1": "Jaki dar jeszcze śpi?",
+        "life2": "Skąd biorą się moje kłopoty z pieniędzmi?",
+        "life3": "Czego uczy mnie teraz mój wiek?",
+        "style1": "Jaki strój budzi moją główną energię?",
+        "style2": "Co nosić, gdy brakuje mi sił?",
+        "style3": "Jakie tkaniny są moje?"
+      }
+    },
+    "err": {
+      "credits": "Potrzeba {cost} Venus Point, masz {n}.",
+      "premium": "To czytanie jest tylko dla Premium.",
+      "limit": "Dziś jest już tego dużo: wróć jutro.",
+      "off": "Czytania pisane mają teraz przerwę.",
+      "ai": "Nie udało się napisać tekstu: Venus Point wróciły na Twoje konto. Spróbuj za chwilę.",
+      "closed": "Teraz niedostępne.",
+      "auth": "Zaloguj się ponownie.",
+      "join": "Otwórz raz HOV APP, żeby założyć profil.",
+      "net": "Brak połączenia: spróbuj ponownie."
     }
   }
 }

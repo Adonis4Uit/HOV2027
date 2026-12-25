@@ -1,6 +1,6 @@
 "use client";
 import type { Reading } from "@/lib/brain/tarot-read";
-import { boundsOf, type SpreadPos } from "@/lib/spreads";
+import { boundsOf, type Room, type SpreadPos, type Topic } from "@/lib/spreads";
 import { cn } from "@/lib/cn";
 
 export type { Reading };
@@ -14,6 +14,12 @@ export const ROOM_GHOST = "inline-flex min-h-12 items-center justify-center gap-
 /** True chance: the browser's own generator, not Math.random. */
 export const chance = (max: number) => { const lim = Math.floor(4294967296 / max) * max, b = new Uint32Array(1); do crypto.getRandomValues(b); while (b[0]! >= lim); return b[0]! % max; };
 export function shuffle(a: number[]) { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = chance(i + 1); [o[i], o[j]] = [o[j]!, o[i]!]; } return o; }
+
+/** The reading under way, kept only in this tab (sessionStorage, gone when it closes): leave the room or go to sign in, and take it up where it was (D45). */
+export type Kept = { spread: string; topic: Topic; size: 22 | 78; rev: boolean; q: string; drawn: Drawn[]; back?: boolean };
+const KEY = (r: Room) => `hov.room.${r}`;
+export function kept(r: Room): Kept | null { try { const k = JSON.parse(sessionStorage.getItem(KEY(r)) ?? "null") as Kept | null; return k && typeof k.spread === "string" && Array.isArray(k.drawn) && k.drawn.length > 0 && k.drawn.every((c) => c.n >= 1 && c.n <= 78) ? k : null; } catch { return null; } }
+export function keep(r: Room, k: Kept | null) { try { if (k) sessionStorage.setItem(KEY(r), JSON.stringify(k)); else sessionStorage.removeItem(KEY(r)); } catch { /* storage closed */ } }
 
 /** The drawing of a spread, for lists and guides. */
 export function SpreadMap({ pos, on, className }: { pos: SpreadPos[]; on?: boolean; className?: string }) {

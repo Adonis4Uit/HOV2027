@@ -41,7 +41,7 @@ export default async function CouturePage({ params }: { params: Promise<{ locale
       </PageHero>
       <OracleNav current="/tarot/couture" />
       {on("pageNav") && <SignChapterNav items={items.map((id) => ({ id, label: tn(id as "daily") }))} />}
-      <div id="room-door" className="scroll-mt-24"><RoomDoor room="couture" rooms={s.tarotRooms} signs={signs} image={s.tarotRooms.couture.image || undefined} /></div>
+      <div id="room-door" className="scroll-mt-24"><RoomDoor room="couture" rooms={s.tarotRooms} gates={s.appPlans.gates} signs={signs} image={s.tarotRooms.couture.image || undefined} /></div>
       <div className="pt-10 md:pt-14"><TarotDeck signs={signs} chooser={false} /></div>
       <section id="week" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-16 md:pt-20"><CardOfWeek signs={signs} /></section>
       {on("themeSpreads") && <section id="themes" className={box}><ThemeSpreads /></section>}

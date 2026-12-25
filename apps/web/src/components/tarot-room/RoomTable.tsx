@@ -6,7 +6,7 @@ import { CardImage } from "@/components/matrix/CardImage";
 import { cn } from "@/lib/cn";
 import type { Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
-import { chance, type Drawn, layout, type Reading, ROOM_BTN, ROOM_GHOST, rustle, type Step } from "./kit";
+import { chance, type Drawn, layout, type Reading, ROOM_BTN, ROOM_GHOST, rustle, shuffle, type Step } from "./kit";
 
 const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -131,7 +131,7 @@ export function RoomTable({ step, setStep, spread, size, reversed, back, ratio, 
   step: Step; setStep: (s: Step) => void; spread: Spread; size: 22 | 78; reversed: number; back?: string | null; ratio: number; contain: boolean; sound: boolean; cut: boolean;
   drawn: Drawn[]; setDrawn: (d: Drawn[]) => void; reading: Reading | null; failed: boolean; retry: () => void; onRead: () => void;
 }) {
-  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), [order, setOrder] = useState<number[]>([]), [gone, setGone] = useState<number[]>([]), [from, setFrom] = useState<({ x: number; y: number } | null)[]>([]), [open, setOpen] = useState<boolean[]>([]), need = spread.pos.length, next = spread.pos[drawn.length];
+  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), [order, setOrder] = useState<number[]>(() => { if (step !== "draw" || !drawn.length) return []; const was = new Set(drawn.map((c) => c.n)); return shuffle(Array.from({ length: size }, (_, i) => i + 1).filter((n) => !was.has(n))); }), [gone, setGone] = useState<number[]>([]), [from, setFrom] = useState<({ x: number; y: number } | null)[]>([]), [open, setOpen] = useState<boolean[]>([]), need = spread.pos.length, next = spread.pos[drawn.length];
   const deal = useCallback((pile: number | null) => {
     const a = Array.from({ length: size }, (_, i) => i + 1);
     for (let k = 0; k < 7; k++) for (let i = a.length - 1; i > 0; i--) { const j = chance(i + 1); [a[i], a[j]] = [a[j]!, a[i]!]; }

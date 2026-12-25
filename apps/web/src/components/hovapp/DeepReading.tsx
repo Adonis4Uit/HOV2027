@@ -19,7 +19,7 @@ import { appSignIn } from "./Gate";
 import { useAppConfig } from "./AppConfig";
 import { useAppAccount } from "./useAppAccount";
 
-export type DeepKind = "matrix" | "compat" | "tarot" | "solar" | "scan";
+export type DeepKind = "matrix" | "compat" | "tarot" | "solar" | "scan" | "tarotplus" | "matrixplus" | "number" | "numberplus" | "talk";
 type Saved = { id: string; kind: DeepKind; subject: string; title: string; body: string; created_at: string };
 
 /** Paragraphs and "## " headings of the text, rendered safely (no HTML from the AI). */

@@ -38,6 +38,11 @@ export const ACCESS_DEFS = [
   { kind: "deep.tarot", group: "deep", label: { pl: "Głęboki odczyt kart", en: "Deep tarot reading", it: "Lettura profonda dei tarocchi" }, def: { mode: "credits", cost: 8, per: "use" } },
   { kind: "deep.solar", group: "deep", label: { pl: "Głęboki odczyt Powrotu Słońca", en: "Deep solar return reading", it: "Lettura profonda del ritorno solare" }, def: { mode: "credits", cost: 12, per: "use" } },
   { kind: "deep.scan", group: "deep", label: { pl: "Głęboki odczyt skanu", en: "Deep scan reading", it: "Lettura profonda dello scan" }, def: { mode: "credits", cost: 10, per: "use" } },
+  { kind: "deep.tarotplus", group: "deep", label: { pl: "Najgłębszy odczyt kart (dwa razy dłuższy)", en: "Deepest tarot reading (twice as long)", it: "Lettura dei tarocchi ancora più profonda (il doppio)" }, def: { mode: "credits", cost: 20, per: "use" } },
+  { kind: "deep.matrixplus", group: "deep", label: { pl: "Najgłębszy odczyt Matrycy (dwa razy dłuższy)", en: "Deepest Matrix reading (twice as long)", it: "Lettura della Matrice ancora più profonda (il doppio)" }, def: { mode: "credits", cost: 30, per: "use" } },
+  { kind: "deep.number", group: "deep", label: { pl: "Głęboki odczyt liczb", en: "Deep numerology reading", it: "Lettura profonda dei numeri" }, def: { mode: "credits", cost: 10, per: "use" } },
+  { kind: "deep.numberplus", group: "deep", label: { pl: "Najgłębszy odczyt liczb (dwa razy dłuższy)", en: "Deepest numerology reading (twice as long)", it: "Lettura dei numeri ancora più profonda (il doppio)" }, def: { mode: "credits", cost: 22, per: "use" } },
+  { kind: "deep.talk", group: "deep", label: { pl: "Rozmowa z kartami, liczbami i Matrycą (jedno pytanie)", en: "Talk with your cards, numbers and Matrix (one question)", it: "Parla con le tue carte, i numeri e la Matrice (una domanda)" }, def: { mode: "credits", cost: 2, per: "use" } },
   { kind: "ask.report", group: "deep", label: { pl: "Pytanie o część raportu", en: "Question about a part of a report", it: "Domanda su una parte del report" }, def: { mode: "credits", cost: 1, per: "use" } },
   { kind: "boards", group: "extras", label: { pl: "Moje tablice", en: "My boards", it: "Le mie bacheche" }, def: { mode: "free", cost: 0, per: "once" } },
 ] as const satisfies readonly Def[];

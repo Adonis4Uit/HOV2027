@@ -36,6 +36,15 @@ Tarot 8, Solar return 12, Scan 10). Testers and administrators read for free. If
 are given back. Readings are saved in the profile («My deep readings»), can be saved as PDF and deleted. At most 6 a
 day per member. Models: the «write» chain of AI settings.
 
+**Levels in the tarot reading rooms (25/12/2026).** Under the free reading of the full-screen room, on the site and in the
+app: *Deeper reading* (`deep.tarot`, 8), *Deepest reading* (`deep.tarotplus`, 20, about 1900–2600 words, with the birth
+sky and six weeks step by step) and *Talk with your cards* (`deep.talk`, 2 per question, at most 40 a day; the
+conversation is kept in the profile). In the Couture room the same levels speak only of clothes and style. Each level has
+its switch per room in Admin › Tarot › Rooms and spreads; prices are here in Access. A line under «Talk» says that an
+automatic system answers: the EU AI Act (art. 50) asks for it. `deep.matrixplus` (30), `deep.number` (10) and
+`deep.numberplus` (22) are ready for Matrix and numerology. Code: `components/deep/Levels.tsx`, edge function `hov-deep`,
+SQL `supabase/sql/2026-12-25_n68_reading_levels.sql`.
+
 ## Promotions (tab «Promotions»)
 * **Premium days at the start**: given once to every new member.
 * **Birthday gift**: Venus Point once a year, in the 7 days from the birthday (on the first visit).

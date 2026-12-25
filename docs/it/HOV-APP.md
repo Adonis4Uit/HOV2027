@@ -39,6 +39,15 @@ Compatibilità 12, Tarocchi 8, Ritorno solare 12, Scan 10). Tester e amministrat
 a scriverla, i Venus Point vengono restituiti. Le letture restano nel profilo («Le mie letture profonde»), si salvano
 in PDF e si possono eliminare. Al massimo 6 al giorno per persona. Modelli: la catena «scrittura» delle impostazioni IA.
 
+**Livelli nelle sale dei tarocchi (25/12/2026).** Sotto la lettura gratuita della sala a tutto schermo, sul sito e
+nell'app: *Lettura approfondita* (`deep.tarot`, 8), *Lettura ancora più profonda* (`deep.tarotplus`, 20, circa 1900–2600
+parole, con il cielo di nascita e sei settimane passo per passo) e *Parla con le tue carte* (`deep.talk`, 2 a domanda, al
+massimo 40 al giorno; la conversazione resta nel profilo). Nella sala Couture gli stessi livelli parlano solo di abiti e
+stile. Ogni livello si accende per ogni sala in Admin › Tarocchi › Sale e stese; i prezzi sono qui in Accesso. Una riga
+sotto «Parla» dice che risponde un sistema automatico: lo chiede il regolamento europeo sull'IA (art. 50).
+`deep.matrixplus` (30), `deep.number` (10) e `deep.numberplus` (22) sono pronti per Matrice e numerologia. Codice:
+`components/deep/Levels.tsx`, funzione `hov-deep`, SQL `supabase/sql/2026-12-25_n68_reading_levels.sql`.
+
 ## Promozioni (scheda «Promozioni»)
 * **Giorni Premium all'inizio**: dati una volta a ogni nuova iscritta.
 * **Regalo di compleanno**: Venus Point una volta l'anno, nei 7 giorni dal compleanno (alla prima visita).

@@ -4759,7 +4759,12 @@
         "compat": "Compatibility",
         "tarot": "Tarot",
         "solar": "Solar return",
-        "scan": "Colour scan"
+        "scan": "Colour scan",
+        "tarotplus": "Tarot, deepest reading",
+        "matrixplus": "Matrix, deepest reading",
+        "number": "Numerology",
+        "numberplus": "Numerology, deepest reading",
+        "talk": "Conversation"
       },
       "lead": {
         "matrix": "A long reading written for you from your Matrix: gifts, love, money, purpose and how they show in your style. Saved in your profile.",
@@ -22412,6 +22417,99 @@
         "Do not ask the same thing three times in a row. The cards do answer, but you stop hearing them.",
         "If the answer hurts, ask one more thing: what is it teaching me?"
       ]
+    },
+    "resume": "Go back to the reading you left: {s}"
+  },
+  "Levels": {
+    "title": "Do you want to go deeper?",
+    "lead": "The reading above is complete and stays free. If you like, the house can write another one only for you, or answer your questions.",
+    "join": "Sign in or create an account",
+    "joinText": "The account is free and starts with some Venus Point. This reading waits for you: you come back exactly here.",
+    "tester": "Test account: everything is open.",
+    "balance": "Your Venus Point: {n}",
+    "free": "no charge",
+    "cost": "{n} Venus Point",
+    "get": "Top up",
+    "write": "Write it",
+    "writing": "Writing…",
+    "wait": "It takes about half a minute. Don't close the page.",
+    "waitLong": "It is a long text: about a minute. Don't close the page.",
+    "pdf": "Save as PDF",
+    "saved": "Saved in your HOV APP profile",
+    "deep": {
+      "name": "Deeper reading",
+      "tarot": {
+        "life": "Every card read in depth, the story they tell together, and what to do in the coming weeks.",
+        "style": "Every card read as an outfit: silhouette, fabrics, colours, and how to build it from what you already own."
+      },
+      "number": {
+        "life": "Each of your numbers, how they help one another and where they argue: love, work, money and this year.",
+        "style": "What your numbers say about style: the cuts, colours and details on your side."
+      },
+      "matrix": {
+        "life": "Character, gifts, love, money and purpose of your Matrix, in one flowing text.",
+        "style": "The energies of your Matrix turned into a wardrobe: for every day and for the moments that count."
+      }
+    },
+    "deeper": {
+      "name": "Deepest reading",
+      "tarot": {
+        "life": "Twice as long: it joins the cards to your birth sky, walks with you week by week for six weeks, and leaves five questions to write about and a small ritual.",
+        "style": "Twice as long: the cards, your Venus and the whole wardrobe. What to look for, what to let go, how to dress for the next six weeks."
+      },
+      "number": {
+        "life": "Twice as long: repeated and missing numbers, the four great periods of life, the year month by month and small daily practices.",
+        "style": "Twice as long: the style of every number, the year month by month in your wardrobe, jewels and scent."
+      },
+      "matrix": {
+        "life": "Twice as long: every point and line, the family lines, the lessons to turn around, your purpose at each age and a plan for twelve months.",
+        "style": "Twice as long: a style for every stage of life, fabrics, jewels and a wardrobe plan for twelve months."
+      }
+    },
+    "talk": {
+      "tarot": "Talk with your cards",
+      "number": "Talk with your numbers",
+      "matrix": "Talk with your Matrix",
+      "text": "Ask about what lies in front of you and keep asking: the conversation remembers what was said and stays in your profile.",
+      "auto": "An automatic system of the house answers, not a person.",
+      "label": "Your question",
+      "send": "Ask",
+      "busy": "Answering…",
+      "tarotAsk": {
+        "life1": "Where do I start this week?",
+        "life2": "Which card matters most here?",
+        "life3": "What am I not seeing in this spread?",
+        "style1": "What in my wardrobe suits these cards?",
+        "style2": "How do I dress for an important meeting?",
+        "style3": "What should I let go of?"
+      },
+      "numberAsk": {
+        "life1": "What is my strongest side?",
+        "life2": "What should I watch this year?",
+        "life3": "Why do I keep going back to the same thing?",
+        "style1": "Which colour should I wear this year?",
+        "style2": "Which jewels suit my numbers?",
+        "style3": "What can I add to a plain outfit?"
+      },
+      "matrixAsk": {
+        "life1": "Which gift is still asleep?",
+        "life2": "Where do my money troubles come from?",
+        "life3": "What is my age teaching me now?",
+        "style1": "Which outfit wakes my main energy?",
+        "style2": "What do I wear when I am worn out?",
+        "style3": "Which fabrics are mine?"
+      }
+    },
+    "err": {
+      "credits": "It needs {cost} Venus Point, you have {n}.",
+      "premium": "This reading is only for Premium.",
+      "limit": "That is a lot for one day: come back tomorrow.",
+      "off": "Written readings are paused right now.",
+      "ai": "The text could not be written: your Venus Point are back in your account. Try again in a moment.",
+      "closed": "Not available right now.",
+      "auth": "Please sign in again.",
+      "join": "Open the HOV APP once to create your profile.",
+      "net": "No connection: try again."
     }
   }
 }
