@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,7 +13,7 @@ export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params, t = await getTranslations({ locale, namespace: "VintageNear" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 /** /journal/vintage: shops, markets and menders in Poland (idea 44, switch «vintageNear»). */

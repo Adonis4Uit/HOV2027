@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Extras.looks" });
-  return { title: `${t("title")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("title")} · House of Venus`, t("lead"), locale);
 }
 
 /** The community's look of the week and the monthly style challenge. */

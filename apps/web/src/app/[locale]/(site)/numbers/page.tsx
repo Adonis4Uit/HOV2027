@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { OracleNav } from "@/components/oracle/OracleNav";
@@ -12,7 +13,7 @@ import { getSiteImages } from "@/lib/site-media";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "NumberSearch" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 export default async function NumbersPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ n?: string }> }) {

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { eurOf } from "@/lib/money";
 import { OracleNav } from "@/components/oracle/OracleNav";
@@ -16,7 +17,7 @@ import { getSiteImages } from "@/lib/site-media";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Readings" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 export const revalidate = 300;

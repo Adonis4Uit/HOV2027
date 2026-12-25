@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { SiteDeck } from "@/components/matrix/OracleProvider";
 import { getDecks } from "@/lib/decks";
 import { getSettings } from "@/lib/settings";
@@ -38,7 +39,7 @@ import { getUiMedia } from "@/lib/site-media";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Tarot" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 export default async function TarotPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -39,6 +39,7 @@ import { PushKeeper } from "@/components/notifications/PushKeeper";
 import { MyLook } from "@/components/layout/MyLook";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import type { Metadata } from "next";
+import { Crumbs } from "@/components/seo/Crumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Tracker } from "@/components/layout/Tracker";
 import { TrailKeeper } from "@/components/layout/TrailKeeper";
@@ -109,6 +110,7 @@ export default async function SiteLayout({ children, params }: { children: React
           ]}
         />
       )}
+      {seo.structured && <Crumbs base={`${SITE_URL}/${locale}`} />}
       <Tracker locale={locale} />
       {settings.features.sinceLast !== false && <VisitKeeper />}
       {settings.features.handOff !== false && <TrailKeeper />}

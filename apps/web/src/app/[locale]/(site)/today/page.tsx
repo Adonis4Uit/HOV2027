@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -25,7 +26,7 @@ export const revalidate = 1800;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Lab.today" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 /** What to wear today: the real Moon of the day read as fabrics and colours, the couture card of the day and the pieces that answer both. */

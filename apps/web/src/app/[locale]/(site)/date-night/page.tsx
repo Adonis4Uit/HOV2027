@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -13,7 +14,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "DateNight" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 /** Synastry of style: two Venus signs, two evening looks that answer each other. */

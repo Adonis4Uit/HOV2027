@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { lightImg } from "@/lib/light-img";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
@@ -10,7 +11,7 @@ import { getSettings } from "@/lib/settings";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const p = (await getSettings()).podcast;
-  return { title: `${pick3(p.title, locale)} · House of Venus`, description: pick3(p.lead, locale) };
+  return pageMeta(`${pick3(p.title, locale)} · House of Venus`, pick3(p.lead, locale), locale);
 }
 
 /** The Voice of Venus: the published audio episodes, newest first (Admin › Podcast & voice; hidden while off). */

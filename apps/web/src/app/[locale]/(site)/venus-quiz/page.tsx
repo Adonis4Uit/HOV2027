@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "VenusQuiz" });
-  return { title: `${t("title")} · House of Venus`, description: t("lead", { n: 8 }) };
+  return pageMeta(`${t("title")} · House of Venus`, t("lead", { n: 8 }), locale);
 }
 
 /** «Which Venus are you?»: a quiz to share (switch: Admin › HOV APP › Features › Quiz). */

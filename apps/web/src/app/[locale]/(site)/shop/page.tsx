@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Price } from "@/components/shop/Price";
 import { NextPages } from "@/components/ui/NextPages";
 import { ShopClosed } from "@/components/shop/ShopClosed";
@@ -24,7 +25,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Shop" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return pageMeta(t("metaTitle"), t("lead"), locale);
 }
 
 /** Cached page: filters in the address (?venus=leo&cat=coats…) are applied in the browser by ShopBrowser. */

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, sign } = await params;
   if (!isSign(sign)) return {};
   const [t, si] = await Promise.all([getTranslations({ locale, namespace: "MercuryIn" }), getTranslations({ locale, namespace: "SignsIn" })]);
-  return { title: `${t("of", { sign: si(sign) })} · House of Venus`, description: t(`s.${sign}.talk`) };
+  return pageMeta(`${t("of", { sign: si(sign) })} · House of Venus`, t(`s.${sign}.talk`), locale);
 }
 
 /** /astrology/mercury/<sign>: one of the twelve. */

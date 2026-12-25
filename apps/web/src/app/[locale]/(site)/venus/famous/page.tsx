@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -11,7 +12,7 @@ import { oneSign } from "@/lib/venus-sheet";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Famous" });
-  return { title: `${t("title")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("title")} · House of Venus`, t("lead"), locale);
 }
 
 /** /venus/famous: search among famous people, above all by Venus sign (idea 20; switch: Features › famousVenus). */

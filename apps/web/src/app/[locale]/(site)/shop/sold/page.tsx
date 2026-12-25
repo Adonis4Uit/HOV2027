@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import { EmptyBox } from "@/components/ui/EmptyBox";
@@ -14,7 +15,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Shop" });
-  return { title: `${t("soldArchive")} · House of Venus`, description: t("soldLead") };
+  return pageMeta(`${t("soldArchive")} · House of Venus`, t("soldLead"), locale);
 }
 
 export default async function SoldPage({ params }: { params: Promise<{ locale: string }> }) {

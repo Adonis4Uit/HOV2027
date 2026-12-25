@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { BackLink } from "@/components/ui/BackLink";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const issue = await find(slug);
   if (!issue) return {};
-  return { title: `${say(issue.title, locale)} · Zine N° ${issue.no} · House of Venus`, description: say(issue.subtitle, locale), openGraph: issue.cover ? { images: [issue.cover] } : undefined };
+  return pageMeta(`${say(issue.title, locale)} · Zine N° ${issue.no} · House of Venus`, say(issue.subtitle, locale), locale, { image: typeof issue.cover === "string" ? issue.cover : undefined });
 }
 
 export default async function ZineIssuePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Trail } from "@/components/ui/Trail";
 import { LabStrip } from "@/components/lab/LabStrip";
 import Image from "next/image";
@@ -13,7 +14,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Extra" });
-  return { title: `${t("title").replace(/\.$/, "")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("title").replace(/\.$/, "")} · House of Venus`, t("lead"), locale);
 }
 
 /** Extra: the house's special tools in one place (3D fitting room, scanners, the HOV APP, calculators). */

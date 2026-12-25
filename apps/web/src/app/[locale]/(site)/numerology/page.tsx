@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { MissingNumbers } from "@/components/play/MissingNumbers";
 import { NameStars } from "@/components/play/NameStars";
 import { SigilMaker } from "@/components/play/SigilMaker";
@@ -34,7 +35,7 @@ import { CoupleNumbers } from "@/components/numerology/CoupleNumbers";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Numerology" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 export default async function NumerologyPage({ params }: { params: Promise<{ locale: string }> }) {

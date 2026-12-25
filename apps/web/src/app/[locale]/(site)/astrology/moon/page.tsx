@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -10,7 +11,7 @@ import { getSettings } from "@/lib/settings";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params, t = await getTranslations({ locale, namespace: "MoonIn" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("metaDescription") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("metaDescription"), locale);
 }
 
 /** /astrology/moon: the Moon of the birth, what calms her, and the twelve pages (idea 13, switch «moonSign»). */

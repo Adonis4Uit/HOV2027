@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { lightImg } from "@/lib/light-img";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -30,7 +31,7 @@ const ITEMS: [string, string, IconName, SectionKey, boolean?][] = [
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Calculators" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 export default async function CalculatorsPage({ params }: { params: Promise<{ locale: string }> }) {

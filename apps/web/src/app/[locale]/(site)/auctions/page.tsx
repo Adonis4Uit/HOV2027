@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -20,7 +21,7 @@ type Row = { id: string; title: string; image: string | null; note: Record<strin
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Extras.auction" });
-  return { title: `${t("pageTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("pageTitle")} · House of Venus`, t("lead"), locale);
 }
 
 /** Flash auctions of rare pieces: live, coming, just closed. Bidding is for members. */

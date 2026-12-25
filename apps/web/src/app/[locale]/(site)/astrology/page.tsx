@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { SkyToday } from "@/components/sky/SkyToday";
 import { HouseDivider } from "@/components/ui/HouseDivider";
 import { Astrolabe } from "@/components/play/Astrolabe";
@@ -57,7 +58,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Astrology" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return pageMeta(t("metaTitle"), t("lead"), locale);
 }
 
 const TOOLS: { key: SectionKey; href: string; icon: IconName }[] = [

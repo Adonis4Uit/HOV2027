@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -15,7 +16,7 @@ import { sheetData } from "@/lib/venus-sheet";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params, t = await getTranslations({ locale, namespace: "Portrait" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("metaDescription") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("metaDescription"), locale);
 }
 
 /** /portrait: Ascendant, Venus and Midheaven in one look, then the twelve Ascendants and the twelve Midheavens (switch: Features › portrait). */

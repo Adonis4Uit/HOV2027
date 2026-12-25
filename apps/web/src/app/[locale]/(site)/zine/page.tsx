@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -16,7 +17,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Zine" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 export default async function ZineArchive({ params }: { params: Promise<{ locale: string }> }) {

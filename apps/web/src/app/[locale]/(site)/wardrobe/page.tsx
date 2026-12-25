@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Lab" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("heroLead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("heroLead"), locale);
 }
 
 /** The Venus Lab: the astral wardrobe and its experiments (wheel, tension, decans, scent, palette, sound, light, story). */

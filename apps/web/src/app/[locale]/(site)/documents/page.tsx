@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -13,7 +14,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Legal" });
-  return { title: `${t("hub")} · House of Venus` };
+  return pageMeta(`${t("hub")} · House of Venus`, null, locale);
 }
 
 /** All the legal documents in one place, each to read or download as PDF in three languages. */

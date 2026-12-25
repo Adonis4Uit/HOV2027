@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -10,7 +11,7 @@ type P = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "LookMachine" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("metaDescription") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("metaDescription"), locale);
 }
 
 /** /venus/machine: the outfit machine (switch: Features › lookMachine). */

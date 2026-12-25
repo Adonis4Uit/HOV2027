@@ -1,3 +1,5 @@
+import { HelpChat } from "@/components/help/HelpChat";
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
 import { getSiteImages } from "@/lib/site-media";
@@ -18,7 +20,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Help" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 export default async function HelpPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -50,6 +52,7 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
             <p className="mx-auto mt-3 max-w-xl text-muted">{t("contactLead")}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               {mail && <a href={`mailto:${mail}`} className="inline-flex h-12 items-center rounded-full bg-[#7A1E4E] px-6 text-sm tracking-[0.12em] text-white uppercase">{mail}</a>}
+              {settings.features.chatHelp !== false && <HelpChat cfg={settings.chatHelp} className="!h-12 !border-current/20 !px-6 !text-sm !tracking-[0.12em]" />}
               <Link href="/shipping" className="inline-flex h-12 items-center rounded-full border border-current/20 px-6 text-sm tracking-[0.12em] uppercase">{t("shipping")}</Link>
             </div>
           </div>

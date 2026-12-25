@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Price } from "@/components/shop/Price";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
@@ -14,7 +15,7 @@ import { PALETTES } from "@/lib/style";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "ColourTry" });
-  return { title: `${t("title")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("title")} · House of Venus`, t("lead"), locale);
 }
 
 /** «Your colours from a photo» (idea 2): the colour season from skin and hair, and the pieces in its palette. */

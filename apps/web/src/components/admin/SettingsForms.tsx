@@ -1,4 +1,5 @@
 "use client";
+import { ChatHelpCard } from "./ChatHelpCard";
 import { NumInput } from "@/components/ui/NumInput";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
@@ -110,6 +111,8 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
           </label>
         </div>
       </Section>
+
+      <ChatHelpCard initial={s.chatHelp} ai />
     </div>
   );
 }

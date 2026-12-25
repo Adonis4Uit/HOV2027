@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, pair } = await params, p = pairOf(pair);
   if (!p) return {};
   const [t, ts, b, titles] = await Promise.all([getTranslations({ locale, namespace: "SunRising" }), getTranslations({ locale, namespace: "Signs" }), getTranslations({ locale, namespace: "SunRisingBook" }), pairTitles(locale)]);
-  return { title: `${t("pair", { sun: ts(p.sun), rising: ts(p.rising) })}: ${titles[pair]} · House of Venus`, description: b(`p.${p.sun}.${p.rising}.x` as "p.aries.aries.x") };
+  return pageMeta(`${t("pair", { sun: ts(p.sun), rising: ts(p.rising) })}: ${titles[pair]} · House of Venus`, b(`p.${p.sun}.${p.rising}.x` as "p.aries.aries.x"), locale);
 }
 
 /** One of the 144 pairs of Sun and Ascendant. */

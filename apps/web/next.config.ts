@@ -20,6 +20,10 @@ const config: NextConfig = {
       { source: "/brand/hov-logo-:n.svg", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
+  // The short address for the Instagram profile (Admin › Social › entrance page). The words after «?» let the statistics tell where people come from.
+  async redirects() {
+    return [{ source: "/ig", destination: "/links?utm_source=instagram&utm_medium=bio", permanent: false }];
+  },
   images: {
     // WebP only: AVIF takes many times longer to encode on a shared server, so first views waited on it.
     formats: ["image/webp"],

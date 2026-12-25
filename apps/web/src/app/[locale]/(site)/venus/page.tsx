@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { LabStrip } from "@/components/lab/LabStrip";
 import { Pillars } from "@/components/portrait/Pillars";
 import { VenusWorld } from "@/components/venus/VenusWorld";
@@ -46,7 +47,7 @@ const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Guide" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return pageMeta(t("metaTitle"), t("lead"), locale);
 }
 
 export const revalidate = 3600;

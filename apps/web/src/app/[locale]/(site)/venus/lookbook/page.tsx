@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -10,7 +11,7 @@ type P = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "VenusLooks" });
-  return { title: `${t("book.metaTitle")} · House of Venus`, description: t("book.lead") };
+  return pageMeta(`${t("book.metaTitle")} · House of Venus`, t("book.lead"), locale);
 }
 
 /** /venus/lookbook (switch: Features › venusLooks). */

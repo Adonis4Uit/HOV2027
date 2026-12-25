@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Hourglass } from "@/components/extras/Hourglass";
 import { NextPages } from "@/components/ui/NextPages";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Drops" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return pageMeta(t("metaTitle"), t("lead"), locale);
 }
 
 export default async function DropsPage({ params }: { params: Promise<{ locale: string }> }) {

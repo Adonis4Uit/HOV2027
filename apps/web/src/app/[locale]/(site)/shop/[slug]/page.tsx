@@ -1,3 +1,7 @@
+import { HelpChat } from "@/components/help/HelpChat";
+import { FlawLens } from "@/components/shop/FlawLens";
+import { PieceAnswers } from "@/components/shop/PieceAnswers";
+import { pageMeta } from "@/lib/page-meta";
 import { PieceColours } from "@/components/mine/PieceColours";
 import { Price } from "@/components/shop/Price";
 import { bagOf } from "@/lib/bag-item";
@@ -59,7 +63,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const p = await productBySlug(slug, locale);
   if (!p) return {};
   const img = abs(productImage(p));
-  return { title: `${p.title} · ${p.year} · House of Venus`, description: p.note, openGraph: { type: "website", title: `${p.title} · ${p.year}`, description: p.note, images: img ? [img] : undefined }, twitter: { card: "summary_large_image", images: img ? [img] : undefined } };
+  // What a buyer searches for goes in the description too: the cloth, the colour, the state.
+  const facts = [p.fabric, p.color, p.condition].filter(Boolean).join(", ");
+  return pageMeta(`${p.title} · ${p.year} · House of Venus`, p.note.length < 100 && facts ? `${p.note} ${facts}.` : p.note, locale, { image: img });
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -96,6 +102,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const look = wanted.map((c) => pool.filter((r) => r.category === c && score(r) < 2).sort((a, b) => score(a) - score(b))[0]).filter((r): r is (typeof pool)[number] => !!r).slice(0, 3);
   const cats = look.length ? await getCategories() : [];
 
+  const marks = siteSettings.features.flawLens === true && !!p.flaws?.length;
   const details: [string, string][] = [
     [t("product.fabric"), p.fabric],
     [t("product.color"), p.color],
@@ -249,6 +256,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                   {t("product.ask")}
                 </a>
               )}
+              {siteSettings.features.chatHelp !== false && <HelpChat cfg={siteSettings.chatHelp} about={p.title} />}
               {houseMail && !p.sold && siteSettings.features.videoCall !== false && (
                 <a href={`mailto:${houseMail}?subject=${encodeURIComponent(t("product.videoSubject", { title: p.title }))}&body=${encodeURIComponent(t("product.videoBody", { title: p.title, url: `https://houseofvenus.pl/${locale}/shop/${p.slug}` }))}`} className="inline-flex h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[11px] tracking-[0.2em] uppercase transition-colors hover:border-gold hover:text-gold">
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><rect x="3" y="6" width="12" height="12" rx="2" /><path d="m15 11 6-3.5v9L15 13" /></svg>
@@ -277,7 +285,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               {details.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-hairline py-3 text-sm">
                   <dt className="text-[11px] tracking-[0.2em] text-muted uppercase">{k}</dt>
-                  <dd>{v}{v && v === p.color && siteSettings.features.colourDrawer !== false && <PieceColours text={v} from={p.title} />}</dd>
+                  <dd>{v}{v && v === p.color && siteSettings.features.colourDrawer !== false && <PieceColours text={v} from={p.title} />}{k === t("product.condition") && marks && <> <a href="#marks" className="text-gold underline underline-offset-4">{t("product.marks", { n: p.flaws!.length })}</a></>}</dd>
                 </div>
               ))}
             </dl>
@@ -297,6 +305,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           </div>
         </div>
       </article>
+
+      {marks && <FlawLens flaws={p.flaws!} cover={typeof image === "string" ? image : (image?.src ?? null)} title={p.title} locale={locale} />}
 
       {siteSettings.features.goldThread !== false && siteSettings.features.pieceStory !== false && (p.story?.timeline ?? []).filter((x) => x.text?.trim()).length > 1 && <section className="mx-auto max-w-[1440px] hov-x pt-20 md:pt-28"><GoldThread stops={p.story!.timeline!} /></section>}
       {hasStory(p.story) && <PieceStoryBlock story={p.story} title={p.title} />}
@@ -320,6 +330,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
           </div>
         </Link>
       </section>
+
+      {siteSettings.features.pieceAnswers !== false && p.id && <Suspense fallback={null}><PieceAnswers productId={p.id} slug={p.slug} title={p.title} sold={!!p.sold} /></Suspense>}
 
       {(await sectionOn("community")) && p.id && <ProductReviews productId={p.id} />}
 

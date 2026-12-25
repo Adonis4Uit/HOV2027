@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import { PageTitle } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
@@ -21,7 +22,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Members" });
-  return { title: `${t("title")} · House of Venus` };
+  return pageMeta(`${t("title")} · House of Venus`, null, locale);
 }
 
 /** Everyone in the Salon who shows their page, filterable by Venus sign. */

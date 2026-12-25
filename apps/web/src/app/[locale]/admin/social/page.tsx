@@ -1,5 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
+import { LinksCard } from "@/components/admin/LinksCard";
+import { isScopeRole } from "@/lib/team";
 import { SkyLinesCard } from "@/components/admin/SkyLinesCard";
 import { SocialManager } from "@/components/admin/SocialManager";
 import { PageHead } from "@/components/admin/ui";
@@ -29,6 +31,7 @@ export default async function AdminSocial({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHead title={d.nav.social ?? "Social"} lead={LEAD[locale] ?? LEAD.en} />
+      <LinksCard initial={settings.linksPage} on={settings.features.linksPage !== false} ai={!isScopeRole(role)} />
       <SkyLinesCard own={settings.skyLines.own} days={days} />
       <SocialManager contact={settings.contact} posts={(posts.data as SocialPost[]) ?? []} status={(status.data as never) ?? null} isAdmin={role === "admin"} config={config} />
     </>

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { eurOf } from "@/lib/money";
 import type { Metadata } from "next";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isKind(kind)) return {};
   const t = await getTranslations({ locale, namespace: "Readings" });
   const d = await getTranslations({ locale, namespace: "ReadingDetail" });
-  return { title: `${t(`kinds.${kind}.title`)} · House of Venus`, description: d(`k.${kind}.lead`) };
+  return pageMeta(`${t(`kinds.${kind}.title`)} · House of Venus`, d(`k.${kind}.lead`), locale);
 }
 
 /** One reading in full: what it holds, how it works, questions, and the order panel right there. */

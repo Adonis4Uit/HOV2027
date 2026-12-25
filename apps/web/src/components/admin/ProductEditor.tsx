@@ -15,6 +15,7 @@ import { ImageUploader } from "./ImageUploader";
 import { PhotoFill } from "./PhotoFill";
 import { PhotoVerdict } from "./PhotoCheck";
 import { PriceHint } from "./PriceHint";
+import { FlawCard } from "./FlawCard";
 import { PieceStoryCard } from "./PieceStoryCard";
 import { PieceTextsCard } from "./PieceTextsCard";
 import { CONDITIONS, mainLang, pieceStale } from "@/lib/piece-i18n";
@@ -227,6 +228,7 @@ export function ProductEditor({
         <SaleCard p={p} set={set} />
         <VelvetCard p={p} set={set} />
         <PieceStoryCard p={p} set={set} />
+        <FlawCard p={p} set={(v) => set("flaws", v)} ai={!narrow} />
 
         <Card title={t.sShop}>
           <div className="space-y-5">

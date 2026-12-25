@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,7 +13,7 @@ import { getUiMedia } from "@/lib/site-media";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params, t = await getTranslations({ locale, namespace: "Aspects" });
-  return { title: `${t("title")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("title")} · House of Venus`, t("lead"), locale);
 }
 
 /** All the aspects between planets: a pair chooser, then the list, Venus first (idea 21, switch «aspectPages»). */

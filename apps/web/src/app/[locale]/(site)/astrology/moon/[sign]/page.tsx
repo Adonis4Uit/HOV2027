@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Sign } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, sign } = await params;
   if (!isSign(sign)) return {};
   const [t, si] = await Promise.all([getTranslations({ locale, namespace: "MoonIn" }), getTranslations({ locale, namespace: "SignsIn" })]);
-  return { title: `${t("ofSign", { sign: si(sign) })} · House of Venus`, description: t(`signs.${sign}.calm`) };
+  return pageMeta(`${t("ofSign", { sign: si(sign) })} · House of Venus`, t(`signs.${sign}.calm`), locale);
 }
 
 /** One Moon: home, clothes, sleep and what helps on a bad day (idea 13). */

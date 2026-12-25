@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { HeroBackSlot } from "@/components/ui/PageHero";
 import { NextPages } from "@/components/ui/NextPages";
 import { sectionOn } from "@/lib/settings";
@@ -11,7 +12,7 @@ import { getSiteImages, ph } from "@/lib/site-media";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Atelier" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return pageMeta(t("metaTitle"), t("lead"), locale);
 }
 
 const STEP_ICONS: IconName[] = ["globe", "search", "atelier", "star"];

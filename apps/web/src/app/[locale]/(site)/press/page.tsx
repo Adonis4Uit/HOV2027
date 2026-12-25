@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,7 +13,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Press" });
-  return { title: `${t("title")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("title")} · House of Venus`, t("lead"), locale);
 }
 
 const LOGOS = [["logo.svg", "SVG", false], ["mark.svg", "SVG", false], ["logo-black.webp", "WebP", false], ["logo-white.webp", "WebP", true]] as const;

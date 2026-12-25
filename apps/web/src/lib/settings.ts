@@ -1,3 +1,5 @@
+import { CHAT_DEFAULT, normalizeChatHelp, type ChatHelp } from "./chat-help";
+import { LINKS_DEFAULT, normalizeLinks, type LinksPage } from "./links-page";
 import { normalizeSkyLines, SKY_LINES, type SkyLines } from "./sky-sentence";
 import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
 import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
@@ -206,6 +208,8 @@ export type SiteSettings = {
   clientNews: ClientNews;
   campaigns: Campaign[];
   /** The questions of the week the house wrote itself (Admin › Salon). */ weekQuestions: WeekQuestions;
+  /** Help on WhatsApp and Messenger, with its hours. */ chatHelp: ChatHelp;
+  /** The entrance page for Instagram (/links). */ linksPage: LinksPage;
   /** Vintage near you: hidden, corrected and added places (Admin › Journal). */ vintagePlaces: VintagePlaces;
   /** The reading paths of the Journal; null = the ones of the house (Admin › Journal). */ readingPaths: ReadingPaths;
 };
@@ -280,6 +284,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   clientNews: CLIENT_NEWS_DEFAULT,
   campaigns: [],
   weekQuestions: { own: {} },
+  chatHelp: CHAT_DEFAULT,
+  linksPage: LINKS_DEFAULT,
   vintagePlaces: { off: [], own: [] },
   readingPaths: { list: null },
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
@@ -309,6 +315,8 @@ async function readSettings(): Promise<SiteSettings> {
       payment: { ...DEFAULT_SETTINGS.payment, ...((m.payment as Payment) ?? {}) },
       fx: { ...DEFAULT_SETTINGS.fx, ...((m.fx as Fx) ?? {}), eur_pln: Number((m.fx as Fx)?.eur_pln) || DEFAULT_SETTINGS.fx.eur_pln },
       weekQuestions: normalizeWeekQuestions(m.week_questions),
+      chatHelp: normalizeChatHelp(m.chat_help),
+      linksPage: normalizeLinks(m.links_page),
       vintagePlaces: normalizeVintage(m.vintage_places),
       readingPaths: normalizeReadingPaths(m.reading_paths),
       paymentMethods: normalizeMethods(m.payment_methods),

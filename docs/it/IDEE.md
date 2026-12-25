@@ -18,9 +18,9 @@ Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = 
 
 **Negozio**
 - ❔ C1. ⭐ **Guardalo indosso a me**: per ogni capo tre altezze (155, 165, 175 cm) con il punto dove arriva l'orlo, disegnato dalle misure vere.
-- 🟡 (sì, ma SPENTO di serie: si accende dal pannello) C2. ⭐ **Difetti senza sorprese**: una lente sui segni del capo, ognuno con foto, grandezza e «si vede da un metro?».
+- ✅ (spento di serie: si accende in Admin › Extra) C2. ⭐ **Difetti senza sorprese**: una lente sui segni del capo, ognuno con foto, grandezza e «si vede da un metro?».
 - ❔ C3. **Due capi, uno resta**: due capi indecisi nella borsa, tre domande e ti diciamo quale tenere e perché.
-- 🟡 (sì, si deve poter spegnere) C4. ⭐ **Il capo risponde**: domande e risposte pubbliche sotto ogni capo, così chi arriva dopo trova già la risposta.
+- ✅ (si spegne in Admin › Extra) C4. ⭐ **Il capo risponde**: domande e risposte pubbliche sotto ogni capo, così chi arriva dopo trova già la risposta.
 - ❔ C5. **Quanto pesa e quanto scalda**: tre barre per ogni capo (peso, calore, morbidezza), anche come filtro.
 - ❔ C6. **Metto da parte**: 24 ore di riserva gratis, una volta al mese, per chi è nel club.
 - ❔ C7. **Shop per sensazione**: «voglio sentirmi forte / leggera / invisibile / guardata» e i capi giusti.
@@ -68,11 +68,11 @@ Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = 
 - ❔ C39. **Sondaggi negli articoli**: una domanda in mezzo al testo, con il risultato subito.
 
 **Sito, fiducia e ricerca**
-- 🟡 C40. ⭐ **Trovati su Google in tre lingue**: controllo di titoli, descrizioni e dati per i risultati ricchi su tutte le pagine, con le correzioni.
-- 🟡 C41. ⭐ **Assistenza su WhatsApp e Messenger**: un pulsante con orari veri; fuori orario raccoglie il messaggio.
+- ✅ C40. ⭐ **Trovati su Google in tre lingue**: controllo di titoli, descrizioni e dati per i risultati ricchi su tutte le pagine, con le correzioni.
+- ✅ C41. ⭐ **Assistenza su WhatsApp e Messenger**: un pulsante con orari veri; fuori orario raccoglie il messaggio.
 - ❔ C42. **La pagina «Perché fidarti»**: chi siamo, resi, autenticità, pagamenti e foto dell'atelier, tutto insieme.
 - ❔ C43. **Ucraino, quarta lingua**: per le clienti che vivono in Polonia, a partire da negozio, Venere e aiuto.
-- 🟡 C44. **Pagina d'ingresso per Instagram**: un indirizzo corto con i link del momento, ordinati dal pannello.
+- ✅ C44. **Pagina d'ingresso per Instagram**: un indirizzo corto con i link del momento, ordinati dal pannello.
 
 **Pannello**
 - 🟡 C45. ⭐ **Che cosa ha portato la vendita**: da dove è arrivata ogni cliente (Google, Instagram, Lettera) fino all'ordine.

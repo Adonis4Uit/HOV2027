@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { PathStrip } from "@/components/journal/PathStrip";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const a = await articleBySlug(slug);
   if (!a) return {};
   const img = abs(coverOf(a));
-  return { title: `${tr(a.title, locale)} · House of Venus`, description: tr(a.excerpt, locale), openGraph: { type: "article", title: tr(a.title, locale), description: tr(a.excerpt, locale), publishedTime: a.published_at ?? undefined, authors: a.author ? [a.author] : undefined, images: img ? [img] : undefined }, twitter: { card: "summary_large_image", images: img ? [img] : undefined } };
+  return pageMeta(`${tr(a.title, locale)} · House of Venus`, tr(a.excerpt, locale), locale, { type: "article", image: img });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

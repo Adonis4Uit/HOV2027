@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import { notFound } from "next/navigation";
@@ -9,7 +10,7 @@ import { Glossary, type Term } from "@/components/astrology/Glossary";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Glossary" });
-  return { title: `${t("title")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("title")} · House of Venus`, t("lead"), locale);
 }
 
 /** The glossary of the sky: every word of astrology, matrix and numerology, with its symbol and the page where it lives. */

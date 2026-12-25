@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { PageTitle } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -13,7 +14,7 @@ export const revalidate = 300;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Fitting" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 /** The 3D fitting room: the house mannequin wears the pieces set up in Admin › Fitting room. */

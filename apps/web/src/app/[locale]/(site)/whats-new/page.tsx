@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import { EmptyBox } from "@/components/ui/EmptyBox";
@@ -16,7 +17,7 @@ const ICON: Record<NewsArea, IconName> = { astro: "venus", oracle: "tarot", shop
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "ClientNews" });
-  return { title: `${t("title")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("title")} · House of Venus`, t("lead"), locale);
 }
 
 /** What is new in the house, for clients: the latest things first, each with a button that opens it. */

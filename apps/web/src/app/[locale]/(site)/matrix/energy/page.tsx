@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { DeckFace } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
@@ -16,7 +17,7 @@ import { pickLang } from "@/lib/tarot";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Energy" });
-  return { title: `${t("metaIndex")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaIndex")} · House of Venus`, t("lead"), locale);
 }
 
 /** The 22 energies in one grid: card, name, one line, link to each page. */

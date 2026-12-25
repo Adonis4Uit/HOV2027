@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { FabricGlobe } from "@/components/play/FabricGlobe";
 import { NextPages } from "@/components/ui/NextPages";
 import { FabricPicker } from "@/components/shop/FabricStage";
@@ -21,7 +22,7 @@ const ROWS = ["wash", "dry", "store", "press", "fix"] as const;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Extras.care" });
-  return { title: `${t("pageTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("pageTitle")} · House of Venus`, t("lead"), locale);
 }
 
 /** How to keep vintage alive, fabric by fabric, with seasonal reminders for members. */

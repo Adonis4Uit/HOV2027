@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import { notFound } from "next/navigation";
@@ -19,7 +20,7 @@ import type { Sign } from "@hov/astro/zodiac";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Houses" });
-  return { title: `${t("kicker")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("kicker")} · House of Venus`, t("lead"), locale);
 }
 
 /** The twelve houses: an interactive wheel; with a sign chosen (or the one of the profile) each house shows who is passing now. */

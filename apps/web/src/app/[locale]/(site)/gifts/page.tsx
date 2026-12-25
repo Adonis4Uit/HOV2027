@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
@@ -15,7 +16,7 @@ import { GiftReading } from "@/components/gifts/GiftReading";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Gifts" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("heroLead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("heroLead"), locale);
 }
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {

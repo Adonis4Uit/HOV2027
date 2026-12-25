@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { MatrixTree } from "@/components/matrix/MatrixTree";
 import { MatrixPoster } from "@/components/matrix/MatrixPoster";
 import { KindMatrix } from "@/components/matrix/KindMatrix";
@@ -30,7 +31,7 @@ import { getUiMedia } from "@/lib/site-media";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Matrix" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 export default async function MatrixPage({ params }: { params: Promise<{ locale: string }> }) {

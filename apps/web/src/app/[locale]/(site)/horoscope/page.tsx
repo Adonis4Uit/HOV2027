@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { HubTiles } from "@/components/ui/HubTiles";
@@ -18,7 +19,7 @@ import { getSession } from "@/lib/supabase/server";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Horoscope" });
-  return { title: `${t("metaTitle")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("metaTitle")} · House of Venus`, t("lead"), locale);
 }
 
 /** The monthly horoscope: the twelve signs, each with the theme the Sun of the month lights for it. */

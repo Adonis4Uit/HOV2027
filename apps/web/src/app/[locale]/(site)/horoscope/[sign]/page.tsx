@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { PageTitle } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, sign } = await params;
   if (!isSign(sign)) return {};
   const [t, s] = await Promise.all([getTranslations({ locale, namespace: "Horoscope" }), getTranslations({ locale, namespace: "Signs" })]);
-  return { title: `${t("forSign", { sign: s(sign) })} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("forSign", { sign: s(sign) })} · House of Venus`, t("lead"), locale, { own: true });
 }
 
 type Ev = { at: string; key: string; icon: "moon" | "star" | "sun" | "planet"; title: string; text: string; /** The same sentence in the voice she chose (namespace Voice). */ say: string; sign: Sign };

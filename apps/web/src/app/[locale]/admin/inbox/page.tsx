@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { InboxCentre } from "@/components/admin/InboxCentre";
+import { LeftMessages } from "@/components/admin/LeftMessages";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
@@ -18,5 +19,5 @@ export default async function AdminInbox({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const { supabase, user, d, allowed } = await getAdmin();
   if (!allowed("inbox") || !user) return <NoAccess text={d.common.noAccess} />;
-  return <><PageHead title={(d.nav as Record<string, string>).inbox ?? "Notices"} lead={LEAD[locale] ?? LEAD.en ?? ""} /><InboxCentre {...await loadInbox(supabase, user.id)} /></>;
+  return <><PageHead title={(d.nav as Record<string, string>).inbox ?? "Notices"} lead={LEAD[locale] ?? LEAD.en ?? ""} /><LeftMessages /><InboxCentre {...await loadInbox(supabase, user.id)} /></>;
 }

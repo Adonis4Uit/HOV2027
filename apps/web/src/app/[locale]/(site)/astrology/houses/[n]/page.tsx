@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { PageTitle } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import { getSettings } from "@/lib/settings";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const k = num(n);
   if (!k) return {};
   const t = await getTranslations({ locale, namespace: "Houses" });
-  return { title: `${t("house", { n: k })} · ${t(`h.${k}.name` as "h.1.name")} · House of Venus`, description: t(`h.${k}.tag` as "h.1.tag") };
+  return pageMeta(`${t("house", { n: k })} · ${t(`h.${k}.name` as "h.1.name")} · House of Venus`, t(`h.${k}.tag` as "h.1.tag"), locale);
 }
 
 /** One house: what it means, its natural sign and planet, its wardrobe; for a chosen sign the planets passing now and the Sun's visit. */

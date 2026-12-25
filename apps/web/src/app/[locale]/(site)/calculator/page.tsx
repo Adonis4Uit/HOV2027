@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Pillars } from "@/components/portrait/Pillars";
 import { NextPages } from "@/components/ui/NextPages";
 import { pageOn } from "@/lib/places";
@@ -13,7 +14,7 @@ import { CalculatorExperience } from "@/components/calculator/CalculatorExperien
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Calculator" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
+  return pageMeta(t("metaTitle"), t("metaDescription"), locale);
 }
 
 export const revalidate = 300;

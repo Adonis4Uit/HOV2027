@@ -1,3 +1,4 @@
+import { cleanFlaws, type Flaw } from "./flaws";
 import type { Sign } from "@hov/astro/zodiac";
 import { getSettings, toEur } from "./settings";
 import { localizePiece, type PieceI18n } from "./piece-i18n";
@@ -67,6 +68,8 @@ export interface Product {
   velvetUntil?: string | null;
   /** Story of the piece (Admin › Products): provenance, a timeline, restorations, before/after photos. */
   story?: PieceStory | null;
+  /** Its marks, seen up close (switch «flawLens»). */
+  flaws?: Flaw[];
   /** 30-second atelier voice note about the piece. */
   audioUrl?: string | null;
   /** The other languages, as saved (see lib/piece-i18n); gone once the piece has been read in the language of the visitor. */
@@ -90,7 +93,7 @@ type Row = {
   sale_price?: number | string | null; sale_price_eur?: number | string | null; sale_ends_at?: string | null;
   sale_starts_at?: string | null; sale_label?: string | null;
   velvet?: boolean; velvet_code?: string | null; velvet_signs?: string[] | null; velvet_until?: string | null;
-  story?: PieceStory | null; audio_url?: string | null; i18n?: PieceI18n | null;
+  story?: PieceStory | null; audio_url?: string | null; i18n?: PieceI18n | null; flaws?: unknown;
   created_at?: string | null; published_at?: string | null;
 };
 
@@ -130,6 +133,7 @@ export const fromRow = (r: Row): Product => ({
   velvetSigns: (r.velvet_signs ?? []) as Sign[],
   velvetUntil: r.velvet_until ?? null,
   story: r.story && typeof r.story === "object" ? r.story : null,
+  flaws: cleanFlaws(r.flaws),
   audioUrl: r.audio_url ?? null,
   i18n: r.i18n && typeof r.i18n === "object" ? r.i18n : null,
   addedAt: r.published_at ?? r.created_at ?? null,

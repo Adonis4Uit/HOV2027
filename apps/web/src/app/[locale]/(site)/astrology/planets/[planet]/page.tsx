@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Price } from "@/components/shop/Price";
 import { PageTitle } from "@/components/ui/InnerHead";
 import type { Metadata } from "next";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, planet } = await params;
   if (!isPlanet(planet)) return {};
   const [t, ta] = await Promise.all([getTranslations({ locale, namespace: "Planets" }), getTranslations({ locale, namespace: "Astrology" })]);
-  return { title: `${ta(`bodies.${BODY[planet]}` as "bodies.Sun")} · ${t("kicker")} · House of Venus`, description: t(`${BODY[planet]}.tag` as "Sun.tag") };
+  return pageMeta(`${ta(`bodies.${BODY[planet]}` as "bodies.Sun")} · ${t("kicker")} · House of Venus`, t(`${BODY[planet]}.tag` as "Sun.tag"), locale);
 }
 
 /** One planet: where it is now, its path in the coming months, retrogrades, meaning, wardrobe, colours, your own placement. */

@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { PlanetChandelier } from "@/components/astrology/PlanetChandelier";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { notFound } from "next/navigation";
@@ -18,7 +19,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Planets" });
-  return { title: `${t("kicker")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("kicker")} · House of Venus`, t("lead"), locale);
 }
 
 /** The seven planets: where each one is now and what it says about style. */

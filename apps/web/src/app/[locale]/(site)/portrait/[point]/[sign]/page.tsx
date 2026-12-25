@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { SIGNS } from "@hov/astro/zodiac";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, point, sign } = await params, s = oneSign(sign);
   if (!s) return {};
   const [t, tx, tin] = await Promise.all([getTranslations({ locale, namespace: "Portrait" }), getTranslations({ locale, namespace: point === "rising" ? "Rising" : "MidSky" }), getTranslations({ locale, namespace: "SignsIn" })]);
-  return { title: `${t(point === "rising" ? "risingOf" : "mcOf", { sign: tin(s) })} · House of Venus`, description: tx(`${s}.${point === "rising" ? "seen" : "known"}`) };
+  return pageMeta(`${t(point === "rising" ? "risingOf" : "mcOf", { sign: tin(s) })} · House of Venus`, tx(`${s}.${point === "rising" ? "seen" : "known"}`), locale);
 }
 
 /** One of the twelve Ascendants (how people see you) or of the twelve Midheavens (what you are remembered for); the Ascendant with each of the twelve Venuses. */

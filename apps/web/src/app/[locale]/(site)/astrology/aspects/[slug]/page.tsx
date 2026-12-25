@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, slug } = await params, x = readSlug(slug);
   if (!x) return {};
   const [t, tb] = await Promise.all([getTranslations({ locale, namespace: "Aspects" }), getTranslations({ locale, namespace: "Astrology.bodies" })]);
-  return { title: `${t("name", { a: tb(BODY[x.a] as "Sun"), asp: t(`a.${x.kind}.link`), b: tb(BODY[x.b] as "Sun") })} · House of Venus`, description: t(`p.${x.key}.${toneOf(x.kind)}` as "p.venusMars.m") };
+  return pageMeta(`${t("name", { a: tb(BODY[x.a] as "Sun"), asp: t(`a.${x.kind}.link`), b: tb(BODY[x.b] as "Sun") })} · House of Venus`, t(`p.${x.key}.${toneOf(x.kind)}` as "p.venusMars.m"), locale, { own: true });
 }
 
 /** One aspect: the drawing, what it means, how to wear it, whether the visitor has it, when it happens next in the sky. */

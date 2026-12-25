@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { DeckFace } from "@/components/matrix/DeckBits";
 import type { Metadata } from "next";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!k) return {};
   const t = await getTranslations({ locale, namespace: "Energy" });
   const e = (await getEnergies())[k]!;
-  return { title: `${t("metaTitle", { n: k })} · House of Venus`, description: e.plus[pickLang(locale)].slice(0, 155) };
+  return pageMeta(`${t("metaTitle", { n: k })} · House of Venus`, e.plus[pickLang(locale)].slice(0, 155), locale);
 }
 
 /** One of the 22 Matrix energies: light, shadow, love, money, body, crystal, chakra, affirmation; links to the calculator and the reports. */

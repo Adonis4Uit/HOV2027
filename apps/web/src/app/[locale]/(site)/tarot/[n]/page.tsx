@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Price } from "@/components/shop/Price";
 import { MinorPage } from "@/components/tarot/MinorPage";
 import { parseMinor } from "@/lib/minor";
@@ -27,14 +28,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const minor = parseMinor(n);
   if (minor) {
     const c = await minorCard(minor.suit, minor.rank, pickLang(locale));
-    return { title: `${c.name} · House of Venus`, description: c.meaning };
+    return pageMeta(`${c.name} · House of Venus`, c.meaning, locale);
   }
   const k = num(n);
   if (!k) return {};
   const o = await getOracleHelpers();
   const a = o.arcanum(k);
   const lang = pickLang(locale);
-  return { title: `${a.numeral} · ${a.name[lang]} · House of Venus`, description: a.style[lang] };
+  return pageMeta(`${a.numeral} · ${a.name[lang]} · House of Venus`, a.style[lang], locale);
 }
 
 /** One major arcanum of the Venus Tarot: its card, meaning, shadow, the energy in the matrix, colours and pieces. */

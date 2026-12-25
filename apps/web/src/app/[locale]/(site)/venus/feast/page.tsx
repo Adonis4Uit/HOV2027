@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -9,7 +10,7 @@ import { getSettings, sectionOn } from "@/lib/settings";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params, [t, ts] = await Promise.all([getTranslations({ locale, namespace: "SignFeast" }), getTranslations({ locale, namespace: "Signs" })]);
-  return { title: `${t("metaTitle", { sign: ts(feastYear()[0]!.sign) })} · House of Venus`, description: t("metaDescription") };
+  return pageMeta(`${t("metaTitle", { sign: ts(feastYear()[0]!.sign) })} · House of Venus`, t("metaDescription"), locale);
 }
 
 /** /venus/feast (switch: Features › signFeast). */

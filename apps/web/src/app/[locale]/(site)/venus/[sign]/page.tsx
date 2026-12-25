@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Price } from "@/components/shop/Price";
 import { pageOn } from "@/lib/places";
 import { PopUpBook } from "@/components/venus/PopUpBook";
@@ -59,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "Shop.product" });
   const sIn = await getTranslations({ locale, namespace: "SignsIn" });
   const g = await getTranslations({ locale, namespace: "GuideSigns" });
-  return { title: `${t("venusIn", { sign: sIn(sign) })} · House of Venus`, description: g(`${sign}.intro`) };
+  return pageMeta(`${t("venusIn", { sign: sIn(sign) })} · House of Venus`, g(`${sign}.intro`), locale);
 }
 
 export default async function SignPage({ params }: { params: Promise<{ locale: string; sign: string }> }) {

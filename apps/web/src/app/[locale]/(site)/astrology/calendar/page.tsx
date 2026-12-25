@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import { VoidMoon } from "@/components/cycles/VoidMoon";
@@ -17,7 +18,7 @@ import { signNames } from "@/lib/i18n-helpers";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "BestDays" });
-  return { title: `${t("kicker")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("kicker")} · House of Venus`, t("lead"), locale);
 }
 
 /** The calendar of the best days of a month: shopping, haircut, dates, new starts, tidying and rest. */

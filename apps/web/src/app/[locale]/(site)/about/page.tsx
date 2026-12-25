@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { SecondLife } from "@/components/shop/SecondLife";
 import { HeroBackSlot } from "@/components/ui/PageHero";
 import { NextPages } from "@/components/ui/NextPages";
@@ -17,7 +18,7 @@ import { FlipValues } from "@/components/about/FlipValues";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "About" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return pageMeta(t("metaTitle"), t("lead"), locale);
 }
 
 const VALUE_ICONS: IconName[] = ["star", "venus", "globe", "heart"];

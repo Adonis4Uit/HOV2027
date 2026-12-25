@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
 import type { Metadata } from "next";
@@ -17,7 +18,7 @@ import { styleIcons } from "@/lib/style-icons";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Icons" });
-  return { title: `${t("kicker")} · House of Venus`, description: t("lead") };
+  return pageMeta(`${t("kicker")} · House of Venus`, t("lead"), locale);
 }
 
 /** The 24 fashion icons and their sky (idea 21): two for every Venus sign, in the order of the zodiac. */
