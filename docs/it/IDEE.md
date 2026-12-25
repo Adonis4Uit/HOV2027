@@ -62,9 +62,9 @@ Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = 
 
 **Salotto, Journal e contenuti**
 - ❔ C35. ⭐ **Chiedi a Kajka**: le clienti mandano una domanda, ogni settimana una risposta scritta o a voce.
-- 🟡 C36. **La lettera di una cliente**: la storia vera di un capo comprato, mandata da lei, con il suo permesso.
-- 🟡 C37. ⭐ **Il perché di una parola**: ogni settimana una parola della moda (plissé, godet, trench) con origine, disegno e capo.
-- 🟡 C38. **Dieci minuti di storia**: mini serie sulle case di moda, un episodio breve alla settimana, da leggere o ascoltare.
+- ✅ C36. **La lettera di una cliente**: la storia vera di un capo comprato, mandata da lei, con il suo permesso.
+- ✅ C37. ⭐ **Il perché di una parola**: ogni settimana una parola della moda (plissé, godet, trench) con origine, disegno e capo.
+- ✅ C38. **Dieci minuti di storia**: mini serie sulle case di moda, un episodio breve alla settimana, da leggere o ascoltare.
 - ❔ C39. **Sondaggi negli articoli**: una domanda in mezzo al testo, con il risultato subito.
 
 **Sito, fiducia e ricerca**

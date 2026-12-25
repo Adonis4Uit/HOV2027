@@ -6909,6 +6909,18 @@
         "sun-rising": {
           "t": "Słońce i Ascendent",
           "s": "144 portrety: kim jesteś i jak Cię widzą."
+        },
+        "letters": {
+          "t": "Listy klientek",
+          "s": "Prawdziwe historie ubrań, które znalazły nowy dom."
+        },
+        "houses": {
+          "t": "Dziesięć domów, dziesięć historii",
+          "s": "Od Fortuny'ego do Mody Polskiej: do czytania albo do słuchania."
+        },
+        "words": {
+          "t": "Dlaczego to słowo",
+          "s": "Co tydzień jedno słowo mody, z rysunkiem i historią."
         }
       }
     },
@@ -9756,6 +9768,18 @@
       "sunRising": {
         "n": "Słońce i Ascendent",
         "d": "144 portrety: kim jesteś i jak Cię widzą."
+      },
+      "readerLetters": {
+        "n": "Listy klientek",
+        "d": "Prawdziwe historie ubrań, które znalazły nowy dom."
+      },
+      "fashionHouses": {
+        "n": "Dziesięć domów, dziesięć historii",
+        "d": "Od Fortuny'ego do Mody Polskiej: do czytania albo do słuchania."
+      },
+      "fashionWords": {
+        "n": "Dlaczego to słowo",
+        "d": "Co tydzień jedno słowo mody, z rysunkiem i historią."
       }
     },
     "next": "Co dalej"
@@ -21806,7 +21830,10 @@
     "moon": "Księżyc w znakach",
     "mars": "Mars w znakach",
     "mercury": "Merkury w znakach",
-    "sunRising": "Słońce i Ascendent"
+    "sunRising": "Słońce i Ascendent",
+    "letters": "Listy klientek",
+    "maisons": "Dziesięć domów, dziesięć historii",
+    "words": "Dlaczego to słowo"
   },
   "Flaws": {
     "kicker": "Bez niespodzianek",
@@ -21879,5 +21906,309 @@
       "article": "Do przeczytania w Journalu",
       "app": "Wejdź do HOV APP"
     }
+  },
+  "WordBook": {
+    "plisse": {
+      "w": "Plisa",
+      "m": "z francuskiego „plisser”, składać",
+      "s": "Za tym słowem stoi łacińskie „plicare”: to samo, z którego mamy „komplikować”. Plisa to tkanina złożona wiele razy i utrwalona ciepłem. W 1909 roku Mariano Fortuny opatentował w Paryżu jedwab o drobnych, nieregularnych plisach, a w 1993 roku Issey Miyake zaczął plisować gotowe ubrania.",
+      "l": "Rozchyl plisę palcami i puść: dobra wraca sama. Pod żelazko nie wkładaj jej nigdy."
+    },
+    "godet": {
+      "w": "Godet",
+      "m": "po francusku mały kubek",
+      "s": "Krawcowa wszywa w spódnicę trójkąt materiału i dół otwiera się jak kubek postawiony do góry dnem. Stąd nazwa. Dzięki godetom spódnica trzyma się bioder, a przy kostkach ma miejsce na krok. W latach trzydziestych suknie wieczorowe miały ich po kilkanaście.",
+      "l": "Rozłóż dół spódnicy na stole. Jeśli układa się w fale, a w szwach widać kliny, to godety."
+    },
+    "trench": {
+      "w": "Trencz",
+      "m": "po angielsku „okop”",
+      "s": "Płaszcz nosili brytyjscy oficerowie w okopach pierwszej wojny światowej. Każdy szczegół miał zadanie: pagony trzymały dystynkcje, klapa na ramieniu odprowadzała deszcz, a na pasku wisiały mapa i lornetka. Dwie londyńskie firmy do dziś spierają się, która uszyła go pierwsza.",
+      "l": "Policz: pagony, klapa na ramieniu, rozcięcie z tyłu, paski na mankietach. Im więcej, tym bliżej oryginału."
+    },
+    "raglan": {
+      "w": "Raglan",
+      "m": "rękaw nazwany od lorda",
+      "s": "Pierwszy baron Raglan stracił prawą rękę pod Waterloo. Rękaw, który nosi jego nazwisko, nie ma szwu na ramieniu: biegnie ukośnie od pachy aż do szyi, więc łatwiej go włożyć i swobodniej się w nim ruszać. Dlatego pokochali go później sportowcy.",
+      "l": "Szukaj ukośnego szwu od pachy do dekoltu. Raglan wybacza ramiona szersze i węższe niż rozmiar."
+    },
+    "cardigan": {
+      "w": "Kardigan",
+      "m": "sweter nazwany od hrabiego",
+      "s": "James Brudenell, siódmy hrabia Cardigan, dowodził w 1854 roku szarżą lekkiej brygady pod Bałakławą. Z jego nazwiskiem połączono dzierganą kamizelkę, którą nosili jego oficerowie. Kobiecy strój codzienny zrobiła z niej moda lat dwudziestych: podobno Chanel nie lubiła wkładać swetra przez głowę, bo psuł fryzurę.",
+      "l": "Obejrzyj listwę z guzikami: jeśli od spodu podszyto ją taśmą, sweter nie rozciągnie się z przodu."
+    },
+    "tailleur": {
+      "w": "Kostium",
+      "m": "z francuskiego „tailleur”: ten, kto kroi",
+      "s": "Przez wieki kobiety ubierały krawcowe, a mężczyzn krawcy. Pod koniec XIX wieku damy zaczęły zamawiać u męskich krawców żakiet i spódnicę z tej samej wełny, wygodne do jazdy konnej, podróży i miasta. Po polsku mówimy „kostium”, a Francja i Włochy zachowały nazwę rzemiosła.",
+      "l": "Ściśnij klapę i puść. Jeśli sprężynuje, w środku jest płótno, a nie klej: taki żakiet da się poprawiać latami."
+    },
+    "redingote": {
+      "w": "Redingot",
+      "m": "„riding coat” powiedziane po francusku",
+      "s": "W XVIII wieku Francuzi przejęli z Anglii płaszcz do konnej jazdy, a razem z nim słowo, które zapisali tak, jak je słyszeli. Z siodła redingot zszedł do salonu: dopasowany w talii, rozkloszowany u dołu, otwarty z przodu, żeby było widać suknię. Potem słowo wróciło do Anglii już jako francuskie.",
+      "l": "Talia zaznaczona cięciem, dół jak dzwon, brak paska. Najlepiej wygląda rozpięta, w ruchu."
+    },
+    "jabot": {
+      "w": "Żabot",
+      "m": "po francusku ptasie wole",
+      "s": "To słowo opisuje gołębia, który napina pierś. W XVII i XVIII wieku żabot nosili mężczyźni: koronka wystawała z rozcięcia koszuli i mówiła, ile kto może wydać. Kobiety przejęły go, gdy mężczyźni przeszli na krawat.",
+      "l": "Sprawdź, czy żabot się odpina. Dawniej prało się go osobno, a bluzkę można było nosić na dwa sposoby."
+    },
+    "bolero": {
+      "w": "Bolerko",
+      "m": "najpierw taniec, potem żakiet",
+      "s": "Bolero to hiszpański taniec z końca XVIII wieku. Tancerze nosili krótki, otwarty kaftanik, który kończył się nad talią i nie przeszkadzał w obrotach. Taniec dał nazwę ubraniu, a haft przypomina strój torreadora.",
+      "l": "Kończy się nad talią i zwykle się nie zapina. Wydłuża nogi, więc lubi spódnice i spodnie z wysokim stanem."
+    },
+    "tweed": {
+      "w": "Tweed",
+      "m": "podobno zwykła pomyłka w liście",
+      "s": "Szkoci mówili „tweel” na wełnę tkaną ukośnie. Około 1830 roku londyński kupiec miał przeczytać w liście „tweed” i pomyślał o rzece Tweed, która płynie przez tamtejsze miasteczka tkackie. Nazwa została. Barwy brano z krajobrazu: wrzos, mech, kamień, rdza.",
+      "l": "Spójrz z bliska: dobry tweed ma w jednej nitce kilka barw. Z daleka widzisz jedną, z bliska całe wrzosowisko."
+    },
+    "denim": {
+      "w": "Denim",
+      "m": "„serge de Nîmes”, serża z Nîmes",
+      "s": "Według najpopularniejszej wersji nazwa skraca francuskie „serge de Nîmes”, a „jeans” to angielski sposób na powiedzenie „Genua”, skąd wysyłano mocne bawełniane płótno. W 1873 roku krawiec Jacob Davis i kupiec Levi Strauss opatentowali w Ameryce miedziane nity na kieszeniach spodni roboczych.",
+      "l": "Odwiń nogawkę. Czysta krawędź z kolorową nitką to samodziałowy brzeg: tkanina powstała na wąskim, starym krośnie."
+    },
+    "decollete": {
+      "w": "Dekolt",
+      "m": "„bez kołnierza”",
+      "s": "Francuskie „décolleter” znaczy zdjąć kołnierz („collet”) i odsłonić szyję. Przez długi czas o głębokości dekoltu decydowała pora dnia: rano suknia sięgała szyi, wieczorem odsłaniała ramiona. We Włoszech tym samym słowem nazywa się także czółenka, które odsłaniają stopę.",
+      "l": "Włóż i pochyl się przed lustrem. Dobrze skrojony dekolt zostaje przy skórze, źle skrojony odstaje."
+    },
+    "houndstooth": {
+      "w": "Kurza stopka",
+      "m": "ten sam wzór, trzy zwierzęce nazwy",
+      "s": "Francuzi widzą w nim ślad kury, Anglicy ząb psa, a Polacy mówią też „pepitka”, od pseudonimu hiszpańskiej tancerki Pepity de Oliva, która w połowie XIX wieku zachwycała Europę. Wzór powstaje sam: cztery nitki jasne, cztery ciemne, na przemian, w tkaninie skośnej.",
+      "l": "Obejrzyj szwy: w starannie uszytym żakiecie wzór przechodzi przez szew i kieszeń bez przerwy."
+    },
+    "chiffon": {
+      "w": "Szyfon",
+      "m": "po francusku szmatka",
+      "s": "Jedna z najdelikatniejszych tkanin świata nazywa się „szmatka”. Francuskie „chiffon” to skrawek, coś zmiętego. Szyfon tka się z mocno skręconych nitek, dlatego jest lekki, trochę szorstki i przezroczysty. Dawniej był tylko z jedwabiu, a szwaczki przypinały go do bibułki, żeby nie uciekał spod igły.",
+      "l": "Szukaj szwu francuskiego: krawędź schowana w środku. Na szyfonie to znak cierpliwej ręki."
+    },
+    "dolman": {
+      "w": "Dolman",
+      "m": "z tureckiego „dolama”, okrycie",
+      "s": "Tureckie słowo trafiło do Węgier, a stamtąd do mundurów huzarów w całej Europie, także w Polsce. W XIX wieku damy okrywały się szerokim dolmanem, bo mieścił się na tiurniurze. Z tamtego kroju został nam rękaw: szeroki przy pasie, wąski przy nadgarstku, wycięty w jednym kawałku z tułowiem.",
+      "l": "Rozłóż ramiona: jeśli powstają skrzydła, to dolman. Pod płaszczem potrzebuje szerokich rękawów."
+    },
+    "moire": {
+      "w": "Mora",
+      "m": "jedwab, w którym widać wodę",
+      "s": "Francuskie „moire” to najpewniej angielskie „mohair”, które wcześniej przyszło z arabskiego. Wzoru nie ma w nitkach. Dwie warstwy prążkowanego jedwabiu przepuszcza się wilgotne pod ciężkim, gorącym walcem: prążki się spłaszczają i światło odbija się jak na falach.",
+      "l": "Kropla wody może skasować wzór na zawsze. Mora chodzi tylko do pralni chemicznej i nie lubi deszczu."
+    },
+    "corset": {
+      "w": "Gorset",
+      "m": "„małe ciało”",
+      "s": "Stare francuskie „cors” to ciało, a „corset” jego zdrobnienie: drugie, mniejsze ciało nałożone na własne. Usztywniały go fiszbiny z rogowych płyt wieloryba, a potem stal. Na początku XX wieku zaczął znikać: część projektantów szyła już suknie, które wisiały na ramionach, a nie na talii.",
+      "l": "W sukni balowej poszukaj wewnętrznego paska w talii. To on trzyma górę, dzięki niemu nic nie zjeżdża."
+    },
+    "kimono": {
+      "w": "Kimono",
+      "m": "po japońsku „rzecz do noszenia”",
+      "s": "„Ki” to nosić, „mono” to rzecz. Szyje się je z jednej wąskiej beli, z prostych prostokątów, prawie bez odpadów, a do prania dawniej rozpruwano i zszywano od nowa. Paryż odkrył je na początku XX wieku i zakochał się w szerokim rękawie bez szwu na ramieniu.",
+      "l": "Lewa poła zawsze na prawą, u wszystkich. Odwrotnie w Japonii ubiera się tylko zmarłych."
+    },
+    "smoking": {
+      "w": "Smoking",
+      "m": "marynarka do palenia",
+      "s": "W wiktoriańskich domach panowie wkładali po kolacji „smoking jacket”, żeby dym nie wszedł we frak. Anglicy mówią dziś „dinner jacket”, Amerykanie „tuxedo”, od klubu Tuxedo Park pod Nowym Jorkiem, a słowo „smoking” zostało na kontynencie. W 1966 roku Yves Saint Laurent uszył smoking dla kobiety.",
+      "l": "Klapy z satyny lub rypsu i jeden lampas na nogawce. Dwa lampasy to już frak."
+    },
+    "sequin": {
+      "w": "Cekin",
+      "m": "dawniej złota moneta",
+      "s": "Wenecka mennica nazywała się Zecca, od arabskiego „sikka”, stempla do bicia monet, a jej złoty dukat „zecchino”. Kobiety naszywały monety na ubrania: tak najbezpieczniej było nosić majątek. Z „zecchino” są polski cekin i angielski „sequin”. Włosi wybrali francuskie „paillette”, małą słomkę.",
+      "l": "Przejedź dłonią w obie strony i zajrzyj od lewej: cekiny przyszyte ręcznie mają nitkę zawiązaną co kilka sztuk."
+    }
+  },
+  "HouseBook": {
+    "fortuny": {
+      "t": "Fortuny",
+      "s": "Suknia, którą zwijano jak sznur",
+      "y": "Wenecja, od 1907",
+      "p1": "Mariano Fortuny urodził się w Grenadzie, a mieszkał w Wenecji, w wielkim gotyckim pałacu pełnym tkanin, lamp i makiet teatru. Malował, fotografował, wymyślał oświetlenie sceny. Suknie były jednym z wielu jego zajęć i przeżyły wszystkie inne.",
+      "p2": "Najsłynniejsza nazywa się Delphos, jak posąg woźnicy z Delf. To prosta tuba z jedwabiu w setkach drobnych, nierównych plis, bez gorsetu i bez podszewki. Patent z 1909 roku nosi jego nazwisko, ale na zachowanym egzemplarzu dopisał ręką, że wynalazczynią jest Henriette Nigrin, kobieta jego życia.",
+      "p3": "Jak powstawały te plisy, do końca nie wiadomo. Suknię zwijało się mokrą jak sznur i chowało w okrągłym pudełku, żeby niczego nie straciła. Wzdłuż boków szły paciorki ze szkła z Murano: ozdoba i jednocześnie obciążnik, dzięki któremu jedwab spływał.",
+      "p4": "Początkowo nosiło się ją w domu, przy gościach, bo na ulicę była zbyt bliska ciała. Potem wyszła na scenę i do teatru. Proust wpisał suknie Fortuny'ego do swojej powieści, a dziś wiszą w muzeach i wciąż wyglądają na uszyte wczoraj.",
+      "l": "Plisowanego jedwabiu nie wieszaj. Zwiń go luźno w rulon i połóż do pudełka: tak odpoczywają także współczesne plisy."
+    },
+    "lanvin": {
+      "t": "Lanvin",
+      "s": "Matka, która ubierała córkę",
+      "y": "Paryż, od 1889",
+      "p1": "Jeanne Lanvin była najstarsza z jedenaściorga dzieci i zaczęła pracę jako trzynastolatka, u modystki. Roznosiła kapelusze po Paryżu i biegła za omnibusem, żeby zaoszczędzić na bilecie. W 1889 roku miała już własną pracownię kapeluszy.",
+      "p2": "W 1897 roku urodziła się jej córka, Marguerite. Jeanne szyła dla niej sukienki tak ładne, że klientki pytały nie o kapelusz, tylko o ubranko z wystawy. Tak powstał dział dziecięcy, a zaraz po nim suknie dla matek: po raz pierwszy obie mogły ubrać się w tym samym domu.",
+      "p3": "W latach dwudziestych, kiedy wszyscy szyli prosto i krótko, ona proponowała „robe de style”: talię opuszczoną i spódnicę szeroką jak na dworze. Miała własną farbiarnię pod Paryżem i kolor, który nosi jej imię: błękit zobaczony na obrazach Fra Angelica.",
+      "p4": "Perfumy Arpège podarowała Marguerite na trzydzieste urodziny. Na flakonie są one dwie: matka i dziecko, które trzymają się za ręce, w strojach na bal. Dom nosi ten znak do dziś.",
+      "l": "Spójrz na haft od lewej strony. Równe, krótkie nitki bez długich przeskoków mówią o pracowni, a nie o fabryce."
+    },
+    "vionnet": {
+      "t": "Vionnet",
+      "s": "Kobieta, która obróciła materiał",
+      "y": "Paryż, 1912–1939",
+      "p1": "Madeleine Vionnet poszła do pracowni krawieckiej jako jedenastolatka. Uczyła się w Paryżu i w Londynie, a w 1912 roku otworzyła własny dom. Gorsetu nie lubiła: mówiła, że suknia ma iść za ciałem, a nie odwrotnie.",
+      "p2": "Jej odkrycie da się pokazać na chusteczce. Pociągnij ją wzdłuż boku: prawie nie ustąpi. Pociągnij po przekątnej: rozciąga się i układa. Vionnet kroiła całe suknie właśnie tak, ze skosu, i dlatego opływały ciało bez zaszewek i zapięć.",
+      "p3": "Nie rysowała. Upinała materiał na drewnianej lalce wysokiej na osiemdziesiąt centymetrów, a potem powiększała formę. Żeby bronić się przed kopiami, fotografowała każdy model z trzech stron, a na metce zostawiała odcisk własnego kciuka.",
+      "p4": "W jej domu przy avenue Montaigne pracowało ponad tysiąc osób. Miały płatne urlopy, stołówkę, lekarza i krzesła z oparciem zamiast stołków, zanim nakazało to prawo. Zamknęła w 1939 roku. Żyła dziewięćdziesiąt osiem lat, a projektanci do dziś rozkładają jej suknie na stole, żeby zrozumieć, jak są zrobione.",
+      "l": "Suknię ze skosu przechowuj na leżąco. Na wieszaku wydłuży się pod własnym ciężarem, zwykle krzywo."
+    },
+    "chanel": {
+      "t": "Chanel",
+      "s": "Z bielizny na wybrzeże",
+      "y": "Paryż i Deauville, od 1910",
+      "p1": "Gabrielle Chanel po śmierci matki wychowała się w klasztornym sierocińcu w Aubazine. Tam nauczyła się szyć i tam zobaczyła to, co wróci w jej ubraniach: czerń, biel, prostą linię. W 1910 roku zaczęła od kapeluszy przy rue Cambon.",
+      "p2": "W Deauville, nad morzem, zaczęła szyć z dżerseju. Dzianina uchodziła za materiał na męską bieliznę, była tania i miękka. Ona zrobiła z niej żakiety i spódnice, w których można było chodzić, siadać na piasku i wkładać ręce do kieszeni.",
+      "p3": "W 1926 roku amerykański „Vogue” narysował jej prostą czarną sukienkę i porównał ją do Forda: miała pasować wszystkim. Do tej pory czerń kojarzyła się głównie z żałobą i ze służbą. W czasie wojny zamknęła dom, a jej związki z okupantem do dziś budzą spory.",
+      "p4": "Wróciła w 1954 roku, po siedemdziesiątce. Paryż przyjął ją chłodno, Ameryka z zachwytem. Tweedowy żakiet z tamtych lat ma w dolnym brzegu mały łańcuszek: nie widać go, ale to on sprawia, że wszystko leży prosto.",
+      "l": "Zajrzyj do dolnego brzegu dobrego żakietu: łańcuszek, taśma ołowiana albo podwójny materiał robią tę samą pracę."
+    },
+    "schiaparelli": {
+      "t": "Schiaparelli",
+      "s": "Kokarda, której nie ma",
+      "y": "Paryż, 1927–1954",
+      "p1": "Elsa Schiaparelli urodziła się w Rzymie, w rodzinie uczonych: jej stryj Giovanni opisał kanały na Marsie. Szyć nie umiała i nigdy się tego nie wstydziła. Miała za to pomysły, a pierwszy z nich był żartem.",
+      "p2": "W 1927 roku włożyła czarny sweter z białą kokardą pod szyją. Kokardy nie było: to był wzór zrobiony na drutach przez ormiańską dziewiarkę. Na obiedzie poproszono ją od razu o czterdzieści takich samych.",
+      "p3": "Potem przyszli przyjaciele: Dalí namalował homara na jej wieczorowej sukni, a but trafił na głowę jako kapelusz. Suwaki, które inni chowali, ona barwiła i wystawiała na wierzch. Guziki miały kształt akrobatów, cukierków i owadów.",
+      "p4": "Jej kolor to ostry róż, który nazwała „shocking”. Lubiła też niebo: kolekcja z 1938 roku miała znaki zodiaku haftowane złotem. Zamknęła dom w 1954 roku, a jej wspomnienia noszą tytuł „Shocking Life”.",
+      "l": "Zacznij od guzików. Nietypowe, ciężkie, przyszyte na nóżce potrafią powiedzieć o ubraniu więcej niż metka."
+    },
+    "balenciaga": {
+      "t": "Balenciaga",
+      "s": "Powietrze między ciałem a suknią",
+      "y": "San Sebastián i Paryż, 1917–1968",
+      "p1": "Cristóbal Balenciaga pochodził z Getarii, baskijskiego portu. Ojciec wypływał w morze, matka szyła dla letników. Jako chłopiec miał powiedzieć pewnej markizie, że podziwia jej suknię i umiałby zrobić taką samą. Dała mu materiał.",
+      "p2": "Po otwarciu pracowni w Hiszpanii przyjechał w 1937 roku do Paryża, uciekając przed wojną domową. Umiał to, czego nie umiało wielu wielkich: skroić, upiąć i uszyć suknię własnymi rękami, od początku do końca. Christian Dior nazywał go mistrzem ich wszystkich.",
+      "p3": "Kiedy inni ściskali talię, on ją uwalniał. Tunika, suknia worek z 1957 roku, baby doll z 1958: ubranie dotyka karku i bioder, a między nimi jest powietrze. Rękawy skracał do trzech czwartych, bo nadgarstek uważał za piękny i potrzebny bransoletkom.",
+      "p4": "Prasy unikał, wywiadów prawie nie udzielał. W 1968 roku, gdy moda wyszła na ulicę, zamknął dom, prawie nie uprzedzając klientek. Mówi się, że jedna z nich na wieść o tym przez trzy dni nie wyszła z pokoju.",
+      "l": "Płaszcz oceniaj od tyłu. Jeśli kołnierz lekko odstaje od karku, a plecy opadają jednym łukiem, ktoś naprawdę umiał kroić."
+    },
+    "dior": {
+      "t": "Dior",
+      "s": "Gwiazda znaleziona na chodniku",
+      "y": "Paryż, od 1946",
+      "p1": "Christian Dior dorastał w różowym domu z ogrodem nad morzem, w Granville. Wierzył w znaki: na kiermaszu wróżka powiedziała mu, że kobiety przyniosą mu szczęście. Prowadził galerię sztuki, zbankrutował, potem rysował kapelusze i suknie dla innych.",
+      "p2": "W 1946 roku wahał się, czy przyjąć pieniądze na własny dom. Na chodniku w Paryżu potknął się o metalową gwiazdę, która odpadła od powozu. Wziął ją za odpowiedź, schował do kieszeni i powiedział tak. Gwiazda należy do domu do dziś.",
+      "p3": "Dwunastego lutego 1947 roku pokazał ramiona łagodne, talię wąską i spódnice szerokie jak odwrócone kwiaty. Po latach kartek na materiał jedna taka spódnica potrafiła pochłonąć kilkanaście metrów. Amerykańska redaktorka nazwała to „new look” i tak zostało. Byli tacy, którzy na ulicy protestowali.",
+      "p4": "Przed każdym pokazem prosił o radę swoją wróżkę, a w brzeg jednej z sukien kazał wszyć gałązkę konwalii. Zmarł nagle w 1957 roku, we Włoszech. Pracownię prowadził zaledwie dziesięć lat. Zastąpił go asystent, dwudziestojednoletni Yves Saint Laurent.",
+      "l": "Suknie z lat pięćdziesiątych stoją dzięki temu, co w środku: tiul, płótno, pasek w talii. Nie wycinaj go, nawet gdy przeszkadza."
+    },
+    "modapolska": {
+      "t": "Moda Polska",
+      "s": "Turban na gruzach",
+      "y": "Warszawa, 1958–1998",
+      "p1": "Po wojnie Warszawa leżała w gruzach, a Jadwiga Grabowska otworzyła w niej sklep z modą. Nazwała go „Feniks”, jak ptaka, który wstaje z popiołów. Nosiła turban i ciężką biżuterię, znała Paryż i nie zamierzała obniżać wymagań tylko dlatego, że wokół brakowało wszystkiego.",
+      "p2": "W 1958 roku powstała państwowa Moda Polska, a ona została jej szefową artystyczną. Jeździła na pokazy do Paryża i przywoziła stamtąd linię, proporcje, czasem kawałek materiału. W kraju, w którym na półkach leżało to samo, można było kupić płaszcz naprawdę skrojony.",
+      "p3": "Znakiem firmy była jaskółka. Razem z Grabowską i po niej projektowali między innymi Jerzy Antkowiak, Magda Ignar, Kalina Paroll i Irena Biegańska. Pokazy przyciągały tłumy, a krawcowe z całej Polski przerysowywały fasony do zeszytów i szyły je w domu, z czego się dało.",
+      "p4": "Firma nie przetrwała wolnego rynku i zniknęła w 1998 roku. Zostały ubrania: w szafach babć, na targach, w sklepach vintage. To jeden z powodów, dla których warto w Polsce zaglądać do cudzych szaf.",
+      "l": "Szukaj metki z jaskółką. Wełny z tamtych lat bywają lepsze niż dzisiejsze, a podszewkę zawsze można wymienić."
+    },
+    "pucci": {
+      "t": "Pucci",
+      "s": "Markiz, który zaczął od nart",
+      "y": "Florencja i Capri, od 1947",
+      "p1": "Emilio Pucci był florenckim markizem, lotnikiem i narciarzem. W 1947 roku na stoku w Zermatt sfotografowano strój, który zaprojektował dla przyjaciółki: wąskie spodnie i kurtkę z kapturem, wygodne i piękne. Amerykańskie pismo „Harper's Bazaar” zapytało, kto to uszył. Odpowiedział: ja.",
+      "p2": "Otworzył butik na Capri i ubierał wakacje: spodnie do łydki, koszule wiązane w talii, chusty w kolorach morza, bugenwilli i cytryn. Moda z Paryża była wtedy sztywna. Jego sukienka z jedwabnego dżerseju ważyła prawie nic i mieściła się w torebce.",
+      "p3": "Wzory brał zewsząd: z chorągwi sieneńskiego Palio, z mozaik, z batików Bali. Spirale i fale trzymał w ryzach cienką czarną linią, a między kolorami ukrywał podpis: „Emilio”.",
+      "p4": "W 1965 roku ubrał stewardesy linii Braniff, z przezroczystym hełmem chroniącym fryzurę przed wiatrem. W 1971 roku załoga Apollo 15 zabrała na Księżyc naszywkę według jego projektu: trzy stylizowane ptaki nad kraterami.",
+      "l": "We wzorze z epoki poszukaj małego podpisu „Emilio”, powtórzonego wiele razy. Jeśli go nie ma, wzór tylko go naśladuje."
+    },
+    "saintlaurent": {
+      "t": "Saint Laurent",
+      "s": "Męska szafa, kobiece ramiona",
+      "y": "Paryż, od 1961",
+      "p1": "Yves Saint Laurent urodził się w Oranie, w Algierii, i jako chłopiec wycinał z papieru lalki z całą garderobą. W wieku dwudziestu jeden lat odziedziczył dom Diora, trzy lata później go stracił. W 1961 roku otworzył własny, razem z Pierre'em Bergé.",
+      "p2": "Brał ubrania mężczyzn i kroił je na kobietę: kurtkę marynarską, trencz, saharianę, kombinezon. W 1966 roku pokazał smoking. Klientki kupowały go ostrożnie, a niejedna restauracja nie wpuszczała kobiet w spodniach. Dziś to jego najsłynniejszy pomysł.",
+      "p3": "W tym samym roku otworzył Rive Gauche, butik z gotowymi ubraniami na lewym brzegu Sekwany. Wielki projektant szył dla klientek, które nie miały czasu na trzy przymiarki ani pieniędzy na suknię z pracowni. Pierwszego dnia ustawiła się kolejka.",
+      "p4": "W 1971 roku pokazał kolekcję zainspirowaną latami czterdziestymi, turbanami i butami, które przyjaciółki, wśród nich Paloma Picasso, wynajdowały na pchlim targu. Prasa się oburzyła, ulica ją przyjęła. Od tamtej chwili stare ubrania przestały być tylko stare.",
+      "l": "Przymierz męską marynarkę: jeśli leżą ramiona, resztę zrobi krawcowa. Jeśli nie leżą, odłóż ją."
+    }
+  },
+  "WordWhy": {
+    "metaTitle": "Dlaczego to słowo",
+    "metaDescription": "Co tydzień jedno słowo mody: skąd przyszło, co znaczy i po czym poznać je na ubraniu.",
+    "title": "Dlaczego to słowo",
+    "lead": "Co tydzień jedno słowo mody: skąd przyszło i po czym poznać je na ubraniu.",
+    "week": "Słowo tygodnia",
+    "look": "Na co patrzeć",
+    "shop": "Szukaj w sklepie",
+    "next": "Następne słowo",
+    "all": "Wszystkie słowa",
+    "this": "w tym tygodniu",
+    "read": "Przeczytaj, dlaczego"
+  },
+  "HouseStories": {
+    "metaTitle": "Dziesięć domów mody, dziesięć historii",
+    "metaDescription": "Od Fortuny'ego do Mody Polskiej: krótkie historie domów mody, do czytania albo do słuchania.",
+    "title": "Dziesięć domów, dziesięć historii",
+    "lead": "Kto wymyślił to, co nosimy. Każda historia mieści się w jednej herbacie: do czytania albo do słuchania.",
+    "week": "Historia tygodnia",
+    "min": "{n, plural, one {# minuta} few {# minuty} other {# minut}}",
+    "open": "Czytaj lub słuchaj",
+    "others": "Pozostałe domy",
+    "listen": "Posłuchaj",
+    "pause": "Pauza",
+    "go": "Słuchaj dalej",
+    "stop": "Zatrzymaj",
+    "look": "Na co patrzeć",
+    "next": "Następna historia",
+    "all": "Wszystkie domy",
+    "shop": "Szukaj w sklepie",
+    "note": "House of Venus nie jest związany z tymi domami. Rysunki są nasze, historie też."
+  },
+  "ReaderLetters": {
+    "metaTitle": "Listy klientek",
+    "metaDescription": "Prawdziwe historie ubrań, które znalazły nowy dom, opowiedziane przez osoby, które je noszą.",
+    "title": "Listy klientek",
+    "lead": "Prawdziwe historie ubrań, które znalazły nowy dom, opowiedziane przez osoby, które je noszą.",
+    "writeIt": "Napisz swój list",
+    "none": "Pierwszy list czeka na Ciebie",
+    "noneX": "Gdzie nosisz swoją rzecz, kto Cię o nią zapytał, co przypomina. Wystarczy kilka zdań.",
+    "translated": "Przetłumaczone z oryginału",
+    "original": "Pokaż oryginał",
+    "back": "Pokaż tłumaczenie",
+    "reply": "Odpowiedź House of Venus",
+    "piece": "Zobacz rzecz",
+    "anon": "Klientka",
+    "formT": "Opowiedz nam o swojej rzeczy",
+    "formX": "Czytamy każdy list, zanim się ukaże. Nic nie wychodzi bez Twojej zgody.",
+    "signIn": "Aby napisać list, zaloguj się.",
+    "login": "Zaloguj się",
+    "which": "O której rzeczy?",
+    "noPiece": "Bez konkretnej rzeczy",
+    "yours": "Twój list",
+    "ph": "Kiedy włożyłam ją pierwszy raz…",
+    "name": "Podpis",
+    "namePh": "Imię, bez nazwiska",
+    "sign": "Znak",
+    "noSign": "Nie pokazuj",
+    "photo": "Zdjęcie, jeśli chcesz",
+    "photoX": "Ty w swojej rzeczy albo sama rzecz. Pokaż tylko osoby, które się zgodziły.",
+    "noPhoto": "Usuń zdjęcie",
+    "ok": "Zgadzam się, żeby House of Venus opublikował ten list i zdjęcie w Journalu, z moim imieniem i znakiem. Zgodę mogę cofnąć w każdej chwili.",
+    "send": "Wyślij list",
+    "busy": "Wysyłam…",
+    "sentT": "Dziękujemy, list dotarł",
+    "sentX": "Przeczytamy go i damy Ci znać, gdy się ukaże.",
+    "short": "Napisz jeszcze kilka słów: potrzeba co najmniej 40 znaków.",
+    "many": "W tym tygodniu przyszły już trzy Twoje listy. Wróć za kilka dni.",
+    "error": "List nie wyszedł. Tekst jest tutaj: spróbuj jeszcze raz za chwilę.",
+    "photoErr": "Zdjęcie się nie wgrało. Spróbuj innego.",
+    "mine": "Twoje listy",
+    "st": {
+      "new": "Czytamy go",
+      "published": "W Journalu",
+      "hidden": "Nieopublikowany"
+    },
+    "del": "Usuń list",
+    "delSure": "Na pewno usunąć?",
+    "all": "Czytaj listy"
   }
 }

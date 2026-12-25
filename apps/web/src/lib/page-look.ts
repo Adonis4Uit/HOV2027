@@ -15,7 +15,7 @@ export const TILE_HREF = {
   moonSign: "/astrology/moon", returns: "/astrology/returns", lilith: "/astrology/lilith", chinese: "/astrology/chinese", pet: "/astrology/pet", starMap: "/astrology/star-map", flower: "/astrology/flower",
   tonight: "/astrology/tonight", jupiter: "/astrology/jupiter", ruler: "/astrology/ruler", emptyHouses: "/astrology/empty-houses", sidereal: "/astrology/sidereal", transitDiary: "/astrology/diary", venusChapter: "/venus/chapter", goddesses: "/venus/goddesses", seasonChange: "/venus/season", sunRising: "/astrology/sun-rising", matrixFive: "/matrix/five", dayWhen: "/numerology/day-when", court: "/tarot/court", yearCards: "/tarot/year", buyOrNot: "/tarot/buy", oneLine: "/astrology/one-line", feast: "/venus/feast", venusMars: "/venus/mars", lifeLine: "/astrology/life-line", myMercury: "/astrology/mercury", myMars: "/astrology/mars", uniform: "/venus/uniform", work: "/venus/work", mother: "/venus/mother", cabin: "/venus/cabin", guest: "/venus/guest", styles: "/venus/styles",
   numerology: "/numerology", matrix: "/matrix", energies: "/matrix/energy", tarot: "/tarot", numbers: "/numbers", calculators: "/calculators", reports: "/reports", readings: "/readings",
-  stains: "/care/stains", vintageNear: "/journal/vintage", paths: "/journal/paths", weekQuestion: "/salon/question",
+  stains: "/care/stains", vintageNear: "/journal/vintage", paths: "/journal/paths", fashionWords: "/journal/words", fashionHouses: "/journal/houses", readerLetters: "/journal/letters", weekQuestion: "/salon/question",
   journal: "/journal", zine: "/zine", podcast: "/podcast", salon: "/salon", members: "/salon/members", social: "/social", atelier: "/atelier", about: "/about", help: "/help", shipping: "/shipping", documents: "/documents", extra: "/extra", news: "/whats-new", account: "/account",
 } as const;
 export type TileKey = keyof typeof TILE_HREF;
@@ -56,7 +56,7 @@ export const NEXT_DEFAULT = {
   calculators: ["passport", "matrix", "numerology", "reports"],
   readings: ["reports", "passport", "tarot", "matrix"],
   reports: ["readings", "passport", "matrix", "horoscope"],
-  journal: ["paths", "vintageNear", "zine", "salon"],
+  journal: ["fashionWords", "fashionHouses", "readerLetters", "paths"],
   zine: ["journal", "icons", "social", "salon"],
   podcast: ["journal", "zine", "horoscope", "tarot"],
   salon: ["weekQuestion", "looks", "journal", "passport"],

@@ -8,7 +8,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 type Req = { id: string; kind: "delete" | "correct" | "question"; note: string | null; status: "open" | "done" | "declined"; reply: string | null; created_at: string };
 /** Everything a member owns in the database: [table, column that points at them]. Read with their own rights (RLS). */
 const OWN: [string, string][] = [
-  ["profiles", "id"], ["orders", "user_id"], ["readings", "user_id"], ["saved_charts", "user_id"], ["wishlist", "user_id"],
+  ["profiles", "id"], ["orders", "user_id"], ["piece_questions", "user_id"], ["reader_letters", "user_id"], ["contact_messages", "user_id"], ["readings", "user_id"], ["saved_charts", "user_id"], ["wishlist", "user_id"],
   ["notifications", "user_id"], ["house_requests", "user_id"], ["piece_holds", "user_id"], ["piece_hold_log", "user_id"],
   ["reviews", "author_id"], ["forum_threads", "author_id"], ["forum_posts", "author_id"], ["wall_posts", "author_id"],
   ["direct_messages", "sender_id"], ["salon_likes", "user_id"], ["app_orders", "user_id"], ["app_saves", "user_id"],

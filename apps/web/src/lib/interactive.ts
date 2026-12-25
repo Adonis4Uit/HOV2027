@@ -178,6 +178,9 @@ stainAid|tool|choose tap|journal|care care-stains app-stains
 weekQuestion|tool|type|journal|salon week-question app-question app
 vintageNear|tool|choose live|journal|journal vintage-near app-vintage
 readingPaths|tool|tap|journal|journal article reading-paths app-paths
+wordWhy|tool|tap|journal|journal fashion-words app-words
+houseStories|tool|tap audio|journal|journal fashion-houses app-houses
+readerLetters|tool|type|journal|journal reader-letters app-letters
 cameTrue|tool|choose type|tarot|reading-after app-after tarot#table app-oracle#tarot
 rightQuestion|tool|type live|tarot|tarot#question app-oracle#question
 seasonSpread|3d tool|tap type|tarot|season-spread app-season

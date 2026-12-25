@@ -12,6 +12,9 @@ import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { ZineBand } from "@/components/zine/ZineBand";
 import { Glossary } from "@/components/journal/Glossary";
+import { JournalWeekStrip } from "@/components/journal/JournalWeekStrip";
+import { publishedLetters } from "@/lib/reader-letters";
+import { houseOfWeek, wordOfWeek } from "@/lib/why";
 import { JournalDoors } from "@/components/journal/JournalDoors";
 import { pageOn } from "@/lib/places";
 import { pathsFor } from "@/lib/reading-paths";
@@ -117,6 +120,8 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
           </aside>
         </section>
       )}
+
+      <JournalWeekStrip word={pageOn("/journal/words", stgs.features, stgs.placeOff) ? wordOfWeek(stgs.journalWeek) : null} house={pageOn("/journal/houses", stgs.features, stgs.placeOff) ? houseOfWeek(stgs.journalWeek) : null} letters={pageOn("/journal/letters", stgs.features, stgs.placeOff) ? await publishedLetters(locale) : null} />
 
       <JournalDoors paths={pageOn("/journal/paths", stgs.features, stgs.placeOff) ? await pathsFor(stgs.readingPaths, locale) : []} near={pageOn("/journal/vintage", stgs.features, stgs.placeOff)} img={marketCover} />
 

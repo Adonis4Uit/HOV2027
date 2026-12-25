@@ -5,6 +5,7 @@ import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look
 import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
 import { normalizeCampaigns, type Campaign } from "./campaigns";
 import { normalizeWeekQuestions, type WeekQuestions } from "./week-question";
+import { normalizeJournalWeek, type JournalWeek } from "./why";
 import { normalizeVintage, type VintagePlaces } from "./vintage-places";
 import { normalizeReadingPaths, type ReadingPaths } from "./reading-paths-set";
 import { normalizePageLook, PAGE_LOOK_DEFAULT, type PageLook } from "./page-look";
@@ -212,6 +213,7 @@ export type SiteSettings = {
   /** The entrance page for Instagram (/links). */ linksPage: LinksPage;
   /** Vintage near you: hidden, corrected and added places (Admin › Journal). */ vintagePlaces: VintagePlaces;
   /** The reading paths of the Journal; null = the ones of the house (Admin › Journal). */ readingPaths: ReadingPaths;
+  /** The word and the story of the week; null = a new one every Monday (Admin › Journal). */ journalWeek: JournalWeek;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -288,6 +290,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   linksPage: LINKS_DEFAULT,
   vintagePlaces: { off: [], own: [] },
   readingPaths: { list: null },
+  journalWeek: { word: null, house: null },
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
 
@@ -319,6 +322,7 @@ async function readSettings(): Promise<SiteSettings> {
       linksPage: normalizeLinks(m.links_page),
       vintagePlaces: normalizeVintage(m.vintage_places),
       readingPaths: normalizeReadingPaths(m.reading_paths),
+      journalWeek: normalizeJournalWeek(m.journal_week),
       paymentMethods: normalizeMethods(m.payment_methods),
       nav: Array.isArray(m.nav) && m.nav.length ? readNav(m.nav as NavItem[]) : NAV_DEFAULT,
       navExtra: Array.isArray(m.nav_extra) && m.nav_extra.length ? (m.nav_extra as NavItem[]) : NAV_EXTRA_DEFAULT,

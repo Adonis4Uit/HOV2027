@@ -6909,6 +6909,18 @@
         "sun-rising": {
           "t": "Sun and Ascendant",
           "s": "144 portraits: who you are and how you are seen."
+        },
+        "letters": {
+          "t": "Letters from clients",
+          "s": "True stories of garments that found a new home."
+        },
+        "houses": {
+          "t": "Ten houses, ten stories",
+          "s": "From Fortuny to Moda Polska: to read or to listen to."
+        },
+        "words": {
+          "t": "Why this word",
+          "s": "One fashion word a week, with a drawing and its story."
         }
       }
     },
@@ -9756,6 +9768,18 @@
       "sunRising": {
         "n": "Sun and Ascendant",
         "d": "144 portraits: who you are and how you are seen."
+      },
+      "readerLetters": {
+        "n": "Letters from clients",
+        "d": "True stories of garments that found a new home."
+      },
+      "fashionHouses": {
+        "n": "Ten houses, ten stories",
+        "d": "From Fortuny to Moda Polska: to read or to listen to."
+      },
+      "fashionWords": {
+        "n": "Why this word",
+        "d": "One fashion word a week, with a drawing and its story."
       }
     },
     "next": "Go on from here"
@@ -21806,7 +21830,10 @@
     "moon": "Moon signs",
     "mars": "Mars signs",
     "mercury": "Mercury signs",
-    "sunRising": "Sun and Ascendant"
+    "sunRising": "Sun and Ascendant",
+    "letters": "Letters from clients",
+    "maisons": "Ten houses, ten stories",
+    "words": "Why this word"
   },
   "Flaws": {
     "kicker": "No surprises",
@@ -21879,5 +21906,309 @@
       "article": "To read in the Journal",
       "app": "Enter the HOV APP"
     }
+  },
+  "WordBook": {
+    "plisse": {
+      "w": "Pleat",
+      "m": "from the French «plisser», to fold",
+      "s": "Behind it stands the Latin «plicare», the same root as «complicate». A pleat is cloth folded many times and fixed with heat. In 1909 Mariano Fortuny patented in Paris a silk with fine, uneven pleats; in 1993 Issey Miyake began to pleat clothes that were already sewn.",
+      "l": "Open a pleat with your fingers and let go: a good one closes by itself. Never put it under an iron."
+    },
+    "godet": {
+      "w": "Godet",
+      "m": "in French, a small cup",
+      "s": "The seamstress sews a triangle of cloth into a skirt and the hem opens like a cup turned upside down. Hence the name. With godets a skirt stays close to the hips and still has room for a step at the ankles. Evening gowns of the thirties had a dozen or more.",
+      "l": "Lay the hem flat on a table. If it falls in waves and you see wedges in the seams, those are godets."
+    },
+    "trench": {
+      "w": "Trench coat",
+      "m": "it means exactly that: a trench",
+      "s": "British officers wore it in the trenches of the First World War. Every detail had a job: the shoulder straps held the rank, the flap on the shoulder let the rain run off, the belt carried map and field glasses. Two London houses still argue about who made it first.",
+      "l": "Count them: shoulder straps, storm flap, back vent, straps at the cuffs. The more there are, the closer to the original."
+    },
+    "raglan": {
+      "w": "Raglan",
+      "m": "a sleeve named after a lord",
+      "s": "The first Baron Raglan lost his right arm at Waterloo. The sleeve that bears his name has no seam on the shoulder: it runs slantwise from the armpit to the neck, so it is easier to put on and freer to move in. That is why athletes later loved it.",
+      "l": "Look for a slanting seam from the armpit to the neckline. A raglan forgives shoulders wider or narrower than the size."
+    },
+    "cardigan": {
+      "w": "Cardigan",
+      "m": "a knit named after an earl",
+      "s": "James Brudenell, seventh Earl of Cardigan, led the charge of the Light Brigade at Balaclava in 1854. His name was given to the knitted waistcoat worn by his officers. It was the fashion of the twenties that turned it into everyday dress for women: they say Chanel disliked pulling a jumper over her head because it spoiled her hair.",
+      "l": "Look at the button band: if there is a ribbon sewn behind it, the front will not stretch."
+    },
+    "tailleur": {
+      "w": "Tailored suit",
+      "m": "in French «tailleur», the one who cuts",
+      "s": "For centuries women were dressed by dressmakers and men by tailors. At the end of the nineteenth century ladies began to order from men's tailors a jacket and skirt in the same wool, good for riding, travelling and the city. English kept the craft in the name too: tailor-made.",
+      "l": "Pinch the lapel and let go. If it springs back there is canvas inside, not glue: a jacket like that can be altered for years."
+    },
+    "redingote": {
+      "w": "Redingote",
+      "m": "«riding coat», said with a French accent",
+      "s": "In the eighteenth century the French took from England a coat for riding, and with it a word they wrote as they heard it. From the saddle the redingote moved to the drawing room: fitted at the waist, full below, open in front to show the dress. Then the word went back to England, by now as a French one.",
+      "l": "A waist drawn by the cut, a bell below, no belt. It looks best open, in movement."
+    },
+    "jabot": {
+      "w": "Jabot",
+      "m": "in French, the crop of a bird",
+      "s": "The word describes a pigeon puffing out its chest. In the seventeenth and eighteenth centuries it was worn by men: lace spilled from the opening of the shirt and told everybody how much its owner could spend. Women took it over when men moved on to the tie.",
+      "l": "See whether it comes off. It used to be washed separately, and the blouse could be worn in two ways."
+    },
+    "bolero": {
+      "w": "Bolero",
+      "m": "first a dance, then a jacket",
+      "s": "The bolero is a Spanish dance of the late eighteenth century. The dancers wore a short open jacket that ended above the waist and did not get in the way of a turn. The dance gave its name to the garment, and the embroidery recalls the bullfighter's costume.",
+      "l": "It ends above the waist and usually has no closure. It lengthens the legs, so it likes high-waisted skirts and trousers."
+    },
+    "tweed": {
+      "w": "Tweed",
+      "m": "a slip of the pen, they say",
+      "s": "The Scots said «tweel» for wool woven on the diagonal. Around 1830 a London merchant is said to have read «tweed» in a letter and thought of the river Tweed, which runs through the weaving towns. The name stayed. The colours came from the land: heather, moss, stone, rust.",
+      "l": "Look closely: a good tweed has several colours in a single yarn. From afar you see one, up close a whole moor."
+    },
+    "denim": {
+      "w": "Denim",
+      "m": "«serge de Nîmes», the serge of Nîmes",
+      "s": "According to the best known story the name shortens the French «serge de Nîmes», and «jeans» is the English way of saying Genoa, the port that shipped a sturdy cotton cloth. In 1873 the tailor Jacob Davis and the merchant Levi Strauss patented in America the copper rivets on the pockets of work trousers.",
+      "l": "Turn up the leg. A clean edge with a coloured thread is a selvedge: the cloth was made on a narrow, old loom."
+    },
+    "decollete": {
+      "w": "Décolleté",
+      "m": "«without the collar»",
+      "s": "The French «décolleter» means to take away the collar, the «collet», and bare the neck. For a long time the hour decided how deep it went: in the morning the dress reached the throat, in the evening it showed the shoulders. In Italy the same word is used for court shoes, which bare the foot.",
+      "l": "Put it on and lean forward in front of a mirror. A well-cut neckline stays on the skin, a badly cut one gapes."
+    },
+    "houndstooth": {
+      "w": "Houndstooth",
+      "m": "one pattern, and a different animal in every language",
+      "s": "The French see the foot of a hen, the English the tooth of a hound, and Poles also say «pepitka», after Pepita de Oliva, a Spanish dancer who charmed Europe in the middle of the nineteenth century. The pattern makes itself: four light threads, four dark ones, in turn, in a twill weave.",
+      "l": "Look at the seams: in a carefully made jacket the pattern runs across seam and pocket without a break."
+    },
+    "chiffon": {
+      "w": "Chiffon",
+      "m": "in French, a rag",
+      "s": "One of the most delicate fabrics in the world is called «rag». In French a «chiffon» is a scrap, something crumpled. It is woven with tightly twisted threads, so it is light, slightly rough and see-through. It was once only silk, and seamstresses pinned it to tissue paper so that it would not slip away from the needle.",
+      "l": "Look for a French seam, with the raw edge hidden inside. On chiffon it is the sign of a patient hand."
+    },
+    "dolman": {
+      "w": "Dolman",
+      "m": "from the Turkish «dolama», a robe",
+      "s": "The Turkish word reached Hungary and from there the uniforms of hussars all over Europe, Poland included. In the nineteenth century ladies wrapped themselves in wide dolmans, because they fitted over the bustle. What we have kept is the sleeve: wide near the waist, narrow at the wrist, cut in one piece with the body.",
+      "l": "Open your arms: if you get wings, it is a dolman. Under a coat it needs wide sleeves."
+    },
+    "moire": {
+      "w": "Moiré",
+      "m": "silk with water in it",
+      "s": "The French «moire» is most likely the English «mohair», which had come from Arabic before that. The pattern is not in the threads. Two layers of ribbed silk pass damp under a heavy, hot roller: the ribs are flattened and the light breaks as it does on waves.",
+      "l": "One drop of water can erase the pattern for good. Moiré goes only to the dry cleaner and does not like rain."
+    },
+    "corset": {
+      "w": "Corset",
+      "m": "«a little body»",
+      "s": "The old French «cors» is the body, and «corset» its diminutive: a second, smaller body worn over one's own. It was stiffened with whalebone and later with steel. At the beginning of the twentieth century it began to disappear: some designers were already making dresses that hung from the shoulders and not from the waist.",
+      "l": "In a ball gown look for an inner ribbon at the waist. It is what holds the bodice up, so that nothing slips."
+    },
+    "kimono": {
+      "w": "Kimono",
+      "m": "in Japanese, «a thing to wear»",
+      "s": "«Ki» is to wear, «mono» is a thing. It is made from a single narrow bolt, in straight rectangles, with almost no waste, and for washing it used to be unpicked and sewn together again. Paris discovered it at the beginning of the twentieth century and fell in love with the wide sleeve without a shoulder seam.",
+      "l": "The left side always goes over the right, for everyone. The other way round, in Japan, is only for the dead."
+    },
+    "smoking": {
+      "w": "Tuxedo",
+      "m": "a jacket for a smoke",
+      "s": "In Victorian houses gentlemen put on a «smoking jacket» after dinner, so that the smoke would not get into their tailcoats. The British now say «dinner jacket», Americans «tuxedo», after the club of Tuxedo Park near New York, while on the continent the word «smoking» has stayed. In 1966 Yves Saint Laurent made one for a woman.",
+      "l": "Lapels in satin or grosgrain and one stripe down the trouser leg. Two stripes belong to the tailcoat."
+    },
+    "sequin": {
+      "w": "Sequin",
+      "m": "once a gold coin",
+      "s": "The Venetian mint was called Zecca, from the Arabic «sikka», the die for striking coins, and its gold ducat «zecchino». Women sewed coins onto their clothes: it was the safest way to carry what they owned. From «zecchino» come the English sequin and the Polish «cekin». Italians chose the French «paillette», a little straw.",
+      "l": "Run your hand both ways and look at the wrong side: sequins sewn by hand have the thread knotted every few of them."
+    }
+  },
+  "HouseBook": {
+    "fortuny": {
+      "t": "Fortuny",
+      "s": "The dress they rolled up like a rope",
+      "y": "Venice, from 1907",
+      "p1": "Mariano Fortuny was born in Granada and lived in Venice, in a great Gothic palace full of cloth, lamps and models of theatres. He painted, took photographs, invented stage lighting. Dresses were one of his many occupations, and they outlived all the others.",
+      "p2": "The most famous is called Delphos, like the statue of the charioteer of Delphi. It is a simple tube of silk in hundreds of small, uneven pleats, with no corset and no lining. The patent of 1909 bears his name, but on a surviving copy he added by hand that the inventor was Henriette Nigrin, the woman of his life.",
+      "p3": "How those pleats were made is still not fully known. The dress was twisted like a rope and kept in a round box so that it lost nothing. Down the sides ran beads of Murano glass: an ornament and at the same time a weight, which made the silk fall.",
+      "p4": "At first it was worn at home, to receive friends, because it was too close to the body for the street. Then it went on stage and to the theatre. Proust put Fortuny's dresses in his novel; today they hang in museums and still look as if they were made yesterday.",
+      "l": "Do not hang pleated silk. Twist it loosely into a roll and lay it in a box: modern pleats rest like this too."
+    },
+    "lanvin": {
+      "t": "Lanvin",
+      "s": "A mother who dressed her daughter",
+      "y": "Paris, from 1889",
+      "p1": "Jeanne Lanvin was the eldest of eleven children and went to work at thirteen, for a milliner. She delivered hats all over Paris and ran behind the omnibus to save the fare. By 1889 she had a hat workshop of her own.",
+      "p2": "In 1897 her daughter Marguerite was born. Jeanne made her dresses so pretty that clients asked not about the hat but about the little garment beside it. That is how a department for children began, and soon after it dresses for their mothers: for the first time both could be dressed by the same house.",
+      "p3": "In the twenties, when everybody was making things straight and short, she proposed the «robe de style»: a lowered waist and a skirt as wide as at court. She had her own dye works outside Paris and a colour that bears her name: a blue seen in the paintings of Fra Angelico.",
+      "p4": "She gave the perfume Arpège to Marguerite for her thirtieth birthday. The two of them are on the bottle: mother and child holding hands, dressed for a ball. The house still bears that sign.",
+      "l": "Look at the embroidery from the wrong side. Short, even threads without long jumps speak of a workshop, not a factory."
+    },
+    "vionnet": {
+      "t": "Vionnet",
+      "s": "The woman who turned the cloth",
+      "y": "Paris, 1912–1939",
+      "p1": "Madeleine Vionnet entered a dressmaker's workshop at eleven. She learnt in Paris and in London, and in 1912 opened her own house. She did not like the corset: she said the dress should follow the body and not the other way round.",
+      "p2": "Her discovery can be shown with a handkerchief. Pull it along the side: it hardly gives. Pull it along the diagonal: it stretches and drapes. Vionnet cut whole dresses like that, on the bias, and so they flowed around the body with no darts and no fastenings.",
+      "p3": "She did not draw. She pinned the cloth on a wooden doll eighty centimetres tall and then enlarged the pattern. To defend herself against copies she photographed every model from three sides and put the print of her own thumb on the label.",
+      "p4": "More than a thousand people worked in her house on avenue Montaigne. They had paid holidays, a canteen, a doctor and chairs with backs instead of stools, before the law required it. She closed in 1939. She lived to be ninety-eight, and designers still lay her dresses flat on a table to understand how they are made.",
+      "l": "Keep a bias-cut dress lying flat. On a hanger it grows longer under its own weight, usually unevenly."
+    },
+    "chanel": {
+      "t": "Chanel",
+      "s": "From underwear to the seaside",
+      "y": "Paris and Deauville, from 1910",
+      "p1": "After her mother's death Gabrielle Chanel grew up in the convent orphanage of Aubazine. There she learnt to sew, and there she saw what would come back in her clothes: black, white, a plain line. In 1910 she began with hats in rue Cambon.",
+      "p2": "In Deauville, by the sea, she began to sew with jersey. It was thought of as cloth for men's underwear, cheap and soft. She made it into jackets and skirts in which you could walk, sit on the sand and put your hands in your pockets.",
+      "p3": "In 1926 the American «Vogue» drew a plain black dress of hers and compared it to a Ford: it was meant to suit everyone. Until then black had mostly meant mourning and service. During the war she closed the house, and her ties with the occupiers are argued about to this day.",
+      "p4": "She came back in 1954, past seventy. Paris was cold, America delighted. The tweed jacket of those years has a thin chain sewn into the hem: you do not see it, but it is what keeps everything hanging straight.",
+      "l": "Look inside the hem of a good jacket: a chain, a weighted tape or a doubled fabric all do the same work."
+    },
+    "schiaparelli": {
+      "t": "Schiaparelli",
+      "s": "The bow that is not there",
+      "y": "Paris, 1927–1954",
+      "p1": "Elsa Schiaparelli was born in Rome into a family of scholars: her uncle Giovanni had described the channels of Mars. She could not sew and was never ashamed of it. What she had was ideas, and the first of them was a joke.",
+      "p2": "In 1927 she put on a black jumper with a white bow at the neck. There was no bow: it was a pattern, knitted by an Armenian woman. At lunch she was asked on the spot for forty more.",
+      "p3": "Then came her friends: Dalí drew a lobster on an evening dress of hers, and a shoe ended up on the head as a hat. Zips, which others hid, she dyed and put in full view. Her buttons were shaped like acrobats, sweets and insects.",
+      "p4": "Her colour is a sharp pink she named «shocking». She loved the sky too: a collection of 1938 had the signs of the zodiac embroidered in gold. She closed the house in 1954, and her memoirs are called «Shocking Life».",
+      "l": "Begin with the buttons. Unusual, heavy, sewn on a shank, they can tell you more about a garment than its label."
+    },
+    "balenciaga": {
+      "t": "Balenciaga",
+      "s": "The air between body and dress",
+      "y": "San Sebastián and Paris, 1917–1968",
+      "p1": "Cristóbal Balenciaga came from Getaria, a Basque harbour. His father went to sea, his mother sewed for the summer visitors. As a boy he is said to have told a marquise that he admired her dress and could make one like it. She gave him the cloth.",
+      "p2": "After opening workshops in Spain he came to Paris in 1937, fleeing the civil war. He could do what many great names could not: cut, pin and sew a dress with his own hands, from beginning to end. Christian Dior called him the master of them all.",
+      "p3": "While others squeezed the waist, he set it free. The tunic, the sack dress of 1957, the baby doll of 1958: the garment touches the nape and the hips, and in between there is air. He shortened sleeves to three quarters, because he thought the wrist beautiful and useful for bracelets.",
+      "p4": "He avoided the press and hardly ever gave interviews. In 1968, when fashion had gone out into the streets, he closed the house with almost no warning. They say that on hearing it one client did not leave her room for three days.",
+      "l": "Judge a coat from behind. If the collar stands slightly away from the nape and the back falls in a single curve, somebody really knew how to cut."
+    },
+    "dior": {
+      "t": "Dior",
+      "s": "The star found on the pavement",
+      "y": "Paris, from 1946",
+      "p1": "Christian Dior grew up in a pink house with a garden by the sea, in Granville. He believed in signs: at a fair a fortune-teller told him that women would bring him luck. He ran an art gallery, went bankrupt, then drew hats and dresses for others.",
+      "p2": "In 1946 he was hesitating over the money offered him for a house of his own. On a Paris pavement he stumbled on a metal star that had come off a carriage. He took it as an answer, put it in his pocket and said yes. The star still belongs to the house.",
+      "p3": "On 12 February 1947 he showed soft shoulders, a narrow waist and skirts as wide as flowers turned upside down. After years of rationing, one such skirt could take well over ten metres of cloth. An American editor called it a «new look», and the name stayed. Some people protested in the street.",
+      "p4": "Before every show he asked his clairvoyant for advice, and had a sprig of lily of the valley sewn into the hem of a dress. He died suddenly in 1957, in Italy. He had led the house for barely ten years. His place was taken by an assistant of twenty-one, Yves Saint Laurent.",
+      "l": "Dresses of the fifties stand up thanks to what is inside: tulle, canvas, a ribbon at the waist. Do not cut it out, even if it is in the way."
+    },
+    "modapolska": {
+      "t": "Moda Polska",
+      "s": "A turban among the ruins",
+      "y": "Warsaw, 1958–1998",
+      "p1": "After the war Warsaw lay in ruins, and Jadwiga Grabowska opened a fashion shop in it. She called it «Feniks», after the bird that rises from the ashes. She wore a turban and heavy jewellery, knew Paris and had no intention of lowering her standards just because everything was missing.",
+      "p2": "In 1958 the state company Moda Polska was founded, and she became its artistic head. She travelled to the shows in Paris and brought back the line, the proportions, sometimes a piece of cloth. In a country where every shelf held the same things, you could buy a coat that had really been cut.",
+      "p3": "Its sign was a swallow. With Grabowska and after her worked designers such as Jerzy Antkowiak, Magda Ignar, Kalina Paroll and Irena Biegańska. The shows drew crowds, and seamstresses all over Poland copied the shapes into exercise books and made them at home out of whatever there was.",
+      "p4": "The company did not survive the free market and disappeared in 1998. The clothes remained: in grandmothers' wardrobes, at markets, in vintage shops. It is one of the reasons why in Poland it is worth looking into other people's wardrobes.",
+      "l": "Look for the label with the swallow. The wools of those years are often better than today's, and a lining can always be replaced."
+    },
+    "pucci": {
+      "t": "Pucci",
+      "s": "The marquis who began with skis",
+      "y": "Florence and Capri, from 1947",
+      "p1": "Emilio Pucci was a Florentine marquis, a pilot and a skier. In 1947 an outfit he had designed for a friend was photographed on the slopes of Zermatt: narrow trousers and a hooded jacket, comfortable and beautiful. The American magazine «Harper's Bazaar» asked who had made it. He answered: I did.",
+      "p2": "He opened a shop on Capri and dressed the holidays: calf-length trousers, shirts knotted at the waist, scarves in the colours of the sea, bougainvillea and lemons. Paris fashion was stiff in those days. His silk jersey dress weighed almost nothing and fitted into a handbag.",
+      "p3": "He took his patterns from everywhere: from the flags of the Palio of Siena, from mosaics, from the batiks of Bali. He kept swirls and waves in order with a thin black line, and among the colours he hid a signature: «Emilio».",
+      "p4": "In 1965 he dressed the hostesses of the airline Braniff, with a see-through helmet to protect their hair from the wind. In 1971 the crew of Apollo 15 took to the Moon a badge based on his design: three stylised birds above the craters.",
+      "l": "In a print of the period look for the small signature «Emilio», repeated many times. If it is not there, the print may only be an imitation."
+    },
+    "saintlaurent": {
+      "t": "Saint Laurent",
+      "s": "A man's wardrobe, a woman's shoulders",
+      "y": "Paris, from 1961",
+      "p1": "Yves Saint Laurent was born in Oran, in Algeria, and as a boy cut out paper dolls with a complete wardrobe. At twenty-one he inherited the house of Dior, and three years later he lost it. In 1961 he opened his own, together with Pierre Bergé.",
+      "p2": "He took men's clothes and cut them for a woman: the pea coat, the trench, the safari jacket, the jumpsuit. In 1966 he showed the tuxedo. Clients bought it with caution, and more than one restaurant refused women in trousers. Today it is his best known idea.",
+      "p3": "In the same year he opened Rive Gauche, a shop of ready-made clothes on the left bank of the Seine. A great designer was working for women who had neither time for three fittings nor money for a couture gown. There was a queue on the first day.",
+      "p4": "In 1971 he showed a collection inspired by the forties, by the turbans and shoes that friends of his, Paloma Picasso among them, dug up at the flea market. The press was outraged, the street took it up. From that moment old clothes stopped being only old.",
+      "l": "Try on a man's jacket: if the shoulders fit, a seamstress can do the rest. If they do not, put it back."
+    }
+  },
+  "WordWhy": {
+    "metaTitle": "Why this word",
+    "metaDescription": "One fashion word a week: where it comes from, what it means and how to recognise it on a garment.",
+    "title": "Why this word",
+    "lead": "One fashion word a week: where it comes from and how to recognise it on a garment.",
+    "week": "The word of the week",
+    "look": "What to look for",
+    "shop": "Look for it in the shop",
+    "next": "The next word",
+    "all": "All the words",
+    "this": "this week",
+    "read": "Read why"
+  },
+  "HouseStories": {
+    "metaTitle": "Ten fashion houses, ten stories",
+    "metaDescription": "From Fortuny to Moda Polska: short stories of fashion houses, to read or to listen to.",
+    "title": "Ten houses, ten stories",
+    "lead": "Who invented what we wear. Each story fits into one cup of tea: to read or to listen to.",
+    "week": "The story of the week",
+    "min": "{n, plural, one {# minute} other {# minutes}}",
+    "open": "Read or listen",
+    "others": "The other houses",
+    "listen": "Listen",
+    "pause": "Pause",
+    "go": "Continue",
+    "stop": "Stop",
+    "look": "What to look for",
+    "next": "The next story",
+    "all": "All the houses",
+    "shop": "Look in the shop",
+    "note": "House of Venus is not connected with these houses. The drawings are ours, and so are the stories."
+  },
+  "ReaderLetters": {
+    "metaTitle": "Letters from clients",
+    "metaDescription": "True stories of garments that found a new home, told by the people who wear them.",
+    "title": "Letters from clients",
+    "lead": "True stories of garments that found a new home, told by the people who wear them.",
+    "writeIt": "Write your letter",
+    "none": "The first letter is waiting for you",
+    "noneX": "Where you wear your piece, who asked you about it, what it reminds you of. A few sentences are enough.",
+    "translated": "Translated from the original",
+    "original": "Show the original",
+    "back": "Show the translation",
+    "reply": "The answer of House of Venus",
+    "piece": "See the piece",
+    "anon": "A client",
+    "formT": "Tell us about your piece",
+    "formX": "We read every letter before it appears. Nothing goes out without your permission.",
+    "signIn": "To write a letter, sign in.",
+    "login": "Sign in",
+    "which": "About which piece?",
+    "noPiece": "No piece in particular",
+    "yours": "Your letter",
+    "ph": "The first time I put it on…",
+    "name": "Signature",
+    "namePh": "First name only",
+    "sign": "Sign",
+    "noSign": "Do not show",
+    "photo": "A photo, if you like",
+    "photoX": "You in your piece, or the piece alone. Show only people who have agreed.",
+    "noPhoto": "Remove the photo",
+    "ok": "I agree that House of Venus may publish this letter and photo in the Journal, with my first name and sign. I can take this back at any time.",
+    "send": "Send the letter",
+    "busy": "Sending…",
+    "sentT": "Thank you, your letter has arrived",
+    "sentX": "We will read it and let you know when it is published.",
+    "short": "Write a few more words: at least 40 characters are needed.",
+    "many": "Three letters of yours have already arrived this week. Come back in a few days.",
+    "error": "The letter did not go out. Your text is still here: try again in a moment.",
+    "photoErr": "The photo could not be uploaded. Try another one.",
+    "mine": "Your letters",
+    "st": {
+      "new": "We are reading it",
+      "published": "In the Journal",
+      "hidden": "Not published"
+    },
+    "del": "Delete the letter",
+    "delSure": "Delete it for good?",
+    "all": "Read the letters"
   }
 }

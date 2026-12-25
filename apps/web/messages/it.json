@@ -6909,6 +6909,18 @@
         "sun-rising": {
           "t": "Sole e Ascendente",
           "s": "144 ritratti: chi sei e come ti vedono."
+        },
+        "letters": {
+          "t": "Le lettere delle clienti",
+          "s": "Storie vere di capi che hanno trovato una nuova casa."
+        },
+        "houses": {
+          "t": "Dieci case, dieci storie",
+          "s": "Da Fortuny a Moda Polska: da leggere o da ascoltare."
+        },
+        "words": {
+          "t": "Il perché di una parola",
+          "s": "Ogni settimana una parola della moda, con il disegno e la sua storia."
         }
       }
     },
@@ -9756,6 +9768,18 @@
       "sunRising": {
         "n": "Sole e Ascendente",
         "d": "144 ritratti: chi sei e come ti vedono."
+      },
+      "readerLetters": {
+        "n": "Le lettere delle clienti",
+        "d": "Storie vere di capi che hanno trovato una nuova casa."
+      },
+      "fashionHouses": {
+        "n": "Dieci case, dieci storie",
+        "d": "Da Fortuny a Moda Polska: da leggere o da ascoltare."
+      },
+      "fashionWords": {
+        "n": "Il perché di una parola",
+        "d": "Ogni settimana una parola della moda, con il disegno e la sua storia."
       }
     },
     "next": "Continua da qui"
@@ -21806,7 +21830,10 @@
     "moon": "Luna nei segni",
     "mars": "Marte nei segni",
     "mercury": "Mercurio nei segni",
-    "sunRising": "Sole e Ascendente"
+    "sunRising": "Sole e Ascendente",
+    "letters": "Le lettere delle clienti",
+    "maisons": "Dieci case, dieci storie",
+    "words": "Il perché di una parola"
   },
   "Flaws": {
     "kicker": "Senza sorprese",
@@ -21879,5 +21906,309 @@
       "article": "Da leggere nel Journal",
       "app": "Entra nella HOV APP"
     }
+  },
+  "WordBook": {
+    "plisse": {
+      "w": "Plissé",
+      "m": "dal francese «plisser», piegare",
+      "s": "Dietro c'è il latino «plicare», la stessa radice di «complicare». Un plissé è stoffa piegata tante volte e fissata con il calore. Nel 1909 Mariano Fortuny brevettò a Parigi una seta a pieghe sottili e irregolari; nel 1993 Issey Miyake cominciò a plissettare abiti già cuciti.",
+      "l": "Apri una piega con le dita e lasciala: se è buona si richiude da sola. Mai sotto il ferro."
+    },
+    "godet": {
+      "w": "Godet",
+      "m": "in francese, una ciotolina",
+      "s": "La sarta inserisce nella gonna un triangolo di stoffa e l'orlo si apre come una ciotolina capovolta. Da qui il nome. Con i godet la gonna resta vicina ai fianchi e alle caviglie ha spazio per il passo. Gli abiti da sera degli anni Trenta ne avevano anche più di dieci.",
+      "l": "Stendi l'orlo sul tavolo. Se fa le onde e nelle cuciture vedi degli spicchi, sono godet."
+    },
+    "trench": {
+      "w": "Trench",
+      "m": "in inglese «trincea»",
+      "s": "Lo portavano gli ufficiali britannici nelle trincee della Prima guerra mondiale. Ogni dettaglio aveva un compito: le spalline reggevano i gradi, la falda sulla spalla faceva scivolare la pioggia, la cintura portava mappa e binocolo. Due case di Londra discutono ancora su chi l'abbia fatto per prima.",
+      "l": "Conta: spalline, falda antipioggia, spacco dietro, cinturini ai polsi. Più ce ne sono, più è vicino all'originale."
+    },
+    "raglan": {
+      "w": "Raglan",
+      "m": "una manica che porta il nome di un lord",
+      "s": "Il primo barone Raglan perse il braccio destro a Waterloo. La manica che porta il suo nome non ha la cucitura sulla spalla: corre in obliquo dall'ascella al collo, così si infila meglio e lascia più libertà. Per questo poi è piaciuta agli sportivi.",
+      "l": "Cerca una cucitura obliqua dall'ascella allo scollo. Il raglan perdona spalle più larghe o più strette della taglia."
+    },
+    "cardigan": {
+      "w": "Cardigan",
+      "m": "una maglia che porta il nome di un conte",
+      "s": "James Brudenell, settimo conte di Cardigan, guidò nel 1854 la carica della brigata leggera a Balaklava. Al suo nome fu legato il gilet di maglia dei suoi ufficiali. A farne un capo femminile di ogni giorno fu la moda degli anni Venti: si racconta che a Chanel non piacesse infilare il maglione dalla testa, perché rovinava i capelli.",
+      "l": "Guarda il bordo dei bottoni: se dietro c'è un nastro cucito, il davanti non si allarga."
+    },
+    "tailleur": {
+      "w": "Tailleur",
+      "m": "dal francese «tailleur»: chi taglia",
+      "s": "Per secoli le donne erano vestite dalle sarte e gli uomini dai sarti. Alla fine dell'Ottocento le signore cominciarono a ordinare ai sarti da uomo una giacca e una gonna della stessa lana, comode per cavalcare, viaggiare e stare in città. Il mestiere è rimasto nel nome.",
+      "l": "Pizzica il risvolto e lascialo. Se torna su da solo dentro c'è la tela e non la colla: una giacca così si può sistemare per anni."
+    },
+    "redingote": {
+      "w": "Redingote",
+      "m": "«riding coat» detto alla francese",
+      "s": "Nel Settecento i francesi presero dall'Inghilterra un cappotto per andare a cavallo, e con lui una parola che scrissero come la sentivano. Dalla sella la redingote passò al salotto: stretta in vita, ampia sotto, aperta davanti per far vedere l'abito. Poi la parola tornò in Inghilterra, ormai francese.",
+      "l": "Vita segnata dal taglio, sotto una campana, niente cintura. Dà il meglio aperta, in movimento."
+    },
+    "jabot": {
+      "w": "Jabot",
+      "m": "in francese, il gozzo degli uccelli",
+      "s": "La parola descrive un piccione che gonfia il petto. Nel Sei e Settecento lo portavano gli uomini: il pizzo usciva dall'apertura della camicia e diceva quanto si poteva spendere. Le donne l'hanno preso quando gli uomini sono passati alla cravatta.",
+      "l": "Guarda se si stacca. Una volta si lavava a parte, e la camicetta si portava in due modi."
+    },
+    "bolero": {
+      "w": "Bolero",
+      "m": "prima un ballo, poi una giacca",
+      "s": "Il bolero è un ballo spagnolo della fine del Settecento. Chi ballava portava una giacchina corta e aperta, che finiva sopra la vita e non dava fastidio nei giri. Il ballo ha dato il nome al capo, e i ricami ricordano l'abito del torero.",
+      "l": "Finisce sopra la vita e di solito non si chiude. Allunga le gambe, quindi ama gonne e pantaloni a vita alta."
+    },
+    "tweed": {
+      "w": "Tweed",
+      "m": "si racconta: un errore in una lettera",
+      "s": "Gli scozzesi chiamavano «tweel» la lana tessuta in diagonale. Verso il 1830 un mercante di Londra avrebbe letto «tweed» in una lettera, pensando al fiume Tweed che attraversa i paesi dei tessitori. Il nome è rimasto. I colori venivano dal paesaggio: erica, muschio, pietra, ruggine.",
+      "l": "Guardalo da vicino: un buon tweed ha più colori nello stesso filo. Da lontano ne vedi uno, da vicino una brughiera intera."
+    },
+    "denim": {
+      "w": "Denim",
+      "m": "«serge de Nîmes», la saia di Nîmes",
+      "s": "Secondo il racconto più noto il nome accorcia il francese «serge de Nîmes», e «jeans» è il modo inglese di dire Genova, il porto da cui partiva una robusta tela di cotone. Nel 1873 il sarto Jacob Davis e il mercante Levi Strauss brevettarono in America i rivetti di rame sulle tasche dei pantaloni da lavoro.",
+      "l": "Risvolta la gamba. Un bordo pulito con un filo colorato è la cimosa: la tela è nata su un telaio stretto, di una volta."
+    },
+    "decollete": {
+      "w": "Décolleté",
+      "m": "«senza il colletto»",
+      "s": "Il francese «décolleter» vuol dire togliere il colletto, il «collet», e scoprire il collo. Per molto tempo a decidere la profondità è stata l'ora: di mattina l'abito arrivava alla gola, di sera scopriva le spalle. In Italia la stessa parola indica anche le scarpe che scoprono il piede.",
+      "l": "Indossalo e piegati davanti allo specchio. Uno scollo tagliato bene resta sulla pelle, uno tagliato male si stacca."
+    },
+    "houndstooth": {
+      "w": "Pied-de-poule",
+      "m": "lo stesso disegno, un animale diverso in ogni lingua",
+      "s": "I francesi ci vedono la zampa di una gallina, gli inglesi il dente di un cane e i polacchi dicono anche «pepitka», da Pepita de Oliva, ballerina spagnola che a metà Ottocento incantò l'Europa. Il disegno si fa da solo: quattro fili chiari e quattro scuri, a turno, in un tessuto diagonale.",
+      "l": "Guarda le cuciture: in una giacca fatta con cura il disegno attraversa cucitura e tasca senza interrompersi."
+    },
+    "chiffon": {
+      "w": "Chiffon",
+      "m": "in francese, uno straccio",
+      "s": "Uno dei tessuti più delicati del mondo si chiama «straccio». In francese lo «chiffon» è un ritaglio, qualcosa di spiegazzato. Si tesse con fili molto ritorti, per questo è leggero, un po' ruvido e trasparente. Una volta era solo di seta, e le sarte lo appuntavano alla carta velina perché non scappasse dall'ago.",
+      "l": "Cerca la cucitura inglese, con il bordo nascosto dentro. Sullo chiffon è il segno di una mano paziente."
+    },
+    "dolman": {
+      "w": "Dolman",
+      "m": "dal turco «dolama», una veste",
+      "s": "La parola turca arrivò in Ungheria e da lì alle uniformi degli ussari di tutta Europa, Polonia compresa. Nell'Ottocento le signore si avvolgevano in ampi dolman, che stavano sopra la tournure. A noi è rimasta la manica: larga vicino alla vita, stretta al polso, tagliata in un pezzo solo con il busto.",
+      "l": "Apri le braccia: se diventano ali, è un dolman. Sotto il cappotto vuole maniche larghe."
+    },
+    "moire": {
+      "w": "Moiré",
+      "m": "una seta con dentro l'acqua",
+      "s": "Il francese «moire» è molto probabilmente l'inglese «mohair», che a sua volta veniva dall'arabo. Il disegno non è nei fili. Due strati di seta a coste passano umidi sotto un rullo pesante e caldo: le coste si schiacciano e la luce si rompe come sulle onde.",
+      "l": "Una goccia d'acqua può cancellare il disegno per sempre. Il moiré va solo in tintoria e non ama la pioggia."
+    },
+    "corset": {
+      "w": "Corsetto",
+      "m": "«piccolo corpo»",
+      "s": "L'antico francese «cors» è il corpo, e «corset» il suo diminutivo: un secondo corpo, più piccolo, sopra il proprio. Lo irrigidivano le stecche di balena e poi l'acciaio. All'inizio del Novecento cominciò a sparire: alcuni creatori cucivano già abiti appesi alle spalle e non alla vita.",
+      "l": "In un abito da ballo cerca il nastro interno in vita. È lui che regge il corpetto, così niente scivola."
+    },
+    "kimono": {
+      "w": "Kimono",
+      "m": "in giapponese, «cosa da indossare»",
+      "s": "«Ki» è indossare, «mono» è cosa. Si cuce da un'unica pezza stretta, in rettangoli diritti, quasi senza scarti, e per lavarlo una volta si scuciva e si ricuciva. Parigi lo scoprì all'inizio del Novecento e si innamorò della manica ampia senza cucitura sulla spalla.",
+      "l": "La parte sinistra va sempre sopra la destra, per tutti. Al contrario, in Giappone, si vestono solo i defunti."
+    },
+    "smoking": {
+      "w": "Smoking",
+      "m": "la giacca per fumare",
+      "s": "Nelle case vittoriane i signori dopo cena mettevano la «smoking jacket», perché il fumo non entrasse nel frac. Gli inglesi oggi dicono «dinner jacket», gli americani «tuxedo», dal club di Tuxedo Park vicino a New York, e la parola «smoking» è rimasta sul continente. Nel 1966 Yves Saint Laurent lo cucì per una donna.",
+      "l": "Risvolti di raso o gros-grain e una sola banda sul pantalone. Due bande sono del frac."
+    },
+    "sequin": {
+      "w": "Paillette",
+      "m": "una volta, una moneta d'oro",
+      "s": "La zecca di Venezia prende il nome dall'arabo «sikka», il conio delle monete, e il suo ducato d'oro si chiamava zecchino. Le donne cucivano le monete sui vestiti: era il modo più sicuro di portare con sé i propri averi. Da «zecchino» vengono l'inglese «sequin» e il polacco «cekin». L'italiano ha scelto il francese «paillette», pagliuzza.",
+      "l": "Passa la mano nei due versi e guarda il rovescio: le paillette cucite a mano hanno il filo annodato ogni poche."
+    }
+  },
+  "HouseBook": {
+    "fortuny": {
+      "t": "Fortuny",
+      "s": "L'abito che si arrotolava come una corda",
+      "y": "Venezia, dal 1907",
+      "p1": "Mariano Fortuny era nato a Granada e viveva a Venezia, in un grande palazzo gotico pieno di stoffe, lampade e teatrini. Dipingeva, fotografava, inventava luci per la scena. Gli abiti erano uno dei suoi tanti mestieri e sono sopravvissuti a tutti gli altri.",
+      "p2": "Il più famoso si chiama Delphos, come l'auriga di Delfi. È un semplice tubo di seta con centinaia di pieghe piccole e irregolari, senza corsetto e senza fodera. Il brevetto del 1909 porta il suo nome, ma su una copia conservata lui aggiunse a mano che l'inventrice era Henriette Nigrin, la donna della sua vita.",
+      "p3": "Come nascessero quelle pieghe non si sa ancora del tutto. L'abito si attorcigliava come una corda e si teneva in una scatola rotonda, perché non perdesse niente. Lungo i fianchi correvano perle di vetro di Murano: un ornamento e insieme un peso, che faceva scendere la seta.",
+      "p4": "All'inizio si portava in casa, per ricevere, perché per la strada era troppo vicino al corpo. Poi salì sul palco e andò a teatro. Proust mise gli abiti di Fortuny nel suo romanzo; oggi sono nei musei e sembrano ancora fatti ieri.",
+      "l": "La seta plissettata non si appende. Arrotolala morbida e mettila in una scatola: riposano così anche i plissé di oggi."
+    },
+    "lanvin": {
+      "t": "Lanvin",
+      "s": "Una madre che vestiva la figlia",
+      "y": "Parigi, dal 1889",
+      "p1": "Jeanne Lanvin era la maggiore di undici figli e andò a lavorare a tredici anni, da una modista. Consegnava cappelli per tutta Parigi e correva dietro all'omnibus per risparmiare il biglietto. Nel 1889 aveva già una bottega di cappelli sua.",
+      "p2": "Nel 1897 nacque sua figlia, Marguerite. Jeanne le cuciva vestitini così belli che le clienti non chiedevano del cappello, ma di quelli. Così nacque il reparto bambini e subito dopo gli abiti per le madri: per la prima volta tutte e due potevano vestirsi nella stessa casa.",
+      "p3": "Negli anni Venti, quando tutti cucivano dritto e corto, lei proponeva la «robe de style»: vita abbassata e gonna ampia come a corte. Aveva una tintoria sua alle porte di Parigi e un colore che porta il suo nome: un azzurro visto nei quadri del Beato Angelico.",
+      "p4": "Il profumo Arpège lo regalò a Marguerite per i trent'anni. Sul flacone ci sono loro due: madre e bambina che si tengono per mano, vestite per un ballo. La casa porta ancora quel segno.",
+      "l": "Guarda il ricamo dal rovescio. Fili corti e regolari, senza salti lunghi, parlano di un laboratorio e non di una fabbrica."
+    },
+    "vionnet": {
+      "t": "Vionnet",
+      "s": "La donna che girò la stoffa",
+      "y": "Parigi, 1912–1939",
+      "p1": "Madeleine Vionnet entrò in sartoria a undici anni. Imparò a Parigi e a Londra e nel 1912 aprì la sua casa. Il corsetto non le piaceva: diceva che è l'abito a dover seguire il corpo, e non il contrario.",
+      "p2": "La sua scoperta si può mostrare con un fazzoletto. Tiralo lungo il lato: quasi non cede. Tiralo in diagonale: si allunga e si adagia. Vionnet tagliava così interi abiti, in sbieco, e per questo scorrevano sul corpo senza pinces e senza chiusure.",
+      "p3": "Non disegnava. Appuntava la stoffa su una bambola di legno alta ottanta centimetri e poi ingrandiva il modello. Per difendersi dalle copie fotografava ogni abito da tre lati e sull'etichetta metteva l'impronta del suo pollice.",
+      "p4": "Nella sua casa in avenue Montaigne lavoravano più di mille persone. Avevano ferie pagate, mensa, medico e sedie con lo schienale invece degli sgabelli, prima che lo chiedesse la legge. Chiuse nel 1939. Visse novantotto anni, e i creatori stendono ancora i suoi abiti sul tavolo per capire come sono fatti.",
+      "l": "Un abito in sbieco si conserva disteso. Sulla gruccia si allunga con il suo peso, di solito storto."
+    },
+    "chanel": {
+      "t": "Chanel",
+      "s": "Dalla biancheria al lungomare",
+      "y": "Parigi e Deauville, dal 1910",
+      "p1": "Dopo la morte della madre Gabrielle Chanel crebbe nell'orfanotrofio di un convento, ad Aubazine. Lì imparò a cucire e vide quello che sarebbe tornato nei suoi vestiti: il nero, il bianco, la linea semplice. Nel 1910 cominciò con i cappelli in rue Cambon.",
+      "p2": "A Deauville, sul mare, cominciò a cucire il jersey. Era considerato una stoffa da biancheria per uomo, morbida e a buon prezzo. Lei ne fece giacche e gonne con cui si poteva camminare, sedersi sulla sabbia e mettere le mani in tasca.",
+      "p3": "Nel 1926 il «Vogue» americano disegnò un suo semplice abito nero e lo paragonò a una Ford: doveva andare bene a tutte. Fino ad allora il nero voleva dire soprattutto lutto e servizio. Durante la guerra chiuse la casa, e dei suoi legami con gli occupanti si discute ancora.",
+      "p4": "Tornò nel 1954, a più di settant'anni. Parigi la accolse con freddezza, l'America con entusiasmo. La giacca di tweed di quegli anni ha nell'orlo una catenella: non si vede, ma è lei a far cadere tutto dritto.",
+      "l": "Guarda dentro l'orlo di una buona giacca: una catenella, un nastro con i pesi o la stoffa doppia fanno tutti lo stesso lavoro."
+    },
+    "schiaparelli": {
+      "t": "Schiaparelli",
+      "s": "Il fiocco che non c'è",
+      "y": "Parigi, 1927–1954",
+      "p1": "Elsa Schiaparelli era nata a Roma in una famiglia di studiosi: suo zio Giovanni aveva descritto i canali di Marte. Non sapeva cucire e non se ne vergognò mai. Aveva le idee, e la prima fu uno scherzo.",
+      "p2": "Nel 1927 indossò un maglione nero con un fiocco bianco al collo. Il fiocco non c'era: era un disegno fatto ai ferri da una magliaia armena. A pranzo gliene chiesero subito altri quaranta.",
+      "p3": "Poi arrivarono gli amici: Dalí disegnò un'aragosta su un suo abito da sera, e una scarpa finì in testa come cappello. Le cerniere, che gli altri nascondevano, lei le tingeva e le metteva in vista. I bottoni avevano la forma di acrobati, caramelle e insetti.",
+      "p4": "Il suo colore è un rosa acuto che chiamò «shocking». Amava anche il cielo: una collezione del 1938 aveva i segni dello zodiaco ricamati in oro. Chiuse la casa nel 1954, e le sue memorie si intitolano «Shocking Life».",
+      "l": "Comincia dai bottoni. Insoliti, pesanti, cuciti con il gambo: a volte raccontano un capo più dell'etichetta."
+    },
+    "balenciaga": {
+      "t": "Balenciaga",
+      "s": "L'aria tra il corpo e l'abito",
+      "y": "San Sebastián e Parigi, 1917–1968",
+      "p1": "Cristóbal Balenciaga veniva da Getaria, un porto basco. Il padre andava per mare, la madre cuciva per i villeggianti. Da ragazzo avrebbe detto a una marchesa che ammirava il suo abito e che sapeva farne uno uguale. Lei gli diede la stoffa.",
+      "p2": "Dopo aver aperto i laboratori in Spagna arrivò a Parigi nel 1937, in fuga dalla guerra civile. Sapeva fare quello che molti grandi non sapevano: tagliare, appuntare e cucire un abito con le sue mani, dall'inizio alla fine. Christian Dior lo chiamava il maestro di tutti.",
+      "p3": "Mentre gli altri stringevano la vita, lui la liberava. La tunica, l'abito a sacco del 1957, il baby doll del 1958: il vestito tocca la nuca e i fianchi, e in mezzo c'è l'aria. Accorciava le maniche a tre quarti, perché trovava il polso bello e utile ai bracciali.",
+      "p4": "Evitava la stampa e di interviste non ne dava quasi mai. Nel 1968, quando la moda era ormai per strada, chiuse la casa quasi senza avvisare. Si racconta che una cliente, saputolo, non uscì dalla sua stanza per tre giorni.",
+      "l": "Un cappotto si giudica da dietro. Se il collo resta un po' staccato dalla nuca e la schiena scende in un'unica curva, qualcuno sapeva davvero tagliare."
+    },
+    "dior": {
+      "t": "Dior",
+      "s": "La stella trovata sul marciapiede",
+      "y": "Parigi, dal 1946",
+      "p1": "Christian Dior crebbe in una casa rosa con il giardino sul mare, a Granville. Credeva ai segni: a una fiera una chiromante gli disse che le donne gli avrebbero portato fortuna. Tenne una galleria d'arte, fallì, poi disegnò cappelli e abiti per gli altri.",
+      "p2": "Nel 1946 esitava davanti al denaro offerto per aprire una casa tutta sua. Su un marciapiede di Parigi inciampò in una stella di metallo caduta da una carrozza. La prese per una risposta, se la mise in tasca e disse di sì. La stella è ancora della casa.",
+      "p3": "Il 12 febbraio 1947 mostrò spalle dolci, vita stretta e gonne ampie come fiori capovolti. Dopo anni di stoffa razionata, una gonna così poteva mangiarne ben più di dieci metri. Una giornalista americana lo chiamò «new look», e il nome è rimasto. Qualcuno protestò per strada.",
+      "p4": "Prima di ogni sfilata chiedeva consiglio alla sua veggente, e nell'orlo di un abito faceva cucire un rametto di mughetto. Morì all'improvviso nel 1957, in Italia. Aveva guidato la casa appena dieci anni. Prese il suo posto un assistente di ventun anni, Yves Saint Laurent.",
+      "l": "Gli abiti degli anni Cinquanta stanno su grazie a quello che c'è dentro: tulle, tela, un nastro in vita. Non tagliarlo, anche se dà fastidio."
+    },
+    "modapolska": {
+      "t": "Moda Polska",
+      "s": "Un turbante tra le macerie",
+      "y": "Varsavia, 1958–1998",
+      "p1": "Dopo la guerra Varsavia era in macerie, e Jadwiga Grabowska ci aprì un negozio di moda. Lo chiamò «Feniks», come l'uccello che risorge dalle ceneri. Portava il turbante e gioielli pesanti, conosceva Parigi e non aveva intenzione di abbassare le pretese solo perché intorno mancava tutto.",
+      "p2": "Nel 1958 nacque l'azienda di Stato Moda Polska, e lei ne fu la direttrice artistica. Andava alle sfilate di Parigi e riportava la linea, le proporzioni, a volte un pezzo di stoffa. In un paese dove sugli scaffali c'erano le stesse cose, si poteva comprare un cappotto tagliato davvero.",
+      "p3": "Il suo segno era una rondine. Con Grabowska e dopo di lei disegnarono, tra gli altri, Jerzy Antkowiak, Magda Ignar, Kalina Paroll e Irena Biegańska. Le sfilate attiravano folle, e le sarte di tutta la Polonia ricopiavano i modelli sui quaderni e li cucivano in casa con quello che c'era.",
+      "p4": "L'azienda non resse al libero mercato e sparì nel 1998. Sono rimasti i vestiti: negli armadi delle nonne, ai mercati, nei negozi vintage. È uno dei motivi per cui in Polonia vale la pena guardare negli armadi degli altri.",
+      "l": "Cerca l'etichetta con la rondine. Le lane di quegli anni spesso sono migliori di quelle di oggi, e la fodera si può sempre cambiare."
+    },
+    "pucci": {
+      "t": "Pucci",
+      "s": "Il marchese che cominciò dagli sci",
+      "y": "Firenze e Capri, dal 1947",
+      "p1": "Emilio Pucci era un marchese fiorentino, aviatore e sciatore. Nel 1947, sulle piste di Zermatt, fu fotografata una tenuta che aveva disegnato per un'amica: pantaloni stretti e giacca con cappuccio, comodi e belli. La rivista americana «Harper's Bazaar» chiese chi l'avesse fatta. Rispose: io.",
+      "p2": "Aprì una boutique a Capri e vestì le vacanze: pantaloni al polpaccio, camicie annodate in vita, foulard nei colori del mare, delle bouganville e dei limoni. La moda di Parigi allora era rigida. Il suo vestito di jersey di seta pesava quasi niente e stava in una borsetta.",
+      "p3": "Prendeva i disegni dappertutto: dalle bandiere del Palio di Siena, dai mosaici, dai batik di Bali. Teneva in ordine spirali e onde con una linea nera sottile, e tra i colori nascondeva una firma: «Emilio».",
+      "p4": "Nel 1965 vestì le hostess della compagnia Braniff, con un casco trasparente per proteggere i capelli dal vento. Nel 1971 l'equipaggio dell'Apollo 15 portò sulla Luna uno stemma nato da un suo disegno: tre uccelli stilizzati sopra i crateri.",
+      "l": "In una stampa dell'epoca cerca la piccola firma «Emilio», ripetuta tante volte. Se non c'è, forse è solo un'imitazione."
+    },
+    "saintlaurent": {
+      "t": "Saint Laurent",
+      "s": "L'armadio di lui, le spalle di lei",
+      "y": "Parigi, dal 1961",
+      "p1": "Yves Saint Laurent era nato a Orano, in Algeria, e da bambino ritagliava bambole di carta con il guardaroba completo. A ventun anni ereditò la casa Dior, tre anni dopo la perse. Nel 1961 aprì la sua, insieme a Pierre Bergé.",
+      "p2": "Prendeva i vestiti degli uomini e li tagliava per una donna: il caban, il trench, la sahariana, la tuta. Nel 1966 mostrò lo smoking. Le clienti lo comprarono con cautela, e più di un ristorante non faceva entrare le donne in pantaloni. Oggi è la sua idea più famosa.",
+      "p3": "Lo stesso anno aprì Rive Gauche, una boutique di abiti già pronti sulla riva sinistra della Senna. Un grande creatore lavorava per chi non aveva tempo per tre prove né soldi per un abito di sartoria. Il primo giorno c'era la fila.",
+      "p4": "Nel 1971 mostrò una collezione ispirata agli anni Quaranta, ai turbanti e alle scarpe che le amiche, tra cui Paloma Picasso, scovavano al mercato delle pulci. La stampa si indignò, la strada la adottò. Da quel momento i vestiti vecchi non furono più soltanto vecchi.",
+      "l": "Prova una giacca da uomo: se le spalle vanno bene, il resto lo fa la sarta. Se non vanno, rimettila a posto."
+    }
+  },
+  "WordWhy": {
+    "metaTitle": "Il perché di una parola",
+    "metaDescription": "Ogni settimana una parola della moda: da dove viene, che cosa vuol dire e come riconoscerla su un capo.",
+    "title": "Il perché di una parola",
+    "lead": "Ogni settimana una parola della moda: da dove viene e come riconoscerla su un capo.",
+    "week": "La parola della settimana",
+    "look": "Che cosa guardare",
+    "shop": "Cercala nel negozio",
+    "next": "Un'altra parola",
+    "all": "Tutte le parole",
+    "this": "questa settimana",
+    "read": "Leggi il perché"
+  },
+  "HouseStories": {
+    "metaTitle": "Dieci case di moda, dieci storie",
+    "metaDescription": "Da Fortuny a Moda Polska: storie brevi di case di moda, da leggere o da ascoltare.",
+    "title": "Dieci case, dieci storie",
+    "lead": "Chi ha inventato quello che portiamo. Ogni storia dura un tè: da leggere o da ascoltare.",
+    "week": "La storia della settimana",
+    "min": "{n, plural, one {# minuto} other {# minuti}}",
+    "open": "Leggi o ascolta",
+    "others": "Le altre case",
+    "listen": "Ascolta",
+    "pause": "Pausa",
+    "go": "Continua",
+    "stop": "Ferma",
+    "look": "Che cosa guardare",
+    "next": "La prossima storia",
+    "all": "Tutte le case",
+    "shop": "Cerca nel negozio",
+    "note": "House of Venus non è legata a queste case. I disegni sono nostri, e anche i racconti."
+  },
+  "ReaderLetters": {
+    "metaTitle": "Le lettere delle clienti",
+    "metaDescription": "Storie vere di capi che hanno trovato una nuova casa, raccontate da chi li porta.",
+    "title": "Le lettere delle clienti",
+    "lead": "Storie vere di capi che hanno trovato una nuova casa, raccontate da chi li porta.",
+    "writeIt": "Scrivi la tua lettera",
+    "none": "La prima lettera aspetta te",
+    "noneX": "Dove porti il tuo capo, chi ti ha chiesto da dove viene, che cosa ti ricorda. Bastano poche frasi.",
+    "translated": "Tradotta dall'originale",
+    "original": "Mostra l'originale",
+    "back": "Mostra la traduzione",
+    "reply": "La risposta di House of Venus",
+    "piece": "Guarda il capo",
+    "anon": "Una cliente",
+    "formT": "Raccontaci il tuo capo",
+    "formX": "Leggiamo ogni lettera prima di pubblicarla. Niente esce senza il tuo permesso.",
+    "signIn": "Per scrivere una lettera, accedi.",
+    "login": "Accedi",
+    "which": "Di quale capo?",
+    "noPiece": "Nessun capo in particolare",
+    "yours": "La tua lettera",
+    "ph": "La prima volta che l'ho messo…",
+    "name": "Firma",
+    "namePh": "Solo il nome",
+    "sign": "Segno",
+    "noSign": "Non mostrarlo",
+    "photo": "Una foto, se vuoi",
+    "photoX": "Tu con il capo, o il capo da solo. Solo persone che sono d'accordo.",
+    "noPhoto": "Togli la foto",
+    "ok": "Autorizzo House of Venus a pubblicare questa lettera e la foto nel Journal, con il mio nome e il mio segno. Posso cambiare idea in qualsiasi momento.",
+    "send": "Invia la lettera",
+    "busy": "Invio…",
+    "sentT": "Grazie, la lettera è arrivata",
+    "sentX": "La leggiamo e ti avvisiamo quando esce.",
+    "short": "Scrivi ancora qualche parola: servono almeno 40 caratteri.",
+    "many": "Questa settimana sono già arrivate tre tue lettere. Torna tra qualche giorno.",
+    "error": "La lettera non è partita. Il testo è ancora qui: riprova tra poco.",
+    "photoErr": "La foto non si è caricata. Prova con un'altra.",
+    "mine": "Le tue lettere",
+    "st": {
+      "new": "La stiamo leggendo",
+      "published": "Nel Journal",
+      "hidden": "Non pubblicata"
+    },
+    "del": "Elimina la lettera",
+    "delSure": "Elimino per sempre?",
+    "all": "Leggi le lettere"
   }
 }
