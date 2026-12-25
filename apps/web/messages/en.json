@@ -6866,6 +6866,30 @@
         "feast": {
           "t": "The feast of the sign",
           "s": "Wishes, colours and presents of the month."
+        },
+        "line": {
+          "t": "The sky in one line",
+          "s": "One sentence a day, with the archive of the year."
+        },
+        "buy": {
+          "t": "Buy it or not?",
+          "s": "Three cards before you buy."
+        },
+        "year-cards": {
+          "t": "Twelve cards, twelve months",
+          "s": "One draw a year, one card a month."
+        },
+        "court": {
+          "t": "Courts are people",
+          "s": "Sixteen cards you know in person."
+        },
+        "day": {
+          "t": "The number of the day when…",
+          "s": "A wedding, a move, a first job."
+        },
+        "five": {
+          "t": "The matrix in five sentences",
+          "s": "You, your gift, love, money, this year."
         }
       }
     },
@@ -9685,6 +9709,30 @@
       "feast": {
         "n": "The feast of the sign",
         "d": "Wishes, colours and presents of the month."
+      },
+      "oneLine": {
+        "n": "The sky in one line",
+        "d": "One sentence a day, with the archive of the year."
+      },
+      "buyOrNot": {
+        "n": "Buy it or not?",
+        "d": "Three cards before you buy."
+      },
+      "yearCards": {
+        "n": "Twelve cards, twelve months",
+        "d": "One draw a year, one card a month."
+      },
+      "court": {
+        "n": "Courts are people",
+        "d": "Sixteen cards you know in person."
+      },
+      "dayWhen": {
+        "n": "The number of the day when…",
+        "d": "A wedding, a move, a first job."
+      },
+      "matrixFive": {
+        "n": "The matrix in five sentences",
+        "d": "You, your gift, love, money, this year."
       }
     },
     "next": "Go on from here"
@@ -19836,6 +19884,829 @@
         "wish": "May your dreams be remembered, and the alarm clock forget.",
         "gift": "Something floaty, the colour of the sea, and a song sent in the morning.",
         "party": "By the water, barefoot, with music from one phone in a glass."
+      }
+    }
+  },
+  "SkyLineDay": {
+    "metaTitle": "The sky in one line",
+    "metaDescription": "One sentence every morning about the sky of the day, with the archive of the year.",
+    "title": "The sky in one line",
+    "pageLead": "One sentence every morning, the same for everybody. Tomorrow there will be a new one, and this one stays in the archive.",
+    "today": "Today",
+    "yearT": "The lines of this year",
+    "yearLead": "Choose a month and read what the sky was saying.",
+    "prev": "The year before",
+    "next": "The year after",
+    "share": "Send this line",
+    "picture": "Save the picture",
+    "copied": "Copied",
+    "all": "All the lines of the year",
+    "born": "The line of the day when…",
+    "bornT": "Choose any day: a birthday, a first date, a wedding.",
+    "day": "Day",
+    "why": {
+      "moon": "Moon in {sign}",
+      "new": "New Moon in {sign}",
+      "full": "Full Moon in {sign}",
+      "sun": "The Sun enters {sign}",
+      "venus": "Venus enters {sign}",
+      "mars": "Mars enters {sign}",
+      "mercury": "Mercury enters {sign}",
+      "back": "Mercury starts moving backwards",
+      "on": "Mercury moves forward again",
+      "vback": "Venus starts moving backwards",
+      "von": "Venus moves forward again"
+    },
+    "back": {
+      "0": "Mercury steps back: read the message twice before you send it."
+    },
+    "on": {
+      "0": "Mercury is moving forward again. So is the parcel everyone forgot."
+    },
+    "vback": {
+      "0": "Venus steps back: don't buy today, try on what you already own."
+    },
+    "von": {
+      "0": "Venus moves forward. The dress kept for «one day» has its day."
+    },
+    "moon": {
+      "aries": {
+        "0": "Shoes first today, then the plan.",
+        "1": "Whoever opens the window first is in charge.",
+        "2": "Today's courage: answer in one sentence.",
+        "3": "One red thing is enough, the rest may be tired.",
+        "4": "Start from the middle. You can write the beginning tonight."
+      },
+      "taurus": {
+        "0": "A day of soft fabrics and a long breakfast.",
+        "1": "Nothing will run away. Even the bus has a next one.",
+        "2": "Touch before you buy. It goes for people too.",
+        "3": "Your favourite jumper is right today.",
+        "4": "Stubborn today means steady tomorrow."
+      },
+      "gemini": {
+        "0": "Three conversations at once and none of them dull.",
+        "1": "Question of the day: what if it were the other way round?",
+        "2": "Wear two patterns. They will sort it out without you.",
+        "3": "Gossip is short, the truth has footnotes.",
+        "4": "Call instead of writing. Faster, and funnier."
+      },
+      "cancer": {
+        "0": "Today home is an outfit. Wear it all day.",
+        "1": "Whoever fed you likes you.",
+        "2": "An old photo has the answer. Look at the collar.",
+        "3": "You may cry at the film. Especially at a comedy.",
+        "4": "Soup, a blanket and the phone in the other room."
+      },
+      "leo": {
+        "0": "Walk in as if there were music.",
+        "1": "Gold before noon is fine today.",
+        "2": "Take the compliment and don't explain the price.",
+        "3": "Someone is looking at you. It's the mirror, but still.",
+        "4": "Today's generosity: give someone the last word."
+      },
+      "virgo": {
+        "0": "One tidy drawer is enough.",
+        "1": "Sew the button on. The world holds together better at once.",
+        "2": "The detail only you can see is the one that counts.",
+        "3": "Today the list may have an empty line.",
+        "4": "A white shirt and one thing finished."
+      },
+      "libra": {
+        "0": "Choose one. The other was pretty too.",
+        "1": "Kindness goes with everything today.",
+        "2": "Ask for an opinion, then do it your way.",
+        "3": "Symmetry is dull. Take off one earring.",
+        "4": "Peace tastes better with cake."
+      },
+      "scorpio": {
+        "0": "Say half. The right people will guess the rest.",
+        "1": "Black with character, a smile without explanations.",
+        "2": "Open the wardrobe right to the bottom.",
+        "3": "Today's secret fits in a pocket.",
+        "4": "Throw one thing away and the room gets bigger."
+      },
+      "sagittarius": {
+        "0": "Get off one stop early.",
+        "1": "You don't need the map, you need comfortable shoes.",
+        "2": "Laugh out loud, even at your own joke.",
+        "3": "The suitcase can wait under the bed. The plan can't.",
+        "4": "The truth, but with a smile and coffee."
+      },
+      "capricorn": {
+        "0": "Being on time is elegant today.",
+        "1": "A good coat settles half the matters.",
+        "2": "The hard phone call first, then tea.",
+        "3": "Put the rest in the calendar too.",
+        "4": "Build slowly. That is what stairs are for."
+      },
+      "aquarius": {
+        "0": "Do it your way and don't make a fuss.",
+        "1": "The strangest thing in the wardrobe makes sense today.",
+        "2": "A friend knows the answer and doesn't know there is a question.",
+        "3": "Change one street and you'll see another city.",
+        "4": "Be polite to machines. Someone is teaching them."
+      },
+      "pisces": {
+        "0": "Be late for your thoughts, on time for people.",
+        "1": "The dream was right, it only got the address wrong.",
+        "2": "Something the colour of the sea, and nothing urgent.",
+        "3": "Listen to one song right to the end.",
+        "4": "Today even the washing label is moving."
+      }
+    },
+    "new": {
+      "aries": "A new beginning, in shoes you can run in.",
+      "taurus": "Plant something. An idea in a pot will do.",
+      "gemini": "Write the first sentence. The second will come out of curiosity.",
+      "cancer": "New keys, the old mug. That is how a home begins.",
+      "leo": "Turn a light on over what you do best.",
+      "virgo": "A small promise on a note the size of a label.",
+      "libra": "Invite someone. The sky has laid the table.",
+      "scorpio": "Close the drawer you no longer open.",
+      "sagittarius": "Buy a ticket, or at least a good map.",
+      "capricorn": "Lay the first stone and check it is level.",
+      "aquarius": "Invent it again, this time without instructions.",
+      "pisces": "Make a wish quietly. The sea knows about these things."
+    },
+    "full": {
+      "aries": "Everything shows, including the fact that you were right.",
+      "taurus": "Today you pick what you watered in silence.",
+      "gemini": "Everyone talks at once. The best line comes from the corner.",
+      "cancer": "The house is full, even if only of light.",
+      "leo": "The lights are on you. The dress knows already.",
+      "virgo": "Finished is better than perfect.",
+      "libra": "Two people, one truth, good wine.",
+      "scorpio": "The mask slipped by itself. It was prettier underneath.",
+      "sagittarius": "You have come further than you think. Look back once.",
+      "capricorn": "The summit is today. Sit down and look.",
+      "aquarius": "Your strange idea has an audience at last.",
+      "pisces": "Let something float away and wave from the shore."
+    },
+    "sun": {
+      "aries": "Spring comes in without knocking.",
+      "taurus": "A month of slow steps and good bread begins.",
+      "gemini": "The month of conversations. Carry a pencil.",
+      "cancer": "Summer begins at the kitchen table.",
+      "leo": "The month when you may take the best seat.",
+      "virgo": "Summer is folding its things. Give it a hand.",
+      "libra": "Day and night have shaken hands. Take a leaf from them.",
+      "scorpio": "Time for long coats and honest talks.",
+      "sagittarius": "The month of the road. Even if only to the other bank.",
+      "capricorn": "The longest night is behind us. Light comes back bit by bit.",
+      "aquarius": "A month begins that doesn't read instructions.",
+      "pisces": "Winter is getting soft at the edges."
+    },
+    "venus": {
+      "aries": "Venus puts on red and doesn't ask for opinions.",
+      "taurus": "Venus comes home and takes off her shoes.",
+      "gemini": "Venus flirts with commas.",
+      "cancer": "Venus takes out grandmother's lace.",
+      "leo": "Venus orders a spotlight.",
+      "virgo": "Venus fixes a seam nobody can see.",
+      "libra": "Venus is at home. Everything matches today.",
+      "scorpio": "Venus turns off one lamp. More interesting.",
+      "sagittarius": "Venus buys a hat for a trip that doesn't exist yet.",
+      "capricorn": "Venus chooses one thing for twenty years.",
+      "aquarius": "Venus wears the jacket back to front, and she is right.",
+      "pisces": "Venus in silk, without a watch."
+    },
+    "mars": {
+      "aries": "Mars is back on his ground. Two stairs at a time.",
+      "taurus": "Mars slows down. Now nothing will move him.",
+      "gemini": "Mars argues fast and forgets even faster.",
+      "cancer": "Mars guards the kitchen. Don't enter without knocking.",
+      "leo": "Mars walks on stage and takes off his gloves.",
+      "virgo": "Mars makes a list and really ticks it off.",
+      "libra": "Mars is trying to be polite. Give him credit.",
+      "scorpio": "Mars speaks quietly. It means he is serious.",
+      "sagittarius": "Mars packs in ten minutes.",
+      "capricorn": "Mars gets up at six and doesn't complain.",
+      "aquarius": "Mars fights for the idea, not for the chair.",
+      "pisces": "Mars goes with the current and arrives first."
+    },
+    "mercury": {
+      "aries": "Mercury speaks before thinking. Sometimes it hits the mark.",
+      "taurus": "Mercury reads the small print, slowly, to the end.",
+      "gemini": "Mercury is at home: twelve messages, all funny.",
+      "cancer": "Mercury writes letters he never sends.",
+      "leo": "Mercury tells it with his hands.",
+      "virgo": "Mercury moves a comma and saves the contract.",
+      "libra": "Mercury looks for the word that hurts nobody.",
+      "scorpio": "Mercury asks one question. The right one.",
+      "sagittarius": "Mercury tells the whole trip from the end.",
+      "capricorn": "Mercury writes little and signs with the full name.",
+      "aquarius": "Mercury has invented a short cut. See where it leads.",
+      "pisces": "Mercury thinks in pictures. Draw it instead of explaining."
+    }
+  },
+  "BuyOrNot": {
+    "metaTitle": "Do I buy it or not? Three cards before you pay",
+    "metaDescription": "Desire, need and future: three cards in front of the piece you want.",
+    "title": "Do I buy it or not?",
+    "lead": "Think of the piece you want. Three cards tell you what you desire, what you need and what will happen in a year.",
+    "what": "What do you want?",
+    "ph": "The green coat in the window",
+    "go": "Lay three cards",
+    "turn": "Turn the card: {name}",
+    "tap": "Turn them one by one. The third one last.",
+    "p": {
+      "d": "Desire",
+      "n": "Need",
+      "f": "In a year"
+    },
+    "says": "The cards say",
+    "yes": "Take it",
+    "yesX": "Everything points one way. Check the measurements once more and it can come home with you.",
+    "wait": "Sleep on it",
+    "waitX": "The cards are divided, and probably so are you. Put it in your favourites and come back tomorrow.",
+    "no": "Leave it there",
+    "noX": "You like it, but that is not enough for a wardrobe. The money stays in your pocket and looks good there too.",
+    "again": "Again, about something else",
+    "note": "It is a game. Size, price and you decide what to buy.",
+    "piece": "About this piece",
+    "open": "Ask the cards",
+    "c": {
+      "1": {
+        "d": "You want it because you can already see what you'll do with it.",
+        "n": "It will be useful like a good tool: often and for many things.",
+        "f": "You'll wear it in ways you can't imagine today."
+      },
+      "2": {
+        "d": "Something attracts you and you can't name it. Name it first.",
+        "n": "You already own one like this. At the back, on the left.",
+        "f": "It will wait for an occasion, and occasions are shy."
+      },
+      "3": {
+        "d": "You touched it, and that was that.",
+        "n": "This softness is exactly what you're missing.",
+        "f": "A year on, still pretty, only more yours."
+      },
+      "4": {
+        "d": "You want it to impress people for you. You can manage by yourself.",
+        "n": "The structure your wardrobe needs.",
+        "f": "In a year it looks the same, and that is a compliment."
+      },
+      "5": {
+        "d": "You want it because everybody has one.",
+        "n": "A classic, so there is always room.",
+        "f": "You'll wear it to three ceremonies and twice for no reason."
+      },
+      "6": {
+        "d": "It is a real crush. There are worse reasons.",
+        "n": "You need to choose, not to have both.",
+        "f": "In a year you remember exactly the day you found it."
+      },
+      "7": {
+        "d": "You want to get going, and it is meant to help.",
+        "n": "Good for the road, the train and the rain.",
+        "f": "It will see more towns than your suitcase."
+      },
+      "8": {
+        "d": "Divide the price by the times you'll wear it. Desire gets serious.",
+        "n": "The scales agree if one comes in and one goes out.",
+        "f": "An honest purchase. Nothing to hide in the wardrobe."
+      },
+      "9": {
+        "d": "It is a quiet desire, and quiet ones are usually true.",
+        "n": "Ask your wardrobe, with the light on.",
+        "f": "In a year you think of what you didn't buy. With relief."
+      },
+      "10": {
+        "d": "Today you want this, on Friday something else.",
+        "n": "The season is turning and you'll miss something like this.",
+        "f": "It will go out of fashion and come back. Wait with it."
+      },
+      "11": {
+        "d": "You are strong enough for it, even when it walks in first.",
+        "n": "It gives you courage on an ordinary Tuesday.",
+        "f": "You wear it without effort, as if it had always been there."
+      },
+      "12": {
+        "d": "Look at it upside down. Do you still want it?",
+        "n": "Nothing happens if you wait a week.",
+        "f": "In a year it is hanging. Literally."
+      },
+      "13": {
+        "d": "You want to say goodbye to an old version of you. A good reason.",
+        "n": "First give away three things you no longer wear.",
+        "f": "In a year the wardrobe is smaller and better, and this is in it."
+      },
+      "14": {
+        "d": "The right amount of desire: not too hot, not too cold.",
+        "n": "It goes with five things you own. Count them.",
+        "f": "You mix it with everything and it always works."
+      },
+      "15": {
+        "d": "It tempts you. That is not the same as liking it.",
+        "n": "You need pleasure, and pleasure doesn't always have a price tag.",
+        "f": "In a year you have it and two more like it. Careful."
+      },
+      "16": {
+        "d": "You're buying because the day was awful. Eat something warm.",
+        "n": "It knocks down your plan and your budget.",
+        "f": "In a year you laugh about it, but the receipt has faded."
+      },
+      "17": {
+        "d": "It shines, and so do you.",
+        "n": "You need something that gives hope in November.",
+        "f": "In a year someone asks where you got it."
+      },
+      "18": {
+        "d": "Shop light plays tricks. See it by day.",
+        "n": "Something is unclear here: size, price or reason.",
+        "f": "In a year it looks different from what you remember."
+      },
+      "19": {
+        "d": "You smiled when you saw it. That counts.",
+        "n": "It will brighten what you already have.",
+        "f": "Only good photographs, and it is in all of them."
+      },
+      "20": {
+        "d": "Something is calling. See whether it is the piece or the sale.",
+        "n": "One like it once hung in the wardrobe of someone you love.",
+        "f": "In a year it still gets you up in the morning."
+      },
+      "21": {
+        "d": "You have been looking for it for a long time. Here it is.",
+        "n": "It completes the wardrobe: you need nothing else of the kind.",
+        "f": "It stays with you for many years."
+      },
+      "22": {
+        "d": "You want it for no reason at all. Great reason, bad budget.",
+        "n": "You don't need it. That much is settled.",
+        "f": "In a year you go out in it with no plan and find the best party."
+      }
+    }
+  },
+  "YearCards": {
+    "metaTitle": "Twelve cards for twelve months",
+    "metaDescription": "At New Year you draw twelve cards. Every month one of them opens.",
+    "title": "Twelve cards, twelve months",
+    "lead": "You draw once a year. The cards lie face down, and on the first of the month the right one turns.",
+    "lay": "Draw the year {year}",
+    "soon": "You can draw {year} from 15 December",
+    "yearT": "The year {year}",
+    "now": "The card for {month}",
+    "nextOpen": "The next one opens on {date}",
+    "firstOpen": "The first card opens on {date}",
+    "closed": "{month}: face down",
+    "turn": "Turn the card: {month}",
+    "turnNow": "Turn it over",
+    "wear": "In the wardrobe",
+    "trap": "The trap",
+    "noteT": "How was it? One sentence to keep",
+    "notePh": "I changed job and hair, in this order",
+    "save": "Save",
+    "saved": "Saved",
+    "again": "Draw again",
+    "twice": "The same card comes back: {months}. That is where the year puts its weight.",
+    "c": {
+      "1": "Start the thing you only talk about.",
+      "2": "Talk less, write more. The answer comes at night.",
+      "3": "A month that grows by itself. Water it and don't interfere.",
+      "4": "Set the rules, starting with your own.",
+      "5": "Ask someone who has been through it.",
+      "6": "You will have to choose. The heart has a voice, you have the signature.",
+      "7": "A fast month. See where you're going before you speed up.",
+      "8": "The accounts balance if you are honest.",
+      "9": "A month for yourself. Cancel one meeting a week.",
+      "10": "Everything shifts. Hold on to what you like.",
+      "11": "Gentleness beats strength this time, on points.",
+      "12": "A stop. The view from here is better than it seems.",
+      "13": "Something ends and makes room. Let it.",
+      "14": "Small portions of everything: work, people, sweets.",
+      "15": "Temptation will be beautifully cut. Ask the price.",
+      "16": "Something will fall, and just as well, it was crooked.",
+      "17": "A month of good news, even small.",
+      "18": "Not everything is what it seems. Wait for the light.",
+      "19": "The brightest month of the year, whatever the weather.",
+      "20": "Someone or something returns. This time you know what to say.",
+      "21": "You finish something big. Celebrate before the next one.",
+      "22": "A month without instructions. Take a light bag."
+    }
+  },
+  "CourtPeople": {
+    "metaTitle": "The court cards: sixteen people you know",
+    "metaDescription": "Pages, Knights, Queens and Kings as real people: how to recognise them, how they dress and how to talk to them.",
+    "title": "The courts are people",
+    "lead": "Sixteen cards with a face. You know them all: one lives downstairs, one works with you, one looks at you from the mirror.",
+    "findT": "Who are you today?",
+    "q1": "What do people call you for?",
+    "a": {
+      "cups": "To pour their heart out",
+      "wands": "To get something going",
+      "pentacles": "To get something fixed",
+      "swords": "For an honest opinion"
+    },
+    "q2": "How do you walk into a party?",
+    "b": {
+      "11": "Curious: what is there to see?",
+      "12": "Late, at a good pace, with a story",
+      "13": "Knowing who isn't talking to whom",
+      "14": "It is my party"
+    },
+    "you": "This is you",
+    "other": "Who does this card remind you of?",
+    "otherPh": "Aunt Anna",
+    "keep": "Name the card",
+    "kept": "Named",
+    "is": "This is {name}",
+    "circleT": "Your court",
+    "circleX": "Only you can see the names on the cards.",
+    "f": {
+      "know": "How to recognise them",
+      "wear": "What they wear",
+      "say": "How to talk to them"
+    },
+    "card": "See the card in the deck",
+    "pick": "Choose a person",
+    "c": {
+      "cups": {
+        "11": {
+          "n": "The one who cries at adverts",
+          "know": "Remembers your dreams better than you do. Has a shell in her bag and no idea why.",
+          "wear": "A jumper too big, a frill, socks with something silly on them.",
+          "say": "Ask what she feels. Keep the advice for tomorrow."
+        },
+        "12": {
+          "n": "The romantic with flowers at the bus stop",
+          "know": "Writes long messages, comes on foot, is late beautifully.",
+          "wear": "A velvet jacket, a shirt open one button too many.",
+          "say": "Ask for an actual date. The poetry will come anyway."
+        },
+        "13": {
+          "n": "The one everybody calls at midnight",
+          "know": "Listens until you start telling the truth. Always has tissues.",
+          "wear": "Silk the colour of water, a ring with a story.",
+          "say": "For once, ask her: and how are you?"
+        },
+        "14": {
+          "n": "The calm one who pours for everybody",
+          "know": "Never raises his voice. Is moved at the toast and blames the pepper.",
+          "wear": "A cardigan of good wool, shoes that remember the sea.",
+          "say": "Speak plainly. He noticed it at the door."
+        }
+      },
+      "wands": {
+        "11": {
+          "n": "The one who signed up for three courses",
+          "know": "Five ideas before breakfast, four forgotten by lunch.",
+          "wear": "A jacket in a strong colour and something home-made.",
+          "say": "Be delighted, then ask where she will start."
+        },
+        "12": {
+          "n": "The one who has already left",
+          "know": "Calls from the road, sends photos, leaves a suitcase at yours.",
+          "wear": "Leather, denim, a scarf at the neck, no umbrella.",
+          "say": "Briefly and on the move. Best during a walk."
+        },
+        "13": {
+          "n": "The one who knows everyone in the shop",
+          "know": "First to laugh, second to help, can't stand whining.",
+          "wear": "A sunflower, red lipstick, a coat like an entrance.",
+          "say": "Say the nice thing in public and the hard thing in private."
+        },
+        "14": {
+          "n": "The one who says «let's do it»",
+          "know": "Decides in the lift. Then looks for someone to do the details.",
+          "wear": "A jacket with character and trainers, because he is about to go.",
+          "say": "Come with a proposal, not with a problem."
+        }
+      },
+      "pentacles": {
+        "11": {
+          "n": "The one who keeps the receipts",
+          "know": "Is learning something new and takes notes in three colours.",
+          "wear": "Proper shoes, a rucksack, a coat bought after some thought.",
+          "say": "Give her instructions and time. She'll do better than you asked."
+        },
+        "12": {
+          "n": "The one who will definitely turn up",
+          "know": "Is ten minutes early, with tools and a flask.",
+          "wear": "A work jacket, solid pockets, his grandfather's watch.",
+          "say": "Don't rush him. Ask by when."
+        },
+        "13": {
+          "n": "The one who always has soup",
+          "know": "Can make a home of a hotel room. Plants live at her place.",
+          "wear": "Cashmere, a second-hand fur collar, one good bag for everything.",
+          "say": "Come hungry and say it is delicious."
+        },
+        "14": {
+          "n": "The one who knows what everything costs",
+          "know": "Generous, but he did the sums. Knows where to have shoes mended.",
+          "wear": "A suit made to measure twenty years ago, still perfect.",
+          "say": "Numbers on the table, then dessert."
+        }
+      },
+      "swords": {
+        "11": {
+          "n": "The one who asks the next question",
+          "know": "Spots a typo from across the room. Knows everything a minute before the rest.",
+          "wear": "Asymmetry, short hair, something grey with a sharp detail.",
+          "say": "Give a real answer. She'll notice a dodge anyway."
+        },
+        "12": {
+          "n": "The one who interrupts mid-sentence",
+          "know": "Is right nine times and doesn't know which is the tenth.",
+          "wear": "A long coat, a quick step, nothing superfluous.",
+          "say": "Finish your sentence, calmly, in the same tone."
+        },
+        "13": {
+          "n": "The one who tells you the dress is too short",
+          "know": "Honest and discreet. Has been through things and doesn't tell without a reason.",
+          "wear": "A black polo neck, a perfect shoulder line, one silver earring.",
+          "say": "No wrapping. She values that more than flowers."
+        },
+        "14": {
+          "n": "The one whose opinion you fear and ask for",
+          "know": "Reads contracts to the end. Laughs seldom, but at the right moment.",
+          "wear": "Navy, a white shirt, glasses he never takes off.",
+          "say": "Three arguments, in order. The third is the shortest."
+        }
+      }
+    }
+  },
+  "DayWhen": {
+    "metaTitle": "The number of the day when…",
+    "metaDescription": "A wedding, a move, a first job: which number that day carries and what it left behind.",
+    "title": "The number of the day when…",
+    "lead": "Some dates we remember without a calendar. Each has its number, and each left something behind.",
+    "pick": "What happened that day?",
+    "date": "When?",
+    "go": "Show the number",
+    "own": "Call it your way (if you like)",
+    "ownPh": "The day I gave up smoking",
+    "on": "{date}, a number {n} day",
+    "left": "What it left",
+    "care": "What to look after",
+    "ago": "{n, plural, =0 {It was this year} one {# year ago} other {# years ago}}",
+    "ahead": "This day is still to come",
+    "again": "Anniversary: {date}. Counting from that day, it is a number {n} year.",
+    "keep": "Keep this date",
+    "kept": "Kept",
+    "mineT": "Your dates",
+    "remove": "Remove: {name}",
+    "same": "{n} comes back {k, plural, one {# time} other {# times}} in your dates. It is your number for the days that matter.",
+    "how": "How it is counted: {sum}",
+    "e": {
+      "wedding": "The wedding",
+      "move": "Moving house",
+      "job": "The first day at work",
+      "met": "The day we met",
+      "baby": "A birth",
+      "left": "A goodbye",
+      "trip": "A journey",
+      "shop": "Something of my own"
+    },
+    "x": {
+      "wedding": "With two people the number works twice as hard.",
+      "move": "Walls remember the first day. Paint one of them.",
+      "job": "This was your first step, not the whole road.",
+      "met": "Tell each other that day again. There will be two versions.",
+      "baby": "It is also the day you became someone new.",
+      "left": "The number speaks of what stayed, not of who was right.",
+      "trip": "You still carry something from that road, perhaps you wear it.",
+      "shop": "Write this date on the wall. It will come in handy in ten years."
+    },
+    "n": {
+      "1": {
+        "n": "The beginning",
+        "l": "The courage to go first, even without a plan.",
+        "c": "Don't do everything alone."
+      },
+      "2": {
+        "n": "The meeting",
+        "l": "Someone beside you, and the skill of waiting.",
+        "c": "Say what you want. Nobody will guess."
+      },
+      "3": {
+        "n": "Joy",
+        "l": "Photographs where everybody is talking at once.",
+        "c": "Finish what you began then."
+      },
+      "4": {
+        "n": "The foundation",
+        "l": "Something that still stands. A bookcase perhaps, or a friendship.",
+        "c": "Check it once a year and no more."
+      },
+      "5": {
+        "n": "The change",
+        "l": "An open window and an appetite for more.",
+        "c": "Find one thing that doesn't change."
+      },
+      "6": {
+        "n": "Home",
+        "l": "Care. It is the number of Venus, so a pretty tablecloth too.",
+        "c": "Look after yourself too, not only the guests."
+      },
+      "7": {
+        "n": "The question",
+        "l": "A thought you return to before sleep.",
+        "c": "Tell someone about it out loud."
+      },
+      "8": {
+        "n": "Strength",
+        "l": "The feeling that you can, and that it cost something.",
+        "c": "Rest without having to earn it."
+      },
+      "9": {
+        "n": "The closing",
+        "l": "The space of something that was big.",
+        "c": "Pass on what you learned."
+      },
+      "11": {
+        "n": "The sign",
+        "l": "A hunch that came true.",
+        "c": "Write hunches down, with a date."
+      },
+      "22": {
+        "n": "The work",
+        "l": "A plan for years, though it looked like an ordinary day.",
+        "c": "Break the big thing into small ones and go on."
+      },
+      "33": {
+        "n": "The gift",
+        "l": "Kindness that returns the long way round.",
+        "c": "Accept something in return, without protest."
+      }
+    }
+  },
+  "MatrixFive": {
+    "metaTitle": "Your matrix in five sentences",
+    "metaDescription": "The short version of the Matrix of Destiny: who you are, what you can do, love, money and this year. Save it as a picture.",
+    "title": "The matrix in five sentences",
+    "lead": "For those with no time for forty points. A birth date, five sentences, done.",
+    "go": "Show the five sentences",
+    "l": {
+      "who": "You",
+      "gift": "Gift",
+      "love": "Love",
+      "money": "Money",
+      "year": "{year}"
+    },
+    "save": "Save as a picture",
+    "copy": "Copy the text",
+    "copied": "Copied",
+    "size": "The size of an Instagram Story",
+    "full": "See the whole matrix",
+    "card": "Card {n}: {name}",
+    "whose": "Five sentences about you",
+    "c": {
+      "1": {
+        "who": "You begin before the others find a pen.",
+        "gift": "You can convince anyone, even yourself.",
+        "love": "In love you like the first step. Leave the second to the other.",
+        "money": "Money comes for the idea and stays for the persistence.",
+        "year": "This year asks what you make with your own hands."
+      },
+      "2": {
+        "who": "You know more than you say, and sometimes it shows.",
+        "gift": "You can hear what nobody said.",
+        "love": "In love you need silence for two.",
+        "money": "Money likes your discretion and dislikes secrets.",
+        "year": "This year is for listening, to yourself first."
+      },
+      "3": {
+        "who": "Everything grows near you, plants and people.",
+        "gift": "You can make something lovely out of nothing.",
+        "love": "In love you give a lot. See whether anyone waters it.",
+        "money": "Money reaches you through beauty and hospitality.",
+        "year": "This year is generous, so don't count the teaspoons."
+      },
+      "4": {
+        "who": "You stand straight while others look for a wall.",
+        "gift": "You can put chaos into four points.",
+        "love": "In love you are the support. Lean on someone too.",
+        "money": "Money respects your plan and your «no».",
+        "year": "This year builds. Start with the foundations, not the curtains."
+      },
+      "5": {
+        "who": "People ask your advice before they ask your name.",
+        "gift": "You can explain hard things until they feel close.",
+        "love": "In love you need shared rules and a shared table.",
+        "money": "Money comes for what you know. Send the invoice.",
+        "year": "This year has a teacher, possibly younger than you."
+      },
+      "6": {
+        "who": "You choose with the heart and explain with the head.",
+        "gift": "You can make people like one another.",
+        "love": "In love you hesitate for long, then love entirely.",
+        "money": "Money likes it when you like your work.",
+        "year": "This year puts you at a fork. Both roads have a view."
+      },
+      "7": {
+        "who": "You have a direction, even in a traffic jam.",
+        "gift": "You can bring a thing all the way home.",
+        "love": "In love you need a passenger, not a brake.",
+        "money": "Money comes in motion, so don't sit on it.",
+        "year": "This year sets off. Check the mirrors and go."
+      },
+      "8": {
+        "who": "You see both sides, and that is why noise tires you.",
+        "gift": "You can tell the truth without a bang.",
+        "love": "In love you keep count quietly. Say the total out loud.",
+        "money": "Money sticks to your order.",
+        "year": "This year settles accounts, the nice ones too."
+      },
+      "9": {
+        "who": "You need a door that closes.",
+        "gift": "You find the answer while others are on the third question.",
+        "love": "In love you let people in slowly and for long.",
+        "money": "Money prefers your depth to your hurry.",
+        "year": "This year is quiet. You'll hear yourself in it."
+      },
+      "10": {
+        "who": "You have the kind of luck that likes you to go out.",
+        "gift": "You can catch a chance in flight.",
+        "love": "In love fate helps, but you must answer the phone.",
+        "money": "Money comes in waves. Keep a bucket for the dry days.",
+        "year": "This year spins the wheel. Sit comfortably and watch where it stops."
+      },
+      "11": {
+        "who": "You have a strength that needn't shout.",
+        "gift": "You can tame people and hard matters.",
+        "love": "In love you are ardent and patient at once.",
+        "money": "Money comes when you work with passion and rest without shame.",
+        "year": "This year tests the muscles, chiefly the heart."
+      },
+      "12": {
+        "who": "You look at the world from another angle, and you are right.",
+        "gift": "You can wait until the solution walks up to you.",
+        "love": "In love you give without a receipt. Make sure it is by choice.",
+        "money": "Money likes your ideas, not your sacrifices.",
+        "year": "This year has a pause in the middle. Enjoy the view."
+      },
+      "13": {
+        "who": "You know how to change, and that is your fixed point.",
+        "gift": "You can end things in a way that makes room.",
+        "love": "In love you prefer truth to comfort.",
+        "money": "Money returns when you let go of what weighs.",
+        "year": "This year is tidying up. Help it carry out the old chair."
+      },
+      "14": {
+        "who": "You mix what others keep apart, and it turns out well.",
+        "gift": "You can find the right measure in everything.",
+        "love": "In love you heal with calm. Don't forget the spark.",
+        "money": "Money flows evenly if you don't shut the tap in fear.",
+        "year": "This year likes small steps and warm water."
+      },
+      "15": {
+        "who": "You are magnetic and you know where the switch is.",
+        "gift": "You can name what people want in secret.",
+        "love": "In love there is fire. Leave the window ajar.",
+        "money": "Money likes you a lot. Watch who is leading whom.",
+        "year": "This year tempts. Say «yes» to one thing, not to five."
+      },
+      "16": {
+        "who": "You wake people up, sometimes at the wrong hour.",
+        "gift": "You can rebuild things better than before.",
+        "love": "In love you need truth on the ground floor, towers later.",
+        "money": "Money wants a cushion for the shocks.",
+        "year": "This year takes down the decorations. What bears weight stays."
+      },
+      "17": {
+        "who": "You shine, even when you think it's the lamp.",
+        "gift": "You can give hope in one sentence.",
+        "love": "In love you believe first. Let someone believe in you too.",
+        "money": "Money comes for talent once you show it.",
+        "year": "This year is kind. Ask for what you want."
+      },
+      "18": {
+        "who": "You feel the weather in a room before anyone speaks.",
+        "gift": "You can imagine a thing so exactly that it appears.",
+        "love": "In love, ask instead of guessing.",
+        "money": "Money likes daylight and written agreements.",
+        "year": "This year dreams a lot. Write in the morning, check at night."
+      },
+      "19": {
+        "who": "You walk in and it gets lighter.",
+        "gift": "Your joy is catching.",
+        "love": "In love you are the sun. Leave someone some shade.",
+        "money": "Money likes your name on the door.",
+        "year": "This year shines straight at you. Take sunglasses and enjoy."
+      },
+      "20": {
+        "who": "You carry a story larger than yourself.",
+        "gift": "You can hear what is really a call.",
+        "love": "In love the unfinished comes back. Finish it.",
+        "money": "Money has family memories at your place. Talk to them.",
+        "year": "This year wakes something old in a new version."
+      },
+      "21": {
+        "who": "You hold several countries inside you.",
+        "gift": "You can connect people who had never met.",
+        "love": "In love you need a horizon, not a fence.",
+        "money": "Money comes from far away. Answer unknown numbers.",
+        "year": "This year closes the circle and takes a bow."
+      },
+      "22": {
+        "who": "You are free where others ask permission.",
+        "gift": "You can start from zero and laugh about it.",
+        "love": "In love you run barefoot. At least take socks.",
+        "money": "Money comes from nowhere and goes back there. Sew it a pocket.",
+        "year": "This year has no plan, and that is the plan."
       }
     }
   }

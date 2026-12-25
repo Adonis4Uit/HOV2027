@@ -188,6 +188,12 @@ transitDiary|tool|birth tap type save|sky|transit-diary app-transits
 venusChapter|tool|birth tap|venus|venus-chapter app-chapter
 venusGoddesses|tool|tap birth|venus|venus-goddesses app-goddesses
 seasonChange|tool|tap type save live|venus|venus-season app-change
+matrixFive|tool|birth save|matrix|matrix-five app-five
+dayWhen|tool|choose type|numbers|numerology-day-when app-day
+courtPeople|tool|choose tap type|tarot|tarot-court app-court
+yearCards|3d tool|tap type live|tarot|tarot-year app-year-cards
+buyOrNot|3d tool|tap type|tarot|tarot-buy app-buy
+skyOneLine|tool|auto choose live|sky|astrology-one-line app-line
 signFeast|tool|auto live|venus|venus-feast app-feast
 venusMars|tool|birth choose live|venus|venus-mars app-venus-mars
 lifeLine|tool|birth live|sky|astrology-life-line app-life

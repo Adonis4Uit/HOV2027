@@ -102,6 +102,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/astrology/mars", "star", l("Twój Mars", "Your Mars", "Il tuo Marte")),
     c("/astrology/mercury", "journal", l("Twój Merkury", "Your Mercury", "Il tuo Mercurio")),
     c("/astrology/life-line", "star", l("Linia Twojego życia", "The line of your life", "La linea della tua vita")),
+    c("/astrology/one-line", "moon", l("Niebo w jednym zdaniu", "The sky in one line", "Il cielo in una riga")),
     c("/astrology/lilith", "moon", l("Lilith i Chiron", "Lilith and Chiron", "Lilith e Chirone")),
     c("/astrology/star-map", "star", l("Mapa gwiazd", "Star map", "Mappa delle stelle")),
     c("/astrology/chinese", "star", l("Chiński zodiak", "Chinese zodiac", "Zodiaco cinese")),
@@ -111,6 +112,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
   ]),
   m("matrix", "/matrix", "matrix", l("Matryca", "Matrix", "Matrice"), [
     c("/matrix", "matrix", l("Twoja matryca", "Your matrix", "La tua matrice")),
+    c("/matrix/five", "matrix", l("Matryca w pięciu zdaniach", "The matrix in five sentences", "La matrice in cinque frasi")),
     c("/matrix#months", "star", l("Dwanaście miesięcy przed Tobą", "The twelve months ahead", "I dodici mesi davanti a te")),
     c("/matrix/energy", "sun", l("Energie 1–22", "Energies 1–22", "Energie 1–22")),
   ]),
@@ -118,12 +120,16 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/numerology", "numerology", l("Twoje liczby", "Your numbers", "I tuoi numeri")),
     c("/numerology/course", "journal", l("Kurs w siedmiu lekcjach", "Course in seven lessons", "Corso in sette lezioni")),
     c("/numerology/diary", "star", l("Liczby, które za Tobą chodzą", "The numbers that follow you", "I numeri che ti seguono")),
+    c("/numerology/day-when", "star", l("Liczba dnia, w którym…", "The number of the day when…", "Il numero del giorno in cui…")),
     c("/numbers", "search", l("Znaczenie liczb", "Meaning of numbers", "Significato dei numeri")),
   ]),
   m("tarot", "/tarot", "tarot", l("Tarot", "Tarot", "Tarocchi"), [
     c("/tarot", "tarot", l("Karty i rozkłady", "Cards and spreads", "Carte e stese")),
     c("/tarot/season", "star", l("Rozkład na porę roku", "The spread of the season", "La stesa della stagione")),
     c("/tarot/after", "journal", l("Sprawdziło się?", "Did it come true?", "Com'è andata?")),
+    c("/tarot/buy", "bag", l("Kupić czy nie?", "Buy it or not?", "Lo compro o no?")),
+    c("/tarot/year", "star", l("Dwanaście kart, dwanaście miesięcy", "Twelve cards, twelve months", "Dodici carte, dodici mesi")),
+    c("/tarot/court", "users", l("Dwory to ludzie", "Courts are people", "Le corti sono persone")),
   ]),
   m("readings", "/readings", "reading", l("Odczyty", "Readings", "Letture"), [
     c("/readings", "reading", l("Pogłębione odczyty", "In-depth readings", "Letture approfondite")),

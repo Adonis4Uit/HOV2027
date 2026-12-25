@@ -6866,6 +6866,30 @@
         "feast": {
           "t": "Święto znaku",
           "s": "Życzenia, kolory i prezenty miesiąca."
+        },
+        "line": {
+          "t": "Niebo w jednym zdaniu",
+          "s": "Codziennie jedno zdanie, z archiwum roku."
+        },
+        "buy": {
+          "t": "Kupić czy nie?",
+          "s": "Trzy karty przed zakupem."
+        },
+        "year-cards": {
+          "t": "Dwanaście kart, dwanaście miesięcy",
+          "s": "Losowanie raz w roku, karta co miesiąc."
+        },
+        "court": {
+          "t": "Dwory to ludzie",
+          "s": "Szesnaście kart, które znasz osobiście."
+        },
+        "day": {
+          "t": "Liczba dnia, w którym…",
+          "s": "Ślub, przeprowadzka, pierwsza praca."
+        },
+        "five": {
+          "t": "Matryca w pięciu zdaniach",
+          "s": "Ty, dar, miłość, pieniądze, ten rok."
         }
       }
     },
@@ -9685,6 +9709,30 @@
       "feast": {
         "n": "Święto znaku",
         "d": "Życzenia, kolory i prezenty miesiąca."
+      },
+      "oneLine": {
+        "n": "Niebo w jednym zdaniu",
+        "d": "Codziennie jedno zdanie, z archiwum roku."
+      },
+      "buyOrNot": {
+        "n": "Kupić czy nie?",
+        "d": "Trzy karty przed zakupem."
+      },
+      "yearCards": {
+        "n": "Dwanaście kart, dwanaście miesięcy",
+        "d": "Losowanie raz w roku, karta co miesiąc."
+      },
+      "court": {
+        "n": "Dwory to ludzie",
+        "d": "Szesnaście kart, które znasz osobiście."
+      },
+      "dayWhen": {
+        "n": "Liczba dnia, w którym…",
+        "d": "Ślub, przeprowadzka, pierwsza praca."
+      },
+      "matrixFive": {
+        "n": "Matryca w pięciu zdaniach",
+        "d": "Ty, dar, miłość, pieniądze, ten rok."
       }
     },
     "next": "Co dalej"
@@ -19836,6 +19884,829 @@
         "wish": "Żeby sny się pamiętały, a budzik zapominał.",
         "gift": "Coś zwiewnego, w kolorze morza, i piosenka wysłana rano.",
         "party": "Nad wodą, boso, z muzyką z jednego telefonu w szklance."
+      }
+    }
+  },
+  "SkyLineDay": {
+    "metaTitle": "Niebo w jednym zdaniu",
+    "metaDescription": "Co rano jedno zdanie o niebie dnia, z archiwum całego roku.",
+    "title": "Niebo w jednym zdaniu",
+    "pageLead": "Co rano jedno zdanie, to samo dla wszystkich. Jutro będzie nowe, a to zostanie w archiwum.",
+    "today": "Dzisiaj",
+    "yearT": "Zdania z tego roku",
+    "yearLead": "Wybierz miesiąc i przeczytaj, co mówiło niebo.",
+    "prev": "Rok wcześniej",
+    "next": "Rok później",
+    "share": "Wyślij to zdanie",
+    "picture": "Zapisz obrazek",
+    "copied": "Skopiowane",
+    "all": "Wszystkie zdania roku",
+    "born": "Zdanie z dnia, w którym…",
+    "bornT": "Wybierz dowolny dzień: urodziny, pierwszą randkę, dzień ślubu.",
+    "day": "Dzień",
+    "why": {
+      "moon": "Księżyc w znaku {sign}",
+      "new": "Nów w znaku {sign}",
+      "full": "Pełnia w znaku {sign}",
+      "sun": "Słońce wchodzi w znak {sign}",
+      "venus": "Wenus wchodzi w znak {sign}",
+      "mars": "Mars wchodzi w znak {sign}",
+      "mercury": "Merkury wchodzi w znak {sign}",
+      "back": "Merkury rusza wstecz",
+      "on": "Merkury rusza do przodu",
+      "vback": "Wenus rusza wstecz",
+      "von": "Wenus rusza do przodu"
+    },
+    "back": {
+      "0": "Merkury się cofa: czytaj wiadomość dwa razy, zanim ją wyślesz."
+    },
+    "on": {
+      "0": "Merkury znów idzie do przodu. Paczka, o której wszyscy zapomnieli, też."
+    },
+    "vback": {
+      "0": "Wenus się cofa: dziś nie kupuj, przymierz to, co już masz."
+    },
+    "von": {
+      "0": "Wenus rusza do przodu. Sukienka odłożona na «kiedyś» ma swój dzień."
+    },
+    "moon": {
+      "aries": {
+        "0": "Dziś najpierw buty, potem plan.",
+        "1": "Kto pierwszy otworzy okno, ten rządzi.",
+        "2": "Odwaga dnia: odpisać jednym zdaniem.",
+        "3": "Czerwony dodatek wystarczy, reszta może być zmęczona.",
+        "4": "Zacznij od środka. Początek dopiszesz wieczorem."
+      },
+      "taurus": {
+        "0": "Dzień miękkich tkanin i długiego śniadania.",
+        "1": "Nic nie ucieknie. Nawet autobus ma następny.",
+        "2": "Dotknij, zanim kupisz. Dotyczy też ludzi.",
+        "3": "Ulubiony sweter ma dziś rację.",
+        "4": "Uparta dzisiaj znaczy wytrwała jutro."
+      },
+      "gemini": {
+        "0": "Trzy rozmowy naraz i żadna nudna.",
+        "1": "Pytanie dnia: a gdyby na odwrót?",
+        "2": "Załóż dwa wzory. Dogadają się bez Ciebie.",
+        "3": "Plotka jest krótka, prawda ma przypisy.",
+        "4": "Zadzwoń zamiast pisać. Będzie szybciej i śmieszniej."
+      },
+      "cancer": {
+        "0": "Dziś dom jest strojem. Noś go cały dzień.",
+        "1": "Kto Cię nakarmił, ten Cię lubi.",
+        "2": "Stare zdjęcie ma odpowiedź. Sprawdź kołnierzyk.",
+        "3": "Można płakać na filmie. Zwłaszcza na komedii.",
+        "4": "Zupa, koc i telefon w drugim pokoju."
+      },
+      "leo": {
+        "0": "Wejdź tak, jakby grała muzyka.",
+        "1": "Złoto przed południem jest dziś w porządku.",
+        "2": "Przyjmij komplement i nie tłumacz ceny.",
+        "3": "Ktoś na Ciebie patrzy. To lustro, ale zawsze.",
+        "4": "Hojność dnia: oddać komuś ostatnie słowo."
+      },
+      "virgo": {
+        "0": "Porządek w jednej szufladzie wystarczy.",
+        "1": "Przyszyj guzik. Świat od razu trzyma się lepiej.",
+        "2": "Szczegół, który widzisz tylko Ty, jest najważniejszy.",
+        "3": "Lista zadań ma dziś prawo do pustego miejsca.",
+        "4": "Biała koszula i jedna rzecz zrobiona do końca."
+      },
+      "libra": {
+        "0": "Wybierz jedno. Drugie też było ładne.",
+        "1": "Uprzejmość pasuje dziś do wszystkiego.",
+        "2": "Zapytaj o zdanie, a potem zrób po swojemu.",
+        "3": "Symetria jest nudna. Zdejmij jeden kolczyk.",
+        "4": "Zgoda smakuje lepiej przy cieście."
+      },
+      "scorpio": {
+        "0": "Powiedz połowę. Resztę zgadną ci, co trzeba.",
+        "1": "Czerń z charakterem, uśmiech bez wyjaśnień.",
+        "2": "Otwórz szafę do samego dna.",
+        "3": "Sekret dnia mieści się w kieszeni.",
+        "4": "Wyrzuć jedną rzecz, a pokój urośnie."
+      },
+      "sagittarius": {
+        "0": "Wysiądź przystanek wcześniej.",
+        "1": "Mapa jest zbędna, przydadzą się wygodne buty.",
+        "2": "Śmiej się głośno, nawet z własnego żartu.",
+        "3": "Walizka może poczekać pod łóżkiem. Plan już nie.",
+        "4": "Prawda, ale z uśmiechem i kawą."
+      },
+      "capricorn": {
+        "0": "Punktualność jest dziś elegancka.",
+        "1": "Dobry płaszcz załatwia połowę spraw.",
+        "2": "Najpierw trudny telefon, potem herbata.",
+        "3": "Odpoczynek też wpisz do kalendarza.",
+        "4": "Buduj powoli. Schody są od tego."
+      },
+      "aquarius": {
+        "0": "Zrób po swojemu i nie rób z tego sprawy.",
+        "1": "Najdziwniejsza rzecz w szafie ma dziś sens.",
+        "2": "Przyjaciel zna rozwiązanie, choć nie wie, że to problem.",
+        "3": "Zmień jedną drogę, a zobaczysz inne miasto.",
+        "4": "Bądź uprzejma dla robotów. Ktoś je szkoli."
+      },
+      "pisces": {
+        "0": "Spóźnij się na myśl, bądź na czas dla ludzi.",
+        "1": "Sen miał rację, tylko pomylił adres.",
+        "2": "Coś w kolorze morza i nic pilnego.",
+        "3": "Posłuchaj jednej piosenki do końca.",
+        "4": "Dziś wzrusza nawet instrukcja prania."
+      }
+    },
+    "new": {
+      "aries": "Nowy początek w butach, w których da się biec.",
+      "taurus": "Zasadź coś. Może być pomysł w doniczce.",
+      "gemini": "Napisz pierwsze zdanie. Drugie przyjdzie z ciekawości.",
+      "cancer": "Nowe klucze, stary kubek. Tak zaczyna się dom.",
+      "leo": "Zapal światło nad tym, co umiesz najlepiej.",
+      "virgo": "Małe postanowienie na karteczce wielkości metki.",
+      "libra": "Zaproś kogoś. Niebo nakryło już do stołu.",
+      "scorpio": "Zamknij szufladę, której już nie otwierasz.",
+      "sagittarius": "Kup bilet albo chociaż dobrą mapę.",
+      "capricorn": "Połóż pierwszy kamień i sprawdź poziomicą.",
+      "aquarius": "Wymyśl to jeszcze raz, tym razem bez instrukcji.",
+      "pisces": "Pomyśl życzenie po cichu. Morze zna się na tym."
+    },
+    "full": {
+      "aries": "Widać wszystko, także to, że miałaś rację.",
+      "taurus": "Dziś zbierasz to, co podlewałaś w ciszy.",
+      "gemini": "Wszyscy mówią naraz. Najciekawsze szepnie ktoś z kąta.",
+      "cancer": "Dom jest pełny, choćby samego światła.",
+      "leo": "Światła na Ciebie. Suknia już wie.",
+      "virgo": "Skończone jest lepsze niż doskonałe.",
+      "libra": "Dwie osoby, jedna prawda, dobre wino.",
+      "scorpio": "Maska zsunęła się sama. Pod spodem było ładniej.",
+      "sagittarius": "Jesteś dalej, niż myślisz. Obejrzyj się raz.",
+      "capricorn": "Szczyt jest dziś. Usiądź i popatrz.",
+      "aquarius": "Twój dziwny pomysł ma wreszcie publiczność.",
+      "pisces": "Pozwól czemuś odpłynąć, pomachaj mu z brzegu."
+    },
+    "sun": {
+      "aries": "Wiosna wchodzi bez pukania.",
+      "taurus": "Zaczyna się miesiąc wolnych kroków i dobrego chleba.",
+      "gemini": "Miesiąc rozmów. Noś przy sobie ołówek.",
+      "cancer": "Lato zaczyna się przy kuchennym stole.",
+      "leo": "Miesiąc, w którym wolno zająć najlepsze miejsce.",
+      "virgo": "Lato składa rzeczy w kostkę. Pomóż mu.",
+      "libra": "Dzień i noc podały sobie ręce. Weź przykład.",
+      "scorpio": "Zaczynają się długie płaszcze i szczere rozmowy.",
+      "sagittarius": "Miesiąc drogi. Nawet jeśli tylko na drugi brzeg Wisły.",
+      "capricorn": "Najdłuższa noc za nami. Światło wraca po kawałku.",
+      "aquarius": "Zaczyna się miesiąc, który nie czyta instrukcji.",
+      "pisces": "Zima mięknie na brzegach."
+    },
+    "venus": {
+      "aries": "Wenus zakłada czerwień i nie pyta o zdanie.",
+      "taurus": "Wenus wraca do domu i zdejmuje buty.",
+      "gemini": "Wenus flirtuje przecinkami.",
+      "cancer": "Wenus wyciąga koronkę po babci.",
+      "leo": "Wenus zamawia światło punktowe.",
+      "virgo": "Wenus poprawia szew, którego nikt nie widzi.",
+      "libra": "Wenus u siebie. Wszystko dziś do siebie pasuje.",
+      "scorpio": "Wenus gasi jedną lampę. Ciekawiej.",
+      "sagittarius": "Wenus kupuje kapelusz na podróż, której jeszcze nie ma.",
+      "capricorn": "Wenus wybiera jedną rzecz na dwadzieścia lat.",
+      "aquarius": "Wenus nosi marynarkę tył na przód i ma rację.",
+      "pisces": "Wenus w jedwabiu i bez zegarka."
+    },
+    "mars": {
+      "aries": "Mars wraca na swoje. Schody po dwa stopnie.",
+      "taurus": "Mars zwalnia. Teraz nic go nie przesunie.",
+      "gemini": "Mars kłóci się szybko i zapomina jeszcze szybciej.",
+      "cancer": "Mars broni kuchni. Nie wchodź bez pukania.",
+      "leo": "Mars wychodzi na scenę i zdejmuje rękawiczki.",
+      "virgo": "Mars robi listę i naprawdę ją odhacza.",
+      "libra": "Mars próbuje być uprzejmy. Doceń wysiłek.",
+      "scorpio": "Mars mówi cicho. To znaczy, że mówi poważnie.",
+      "sagittarius": "Mars pakuje się w dziesięć minut.",
+      "capricorn": "Mars wstaje o szóstej i nie narzeka.",
+      "aquarius": "Mars walczy o pomysł, nie o krzesło.",
+      "pisces": "Mars płynie z prądem i dopływa pierwszy."
+    },
+    "mercury": {
+      "aries": "Merkury mówi, zanim pomyśli. Bywa celnie.",
+      "taurus": "Merkury czyta drobny druk, powoli i do końca.",
+      "gemini": "Merkury u siebie: dwanaście wiadomości i wszystkie śmieszne.",
+      "cancer": "Merkury pisze listy, których nie wysyła.",
+      "leo": "Merkury opowiada z gestami.",
+      "virgo": "Merkury poprawia przecinek i ratuje umowę.",
+      "libra": "Merkury szuka słowa, które nikogo nie zrani.",
+      "scorpio": "Merkury zadaje jedno pytanie. To właściwe.",
+      "sagittarius": "Merkury opowiada całą podróż od końca.",
+      "capricorn": "Merkury pisze krótko i podpisuje pełnym nazwiskiem.",
+      "aquarius": "Merkury wymyślił skrót. Sprawdź, dokąd prowadzi.",
+      "pisces": "Merkury myśli obrazami. Narysuj, zamiast tłumaczyć."
+    }
+  },
+  "BuyOrNot": {
+    "metaTitle": "Kupuję czy nie? Trzy karty przed zakupem",
+    "metaDescription": "Pragnienie, potrzeba i przyszłość: trzy karty przed rzeczą, na którą masz ochotę.",
+    "title": "Kupuję czy nie?",
+    "lead": "Pomyśl o rzeczy, na którą masz ochotę. Trzy karty powiedzą, czego chcesz, czego Ci trzeba i co będzie za rok.",
+    "what": "Na co masz ochotę?",
+    "ph": "Zielony płaszcz z wystawy",
+    "go": "Rozłóż trzy karty",
+    "turn": "Odwróć kartę: {name}",
+    "tap": "Odwracaj po kolei. Trzecią na końcu.",
+    "p": {
+      "d": "Pragnienie",
+      "n": "Potrzeba",
+      "f": "Za rok"
+    },
+    "says": "Karty mówią",
+    "yes": "Weź ją",
+    "yesX": "Wszystko idzie w jedną stronę. Sprawdź jeszcze wymiary i może iść z Tobą do domu.",
+    "wait": "Prześpij się z tym",
+    "waitX": "Karty są podzielone, Ty pewnie też. Odłóż do ulubionych i wróć jutro.",
+    "no": "Zostaw ją tam",
+    "noX": "Podoba Ci się, ale to za mało na szafę. Pieniądze zostają w kieszeni i też dobrze leżą.",
+    "again": "Jeszcze raz, o innej rzeczy",
+    "note": "To zabawa. O zakupie decydują rozmiar, cena i Ty.",
+    "piece": "O tej rzeczy",
+    "open": "Zapytaj kart",
+    "c": {
+      "1": {
+        "d": "Chcesz jej, bo już widzisz, co z niej zrobisz.",
+        "n": "Przyda się jak dobre narzędzie: często i do wielu rzeczy.",
+        "f": "Będziesz ją łączyć w sposób, którego dziś nie znasz."
+      },
+      "2": {
+        "d": "Pociąga Cię coś, czego nie umiesz nazwać. Najpierw to nazwij.",
+        "n": "Masz już taką rzecz. Leży z tyłu, po lewej.",
+        "f": "Będzie czekać na okazję, a okazje bywają nieśmiałe."
+      },
+      "3": {
+        "d": "Dotknęłaś jej i już po sprawie.",
+        "n": "Brakuje Ci właśnie tej miękkości.",
+        "f": "Rok później nadal ładna, tylko bardziej Twoja."
+      },
+      "4": {
+        "d": "Chcesz, żeby zrobiła wrażenie za Ciebie. Poradzisz sobie sama.",
+        "n": "Konstrukcja, której szafa potrzebuje.",
+        "f": "Za rok wygląda tak samo, a to komplement."
+      },
+      "5": {
+        "d": "Pragniesz jej, bo wszyscy ją mają.",
+        "n": "Klasyk, więc zawsze jest na niego miejsce.",
+        "f": "Założysz ją na trzy uroczystości i dwa razy bez powodu."
+      },
+      "6": {
+        "d": "To prawdziwe zauroczenie. Bywają gorsze powody.",
+        "n": "Potrzebujesz wybrać, nie mieć obu.",
+        "f": "Za rok pamiętasz dokładnie dzień, w którym ją znalazłaś."
+      },
+      "7": {
+        "d": "Chcesz ruszyć i ona ma w tym pomóc.",
+        "n": "Dobra na drogę, pociąg i deszcz.",
+        "f": "Zobaczy więcej miast niż Twoja walizka."
+      },
+      "8": {
+        "d": "Podziel cenę przez liczbę wyjść. Pragnienie robi się poważne.",
+        "n": "Jest równowaga: jedna wchodzi, jedna wychodzi.",
+        "f": "Uczciwy zakup. Nic do ukrywania w szafie."
+      },
+      "9": {
+        "d": "To ciche pragnienie, a ciche są zwykle prawdziwe.",
+        "n": "Zapytaj szafę przy zapalonym świetle.",
+        "f": "Za rok myślisz raczej o tym, czego nie kupiłaś. I z ulgą."
+      },
+      "10": {
+        "d": "Dziś chcesz tego, w piątek czegoś innego.",
+        "n": "Zmienia się pora roku i czegoś takiego zabraknie.",
+        "f": "Wyjdzie z mody i wróci. Poczekaj z nią razem."
+      },
+      "11": {
+        "d": "Masz na nią siłę, nawet gdy wchodzi pierwsza.",
+        "n": "Da Ci odwagę w zwykły wtorek.",
+        "f": "Nosisz ją bez wysiłku, jakby zawsze była."
+      },
+      "12": {
+        "d": "Popatrz na nią do góry nogami. Nadal ją chcesz?",
+        "n": "Nic się nie stanie, jeśli poczekasz tydzień.",
+        "f": "Za rok wisi. Dosłownie."
+      },
+      "13": {
+        "d": "Chcesz pożegnać starą wersję siebie. Dobry powód.",
+        "n": "Najpierw oddaj trzy rzeczy, których już nie nosisz.",
+        "f": "Za rok szafa jest mniejsza i lepsza, a ona w niej."
+      },
+      "14": {
+        "d": "Pragnienie w sam raz: ani za gorące, ani za zimne.",
+        "n": "Pasuje do pięciu rzeczy, które masz. Policz.",
+        "f": "Mieszasz ją ze wszystkim i zawsze wychodzi."
+      },
+      "15": {
+        "d": "Kusi. To nie to samo, co podoba się.",
+        "n": "Potrzebujesz przyjemności, a przyjemność nie zawsze ma metkę.",
+        "f": "Za rok masz ją i dwie podobne. Uważaj."
+      },
+      "16": {
+        "d": "Kupujesz, bo dzień był okropny. Zjedz coś ciepłego.",
+        "n": "Przewraca Twój plan i Twój budżet.",
+        "f": "Za rok się z tego śmiejesz, ale paragon już wyblakł."
+      },
+      "17": {
+        "d": "Świeci, a Ty razem z nią.",
+        "n": "Potrzebujesz czegoś, co daje nadzieję w listopadzie.",
+        "f": "Za rok ktoś pyta, skąd ją masz."
+      },
+      "18": {
+        "d": "Światło sklepu czaruje. Zobacz ją w dzień.",
+        "n": "Coś tu jest niejasne: rozmiar, cena albo powód.",
+        "f": "Za rok wygląda inaczej, niż pamiętasz."
+      },
+      "19": {
+        "d": "Uśmiechnęłaś się na jej widok. To się liczy.",
+        "n": "Rozjaśni to, co już masz.",
+        "f": "Same dobre zdjęcia, wszystkie z nią."
+      },
+      "20": {
+        "d": "Coś woła. Sprawdź, czy to ona, czy wyprzedaż.",
+        "n": "Taka sama wisiała kiedyś u kogoś, kogo kochasz.",
+        "f": "Za rok wciąż budzi Cię rano do życia."
+      },
+      "21": {
+        "d": "Szukałaś jej od dawna. Oto ona.",
+        "n": "Zamyka szafę: niczego więcej w tym rodzaju nie trzeba.",
+        "f": "Zostaje z Tobą na długie lata."
+      },
+      "22": {
+        "d": "Chcesz jej, bo nie wiadomo po co. Świetny powód, zły budżet.",
+        "n": "Nie potrzebujesz jej. Ustaliliśmy to.",
+        "f": "Za rok wychodzisz w niej bez planu i trafiasz na najlepszą imprezę."
+      }
+    }
+  },
+  "YearCards": {
+    "metaTitle": "Dwanaście kart na dwanaście miesięcy",
+    "metaDescription": "W Nowy Rok wyciągasz dwanaście kart. Co miesiąc otwiera się jedna.",
+    "title": "Dwanaście kart, dwanaście miesięcy",
+    "lead": "Losujesz raz w roku. Karty leżą zakryte i pierwszego dnia miesiąca odwraca się ta właściwa.",
+    "lay": "Wylosuj rok {year}",
+    "soon": "Rok {year} można losować od 15 grudnia",
+    "yearT": "Rok {year}",
+    "now": "Karta na {month}",
+    "nextOpen": "Następna otworzy się {date}",
+    "firstOpen": "Pierwsza karta otworzy się {date}",
+    "closed": "{month}: karta zakryta",
+    "turn": "Odwróć kartę: {month}",
+    "turnNow": "Odwróć ją",
+    "wear": "W szafie",
+    "trap": "Pułapka",
+    "noteT": "Jak było? Jedno zdanie na pamiątkę",
+    "notePh": "Zmieniłam pracę i fryzurę, w tej kolejności",
+    "save": "Zapisz",
+    "saved": "Zapisane",
+    "again": "Wylosuj jeszcze raz",
+    "twice": "Ta sama karta wraca: {months}. Tam rok kładzie akcent.",
+    "c": {
+      "1": "Zacznij rzecz, o której tylko mówisz.",
+      "2": "Mniej mów, więcej notuj. Odpowiedź przychodzi nocą.",
+      "3": "Miesiąc, który rośnie sam. Podlewaj i nie przeszkadzaj.",
+      "4": "Ustal zasady, najpierw własne.",
+      "5": "Zapytaj kogoś, kto już to przeżył.",
+      "6": "Trzeba będzie wybrać. Serce ma głos, Ty masz podpis.",
+      "7": "Szybki miesiąc. Sprawdź, dokąd jedziesz, zanim przyspieszysz.",
+      "8": "Rachunki się zgadzają, jeśli jesteś szczera.",
+      "9": "Miesiąc dla siebie. Odwołaj jedno spotkanie w tygodniu.",
+      "10": "Wszystko się przesuwa. Trzymaj się tego, co lubisz.",
+      "11": "Łagodność wygra z siłą, i to na punkty.",
+      "12": "Postój. Z tego miejsca widać lepiej, niż się wydaje.",
+      "13": "Coś się kończy i robi miejsce. Pozwól.",
+      "14": "Małe porcje wszystkiego: pracy, ludzi, słodyczy.",
+      "15": "Pokusa będzie miała świetny krój. Zapytaj o cenę.",
+      "16": "Coś runie i dobrze, bo stało krzywo.",
+      "17": "Miesiąc dobrych wiadomości, nawet drobnych.",
+      "18": "Nie wszystko jest tym, czym się wydaje. Poczekaj na światło.",
+      "19": "Najjaśniejszy miesiąc roku, bez względu na pogodę.",
+      "20": "Wraca ktoś albo coś. Tym razem wiesz, co powiedzieć.",
+      "21": "Kończysz coś dużego. Świętuj, zanim zaczniesz następne.",
+      "22": "Miesiąc bez instrukcji. Zabierz lekką torbę."
+    }
+  },
+  "CourtPeople": {
+    "metaTitle": "Dwory tarota: szesnaście osób, które znasz",
+    "metaDescription": "Paziowie, Rycerze, Królowe i Królowie jako prawdziwi ludzie: po czym ich poznać, jak się ubierają i jak z nimi rozmawiać.",
+    "title": "Dwory to ludzie",
+    "lead": "Szesnaście kart z twarzą. Znasz je wszystkie: jedna mieszka piętro niżej, jedna pracuje z Tobą, jedna patrzy z lustra.",
+    "findT": "Kim jesteś dzisiaj?",
+    "q1": "Po co ludzie do Ciebie dzwonią?",
+    "a": {
+      "cups": "Żeby się wygadać",
+      "wands": "Żeby coś zorganizować",
+      "pentacles": "Żeby coś naprawić",
+      "swords": "Po szczerą opinię"
+    },
+    "q2": "Jak wchodzisz na przyjęcie?",
+    "b": {
+      "11": "Z ciekawością: co tu jest do zobaczenia?",
+      "12": "Spóźniona, w dobrym tempie i z historią",
+      "13": "Wiem, kto z kim nie rozmawia",
+      "14": "To moje przyjęcie"
+    },
+    "you": "To Ty",
+    "other": "Kogo przypomina Ci ta karta?",
+    "otherPh": "Ciocia Hania",
+    "keep": "Podpisz kartę",
+    "kept": "Podpisana",
+    "is": "To {name}",
+    "circleT": "Twój dwór",
+    "circleX": "Imiona zapisane na kartach widzisz tylko Ty.",
+    "f": {
+      "know": "Po czym poznać",
+      "wear": "W co się ubiera",
+      "say": "Jak rozmawiać"
+    },
+    "card": "Zobacz kartę w talii",
+    "pick": "Wybierz osobę",
+    "c": {
+      "cups": {
+        "11": {
+          "n": "Ta, która wzrusza się reklamą",
+          "know": "Pamięta Twoje sny lepiej niż Ty. Ma w torbie muszelkę i nie wie skąd.",
+          "wear": "Za duży sweter, falbana, skarpetki w coś zabawnego.",
+          "say": "Zapytaj, co czuje. Rady zachowaj na jutro."
+        },
+        "12": {
+          "n": "Romantyk z kwiatami na przystanku",
+          "know": "Pisze długie wiadomości, przychodzi pieszo, spóźnia się pięknie.",
+          "wear": "Aksamitna marynarka, koszula rozpięta o jeden guzik za dużo.",
+          "say": "Poproś o konkretną datę. Poezja przyjdzie i tak."
+        },
+        "13": {
+          "n": "Ta, do której wszyscy dzwonią o północy",
+          "know": "Słucha tak, że zaczynasz mówić prawdę. Zawsze ma chusteczki.",
+          "wear": "Jedwab w kolorze wody, pierścionek z historią.",
+          "say": "Raz zapytaj Ty ją: a co u Ciebie?"
+        },
+        "14": {
+          "n": "Spokojny, który nalewa wszystkim",
+          "know": "Nie podnosi głosu. Wzrusza się przy toaście i udaje, że to pieprz.",
+          "wear": "Kardigan z dobrej wełny, buty, które pamiętają morze.",
+          "say": "Mów prosto. Zauważył to już w drzwiach."
+        }
+      },
+      "wands": {
+        "11": {
+          "n": "Ta, która zapisała się na trzy kursy",
+          "know": "Pięć pomysłów przed śniadaniem, cztery przed obiadem zapomniane.",
+          "wear": "Kurtka w mocnym kolorze i coś zrobionego własnoręcznie.",
+          "say": "Zachwyć się, potem zapytaj, od czego zaczyna."
+        },
+        "12": {
+          "n": "Ten, który już wyszedł",
+          "know": "Dzwoni z drogi, przysyła zdjęcia, zostawia u Ciebie walizkę.",
+          "wear": "Skóra, dżins, chusta na szyi, zero parasola.",
+          "say": "Krótko i w ruchu. Najlepiej na spacerze."
+        },
+        "13": {
+          "n": "Ta, która zna wszystkich w sklepie",
+          "know": "Śmieje się pierwsza, pomaga druga, nie znosi marudzenia.",
+          "wear": "Słonecznik, czerwona szminka, płaszcz jak wejście na scenę.",
+          "say": "Powiedz jej coś miłego przy ludziach, a trudnego na osobności."
+        },
+        "14": {
+          "n": "Ten, który mówi «zróbmy to»",
+          "know": "Decyduje w windzie. Potem szuka kogoś od szczegółów.",
+          "wear": "Marynarka z charakterem i sportowe buty, bo zaraz idzie.",
+          "say": "Przyjdź z propozycją, nie z problemem."
+        }
+      },
+      "pentacles": {
+        "11": {
+          "n": "Ta, która zbiera paragony",
+          "know": "Uczy się czegoś nowego i robi notatki trzema kolorami.",
+          "wear": "Porządne buty, plecak, płaszcz kupiony po namyśle.",
+          "say": "Daj jej instrukcję i czas. Zrobi lepiej, niż prosisz."
+        },
+        "12": {
+          "n": "Ten, który przyjdzie na pewno",
+          "know": "Jest dziesięć minut wcześniej, z narzędziami i termosem.",
+          "wear": "Kurtka robocza, solidne kieszenie, zegarek po dziadku.",
+          "say": "Nie poganiaj. Zapytaj, na kiedy."
+        },
+        "13": {
+          "n": "Ta, u której zawsze jest zupa",
+          "know": "Umie zrobić dom z pokoju hotelowego. Rośliny u niej żyją.",
+          "wear": "Kaszmir, futerko z lumpeksu, dobra torba na wszystko.",
+          "say": "Przyjdź głodna i powiedz, że pyszne."
+        },
+        "14": {
+          "n": "Ten, który zna cenę wszystkiego",
+          "know": "Hojny, ale policzył. Wie, gdzie naprawić buty.",
+          "wear": "Garnitur szyty na miarę dwadzieścia lat temu i nadal dobry.",
+          "say": "Liczby na stół, potem deser."
+        }
+      },
+      "swords": {
+        "11": {
+          "n": "Ta, która zadaje następne pytanie",
+          "know": "Widzi literówkę z drugiego końca pokoju. Wie wszystko minutę przed innymi.",
+          "wear": "Asymetria, krótka fryzura, coś szarego z ostrym detalem.",
+          "say": "Odpowiedz naprawdę. Unik zauważy i tak."
+        },
+        "12": {
+          "n": "Ten, który przerywa w pół zdania",
+          "know": "Ma rację w dziewięciu przypadkach i nie wie, który jest dziesiąty.",
+          "wear": "Długi płaszcz, szybki krok, nic zbędnego.",
+          "say": "Dokończ zdanie, spokojnie i tym samym tonem."
+        },
+        "13": {
+          "n": "Ta, która mówi, że sukienka jest za krótka",
+          "know": "Szczera i dyskretna. Przeżyła swoje i nie opowiada o tym bez powodu.",
+          "wear": "Czarny golf, idealna linia ramion, jeden srebrny kolczyk.",
+          "say": "Bez owijania. Doceni to bardziej niż kwiaty."
+        },
+        "14": {
+          "n": "Ten, którego opinii się boisz i o którą prosisz",
+          "know": "Czyta umowy do końca. Śmieje się rzadko, ale celnie.",
+          "wear": "Granat, biała koszula, okulary, których nie zdejmuje.",
+          "say": "Trzy argumenty, po kolei. Trzeci najkrótszy."
+        }
+      }
+    }
+  },
+  "DayWhen": {
+    "metaTitle": "Liczba dnia, w którym…",
+    "metaDescription": "Ślub, przeprowadzka, pierwsza praca: jaka liczba ma ten dzień i co po sobie zostawił.",
+    "title": "Liczba dnia, w którym…",
+    "lead": "Niektóre daty pamiętamy bez kalendarza. Każda ma swoją liczbę i coś po sobie zostawiła.",
+    "pick": "Co się wtedy stało?",
+    "date": "Kiedy?",
+    "go": "Pokaż liczbę",
+    "own": "Nazwij to po swojemu (jeśli chcesz)",
+    "ownPh": "Dzień, w którym rzuciłam palenie",
+    "on": "{date}, dzień numer {n}",
+    "left": "Co zostawił",
+    "care": "O co dbać",
+    "ago": "{n, plural, =0 {To było w tym roku} one {# rok temu} few {# lata temu} many {# lat temu} other {# roku temu}}",
+    "ahead": "Ten dzień dopiero nadejdzie",
+    "again": "Rocznica: {date}. Licząc od tamtego dnia, to rok numer {n}.",
+    "keep": "Zachowaj tę datę",
+    "kept": "Zachowana",
+    "mineT": "Twoje daty",
+    "remove": "Usuń: {name}",
+    "same": "{n} wraca w Twoich datach {k, plural, one {# raz} few {# razy} many {# razy} other {# razy}}. To Twoja liczba na ważne dni.",
+    "how": "Jak to liczymy: {sum}",
+    "e": {
+      "wedding": "Ślub",
+      "move": "Przeprowadzka",
+      "job": "Pierwszy dzień w pracy",
+      "met": "Pierwsze spotkanie",
+      "baby": "Narodziny",
+      "left": "Rozstanie",
+      "trip": "Podróż",
+      "shop": "Własny początek"
+    },
+    "x": {
+      "wedding": "We dwoje ta liczba działa podwójnie.",
+      "move": "Ściany pamiętają pierwszy dzień. Pomaluj jedną.",
+      "job": "Tak wyglądał Twój pierwszy krok, nie cała droga.",
+      "met": "Opowiedzcie sobie ten dzień jeszcze raz. Wersje będą dwie.",
+      "baby": "To także dzień, w którym Ty zostałaś kimś nowym.",
+      "left": "Liczba mówi o tym, co zostało, nie o tym, kto miał rację.",
+      "trip": "Coś z tej drogi nosisz do dziś, może nawet na sobie.",
+      "shop": "Zapisz tę datę na ścianie. Za dziesięć lat się przyda."
+    },
+    "n": {
+      "1": {
+        "n": "Początek",
+        "l": "Odwagę, żeby iść pierwsza, nawet bez planu.",
+        "c": "Nie rób wszystkiego sama."
+      },
+      "2": {
+        "n": "Spotkanie",
+        "l": "Kogoś obok i umiejętność czekania.",
+        "c": "Mów, czego chcesz. Nikt nie zgadnie."
+      },
+      "3": {
+        "n": "Radość",
+        "l": "Zdjęcia, na których wszyscy mówią naraz.",
+        "c": "Skończ to, co wtedy zaczęłaś."
+      },
+      "4": {
+        "n": "Fundament",
+        "l": "Coś, co stoi do dziś. Może regał, może przyjaźń.",
+        "c": "Zrób przegląd raz w roku i nie częściej."
+      },
+      "5": {
+        "n": "Zmiana",
+        "l": "Otwarte okno i ochotę na więcej.",
+        "c": "Znajdź jedną rzecz, która się nie zmienia."
+      },
+      "6": {
+        "n": "Dom",
+        "l": "Troskę. To liczba Wenus, więc także ładny obrus.",
+        "c": "Zadbaj też o siebie, nie tylko o gości."
+      },
+      "7": {
+        "n": "Pytanie",
+        "l": "Myśl, do której wracasz przed snem.",
+        "c": "Opowiedz o tym komuś na głos."
+      },
+      "8": {
+        "n": "Siła",
+        "l": "Poczucie, że umiesz i że to kosztowało.",
+        "c": "Odpocznij bez zasługiwania na to."
+      },
+      "9": {
+        "n": "Zamknięcie",
+        "l": "Miejsce po czymś, co było duże.",
+        "c": "Oddaj komuś to, czego się nauczyłaś."
+      },
+      "11": {
+        "n": "Znak",
+        "l": "Przeczucie, które się sprawdziło.",
+        "c": "Notuj przeczucia, z datą."
+      },
+      "22": {
+        "n": "Dzieło",
+        "l": "Plan na lata, choć wyglądał na zwykły dzień.",
+        "c": "Podziel wielkie na małe i idź dalej."
+      },
+      "33": {
+        "n": "Dar",
+        "l": "Dobro, które wraca okrężną drogą.",
+        "c": "Przyjmij coś w zamian, bez protestów."
+      }
+    }
+  },
+  "MatrixFive": {
+    "metaTitle": "Twoja matryca w pięciu zdaniach",
+    "metaDescription": "Krótka wersja Matrycy przeznaczenia: kim jesteś, co umiesz, miłość, pieniądze i ten rok. Do zapisania jako obrazek.",
+    "title": "Matryca w pięciu zdaniach",
+    "lead": "Dla tych, którzy nie mają czasu na czterdzieści punktów. Data urodzenia, pięć zdań, koniec.",
+    "go": "Pokaż pięć zdań",
+    "l": {
+      "who": "Ty",
+      "gift": "Dar",
+      "love": "Miłość",
+      "money": "Pieniądze",
+      "year": "{year}"
+    },
+    "save": "Zapisz jako obrazek",
+    "copy": "Kopiuj tekst",
+    "copied": "Skopiowane",
+    "size": "Rozmiar relacji na Instagramie",
+    "full": "Zobacz całą matrycę",
+    "card": "Karta {n}: {name}",
+    "whose": "Pięć zdań o Tobie",
+    "c": {
+      "1": {
+        "who": "Zaczynasz, zanim inni znajdą długopis.",
+        "gift": "Umiesz przekonać każdego, nawet siebie.",
+        "love": "W miłości lubisz pierwszy krok. Drugi zostaw jemu.",
+        "money": "Pieniądze przychodzą za pomysł, zostają za wytrwałość.",
+        "year": "Ten rok pyta, co robisz własnymi rękami."
+      },
+      "2": {
+        "who": "Wiesz więcej, niż mówisz, i czasem to widać.",
+        "gift": "Umiesz słyszeć to, czego nikt nie powiedział.",
+        "love": "W miłości potrzebujesz ciszy we dwoje.",
+        "money": "Pieniądze lubią Twoją dyskrecję i nie lubią tajemnic.",
+        "year": "Ten rok jest do słuchania, najpierw siebie."
+      },
+      "3": {
+        "who": "Przy Tobie wszystko rośnie, rośliny i ludzie.",
+        "gift": "Umiesz zrobić ładnie z niczego.",
+        "love": "W miłości dajesz dużo. Sprawdź, czy ktoś to podlewa.",
+        "money": "Pieniądze płyną do Ciebie przez piękno i gościnność.",
+        "year": "Ten rok jest hojny, więc nie licz każdej łyżeczki."
+      },
+      "4": {
+        "who": "Stoisz prosto, gdy inni szukają ściany.",
+        "gift": "Umiesz ułożyć chaos w cztery punkty.",
+        "love": "W miłości jesteś oparciem. Czasem też się oprzyj.",
+        "money": "Pieniądze szanują Twój plan i Twoje «nie».",
+        "year": "Ten rok buduje. Zacznij od fundamentu, nie od zasłon."
+      },
+      "5": {
+        "who": "Pytają Cię o radę, zanim zapytają o imię.",
+        "gift": "Umiesz tłumaczyć trudne rzeczy tak, że robią się bliskie.",
+        "love": "W miłości ważne są wspólne zasady i wspólny stół.",
+        "money": "Pieniądze przychodzą za wiedzę. Wystaw rachunek.",
+        "year": "Ten rok ma nauczyciela. Bywa młodszy od Ciebie."
+      },
+      "6": {
+        "who": "Wybierasz sercem i tłumaczysz się rozumem.",
+        "gift": "Umiesz sprawić, że ludzie się lubią.",
+        "love": "W miłości wahasz się długo, a potem kochasz bez reszty.",
+        "money": "Pieniądze lubią, gdy lubisz to, co robisz.",
+        "year": "Ten rok stawia Cię na rozstaju. Obie drogi mają widok."
+      },
+      "7": {
+        "who": "Masz kierunek, nawet gdy stoisz w korku.",
+        "gift": "Umiesz dowieźć sprawę do końca.",
+        "love": "W miłości potrzebujesz pasażera, nie hamulca.",
+        "money": "Pieniądze przychodzą w ruchu, więc nie siedź na nich.",
+        "year": "Ten rok rusza. Sprawdź lusterka i jedź."
+      },
+      "8": {
+        "who": "Widzisz obie strony i dlatego męczy Cię hałas.",
+        "gift": "Umiesz powiedzieć prawdę bez huku.",
+        "love": "W miłości liczysz po cichu. Powiedz wynik na głos.",
+        "money": "Pieniądze trzymają się Twojego porządku.",
+        "year": "Ten rok wyrównuje rachunki, także te miłe."
+      },
+      "9": {
+        "who": "Potrzebujesz drzwi, które się zamykają.",
+        "gift": "Umiesz znaleźć odpowiedź, gdy inni mają już trzecie pytanie.",
+        "love": "W miłości wpuszczasz powoli i na długo.",
+        "money": "Pieniądze wolą Twoją głębię niż pośpiech.",
+        "year": "Ten rok jest cichy. Usłyszysz w nim siebie."
+      },
+      "10": {
+        "who": "Masz szczęście, które lubi, gdy wychodzisz z domu.",
+        "gift": "Umiesz złapać okazję w locie.",
+        "love": "W miłości los pomaga, ale telefon trzeba odebrać.",
+        "money": "Pieniądze przychodzą falami. Miej wiadro na suszę.",
+        "year": "Ten rok kręci kołem. Siedź wygodnie i patrz, gdzie stanie."
+      },
+      "11": {
+        "who": "Masz siłę, która nie musi krzyczeć.",
+        "gift": "Umiesz oswoić ludzi i trudne sprawy.",
+        "love": "W miłości jesteś gorąca i cierpliwa naraz.",
+        "money": "Pieniądze przychodzą, gdy pracujesz z pasją i odpoczywasz bez wstydu.",
+        "year": "Ten rok sprawdza mięśnie, głównie sercowy."
+      },
+      "12": {
+        "who": "Patrzysz na świat pod innym kątem i masz rację.",
+        "gift": "Umiesz czekać, aż rozwiązanie samo podejdzie.",
+        "love": "W miłości dajesz bez paragonu. Sprawdź, czy z wyboru.",
+        "money": "Pieniądze lubią Twoje pomysły, nie Twoje poświęcenia.",
+        "year": "Ten rok ma przerwę w środku. Skorzystaj z widoku."
+      },
+      "13": {
+        "who": "Umiesz się zmieniać i to jest Twój stały punkt.",
+        "gift": "Umiesz kończyć tak, że robi się miejsce.",
+        "love": "W miłości wolisz prawdę niż pocieszenie.",
+        "money": "Pieniądze wracają, gdy puszczasz to, co ciąży.",
+        "year": "Ten rok sprząta. Pomóż mu wynieść stare krzesło."
+      },
+      "14": {
+        "who": "Mieszasz to, czego inni nie łączą, i wychodzi dobrze.",
+        "gift": "Umiesz znaleźć miarę we wszystkim.",
+        "love": "W miłości leczysz spokojem. Nie zapomnij o iskrze.",
+        "money": "Pieniądze płyną równo, jeśli nie zakręcasz kranu ze strachu.",
+        "year": "Ten rok lubi małe kroki i ciepłą wodę."
+      },
+      "15": {
+        "who": "Masz magnetyzm i wiesz, gdzie jest przycisk.",
+        "gift": "Umiesz nazwać to, czego ludzie chcą po cichu.",
+        "love": "W miłości jest ogień. Zostaw okno uchylone.",
+        "money": "Pieniądze lubią Cię bardzo. Pilnuj, kto kogo prowadzi.",
+        "year": "Ten rok kusi. Powiedz «tak» jednej rzeczy, nie pięciu."
+      },
+      "16": {
+        "who": "Budzisz ludzi, czasem o niewłaściwej porze.",
+        "gift": "Umiesz odbudować coś lepiej, niż było.",
+        "love": "W miłości potrzebujesz prawdy na parterze, wieże potem.",
+        "money": "Pieniądze lubią u Ciebie poduszkę na wstrząsy.",
+        "year": "Ten rok zdejmuje dekoracje. Zostaje to, co nośne."
+      },
+      "17": {
+        "who": "Świecisz, nawet gdy uważasz, że to wina lampy.",
+        "gift": "Umiesz dać nadzieję jednym zdaniem.",
+        "love": "W miłości wierzysz pierwsza. Niech ktoś uwierzy też w Ciebie.",
+        "money": "Pieniądze przychodzą za talent, gdy go pokazujesz.",
+        "year": "Ten rok jest życzliwy. Poproś o to, czego chcesz."
+      },
+      "18": {
+        "who": "Czujesz pogodę w pokoju, zanim ktoś się odezwie.",
+        "gift": "Umiesz wyobrazić sobie coś tak dokładnie, że powstaje.",
+        "love": "W miłości pytaj, zamiast zgadywać.",
+        "money": "Pieniądze lubią światło dzienne i umowy na piśmie.",
+        "year": "Ten rok śni dużo. Zapisuj rano, sprawdzaj wieczorem."
+      },
+      "19": {
+        "who": "Wchodzisz i robi się jaśniej.",
+        "gift": "Umiesz cieszyć się tak, że to zaraźliwe.",
+        "love": "W miłości jesteś słońcem. Zostaw komuś cień na odpoczynek.",
+        "money": "Pieniądze lubią Twoje imię na drzwiach.",
+        "year": "Ten rok świeci na wprost. Weź okulary i skorzystaj."
+      },
+      "20": {
+        "who": "Nosisz w sobie historię większą niż Ty.",
+        "gift": "Umiesz usłyszeć, co jest naprawdę wołaniem.",
+        "love": "W miłości wraca to, co niedokończone. Dokończ.",
+        "money": "Pieniądze mają u Ciebie rodzinne wspomnienia. Porozmawiaj z nimi.",
+        "year": "Ten rok budzi coś starego w nowej wersji."
+      },
+      "21": {
+        "who": "Mieścisz w sobie kilka krajów.",
+        "gift": "Umiesz połączyć ludzi, którzy się nie znali.",
+        "love": "W miłości potrzebujesz horyzontu, nie płotu.",
+        "money": "Pieniądze przychodzą z daleka. Odbieraj obce numery.",
+        "year": "Ten rok zamyka koło i kłania się publiczności."
+      },
+      "22": {
+        "who": "Jesteś wolna w miejscach, gdzie inni pytają o pozwolenie.",
+        "gift": "Umiesz zacząć od zera i się przy tym śmiać.",
+        "love": "W miłości biegniesz boso. Weź chociaż skarpetki.",
+        "money": "Pieniądze przychodzą znikąd i tam wracają. Załóż im kieszeń.",
+        "year": "Ten rok nie ma planu i to jest plan."
       }
     }
   }

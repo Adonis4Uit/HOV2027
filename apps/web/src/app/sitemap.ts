@@ -63,6 +63,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("numerology") && settings.features.numberDiary !== false) paths.push({ p: "/numerology/diary", prio: 0.6, freq: "monthly" });
   if (on("numerology") && settings.features.numbersCourse !== false) paths.push({ p: "/numerology/course", prio: 0.7, freq: "monthly" });
   if (on("venus")) for (const [k, p] of [["venusChapter", "chapter"], ["venusGoddesses", "goddesses"], ["seasonChange", "season"]] as const) if (settings.features[k] !== false) paths.push({ p: `/venus/${p}`, prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
+  if (on("numerology") && settings.features.dayWhen !== false) paths.push({ p: "/numerology/day-when", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.courtPeople !== false) paths.push({ p: "/tarot/court", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.yearCards !== false) paths.push({ p: "/tarot/year", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.buyOrNot !== false) paths.push({ p: "/tarot/buy", prio: 0.7, freq: "monthly" });
+  if (on("astrology") && settings.features.skyOneLine !== false) paths.push({ p: "/astrology/one-line", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.signFeast !== false) paths.push({ p: "/venus/feast", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusMars !== false) paths.push({ p: "/venus/mars", prio: 0.7, freq: "monthly" });
   if (on("astrology") && settings.features.lifeLine !== false) paths.push({ p: "/astrology/life-line", prio: 0.7, freq: "monthly" });

@@ -6866,6 +6866,30 @@
         "feast": {
           "t": "La festa del segno",
           "s": "Auguri, colori e regali del mese."
+        },
+        "line": {
+          "t": "Il cielo in una riga",
+          "s": "Una frase al giorno, con l'archivio dell'anno."
+        },
+        "buy": {
+          "t": "Lo compro o no?",
+          "s": "Tre carte prima di comprare."
+        },
+        "year-cards": {
+          "t": "Dodici carte, dodici mesi",
+          "s": "Si pesca una volta l'anno, una carta al mese."
+        },
+        "court": {
+          "t": "Le corti sono persone",
+          "s": "Sedici carte che conosci di persona."
+        },
+        "day": {
+          "t": "Il numero del giorno in cui…",
+          "s": "Il matrimonio, il trasloco, il primo lavoro."
+        },
+        "five": {
+          "t": "La matrice in cinque frasi",
+          "s": "Tu, il dono, l'amore, i soldi, quest'anno."
         }
       }
     },
@@ -9685,6 +9709,30 @@
       "feast": {
         "n": "La festa del segno",
         "d": "Auguri, colori e regali del mese."
+      },
+      "oneLine": {
+        "n": "Il cielo in una riga",
+        "d": "Una frase al giorno, con l'archivio dell'anno."
+      },
+      "buyOrNot": {
+        "n": "Lo compro o no?",
+        "d": "Tre carte prima di comprare."
+      },
+      "yearCards": {
+        "n": "Dodici carte, dodici mesi",
+        "d": "Si pesca una volta l'anno, una carta al mese."
+      },
+      "court": {
+        "n": "Le corti sono persone",
+        "d": "Sedici carte che conosci di persona."
+      },
+      "dayWhen": {
+        "n": "Il numero del giorno in cui…",
+        "d": "Il matrimonio, il trasloco, il primo lavoro."
+      },
+      "matrixFive": {
+        "n": "La matrice in cinque frasi",
+        "d": "Tu, il dono, l'amore, i soldi, quest'anno."
       }
     },
     "next": "Continua da qui"
@@ -19836,6 +19884,829 @@
         "wish": "Che i sogni si ricordino, e la sveglia si dimentichi.",
         "gift": "Qualcosa di leggero, color del mare, e una canzone mandata al mattino.",
         "party": "Vicino all'acqua, a piedi nudi, con la musica da un telefono dentro un bicchiere."
+      }
+    }
+  },
+  "SkyLineDay": {
+    "metaTitle": "Il cielo in una riga",
+    "metaDescription": "Ogni mattina una frase sul cielo del giorno, con l'archivio di tutto l'anno.",
+    "title": "Il cielo in una riga",
+    "pageLead": "Ogni mattina una frase, la stessa per tutti. Domani ne arriva una nuova e questa resta nell'archivio.",
+    "today": "Oggi",
+    "yearT": "Le frasi di quest'anno",
+    "yearLead": "Scegli un mese e leggi che cosa diceva il cielo.",
+    "prev": "L'anno prima",
+    "next": "L'anno dopo",
+    "share": "Manda questa frase",
+    "picture": "Salva l'immagine",
+    "copied": "Copiata",
+    "all": "Tutte le frasi dell'anno",
+    "born": "La frase del giorno in cui…",
+    "bornT": "Scegli un giorno qualsiasi: un compleanno, il primo appuntamento, il matrimonio.",
+    "day": "Giorno",
+    "why": {
+      "moon": "Luna in {sign}",
+      "new": "Luna nuova in {sign}",
+      "full": "Luna piena in {sign}",
+      "sun": "Il Sole entra in {sign}",
+      "venus": "Venere entra in {sign}",
+      "mars": "Marte entra in {sign}",
+      "mercury": "Mercurio entra in {sign}",
+      "back": "Mercurio comincia ad andare all'indietro",
+      "on": "Mercurio riprende ad andare avanti",
+      "vback": "Venere comincia ad andare all'indietro",
+      "von": "Venere riprende ad andare avanti"
+    },
+    "back": {
+      "0": "Mercurio torna indietro: rileggi il messaggio due volte prima di mandarlo."
+    },
+    "on": {
+      "0": "Mercurio riparte. Riparte anche il pacco di cui si erano dimenticati tutti."
+    },
+    "vback": {
+      "0": "Venere torna indietro: oggi non comprare, prova quello che hai già."
+    },
+    "von": {
+      "0": "Venere riparte. Il vestito tenuto per «un giorno» ha trovato il giorno."
+    },
+    "moon": {
+      "aries": {
+        "0": "Oggi prima le scarpe, poi il programma.",
+        "1": "Comanda chi apre la finestra per primo.",
+        "2": "Il coraggio di oggi: rispondere con una frase sola.",
+        "3": "Basta una cosa rossa, il resto può essere stanco.",
+        "4": "Comincia da metà. L'inizio lo scrivi stasera."
+      },
+      "taurus": {
+        "0": "Giorno di stoffe morbide e colazione lunga.",
+        "1": "Non scappa niente. Anche l'autobus ha il prossimo.",
+        "2": "Tocca prima di comprare. Vale anche per le persone.",
+        "3": "Oggi ha ragione il maglione preferito.",
+        "4": "Testarda oggi vuol dire costante domani."
+      },
+      "gemini": {
+        "0": "Tre discorsi insieme e nessuno noioso.",
+        "1": "La domanda di oggi: e se fosse il contrario?",
+        "2": "Mettiti due fantasie. Si mettono d'accordo da sole.",
+        "3": "Il pettegolezzo è corto, la verità ha le note.",
+        "4": "Telefona invece di scrivere. Fai prima e ridi di più."
+      },
+      "cancer": {
+        "0": "Oggi la casa è un vestito. Tienilo addosso tutto il giorno.",
+        "1": "Chi ti ha dato da mangiare ti vuole bene.",
+        "2": "La risposta è in una vecchia foto. Guarda il colletto.",
+        "3": "Al film si può piangere. Soprattutto a una commedia.",
+        "4": "Minestra, coperta e telefono nell'altra stanza."
+      },
+      "leo": {
+        "0": "Entra come se ci fosse la musica.",
+        "1": "Oggi l'oro prima di mezzogiorno va benissimo.",
+        "2": "Prenditi il complimento e non spiegare quanto è costato.",
+        "3": "Qualcuno ti guarda. È lo specchio, ma è già qualcosa.",
+        "4": "La generosità di oggi: lasciare a qualcuno l'ultima parola."
+      },
+      "virgo": {
+        "0": "Basta un cassetto in ordine.",
+        "1": "Attacca il bottone. Il mondo sta subito più insieme.",
+        "2": "Il dettaglio che vedi solo tu è quello che conta.",
+        "3": "Oggi la lista ha diritto a una riga vuota.",
+        "4": "Una camicia bianca e una cosa finita davvero."
+      },
+      "libra": {
+        "0": "Scegline uno. Era bello anche l'altro.",
+        "1": "Oggi la gentilezza sta bene con tutto.",
+        "2": "Chiedi un parere, poi fai come vuoi.",
+        "3": "La simmetria annoia. Togliti un orecchino.",
+        "4": "La pace è più buona con una torta."
+      },
+      "scorpio": {
+        "0": "Dinne metà. Il resto lo capisce chi deve.",
+        "1": "Un nero di carattere e un sorriso senza spiegazioni.",
+        "2": "Apri l'armadio fino in fondo.",
+        "3": "Il segreto di oggi sta in una tasca.",
+        "4": "Butta via una cosa e la stanza diventa più grande."
+      },
+      "sagittarius": {
+        "0": "Scendi una fermata prima.",
+        "1": "La mappa non serve, servono scarpe comode.",
+        "2": "Ridi forte, anche della tua battuta.",
+        "3": "La valigia può aspettare sotto il letto. Il progetto no.",
+        "4": "La verità, ma con un sorriso e un caffè."
+      },
+      "capricorn": {
+        "0": "Oggi la puntualità è eleganza.",
+        "1": "Un buon cappotto sbriga metà delle faccende.",
+        "2": "Prima la telefonata difficile, poi il tè.",
+        "3": "Segna in agenda anche il riposo.",
+        "4": "Costruisci piano. Le scale servono a questo."
+      },
+      "aquarius": {
+        "0": "Fallo a modo tuo e non farne un caso.",
+        "1": "La cosa più strana dell'armadio oggi ha senso.",
+        "2": "Un amico ha la soluzione e non sa che c'è un problema.",
+        "3": "Cambia una strada e vedi un'altra città.",
+        "4": "Sii gentile con le macchine. Qualcuno le sta istruendo."
+      },
+      "pisces": {
+        "0": "Arriva tardi ai pensieri, puntuale alle persone.",
+        "1": "Il sogno aveva ragione, ha solo sbagliato indirizzo.",
+        "2": "Qualcosa color mare e niente di urgente.",
+        "3": "Ascolta una canzone fino alla fine.",
+        "4": "Oggi commuove anche l'etichetta del lavaggio."
+      }
+    },
+    "new": {
+      "aries": "Un nuovo inizio, con scarpe per correre.",
+      "taurus": "Pianta qualcosa. Va bene anche un'idea in un vaso.",
+      "gemini": "Scrivi la prima frase. La seconda arriva per curiosità.",
+      "cancer": "Chiavi nuove, tazza vecchia. Una casa comincia così.",
+      "leo": "Accendi una luce su quello che sai fare meglio.",
+      "virgo": "Un piccolo proposito, grande come un'etichetta.",
+      "libra": "Invita qualcuno. Il cielo ha già apparecchiato.",
+      "scorpio": "Chiudi il cassetto che non apri più.",
+      "sagittarius": "Compra un biglietto, o almeno una bella mappa.",
+      "capricorn": "Posa la prima pietra e controlla che sia in piano.",
+      "aquarius": "Inventalo di nuovo, stavolta senza istruzioni.",
+      "pisces": "Esprimi un desiderio a bassa voce. Il mare se ne intende."
+    },
+    "full": {
+      "aries": "Si vede tutto, anche che avevi ragione.",
+      "taurus": "Oggi raccogli quello che hai annaffiato in silenzio.",
+      "gemini": "Parlano tutti insieme. La cosa più bella la dice qualcuno in un angolo.",
+      "cancer": "La casa è piena, anche solo di luce.",
+      "leo": "Le luci sono su di te. Il vestito lo sa già.",
+      "virgo": "Finito è meglio di perfetto.",
+      "libra": "Due persone, una verità, un buon vino.",
+      "scorpio": "La maschera è scivolata da sola. Sotto era più bello.",
+      "sagittarius": "Sei più avanti di quanto pensi. Voltati una volta.",
+      "capricorn": "La cima è oggi. Siediti e guarda.",
+      "aquarius": "La tua idea strana ha finalmente un pubblico.",
+      "pisces": "Lascia andare qualcosa e salutalo dalla riva."
+    },
+    "sun": {
+      "aries": "La primavera entra senza bussare.",
+      "taurus": "Comincia il mese dei passi lenti e del pane buono.",
+      "gemini": "Il mese delle chiacchiere. Tieni con te una matita.",
+      "cancer": "L'estate comincia al tavolo della cucina.",
+      "leo": "Il mese in cui puoi prendere il posto migliore.",
+      "virgo": "L'estate piega le sue cose. Dalle una mano.",
+      "libra": "Il giorno e la notte si sono stretti la mano. Prendi esempio.",
+      "scorpio": "Cominciano i cappotti lunghi e i discorsi sinceri.",
+      "sagittarius": "Il mese della strada, anche solo fino all'altra riva.",
+      "capricorn": "La notte più lunga è passata. La luce torna un pezzetto alla volta.",
+      "aquarius": "Comincia un mese che non legge le istruzioni.",
+      "pisces": "L'inverno si ammorbidisce ai bordi."
+    },
+    "venus": {
+      "aries": "Venere si mette il rosso e non chiede pareri.",
+      "taurus": "Venere torna a casa e si toglie le scarpe.",
+      "gemini": "Venere fa la corte con le virgole.",
+      "cancer": "Venere tira fuori il pizzo della nonna.",
+      "leo": "Venere ordina un riflettore.",
+      "virgo": "Venere sistema una cucitura che non vede nessuno.",
+      "libra": "Venere è a casa sua. Oggi tutto sta bene insieme.",
+      "scorpio": "Venere spegne una lampada. Più interessante.",
+      "sagittarius": "Venere compra un cappello per un viaggio che ancora non c'è.",
+      "capricorn": "Venere sceglie una cosa sola per vent'anni.",
+      "aquarius": "Venere porta la giacca al contrario e ha ragione.",
+      "pisces": "Venere in seta e senza orologio."
+    },
+    "mars": {
+      "aries": "Marte torna sul suo. Le scale a due a due.",
+      "taurus": "Marte rallenta. Adesso non lo sposta nessuno.",
+      "gemini": "Marte litiga in fretta e dimentica ancora prima.",
+      "cancer": "Marte difende la cucina. Non entrare senza bussare.",
+      "leo": "Marte sale sul palco e si toglie i guanti.",
+      "virgo": "Marte fa una lista e la spunta davvero.",
+      "libra": "Marte prova a essere gentile. Apprezza lo sforzo.",
+      "scorpio": "Marte parla piano. Vuol dire che fa sul serio.",
+      "sagittarius": "Marte fa la valigia in dieci minuti.",
+      "capricorn": "Marte si alza alle sei e non si lamenta.",
+      "aquarius": "Marte lotta per l'idea, non per la sedia.",
+      "pisces": "Marte segue la corrente e arriva primo."
+    },
+    "mercury": {
+      "aries": "Mercurio parla prima di pensare. A volte ci prende.",
+      "taurus": "Mercurio legge le scritte piccole, piano e fino in fondo.",
+      "gemini": "Mercurio è a casa sua: dodici messaggi, tutti divertenti.",
+      "cancer": "Mercurio scrive lettere che non spedisce.",
+      "leo": "Mercurio racconta con le mani.",
+      "virgo": "Mercurio sposta una virgola e salva il contratto.",
+      "libra": "Mercurio cerca la parola che non fa male a nessuno.",
+      "scorpio": "Mercurio fa una domanda sola. Quella giusta.",
+      "sagittarius": "Mercurio racconta il viaggio partendo dalla fine.",
+      "capricorn": "Mercurio scrive poco e firma con nome e cognome.",
+      "aquarius": "Mercurio ha inventato una scorciatoia. Guarda dove porta.",
+      "pisces": "Mercurio pensa per immagini. Disegnalo invece di spiegarlo."
+    }
+  },
+  "BuyOrNot": {
+    "metaTitle": "Lo compro o no? Tre carte prima di pagare",
+    "metaDescription": "Desiderio, bisogno e futuro: tre carte davanti al capo che ti piace.",
+    "title": "Lo compro o no?",
+    "lead": "Pensa al capo che ti piace. Tre carte ti dicono che cosa desideri, che cosa ti serve e che cosa succede fra un anno.",
+    "what": "Che cosa vorresti?",
+    "ph": "Il cappotto verde della vetrina",
+    "go": "Stendi tre carte",
+    "turn": "Gira la carta: {name}",
+    "tap": "Girale una alla volta. La terza per ultima.",
+    "p": {
+      "d": "Desiderio",
+      "n": "Bisogno",
+      "f": "Fra un anno"
+    },
+    "says": "Le carte dicono",
+    "yes": "Prendilo",
+    "yesX": "Va tutto nella stessa direzione. Ricontrolla le misure e può venire a casa con te.",
+    "wait": "Dormici sopra",
+    "waitX": "Le carte sono divise e forse anche tu. Mettilo nei preferiti e torna domani.",
+    "no": "Lascialo lì",
+    "noX": "Ti piace, ma per un armadio non basta. I soldi restano in tasca e stanno bene anche lì.",
+    "again": "Ancora, per un'altra cosa",
+    "note": "È un gioco. Per comprare contano la taglia, il prezzo e tu.",
+    "piece": "Per questo capo",
+    "open": "Chiedi alle carte",
+    "c": {
+      "1": {
+        "d": "Lo vuoi perché vedi già che cosa ne farai.",
+        "n": "Ti serve come un buon attrezzo: spesso e per tante cose.",
+        "f": "Lo porterai in modi che oggi non conosci."
+      },
+      "2": {
+        "d": "Ti attira qualcosa che non sai dire. Prima dillo.",
+        "n": "Ne hai già uno così. In fondo, a sinistra.",
+        "f": "Aspetterà l'occasione, e le occasioni sono timide."
+      },
+      "3": {
+        "d": "L'hai toccato, ed era già deciso.",
+        "n": "Ti manca proprio questa morbidezza.",
+        "f": "Dopo un anno è ancora bello, solo più tuo."
+      },
+      "4": {
+        "d": "Vuoi che faccia colpo al posto tuo. Ci riesci da sola.",
+        "n": "La struttura che serve all'armadio.",
+        "f": "Fra un anno è uguale, ed è un complimento."
+      },
+      "5": {
+        "d": "Lo desideri perché ce l'hanno tutti.",
+        "n": "È un classico, quindi il posto c'è.",
+        "f": "Lo metterai a tre cerimonie e due volte senza motivo."
+      },
+      "6": {
+        "d": "È una cotta vera. Ci sono motivi peggiori.",
+        "n": "Hai bisogno di scegliere, non di avere tutti e due.",
+        "f": "Fra un anno ricordi benissimo il giorno in cui l'hai trovato."
+      },
+      "7": {
+        "d": "Vuoi partire, e lui dovrebbe aiutarti.",
+        "n": "Va bene per la strada, il treno e la pioggia.",
+        "f": "Vedrà più città della tua valigia."
+      },
+      "8": {
+        "d": "Dividi il prezzo per le volte che lo metterai. Il desiderio diventa serio.",
+        "n": "La bilancia è d'accordo se uno entra e uno esce.",
+        "f": "Un acquisto onesto. Niente da nascondere nell'armadio."
+      },
+      "9": {
+        "d": "È un desiderio silenzioso, e quelli di solito sono veri.",
+        "n": "Chiedi all'armadio, con la luce accesa.",
+        "f": "Fra un anno pensi a quello che non hai comprato. Con sollievo."
+      },
+      "10": {
+        "d": "Oggi vuoi questo, venerdì un'altra cosa.",
+        "n": "Cambia la stagione e una cosa così ti mancherà.",
+        "f": "Passerà di moda e tornerà. Aspettate insieme."
+      },
+      "11": {
+        "d": "Hai la forza di portarlo, anche se entra prima di te.",
+        "n": "Ti dà coraggio in un martedì qualsiasi.",
+        "f": "Lo porti senza sforzo, come se ci fosse sempre stato."
+      },
+      "12": {
+        "d": "Guardalo a testa in giù. Lo vuoi ancora?",
+        "n": "Se aspetti una settimana non succede niente.",
+        "f": "Fra un anno è appeso. Alla lettera."
+      },
+      "13": {
+        "d": "Vuoi salutare una vecchia versione di te. Buon motivo.",
+        "n": "Prima dai via tre cose che non metti più.",
+        "f": "Fra un anno l'armadio è più piccolo e più bello, e lui c'è."
+      },
+      "14": {
+        "d": "Un desiderio giusto: né troppo caldo né troppo freddo.",
+        "n": "Va con cinque cose che hai. Contale.",
+        "f": "Lo mescoli con tutto e viene sempre bene."
+      },
+      "15": {
+        "d": "Ti tenta. Non è la stessa cosa che piacerti.",
+        "n": "Hai bisogno di un piacere, e non sempre ha il cartellino.",
+        "f": "Fra un anno hai lui e due simili. Attenta."
+      },
+      "16": {
+        "d": "Lo compri perché è stata una giornata terribile. Mangia qualcosa di caldo.",
+        "n": "Ti butta giù il programma e il bilancio.",
+        "f": "Fra un anno ci ridi, ma lo scontrino è sbiadito."
+      },
+      "17": {
+        "d": "Brilla, e tu con lui.",
+        "n": "Ti serve qualcosa che dia speranza a novembre.",
+        "f": "Fra un anno qualcuno ti chiede dove l'hai preso."
+      },
+      "18": {
+        "d": "La luce del negozio inganna. Guardalo di giorno.",
+        "n": "C'è qualcosa di poco chiaro: la taglia, il prezzo o il motivo.",
+        "f": "Fra un anno è diverso da come lo ricordi."
+      },
+      "19": {
+        "d": "Hai sorriso quando l'hai visto. Conta.",
+        "n": "Illumina quello che hai già.",
+        "f": "Solo belle foto, e c'è in tutte."
+      },
+      "20": {
+        "d": "Qualcosa ti chiama. Guarda se è lui o lo sconto.",
+        "n": "Uno uguale stava nell'armadio di qualcuno a cui vuoi bene.",
+        "f": "Fra un anno ti sveglia ancora la mattina."
+      },
+      "21": {
+        "d": "Lo cercavi da tanto. Eccolo.",
+        "n": "Completa l'armadio: di questo genere non ti serve altro.",
+        "f": "Resta con te per tanti anni."
+      },
+      "22": {
+        "d": "Lo vuoi senza sapere perché. Ottimo motivo, pessimo bilancio.",
+        "n": "Non ti serve. Questo è chiaro.",
+        "f": "Fra un anno esci con lui senza un programma e trovi la festa migliore."
+      }
+    }
+  },
+  "YearCards": {
+    "metaTitle": "Dodici carte per dodici mesi",
+    "metaDescription": "A Capodanno peschi dodici carte. Ogni mese se ne apre una.",
+    "title": "Dodici carte, dodici mesi",
+    "lead": "Peschi una volta l'anno. Le carte restano coperte e il primo del mese si gira quella giusta.",
+    "lay": "Pesca il {year}",
+    "soon": "Il {year} si pesca dal 15 dicembre",
+    "yearT": "L'anno {year}",
+    "now": "La carta di {month}",
+    "nextOpen": "La prossima si apre il {date}",
+    "firstOpen": "La prima carta si apre il {date}",
+    "closed": "{month}: carta coperta",
+    "turn": "Gira la carta: {month}",
+    "turnNow": "Girala",
+    "wear": "Nell'armadio",
+    "trap": "La trappola",
+    "noteT": "Com'è andata? Una frase da tenere",
+    "notePh": "Ho cambiato lavoro e capelli, in quest'ordine",
+    "save": "Salva",
+    "saved": "Salvata",
+    "again": "Pesca di nuovo",
+    "twice": "La stessa carta torna: {months}. È lì che l'anno mette l'accento.",
+    "c": {
+      "1": "Comincia quella cosa di cui parli soltanto.",
+      "2": "Parla meno, scrivi di più. La risposta arriva di notte.",
+      "3": "Un mese che cresce da solo. Annaffia e non disturbare.",
+      "4": "Decidi le regole, prima le tue.",
+      "5": "Chiedi a chi ci è già passato.",
+      "6": "Dovrai scegliere. Il cuore ha voce, la firma è tua.",
+      "7": "Un mese veloce. Guarda dove vai prima di accelerare.",
+      "8": "I conti tornano, se sei sincera.",
+      "9": "Un mese per te. Annulla un impegno alla settimana.",
+      "10": "Si sposta tutto. Tieniti a quello che ti piace.",
+      "11": "La dolcezza vince sulla forza, ai punti.",
+      "12": "Una sosta. Da qui si vede meglio di quanto sembri.",
+      "13": "Qualcosa finisce e fa spazio. Lascialo fare.",
+      "14": "Piccole porzioni di tutto: lavoro, persone, dolci.",
+      "15": "La tentazione avrà un taglio bellissimo. Chiedi il prezzo.",
+      "16": "Qualcosa crolla, e meno male: era storto.",
+      "17": "Un mese di buone notizie, anche piccole.",
+      "18": "Non tutto è come sembra. Aspetta la luce.",
+      "19": "Il mese più luminoso dell'anno, qualunque tempo faccia.",
+      "20": "Torna qualcuno o qualcosa. Stavolta sai che cosa dire.",
+      "21": "Finisci una cosa grande. Festeggia prima di cominciarne un'altra.",
+      "22": "Un mese senza istruzioni. Porta una borsa leggera."
+    }
+  },
+  "CourtPeople": {
+    "metaTitle": "Le corti dei tarocchi: sedici persone che conosci",
+    "metaDescription": "Fanti, Cavalieri, Regine e Re come persone vere: come riconoscerli, come si vestono e come parlarci.",
+    "title": "Le corti sono persone",
+    "lead": "Sedici carte con una faccia. Le conosci tutte: una abita al piano di sotto, una lavora con te, una ti guarda dallo specchio.",
+    "findT": "Chi sei oggi?",
+    "q1": "Per che cosa ti chiamano le persone?",
+    "a": {
+      "cups": "Per sfogarsi",
+      "wands": "Per organizzare qualcosa",
+      "pentacles": "Per riparare qualcosa",
+      "swords": "Per un parere sincero"
+    },
+    "q2": "Come entri a una festa?",
+    "b": {
+      "11": "Con curiosità: che cosa c'è da vedere?",
+      "12": "In ritardo, di buon passo e con una storia",
+      "13": "Sapendo chi non parla con chi",
+      "14": "La festa è mia"
+    },
+    "you": "Sei tu",
+    "other": "Chi ti ricorda questa carta?",
+    "otherPh": "La zia Anna",
+    "keep": "Metti il nome",
+    "kept": "Fatto",
+    "is": "È {name}",
+    "circleT": "La tua corte",
+    "circleX": "I nomi sulle carte li vedi solo tu.",
+    "f": {
+      "know": "Come riconoscerla",
+      "wear": "Che cosa indossa",
+      "say": "Come parlarci"
+    },
+    "card": "Vedi la carta nel mazzo",
+    "pick": "Scegli una persona",
+    "c": {
+      "cups": {
+        "11": {
+          "n": "Quella che si commuove con le pubblicità",
+          "know": "Ricorda i tuoi sogni meglio di te. In borsa ha una conchiglia e non sa da dove viene.",
+          "wear": "Un maglione troppo grande, un volant, calze con qualcosa di buffo.",
+          "say": "Chiedile che cosa sente. I consigli tienili per domani."
+        },
+        "12": {
+          "n": "Il romantico con i fiori alla fermata",
+          "know": "Scrive messaggi lunghi, arriva a piedi, è in ritardo in modo bellissimo.",
+          "wear": "Giacca di velluto, camicia con un bottone aperto di troppo.",
+          "say": "Chiedi una data precisa. La poesia arriva lo stesso."
+        },
+        "13": {
+          "n": "Quella che tutti chiamano a mezzanotte",
+          "know": "Ascolta finché non dici la verità. Ha sempre i fazzoletti.",
+          "wear": "Seta color acqua, un anello con una storia.",
+          "say": "Per una volta chiedilo tu a lei: e tu come stai?"
+        },
+        "14": {
+          "n": "Quello calmo che versa da bere a tutti",
+          "know": "Non alza la voce. Al brindisi si commuove e dà la colpa al pepe.",
+          "wear": "Cardigan di buona lana, scarpe che ricordano il mare.",
+          "say": "Parla chiaro. Se n'è accorto già sulla porta."
+        }
+      },
+      "wands": {
+        "11": {
+          "n": "Quella che si è iscritta a tre corsi",
+          "know": "Cinque idee prima di colazione, quattro dimenticate a pranzo.",
+          "wear": "Una giacca di un colore forte e qualcosa fatto con le sue mani.",
+          "say": "Entusiasmati, poi chiedi da dove comincia."
+        },
+        "12": {
+          "n": "Quello che è già uscito",
+          "know": "Chiama dalla strada, manda foto, lascia una valigia da te.",
+          "wear": "Pelle, jeans, foulard al collo, niente ombrello.",
+          "say": "In breve e in movimento. Meglio camminando."
+        },
+        "13": {
+          "n": "Quella che nel negozio conosce tutti",
+          "know": "Ride per prima, aiuta subito dopo, non sopporta i lamenti.",
+          "wear": "Un girasole, il rossetto rosso, un cappotto che è un'entrata in scena.",
+          "say": "La cosa bella dilla davanti a tutti, quella difficile a quattr'occhi."
+        },
+        "14": {
+          "n": "Quello che dice «facciamolo»",
+          "know": "Decide in ascensore. Poi cerca qualcuno per i dettagli.",
+          "wear": "Giacca di carattere e scarpe da ginnastica, perché sta per andare.",
+          "say": "Arriva con una proposta, non con un problema."
+        }
+      },
+      "pentacles": {
+        "11": {
+          "n": "Quella che conserva gli scontrini",
+          "know": "Sta imparando qualcosa e prende appunti in tre colori.",
+          "wear": "Scarpe serie, zaino, un cappotto comprato dopo averci pensato.",
+          "say": "Dalle istruzioni e tempo. Farà meglio di quanto chiedi."
+        },
+        "12": {
+          "n": "Quello che viene di sicuro",
+          "know": "Arriva dieci minuti prima, con gli attrezzi e il thermos.",
+          "wear": "Giacca da lavoro, tasche robuste, l'orologio del nonno.",
+          "say": "Non mettergli fretta. Chiedi per quando."
+        },
+        "13": {
+          "n": "Quella che ha sempre la minestra pronta",
+          "know": "Fa una casa di una camera d'albergo. Da lei le piante vivono.",
+          "wear": "Cashmere, un collo di pelliccia usato, una buona borsa per tutto.",
+          "say": "Vai affamata e dille che è buonissimo."
+        },
+        "14": {
+          "n": "Quello che sa quanto costa tutto",
+          "know": "Generoso, ma ha fatto i conti. Sa dove far riparare le scarpe.",
+          "wear": "Un abito su misura di vent'anni fa, ancora perfetto.",
+          "say": "I numeri in tavola, poi il dolce."
+        }
+      },
+      "swords": {
+        "11": {
+          "n": "Quella che fa un'altra domanda",
+          "know": "Vede un errore di stampa dall'altra parte della stanza. Sa tutto un minuto prima.",
+          "wear": "Asimmetrie, capelli corti, qualcosa di grigio con un dettaglio netto.",
+          "say": "Rispondi davvero. Se eviti la domanda se ne accorge."
+        },
+        "12": {
+          "n": "Quello che ti interrompe a metà frase",
+          "know": "Ha ragione nove volte e non sa qual è la decima.",
+          "wear": "Cappotto lungo, passo svelto, niente di superfluo.",
+          "say": "Finisci la frase, con calma e con lo stesso tono."
+        },
+        "13": {
+          "n": "Quella che ti dice che il vestito è troppo corto",
+          "know": "Sincera e discreta. Ne ha passate e non le racconta senza motivo.",
+          "wear": "Dolcevita nero, spalle perfette, un orecchino d'argento.",
+          "say": "Senza giri di parole. Le fa più piacere dei fiori."
+        },
+        "14": {
+          "n": "Quello di cui temi il parere e a cui lo chiedi",
+          "know": "Legge i contratti fino in fondo. Ride poco, ma al momento giusto.",
+          "wear": "Blu, camicia bianca, occhiali che non toglie mai.",
+          "say": "Tre argomenti, in ordine. Il terzo è il più corto."
+        }
+      }
+    }
+  },
+  "DayWhen": {
+    "metaTitle": "Il numero del giorno in cui…",
+    "metaDescription": "Il matrimonio, il trasloco, il primo lavoro: che numero ha quel giorno e che cosa ha lasciato.",
+    "title": "Il numero del giorno in cui…",
+    "lead": "Certe date le ricordiamo senza calendario. Ognuna ha il suo numero e ha lasciato qualcosa.",
+    "pick": "Che cosa è successo quel giorno?",
+    "date": "Quando?",
+    "go": "Mostra il numero",
+    "own": "Chiamalo a modo tuo (se vuoi)",
+    "ownPh": "Il giorno in cui ho smesso di fumare",
+    "on": "{date}, un giorno numero {n}",
+    "left": "Che cosa ha lasciato",
+    "care": "Di che cosa avere cura",
+    "ago": "{n, plural, =0 {È successo quest'anno} one {# anno fa} other {# anni fa}}",
+    "ahead": "Questo giorno deve ancora arrivare",
+    "again": "Anniversario: {date}. Contando da quel giorno, è un anno numero {n}.",
+    "keep": "Tieni questa data",
+    "kept": "Conservata",
+    "mineT": "Le tue date",
+    "remove": "Togli: {name}",
+    "same": "Il {n} torna {k, plural, one {# volta} other {# volte}} nelle tue date. È il tuo numero per i giorni che contano.",
+    "how": "Come si calcola: {sum}",
+    "e": {
+      "wedding": "Il matrimonio",
+      "move": "Il trasloco",
+      "job": "Il primo giorno di lavoro",
+      "met": "Il primo incontro",
+      "baby": "Una nascita",
+      "left": "Un addio",
+      "trip": "Un viaggio",
+      "shop": "Qualcosa di mio"
+    },
+    "x": {
+      "wedding": "In due questo numero lavora il doppio.",
+      "move": "I muri ricordano il primo giorno. Dipingine uno.",
+      "job": "È stato il primo passo, non tutta la strada.",
+      "met": "Raccontatevi di nuovo quel giorno. Le versioni saranno due.",
+      "baby": "È anche il giorno in cui tu sei diventata qualcun altro.",
+      "left": "Il numero parla di quello che è rimasto, non di chi aveva ragione.",
+      "trip": "Di quella strada porti ancora qualcosa, magari addosso.",
+      "shop": "Scrivi questa data sul muro. Fra dieci anni servirà."
+    },
+    "n": {
+      "1": {
+        "n": "L'inizio",
+        "l": "Il coraggio di andare per prima, anche senza un piano.",
+        "c": "Non fare tutto da sola."
+      },
+      "2": {
+        "n": "L'incontro",
+        "l": "Qualcuno accanto e la capacità di aspettare.",
+        "c": "Di' che cosa vuoi. Nessuno lo indovina."
+      },
+      "3": {
+        "n": "La gioia",
+        "l": "Foto in cui parlano tutti insieme.",
+        "c": "Finisci quello che hai cominciato allora."
+      },
+      "4": {
+        "n": "Le fondamenta",
+        "l": "Qualcosa che sta ancora in piedi. Forse una libreria, forse un'amicizia.",
+        "c": "Fai un controllo all'anno, non di più."
+      },
+      "5": {
+        "n": "Il cambiamento",
+        "l": "Una finestra aperta e la voglia di altro.",
+        "c": "Trova una cosa che non cambia."
+      },
+      "6": {
+        "n": "La casa",
+        "l": "La cura. È il numero di Venere, quindi anche una bella tovaglia.",
+        "c": "Pensa anche a te, non solo agli ospiti."
+      },
+      "7": {
+        "n": "La domanda",
+        "l": "Un pensiero a cui torni prima di dormire.",
+        "c": "Raccontalo a qualcuno ad alta voce."
+      },
+      "8": {
+        "n": "La forza",
+        "l": "La sensazione di esserne capace, e che è costato.",
+        "c": "Riposa senza doverlo meritare."
+      },
+      "9": {
+        "n": "La chiusura",
+        "l": "Lo spazio di una cosa che era grande.",
+        "c": "Regala a qualcuno quello che hai imparato."
+      },
+      "11": {
+        "n": "Il segno",
+        "l": "Un presentimento che si è avverato.",
+        "c": "Annota i presentimenti, con la data."
+      },
+      "22": {
+        "n": "L'opera",
+        "l": "Un progetto per anni, anche se sembrava un giorno qualunque.",
+        "c": "Dividi il grande in piccolo e vai avanti."
+      },
+      "33": {
+        "n": "Il dono",
+        "l": "Un bene che torna facendo il giro lungo.",
+        "c": "Accetta qualcosa in cambio, senza protestare."
+      }
+    }
+  },
+  "MatrixFive": {
+    "metaTitle": "La tua matrice in cinque frasi",
+    "metaDescription": "La versione corta della Matrice del destino: chi sei, che cosa sai fare, l'amore, i soldi e quest'anno. Da salvare come immagine.",
+    "title": "La matrice in cinque frasi",
+    "lead": "Per chi non ha tempo per quaranta punti. La data di nascita, cinque frasi, fine.",
+    "go": "Mostra le cinque frasi",
+    "l": {
+      "who": "Tu",
+      "gift": "Dono",
+      "love": "Amore",
+      "money": "Soldi",
+      "year": "{year}"
+    },
+    "save": "Salva come immagine",
+    "copy": "Copia il testo",
+    "copied": "Copiato",
+    "size": "La misura di una Storia di Instagram",
+    "full": "Vedi tutta la matrice",
+    "card": "Carta {n}: {name}",
+    "whose": "Cinque frasi su di te",
+    "c": {
+      "1": {
+        "who": "Cominci prima che gli altri trovino la penna.",
+        "gift": "Sai convincere chiunque, anche te stessa.",
+        "love": "In amore ami il primo passo. Il secondo lascialo all'altro.",
+        "money": "I soldi arrivano per l'idea e restano per la costanza.",
+        "year": "Quest'anno chiede che cosa fai con le tue mani."
+      },
+      "2": {
+        "who": "Sai più di quello che dici, e a volte si vede.",
+        "gift": "Sai sentire quello che nessuno ha detto.",
+        "love": "In amore hai bisogno di un silenzio in due.",
+        "money": "Ai soldi piace la tua discrezione, non i segreti.",
+        "year": "Quest'anno serve ad ascoltare, prima di tutto te."
+      },
+      "3": {
+        "who": "Vicino a te cresce tutto, piante e persone.",
+        "gift": "Sai fare qualcosa di bello dal niente.",
+        "love": "In amore dai tanto. Guarda se qualcuno annaffia.",
+        "money": "I soldi ti arrivano dalla bellezza e dall'ospitalità.",
+        "year": "Quest'anno è generoso: non contare i cucchiaini."
+      },
+      "4": {
+        "who": "Stai dritta mentre gli altri cercano un muro.",
+        "gift": "Sai mettere il caos in quattro punti.",
+        "love": "In amore sei il sostegno. Ogni tanto appoggiati anche tu.",
+        "money": "I soldi rispettano il tuo piano e i tuoi «no».",
+        "year": "Quest'anno costruisce. Comincia dalle fondamenta, non dalle tende."
+      },
+      "5": {
+        "who": "Ti chiedono consiglio prima di chiederti il nome.",
+        "gift": "Sai spiegare le cose difficili finché diventano vicine.",
+        "love": "In amore contano regole comuni e una tavola comune.",
+        "money": "I soldi arrivano per quello che sai. Manda la fattura.",
+        "year": "Quest'anno ha un maestro, magari più giovane di te."
+      },
+      "6": {
+        "who": "Scegli con il cuore e ti giustifichi con la testa.",
+        "gift": "Sai fare in modo che le persone si piacciano.",
+        "love": "In amore esiti a lungo, poi ami del tutto.",
+        "money": "Ai soldi piace quando ti piace quello che fai.",
+        "year": "Quest'anno ti mette a un bivio. Tutte e due le strade hanno la vista."
+      },
+      "7": {
+        "who": "Hai una direzione, anche quando sei in coda.",
+        "gift": "Sai portare una cosa fino in fondo.",
+        "love": "In amore ti serve un passeggero, non un freno.",
+        "money": "I soldi arrivano in movimento, quindi non sederti sopra.",
+        "year": "Quest'anno parte. Controlla gli specchietti e vai."
+      },
+      "8": {
+        "who": "Vedi le due parti, per questo il rumore ti stanca.",
+        "gift": "Sai dire la verità senza fracasso.",
+        "love": "In amore tieni il conto in silenzio. Di' il totale ad alta voce.",
+        "money": "I soldi vanno d'accordo con il tuo ordine.",
+        "year": "Quest'anno pareggia i conti, anche quelli belli."
+      },
+      "9": {
+        "who": "Hai bisogno di una porta che si chiuda.",
+        "gift": "Trovi la risposta mentre gli altri sono alla terza domanda.",
+        "love": "In amore fai entrare piano e a lungo.",
+        "money": "I soldi preferiscono la tua profondità alla fretta.",
+        "year": "Quest'anno è silenzioso. Ci sentirai te stessa."
+      },
+      "10": {
+        "who": "Hai una fortuna a cui piace che tu esca di casa.",
+        "gift": "Sai prendere al volo le occasioni.",
+        "love": "In amore il destino aiuta, ma al telefono devi rispondere.",
+        "money": "I soldi arrivano a ondate. Tieni un secchio per la siccità.",
+        "year": "Quest'anno gira la ruota. Mettiti comoda e guarda dove si ferma."
+      },
+      "11": {
+        "who": "Hai una forza che non ha bisogno di gridare.",
+        "gift": "Sai addomesticare le persone e le faccende difficili.",
+        "love": "In amore sei ardente e paziente insieme.",
+        "money": "I soldi arrivano se lavori con passione e riposi senza vergogna.",
+        "year": "Quest'anno mette alla prova i muscoli, soprattutto il cuore."
+      },
+      "12": {
+        "who": "Guardi il mondo da un'altra angolazione e hai ragione.",
+        "gift": "Sai aspettare che la soluzione si avvicini da sola.",
+        "love": "In amore dai senza scontrino. Controlla che sia una scelta.",
+        "money": "Ai soldi piacciono le tue idee, non i tuoi sacrifici.",
+        "year": "Quest'anno ha una pausa nel mezzo. Goditi la vista."
+      },
+      "13": {
+        "who": "Sai cambiare, ed è il tuo punto fermo.",
+        "gift": "Sai finire le cose in modo da fare spazio.",
+        "love": "In amore preferisci la verità alla consolazione.",
+        "money": "I soldi tornano quando lasci andare quello che pesa.",
+        "year": "Quest'anno fa pulizia. Aiutalo a portare via la sedia vecchia."
+      },
+      "14": {
+        "who": "Mescoli quello che gli altri tengono separato, e viene bene.",
+        "gift": "Sai trovare la misura in tutto.",
+        "love": "In amore curi con la calma. Non dimenticare la scintilla.",
+        "money": "I soldi scorrono regolari se non chiudi il rubinetto per paura.",
+        "year": "A quest'anno piacciono i passi piccoli e l'acqua tiepida."
+      },
+      "15": {
+        "who": "Hai un magnetismo e sai dov'è l'interruttore.",
+        "gift": "Sai dare un nome a quello che la gente vuole in segreto.",
+        "love": "In amore c'è il fuoco. Lascia la finestra socchiusa.",
+        "money": "Ai soldi piaci molto. Guarda bene chi porta chi.",
+        "year": "Quest'anno tenta. Di' «sì» a una cosa, non a cinque."
+      },
+      "16": {
+        "who": "Svegli le persone, a volte all'ora sbagliata.",
+        "gift": "Sai ricostruire meglio di com'era.",
+        "love": "In amore serve la verità al piano terra, le torri dopo.",
+        "money": "I soldi da te vogliono un cuscino per gli scossoni.",
+        "year": "Quest'anno toglie le decorazioni. Resta quello che regge."
+      },
+      "17": {
+        "who": "Brilli, anche quando pensi che sia la lampada.",
+        "gift": "Sai dare speranza con una frase.",
+        "love": "In amore ci credi per prima. Lascia che qualcuno creda anche in te.",
+        "money": "I soldi arrivano per il talento, quando lo mostri.",
+        "year": "Quest'anno è ben disposto. Chiedi quello che vuoi."
+      },
+      "18": {
+        "who": "Senti che tempo fa in una stanza prima che qualcuno parli.",
+        "gift": "Sai immaginare una cosa così bene che poi esiste.",
+        "love": "In amore chiedi, invece di indovinare.",
+        "money": "Ai soldi piacciono la luce del giorno e gli accordi scritti.",
+        "year": "Quest'anno sogna molto. Scrivi la mattina, controlla la sera."
+      },
+      "19": {
+        "who": "Entri e si fa più chiaro.",
+        "gift": "Sai essere contenta in modo contagioso.",
+        "love": "In amore sei il sole. Lascia a qualcuno un po' d'ombra.",
+        "money": "Ai soldi piace il tuo nome sulla porta.",
+        "year": "Quest'anno ti illumina in pieno. Prendi gli occhiali e approfittane."
+      },
+      "20": {
+        "who": "Porti dentro una storia più grande di te.",
+        "gift": "Sai riconoscere quando è una vera chiamata.",
+        "love": "In amore torna quello che è rimasto a metà. Finiscilo.",
+        "money": "I soldi da te hanno ricordi di famiglia. Parlaci.",
+        "year": "Quest'anno sveglia qualcosa di vecchio in una versione nuova."
+      },
+      "21": {
+        "who": "Dentro di te ci stanno diversi paesi.",
+        "gift": "Sai unire persone che non si conoscevano.",
+        "love": "In amore ti serve un orizzonte, non un recinto.",
+        "money": "I soldi arrivano da lontano. Rispondi ai numeri sconosciuti.",
+        "year": "Quest'anno chiude il cerchio e fa l'inchino."
+      },
+      "22": {
+        "who": "Sei libera dove gli altri chiedono il permesso.",
+        "gift": "Sai ripartire da zero e riderci sopra.",
+        "love": "In amore corri scalza. Prendi almeno i calzini.",
+        "money": "I soldi arrivano dal nulla e ci tornano. Cuci loro una tasca.",
+        "year": "Quest'anno non ha un piano, e questo è il piano."
       }
     }
   }

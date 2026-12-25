@@ -36,7 +36,7 @@ Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = 
 - ✅ C15. ⭐ **Il dizionario degli stili**: old money, boho, minimal e gli altri, ognuno con la Venere che lo ama e i capi per provarlo.
 
 **Astrologia**
-- 🟡 C16. ⭐ **Il cielo in una riga**: ogni mattina una frase sola, la stessa per sito, app e Storie, con l'archivio dell'anno.
+- ✅ C16. ⭐ **Il cielo in una riga**: ogni mattina una frase sola, la stessa per sito, app e Storie, con l'archivio dell'anno.
 - ❔ C17. ⭐ **Il giorno giusto per…**: scrivi che cosa devi fare (parlare al capo, tagliare i capelli, comprare casa) e escono tre date con il perché.
 - ✅ C18. **Marte, come ti arrabbi**: dodici pagine su energia, rabbia e scarpe comode.
 - ✅ C19. **Mercurio, come scrivi**: come parli, come rispondi ai messaggi e come farti capire dagli altri segni.
@@ -46,11 +46,11 @@ Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = 
 - ✅ C23. **Capricorno, tocca a te**: ogni mese una pagina di festa per il segno del momento, con colori, capi e uno sconto acceso da te.
 
 **Tarocchi, numeri e matrice**
-- 🟡 C24. ⭐ **La stesa del «lo compro o no?»**: tre carte davanti a un capo (desiderio, bisogno, futuro).
-- 🟡 C25. **Dodici carte per dodici mesi**: a Capodanno peschi l'anno, e ogni mese si riapre la sua carta.
-- 🟡 C26. **Le corti sono persone**: le sedici figure (Fanti, Cavalieri, Regine, Re) come tipi che conosci, con il loro stile.
-- 🟡 C27. **Il numero del giorno in cui…**: matrimonio, trasloco, primo lavoro, e che energia hanno lasciato.
-- 🟡 C28. ⭐ **La tua matrice in cinque frasi**: la versione corta, per chi non ha tempo, da salvare come immagine.
+- ✅ C24. ⭐ **La stesa del «lo compro o no?»**: tre carte davanti a un capo (desiderio, bisogno, futuro).
+- ✅ C25. **Dodici carte per dodici mesi**: a Capodanno peschi l'anno, e ogni mese si riapre la sua carta.
+- ✅ C26. **Le corti sono persone**: le sedici figure (Fanti, Cavalieri, Regine, Re) come tipi che conosci, con il loro stile.
+- ✅ C27. **Il numero del giorno in cui…**: matrimonio, trasloco, primo lavoro, e che energia hanno lasciato.
+- ✅ C28. ⭐ **La tua matrice in cinque frasi**: la versione corta, per chi non ha tempo, da salvare come immagine.
 
 **Account e HOV APP**
 - 🟡 C29. ⭐ **Il riassunto del lunedì via email**: cielo, carta e un capo per te, solo se lo chiedi.

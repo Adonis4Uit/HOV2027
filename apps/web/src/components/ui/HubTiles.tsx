@@ -19,8 +19,8 @@ type Tile = { k: string; href: string; img: string };
 /** The pages of each group, in order (addresses, pictures and switches: lib/page-look.ts and ./tiles.ts). */
 const GROUPS: Record<Hub, TileKey[]> = {
   venus: ["passport", "signs", "venusChapter", "goddesses", "seasonChange", "feast", "venusMars", "uniform", "work", "mother", "cabin", "guest", "styles", "quiz", "wardrobe", "colours", "fitting", "birthday", "icons", "dateNight"],
-  sky: ["astrology", "together", "today", "tonight", "horoscope", "jupiter", "ruler", "emptyHouses", "transitDiary", "sidereal", "moonSign", "myMars", "myMercury", "lifeLine", "starMap", "returns", "lilith", "chinese", "flower", "pet", "planets", "houses", "calendar", "glossary"],
-  numbers: ["numerology", "matrix", "energies", "tarot", "season", "after", "numbers", "numberDiary", "calculators"],
+  sky: ["astrology", "together", "today", "tonight", "horoscope", "jupiter", "ruler", "emptyHouses", "transitDiary", "sidereal", "moonSign", "myMars", "myMercury", "lifeLine", "oneLine", "starMap", "returns", "lilith", "chinese", "flower", "pet", "planets", "houses", "calendar", "glossary"],
+  numbers: ["numerology", "matrix", "matrixFive", "energies", "tarot", "season", "after", "court", "yearCards", "buyOrNot", "numbers", "numberDiary", "dayWhen", "calculators"],
   readings: ["reports", "readings", "scanner"],
 };
 

@@ -36,7 +36,7 @@ const ASPECT = ["same", "quiet", "sextile", "square", "trine", "quiet", "opposit
 const BODY_ICON: Record<string, IconName> = { Sun: "sun", Moon: "moon", Venus: "venus", Mercury: "star", Mars: "star" };
 
 /** Today in the app: Venus in the sky, your sky, the card of the day, what to wear and what comes next. */
-export function TodayView({ sky: made, question }: { sky: TodaySky; question?: TodayQuestion }) {
+export function TodayView({ sky: made, question, line }: { sky: TodaySky; question?: TodayQuestion; /** The sky in one line (C16). */ line?: { words: string; because: string } | null }) {
   const sky = useLiveSky<TodaySky>(made, made.at, (m, now) => {
     const s = m.skyNow(now), v = m.venusNow(now), moon = s.planets.find((p) => p.body === "Moon")!;
     return {
@@ -214,6 +214,7 @@ export function TodayView({ sky: made, question }: { sky: TodaySky; question?: T
   return (
     <div className="space-y-6">
       <SinceLast app />
+      {line && <Link href="/hovapp/line" className="block px-1 py-3"><span className="text-[15px] text-[#E8CB8F]">{line.because}</span><span className="mt-1.5 block font-display text-[clamp(1.9rem,8.4vw,2.7rem)] leading-[1.06] text-balance">{line.words}</span></Link>}
       {brand.home.filter((b) => b.on).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
       <TodayExtras sky={sky} question={question} />
       <SiteBanner place="home" />

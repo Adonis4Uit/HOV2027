@@ -2,6 +2,7 @@ import { Price } from "@/components/shop/Price";
 import { bagOf } from "@/lib/bag-item";
 import { GoldThread } from "@/components/shop/GoldThread";
 import { WishBalance } from "@/components/shop/WishBalance";
+import { BuyAsk } from "@/components/oracle/BuyOrNot";
 import { MakeOffer } from "@/components/shop/MakeOffer";
 import { PricePerWear } from "@/components/shop/PricePerWear";
 import { FabricPicker } from "@/components/shop/FabricStage";
@@ -263,10 +264,11 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             {siteSettings.features.fabric3d !== false && cloth && <FabricPicker fold className="mt-6" list={[cloth]} names={{ [cloth]: tcare(`f.${cloth}.name`) }} labels={{ hint: tf("hint"), touch: tf("touch"), close: tf("close") }} />}
             <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price), pln: p.price, eur: p.priceEur }} />
 
-            {!p.sold && (siteSettings.features.pricePerWear !== false || siteSettings.features.wishBalance !== false || siteSettings.features.makeOffer) && (
+            {!p.sold && (siteSettings.features.pricePerWear !== false || siteSettings.features.wishBalance !== false || siteSettings.features.buyOrNot !== false || siteSettings.features.makeOffer) && (
               <div className="mt-8 border-b border-hairline">
                 {siteSettings.features.pricePerWear !== false && <PricePerWear pln={p.price} eur={p.priceEur} />}
                 {siteSettings.features.wishBalance !== false && <WishBalance />}
+                {siteSettings.features.buyOrNot !== false && siteSettings.sections.tarot && <BuyAsk />}
                 {siteSettings.features.makeOffer && !p.reserved && siteSettings.shopEnabled && <MakeOffer slug={p.slug} title={p.title} pln={p.price} eur={p.priceEur} />}
               </div>
             )}

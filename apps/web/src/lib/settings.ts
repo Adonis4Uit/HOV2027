@@ -1,3 +1,4 @@
+import { normalizeSkyLines, SKY_LINES, type SkyLines } from "./sky-sentence";
 import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
 import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
 import { normalizeCampaigns, type Campaign } from "./campaigns";
@@ -179,6 +180,7 @@ export type SiteSettings = {
   pointGifts: PointGiftsCfg;
   accountJoin: AccountJoinCfg;
   signFeast: SignFeastCfg;
+  /** C16: the owner's own sentences of the day. */ skyLines: SkyLines;
   /** Skins and typefaces a member may choose for herself (lib/my-look.ts). */
   memberLook: MemberLook;
   authProviders: AuthProviders;
@@ -262,6 +264,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   pointGifts: POINT_GIFTS,
   accountJoin: ACCOUNT_JOIN,
   signFeast: SIGN_FEAST,
+  skyLines: SKY_LINES,
   memberLook: MEMBER_LOOK,
   authProviders: { google: false, facebook: false, apple: false },
   bottomNav: normalizeBottomNav(null),
@@ -357,6 +360,7 @@ async function readSettings(): Promise<SiteSettings> {
       pointGifts: normalizePointGifts(m.point_gifts),
       accountJoin: normalizeAccountJoin(m.account_join),
       signFeast: normalizeSignFeast(m.sign_feast),
+      skyLines: normalizeSkyLines(m.sky_lines),
       memberLook: normalizeMemberLook(m.member_look),
       authProviders: normalizeProviders(m.auth_providers),
       bottomNav: normalizeBottomNav(m.bottom_nav),

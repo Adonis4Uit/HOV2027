@@ -1,5 +1,6 @@
 import { getFormatter, setRequestLocale } from "next-intl/server";
 import { TodayView, type TodaySky } from "@/components/hovapp/TodayView";
+import { skyWords } from "@/components/oracle/SkySentence";
 import { pageOn } from "@/lib/places";
 import { getSettings } from "@/lib/settings";
 import { weekList } from "@/lib/week-question";
@@ -22,5 +23,6 @@ export default async function AppToday({ params }: { params: Promise<{ locale: s
     events: weekAhead(now, 21).map((e) => ({ kind: e.kind, date: e.date, body: e.body, sign: e.sign })),
   };
   const [set, fmt] = await Promise.all([getSettings("app"), getFormatter()]), w = weekList(set.weekQuestions, locale, fmt, 1)[0]!;
-  return <TodayView sky={sky} question={set.sections.community && pageOn("/hovapp/question", set.features, set.placeOff) ? { q: w.q, dates: w.dates } : null} />;
+  const line = set.sections.astrology && pageOn("/hovapp/line", set.features, set.placeOff) ? await skyWords() : null;
+  return <TodayView sky={sky} line={line && { words: line.words, because: line.because }} question={set.sections.community && pageOn("/hovapp/question", set.features, set.placeOff) ? { q: w.q, dates: w.dates } : null} />;
 }
