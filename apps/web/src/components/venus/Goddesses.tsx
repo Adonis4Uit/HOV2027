@@ -26,7 +26,7 @@ export function Goddesses({ signsIn, app }: { signsIn: Record<Sign, string>; app
       <section className={cn("border-y py-10", line)}>
         <h2 className="font-display text-[clamp(1.8rem,5vw,2.8rem)] leading-tight">{t("yoursT")}</h2><p className="mt-2 text-[16.5px] opacity-75">{t("yoursX")}</p>
         <div role="group" aria-label={t("yoursT")} className="mt-6 grid grid-cols-6 gap-2 sm:flex sm:flex-wrap">{SIGNS.map((s) => <button key={s} type="button" aria-pressed={sign === s} aria-label={signsIn[s]} onClick={() => setSign(s)} className={cn("grid aspect-square min-h-12 place-items-center rounded-full border transition-colors sm:h-14 sm:w-14", sign === s ? "border-gold bg-gold/20 text-gold" : cn(line, "hover:border-gold"))}><SignGlyph sign={s} variant="line" className="h-6 w-6" /></button>)}</div>
-        <div aria-live="polite">{mine && sign && <p className="mt-6 font-display text-[clamp(1.6rem,4.6vw,2.3rem)] leading-tight">{t("yours", { sign: signsIn[sign], name: name(mine) })} <a href={`#${mine}`} className="ml-1 inline-block font-sans text-[16.5px] underline underline-offset-[6px] hover:text-gold">{t("go")}</a></p>}</div>
+        <div aria-live="polite">{mine && sign && <p className="mt-6 font-display text-[clamp(1.6rem,4.6vw,2.3rem)] leading-tight">{t("yours", { sign: signsIn[sign], name: name(mine) })} <a href={`#${mine}`} className="inline-block font-sans text-[16.5px] sm:ml-1 underline underline-offset-[6px] hover:text-gold">{t("go")}</a></p>}</div>
       </section>
       {GODDESSES.map((k, i) => (
         <article key={k} id={k} className="grid scroll-mt-28 gap-8 md:grid-cols-12 md:gap-14">
