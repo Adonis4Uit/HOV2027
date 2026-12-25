@@ -34,7 +34,7 @@ export function YearCards({ app }: { app?: boolean }) {
   );
   return (
     <div className="space-y-16 md:space-y-24">
-      <Opening title={t("title")} lead={t("lead")} glow="#1f2f52">
+      <Opening pic="year" title={t("title")} lead={t("lead")} glow="#1f2f52">
         {now && items && <>
           {can ? <button type="button" onClick={() => void lay()} className={cn(GOLD_BTN, "mt-8")}>{t("lay", { year: target })}<Icon name="arrow" className="h-4 w-4" /></button> : !turn && <p className="mt-8 font-display text-[1.6rem] leading-snug text-[#E8CB8F]">{t("soon", { year: now.y + 1 })}</p>}
           {state === "bad" && <p role="alert" className="mt-4 text-[16px]">{tm("failed")}</p>}

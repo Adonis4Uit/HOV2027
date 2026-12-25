@@ -61,3 +61,16 @@ HOV APP icon (job 33672ff2-96eb-47d1-983f-0a3bebe28679; the unused option bda0ca
 keys: `sets-2026-12-20-sheets.json`; crops: `sets-2026-12-20-crops.json`. Cut and stored by the edge function
 `hov-import` into `media/gen/v1/…` (set 1) and `media/gen/v3/…` (set 3). Style: modern over vintage
 (second-hand fashion worn today), see HANDOFF session 29.
+
+## 25/12/2026, 23:15 — nine openings (nano_banana_2, 3:4, 1.5 credits each) → `gen/openings/<k>.jpg` (916×1140), slots `open.<k>`
+| key | page | job |
+|---|---|---|
+| images | Spread by images | 1e3df987-3582-4c93-b784-249492687131 |
+| buy | Do I buy it or not | 76e001cf-61a6-45a5-bc4b-c7693c9f9d51 |
+| season | Spread of the season | 74c3e3bc-0370-4049-b3fd-2dc1bce3a54a |
+| travel | Suitcase by Venus | 29fb8772-a541-4bc3-98c6-736bcd177d23 |
+| day | Which day | 265b6324-54ce-485b-a5bd-daa2fb898cb3 |
+| year | Cards of the year | 200f1e02-faab-4baa-aa65-4698cf58b91a |
+| change | Change of season | 50b141a5-e808-4c65-b1fa-0ff542d9a076 |
+| family | Family matrix | 37ce9b06-f54d-4e5b-bda3-ec0a9ab48e45 |
+| home | Number of the home | f0878ac9-0e11-4e63-b559-a2ba4cc4f12d |

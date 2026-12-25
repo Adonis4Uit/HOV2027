@@ -57,7 +57,7 @@ export function FamilyMatrix({ app }: { app?: boolean }) {
   const f = who ? back(who.m, F) : 0, mo = who ? back(who.m, M) : 0;
   return (
     <div className="space-y-16 md:space-y-24">
-      <Opening title={t("title")} lead={t("lead")} glow="#34204a">
+      <Opening pic="family" title={t("title")} lead={t("lead")} glow="#34204a">
         <div className="mt-9" data-sign-wait={list ? undefined : ""}>
           {n > 0 && <ul className="flex flex-wrap gap-2.5">{people.map((p, i) => (
             <li key={p.id} className="flex items-center gap-2 rounded-full border border-white/25 py-1 pr-1 pl-4 text-[16px]"><span aria-hidden className="h-3 w-3 rounded-full" style={{ background: TONES[i] }} />{say(p)}

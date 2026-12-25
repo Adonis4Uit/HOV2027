@@ -19,11 +19,11 @@ Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Rispo
 **Negozio**
 - ❔ D1. ⭐ **Taglia vera**: scrivi tre misure tue e ogni capo dice «ti sta», «stretto in vita» o «largo di spalle».
 - ❔ D2. ⭐ **Look completo dell'atelier**: tre capi del negozio scelti insieme, con un prezzo unico se li prendi tutti.
-- 🟡 D3. **Avvisami se torna qualcosa di simile**: su un capo venduto lasci l'email e scatta quando arriva un gemello.
+- ✅ D3. **Avvisami se torna qualcosa di simile**: su un capo venduto lasci l'email e scatta quando arriva un gemello.
 - ❔ D4. **La storia del prezzo**: quanto costava da nuovo un capo così e quanto costa qui.
-- 🟡 D5. ⭐ **Vetrina del giovedì**: i capi nuovi escono tutti insieme, a un'ora fissa, con conto alla rovescia. (spenta di partenza)
-- 🟡 D6. **Buono regalo con la carta**: scegli un arcano e la cifra, e arriva un biglietto illustrato.
-- 🟡 D7. **Cura inclusa**: per ogni tessuto, come lavarlo e stirarlo, salvato nel tuo armadio dopo l'acquisto.
+- ✅ D5. ⭐ **Vetrina del giovedì**: i capi nuovi escono tutti insieme, a un'ora fissa, con conto alla rovescia. (spenta di partenza)
+- ✅ D6. **Buono regalo con la carta**: scegli un arcano e la cifra, e arriva un biglietto illustrato.
+- ✅ D7. **Cura inclusa**: per ogni tessuto, come lavarlo e stirarlo, salvato nel tuo armadio dopo l'acquisto.
 - ✅ D8. **Confronta tre capi**: misure, tessuto, stato e prezzo su una sola tabella.
 
 **Venere e stile**
@@ -77,12 +77,12 @@ Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Rispo
 **Pannello**
 - ✅ D47. ⭐ **La biblioteca delle letture**: una pagina per vedere, correggere e ampliare tutte le schede (carte, numeri, segni) usate da letture, report e IA.
 - ✅ D48. ⭐ **Prima pagina del mattino**: ordini, messaggi, errori e tre cose da fare, in una schermata.
-- 🟡 D49. **Storico delle modifiche**: chi ha cambiato che cosa, con «torna a com'era ieri». (assolutamente, con più personalizzazioni)
+- ✅ D49. **Storico delle modifiche**: chi ha cambiato che cosa, con «torna a com'era ieri». (assolutamente, con più personalizzazioni)
 - ✅ D50. ⭐ **Costo di ogni lettura**: quanto spendono le IA per ogni tipo di lettura e quanto incassa.
 - ❔ D51. **Capo in dieci secondi a voce**: racconti il capo al telefono e i campi si riempiono.
 - ✅ D52. **Bozza dell'articolo dalle domande**: ciò che le clienti chiedono diventa una scaletta per il Journal.
 - ❔ D53. **Calendario unico**: articoli, Lettere, sconti, cielo e feste polacche e italiane insieme.
-- 🟡 D54. **Link rotti e pagine lente**: controllo settimanale con il pulsante «sistema».
+- ✅ D54. **Link rotti e pagine lente**: controllo settimanale con il pulsante «sistema».
 
 **Generale**
 - ❔ D55. ⭐ **Benvenuta su misura**: tre domande alla prima visita e la home si dispone per te.

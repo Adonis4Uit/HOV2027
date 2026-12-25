@@ -468,7 +468,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                   </div>
                 ))}
               </dl>
-              {chart.ascendant && <PairLink sun={chart.sun.sign} rising={chart.ascendant.sign} className="mt-8 text-[#EDE6DA] md:mt-10 md:max-w-xl" />}
+              {chart.ascendant && <PairLink sun={chart.sun.sign} rising={chart.ascendant.sign} className="col-span-12 text-[#EDE6DA] md:px-8 md:py-7" />}
             </div>
           </section>
 

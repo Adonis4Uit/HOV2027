@@ -1106,6 +1106,12 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 .hov-mt-li[data-open] .hov-mt-sub[data-fx="ease"] li { transition-delay: 60ms; }
 /* Computer menu, wide panel (Venus): its entry is as tall as the header, so the mouse can go down to the panel without losing it. */
 .hov-hd-wide { height: var(--hov-header-h); }
+/* A page was chosen or Escape pressed: the panel closes even with the mouse still on it (components/layout/MenuPanels.tsx). */
+.hov-hd-sub[data-shut] > :is(.hov-hd-mega, .hov-hd-drop) { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+/* The picture of an opening melts into the colour behind it: below on the phone, on the left from laptops on (components/mine/kit.tsx). */
+.hov-open-pic { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+@media (min-width: 1024px) { .hov-open-pic { --m: linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 82%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect; } }
+.hov-hd-sub[data-shut] > .hov-hd-link svg { rotate: 0deg !important; }
 /* A sub-menu inside a sub-menu (Venus › Venus Lab): the group is a quiet row with its arrow; open, its entries hang from a gold thread. */
 .hov-mt-sub .hov-mt-grp { grid-column: 1 / -1; }
 .hov-mt-head { cursor: pointer; min-height: 46px; }

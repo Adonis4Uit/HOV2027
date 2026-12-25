@@ -19,7 +19,8 @@ function yOf(el: HTMLElement) {
 
 let stopSettle: (() => void) | null = null;
 /**
- * Where a new page should start: its anchor (#id) if it has one, otherwise the top. Pages stream in, images
+ * Where a new page should start: its anchor (#id) if it has one, the results it was opened for ([data-land], put by the page itself:
+ * the shop opened with a search or a filter in the address), otherwise the top. Pages stream in, images
  * take their space and the router may scroll on its own, so for a short while the place is kept (or the anchor
  * is waited for), until the visitor touches, scrolls or types.
  */
@@ -37,7 +38,7 @@ function placeNewPage() {
   for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) window.addEventListener(ev, stop, { capture: true, passive: true });
   stopSettle = stop;
   const tick = () => {
-    const el = id ? document.getElementById(decodeURIComponent(location.hash.slice(1)) || id) : null;
+    const el = id ? document.getElementById(decodeURIComponent(location.hash.slice(1)) || id) : document.querySelector<HTMLElement>("[data-land]");
     let y: number | null = id ? null : 0;
     if (el) {
       if (!found) found = performance.now();
@@ -60,6 +61,9 @@ function ScrollManager() {
   const search = useSearchParams();
   const popped = useRef(false);
   const first = useRef(true);
+  const last = useRef(path);
+  const tapped = useRef("");
+  const done = useRef(-1);
   const key = `${path}?${search.toString()}`;
 
   useEffect(() => {
@@ -78,23 +82,32 @@ function ScrollManager() {
         } catch { /* storage blocked */ }
       }, 120);
     };
-    const onPop = () => { popped.current = true; };
+    const onPop = (e: PopStateEvent) => { if (e.timeStamp !== done.current) popped.current = true; };
     window.addEventListener("scroll", onScroll, { passive: true });
+    // The last link tapped: the only way to tell a link to a section of this same page from a tool that writes its choice in the address.
+    const onTap = (e: MouseEvent) => { tapped.current = (e.target as Element | null)?.closest?.("a")?.href ?? ""; };
     window.addEventListener("popstate", onPop);
+    window.addEventListener("click", onTap, true);
     return () => {
+      stopSettle?.();
+      window.removeEventListener("click", onTap, true);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("popstate", onPop);
     };
   }, []);
 
   useEffect(() => {
+    const same = last.current === path;
+    last.current = path;
     if (first.current) {
       first.current = false;
-      if (location.hash) requestAnimationFrame(() => setTimeout(placeNewPage, 60));
+      if (location.hash || location.search) requestAnimationFrame(() => setTimeout(placeNewPage, 60));
       return;
     }
-    if (popped.current) {
-      popped.current = false;
+    // Going back, the router draws the old page inside the very same event, before our own listener hears of it.
+    const ev = window.event;
+    if (popped.current || ev?.type === "popstate") {
+      popped.current = false; done.current = ev?.type === "popstate" ? ev.timeStamp : -1;
       let y = 0;
       try { y = JSON.parse(sessionStorage.getItem("hov.scroll") ?? "{}")[`${location.pathname}?${location.search.slice(1)}`] ?? 0; } catch { /* none */ }
       // The page may still be streaming (loading shell): wait until it is tall enough, then restore,
@@ -117,8 +130,12 @@ function ScrollManager() {
         window.clearTimeout(again);
       };
     }
+    // Same page, other words after the «?»: a filter, a search, a tab, a birth date kept in the address. The visitor stays where she is
+    // (going up to the top is what a page does, not a choice inside it); the tool itself shows its results. Links are placed by the router.
+    if (same) window.dispatchEvent(new Event("hov:address"));
+    if (same && !(location.hash && tapped.current === location.href)) return;
     placeNewPage();
-    return () => stopSettle?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
   return null;

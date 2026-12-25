@@ -24,6 +24,8 @@ import { SentenceBar } from "./SentenceBar";
 
 export type Filters = { occ?: Occasion | null; cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null; signed?: boolean; /** Colours of her drawer (C34), without the hash. */ cols?: string[] };
 export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false, occ: null, cols: [] };
+/** The words of the address that choose something: with one of these the shop opens on what was found. */
+const KEYS = ["q", "cat", "era", "venus", "size", "sort", "min", "max", "col", "new", "sale", "signed", "occ", "el"];
 
 /** A piece with a real maker (a fashion house or a designer), not «unknown» or an empty field. */
 const isSigned = (m: string | null | undefined) => !!m && m.trim().length > 1 && !/^(—|-|n\/?a|brak|unknown|sconosciut[oa]|nieznan[ay]|bez metki|no label|senza etichetta)$/i.test(m.trim());
@@ -72,15 +74,24 @@ export function ShopBrowser({
   const t = useTranslations("Shop"), td = useTranslations("ColourDrawer"), { currency, priceOf, eurRate } = useBag(), talk = useFeature("sentenceSearch");
   const { profile } = useAuth();
   const myVenus = (profile?.venus_sign ?? null) as Sign | null;
-  const [f, setF] = useState<Filters>(initial);
+  const [f, setRaw] = useState<Filters>(initial), [land, setLand] = useState(false), box = useRef<HTMLDivElement>(null), go = useRef(0);
   const [panel, setPanel] = useState(false);
+  /** A choice (not a typed letter): the page goes to what was found, if it is not already well in sight. */
+  const setF = (up: (p: Filters) => Filters, far = false) => { go.current = far ? 2 : Math.max(go.current, 1); setRaw(up); };
+  const see = (far: boolean) => {
+    const el = box.current?.querySelector<HTMLElement>("[data-results]"); if (!el) return;
+    const y = el.getBoundingClientRect().top, top = parseFloat(getComputedStyle(el).scrollMarginTop) || 150;
+    if (Math.abs(y - top) < 12 || (y >= top - 12 && y < innerHeight * (far ? 0.3 : 0.62))) return;
+    window.scrollTo({ top: Math.max(0, scrollY + y - top), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
   // The page is cached, so the filters in the address (?venus=leo&cat=coats…) are read here, once.
   const [ready, setReady] = useState(false);
-  useEffect(() => {
+  const read = (base?: Filters) => {
     const q = new URLSearchParams(location.search);
     const num = (v: string | null) => (v && /^\d+$/.test(v) ? Number(v) : null);
     const get = (k: string) => q.get(k) ?? undefined;
-    setF((cur) => ({
+    setLand(KEYS.some((k) => q.has(k)));
+    setRaw((now) => { const cur = base ?? now; return {
       ...cur,
       cat: categories.some((c) => c.slug === get("cat")) ? get("cat")! : cur.cat,
       era: products.some((p) => p.era === get("era")) ? get("era")! : cur.era,
@@ -96,8 +107,15 @@ export function ShopBrowser({
       signed: q.get("signed") === "1" || cur.signed,
       occ: OCCASIONS.find((o) => o === q.get("occ")) ?? cur.occ ?? null,
       element: (["fire", "earth", "air", "water"] as const).find((e) => e === q.get("el")) ?? cur.element ?? null,
-    }));
-    setReady(true);
+    }; });
+  };
+  const mine = useRef("");
+  useEffect(() => {
+    read(); setReady(true);
+    // Already in the shop, a link or the search of the header asks for something else: the address is read again, and the page goes there.
+    const again = () => { if (location.search === mine.current) return; go.current = 2; setPanel(false); read(EMPTY_FILTERS); };
+    window.addEventListener("hov:address", again);
+    return () => window.removeEventListener("hov:address", again);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -119,8 +137,12 @@ export function ShopBrowser({
     if (f.element) q.set("el", f.element);
     if (f.occ) q.set("occ", f.occ);
     const qs = q.toString();
-    history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}`);
+    mine.current = qs ? `?${qs}` : "";
+    history.replaceState(null, "", location.pathname + mine.current);
   }, [f, ready]);
+
+  // The panel of the filters covers the pieces while it is open: they are shown when it closes.
+  useEffect(() => { if (!go.current || panel) return; const far = go.current > 1, id = window.setTimeout(() => { go.current = 0; see(far); }, 60); return () => window.clearTimeout(id); }, [f, panel]);
 
   /** What was understood of a sentence (nothing for a single word: that stays a normal search). */
   const said = useMemo(() => { const x = readSentence(f.q); return talk && isSentence(f.q, x.parts) ? x : null; }, [f.q, talk]);
@@ -169,7 +191,7 @@ export function ShopBrowser({
 
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setF((prev) => ({ ...prev, [k]: prev[k] === v ? (k === "sort" ? "new" : null) : v }));
   const active = [f.era, f.venus, f.size, f.q, f.isNew, f.occ, f.cols?.length].filter(Boolean).length + (f.sort !== "new" ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0);
-  const clear = () => setF(EMPTY_FILTERS);
+  const clear = () => setF(() => EMPTY_FILTERS);
   const eras = ERAS.filter((e) => products.some((p) => p.era === e));
   const sizes = [...new Set([...SIZES.filter((s) => products.some((p) => p.size === s)), ...products.map((p) => p.size).filter(Boolean)])];
   const top = Math.max(0, ...products.map((p) => p.price));
@@ -234,7 +256,7 @@ export function ShopBrowser({
               <div className="grid gap-6 md:col-span-12 md:grid-cols-12">
                 <label className="relative self-start md:col-span-5">
                   <Icon name="search" className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-muted" />
-                  <input value={f.q} onChange={(e) => setF((p) => ({ ...p, q: e.target.value }))} placeholder={t("searchPh")} className="h-11 w-full border-b border-hairline bg-transparent pl-7 text-[15px] placeholder:text-muted focus:border-ink focus:outline-none" />
+                  <input value={f.q} onChange={(e) => { go.current = 1; setRaw((p) => ({ ...p, q: e.target.value })); }} placeholder={t("searchPh")} className="h-11 w-full border-b border-hairline bg-transparent pl-7 text-[15px] placeholder:text-muted focus:border-ink focus:outline-none" />
                 </label>
                 <fieldset className="md:col-span-5">
                   <legend className="mb-3 text-[11px] tracking-[0.28em] text-muted uppercase">{t("price")} · {currency === "EUR" ? "€" : "zł"}</legend>
@@ -333,14 +355,14 @@ export function ShopBrowser({
           ))}
         </div>
       </div>
-      <div className="mx-auto max-w-[1440px] hov-x pt-10">
-        {talk && <div className="-mt-8 mb-9"><SentenceBar q={f.q} setQ={(q) => setF((p) => ({ ...p, q }))} parts={said?.parts ?? []} near={near} n={list.length} /></div>}
-        <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase" aria-live="polite">
+      <div ref={box} className="mx-auto max-w-[1440px] hov-x pt-10">
+        {talk && <div className="-mt-8 mb-9"><SentenceBar q={f.q} setQ={(q, typing) => (typing ? setRaw : (up: (p: Filters) => Filters) => setF(up, !!q))((p) => ({ ...p, q }))} onEnter={() => window.setTimeout(() => see(true), 250)} parts={said?.parts ?? []} near={near} n={list.length} /></div>}
+        <p data-results data-land={land ? "" : undefined} className="scroll-mt-[calc(var(--hov-header-h)+88px)] text-[15px] text-muted" aria-live="polite">
           {t("results", { n: list.length })}
           {f.venus && <span className="text-gold"> · {labels.forVenus.replace("{sign}", signsIn[f.venus])}</span>}
         </p>
 
-        {myVenus && f.sort !== "mine" && !f.venus && (() => {
+        {myVenus && f.sort !== "mine" && !f.venus && !f.q && (() => {
           const n = products.filter((p) => p.venus.includes(myVenus) && !p.sold).length;
           return n > 0 ? (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-gold/40 bg-gold/[0.06] px-5 py-4">
@@ -349,7 +371,7 @@ export function ShopBrowser({
             </div>
           ) : null;
         })()}
-        {!myVenus && (
+        {!myVenus && !f.q && (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-hairline px-5 py-4">
             <p className="text-sm text-muted">{t("mineCta")}</p>
             <Link href="/calculator" className="border-b border-ink pb-0.5 text-[11px] tracking-[0.24em] uppercase">{t("mineCtaBtn")} →</Link>

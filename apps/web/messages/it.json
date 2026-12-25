@@ -21073,7 +21073,7 @@
     "place": "Venere: {sign}",
     "keep": "Metti da parte il colore: {name}",
     "kept": "{name} è nel cassetto. Toglilo",
-    "toDrawer": "Nel mio cassetto",
+    "toDrawer": "Metti nel mio cassetto",
     "inDrawer": "È nel mio cassetto",
     "from": "{place}",
     "shop": "Capi in questa tinta",

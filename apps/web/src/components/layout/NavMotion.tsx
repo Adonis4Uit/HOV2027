@@ -27,7 +27,7 @@ export function NavMotion({ fx = "orb", enter = "rise", look }: { fx?: NavFx; en
   const [line, setLine] = useState<"idle" | "on" | "done">("idle");
   const [cover, setCover] = useState<CoverState>("");
   const [n, setN] = useState(0);
-  const tab = useRef<number | null>(null), first = useRef(true), back = useRef(false);
+  const tab = useRef<number | null>(null), first = useRef(true), done = useRef(-1), back = useRef(false);
   const target = useRef<{ path: string; at: number; hash: boolean } | null>(null);
   const timers = useRef<number[]>([]), guard = useRef<number[]>([]);
   const cfg = useRef({ fx, enter }); cfg.current = { fx, enter };
@@ -84,7 +84,7 @@ export function NavMotion({ fx = "orb", enter = "rise", look }: { fx?: NavFx; en
       // A page that takes too long: the cover opens again on the old page and the line goes on for a while.
       guard.current = [window.setTimeout(open, 7000), window.setTimeout(() => { target.current = null; setLine("idle"); }, 20000)];
     };
-    const onPop = () => { back.current = true; };
+    const onPop = (e: PopStateEvent) => { if (e.timeStamp !== done.current) back.current = true; };
     // Coming back with the browser's own memory of the page: nothing may be left over it.
     const onShow = (e: PageTransitionEvent) => { if (e.persisted) { clear(); calmGuard(); target.current = null; setCover(""); setLine("idle"); } };
     window.addEventListener("click", onHold, true);
@@ -106,8 +106,8 @@ export function NavMotion({ fx = "orb", enter = "rise", look }: { fx?: NavFx; en
     if (first.current) { first.current = false; return; }
     document.documentElement.dataset.nav = "1"; // from now on the openings are played here, not by the style sheet
     clear();
-    const tgt = target.current, went = back.current, { fx: f, enter: en } = cfg.current;
-    back.current = false;
+    const tgt = target.current, ev = window.event, went = back.current || ev?.type === "popstate", { fx: f, enter: en } = cfg.current;
+    back.current = false; if (ev?.type === "popstate") done.current = ev.timeStamp; // the router draws the old page inside the same event
     // A new page opens at its top (a link to a section keeps its anchor; back keeps its place).
     if (tgt && !tgt.hash) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     const come = () => { runEnter(en, went); setN((x) => x + 1); };

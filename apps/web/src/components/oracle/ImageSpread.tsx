@@ -25,7 +25,7 @@ export function ImageSpread({ app }: { app?: boolean }) {
   const thread = got.length === 3 ? (got.every((n) => n <= 11) ? "threadLow" : got.every((n) => n > 11) ? "threadHigh" : "threadMix") : null;
   return (
     <div className="space-y-14 md:space-y-20">
-      <Opening title={t("title")} lead={t("lead")} glow="#1f3a4a">
+      <Opening pic="images" title={t("title")} lead={t("lead")} glow="#1f3a4a">
         <form onSubmit={(e) => { e.preventDefault(); begin(); }} className="mt-9 max-w-xl">
           <label htmlFor={id} className="text-[15px] text-white/80">{t("q")}</label>
           <input id={id} value={q} onChange={(e) => setQ(e.target.value.slice(0, 120))} placeholder={t("qPh")} autoComplete="off" className={INPUT} />

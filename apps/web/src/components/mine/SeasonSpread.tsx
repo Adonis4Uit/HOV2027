@@ -35,7 +35,7 @@ export function SeasonSpread({ app }: { app?: boolean }) {
   const fresh = !!mine && Date.now() - new Date(mine.at).getTime() < 86_400_000, el = mine ? element(mine.data.cards) : null, back = mine && last ? mine.data.cards.filter((c) => last.data.cards.some((x) => x.n === c.n)) : [];
   return (
     <div className="space-y-16 md:space-y-24">
-      <Opening title={t("title")} lead={t("lead")} glow={GLOW[s?.n ?? 4]}>
+      <Opening pic="season" title={t("title")} lead={t("lead")} glow={GLOW[s?.n ?? 4]}>
         {s && items && <>
           <p className="mt-8 font-display text-[clamp(1.7rem,5vw,2.4rem)] leading-tight">{title(s)}</p>
           <p className="mt-1 text-[16.5px] text-white/75">{t("until", { date: fmt.dateTime(s.to, { day: "numeric", month: "long", year: "numeric" }) })}</p>

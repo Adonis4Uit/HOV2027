@@ -45,7 +45,7 @@ export function BuyOrNot({ app }: { app?: boolean }) {
   const lay = (e: React.FormEvent) => { e.preventDefault(); track("buyornot.lay"); setLaid({ k: Date.now(), name: what.trim(), cards: drawCards(22, 3).map((c) => ({ n: c.n })) }); window.setTimeout(() => box.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
   return (
     <div className="space-y-14 md:space-y-20">
-      <Opening title={t("title")} lead={t("lead")} glow="#4b2a18">
+      <Opening pic="buy" title={t("title")} lead={t("lead")} glow="#4b2a18">
         <form onSubmit={lay} className="mt-8 max-w-xl"><label htmlFor={id} className="text-[15px] text-white/80">{t("what")}</label><input id={id} value={what} maxLength={80} placeholder={t("ph")} onChange={(e) => setWhat(e.target.value)} className={INPUT} /><button type="submit" className={cn(GOLD_BTN, "mt-5")}>{t("go")}<Icon name="arrow" className="h-4 w-4" /></button></form>
       </Opening>
       {laid && <section ref={box} className="scroll-mt-28"><Table key={laid.k} cards={laid.cards} name={laid.name} app={app} onAgain={() => { setLaid(null); setWhat(""); window.scrollTo({ top: 0, behavior: "smooth" }); window.setTimeout(() => document.getElementById(id)?.focus({ preventScroll: true }), 500); }} /></section>}

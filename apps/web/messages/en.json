@@ -21073,7 +21073,7 @@
     "place": "Venus: {sign}",
     "keep": "Keep the colour: {name}",
     "kept": "{name} is in the drawer. Take it out",
-    "toDrawer": "Into my drawer",
+    "toDrawer": "Put in my drawer",
     "inDrawer": "In my drawer",
     "from": "{place}",
     "shop": "Pieces in this shade",

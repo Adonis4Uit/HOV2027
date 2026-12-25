@@ -13,6 +13,7 @@ import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 import { labelOf, type NavItem } from "@/lib/site-structure";
 import { HeaderScroll } from "./HeaderScroll";
+import { MenuPanels } from "./MenuPanels";
 import { HEADER_DEFAULT, headerCss, headerFontsHref, type HeaderStyle } from "@/lib/header-style";
 import { linkAllowed, SECTIONS_DEFAULT, type Sections } from "@/lib/sections";
 import { linkOn, pageOn } from "@/lib/places";
@@ -69,6 +70,7 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
       {mmFonts && <link rel="stylesheet" href={mmFonts} precedence="default" />}
       <style id="hov-hd-css" dangerouslySetInnerHTML={{ __html: headerCss(look) }} />
       <HeaderScroll />
+      <MenuPanels />
       <NavTrail />
       {/* Phones and very wide screens: the mark in the middle. Between them (tablets, laptops) there is no room for a
           centred mark beside the languages or the full menu, so it sits at the left: after the menu button on tablets,
@@ -93,9 +95,9 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
               <div key={it.href} data-href={it.href} className="hov-hd-sub hov-hd-wide group/sub flex items-center">
                 <Link href={it.href} data-href={it.href} style={{ ["--i" as string]: i }} aria-haspopup="menu" className="hov-hd-link flex items-center gap-1.5 leading-none text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors hover:text-muted 2xl:tracking-[0.24em]">
                   {it.label}
-                  <svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform duration-300 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
+                  <svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform duration-300 group-hover/sub:rotate-180 group-has-focus-visible/sub:rotate-180 group-data-open/sub:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
                 </Link>
-                <div className="hov-hd-mega invisible absolute inset-x-0 top-full z-[80] translate-y-1 px-6 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100">
+                <div className="hov-hd-mega invisible absolute inset-x-0 top-full z-[80] translate-y-1 px-6 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-has-focus-visible/sub:visible group-has-focus-visible/sub:translate-y-0 group-has-focus-visible/sub:opacity-100 group-data-open/sub:visible group-data-open/sub:translate-y-0 group-data-open/sub:opacity-100">
                   <div className="mx-auto grid max-h-[calc(100dvh-var(--hov-header-h)-24px)] w-full max-w-[1280px] grid-cols-[minmax(0,1.05fr)_minmax(0,3.4fr)] overflow-y-auto border border-t-0 border-hairline bg-bg text-ink normal-case shadow-[0_34px_70px_-24px_rgba(0,0,0,0.4)]" data-lenis-prevent>
                     <div className="border-r border-hairline bg-surface px-7 py-8"><ul>{it.children.map((c) => <li key={c.href}><Link href={c.href} className="group/it flex min-h-12 items-center gap-3 py-1.5 font-display text-[21px] leading-tight transition-colors hover:text-gold"><NavIcon name={c.icon} url={c.iconUrl} className="h-5 w-5 shrink-0 text-gold" /><span className="min-w-0">{c.label}</span></Link></li>)}</ul>
                       {it.side && <div className="mt-5 border-t border-hairline pt-5"><p className="flex items-center gap-2.5 text-[15px] font-medium"><NavIcon name={it.side.icon} url={it.side.iconUrl} className="h-4 w-4 shrink-0 text-gold" />{it.side.label}</p><ul className="mt-1.5">{it.side.items.map((x) => <li key={x.href}><Link href={x.href} className="flex min-h-9 items-center py-1 text-[14px] leading-snug text-muted transition-colors hover:text-ink">{x.label}</Link></li>)}</ul></div>}
@@ -118,9 +120,9 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
               <div key={it.href} data-href={it.href} className="hov-hd-sub group/sub relative flex items-center">
                 <Link href={it.href} data-href={it.href} style={{ ["--i" as string]: i }} aria-haspopup="menu" className="hov-hd-link flex items-center gap-1.5 leading-none text-[11px] tracking-[0.2em] whitespace-nowrap uppercase transition-colors hover:text-muted 2xl:tracking-[0.24em]">
                   {it.label}
-                  <svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform duration-300 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
+                  <svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform duration-300 group-hover/sub:rotate-180 group-has-focus-visible/sub:rotate-180 group-data-open/sub:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
                 </Link>
-                <div className={cn("hov-hd-drop invisible absolute top-full z-[80] ", it.children.length > 6 ? "hov-hd-drop2 -left-6" : "left-1/2 -translate-x-1/2", " translate-y-1 pt-7 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100")}>
+                <div className={cn("hov-hd-drop invisible absolute top-full z-[80] ", it.children.length > 6 ? "hov-hd-drop2 -left-6" : "left-1/2 -translate-x-1/2", " translate-y-1 pt-7 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-has-focus-visible/sub:visible group-has-focus-visible/sub:translate-y-0 group-has-focus-visible/sub:opacity-100 group-data-open/sub:visible group-data-open/sub:translate-y-0 group-data-open/sub:opacity-100")}>
                   <ul role="menu" className={cn("border border-hairline bg-bg py-2 ", it.children.length > 6 && "grid grid-cols-2 gap-x-2 px-2", " shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]")}>
                     {it.children.map((c) => (
                       <li key={c.href} role="none">

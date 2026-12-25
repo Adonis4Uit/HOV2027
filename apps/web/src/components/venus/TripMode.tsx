@@ -58,7 +58,7 @@ export function TripMode({ app = false, cards, signsIn, pages = [] }: { app?: bo
   const day = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString(lang, o);
   return (
     <div className="space-y-16 md:space-y-24">
-      <Opening title={t("title")} lead={t("lead")} glow="#123044">
+      <Opening pic="travel" title={t("title")} lead={t("lead")} glow="#123044">
         <div className="mt-8 grid max-w-2xl gap-x-6 gap-y-5 sm:grid-cols-2">
           <label className="block sm:col-span-2"><span className="text-[16px] text-white/80">{t("to")}</span><input value={trip.to} maxLength={60} placeholder={t("toPh")} onChange={(e) => put({ to: e.target.value })} className={dark} /></label>
           <label className="block"><span className="text-[16px] text-white/80">{t("from")}</span><input type="date" value={trip.a} onChange={(e) => { if (e.target.value) { put({ a: e.target.value }); setAt(0); } }} className={dark} /></label>

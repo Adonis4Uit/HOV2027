@@ -44,7 +44,8 @@ export default async function AdminMedia({ params, searchParams }: { params: Pro
     );
   }
   if (v === "img") {
-    const ts = await getTranslations("Signs");
+    const ts = await getTranslations("Signs"), tr = await getTranslations();
+    const opens = Object.fromEntries(Object.entries({ "open-images": "ImageSpread", "open-buy": "BuyOrNot", "open-season": "SeasonSpread", "open-travel": "TripMode", "open-day": "DayWhen", "open-year": "YearCards", "open-change": "SeasonChange", "open-family": "FamilyMatrix", "open-home": "HomeNumber" }).map(([k, n]) => [k, tr(`${n}.title` as "ImageSpread.title")]));
     const { data } = await supabase.from("site_media").select("key, url");
     const overrides = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
     const { data: def } = await supabase.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle();
@@ -53,7 +54,7 @@ export default async function AdminMedia({ params, searchParams }: { params: Pro
         <PageHead title={d.media.title} lead={d.media.lead} />
         {tabs}
         <MediaOptimizer locale={locale} />
-        <MediaManager slots={MEDIA_SLOTS} overrides={overrides} signNames={Object.fromEntries(SIGN_KEYS.map((s) => [s, ts(s)]))} d={d} defaults={normalizeMediaDefaults(def?.value)} />
+        <MediaManager slots={MEDIA_SLOTS} overrides={overrides} signNames={{ ...Object.fromEntries(SIGN_KEYS.map((s) => [s, ts(s)])), ...opens }} d={d} defaults={normalizeMediaDefaults(def?.value)} />
       </>
     );
   }

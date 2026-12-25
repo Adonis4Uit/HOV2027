@@ -214,6 +214,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
           </div>
         </div>
       </section>
+      <NextPages page="journal" here="/journal" />
     </>
   );
 }
@@ -221,7 +222,6 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
 /** A guide's picture header (Admin › Images › Journal guides). */
 function GuideCover({ src, n, title }: { src: string; n: string; title: string }) {
   return (
-    <>
     <div className="group relative aspect-[16/8] overflow-hidden bg-[#0C0B0D]" data-reveal="curtain">
       <Image src={src} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover opacity-85 transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-105" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -230,7 +230,5 @@ function GuideCover({ src, n, title }: { src: string; n: string; title: string }
         <h3 className="font-display text-3xl leading-none">{title}</h3>
       </div>
     </div>
-      <NextPages page="journal" here="/journal" />
-    </>
   );
 }

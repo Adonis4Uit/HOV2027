@@ -51,7 +51,7 @@ export function SeasonChange({ signs, tradeIn, stain, app }: { signs: Record<Sig
   const yes = (q: (typeof Q)[number], x: boolean) => <button key={String(x)} type="button" aria-pressed={a[q] === x} onClick={() => { setA((o) => ({ ...o, [q]: x })); setBad(""); }} className={cn("min-h-12 flex-1 rounded-full border px-5 text-[16.5px] transition-colors sm:min-w-20", a[q] === x ? "border-[#D9B36A] bg-[#D9B36A] text-[#1A0A14]" : "border-white/30 hover:border-white/60")}>{t(x ? "yes" : "no")}</button>;
   return (
     <div className="space-y-16 md:space-y-24">
-      <Opening title={t("title")} lead={t("lead")} glow={s ? GLOW[s.n] : "#3a1230"}>
+      <Opening pic="change" wide title={t("title")} lead={t("lead")} glow={s ? GLOW[s.n] : "#3a1230"}>
         <div className="mt-9 border-t border-white/15 pt-7">
           {s && <p className="font-display text-[clamp(1.5rem,4vw,2rem)] leading-tight text-[#E8CB8F]">{title}. <span className="font-sans text-[16px] text-white/70">{t("until", { date: day(s.to) })}</span></p>}
           {done ? (

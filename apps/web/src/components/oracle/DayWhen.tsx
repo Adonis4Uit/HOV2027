@@ -32,7 +32,7 @@ export function DayWhen({ app }: { app?: boolean }) {
   const keep = async () => { if (!show || kept) return; const { ref: _r, ...data } = show; if (await put(newRef(), data)) track("daywhen.keep"); else setBad(true); };
   return (
     <div className="space-y-16 md:space-y-24">
-      <Opening title={t("title")} lead={t("lead")} glow="#2c3f38">
+      <Opening pic="day" title={t("title")} lead={t("lead")} glow="#2c3f38">
         <form onSubmit={go} className="mt-9 max-w-3xl">
           <fieldset><legend className="text-[16px] text-white/80">{t("pick")}</legend><div className="mt-3 flex flex-wrap gap-2">{E.map((k) => <label key={k} className={cn("flex min-h-12 cursor-pointer items-center rounded-full border px-5 text-[16px] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#C9A46A]", e === k ? "border-[#C9A46A] bg-[#C9A46A] text-[#1A0A14]" : "border-white/25 hover:border-[#C9A46A]")}><input type="radio" name={`${id}e`} checked={e === k} onChange={() => setE(k)} className="sr-only" />{t(`e.${k}`)}</label>)}</div></fieldset>
           <div className="mt-6 grid gap-5 sm:grid-cols-2"><div><label htmlFor={`${id}d`} className="text-[15px] text-white/80">{t("date")}</label><input id={`${id}d`} type="date" required min="1900-01-01" max="2099-12-31" value={date} onChange={(x) => setDate(x.target.value)} className={INPUT} /></div><div><label htmlFor={`${id}n`} className="text-[15px] text-white/80">{t("own")}</label><input id={`${id}n`} value={name} maxLength={60} placeholder={t("ownPh")} onChange={(x) => setName(x.target.value)} className={INPUT} /></div></div>

@@ -32,7 +32,7 @@ function Mark({ stain, left }: { stain: Stain; left: number }) {
 
 export function StainAid({ app }: { app?: boolean }) {
   const t = useTranslations("Stains"), tf = useTranslations("Extras.care"), line = lineOf(app);
-  const [stain, setStain] = useState<Stain>("wine"), [fabric, setFabric] = useState<Fabric>("silk"), [dry, setDry] = useState(false), [done, setDone] = useState<StepId[]>([]);
+  const [stain, setStain] = useState<Stain>("wine"), [fabric, setFabric] = useState<Fabric>("denim"), [dry, setDry] = useState(false), [done, setDone] = useState<StepId[]>([]);
   useEffect(() => { const q = new URLSearchParams(location.search), s = STAINS.find((x) => x === q.get("stain")), f = FABRICS.find((x) => x === q.get("fabric")); if (s) setStain(s); if (f) setFabric(f); if (q.get("dry")) setDry(true); }, []);
   const change = (n: { stain?: Stain; fabric?: Fabric; dry?: boolean }) => {
     const s = n.stain ?? stain, f = n.fabric ?? fabric, d = n.dry ?? dry; setStain(s); setFabric(f); setDry(d); setDone([]);

@@ -47,7 +47,7 @@ export function HomeNumber({ app }: { app?: boolean }) {
   const add = on ? ((want - on.n + 9) % 9) : 0;
   return (
     <div className="space-y-16 md:space-y-24">
-      <Opening title={t("title")} lead={t("lead")} glow="#4a3320">
+      <Opening pic="home" title={t("title")} lead={t("lead")} glow="#4a3320">
         <form onSubmit={go} className="mt-9 max-w-2xl" noValidate>
           <div className="grid grid-cols-2 gap-4 sm:gap-5">
             <div><label htmlFor={`${id}b`} className="text-[15px] text-white/80">{t("b")}</label><input id={`${id}b`} value={b} onChange={(e) => setB(e.target.value.slice(0, 12))} placeholder={t("bPh")} autoComplete="off" inputMode="text" aria-invalid={bad} className={INPUT} /></div>

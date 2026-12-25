@@ -1,10 +1,12 @@
 "use client";
 // Shared pieces of the pages where a member keeps something (N48): the dark opening, a small card of the deck, where the things are kept.
 import { useLocale, useTranslations } from "next-intl";
+import Image from "next/image";
 import { useEffect } from "react";
 import { appSignIn } from "@/components/hovapp/Gate";
 import { CardImage } from "@/components/matrix/CardImage";
 import { useFullDeck } from "@/components/tarot/useFullDeck";
+import { useUiMedia } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { pickLang } from "@/lib/tarot";
@@ -13,16 +15,32 @@ export { GOLD_BTN, INPUT, lineOf } from "@/components/cycles/kit";
 export { H2 } from "@/components/cycles/look";
 export type Laid = { n: number; rev?: boolean };
 
-export function Opening({ title, lead, glow = "#3a1230", art, children }: { title: string; lead: string; glow?: string; art?: React.ReactNode; children?: React.ReactNode }) {
+/** What must stay in sight when the picture is cut to a band (phone). */
+const SEEN: Record<string, string> = { images: "50% 52%", buy: "45% 30%", season: "50% 48%", travel: "40% 72%", day: "60% 52%", year: "50% 40%", change: "60% 30%", family: "50% 42%", home: "60% 48%" };
+
+/**
+ * The dark opening of a page. `pic` = a picture of Admin › Images › Openings: on the phone a band on top that melts into the colour, from laptops on
+ * it fills the right side. `wide` = what is inside needs the whole width: the picture stays beside the title only.
+ */
+export function Opening({ title, lead, glow = "#3a1230", art, pic, wide, children }: { title: string; lead: string; glow?: string; art?: React.ReactNode; pic?: string; wide?: boolean; children?: React.ReactNode }) {
+  const src = useUiMedia(`open.${pic}`), side = !!pic && !!src;
+  const text = <><h1 className="max-w-3xl font-display text-[clamp(2.7rem,8.5vw,5rem)] leading-[0.95] text-balance">{title}</h1>
+    <p className="mt-5 max-w-xl text-[17.5px] leading-relaxed text-white/80">{lead}</p></>;
   return (
-    <div className="relative overflow-hidden rounded-[26px] p-6 text-[#F3E9DD] sm:p-10 lg:p-14" style={{ background: `radial-gradient(120% 90% at 85% 0%, ${glow} 0%, #160d14 60%)` }}>
-      <div className={cn("grid items-center gap-10", !!art && "lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]")}>
-        <div className="min-w-0">
-          <h1 className="max-w-3xl font-display text-[clamp(2.7rem,8.5vw,5rem)] leading-[0.95] text-balance">{title}</h1>
-          <p className="mt-5 max-w-xl text-[17.5px] leading-relaxed text-white/80">{lead}</p>
-          {children}
+    <div className="relative overflow-hidden rounded-[26px] text-[#F3E9DD]" style={{ background: `radial-gradient(120% 90% at 85% 0%, ${glow} 0%, #160d14 60%)` }}>
+      {side && (
+        <div aria-hidden className={cn("hov-open-pic relative aspect-[5/4] w-full sm:aspect-[2/1] lg:absolute lg:top-0 lg:right-0 lg:aspect-auto lg:w-[46%]", wide ? "lg:h-[430px]" : "lg:h-full lg:max-h-[900px]")}>
+          <Image src={src} alt="" fill priority sizes="(min-width: 1280px) 552px, (min-width: 1024px) 46vw, 100vw" className="object-cover" style={{ objectPosition: SEEN[pic] }} />
         </div>
-        {art}
+      )}
+      <div className={cn("relative p-6 sm:p-10 lg:p-14", side && "-mt-10 pt-0 sm:-mt-16 sm:pt-0 lg:mt-0 lg:pt-14", side && !wide && "lg:min-h-[620px]")}>
+        <div className={cn("grid items-center gap-10", !!art && "lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]")}>
+          <div className="min-w-0">
+            {side ? <div className={cn("lg:max-w-[54%]", wide && "lg:min-h-[290px]")}>{text}{!wide && children}</div> : text}
+            {(!side || wide) && children}
+          </div>
+          {art}
+        </div>
       </div>
     </div>
   );

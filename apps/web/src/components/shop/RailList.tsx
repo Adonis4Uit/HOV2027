@@ -24,8 +24,8 @@ export function RailList({ pieces }: { pieces: RailPiece[] }) {
         <ul className="flex snap-x gap-4 md:gap-6">{pieces.map((p) => { const held = p.state === "held" && now !== null && Date.parse(p.at) > now; return (
           <li key={p.slug} className="group/rail relative w-[min(58vw,230px)] shrink-0 snap-start md:w-[240px]">
             <svg aria-hidden viewBox="0 0 60 40" className="absolute -top-9 left-1/2 h-10 w-[60px] -translate-x-1/2 text-[#C9A46A]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M25 9a5.5 5.5 0 1 1 7.6 5C30.6 15 30 16.6 30 19.5M30 19.5 6 36.5M30 19.5 54 36.5" /></svg>
-            <Link href={`/shop/${p.slug}`} className="block origin-[50%_-28px] transition-transform duration-700 ease-out group-hover/rail:rotate-[1.6deg] motion-reduce:transform-none">
-              <span className="relative block aspect-[3/4] overflow-hidden rounded-[18px] bg-[#0C0B0D]"><Image src={p.image} alt={p.title} fill sizes="(min-width:768px) 240px, 58vw" className={cn("object-cover transition duration-700", held && "opacity-75 saturate-[.6]")} /></span>
+            <Link href={`/shop/${p.slug}`} className="block">
+              <span className="relative block aspect-[3/4] overflow-hidden rounded-[18px] bg-surface"><Image src={p.image} alt={p.title} fill sizes="(min-width:768px) 240px, 58vw" className={cn("object-cover transition duration-700 ease-out group-hover/rail:scale-[1.035] motion-reduce:transform-none", held && "opacity-75 saturate-[.6]")} /></span>
               <span className="mt-3 flex min-h-[42px] items-center gap-2 text-[14.5px] leading-snug"><span aria-hidden className={cn("h-2 w-2 shrink-0 rounded-full", held ? "bg-[#B98A45]" : "bg-emerald-600")} /><span suppressHydrationWarning>{say(p)}</span></span>
               <span className="mt-1 block font-display text-[21px] leading-tight">{p.title}</span>
               <span className="mt-1 block text-[15px] text-muted">{p.price}</span>
