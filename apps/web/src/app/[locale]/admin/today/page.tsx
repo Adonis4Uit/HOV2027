@@ -2,6 +2,8 @@ import { pieceMissing } from "@/lib/piece-i18n";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { ChangesLog, type LogLine } from "@/components/admin/ChangesLog";
 import { Reminders } from "@/components/admin/Reminders";
+import { FrontPage } from "@/components/admin/FrontPage";
+import { LinksCheck, type LinkRun } from "@/components/admin/LinksCheck";
 import { type CheckRow, MorningCheck } from "@/components/admin/MorningCheck";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { Card, PageHead } from "@/components/admin/ui";
@@ -27,31 +29,40 @@ type Light = "ok" | "look" | "bad";
 const STILL = { pl: "rzeczy, których nikt nie ogląda", en: "pieces nobody looks at", it: "capi che nessuno guarda" };
 const STALE = { pl: "tłumaczenia do sprawdzenia", en: "translations to review", it: "traduzioni da rivedere" };
 const MORNING = { pl: ["Poranna kontrola", "Co noc strona sama sprawdza, czy wszystko działa."], en: ["Morning check", "Every night the site tries by itself whether everything works."], it: ["Controllo del mattino", "Ogni notte il sito prova da solo se funziona tutto."] };
+const LINKS = { pl: ["Linki i szybkość", "Raz w tygodniu strona przechodzi po sobie jak klientka: zerwane linki, wolne i zbyt ciężkie strony."], en: ["Links and speed", "Once a week the site walks through itself like a visitor: broken links, slow and heavy pages."], it: ["Link e velocità", "Una volta a settimana il sito si percorre da solo come farebbe una cliente: link rotti, pagine lente e troppo pesanti."] };
+/** Parts of the dashboard that entered the history on 25/12 (D49). */
+const TBL: Record<string, Record<string, string>> = { discount_codes: { pl: "Kod rabatowy", en: "Discount code", it: "Codice sconto" }, house_letters: { pl: "List", en: "Letter", it: "Lettera" }, editorial_items: { pl: "Kalendarz redakcji", en: "Editorial calendar", it: "Calendario editoriale" }, suppliers: { pl: "Dostawca", en: "Supplier", it: "Fornitore" } };
+const FRONT = { pl: "Pierwsza strona", en: "Front page", it: "Prima pagina" };
 const GB = 1024 ** 3, FREE_FILES = GB, FREE_DB = 500 * 1024 ** 2;
 
 /** Admin › Today: what waits for the team, the log of the changes with «undo», the health of the site. */
-export default async function AdminToday({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string }> }) {
+export default async function AdminToday({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ tab?: string; n?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const { supabase, role, d, allowed } = await getAdmin();
   if (!allowed("today")) return <NoAccess text={d.common.noAccess} />;
-  const t = TODAY_TEXT[locale as "it"] ?? TODAY_TEXT.en, boss = role === "admin", more = MORE_TEXT[locale] ?? MORE_TEXT.en!, morn = MORNING[locale as "it"] ?? MORNING.en;
-  const q = (await searchParams).tab, tab = boss && (q === "log" || q === "health" || q === "content" || q === "morning") ? q : "todo";
+  const t = TODAY_TEXT[locale as "it"] ?? TODAY_TEXT.en, boss = role === "admin", more = MORE_TEXT[locale] ?? MORE_TEXT.en!, morn = MORNING[locale as "it"] ?? MORNING.en, link = LINKS[locale as "it"] ?? LINKS.en;
+  const sp = await searchParams, q = sp.tab, news = (await getSettings()).features.frontPage !== false, tab = boss && (q === "log" || q === "links" || q === "health" || q === "content" || q === "morning") ? q : news && q !== "todo" ? "front" : "todo";
   return (
     <>
-      <PageHead title={t.title} lead={tab === "content" ? more.lead : tab === "morning" ? morn[1] : t.lead[tab]} />
-      {boss && (
+      <PageHead title={t.title} lead={tab === "front" ? "" : tab === "content" ? more.lead : tab === "morning" ? morn[1] : tab === "links" ? link[1] : t.lead[tab]} />
+      {(boss || news) && (
         <nav aria-label={t.title} className="mb-6 flex flex-wrap gap-2">
-          {(["todo", "morning", "content", "log", "health"] as const).map((k) => <Link key={k} href={k === "todo" ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{k === "content" ? more.tab : k === "morning" ? morn[0] : t.tabs[k]}</Link>)}
+          {(["front", "todo", "morning", "links", "content", "log", "health"] as const).filter((k) => (k === "front" ? news : boss || k === "todo")).map((k) => <Link key={k} href={k === "front" || (k === "todo" && !news) ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{k === "front" ? (FRONT[locale as "it"] ?? FRONT.en) : k === "content" ? more.tab : k === "morning" ? morn[0] : k === "links" ? link[0] : t.tabs[k]}</Link>)}
         </nav>
       )}
-      {tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : tab === "content" ? <Content /> : tab === "morning" ? <Morning /> : <State />}
+      {tab === "front" ? <FrontPage locale={locale} /> : tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : tab === "content" ? <Content /> : tab === "morning" ? <Morning /> : tab === "links" ? <Links /> : <State />}
     </>
   );
 
   async function Morning() {
     const [{ data }, s] = await Promise.all([supabase.from("site_checks" as never).select("id, started_at, done_at, bad, results").order("id", { ascending: false }).limit(31), getSettings()]);
     return <MorningCheck rows={(data ?? []) as unknown as CheckRow[]} on={s.features.morningCheck !== false} />;
+  }
+
+  async function Links() {
+    const [{ data, error }, s] = await Promise.all([supabase.from("site_links" as never).select("id, started_at, done_at, pages, total, dead, slow, results").order("id", { ascending: false }).limit(6), getSettings()]);
+    return <LinksCheck rows={(data ?? []) as unknown as LinkRun[]} on={s.features.linkCheck !== false} missing={!!error} />;
   }
 
   async function Todo() {
@@ -145,7 +156,9 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
 
   async function Log() {
     const fmt = await getFormatter();
-    const { data, error } = await supabase.from("admin_changes").select("id, at, user_id, tbl, row_key, op, before, after, undone_at").order("id", { ascending: false }).limit(150);
+    const cap = Math.min(900, Math.max(150, Number(sp.n) || 150));
+    const kept = (await supabase.from("site_settings").select("value").eq("key", "changes_keep").maybeSingle()).data?.value as { days?: number } | null | undefined;
+    const { data, error } = await supabase.from("admin_changes").select("id, at, user_id, tbl, row_key, op, before, after, undone_at").order("id", { ascending: false }).limit(cap);
     const rows = (data ?? []) as ChangeRow[];
     const ids = (tbl: string) => [...new Set(rows.filter((r) => r.tbl === tbl).map((r) => r.row_key))];
     const [{ data: who }, { data: ps }, { data: as }] = await Promise.all([
@@ -160,9 +173,9 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
     const lines: LogLine[] = rows.map((r) => {
       const { list, more } = r.op === "update" ? diffs(r.before, r.after) : { list: [], more: 0 };
       const old = (r.before ?? r.after) as { title?: unknown } | null;
-      return { id: r.id, when: fmt.dateTime(new Date(r.at), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), who: name.get(r.user_id ?? "") ?? "—", area: t.tbl[r.tbl as keyof typeof t.tbl] ?? r.tbl, what: title.get(r.row_key) || (typeof old?.title === "string" ? old.title : "") || t.keys[r.row_key as keyof typeof t.keys] || r.row_key, op: r.op, undone: !!r.undone_at, list: list.map((x) => ({ ...x, from: word(x.from), to: word(x.to) })), more };
+      return { id: r.id, at: r.at, uid: r.user_id ?? "", tbl: r.tbl, when: fmt.dateTime(new Date(r.at), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), who: name.get(r.user_id ?? "") ?? "—", area: t.tbl[r.tbl as keyof typeof t.tbl] ?? TBL[r.tbl]?.[locale] ?? r.tbl, what: title.get(r.row_key) || (typeof old?.title === "string" ? old.title : "") || t.keys[r.row_key as keyof typeof t.keys] || r.row_key, op: r.op, undone: !!r.undone_at, list: list.map((x) => ({ ...x, from: word(x.from), to: word(x.to) })), more };
     });
-    return <Card>{error ? <p role="alert" className="text-[15px]">{t.fail}</p> : <ChangesLog lines={lines} t={t.log} />}<p className="mt-6 text-xs leading-relaxed text-black/50 dark:text-white/50">{t.logNote}</p></Card>;
+    return <>{error ? <Card><p role="alert" className="text-[15px]">{t.fail}</p></Card> : <ChangesLog lines={lines} t={t.log} keep={kept?.days ?? 120} older={rows.length === cap && cap < 900 ? `?tab=log&n=${cap + 250}` : undefined} />}<p className="mt-6 text-xs leading-relaxed text-black/50 dark:text-white/50">{t.logNote}</p></>;
   }
 
   async function State() {

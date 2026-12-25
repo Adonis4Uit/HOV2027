@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_day">Karta i Księżyc dnia</string>
+    <string name="widget_moon">Księżyc dnia</string>
+    <string name="widget_wait">Otwórz raz aplikację, a pojawi się karta dnia</string>
+</resources>

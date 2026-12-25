@@ -4,6 +4,7 @@ import { NoAccess } from "@/components/admin/NoAccess";
 import { btnPrimary, Empty, PageHead } from "@/components/admin/ui";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
+import { AskedTopics } from "@/components/admin/AskedTopics";
 import { JournalTabs } from "@/components/admin/JournalTabs";
 import { JournalWeekCard } from "@/components/admin/JournalWeekCard";
 import { ReaderLettersCard } from "@/components/admin/ReaderLettersCard";
@@ -37,6 +38,7 @@ export default async function AdminJournal({ params }: { params: Promise<{ local
         <VintagePlacesCard key="c" set={set.vintagePlaces} />,
         <JournalWeekCard key="d" set={set.journalWeek} words={words.map((x) => [x.k, x.w] as const)} houses={houses.map((x) => [x.k, x.t] as const)} off={[set.features.wordWhy === false, set.features.houseStories === false]} />,
         <ReaderLettersCard key="e" on={set.features.readerLetters !== false} ai={!isScopeRole(role)} />,
+        <AskedTopics key="f" ai={!isScopeRole(role)} />,
       ]} />
     </>
   );

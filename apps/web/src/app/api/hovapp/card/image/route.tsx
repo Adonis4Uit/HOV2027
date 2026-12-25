@@ -25,6 +25,8 @@ export async function GET(req: Request) {
       if (r.ok && /^image\/(jpeg|png)/.test(type)) { data = `data:${type};base64,${Buffer.from(await r.arrayBuffer()).toString("base64")}`; break; }
     } catch { /* the next address */ }
   }
+  // ?v=card: the card alone, for the widget of the Android app (native/android, HomeWidgets.java).
+  if (u.searchParams.get("v") === "card") return data ? new Response(Buffer.from(data.slice(data.indexOf(",") + 1), "base64"), { headers: { "Content-Type": data.slice(5, data.indexOf(";")), "Cache-Control": "public, max-age=86400" } }) : new Response("card", { status: 502 });
   if (!data) return Response.redirect(new URL("/brand/hovapp-512.png", "https://houseofvenus.pl"), 302);
   const ch = 456, cw = Math.round(ch * (deck?.slug === "rws" ? 0.57 : 2 / 3));
   return new ImageResponse(

@@ -159,6 +159,7 @@ cardVoucher|tool|choose|shop|gifts/voucher
 scanLive|tool|camera|shop|app-scan
 scanCouple|tool|camera|shop|app-scan
 closet|tool|login choose|account|acc-closet app-closet
+closetSnap|tool|login camera choose save|account|acc-closet app-closet
 myStylePage|tool|login choose type save|account|acc-style app-my-style
 colourDrawer|tool|tap choose save|account|acc-colours app-colours
 handOff|tool|tap choose|account|continue app-continue
@@ -210,6 +211,7 @@ numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
 dayWhen|tool|choose type|numbers|numerology-day-when app-day
+tripMode|tool|type choose tap save|venus|venus-travel app-travel
 answerDeck|tool|type choose save|tarot|tarot-answers app-answers
 imageSpread|tool|choose|tarot|tarot-images app-images
 familyMatrix|tool|type choose|matrix|matrix-family app-family

@@ -86,7 +86,9 @@ with keys `tarot_rooms` and `reading_rooms`.
 * 25/12/2026: chapter 5, style: scent, jewels, weather and Moon, forbidden colour, make-up and hair, after fifty, wedding (D10–D16).
 * 25/12/2026: the three voices together (Sun × Moon × Ascendant: 1728 crossings put together by `three.ts` and `three-read.ts`, texts in `sky-lore.json`) and the planetary hours (D19, D23).
 * 25/12/2026: what every ascendant wears first (D18), the numbers of the home (D29), the energies of the family in the Matrix (D31), the spread of pictures (D28), the cards that come back (D25).
+* 25/12/2026: the excerpts for the AI. `excerpt.ts` finds signs, houses, numbers and arcana in the data of a report or of a deep reading and takes only their lines (about 4000 characters at most); hov-gen and hov-deep ask `/api/brain` for them. Switch: `brainNotes`.
+* 25/12/2026: the **Library of the readings** in Admin › Astro, Num, Matrix & Tarot (D47): 325 sheets to search and correct, sheets added by hand (setting `brain_more`, they reach readings, reports and AI texts) and a trial that shows what the AI receives.
 
 ## Next chapters
 
-Excerpts of the brain for the reports and the AI prompts.
+To be chosen together.

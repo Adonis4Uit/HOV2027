@@ -42,3 +42,11 @@ export function isSitePath(pathname: string): boolean {
   if (["pl", "en", "it"].includes(p[0]!)) return !(p[1] && ["hovapp", "reset-password", "auth"].includes(p[1]));
   return true;
 }
+
+/** The home-screen widgets of the Android app (1.0.4 or newer): card and Moon of the day. */
+export type HomeWidgetPlugin = {
+  set: (o: { seed: string; lang: string; deck: string }) => Promise<void>;
+  state: () => Promise<{ pin: boolean; day: number; moon: number }>;
+  pin: (o: { kind: "day" | "moon" }) => Promise<void>;
+};
+export const homeWidget = (): HomeWidgetPlugin | null => (typeof window === "undefined" || nativeShell() !== "android" ? null : ((window as Window & { Capacitor?: { Plugins?: { HomeWidget?: HomeWidgetPlugin } } }).Capacitor?.Plugins?.HomeWidget ?? null));

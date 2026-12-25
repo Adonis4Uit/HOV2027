@@ -4,4 +4,7 @@
     <string name="title_activity_main">HOV Venus App</string>
     <string name="package_name">pl.houseofvenus.hovapp</string>
     <string name="custom_url_scheme">pl.houseofvenus.hovapp</string>
+    <string name="widget_day">Card and Moon of the day</string>
+    <string name="widget_moon">Moon of the day</string>
+    <string name="widget_wait">Open the app once to get today\'s card</string>
 </resources>

@@ -50,4 +50,4 @@ Admin › **Palette e texture di Venere**: fino a 5 modelli per i 12 segni. Mode
 * Admin › **3D e interattivi**: ogni cosa 3D o interattiva, dove si trova, come si usa, acceso o spento in generale o in una pagina sola.
 
 ## Il mio armadio
-/account/closet. Per ogni capo: fino a 3 colori (anche dalla foto), tipo, tessuto, stagioni, occasioni; «Altro» si scrive a mano. I capi si collegano da soli a «La mia Venere» e alla capsula di 12 capi.
+/account/closet. Per ogni capo: fino a 3 colori (anche dalla foto), tipo, tessuto, stagioni, occasioni; «Altro» si scrive a mano. I capi si collegano da soli a «La mia Venere» e alla capsula di 12 capi. «Fotografa i tuoi capi» (interruttore «Armadio dalle foto») accetta fino a 12 foto: i colori si leggono sul telefono, tipo e tessuto con un pulsante, poi si corregge e si salva tutto insieme. La vista «tutti» si ordina per tipo, colore o per i capi fermi da più tempo.

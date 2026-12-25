@@ -86,7 +86,9 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 * 25/12/2026: capitolo 5, lo stile: profumo, gioielli, meteo e Luna, colore proibito, trucco e capelli, dopo i cinquanta, matrimonio (D10–D16).
 * 25/12/2026: le tre voci insieme (Sole × Luna × Ascendente: 1728 incroci composti da `three.ts` e `three-read.ts`, testi in `sky-lore.json`) e le ore dei pianeti (D19, D23).
 * 25/12/2026: che cosa indossa per primo ogni ascendente (D18), i numeri della casa (D29), le energie della famiglia nella Matrice (D31), la stesa per immagini (D28), le carte che tornano (D25).
+* 25/12/2026: gli estratti per l'IA. `excerpt.ts` riconosce segni, case, numeri e arcani nei dati di un report o di una lettura profonda e prende solo le loro righe (al massimo circa 4000 caratteri); li chiedono hov-gen e hov-deep a `/api/brain`. Interruttore: «Appunti della biblioteca per l'IA» (`brainNotes`).
+* 25/12/2026: la **Biblioteca delle letture** in Admin › Astro, Num, Matrix & Tarot (D47): 325 schede da cercare e correggere, le schede aggiunte a mano (impostazione `brain_more`, entrano in letture, report e testi dell'IA) e una prova che mostra che cosa riceve l'IA.
 
 ## Prossimi capitoli
 
-Estratti del cervello per i report e per le domande alle IA.
+Da scegliere insieme.

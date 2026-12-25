@@ -16,6 +16,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { venusGuide, venusIn } from "../_shared/guide.ts";
+import { brainNotes } from "../_shared/brain.ts";
 import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { fixModel, modelChain, normalizePolicy, styleRules } from "../../../apps/web/src/lib/gen-policy.ts";
 import { deepPrompts, normalizeDeep, DEEP_ABOUT, DEEP_KINDS, type DeepKind } from "../../../apps/web/src/lib/ai-prompts.ts";
@@ -97,7 +98,7 @@ Deno.serve(async (req) => {
   const { data: prof } = await db.from("app_profiles").select("display_name, birth_date, sun_sign, moon_sign, venus_sign").eq("id", uid).maybeSingle();
   const know = cfg.brain?.on !== false && cfg.brain?.knowledge?.trim() ? `\nAbout House of Venus:\n${cfg.brain.knowledge.trim().slice(0, 2000)}` : "";
   const vs = venusIn({ venus_sign: prof?.venus_sign }) ?? venusIn(data);
-  const guide = vs && !talk ? await venusGuide(vs) : "";
+  const [guide, notes] = await Promise.all([vs && !talk ? venusGuide(vs) : "", brainNotes(body.data ?? {}, lang, style, talk ? 2400 : 3600)]);
   // A conversation keeps its thread: the row holds the questions and the answers so far.
   const { data: past } = talk && conv && !test ? await db.from("app_deep_readings").select("id, body").eq("id", conv).eq("user_id", uid).eq("kind", "talk").maybeSingle() : { data: null };
   const member = JSON.stringify({ name: prof?.display_name ?? null, born: prof?.birth_date ?? null, sun: prof?.sun_sign ?? null, moon: prof?.moon_sign ?? null, venus: prof?.venus_sign ?? null });
@@ -116,7 +117,7 @@ Deno.serve(async (req) => {
   // The models chosen for the readings come first, exactly in that order; then the ones of the house, as a reserve.
   const mine = own.filter((m) => !off.includes(m.slice(0, m.indexOf(":"))));
   const chain = test && body.model ? [fixModel(String(body.model))] : [...new Set([...mine, ...(mine.length && !pol.fallback ? [] : rest)])];
-  const sys2 = system + know + guide + "\n" + styleRules(pol, LANG[lang] ?? "English");
+  const sys2 = system + know + guide + notes + "\n" + styleRules(pol, LANG[lang] ?? "English");
   if (body.show) return json({ ok: true, system: sys2, prompt });
   if (body.chain) return json({ ok: true, chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })) });
 

@@ -32,6 +32,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
     for (const c of r.cards) L.push(`## ${c.pos}: ${c.name}${c.rev ? ` (${t("reversed")})` : ""}`, couture ? c.style : `${c.text} ${c.here}`.trim(), ...(c.life ?? []).map((x, j) => `${t(`on.${(["love", "work", "money"] as const)[j]!}`)} ${x}`), ...(couture ? [`${t("shadow")}: ${c.shadow}`, c.fabric] : [c.on].filter(Boolean)), c.tip);
     if (r.pairs.length || r.crossings.length) L.push(`## ${t("together")}`, ...r.pairs.map((p) => `${p.a} + ${p.b}: ${p.text}`), ...r.crossings.map((c) => c.text));
     if (r.synthesis) L.push(`## ${t("synthesis")}: ${r.synthesis.name}`, r.synthesis.text);
+    if (r.more) L.push(`## ${r.more.title}`, ...r.more.rows.map((m) => `${m.title ? `${m.title}: ` : ""}${m.text}`));
     if (!couture && r.steps.length) L.push(`## ${t("steps")}`, ...r.steps);
     if (bridge) L.push(`## ${t(couture ? "toLife" : "toStyle")}`, ...r.cards.map((c) => `${c.name}: ${couture ? c.text : c.style}`));
     await downloadPdf({ title: r.spread.name, kicker: `House of Venus · ${t(`${room}.name`)}`, subtitle: q || new Date().toLocaleDateString(lang), body: L.filter(Boolean).join("\n\n"), footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-tarot-${spread.id}` }).catch(() => {});
@@ -96,6 +97,12 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
         </section>
       )}
 
+      {r.more && (
+        <section className="mt-20 max-w-3xl">
+          <h2 className={H}>{r.more.title}</h2>
+          <div className="mt-6 space-y-7">{r.more.rows.map((m) => <div key={m.title + m.text}>{m.title && <h3 className="font-display text-[1.5rem] leading-tight text-[#E3C98F]">{m.title}</h3>}<p className={cn(P, "mt-2")}>{m.text}</p></div>)}</div>
+        </section>
+      )}
       {cfg.steps && !couture && r.steps.length > 0 && (
         <section className="mt-20 max-w-3xl">
           <h2 className={H}>{t("steps")}</h2>

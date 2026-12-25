@@ -161,4 +161,126 @@ end $$;
 drop trigger if exists closet_from_order on public.orders;
 create trigger closet_from_order after update of status on public.orders for each row execute function public.closet_from_order();
 revoke all on function public.closet_from_order() from public, anon, authenticated;
+
+-- The copy of the in-depth readings the team can see goes away by itself every night (before, only when somebody made a new reading). At most 60 days.
+do $$ begin perform cron.unschedule('hov-deep-clean'); exception when others then null; end $$;
+select cron.schedule('hov-deep-clean', '29 3 * * *', $$delete from public.gen_events where job like 'deep:%' and at < now() - make_interval(days => least(60, greatest(1, coalesce((select (value->>'keep')::int from public.site_settings where key = 'ai_deep'), 30))))$$);
+
+-- D54. Broken links and slow pages: once a week the function hov-links walks through the site and writes here what it found.
+create table if not exists public.site_links (
+  id bigint generated always as identity primary key, started_at timestamptz not null default now(), done_at timestamptz,
+  pages int not null default 0, total int not null default 0, dead int not null default 0, slow int not null default 0,
+  todo jsonb not null default '{}', results jsonb not null default '[]');
+alter table public.site_links enable row level security;
+drop policy if exists "site links: staff read" on public.site_links;
+create policy "site links: staff read" on public.site_links for select to authenticated using ((select public.is_staff()));
+revoke all on public.site_links from anon, authenticated;
+grant select on public.site_links to authenticated;
+
+create or replace function public.links_tick() returns void language plpgsql security definer set search_path to '' as $f$
+begin
+  if not public.feature_on('linkCheck') then return; end if;
+  delete from public.site_links where started_at < now() - interval '120 days';
+  perform net.http_post(url := 'https://kwtphyuywrnlxulanqsd.supabase.co/functions/v1/hov-links',
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-hov-key', public.mail_secret('hov_mail_key')), body := '{"op":"start"}'::jsonb, timeout_milliseconds := 20000);
+end $f$;
+revoke all on function public.links_tick() from public, anon, authenticated;
+do $$ begin perform cron.unschedule('hov-links'); exception when others then null; end $$;
+select cron.schedule('hov-links', '20 2 * * 1', $$select public.links_tick()$$);
+
+-- «Fix it»: the wrong address becomes the right one in every article, page, text and setting of the dashboard (each change is in the history and can
+-- be undone). With p_to null it only counts where the address is written; with p_to = '' the words stay and the link goes (articles and pages).
+create or replace function public.admin_fix_link(p_from text, p_to text default null) returns jsonb language plpgsql security definer set search_path to '' as $f$
+declare esc text; pat text; md text; rep text; o jsonb := '{}'; n int; t record; q text;
+begin
+  if not public.is_admin() then raise exception 'forbidden'; end if;
+  if p_from is null or length(p_from) < 3 or length(p_from) > 400 or p_from !~ '^(/|https?://)' or p_from ~ '^/(pl|en|it)?/?$' then raise exception 'from'; end if;
+  if p_to <> '' and (length(p_to) > 400 or p_to !~ '^(/|https://)[^[:space:]"''<>\\]*$') then raise exception 'to'; end if;
+  esc := regexp_replace(p_from, '([.^$*+?()\[\]{}|\\-])', '\\\1', 'g');
+  pat := case when p_from like '/%' then '(^|["''(\s>|])((?:https?://(?:www\.)?houseofvenus\.pl)?(?:/(?:pl|en|it))?)' else '(^|["''(\s>|])()' end || esc || '/?(?=$|["''\s)#?<|\\])';
+  md := '\[([^\]]{1,255})\]\((?:' || case when p_from like '/%' then '(?:https?://(?:www\.)?houseofvenus\.pl)?(?:/(?:pl|en|it))?' else '' end || esc || ')/?(?:[#?][^)]*)?\)';
+  rep := '\1\2' || replace(coalesce(p_to, ''), '\', '');
+  for t in select * from (values ('articles', 'body', true), ('articles', 'excerpt', true), ('site_pages', 'body', true), ('site_content', 'value', true), ('site_settings', 'value', true), ('site_messages', 'value', false)) v(tbl, col, js) loop
+    if p_to is null then
+      execute format('select count(*) from public.%I where %I::text ~ $1', t.tbl, t.col) into n using pat;
+    elsif p_to = '' then
+      execute format('update public.%I set %I = regexp_replace(%I::text, $1, ''\1'', ''g'')%s where %I::text ~ $1', t.tbl, t.col, t.col, case when t.js then '::jsonb' else '' end, t.col) using md;
+      get diagnostics n = row_count;
+    else
+      execute format('update public.%I set %I = regexp_replace(%I::text, $1, $2, ''g'')%s where %I::text ~ $1', t.tbl, t.col, t.col, case when t.js then '::jsonb' else '' end, t.col) using pat, rep;
+      get diagnostics n = row_count;
+    end if;
+    if n > 0 then o := jsonb_set(o, array[t.tbl], to_jsonb(coalesce((o ->> t.tbl)::int, 0) + n)); end if;
+  end loop;
+  return o;
+end $f$;
+revoke all on function public.admin_fix_link(text, text) from public, anon;
+grant execute on function public.admin_fix_link(text, text) to authenticated;
+
+-- D49. The history of the changes: more parts of the dashboard in it, kept as long as the owner wants, and «as it was at that moment».
+do $$ declare t text; begin
+  foreach t in array array['discount_codes', 'house_letters', 'editorial_items', 'suppliers'] loop
+    execute format('drop trigger if exists zz_log_changes on public.%I', t);
+    execute format('create trigger zz_log_changes after insert or update or delete on public.%I for each row execute function public.log_admin_change(''id'')', t);
+  end loop;
+end $$;
+create or replace function public.admin_undo_change(p_id bigint, p_force boolean default false) returns text language plpgsql security definer set search_path to '' as $$
+declare
+  c public.admin_changes; keys text[]; vals text[]; w text; cols text; cur jsonb; b jsonb; a jsonb; col text; hit int;
+begin
+  if not public.is_admin() then return 'forbidden'; end if;
+  select * into c from public.admin_changes where id = p_id for update;
+  if not found then return 'missing'; end if;
+  if c.undone_at is not null then return 'done'; end if;
+  if c.op = 'insert' then return 'insert'; end if;
+  keys := case c.tbl when 'site_settings' then array['key'] when 'site_content' then array['key'] when 'site_media' then array['key'] when 'site_messages' then array['locale','key']
+    when 'site_pages' then array['slug'] when 'product_categories' then array['slug'] when 'tarot_decks' then array['slug'] when 'articles' then array['id'] when 'products' then array['id']
+    when 'discount_codes' then array['id'] when 'house_letters' then array['id'] when 'editorial_items' then array['id'] when 'suppliers' then array['id'] end;
+  if keys is null then return 'table'; end if;
+  vals := string_to_array(c.row_key, ' · ');
+  if array_length(keys, 1) = 2 then vals := array[vals[1], substr(c.row_key, length(vals[1]) + 4)]; else vals := array[c.row_key]; end if;
+  select string_agg(format('t.%I::text = %L', keys[i], vals[i]), ' and ') into w from generate_subscripts(keys, 1) i;
+  execute format('select to_jsonb(t) from public.%I t where %s', c.tbl, w) into cur;
+  if c.op = 'delete' then
+    if cur is not null then return 'changed'; end if;
+    execute format('insert into public.%I select (jsonb_populate_record(null::public.%I, $1)).*', c.tbl, c.tbl) using c.before;
+  else
+    if cur is null then return 'gone'; end if;
+    b := c.before; a := c.after;
+    if c.tbl = 'products' then b := b - 'status'; a := a - 'status'; end if;
+    if b = '{}'::jsonb then return 'state'; end if;
+    if not p_force then
+      for col in select jsonb_object_keys(b) loop if (cur->col) is distinct from (a->col) then return 'changed'; end if; end loop;
+    end if;
+    select string_agg(format('%I = r.%I', x, x), ', ') into cols from jsonb_object_keys(b) x;
+    execute format('update public.%I t set %s from jsonb_populate_record(null::public.%I, $1) r where %s', c.tbl, cols, c.tbl, w) using b;
+    get diagnostics hit = row_count;
+    if hit = 0 then return 'gone'; end if;
+  end if;
+  update public.admin_changes set undone_at = now() where id = p_id;
+  return 'ok';
+end $$;
+
+-- Puts back everything changed since a moment, the newest first. What an undo wrote (same instant as undone_at) is left out, or it would come back.
+create or replace function public.admin_undo_since(p_at timestamptz, p_tables text[] default null, p_user uuid default null, p_look boolean default true) returns jsonb language plpgsql security definer set search_path to '' as $f$
+declare ids bigint[]; i bigint; r text; ok int := 0; skip jsonb := '{}';
+begin
+  if not public.is_admin() then raise exception 'forbidden'; end if;
+  if p_at < now() - interval '60 days' then raise exception 'far'; end if;
+  select array_agg(c.id order by c.id desc) into ids from (select x.id from public.admin_changes x
+    where x.at >= p_at and x.undone_at is null and x.op <> 'insert' and (p_tables is null or x.tbl = any (p_tables)) and (p_user is null or x.user_id = p_user)
+      and not exists (select 1 from public.admin_changes y where y.undone_at = x.at) order by x.id desc limit 501) c;
+  if ids is null then return jsonb_build_object('n', 0, 'ok', 0); end if;
+  if p_look then return jsonb_build_object('n', array_length(ids, 1)); end if;
+  if array_length(ids, 1) > 500 then raise exception 'many'; end if;
+  foreach i in array ids loop
+    r := public.admin_undo_change(i, false);
+    if r = 'ok' then ok := ok + 1; else skip := jsonb_set(skip, array[r], to_jsonb(coalesce((skip ->> r)::int, 0) + 1)); end if;
+  end loop;
+  return jsonb_build_object('n', array_length(ids, 1), 'ok', ok, 'skip', skip);
+end $f$;
+revoke all on function public.admin_undo_since(timestamptz, text[], uuid, boolean) from public, anon;
+grant execute on function public.admin_undo_since(timestamptz, text[], uuid, boolean) to authenticated;
+do $$ begin perform cron.unschedule('hov-changes-clean'); exception when others then null; end $$;
+select cron.schedule('hov-changes-clean', '41 3 * * *', $$delete from public.admin_changes where at < now() - make_interval(days => least(730, greatest(30, coalesce((select (value->>'days')::int from public.site_settings where key = 'changes_keep'), 120))))$$);
 notify pgrst, 'reload schema';

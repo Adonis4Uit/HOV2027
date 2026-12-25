@@ -3,9 +3,9 @@ import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 
-const T = { pl: ["Artykuły", "Ścieżki czytania", "Vintage blisko Ciebie", "Słowo i historia tygodnia", "Listy klientek"], en: ["Posts", "Reading paths", "Vintage near you", "Word and story of the week", "Letters from clients"], it: ["Articoli", "Percorsi di lettura", "Vintage vicino a te", "Parola e storia della settimana", "Lettere delle clienti"] };
-const KEYS = ["posts", "paths", "vintage", "week", "letters"];
-/** Admin › Journal: the posts, the reading paths, the guide to vintage in Poland (#paths, #vintage, #week and #letters open their own part, as ?tab= does). */
+const T = { pl: ["Artykuły", "Ścieżki czytania", "Vintage blisko Ciebie", "Słowo i historia tygodnia", "Listy klientek", "O co pytają"], en: ["Posts", "Reading paths", "Vintage near you", "Word and story of the week", "Letters from clients", "What clients ask"], it: ["Articoli", "Percorsi di lettura", "Vintage vicino a te", "Parola e storia della settimana", "Lettere delle clienti", "Cosa chiedono"] };
+const KEYS = ["posts", "paths", "vintage", "week", "letters", "asked"];
+/** Admin › Journal: the posts, the reading paths, the guide to vintage in Poland (#paths, #vintage, #week, #letters and #asked open their own part, as ?tab= does). */
 export function JournalTabs({ parts }: { parts: React.ReactNode[] }) {
   const loc = useLocale() as keyof typeof T, [i, setI] = useState(0);
   useEffect(() => { const k = KEYS.indexOf(location.hash.slice(1) || new URLSearchParams(location.search).get("tab") || ""); if (k > 0) setI(k); }, []);

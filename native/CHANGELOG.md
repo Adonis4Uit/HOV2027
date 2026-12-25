@@ -3,6 +3,20 @@
 One version for the Android app («HOV Venus App») and the computer app («House of Venus»), from `native/VERSION`.
 The pages are the live site: everything new on houseofvenus.pl is already in the apps without a new version.
 
+## 1.0.4
+**EN** — **Tiles for the phone's screen.** Two widgets for Android: «Card and Moon of the day» (your card, its name, the sign and phase of the
+Moon) and «Moon of the day». They change by themselves, also without a network, in Polish, English or Italian. In the app: Me › My Venus
+today › «On the phone's screen»; or hold an empty spot of the screen, «Widgets», HOV Venus App. The date of birth never leaves the phone.
+The computer apps are unchanged.
+**IT** — **Riquadri per la schermata del telefono.** Due widget per Android: «Carta e Luna del giorno» (la tua carta con il suo nome, il
+segno e la fase della Luna) e «Luna del giorno». Cambiano da soli, anche senza rete, in polacco, inglese o italiano. Nell'app: Io › La mia
+Venere oggi › «Sulla schermata del telefono»; oppure tieni premuto un punto vuoto della schermata, «Widget», HOV Venus App. La data di
+nascita non esce mai dal telefono. Le app per computer non cambiano.
+**PL** — **Kafelki na ekran telefonu.** Dwa widżety na Androida: «Karta i Księżyc dnia» (Twoja karta z nazwą, znak i faza Księżyca) oraz
+«Księżyc dnia». Zmieniają się same, także bez internetu, po polsku, angielsku lub włosku. W aplikacji: Ja › Moja Wenus dziś › «Na ekranie
+telefonu»; albo przytrzymaj puste miejsce na ekranie, «Widżety», HOV Venus App. Data urodzenia nigdy nie opuszcza telefonu. Aplikacje na
+komputer pozostają bez zmian.
+
 ## 1.0.3
 **EN** — **The card of the day comes to you.** On Android the reminders now also arrive when the app is closed: the card of the day
 (already turned, if you like), pendulum, moon ritual and beauty, at the hour you choose; the phone plans them by itself for the next

@@ -36,6 +36,11 @@ https://github.com/Adonis4Uit/HOV2027/releases/latest
   `res/drawable-*/ic_stat_hov.png`. La prima volta il telefono chiede il permesso. Gli avvisi del negozio (ordini, prezzi in calo…) arrivano
   sul telefono solo dal sito aperto in Chrome o dalla web app installata (Web Push). Una APK più vecchia dice «aggiorna».
 
+* **Riquadri della schermata (dalla 1.0.4).** «Carta e Luna del giorno» e «Luna del giorno»: si mettono dall'app (Io › La mia Venere oggi › «Sulla
+  schermata del telefono») oppure tenendo premuto un punto vuoto della schermata › Widget › HOV Venus App. Cambiano da soli, anche senza rete, nella
+  lingua dell'app. La data di nascita resta sul telefono. Si spengono con l'interruttore «Widget per la schermata principale». Codice:
+  `HomeWidgets.java`, `/api/hovapp/widget`. Sull'iPhone un sito non può mettere riquadri: la pagina spiega la scorciatoia.
+
 ## La chiave di firma (importante)
 Il repository è **pubblico**, quindi la chiave di Android non è mai nel repository. Sta nel **Vault di Supabase**
 (segreti `hov_android_ks` e `hov_android_pass`). La build chiede a GitHub un token firmato e lo manda alla funzione

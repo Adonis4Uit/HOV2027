@@ -89,6 +89,7 @@ export type Reading = {
   room: Room; spread: { id: string; name: string }; topic: Topic; cards: ReadCard[]; open: string; answer: { kind: Asked; text: string } | null;
   crossings: { k: string; text: string }[]; pairs: { a: string; b: string; text: string }[]; synthesis: { n: number; name: string; img: string; text: string; page: string } | null;
   ally: number | null; obstacle: number | null; time: string; steps: string[]; tone: number;
+  /** Sheets added by hand in the library about these cards. */ more?: { title: string; rows: { title: string; text: string }[] };
   look: { words: string[]; palette: string[]; fabrics: string[]; sign: string | null; wear: string; avoid: string };
 };
 

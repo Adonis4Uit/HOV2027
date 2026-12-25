@@ -35,6 +35,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(HomeWidgetPlugin.class);
         super.onCreate(savedInstanceState);
         final OfflinePack pack = new OfflinePack(getApplicationContext());
         WebView wv = getBridge().getWebView();

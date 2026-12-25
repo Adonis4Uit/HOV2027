@@ -36,6 +36,31 @@
 
         </activity>
 
+        <!-- Widgets of the home screen (HomeWidgets.java). -->
+        <receiver
+            android:name=".DayWidget"
+            android:exported="false"
+            android:label="@string/widget_day">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day" />
+        </receiver>
+
+        <receiver
+            android:name=".MoonWidget"
+            android:exported="false"
+            android:label="@string/widget_moon">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_moon" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

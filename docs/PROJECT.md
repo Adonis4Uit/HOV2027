@@ -362,3 +362,12 @@ New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.t
 - `components/sheet/*` + `lib/sheet.ts`: `SheetBand` (a finished reading; `fold` in the app Oracle page), `SheetRoom` (date form + reading, the Couture pages), `SheetWall` (whole wardrobe), `SheetLinks` (strip classic / Couture).
 - Facts counted in the browser (`lib/number-facts.ts`, `lib/matrix-facts.ts`) → `app/api/sheet/route.ts` → `lib/brain/number-read.ts` / `matrix-read.ts` (see `docs/BRAIN.md`).
 - Setting `reading_rooms`; texts `site_content` `numlore.*` / `arclore.*`; switches `numbersCouture`, `matrixCouture`; admin tabs `sheets` and `lore`. The person stays in sessionStorage `hov.sheet`, this tab only.
+
+## The D ideas (N73, 25/12/2026, session 41)
+- Files, switches and texts of every D idea: HANDOFF, sections «25/12, evening» and «25/12, night». SQL: `supabase/sql/2026-12-25_b39_d_ideas.sql`.
+- **Travel mode** `components/venus/TripMode.tsx`: works from the page alone; the cards' words come from the server once (`lib/brain/trip.ts`).
+- **Library of the readings** `/admin/astro/library`: one list over the same `site_content` keys as the editors; own sheets in `site_settings`.
+- **Notes for the AI** `/api/brain` + `functions/_shared/brain.ts`: what the brain knows about a person's facts, short, sent with the prompt.
+- **Privacy centre** `components/account/PrivacyCentre.tsx`: 13 groups of data, counts, download, deletion.
+- **Links check** `functions/hov-links` + `site_links`, **log with undo** `admin_undo_change` / `admin_undo_since`, **front page** of the dashboard `FrontPage.tsx`.
+- **Phone tiles**: native Android widgets, see `docs/NATIVE-APPS.md`. **Wardrobe from photos**: `lib/closet-snap.ts`.

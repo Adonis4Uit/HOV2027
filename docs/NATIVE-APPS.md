@@ -43,6 +43,14 @@ https://github.com/Adonis4Uit/HOV2027/releases/latest
   `res/drawable-*/ic_stat_hov.png`. The phone asks for permission the first time. Shop notices (orders, price drops…) reach the phone only
   through the site opened in Chrome or the installed web app (Web Push, `docs/PROJECT.md` › Phone notifications). An older APK says «update».
 
+* **Widgets of the home screen (from 1.0.4).** `DayWidget` (card and Moon of the day) and `MoonWidget`, both drawn by `HomeWidgets.java`; layouts
+  `res/layout/widget_*.xml`, sizes `res/xml/widget_*.xml`, names in `res/values{,-pl,-it}/strings.xml`. Every two days they ask the site for
+  the names of the 22 cards and the Moon of 15 days (`/api/hovapp/widget?l=&d=`) and, once a day, for the picture of the card
+  (`/api/hovapp/card/image?v=card`); the card of the day is worked out on the phone (`HomeWidgets.card`, twin of `lib/day-card.ts`). The page tells
+  them language, deck and date of birth through the plugin `HomeWidgetPlugin` (`components/hovapp/WidgetSync.tsx`, `lib/native.ts`) and offers
+  the button «add to the screen» on `/hovapp/widget`. Android refreshes them every two hours and whenever the app opens. Switch `homeWidget`.
+  The iPhone has no way to give tiles to a site: there the page explains the shortcut.
+
 ## The signing key (important)
 The repository is **public**, so the Android key is never in it (`.gitignore` blocks `*.p12`, `*.jks`,
 `keystore.properties`). It lives in **Supabase Vault** (secrets `hov_android_ks` = PKCS12 in base64 and

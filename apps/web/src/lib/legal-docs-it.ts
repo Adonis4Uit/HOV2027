@@ -16,6 +16,7 @@ Per qualsiasi domanda sui dati scrivi a {{email}}{{phone_line}}. Non abbiamo nom
 - **Ordini**: nome e cognome, indirizzo di consegna, telefono, storico degli ordini, dati per la fattura (se la chiedi), stato del pagamento (i dati della carta non li vediamo: li gestisce l'operatore di pagamento).
 - **Letture e report**: i dati che ci dai per preparare una lettura astrologica, dei tarocchi, di numerologia o un report IA, per esempio data, ora e luogo di nascita, un nome, una domanda o un tema.
 - **Community (Salotto)**: post, commenti, foto, valutazioni e messaggi che pubblichi.
+- **Foto dei tuoi vestiti e scanner** (solo se li usi): i colori si leggono sul tuo dispositivo. Quando chiedi di riconoscere il capo o la stagione dei colori, la foto viene inviata una volta al fornitore del modello che legge le immagini e non la conserviamo; nell'armadio resta solo la piccola anteprima che salvi tu.
 - **Contatti**: i messaggi che ci mandi e le nostre risposte.
 - **Newsletter**: indirizzo e-mail e la registrazione del consenso.
 - **Notifiche sul telefono** (solo se le accendi): l'indirizzo tecnico del browser, il nome del dispositivo e gli orari dei tuoi promemoria.
@@ -329,6 +330,7 @@ Facciamo il possibile perché le informazioni siano aggiornate e corrette. I con
 
 - **Report di HOV** (astrologia, Matrice di Venere, numerologia, tarocchi e gli altri report che ordini): il testo lo scrive un modello linguistico partendo dai tuoi dati di nascita e dalle regole di scrittura di House of Venus.
 - **Venus Mini e l'oracolo**: le risposte della chat le scrive un modello linguistico.
+- **Lettura delle foto**: quando chiedi di riconoscere un capo o i tuoi colori, la foto la legge un modello per immagini. Descrive solo colori, tipo e tessuto: non riconosce le persone.
 - **Immagini**: alcune immagini editoriali, carte dei tarocchi, emblemi e banner sono fatti con modelli per immagini. Le foto dei capi in vendita sono foto vere del capo.
 - **Aiuto nella dashboard**: il team può usare l'IA per preparare descrizioni, traduzioni e testi, che una persona controlla prima di pubblicarli.
 

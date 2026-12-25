@@ -4635,17 +4635,27 @@
     "homeWidget": {
       "yours": "Twoja Wenus",
       "sky": "Wenus na niebie",
-      "venusSky": "Wenus dziś",
-      "moon": "Księżyc",
-      "wear": "Co założyć",
       "open": "Otwórz HOV APP",
       "shortcut": "Moja Wenus dziś",
-      "how": {
-        "title": "Dodaj na ekran główny",
-        "android": "Android: przytrzymaj ikonę HOV APP, wybierz «Moja Wenus dziś» i przeciągnij skrót na ekran główny.",
-        "ios": "iPhone: otwórz tę stronę w Safari, stuknij Udostępnij › Do ekranu początkowego.",
-        "note": "To skrót, który otwiera tę kartę: prawdziwe widżety systemowe wymagają aplikacji ze sklepu."
-      }
+      "cardT": "Dzisiejsza karta",
+      "moonT": "Dzisiejszy Księżyc",
+      "moonIn": "Księżyc w znaku {sign}",
+      "venusT": "Wenus dziś",
+      "wear": "Co założyć",
+      "home": "Na ekranie telefonu",
+      "homeX": "Kafelek z kartą i Księżycem, który sam zmienia się każdego dnia. Także bez internetu.",
+      "pinDay": "Karta i Księżyc",
+      "pinMoon": "Tylko Księżyc",
+      "on": "Już jest na ekranie",
+      "old": "Żeby mieć kafelki, zaktualizuj HOV Venus App do wersji 1.0.4 lub nowszej.",
+      "hold": "Przytrzymaj puste miejsce na ekranie, wybierz «Widżety» i znajdź HOV Venus App.",
+      "get": "Android",
+      "getX": "Kafelki są w aplikacji HOV Venus App na Androida, od wersji 1.0.4.",
+      "ios": "iPhone",
+      "iosX": "iPhone nie pozwala stronom na kafelki. Otwórz tę stronę w Safari, stuknij Udostępnij, a potem «Do ekranu początkowego»: otworzy się jednym dotknięciem.",
+      "other": "Inne telefony",
+      "otherX": "Przytrzymaj ikonę HOV APP, wybierz «Moja Wenus dziś» i przeciągnij na ekran.",
+      "link": "Kafelek z kartą i Księżycem"
     },
     "gate": {
       "title": "Pełna wersja",
@@ -6998,6 +7008,10 @@
         "answers": {
           "t": "Moja talia odpowiedzi",
           "s": "Karty piszesz Ty, a potem je wyciągasz."
+        },
+        "travel": {
+          "t": "Tryb podróży",
+          "s": "Karta i Księżyc na każdy dzień, walizka i poradniki, także bez internetu."
         }
       }
     },
@@ -9941,6 +9955,10 @@
       "answerDeck": {
         "n": "Moja talia odpowiedzi",
         "d": "Karty piszesz Ty, a potem je wyciągasz."
+      },
+      "tripMode": {
+        "n": "Tryb podróży",
+        "d": "Karta i Księżyc na każdy dzień, walizka i poradniki, także bez internetu."
       }
     },
     "next": "Co dalej"
@@ -13841,6 +13859,34 @@
       "use": "Dodaj do rzeczy",
       "keep": "Zapisz w mojej palecie",
       "kept": "Jest w Twojej palecie"
+    },
+    "snap": {
+      "open": "Sfotografuj swoje ubrania",
+      "title": "Sfotografuj swoje ubrania",
+      "lead": "Jedno ubranie na zdjęciu, rozłożone albo na wieszaku, w dobrym świetle. Kolory odczytujemy od razu, na Twoim urządzeniu.",
+      "read": "Rozpoznaj rodzaj i tkaninę",
+      "readX": "Każde zdjęcie wysyłamy raz do odczytania i nigdzie go nie zostawiamy. Możesz też wybrać rodzaj samodzielnie, bez wysyłania.",
+      "reading": "Oglądam zdjęcie {n} z {all}",
+      "none": "Nie widzę tu ubrania: wybierz rodzaj albo usuń zdjęcie.",
+      "limit": "Na dziś koniec odczytów. Wybierz rodzaj samodzielnie, kolory już są.",
+      "fail": "Odczyt teraz nie odpowiada. Wybierz rodzaj samodzielnie albo spróbuj ponownie.",
+      "save": "{n, plural, one {Włóż do szafy} few {Włóż # ubrania do szafy} other {Włóż # ubrań do szafy}}",
+      "drop": "Usuń {name}",
+      "max": "Najwyżej {n} zdjęć naraz.",
+      "more": "Więcej zdjęć",
+      "need": "Wybierz rodzaj",
+      "typeAny": "Dokładniej (opcjonalnie)",
+      "saved": "{n, plural, one {Dodano ubranie.} few {Dodano # ubrania.} other {Dodano # ubrań.}}",
+      "bad": "Tego zdjęcia nie da się otworzyć: spróbuj innego.",
+      "missing": "{n, plural, one {Jedno ubranie czeka na wybór rodzaju.} few {# ubrania czekają na wybór rodzaju.} other {# ubrań czeka na wybór rodzaju.}}"
+    },
+    "sort": {
+      "by": "Kolejność",
+      "new": "Najnowsze",
+      "type": "Rodzaj",
+      "colour": "Kolor",
+      "rest": "Najdłużej nienoszone",
+      "noColour": "bez koloru"
     }
   },
   "Remind": {
@@ -23961,6 +24007,123 @@
         "n": "Na tym urządzeniu",
         "d": "Preferencje, dane urodzenia, oglądane rzeczy i wygląd strony zapamiętane przez tę przeglądarkę.",
         "w": "Nie opuszczają urządzenia. Po usunięciu strona zacznie się jak przy pierwszej wizycie."
+      }
+    }
+  },
+  "TripMode": {
+    "metaTitle": "Tryb podróży: karty, Księżyc, walizka i poradniki bez internetu",
+    "metaDescription": "Wpisz daty i miej w telefonie kartę i Księżyc na każdy dzień, trzy karty do wyciągnięcia, listę do walizki i sześć krótkich poradników.",
+    "title": "W podróży, także bez internetu",
+    "lead": "Powiedz, kiedy wyjeżdżasz. Karta i Księżyc na każdy dzień, walizka i poradniki zostają w telefonie, w samolocie i na środku morza.",
+    "to": "Dokąd",
+    "toPh": "np. Lizbona",
+    "from": "Od",
+    "until": "Do",
+    "keep": "Zapisz w telefonie",
+    "keeping": "Zapisuję… {p}%",
+    "refresh": "Odśwież kopię",
+    "kept": "Gotowe: otwiera się także bez internetu.",
+    "keepX": "Zapisz raz przez Wi-Fi: zabierze całą aplikację.",
+    "keepSite": "Zapisz tę stronę, a potem możesz wyłączyć internet.",
+    "keepNo": "Ta przeglądarka nie potrafi trzymać stron bez internetu.",
+    "fail": "Przerwano. Spróbuj ponownie przy dobrym zasięgu.",
+    "full": "W telefonie brakuje miejsca.",
+    "days": "Dni podróży",
+    "daysIn": "Podróż: {place}",
+    "daysX": "Dotknij dnia: jego karta, znak Księżyca i pomysł na ubranie.",
+    "moonIn": "Księżyc w znaku {sign}",
+    "phase": {
+      "new": "nów",
+      "up": "przybywa",
+      "full": "pełnia",
+      "down": "ubywa"
+    },
+    "wear": "Co założyć",
+    "drawT": "Rozkład w drodze",
+    "drawX": "Trzy karty na pytanie z podróży. Czytasz je tutaj, także w samolocie.",
+    "q": "Pytanie, jeśli chcesz",
+    "qPh": "np. zostajemy dzień dłużej?",
+    "draw": "Wyciągnij trzy karty",
+    "again": "Wyciągnij ponownie",
+    "pos": {
+      "now": "Jak jest teraz",
+      "block": "Co spowalnia",
+      "advice": "Rada"
+    },
+    "reversed": "odwrócona",
+    "bagT": "Walizka",
+    "bagX": "{n, plural, one {Na jeden dzień} few {Na # dni} many {Na # dni} other {Na # dni}}. Wybierz miejsce i pogodę: zaznaczenia zostają tutaj.",
+    "left": "{n, plural, one {Brakuje jednej rzeczy} few {Brakuje # rzeczy} many {Brakuje # rzeczy} other {Brakuje # rzeczy}}",
+    "packed": "Wszystko w środku. Dobrej drogi.",
+    "own": "Jeszcze jedna rzecz",
+    "ownPh": "np. paszport",
+    "add": "Dodaj",
+    "remove": "Usuń: {name}",
+    "guidesT": "Sześć rzeczy, które warto wiedzieć w drodze",
+    "p": {
+      "cabin": "Wenus w małej walizce: osiem rzeczy, dziesięć stylizacji",
+      "stains": "Co to za plama?",
+      "sos": "SOS dla ubrań",
+      "uniform": "Twój uniform"
+    },
+    "inApp": "W HOV APP bez internetu zostają także pozostałe strony.",
+    "openApp": "Otwórz tryb podróży w aplikacji",
+    "moon": {
+      "aries": "Wyjdź wcześnie i weź lekką torbę: dziś chodzi się więcej, niż w planie.",
+      "taurus": "Dzień targów i długich stołów. Miękkie buty, żadnego pośpiechu.",
+      "gemini": "Pytaj o drogę, nawet znając ją na pamięć. Najlepsze rzeczy opowiadają ci, którzy tu mieszkają.",
+      "cancer": "Zostaw puste popołudnie i miejsce do siedzenia. Pokój liczy się tak samo jak rynek.",
+      "leo": "Wieczór należy do Ciebie: to dzień na rzecz zabraną «na wszelki wypadek».",
+      "virgo": "Przepakuj torbę bez pośpiechu, sprawdź bilety i godziny, wypierz koszulę.",
+      "libra": "Idź we dwoje albo usiądź tam, gdzie widać przechodniów. Załóż coś ładnego, nie tylko wygodnego.",
+      "scorpio": "Jedna ulica, ale porządnie. Odłóż listę i idź za tym, co ciekawi.",
+      "sagittarius": "Dobry dzień na daleką wycieczkę. Jedna warstwa więcej w plecaku i w drogę.",
+      "capricorn": "Wczesna pobudka, stare mury, mało zakupów, ale dobrych.",
+      "aquarius": "Wsiądź w to, w co zwykle nie wsiadasz. Dziś zły plan działa.",
+      "pisces": "Blisko wody, jeśli jest. Weź apaszkę, a telefon zostaw w kieszeni."
+    },
+    "g": {
+      "crease": {
+        "t": "Zagniecenia bez żelazka",
+        "1": "Powieś rzecz w łazience, puść gorącą wodę i zamknij drzwi na dziesięć minut.",
+        "2": "Przeciągnij wilgotnymi dłońmi po materiale, z góry na dół, i pozwól mu opaść.",
+        "3": "Wełnie i jedwabiowi wystarczy para: nie mocz ich.",
+        "4": "Len zostaw pognieciony celowo. Jako jedyny może sobie na to pozwolić."
+      },
+      "plane": {
+        "t": "W samolocie i w pociągu",
+        "1": "Płaszcz i najcięższe buty załóż na siebie, zamiast je pakować.",
+        "2": "Trzy cienkie warstwy są lepsze niż jeden gruby sweter: w kabinie temperatura ciągle się zmienia.",
+        "3": "Duża chusta to koc, poduszka i kołnierz.",
+        "4": "W torbie bielizna na zmianę i koszulka: jeśli walizka przyjedzie jutro, dzień jest uratowany."
+      },
+      "wash": {
+        "t": "Pranie w umywalce",
+        "1": "Letnia woda i odrobina szamponu: dobre dla bawełny, jedwabiu i bielizny.",
+        "2": "Uciskaj, nie trzyj. Płucz, aż woda będzie czysta.",
+        "3": "Zawiń rzecz w ręcznik i stań na nim: wyjdzie prawie sucha.",
+        "4": "Wełna i dzianina schną na płasko, z dala od kaloryfera."
+      },
+      "kit": {
+        "t": "Zestaw za dziesięć gramów",
+        "1": "Igła, dwie nitki (jasna i ciemna) i dwie agrafki.",
+        "2": "Zapasowy guzik i kawałek taśmy do podwijania: trzyma cały wieczór.",
+        "3": "Chusteczka i kropla płynu w małej buteleczce: plamą zajmij się od razu, dociskając.",
+        "4": "Jeden woreczek na rzeczy do prania i jeden na buty."
+      },
+      "layers": {
+        "t": "Trzy warstwy, osiem stylizacji",
+        "1": "Zacznij od dwóch kolorów, które się lubią, i trzeciego na wieczór.",
+        "2": "Każda góra ma pasować do każdego dołu. Rzecz, która pasuje tylko do jednej, zostaje w domu.",
+        "3": "Rozpięta koszula na sukience działa jak żakiet.",
+        "4": "Dodatki ważą mało, a zmieniają wszystko: weź dwie apaszki, nie dwie torby."
+      },
+      "lost": {
+        "t": "Kiedy walizka się zgubi",
+        "1": "Zgłoś to przy stanowisku przed wyjściem i zrób zdjęcie formularza.",
+        "2": "Zdjęcie zamkniętej walizki i zdjęcie środka, zrobione przed wyjazdem, są warte więcej niż opis.",
+        "3": "Zachowaj paragony za to, co trzeba dokupić: zwykle przysługuje zwrot.",
+        "4": "Sklep z drugiej ręki szybko postawi Cię na nogi, a pamiątkę z podróży masz już na sobie."
       }
     }
   }

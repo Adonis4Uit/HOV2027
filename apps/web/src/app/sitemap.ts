@@ -71,6 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("matrix") && settings.features.matrixCouture !== false) paths.push({ p: "/matrix/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
   if (on("numerology") && settings.features.dayWhen !== false) paths.push({ p: "/numerology/day-when", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.tripMode !== false) paths.push({ p: "/venus/travel", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.answerDeck !== false) paths.push({ p: "/tarot/answers", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.imageSpread !== false) paths.push({ p: "/tarot/images", prio: 0.7, freq: "monthly" });
   if (on("matrix") && settings.features.familyMatrix !== false) paths.push({ p: "/matrix/family", prio: 0.7, freq: "monthly" });

@@ -3351,3 +3351,16 @@ why some numbers differ, where our calculation comes from, a check against that 
 - **Local build:** `HOV_LOCAL_BUILD=1` in next.config.ts limits the workers (2 cores): ~6-12 minutes.
 
 - **D42 privacy centre** (25/12, late): /account/privacy and HOV APP › Me: `components/account/PrivacyCentre.tsx` (13 groups, counts, download, delete where the database lets a member do it; the bin keeps a copy). It also gives `MyData` its list: the old download missed 20 tables (deep readings, card diary, Matrix notes, looks, boards, reports, consents…). Privacy policy ×3: a line about the copy of the in-depth readings the team can see (at most 60 days: the field in Deep readings › Settings stops at 60).
+
+### 25/12, night · D47, D48, D49, D52, D54 and the rest of N71
+
+- **D47 Library of the readings:** `/admin/astro/library` (`lib/library.ts` server only, `lib/lore-names.ts`, `components/admin/LibraryTools.tsx`): 325 sheets, same keys of `site_content` as the editors; sheets of one's own in `site_settings.brain_more` (`lib/brain-more.ts`, `lib/brain/more.ts`), shown in the free sheets, in the tarot reading and sent to the AI.
+- **N71, notes for the AI:** `lib/brain/excerpt.ts`, POST `/api/brain`, `supabase/functions/_shared/brain.ts`, used by hov-gen and hov-deep (switch `brainNotes`). The same text for two places is written once.
+- **D48 front page:** Admin › Today (`FrontPage.tsx`, `FrontBlocks.tsx`): each person chooses parts and order. **D52:** Admin › Journal › What clients ask (`lib/asked.ts`, `AskedTopics.tsx`).
+- **D49 / D54 need migration b39** (`admin_undo_since`, `site_links`, crons): code is on the site, the tabs say what is missing. New edge function `hov-links` (verify_jwt off).
+
+### 25/12, late night · D34, D35, D36
+
+- **D36 travel mode:** `/venus/travel`, `/hovapp/travel`: `components/venus/TripMode.tsx`, `lib/brain/trip.ts` (server only), texts `TripMode`, switch `tripMode`. The trip stays on the device (`localStorage` `hov.trip.v1`). «Keep it on the phone»: in the app `runPack`, on the site the page, its files and the 22 cards go in the cache `hov-v2` (`hov.trip.kept`).
+- **D35 tiles for the phone's screen:** native Android 1.0.4 (`HomeWidgets.java`, `DayWidget`, `MoonWidget`, `HomeWidgetPlugin.java`, `res/layout/widget_*.xml`), `/api/hovapp/widget`, `/api/hovapp/card/image?v=card`, `components/hovapp/{WidgetSync,WidgetView}.tsx`, `lib/native.ts`; `/hovapp/widget` redrawn (card, Moon, Venus, what to wear, how to put the tile). Switch `homeWidget`. NOT compiled here (no Android SDK in the workspace): the GitHub build «Native apps» says if it is right; not tried on a real phone.
+- **D34 wardrobe from photos:** `components/closet/ClosetSnap.tsx`, `lib/closet-snap.ts`; colours on the device (`shrink`), type and fabric with hov-vision (`garment`, use `wardrobe`) only when the member presses the button; order of the wardrobe by type, colour or longest unworn (`hov.closet.sort`). Switch `closetSnap`. The reading of real photos has not been tried live.

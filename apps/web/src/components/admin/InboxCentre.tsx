@@ -4,7 +4,9 @@ import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import type { Notice } from "@/lib/admin-inbox";
 import { adminLang } from "@/lib/admin-print-text";
+import { NOTICE_KINDS as K } from "@/lib/notice-kinds";
 import { cn } from "@/lib/cn";
+import { finder } from "@/lib/find";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnGhost, inputClass } from "./ui";
@@ -14,14 +16,13 @@ const X = {
   unseen: l("Do zobaczenia", "To see", "Da vedere"), seen: l("Już widziane", "Already seen", "Già visti"), all: l("Wszystkie", "All", "Tutti"), search: l("Szukaj w powiadomieniach…", "Search the notices…", "Cerca negli avvisi…"),
   mark: l("Widziane", "Seen", "Visto"), un: l("Przywróć", "Put back", "Rimetti da vedere"), markAll: l("Oznacz wszystkie z listy jako widziane", "Mark everything in the list as seen", "Segna tutta la lista come vista"), none: l("Wszystko widziane. Spokojnego dnia!", "Everything has been seen. Have a quiet day!", "Hai visto tutto. Buona giornata!"), nothing: l("Nic nie pasuje.", "Nothing matches.", "Nessun avviso trovato."), open: l("Otwórz", "Open", "Apri"), act: l("Czeka na Ciebie", "Waits for you", "Aspetta te"), err: l("Nie udało się zapisać", "It could not be saved", "Salvataggio non riuscito"), kind: l("Rodzaj", "Kind", "Tipo"), urgent: l("Tylko te, które czekają na działanie", "Only those that wait for an action", "Solo quelli che aspettano un'azione"),
 };
-const K: Record<string, ReturnType<typeof l>> = { order: l("Zamówienie", "Order", "Ordine"), reading: l("Odczyt", "Reading", "Lettura"), app_order: l("Zamówienie HOV APP", "HOV APP order", "Ordine HOV APP"), request: l("Prośba", "Request", "Richiesta"), review: l("Opinia", "Review", "Recensione"), report: l("Zgłoszenie", "Report", "Segnalazione"), member: l("Nowa osoba", "New member", "Nuovo membro"), subscriber: l("Newsletter", "Newsletter", "Newsletter"), piece_question: l("Pytanie o rzecz", "Question about a piece", "Domanda su un capo"), reader_letter: l("List od klientki", "Letter from a client", "Lettera di una cliente"), contact: l("Zostawiona wiadomość", "Message left", "Messaggio lasciato"), site_check: l("Kontrola poranna", "Morning check", "Controllo del mattino"), question: l("Pytanie ze strony", "Question from a page", "Domanda da una pagina"), gen: l("Raport z problemem", "Report with a problem", "Report con un problema"), error: l("Błąd na stronie", "Error on the site", "Errore sul sito"), withdrawal: l("Odstąpienie od umowy", "Withdrawal", "Recesso"), reminder: l("Przypomnienie", "Reminder", "Promemoria"), privacy: l("Dane osobowe", "Personal data", "Dati personali"), plan: l("Plan: coś się nie udało", "Plan: something did not work", "Programma: qualcosa non è riuscito") };
 
 /** One list for the whole team; each person has their own «seen» marks. */
 export function InboxCentre({ list, seen: s0 }: { list: Notice[]; seen: string[] }) {
   const L = adminLang(useLocale()), t = (k: keyof typeof X) => X[k][L], toast = useToast();
   const [seen, setSeen] = useState(() => new Set(s0)), [tab, setTab] = useState<"unseen" | "seen" | "all">("unseen"), [kind, setKind] = useState(""), [q, setQ] = useState(""), [act, setAct] = useState(false), [max, setMax] = useState(40);
   const kinds = useMemo(() => [...new Set(list.map((n) => n.kind))], [list]), left = list.filter((n) => !seen.has(n.id)).length;
-  const shown = list.filter((n) => (tab === "all" || seen.has(n.id) === (tab === "seen")) && (!kind || n.kind === kind) && (!act || n.urgent) && (!q || `${n.title} ${n.note ?? ""}`.toLowerCase().includes(q.toLowerCase())));
+  const hit = finder(q), shown = list.filter((n) => (tab === "all" || seen.has(n.id) === (tab === "seen")) && (!kind || n.kind === kind) && (!act || n.urgent) && (!hit || hit(`${n.title} ${n.note ?? ""} ${K[n.kind]?.[L] ?? ""}`)));
   const mark = async (ids: string[], on: boolean) => {
     const old = seen, next = new Set(seen); for (const i of ids) if (on) next.add(i); else next.delete(i); setSeen(next);
     const db = supabaseBrowser(), tb = () => db.from("admin_seen" as never);

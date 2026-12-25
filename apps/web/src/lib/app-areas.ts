@@ -70,6 +70,7 @@ export const AREA_DEFS = [
   { key: "continue", path: "/hovapp/continue", label: { pl: "Kontynuuj na komputerze", en: "Continue on the computer", it: "Continua sul computer" } },
   { key: "five", path: "/hovapp/five", label: { pl: "Matryca w pięciu zdaniach", en: "The matrix in five sentences", it: "La matrice in cinque frasi" } },
   { key: "day", path: "/hovapp/day", label: { pl: "Liczba dnia, w którym…", en: "The number of the day when…", it: "Il numero del giorno in cui…" } },
+  { key: "travel", path: "/hovapp/travel", label: { pl: "Tryb podróży", en: "Travel mode", it: "Modalità viaggio" } },
   { key: "answers", path: "/hovapp/answers", label: { pl: "Moja talia odpowiedzi", en: "My deck of answers", it: "Il mio mazzo delle risposte" } },
   { key: "images", path: "/hovapp/images", label: { pl: "Wybierz oczami", en: "Choose with your eyes", it: "Scegli con gli occhi" } },
   { key: "family", path: "/hovapp/family", label: { pl: "Matryca rodziny", en: "The family matrix", it: "La matrice di famiglia" } },

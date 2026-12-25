@@ -49,4 +49,4 @@ Admin › **Palettes and textures of Venus**: up to 5 models for the 12 signs. M
 * Admin › **3D and interactive**: every 3D or interactive thing, where it is, how it is used, on or off everywhere or on one page only.
 
 ## My wardrobe
-/account/closet. For each piece: up to 3 colours (also from the photo), type, fabric, seasons, occasions; «Other» is written by hand. The pieces connect by themselves to «My Venus» and to the capsule of 12.
+/account/closet. For each piece: up to 3 colours (also from the photo), type, fabric, seasons, occasions; «Other» is written by hand. The pieces connect by themselves to «My Venus» and to the capsule of 12. «Photograph your clothes» (switch «Wardrobe from photos») takes up to 12 photos: the colours are read on the phone, type and fabric with one button, then everything can be corrected and saved together. The «all» view can be ordered by type, colour or longest unworn.

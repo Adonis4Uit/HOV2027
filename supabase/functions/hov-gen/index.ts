@@ -17,6 +17,7 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { venusGuide, venusIn } from "../_shared/guide.ts";
+import { brainNotes } from "../_shared/brain.ts";
 import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { allowedInput, fixModel, modelChain, normalizePolicy, productPolicy, styleRules, type GenPolicy } from "../../../apps/web/src/lib/gen-policy.ts";
 import { explainSystem, fillReport, normalizeReportPrompts } from "../../../apps/web/src/lib/ai-prompts.ts";
@@ -118,7 +119,9 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
   // Colours and fabrics of the person's Venus sign, as set in the dashboard.
   const vs = pol.know.house ? venusIn(o.input) : null;
   const guide = vs ? await venusGuide(vs) : "";
-  const { system, prompt } = prompts(p, o, know + guide, pol, texts);
+  // What the knowledge base says about these numbers, arcana and signs. Only the facts the rules let the AI see.
+  const notes = pol.know.house ? await brainNotes(allowedInput(pol, o.input), o.lang, /style|wardrobe|venus/.test(key)) : "";
+  const { system, prompt } = prompts(p, o, know + guide + notes, pol, texts);
   const off = Array.isArray(ai.off) ? ai.off.map(String) : [];
   const own = Array.isArray(p.models) ? p.models.filter(Boolean).map(fixModel) : [];
   const house = Array.isArray(ai.models?.write) ? ai.models!.write.map(fixModel) : [];

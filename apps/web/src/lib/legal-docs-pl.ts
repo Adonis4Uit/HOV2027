@@ -16,6 +16,7 @@ W sprawach danych osobowych napisz do nas: {{email}}{{phone_line}}. Nie wyznaczy
 - **Zamówienia**: imię i nazwisko, adres dostawy, telefon, historia zamówień, dane do faktury (jeśli o nią poprosisz), informacja o płatności (samych danych karty nie widzimy: obsługuje je operator płatności).
 - **Odczyty i raporty**: dane, które podajesz, by przygotować odczyt astrologiczny, tarota, numerologii lub raport AI, np. data, godzina i miejsce urodzenia, imię, pytanie lub temat.
 - **Społeczność (Salon)**: wpisy, komentarze, zdjęcia, oceny i wiadomości, które publikujesz.
+- **Zdjęcia Twoich ubrań i skaner** (tylko jeśli z nich korzystasz): kolory odczytujemy na Twoim urządzeniu. Gdy prosisz o rozpoznanie ubrania albo swojej pory kolorystycznej, zdjęcie trafia raz do dostawcy modelu czytającego obrazy i nie przechowujemy go; w szafie zostaje tylko mała miniatura, którą zapisujesz.
 - **Kontakt**: treść wiadomości, które do nas wysyłasz, i nasze odpowiedzi.
 - **Newsletter**: adres e-mail i informacja o zgodzie.
 - **Powiadomienia na telefonie** (tylko jeśli je włączysz): adres techniczny przeglądarki, nazwa urządzenia i godziny Twoich przypomnień.
@@ -329,6 +330,7 @@ Dokładamy starań, by informacje były aktualne i poprawne. Treści astrologicz
 
 - **Raporty HOV** (astrologia, Matryca Wenus, numerologia, tarot i inne zamawiane raporty): tekst pisze model językowy na podstawie Twoich danych urodzenia i zasad pisania House of Venus.
 - **Venus Mini i wyrocznia**: odpowiedzi na czacie pisze model językowy.
+- **Odczyt zdjęć**: gdy prosisz o rozpoznanie ubrania albo swoich kolorów, zdjęcie czyta model obrazów. Opisuje tylko kolory, rodzaj i tkaninę: nie rozpoznaje osób.
 - **Obrazy**: część zdjęć redakcyjnych, kart tarota, emblematów i banerów powstaje z pomocą modeli graficznych. Zdjęcia rzeczy na sprzedaż to prawdziwe zdjęcia ubrania.
 - **Pomoc w panelu**: zespół może używać AI do przygotowania opisów, tłumaczeń i tekstów, które przed publikacją sprawdza człowiek.
 

@@ -26,7 +26,7 @@ export async function loadInbox(db: SupabaseClient, uid: string): Promise<{ list
     ...[...errs].map(([m, e]) => ({ id: `x${e.id}`, kind: "error", title: m, note: `${e.path}${e.n > 1 ? ` · ×${e.n}` : ""}`, href: "/admin/today?tab=health", at: e.at })),
     ...(rq.data ?? []).map((r) => ({ id: `r${r.id}`, kind: "request", title: r.title, href: "/admin/lab", at: r.created_at, urgent: true })),
     ...((wd.data ?? []) as { id: string; order_number?: string | number; name?: string; status?: string; created_at: string }[]).filter((w) => !["done", "closed", "refunded"].includes(String(w.status))).map((w) => ({ id: `w${w.id}`, kind: "withdrawal", title: [w.order_number, w.name].filter(Boolean).join(" · ") || String(w.id).slice(0, 8), href: "/admin/legal", at: w.created_at, urgent: true })),
-    ...(rem.data ?? []).filter((r) => r.due && r.due <= today).map((r) => ({ id: `m${r.id}`, kind: "reminder", title: r.body, href: "/admin/today", at: `${r.due}T08:00:00Z`, urgent: true })),
+    ...(rem.data ?? []).filter((r) => r.due && r.due <= today).map((r) => ({ id: `m${r.id}`, kind: "reminder", title: r.body, href: "/admin/today?tab=todo", at: `${r.due}T08:00:00Z`, urgent: true })),
   ];
   return { list: list.sort((a, b) => Date.parse(b.at) - Date.parse(a.at)), seen: (seen.data ?? []).map((s) => s.item as string) };
 }

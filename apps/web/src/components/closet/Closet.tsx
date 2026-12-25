@@ -1,25 +1,32 @@
 "use client";
 // Account › My wardrobe (ideas 37 and 41, also in the HOV APP): the member's clothes, the outfit of the day, when each was worn, its care.
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import type { Sign } from "@hov/astro/zodiac";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { appSignIn } from "@/components/hovapp/Gate";
 import { Link } from "@/i18n/navigation";
+import { useFeature } from "@/components/ui/SiteUi";
 import { CareSheet } from "@/components/care/CareSheet";
 import { fabricOf } from "@/lib/fabrics";
-import { careDue, careKey, CLOSET_KINDS, CLOSET_OCCASIONS, daysSince, dayOf, feelNow, lastWorn, outfits, wearsSince, type ClosetItem, type ClosetKind, type Feel } from "@/lib/closet";
+import { careDue, careKey, CLOSET_KINDS, CLOSET_OCCASIONS, daysSince, dayOf, feelNow, lastWorn, hueIndex, outfits, wearsSince, type ClosetItem, type ClosetKind, type Feel } from "@/lib/closet";
+import { colourRank } from "@/lib/closet-snap";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { COLOURS } from "@/lib/venus-traits";
+import { ClosetSnap } from "./ClosetSnap";
 import { ClosetForm, NEW_PIECE, Pic, typeName, type Draft } from "./ClosetForm";
 
+const SORTS = ["new", "type", "colour", "rest"] as const;
+type Sort = (typeof SORTS)[number];
 const tb = () => supabaseBrowser().from("closet_items" as never);
 
 export function Closet({ sky, signsIn, tab: tab0 = "today", app }: { app?: boolean; /** Today's sign of Venus. */ sky: Sign; signsIn: Record<string, string>; tab?: string }) {
   const t = useTranslations("Closet"), tl = useTranslations("Lab.requests"), to = useTranslations("Shop.occasions"), loc = useLocale(), { user, profile } = useAuth();
   const [items, setItems] = useState<ClosetItem[] | null>(null), [tab, setTab] = useState(["today", "all", "care"].includes(tab0) ? tab0 : "today"), [draft, setDraft] = useState<Draft | null>(null), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false);
   const [feel, setFeel] = useState<Feel>("mild"), [occ, setOcc] = useState(""), [n, setN] = useState(0), [done, setDone] = useState<string[] | null>(null), [filter, setFilter] = useState<ClosetKind | "">("");
+  const snapOn = useFeature("closetSnap"), [snap, setSnap] = useState(false), [note, setNote] = useState(""), [sort, setSort] = useState<Sort>("new");
+  useEffect(() => { try { const v = localStorage.getItem("hov.closet.sort"); if (SORTS.includes(v as Sort)) setSort(v as Sort); } catch { /* storage blocked */ } if (snapOn && new URLSearchParams(location.search).has("snap")) setSnap(true); }, [snapOn]);
   const mine = (profile?.venus_sign ?? null) as Sign | null, today = dayOf();
   useEffect(() => setFeel(feelNow()), []);
   const load = useCallback(async () => { if (!user) return; const { data, error } = await tb().select("*").order("created_at", { ascending: false }); if (error) setMsg(t("err")); setItems((data as unknown as ClosetItem[] | null) ?? []); }, [user, t]);
@@ -38,10 +45,26 @@ export function Closet({ sky, signsIn, tab: tab0 = "today", app }: { app?: boole
     const { error } = id ? await tb().update(v as never).eq("id", id) : await tb().insert(v as never);
     setBusy(false); if (error) return setMsg(error.message.includes("closet_full") ? t("full") : t("err")); setDraft(null); void load();
   };
+  const saveMany = async (xs: Draft[]) => {
+    setBusy(true); setMsg("");
+    const { error } = await tb().insert(xs.map(({ id: _id, ...v }) => v) as never);
+    setBusy(false); if (error) return setMsg(error.message.includes("closet_full") ? t("full") : t("err"));
+    setSnap(false); setTab("all"); setNote(t("snap.saved", { n: xs.length })); void load();
+  };
+  /** The wardrobe in the order chosen, in groups with a name (by type, by colour) or in one. */
+  const groups = (): { name: string; items: ClosetItem[] }[] => {
+    const xs = items.filter((x) => !filter || x.kind === filter), hues = t.raw("hues") as string[], byColour = (a: ClosetItem, b: ClosetItem) => colourRank(a.colors[0]) - colourRank(b.colors[0]);
+    if (sort === "type") return CLOSET_KINDS.map((k) => ({ name: t(`kinds.${k}`), items: xs.filter((x) => x.kind === k).sort((a, b) => (a.type ?? "~").localeCompare(b.type ?? "~") || byColour(a, b)) })).filter((g) => g.items.length);
+    if (sort === "colour") { const out: { name: string; items: ClosetItem[] }[] = []; for (const x of [...xs].sort(byColour)) { const name = x.colors[0] ? hues[hueIndex(x.colors[0])]! : t("sort.noColour"), g = out.find((y) => y.name === name); if (g) g.items.push(x); else out.push({ name, items: [x] }); } return out; }
+    if (sort === "rest") return [{ name: "", items: [...xs].sort((a, b) => (lastWorn(a) ?? "").localeCompare(lastWorn(b) ?? "")) }];
+    return [{ name: "", items: xs }];
+  };
   const wear = async (xs: ClosetItem[]) => { setDone(xs.map((x) => x.id)); await Promise.all(xs.filter((x) => !x.worn.includes(today)).map((x) => patch(x.id, { worn: [...x.worn, today].slice(-500) }))); };
   const unwear = async () => { const ids = done ?? []; setDone(null); await Promise.all(items.filter((x) => ids.includes(x.id)).map((x) => patch(x.id, { worn: x.worn.filter((d) => d !== today) }))); };
 
   if (draft) return <ClosetForm key={draft.id ?? "new"} start={draft} user={user} used={[...new Set(items.flatMap((x) => x.colors))]} busy={busy} msg={msg} setMsg={setMsg} onSave={(d) => void save(d)} onCancel={() => { setDraft(null); setMsg(""); }} onDelete={draft.id ? async () => { if (!confirm(t("sure"))) return; await tb().delete().eq("id", draft.id!); setDraft(null); void load(); } : undefined} />;
+
+  if (snap) return <ClosetSnap busy={busy} msg={msg} onSave={(xs) => void saveMany(xs)} onCancel={() => { setSnap(false); setMsg(""); }} />;
 
   const has = (k: ClosetKind) => items.some((x) => x.kind === k), look = list.length ? list[n % list.length]! : null, due = items.filter(careDue), month = items.filter((x) => { const l = lastWorn(x); return l && daysSince(l) <= 30; }).length;
   const missing = [...(!has("dress") && !(has("top") && has("bottom")) ? [t("needBody")] : []), ...(!has("shoes") ? [t("kinds.shoes").toLowerCase()] : [])];
@@ -55,7 +78,8 @@ export function Closet({ sky, signsIn, tab: tab0 = "today", app }: { app?: boole
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2">{(["today", "all", "care"] as const).map((k) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={chip(tab === k)}>{t(`tabs.${k}`)}{k === "care" && due.length > 0 && <span className="ml-2 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[12px] text-black">{due.length}</span>}</button>)}<button type="button" onClick={() => setDraft(NEW_PIECE)} className="min-h-11 rounded-full border border-gold px-5 text-[15px] sm:ml-auto">+ {t("add")}</button></div>
+      <div className="flex flex-wrap items-center gap-2">{(["today", "all", "care"] as const).map((k) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={chip(tab === k)}>{t(`tabs.${k}`)}{k === "care" && due.length > 0 && <span className="ml-2 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[12px] text-black">{due.length}</span>}</button>)}<div className="flex flex-wrap gap-2 sm:ml-auto">{snapOn && <button type="button" onClick={() => { setNote(""); setSnap(true); }} className="min-h-11 rounded-full bg-[#C9A46A] px-5 text-[15px] text-[#1A1210]">{t("snap.open")}</button>}<button type="button" onClick={() => setDraft(NEW_PIECE)} className="min-h-11 rounded-full border border-gold px-5 text-[15px]">{t("add")}</button></div></div>
+      {note && <p role="status" className="mt-4 text-[16px]">{note}</p>}
       {msg && <p role="alert" className="mt-4 text-[15px] text-red-600 dark:text-red-300">{msg}</p>}
       {!items.length ? <p className="mt-10 max-w-lg font-display text-2xl leading-snug">{t("empty")}</p> : tab === "today" ? (
         <div className="mt-8">
@@ -76,7 +100,8 @@ export function Closet({ sky, signsIn, tab: tab0 = "today", app }: { app?: boole
         <div className="mt-8">
           <p className="text-[15px] opacity-70">{t("stats", { n: items.length, worn: month })}</p>
           <div className="mt-3 flex flex-wrap gap-2">{CLOSET_KINDS.filter(has).map((k) => <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(filter === k ? "" : k)} className={chip(filter === k)}>{t(`kinds.${k}`)}</button>)}</div>
-          <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 xl:grid-cols-4">{items.filter((x) => !filter || x.kind === filter).map((x) => Card(x))}</ul>
+          {items.length > 1 && <label className="mt-4 inline-flex min-h-11 items-center gap-3 text-[15px]">{t("sort.by")}<select value={sort} onChange={(e) => { const v = e.target.value as Sort; setSort(v); try { localStorage.setItem("hov.closet.sort", v); } catch { /* storage blocked */ } }} className="h-11 rounded-full border border-current/20 bg-transparent px-4 text-[15px] [&>option]:text-black">{SORTS.map((k) => <option key={k} value={k}>{t(`sort.${k}`)}</option>)}</select></label>}
+          {groups().map((g) => <Fragment key={g.name}>{g.name && <h2 className="mt-9 font-display text-2xl leading-tight first-letter:uppercase">{g.name} <span className="text-[16px] opacity-60">{g.items.length}</span></h2>}<ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 xl:grid-cols-4">{g.items.map((x) => Card(x))}</ul></Fragment>)}
         </div>
       ) : (
         <div className="mt-8">

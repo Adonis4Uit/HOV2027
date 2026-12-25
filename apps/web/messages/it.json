@@ -4635,17 +4635,27 @@
     "homeWidget": {
       "yours": "La tua Venere",
       "sky": "Venere nel cielo",
-      "venusSky": "Venere oggi",
-      "moon": "Luna",
-      "wear": "Cosa indossare",
       "open": "Apri HOV APP",
       "shortcut": "La mia Venere oggi",
-      "how": {
-        "title": "Aggiungila alla schermata Home",
-        "android": "Android: tieni premuta l'icona di HOV APP, scegli «La mia Venere oggi» e trascina la scorciatoia sulla schermata Home.",
-        "ios": "iPhone: apri questa pagina in Safari, tocca Condividi › Aggiungi alla schermata Home.",
-        "note": "È una scorciatoia che apre questa scheda: i veri widget di sistema richiedono un'app dello store."
-      }
+      "cardT": "La carta di oggi",
+      "moonT": "La Luna di oggi",
+      "moonIn": "Luna in {sign}",
+      "venusT": "Venere oggi",
+      "wear": "Cosa indossare",
+      "home": "Sulla schermata del telefono",
+      "homeX": "Un riquadro con la carta e la Luna, che cambia da solo ogni giorno. Anche senza rete.",
+      "pinDay": "Carta e Luna",
+      "pinMoon": "Solo la Luna",
+      "on": "È già sulla schermata",
+      "old": "Per avere i riquadri aggiorna la HOV Venus App alla versione 1.0.4 o più nuova.",
+      "hold": "Tieni premuto un punto vuoto della schermata, scegli «Widget» e cerca HOV Venus App.",
+      "get": "Android",
+      "getX": "I riquadri arrivano con la HOV Venus App per Android, versione 1.0.4 o più nuova.",
+      "ios": "iPhone",
+      "iosX": "L'iPhone non lascia mettere riquadri ai siti. Apri questa pagina in Safari, tocca Condividi e poi «Aggiungi alla schermata Home»: si apre con un tocco.",
+      "other": "Altri telefoni",
+      "otherX": "Tieni premuta l'icona di HOV APP, scegli «La mia Venere oggi» e trascinala sulla schermata.",
+      "link": "Riquadro con carta e Luna"
     },
     "gate": {
       "title": "Versione completa",
@@ -6998,6 +7008,10 @@
         "answers": {
           "t": "Il mio mazzo delle risposte",
           "s": "Scrivi tu le carte, poi le peschi."
+        },
+        "travel": {
+          "t": "Modalità viaggio",
+          "s": "Carta e Luna di ogni giorno, valigia e guide, anche senza rete."
         }
       }
     },
@@ -9941,6 +9955,10 @@
       "answerDeck": {
         "n": "Il mio mazzo delle risposte",
         "d": "Scrivi tu le carte, poi le peschi."
+      },
+      "tripMode": {
+        "n": "Modalità viaggio",
+        "d": "Carta e Luna di ogni giorno, valigia e guide, anche senza rete."
       }
     },
     "next": "Continua da qui"
@@ -13841,6 +13859,34 @@
       "use": "Aggiungi al capo",
       "keep": "Salva nella mia palette",
       "kept": "È nella tua palette"
+    },
+    "snap": {
+      "open": "Fotografa i tuoi capi",
+      "title": "Fotografa i tuoi capi",
+      "lead": "Un capo per foto, steso o appeso, con buona luce. I colori li leggiamo subito, sul tuo dispositivo.",
+      "read": "Riconosci tipo e tessuto",
+      "readX": "Ogni foto viene inviata una volta per la lettura e non resta da nessuna parte. Puoi anche scegliere tu il tipo, senza inviarla.",
+      "reading": "Guardo la foto {n} di {all}",
+      "none": "Qui non vedo un capo: scegli tu il tipo oppure togli la foto.",
+      "limit": "Per oggi le letture sono finite. Scegli tu il tipo, i colori ci sono già.",
+      "fail": "La lettura adesso non risponde. Scegli tu il tipo oppure riprova.",
+      "save": "{n, plural, one {Metti nell'armadio} other {Metti # capi nell'armadio}}",
+      "drop": "Togli {name}",
+      "max": "Al massimo {n} foto per volta.",
+      "more": "Altre foto",
+      "need": "Scegli il tipo",
+      "typeAny": "Tipo preciso (facoltativo)",
+      "saved": "{n, plural, one {Capo aggiunto.} other {# capi aggiunti.}}",
+      "bad": "Questa foto non si apre: provane un'altra.",
+      "missing": "{n, plural, one {Manca il tipo a un capo.} other {Manca il tipo a # capi.}}"
+    },
+    "sort": {
+      "by": "Ordina per",
+      "new": "Più recenti",
+      "type": "Tipo",
+      "colour": "Colore",
+      "rest": "Fermi da più tempo",
+      "noColour": "senza colore"
     }
   },
   "Remind": {
@@ -23961,6 +24007,123 @@
         "n": "Su questo dispositivo",
         "d": "Preferenze, dati di nascita, capi visti e aspetto del sito ricordati da questo browser.",
         "w": "Non lasciano il dispositivo. Se li cancelli, il sito riparte come alla prima visita."
+      }
+    }
+  },
+  "TripMode": {
+    "metaTitle": "Modalità viaggio: carte, Luna, valigia e guide anche senza rete",
+    "metaDescription": "Scrivi le date e tieni sul telefono la carta e la Luna di ogni giorno, tre carte da pescare, la lista della valigia e sei guide brevi.",
+    "title": "In viaggio, anche senza rete",
+    "lead": "Dimmi quando parti. Carta e Luna di ogni giorno, valigia e guide restano sul telefono, in volo e in mezzo al mare.",
+    "to": "Dove vai",
+    "toPh": "es. Lisbona",
+    "from": "Dal",
+    "until": "Al",
+    "keep": "Tieni sul telefono",
+    "keeping": "Salvo… {p}%",
+    "refresh": "Aggiorna la copia",
+    "kept": "Pronto: si apre anche senza rete.",
+    "keepX": "Salva una volta con il Wi-Fi: porta con sé tutta l'app.",
+    "keepSite": "Salva questa pagina, poi puoi spegnere la rete.",
+    "keepNo": "Questo browser non sa tenere le pagine senza rete.",
+    "fail": "Si è interrotto. Riprova quando la rete è buona.",
+    "full": "Il telefono non ha più spazio.",
+    "days": "I giorni del viaggio",
+    "daysIn": "I giorni a {place}",
+    "daysX": "Tocca un giorno: la sua carta, dove sta la Luna e che cosa mettere.",
+    "moonIn": "Luna in {sign}",
+    "phase": {
+      "new": "Luna nuova",
+      "up": "crescente",
+      "full": "Luna piena",
+      "down": "calante"
+    },
+    "wear": "Che cosa mettere",
+    "drawT": "Una stesa per strada",
+    "drawX": "Tre carte per una domanda da viaggio. Si leggono qui, anche in volo.",
+    "q": "La domanda, se vuoi",
+    "qPh": "es. restiamo un giorno in più?",
+    "draw": "Pesca tre carte",
+    "again": "Pesca di nuovo",
+    "pos": {
+      "now": "Come stanno le cose",
+      "block": "Che cosa rallenta",
+      "advice": "Il consiglio"
+    },
+    "reversed": "rovesciata",
+    "bagT": "La valigia",
+    "bagX": "{n, plural, one {Per un giorno} other {Per # giorni}}. Scegli il posto e il tempo che troverai: le spunte restano qui.",
+    "left": "{n, plural, one {Manca una cosa} other {Mancano # cose}}",
+    "packed": "Tutto dentro. Buon viaggio.",
+    "own": "Un'altra cosa",
+    "ownPh": "es. passaporto",
+    "add": "Aggiungi",
+    "remove": "Togli: {name}",
+    "guidesT": "Sei cose da sapere per strada",
+    "p": {
+      "cabin": "Venere in valigia: otto capi, dieci look",
+      "stains": "Che macchia è?",
+      "sos": "SOS vestiti",
+      "uniform": "La tua uniforme"
+    },
+    "inApp": "Nella HOV APP restano senza rete anche le altre pagine.",
+    "openApp": "Apri la modalità viaggio nell'app",
+    "moon": {
+      "aries": "Parti presto e porta una borsa leggera: oggi si cammina più del previsto.",
+      "taurus": "Giornata di mercati e tavole lunghe. Scarpe morbide, niente corse.",
+      "gemini": "Chiedi indicazioni anche se le sai. Le cose migliori le racconta chi abita lì.",
+      "cancer": "Tieni un pomeriggio vuoto e un posto dove sederti. La stanza conta quanto la piazza.",
+      "leo": "La sera è tua: è il giorno per il capo che hai portato «nel caso».",
+      "virgo": "Rifai la borsa con calma, controlla biglietti e orari, e lava la camicia.",
+      "libra": "Vai in due, o siediti dove si vede passare la gente. Porta qualcosa di bello, non di comodo soltanto.",
+      "scorpio": "Una strada sola, fatta bene. Lascia perdere l'elenco e segui quello che ti incuriosisce.",
+      "sagittarius": "Il giorno giusto per la gita lontana. Uno strato in più nello zaino, e si va.",
+      "capricorn": "Sveglia presto, pietre antiche, pochi acquisti ma buoni.",
+      "aquarius": "Prendi il mezzo che non prenderesti mai. Oggi il programma sbagliato funziona.",
+      "pisces": "Vicino all'acqua, se c'è. Porta un foulard e lascia il telefono in tasca."
+    },
+    "g": {
+      "crease": {
+        "t": "Pieghe senza ferro",
+        "1": "Appendi il capo in bagno, fai scorrere l'acqua calda e chiudi la porta per dieci minuti.",
+        "2": "Passa le mani umide sulla stoffa, dall'alto verso il basso, e lascialo cadere col suo peso.",
+        "3": "Per lana e seta basta il vapore: non bagnarle.",
+        "4": "Il lino tienilo spiegazzato di proposito. È l'unico che può permetterselo."
+      },
+      "plane": {
+        "t": "In aereo e in treno",
+        "1": "Il cappotto e le scarpe più pesanti indossali, non metterli in valigia.",
+        "2": "Tre strati sottili battono un maglione grosso: in cabina la temperatura cambia di continuo.",
+        "3": "Un foulard grande fa da coperta, cuscino e collo.",
+        "4": "In borsa un cambio intimo e una maglietta: se la valigia arriva domani, la giornata è salva."
+      },
+      "wash": {
+        "t": "Lavare nel lavandino",
+        "1": "Acqua tiepida e un po' di shampoo: va bene per cotone, seta e biancheria.",
+        "2": "Premi, non strofinare. Sciacqua finché l'acqua è limpida.",
+        "3": "Arrotola il capo in un asciugamano e pestaci sopra coi piedi: esce quasi asciutto.",
+        "4": "Lana e maglia asciugano in piano, lontano dal termosifone."
+      },
+      "kit": {
+        "t": "Il kit da dieci grammi",
+        "1": "Un ago, due fili (chiaro e scuro) e due spille da balia.",
+        "2": "Un bottone di scorta e un pezzetto di nastro per l'orlo: tiene una sera intera.",
+        "3": "Una salvietta e una goccia di detersivo in un flaconcino: la macchia si tratta subito, tamponando.",
+        "4": "Un sacchetto di stoffa per le cose da lavare e uno per le scarpe."
+      },
+      "layers": {
+        "t": "Tre strati, otto look",
+        "1": "Parti da due colori che stanno bene insieme e un terzo per la sera.",
+        "2": "Ogni sopra deve andare con ogni sotto. Se un capo parla con uno solo, resta a casa.",
+        "3": "Una camicia aperta sopra un vestito vale come una giacca.",
+        "4": "Gli accessori pesano poco e cambiano tutto: porta due foulard, non due borse."
+      },
+      "lost": {
+        "t": "Se la valigia si perde",
+        "1": "Fai la denuncia al banco prima di uscire e fotografa il modulo.",
+        "2": "Una foto della valigia chiusa e una dell'interno, scattate prima di partire, valgono più di ogni descrizione.",
+        "3": "Tieni gli scontrini di quello che devi ricomprare: di solito vengono rimborsati.",
+        "4": "Un negozio di seconda mano ti rimette in piedi con poco, e il ricordo di viaggio è già addosso."
       }
     }
   }

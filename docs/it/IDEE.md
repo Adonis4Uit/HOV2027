@@ -58,9 +58,9 @@ Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Rispo
 
 **HOV APP**
 - ❔ D33. ⭐ **Rituale del mattino in due minuti**: carta, colore, frase e outfit in fila, con un solo pulsante «avanti».
-- 🟡 D34. **Armadio con fotocamera**: fotografi i tuoi capi e l'app li ordina per tipo e colore.
-- 🟡 D35. ⭐ **Riquadri per la schermata del telefono**: carta e Luna del giorno (dove il telefono lo permette).
-- 🟡 D36. **Modalità viaggio**: letture, valigia e guide disponibili senza rete.
+- ✅ D34. **Armadio con fotocamera**: fotografi i tuoi capi e l'app li ordina per tipo e colore.
+- ✅ D35. ⭐ **Riquadri per la schermata del telefono**: carta e Luna del giorno (dove il telefono lo permette).
+- ✅ D36. **Modalità viaggio**: letture, valigia e guide disponibili senza rete.
 - ❔ D37. **Obiettivi gentili**: un'abitudine alla volta, senza punteggi e senza sensi di colpa.
 - ✅ D38. **Tocca e tieni**: su qualsiasi carta, capo o segno un menu rapido (salva, manda, spiegami).
 - ❔ D39. **Un'amica al giorno**: mandi la tua carta e lei risponde con la sua.
@@ -75,12 +75,12 @@ Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Rispo
 - ✅ D46. **Lettura facile**: caratteri più grandi, frasi brevi e niente animazioni con un tocco solo.
 
 **Pannello**
-- 🟡 D47. ⭐ **Il cervello della casa**: una pagina per vedere, correggere e ampliare tutte le schede (carte, numeri, segni) usate da letture, report e IA.
-- 🟡 D48. ⭐ **Prima pagina del mattino**: ordini, messaggi, errori e tre cose da fare, in una schermata.
+- ✅ D47. ⭐ **La biblioteca delle letture**: una pagina per vedere, correggere e ampliare tutte le schede (carte, numeri, segni) usate da letture, report e IA.
+- ✅ D48. ⭐ **Prima pagina del mattino**: ordini, messaggi, errori e tre cose da fare, in una schermata.
 - 🟡 D49. **Storico delle modifiche**: chi ha cambiato che cosa, con «torna a com'era ieri». (assolutamente, con più personalizzazioni)
 - ✅ D50. ⭐ **Costo di ogni lettura**: quanto spendono le IA per ogni tipo di lettura e quanto incassa.
 - ❔ D51. **Capo in dieci secondi a voce**: racconti il capo al telefono e i campi si riempiono.
-- 🟡 D52. **Bozza dell'articolo dalle domande**: ciò che le clienti chiedono diventa una scaletta per il Journal.
+- ✅ D52. **Bozza dell'articolo dalle domande**: ciò che le clienti chiedono diventa una scaletta per il Journal.
 - ❔ D53. **Calendario unico**: articoli, Lettere, sconti, cielo e feste polacche e italiane insieme.
 - 🟡 D54. **Link rotti e pagine lente**: controllo settimanale con il pulsante «sistema».
 

@@ -19,7 +19,7 @@ export function WidgetLink() {
       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[color:var(--app-gold)]/50 font-display text-2xl text-[color:var(--app-glow)]">♀</span>
       <span className="min-w-0 flex-1">
         <span className="block font-display text-xl leading-tight">{t("shortcut")}</span>
-        <span className="block text-[11px] text-[color:var(--app-ink)]/60">{t("how.title")}</span>
+        <span className="mt-0.5 block text-[15px] text-[color:var(--app-ink)]/70">{t("link")}</span>
       </span>
       <span aria-hidden>→</span>
     </Link>

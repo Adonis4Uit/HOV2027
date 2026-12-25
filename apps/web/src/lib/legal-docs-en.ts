@@ -16,6 +16,7 @@ For anything about your data, write to {{email}}{{phone_line}}. We have not appo
 - **Orders**: name, delivery address, phone, order history, invoice details (if you ask for an invoice), payment status (we never see card details: the payment operator handles them).
 - **Readings and reports**: the data you give us to prepare an astrology, tarot, numerology reading or an AI report, such as date, time and place of birth, a name, a question or topic.
 - **Community (Salon)**: posts, comments, photos, ratings and messages you publish.
+- **Photos of your clothes and scanner** (only if you use them): the colours are read on your device. When you ask to recognise a piece or your colour season, the photo is sent once to the provider of the model that reads images and we don't keep it; the wardrobe keeps only the small preview you save.
 - **Contact**: the messages you send us and our replies.
 - **Newsletter**: e-mail address and the record of your consent.
 - **Phone notifications** (only if you switch them on): the technical address of the browser, the name of the device and the hours of your reminders.
@@ -329,6 +330,7 @@ We do our best to keep information current and correct. Astrology, tarot and num
 
 - **HOV reports** (astrology, Venus Matrix, numerology, tarot and the other reports you order): the text is written by a language model from your birth data and the writing rules of House of Venus.
 - **Venus Mini and the oracle**: the answers in the chat are written by a language model.
+- **Reading of photos**: when you ask to recognise a piece or your colours, an image model reads the photo. It describes only colours, type and fabric: it does not recognise people.
 - **Pictures**: some editorial pictures, tarot cards, emblems and banners are made with image models. Photos of the pieces for sale are real photos of the garment.
 - **Help in the dashboard**: the team may use AI to draft descriptions, translations and texts, which a person checks before publishing.
 

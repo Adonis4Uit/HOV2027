@@ -4635,17 +4635,27 @@
     "homeWidget": {
       "yours": "Your Venus",
       "sky": "Venus in the sky",
-      "venusSky": "Venus today",
-      "moon": "Moon",
-      "wear": "What to wear",
       "open": "Open HOV APP",
       "shortcut": "My Venus today",
-      "how": {
-        "title": "Add it to the home screen",
-        "android": "Android: long-press the HOV APP icon, pick «My Venus today» and drag the shortcut to your home screen.",
-        "ios": "iPhone: open this page in Safari, tap Share › Add to Home Screen.",
-        "note": "It's a shortcut that opens this card: real system widgets need an app from the store."
-      }
+      "cardT": "Today's card",
+      "moonT": "Today's Moon",
+      "moonIn": "Moon in {sign}",
+      "venusT": "Venus today",
+      "wear": "What to wear",
+      "home": "On the phone's screen",
+      "homeX": "A tile with the card and the Moon that changes by itself every day. Without a network too.",
+      "pinDay": "Card and Moon",
+      "pinMoon": "Only the Moon",
+      "on": "Already on the screen",
+      "old": "To have the tiles, update the HOV Venus App to version 1.0.4 or newer.",
+      "hold": "Hold an empty spot of the screen, choose «Widgets» and look for HOV Venus App.",
+      "get": "Android",
+      "getX": "The tiles come with the HOV Venus App for Android, version 1.0.4 or newer.",
+      "ios": "iPhone",
+      "iosX": "The iPhone doesn't let sites add tiles. Open this page in Safari, tap Share and then «Add to Home Screen»: it opens with one touch.",
+      "other": "Other phones",
+      "otherX": "Hold the HOV APP icon, choose «My Venus today» and drag it to the screen.",
+      "link": "Tile with the card and the Moon"
     },
     "gate": {
       "title": "Full version",
@@ -6998,6 +7008,10 @@
         "answers": {
           "t": "My deck of answers",
           "s": "You write the cards, then draw them."
+        },
+        "travel": {
+          "t": "Travel mode",
+          "s": "Card and Moon of every day, suitcase and guides, even offline."
         }
       }
     },
@@ -9941,6 +9955,10 @@
       "answerDeck": {
         "n": "My deck of answers",
         "d": "You write the cards, then draw them."
+      },
+      "tripMode": {
+        "n": "Travel mode",
+        "d": "Card and Moon of every day, suitcase and guides, even offline."
       }
     },
     "next": "Go on from here"
@@ -13841,6 +13859,34 @@
       "use": "Add to the piece",
       "keep": "Save in my palette",
       "kept": "In your palette"
+    },
+    "snap": {
+      "open": "Photograph your clothes",
+      "title": "Photograph your clothes",
+      "lead": "One piece per photo, laid flat or on a hanger, in good light. We read the colours at once, on your device.",
+      "read": "Recognise type and fabric",
+      "readX": "Each photo is sent once to be read and isn't kept anywhere. You can also choose the type yourself, without sending it.",
+      "reading": "Looking at photo {n} of {all}",
+      "none": "I see no garment here: choose the type yourself or remove the photo.",
+      "limit": "No more readings for today. Choose the type yourself, the colours are already there.",
+      "fail": "The reading doesn't answer now. Choose the type yourself or try again.",
+      "save": "{n, plural, one {Put it in the wardrobe} other {Put # pieces in the wardrobe}}",
+      "drop": "Remove {name}",
+      "max": "At most {n} photos at a time.",
+      "more": "More photos",
+      "need": "Choose the type",
+      "typeAny": "More precise (optional)",
+      "saved": "{n, plural, one {Piece added.} other {# pieces added.}}",
+      "bad": "This photo doesn't open: try another one.",
+      "missing": "{n, plural, one {One piece still needs its type.} other {# pieces still need their type.}}"
+    },
+    "sort": {
+      "by": "Sort by",
+      "new": "Newest",
+      "type": "Type",
+      "colour": "Colour",
+      "rest": "Longest unworn",
+      "noColour": "no colour"
     }
   },
   "Remind": {
@@ -23961,6 +24007,123 @@
         "n": "On this device",
         "d": "Preferences, birth data, viewed pieces and look of the site remembered by this browser.",
         "w": "They never leave the device. If you delete them, the site starts as on your first visit."
+      }
+    }
+  },
+  "TripMode": {
+    "metaTitle": "Travel mode: cards, Moon, suitcase and guides without internet",
+    "metaDescription": "Write your dates and keep on the phone the card and Moon of every day, three cards to draw, the suitcase list and six short guides.",
+    "title": "On the road, even offline",
+    "lead": "Tell me when you leave. The card and Moon of every day, the suitcase and the guides stay on the phone, in the air and in the middle of the sea.",
+    "to": "Where to",
+    "toPh": "e.g. Lisbon",
+    "from": "From",
+    "until": "To",
+    "keep": "Keep on the phone",
+    "keeping": "Saving… {p}%",
+    "refresh": "Refresh the copy",
+    "kept": "Ready: it opens without a network too.",
+    "keepX": "Save once on Wi-Fi: it takes the whole app along.",
+    "keepSite": "Save this page, then you can switch the network off.",
+    "keepNo": "This browser can't keep pages without a network.",
+    "fail": "It stopped. Try again when the signal is good.",
+    "full": "The phone has run out of space.",
+    "days": "The days of the trip",
+    "daysIn": "The days in {place}",
+    "daysX": "Touch a day: its card, where the Moon is and what to wear.",
+    "moonIn": "Moon in {sign}",
+    "phase": {
+      "new": "new Moon",
+      "up": "waxing",
+      "full": "full Moon",
+      "down": "waning"
+    },
+    "wear": "What to wear",
+    "drawT": "A spread on the road",
+    "drawX": "Three cards for a travel question. You read them here, even in the air.",
+    "q": "Your question, if you like",
+    "qPh": "e.g. do we stay one more day?",
+    "draw": "Draw three cards",
+    "again": "Draw again",
+    "pos": {
+      "now": "How things stand",
+      "block": "What slows you down",
+      "advice": "The advice"
+    },
+    "reversed": "reversed",
+    "bagT": "The suitcase",
+    "bagX": "{n, plural, one {For one day} other {For # days}}. Choose the place and the weather you'll find: the ticks stay here.",
+    "left": "{n, plural, one {One thing missing} other {# things missing}}",
+    "packed": "Everything is in. Have a good trip.",
+    "own": "One more thing",
+    "ownPh": "e.g. passport",
+    "add": "Add",
+    "remove": "Remove: {name}",
+    "guidesT": "Six things to know on the road",
+    "p": {
+      "cabin": "Venus in a small case: eight pieces, ten looks",
+      "stains": "What stain is it?",
+      "sos": "Clothes SOS",
+      "uniform": "Your uniform"
+    },
+    "inApp": "In the HOV APP the other pages stay offline too.",
+    "openApp": "Open travel mode in the app",
+    "moon": {
+      "aries": "Leave early and carry a light bag: today you'll walk more than planned.",
+      "taurus": "A day of markets and long tables. Soft shoes, no rushing.",
+      "gemini": "Ask the way even if you know it. The best things are told by the people who live there.",
+      "cancer": "Keep one afternoon empty and a place to sit. The room matters as much as the square.",
+      "leo": "The evening is yours: it's the day for the piece you packed «just in case».",
+      "virgo": "Repack without hurry, check tickets and times, and wash the shirt.",
+      "libra": "Go with someone, or sit where you can watch people pass. Wear something beautiful, not only comfortable.",
+      "scorpio": "One street, done properly. Drop the list and follow what makes you curious.",
+      "sagittarius": "The right day for the long trip out. One more layer in the backpack, and go.",
+      "capricorn": "Early start, old stones, few purchases but good ones.",
+      "aquarius": "Take the ride you'd never take. Today the wrong plan works.",
+      "pisces": "Near water, if there is any. Bring a scarf and leave the phone in your pocket."
+    },
+    "g": {
+      "crease": {
+        "t": "Creases without an iron",
+        "1": "Hang the piece in the bathroom, run hot water and close the door for ten minutes.",
+        "2": "Run damp hands over the cloth, from top to bottom, and let it fall with its own weight.",
+        "3": "For wool and silk steam is enough: don't wet them.",
+        "4": "Leave linen creased on purpose. It's the only one that can afford it."
+      },
+      "plane": {
+        "t": "On the plane and the train",
+        "1": "Wear the coat and the heaviest shoes instead of packing them.",
+        "2": "Three thin layers beat one thick sweater: cabin temperature keeps changing.",
+        "3": "A large scarf is a blanket, a pillow and a collar.",
+        "4": "Keep underwear and a T-shirt in your bag: if the case arrives tomorrow, the day is saved."
+      },
+      "wash": {
+        "t": "Washing in the sink",
+        "1": "Lukewarm water and a little shampoo: fine for cotton, silk and underwear.",
+        "2": "Press, don't rub. Rinse until the water runs clear.",
+        "3": "Roll the piece in a towel and stand on it: it comes out almost dry.",
+        "4": "Wool and knits dry flat, away from the radiator."
+      },
+      "kit": {
+        "t": "The ten-gram kit",
+        "1": "One needle, two threads (light and dark) and two safety pins.",
+        "2": "A spare button and a bit of hem tape: it holds a whole evening.",
+        "3": "A wipe and a drop of detergent in a small bottle: treat a stain at once, dabbing.",
+        "4": "One cloth bag for the laundry and one for shoes."
+      },
+      "layers": {
+        "t": "Three layers, eight looks",
+        "1": "Start with two colours that get on and a third for the evening.",
+        "2": "Every top must work with every bottom. A piece that talks to only one stays home.",
+        "3": "An open shirt over a dress works like a jacket.",
+        "4": "Accessories weigh little and change everything: pack two scarves, not two bags."
+      },
+      "lost": {
+        "t": "If the case gets lost",
+        "1": "Report it at the desk before you leave and photograph the form.",
+        "2": "A photo of the closed case and one of the inside, taken before leaving, are worth more than any description.",
+        "3": "Keep the receipts of what you must buy again: they are usually refunded.",
+        "4": "A second-hand shop gets you back on your feet for little, and your souvenir is already on you."
       }
     }
   }

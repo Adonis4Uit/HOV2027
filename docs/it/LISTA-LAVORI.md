@@ -133,21 +133,21 @@
   - [x] D28. (fatta 25/12) **Stesa per immagini**: scegli le carte guardandole scoperte, quella che ti chiama.
   - [x] D29. (fatta 25/12) **Il numero della tua casa**: civico e appartamento, che energia hanno e come arredarla.
   - [x] D31. (fatta 25/12) **La matrice della famiglia**: fino a sei persone, chi dà e chi riceve. (anche per la matrice di se stessi)
-  - [ ] D34. **Armadio con fotocamera**: fotografi i tuoi capi e l'app li ordina per tipo e colore.
-  - [ ] D35. **Riquadri per la schermata del telefono**: carta e Luna del giorno (dove il telefono lo permette).
-  - [ ] D36. **Modalità viaggio**: letture, valigia e guide disponibili senza rete.
+  - [x] D34. **Armadio con fotocamera**: fotografi i tuoi capi e l'app li ordina per tipo e colore. Fatto: Il mio armadio › «Fotografa i tuoi capi», e ordine per tipo o colore.
+  - [x] D35. **Riquadri per la schermata del telefono**: carta e Luna del giorno (dove il telefono lo permette). Fatto: due widget nella HOV Venus App 1.0.4 per Android (da provare sul telefono).
+  - [x] D36. **Modalità viaggio**: letture, valigia e guide disponibili senza rete. Fatto: /venus/travel e HOV APP › Modalità viaggio.
   - [x] D38. (fatta 25/12) **Tocca e tieni**: su qualsiasi carta, capo o segno un menu rapido (salva, manda, spiegami).
   - [x] D40. (fatta 25/12) **Tre livelli di spiegazione**: «dimmi in breve», «normale», «voglio tutto», validi in tutto il sito.
   - [ ] D42. **Il mio centro privacy**: che cosa sappiamo di te, scarica o cancella pezzo per pezzo.
   - [x] D43. (fatta 25/12) **Note private ovunque**: una nota tua su un capo, un segno, un articolo o una carta. (spiegata il 25/12 alle 16:30)
   - [x] D45. (fatta 25/12) **Riprendi la lettura**: in cima, l'ultima cosa rimasta a metà. (spiegata il 25/12 alle 16:30)
   - [x] D46. (fatta 25/12) **Lettura facile**: caratteri più grandi, frasi brevi e niente animazioni con un tocco solo.
-  - [ ] D47. **Il cervello della casa**: una pagina per vedere, correggere e ampliare tutte le schede (carte, numeri, segni) usate da letture, report e IA.
-  - [ ] D48. **Prima pagina del mattino**: ordini, messaggi, errori e tre cose da fare, in una schermata.
-  - [ ] D49. **Storico delle modifiche**: chi ha cambiato che cosa, con «torna a com'era ieri». (assolutamente, con più personalizzazioni)
+  - [x] D47. **La biblioteca delle letture**: una pagina per vedere, correggere e ampliare tutte le schede (carte, numeri, segni) usate da letture, report e IA.
+  - [x] D48. **Prima pagina del mattino**: ordini, messaggi, errori e tre cose da fare, in una schermata.
+  - [ ] D49. **Storico delle modifiche**: chi ha cambiato che cosa, con «torna a com'era ieri». (assolutamente, con più personalizzazioni) → codice pubblicato, manca l'aggiornamento del database b39
   - [x] D50. (fatta 25/12) **Costo di ogni lettura**: quanto spendono le IA per ogni tipo di lettura e quanto incassa.
-  - [ ] D52. **Bozza dell'articolo dalle domande**: ciò che le clienti chiedono diventa una scaletta per il Journal.
-  - [ ] D54. **Link rotti e pagine lente**: controllo settimanale con il pulsante «sistema».
+  - [x] D52. **Bozza dell'articolo dalle domande**: ciò che le clienti chiedono diventa una scaletta per il Journal.
+  - [ ] D54. **Link rotti e pagine lente**: controllo settimanale con il pulsante «sistema». → codice pubblicato, manca l'aggiornamento del database b39
   - [x] D57. (fatta 25/12) **Il manifesto della casa**: perché vintage e Venere stanno insieme, in una pagina bella da mandare. (spiegata il 25/12 alle 16:30)
   - [x] D60. (fatta 25/12) **Cerca con una frase**: «vestito verde per una cena, taglia 38» e trovi capi, guide e carte insieme.
 - [x] N74. ✅ (25/12 sera) (25/12 ore 16:28) **Glossario astrologico**: Ariete e Toro apparivano come emoji del telefono: mettere i nostri SVG dei segni; controllare tutto il sito, niente emoji dei segni da nessuna parte

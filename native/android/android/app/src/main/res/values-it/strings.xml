@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_day">Carta e Luna del giorno</string>
+    <string name="widget_moon">Luna del giorno</string>
+    <string name="widget_wait">Apri l\'app una volta per avere la carta di oggi</string>
+</resources>
