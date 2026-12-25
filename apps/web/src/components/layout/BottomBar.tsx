@@ -9,7 +9,7 @@ import { NavIcon } from "@/components/icons/NavIcon";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { TabIcon, type TabSet } from "@/components/icons/TabIcons";
 import { Link, usePathname } from "@/i18n/navigation";
-import { cn } from "@/lib/cn";
+import { cn, tabWord } from "@/lib/cn";
 
 const KEY = "hov.mobileNav";
 
@@ -131,7 +131,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
                   )}
                   {!!x.badge && <span className="absolute -top-1.5 -right-2 flex h-4 min-w-4 animate-[hov-pop_.5s_ease-out] items-center justify-center rounded-full bg-plum px-1 font-mono text-[9px] text-white">{x.badge}</span>}
                 </span>
-                <span className="max-w-full truncate px-0.5">{x.label}</span>
+                <span className={tabWord(x.label)}>{x.label}</span>
               </Link>
             </li>
           );

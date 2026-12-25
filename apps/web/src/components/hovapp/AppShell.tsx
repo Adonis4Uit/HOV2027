@@ -9,7 +9,7 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { TabIcon, type TabSet } from "@/components/icons/TabIcons";
 import { Link, usePathname } from "@/i18n/navigation";
 import { APP_TAB_HREF, APP_TAB_ICON, appTabName, colorVars, DESIGNS, fontVars, resolveLook, say3, type AppTab } from "@/lib/app-brand";
-import { cn } from "@/lib/cn";
+import { cn, tabWord } from "@/lib/cn";
 import { isTexture, TEX_K, texUrl } from "@/lib/textures";
 import { AppConfigProvider, useAppConfig, type AppConfigValue } from "./AppConfig";
 import { AreaGate } from "./AreaGate";
@@ -150,7 +150,7 @@ function Dock({ tabs, dock, labels, iconSet, active, label, name }: { tabs: AppT
                 <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} className={cn("relative flex h-16 flex-col items-center justify-center gap-1 text-center text-[8.5px] leading-tight tracking-[0.08em] uppercase transition-colors", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55")}>
                   {on && <span aria-hidden className="absolute inset-x-3 top-0 h-0.5 rounded-full bg-[color:var(--app-gold)]" />}
                   <TabGlyph tab={x} set={iconSet} className="h-5 w-5" />
-                  {labels && <span className="block max-w-full truncate px-0.5">{label(x)}</span>}
+                  {labels && <span className={cn("block", tabWord(label(x)))}>{label(x)}</span>}
                 </Link>
               </li>
             );
@@ -190,7 +190,7 @@ function Dock({ tabs, dock, labels, iconSet, active, label, name }: { tabs: AppT
                   <span className={cn("flex items-center justify-center rounded-full transition-all duration-500", on ? "-mt-6 h-14 w-14 bg-[radial-gradient(circle_at_30%_25%,var(--app-orb1),var(--app-orb2)_60%,var(--app-orb3))] text-[color:var(--app-bg)] shadow-[0_0_28px_rgb(var(--app-halo)/.7)] ring-4 ring-[color:var(--app-bg)]" : "h-10 w-10")}>
                     <TabGlyph tab={x} set={iconSet} className={on ? "h-6 w-6" : "h-5 w-5"} />
                   </span>
-                  {labels && <span className="block max-w-full truncate pb-0.5">{label(x)}</span>}
+                  {labels && <span className={cn("block pb-0.5", tabWord(label(x)))}>{label(x)}</span>}
                 </Link>
               </li>
             );
@@ -210,7 +210,7 @@ function Dock({ tabs, dock, labels, iconSet, active, label, name }: { tabs: AppT
               <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} className={cn("relative flex h-14 flex-col items-center justify-center gap-1 rounded-[1.2rem] text-center text-[8px] tracking-[0.1em] uppercase transition-colors duration-300", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55 hover:text-[color:var(--app-ink)]")}>
                 {on && <span aria-hidden className={cn("absolute inset-0 -z-10 animate-[hov-fade-in_.35s_both] rounded-[1.2rem]", glass ? "bg-[color:var(--app-gold)]/15 ring-1 ring-[color:var(--app-gold)]/50" : "bg-[radial-gradient(circle_at_50%_0%,rgb(var(--app-halo)/.45),rgb(var(--app-tint)/.25)_60%,transparent)] ring-1 ring-[color:var(--app-rose)]/20")} />}
                 <TabGlyph tab={x} set={iconSet} className={cn("h-5 w-5 transition-transform duration-300", on && "-translate-y-0.5 scale-110")} />
-                {labels && <span className="block max-w-full truncate px-0.5">{label(x)}</span>}
+                {labels && <span className={cn("block", tabWord(label(x)))}>{label(x)}</span>}
               </Link>
             </li>
           );
