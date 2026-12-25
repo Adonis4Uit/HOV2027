@@ -220,7 +220,7 @@ export function ForWhomBar({ fw, tone = "light", className, direct }: { fw: Retu
   const [label, setLabel] = useState("");
   const pill = (on: boolean) =>
     cn(
-      "relative z-10 flex h-9 flex-1 items-center justify-center gap-2 rounded-full px-4 text-[10px] tracking-[0.2em] uppercase transition-colors duration-500 sm:flex-none",
+      "relative z-10 flex h-9 flex-1 items-center justify-center gap-2 rounded-full px-1.5 text-[10px] tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-500 @md:px-4 @md:tracking-[0.2em]",
       on ? (D ? "text-[#0C0B0D]" : "text-bg") : D ? "text-[#EDE6DA]/70 hover:text-[#EDE6DA]" : "text-muted hover:text-ink",
     );
   if (!fw.signedIn)
@@ -231,15 +231,15 @@ export function ForWhomBar({ fw, tone = "light", className, direct }: { fw: Retu
       </p>
     );
   return (
-    <div className={cn("space-y-3", className)}>
+    <div className={cn("@container space-y-3", className)}>
       <div className="flex flex-wrap items-center gap-3">
-        <div role="radiogroup" className={cn("relative flex w-full rounded-full border p-1 sm:w-auto", D ? "border-[#EDE6DA]/25" : "border-hairline")}>
+        <div role="radiogroup" className={cn("relative grid w-full grid-cols-2 rounded-full border p-1 @md:w-auto", D ? "border-[#EDE6DA]/25" : "border-hairline")}>
           <span aria-hidden className={cn("absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full transition-transform duration-500 ease-[cubic-bezier(.3,.9,.3,1.15)]", D ? "bg-[#C9A46A]" : "bg-ink", fw.mode === "other" && "translate-x-full")} />
           <button type="button" role="radio" aria-checked={fw.mode === "me"} onClick={() => fw.setMode("me")} className={pill(fw.mode === "me")}>
-            <Icon name="venus" className="h-3.5 w-3.5" /> {t("me")}
+            <Icon name="venus" className="hidden h-3.5 w-3.5 @md:block" /> {t("me")}
           </button>
           <button type="button" role="radio" aria-checked={fw.mode === "other"} onClick={() => fw.setMode("other")} className={pill(fw.mode === "other")}>
-            <Icon name="users" className="h-3.5 w-3.5" /> {t("other")}
+            <Icon name="users" className="hidden h-3.5 w-3.5 @md:block" /> {t("other")}
           </button>
         </div>
         <button type="button" onClick={fw.reset} className={cn("inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase transition-colors", D ? "text-[#EDE6DA]/55 hover:text-[#C9A46A]" : "text-muted hover:text-ink")}>

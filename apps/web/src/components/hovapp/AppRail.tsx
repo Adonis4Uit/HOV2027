@@ -64,7 +64,7 @@ export function AppRail({ tabs }: { tabs: { href: string; label: string; icon: R
           </>
         )}
       </div>
-      <SiteLink href="/" className="flex min-h-12 shrink-0 items-center gap-2 border-t border-white/10 px-6 text-[13px] text-[color:var(--app-ink)]/70 hover:text-[color:var(--app-glow)]">{t("toSite")} <span aria-hidden>↗</span></SiteLink>
+      <SiteLink href="/" className="flex min-h-12 shrink-0 items-center gap-2 border-t border-white/10 justify-end px-6 text-[13px] text-[color:var(--app-ink)]/70 hover:text-[color:var(--app-glow)]">{t("toSite")} <span aria-hidden>↗</span></SiteLink>
     </aside>
   );
 }

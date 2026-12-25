@@ -76,7 +76,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
                 </div>
               </>
             ) : (
-              <div className="flex aspect-[3/4] items-center justify-center rounded-2xl border border-dashed border-hairline p-4 text-center text-sm text-muted">{t("empty")}</div>
+              <div className={`flex ${A || B ? "aspect-[3/4]" : "min-h-44"} items-center justify-center rounded-2xl border border-dashed border-hairline p-4 text-center text-sm text-muted`}>{t("empty")}</div>
             )}
           </div>
         ))}

@@ -42,7 +42,7 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
           <ul className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {LOGOS.map(([f, k, dark]) => (
               <li key={f}><a href={`/brand/${f}`} download className="group block overflow-hidden rounded-2xl border border-hairline">
-                <span className={`grid h-36 place-items-center p-6 ${dark ? "bg-[#0C0B0D]" : "bg-[#FBF6EA]"}`}><img src={`/brand/${f}`} alt="House of Venus" loading="lazy" className="max-h-full max-w-full object-contain" /></span>
+                <span className={`flex h-36 items-center justify-center p-6 ${dark ? "bg-[#0C0B0D]" : "bg-[#FBF6EA]"}`}><img src={`/brand/${f}`} alt="House of Venus" loading="lazy" className="max-h-full max-w-full object-contain" /></span>
                 <span className="flex min-h-12 items-center justify-between px-4 text-[15px]"><span>{k}</span><Icon name="upload" className="h-4 w-4 rotate-180 text-gold transition-transform group-hover:translate-y-0.5" /></span>
               </a></li>
             ))}

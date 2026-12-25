@@ -40,20 +40,20 @@ export default async function PlanetsPage({ params }: { params: Promise<{ locale
         lead={t("lead")}
         glow={{ light: "radial-gradient(50% 60% at 70% 30%, rgba(198,161,91,.22), transparent 70%), radial-gradient(40% 50% at 20% 80%, rgba(155,107,255,.18), transparent 70%)" }}
       />
-      <ul className="mx-auto mt-12 grid max-w-[1440px] gap-4 hov-x sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mx-auto mt-12 grid max-w-[1440px] gap-4 hov-x sm:grid-cols-2 lg:grid-cols-4">
         {PLANETS.map((p, i) => {
           const now = sky.planets.find((x) => x.body === BODY[p])!;
           const img = ui[`planet.${p}`];
           return (
-            <li key={p} className="hov-rise" style={{ animationDelay: `${i * 60}ms` }}>
+            <li key={p} className={`hov-rise ${p === "sun" ? "sm:col-span-2" : ""}`} style={{ animationDelay: `${i * 60}ms` }}>
               <Link href={`/astrology/planets/${p}`} className="group relative flex h-full min-h-[220px] overflow-hidden rounded-[24px] bg-[#0F0C16] p-6 text-[#F3ECE0] transition duration-500 hover:-translate-y-1">
                 <span aria-hidden className="absolute inset-0 opacity-50 transition-opacity duration-700 group-hover:opacity-80" style={{ background: `radial-gradient(60% 70% at 90% 10%, ${COLOURS[p][0]}66, transparent 70%)` }} />
                 {img && <Image src={img} alt="" width={200} height={200} className="absolute -right-8 -bottom-8 h-44 w-44 rounded-full object-cover opacity-80 transition-transform duration-[1.6s] group-hover:scale-110 group-hover:rotate-12" />}
-                <span className="relative flex min-w-0 flex-col">
+                <span className="relative flex w-full min-w-0 flex-col">
                   <span className="font-display text-4xl leading-none text-[#C6A15B]">{GLYPH[p]}</span>
                   <span className="mt-3 font-display text-3xl leading-tight">{ta(`bodies.${BODY[p]}` as "bodies.Sun")}</span>
                   <span className="mt-1 max-w-[70%] text-sm leading-snug text-white/70">{t(`${BODY[p]}.tag` as "Sun.tag")}</span>
-                  <span className="mt-auto pt-5 text-[10px] tracking-[0.22em] text-white/60 uppercase">{t("now")} · {signs[now.sign]} {now.degree}°{now.retro ? ` · ${t("retro")}` : ""}</span>
+                  <span className="mt-auto max-w-[calc(100%-6.5rem)] pt-5 text-[10px] leading-relaxed tracking-[0.12em] text-balance text-white/60 uppercase">{t("now")} · {signs[now.sign]}{"\u00a0"}{now.degree}°{now.retro ? ` · ${t("retro")}` : ""}</span>
                 </span>
               </Link>
             </li>

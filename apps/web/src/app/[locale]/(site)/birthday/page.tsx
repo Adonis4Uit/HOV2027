@@ -43,7 +43,7 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
     return (
       <div className="pb-24">
         {head}
-        <p className="mx-auto max-w-xl hov-x text-center"><Link href="/login?next=/birthday" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[10px] tracking-[0.2em] text-bg uppercase"><Icon name="lock" className="h-4 w-4" /> {t("signIn")}</Link></p>
+        <p className="mx-auto max-w-[1200px] hov-x"><Link href="/login?next=/birthday" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[10px] tracking-[0.2em] text-bg uppercase"><Icon name="lock" className="h-4 w-4" /> {t("signIn")}</Link></p>
       </div>
     );
   const birth = (profile?.birth_date as string | null) ?? null;

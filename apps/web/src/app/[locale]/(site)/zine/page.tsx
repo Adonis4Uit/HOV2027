@@ -48,7 +48,7 @@ export default async function ZineArchive({ params }: { params: Promise<{ locale
                 <h2 className="mt-3 font-display text-[clamp(36px,5vw,64px)] leading-[1.02]">{say(latest.title, locale)}</h2>
                 <p className="mt-3 font-display text-xl text-muted italic">{say(latest.subtitle, locale)}</p>
                 <p className="mt-6 text-sm text-muted">{t("pages", { n: latest.pages.filter((p) => p.on).length })}</p>
-                <span className="mt-8 inline-flex h-12 items-center rounded-full bg-ink px-7 text-[11px] tracking-[0.24em] text-ivory uppercase transition group-hover:bg-plum">{t("read")} →</span>
+                <span className="mt-8 inline-flex h-12 items-center rounded-full bg-ink px-7 text-[11px] tracking-[0.24em] text-bg uppercase transition group-hover:bg-plum">{t("read")} →</span>
               </div>
             </Link>
             {rest.length > 0 && (

@@ -40,7 +40,7 @@ export function WardrobeWheel({ signs, cats, shop, show }: { signs: Record<strin
   };
   const picker = (k: WheelKey) => (
     <label key={k} className="flex items-center gap-2 text-xs">
-      <span className="w-20 shrink-0 tracking-[0.14em] text-muted uppercase">{t(`points.${k}.name`)}</span>
+      <span className="w-24 shrink-0 tracking-[0.1em] text-muted uppercase">{t(`points.${k}.name`)}</span>
       <select value={signOf(k)} onChange={(e) => set(k, e.target.value)} className="h-10 min-w-0 flex-1 border border-hairline bg-transparent px-2 text-sm">
         {SIGNS.map((x) => <option key={x} value={x}>{signs[x]}</option>)}
       </select>

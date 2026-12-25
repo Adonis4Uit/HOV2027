@@ -80,7 +80,7 @@ export function MyData() {
     <div className="space-y-8">
       <div>
         <p className="text-sm leading-relaxed text-muted">{t("lead")}</p>
-        <button type="button" onClick={download} disabled={busy} className="mt-4 inline-flex h-11 items-center rounded-full bg-ink px-6 text-[11px] tracking-[0.22em] text-ivory uppercase disabled:opacity-50">{busy ? "…" : t("download")}</button>
+        <button type="button" onClick={download} disabled={busy} className="mt-4 inline-flex h-11 items-center rounded-full bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase disabled:opacity-50">{busy ? "…" : t("download")}</button>
         {done && <p className="mt-2 text-sm text-gold">{done}</p>}
       </div>
       <form onSubmit={send} className="space-y-3 border-t border-hairline pt-6">

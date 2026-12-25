@@ -291,7 +291,7 @@ export function ZineReader({ issue, locale, labels }: { issue: ZineIssue; locale
           if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1);
         }}
       >
-        <button type="button" aria-label={labels.prev} onClick={() => go(-1)} disabled={at === 0} className="absolute left-0 z-10 hidden h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-hairline bg-ivory/90 text-ink shadow disabled:opacity-30 md:flex">‹</button>
+        <button type="button" aria-label={labels.prev} onClick={() => go(-1)} disabled={at === 0} className="absolute left-0 z-10 hidden h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-hairline bg-bg/90 text-ink shadow disabled:opacity-30 md:flex">‹</button>
         <div
           className={cn("grid gap-0 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)]", view.length === 2 ? "grid-cols-2" : "grid-cols-1")}
           style={{ width: view.length === 2 ? "min(100%, calc((100svh - 320px) * 1.5))" : spread ? "min(50%, calc((100svh - 320px) * 0.75))" : (full ? "min(100%, calc((100svh - 170px) * 0.75))" : "min(100%, calc((100svh - 240px) * 0.75))"), perspective: 1800 }}
@@ -312,7 +312,7 @@ export function ZineReader({ issue, locale, labels }: { issue: ZineIssue; locale
             </div>
           ))}
         </div>
-        <button type="button" aria-label={labels.next} onClick={() => go(1)} disabled={last >= pages.length - 1} className="absolute right-0 z-10 hidden h-12 w-12 translate-x-1/2 items-center justify-center rounded-full border border-hairline bg-ivory/90 text-ink shadow disabled:opacity-30 md:flex">›</button>
+        <button type="button" aria-label={labels.next} onClick={() => go(1)} disabled={last >= pages.length - 1} className="absolute right-0 z-10 hidden h-12 w-12 translate-x-1/2 items-center justify-center rounded-full border border-hairline bg-bg/90 text-ink shadow disabled:opacity-30 md:flex">›</button>
       </div>
       <p className="mt-3 text-center text-[11px] text-muted md:hidden print:hidden">{labels.hint}</p>
 

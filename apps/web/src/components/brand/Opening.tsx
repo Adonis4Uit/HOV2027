@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Mark } from "@/components/brand/Logo";
+import { OpeningGuard } from "@/components/brand/OpeningGuard";
 import { OPEN_WORDS, pick3, type OpenStyle, type Opening as OpeningCfg } from "@/lib/opening";
 
 /**
@@ -126,6 +127,7 @@ export function Opening({ cfg, kind, locale, preview }: { cfg: OpeningCfg; kind:
       {!preview && (
         <>
           <script dangerouslySetInnerHTML={{ __html: SCRIPT }} />
+          <OpeningGuard />
           <noscript><style>{`#hov-open{display:none!important}`}</style></noscript>
         </>
       )}
