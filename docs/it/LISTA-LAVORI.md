@@ -74,9 +74,9 @@
   - [x] B31. Il cestino dell'account
   - [x] B34. Regala i tuoi Venus Points
   - [x] B40. Pannello in tasca
-  - [ ] B41. Gruppi di clienti automatici
-  - [ ] B42. Programma tutto
-  - [ ] B43. Dal cielo ai contenuti
+  - [x] B41. Gruppi di clienti automatici
+  - [x] B42. Programma tutto
+  - [x] B43. Dal cielo ai contenuti
   - [x] B44. Resi passo passo
   - [x] B45. Controllo delle foto
   - [x] B46. Traduzioni invecchiate

@@ -10,7 +10,7 @@ export function venusNow(now = new Date()) {
     sign: pos.sign,
     degree: Math.floor(pos.degree),
     minutes: Math.floor((pos.degree % 1) * 60),
-    nextSign: next ? toZodiac(next.longitude + 0.01).sign : null,
+    nextSign: next ? toZodiac(next.longitude).sign : null,
     nextDate: next?.date.toISOString() ?? null,
   };
 }
@@ -22,7 +22,7 @@ export function upcomingIngresses(count = 3, from = new Date()) {
   for (let i = 0; i < count; i++) {
     const next = nextIngress("Venus", cursor);
     if (!next) break;
-    out.push({ sign: toZodiac(next.longitude + 0.01).sign, date: next.date.toISOString() });
+    out.push({ sign: toZodiac(next.longitude).sign, date: next.date.toISOString() });
     cursor = new Date(next.date.getTime() + 3_600_000);
   }
   return out;

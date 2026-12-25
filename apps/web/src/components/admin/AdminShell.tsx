@@ -26,6 +26,8 @@ export const ADMIN_ICONS: Record<string, IconName> = {
   site: "globe",
   menus: "menu",
   theme: "eye",
+  plan: "sun",
+  letters: "mail",
   notices: "star",
   zine: "journal",
   sitemap: "globe",

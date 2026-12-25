@@ -2,7 +2,11 @@ import { setRequestLocale } from "next-intl/server";
 import { CsvButton } from "@/components/admin/CsvButton";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { Empty, PageHead } from "@/components/admin/ui";
+import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
+import { getSettings } from "@/lib/settings";
+
+const GO: Record<string, string> = { pl: "Napisz List do całej listy albo do jednej grupy", en: "Write a Letter to the whole list or to one group", it: "Scrivi una Lettera a tutte o a un solo gruppo" };
 
 export default async function AdminNewsletter({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -19,6 +23,7 @@ export default async function AdminNewsletter({ params }: { params: Promise<{ lo
   return (
     <>
       <PageHead title={d.newsletter.title} lead={`${d.newsletter.lead} · ${rows.length}`} action={rows.length ? <CsvButton rows={rows} filename="houseofvenus-newsletter.csv" label={d.common.export} /> : undefined} />
+      {allowed("letters") && (await getSettings()).features.clientGroups !== false && <p className="-mt-3 mb-6"><Link href="/admin/letters" className="inline-flex min-h-11 items-center text-[15px] underline decoration-[#B08D57] underline-offset-4">{GO[locale] ?? GO.en}</Link></p>}
       {!rows.length ? (
         <Empty>{d.common.none}</Empty>
       ) : (

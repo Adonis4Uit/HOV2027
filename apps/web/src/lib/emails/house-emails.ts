@@ -32,13 +32,15 @@ export const KINDS = [
   "withdrawal_received",
   // Campaign layout (sent from Resend Broadcasts or Brevo)
   "newsletter",
+  // A Letter to a group of clients (Admin › Groups and Letters): only to those who asked for the Letters
+  "house_letter",
 ] as const;
 export type Kind = (typeof KINDS)[number];
 
 export const GROUPS: { id: "account" | "house" | "campaign"; kinds: Kind[] }[] = [
   { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice"] },
   { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "bag_reminder", "withdrawal_received"] },
-  { id: "campaign", kinds: ["newsletter"] },
+  { id: "campaign", kinds: ["house_letter", "newsletter"] },
 ];
 
 export type OrderLine = { title: string; price: number; image?: string | null };
@@ -70,6 +72,8 @@ export type MailVars = {
   app?: { number: number | string; kind: string; credits?: number; months?: number; amount: number; balance?: number | null; until?: string | null };
   /** Withdrawal from the contract: what was received and when. */
   withdrawal?: { number: string; kind: string; ref?: string | null; items?: string | null; date: string };
+  /** A Letter to a group: written in Admin › Groups and Letters. The text is plain, an empty line makes a paragraph. */
+  letter?: { title: string; text: string; button?: string; image?: string | null };
   newsletter?: { kicker: string; title: string; italic: string; text: string; button: string; href: string; pieces?: { title: string; meta: string; image: string; href: string }[] };
 };
 
@@ -290,10 +294,37 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     en: (v) => ({ subject: "Your reading is ready · House of Venus", pre: "Open it in your profile.", kicker: `Reading R-${v.reading?.number}`, title: "Ready", italic: "to be read.", text: `${cap(hi(v, "en"))}your ${readingLabel(v.reading?.kind ?? "", "en").toLowerCase()} is waiting in your profile. Read it slowly, come back to it at every new moon.`, button: "Open my reading" }),
     it: (v) => ({ subject: "La tua lettura è pronta · House of Venus", pre: "Aprila nel tuo profilo.", kicker: `Lettura R-${v.reading?.number}`, title: "Pronta", italic: "da leggere.", text: `${cap(hi(v, "it"))}la tua ${readingLabel(v.reading?.kind ?? "", "it").toLowerCase()} ti aspetta nel profilo. Leggila piano, tornaci a ogni luna nuova.`, button: "Apri la lettura" }),
   },
+  house_letter: {
+    pl: (v) => hl(v, "pl"), en: (v) => hl(v, "en"), it: (v) => hl(v, "it"),
+  },
   newsletter: {
     pl: (v) => nl(v, "pl"), en: (v) => nl(v, "en"), it: (v) => nl(v, "it"),
   },
 };
+
+function hl(v: MailVars, l: Locale): Copy {
+  const n = v.letter, plain = (n?.text ?? "").trim(), unsub = esc(v.unsub || `${SITE}/${l}/account/settings`);
+  return {
+    subject: n?.title || "House of Venus",
+    pre: plain.split(/\n+/)[0]!.slice(0, 140),
+    kicker: { pl: "Listy od Wenus", en: "Letters from Venus", it: "Lettere da Venere" }[l],
+    title: n?.title || "House of Venus", italic: "",
+    text: esc(plain).replace(/\r/g, "").replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>"),
+    button: n?.button || undefined,
+    small: {
+      pl: `Piszemy, bo Twój adres jest na liście Listów od Wenus. Nie chcesz ich już dostawać? <a href="${unsub}">Wypisz mnie</a>.`,
+      en: `We write because your address is on the list of the Letters from Venus. No longer interested? <a href="${unsub}">Unsubscribe</a>.`,
+      it: `Ti scriviamo perché il tuo indirizzo è nella lista delle Lettere da Venere. Non le vuoi più? <a href="${unsub}">Disiscriviti</a>.`,
+    }[l],
+  };
+}
+export type LetterRow = { title: Partial<Record<Locale, string>> | null; body: Partial<Record<Locale, string>> | null; button: Partial<Record<Locale, string>> | null; href: string | null; image: string | null };
+/** A Letter goes in the reader's language when it is written in it, otherwise in Polish. */
+export const letterLocale = (r: LetterRow, l: Locale): Locale => (r.title?.[l]?.trim() && r.body?.[l]?.trim() ? l : "pl");
+export function letterVars(r: LetterRow, l: Locale, site = SITE): MailVars {
+  const url = !r.href ? undefined : r.href.startsWith("http") ? r.href : `${site}/${l}${r.href}`;
+  return { site, url, letter: { title: r.title?.[l]?.trim() ?? "", text: r.body?.[l] ?? "", button: url ? (r.button?.[l]?.trim() || r.button?.pl?.trim() || "") : "", image: !r.image ? null : r.image.startsWith("http") ? r.image : `${site}${r.image}` } };
+}
 
 function nl(v: MailVars, l: Locale): Copy {
   const n = v.newsletter;
@@ -493,24 +524,25 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
     const lb = { pl: ["Numer", "Zamówienie", "Dotyczy", "Data"], en: ["Number", "Order", "Concerns", "Date"], it: ["Numero", "Ordine", "Riguarda", "Data"] }[locale];
     extra += `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;">${line(lb[0]!, w.number)}${w.ref ? line(lb[1]!, w.ref) : ""}${w.items ? line(lb[2]!, w.items) : ""}${line(lb[3]!, w.date)}</table>`;
   }
-  if (kind === "newsletter" || kind === "venus_match" || kind === "bag_reminder") extra += piecesGrid(p, vars);
+  if (kind === "newsletter" || kind === "venus_match" || kind === "bag_reminder" || (kind === "house_letter" && vars.newsletter?.pieces?.length)) extra += piecesGrid(p, vars);
   const auth = ["signup", "invite", "magiclink", "recovery", "email_change_new", "email_change_current"].includes(kind);
 
   const kicker = `<div style="font:500 10px/1 ${SANS};letter-spacing:4px;text-transform:uppercase;color:${p.gold};">${esc(c.kicker)}</div>`;
-  const h1 = `<h1 class="h1" style="margin:18px 0 0;font:400 ${design === "atelier" ? 46 : 42}px/1.05 ${SERIF};color:${p.ink};letter-spacing:-0.5px;">${esc(c.title)} <em style="color:${p.accent};">${esc(c.italic)}</em></h1>`;
+  const h1 = `<h1 class="h1" style="margin:18px 0 0;font:400 ${design === "atelier" ? 46 : 42}px/1.05 ${SERIF};color:${p.ink};letter-spacing:-0.5px;">${esc(c.title)} ${c.italic ? `<em style="color:${p.accent};">${esc(c.italic)}</em>` : ""}</h1>`;
+  const photo = kind === "house_letter" && vars.letter?.image ? `<img src="${esc(vars.letter.image)}" width="504" alt="" style="display:block;width:100%;height:auto;border:0;margin:0 0 34px;">` : "";
   const text = `<p style="margin:22px 0 0;font:400 15px/1.75 ${SANS};color:${p.text};">${c.text}</p>`;
   const btn = c.button ? button(p, design, c.button, href, center) : "";
   const fallback = auth
     ? `<p style="margin:26px 0 0;font:400 11px/1.6 ${SANS};color:${p.muted};word-break:break-all;">${L.fallback}<br><a href="${esc(href)}" style="color:${p.muted};">${esc(href)}</a></p>`
     : "";
   const small = c.small ? `<p style="margin:30px 0 0;padding-top:22px;border-top:1px solid ${p.line};font:400 12px/1.7 ${SANS};color:${p.muted};">${c.small}</p>` : "";
-  const html = shell(design, locale, site, c.pre, kicker + h1 + text + btn + extra + fallback + small);
+  const html = shell(design, locale, site, c.pre, photo + kicker + h1 + text + btn + extra + fallback + small);
 
   const plain = [
     c.kicker.toUpperCase(),
-    `${c.title} ${c.italic}`,
+    `${c.title} ${c.italic}`.trim(),
     "",
-    c.text.replace(/<[^>]+>/g, ""),
+    kind === "house_letter" ? (vars.letter?.text ?? "").trim() : c.text.replace(/<[^>]+>/g, ""),
     c.button ? `\n${c.button}: ${href}` : "",
     vars.token && kind === "reauthentication" ? `\n${L.code}: ${vars.token}` : "",
     vars.order ? `\n${vars.order.items.map((i) => `· ${i.title} — ${money(i.price, vars.order!.currency, locale)}`).join("\n")}\n${L.total}: ${money(vars.order.total, vars.order.currency, locale)}` : "",
@@ -533,6 +565,13 @@ export function sampleVars(kind: Kind, l: Locale, site = SITE, gender: MailVars[
     };
   if (kind.startsWith("reading_")) base.reading = { number: 207, kind: "complete", price: 299, currency: "PLN" };
   if (kind === "venus_match" || kind === "bag_reminder") base.newsletter = { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces: [{ title: "Silk Corset Gown", meta: "1987 · Paris · 4 200 zł", image: `${site}/media/products/1987-silk-corset-gown.jpg`, href: `${site}/${l}/shop/1987-silk-corset-gown` }] };
+  if (kind === "house_letter") {
+    base.url = `${site}/${l}/shop`;
+    base.letter = {
+      title: { pl: "Trzy płaszcze na zimę", en: "Three coats for the winter", it: "Tre cappotti per l'inverno" }[l], image: `${site}/media/products/1987-silk-corset-gown.jpg`, button: { pl: "Zobacz rzeczy", en: "See the pieces", it: "Guarda i capi" }[l],
+      text: { pl: "Przyjechały wczoraj, każdy w jednym egzemplarzu.\n\nPokazujemy je najpierw Tobie, zanim trafią na stronę główną.", en: "They arrived yesterday, one of each.\n\nWe show them to you first, before they reach the front page.", it: "Sono arrivati ieri, uno per tipo.\n\nLi mostriamo prima a te, poi andranno in prima pagina." }[l],
+    };
+  }
   if (kind === "app_order_paid") base.app = { number: 58, kind: "credits", credits: 60, amount: 49, balance: 72 };
   if (kind === "withdrawal_received") base.withdrawal = { number: "W-3F9A21", kind: "shop", ref: "HOV-1042", items: "Silk Corset Gown", date: new Date().toISOString().slice(0, 10) };
   return base;
@@ -563,6 +602,7 @@ export const KIND_NAMES: Record<Kind, Record<Locale, string>> = {
   bag_reminder: { pl: "Torba, która czeka (za zgodą)", en: "The bag that waits (with consent)", it: "La borsa che aspetta (con consenso)" },
   withdrawal_received: { pl: "Odstąpienie od umowy otrzymane", en: "Withdrawal from the contract received", it: "Recesso dal contratto ricevuto" },
   app_order_paid: { pl: "HOV APP: kredyty lub Premium aktywne", en: "HOV APP: credits or Premium active", it: "HOV APP: crediti o Premium attivi" },
+  house_letter: { pl: "List do grupy klientek", en: "Letter to a group of clients", it: "Lettera a un gruppo di clienti" },
   newsletter: { pl: "Newsletter (układ kampanii)", en: "Newsletter (campaign layout)", it: "Newsletter (layout campagna)" },
 };
 

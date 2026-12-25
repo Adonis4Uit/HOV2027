@@ -62,9 +62,9 @@ Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Rispo
 - B38. ⭐ **Capo nuovo dal telefono**: sei foto guidate (davanti, dietro, etichetta, difetti) e la bozza è pronta.
 - B39. ⭐ **Dove sta il capo**: scaffale o scatola, e un inventario con il QR che ti dice che cosa manca.
 - ✅ B40. ⭐ **Pannello in tasca**: sul telefono quattro azioni grandi: spedisci, rispondi, fotografa, guarda le vendite.
-- 🟢 B41. **Gruppi di clienti automatici**: nuove, fedeli, ferme da novanta giorni, per segno, con una Lettera per ognuno.
-- 🟢 B42. **Programma tutto**: saldi, capi e banner partono e finiscono da soli a data e ora.
-- 🟢 B43. ⭐ **Dal cielo ai contenuti**: per ogni luna, eclissi e ingresso trovi pronte le bozze di post, Lettera e banner.
+- ✅ B41. **Gruppi di clienti automatici**: nuove, fedeli, ferme da novanta giorni, per segno, con una Lettera per ognuno.
+- ✅ B42. **Programma tutto**: saldi, capi e banner partono e finiscono da soli a data e ora.
+- ✅ B43. ⭐ **Dal cielo ai contenuti**: per ogni luna, eclissi e ingresso trovi pronte le bozze di post, Lettera e banner.
 - ✅ B44. **Resi passo passo**: richiesta, arrivo, controllo e rimborso, con le scadenze di legge.
 - ✅ B45. **Controllo delle foto**: scure, sfocate, piccole o doppie, con il rimedio.
 - ✅ B46. **Traduzioni invecchiate**: se cambi un testo in una lingua, le altre due vengono segnate da rivedere.

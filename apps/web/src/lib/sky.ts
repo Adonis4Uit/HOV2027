@@ -69,14 +69,15 @@ export function retrograde(body: Body, from = new Date(), horizon = 760): Statio
   return { body, retro: now, start, end, nextStart, nextEnd, sign: toZodiac(eclipticLongitude(body, from)).sign };
 }
 
-export type Ingress = { body: Body; date: string; sign: Sign };
+/** «back» = the planet is retrograde and goes back to the sign before. The longitude of nextIngress is already just inside the new sign. */
+export type Ingress = { body: Body; date: string; sign: Sign; back?: boolean };
 
 /** The next sign changes of the visible planets, soonest first. */
 export function ingresses(from = new Date(), bodies: Body[] = ["Sun", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"]): Ingress[] {
   const out: Ingress[] = [];
   for (const b of bodies) {
     const n = nextIngress(b, from, b === "Saturn" || b === "Jupiter" ? 900 : 400);
-    if (n) out.push({ body: b, date: n.date.toISOString(), sign: toZodiac(n.longitude + 0.01).sign });
+    if (n) out.push({ body: b, date: n.date.toISOString(), sign: toZodiac(n.longitude).sign, back: isRetrograde(b, n.date) });
   }
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -85,7 +86,7 @@ export type VenusNow = { sign: Sign; degree: number; progress: number; next: Ing
 export function venusNow(from = new Date()): VenusNow {
   const z = toZodiac(eclipticLongitude("Venus", from));
   const n = nextIngress("Venus", from, 400);
-  return { sign: z.sign, degree: Math.floor(z.degree), progress: z.degree / 30, next: n ? { body: "Venus", date: n.date.toISOString(), sign: toZodiac(n.longitude + 0.01).sign } : null, retro: isRetrograde("Venus", from) };
+  return { sign: z.sign, degree: Math.floor(z.degree), progress: z.degree / 30, next: n ? { body: "Venus", date: n.date.toISOString(), sign: toZodiac(n.longitude).sign } : null, retro: isRetrograde("Venus", from) };
 }
 
 export type SkyEvent = { kind: "new" | "full" | "quarter1" | "quarter3" | "ingress"; date: string; body?: Body; sign?: Sign };
@@ -175,7 +176,7 @@ export function venusVisit(sign: Sign, from = new Date()): Visit {
   for (let i = 0; i < 16; i++) {
     const n = nextIngress("Venus", t, 400);
     if (!n) break;
-    if (toZodiac(n.longitude + 0.01).sign === sign) {
+    if (toZodiac(n.longitude).sign === sign) {
       const out = nextIngress("Venus", new Date(n.date.getTime() + DAY), 400);
       return { here: false, enter: n.date.toISOString(), leave: out ? out.date.toISOString() : null };
     }

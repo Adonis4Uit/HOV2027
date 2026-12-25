@@ -13,8 +13,8 @@
 import { Webhook } from "https://esm.sh/standardwebhooks@1.0.0";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import {
-  DEFAULT_MAIL_SETTINGS, KINDS, LOCALES, DESIGNS, SITE, designFor, money, pickLocale, renderEmail, sampleVars,
-  type Design, type Kind, type Locale, type MailSettings, type MailVars,
+  DEFAULT_MAIL_SETTINGS, KINDS, LOCALES, DESIGNS, SITE, designFor, letterLocale, letterVars, money, pickLocale, renderEmail, sampleVars,
+  type Design, type Kind, type LetterRow, type Locale, type MailSettings, type MailVars,
 } from "./house-emails.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
@@ -168,6 +168,15 @@ const priceNow = (p: PieceRow) => {
 };
 const abs = (u: string | null | undefined) => (!u ? null : u.startsWith("http") ? u : `${SITE}${u.startsWith("/") ? "" : "/"}${u}`);
 
+/** The garments of a Letter: only the ones still to be had, in the order chosen in the dashboard. */
+async function letterPieces(ids: string[] | null, locale: Locale): Promise<Pick<MailVars, "newsletter">> {
+  if (!ids?.length) return {};
+  const { data } = await db.from("products").select("*").in("id", ids.slice(0, 6)).eq("status", "available");
+  const pieces = ((data ?? []) as PieceRow[]).sort((a, b) => ids.indexOf(a.id as string) - ids.indexOf(b.id as string))
+    .map((x) => ({ title: said(x, "title", locale), meta: [x.year, said(x, "origin", locale), money(priceNow(x), "PLN", locale)].filter(Boolean).join(" · "), image: abs((x.images as string[] | null)?.[0] ?? `/media/products/${x.slug}.jpg`) ?? "", href: `${SITE}/${locale}/shop/${x.slug}` }));
+  return pieces.length ? { newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces } } : {};
+}
+
 async function onEvent(event: string, ref: string) {
   if (!(KINDS as readonly string[]).includes(event)) throw new Error("bad_event");
   const kind = event as Kind;
@@ -268,6 +277,20 @@ async function onEvent(event: string, ref: string) {
       vars: { name: p.full_name, gender: p.gender, url: `${SITE}/${locale}/shop?bag=1`, newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces } } });
   }
 
+  // A Letter of a group (Admin › Groups and Letters): one row of the queue, one e-mail. letter_tick decides how many and when.
+  if (kind === "house_letter") {
+    const { data: q } = await db.from("house_letter_queue").select("id, letter_id, email, locale, token").eq("id", Number(ref)).maybeSingle();
+    if (!q) throw new Error("letter_not_found");
+    const { data: l } = await db.from("house_letters").select("title, body, button, href, image, pieces, status").eq("id", q.letter_id).maybeSingle();
+    if (!l || l.status === "stopped") throw new Error("letter_stopped");
+    const locale = letterLocale(l as LetterRow, pickLocale(q.locale));
+    return send({
+      kind, to: q.email, locale, ref,
+      vars: { ...letterVars(l as LetterRow, locale, SITE), unsub: `${SITE}/${locale}/unsubscribe?t=${q.token}`, ...(await letterPieces(l.pieces as string[] | null, locale)) },
+      headers: { "List-Unsubscribe": `<${SITE}/api/unsubscribe?t=${q.token}>, <mailto:hov@houseofvenus.pl?subject=unsubscribe>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
+    });
+  }
+
   if (kind === "newsletter_welcome") {
     const { data: n } = await db.from("newsletter").select("email, locale, token").eq("email", ref).maybeSingle();
     if (!n) throw new Error("subscriber_not_found");
@@ -288,10 +311,18 @@ async function onEvent(event: string, ref: string) {
 
 // ———————————————————————————————————————————————— 3. Dashboard test
 
-async function onTest(jwt: string, body: { kind?: string; locale?: string; design?: string; to?: string; gender?: string }) {
+async function onTest(jwt: string, body: { kind?: string; locale?: string; design?: string; to?: string; gender?: string; letter?: string }) {
   const { data: u } = await db.auth.getUser(jwt);
   if (!u.user) return json({ error: "auth" }, 401);
   const { data: p } = await db.from("profiles").select("role, email").eq("id", u.user.id).maybeSingle();
+  // A Letter may be tried by whoever may write it; the other messages by an administrator. It always goes to the person who asks.
+  if (body.letter && ["admin", "shop_manager", "editor"].includes(p?.role ?? "")) {
+    const { data: l } = await db.from("house_letters").select("title, body, button, href, image, pieces").eq("id", body.letter).maybeSingle();
+    if (!l) return json({ error: "letter_not_found" }, 404);
+    const locale = letterLocale(l as LetterRow, pickLocale(body.locale)), to = p!.email || u.user.email!;
+    const out = await send({ kind: "house_letter", to, locale, vars: { ...letterVars(l as LetterRow, locale, SITE), ...(await letterPieces(l.pieces as string[] | null, locale)) }, subjectPrefix: "[TEST] ", force: true, ref: "test" });
+    return json({ ok: true, to, out });
+  }
   if (p?.role !== "admin") return json({ error: "forbidden" }, 403);
   const kind = (KINDS as readonly string[]).includes(body.kind ?? "") ? (body.kind as Kind) : "recovery";
   const locale = (LOCALES as readonly string[]).includes(body.locale ?? "") ? (body.locale as Locale) : "pl";
