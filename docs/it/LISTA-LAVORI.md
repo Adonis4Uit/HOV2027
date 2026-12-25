@@ -81,11 +81,19 @@
   - [x] B45. Controllo delle foto
   - [x] B46. Traduzioni invecchiate
   - [x] B50. Prezzo consigliato
-- [ ] N51. (24/12 ore 23:57) B36 **Unisci due account**: vuole prima la spiegazione (chi può, come). Spiegata alle 23:59. **Sì il 25/12 alle 09:10 («continua con i lavori, gli altri»): in lavorazione.** Codice, email, scheda in Admin › Utenti pronti sul ramo `b36-join`, provati su un database finto. **Manca il tuo sì all'aggiornamento del database**, poi va online.
+- [x] N51. (24/12 ore 23:57) B36 **Unisci due account**: vuole prima la spiegazione (chi può, come). Spiegata alle 23:59. **Sì il 25/12 alle 09:10 («continua con i lavori, gli altri»): in lavorazione.** Codice, email, scheda in Admin › Utenti pronti sul ramo `b36-join`, provati su un database finto. Sì al database il 25/12 alle 10:11: applicato. Giorni prima dell'eliminazione da 1 a 365, in Admin › Utenti.
 - [x] N52. (fatto il 25/12, notte: testata del computer con le parole polacche intere, parole intere sotto le icone in basso, guida nuova «Programma e Lettere», pagine nuove guardate anche sul sito vero) (24/12 ore 23:57) «Vedi tu se c'è qualcos'altro da finire o da completare»: giro delle cose rimaste indietro (avvisi del pannello senza i tipi privacy e recesso, pagine mai guardate, ricontrolli).
 - [x] N53. (25/12 ore 00:52) **Spedizioni vere e Stripe**: studiare a fondo come funzionano davvero le spedizioni che si possono usare da Varsavia (Furgonetka è un'opzione, lui la vuole confrontata con le altre), dirgli che cosa conviene; su spirit-candle.com aveva già collegato l'API di Furgonetka al pannello (dieci giorni di lavoro, in modalità di prova) e Stripe in modalità test. Poi **guide profonde e dettagliate** (come avere le chiavi API, impostazioni, prova, passaggio al vero) per Stripe, Furgonetka e le alternative, in italiano e inglese. Decide lui dopo la nostra proposta. **Fatto alle 02:00**: guide `docs/it/STRIPE.md`, `docs/it/SPEDIZIONI.md` (e in inglese), quadro in `PAGAMENTI-E-SPEDIZIONI.md`. Proposta: Stripe per i pagamenti, Furgonetka con l'integrazione semplice «Własne» per i pacchi, Apaczka più avanti.
 - [ ] N54. ⏸ **IN PAUSA (Adonis 25/12 ore 09:10): Stripe e Furgonetka.** Prima lui crea i due account (Stripe in modalità test, Furgonetka con l'integrazione «Własne»). Su spirit-candle.com aveva già quella modalità: dal pannello si vedeva lo stato dell'ordine e il link per generare e aprire l'etichetta. Manderà screenshot e forse l'accesso al repository (altro account GitHub, codice di circa un anno e mezzo fa): guardarlo solo per capire, controllare che cosa è cambiato in Furgonetka e farlo meglio.
-- [ ] N55. (25/12 ore 09:10) **Altre 50 idee miste**: scritte in `IDEE.md`, numeri C1–C50. Le conferma un po' alla volta.
+- [x] N55. (25/12 ore 09:10) **Altre 50 idee miste**: scritte in `IDEE.md`, numeri C1–C50. Le conferma un po' alla volta.
+- [ ] N56. (25/12 ore 10:11) **36 idee C confermate** (le altre 14 in attesa, ❔ in `IDEE.md`). C2 dev'essere facoltativa e spenta di serie; C4 si deve poter spegnere. Ordine di lavoro:
+  - [ ] 1 · Venere e stile: C9, C10, C11, C13, C14, C15
+  - [ ] 2 · Pianeti: C18, C19, C21, C22, C23
+  - [ ] 3 · Carte, numeri e cielo: C16, C24, C25, C26, C27, C28
+  - [ ] 4 · Cliente: C29, C30, C31, C33, C34
+  - [ ] 5 · Negozio e sito: C2, C4, C40, C41, C44
+  - [ ] 6 · Journal: C36, C37, C38
+  - [ ] 7 · Pannello: C45, C46, C47, C48, C49, C50
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 

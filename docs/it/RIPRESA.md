@@ -76,8 +76,7 @@ del pannello sono state guardate con dati finti: una Lettera vera e un programma
 5) COSA FARE (in ordine) — sempre sito e HOV APP insieme
 a. Correggi quello che non va nelle mie prove (punto 4).
 b. Stripe in modalità prova e poi Furgonetka (N54): IN PAUSA dal 25/12. Devo prima creare io i due account; poi ti mando le schermate del vecchio pannello di spirit-candle.com.
-c. B36 «Unisci due account» (N51): ho detto sì il 25/12. Codice pronto sul ramo `b36-join` (NON su main), provato su un database finto. Mancano: il mio sì alla migrazione `supabase/sql/2026-12-25_b36_account_join.sql` (nome `b36_account_join`, il blocco automatico l'ha fermata), poi unire il ramo a main e ripubblicare `hov-mail`.
-d. 50 idee C1–C50 in `docs/it/IDEE.md`: le confermo un po' alla volta, non iniziarne nessuna da solo.
+c. Le 36 idee C confermate il 25/12 alle 10:11 (N56 in LISTA-LAVORI, a blocchi 1–7): vai avanti da dove si è fermato, segnando ogni blocco. Le 14 con ❔ non si toccano.
 d. Dopo il 15 gennaio controlla l'uso di Supabase (tolleranza fino al 22 gennaio 2027).
 e. IDEE in docs/it/IDEE.md: 22 della prima lista sono «indecise», 28 della seconda (B) non le ho scelte. Non iniziarle.
 In pausa o incerte: vedi IDEE.md. ADOStudio AI, manichino e camerino 3D sono in pausa.
