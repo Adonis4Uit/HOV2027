@@ -1,3 +1,4 @@
+import { PieceColours } from "@/components/mine/PieceColours";
 import { Price } from "@/components/shop/Price";
 import { bagOf } from "@/lib/bag-item";
 import { GoldThread } from "@/components/shop/GoldThread";
@@ -276,7 +277,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               {details.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-hairline py-3 text-sm">
                   <dt className="text-[11px] tracking-[0.2em] text-muted uppercase">{k}</dt>
-                  <dd>{v}</dd>
+                  <dd>{v}{v && v === p.color && siteSettings.features.colourDrawer !== false && <PieceColours text={v} from={p.title} />}</dd>
                 </div>
               ))}
             </dl>

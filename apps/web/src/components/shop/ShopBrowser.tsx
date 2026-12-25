@@ -12,12 +12,14 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { ProductCard, type ProductCardLabels } from "@/components/ui/ProductCard";
 import { Link } from "@/i18n/navigation";
 import { ERAS, OCCASIONS, SIZES, type Occasion, type Product } from "@/lib/catalog";
+import { DrawerFilter } from "@/components/mine/DrawerFilter";
+import { isNear } from "@/lib/my-colours";
 import { cn } from "@/lib/cn";
 import { finder } from "@/lib/find";
 import { pieceKeys } from "@/lib/piece-words";
 
-export type Filters = { occ?: Occasion | null; cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null; signed?: boolean };
-export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false, occ: null };
+export type Filters = { occ?: Occasion | null; cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null; signed?: boolean; /** Colours of her drawer (C34), without the hash. */ cols?: string[] };
+export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false, occ: null, cols: [] };
 
 /** A piece with a real maker (a fashion house or a designer), not «unknown» or an empty field. */
 const isSigned = (m: string | null | undefined) => !!m && m.trim().length > 1 && !/^(—|-|n\/?a|brak|unknown|sconosciut[oa]|nieznan[ay]|bez metki|no label|senza etichetta)$/i.test(m.trim());
@@ -63,7 +65,7 @@ export function ShopBrowser({
   /** Venus Plus › «Signed pieces only». */
   signedChip?: boolean;
 }) {
-  const t = useTranslations("Shop"), { currency, priceOf } = useBag();
+  const t = useTranslations("Shop"), td = useTranslations("ColourDrawer"), { currency, priceOf } = useBag();
   const { profile } = useAuth();
   const myVenus = (profile?.venus_sign ?? null) as Sign | null;
   const [f, setF] = useState<Filters>(initial);
@@ -84,6 +86,7 @@ export function ShopBrowser({
       q: (get("q") ?? cur.q).slice(0, 60),
       min: num(q.get("min")) ?? cur.min,
       max: num(q.get("max")) ?? cur.max,
+      cols: (q.get("col") ?? "").split(",").filter((c) => /^[0-9a-f]{6}$/i.test(c)).slice(0, 12),
       isNew: q.get("new") === "1" || cur.isNew,
       sale: q.get("sale") === "1" || cur.sale,
       signed: q.get("signed") === "1" || cur.signed,
@@ -105,6 +108,7 @@ export function ShopBrowser({
     if (f.q) q.set("q", f.q);
     if (f.min != null) q.set("min", String(f.min));
     if (f.max != null) q.set("max", String(f.max));
+    if (f.cols?.length) q.set("col", f.cols.join(","));
     if (f.isNew) q.set("new", "1");
     if (f.sale) q.set("sale", "1");
     if (f.signed) q.set("signed", "1");
@@ -124,6 +128,7 @@ export function ShopBrowser({
         (!f.element || p.venus.some((s) => ELEMENT_OF[s] === f.element)) &&
         (!f.size || p.size === f.size) &&
         (!f.occ || p.occasions?.includes(f.occ)) &&
+        (!f.cols?.length || f.cols.some((c) => isNear(`#${c}`, p.color))) &&
         (!f.isNew || p.isNew) &&
         (!f.sale || p.onSale) &&
         (!f.signed || isSigned(p.maker)) &&
@@ -144,7 +149,7 @@ export function ShopBrowser({
   }, [products, f, myVenus, categories, signs]);
 
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setF((prev) => ({ ...prev, [k]: prev[k] === v ? (k === "sort" ? "new" : null) : v }));
-  const active = [f.era, f.venus, f.size, f.q, f.isNew, f.occ].filter(Boolean).length + (f.sort !== "new" ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0);
+  const active = [f.era, f.venus, f.size, f.q, f.isNew, f.occ, f.cols?.length].filter(Boolean).length + (f.sort !== "new" ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0);
   const clear = () => setF(EMPTY_FILTERS);
   const eras = ERAS.filter((e) => products.some((p) => p.era === e));
   const sizes = [...new Set([...SIZES.filter((s) => products.some((p) => p.size === s)), ...products.map((p) => p.size).filter(Boolean)])];
@@ -179,6 +184,11 @@ export function ShopBrowser({
               </Chip>
             ))}
           </ArrowStrip>
+          {!!f.cols?.length && (
+            <button type="button" onClick={() => setF((p) => ({ ...p, cols: [] }))} className="flex h-10 shrink-0 items-center gap-1.5 border border-gold bg-gold/10 px-3" aria-label={td("clear")}>
+              {f.cols.slice(0, 3).map((c) => <span key={c} aria-hidden className="h-4 w-4 rounded-full border border-current/25" style={{ background: `#${c}` }} />)} <span aria-hidden className="ml-1 text-muted">×</span>
+            </button>
+          )}
           {f.venus && (
             <button type="button" onClick={() => setF((p) => ({ ...p, venus: null }))} className="hidden h-10 shrink-0 items-center gap-2 border border-gold bg-gold/10 px-3 text-[11px] tracking-[0.16em] uppercase sm:flex" aria-label={t("all")}>
               <Icon name={ZODIAC_ICONS[f.venus]} className="h-4 w-4 text-gold" /> {signs[f.venus]} <span aria-hidden className="text-muted">×</span>
@@ -203,7 +213,7 @@ export function ShopBrowser({
           <div className="overflow-hidden">
             <div className="mx-auto grid max-w-[1440px] gap-8 border-t border-hairline hov-x py-8 md:grid-cols-12">
               <div className="grid gap-6 md:col-span-12 md:grid-cols-12">
-                <label className="relative md:col-span-5">
+                <label className="relative self-start md:col-span-5">
                   <Icon name="search" className="pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-muted" />
                   <input value={f.q} onChange={(e) => setF((p) => ({ ...p, q: e.target.value }))} placeholder={t("searchPh")} className="h-11 w-full border-b border-hairline bg-transparent pl-7 text-[15px] placeholder:text-muted focus:border-ink focus:outline-none" />
                 </label>
@@ -231,7 +241,7 @@ export function ShopBrowser({
               </div>
               <fieldset className="md:col-span-7">
                 <legend className="mb-4 text-[11px] tracking-[0.28em] text-muted uppercase">{t("venus")}</legend>
-                <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                   {SIGNS.map((s) => (
                     <button
                       key={s}
@@ -278,6 +288,7 @@ export function ShopBrowser({
                   </div>
                 </fieldset>
               </div>
+              <DrawerFilter value={f.cols ?? []} onChange={(cols) => setF((p) => ({ ...p, cols }))} />
               <div className="flex items-center justify-between gap-4 md:col-span-12">
                 <button type="button" onClick={clear} className="text-[11px] tracking-[0.24em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline">
                   {t("clear")}

@@ -1,3 +1,4 @@
+import { PauseNote } from "@/components/mine/MondayAndPause";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AccountNav } from "@/components/account/AccountNav";
 import { AccountHeader } from "@/components/account/AccountHeader";
@@ -19,7 +20,7 @@ export default async function AccountLayout({ children, params }: { children: Re
   const set = await getSettings();
   const lab = set.lab;
   // A section switched off in the dashboard has no page: its entry goes away too.
-  const hide = [set.features.addressBook === false && "addresses", set.features.myDevices === false && "devices", set.features.memberTrash === false && "trash", set.features.savedAll === false && "saved", set.features.myYear === false && "year", !pageOn("/account/venus", set.features, set.placeOff) && "venus", !pageOn("/account/closet", set.features, set.placeOff) && "closet", set.features.reminders === false && "reminders", set.features.skyLine === false && "sky", (!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
+  const hide = [set.features.myStylePage === false && "style", set.features.colourDrawer === false && "colours", set.features.addressBook === false && "addresses", set.features.myDevices === false && "devices", set.features.memberTrash === false && "trash", set.features.savedAll === false && "saved", set.features.myYear === false && "year", !pageOn("/account/venus", set.features, set.placeOff) && "venus", !pageOn("/account/closet", set.features, set.placeOff) && "closet", set.features.reminders === false && "reminders", set.features.skyLine === false && "sky", (!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
   const ts = await getTranslations("SignsIn");
   const first = (profile?.full_name ?? user.email ?? "").split(" ")[0];
   const venus = profile?.venus_sign as Sign | null;
@@ -27,7 +28,10 @@ export default async function AccountLayout({ children, params }: { children: Re
   const [tmv, tsav] = await Promise.all([getTranslations("MyVenus"), getTranslations("Saved")]);
   const [tsky, tcl, trm] = await Promise.all([getTranslations("SkyLine"), getTranslations("Closet"), getTranslations("Remind")]);
   const [tad, tdv, tbs] = await Promise.all([getTranslations("Addresses"), getTranslations("Devices"), getTranslations("Trash")]);
+  const [tms, tcd] = await Promise.all([getTranslations("MyStyle"), getTranslations("ColourDrawer")]);
   const heads = {
+    style: { title: tms("title"), lead: tms("lead") },
+    colours: { title: tcd("title"), lead: tcd("lead") },
     orders: { title: t("nav.orders"), lead: t("leads.orders") },
     readings: { title: t("nav.readings"), lead: t("leads.readings") },
     reports: { title: t("nav.reports"), lead: t("leads.reports") },
@@ -57,6 +61,7 @@ export default async function AccountLayout({ children, params }: { children: Re
         kicker={t("kicker")} hello={t("hello", { name: first })} name={first} venus={venus} venusIn={venus ? t("venusIn", { sign: ts(venus) }) : null} overview={t("nav.overview")} heads={heads}
         groups={{ home: t("groups.home"), sky: t("groups.sky"), texts: t("groups.texts"), shop: t("groups.shop"), people: t("groups.people"), me: t("groups.me") }}
       />
+      <PauseNote href={`/${locale}/account/settings#pause`} className="mt-6" />
       <div className="mt-7 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-[240px_1fr] lg:gap-16">
         <aside className="lg:sticky lg:top-[calc(var(--hov-header-h)+2rem)] lg:max-h-[calc(100vh-var(--hov-header-h)-3rem)] lg:self-start lg:overflow-y-auto lg:[scrollbar-width:thin]">
           <AccountNav hide={hide} />

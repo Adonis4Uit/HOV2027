@@ -53,12 +53,12 @@ Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = 
 - ✅ C28. ⭐ **La tua matrice in cinque frasi**: la versione corta, per chi non ha tempo, da salvare come immagine.
 
 **Account e HOV APP**
-- 🟡 C29. ⭐ **Il riassunto del lunedì via email**: cielo, carta e un capo per te, solo se lo chiedi.
-- 🟡 C30. **Continua sul computer**: un codice QR e riprendi da dove eri sul telefono.
-- 🟡 C31. ⭐ **Il mio stile in una pagina**: Venere, colori, taglie e tessuti preferiti in una scheda da mostrare in negozio o alla sarta.
+- ✅ C29. ⭐ **Il riassunto del lunedì via email**: cielo, carta e un capo per te, solo se lo chiedi.
+- ✅ C30. **Continua sul computer**: un codice QR e riprendi da dove eri sul telefono.
+- ✅ C31. ⭐ **Il mio stile in una pagina**: Venere, colori, taglie e tessuti preferiti in una scheda da mostrare in negozio o alla sarta.
 - ❔ C32. **Una riga al giorno**: diario minimo, una frase e un colore; a fine mese diventa una striscia da guardare.
-- 🟡 C33. **Nascondi per un po'**: pausa del profilo, degli avvisi e delle email per uno, tre o sei mesi, senza cancellare niente.
-- 🟡 C34. **Il mio cassetto dei colori**: salvi le tinte trovate sul sito e le riusi come filtro nello shop.
+- ✅ C33. **Nascondi per un po'**: pausa del profilo, degli avvisi e delle email per uno, tre o sei mesi, senza cancellare niente.
+- ✅ C34. **Il mio cassetto dei colori**: salvi le tinte trovate sul sito e le riusi come filtro nello shop.
 
 **Salotto, Journal e contenuti**
 - ❔ C35. ⭐ **Chiedi a Kajka**: le clienti mandano una domanda, ogni settimana una risposta scritta o a voce.

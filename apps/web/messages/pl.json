@@ -957,7 +957,9 @@
       "saved": "Zapisane",
       "addresses": "Moje adresy",
       "devices": "Moje urządzenia",
-      "trash": "Kosz"
+      "trash": "Kosz",
+      "style": "Mój styl",
+      "colours": "Moje kolory"
     },
     "planets": {
       "sun": "Słońce",
@@ -6890,6 +6892,18 @@
         "five": {
           "t": "Matryca w pięciu zdaniach",
           "s": "Ty, dar, miłość, pieniądze, ten rok."
+        },
+        "continue": {
+          "t": "Na komputer",
+          "s": "Strona idzie za Tobą na duży ekran."
+        },
+        "colours": {
+          "t": "Moje kolory",
+          "s": "Szuflada odcieni, które lubisz."
+        },
+        "my-style": {
+          "t": "Mój styl w jednej kartce",
+          "s": "Do sklepu i do krawcowej."
         }
       }
     },
@@ -20708,6 +20722,140 @@
         "money": "Pieniądze przychodzą znikąd i tam wracają. Załóż im kieszeń.",
         "year": "Ten rok nie ma planu i to jest plan."
       }
+    }
+  },
+  "MondayLetter": {
+    "title": "Poniedziałkowy list",
+    "settings": "Chcę dostawać poniedziałkowy list",
+    "settingsHint": "W poniedziałek rano: niebo tygodnia dzień po dniu, jedna karta i jedna rzecz dla Twojej Wenus. Wypisujesz się jednym dotknięciem.",
+    "bad": "Nie udało się zapisać. Spróbuj jeszcze raz."
+  },
+  "PauseMe": {
+    "title": "Schowaj mnie na chwilę",
+    "lead": "Czasem trzeba odpocząć także od mody. Wybierz, na jak długo: potem wszystko wraca samo, a skończyć możesz w każdej chwili.",
+    "stops": "Co milknie",
+    "stays": "Co zostaje",
+    "stopsList": {
+      "a": "Twój profil w społeczności: nikt go nie widzi",
+      "b": "Powiadomienia na telefonie i w koncie",
+      "c": "Listy domu i newsletter"
+    },
+    "staysList": {
+      "a": "Zamówienia i wszystko, co ich dotyczy",
+      "b": "Twoja szafa, notatki i Venus Points",
+      "c": "Wejście na konto, jak zawsze"
+    },
+    "howLong": "Na jak długo",
+    "months": "{n, plural, one {# miesiąc} few {# miesiące} other {# miesięcy}}",
+    "start": "Schowaj mnie do {day}",
+    "onT": "Odpoczywasz do {day}",
+    "onX": "Profil jest schowany, a powiadomienia i listy milczą. Tego dnia wszystko wróci samo.",
+    "end": "Wracam teraz",
+    "note": "Odpoczywasz do {day}. Profil jest schowany, powiadomienia milczą.",
+    "bad": "Nie udało się. Spróbuj jeszcze raz za chwilę."
+  },
+  "HandOff": {
+    "title": "Kontynuuj na komputerze",
+    "lead": "Zaczęłaś na telefonie, a chcesz zobaczyć większe? Strona przejdzie za Tobą, bez logowania.",
+    "open": "Otwórz stronę z kodem",
+    "toPc": "Z telefonu na komputer",
+    "steps": {
+      "a": "Weź telefon i otwórz aparat.",
+      "b": "Skieruj go na ten kod i dotknij linku, który się pojawi.",
+      "c": "Wybierz stronę na telefonie. Tutaj otworzy się sama."
+    },
+    "life": "Kod działa piętnaście minut i tylko na tym ekranie.",
+    "coming": "Już idzie…",
+    "old": "Ten kod już wygasł.",
+    "bad": "Kod nie dotarł.",
+    "again": "Pokaż nowy",
+    "toPhone": "Z komputera na telefon",
+    "toPhoneX": "Wybierz jedną z ostatnich stron i sfotografuj kod: otworzy się na telefonie.",
+    "pick": "Która strona",
+    "chooseT": "Co wysłać na komputer?",
+    "chooseX": "To strony, które oglądałaś ostatnio. Dotknij jednej.",
+    "sentT": "Zobacz na komputerze",
+    "sentX": "Strona otwiera się na dużym ekranie.",
+    "send": "Wyślij",
+    "sent": "Wysłane",
+    "sendBad": "Ten kod już wygasł. Pokaż nowy na komputerze i sfotografuj go jeszcze raz.",
+    "phone": {
+      "a": "Otwórz na komputerze ten adres.",
+      "b": "Skieruj aparat telefonu na kod, który się pokaże.",
+      "c": "Wybierz stronę: na komputerze otworzy się sama."
+    },
+    "mine": "Twoje ostatnie strony",
+    "mineX": "Możesz też wysłać link sobie, na przykład w wiadomości.",
+    "share": "Wyślij link",
+    "copied": "Link skopiowany.",
+    "noneT": "Nie ma jeszcze ostatnich stron",
+    "noneX": "Rzeczy, które oglądasz w sklepie, pojawią się tutaj same. Pozostałe strony pamiętamy tylko za Twoją zgodą na preferencje w ustawieniach cookies.",
+    "noneGo": "Zacznij oglądać"
+  },
+  "ColourDrawer": {
+    "title": "Moja szuflada z kolorami",
+    "lead": "Kolory, które spodobały Ci się na stronie. Odkładasz je małym plusem, a w sklepie szukasz rzeczy w podobnych odcieniach.",
+    "place": "Wenus: {sign}",
+    "keep": "Odłóż kolor: {name}",
+    "kept": "{name} jest w szufladzie. Wyjmij",
+    "toDrawer": "Do mojej szuflady",
+    "inDrawer": "W mojej szufladzie",
+    "from": "{place}",
+    "shop": "Rzeczy w tym odcieniu",
+    "rename": "Zmień nazwę",
+    "remove": "Usuń",
+    "name": "Nazwa",
+    "namePh": "Na przykład: płaszcz mojej mamy",
+    "save": "Zapisz",
+    "empty": "Szuflada jest jeszcze pusta",
+    "emptyX": "Na stronie każdego znaku Wenus i przy każdej rzeczy kolory mają mały plus. Dotknij go, a kolor trafi tutaj.",
+    "toVenus": "Kolory znaków Wenus",
+    "toScan": "Kolory mojej twarzy",
+    "own": "Dodaj własny kolor",
+    "ownX": "Kolor ściany, szminki, ulubionego swetra. Wybierz go i nadaj mu imię.",
+    "colour": "Kolor",
+    "add": "Do szuflady",
+    "filter": "Moje kolory",
+    "clear": "Usuń filtr kolorów"
+  },
+  "MyStyle": {
+    "title": "Mój styl na jednej stronie",
+    "lead": "Rozmiary, tkaniny i kolory na jednej kartce. Pokaż ją w sklepie, zanieś krawcowej albo wyślij komuś, kto szuka dla Ciebie prezentu.",
+    "noName": "Mój styl",
+    "venusIn": "Wenus w znaku {sign}",
+    "sizes": "Rozmiary",
+    "noSizes": "Jeszcze nic nie wpisałaś.",
+    "size": "Ubrania",
+    "sizePh": "38, M",
+    "shoe": "Buty",
+    "shoePh": "38",
+    "yes": "Lubię na sobie",
+    "no": "Tego nie noszę",
+    "note": "Warto wiedzieć",
+    "noteL": "Notatka dla krawcowej albo sprzedawczyni",
+    "notePh": "Na przykład: rękawy zawsze o dwa centymetry krótsze",
+    "show": "Pokaż na całym ekranie",
+    "picture": "Zapisz jako obrazek",
+    "edit": "Zmień",
+    "saved": "Zapisane",
+    "fill": "Uzupełnij swoją kartkę",
+    "fillX": "Wpisz tylko to, co chcesz pokazać. Wymiary i kolory przychodzą z Twojego konta.",
+    "fromVenus": "Dopóki nic nie wybierzesz, pokazujemy tkaniny Twojej Wenus.",
+    "hideName": "Nie pokazuj mojego imienia",
+    "save": "Zapisz",
+    "cancel": "Zostaw jak było",
+    "toSizes": "Moje wymiary",
+    "toColours": "Moja szuflada z kolorami",
+    "toVenus": "Oblicz moją Wenus",
+    "close": "Zamknij",
+    "m": {
+      "height": "Wzrost",
+      "shoulders": "Ramiona",
+      "bust": "Biust",
+      "waist": "Talia",
+      "hips": "Biodra",
+      "inseam": "Wewnętrzna długość nogi",
+      "foot": "Długość stopy"
     }
   }
 }

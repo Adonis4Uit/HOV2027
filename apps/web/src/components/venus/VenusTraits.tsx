@@ -1,4 +1,5 @@
 "use client";
+import { KeepColour } from "@/components/mine/KeepColour";
 import { lightImg } from "@/lib/light-img";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
@@ -18,8 +19,8 @@ export type TraitPartKey = "palette" | "fabrics" | "silhouette";
  * The same block on the page of the sign, under the passport and in the HOV APP (owner's request 22/12). Texts, colours and
  * pictures come from Admin › Venus features. `parts` lets a page place the three parts where it wants.
  */
-export function VenusTraits({ traits, parts = ["palette", "fabrics", "silhouette"], anchors, app, className }: { traits: LocalTraits; parts?: TraitPartKey[]; anchors?: boolean; app?: boolean; className?: string }) {
-  const t = useTranslations("Traits");
+export function VenusTraits({ from, traits, parts = ["palette", "fabrics", "silhouette"], anchors, app, className }: { /** The sign, for the drawer of colours. */ from?: string; traits: LocalTraits; parts?: TraitPartKey[]; anchors?: boolean; app?: boolean; className?: string }) {
+  const t = useTranslations("Traits"), tk = useTranslations("ColourDrawer");
   const notice = useNotice();
   const [copied, setCopied] = useState<number | null>(null);
   const [stage, setStage] = useState<number | null>(null), cloth3d = useFeature("fabric3d");
@@ -42,7 +43,8 @@ export function VenusTraits({ traits, parts = ["palette", "fabrics", "silhouette
           {traits.quote && <p className="mt-4 max-w-2xl font-display text-xl leading-snug italic">{traits.quote}</p>}
           <ul className={cn("mt-8 grid grid-cols-3 gap-x-3 gap-y-5", !app && "md:grid-cols-6 md:gap-x-5")}>
             {traits.colours.map((c, i) => (
-              <li key={i}>
+              <li key={i} className="relative">
+                {!c.img && !c.fx && <KeepColour hex={c.hex} name={c.name || c.hex} from={from ? tk("place", { sign: from }) : undefined} className="absolute top-1 right-1 z-10" />}
                 <button type="button" onClick={() => void copy(c.hex, i)} title={c.hex} className="group block w-full text-left">
                   <span className={cn("block aspect-[3/4] rounded-[12px] border transition-transform duration-500 group-hover:-translate-y-1.5", line)} style={swatchStyle(c)} />
                   <span className="mt-2 block text-[13px] leading-tight md:text-sm">{c.name || c.hex}</span>

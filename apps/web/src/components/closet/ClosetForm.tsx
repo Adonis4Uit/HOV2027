@@ -1,5 +1,7 @@
 "use client";
 // My wardrobe › the form of one piece: type, colours (basic, own palette, every colour), fabric, season, occasions; everything can also be written by hand.
+import { useMyColours } from "@/lib/my-colours";
+import { useFeature } from "@/components/ui/SiteUi";
 import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -32,6 +34,7 @@ export function ClosetForm({ start, user, used, busy, msg, setMsg, onSave, onCan
   const [d, setD] = useState<Draft>(() => ({ ...start, seasons: allYear(start.seasons) ? [...SEASONS] : start.seasons })), put = (x: Partial<Draft>) => setD((o) => ({ ...o, ...x }));
   const [ownType, setOwnType] = useState(!!start.type && !CLOSET_TYPES[start.kind].includes(start.type)), [ownOcc, setOwnOcc] = useState(start.occasions.some((o) => !known(o))), [occText, setOccText] = useState(start.occasions.filter((o) => !known(o)).join(", "));
   const [pal, setPal] = useState<string[]>([]), [pick, setPick] = useState(false), [tidy, setTidy] = useState(false), [three, setThree] = useState(false);
+  const td = useTranslations("ColourDrawer"), drawerOn = useFeature("colourDrawer"), kept = useMyColours().items, drawer = drawerOn ? (kept ?? []).map((x) => x.data).filter((c) => !SWATCHES.includes(c.hex) && !pal.includes(c.hex)).slice(0, 24) : [];
   useEffect(() => { void supabaseBrowser().from("profiles").select("palette" as "id").eq("id", user.id).maybeSingle().then(({ data }) => setPal([...new Set([...((data as { palette?: string[] } | null)?.palette ?? []), ...used])].filter((c) => HEX.test(c) && !SWATCHES.includes(c)).slice(0, 24))); }, [user.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const keepPal = async (next: string[]) => { const old = pal; setPal(next); const { error } = await supabaseBrowser().from("profiles").update({ palette: next } as never).eq("id", user.id); if (error) { setPal(old); setMsg(t("err")); } };
   const hue = (c: string) => hues[hueIndex(c)] ?? c;
@@ -72,6 +75,7 @@ export function ClosetForm({ start, user, used, busy, msg, setMsg, onSave, onCan
         {three && d.colors.length >= 3 && <p role="status" className="mt-2 text-[14px] text-[#7A1E4E] dark:text-[#E8A9C4]">{t("threeAlready")}</p>}
         <p className="mt-5 text-[14px] opacity-70">{t("ready")}</p>
         <div className="mt-2 flex flex-wrap gap-2">{SWATCHES.map((c) => dot(c, () => colour(c), hue(c)))}</div>
+        {drawer.length > 0 && <><p className="mt-5 text-[14px] opacity-70">{td("title")}</p><div className="mt-2 flex flex-wrap gap-2.5">{drawer.map((c) => dot(c.hex, () => colour(c.hex), c.name))}</div></>}
         <div className="mt-5 flex items-end justify-between gap-3"><p className="text-[14px] opacity-70">{t("myPalette")}</p>{pal.length > 0 && <button type="button" aria-pressed={tidy} onClick={() => setTidy(!tidy)} className="-my-2 min-h-11 text-[14px] underline underline-offset-4">{tidy ? t("tidyDone") : t("tidy")}</button>}</div>
         {pal.length ? <div className="mt-2 flex flex-wrap gap-2.5">{pal.map((c) => (tidy ? dot(c, () => void keepPal(pal.filter((x) => x !== c)), t("remove", { name: hue(c) }), true) : dot(c, () => colour(c), hue(c))))}</div> : null}
         <p className={hint}>{pal.length ? (tidy ? t("tidyHint") : t("myPaletteHint")) : t("paletteEmpty")}</p>

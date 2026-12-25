@@ -51,7 +51,7 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("signature")}</p>
         <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--app-ink)]/85">{tst(`${s}.signature`)}</p>
       </div>
-      <VenusTraits app traits={localTraits(venusTraits, s, locale)} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5" />
+      <VenusTraits app from={signs[s]} traits={localTraits(venusTraits, s, locale)} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5" />
       {features.signGem !== false && <SignGem sign={s} stones={Object.fromEntries(SIGNS.map((x) => [x, tr(`${x}.stone`)]))} signs={signs} signsIn={signsIn} labels={scenes.raw("gem") as never} shop className="-mx-1 !px-0" />}
       <LooksDoor app sign={s} looks={pageOn("/hovapp/venus/looks", features)} beauty={pageOn("/hovapp/venus/beauty", features)} />
       <VenusVisit sign={s} signIn={signsIn[s] ?? s} />

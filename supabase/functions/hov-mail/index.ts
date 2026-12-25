@@ -295,6 +295,22 @@ async function onEvent(event: string, ref: string) {
       vars: { name: p.full_name, gender: p.gender, url: `${SITE}/${locale}/shop?bag=1`, newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces } } });
   }
 
+  // Monday morning (monday_tick): the sky of the week and the card are written by the site, the piece is chosen here for her Venus.
+  if (kind === "monday_letter") {
+    const { data: p } = await db.from("profiles").select("email, locale, full_name, gender, venus_sign, monday_letter, blocked").eq("id", ref).maybeSingle();
+    if (!p?.email || !p.monday_letter || p.blocked) throw new Error("not_subscribed");
+    const locale = pickLocale(p.locale);
+    const res = await fetch(`${SITE}/api/monday?l=${locale}`), monday = res.ok ? ((await res.json()) as NonNullable<MailVars["monday"]>) : null;
+    if (!monday?.days?.length) throw new Error("no_week");
+    const { data: list } = await db.from("products").select("*").eq("status", "available").order("created_at", { ascending: false }).limit(60);
+    const open = ((list ?? []) as PieceRow[]).filter((x) => !x.velvet), mine = open.filter((x) => ((x.venus as string[] | null) ?? []).includes(p.venus_sign ?? "")), from = mine.length ? mine : open;
+    // Another piece every week, the same for everybody of her sign.
+    const x = from.length ? from[Math.floor(Date.now() / 604_800_000) % from.length]! : null;
+    const pieces = x ? [{ title: said(x, "title", locale), meta: [x.year, said(x, "origin", locale), money(priceNow(x), "PLN", locale)].filter(Boolean).join(" · "), image: abs((x.images as string[] | null)?.[0] ?? `/media/products/${x.slug}.jpg`) ?? "", href: `${SITE}/${locale}/shop/${x.slug}` }] : [];
+    return send({ kind, to: p.email, locale, ref, headers: { "List-Unsubscribe": `<${SITE}/${locale}/account/settings#monday>, <mailto:hov@houseofvenus.pl?subject=monday%20letter%20off>` },
+      vars: { name: p.full_name, gender: p.gender, monday, newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces } } });
+  }
+
   // A Letter of a group (Admin › Groups and Letters): one row of the queue, one e-mail. letter_tick decides how many and when.
   if (kind === "house_letter") {
     const { data: q } = await db.from("house_letter_queue").select("id, letter_id, email, locale, token").eq("id", Number(ref)).maybeSingle();

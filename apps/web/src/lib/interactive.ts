@@ -157,6 +157,11 @@ waxSeal|3d|type save|shop|gifts#seal app-play#seal
 scanLive|tool|camera|shop|app-scan
 scanCouple|tool|camera|shop|app-scan
 closet|tool|login choose|account|acc-closet app-closet
+myStylePage|tool|login choose type save|account|acc-style app-my-style
+colourDrawer|tool|tap choose save|account|acc-colours app-colours
+handOff|tool|tap choose|account|continue app-continue
+pauseMe|tool|login choose|account|acc-settings
+mondayLetter|tool|login choose|account|acc-settings
 aura|motion|auto login|account|account-area app-me
 venusPortal|3d|auto login|account|account
 passportBook|3d|drag login|account|acc-passports app app-me

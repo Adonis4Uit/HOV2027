@@ -957,7 +957,9 @@
       "saved": "Salvati",
       "addresses": "I miei indirizzi",
       "devices": "I miei dispositivi",
-      "trash": "Il cestino"
+      "trash": "Il cestino",
+      "style": "Il mio stile",
+      "colours": "I miei colori"
     },
     "planets": {
       "sun": "Sole",
@@ -6890,6 +6892,18 @@
         "five": {
           "t": "La matrice in cinque frasi",
           "s": "Tu, il dono, l'amore, i soldi, quest'anno."
+        },
+        "continue": {
+          "t": "Sul computer",
+          "s": "La pagina ti segue sullo schermo grande."
+        },
+        "colours": {
+          "t": "I miei colori",
+          "s": "Un cassetto con le tinte che ti piacciono."
+        },
+        "my-style": {
+          "t": "Il mio stile in un foglio",
+          "s": "Per il negozio e per la sarta."
         }
       }
     },
@@ -20708,6 +20722,140 @@
         "money": "I soldi arrivano dal nulla e ci tornano. Cuci loro una tasca.",
         "year": "Quest'anno non ha un piano, e questo è il piano."
       }
+    }
+  },
+  "MondayLetter": {
+    "title": "La lettera del lunedì",
+    "settings": "Mandami la lettera del lunedì",
+    "settingsHint": "Il lunedì mattina: il cielo della settimana giorno per giorno, una carta e un capo per la tua Venere. Ti cancelli con un tocco.",
+    "bad": "Non si è salvato. Riprova."
+  },
+  "PauseMe": {
+    "title": "Nascondi per un po'",
+    "lead": "Ogni tanto serve una pausa, anche dalla moda. Scegli per quanto: poi torna tutto da solo, e puoi finirla quando vuoi.",
+    "stops": "Che cosa tace",
+    "stays": "Che cosa resta",
+    "stopsList": {
+      "a": "Il tuo profilo nella community: non lo vede nessuno",
+      "b": "Gli avvisi sul telefono e nell'account",
+      "c": "Le lettere della casa e la newsletter"
+    },
+    "staysList": {
+      "a": "Gli ordini e tutto quello che li riguarda",
+      "b": "Il tuo armadio, le note e i Venus Points",
+      "c": "L'accesso all'account, come sempre"
+    },
+    "howLong": "Per quanto tempo",
+    "months": "{n, plural, one {# mese} other {# mesi}}",
+    "start": "Nascondimi fino al {day}",
+    "onT": "Sei in pausa fino al {day}",
+    "onX": "Il profilo è nascosto, avvisi e lettere tacciono. Quel giorno torna tutto da solo.",
+    "end": "Torno adesso",
+    "note": "Sei in pausa fino al {day}. Il profilo è nascosto, gli avvisi tacciono.",
+    "bad": "Non ha funzionato. Riprova fra un momento."
+  },
+  "HandOff": {
+    "title": "Continua sul computer",
+    "lead": "Hai cominciato sul telefono e vuoi vederlo più grande? La pagina ti segue, senza accedere.",
+    "open": "Apri la pagina con il codice",
+    "toPc": "Dal telefono al computer",
+    "steps": {
+      "a": "Prendi il telefono e apri la fotocamera.",
+      "b": "Inquadra questo codice e tocca il link che compare.",
+      "c": "Scegli la pagina sul telefono. Qui si apre da sola."
+    },
+    "life": "Il codice vale quindici minuti e solo su questo schermo.",
+    "coming": "Arriva…",
+    "old": "Questo codice è scaduto.",
+    "bad": "Il codice non è arrivato.",
+    "again": "Mostrane uno nuovo",
+    "toPhone": "Dal computer al telefono",
+    "toPhoneX": "Scegli una delle ultime pagine e inquadra il codice: si apre sul telefono.",
+    "pick": "Quale pagina",
+    "chooseT": "Che cosa mandiamo al computer?",
+    "chooseX": "Sono le ultime pagine che hai guardato. Toccane una.",
+    "sentT": "Guarda il computer",
+    "sentX": "La pagina si sta aprendo sullo schermo grande.",
+    "send": "Manda",
+    "sent": "Mandata",
+    "sendBad": "Questo codice è scaduto. Mostrane uno nuovo sul computer e inquadralo di nuovo.",
+    "phone": {
+      "a": "Apri questo indirizzo sul computer.",
+      "b": "Inquadra con la fotocamera del telefono il codice che compare.",
+      "c": "Scegli la pagina: sul computer si apre da sola."
+    },
+    "mine": "Le tue ultime pagine",
+    "mineX": "Puoi anche mandarti il link, per esempio in un messaggio.",
+    "share": "Manda il link",
+    "copied": "Link copiato.",
+    "noneT": "Non ci sono ancora ultime pagine",
+    "noneX": "I capi che guardi nel negozio compariranno qui da soli. Le altre pagine le ricordiamo solo con il tuo sì alle preferenze, nelle impostazioni dei cookie.",
+    "noneGo": "Comincia a guardare"
+  },
+  "ColourDrawer": {
+    "title": "Il mio cassetto dei colori",
+    "lead": "I colori che ti sono piaciuti sul sito. Li metti da parte con il piccolo più, e nel negozio cerchi capi in tinte simili.",
+    "place": "Venere: {sign}",
+    "keep": "Metti da parte il colore: {name}",
+    "kept": "{name} è nel cassetto. Toglilo",
+    "toDrawer": "Nel mio cassetto",
+    "inDrawer": "È nel mio cassetto",
+    "from": "{place}",
+    "shop": "Capi in questa tinta",
+    "rename": "Cambia nome",
+    "remove": "Togli",
+    "name": "Nome",
+    "namePh": "Per esempio: il cappotto di mia madre",
+    "save": "Salva",
+    "empty": "Il cassetto è ancora vuoto",
+    "emptyX": "Nella pagina di ogni segno di Venere e accanto a ogni capo i colori hanno un piccolo più. Toccalo e il colore arriva qui.",
+    "toVenus": "I colori dei segni di Venere",
+    "toScan": "I colori del mio viso",
+    "own": "Aggiungi un colore tuo",
+    "ownX": "Il colore di una parete, di un rossetto, del maglione preferito. Sceglilo e dagli un nome.",
+    "colour": "Colore",
+    "add": "Nel cassetto",
+    "filter": "I miei colori",
+    "clear": "Togli il filtro dei colori"
+  },
+  "MyStyle": {
+    "title": "Il mio stile in una pagina",
+    "lead": "Taglie, tessuti e colori in un solo foglio. Mostralo in negozio, portalo alla sarta o mandalo a chi cerca un regalo per te.",
+    "noName": "Il mio stile",
+    "venusIn": "Venere in {sign}",
+    "sizes": "Taglie",
+    "noSizes": "Non hai ancora scritto niente.",
+    "size": "Abiti",
+    "sizePh": "42, M",
+    "shoe": "Scarpe",
+    "shoePh": "38",
+    "yes": "Mi piace addosso",
+    "no": "Non lo porto",
+    "note": "Da sapere",
+    "noteL": "Una nota per la sarta o la commessa",
+    "notePh": "Per esempio: le maniche sempre due centimetri più corte",
+    "show": "Mostra a tutto schermo",
+    "picture": "Salva come immagine",
+    "edit": "Modifica",
+    "saved": "Salvato",
+    "fill": "Completa il tuo foglio",
+    "fillX": "Scrivi solo quello che vuoi mostrare. Misure e colori arrivano dal tuo account.",
+    "fromVenus": "Finché non scegli, mostriamo i tessuti della tua Venere.",
+    "hideName": "Non mostrare il mio nome",
+    "save": "Salva",
+    "cancel": "Lascia com'era",
+    "toSizes": "Le mie misure",
+    "toColours": "Il mio cassetto dei colori",
+    "toVenus": "Calcola la mia Venere",
+    "close": "Chiudi",
+    "m": {
+      "height": "Altezza",
+      "shoulders": "Spalle",
+      "bust": "Seno",
+      "waist": "Vita",
+      "hips": "Fianchi",
+      "inseam": "Interno gamba",
+      "foot": "Lunghezza del piede"
     }
   }
 }

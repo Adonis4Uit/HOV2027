@@ -503,7 +503,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                 </div>
               </div>
 
-              {traits?.[venus] && <VenusTraits traits={traits[venus]} anchors className="col-span-12 min-w-0 border-t border-hairline pt-12" />}
+              {traits?.[venus] && <VenusTraits from={signs[venus]} traits={traits[venus]} anchors className="col-span-12 min-w-0 border-t border-hairline pt-12" />}
 
               <div className="col-span-12 grid gap-10 border-t border-hairline pt-12 md:grid-cols-12">
                 {spheres && <ElementSpheres scores={chart.elementScores} names={elements} label={t("result.elementTitle")} className="md:col-span-12" />}

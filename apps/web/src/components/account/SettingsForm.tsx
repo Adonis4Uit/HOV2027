@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { saveSettings, setMyTheme } from "@/lib/actions/account";
 import { useTheme } from "next-themes";
 import { useEffect } from "react";
+import { MondayChoice } from "@/components/mine/MondayAndPause";
 import { BagReminderChoice } from "@/components/bag/BagKeep";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
@@ -89,6 +90,7 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
           <span>{t("venusAlerts")}<span className="mt-1 block text-xs text-muted">{t("venusAlertsHint")}</span></span>
         </label>
         <BagReminderChoice />
+        <MondayChoice className="md:col-span-2" />
         <fieldset className="md:col-span-2">
           <legend className={labelClass}>{t("notify")}</legend>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">

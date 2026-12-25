@@ -30,6 +30,8 @@ export const KINDS = [
   "venus_match",
   // One letter for a bag left alone (only after the member's yes)
   "bag_reminder",
+  // Monday morning: the sky of the week, a card and a piece (only for those who asked)
+  "monday_letter",
   // Withdrawal from the contract received (the «Withdraw here» button): receipt on a durable medium
   "withdrawal_received",
   // Campaign layout (sent from Resend Broadcasts or Brevo)
@@ -41,7 +43,7 @@ export type Kind = (typeof KINDS)[number];
 
 export const GROUPS: { id: "account" | "house" | "campaign"; kinds: Kind[] }[] = [
   { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice", "account_join_code", "account_joined"] },
-  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "bag_reminder", "withdrawal_received"] },
+  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "bag_reminder", "monday_letter", "withdrawal_received"] },
   { id: "campaign", kinds: ["house_letter", "newsletter"] },
 ];
 
@@ -78,6 +80,8 @@ export type MailVars = {
   withdrawal?: { number: string; kind: string; ref?: string | null; items?: string | null; date: string };
   /** A Letter to a group: written in Admin › Groups and Letters. The text is plain, an empty line makes a paragraph. */
   letter?: { title: string; text: string; button?: string; image?: string | null };
+  /** The Monday letter: one sentence a day, and the card of the week. Written by the site (/api/monday). */
+  monday?: { days: { d: string; say: string }[]; card?: { name: string; image: string; text: string } | null };
   newsletter?: { kicker: string; title: string; italic: string; text: string; button: string; href: string; pieces?: { title: string; meta: string; image: string; href: string }[] };
 };
 
@@ -298,6 +302,11 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     en: (v) => ({ subject: `Waiting in your bag: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "The one short note you asked us for.", kicker: "Your bag", title: "Something", italic: "is waiting for you.", text: `${cap(hi(v, "en"))}you left ${(v.newsletter?.pieces?.length ?? 1) > 1 ? "some 1 of 1 pieces" : "a 1 of 1 piece"} in your bag. We do not keep them aside for good, so if one of them is yours, come back to it. If not, all is well: this is the only letter about it.`, button: "Back to my bag", small: `We write because the reminder is ticked in your bag. <a href="${esc(`${SITE}/en/account/settings#bag`)}">Turn it off</a> and we delete the saved bag.` }),
     it: (v) => ({ subject: `Ti aspetta nella borsa: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "L'unica email breve che ci hai chiesto.", kicker: "La tua borsa", title: "Qualcosa", italic: "ti aspetta.", text: `${cap(hi(v, "it"))}nella tua borsa ${(v.newsletter?.pieces?.length ?? 1) > 1 ? "sono rimasti dei capi" : "è rimasto un capo"} 1 of 1. Non li teniamo da parte per sempre, quindi se uno è il tuo conviene tornare. Se no, va bene così: è l'unica email che ti mandiamo su questa borsa.`, button: "Torna alla borsa", small: `Ti scriviamo perché nella borsa è attivo il promemoria. <a href="${esc(`${SITE}/it/account/settings#bag`)}">Spegnilo</a> e cancelliamo la borsa salvata.` }),
   },
+  monday_letter: {
+    pl: (v) => ({ subject: `Twój tydzień na niebie: ${v.monday?.days?.[0]?.say ?? ""}`, pre: "Siedem zdań o niebie, jedna karta, jedna rzecz.", kicker: "Poniedziałek", title: "Dobrego", italic: "tygodnia.", text: `${cap(hi(v, "pl"))}oto siedem dni, zdanie po zdaniu. Czyta się w minutę.`, button: "Zobacz niebo dzisiaj", small: `Ten list przychodzi w poniedziałek rano, bo włączono go w ustawieniach konta. <a href="${esc(`${SITE}/pl/account/settings#monday`)}">Wyłącz go</a>.` }),
+    en: (v) => ({ subject: `Your week in the sky: ${v.monday?.days?.[0]?.say ?? ""}`, pre: "Seven lines about the sky, one card, one piece.", kicker: "Monday", title: "Have a good", italic: "week.", text: `${cap(hi(v, "en"))}here are your seven days, one line each. It takes a minute to read.`, button: "See the sky today", small: `This letter comes on Monday morning because it is switched on in your account settings. <a href="${esc(`${SITE}/en/account/settings#monday`)}">Turn it off</a>.` }),
+    it: (v) => ({ subject: `La tua settimana nel cielo: ${v.monday?.days?.[0]?.say ?? ""}`, pre: "Sette frasi sul cielo, una carta, un capo.", kicker: "Lunedì", title: "Buona", italic: "settimana.", text: `${cap(hi(v, "it"))}ecco i tuoi sette giorni, una frase per ciascuno. Si legge in un minuto.`, button: "Guarda il cielo di oggi", small: `Questa lettera arriva il lunedì mattina perché è accesa nelle impostazioni dell'account. <a href="${esc(`${SITE}/it/account/settings#monday`)}">Spegnila</a>.` }),
+  },
   app_order_paid: {
     pl: (v) => ({ subject: `HOV APP · ${appWhat(v, "pl")} aktywne`, pre: "Płatność dotarła: wszystko jest już na twoim koncie.", kicker: `HOV APP · zamówienie A-${v.app?.number}`, title: "Aktywne", italic: "na twoim koncie.", text: `${cap(hi(v, "pl"))}płatność dotarła. <b>${appWhat(v, "pl")}</b> ${v.app?.kind === "credits" ? "czekają" : "czeka"} na twoim koncie.${appExtra(v, "pl")}`, button: "Otwórz HOV APP", small: `Kwota: ${money(v.app?.amount ?? 0, "PLN", "pl")}. Kredyty otwierają Matrycę, duże rozkłady i stylizację pary; z Premium wszystko jest otwarte.` }),
     en: (v) => ({ subject: `HOV APP · ${appWhat(v, "en")} active`, pre: "Your payment arrived: everything is on your account.", kicker: `HOV APP · order A-${v.app?.number}`, title: "Active", italic: "on your account.", text: `${cap(hi(v, "en"))}your payment has arrived. <b>${appWhat(v, "en")}</b> ${v.app?.kind === "credits" ? "are" : "is"} on your account now.${appExtra(v, "en")}`, button: "Open the HOV APP", small: `Amount: ${money(v.app?.amount ?? 0, "PLN", "en")}. Credits open the Matrix, the large spreads and the couple styling; with Premium everything is open.` }),
@@ -360,7 +369,7 @@ function defaultHref(kind: Kind, l: Locale, site: string): string {
   const m: Partial<Record<Kind, string>> = {
     welcome: "/calculator", newsletter_welcome: "/shop", order_delivered: "/shop", order_cancelled: "/shop",
     order_reserved: "/account/orders", order_paid: "/account/orders", order_shipped: "/account/orders",
-    reading_received: "/account/readings", reading_ready: "/account/readings", app_order_paid: "/hovapp/me", venus_match: "/shop", withdrawal_received: "/account/orders", password_changed: "/account", security_notice: "/account",
+    reading_received: "/account/readings", reading_ready: "/account/readings", app_order_paid: "/hovapp/me", venus_match: "/shop", monday_letter: "/astrology/one-line", withdrawal_received: "/account/orders", password_changed: "/account", security_notice: "/account",
   };
   return `${site}/${l}${m[kind] ?? "/account"}`;
 }
@@ -510,6 +519,16 @@ ${inner}
 </html>`;
 }
 
+/** The seven days in a quiet list, then the card of the week with its picture. */
+function mondayBlock(p: Palette, v: MailVars, l: Locale): string {
+  const m = v.monday;
+  if (!m?.days?.length) return "";
+  const days = m.days.map((x) => `<tr><td class="stack" align="left" valign="top" width="130" style="text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid ${p.line};font:400 14px/1.5 ${SANS};color:${p.muted};">${esc(x.d)}</td><td align="left" valign="top" style="text-align:left;padding:12px 0;border-bottom:1px solid ${p.line};font:400 18px/1.4 ${SERIF};color:${p.ink};">${esc(x.say)}</td></tr>`).join("");
+  const lb = { pl: "Karta tygodnia", en: "The card of the week", it: "La carta della settimana" }[l];
+  const card = m.card ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:34px 0 0;background:${p.soft};"><tr><td width="132" valign="top" style="padding:18px 0 18px 18px;"><img src="${esc(m.card.image)}" width="114" alt="" style="display:block;width:114px;height:auto;border:0;border-radius:8px;"></td><td align="left" valign="middle" style="text-align:left;padding:18px;"><div style="font:400 13px/1.4 ${SANS};color:${p.muted};">${lb}</div><div style="margin:6px 0 0;font:400 25px/1.15 ${SERIF};color:${p.ink};">${esc(m.card.name)}</div><div style="margin:8px 0 0;font:400 14px/1.65 ${SANS};color:${p.text};">${esc(m.card.text)}</div></td></tr></table>` : "";
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:30px 0 0;">${days}</table>${card}`;
+}
+
 // ————————————————————————————————————————————————————————— render
 
 export type Rendered = { subject: string; html: string; text: string; preheader: string };
@@ -538,7 +557,8 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
     const lb = { pl: ["Numer", "Zamówienie", "Dotyczy", "Data"], en: ["Number", "Order", "Concerns", "Date"], it: ["Numero", "Ordine", "Riguarda", "Data"] }[locale];
     extra += `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;">${line(lb[0]!, w.number)}${w.ref ? line(lb[1]!, w.ref) : ""}${w.items ? line(lb[2]!, w.items) : ""}${line(lb[3]!, w.date)}</table>`;
   }
-  if (kind === "newsletter" || kind === "venus_match" || kind === "bag_reminder" || (kind === "house_letter" && vars.newsletter?.pieces?.length)) extra += piecesGrid(p, vars);
+  if (kind === "monday_letter") extra += mondayBlock(p, vars, locale);
+  if (kind === "newsletter" || kind === "venus_match" || kind === "bag_reminder" || ((kind === "house_letter" || kind === "monday_letter") && vars.newsletter?.pieces?.length)) extra += piecesGrid(p, vars);
   const auth = ["signup", "invite", "magiclink", "recovery", "email_change_new", "email_change_current"].includes(kind);
 
   const kicker = `<div style="font:500 10px/1 ${SANS};letter-spacing:4px;text-transform:uppercase;color:${p.gold};">${esc(c.kicker)}</div>`;
@@ -559,6 +579,7 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
     kind === "house_letter" ? (vars.letter?.text ?? "").trim() : c.text.replace(/<[^>]+>/g, ""),
     c.button ? `\n${c.button}: ${href}` : "",
     vars.token && (kind === "reauthentication" || kind === "account_join_code") ? `\n${L.code}: ${vars.token}` : "",
+    kind === "monday_letter" && vars.monday ? `\n${vars.monday.days.map((x) => `${x.d}: ${x.say}`).join("\n")}${vars.monday.card ? `\n\n${vars.monday.card.name}. ${vars.monday.card.text}` : ""}` : "",
     vars.order ? `\n${vars.order.items.map((i) => `· ${i.title} — ${money(i.price, vars.order!.currency, locale)}`).join("\n")}\n${L.total}: ${money(vars.order.total, vars.order.currency, locale)}` : "",
     c.small ? `\n${c.small.replace(/<[^>]+>/g, "")}` : "",
     "\n— House of Venus · houseofvenus.pl",
@@ -578,7 +599,13 @@ export function sampleVars(kind: Kind, l: Locale, site = SITE, gender: MailVars[
       bank: { holder: "House of Venus", iban: "PL00 0000 0000 0000 0000 0000 0000", note: "" },
     };
   if (kind.startsWith("reading_")) base.reading = { number: 207, kind: "complete", price: 299, currency: "PLN" };
-  if (kind === "venus_match" || kind === "bag_reminder") base.newsletter = { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces: [{ title: "Silk Corset Gown", meta: "1987 · Paris · 4 200 zł", image: `${site}/media/products/1987-silk-corset-gown.jpg`, href: `${site}/${l}/shop/1987-silk-corset-gown` }] };
+  if (kind === "venus_match" || kind === "bag_reminder" || kind === "monday_letter") base.newsletter = { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces: [{ title: "Silk Corset Gown", meta: "1987 · Paris · 4 200 zł", image: `${site}/media/products/1987-silk-corset-gown.jpg`, href: `${site}/${l}/shop/1987-silk-corset-gown` }] };
+  if (kind === "monday_letter") {
+    base.monday = {
+      days: ({ pl: [["poniedziałek", "Dobry dzień na jedno trudne zdanie."], ["wtorek", "Zjedz coś ciepłego i nie spiesz się."], ["środa", "Kolor przy twarzy robi dziś więcej niż makijaż."]], en: [["Monday", "A good day for one difficult sentence."], ["Tuesday", "Eat something warm and take your time."], ["Wednesday", "A colour near the face does more than make-up today."]], it: [["lunedì", "Buon giorno per una frase difficile."], ["martedì", "Mangia qualcosa di caldo e non correre."], ["mercoledì", "Oggi un colore vicino al viso fa più del trucco."]] }[l] as [string, string][]).map(([d, say]) => ({ d, say })),
+      card: { name: { pl: "Cesarzowa", en: "The Empress", it: "L'Imperatrice" }[l], image: `${site}/media/tarot/03.jpg`, text: { pl: "Tydzień na miękkie rzeczy.", en: "A week for soft things.", it: "Una settimana per le cose morbide." }[l] },
+    };
+  }
   if (kind === "house_letter") {
     base.url = `${site}/${l}/shop`;
     base.letter = {
@@ -616,6 +643,7 @@ export const KIND_NAMES: Record<Kind, Record<Locale, string>> = {
   reading_ready: { pl: "Czytanie gotowe", en: "Reading ready", it: "Lettura pronta" },
   venus_match: { pl: "Venus match: nowa rzecz dla twojej Wenus", en: "Venus match: a new piece for your Venus", it: "Venus match: un nuovo capo per la tua Venere" },
   bag_reminder: { pl: "Torba, która czeka (za zgodą)", en: "The bag that waits (with consent)", it: "La borsa che aspetta (con consenso)" },
+  monday_letter: { pl: "List poniedziałkowy (za zgodą)", en: "The Monday letter (with consent)", it: "La lettera del lunedì (con consenso)" },
   withdrawal_received: { pl: "Odstąpienie od umowy otrzymane", en: "Withdrawal from the contract received", it: "Recesso dal contratto ricevuto" },
   app_order_paid: { pl: "HOV APP: kredyty lub Premium aktywne", en: "HOV APP: credits or Premium active", it: "HOV APP: crediti o Premium attivi" },
   house_letter: { pl: "List do grupy klientek", en: "Letter to a group of clients", it: "Lettera a un gruppo di clienti" },

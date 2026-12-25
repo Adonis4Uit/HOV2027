@@ -1,4 +1,5 @@
 "use client";
+import { KeepColour } from "@/components/mine/KeepColour";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -133,7 +134,7 @@ export function VenusSheet({ traits, pics, signs, signsIn, start, startHouse, st
             <p className="mt-4 max-w-xl font-display text-xl leading-snug italic sm:text-2xl">{line}</p>
 
             <h3 className={cn(cap, "mt-7")}>{t("colours")}</h3>
-            <ul className="mt-2 grid grid-cols-3 gap-2.5 sm:grid-cols-6">{cols.map((c, i) => <li key={c.hex + i} className="min-w-0"><span className="block h-16 rounded-xl border border-black/10 sm:h-20" style={{ ...swatchStyle(c), animationDelay: `${i * 60}ms` }} /><span className="mt-1.5 block text-xs leading-tight">{c.name || c.hex}</span></li>)}</ul>
+            <ul className="mt-2 grid grid-cols-3 gap-2.5 sm:grid-cols-6">{cols.map((c, i) => <li key={c.hex + i} className="relative min-w-0">{!c.img && !c.fx && <KeepColour hex={c.hex} name={c.name || c.hex} className="absolute top-0.5 right-0.5 z-10 print:hidden" />}<span className="block h-16 rounded-xl border border-black/10 sm:h-20" style={{ ...swatchStyle(c), animationDelay: `${i * 60}ms` }} /><span className="mt-1.5 block text-xs leading-tight">{c.name || c.hex}</span></li>)}</ul>
 
             <h3 className={cn(cap, "mt-6")}>{t("fabrics")}</h3>
             <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-3">{tr.fabrics.slice(0, 5).map((f, i) => <li key={i} className="w-[4.6rem] text-center"><span className="mx-auto block h-14 w-14 rounded-full border border-black/10 bg-cover bg-center" style={{ backgroundColor: f.hex, backgroundImage: f.img ? `url("${lightUrl(f.img, 128)}")` : undefined }} /><span className="mt-1.5 block text-xs leading-tight">{f.name}</span></li>)}</ul>

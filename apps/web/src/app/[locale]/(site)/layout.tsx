@@ -41,6 +41,7 @@ import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Tracker } from "@/components/layout/Tracker";
+import { TrailKeeper } from "@/components/layout/TrailKeeper";
 import { VisitKeeper } from "@/components/layout/VisitKeeper";
 import { CookieBanner } from "@/components/legal/CookieBanner";
 import { TestNotices } from "@/components/legal/TestNotices";
@@ -110,6 +111,7 @@ export default async function SiteLayout({ children, params }: { children: React
       )}
       <Tracker locale={locale} />
       {settings.features.sinceLast !== false && <VisitKeeper />}
+      {settings.features.handOff !== false && <TrailKeeper />}
       <CookieBanner cfg={settings.legal} locale={locale} />
       <SmoothScroll />
       <NavMotion fx={fx.nav} enter={fx.enter} look={{ color: fx.curtainColor, mark: fx.curtainMark, logo: fx.curtainLogo }} />

@@ -16,6 +16,9 @@ const Devices = dynamic(() => import("@/components/mine/Devices").then((m) => m.
 const JoinAccounts = dynamic(() => import("@/components/mine/JoinAccounts").then((m) => m.JoinAccounts), { ssr: false, loading: wait });
 const Trash = dynamic(() => import("@/components/mine/Trash").then((m) => m.Trash), { ssr: false, loading: wait });
 
+const PauseMe = dynamic(() => import("@/components/mine/MondayAndPause").then((m) => m.PauseMe), { ssr: false, loading: wait });
+const MondayChoice = dynamic(() => import("@/components/mine/MondayAndPause").then((m) => m.MondayChoice), { ssr: false, loading: wait });
+
 function Room({ id, icon, title, lead, children }: { id: string; icon: IconName; title: string; lead?: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLDetailsElement>(null);
   // /hovapp/me#returns opens the room straight away (links in the notices).
@@ -31,8 +34,8 @@ function Room({ id, icon, title, lead, children }: { id: string; icon: IconName;
 export function MyAccount({ contact }: { contact: { address: string; withdrawal: boolean } }) {
   const { user, profile } = useAuth(), { refresh } = useAppAccount(), t = useTranslations("HovApp.me");
   const tp = useTranslations("PointGift"), tr = useTranslations("PieceReturns"), ta = useTranslations("Addresses"), td = useTranslations("Devices"), tb = useTranslations("Trash"), tj = useTranslations("JoinAccounts");
-  const gift = useFeature("pointGift"), back = useFeature("returnSteps"), book = useFeature("addressBook"), dev = useFeature("myDevices"), bin = useFeature("memberTrash"), join = useFeature("accountJoin");
-  if (!user || !(gift || back || book || dev || bin || join)) return null;
+  const gift = useFeature("pointGift"), back = useFeature("returnSteps"), book = useFeature("addressBook"), dev = useFeature("myDevices"), bin = useFeature("memberTrash"), join = useFeature("accountJoin"), pause = useFeature("pauseMe"), monday = useFeature("mondayLetter"), tpm = useTranslations("PauseMe"), tmo = useTranslations("MondayLetter");
+  if (!user || !(gift || back || book || dev || bin || join || pause || monday)) return null;
   return (
     <section id="account" className="scroll-mt-24">
       <h2 className="font-display text-3xl">{t("mine")}</h2>
@@ -42,6 +45,8 @@ export function MyAccount({ contact }: { contact: { address: string; withdrawal:
         {book && <Room id="addresses" icon="truck" title={ta("title")} lead={ta("lead")}><Addresses start={{ name: profile?.full_name ?? "", phone: (profile as { phone?: string } | null)?.phone ?? "" }} /></Room>}
         {dev && <Room id="devices" icon="lock" title={td("title")} lead={td("lead")}><Devices /></Room>}
         {join && <Room id="join" icon="users" title={tj("title")}><JoinAccounts changed={() => void refresh()} /></Room>}
+        {monday && <Room id="monday" icon="mail" title={tmo("title")}><MondayChoice className="text-[16px]" /></Room>}
+        {pause && <Room id="pause" icon="moon" title={tpm("title")}><PauseMe /></Room>}
         {bin && <Room id="trash" icon="trash" title={tb("title")} lead={tb("lead")}><Trash /></Room>}
       </div>
     </section>

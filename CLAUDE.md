@@ -72,3 +72,5 @@ done and what comes next) before touching anything.
 19. **Database changes: ask in the chat, never send him to do it by hand (owner's rule, 24/12/2026, 21:54).** Say in plain words what changes, then send the
     migration with the Supabase connector (`apply_migration`) so that he only has to accept in the chat; the SQL is saved in `supabase/sql/` as always. The
     file to paste in the SQL editor is the last resort: only when the request really does not reach him, and saying so.
+    **At once (owner's rule, 25/12/2026, 12:21):** as soon as he says «manda» (or a change is ready and he is in the chat) send the request IMMEDIATELY as the
+    first action of the turn, with no waiting message before it: the window stays open only 2 minutes and he waits for it. If it expires, say so and send it again at his next word.

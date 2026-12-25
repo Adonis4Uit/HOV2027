@@ -235,7 +235,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Wardrobe edition: colours and patterns, mixes, living fabrics, silhouette (the same block as in the passport). */}
-      <div className="mx-auto max-w-[1440px] hov-x pb-16 md:pb-24"><VenusTraits traits={traits} parts={["palette"]} anchors /></div>
+      <div className="mx-auto max-w-[1440px] hov-x pb-16 md:pb-24"><VenusTraits from={signs[sign]} traits={traits} parts={["palette"]} anchors /></div>
       {stg.features.paletteLab !== false && <section id="lab" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pb-20 md:pb-28">
         <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] leading-none" data-reveal="mask">{tsp("paletteTitle")}</h2>
         <p className="mt-4 mb-10 max-w-xl text-sm text-muted">{tsp("paletteLead")}</p>

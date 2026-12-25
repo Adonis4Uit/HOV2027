@@ -2,12 +2,14 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FacePicker } from "@/components/account/FacePicker";
 import { SettingsForm } from "@/components/account/SettingsForm";
 import { TarotDeckChoice } from "@/components/account/TarotDeckChoice";
+import { PauseMe } from "@/components/mine/MondayAndPause";
 import { JoinAccounts } from "@/components/mine/JoinAccounts";
 import { VoiceChoice } from "@/components/mine/Voice";
 import { MyLookChoice } from "@/components/account/MyLookChoice";
 import { MyData } from "@/components/account/MyData";
 import { Panel } from "@/components/account/ui";
 import { MyTestMoney } from "@/components/admin/MyTestMoney";
+import { Link } from "@/i18n/navigation";
 import { getSettings } from "@/lib/settings";
 import { getSession } from "@/lib/supabase/server";
 
@@ -18,6 +20,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
   const [tf, set] = await Promise.all([getTranslations("Face"), getSettings()]);
   const salon = !!user && !!set.sections.community && !!(await sb.from("community_profiles").select("id").eq("id", user.id).maybeSingle()).data;
   const [tj, tv, tl, t, tm, td] = await Promise.all([getTranslations("JoinAccounts"), getTranslations("Voice"), getTranslations("MyLook"), getTranslations("Account.settings"), getTranslations("MyData"), getTranslations("DeckChoice")]);
+  const [tpm, tho] = await Promise.all([getTranslations("PauseMe"), getTranslations("HandOff")]);
   return (
     <>
     <div id="face" className="scroll-mt-32"><Panel title={tf("title")} className="mb-6"><FacePicker salon={salon} /></Panel></div>
@@ -53,6 +56,13 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
     {set.features.accountJoin !== false && user && <Panel title={tj("title")} className="mt-6">
       <JoinAccounts />
     </Panel>}
+    {set.features.handOff !== false && <Panel title={tho("title")} className="mt-6">
+      <p className="max-w-2xl text-[16.5px] leading-relaxed opacity-85">{tho("lead")}</p>
+      <Link href="/continue" className="mt-3 inline-flex min-h-12 items-center text-[16.5px] underline underline-offset-[6px]">{tho("open")}</Link>
+    </Panel>}
+    {set.features.pauseMe !== false && user && <div id="pause" className="scroll-mt-32"><Panel title={tpm("title")} className="mt-6">
+      <PauseMe />
+    </Panel></div>}
     <Panel title={tm("title")} className="mt-6">
       <MyData />
     </Panel>

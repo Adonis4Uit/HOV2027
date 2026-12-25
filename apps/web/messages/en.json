@@ -957,7 +957,9 @@
       "saved": "Saved",
       "addresses": "My addresses",
       "devices": "My devices",
-      "trash": "The basket"
+      "trash": "The basket",
+      "style": "My style",
+      "colours": "My colours"
     },
     "planets": {
       "sun": "Sun",
@@ -6890,6 +6892,18 @@
         "five": {
           "t": "The matrix in five sentences",
           "s": "You, your gift, love, money, this year."
+        },
+        "continue": {
+          "t": "To the computer",
+          "s": "The page follows you to the big screen."
+        },
+        "colours": {
+          "t": "My colours",
+          "s": "A drawer of the shades you like."
+        },
+        "my-style": {
+          "t": "My style on one sheet",
+          "s": "For the shop and the tailor."
         }
       }
     },
@@ -20708,6 +20722,140 @@
         "money": "Money comes from nowhere and goes back there. Sew it a pocket.",
         "year": "This year has no plan, and that is the plan."
       }
+    }
+  },
+  "MondayLetter": {
+    "title": "The Monday letter",
+    "settings": "Send me the Monday letter",
+    "settingsHint": "On Monday morning: the sky of the week day by day, one card and one piece for your Venus. You leave with one tap.",
+    "bad": "It could not be saved. Try again."
+  },
+  "PauseMe": {
+    "title": "Hide me for a while",
+    "lead": "Sometimes one needs a rest, even from fashion. Choose for how long: then everything comes back by itself, and you can end it whenever you like.",
+    "stops": "What goes quiet",
+    "stays": "What stays",
+    "stopsList": {
+      "a": "Your profile in the community: nobody sees it",
+      "b": "Notices on the phone and in the account",
+      "c": "The letters of the house and the newsletter"
+    },
+    "staysList": {
+      "a": "Orders and everything about them",
+      "b": "Your wardrobe, notes and Venus Points",
+      "c": "Your way into the account, as always"
+    },
+    "howLong": "For how long",
+    "months": "{n, plural, one {# month} other {# months}}",
+    "start": "Hide me until {day}",
+    "onT": "You are resting until {day}",
+    "onX": "Your profile is hidden, and the notices and letters are quiet. On that day everything comes back by itself.",
+    "end": "I am back now",
+    "note": "You are resting until {day}. Your profile is hidden, the notices are quiet.",
+    "bad": "It did not work. Try again in a moment."
+  },
+  "HandOff": {
+    "title": "Continue on the computer",
+    "lead": "You began on the phone and want to see it bigger? The page follows you, with no sign-in.",
+    "open": "Open the page with the code",
+    "toPc": "From the phone to the computer",
+    "steps": {
+      "a": "Take your phone and open the camera.",
+      "b": "Point it at this code and tap the link that appears.",
+      "c": "Choose the page on the phone. Here it opens by itself."
+    },
+    "life": "The code works for fifteen minutes and only on this screen.",
+    "coming": "On its way…",
+    "old": "This code has expired.",
+    "bad": "The code did not arrive.",
+    "again": "Show a new one",
+    "toPhone": "From the computer to the phone",
+    "toPhoneX": "Choose one of your last pages and frame the code: it opens on your phone.",
+    "pick": "Which page",
+    "chooseT": "What shall we send to the computer?",
+    "chooseX": "These are the pages you looked at last. Tap one.",
+    "sentT": "Look at the computer",
+    "sentX": "The page is opening on the big screen.",
+    "send": "Send",
+    "sent": "Sent",
+    "sendBad": "This code has expired. Show a new one on the computer and frame it again.",
+    "phone": {
+      "a": "Open this address on the computer.",
+      "b": "Point the phone's camera at the code that appears.",
+      "c": "Choose the page: on the computer it opens by itself."
+    },
+    "mine": "Your last pages",
+    "mineX": "You can also send yourself the link, in a message for example.",
+    "share": "Send the link",
+    "copied": "Link copied.",
+    "noneT": "No last pages yet",
+    "noneX": "The pieces you look at in the shop will appear here by themselves. Other pages are remembered only with your yes to the preferences in the cookie settings.",
+    "noneGo": "Start looking"
+  },
+  "ColourDrawer": {
+    "title": "My drawer of colours",
+    "lead": "The colours you liked on the site. You keep them with the small plus, and in the shop you look for pieces in shades like them.",
+    "place": "Venus: {sign}",
+    "keep": "Keep the colour: {name}",
+    "kept": "{name} is in the drawer. Take it out",
+    "toDrawer": "Into my drawer",
+    "inDrawer": "In my drawer",
+    "from": "{place}",
+    "shop": "Pieces in this shade",
+    "rename": "Rename",
+    "remove": "Remove",
+    "name": "Name",
+    "namePh": "For example: my mother's coat",
+    "save": "Save",
+    "empty": "The drawer is still empty",
+    "emptyX": "On the page of every Venus sign and beside every piece the colours have a small plus. Tap it and the colour comes here.",
+    "toVenus": "The colours of the Venus signs",
+    "toScan": "The colours of my face",
+    "own": "Add a colour of your own",
+    "ownX": "The colour of a wall, a lipstick, a favourite jumper. Choose it and give it a name.",
+    "colour": "Colour",
+    "add": "Into the drawer",
+    "filter": "My colours",
+    "clear": "Remove the colour filter"
+  },
+  "MyStyle": {
+    "title": "My style on one page",
+    "lead": "Sizes, fabrics and colours on one sheet. Show it in a shop, take it to the tailor or send it to someone who is looking for a present for you.",
+    "noName": "My style",
+    "venusIn": "Venus in {sign}",
+    "sizes": "Sizes",
+    "noSizes": "Nothing written yet.",
+    "size": "Clothes",
+    "sizePh": "38, M",
+    "shoe": "Shoes",
+    "shoePh": "38",
+    "yes": "I love to wear",
+    "no": "I do not wear",
+    "note": "Good to know",
+    "noteL": "A note for the tailor or the shop assistant",
+    "notePh": "For example: sleeves always two centimetres shorter",
+    "show": "Show full screen",
+    "picture": "Save as a picture",
+    "edit": "Change",
+    "saved": "Saved",
+    "fill": "Fill in your sheet",
+    "fillX": "Write only what you want to show. Measurements and colours come from your account.",
+    "fromVenus": "Until you choose, we show the fabrics of your Venus.",
+    "hideName": "Do not show my name",
+    "save": "Save",
+    "cancel": "Leave it as it was",
+    "toSizes": "My measurements",
+    "toColours": "My drawer of colours",
+    "toVenus": "Work out my Venus",
+    "close": "Close",
+    "m": {
+      "height": "Height",
+      "shoulders": "Shoulders",
+      "bust": "Bust",
+      "waist": "Waist",
+      "hips": "Hips",
+      "inseam": "Inside leg",
+      "foot": "Foot length"
     }
   }
 }
