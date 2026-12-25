@@ -92,7 +92,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
     const top = el.offsetTop - box.offsetTop;
     if (top < box.scrollTop + 20 || top > box.scrollTop + box.clientHeight - 90) box.scrollTop = Math.max(0, top - box.clientHeight / 3);
   }, [path]);
-  const href = (s: string) => (s === "overview" ? (cfg.start !== "overview" ? "/admin?home=1" : "/admin") : s === "aistudio" ? "/aistudio" : `/admin/${s}`);
+  const href = (s: string) => (s === "overview" ? "/admin?home=1" : s === "aistudio" ? "/aistudio" : `/admin/${s}`);
   // A section turned off in «Master options»: whoever opens its address goes back to the overview.
   const stop = blocked.some((s) => s !== "overview" && (path === href(s) || path.startsWith(href(s) + "/")));
   useEffect(() => {
@@ -113,7 +113,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
   }, []);
   const setLang = async (l: string) => {
     await setMyLocale(l);
-    router.replace(path, { locale: l });
+    router.replace(path + location.search, { locale: l });
   };
   const here = (s: string) => (s === "overview" ? path === "/admin" : path === href(s) || path.startsWith(href(s) + "/"));
   const now = sections.find((s) => s !== "overview" && here(s)) ?? "overview";

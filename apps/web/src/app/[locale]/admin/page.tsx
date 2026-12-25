@@ -29,6 +29,10 @@ export default async function AdminOverview({ params, searchParams }: { params: 
   if (isScopeRole(role)) return redirect({ href: `/admin/${(await getAdminNav()).sections[0] ?? ""}`, locale });
   // The first page chosen in Admin › Admin Panel Editor («home=1» = the Overview entry of the menu, always the overview).
   if (!(await searchParams).home) {
+    // Coming in from outside, the dashboard opens in the language chosen in the profile (English unless another was chosen). Only here, never
+    // in the layout: there, a tab open in another language was thrown back to the overview at every click of the menu.
+    const mine = ["pl", "en", "it"].includes(profile?.locale) ? profile!.locale : "en";
+    if (mine !== locale) return redirect({ href: "/admin", locale: mine });
     const n = await getAdminNav();
     const start = (n.mine ?? n.shared).start;
     if (start !== "overview" && n.sections.includes(start)) return redirect({ href: start === "aistudio" ? "/aistudio" : `/admin/${start}`, locale });
