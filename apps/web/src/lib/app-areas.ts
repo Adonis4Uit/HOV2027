@@ -58,6 +58,12 @@ export const AREA_DEFS = [
   { key: "chapter", path: "/hovapp/chapter", label: { pl: "Osiem rozdziałów Wenus", en: "The eight chapters of Venus", it: "Gli otto capitoli di Venere" } },
   { key: "goddesses", path: "/hovapp/goddesses", label: { pl: "Wenus świata", en: "The Venuses of the world", it: "Le Veneri del mondo" } },
   { key: "change", path: "/hovapp/change", label: { pl: "Zmiana szafy z Wenus", en: "The change of season with Venus", it: "Il cambio di stagione con Venere" } },
+  { key: "uniform", path: "/hovapp/uniform", label: { pl: "Uniform Twojej Wenus", en: "The uniform of your Venus", it: "La divisa della tua Venere" } },
+  { key: "work", path: "/hovapp/work", label: { pl: "Wenus w pracy", en: "Venus at work", it: "Venere al lavoro" } },
+  { key: "mother", path: "/hovapp/mother", label: { pl: "Wenus Twojej mamy", en: "Your mother's Venus", it: "La Venere di tua madre" } },
+  { key: "cabin", path: "/hovapp/cabin", label: { pl: "Wenus w małej walizce", en: "Venus in a small case", it: "Venere in valigia" } },
+  { key: "guest", path: "/hovapp/guest", label: { pl: "Twoja Wenus w gościach", en: "Your Venus as a guest", it: "La tua Venere a tavola dagli altri" } },
+  { key: "styles", path: "/hovapp/styles", label: { pl: "Słownik stylów", en: "The dictionary of styles", it: "Il dizionario degli stili" } },
   { key: "sky", path: "/hovapp/sky", label: { pl: "Niebo na żywo", en: "The live sky", it: "Il cielo dal vivo" } },
 ] as const;
 export type AreaKey = (typeof AREA_DEFS)[number]["key"];

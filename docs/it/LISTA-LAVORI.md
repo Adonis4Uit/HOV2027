@@ -87,7 +87,7 @@
 - [ ] N54. ⏸ **IN PAUSA (Adonis 25/12 ore 09:10): Stripe e Furgonetka.** Prima lui crea i due account (Stripe in modalità test, Furgonetka con l'integrazione «Własne»). Su spirit-candle.com aveva già quella modalità: dal pannello si vedeva lo stato dell'ordine e il link per generare e aprire l'etichetta. Manderà screenshot e forse l'accesso al repository (altro account GitHub, codice di circa un anno e mezzo fa): guardarlo solo per capire, controllare che cosa è cambiato in Furgonetka e farlo meglio.
 - [x] N55. (25/12 ore 09:10) **Altre 50 idee miste**: scritte in `IDEE.md`, numeri C1–C50. Le conferma un po' alla volta.
 - [ ] N56. (25/12 ore 10:11) **36 idee C confermate** (le altre 14 in attesa, ❔ in `IDEE.md`). C2 dev'essere facoltativa e spenta di serie; C4 si deve poter spegnere. Ordine di lavoro:
-  - [ ] 1 · Venere e stile: C9, C10, C11, C13, C14, C15
+  - [x] 1 · Venere e stile: C9, C10, C11, C13, C14, C15
   - [ ] 2 · Pianeti: C18, C19, C21, C22, C23
   - [ ] 3 · Carte, numeri e cielo: C16, C24, C25, C26, C27, C28
   - [ ] 4 · Cliente: C29, C30, C31, C33, C34

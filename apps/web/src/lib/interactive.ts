@@ -188,6 +188,12 @@ transitDiary|tool|birth tap type save|sky|transit-diary app-transits
 venusChapter|tool|birth tap|venus|venus-chapter app-chapter
 venusGoddesses|tool|tap birth|venus|venus-goddesses app-goddesses
 seasonChange|tool|tap type save live|venus|venus-season app-change
+venusUniform|tool|choose live|venus|venus-uniform app-uniform
+venusWork|tool|choose tap live|venus|venus-work app-work
+venusMother|tool|birth live|venus|venus-mother app-mother
+venusCabin|tool|choose tap save live|venus|venus-cabin app-cabin
+venusGuest|tool|choose live|venus|venus-guest app-guest
+styleBook|tool|type choose live|venus|venus-styles app-styles
 planetReturns|tool|birth live|sky|returns app-returns
 lilithChiron|tool|birth tap|sky|lilith app-lilith
 chineseVenus|tool|birth tap|sky|chinese app-animal

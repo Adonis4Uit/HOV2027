@@ -62,6 +62,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("numerology") && settings.features.numberDiary !== false) paths.push({ p: "/numerology/diary", prio: 0.6, freq: "monthly" });
   if (on("numerology") && settings.features.numbersCourse !== false) paths.push({ p: "/numerology/course", prio: 0.7, freq: "monthly" });
   if (on("venus")) for (const [k, p] of [["venusChapter", "chapter"], ["venusGoddesses", "goddesses"], ["seasonChange", "season"]] as const) if (settings.features[k] !== false) paths.push({ p: `/venus/${p}`, prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.venusUniform !== false) paths.push({ p: "/venus/uniform", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.venusWork !== false) paths.push({ p: "/venus/work", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.venusMother !== false) paths.push({ p: "/venus/mother", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.venusCabin !== false) paths.push({ p: "/venus/cabin", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.venusGuest !== false) paths.push({ p: "/venus/guest", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.styleBook !== false) paths.push({ p: "/venus/styles", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusSchool !== false) paths.push({ p: "/venus/school", prio: 0.7, freq: "monthly" }, ...LESSONS.map((x) => ({ p: `/venus/school/${x}`, prio: 0.6, freq: "monthly" as const })));
   if (settings.features.portrait !== false) paths.push({ p: "/portrait", prio: 0.8, freq: "monthly" }, ...["rising", "midheaven"].flatMap((x) => SIGNS.map((s) => ({ p: `/portrait/${x}/${s}`, prio: 0.6, freq: "monthly" as const }))));
   if (on("venus")) for (const s of SIGNS) paths.push({ p: `/venus/${s}`, prio: 0.7, freq: "monthly" });

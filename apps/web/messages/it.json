@@ -6822,6 +6822,30 @@
         "change": {
           "t": "Il cambio di stagione con Venere",
           "s": "Che cosa resta, che cosa va rammendato."
+        },
+        "styles": {
+          "t": "Il dizionario degli stili",
+          "s": "Da old money a Y2K: da dove vengono e per chi."
+        },
+        "guest": {
+          "t": "La tua Venere a tavola dagli altri",
+          "s": "Come arriva, che cosa porta, come ringrazia."
+        },
+        "cabin": {
+          "t": "Venere in valigia",
+          "s": "Otto capi, tre giorni, dieci look."
+        },
+        "mother": {
+          "t": "La Venere di tua madre",
+          "s": "Che cosa hai preso dal suo gusto e che cosa hai rifiutato."
+        },
+        "work": {
+          "t": "Venere al lavoro",
+          "s": "Colloquio, riunione, primo giorno."
+        },
+        "uniform": {
+          "t": "La divisa della tua Venere",
+          "s": "Tre look per le mattine senza tempo."
         }
       }
     },
@@ -9597,6 +9621,30 @@
       "seasonChange": {
         "n": "Il cambio di stagione con Venere",
         "d": "Che cosa resta, che cosa va rammendato."
+      },
+      "styles": {
+        "n": "Il dizionario degli stili",
+        "d": "Da old money a Y2K: da dove vengono e per chi."
+      },
+      "guest": {
+        "n": "La tua Venere a tavola dagli altri",
+        "d": "Come arriva, che cosa porta, come ringrazia."
+      },
+      "cabin": {
+        "n": "Venere in valigia",
+        "d": "Otto capi, tre giorni, dieci look."
+      },
+      "mother": {
+        "n": "La Venere di tua madre",
+        "d": "Che cosa hai preso dal suo gusto e che cosa hai rifiutato."
+      },
+      "work": {
+        "n": "Venere al lavoro",
+        "d": "Colloquio, riunione, primo giorno."
+      },
+      "uniform": {
+        "n": "La divisa della tua Venere",
+        "d": "Tre look per le mattine senza tempo."
       }
     },
     "next": "Continua da qui"
@@ -18531,6 +18579,661 @@
       "tries": "Troppi codici sbagliati. Chiedine uno nuovo.",
       "code": "Il codice non è giusto. {n, plural, one {Resta # tentativo} other {Restano # tentativi}}.",
       "other": "Qualcosa non ha funzionato. Riprova tra poco."
+    }
+  },
+  "Uniform": {
+    "metaTitle": "La divisa della tua Venere: tre look per le mattine senza tempo",
+    "metaDescription": "Tre formule per ognuna delle dodici Veneri: quando manca il tempo, per una giornata piena, dritta alla sera.",
+    "title": "La tua divisa",
+    "lead": "Tre look che funzionano sempre. Appendili insieme e nelle mattine di corsa non cominciare da «che cosa mi metto».",
+    "ring": "Scegli il segno della tua Venere",
+    "for": "Venere in {sign}",
+    "f": {
+      "fast": "Quando non hai tempo",
+      "full": "Per una giornata lunga",
+      "out": "Dritta alla sera"
+    },
+    "twistT": "Che cosa cambiare perché nessuno se ne accorga",
+    "howT": "Come farne un'abitudine",
+    "how": {
+      "1": "Prova i tre look in una domenica tranquilla e fotografali.",
+      "2": "Appendi ognuno su una sola gruccia, con gli accessori in tasca.",
+      "3": "Dopo due settimane cambia un capo, quello che non avevi voglia di mettere."
+    },
+    "shop": "I capi per Venere in {sign}",
+    "closet": "Componili dal tuo armadio",
+    "s": {
+      "aries": {
+        "fast": "Jeans, maglietta bianca, chiodo: ti vesti di corsa e sembra carattere.",
+        "full": "Pantaloni di pelle e blazer con la spalla decisa reggono una giornata di riunioni.",
+        "out": "La tuta è una decisione al posto di tre: la sera togli solo il blazer.",
+        "twist": "Cambia solo il rosso: una volta la sciarpa, una volta la borsa, una volta le labbra."
+      },
+      "taurus": {
+        "fast": "Vestito di maglia e stivali: morbido, caldo, pronto in tre minuti.",
+        "full": "Cashmere e velluto a coste tengono la forma dalla mattina alla sera, e niente ti dà fastidio.",
+        "out": "La gonna di velluto e la camicetta di seta vanno dritte dall'ufficio alla cena.",
+        "twist": "Cambia profumo e foulard, il resto può restare uguale."
+      },
+      "gemini": {
+        "fast": "Camicia a righe, pantaloni di lino, sneaker: leggera, e con sempre qualcosa di cui parlare.",
+        "full": "Dolcevita sotto il trench e gonna corta: due umori in un giorno solo.",
+        "out": "Il vestito con il giubbotto di jeans; dopo le sei solo un foulard e due orecchini spaiati.",
+        "twist": "Cambia la stampa vicino al viso, mai tutto il resto."
+      },
+      "cancer": {
+        "fast": "Maglione morbido e pantaloni dritti: ti senti a casa e sei pronta per uscire.",
+        "full": "Gonna lunga, camicetta di seta e un cardigan per le sale fredde.",
+        "out": "L'abito di raso sotto il cardigan, che togli a lume di candela.",
+        "twist": "Cambia la spilla della nonna: stessa base, un'altra storia."
+      },
+      "leo": {
+        "fast": "Tuta di velluto e stivali: un capo solo e un'entrata da film.",
+        "full": "Camicia di raso e pantaloni di lana: una luce che al lavoro non stanca.",
+        "out": "Il corsetto sotto il blazer aspetta tranquillo la sera.",
+        "twist": "Cambia l'oro: oggi gli orecchini, domani la cintura."
+      },
+      "virgo": {
+        "fast": "Chemisier con la cintura e mocassini: ordine in due minuti.",
+        "full": "Camicia bianca, pantaloni di lana, blazer e una borsa dove tutto ha il suo posto.",
+        "out": "Dolcevita e gonna al ginocchio con le ballerine: sobria e precisa al millimetro.",
+        "twist": "Cambia solo cintura e orologio: nessuno noterà la ripetizione."
+      },
+      "libra": {
+        "fast": "Vestito di chiffon, cardigan, ballerine: carina senza pensarci.",
+        "full": "Camicetta di seta e blazer di tweed: equilibrio per tutto il giorno.",
+        "out": "Gonna di raso e corsetto, con il blazer sulle spalle fino all'ultimo.",
+        "twist": "Cambia la coppia di colori: uno chiaro, uno cipria, sempre due."
+      },
+      "scorpio": {
+        "fast": "Dolcevita nero, pantaloni di pelle, stivali: un'armatura in quattro mosse.",
+        "full": "Il body di pizzo sotto il blazer: lo sai solo tu.",
+        "out": "Abito di raso e blazer affilato, cambi solo le scarpe.",
+        "twist": "Cambia il tessuto, non il colore: opaco, lucido, velluto."
+      },
+      "sagittarius": {
+        "fast": "Jeans e camicia, stivaletti, tracolla: potresti partire ora e tornare tra una settimana.",
+        "full": "Vestito di cotone, giacca di camoscio e cappello: comoda dal treno alla riunione.",
+        "out": "La gonna lunga sotto la mantella fa sera in qualsiasi giorno.",
+        "twist": "Cambia il ricordo di viaggio: sciarpa, cintura, bracciale."
+      },
+      "capricorn": {
+        "fast": "Vestito di maglia e cappotto: seria, calda, nemmeno un bottone di troppo.",
+        "full": "Camicia con gilet e scarpe stringate: l'ossatura di una giornata che non crolla.",
+        "out": "Il dolcevita di cashmere e la gonna di tweed vanno a cena senza ritocchi.",
+        "twist": "Cambia la proporzione: una volta il sotto lungo, una volta il sopra corto."
+      },
+      "aquarius": {
+        "fast": "Tuta di jeans, sneaker, marsupio: fatto prima che la sveglia suoni due volte.",
+        "full": "Pantaloni tecnici e blazer semplice: comoda, e un po' dal futuro.",
+        "out": "La mini di paillettes sotto l'impermeabile: una sorpresa quando lo togli.",
+        "twist": "Cambia gli occhiali o il metallo, il resto è la tua divisa."
+      },
+      "pisces": {
+        "fast": "Sottoveste di seta sotto il maglione e ballerine: come se non fossi del tutto sveglia, e va bene.",
+        "full": "Camicetta di chiffon, pantaloni di lino, cardigan di mohair: morbida tutto il giorno.",
+        "out": "Gonna lunga e top di seta, con un cappotto come una nuvola.",
+        "twist": "Cambia la sciarpa: un colore d'acqua per ogni giorno."
+      }
+    }
+  },
+  "WorkVenus": {
+    "metaTitle": "Venere al lavoro: come vestirsi per il colloquio, la riunione, il primo giorno",
+    "metaDescription": "Dodici Veneri al lavoro: colloquio, riunione, primo giorno, che cosa evitare e una frase che suona come te.",
+    "title": "Venere al lavoro",
+    "lead": "I vestiti entrano nella stanza prima di te. Che dicano quello che vuoi dire tu.",
+    "ring": "Scegli il segno della tua Venere",
+    "for": "Venere in {sign}",
+    "d": {
+      "interview": {
+        "n": "Colloquio",
+        "a": "Prova il look da seduta: è così che ti vedranno.",
+        "b": "Mezzo tono più elegante di chi ci lavora.",
+        "c": "Un dettaglio che ricorderanno, non cinque."
+      },
+      "meeting": {
+        "n": "Riunione",
+        "a": "Un colore vicino al viso porta gli occhi su quello che dici.",
+        "b": "I bracciali tintinnano sul tavolo: toglili prima di entrare.",
+        "c": "In video una stampa minuta sfarfalla. Scegli una stoffa liscia."
+      },
+      "first": {
+        "n": "Primo giorno",
+        "a": "Scarpe comode: ti faranno girare tutto l'edificio.",
+        "b": "Uno strato da togliere, perché non conosci ancora il condizionatore.",
+        "c": "Guarda che cosa portano gli altri e accordati dal secondo giorno."
+      }
+    },
+    "sayT": "Una frase che suona come te",
+    "quote": "«{text}»",
+    "sayX": "Dilla ad alta voce prima di uscire di casa.",
+    "avoidT": "Lascialo a casa",
+    "coloursT": "I tuoi colori, a voce bassa",
+    "coloursX": "Le quattro tinte più calme della tua palette. Una in un capo grande, un'altra in un dettaglio.",
+    "beforeT": "La sera prima di un giorno importante",
+    "before": {
+      "1": "Stira, controlla cuciture e bottoni, pulisci le scarpe.",
+      "2": "Metti tutto e cammina: niente deve salire o stringere.",
+      "3": "Prepara un piano B per la pioggia e per il caffè rovesciato.",
+      "4": "Appendi tutto alla porta. La mattina ti resta solo da respirare."
+    },
+    "s": {
+      "aries": {
+        "interview": "Un blazer blu o nero con la spalla netta e un solo dettaglio rosso.",
+        "meeting": "Giacca corta, dolcevita liscio, scarpe che ti portano in fretta alla lavagna.",
+        "first": "Semplice e affilata: pantalone con la piega, maglietta bianca, buona pelle.",
+        "avoid": "Il rosso intero il primo giorno: che prima sentano quello che dici.",
+        "line": "Parlo poco e parto dal risultato."
+      },
+      "taurus": {
+        "interview": "Un blazer caramello, seta crema, mocassini di buona pelle.",
+        "meeting": "Una giacca morbida di maglia: un colore calmo di cui ci si fida.",
+        "first": "Maglione di cashmere e pantaloni di lana, così per otto ore ti dimentichi dei vestiti.",
+        "avoid": "Scarpe nuove e gonna rigida: su di te la scomodità si vede subito.",
+        "line": "Non ho fretta, perché so quanto valgo."
+      },
+      "gemini": {
+        "interview": "Una camicia chiara con una stampa piccola e un blazer corto: ordine con una scintilla.",
+        "meeting": "Due colori che dialogano e un taccuino in mano.",
+        "first": "Qualcosa su cui farti domande: un foulard, una montatura buffa, una spilla.",
+        "avoid": "Tre stampe insieme: distraggono te e chi hai davanti.",
+        "line": "Un'idea, un esempio, una domanda per voi."
+      },
+      "cancer": {
+        "interview": "Una camicetta perla e un blazer morbido blu o grigio.",
+        "meeting": "Un cardigan al posto della giacca: ammorbidisce un tavolo dove si discute.",
+        "first": "Abiti che conosci già e che ami; le novità alla seconda settimana.",
+        "avoid": "Un'eleganza presa in prestito in cui ti nascondi.",
+        "line": "Mi ricordo delle persone e mi ricordo dei dettagli."
+      },
+      "leo": {
+        "interview": "Un blazer color cammello, orecchini d'oro, schiena dritta.",
+        "meeting": "Un colore forte vicino al viso e niente che gli faccia concorrenza.",
+        "first": "Camicia di raso e pantaloni di lana: una luce calda, non un riflettore.",
+        "avoid": "Tutti i gioielli insieme: tienili per il giorno in cui firmi.",
+        "line": "Divido la luce quando dico «noi»."
+      },
+      "virgo": {
+        "interview": "Camicia bianca, gonna dritta al ginocchio, una borsa pulita per i documenti.",
+        "meeting": "Blu e grigio, polsini chiusi, tutto al suo posto.",
+        "first": "Come al colloquio, mezzo tono più rilassata.",
+        "avoid": "Un'etichetta, un filo, una piega: la vedrai e smetterai di ascoltare.",
+        "line": "L'ho controllato due volte, ecco i numeri."
+      },
+      "libra": {
+        "interview": "Una camicetta cipria sotto un blazer di tweed, orecchini piccoli.",
+        "meeting": "Due colori chiari in equilibrio: calmano la stanza.",
+        "first": "Qualcosa di bello con cui è facile parlare: gonna al ginocchio, ballerine.",
+        "avoid": "Chiedere a dieci persone che cosa mettere, alle sette del mattino.",
+        "line": "Vedo le due parti e ne propongo una terza."
+      },
+      "scorpio": {
+        "interview": "Tutto nero in tre tessuti, niente lucido, un buon orologio.",
+        "meeting": "Dolcevita e blazer: niente toglie attenzione agli occhi.",
+        "first": "Un abito scuro e una cosa solo per te, sotto.",
+        "avoid": "Scollatura o trasparenze: la tua forza è in quello che non mostri.",
+        "line": "Faccio una domanda e aspetto la risposta."
+      },
+      "sagittarius": {
+        "interview": "Un blazer blu sulla camicia di jeans, scarpe lucidate.",
+        "meeting": "Qualcosa di un viaggio, con discrezione: una chiusura, una stoffa, una cintura.",
+        "first": "A strati, perché non sai ancora dove ti manderanno.",
+        "avoid": "Vestirti «rilassata» prima di conoscere le abitudini della casa.",
+        "line": "Mostro la meta, poi la strada più corta."
+      },
+      "capricorn": {
+        "interview": "Un blazer di lana con un buon collo, grigio o antracite, un orologio.",
+        "meeting": "Tre bottoni e silenzio: l'autorità non ha bisogno di colore.",
+        "first": "Gonna di tweed o pantaloni con la piega, e le stesse scarpe del colloquio.",
+        "avoid": "Troppa severità: slaccia un bottone e sorridi per prima.",
+        "line": "Prometto meno e consegno tutto."
+      },
+      "aquarius": {
+        "interview": "Un blazer semplice e una cosa dal futuro: scarpa, montatura, chiusura.",
+        "meeting": "Cobalto o acciaio: un colore freddo per idee fresche.",
+        "first": "Pantaloni comodi e scarpe basse, per conoscere subito ogni angolo.",
+        "avoid": "Un costume che finge di essere un'altra: dopo un'ora si vede.",
+        "line": "E se lo facessimo al contrario?"
+      },
+      "pisces": {
+        "interview": "Un blazer morbido color mare, camicetta di seta, un anello solo.",
+        "meeting": "Una tinta più chiara vicino al viso, così la voce non sparisce.",
+        "first": "Pantaloni fluidi, maglione di mohair, qualcosa da accarezzare in tasca.",
+        "avoid": "Troppo largo e troppo lungo: le maniche devono mostrare le mani.",
+        "line": "Sento di che cosa avete bisogno, e ho un piano."
+      }
+    }
+  },
+  "GuestVenus": {
+    "metaTitle": "La tua Venere ospite: come arriva, che cosa porta, come ringrazia",
+    "metaDescription": "Una sera dagli amici vista dalle dodici Veneri: l'arrivo, il regalo, la tavola, il grazie.",
+    "title": "La tua Venere a tavola dagli altri",
+    "lead": "Ti hanno invitata a cena. Guarda che cosa fa la tua Venere dalla porta fino alla mattina dopo.",
+    "ring": "Scegli il segno della tua Venere",
+    "for": "Venere in {sign}",
+    "h": {
+      "arrive": {
+        "when": "Alle otto",
+        "n": "L'arrivo"
+      },
+      "gift": {
+        "when": "Un minuto dopo",
+        "n": "Che cosa ha in mano"
+      },
+      "table": {
+        "when": "A tavola",
+        "n": "Che ospite è"
+      },
+      "thanks": {
+        "when": "Il giorno dopo",
+        "n": "Il grazie"
+      }
+    },
+    "hostT": "E se inviti tu",
+    "hostX": "Leggi il segno di chi inviti. Chi porta il miele sarà felice di un buon pane; chi arriva con un aneddoto ha bisogno di qualcuno che ascolti.",
+    "gifts": "Idee regalo secondo Venere",
+    "s": {
+      "aries": {
+        "arrive": "Arrivi per prima e sulla porta chiedi già come puoi aiutare.",
+        "gift": "Una bottiglia con le bollicine, già fredda.",
+        "table": "Assaggi tutto, ridi forte, riempi il bicchiere degli altri.",
+        "thanks": "Chiami la mattina dopo, breve e sincera."
+      },
+      "taurus": {
+        "arrive": "Puntuale, con stoffe che viene voglia di toccare.",
+        "gift": "Formaggio, miele o il pane di un buon forno.",
+        "table": "Mangi piano e chiedi la ricetta: è il complimento più grande.",
+        "thanks": "Ricambi l'invito con una data, non con «un giorno»."
+      },
+      "gemini": {
+        "arrive": "Con un aneddoto del tram prima ancora di togliere il cappotto.",
+        "gift": "Un libro o un gioco da aprire subito.",
+        "table": "Fai conoscere due persone che non si erano mai parlate.",
+        "thanks": "Mandi una foto della serata con una battuta."
+      },
+      "cancer": {
+        "arrive": "Piano, con un bacio per tutti e una domanda sulla mamma.",
+        "gift": "Qualcosa fatto in casa, in un barattolo con l'etichetta.",
+        "table": "Ti accorgi di chi non parla e ti siedi accanto.",
+        "thanks": "Scrivi che cosa ti è rimasto: una frase, un piatto."
+      },
+      "leo": {
+        "arrive": "Per ultima, ma ti stavano aspettando tutti.",
+        "gift": "Un mazzo enorme già nel vaso, così la padrona di casa non deve cercarlo.",
+        "table": "Fai un brindisi e all'improvviso è una festa.",
+        "thanks": "Lodi chi ti ha ospitato davanti agli altri."
+      },
+      "virgo": {
+        "arrive": "Cinque minuti prima, con le calze di ricambio in borsa.",
+        "gift": "Una cosa utile: un bel canovaccio, un buon olio, candele.",
+        "table": "Aiuti a sparecchiare prima che qualcuno lo chieda.",
+        "thanks": "Riporti la scatola lavata, con dentro i biscotti."
+      },
+      "libra": {
+        "arrive": "Con un abito che va d'accordo con la tovaglia, anche se non l'avevi vista.",
+        "gift": "Fiori di due colori, legati con un nastro.",
+        "table": "Fai in modo che nessuno litighi e che tutti brillino.",
+        "thanks": "Un biglietto scritto a mano, nella busta."
+      },
+      "scorpio": {
+        "arrive": "In silenzio; dopo un minuto conosci tutte le tensioni della tavola.",
+        "gift": "Cioccolato fondente o una candela che sa di fumo.",
+        "table": "Una conversazione vera al posto di dieci gentili.",
+        "thanks": "Racconti un piccolo segreto: per te è un segno di fiducia."
+      },
+      "sagittarius": {
+        "arrive": "Con una valigia, o con qualcuno conosciuto per strada.",
+        "gift": "Una spezia, un tè o un dolce dell'ultimo viaggio.",
+        "table": "Racconti finché la cena si raffredda.",
+        "thanks": "Mandi una cartolina, anche dalla stessa città."
+      },
+      "capricorn": {
+        "arrive": "All'ora stabilita, elegante, senza dire quanto sei stanca.",
+        "gift": "Un buon vino che può aspettare dieci anni.",
+        "table": "Ascolti, poi con una frase sola fai ridere la tavola.",
+        "thanks": "Un anno dopo ti ricordi l'anniversario di quella cena."
+      },
+      "aquarius": {
+        "arrive": "Con qualcosa che non ha ancora nessuno, e resti vicino alla cucina.",
+        "gift": "Una cosa strana e buona: un frutto che nessuno conosce.",
+        "table": "Chiedi «e se?» e nessuno guarda il telefono.",
+        "thanks": "Crei il gruppo «rifacciamolo» già in ascensore."
+      },
+      "pisces": {
+        "arrive": "Con un quarto d'ora di ritardo e fiori raccolti per strada.",
+        "gift": "Un disco, una poesia, una conchiglia: qualcosa con un'atmosfera.",
+        "table": "Vedi la bellezza nella torta storta e lo dici ad alta voce.",
+        "thanks": "Sogni quella serata e racconti il sogno."
+      }
+    }
+  },
+  "MotherVenus": {
+    "metaTitle": "La Venere di tua madre: che cosa hai preso dal suo gusto e che cosa hai rifiutato",
+    "metaDescription": "Due date di nascita, due Veneri: colori in comune, tessuti diversi e una domanda da farle.",
+    "title": "La Venere di tua madre",
+    "lead": "Il primo armadio che hai visto era il suo. Scopri che cosa ne porti ancora e che cosa hai lasciato sulla gruccia.",
+    "herDate": "Data di nascita di tua madre",
+    "meDate": "La tua data di nascita",
+    "bad": "Scrivi tutte e due le date, dal 1920 in poi.",
+    "go": "Confronta le due Veneri",
+    "private": "Il calcolo si fa sul tuo dispositivo. La data di tua madre non viene inviata né salvata.",
+    "herT": "Lei",
+    "meT": "Tu",
+    "venusIn": "Venere in {sign}",
+    "gap": {
+      "0": "La stessa Venere. Avete un gusto solo e due vite: per questo a volte comprate la stessa cosa senza dirvi niente.",
+      "1": "Vicine nel cielo. Quello che per lei è ovvio, per te è un passo più avanti o un passo più indietro.",
+      "2": "Vi piace prestarvi le cose. Il suo foulard al tuo collo sembra nuovo.",
+      "3": "Qui fa scintille. Hai imparato di più da lei quando non eri d'accordo.",
+      "4": "Vi capite senza spiegazioni. Potrebbe sceglierti un vestito al telefono.",
+      "5": "Due lingue. Ognuna guarda l'armadio dell'altra come una rivista straniera: curiosa e senza dizionario.",
+      "6": "Una di fronte all'altra, come allo specchio. Lei ha quello che manca a te, e viceversa."
+    },
+    "tookT": "Che cosa puoi aver preso",
+    "took": "La sua Venere trasmette {text}.",
+    "leftT": "Che cosa hai messo da parte",
+    "left": "C'è una cosa da cui forse ti sei difesa: {text}.",
+    "yoursT": "Che cosa è solo tuo",
+    "yours": "Nell'armadio di famiglia tu aggiungi {text}.",
+    "yoursSame": "Hai ricevuto la stessa cosa: {text}. Vi distingue il tempo in cui la usate.",
+    "askT": "Che cosa chiederle",
+    "coloursT": "Due palette vicine",
+    "onlyHer": "Solo suo",
+    "both": "In comune",
+    "onlyMe": "Solo tuo",
+    "clothT": "I tessuti che ognuna cerca",
+    "end": "È un gioco con il cielo, non il ritratto di tua madre. Se ti ha cresciuta una nonna, una zia o un'altra persona, scrivi quella data: funziona allo stesso modo.",
+    "s": {
+      "aries": {
+        "gives": "il coraggio del rosso e di muoversi senza aspettare",
+        "leaves": "la fretta in cui niente faceva in tempo a sistemarsi",
+        "ask": "Che cosa portavi il giorno in cui l'hai avuta vinta davvero?"
+      },
+      "taurus": {
+        "gives": "una mano che prima tocca la stoffa e poi chiede il prezzo",
+        "leaves": "l'attaccamento a cose che non danno gioia da tempo",
+        "ask": "Quale capo hai portato più a lungo, e perché?"
+      },
+      "gemini": {
+        "gives": "la gioia delle piccole cose: foulard, stampe, cambi all'ultimo momento",
+        "leaves": "un armadio pieno di idee e nemmeno un insieme",
+        "ask": "Quale canzone c'era mentre ti preparavi per uscire?"
+      },
+      "cancer": {
+        "gives": "la memoria: un bottone in una scatola, il profumo di un maglione, il grembiule della domenica",
+        "leaves": "la premura che dice «prendi la giacca» anche a luglio",
+        "ask": "Che cosa ti ha dato tua madre, e dov'è adesso?"
+      },
+      "leo": {
+        "gives": "l'entrata: mento alto e oro anche di lunedì",
+        "leaves": "il bisogno che tutti guardassero",
+        "ask": "In quale fotografia ti senti più bella?"
+      },
+      "virgo": {
+        "gives": "la cura: scarpe pulite, una cucitura dritta, l'ago sempre a portata di mano",
+        "leaves": "l'osservazione sulla macchia prima del «buongiorno»",
+        "ask": "Che cosa ti ha insegnato una sarta, o la nonna?"
+      },
+      "libra": {
+        "gives": "l'occhio per i colori che si piacciono e per la tavola apparecchiata bene",
+        "leaves": "la domanda «e che cosa dirà la gente?»",
+        "ask": "Che cosa portavi al primo appuntamento?"
+      },
+      "scorpio": {
+        "gives": "la forza del nero e un segreto tenuto sotto il blazer",
+        "leaves": "il silenzio quando invece bisognava chiedere",
+        "ask": "Quale capo non hai mai prestato a nessuno?"
+      },
+      "sagittarius": {
+        "gives": "la curiosità: stoffe di viaggio e una storia per ognuna",
+        "leaves": "la valigia sempre nell'ingresso",
+        "ask": "Dove hai comprato qualcosa che oggi non c'è più?"
+      },
+      "capricorn": {
+        "gives": "il rispetto per le cose che durano anni e per un buon cappotto",
+        "leaves": "la severità: «è ancora buono, mettilo»",
+        "ask": "Per che cosa hai risparmiato più a lungo?"
+      },
+      "aquarius": {
+        "gives": "il permesso di essere diversa dalle vicine",
+        "leaves": "la freddezza verso ciò che è semplicemente bello",
+        "ask": "Che cosa portavi prima che andasse di moda?"
+      },
+      "pisces": {
+        "gives": "la morbidezza: sciarpe, musica in sottofondo, lacrime al cinema",
+        "leaves": "i confini sfumati, anche tra il tuo armadio e il suo",
+        "ask": "Che cosa indossavi quando eri davvero felice?"
+      }
+    }
+  },
+  "CabinCase": {
+    "metaTitle": "Venere nel bagaglio a mano: otto capi, tre giorni, dieci look",
+    "metaDescription": "Una piccola valigia pronta per ognuna delle dodici Veneri, con la lista da spuntare e dieci look.",
+    "title": "Venere in valigia",
+    "lead": "Tre giorni, solo bagaglio a mano. Otto capi che la tua Venere trasforma in dieci look.",
+    "ring": "Scegli il segno della tua Venere",
+    "for": "Venere in {sign}",
+    "count": "Tocca quello che hai già messo dentro: {n} di 8",
+    "ready": "Tutto dentro. Puoi chiudere.",
+    "tenT": "Dieci look",
+    "tenX": "Con tutti va lo stesso paio di scarpe: {shoes}.",
+    "day": "Giorno {n}",
+    "m": {
+      "train": "In viaggio",
+      "walk": "La prima passeggiata",
+      "dinner": "La cena",
+      "breakfast": "La colazione",
+      "museum": "Il museo",
+      "coffee": "Un caffè in centro",
+      "theatre": "La serata fuori",
+      "market": "Il mercato",
+      "lunch": "Un lungo pranzo",
+      "home": "Il ritorno"
+    },
+    "tipsT": "Prima di chiudere",
+    "tips": {
+      "1": "Le cose più pesanti addosso: lo strato e le scarpe viaggiano con te.",
+      "2": "Arrotola la maglieria, piega le camicie distese sopra a tutto.",
+      "3": "Prima di partire controlla le misure ammesse dalla compagnia: ognuna ha le sue."
+    },
+    "long": "Parti per più giorni? Apri la valigia grande",
+    "s": {
+      "aries": {
+        "case": "Fai la valigia un quarto d'ora prima di uscire: tutto deve andare con tutto.",
+        "extra": "Un rossetto nella tasca della giacca, rosso."
+      },
+      "taurus": {
+        "case": "Dev'essere morbido anche in treno: il cashmere addosso, non in valigia.",
+        "extra": "Una candela piccola o la tua federa: l'albergo sa subito di casa."
+      },
+      "gemini": {
+        "case": "Meno vestiti e più scambi: una sciarpa, una stampa, gli orecchini.",
+        "extra": "Un libro da lasciare a qualcuno per strada."
+      },
+      "cancer": {
+        "case": "Una cosa di casa tranquillizza tutta la valigia.",
+        "extra": "Una foto o una lettera nel beauty."
+      },
+      "leo": {
+        "case": "Otto capi, ognuno pronto per una foto.",
+        "extra": "Gli orecchini che trasformano i jeans in una serata."
+      },
+      "virgo": {
+        "case": "Sacchetti, lista, ricambi per tutto. Lascia però un angolo libero.",
+        "extra": "Un mini kit da cucito: non servirà solo a te."
+      },
+      "libra": {
+        "case": "Due colori e le loro sfumature: così dieci look si fanno da soli.",
+        "extra": "Un foulard di seta: al collo, tra i capelli, sulla borsa."
+      },
+      "scorpio": {
+        "case": "Il nero è il bagaglio più leggero del mondo.",
+        "extra": "Il tuo profumo nella boccetta più piccola che c'è."
+      },
+      "sagittarius": {
+        "case": "Mezza valigia resta vuota: tanto qualcosa porterai a casa.",
+        "extra": "Una borsa pieghevole per quello che non avevi previsto."
+      },
+      "capricorn": {
+        "case": "Capi che non si stropicciano e vanno a cena senza ferro da stiro.",
+        "extra": "Una buona spazzola per abiti."
+      },
+      "aquarius": {
+        "case": "I tessuti tecnici asciugano in una notte, e la mattina cambi programma.",
+        "extra": "Un adattatore e una cosa che lì nessuno ha mai visto."
+      },
+      "pisces": {
+        "case": "Tutto nelle sfumature dell'acqua, così niente litiga.",
+        "extra": "Una sciarpa enorme: coperta, cuscino e vestito da spiaggia."
+      }
+    }
+  },
+  "StyleBook": {
+    "metaTitle": "Il dizionario degli stili: old money, boho, minimal e altri quindici",
+    "metaDescription": "Da dove viene ogni stile, quale Venere lo ama, cinque capi per cominciare e che cosa evitare.",
+    "title": "Il dizionario degli stili",
+    "lead": "Senti «coquette» o «old money» e fai sì con la testa? Diciotto stili spiegati semplicemente: da dove vengono, per quale Venere e da dove si comincia.",
+    "index": "Tutti gli stili",
+    "search": "Cerca uno stile o un capo",
+    "searchPh": "es. stivali, tweed, rosa",
+    "filter": "Per quale Venere",
+    "all": "Tutte le Veneri",
+    "yours": "la tua",
+    "venusIn": "Venere in {sign}",
+    "found": "{n, plural, one {# stile} other {# stili}}",
+    "none": "Nessuno stile così. Prova un'altra parola o scegli tutte le Veneri.",
+    "loves": "Lo amano",
+    "five": "Cinque capi per cominciare",
+    "start": "Comincia",
+    "avoid": "Attenta a",
+    "end": "Uno stile non è una divisa. Prendi la stoffa da uno, le scarpe da un altro e il resto lascialo a modo tuo.",
+    "k": {
+      "oldmoney": {
+        "n": "Old money",
+        "line": "Stoffe belle, colori calmi, nessun marchio in vista.",
+        "from": "Dalle case in cui un maglione passava di madre in figlia. Qui i soldi si vedono nella qualità della lana, non nell'etichetta.",
+        "start": "Da un maglione di cashmere in un colore che va d'accordo con i tuoi capelli.",
+        "avoid": "Vestirsi come per una pubblicità: qualcosa sia un po' vissuto."
+      },
+      "coquette": {
+        "n": "Coquette",
+        "line": "Fiocchi, pizzo, rosa: femminile, con una strizzata d'occhio.",
+        "from": "Dal boudoir del Settecento, dai film francesi e dalla camera di un'adolescente. È tornato perché anche uno scherzo può essere elegante.",
+        "start": "Da un nastro: tra i capelli, al colletto o sulla borsa.",
+        "avoid": "Tutti i fiocchi insieme. Uno basta per farsi notare."
+      },
+      "boho": {
+        "n": "Boho",
+        "line": "Strati liberi, ricami, frange, aria di viaggio.",
+        "from": "Dagli artisti delle soffitte di Parigi e dagli anni Settanta: vestiti come un diario di strada.",
+        "start": "Da una gonna lunga che va con le scarpe che hai già.",
+        "avoid": "Fare il festival in ufficio: tieni le frange, togli il resto."
+      },
+      "academia": {
+        "n": "Dark academia",
+        "line": "Biblioteca d'inverno: tweed, libri, colori scuri.",
+        "from": "Dalle vecchie università e dai romanzi letti sotto la coperta. In rete è diventata il sogno di un pomeriggio libero.",
+        "start": "Da un blazer di tweed di una taglia in più.",
+        "avoid": "Il costume da studentessa: aggiungi qualcosa di oggi, anche solo le scarpe."
+      },
+      "minimal": {
+        "n": "Minimal",
+        "line": "Poche linee, pochi colori, un taglio perfetto.",
+        "from": "Dall'arte degli anni Sessanta e dalla moda dei Novanta, che ne aveva abbastanza dello sfarzo.",
+        "start": "Da una camicia bianca che cade bene sulle spalle.",
+        "avoid": "Una stoffa qualsiasi: qui non c'è niente dietro cui nascondersi."
+      },
+      "romantic": {
+        "n": "Romantica",
+        "line": "Fiori, veli, maniche a sbuffo.",
+        "from": "Dal tempo delle poesie e degli abiti di mussola, dai giardini e dalle lettere scritte con la penna d'oca.",
+        "start": "Da una camicetta dalla manica morbida su jeans normali.",
+        "avoid": "La dolcezza dalla testa ai piedi: spezzala con la pelle o una scarpa pesante."
+      },
+      "goth": {
+        "n": "Dark romantica",
+        "line": "Nero, velluto, pizzo e un po' di mistero.",
+        "from": "Dal romanzo gotico e dai club di Londra degli anni Ottanta.",
+        "start": "Dal pizzo nero sotto un blazer qualunque.",
+        "avoid": "Il nero da solo, senza materia: diventa un'ombra."
+      },
+      "sporty": {
+        "n": "Sporty chic",
+        "line": "Capi sportivi portati con un pezzo elegante.",
+        "from": "Dai campi da gioco e dall'hip-hop, poi dalle passerelle che si sono tolte i tacchi.",
+        "start": "Da sneaker pulite sotto un cappotto di lana.",
+        "avoid": "Uscire dritta dall'allenamento: la differenza la fa il ferro da stiro."
+      },
+      "paris": {
+        "n": "Parigina",
+        "line": "Tre cose giuste e i capelli non troppo a posto.",
+        "from": "Dalla maglia da marinaio, dai film della Nouvelle Vague e da una città dove si va a piedi dappertutto.",
+        "start": "Da una maglia a righe e una giacca buona.",
+        "avoid": "Lo sforzo che si vede: deve mancare qualcosa."
+      },
+      "western": {
+        "n": "Western",
+        "line": "Denim, cuoio, stivali e una fibbia che conta.",
+        "from": "Dal ranch e dal rodeo, dove ogni capo aveva un lavoro.",
+        "start": "Da una vera cintura di cuoio.",
+        "avoid": "Cappello, frange e stivali insieme: scegline due su tre."
+      },
+      "glam": {
+        "n": "Vecchia Hollywood",
+        "line": "Raso, labbra rosse, un'entrata.",
+        "from": "Dai set degli anni Trenta e Quaranta, dove anche la luce era un vestito.",
+        "start": "Da un abito di raso portato di giorno con un maglione.",
+        "avoid": "Tutto lo splendore prima di mezzogiorno. Tieni qualcosa per la sera."
+      },
+      "avant": {
+        "n": "Avanguardia",
+        "line": "Forme insolite e materiali nuovi.",
+        "from": "Da chi disegna e si è chiesto perché la manica debba stare proprio lì.",
+        "start": "Da un solo capo asimmetrico su pantaloni semplici.",
+        "avoid": "Tre sculture insieme: fanne parlare una."
+      },
+      "preppy": {
+        "n": "Preppy",
+        "line": "Polo, pieghe, blu: la divisa di scuola dopo la campanella.",
+        "from": "Dalle scuole americane e dai circoli della vela. Leggero, ordinato e a quadri.",
+        "start": "Da una camicia sotto il maglione, con il colletto fuori.",
+        "avoid": "Uno stemma sul petto che non significa niente."
+      },
+      "grunge": {
+        "n": "Grunge",
+        "line": "Quadri, buchi, un maglione troppo grande e la pace dei sensi.",
+        "from": "Da Seattle, inizio anni Novanta: vestiti di seconda mano, perché altri non ce n'erano.",
+        "start": "Da una camicia di flanella buttata sopra una sottoveste.",
+        "avoid": "La trasandatezza forzata: capelli puliti, scarpe buone, e funziona."
+      },
+      "y2k": {
+        "n": "Y2K",
+        "line": "Vita bassa, luccichii, borsette minuscole, occhiali senza montatura.",
+        "from": "Dal cambio di millennio, quando tutti aspettavano il futuro e si comprarono una giacca d'argento.",
+        "start": "Da una borsa piccola portata alta sotto il braccio.",
+        "avoid": "Tutto da un solo video musicale: alla vita bassa aggiungi un blazer lungo."
+      },
+      "utility": {
+        "n": "Utility",
+        "line": "Tasche, cuciture forti, colori di terra e di officina.",
+        "from": "Dalle tute da lavoro e dai magazzini militari, dove contava solo se avrebbe retto.",
+        "start": "Da una giacca da lavoro in vero cotone.",
+        "avoid": "Troppe tasche sui fianchi: segna la vita con una cintura."
+      },
+      "ballet": {
+        "n": "Balletcore",
+        "line": "Calze, cardigan incrociato, scarpe basse con il nastro.",
+        "from": "Dalla sala prove: vestiti per scaldare i muscoli e poi uscire a bere un caffè.",
+        "start": "Da un cardigan incrociato annodato in vita.",
+        "avoid": "Il tulle in metropolitana. Bastano un nastro e la schiena dritta."
+      },
+      "coastal": {
+        "n": "Coastal",
+        "line": "Lino, bianco, paglia e sale nei capelli.",
+        "from": "Dalle case al mare dove le chiavi stanno sotto il vaso e il pranzo dura fino a sera.",
+        "start": "Da pantaloni larghi di lino, quelli che possono stropicciarsi.",
+        "avoid": "Il bianco senza una piega: il mare non lo conosce."
+      }
     }
   }
 }

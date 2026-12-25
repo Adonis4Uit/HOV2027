@@ -6822,6 +6822,30 @@
         "change": {
           "t": "The change of season with Venus",
           "s": "What stays, what to mend, what goes on."
+        },
+        "styles": {
+          "t": "The dictionary of styles",
+          "s": "From old money to Y2K: where they come from and for whom."
+        },
+        "guest": {
+          "t": "Your Venus as a guest",
+          "s": "How she arrives, what she brings, how she thanks."
+        },
+        "cabin": {
+          "t": "Venus in a small case",
+          "s": "Eight pieces, three days, ten outfits."
+        },
+        "mother": {
+          "t": "Your mother's Venus",
+          "s": "What you took from her taste and what you refused."
+        },
+        "work": {
+          "t": "Venus at work",
+          "s": "Interview, meeting, first day."
+        },
+        "uniform": {
+          "t": "The uniform of your Venus",
+          "s": "Three outfits for mornings with no time."
         }
       }
     },
@@ -9597,6 +9621,30 @@
       "seasonChange": {
         "n": "The change of season with Venus",
         "d": "What stays, what to mend, what goes on."
+      },
+      "styles": {
+        "n": "The dictionary of styles",
+        "d": "From old money to Y2K: where they come from and for whom."
+      },
+      "guest": {
+        "n": "Your Venus as a guest",
+        "d": "How she arrives, what she brings, how she thanks."
+      },
+      "cabin": {
+        "n": "Venus in a small case",
+        "d": "Eight pieces, three days, ten outfits."
+      },
+      "mother": {
+        "n": "Your mother's Venus",
+        "d": "What you took from her taste and what you refused."
+      },
+      "work": {
+        "n": "Venus at work",
+        "d": "Interview, meeting, first day."
+      },
+      "uniform": {
+        "n": "The uniform of your Venus",
+        "d": "Three outfits for mornings with no time."
       }
     },
     "next": "Go on from here"
@@ -18531,6 +18579,661 @@
       "tries": "Too many wrong codes. Ask for a new one.",
       "code": "The code is not right. {n, plural, one {# try left} other {# tries left}}.",
       "other": "Something did not work. Try again shortly."
+    }
+  },
+  "Uniform": {
+    "metaTitle": "The uniform of your Venus: three outfits for mornings with no time",
+    "metaDescription": "Three dressing formulas for each of the twelve Venuses: no time, a full day, straight to the evening.",
+    "title": "Your uniform",
+    "lead": "Three outfits that always work. Hang them together, and on hurried mornings do not start from “what shall I wear”.",
+    "ring": "Choose the sign of your Venus",
+    "for": "Venus in {sign}",
+    "f": {
+      "fast": "When there is no time",
+      "full": "For a long day",
+      "out": "Straight to the evening"
+    },
+    "twistT": "What to change so nobody notices",
+    "howT": "How to make it a habit",
+    "how": {
+      "1": "Try the three outfits on a quiet Sunday and take a picture of each.",
+      "2": "Hang each one on a single hanger, accessories in the pocket.",
+      "3": "After two weeks change one piece, the one you did not feel like wearing."
+    },
+    "shop": "Pieces for Venus in {sign}",
+    "closet": "Build them from your wardrobe",
+    "s": {
+      "aries": {
+        "fast": "Jeans, white T-shirt, biker jacket: dressed on the run, and it looks like character.",
+        "full": "Leather trousers and a blazer with a strong shoulder last a day full of meetings.",
+        "out": "A jumpsuit is one decision instead of three; in the evening just take off the blazer.",
+        "twist": "Change only the red: once the scarf, once the bag, once the lips."
+      },
+      "taurus": {
+        "fast": "A knitted dress and boots: soft, warm, ready in three minutes.",
+        "full": "Cashmere and corduroy keep their shape from morning to night, and nothing bothers you.",
+        "out": "The velvet skirt and the silk blouse go straight from the office to dinner.",
+        "twist": "Change the scent and the scarf, the rest can stay the same."
+      },
+      "gemini": {
+        "fast": "Striped shirt, linen trousers, sneakers: light, and always something to talk about.",
+        "full": "A turtleneck under the trench and a short skirt: two moods in one day.",
+        "out": "The dress with the denim jacket; after six only a scarf and two odd earrings.",
+        "twist": "Change the print near your face, never all the rest."
+      },
+      "cancer": {
+        "fast": "A soft sweater and straight trousers: you feel at home and look ready to go out.",
+        "full": "Long skirt, silk blouse and a cardigan for cold rooms.",
+        "out": "The satin dress under a cardigan you take off by candlelight.",
+        "twist": "Change your grandmother's brooch: same base, another story."
+      },
+      "leo": {
+        "fast": "Velvet jumpsuit and boots: one piece, and an entrance from a film.",
+        "full": "Satin shirt and wool trousers: a shine that does not tire at work.",
+        "out": "The corset under the blazer waits quietly for the evening.",
+        "twist": "Change the gold: earrings today, the belt tomorrow."
+      },
+      "virgo": {
+        "fast": "A belted shirt dress and loafers: order in two minutes.",
+        "full": "White shirt, wool trousers, blazer, and a bag where everything has its place.",
+        "out": "Turtleneck and midi skirt with flats: modest, and exactly made to measure.",
+        "twist": "Change only belt and watch, nobody will notice the repeat."
+      },
+      "libra": {
+        "fast": "Chiffon dress, cardigan, flats: pretty without thinking.",
+        "full": "Silk blouse and tweed blazer: balance for the whole day.",
+        "out": "Satin skirt and corset, with the blazer on your shoulders until the last moment.",
+        "twist": "Change the pair of colours: one light, one powdery, always two."
+      },
+      "scorpio": {
+        "fast": "Black turtleneck, leather trousers, boots: armour in four moves.",
+        "full": "A lace body under the blazer: only you know about it.",
+        "out": "Satin dress and a sharp blazer, you only change the shoes.",
+        "twist": "Change the fabric, not the colour: matt, shine, velvet."
+      },
+      "sagittarius": {
+        "fast": "Jeans and shirt, ankle boots, crossbody bag: you could leave now and come back in a week.",
+        "full": "Cotton dress, suede jacket and hat: comfortable from the train to the meeting.",
+        "out": "A long skirt under a cape makes an evening out of any day.",
+        "twist": "Change the souvenir: scarf, belt, bracelet."
+      },
+      "capricorn": {
+        "fast": "Knitted dress and coat: serious, warm, not one button too many.",
+        "full": "Shirt with a vest and lace-up shoes: the backbone of a day that will not fall apart.",
+        "out": "The cashmere turtleneck and the tweed skirt go to dinner with no corrections.",
+        "twist": "Change the proportion: once a long bottom, once a short top."
+      },
+      "aquarius": {
+        "fast": "Denim jumpsuit, sneakers, belt bag: done before the alarm rings twice.",
+        "full": "Technical trousers and a plain blazer: comfortable, a little from the future.",
+        "out": "The sequin mini under a raincoat: a surprise when the coat comes off.",
+        "twist": "Change the glasses or the metal, the rest is your uniform."
+      },
+      "pisces": {
+        "fast": "A silk slip under a sweater, and flats: as if you were not fully awake, and that is fine.",
+        "full": "Chiffon blouse, linen trousers, mohair cardigan: soft all day long.",
+        "out": "Long skirt and silk top, and a coat like a cloud.",
+        "twist": "Change the scarf: one colour of water for each day."
+      }
+    }
+  },
+  "WorkVenus": {
+    "metaTitle": "Venus at work: what to wear to an interview, a meeting, the first day",
+    "metaDescription": "Twelve Venuses at work: interview, meeting, first day, what to avoid and one sentence that sounds like you.",
+    "title": "Venus at work",
+    "lead": "Clothes enter the room before you. Let them say what you want to say.",
+    "ring": "Choose the sign of your Venus",
+    "for": "Venus in {sign}",
+    "d": {
+      "interview": {
+        "n": "Interview",
+        "a": "Try the outfit sitting down: that is how they will see you.",
+        "b": "Half a tone smarter than the people who work there.",
+        "c": "One detail they will remember, not five."
+      },
+      "meeting": {
+        "n": "Meeting",
+        "a": "A colour near your face leads the eyes to what you say.",
+        "b": "Bracelets ring on the table: take them off before you go in.",
+        "c": "On camera a tiny print flickers. Choose a plain cloth."
+      },
+      "first": {
+        "n": "First day",
+        "a": "Comfortable shoes: they will show you round the whole building.",
+        "b": "A layer to take off, because you do not know the air conditioning yet.",
+        "c": "Look at what others wear and tune in from the second day."
+      }
+    },
+    "sayT": "A sentence that sounds like you",
+    "quote": "“{text}”",
+    "sayX": "Say it aloud before you leave home.",
+    "avoidT": "Leave it at home",
+    "coloursT": "Your colours, more quietly",
+    "coloursX": "The four calmest shades of your palette. One in a large piece, one in a detail.",
+    "beforeT": "The evening before a big day",
+    "before": {
+      "1": "Iron, check seams and buttons, wipe the shoes.",
+      "2": "Put it all on and walk: nothing should ride up or pinch.",
+      "3": "Prepare a plan B for rain and for spilt coffee.",
+      "4": "Hang it all on the door. In the morning you only have to breathe."
+    },
+    "s": {
+      "aries": {
+        "interview": "A navy or black blazer with a clear shoulder and one red detail.",
+        "meeting": "Short jacket, plain turtleneck, shoes that take you to the board fast.",
+        "first": "Simple and sharp: creased trousers, white T-shirt, good leather.",
+        "avoid": "Full red on the first day: let them hear what you say first.",
+        "line": "I speak briefly and start from the result."
+      },
+      "taurus": {
+        "interview": "A caramel blazer, cream silk, loafers in good leather.",
+        "meeting": "A soft knitted jacket: a calm colour people trust.",
+        "first": "Cashmere sweater and wool trousers, so for eight hours you forget your clothes.",
+        "avoid": "New shoes and a stiff skirt: on you discomfort shows at once.",
+        "line": "I do not hurry, because I know what I am worth."
+      },
+      "gemini": {
+        "interview": "A light shirt with a small print and a short blazer: order with a spark.",
+        "meeting": "Two colours that talk to each other, and a notebook in your hand.",
+        "first": "Something people can ask about: a scarf, funny frames, a brooch.",
+        "avoid": "Three prints at once: they distract you and the person in front of you.",
+        "line": "One idea, one example, a question for you."
+      },
+      "cancer": {
+        "interview": "A pearl blouse and a soft blazer in navy or grey.",
+        "meeting": "A cardigan instead of a jacket: it softens a table where people argue.",
+        "first": "Clothes you already know and like; keep the new ones for the second week.",
+        "avoid": "A borrowed elegance you hide in.",
+        "line": "I remember people and I remember details."
+      },
+      "leo": {
+        "interview": "A camel blazer, gold earrings, a straight back.",
+        "meeting": "One strong colour near your face and nothing that competes with it.",
+        "first": "Satin shirt and wool trousers: a warm glow, not a spotlight.",
+        "avoid": "All the jewellery at once: keep it for the day you sign.",
+        "line": "I share the light when I say “we”."
+      },
+      "virgo": {
+        "interview": "White shirt, straight midi skirt, a clean bag for the papers.",
+        "meeting": "Navy and grey, cuffs buttoned, everything in its place.",
+        "first": "The same as the interview, half a tone more relaxed.",
+        "avoid": "A tag, a thread, a crease: you will see it and stop listening.",
+        "line": "I checked it twice, here are the numbers."
+      },
+      "libra": {
+        "interview": "A powder blouse under a tweed blazer, small earrings.",
+        "meeting": "Two light colours in balance: they calm the room.",
+        "first": "Something pretty and easy to talk to: midi skirt, flats.",
+        "avoid": "Asking ten people what to wear at seven in the morning.",
+        "line": "I see both sides and I offer a third."
+      },
+      "scorpio": {
+        "interview": "All black in three fabrics, no shine, a good watch.",
+        "meeting": "Turtleneck and blazer: nothing takes attention from your eyes.",
+        "first": "A dark outfit and one thing only for you, underneath.",
+        "avoid": "A low neckline or sheer cloth: your strength is in what you do not show.",
+        "line": "I ask one question and wait for the answer."
+      },
+      "sagittarius": {
+        "interview": "A navy blazer over a denim shirt, shoes polished.",
+        "meeting": "Something from a journey, discreetly: a clasp, a cloth, a belt.",
+        "first": "Layers, because you do not know yet where they will send you.",
+        "avoid": "Going casual before you know the habits of the house.",
+        "line": "I show the goal, then the shortest way."
+      },
+      "capricorn": {
+        "interview": "A wool blazer with a good collar, grey or charcoal, a watch.",
+        "meeting": "Three buttons and silence: authority needs no colour.",
+        "first": "A tweed skirt or creased trousers, and the same shoes as the interview.",
+        "avoid": "Too much severity: undo one button and smile first.",
+        "line": "I promise less and deliver all of it."
+      },
+      "aquarius": {
+        "interview": "A plain blazer and one thing from the future: shoe, frames, clasp.",
+        "meeting": "Cobalt or steel: a cool colour for fresh ideas.",
+        "first": "Easy trousers and flat shoes, to learn every corner at once.",
+        "avoid": "A costume that pretends to be someone else: it shows after an hour.",
+        "line": "What if we did it the other way round?"
+      },
+      "pisces": {
+        "interview": "A soft blazer in a sea colour, silk blouse, one ring.",
+        "meeting": "A lighter shade near your face, so your voice does not vanish.",
+        "first": "Fluid trousers, a mohair sweater, something to stroke in your pocket.",
+        "avoid": "Too loose and too long: sleeves must show your hands.",
+        "line": "I feel what you need, and I have a plan for it."
+      }
+    }
+  },
+  "GuestVenus": {
+    "metaTitle": "Your Venus as a guest: how she arrives, what she brings, how she says thank you",
+    "metaDescription": "One evening at friends' seen by twelve Venuses: the entrance, the gift, the table, the thank-you.",
+    "title": "Your Venus at someone else's table",
+    "lead": "You are invited to dinner. See what your Venus does from the door until the next morning.",
+    "ring": "Choose the sign of your Venus",
+    "for": "Venus in {sign}",
+    "h": {
+      "arrive": {
+        "when": "At eight",
+        "n": "The entrance"
+      },
+      "gift": {
+        "when": "A minute later",
+        "n": "What she holds"
+      },
+      "table": {
+        "when": "At the table",
+        "n": "What kind of guest she is"
+      },
+      "thanks": {
+        "when": "The next day",
+        "n": "The thank-you"
+      }
+    },
+    "hostT": "And if you are the host",
+    "hostX": "Read the page of your guest's sign. Who brings honey will love good bread; who comes with a story needs someone who listens.",
+    "gifts": "Gift ideas by Venus",
+    "s": {
+      "aries": {
+        "arrive": "You come first and ask at the door how you can help.",
+        "gift": "A bottle of something sparkling, already cold.",
+        "table": "You taste everything, laugh out loud, fill the others' glasses.",
+        "thanks": "You call the next morning, short and sincere."
+      },
+      "taurus": {
+        "arrive": "On time, in clothes people want to touch.",
+        "gift": "Cheese, honey or bread from a good bakery.",
+        "table": "You eat slowly and ask for the recipe: the greatest compliment.",
+        "thanks": "You invite them back, with a date, not “one day”."
+      },
+      "gemini": {
+        "arrive": "With a story from the tram before your coat is off.",
+        "gift": "A book or a game you open right away.",
+        "table": "You introduce two people who had never met.",
+        "thanks": "You send a photo of the evening with a funny line."
+      },
+      "cancer": {
+        "arrive": "Quietly, with a kiss for everyone and a question about their mother.",
+        "gift": "Something home-made in a jar with a label.",
+        "table": "You notice who is silent and sit beside them.",
+        "thanks": "You write what you remember: one sentence, one dish."
+      },
+      "leo": {
+        "arrive": "Last, but everyone was waiting for you.",
+        "gift": "A big bunch of flowers in its vase, so the hostess need not look for one.",
+        "table": "You raise a toast and suddenly it is a feast.",
+        "thanks": "You praise the hosts in front of others."
+      },
+      "virgo": {
+        "arrive": "Five minutes early, with spare tights in your bag.",
+        "gift": "Something useful: a beautiful cloth, good oil, candles.",
+        "table": "You help to clear the table before anyone asks.",
+        "thanks": "You return the box washed, with biscuits inside."
+      },
+      "libra": {
+        "arrive": "In an outfit that matches the tablecloth, though you had not seen it.",
+        "gift": "Flowers in two colours, tied with a ribbon.",
+        "table": "You make sure nobody argues and everyone shines.",
+        "thanks": "A card written by hand, in an envelope."
+      },
+      "scorpio": {
+        "arrive": "Silently; after a minute you know every tension at the table.",
+        "gift": "Dark chocolate or a candle with a smoky scent.",
+        "table": "One true conversation instead of ten nice ones.",
+        "thanks": "You tell a small secret: with you it is a sign of trust."
+      },
+      "sagittarius": {
+        "arrive": "With a suitcase, or with someone you met on the way.",
+        "gift": "A spice, a tea or a sweet from your last journey.",
+        "table": "You tell stories until the dinner goes cold.",
+        "thanks": "You send a postcard, even from the same city."
+      },
+      "capricorn": {
+        "arrive": "At the hour agreed, elegant, without mentioning how tired you are.",
+        "gift": "A good wine that can wait ten years.",
+        "table": "You listen, then make the table laugh with one sentence.",
+        "thanks": "You remember the anniversary of this dinner a year later."
+      },
+      "aquarius": {
+        "arrive": "In something nobody owns yet, and you stay by the kitchen.",
+        "gift": "Something odd and good: a fruit nobody knows.",
+        "table": "You ask “what if?” and nobody looks at a phone.",
+        "thanks": "You make a “let's do it again” group while still in the lift."
+      },
+      "pisces": {
+        "arrive": "A quarter of an hour late, with flowers picked on the way.",
+        "gift": "A record, a poem, a shell: something with a mood.",
+        "table": "You see beauty in the crooked cake and say it aloud.",
+        "thanks": "You dream of that evening and tell them the dream."
+      }
+    }
+  },
+  "MotherVenus": {
+    "metaTitle": "Your mother's Venus: what you took from her taste and what you refused",
+    "metaDescription": "Two birth dates, two Venuses: shared colours, different fabrics and a question worth asking her.",
+    "title": "Your mother's Venus",
+    "lead": "The first wardrobe you ever saw was hers. Find out what you still wear from it and what you left on the hanger.",
+    "herDate": "Your mother's birth date",
+    "meDate": "Your birth date",
+    "bad": "Write both dates, from 1920 on.",
+    "go": "Compare the two Venuses",
+    "private": "This is calculated on your device. Your mother's date is not sent or saved anywhere.",
+    "herT": "Her",
+    "meT": "You",
+    "venusIn": "Venus in {sign}",
+    "gap": {
+      "0": "The same Venus. You share one taste and two lives, so at times you buy the same thing without a word.",
+      "1": "Neighbours in the sky. What is obvious to her is one step further or one step earlier for you.",
+      "2": "You like borrowing from each other. Her scarf looks new around your neck.",
+      "3": "Sparks here. You learned most from her when you disagreed.",
+      "4": "You understand each other without explaining. She could choose your dress over the phone.",
+      "5": "Two languages. Each looks at the other's wardrobe like a foreign magazine: curious, with no dictionary.",
+      "6": "Facing each other, as in a mirror. She has what you lack, and the other way round."
+    },
+    "tookT": "What you may have taken",
+    "took": "Her Venus passes on {text}.",
+    "leftT": "What you put aside",
+    "left": "There is one thing you probably pushed away: {text}.",
+    "yoursT": "What is only yours",
+    "yours": "To the family wardrobe you add {text}.",
+    "yoursSame": "You received the same as she did: {text}. What differs is the time in which you use it.",
+    "askT": "What to ask her",
+    "coloursT": "Two palettes side by side",
+    "onlyHer": "Only hers",
+    "both": "In common",
+    "onlyMe": "Only yours",
+    "clothT": "The fabrics each of you reaches for",
+    "end": "This is a game with the sky, not a portrait of your mother. If a grandmother, an aunt or someone else brought you up, use that date: it works the same.",
+    "s": {
+      "aries": {
+        "gives": "the courage for red and for moving without waiting",
+        "leaves": "the hurry in which nothing had time to settle",
+        "ask": "What did you wear the day you really got your own way?"
+      },
+      "taurus": {
+        "gives": "a hand that touches the cloth first and asks the price later",
+        "leaves": "the attachment to things that stopped giving joy long ago",
+        "ask": "Which piece did you wear the longest, and why?"
+      },
+      "gemini": {
+        "gives": "joy in small things: scarves, prints, last-minute swaps",
+        "leaves": "a wardrobe full of ideas and not one whole outfit",
+        "ask": "Which song was on while you got ready to go out?"
+      },
+      "cancer": {
+        "gives": "memory: a button in a box, the scent of a sweater, a Sunday apron",
+        "leaves": "the care that says “take a jacket” even in July",
+        "ask": "What did your mother give you, and where is it now?"
+      },
+      "leo": {
+        "gives": "an entrance: chin up, and gold on a Monday too",
+        "leaves": "the need for everybody to look",
+        "ask": "In which photograph do you feel the most beautiful?"
+      },
+      "virgo": {
+        "gives": "care: clean shoes, a straight seam, a needle always at hand",
+        "leaves": "the remark about the stain before “good morning”",
+        "ask": "What did a seamstress or your grandmother teach you?"
+      },
+      "libra": {
+        "gives": "an eye for colours that like each other and for a well laid table",
+        "leaves": "the question “what will people say?”",
+        "ask": "What did you wear on your first date?"
+      },
+      "scorpio": {
+        "gives": "the strength of black and a secret kept under the blazer",
+        "leaves": "silence when somebody should have asked",
+        "ask": "Which piece did you never lend to anyone?"
+      },
+      "sagittarius": {
+        "gives": "curiosity: cloth from journeys, and a story for each",
+        "leaves": "a suitcase always in the hall",
+        "ask": "Where did you buy something that is gone now?"
+      },
+      "capricorn": {
+        "gives": "respect for things that last years, and for a good coat",
+        "leaves": "severity: “it is still fine, wear it”",
+        "ask": "What did you save for the longest?"
+      },
+      "aquarius": {
+        "gives": "the permission to be different from the neighbours",
+        "leaves": "coldness towards what is simply pretty",
+        "ask": "What did you wear before it was in fashion?"
+      },
+      "pisces": {
+        "gives": "softness: scarves, music in the background, tears at the cinema",
+        "leaves": "blurred borders, also between your wardrobe and hers",
+        "ask": "What were you wearing when you were truly happy?"
+      }
+    }
+  },
+  "CabinCase": {
+    "metaTitle": "Venus in hand luggage: eight pieces, three days, ten outfits",
+    "metaDescription": "A small case ready for each of the twelve Venuses, with a list to tick and ten outfits.",
+    "title": "Venus in a small case",
+    "lead": "Three days, hand luggage only. Eight pieces your Venus turns into ten outfits.",
+    "ring": "Choose the sign of your Venus",
+    "for": "Venus in {sign}",
+    "count": "Tap what is already packed: {n} of 8",
+    "ready": "All packed. You can close it.",
+    "tenT": "Ten outfits",
+    "tenX": "The same pair of shoes goes with all of them: {shoes}.",
+    "day": "Day {n}",
+    "m": {
+      "train": "On the way",
+      "walk": "The first walk",
+      "dinner": "Dinner",
+      "breakfast": "Breakfast",
+      "museum": "The museum",
+      "coffee": "A coffee in town",
+      "theatre": "An evening out",
+      "market": "The market",
+      "lunch": "A long lunch",
+      "home": "The way home"
+    },
+    "tipsT": "Before you close it",
+    "tips": {
+      "1": "Wear the heaviest things: the layer and the shoes travel on you.",
+      "2": "Roll the knits, fold the shirts flat on top.",
+      "3": "Check the size allowed with your carrier before leaving: each has its own."
+    },
+    "long": "A longer trip? Open the big suitcase",
+    "s": {
+      "aries": {
+        "case": "You pack a quarter of an hour before leaving, so everything must go with everything.",
+        "extra": "One lipstick in the jacket pocket, red."
+      },
+      "taurus": {
+        "case": "It must be soft on the train too: wear the cashmere, do not pack it.",
+        "extra": "A small candle or your own pillowcase: the hotel smells of home at once."
+      },
+      "gemini": {
+        "case": "Fewer clothes, more swaps: a scarf, a print, earrings.",
+        "extra": "A book you will leave to somebody on the way."
+      },
+      "cancer": {
+        "case": "One thing from home calms the whole case.",
+        "extra": "A photo or a letter in the make-up bag."
+      },
+      "leo": {
+        "case": "Eight pieces, each of them ready for a picture.",
+        "extra": "The earrings that turn jeans into an evening."
+      },
+      "virgo": {
+        "case": "Pouches, a list, a spare of everything. Still, leave one corner free.",
+        "extra": "A mini sewing kit, not only you will need it."
+      },
+      "libra": {
+        "case": "Two colours and their shades: then ten outfits put themselves together.",
+        "extra": "A silk scarf: for the neck, the hair, the bag."
+      },
+      "scorpio": {
+        "case": "Black is the lightest luggage in the world.",
+        "extra": "Your scent in the smallest bottle there is."
+      },
+      "sagittarius": {
+        "case": "Half the case stays empty: you will bring something back anyway.",
+        "extra": "A folding bag for what you did not plan."
+      },
+      "capricorn": {
+        "case": "Pieces that do not crease and go to dinner without an iron.",
+        "extra": "A good clothes brush."
+      },
+      "aquarius": {
+        "case": "Technical fabrics dry overnight, and in the morning you change the plan.",
+        "extra": "An adapter and one thing nobody there has ever seen."
+      },
+      "pisces": {
+        "case": "Everything in shades of water, so nothing argues.",
+        "extra": "A huge scarf: blanket, pillow and beach dress."
+      }
+    }
+  },
+  "StyleBook": {
+    "metaTitle": "Dictionary of styles: old money, boho, minimal and fifteen more",
+    "metaDescription": "Where each style comes from, which Venus loves it, five pieces to begin with and what to avoid.",
+    "title": "The dictionary of styles",
+    "lead": "You hear “coquette” or “old money” and just nod? Eighteen styles in plain words: where they come from, for which Venus, where to start.",
+    "index": "All the styles",
+    "search": "Search a style or a piece",
+    "searchPh": "e.g. boots, tweed, pink",
+    "filter": "For which Venus",
+    "all": "Every Venus",
+    "yours": "yours",
+    "venusIn": "Venus in {sign}",
+    "found": "{n, plural, one {# style} other {# styles}}",
+    "none": "No such style. Try another word or choose every Venus.",
+    "loves": "Loved by",
+    "five": "Five pieces to begin with",
+    "start": "Begin",
+    "avoid": "Watch out for",
+    "end": "A style is not a uniform. Take the cloth from one, the shoes from another and leave the rest your way.",
+    "k": {
+      "oldmoney": {
+        "n": "Old money",
+        "line": "Beautiful cloth, calm colours, no logo.",
+        "from": "From homes where a sweater went from mother to daughter. Here money shows in the quality of the wool, not in the label.",
+        "start": "With one cashmere sweater in a colour that suits your hair.",
+        "avoid": "Dressing as if for an advert: let something be a little worn."
+      },
+      "coquette": {
+        "n": "Coquette",
+        "line": "Bows, lace, pink: feminine, with a wink.",
+        "from": "From the eighteenth-century boudoir, French films and a teenager's room. It came back because a joke can be elegant too.",
+        "start": "With a ribbon: in your hair, at the collar or on the bag.",
+        "avoid": "All the bows at once. One is enough to be noticed."
+      },
+      "boho": {
+        "n": "Boho",
+        "line": "Loose layers, embroidery, fringe, a breath of travel.",
+        "from": "From the artists of the Paris attics and from the seventies: clothes like a diary of the road.",
+        "start": "With a long skirt that goes with shoes you already own.",
+        "avoid": "Playing festival at the office: keep the fringe, take off the rest."
+      },
+      "academia": {
+        "n": "Dark academia",
+        "line": "A library in winter: tweed, books, dark colours.",
+        "from": "From old universities and novels read under a blanket. Online it became the dream of a free afternoon.",
+        "start": "With a tweed blazer one size bigger.",
+        "avoid": "A student costume: add something from today, even just the shoes."
+      },
+      "minimal": {
+        "n": "Minimal",
+        "line": "Few lines, few colours, a perfect cut.",
+        "from": "From the art of the sixties and the fashion of the nineties, which had had enough of opulence.",
+        "start": "With a white shirt that sits well on the shoulders.",
+        "avoid": "A poor fabric: here there is nothing to hide behind."
+      },
+      "romantic": {
+        "n": "Romantic",
+        "line": "Flowers, veils, puffed sleeves.",
+        "from": "From the age of poems and muslin dresses, from gardens and letters written with a quill.",
+        "start": "With a soft-sleeved blouse over ordinary jeans.",
+        "avoid": "Sweetness from head to toe: break it with leather or a heavy shoe."
+      },
+      "goth": {
+        "n": "Dark romantic",
+        "line": "Black, velvet, lace and a little mystery.",
+        "from": "From the gothic novel and the London clubs of the eighties.",
+        "start": "With black lace under an ordinary blazer.",
+        "avoid": "Black alone with no texture: then it turns into a shadow."
+      },
+      "sporty": {
+        "n": "Sporty chic",
+        "line": "Sports pieces worn with one elegant thing.",
+        "from": "From playing fields and hip-hop, then from the catwalks that took off their heels.",
+        "start": "With clean sneakers under a wool coat.",
+        "avoid": "Straight from training: the difference is the iron."
+      },
+      "paris": {
+        "n": "Parisian",
+        "line": "Three right things and hair not too tidy.",
+        "from": "From the sailor top, the films of the New Wave and a city where people walk everywhere.",
+        "start": "With a striped top and one good jacket.",
+        "avoid": "Effort that shows: something must be missing."
+      },
+      "western": {
+        "n": "Western",
+        "line": "Denim, leather, tall boots and a buckle that means something.",
+        "from": "From the ranch and the rodeo, where every piece had a job.",
+        "start": "With a proper leather belt.",
+        "avoid": "Hat, fringe and boots together: choose two of three."
+      },
+      "glam": {
+        "n": "Old Hollywood",
+        "line": "Satin, red lips, an entrance.",
+        "from": "From the film sets of the thirties and forties, where light was clothing too.",
+        "start": "With a satin dress worn by day under a sweater.",
+        "avoid": "Full shine before noon. Keep something for the evening."
+      },
+      "avant": {
+        "n": "Avant-garde",
+        "line": "Unusual shapes and new materials.",
+        "from": "From the designers who asked why a sleeve has to be where it is.",
+        "start": "With one asymmetric piece over plain trousers.",
+        "avoid": "Three sculptures at once: let one speak."
+      },
+      "preppy": {
+        "n": "Preppy",
+        "line": "Polo, pleats, navy: the school uniform after the bell.",
+        "from": "From American schools and sailing clubs. Light, tidy and checked.",
+        "start": "With a shirt under a sweater, collar out.",
+        "avoid": "A crest on the chest that means nothing."
+      },
+      "grunge": {
+        "n": "Grunge",
+        "line": "Check, holes, a sweater too big and peace of mind.",
+        "from": "From Seattle in the early nineties: second-hand clothes, because there were no others.",
+        "start": "With a flannel shirt thrown over a slip dress.",
+        "avoid": "Forced scruffiness: clean hair, good shoes, and it works."
+      },
+      "y2k": {
+        "n": "Y2K",
+        "line": "Low waist, shine, tiny bags, rimless glasses.",
+        "from": "From the turn of the millennium, when everyone waited for the future and bought a silver jacket.",
+        "start": "With a small bag worn high under the arm.",
+        "avoid": "The whole look from one music video: add a long blazer to the low waist."
+      },
+      "utility": {
+        "n": "Utility",
+        "line": "Pockets, strong seams, colours of earth and workshop.",
+        "from": "From work overalls and army stores, where the only question was whether it would last.",
+        "start": "With a work jacket in real cotton.",
+        "avoid": "Too many pockets on the hips: mark the waist with a belt."
+      },
+      "ballet": {
+        "n": "Balletcore",
+        "line": "Tights, a wrap cardigan, flat shoes with a ribbon.",
+        "from": "From the rehearsal room: clothes to warm up in and then go for a coffee.",
+        "start": "With a wrap cardigan tied at the waist.",
+        "avoid": "Tulle on the underground. A ribbon and a straight back are enough."
+      },
+      "coastal": {
+        "n": "Coastal",
+        "line": "Linen, white, straw and salt in your hair.",
+        "from": "From houses by the sea where the keys are under the flowerpot and lunch lasts until evening.",
+        "start": "With wide linen trousers, the kind that may crease.",
+        "avoid": "White without a single wrinkle: the sea does not know it."
+      }
     }
   }
 }

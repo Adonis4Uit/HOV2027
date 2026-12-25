@@ -27,13 +27,13 @@ Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = 
 - ❔ C8. **Prima e dopo il restauro**: un cursore sulla foto dei capi sistemati dall'atelier.
 
 **Venere e stile**
-- 🟡 C9. ⭐ **La tua uniforme**: tre formule di outfit pronte per la tua Venere, da ripetere quando non hai tempo.
-- 🟡 C10. ⭐ **Venere al lavoro**: colloquio, riunione, primo giorno; che cosa mettere e che cosa evitare per ogni segno.
-- 🟡 C11. **La Venere di tua madre**: le vostre due Veneri, che cosa hai preso da lei nel gusto e che cosa hai rifiutato.
+- ✅ C9. ⭐ **La tua uniforme**: tre formule di outfit pronte per la tua Venere, da ripetere quando non hai tempo.
+- ✅ C10. ⭐ **Venere al lavoro**: colloquio, riunione, primo giorno; che cosa mettere e che cosa evitare per ogni segno.
+- ✅ C11. **La Venere di tua madre**: le vostre due Veneri, che cosa hai preso da lei nel gusto e che cosa hai rifiutato.
 - ❔ C12. **Un colore al mese**: dodici tinte per la tua Venere, una al mese, con tre modi di portarla.
-- 🟡 C13. **Venere in valigia**: tre giorni, bagaglio a mano, otto capi e dieci look per il tuo segno.
-- 🟡 C14. **La tua Venere a tavola con gli altri**: come ti presenti, che cosa regali quando sei ospite.
-- 🟡 C15. ⭐ **Il dizionario degli stili**: old money, boho, minimal e gli altri, ognuno con la Venere che lo ama e i capi per provarlo.
+- ✅ C13. **Venere in valigia**: tre giorni, bagaglio a mano, otto capi e dieci look per il tuo segno.
+- ✅ C14. **La tua Venere a tavola con gli altri**: come ti presenti, che cosa regali quando sei ospite.
+- ✅ C15. ⭐ **Il dizionario degli stili**: old money, boho, minimal e gli altri, ognuno con la Venere che lo ama e i capi per provarlo.
 
 **Astrologia**
 - 🟡 C16. ⭐ **Il cielo in una riga**: ogni mattina una frase sola, la stessa per sito, app e Storie, con l'archivio dell'anno.

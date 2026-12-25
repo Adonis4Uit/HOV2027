@@ -6822,6 +6822,30 @@
         "change": {
           "t": "Zmiana szafy z Wenus",
           "s": "Co zostaje, co do naprawy, co dalej."
+        },
+        "styles": {
+          "t": "Słownik stylów",
+          "s": "Od old money do Y2K: skąd są i dla kogo."
+        },
+        "guest": {
+          "t": "Twoja Wenus w gościach",
+          "s": "Jak wchodzi, co przynosi, jak dziękuje."
+        },
+        "cabin": {
+          "t": "Wenus w małej walizce",
+          "s": "Osiem rzeczy, trzy dni, dziesięć zestawów."
+        },
+        "mother": {
+          "t": "Wenus Twojej mamy",
+          "s": "Co wzięłaś z jej gustu, a co odrzuciłaś."
+        },
+        "work": {
+          "t": "Wenus w pracy",
+          "s": "Rozmowa, zebranie, pierwszy dzień."
+        },
+        "uniform": {
+          "t": "Uniform Twojej Wenus",
+          "s": "Trzy zestawy na poranki bez czasu."
         }
       }
     },
@@ -9597,6 +9621,30 @@
       "seasonChange": {
         "n": "Zmiana szafy z Wenus",
         "d": "Co zostaje, co do naprawy, co dalej."
+      },
+      "styles": {
+        "n": "Słownik stylów",
+        "d": "Od old money do Y2K: skąd są i dla kogo."
+      },
+      "guest": {
+        "n": "Twoja Wenus w gościach",
+        "d": "Jak wchodzi, co przynosi, jak dziękuje."
+      },
+      "cabin": {
+        "n": "Wenus w małej walizce",
+        "d": "Osiem rzeczy, trzy dni, dziesięć zestawów."
+      },
+      "mother": {
+        "n": "Wenus Twojej mamy",
+        "d": "Co wzięłaś z jej gustu, a co odrzuciłaś."
+      },
+      "work": {
+        "n": "Wenus w pracy",
+        "d": "Rozmowa, zebranie, pierwszy dzień."
+      },
+      "uniform": {
+        "n": "Uniform Twojej Wenus",
+        "d": "Trzy zestawy na poranki bez czasu."
       }
     },
     "next": "Co dalej"
@@ -18531,6 +18579,661 @@
       "tries": "Za dużo błędnych kodów. Poproś o nowy.",
       "code": "Kod się nie zgadza. {n, plural, one {Została # próba} few {Zostały # próby} many {Zostało # prób} other {Zostało # próby}}.",
       "other": "Coś nie zadziałało. Spróbuj za chwilę."
+    }
+  },
+  "Uniform": {
+    "metaTitle": "Uniform Twojej Wenus: trzy zestawy na poranki bez czasu",
+    "metaDescription": "Trzy formuły stroju dla każdej z dwunastu Wenus: gdy brakuje czasu, na pełny dzień i na wieczór prosto z pracy.",
+    "title": "Twój uniform",
+    "lead": "Trzy zestawy, które zawsze działają. Powieś je razem i w pośpieszne poranki nie zaczynaj od pytania „w co ja się ubiorę”.",
+    "ring": "Wybierz znak swojej Wenus",
+    "for": "Wenus w znaku {sign}",
+    "f": {
+      "fast": "Kiedy nie masz czasu",
+      "full": "Na długi dzień",
+      "out": "Prosto na wieczór"
+    },
+    "twistT": "Co zmieniać, żeby nikt nie zauważył",
+    "howT": "Jak zrobić z tego nawyk",
+    "how": {
+      "1": "Przymierz trzy zestawy w spokojną niedzielę i zrób im zdjęcie.",
+      "2": "Powieś każdy na jednym wieszaku, z dodatkami w kieszeni.",
+      "3": "Po dwóch tygodniach wymień jedną rzecz, tę, której nie chciało Ci się zakładać."
+    },
+    "shop": "Rzeczy dla Wenus w znaku {sign}",
+    "closet": "Złóż je ze swojej szafy",
+    "s": {
+      "aries": {
+        "fast": "Dżinsy, biały T-shirt, ramoneska: ubierasz się w biegu i widać w tym charakter.",
+        "full": "Skórzane spodnie i marynarka z mocnym ramieniem wytrzymają dzień pełen spotkań.",
+        "out": "Kombinezon to jedna decyzja zamiast trzech, a wieczorem wystarczy zdjąć marynarkę.",
+        "twist": "Zmieniaj tylko czerwień: raz szal, raz torebka, raz usta."
+      },
+      "taurus": {
+        "fast": "Dzianinowa sukienka i kozaki: miękko, ciepło, gotowe w trzy minuty.",
+        "full": "Kaszmir i sztruks trzymają fason od rana do wieczora, a Tobie nic nie przeszkadza.",
+        "out": "Aksamitna spódnica i jedwabna bluzka idą z biura prosto na kolację.",
+        "twist": "Zmieniaj zapach i apaszkę, reszta może zostać ta sama."
+      },
+      "gemini": {
+        "fast": "Koszula w paski, lniane spodnie, trampki: lekko i zawsze o czym porozmawiać.",
+        "full": "Golf pod trenczem i krótka spódnica: dwa nastroje w jednym dniu.",
+        "out": "Sukienka z dżinsową kurtką, a po szóstej tylko apaszka i kolczyki nie do pary.",
+        "twist": "Zmieniaj wzór przy twarzy, nigdy całą resztę."
+      },
+      "cancer": {
+        "fast": "Miękki sweter i proste spodnie: czujesz się jak w domu, a wyglądasz jak na wyjście.",
+        "full": "Długa spódnica, jedwabna bluzka i kardigan na chłodne sale.",
+        "out": "Satynowa sukienka pod kardiganem, który zdejmujesz przy świecach.",
+        "twist": "Zmieniaj broszkę po babci: ta sama baza, inna historia."
+      },
+      "leo": {
+        "fast": "Aksamitny kombinezon i kozaki: jedna rzecz, a wejście jak z filmu.",
+        "full": "Satynowa koszula i wełniane spodnie: połysk, który nie męczy w pracy.",
+        "out": "Gorset pod marynarką czeka spokojnie na wieczór.",
+        "twist": "Zmieniaj złoto: dziś kolczyki, jutro pas."
+      },
+      "virgo": {
+        "fast": "Koszulowa sukienka z paskiem i mokasyny: porządek w dwie minuty.",
+        "full": "Biała koszula, wełniane spodnie, marynarka i torba, w której wszystko ma miejsce.",
+        "out": "Golf i spódnica za kolano, do tego baleriny: skromnie i dokładnie na miarę.",
+        "twist": "Zmieniaj tylko pasek i zegarek, nikt nie zauważy powtórki."
+      },
+      "libra": {
+        "fast": "Szyfonowa sukienka, kardigan, baleriny: ładnie bez namysłu.",
+        "full": "Jedwabna bluzka i tweedowa marynarka: równowaga na cały dzień.",
+        "out": "Satynowa spódnica i gorset, a marynarka na ramionach do ostatniej chwili.",
+        "twist": "Zmieniaj parę kolorów: jeden jasny, jeden pudrowy, zawsze dwa."
+      },
+      "scorpio": {
+        "fast": "Czarny golf, skórzane spodnie, kozaki: zbroja w cztery ruchy.",
+        "full": "Koronkowe body pod marynarką: wiesz o nim tylko Ty.",
+        "out": "Satynowa sukienka i ostra marynarka, zmieniasz jedynie buty.",
+        "twist": "Zmieniaj materiał, nie kolor: mat, połysk, aksamit."
+      },
+      "sagittarius": {
+        "fast": "Dżinsy i koszula, botki, torba na skos: możesz wyjść i wrócić za tydzień.",
+        "full": "Bawełniana sukienka, zamszowa kurtka i kapelusz: wygodnie od pociągu do zebrania.",
+        "out": "Długa spódnica pod peleryną robi wieczór z każdego dnia.",
+        "twist": "Zmieniaj pamiątkę z podróży: szal, pasek, bransoletę."
+      },
+      "capricorn": {
+        "fast": "Dzianinowa sukienka i płaszcz: poważnie, ciepło, bez jednego zbędnego guzika.",
+        "full": "Koszula z kamizelką i sznurowane buty: szkielet dnia, który się nie rozsypie.",
+        "out": "Kaszmirowy golf i tweedowa spódnica idą na kolację bez poprawek.",
+        "twist": "Zmieniaj proporcję: raz długi dół, raz krótka góra."
+      },
+      "aquarius": {
+        "fast": "Dżinsowy kombinezon, sneakersy, nerka: gotowe, zanim zagra budzik drugi raz.",
+        "full": "Techniczne spodnie i prosta marynarka: wygodnie, a trochę z przyszłości.",
+        "out": "Cekinowa mini pod płaszczem przeciwdeszczowym: niespodzianka po zdjęciu okrycia.",
+        "twist": "Zmieniaj okulary albo metal, reszta to Twój uniform."
+      },
+      "pisces": {
+        "fast": "Jedwabna halka pod swetrem i baleriny: jakbyś nie całkiem się obudziła, i dobrze.",
+        "full": "Szyfonowa bluzka, lniane spodnie, moherowy kardigan: miękko przez cały dzień.",
+        "out": "Długa spódnica i jedwabny top, a płaszcz jak chmura.",
+        "twist": "Zmieniaj szal: jeden kolor wody na każdy dzień."
+      }
+    }
+  },
+  "WorkVenus": {
+    "metaTitle": "Wenus w pracy: w co się ubrać na rozmowę, zebranie i pierwszy dzień",
+    "metaDescription": "Dwanaście Wenus w pracy: rozmowa, zebranie, pierwszy dzień, czego unikać i jedno zdanie, które brzmi jak Ty.",
+    "title": "Wenus w pracy",
+    "lead": "Ubranie wchodzi do pokoju przed Tobą. Niech powie to, co sama chcesz powiedzieć.",
+    "ring": "Wybierz znak swojej Wenus",
+    "for": "Wenus w znaku {sign}",
+    "d": {
+      "interview": {
+        "n": "Rozmowa",
+        "a": "Przymierz strój na siedząco: tak Cię zobaczą.",
+        "b": "O pół tonu bardziej elegancko niż ludzie, którzy tam pracują.",
+        "c": "Jeden szczegół, który zapamiętają, nie pięć."
+      },
+      "meeting": {
+        "n": "Zebranie",
+        "a": "Kolor przy twarzy prowadzi wzrok do tego, co mówisz.",
+        "b": "Bransoletki dzwonią o stół: zdejmij je przed wejściem.",
+        "c": "W kamerze drobny wzorek drga. Wybierz gładką tkaninę."
+      },
+      "first": {
+        "n": "Pierwszy dzień",
+        "a": "Wygodne buty: oprowadzą Cię po całym budynku.",
+        "b": "Warstwa do zdjęcia, bo nie znasz jeszcze klimatyzacji.",
+        "c": "Patrz, co noszą inni, i dostrój się od drugiego dnia."
+      }
+    },
+    "sayT": "Zdanie, które brzmi jak Ty",
+    "quote": "„{text}”",
+    "sayX": "Powiedz je na głos, zanim wyjdziesz z domu.",
+    "avoidT": "Zostaw w domu",
+    "coloursT": "Twoje kolory, ale ciszej",
+    "coloursX": "Cztery najspokojniejsze odcienie Twojej palety. Jeden w dużej rzeczy, drugi w dodatku.",
+    "beforeT": "Wieczorem przed ważnym dniem",
+    "before": {
+      "1": "Wyprasuj, obejrzyj szwy i guziki, przetrzyj buty.",
+      "2": "Włóż wszystko i przejdź się: nic nie ma podjeżdżać ani uwierać.",
+      "3": "Przygotuj plan B na deszcz i na rozlaną kawę.",
+      "4": "Zawieś całość na drzwiach. Rano zostaje Ci tylko oddychać."
+    },
+    "s": {
+      "aries": {
+        "interview": "Granatowa lub czarna marynarka z wyraźnym ramieniem i jeden czerwony detal.",
+        "meeting": "Krótka marynarka, gładki golf, buty, w których szybko dojdziesz do tablicy.",
+        "first": "Prosto i ostro: spodnie z kantem, biały T-shirt, dobra skóra.",
+        "avoid": "Pełna czerwień od pierwszego dnia: niech najpierw usłyszą, co mówisz.",
+        "line": "Mówię krótko i zaczynam od wyniku."
+      },
+      "taurus": {
+        "interview": "Karmelowa marynarka, kremowy jedwab, mokasyny z dobrej skóry.",
+        "meeting": "Miękki żakiet z dzianiny: spokojna barwa, której się ufa.",
+        "first": "Kaszmirowy sweter i wełniane spodnie, żebyś przez osiem godzin zapomniała o ubraniu.",
+        "avoid": "Nowe buty i sztywna spódnica: niewygodę u Ciebie widać od razu.",
+        "line": "Nie spieszę się, bo wiem, ile jestem warta."
+      },
+      "gemini": {
+        "interview": "Jasna koszula z drobnym wzorem i krótka marynarka: porządek z błyskiem.",
+        "meeting": "Dwa kolory, które ze sobą rozmawiają, i notes w dłoni.",
+        "first": "Coś, o co można zapytać: apaszka, zabawne oprawki, broszka.",
+        "avoid": "Trzy wzory naraz: rozproszą i Ciebie, i rozmówcę.",
+        "line": "Jedna myśl, jeden przykład, pytanie do Was."
+      },
+      "cancer": {
+        "interview": "Perłowa bluzka i miękka marynarka w granacie albo szarości.",
+        "meeting": "Kardigan zamiast żakietu: łagodzi stół, przy którym się spierają.",
+        "first": "Ubranie, które już znasz i lubisz; nowości zostaw na drugi tydzień.",
+        "avoid": "Pożyczona elegancja, w której się chowasz.",
+        "line": "Pamiętam o ludziach i pamiętam o szczegółach."
+      },
+      "leo": {
+        "interview": "Marynarka w kolorze wielbłądzim, złote kolczyki, wyprostowane plecy.",
+        "meeting": "Jeden mocny kolor przy twarzy i nic, co z nim konkuruje.",
+        "first": "Satynowa koszula i wełniane spodnie: ciepły blask, nie reflektor.",
+        "avoid": "Cała biżuteria naraz: zostaw ją na dzień, kiedy podpiszesz umowę.",
+        "line": "Dzielę się światłem, kiedy mówię „my”."
+      },
+      "virgo": {
+        "interview": "Biała koszula, prosta spódnica za kolano, czysta torba na dokumenty.",
+        "meeting": "Granat i szarość, mankiety zapięte, wszystko na swoim miejscu.",
+        "first": "To samo co na rozmowie, o pół tonu swobodniej.",
+        "avoid": "Metka, nitka, zagniecenie: zobaczysz je i przestaniesz słuchać.",
+        "line": "Sprawdziłam to dwa razy, oto liczby."
+      },
+      "libra": {
+        "interview": "Pudrowa bluzka pod tweedową marynarką, małe kolczyki.",
+        "meeting": "Dwa jasne kolory w równowadze: uspokajają salę.",
+        "first": "Coś ładnego i prostego w rozmowie: spódnica za kolano, baleriny.",
+        "avoid": "Pytanie dziesięciu osób, co założyć, rano o siódmej.",
+        "line": "Widzę obie strony i proponuję trzecią."
+      },
+      "scorpio": {
+        "interview": "Cała czerń w trzech materiałach, żadnego połysku, dobry zegarek.",
+        "meeting": "Golf i marynarka: nic nie odciąga uwagi od oczu.",
+        "first": "Ciemny strój i jedna rzecz tylko dla Ciebie, pod spodem.",
+        "avoid": "Dekolt albo przezroczystość: Twoja siła jest w tym, czego nie pokazujesz.",
+        "line": "Zadaję jedno pytanie i czekam na odpowiedź."
+      },
+      "sagittarius": {
+        "interview": "Granatowa marynarka na dżinsowej koszuli, buty wypastowane.",
+        "meeting": "Coś z podróży, dyskretnie: zapięcie, tkanina, pasek.",
+        "first": "Warstwy, bo jeszcze nie wiesz, dokąd Cię wyślą.",
+        "avoid": "Ubranie „na luzie”, zanim poznasz zwyczaje domu.",
+        "line": "Pokazuję cel, a potem najkrótszą drogę."
+      },
+      "capricorn": {
+        "interview": "Wełniana marynarka z dobrym kołnierzem, szarość lub grafit, zegarek.",
+        "meeting": "Trzy guziki i cisza: autorytet nie potrzebuje koloru.",
+        "first": "Spódnica z tweedu albo spodnie z kantem, i te same buty co na rozmowie.",
+        "avoid": "Za dużo surowości: rozepnij jeden guzik i uśmiechnij się pierwsza.",
+        "line": "Obiecuję mniej i dowożę całość."
+      },
+      "aquarius": {
+        "interview": "Prosta marynarka i jedna rzecz z przyszłości: but, oprawki, zapięcie.",
+        "meeting": "Kobalt albo stal: chłodny kolor do świeżych pomysłów.",
+        "first": "Wygodne spodnie i płaskie buty, żeby od razu poznać każdy kąt.",
+        "avoid": "Kostium, który udaje kogoś innego: widać to po godzinie.",
+        "line": "A gdybyśmy zrobili to odwrotnie?"
+      },
+      "pisces": {
+        "interview": "Miękka marynarka w kolorze morza, jedwabna bluzka, jeden pierścionek.",
+        "meeting": "Jaśniejszy odcień przy twarzy, żeby głos nie zniknął.",
+        "first": "Płynne spodnie, sweter z moheru, coś, co głaszczesz w kieszeni.",
+        "avoid": "Zbyt luźno i zbyt długo: rękawy mają odsłaniać dłonie.",
+        "line": "Czuję, czego potrzebujecie, i mam na to plan."
+      }
+    }
+  },
+  "GuestVenus": {
+    "metaTitle": "Twoja Wenus w gościach: jak przychodzi, co przynosi, jak dziękuje",
+    "metaDescription": "Jeden wieczór u przyjaciół widziany oczami dwunastu Wenus: wejście, prezent, stół i podziękowanie.",
+    "title": "Twoja Wenus przy cudzym stole",
+    "lead": "Zaprosili Cię na kolację. Zobacz, co Twoja Wenus robi od progu aż do następnego ranka.",
+    "ring": "Wybierz znak swojej Wenus",
+    "for": "Wenus w znaku {sign}",
+    "h": {
+      "arrive": {
+        "when": "O ósmej",
+        "n": "Wejście"
+      },
+      "gift": {
+        "when": "Minutę później",
+        "n": "Co ma w rękach"
+      },
+      "table": {
+        "when": "Przy stole",
+        "n": "Jaką jest gościnią"
+      },
+      "thanks": {
+        "when": "Następnego dnia",
+        "n": "Podziękowanie"
+      }
+    },
+    "hostT": "A jeśli to Ty zapraszasz",
+    "hostX": "Zajrzyj na stronę znaku swojej gościni. Kto przynosi miód, ucieszy się z dobrego chleba; kto przychodzi z anegdotą, potrzebuje kogoś, kto posłucha.",
+    "gifts": "Pomysły na prezent według Wenus",
+    "s": {
+      "aries": {
+        "arrive": "Przychodzisz pierwsza i od progu pytasz, w czym pomóc.",
+        "gift": "Butelkę czegoś z bąbelkami, już schłodzoną.",
+        "table": "Próbujesz wszystkiego, śmiejesz się głośno, dolewasz innym.",
+        "thanks": "Dzwonisz następnego dnia rano, krótko i szczerze."
+      },
+      "taurus": {
+        "arrive": "Punktualnie, w rzeczach, które chce się dotknąć.",
+        "gift": "Ser, miód albo chleb z dobrej piekarni.",
+        "table": "Jesz powoli i pytasz o przepis: to największy komplement.",
+        "thanks": "Zapraszasz do siebie, z datą, nie „kiedyś”."
+      },
+      "gemini": {
+        "arrive": "Z anegdotą z tramwaju, zanim zdejmiesz płaszcz.",
+        "gift": "Książkę albo grę, którą od razu otwieracie.",
+        "table": "Łączysz dwie osoby, które się nie znały.",
+        "thanks": "Wysyłasz zdjęcie z wieczoru z zabawnym podpisem."
+      },
+      "cancer": {
+        "arrive": "Cicho, z całusem dla każdego i pytaniem o mamę.",
+        "gift": "Coś domowej roboty w słoiku z etykietą.",
+        "table": "Zauważasz, kto nic nie mówi, i siadasz obok.",
+        "thanks": "Piszesz, co zapamiętałaś: jedno zdanie, jedno danie."
+      },
+      "leo": {
+        "arrive": "Na końcu, ale wszyscy na Ciebie czekali.",
+        "gift": "Wielki bukiet w wazonie, żeby pani domu nie szukała.",
+        "table": "Wznosisz toast i nagle jest święto.",
+        "thanks": "Chwalisz gospodarzy przy innych."
+      },
+      "virgo": {
+        "arrive": "Pięć minut przed czasem, z zapasowymi rajstopami w torebce.",
+        "gift": "Rzecz potrzebną: piękną ścierkę, dobrą oliwę, świece.",
+        "table": "Pomagasz sprzątnąć, zanim ktoś poprosi.",
+        "thanks": "Oddajesz umyte pudełko, a w nim ciastka."
+      },
+      "libra": {
+        "arrive": "W stroju, który pasuje do obrusa, choć go nie widziałaś.",
+        "gift": "Kwiaty w dwóch kolorach, przewiązane wstążką.",
+        "table": "Pilnujesz, żeby nikt się nie pokłócił i każdy zabłysnął.",
+        "thanks": "Kartkę pisaną ręcznie, w kopercie."
+      },
+      "scorpio": {
+        "arrive": "Po cichu; po minucie znasz wszystkie napięcia przy stole.",
+        "gift": "Ciemną czekoladę albo świecę o dymnym zapachu.",
+        "table": "Jedna prawdziwa rozmowa zamiast dziesięciu miłych.",
+        "thanks": "Zdradzasz mały sekret: to u Ciebie znak zaufania."
+      },
+      "sagittarius": {
+        "arrive": "Z walizką albo z kimś, kogo poznałaś po drodze.",
+        "gift": "Przyprawę, herbatę albo słodycz z ostatniej podróży.",
+        "table": "Opowiadasz tak, że kolacja stygnie.",
+        "thanks": "Wysyłasz pocztówkę, nawet z tego samego miasta."
+      },
+      "capricorn": {
+        "arrive": "O umówionej godzinie, elegancko i bez zapowiedzi zmęczenia.",
+        "gift": "Dobre wino, które można odłożyć na dziesięć lat.",
+        "table": "Słuchasz, a potem jednym zdaniem rozśmieszasz stół.",
+        "thanks": "Pamiętasz o rocznicy tej kolacji za rok."
+      },
+      "aquarius": {
+        "arrive": "W czymś, czego nikt jeszcze nie ma, i zostajesz przy kuchni.",
+        "gift": "Rzecz dziwną i dobrą: owoc, którego nikt nie zna.",
+        "table": "Pytasz: „a gdyby?” i nikt nie patrzy na telefon.",
+        "thanks": "Tworzysz grupę „powtórzmy to” jeszcze w windzie."
+      },
+      "pisces": {
+        "arrive": "Spóźniona o kwadrans, z kwiatami zebranymi po drodze.",
+        "gift": "Płytę, wiersz, muszlę: coś, co ma nastrój.",
+        "table": "Widzisz piękno w krzywym cieście i mówisz to na głos.",
+        "thanks": "Śnisz o tym wieczorze i opowiadasz sen."
+      }
+    }
+  },
+  "MotherVenus": {
+    "metaTitle": "Wenus Twojej mamy: co wzięłaś z jej gustu, a co odrzuciłaś",
+    "metaDescription": "Dwie daty urodzenia, dwie Wenus: wspólne kolory, różne tkaniny i pytanie, które warto jej zadać.",
+    "title": "Wenus Twojej mamy",
+    "lead": "Pierwszą szafą, jaką widziałaś, była jej. Sprawdź, co z niej nosisz do dziś, a co zostawiłaś na wieszaku.",
+    "herDate": "Data urodzenia mamy",
+    "meDate": "Twoja data urodzenia",
+    "bad": "Wpisz obie daty, od 1920 roku.",
+    "go": "Porównaj dwie Wenus",
+    "private": "Liczymy to na Twoim urządzeniu. Daty mamy nigdzie nie wysyłamy ani nie zapisujemy.",
+    "herT": "Ona",
+    "meT": "Ty",
+    "venusIn": "Wenus w znaku {sign}",
+    "gap": {
+      "0": "Ta sama Wenus. Macie jeden gust i dwa życia, dlatego czasem kupujecie to samo, nie mówiąc sobie ani słowa.",
+      "1": "Sąsiadki na niebie. To, co dla niej oczywiste, dla Ciebie jest o krok dalej albo o krok wcześniej.",
+      "2": "Lubicie się pożyczać. Jej apaszka na Twojej szyi wygląda jak nowa.",
+      "3": "Tu iskrzy. Najwięcej nauczyłaś się od niej wtedy, gdy się nie zgadzałaś.",
+      "4": "Rozumiecie się bez tłumaczenia. Mogłaby wybrać Ci sukienkę przez telefon.",
+      "5": "Dwa języki. Każda patrzy na szafę drugiej jak na zagraniczne czasopismo: z ciekawością i bez słownika.",
+      "6": "Naprzeciwko siebie, jak przed lustrem. Ma to, czego Ci brakuje, i odwrotnie."
+    },
+    "tookT": "Co mogłaś po niej wziąć",
+    "took": "Jej Wenus przekazuje {text}.",
+    "leftT": "Co odłożyłaś na bok",
+    "left": "Pewnie broniłaś się przed jednym: {text}.",
+    "yoursT": "Co jest tylko Twoje",
+    "yours": "Do rodzinnej szafy dokładasz {text}.",
+    "yoursSame": "Dostałaś to samo co ona: {text}. Różni Was to, w jakich czasach tego używacie.",
+    "askT": "O co ją zapytać",
+    "coloursT": "Dwie palety obok siebie",
+    "onlyHer": "Tylko jej",
+    "both": "Wspólny",
+    "onlyMe": "Tylko Twój",
+    "clothT": "Tkaniny, po które sięga każda z Was",
+    "end": "To zabawa z niebem, nie portret Twojej mamy. Jeśli wychowała Cię babcia, ciocia albo ktoś inny, wpisz tamtą datę: działa tak samo.",
+    "s": {
+      "aries": {
+        "gives": "odwagę do czerwieni i ruszania się bez czekania",
+        "leaves": "pośpiech, w którym nic nie zdążyło się ułożyć",
+        "ask": "Co założyłaś, kiedy naprawdę postawiłaś na swoim?"
+      },
+      "taurus": {
+        "gives": "rękę, która najpierw dotyka materiału, a potem pyta o cenę",
+        "leaves": "przywiązanie do rzeczy, które dawno przestały cieszyć",
+        "ask": "Którą rzecz nosiłaś najdłużej i dlaczego?"
+      },
+      "gemini": {
+        "gives": "radość z drobiazgów: apaszek, wzorów, zamian w ostatniej chwili",
+        "leaves": "szafę pełną pomysłów bez jednej całości",
+        "ask": "Jakiej piosenki słuchałaś, kiedy szykowałaś się do wyjścia?"
+      },
+      "cancer": {
+        "gives": "pamięć: guzik w pudełku, zapach swetra, fartuch z niedzieli",
+        "leaves": "troskę, która mówi „weź kurtkę” nawet w lipcu",
+        "ask": "Co dostałaś od swojej mamy i gdzie to teraz jest?"
+      },
+      "leo": {
+        "gives": "wejście: głowę do góry i złoto także w poniedziałek",
+        "leaves": "potrzebę, by wszyscy patrzyli",
+        "ask": "Na którym zdjęciu czujesz się najpiękniejsza?"
+      },
+      "virgo": {
+        "gives": "staranność: czyste buty, równy szew, igłę zawsze pod ręką",
+        "leaves": "uwagę o plamie, zanim padnie „dzień dobry”",
+        "ask": "Czego nauczyła Cię krawcowa albo babcia?"
+      },
+      "libra": {
+        "gives": "oko do kolorów, które się lubią, i do ładnie nakrytego stołu",
+        "leaves": "pytanie „a co powiedzą ludzie?”",
+        "ask": "W czym poszłaś na pierwszą randkę?"
+      },
+      "scorpio": {
+        "gives": "siłę czerni i sekret trzymany pod marynarką",
+        "leaves": "milczenie wtedy, gdy trzeba było zapytać",
+        "ask": "Której rzeczy nigdy nikomu nie pożyczyłaś?"
+      },
+      "sagittarius": {
+        "gives": "ciekawość: tkaniny z podróży i opowieść do każdej z nich",
+        "leaves": "walizkę zawsze w przedpokoju",
+        "ask": "Skąd przywiozłaś coś, czego już nie ma?"
+      },
+      "capricorn": {
+        "gives": "szacunek do rzeczy na lata i do dobrego płaszcza",
+        "leaves": "surowość: „to jeszcze dobre, noś”",
+        "ask": "Na co odkładałaś najdłużej?"
+      },
+      "aquarius": {
+        "gives": "zgodę na to, że można inaczej niż sąsiadki",
+        "leaves": "chłód wobec tego, co po prostu ładne",
+        "ask": "Co nosiłaś, zanim to było modne?"
+      },
+      "pisces": {
+        "gives": "miękkość: szale, muzykę w tle, płacz na filmach",
+        "leaves": "rozmyte granice, także między Twoją szafą a jej",
+        "ask": "W czym byłaś, kiedy byłaś naprawdę szczęśliwa?"
+      }
+    }
+  },
+  "CabinCase": {
+    "metaTitle": "Wenus w bagażu podręcznym: osiem rzeczy, trzy dni, dziesięć zestawów",
+    "metaDescription": "Gotowa mała walizka dla każdej z dwunastu Wenus, z listą do odhaczenia i dziesięcioma zestawami.",
+    "title": "Wenus w małej walizce",
+    "lead": "Trzy dni, tylko bagaż podręczny. Osiem rzeczy, które Twoja Wenus zamienia w dziesięć zestawów.",
+    "ring": "Wybierz znak swojej Wenus",
+    "for": "Wenus w znaku {sign}",
+    "count": "Dotknij tego, co już spakowane: {n} z 8",
+    "ready": "Spakowane. Możesz zamykać.",
+    "tenT": "Dziesięć zestawów",
+    "tenX": "Do wszystkich pasuje ta sama para butów: {shoes}.",
+    "day": "Dzień {n}",
+    "m": {
+      "train": "W podróży",
+      "walk": "Pierwszy spacer",
+      "dinner": "Kolacja",
+      "breakfast": "Śniadanie",
+      "museum": "Muzeum",
+      "coffee": "Kawa na mieście",
+      "theatre": "Wieczorne wyjście",
+      "market": "Targ",
+      "lunch": "Długi obiad",
+      "home": "Powrót"
+    },
+    "tipsT": "Zanim zamkniesz",
+    "tips": {
+      "1": "Najcięższe rzeczy załóż na siebie: warstwa i buty jadą na Tobie.",
+      "2": "Dzianiny zwiń w rulon, koszule złóż na płasko na samej górze.",
+      "3": "Wymiary bagażu sprawdź u przewoźnika przed wyjazdem: każdy ma swoje."
+    },
+    "long": "Dłuższy wyjazd? Otwórz dużą walizkę",
+    "s": {
+      "aries": {
+        "case": "Pakujesz się w kwadrans przed wyjściem, więc wszystko musi pasować do wszystkiego.",
+        "extra": "Szminka w kieszeni kurtki: jedna, czerwona."
+      },
+      "taurus": {
+        "case": "Ma być miękko także w pociągu: kaszmir na siebie, nie do walizki.",
+        "extra": "Mała świeca albo własna poszewka: hotel od razu pachnie domem."
+      },
+      "gemini": {
+        "case": "Bierzesz mniej ubrań, a więcej zamian: szal, wzór, kolczyki.",
+        "extra": "Książka, którą zostawisz komuś po drodze."
+      },
+      "cancer": {
+        "case": "Jedna rzecz z domu uspokaja całą walizkę.",
+        "extra": "Zdjęcie albo list w kosmetyczce."
+      },
+      "leo": {
+        "case": "Osiem rzeczy, ale każda gotowa na zdjęcie.",
+        "extra": "Kolczyki, które robią wieczór z dżinsów."
+      },
+      "virgo": {
+        "case": "Woreczki, lista, zapas na wszystko. Zostaw jednak wolny róg.",
+        "extra": "Mini zestaw do szycia, przyda się nie tylko Tobie."
+      },
+      "libra": {
+        "case": "Dwa kolory i ich odcienie: wtedy dziesięć zestawów składa się samo.",
+        "extra": "Jedwabna apaszka: na szyję, na włosy, na torbę."
+      },
+      "scorpio": {
+        "case": "Czerń to najlżejszy bagaż świata.",
+        "extra": "Flakonik Twojego zapachu, najmniejszy, jaki jest."
+      },
+      "sagittarius": {
+        "case": "Połowa walizki pusta: przecież coś przywieziesz.",
+        "extra": "Składana torba na to, czego nie planowałaś."
+      },
+      "capricorn": {
+        "case": "Rzeczy, które się nie gniotą i wchodzą na kolację bez żelazka.",
+        "extra": "Dobra szczotka do ubrań."
+      },
+      "aquarius": {
+        "case": "Tkaniny techniczne schną w noc, a Ty rano zmieniasz plan.",
+        "extra": "Przejściówka i jedna rzecz, której nikt tam nie widział."
+      },
+      "pisces": {
+        "case": "Wszystko w odcieniach wody, więc nic się nie kłóci.",
+        "extra": "Wielki szal: koc, poduszka i suknia na plażę."
+      }
+    }
+  },
+  "StyleBook": {
+    "metaTitle": "Słownik stylów: old money, boho, minimal i piętnaście innych",
+    "metaDescription": "Skąd się wziął każdy styl, która Wenus go kocha, pięć rzeczy na początek i czego unikać.",
+    "title": "Słownik stylów",
+    "lead": "Słyszysz „coquette” albo „old money” i kiwasz głową? Osiemnaście stylów po ludzku: skąd są, dla której Wenus i od czego zacząć.",
+    "index": "Wszystkie style",
+    "search": "Szukaj stylu albo rzeczy",
+    "searchPh": "np. kowbojki, tweed, róż",
+    "filter": "Dla której Wenus",
+    "all": "Wszystkie Wenus",
+    "yours": "Twoja",
+    "venusIn": "Wenus w znaku {sign}",
+    "found": "{n, plural, one {# styl} few {# style} other {# stylów}}",
+    "none": "Nie ma takiego stylu. Spróbuj innego słowa albo wybierz wszystkie Wenus.",
+    "loves": "Kochają go",
+    "five": "Pięć rzeczy na początek",
+    "start": "Zacznij",
+    "avoid": "Uważaj na",
+    "end": "Styl nie jest mundurem. Weź z jednego materiał, z drugiego buty, a resztę zostaw po swojemu.",
+    "k": {
+      "oldmoney": {
+        "n": "Old money",
+        "line": "Piękne tkaniny, spokojne kolory, żadnego logo.",
+        "from": "Z domów, w których sweter przechodził z matki na córkę. Pieniądze widać tu w jakości wełny, nie w metce.",
+        "start": "Od jednego kaszmirowego swetra w kolorze, który pasuje do Twoich włosów.",
+        "avoid": "Ubranie się jak do reklamy: niech coś będzie trochę znoszone."
+      },
+      "coquette": {
+        "n": "Coquette",
+        "line": "Kokardy, koronka, róż: kobieco i z przymrużeniem oka.",
+        "from": "Z buduaru XVIII wieku, z francuskich filmów i z pokoju nastolatki. Wróciło, bo żart też jest elegancki.",
+        "start": "Od wstążki: we włosach, przy kołnierzyku albo na torebce.",
+        "avoid": "Wszystkie kokardy naraz. Jedna wystarczy, by ją zauważono."
+      },
+      "boho": {
+        "n": "Boho",
+        "line": "Swobodne warstwy, hafty, frędzle, powiew podróży.",
+        "from": "Od artystów z paryskich poddaszy i od lat siedemdziesiątych: ubranie jak pamiętnik z drogi.",
+        "start": "Od długiej spódnicy, do której pasują buty, które już masz.",
+        "avoid": "Udawanie festiwalu w biurze: zostaw frędzle, zdejmij resztę."
+      },
+      "academia": {
+        "n": "Dark academia",
+        "line": "Biblioteka zimą: tweed, książki, ciemne kolory.",
+        "from": "Ze starych uniwersytetów i powieści czytanych pod kocem. W sieci stało się marzeniem o wolnym popołudniu.",
+        "start": "Od tweedowej marynarki o rozmiar większej.",
+        "avoid": "Kostium studenta: dodaj coś dzisiejszego, choćby buty."
+      },
+      "minimal": {
+        "n": "Minimal",
+        "line": "Mało linii, mało kolorów, doskonały krój.",
+        "from": "Ze sztuki lat sześćdziesiątych i z mody dziewięćdziesiątych, która miała dość przepychu.",
+        "start": "Od białej koszuli, która leży dobrze na ramionach.",
+        "avoid": "Byle jaka tkanina: tu nie ma się za czym schować."
+      },
+      "romantic": {
+        "n": "Romantyczny",
+        "line": "Kwiaty, mgiełki, bufiaste rękawy.",
+        "from": "Z epoki wierszy i muślinowych sukien, z ogrodów i listów pisanych piórem.",
+        "start": "Od bluzki z miękkim rękawem do zwykłych dżinsów.",
+        "avoid": "Słodycz od stóp do głów: złam ją skórą albo ciężkim butem."
+      },
+      "goth": {
+        "n": "Mroczny romantyzm",
+        "line": "Czerń, aksamit, koronka i odrobina tajemnicy.",
+        "from": "Z powieści gotyckiej i klubów Londynu lat osiemdziesiątych.",
+        "start": "Od czarnej koronki pod zwykłą marynarką.",
+        "avoid": "Sama czerń bez faktur: wtedy robi się z niej cień."
+      },
+      "sporty": {
+        "n": "Sporty chic",
+        "line": "Sportowe rzeczy noszone z jedną elegancką.",
+        "from": "Z boisk i hip-hopu, a potem z wybiegów, które zdjęły obcasy.",
+        "start": "Od czystych sneakersów do wełnianego płaszcza.",
+        "avoid": "Prosto z treningu: różnica jest w żelazku."
+      },
+      "paris": {
+        "n": "Paryżanka",
+        "line": "Trzy właściwe rzeczy i włosy nie za bardzo ułożone.",
+        "from": "Z marynarskiej bluzki, filmów Nowej Fali i miasta, w którym wszędzie idzie się pieszo.",
+        "start": "Od koszulki w paski i jednej dobrej kurtki.",
+        "avoid": "Zbyt widoczne staranie: czegoś ma brakować."
+      },
+      "western": {
+        "n": "Western",
+        "line": "Denim, skóra, wysokie buty i klamra, która coś znaczy.",
+        "from": "Z rancza i z rodeo, gdzie każda rzecz miała swoją pracę.",
+        "start": "Od porządnego skórzanego paska.",
+        "avoid": "Kapelusz, frędzle i buty razem: wybierz dwa z trzech."
+      },
+      "glam": {
+        "n": "Stare Hollywood",
+        "line": "Satyna, czerwone usta, wejście.",
+        "from": "Z planów filmowych lat trzydziestych i czterdziestych, gdzie światło też było ubraniem.",
+        "start": "Od satynowej sukienki noszonej w dzień ze swetrem.",
+        "avoid": "Pełny blask do południa. Zostaw coś na wieczór."
+      },
+      "avant": {
+        "n": "Awangarda",
+        "line": "Niezwykłe kształty i nowe materiały.",
+        "from": "Od projektantów, którzy zapytali, dlaczego rękaw musi być tam, gdzie jest.",
+        "start": "Od jednej asymetrycznej rzeczy do prostych spodni.",
+        "avoid": "Trzy rzeźby naraz: niech mówi jedna."
+      },
+      "preppy": {
+        "n": "Preppy",
+        "line": "Polo, plisa, granat: szkolny mundurek po dzwonku.",
+        "from": "Z amerykańskich szkół i klubów żeglarskich. Lekko, porządnie i w kratkę.",
+        "start": "Od koszuli pod swetrem, z kołnierzykiem na wierzchu.",
+        "avoid": "Herb na piersi, który nic nie znaczy."
+      },
+      "grunge": {
+        "n": "Grunge",
+        "line": "Kratka, dziury, za duży sweter i spokój ducha.",
+        "from": "Z Seattle początku lat dziewięćdziesiątych: rzeczy z drugiej ręki, bo innych nie było.",
+        "start": "Od flanelowej koszuli narzuconej na sukienkę halkę.",
+        "avoid": "Niechlujność na siłę: czyste włosy, dobre buty i działa."
+      },
+      "y2k": {
+        "n": "Y2K",
+        "line": "Niski stan, błysk, małe torebki, okulary bez ramek.",
+        "from": "Z przełomu tysiącleci, kiedy wszyscy czekali na przyszłość i kupili sobie srebrną kurtkę.",
+        "start": "Od małej torebki noszonej wysoko pod pachą.",
+        "avoid": "Całość z jednego teledysku: do niskiego stanu dodaj długą marynarkę."
+      },
+      "utility": {
+        "n": "Utility",
+        "line": "Kieszenie, mocne szwy, kolory ziemi i warsztatu.",
+        "from": "Z kombinezonów robotniczych i wojskowych magazynów, w których liczyło się tylko, czy wytrzyma.",
+        "start": "Od kurtki roboczej z prawdziwej bawełny.",
+        "avoid": "Za dużo kieszeni na biodrach: zaznacz talię paskiem."
+      },
+      "ballet": {
+        "n": "Balletcore",
+        "line": "Rajstopy, kopertowy sweterek, płaskie buty z tasiemką.",
+        "from": "Z sali prób: ubranie, w którym można rozgrzać mięśnie, a potem wyjść na kawę.",
+        "start": "Od kopertowego swetra zawiązanego w talii.",
+        "avoid": "Tiul w metrze. Wystarczy wstążka i proste plecy."
+      },
+      "coastal": {
+        "n": "Coastal",
+        "line": "Len, biel, słoma i sól we włosach.",
+        "from": "Z domów nad morzem, w których klucze leżą pod doniczką, a obiad trwa do wieczora.",
+        "start": "Od szerokich lnianych spodni, tych, które mogą się gnieść.",
+        "avoid": "Biel bez jednej zmarszczki: morze jej nie zna."
+      }
     }
   }
 }
