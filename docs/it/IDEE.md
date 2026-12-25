@@ -5,13 +5,82 @@
 
 ## Approvate il 24/12 (sessione 41)
 - ✅ **Testi dei capi in tre lingue** (N39): sì di Adonis il 24/12 alle 18:58, fatto e online.
-- **Collegare Stripe e poi Furgonetka** (N54): studiato e spiegato il 25/12 (guide STRIPE e SPEDIZIONI), aspetta il suo sì.
+- **Collegare Stripe e poi Furgonetka** (N54): studiato e spiegato il 25/12 (guide STRIPE e SPEDIZIONI), **IN PAUSA dal 25/12 ore 09:10**: prima lui crea i due account.
 
 ## In attesa di una risposta (numeri della lista del 23/12)
 2 carillon del segno con la melodia · 14 soffia sulla candela (costruita, spenta) · 15 bussola dell'outfit (costruita, spenta) ·
 22 mappa «dove vivere bene» · 23 stesa di carte condivisa con un'amica · 29 musica d'atmosfera, spenta di partenza ·
 32 pagina eventi e dirette con iscrizione · 39 accesso con impronta o viso.
 Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16 «cosa è cambiato»** (N46).
+
+## 50 idee miste del 25/12 (chieste alle 09:10): aspettano i suoi numeri
+Numeri di QUESTA lista, preceduti da **C**. ⭐ = consigliate da Claude. Conferma lui un po' alla volta: non iniziare le altre.
+
+**Negozio**
+- C1. ⭐ **Guardalo indosso a me**: per ogni capo tre altezze (155, 165, 175 cm) con il punto dove arriva l'orlo, disegnato dalle misure vere.
+- C2. ⭐ **Difetti senza sorprese**: una lente sui segni del capo, ognuno con foto, grandezza e «si vede da un metro?».
+- C3. **Due capi, uno resta**: due capi indecisi nella borsa, tre domande e ti diciamo quale tenere e perché.
+- C4. ⭐ **Il capo risponde**: domande e risposte pubbliche sotto ogni capo, così chi arriva dopo trova già la risposta.
+- C5. **Quanto pesa e quanto scalda**: tre barre per ogni capo (peso, calore, morbidezza), anche come filtro.
+- C6. **Metto da parte**: 24 ore di riserva gratis, una volta al mese, per chi è nel club.
+- C7. **Shop per sensazione**: «voglio sentirmi forte / leggera / invisibile / guardata» e i capi giusti.
+- C8. **Prima e dopo il restauro**: un cursore sulla foto dei capi sistemati dall'atelier.
+
+**Venere e stile**
+- C9. ⭐ **La tua uniforme**: tre formule di outfit pronte per la tua Venere, da ripetere quando non hai tempo.
+- C10. ⭐ **Venere al lavoro**: colloquio, riunione, primo giorno; che cosa mettere e che cosa evitare per ogni segno.
+- C11. **La Venere di tua madre**: le vostre due Veneri, che cosa hai preso da lei nel gusto e che cosa hai rifiutato.
+- C12. **Un colore al mese**: dodici tinte per la tua Venere, una al mese, con tre modi di portarla.
+- C13. **Venere in valigia**: tre giorni, bagaglio a mano, otto capi e dieci look per il tuo segno.
+- C14. **La tua Venere a tavola con gli altri**: come ti presenti, che cosa regali quando sei ospite.
+- C15. ⭐ **Il dizionario degli stili**: old money, boho, minimal e gli altri, ognuno con la Venere che lo ama e i capi per provarlo.
+
+**Astrologia**
+- C16. ⭐ **Il cielo in una riga**: ogni mattina una frase sola, la stessa per sito, app e Storie, con l'archivio dell'anno.
+- C17. ⭐ **Il giorno giusto per…**: scrivi che cosa devi fare (parlare al capo, tagliare i capelli, comprare casa) e escono tre date con il perché.
+- C18. **Marte, come ti arrabbi**: dodici pagine su energia, rabbia e scarpe comode.
+- C19. **Mercurio, come scrivi**: come parli, come rispondi ai messaggi e come farti capire dagli altri segni.
+- C20. **Il cielo del primo appuntamento**: data e ora, e ti diciamo che aria tira e che cosa mettere.
+- C21. **La linea della tua vita**: i passaggi importanti dai 12 agli 84 anni su una sola linea, con le date tue.
+- C22. ⭐ **Venere e Marte insieme**: che cosa ti attira e che cosa fai per averlo, in una pagina sola.
+- C23. **Capricorno, tocca a te**: ogni mese una pagina di festa per il segno del momento, con colori, capi e uno sconto acceso da te.
+
+**Tarocchi, numeri e matrice**
+- C24. ⭐ **La stesa del «lo compro o no?»**: tre carte davanti a un capo (desiderio, bisogno, futuro).
+- C25. **Dodici carte per dodici mesi**: a Capodanno peschi l'anno, e ogni mese si riapre la sua carta.
+- C26. **Le corti sono persone**: le sedici figure (Fanti, Cavalieri, Regine, Re) come tipi che conosci, con il loro stile.
+- C27. **Il numero del giorno in cui…**: matrimonio, trasloco, primo lavoro, e che energia hanno lasciato.
+- C28. ⭐ **La tua matrice in cinque frasi**: la versione corta, per chi non ha tempo, da salvare come immagine.
+
+**Account e HOV APP**
+- C29. ⭐ **Il riassunto del lunedì via email**: cielo, carta e un capo per te, solo se lo chiedi.
+- C30. **Continua sul computer**: un codice QR e riprendi da dove eri sul telefono.
+- C31. ⭐ **Il mio stile in una pagina**: Venere, colori, taglie e tessuti preferiti in una scheda da mostrare in negozio o alla sarta.
+- C32. **Una riga al giorno**: diario minimo, una frase e un colore; a fine mese diventa una striscia da guardare.
+- C33. **Nascondi per un po'**: pausa del profilo, degli avvisi e delle email per uno, tre o sei mesi, senza cancellare niente.
+- C34. **Il mio cassetto dei colori**: salvi le tinte trovate sul sito e le riusi come filtro nello shop.
+
+**Salotto, Journal e contenuti**
+- C35. ⭐ **Chiedi a Kajka**: le clienti mandano una domanda, ogni settimana una risposta scritta o a voce.
+- C36. **La lettera di una cliente**: la storia vera di un capo comprato, mandata da lei, con il suo permesso.
+- C37. ⭐ **Il perché di una parola**: ogni settimana una parola della moda (plissé, godet, trench) con origine, disegno e capo.
+- C38. **Dieci minuti di storia**: mini serie sulle case di moda, un episodio breve alla settimana, da leggere o ascoltare.
+- C39. **Sondaggi negli articoli**: una domanda in mezzo al testo, con il risultato subito.
+
+**Sito, fiducia e ricerca**
+- C40. ⭐ **Trovati su Google in tre lingue**: controllo di titoli, descrizioni e dati per i risultati ricchi su tutte le pagine, con le correzioni.
+- C41. ⭐ **Assistenza su WhatsApp e Messenger**: un pulsante con orari veri; fuori orario raccoglie il messaggio.
+- C42. **La pagina «Perché fidarti»**: chi siamo, resi, autenticità, pagamenti e foto dell'atelier, tutto insieme.
+- C43. **Ucraino, quarta lingua**: per le clienti che vivono in Polonia, a partire da negozio, Venere e aiuto.
+- C44. **Pagina d'ingresso per Instagram**: un indirizzo corto con i link del momento, ordinati dal pannello.
+
+**Pannello**
+- C45. ⭐ **Che cosa ha portato la vendita**: da dove è arrivata ogni cliente (Google, Instagram, Lettera) fino all'ordine.
+- C46. ⭐ **Tabella veloce dei capi**: cambi prezzo, stato e categoria di venti capi insieme, come in un foglio di calcolo.
+- C47. **Prova due versioni**: due titoli o due foto dello stesso capo, e il sito ti dice quale funziona meglio.
+- C48. ⭐ **Controllo del mattino**: ogni notte il sito prova da solo borsa, registrazione, email e pagine, e ti avvisa se qualcosa non va.
+- C49. **Archivio dei fornitori**: da chi hai comprato ogni capo, quanto l'hai pagato e i suoi documenti.
+- C50. ⭐ **Risposte pronte che imparano**: scrivi tre parole e la risposta esce completa nella lingua della cliente, da rileggere prima di inviare.
 
 ## 50 idee nuove, seconda lista del 24/12 (chieste alle 20:32): Venere, astrologia, area utente, pannello. 21 fatte il 25/12
 Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Risposta il 24/12 alle 23:57:** ✅ = sì, fatte e online il 25/12 (N50) · 💬 B36 = spiegata, aspetta l'ok. Le altre non vanno iniziate senza il suo sì.
@@ -56,7 +125,7 @@ Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Rispo
 - B33. **Segui una maison o un'epoca**: ti avvisiamo quando arriva un capo così.
 - ✅ B34. **Regala i tuoi Venus Points** a un'amica.
 - B35. ⭐ **Regalami bene**: un link privato con taglia, colori, desideri e materiali da evitare, per chi ti fa un regalo.
-- 💬 B36. **Unisci due account**: se ti sei iscritta due volte, letture e ordini tornano insieme.
+- 🟢 B36 (sì del 25/12, 09:10). **Unisci due account**: se ti sei iscritta due volte, letture e ordini tornano insieme.
 - B37. **Come cambia il tuo gusto**: i colori, i tessuti e le epoche che salvi, mese dopo mese.
 
 **Pannello**

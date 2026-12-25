@@ -3258,3 +3258,4 @@ why some numbers differ, where our calculation comes from, a check against that 
 - **Next**: N54 (Stripe, then Furgonetka) and N51/B36 (join two accounts) wait for the owner's yes. Nothing else is approved.
 
 - 25/12, 02:40: tab words seen live at 360 px (`WYROCZNIA` whole). Last touch: the «Premium» pill of the HOV APP no longer touches the logo below 375 px. Temporary test page and local preview removed.
+- **25/12, 09:10 — owner.** N54 (Stripe, Furgonetka) **paused**: he must create both accounts first; he will send screenshots of the Spirit Candle panel (order state synchronised, link to make and open the label) and maybe access to its repository (another GitHub account, code about 18 months old): read it only as a reference and check what Furgonetka changed. «Go on with the other works» = **yes to N51/B36 (join two accounts)**: in progress. Asked for 50 more mixed ideas: C1–C50 in `docs/it/IDEE.md` (N55), he will confirm them little by little.

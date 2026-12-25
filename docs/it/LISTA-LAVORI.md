@@ -81,10 +81,11 @@
   - [x] B45. Controllo delle foto
   - [x] B46. Traduzioni invecchiate
   - [x] B50. Prezzo consigliato
-- [ ] N51. (24/12 ore 23:57) B36 **Unisci due account**: vuole prima la spiegazione (chi può, come). Mandata alle 23:59: **non iniziare senza il suo ok**.
+- [ ] N51. (24/12 ore 23:57) B36 **Unisci due account**: vuole prima la spiegazione (chi può, come). Spiegata alle 23:59. **Sì il 25/12 alle 09:10 («continua con i lavori, gli altri»): in lavorazione.**
 - [x] N52. (fatto il 25/12, notte: testata del computer con le parole polacche intere, parole intere sotto le icone in basso, guida nuova «Programma e Lettere», pagine nuove guardate anche sul sito vero) (24/12 ore 23:57) «Vedi tu se c'è qualcos'altro da finire o da completare»: giro delle cose rimaste indietro (avvisi del pannello senza i tipi privacy e recesso, pagine mai guardate, ricontrolli).
 - [x] N53. (25/12 ore 00:52) **Spedizioni vere e Stripe**: studiare a fondo come funzionano davvero le spedizioni che si possono usare da Varsavia (Furgonetka è un'opzione, lui la vuole confrontata con le altre), dirgli che cosa conviene; su spirit-candle.com aveva già collegato l'API di Furgonetka al pannello (dieci giorni di lavoro, in modalità di prova) e Stripe in modalità test. Poi **guide profonde e dettagliate** (come avere le chiavi API, impostazioni, prova, passaggio al vero) per Stripe, Furgonetka e le alternative, in italiano e inglese. Decide lui dopo la nostra proposta. **Fatto alle 02:00**: guide `docs/it/STRIPE.md`, `docs/it/SPEDIZIONI.md` (e in inglese), quadro in `PAGAMENTI-E-SPEDIZIONI.md`. Proposta: Stripe per i pagamenti, Furgonetka con l'integrazione semplice «Własne» per i pacchi, Apaczka più avanti.
-- [ ] N54. **Collegare Stripe e Furgonetka** (segue N53): **non iniziare senza il suo sì**. Prima Stripe (`hov-pay`), poi Furgonetka (`hov-ship`). Da lui servono: conto o BLIK nelle Impostazioni, NIP e telefono per il vero; per le prove bastano la sandbox di Stripe e la parola segreta.
+- [ ] N54. ⏸ **IN PAUSA (Adonis 25/12 ore 09:10): Stripe e Furgonetka.** Prima lui crea i due account (Stripe in modalità test, Furgonetka con l'integrazione «Własne»). Su spirit-candle.com aveva già quella modalità: dal pannello si vedeva lo stato dell'ordine e il link per generare e aprire l'etichetta. Manderà screenshot e forse l'accesso al repository (altro account GitHub, codice di circa un anno e mezzo fa): guardarlo solo per capire, controllare che cosa è cambiato in Furgonetka e farlo meglio.
+- [ ] N55. (25/12 ore 09:10) **Altre 50 idee miste**: scritte in `IDEE.md`, numeri C1–C50. Le conferma un po' alla volta.
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 
