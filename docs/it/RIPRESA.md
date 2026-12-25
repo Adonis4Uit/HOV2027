@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 25/12/2026, notte.
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 25/12/2026, pomeriggio.
 > Il sito online è l'ultimo commit di `main`: tutto pubblicato, niente lasciato a metà.
 
 ```
@@ -29,15 +29,16 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 3) COME SI LAVORA
 - Prima di pubblicare: `pnpm build` in apps/web deve passare. In un clone nuovo, prima `pnpm build` in packages/astro
   (la cartella dist non è nel repo) e `node scripts/text-index.mjs` in apps/web se lanci tsc a mano. Poi push su main e
-  controlla sul sito il contenuto vero: per qualche minuto può rispondere ancora la versione vecchia.
+  controlla sul sito il contenuto vero: per qualche minuto può rispondere ancora la versione vecchia. Se `next dev` cade,
+  la cartella .next/dev è rovinata: lancialo con HOV_NO_DEV_CACHE=1.
 - Guarda ogni pagina a 390 e 1280 px, tema chiaro e scuro, nelle tre lingue, sul sito e nella HOV APP. «Graficamente
   perfetto e layout perfetto, sempre.»
 - Database Supabase (regola 19): dimmi in parole semplici cosa cambia e manda la richiesta QUI in chat con il connettore
-  (`apply_migration`), così io la accetto. Se scade non rilanciarla finché non rispondo. SQL salvato in supabase/sql/. Il file da
+  (`apply_migration`), così io la accetto. Mandala SUBITO, come prima cosa del turno: la finestra dura 2 minuti. Se scade non rilanciarla finché non rispondo. SQL salvato in supabase/sql/. Il file da
   incollare a mano è solo l'ultima possibilità.
 - Funzioni edge: si pubblicano come «stub» che importa il file da raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit
   completo>/supabase/functions/<nome>/index.ts, dopo il push. Oggi: hov-gen v20, hov-ask v2 (commit 904c128),
-  hov-ai v23, hov-vision v15, hov-deep v11, hov-import v13, hov-mail v20 (commit aa969e4),
+  hov-ai v23, hov-vision v15, hov-deep v11, hov-import v13, hov-mail v22 (commit 6bcd775),
   hov-push v2 (commit cd6758c; hov-mail e hov-push senza verify_jwt).
 - Immagini: mai l'indirizzo di Supabase nel codice, sempre /gen/… (piano gratuito: 5 GB di traffico al mese).
 - Prezzi: sempre <Price pln eur />, che segue la moneta scelta da chi visita.
@@ -55,28 +56,21 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 
-4) A CHE PUNTO SIAMO (25/12, notte, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
-Fatto stanotte: le 21 idee della seconda lista a cui ho detto sì (N50), sito e HOV APP, tre lingue, ognuna con il suo
-interruttore:
-- Venere: le Veneri del mondo, in che capitolo di Venere sei nata, il cambio di stagione.
-- Astrologia: il tuo Giove quest'anno, case vuote, pianeta guida, che cosa vedo stasera, diario dei transiti, Venere siderale.
-- Account: indirizzi, dispositivi, cestino (30 giorni), regalo di Venus Points, resi passo passo.
-- Pannello: pannello in tasca (telefono), prezzo consigliato, controllo delle foto, traduzioni rimaste indietro,
-  Gruppi e Lettere (Admin › Newsletter), Programma (Admin › Programma) con «Dal cielo» (guida PROGRAMMA-E-LETTERE).
-Poi: testata del computer sistemata tra 1280 e 1440 px, parole intere sotto le icone in basso sul telefono.
-Studiati spedizioni e pagamenti (N53), senza scrivere codice: guide STRIPE, SPEDIZIONI, PAGAMENTI-E-SPEDIZIONI. In breve:
-Stripe in modalità prova per primo (funzione `hov-pay`), poi Furgonetka con l'integrazione «Własne» (funzione `hov-ship`:
-Furgonetka legge i nostri ordini e ci rimanda il numero del pacco; 1–2 sessioni, non dieci giorni). Apaczka come seconda
-strada, serve il NIP.
-Prima, nella stessa sessione: 28 idee della prima lista, lookbook, slot dell'outfit, negozio e club, testi dei capi in tre
-lingue, carta del giorno con notifica, ricerche migliori, traffico di Supabase corretto (dettagli in HANDOFF, «Session 41»).
-NON provato (serve il mio accesso o il mio telefono): la lista «Da provare» in cima a docs/it/LISTA-LAVORI.md. Le pagine
-del pannello sono state guardate con dati finti: una Lettera vera e un programma vero non sono ancora partiti.
+4) A CHE PUNTO SIAMO (25/12, pomeriggio, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
+- Finite le 21 idee della seconda lista (N50) e le 36 idee C (N56, blocchi 1–7), sito e HOV APP, tre lingue, ognuna con il
+  suo interruttore. Finiti anche: unione di due account, «Sole e Ascendente» (144 pagine), Fornitori, Programma, Lettere.
+- Revisione completa per computer e tablet (N59): menu Astrologia, account, HOV APP con menu di lato, pannello con barra in
+  alto, tabelle con righe cliccabili, Opzioni in schede intere, pagine 404 proprie per app e pannello. Ventaglio dei dodici
+  segni ridisegnato (N60). Dettagli in HANDOFF, «Session 41».
+- Spedizioni e pagamenti (N53) solo studiati: guide STRIPE, SPEDIZIONI, PAGAMENTI-E-SPEDIZIONI. Prima Stripe in prova
+  (`hov-pay`), poi Furgonetka con l'integrazione «Własne» (`hov-ship`).
+NON provato (serve il mio accesso o il mio telefono): la lista «Da provare» in cima a docs/it/LISTA-LAVORI.md. Una Lettera
+vera, un programma vero e l'email del lunedì non sono ancora partiti.
 
 5) COSA FARE (in ordine) — sempre sito e HOV APP insieme
 a. Correggi quello che non va nelle mie prove (punto 4).
 b. Stripe in modalità prova e poi Furgonetka (N54): IN PAUSA dal 25/12. Devo prima creare io i due account; poi ti mando le schermate del vecchio pannello di spirit-candle.com.
-c. Le 36 idee C confermate il 25/12 alle 10:11 (N56 in LISTA-LAVORI, a blocchi 1–7): vai avanti da dove si è fermato, segnando ogni blocco. Le 14 con ❔ non si toccano.
+c. Idee C: le 36 confermate sono fatte. Le 14 con ❔ (C1, C3, C5, C6, C7, C8, C12, C17, C20, C32, C35, C39, C42, C43) non si toccano.
 d. Dopo il 15 gennaio controlla l'uso di Supabase (tolleranza fino al 22 gennaio 2027).
 e. IDEE in docs/it/IDEE.md: 22 della prima lista sono «indecise», 28 della seconda (B) non le ho scelte. Non iniziarle.
 In pausa o incerte: vedi IDEE.md. ADOStudio AI, manichino e camerino 3D sono in pausa.
