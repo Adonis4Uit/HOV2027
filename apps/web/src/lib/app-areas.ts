@@ -67,6 +67,8 @@ export const AREA_DEFS = [
   { key: "continue", path: "/hovapp/continue", label: { pl: "Kontynuuj na komputerze", en: "Continue on the computer", it: "Continua sul computer" } },
   { key: "five", path: "/hovapp/five", label: { pl: "Matryca w pięciu zdaniach", en: "The matrix in five sentences", it: "La matrice in cinque frasi" } },
   { key: "day", path: "/hovapp/day", label: { pl: "Liczba dnia, w którym…", en: "The number of the day when…", it: "Il numero del giorno in cui…" } },
+  { key: "numcouture", path: "/hovapp/numbers-couture", label: { pl: "Numerologia Couture", en: "Numerology Couture", it: "Numerologia Couture" } },
+  { key: "matcouture", path: "/hovapp/matrix-couture", label: { pl: "Matryca Couture", en: "Matrix Couture", it: "Matrice Couture" } },
   { key: "couture", path: "/hovapp/couture", label: { pl: "Tarot Couture", en: "Tarot Couture", it: "Tarot Couture" } },
   { key: "library", path: "/hovapp/library", label: { pl: "Biblioteka tarota", en: "Tarot library", it: "Biblioteca dei tarocchi" } },
   { key: "court", path: "/hovapp/court", label: { pl: "Dwory to ludzie", en: "Courts are people", it: "Le corti sono persone" } },

@@ -19,6 +19,25 @@ Quando Adonis dice **«aggiorna il cervello»**, qui si aggiunge conoscenza nuov
 
 Il significato per stile e abbigliamento (Tarot Couture) resta con le carte della casa: `lib/tarot.ts` e la base delle minori.
 
+## Capitolo 2, la numerologia
+
+| File | Che cosa sa |
+| --- | --- |
+| `number-lore.json` | 12 numeri (1–9, 11, 22, 33) × 21 campi per la vita e per lo stile, 45 coppie di numeri, 18 lezioni delle lettere che mancano o abbondano nel nome. |
+| `number-read.ts` | Il compositore: sei numeri (tre senza il nome), che cosa si dicono, le lettere, i quattro grandi periodi, i dodici mesi, l'insieme, i passi; classica e Couture. |
+| `lib/number-facts.ts` | I conti, fatti nel browser: la data e il nome non ne escono, viaggiano solo i numeri. |
+
+## Capitolo 3, la Matrice del destino
+
+| File | Che cosa sa |
+| --- | --- |
+| `matrix-lore.json` | 22 arcani × 9 campi (chi è, dono, lezione, famiglia, scopo, anno, taglio, dettaglio, da lasciare). Luce, ombra, amore, soldi e corpo restano nelle energie della casa (`lib/energies.ts`). |
+| `matrix-read.ts` | Il compositore: otto posti, gli arcani tra loro (le 231 coppie di `tarot-cross.json`), i quattro angoli della famiglia, gli otto decenni, i dodici mesi, il codice; classica e Couture. |
+| `wall.ts` | L'armadio intero: i 12 numeri e i 22 arcani come taglio, colori e dettaglio. |
+| `lore.ts` | Mette i testi cambiati nel pannello sopra quelli della casa. |
+
+Un numero o un arcano che torna due volte non si ripete: il compositore risponde con un campo non ancora detto.
+
 ## Cambiarlo senza codice
 
 * **Admin › Astro, Num, Matrix & Tarot › Tarocchi › Testi classici**: ogni testo delle 78 carte, tre lingue. Un campo vuoto
@@ -26,8 +45,11 @@ Il significato per stile e abbigliamento (Tarot Couture) resta con le carte dell
 * **… › Sale e stese**: nomi, momenti e domande delle 23 stese, e stese tue.
 * **… › Arcani Maggiori / Minori**: i testi dello stile.
 
-Si salvano nella tabella `site_content` con le chiavi `classic.<1–78>`, `tarot.<1–22>`, `minor.<seme>-<n>`, e in
-`site_settings` con la chiave `tarot_rooms`.
+* **Numerologia › Testi delle letture**: ogni campo dei 12 numeri e dei 22 arcani. **… › Letture**: parti, passi, ponte e
+  livelli a pagamento delle quattro letture.
+
+Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1–22>`, `classic.<1–78>`, `tarot.<1–22>`, `minor.<seme>-<n>`, e in
+`site_settings` con le chiavi `tarot_rooms` e `reading_rooms`.
 
 ## Regole per aggiungere conoscenza
 
@@ -42,8 +64,10 @@ Si salvano nella tabella `site_content` con le chiavi `classic.<1–78>`, `tarot
 ## Aggiunte
 
 * 25/12/2026: capitolo 1, i tarocchi (maggiori, minori per seme/numero/corte, coppie, posti, compositore).
+* 25/12/2026: capitolo 2, la numerologia, e capitolo 3, la Matrice del destino (testi, compositori, armadi).
+* 25/12/2026: incroci dei tarocchi completi: tutte le 231 coppie dei 22 Arcani Maggiori (166 nuove).
 
 ## Prossimi capitoli
 
-Numerologia (classica e Couture) · Matrice del Destino · astrologia (Sole × Luna × Ascendente, retrogradi, stelle fisse,
+Astrologia (Sole × Luna × Ascendente, retrogradi, stelle fisse,
 ore) · stile (gioielli, profumo, trucco, colore proibito, occasioni).

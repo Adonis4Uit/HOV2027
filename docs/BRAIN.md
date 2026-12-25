@@ -19,6 +19,25 @@ When Adonis says **«aggiorna il cervello»**, new knowledge is added here (rule
 
 The meaning for style and clothes (Tarot Couture) stays with the cards of the house: `lib/tarot.ts` and the minor base.
 
+## Chapter 2, numerology
+
+| File | What it knows |
+| --- | --- |
+| `number-lore.json` | 12 numbers (1–9, 11, 22, 33) × 21 fields for life and for style, 45 pairs of numbers, 18 lessons of the letters missing from or crowding a name. |
+| `number-read.ts` | The composer: six numbers (three without a name), what they say together, the letters, the four great periods, the twelve months, the whole, the steps; classic and Couture. |
+| `lib/number-facts.ts` | The arithmetic, done in the browser: the date and the name never leave it, only the numbers travel. |
+
+## Chapter 3, Destiny Matrix
+
+| File | What it knows |
+| --- | --- |
+| `matrix-lore.json` | 22 arcana × 9 fields (who, gift, lesson, family, purpose, year, cut, detail, what to let go). Light, shadow, love, money and body stay in the energies of the house (`lib/energies.ts`). |
+| `matrix-read.ts` | The composer: eight places, arcana among themselves (the 231 pairs of `tarot-cross.json`), the four family corners, the eight decades, the twelve months, the code; classic and Couture. |
+| `wall.ts` | The whole wardrobe: the 12 numbers and the 22 arcana as cut, colours and detail. |
+| `lore.ts` | Puts the texts changed in the dashboard over the house ones. |
+
+A number or an arcanum met twice never repeats itself: the composer answers with a field not said yet.
+
 ## Changing it without code
 
 * **Admin › Astro, Num, Matrix & Tarot › Tarot › Classic texts**: every text of the 78 cards, three languages. An empty
@@ -26,8 +45,11 @@ The meaning for style and clothes (Tarot Couture) stays with the cards of the ho
 * **… › Rooms and spreads**: names, moments and questions of the 23 spreads, and spreads of your own.
 * **… › Major / Minor Arcana**: the texts about style.
 
-Saved in the table `site_content` with keys `classic.<1–78>`, `tarot.<1–22>`, `minor.<suit>-<n>`, and in `site_settings`
-with key `tarot_rooms`.
+* **Numerology › Texts of the readings**: every field of the 12 numbers and of the 22 arcana. **… › Readings**: parts, steps,
+  bridge and paid levels of the four readings.
+
+Saved in the table `site_content` with keys `numlore.<n>`, `arclore.<1–22>`, `classic.<1–78>`, `tarot.<1–22>`, `minor.<suit>-<n>`, and in `site_settings`
+with keys `tarot_rooms` and `reading_rooms`.
 
 ## Rules for adding knowledge
 
@@ -42,8 +64,10 @@ with key `tarot_rooms`.
 ## Additions
 
 * 25/12/2026: chapter 1, tarot (majors, minors by suit/number/court, pairs, places, composer).
+* 25/12/2026: chapter 2, numerology, and chapter 3, Destiny Matrix (texts, composers, wardrobes).
+* 25/12/2026: tarot crossings completed: all the 231 pairs of the 22 Major Arcana (166 new).
 
 ## Next chapters
 
-Numerology (classic and Couture) · Destiny Matrix · astrology (Sun × Moon × Ascendant, retrogrades, fixed stars, hours) ·
+Astrology (Sun × Moon × Ascendant, retrogrades, fixed stars, hours) ·
 style (jewels, perfume, make-up, forbidden colour, occasions).

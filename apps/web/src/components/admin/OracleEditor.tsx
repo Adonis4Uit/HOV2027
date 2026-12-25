@@ -2,6 +2,9 @@
 import { useLocale } from "next-intl";
 import type { TarotRooms } from "@/lib/tarot-rooms";
 import { ClassicEditor } from "./ClassicEditor";
+import { LoreEditor } from "./LoreEditor";
+import { SheetRoomsEditor } from "./SheetRoomsEditor";
+import { SHEET_DEFAULT, type SheetRooms } from "@/lib/sheet";
 import { TarotRoomsEditor } from "./TarotRoomsEditor";
 import { MinorEditor, type MinorBase } from "./MinorEditor";
 import Image from "next/image";
@@ -27,13 +30,13 @@ const LANGS: Lang[] = ["pl", "en", "it"];
 type T = Record<Lang, string>;
 type Patch = Record<string, unknown>;
 
-export const OTABS = ["rooms", "decks", "tarot", "minor", "classic", "numbers", "energies", "matrix"] as const;
+export const OTABS = ["rooms", "decks", "tarot", "minor", "classic", "sheets", "lore", "numbers", "energies", "matrix"] as const;
 export type OTab = (typeof OTABS)[number];
 
-const NEW_TABS: Record<"rooms" | "classic", T> = { rooms: { pl: "Pokoje i rozkłady", en: "Rooms and spreads", it: "Sale e stese" }, classic: { pl: "Teksty klasyczne", en: "Classic texts", it: "Testi classici" } };
+const NEW_TABS: Record<"rooms" | "classic" | "sheets" | "lore", T> = { sheets: { pl: "Czytania", en: "Readings", it: "Letture" }, lore: { pl: "Teksty czytań", en: "Texts of the readings", it: "Testi delle letture" }, rooms: { pl: "Pokoje i rozkłady", en: "Rooms and spreads", it: "Sale e stese" }, classic: { pl: "Teksty klasyczne", en: "Classic texts", it: "Testi classici" } };
 
 /** Venus Tarot and numbers: images, names and meanings in three languages, over the built-in texts. */
-export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, rooms, features, cardBack = "own", only }: { /** Only these tabs (Admin › Astro, Num, Matrix & Tarot). */ only?: readonly OTab[]; cardBack?: "own" | "stripes" | "frame"; /** Options of the two reading rooms. */ rooms: TarotRooms; features?: Features; /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
+export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, rooms, features, cardBack = "own", only, sheets = SHEET_DEFAULT }: { /** Rooms of numerology and Matrix. */ sheets?: SheetRooms; /** Only these tabs (Admin › Astro, Num, Matrix & Tarot). */ only?: readonly OTab[]; cardBack?: "own" | "stripes" | "frame"; /** Options of the two reading rooms. */ rooms: TarotRooms; features?: Features; /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
   const t = d.oracle, L = useLocale() as Lang;
   const tabs = only ?? OTABS, [tab, setTab] = useState<OTab>(tabs[0]!);
   // ?tab=<name> (admin search): open that tab.
@@ -48,7 +51,7 @@ export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, rooms, 
     <div className="space-y-4">
       <div className="hov-scroll-x flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit dark:bg-white/10">
         {tabs.map((k) => (
-          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{k === "rooms" || k === "classic" ? NEW_TABS[k][L] : t[k]}</button>
+          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{k === "rooms" || k === "classic" || k === "sheets" || k === "lore" ? NEW_TABS[k][L] : t[k]}</button>
         ))}
       </div>
 
@@ -74,6 +77,8 @@ export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, rooms, 
       )}
 
       {tab === "rooms" && <TarotRoomsEditor initial={rooms} />}
+      {tab === "sheets" && <SheetRoomsEditor initial={sheets} />}
+      {tab === "lore" && <LoreEditor patches={patches} />}
       {tab === "classic" && <ClassicEditor patches={patches} />}
       {tab === "minor" && <MinorEditor patches={patches} base={minor} d={d} />}
 

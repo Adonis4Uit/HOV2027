@@ -1,0 +1,1577 @@
+{
+"n":{
+"1":{
+"kw":{
+"pl":"odwaga, początek, wola",
+"en":"courage, beginning, will",
+"it":"coraggio, inizio, volontà"
+},
+"is":{
+"pl":"Jedynka otwiera drzwi, których nikt wcześniej nie ruszał. Najlepiej idzie Ci tam, gdzie możesz zdecydować i od razu sprawdzić, co z tego wyszło.",
+"en":"One opens doors nobody has touched before. You do your best where you can decide and see at once what came of it.",
+"it":"L'Uno apre porte che nessuno aveva toccato. Dai il meglio dove puoi decidere e vedere subito che cosa ne esce."
+},
+"light":{
+"pl":"Inicjatywa, samodzielność, odwaga mówienia pierwszym zdaniem.",
+"en":"Initiative, independence, the nerve to speak the first sentence.",
+"it":"Iniziativa, autonomia, il coraggio di dire la prima frase."
+},
+"shadow":{
+"pl":"Niecierpliwość i przekonanie, że wszystko trzeba zrobić samodzielnie. Prośba o pomoc nie odbiera siły.",
+"en":"Impatience, and the belief that everything must be done alone. Asking for help takes no strength away.",
+"it":"L'impazienza, e l'idea di dover fare tutto in solitudine. Chiedere aiuto non toglie forza."
+},
+"love":{
+"pl":"W miłości potrzebujesz podziwu i przestrzeni. Związek rośnie, gdy przestaje być zawodami, a staje się wspólną wyprawą.",
+"en":"In love you need admiration and room. A bond grows when it stops being a race and becomes a shared expedition.",
+"it":"In amore servono ammirazione e spazio. Un legame cresce quando smette di essere una gara e diventa una spedizione in due."
+},
+"work":{
+"pl":"Kierowanie, własny projekt, nowe rynki, wszystko, co dopiero się zaczyna. Długie narady gaszą zapał.",
+"en":"Leading, a project of your own, new markets, anything just starting. Long meetings put the fire out.",
+"it":"Guidare, un progetto tuo, mercati nuovi, tutto ciò che sta nascendo. Le riunioni lunghe spengono il fuoco."
+},
+"money":{
+"pl":"Pieniądze przychodzą z decyzji, nie z czekania. Zostaw jedną noc między pomysłem a podpisem.",
+"en":"Money comes from deciding, not from waiting. Leave one night between the idea and the signature.",
+"it":"I soldi arrivano dalle decisioni, non dall'attesa. Lascia una notte fra l'idea e la firma."
+},
+"rest":{
+"pl":"Siły wracają w ruchu: szybki marsz, sport, krótki plan zrealizowany do końca.",
+"en":"Strength returns through movement: a brisk walk, sport, one short plan carried to the end.",
+"it":"Le forze tornano muovendosi: una camminata veloce, lo sport, un piccolo piano portato fino in fondo."
+},
+"gift":{
+"pl":"Dar rozpędu: przy Tobie rzeczy odkładane od miesięcy wreszcie się zaczynają.",
+"en":"The gift of momentum: around you, things put off for months finally begin.",
+"it":"Il dono dello slancio: accanto a te cominciano le cose rimandate da mesi."
+},
+"soul":{
+"pl":"Serce chce decydować o sobie i mieć coś, co nosi Twoje imię.",
+"en":"The heart wants to decide for itself, and to have something that carries your name.",
+"it":"Il cuore vuole decidere da sé e avere qualcosa che porti il tuo nome."
+},
+"mask":{
+"pl":"Z zewnątrz widać pewność, czasem ostrzejszą, niż sama się czuje.",
+"en":"From outside people see certainty, sometimes sharper than it feels inside.",
+"it":"Da fuori si vede sicurezza, a volte più tagliente di come si sente dentro."
+},
+"make":{
+"pl":"Umiesz ruszyć z miejsca pomysł, który inni tylko opisują.",
+"en":"You can set in motion an idea others only describe.",
+"it":"Sai mettere in moto un'idea che altri si limitano a descrivere."
+},
+"year":{
+"pl":"Rok zasiewu. To, co zaczniesz teraz, ustawi kierunek na dziewięć lat: wybierz mało, ale własnego.",
+"en":"The year of sowing. What you begin now sets the direction for nine years: choose little, but choose your own.",
+"it":"L'anno della semina. Ciò che cominci adesso dà la direzione a nove anni: scegli poco, ma tuo."
+},
+"step":{
+"pl":"Zrób dziś jeden telefon albo wyślij jedną wiadomość, od której wszystko się zacznie.",
+"en":"Today make the one call, or send the one message, that starts it.",
+"it":"Oggi fai quella telefonata, o manda quel messaggio, da cui tutto comincia."
+},
+"cut":{
+"pl":"Ostre ramię, prosta linia, jedna rzecz, która prowadzi cały strój.",
+"en":"A sharp shoulder, a straight line, one piece that leads the whole outfit.",
+"it":"Spalla netta, linea dritta, un solo capo che guida tutto il resto."
+},
+"fabric":{
+"pl":"Wełna o wyraźnym splocie, skóra, sztywna bawełna.",
+"en":"Wool with a clear weave, leather, crisp cotton.",
+"it":"Lana dalla trama netta, pelle, cotone rigido."
+},
+"colour":{
+"pl":"Czerwień, ochra, biel noszona od stóp do głów.",
+"en":"Red, ochre, white worn from head to toe.",
+"it":"Rosso, ocra, il bianco portato dalla testa ai piedi."
+},
+"detail":{
+"pl":"Jeden mocny przedmiot: sygnet, szeroki pas, zegarek z charakterem.",
+"en":"One strong object: a signet ring, a wide belt, a watch with character.",
+"it":"Un solo oggetto forte: un anello con sigillo, una cintura alta, un orologio con carattere."
+},
+"scent":{
+"pl":"Imbir, pieprz, cedr.",
+"en":"Ginger, pepper, cedar.",
+"it":"Zenzero, pepe, cedro."
+},
+"letgo":{
+"pl":"Rzeczy kupione, bo «wszyscy je mają».",
+"en":"The things you bought because «everyone has one».",
+"it":"I capi comprati perché «ce li hanno tutti»."
+},
+"look":{
+"pl":"W tym roku znajdź swój nowy znak rozpoznawczy i noś go bez tłumaczenia się.",
+"en":"This year find your new signature and wear it without explaining.",
+"it":"Quest'anno trova la tua nuova firma e portala senza dare spiegazioni."
+}
+},
+"2":{
+"kw":{
+"pl":"wrażliwość, więź, cierpliwość",
+"en":"sensitivity, bond, patience",
+"it":"sensibilità, legame, pazienza"
+},
+"is":{
+"pl":"Dwójka słyszy to, czego nikt nie powiedział. Łączysz ludzi i łagodzisz spory, zanim ktokolwiek zauważy, że się zaczęły.",
+"en":"Two hears what nobody said. You join people and soften quarrels before anyone notices they have begun.",
+"it":"Il Due sente ciò che nessuno ha detto. Unisci le persone e smorzi i contrasti prima che qualcuno si accorga che erano cominciati."
+},
+"light":{
+"pl":"Takt, uważność, talent do pracy we dwoje.",
+"en":"Tact, attention, a talent for working in twos.",
+"it":"Tatto, attenzione, talento per lavorare in due."
+},
+"shadow":{
+"pl":"Zgoda dla świętego spokoju. Powiedziane w porę «nie» chroni więź lepiej niż milczenie.",
+"en":"Saying yes to keep the peace. A «no» said in time protects a bond better than silence.",
+"it":"Il sì detto per quieto vivere. Un «no» detto in tempo protegge un legame meglio del silenzio."
+},
+"love":{
+"pl":"Miłość to dla Ciebie codzienność: herbata, pytanie, ręka na ramieniu. Potrzebujesz kogoś, kto też zauważa.",
+"en":"Love, for you, is daily life: a cup of tea, a question, a hand on the shoulder. You need someone who notices too.",
+"it":"L'amore per te è quotidiano: una tazza di tè, una domanda, una mano sulla spalla. Serve qualcuno che si accorga a sua volta."
+},
+"work":{
+"pl":"Mediacja, opieka, zespół, praca z tekstem i detalem. Rywalizacja męczy, współpraca dodaje skrzydeł.",
+"en":"Mediation, care, teamwork, work with words and detail. Competition tires you, collaboration lifts you.",
+"it":"Mediazione, cura, squadra, lavoro con parole e dettagli. La competizione stanca, la collaborazione mette le ali."
+},
+"money":{
+"pl":"Najlepiej idzie we wspólnych planach, byle zasady były zapisane.",
+"en":"You do best with shared plans, as long as the rules are in writing.",
+"it":"Il meglio viene dai progetti condivisi, purché le regole siano scritte."
+},
+"rest":{
+"pl":"Cisza, woda i jedna zaufana osoba zamiast dużego towarzystwa.",
+"en":"Silence, water, and one trusted person instead of a crowd.",
+"it":"Silenzio, acqua e una persona fidata al posto della folla."
+},
+"gift":{
+"pl":"Dar wyczucia: wiesz, kiedy mówić, a kiedy po prostu być obok.",
+"en":"The gift of timing: you know when to speak and when simply to be there.",
+"it":"Il dono del momento giusto: sai quando parlare e quando basta esserci."
+},
+"soul":{
+"pl":"Serce chce bliskości bez pośpiechu i pokoju w domu.",
+"en":"The heart wants closeness without hurry, and peace at home.",
+"it":"Il cuore vuole vicinanza senza fretta e pace in casa."
+},
+"mask":{
+"pl":"Z zewnątrz widać łagodność. Niewiele osób domyśla się, jak dokładnie wszystko pamiętasz.",
+"en":"From outside people see gentleness. Few guess how exactly you remember everything.",
+"it":"Da fuori si vede dolcezza. Pochi immaginano con quanta precisione ricordi ogni cosa."
+},
+"make":{
+"pl":"Umiesz sprawić, że dwie strony zaczynają mówić jednym językiem.",
+"en":"You can bring two sides to speak one language.",
+"it":"Sai portare due parti a parlare la stessa lingua."
+},
+"year":{
+"pl":"Rok cierpliwości. Zasiane rzeczy rosną pod ziemią, a najważniejsze dzieje się w relacjach.",
+"en":"The year of patience. What was sown grows underground, and what matters most happens between people.",
+"it":"L'anno della pazienza. Ciò che hai seminato cresce sotto terra, e il più importante succede nelle relazioni."
+},
+"step":{
+"pl":"Zapytaj dziś kogoś bliskiego, czego naprawdę potrzebuje, i wysłuchaj do końca.",
+"en":"Ask someone close today what they really need, and listen to the end.",
+"it":"Oggi chiedi a una persona cara di che cosa ha davvero bisogno, e ascolta fino in fondo."
+},
+"cut":{
+"pl":"Miękkie, płynne linie, warstwy, dekolt, który nie krzyczy.",
+"en":"Soft, flowing lines, layers, a neckline that never shouts.",
+"it":"Linee morbide e fluide, strati, una scollatura che non grida."
+},
+"fabric":{
+"pl":"Kaszmir, wiskoza, zamsz, prana wiele razy bawełna.",
+"en":"Cashmere, viscose, suede, cotton washed many times.",
+"it":"Cashmere, viscosa, camoscio, cotone lavato tante volte."
+},
+"colour":{
+"pl":"Perłowa szarość, brzoskwinia, blady błękit, ton w ton.",
+"en":"Pearl grey, peach, pale blue, tone on tone.",
+"it":"Grigio perla, pesca, azzurro pallido, tono su tono."
+},
+"detail":{
+"pl":"Perły, dwa cienkie pierścionki noszone razem, apaszka.",
+"en":"Pearls, two thin rings worn together, a neck scarf.",
+"it":"Perle, due anelli sottili portati insieme, un foulard al collo."
+},
+"scent":{
+"pl":"Irys, mleko migdałowe, biała herbata.",
+"en":"Iris, almond milk, white tea.",
+"it":"Iris, latte di mandorla, tè bianco."
+},
+"letgo":{
+"pl":"Prezenty, których nigdy nie nosisz, ale trzymasz z grzeczności.",
+"en":"The gifts you never wear but keep out of politeness.",
+"it":"I regali che non indossi mai ma tieni per gentilezza."
+},
+"look":{
+"pl":"W tym roku układaj zestawy parami: każda nowa rzecz musi mieć w szafie swoją drugą połowę.",
+"en":"This year think in pairs: every new piece must find its other half in the wardrobe.",
+"it":"Quest'anno ragiona in coppia: ogni capo nuovo deve trovare nell'armadio la sua metà."
+}
+},
+"3":{
+"kw":{
+"pl":"radość, słowo, wyobraźnia",
+"en":"joy, word, imagination",
+"it":"gioia, parola, immaginazione"
+},
+"is":{
+"pl":"Trójka mówi, śpiewa, opowiada i zaraża humorem. Twoje pomysły potrzebują publiczności, choćby jednej osoby przy kuchennym stole.",
+"en":"Three talks, sings, tells stories and passes good humour around. Your ideas need an audience, even one person at the kitchen table.",
+"it":"Il Tre parla, canta, racconta e contagia il buonumore. Le tue idee hanno bisogno di un pubblico, anche una sola persona al tavolo di cucina."
+},
+"light":{
+"pl":"Lekkość, dowcip, wyobraźnia, która rozjaśnia pokój.",
+"en":"Lightness, wit, an imagination that brightens the room.",
+"it":"Leggerezza, spirito, un'immaginazione che illumina la stanza."
+},
+"shadow":{
+"pl":"Rozproszenie: dziesięć rzeczy zaczętych, żadna skończona. Radość pogłębia się, gdy coś doprowadzisz do końca.",
+"en":"Scattering: ten things begun, none finished. Joy deepens when you see one through.",
+"it":"La dispersione: dieci cose cominciate, nessuna finita. La gioia si approfondisce quando ne porti una fino in fondo."
+},
+"love":{
+"pl":"Miłość zaczyna się od śmiechu. Pilnuj, żeby żart nie zastępował rozmowy, której oboje potrzebujecie.",
+"en":"Love begins with laughter. See that a joke never replaces the talk you both need.",
+"it":"L'amore comincia da una risata. Attenzione che la battuta non prenda il posto del discorso che serve a tutti e due."
+},
+"work":{
+"pl":"Pisanie, scena, media, moda, nauczanie, wszystko, co się opowiada.",
+"en":"Writing, stage, media, fashion, teaching, anything that is told.",
+"it":"Scrittura, palco, media, moda, insegnamento, tutto ciò che si racconta."
+},
+"money":{
+"pl":"Pieniądze lubią Cię, ale szybko wychodzą. Mała stała kwota odkładana co miesiąc zrobi więcej niż wielkie postanowienia.",
+"en":"Money likes you but leaves quickly. A small fixed sum set aside each month does more than grand resolutions.",
+"it":"I soldi ti vogliono bene ma escono in fretta. Una piccola somma fissa messa da parte ogni mese vale più dei grandi propositi."
+},
+"rest":{
+"pl":"Muzyka, taniec, wieczór z ludźmi, przy których nie trzeba niczego udawać.",
+"en":"Music, dancing, an evening with people you need not pretend with.",
+"it":"Musica, ballo, una sera con chi non chiede di fingere niente."
+},
+"gift":{
+"pl":"Dar słowa: umiesz powiedzieć trudną rzecz tak, że da się ją usłyszeć.",
+"en":"The gift of words: you can say a hard thing so that it can be heard.",
+"it":"Il dono della parola: sai dire una cosa difficile in modo che si possa ascoltare."
+},
+"soul":{
+"pl":"Serce chce się bawić, tworzyć i słyszeć brawa, choćby ciche.",
+"en":"The heart wants to play, to make things and to hear applause, even quiet.",
+"it":"Il cuore vuole giocare, creare e sentire un applauso, anche piccolo."
+},
+"mask":{
+"pl":"Z zewnątrz widać słońce. Smutek chowasz tak dobrze, że czasem trzeba go komuś pokazać palcem.",
+"en":"From outside people see sunshine. You hide sadness so well that sometimes you must point it out.",
+"it":"Da fuori si vede il sole. Nascondi così bene la tristezza che a volte va indicata col dito."
+},
+"make":{
+"pl":"Umiesz zamienić zwykłe zdarzenie w historię, którą się pamięta.",
+"en":"You can turn an ordinary event into a story people remember.",
+"it":"Sai trasformare un fatto qualunque in una storia che si ricorda."
+},
+"year":{
+"pl":"Rok rozkwitu. Pokaż to, co powstało: ludzie, zaproszenia i pomysły przychodzą same, trzeba tylko wybierać.",
+"en":"The year of blossom. Show what you have made: people, invitations and ideas come by themselves, you only have to choose.",
+"it":"L'anno della fioritura. Mostra ciò che hai creato: persone, inviti e idee arrivano da soli, bisogna solo scegliere."
+},
+"step":{
+"pl":"Dokończ dziś jedną małą rzecz i pokaż ją komuś.",
+"en":"Finish one small thing today and show it to someone.",
+"it":"Oggi finisci una cosa piccola e falla vedere a qualcuno."
+},
+"cut":{
+"pl":"Spódnica, która się kręci, bufiasty rękaw, zabawa proporcją.",
+"en":"A skirt that spins, a puffed sleeve, a game of proportions.",
+"it":"Una gonna che gira, una manica a sbuffo, un gioco di proporzioni."
+},
+"fabric":{
+"pl":"Drukowany jedwab, tiul, żakard, cekin z umiarem.",
+"en":"Printed silk, tulle, jacquard, a measured touch of sequins.",
+"it":"Seta stampata, tulle, jacquard, qualche paillette con misura."
+},
+"colour":{
+"pl":"Żółcień, koral, turkus, wzór w kwiaty.",
+"en":"Yellow, coral, turquoise, a floral print.",
+"it":"Giallo, corallo, turchese, una stampa a fiori."
+},
+"detail":{
+"pl":"Kolczyki, które się ruszają, kolorowa torebka, broszka z historią.",
+"en":"Earrings that move, a coloured bag, a brooch with a story.",
+"it":"Orecchini che si muovono, una borsa colorata, una spilla con una storia."
+},
+"scent":{
+"pl":"Mandarynka, frezja, wata cukrowa z nutą soli.",
+"en":"Mandarin, freesia, candy floss with a pinch of salt.",
+"it":"Mandarino, fresia, zucchero filato con un pizzico di sale."
+},
+"letgo":{
+"pl":"Trzecia wersja tej samej wesołej bluzki.",
+"en":"The third version of the same cheerful blouse.",
+"it":"La terza versione della stessa camicetta allegra."
+},
+"look":{
+"pl":"W tym roku zakładaj na co dzień to, co czekało na okazję.",
+"en":"This year wear on ordinary days what was waiting for an occasion.",
+"it":"Quest'anno indossa nei giorni normali ciò che aspettava un'occasione."
+}
+},
+"4":{
+"kw":{
+"pl":"porządek, wytrwałość, fundament",
+"en":"order, persistence, foundation",
+"it":"ordine, costanza, fondamenta"
+},
+"is":{
+"pl":"Czwórka buduje rzeczy, na których inni mogą się oprzeć. Twoja siła to powtarzanie: dzień po dniu, cegła po cegle.",
+"en":"Four builds things others can lean on. Your strength is repetition: day after day, brick by brick.",
+"it":"Il Quattro costruisce cose su cui gli altri possono appoggiarsi. La tua forza è ripetere: giorno dopo giorno, mattone su mattone."
+},
+"light":{
+"pl":"Rzetelność, metoda, spokój w chwilach, gdy inni panikują.",
+"en":"Reliability, method, calm when others panic.",
+"it":"Affidabilità, metodo, calma quando gli altri vanno nel panico."
+},
+"shadow":{
+"pl":"Sztywność i lęk przed zmianą planu. Dobry dom też ma okna.",
+"en":"Rigidity, and fear when the plan changes. A good house has windows too.",
+"it":"La rigidità, e la paura quando cambia il piano. Anche una buona casa ha le finestre."
+},
+"love":{
+"pl":"Kochasz czynami: naprawiony zamek, pełna lodówka, dotrzymane słowo. Dodaj czasem zdanie na głos.",
+"en":"You love through deeds: a mended lock, a full fridge, a promise kept. Add a sentence out loud now and then.",
+"it":"Ami con i fatti: una serratura riparata, il frigo pieno, la parola mantenuta. Ogni tanto aggiungi una frase ad alta voce."
+},
+"work":{
+"pl":"Projektowanie, finanse, rzemiosło, organizacja, wszystko, co musi działać.",
+"en":"Design, finance, craft, organisation, anything that has to work.",
+"it":"Progettazione, finanza, artigianato, organizzazione, tutto ciò che deve funzionare."
+},
+"money":{
+"pl":"Majątek rośnie powoli i pewnie. Uważaj tylko, by oszczędność nie stała się odmawianiem sobie wszystkiego.",
+"en":"Wealth grows slowly and surely. Just see that thrift does not become refusing yourself everything.",
+"it":"Il patrimonio cresce piano e sicuro. Solo, che il risparmio non diventi negarsi tutto."
+},
+"rest":{
+"pl":"Stałe pory snu, ogród, praca rękami, po której widać efekt.",
+"en":"Regular sleep, a garden, work with your hands that shows a result.",
+"it":"Orari di sonno regolari, un giardino, un lavoro manuale di cui si vede il risultato."
+},
+"gift":{
+"pl":"Dar trwałości: to, czego się podejmujesz, zostaje na lata.",
+"en":"The gift of lasting: what you take on stays for years.",
+"it":"Il dono della durata: ciò che prendi in mano resta per anni."
+},
+"soul":{
+"pl":"Serce chce bezpieczeństwa, własnego kąta i dnia bez niespodzianek.",
+"en":"The heart wants safety, a corner of its own and a day without surprises.",
+"it":"Il cuore vuole sicurezza, un angolo tutto suo e una giornata senza sorprese."
+},
+"mask":{
+"pl":"Z zewnątrz widać opokę. Rzadko ktoś pyta, kto podtrzymuje Ciebie: powiedz to.",
+"en":"From outside people see a rock. Few ask who holds you up: say it.",
+"it":"Da fuori si vede una roccia. Pochi chiedono chi sostiene te: dillo."
+},
+"make":{
+"pl":"Umiesz zamienić mglisty pomysł w plan z datą i kosztorysem.",
+"en":"You can turn a vague idea into a plan with a date and a budget.",
+"it":"Sai trasformare un'idea vaga in un piano con una data e un preventivo."
+},
+"year":{
+"pl":"Rok pracy u podstaw. Mało błysku, dużo sensu: porządek w papierach, zdrowiu i domu wróci z procentem.",
+"en":"The year of groundwork. Little glitter, much sense: order in papers, health and home comes back with interest.",
+"it":"L'anno delle fondamenta. Poco luccichio, molta sostanza: l'ordine in carte, salute e casa torna con gli interessi."
+},
+"step":{
+"pl":"Wybierz jedną szufladę, jeden rachunek albo jeden nawyk i doprowadź go dziś do ładu.",
+"en":"Pick one drawer, one bill or one habit and put it in order today.",
+"it":"Scegli un cassetto, una bolletta o un'abitudine e mettila in ordine oggi."
+},
+"cut":{
+"pl":"Kamizelka, prosty płaszcz, spodnie z kantem, wszystko dobrze odszyte.",
+"en":"A waistcoat, a straight coat, creased trousers, all of it well finished.",
+"it":"Un gilet, un cappotto dritto, pantaloni con la piega, tutto ben rifinito."
+},
+"fabric":{
+"pl":"Tweed, dżins o wysokiej gramaturze, flanela, płótno.",
+"en":"Tweed, heavy denim, flannel, canvas.",
+"it":"Tweed, denim pesante, flanella, tela."
+},
+"colour":{
+"pl":"Granat, zieleń butelkowa, brąz, szarość kamienia.",
+"en":"Navy, bottle green, brown, stone grey.",
+"it":"Blu navy, verde bottiglia, marrone, grigio pietra."
+},
+"detail":{
+"pl":"Porządny pasek, kieszeń we właściwym miejscu, buty, które da się podzelować.",
+"en":"A proper belt, a pocket in the right place, shoes that can be resoled.",
+"it":"Una buona cintura, una tasca al posto giusto, scarpe che si possono risuolare."
+},
+"scent":{
+"pl":"Wetiwer, mech, świeżo strugane drewno.",
+"en":"Vetiver, moss, freshly planed wood.",
+"it":"Vetiver, muschio, legno appena piallato."
+},
+"letgo":{
+"pl":"Ubrania «na remont», których jest więcej niż remontów.",
+"en":"The «for painting the house» clothes that outnumber the painting.",
+"it":"I vestiti «per imbiancare», che sono più delle imbiancature."
+},
+"look":{
+"pl":"W tym roku kup jedną rzecz na dwadzieścia lat i oddaj do krawcowej trzy, które już masz.",
+"en":"This year buy one piece for the next twenty years, and take three you already own to the tailor.",
+"it":"Quest'anno compra un capo per i prossimi vent'anni e porta dalla sarta tre che hai già."
+}
+},
+"5":{
+"kw":{
+"pl":"wolność, ciekawość, zmiana",
+"en":"freedom, curiosity, change",
+"it":"libertà, curiosità, cambiamento"
+},
+"is":{
+"pl":"Piątka uczy się świata, dotykając go. Potrzebujesz ruchu, nowych twarzy i drogi, która nie wygląda tak samo rano i wieczorem.",
+"en":"Five learns the world by touching it. You need movement, new faces and a road that does not look the same morning and evening.",
+"it":"Il Cinque impara il mondo toccandolo. Servono movimento, volti nuovi e una strada che non sia uguale la mattina e la sera."
+},
+"light":{
+"pl":"Elastyczność, urok, odwaga próbowania.",
+"en":"Flexibility, charm, the courage to try.",
+"it":"Flessibilità, fascino, il coraggio di provare."
+},
+"shadow":{
+"pl":"Ucieczka, gdy tylko robi się nudno. Wolność to także umieć zostać tam, gdzie się chce.",
+"en":"Running away as soon as it gets dull. Freedom is also being able to stay where you want.",
+"it":"La fuga appena arriva la noia. Libertà è anche saper restare dove si vuole."
+},
+"love":{
+"pl":"Miłość bez klatki. Najlepszy związek to ten, w którym każde wraca z czymś do opowiedzenia.",
+"en":"Love without a cage. The best bond is one where each comes home with something to tell.",
+"it":"Amore senza gabbia. Il legame migliore è quello in cui ognuno torna con qualcosa da raccontare."
+},
+"work":{
+"pl":"Podróże, sprzedaż, języki, reklama, praca, w której żaden dzień nie jest taki sam.",
+"en":"Travel, sales, languages, advertising, any job where no two days are alike.",
+"it":"Viaggi, vendita, lingue, pubblicità, ogni lavoro in cui nessun giorno è uguale all'altro."
+},
+"money":{
+"pl":"Dochód bywa falą. Fundusz na trzy miesiące daje więcej wolności niż kolejny bilet.",
+"en":"Income comes in waves. A fund for three months gives more freedom than another ticket.",
+"it":"Le entrate vanno a onde. Un fondo per tre mesi dà più libertà di un altro biglietto."
+},
+"rest":{
+"pl":"Zmiana miejsca, nawet na jedno popołudnie. Nowa trasa działa lepiej niż kanapa.",
+"en":"A change of place, even for one afternoon. A new route does more than the sofa.",
+"it":"Cambiare posto, anche per un pomeriggio. Una strada nuova fa più del divano."
+},
+"gift":{
+"pl":"Dar przystosowania: w obcym mieście po godzinie znasz drogę i piekarnię.",
+"en":"The gift of adapting: in a strange city, after an hour you know the way and the bakery.",
+"it":"Il dono di adattarsi: in una città sconosciuta, dopo un'ora sai la strada e il forno."
+},
+"soul":{
+"pl":"Serce chce przygody i drzwi, które zawsze można otworzyć.",
+"en":"The heart wants adventure, and a door that can always be opened.",
+"it":"Il cuore vuole avventura e una porta che si possa sempre aprire."
+},
+"mask":{
+"pl":"Z zewnątrz widać kogoś, kto wszędzie był. Mało kto wie, jak bardzo cenisz jeden stały adres.",
+"en":"From outside people see someone who has been everywhere. Few know how much you value one fixed address.",
+"it":"Da fuori si vede chi è stato ovunque. Pochi sanno quanto conta per te un indirizzo fisso."
+},
+"make":{
+"pl":"Umiesz przenieść dobry pomysł z jednego świata do drugiego.",
+"en":"You can carry a good idea from one world into another.",
+"it":"Sai portare una buona idea da un mondo all'altro."
+},
+"year":{
+"pl":"Rok zakrętu. Przyjdzie zmiana: jeśli wybierzesz ją pierwszym ruchem, będzie przygodą, a nie wstrząsem.",
+"en":"The year of the bend. Change will come: choose it with the first move and it will be an adventure, not a jolt.",
+"it":"L'anno della curva. Il cambiamento arriva: se lo scegli con la prima mossa sarà un'avventura e non uno scossone."
+},
+"step":{
+"pl":"Wróć dziś do domu inną drogą i zapisz jedną rzecz, której wcześniej nie było widać.",
+"en":"Go home a different way today, and write down one thing you had never seen.",
+"it":"Oggi torna a casa per un'altra strada e scrivi una cosa che non avevi mai visto."
+},
+"cut":{
+"pl":"Rzeczy do przerobienia w ruchu: wiązane, odpinane, noszone na dwa sposoby.",
+"en":"Pieces that change on the move: tied, unbuttoned, worn two ways.",
+"it":"Capi che si trasformano in viaggio: annodati, staccabili, portati in due modi."
+},
+"fabric":{
+"pl":"Lekka wełna, dżersej, nylon z odzysku, wszystko, co nie gniecie się w walizce.",
+"en":"Light wool, jersey, salvaged nylon, anything that survives a suitcase.",
+"it":"Lana leggera, jersey, nylon recuperato, tutto ciò che sopravvive alla valigia."
+},
+"colour":{
+"pl":"Pomarańcz, khaki, błękit nieba, wzór z dalekiego kraju.",
+"en":"Orange, khaki, sky blue, a pattern from far away.",
+"it":"Arancio, cachi, azzurro cielo, un motivo di un paese lontano."
+},
+"detail":{
+"pl":"Torba przez ramię, chusta na cztery sposoby, amulet z podróży.",
+"en":"A cross-body bag, a scarf for four uses, a charm from a journey.",
+"it":"Una tracolla, un foulard per quattro usi, un amuleto di viaggio."
+},
+"scent":{
+"pl":"Bergamotka, morska sól, kardamon.",
+"en":"Bergamot, sea salt, cardamom.",
+"it":"Bergamotto, sale marino, cardamomo."
+},
+"letgo":{
+"pl":"Pamiątkowe koszulki z miejsc, których już nie pamiętasz.",
+"en":"The souvenir T-shirts of places you no longer remember.",
+"it":"Le magliette ricordo di posti che non ricordi più."
+},
+"look":{
+"pl":"W tym roku przymierz kolor i fason, których zawsze unikasz: jeden z nich zostanie.",
+"en":"This year try on a colour and a shape you always avoid: one of them will stay.",
+"it":"Quest'anno prova un colore e un taglio che eviti da sempre: uno dei due resterà."
+}
+},
+"6":{
+"kw":{
+"pl":"miłość, dom, piękno",
+"en":"love, home, beauty",
+"it":"amore, casa, bellezza"
+},
+"is":{
+"pl":"Szóstka to liczba Wenus. Tam, gdzie wchodzisz, robi się ładniej i cieplej, a ludzie zostają dłużej, niż planowali.",
+"en":"Six is the number of Venus. Wherever you go it gets lovelier and warmer, and people stay longer than planned.",
+"it":"Il Sei è il numero di Venere. Dove entri tutto diventa più bello e più caldo, e le persone restano più del previsto."
+},
+"light":{
+"pl":"Czułość, gust, poczucie odpowiedzialności.",
+"en":"Tenderness, taste, a sense of responsibility.",
+"it":"Tenerezza, gusto, senso di responsabilità."
+},
+"shadow":{
+"pl":"Opieka, która zamienia się w kontrolę, i dbanie o wszystkich poza sobą.",
+"en":"Care that turns into control, and looking after everyone but yourself.",
+"it":"La cura che diventa controllo, e il pensare a tutti tranne che a te."
+},
+"love":{
+"pl":"Cała ta liczba jest stworzona do bliskości. Pamiętaj, że miłość nie jest etatem: Tobie też wolno odpoczywać w cudzych ramionach.",
+"en":"This whole number is made for closeness. Remember that love is not a job: you too may rest in someone's arms.",
+"it":"Tutto questo numero è fatto per la vicinanza. Ricorda che l'amore non è un impiego: anche tu puoi riposare tra le braccia di qualcuno."
+},
+"work":{
+"pl":"Uroda, wnętrza, zdrowie, edukacja, gastronomia, praca, po której komuś jest lepiej.",
+"en":"Beauty, interiors, health, education, food, any work after which someone feels better.",
+"it":"Bellezza, interni, salute, educazione, cucina, ogni lavoro dopo il quale qualcuno sta meglio."
+},
+"money":{
+"pl":"Wydajesz na dom i na bliskich. Zapisz w budżecie również własne imię.",
+"en":"You spend on home and on those you love. Write your own name in the budget too.",
+"it":"Spendi per la casa e per chi ami. Nel bilancio scrivi anche il tuo nome."
+},
+"rest":{
+"pl":"Kąpiel, kwiaty, powolny obiad i telefon w innym pokoju.",
+"en":"A bath, flowers, a slow lunch, and the phone in another room.",
+"it":"Un bagno, dei fiori, un pranzo lento e il telefono in un'altra stanza."
+},
+"gift":{
+"pl":"Dar harmonii: widzisz, co przestawić, żeby wszystko nagle do siebie pasowało.",
+"en":"The gift of harmony: you see what to move so that everything suddenly fits.",
+"it":"Il dono dell'armonia: vedi che cosa spostare perché tutto, di colpo, stia bene insieme."
+},
+"soul":{
+"pl":"Serce chce kochać i czuć, że jest potrzebne.",
+"en":"The heart wants to love, and to feel needed.",
+"it":"Il cuore vuole amare e sentirsi necessario."
+},
+"mask":{
+"pl":"Z zewnątrz widać ciepło i klasę. Ludzie przynoszą Ci swoje kłopoty: możesz wybierać, które przyjąć.",
+"en":"From outside people see warmth and grace. They bring you their troubles: you may choose which to take.",
+"it":"Da fuori si vedono calore e classe. Ti portano i loro guai: puoi scegliere quali accogliere."
+},
+"make":{
+"pl":"Umiesz stworzyć miejsce, w którym inni czują się u siebie.",
+"en":"You can make a place where others feel at home.",
+"it":"Sai creare un posto in cui gli altri si sentono a casa."
+},
+"year":{
+"pl":"Rok serca i domu. Decyzje o związku, rodzinie i miejscu, w którym się mieszka, dojrzewają i chcą odpowiedzi.",
+"en":"The year of heart and home. Decisions about love, family and where to live ripen and ask for an answer.",
+"it":"L'anno del cuore e della casa. Le decisioni su amore, famiglia e luogo in cui vivere maturano e chiedono risposta."
+},
+"step":{
+"pl":"Zrób dziś dla siebie to, co zwykle robisz dla kogoś.",
+"en":"Do for yourself today what you usually do for someone else.",
+"it":"Oggi fai per te quello che di solito fai per qualcun altro."
+},
+"cut":{
+"pl":"Zaznaczona talia, miękko ułożony dekolt, spódnica do połowy łydki.",
+"en":"A marked waist, a softly draped neckline, a midi skirt.",
+"it":"Vita segnata, scollo morbido e drappeggiato, gonna a metà polpaccio."
+},
+"fabric":{
+"pl":"Jedwab, aksamit, koronka, krepa, która opada sama.",
+"en":"Silk, velvet, lace, a crêpe that falls by itself.",
+"it":"Seta, velluto, pizzo, una crêpe che cade da sola."
+},
+"colour":{
+"pl":"Róż w każdym tonie, kość słoniowa, zieleń szałwii, miedź.",
+"en":"Pink in every tone, ivory, sage green, copper.",
+"it":"Rosa in ogni tono, avorio, verde salvia, rame."
+},
+"detail":{
+"pl":"Medalion, kwiat przy uchu, rękawiczki, guziki obciągane materiałem.",
+"en":"A locket, a flower by the ear, gloves, covered buttons.",
+"it":"Un medaglione, un fiore vicino all'orecchio, guanti, bottoni ricoperti."
+},
+"scent":{
+"pl":"Róża, wanilia, drzewo sandałowe.",
+"en":"Rose, vanilla, sandalwood.",
+"it":"Rosa, vaniglia, sandalo."
+},
+"letgo":{
+"pl":"To, w czym podobasz się komuś, ale nie sobie.",
+"en":"What pleases someone else in the mirror, but not you.",
+"it":"Ciò che allo specchio piace a qualcuno, ma non a te."
+},
+"look":{
+"pl":"W tym roku zamień domowe dresy na rzeczy, w których chętnie otworzysz drzwi.",
+"en":"This year swap the house tracksuit for things you would gladly open the door in.",
+"it":"Quest'anno scambia la tuta di casa con capi in cui apriresti volentieri la porta."
+}
+},
+"7":{
+"kw":{
+"pl":"głębia, wiedza, cisza",
+"en":"depth, knowledge, silence",
+"it":"profondità, sapere, silenzio"
+},
+"is":{
+"pl":"Siódemka pyta «dlaczego», gdy inni już wyszli z pokoju. Potrzebujesz czasu w pojedynkę, bo tam powstaje to, co najcenniejsze.",
+"en":"Seven asks «why» when the others have already left the room. You need time alone, because that is where the best of you is made.",
+"it":"Il Sette chiede «perché» quando gli altri sono già usciti dalla stanza. Serve tempo in solitudine, perché è lì che nasce il meglio."
+},
+"light":{
+"pl":"Przenikliwość, intuicja, niezależne zdanie.",
+"en":"Insight, intuition, an opinion of your own.",
+"it":"Acume, intuizione, un pensiero indipendente."
+},
+"shadow":{
+"pl":"Zamknięte drzwi i podejrzliwość. Nie każdy, kto puka, chce coś zabrać.",
+"en":"Closed doors and suspicion. Not everyone who knocks wants to take something.",
+"it":"Le porte chiuse e il sospetto. Non tutti quelli che bussano vogliono portare via qualcosa."
+},
+"love":{
+"pl":"Zaufanie przychodzi powoli i zostaje na zawsze. Szukasz kogoś, z kim dobrze się milczy.",
+"en":"Trust comes slowly and stays for good. You look for someone it is good to be silent with.",
+"it":"La fiducia arriva piano e resta per sempre. Cerchi qualcuno con cui stare bene in silenzio."
+},
+"work":{
+"pl":"Badania, analiza, psychologia, technologia, archiwum, praca, która wymaga skupienia.",
+"en":"Research, analysis, psychology, technology, archives, any work that asks for focus.",
+"it":"Ricerca, analisi, psicologia, tecnologia, archivi, ogni lavoro che chiede concentrazione."
+},
+"money":{
+"pl":"Pieniądze nie są celem, tylko spokojem. Raz w miesiącu spójrz na liczby, zanim one spojrzą na Ciebie.",
+"en":"Money is not a goal but peace of mind. Look at the figures once a month, before they look at you.",
+"it":"I soldi non sono un fine ma tranquillità. Una volta al mese guarda i conti, prima che siano loro a guardare te."
+},
+"rest":{
+"pl":"Las, książka, wieczór bez ekranu, sen bez budzika.",
+"en":"A forest, a book, an evening without screens, sleep without an alarm.",
+"it":"Un bosco, un libro, una sera senza schermi, il sonno senza sveglia."
+},
+"gift":{
+"pl":"Dar widzenia pod powierzchnią: szybko czujesz, że coś się nie zgadza.",
+"en":"The gift of seeing beneath the surface: you quickly feel when something does not add up.",
+"it":"Il dono di vedere sotto la superficie: senti subito quando qualcosa non torna."
+},
+"soul":{
+"pl":"Serce chce prawdy i własnego pokoju z zamykanymi drzwiami.",
+"en":"The heart wants truth, and a room of its own with a door that closes.",
+"it":"Il cuore vuole verità e una stanza sua con la porta che si chiude."
+},
+"mask":{
+"pl":"Z zewnątrz widać tajemnicę, czasem chłód. Jedno osobiste zdanie wystarczy, by to zmienić.",
+"en":"From outside people see mystery, sometimes coolness. One personal sentence is enough to change that.",
+"it":"Da fuori si vede mistero, a volte freddezza. Basta una frase personale per cambiare tutto."
+},
+"make":{
+"pl":"Umiesz zejść do sedna i wrócić z odpowiedzią, której nikt nie szukał.",
+"en":"You can go down to the core and come back with an answer nobody was looking for.",
+"it":"Sai scendere al nocciolo e tornare con una risposta che nessuno cercava."
+},
+"year":{
+"pl":"Rok wewnętrzny. Mniej wydarzeń, więcej sensu: nauka, terapia, podróż w pojedynkę dadzą więcej niż pośpiech.",
+"en":"The inner year. Fewer events, more meaning: study, therapy or a journey alone give more than haste.",
+"it":"L'anno interiore. Meno eventi, più senso: studio, terapia o un viaggio in solitudine danno più della fretta."
+},
+"step":{
+"pl":"Daj sobie dziś dwadzieścia minut bez telefonu, z kartką i jednym pytaniem.",
+"en":"Give yourself twenty minutes today without a phone, with paper and one question.",
+"it":"Oggi concediti venti minuti senza telefono, con un foglio e una sola domanda."
+},
+"cut":{
+"pl":"Długi płaszcz, golf, linia, która zasłania więcej, niż pokazuje.",
+"en":"A long coat, a roll neck, a line that covers more than it shows.",
+"it":"Un cappotto lungo, un dolcevita, una linea che copre più di quanto mostri."
+},
+"fabric":{
+"pl":"Aksamit, kaszmir, matowy jedwab, wełna boucle.",
+"en":"Velvet, cashmere, matte silk, bouclé wool.",
+"it":"Velluto, cashmere, seta opaca, lana bouclé."
+},
+"colour":{
+"pl":"Fiolet, atrament, dymna szarość, zieleń mchu.",
+"en":"Violet, ink, smoky grey, moss green.",
+"it":"Viola, inchiostro, grigio fumo, verde muschio."
+},
+"detail":{
+"pl":"Okulary z charakterem, stary klucz na łańcuszku, podszewka w sekretnym kolorze.",
+"en":"Glasses with character, an old key on a chain, a lining in a secret colour.",
+"it":"Occhiali con carattere, una vecchia chiave su una catenina, una fodera di un colore segreto."
+},
+"scent":{
+"pl":"Kadzidło, fiołek, papier starych książek.",
+"en":"Incense, violet, the paper of old books.",
+"it":"Incenso, violetta, carta di vecchi libri."
+},
+"letgo":{
+"pl":"Rzeczy zbyt głośne, kupione, żeby pasować do grupy.",
+"en":"The loud things bought to fit in with a group.",
+"it":"I capi troppo rumorosi, comprati per somigliare a un gruppo."
+},
+"look":{
+"pl":"W tym roku mniej kupuj, a więcej poznawaj: skąd jest ta rzecz, kto ją uszył, ile ma lat.",
+"en":"This year buy less and learn more: where a piece comes from, who sewed it, how old it is.",
+"it":"Quest'anno compra meno e conosci di più: da dove viene un capo, chi l'ha cucito, quanti anni ha."
+}
+},
+"8":{
+"kw":{
+"pl":"moc, sprawczość, równowaga",
+"en":"power, results, balance",
+"it":"potere, risultati, equilibrio"
+},
+"is":{
+"pl":"Ósemka myśli w dużej skali i lubi widzieć wynik. Masz głowę do ludzi, czasu i pieniędzy, a prawdziwa siła przychodzi z uczciwej miary.",
+"en":"Eight thinks on a large scale and likes to see the result. You have a head for people, time and money, and true strength comes with a fair measure.",
+"it":"L'Otto pensa in grande e ama vedere il risultato. Hai testa per persone, tempo e soldi, e la vera forza arriva con la giusta misura."
+},
+"light":{
+"pl":"Ambicja, odporność, talent do zamieniania planów w fakty.",
+"en":"Ambition, resilience, a talent for turning plans into facts.",
+"it":"Ambizione, resistenza, talento nel trasformare i piani in fatti."
+},
+"shadow":{
+"pl":"Praca zamiast życia i ocena siebie po wynikach. Wartość to nie to samo co saldo.",
+"en":"Work instead of life, and judging yourself by results. Worth is not the same as a balance.",
+"it":"Il lavoro al posto della vita, e il giudicarsi dai risultati. Il valore non è un saldo."
+},
+"love":{
+"pl":"Potrzebujesz kogoś równego, kto nie boi się Twojej siły ani jej nie wykorzystuje. Wieczorem zostaw rolę szefa za drzwiami.",
+"en":"You need an equal, someone neither afraid of your strength nor living off it. In the evening leave the boss outside the door.",
+"it":"Serve una persona alla pari, che non tema la tua forza e non ne approfitti. La sera lascia il ruolo di capo fuori dalla porta."
+},
+"work":{
+"pl":"Zarządzanie, prawo, nieruchomości, własna firma, duże projekty.",
+"en":"Management, law, property, a business of your own, large projects.",
+"it":"Gestione, diritto, immobili, un'impresa propria, grandi progetti."
+},
+"money":{
+"pl":"Umiesz pomnażać. Im więcej jasnych zasad i hojności, tym spokojniej to rośnie.",
+"en":"You know how to multiply. The clearer the rules and the greater the generosity, the more calmly it grows.",
+"it":"Sai moltiplicare. Più regole chiare e più generosità ci sono, più cresce con calma."
+},
+"rest":{
+"pl":"Sport siłowy, sauna, dzień, w którym niczego nie trzeba osiągnąć.",
+"en":"Strength training, a sauna, a day when nothing has to be achieved.",
+"it":"Allenamento di forza, sauna, un giorno in cui non c'è niente da raggiungere."
+},
+"gift":{
+"pl":"Dar sprawczości: gdy się za coś bierzesz, świat traktuje to poważnie.",
+"en":"The gift of effect: when you take something on, the world takes it seriously.",
+"it":"Il dono dell'efficacia: quando prendi in mano una cosa, il mondo la prende sul serio."
+},
+"soul":{
+"pl":"Serce chce znaczyć i zostawić po sobie coś trwałego.",
+"en":"The heart wants to matter, and to leave something lasting.",
+"it":"Il cuore vuole contare e lasciare qualcosa che duri."
+},
+"mask":{
+"pl":"Z zewnątrz widać autorytet. Ludzie prostują plecy: rozluźnij ich uśmiechem.",
+"en":"From outside people see authority. They straighten their backs: put them at ease with a smile.",
+"it":"Da fuori si vede autorevolezza. Gli altri raddrizzano la schiena: scioglili con un sorriso."
+},
+"make":{
+"pl":"Umiesz poprowadzić coś dużego tak, by nie zgubić ani celu, ani ludzi.",
+"en":"You can lead something large without losing either the goal or the people.",
+"it":"Sai guidare qualcosa di grande senza perdere né la meta né le persone."
+},
+"year":{
+"pl":"Rok zbiorów. Awans, umowa, zapłata za wcześniejszy trud: proś o swoją cenę i licz dokładnie.",
+"en":"The year of harvest. Promotion, contract, payment for earlier effort: ask your price and count carefully.",
+"it":"L'anno del raccolto. Promozione, contratto, il compenso per la fatica passata: chiedi il tuo prezzo e fai bene i conti."
+},
+"step":{
+"pl":"Zapisz dziś, ile warta jest Twoja godzina, i powiedz «nie» jednej rzeczy poniżej tej ceny.",
+"en":"Write down today what your hour is worth, and say «no» to one thing below that price.",
+"it":"Oggi scrivi quanto vale una tua ora, e di' «no» a una cosa sotto quel prezzo."
+},
+"cut":{
+"pl":"Garnitur, szeroki kołnierz, długość do ziemi noszona z pewnością.",
+"en":"A suit, a wide collar, a floor length worn with assurance.",
+"it":"Un completo, un collo ampio, una lunghezza fino a terra portata con sicurezza."
+},
+"fabric":{
+"pl":"Ciężki jedwab, wełna garniturowa, lakierowana skóra, brokat.",
+"en":"Heavy silk, suiting wool, patent leather, brocade.",
+"it":"Seta pesante, lana da abito, vernice, broccato."
+},
+"colour":{
+"pl":"Czerń, burgund, złoto, głęboki brąz.",
+"en":"Black, burgundy, gold, deep brown.",
+"it":"Nero, bordeaux, oro, marrone profondo."
+},
+"detail":{
+"pl":"Zegarek, złoty łańcuch, porządna teczka, jeden kamień dużej klasy.",
+"en":"A watch, a gold chain, a proper briefcase, one stone of real quality.",
+"it":"Un orologio, una catena d'oro, una cartella come si deve, una sola pietra di classe."
+},
+"scent":{
+"pl":"Oud, skóra, tytoń z miodem.",
+"en":"Oud, leather, tobacco with honey.",
+"it":"Oud, cuoio, tabacco e miele."
+},
+"letgo":{
+"pl":"Rzeczy noszone dla metki, a nie dla kroju.",
+"en":"What you wear for the label and not for the cut.",
+"it":"Ciò che porti per l'etichetta e non per il taglio."
+},
+"look":{
+"pl":"W tym roku ubieraj się na stanowisko, które chcesz mieć za rok.",
+"en":"This year dress for the position you want a year from now.",
+"it":"Quest'anno vestiti per il posto che vuoi avere fra un anno."
+}
+},
+"9":{
+"kw":{
+"pl":"współczucie, mądrość, domknięcie",
+"en":"compassion, wisdom, completion",
+"it":"compassione, saggezza, compimento"
+},
+"is":{
+"pl":"Dziewiątka niesie w sobie wszystkie poprzednie liczby. Rozumiesz ludzi, zanim skończą mówić, i chcesz, żeby świat był po Tobie odrobinę lepszy.",
+"en":"Nine carries all the numbers before it. You understand people before they finish speaking, and you want the world a little better for your passing.",
+"it":"Il Nove porta in sé tutti i numeri precedenti. Capisci le persone prima che finiscano di parlare, e vuoi che il mondo sia un po' migliore dopo di te."
+},
+"light":{
+"pl":"Hojność, wyobraźnia, szerokie serce.",
+"en":"Generosity, imagination, a wide heart.",
+"it":"Generosità, immaginazione, un cuore largo."
+},
+"shadow":{
+"pl":"Dawanie do ostatniej kropli i trudność z pożegnaniami. Domknięte drzwi robią miejsce.",
+"en":"Giving to the last drop, and trouble with goodbyes. A closed door makes room.",
+"it":"Dare fino all'ultima goccia, e la fatica degli addii. Una porta chiusa fa spazio."
+},
+"love":{
+"pl":"Kochasz szeroko i romantycznie. Wybierz osobę, a nie projekt do uratowania.",
+"en":"You love widely and romantically. Choose a person, not a project to rescue.",
+"it":"Ami in modo ampio e romantico. Scegli una persona, non un progetto da salvare."
+},
+"work":{
+"pl":"Sztuka, pomoc, uczenie, sprawy społeczne, praca, która sięga dalej niż własne podwórko.",
+"en":"Art, helping, teaching, social causes, any work that reaches beyond your own backyard.",
+"it":"Arte, aiuto, insegnamento, cause sociali, ogni lavoro che va oltre il proprio cortile."
+},
+"money":{
+"pl":"Pieniądze płyną przez ręce do innych. Najpierw odłóż swoją część, potem dawaj z radością.",
+"en":"Money flows through your hands to others. Put your own share aside first, then give gladly.",
+"it":"I soldi passano dalle tue mani agli altri. Prima metti da parte la tua quota, poi dona con gioia."
+},
+"rest":{
+"pl":"Sztuka, morze, pożegnanie z tym, co już się skończyło.",
+"en":"Art, the sea, saying goodbye to what is already over.",
+"it":"Arte, mare, il congedo da ciò che è già finito."
+},
+"gift":{
+"pl":"Dar zrozumienia: przy Tobie ludzie przestają się wstydzić.",
+"en":"The gift of understanding: around you people stop being ashamed.",
+"it":"Il dono di comprendere: accanto a te le persone smettono di vergognarsi."
+},
+"soul":{
+"pl":"Serce chce kochać bez granic i czuć, że to ma sens.",
+"en":"The heart wants to love without borders, and to feel it means something.",
+"it":"Il cuore vuole amare senza confini e sentire che ha un senso."
+},
+"mask":{
+"pl":"Z zewnątrz widać kogoś, kto wiele przeżył i nie ocenia.",
+"en":"From outside people see someone who has lived a lot and does not judge.",
+"it":"Da fuori si vede chi ha vissuto molto e non giudica."
+},
+"make":{
+"pl":"Umiesz połączyć to, co wielu osobom wydaje się nie do pogodzenia.",
+"en":"You can bring together what many think cannot be reconciled.",
+"it":"Sai tenere insieme ciò che a molti sembra inconciliabile."
+},
+"year":{
+"pl":"Rok domykania. Kończ, oddawaj, wybaczaj: nowy cykl zaczyna się lżejszy, gdy nie niesie starego bagażu.",
+"en":"The year of closing. Finish, give back, forgive: the new cycle starts lighter without the old luggage.",
+"it":"L'anno delle chiusure. Finisci, restituisci, perdona: il nuovo ciclo parte più leggero senza il vecchio bagaglio."
+},
+"step":{
+"pl":"Oddaj dziś jedną rzecz, której już nie używasz, komuś, kto się nią ucieszy.",
+"en":"Give one thing you no longer use today to someone who will be glad of it.",
+"it":"Oggi regala una cosa che non usi più a qualcuno che ne sarà felice."
+},
+"cut":{
+"pl":"Kimono, szal, warstwy jak z malarskiej pracowni.",
+"en":"A kimono, a shawl, layers as in a painter's studio.",
+"it":"Un kimono, uno scialle, strati da studio di pittrice."
+},
+"fabric":{
+"pl":"Haftowany jedwab, len z historią, ręcznie tkana wełna.",
+"en":"Embroidered silk, linen with a past, handwoven wool.",
+"it":"Seta ricamata, lino con un passato, lana tessuta a mano."
+},
+"colour":{
+"pl":"Karmin, śliwka, stare złoto, kolory zachodu słońca.",
+"en":"Carmine, plum, old gold, the colours of a sunset.",
+"it":"Carminio, prugna, oro antico, i colori di un tramonto."
+},
+"detail":{
+"pl":"Rzecz po babci, pierścień z dalekiego targu, ręczny haft.",
+"en":"Something from a grandmother, a ring from a far market, hand embroidery.",
+"it":"Qualcosa della nonna, un anello di un mercato lontano, un ricamo a mano."
+},
+"scent":{
+"pl":"Paczula, neroli, dym i skórka pomarańczy.",
+"en":"Patchouli, neroli, smoke and orange peel.",
+"it":"Patchouli, neroli, fumo e scorza d'arancia."
+},
+"letgo":{
+"pl":"Ubrania z życia, które już się skończyło.",
+"en":"The clothes of a life that is over.",
+"it":"I vestiti di una vita che è già finita."
+},
+"look":{
+"pl":"W tym roku opróżniaj szafę z wdzięcznością: każda oddana rzecz robi miejsce dla nowego cyklu.",
+"en":"This year empty the wardrobe with gratitude: every piece given away makes room for the new cycle.",
+"it":"Quest'anno svuota l'armadio con gratitudine: ogni capo ceduto fa posto al nuovo ciclo."
+}
+},
+"11":{
+"kw":{
+"pl":"intuicja, natchnienie, wrażliwość",
+"en":"intuition, inspiration, sensitivity",
+"it":"intuizione, ispirazione, sensibilità"
+},
+"is":{
+"pl":"Jedenastka to dwójka z podkręconym światłem. Czujesz więcej, niż da się wytłumaczyć, i to, co powiesz mimochodem, potrafi zmienić komuś drogę.",
+"en":"Eleven is a Two with the light turned up. You sense more than can be explained, and a passing word of yours can change someone's road.",
+"it":"L'Undici è un Due con la luce più forte. Senti più di quanto si possa spiegare, e una tua parola detta per caso può cambiare la strada a qualcuno."
+},
+"light":{
+"pl":"Przeczucie, charyzma, obrazy, które przychodzą gotowe.",
+"en":"Hunches, charisma, images that arrive ready made.",
+"it":"Presentimenti, carisma, immagini che arrivano già pronte."
+},
+"shadow":{
+"pl":"Napięcie nerwów i wątpienie w siebie zaraz po natchnieniu. Światło potrzebuje kontaktu z ziemią.",
+"en":"Strung nerves, and self-doubt right after inspiration. Light needs an earth wire.",
+"it":"I nervi tesi, e il dubbio subito dopo l'ispirazione. La luce ha bisogno di una messa a terra."
+},
+"love":{
+"pl":"Szukasz porozumienia bez słów. Zdarza się często, ale rachunki i zakupy i tak trzeba omówić na głos.",
+"en":"You look for understanding without words. It happens often, yet bills and shopping still need talking about.",
+"it":"Cerchi un'intesa senza parole. Succede spesso, ma bollette e spesa vanno comunque discusse a voce."
+},
+"work":{
+"pl":"Sztuka, terapia, scena, projektowanie, wszystko, co porusza.",
+"en":"Art, therapy, stage, design, anything that moves people.",
+"it":"Arte, terapia, palco, progettazione, tutto ciò che commuove."
+},
+"money":{
+"pl":"Płacą za wizję, więc zapisuj ją i wyceniaj, zanim ją rozdasz.",
+"en":"People pay for vision, so write it down and price it before you give it away.",
+"it":"La visione si paga: scrivila e dalle un prezzo prima di regalarla."
+},
+"rest":{
+"pl":"Mniej bodźców: ciemny pokój, spacer boso, jeden obraz zamiast stu.",
+"en":"Fewer stimuli: a dark room, a barefoot walk, one picture instead of a hundred.",
+"it":"Meno stimoli: una stanza buia, una camminata a piedi nudi, un'immagine invece di cento."
+},
+"gift":{
+"pl":"Dar przeczucia: wiesz, zanim masz dowody.",
+"en":"The gift of foreknowing: you know before you have proof.",
+"it":"Il dono del presentimento: sai prima di avere le prove."
+},
+"soul":{
+"pl":"Serce chce czegoś większego niż codzienność i kogoś, kto w to uwierzy.",
+"en":"The heart wants something larger than the everyday, and someone who will believe in it.",
+"it":"Il cuore vuole qualcosa di più grande del quotidiano, e qualcuno che ci creda."
+},
+"mask":{
+"pl":"Z zewnątrz widać blask i coś, czego nie da się nazwać.",
+"en":"From outside people see a glow, and something they cannot name.",
+"it":"Da fuori si vede un bagliore, e qualcosa che non si sa nominare."
+},
+"make":{
+"pl":"Umiesz zapalić w innych pomysł, o którym nie wiedzieli, że go mają.",
+"en":"You can light in others an idea they did not know they had.",
+"it":"Sai accendere negli altri un'idea che non sapevano di avere."
+},
+"step":{
+"pl":"Zapisz dziś pierwszą myśl po przebudzeniu i sprawdź ją wieczorem.",
+"en":"Write down your first thought on waking, and check it in the evening.",
+"it":"Scrivi il primo pensiero al risveglio e riguardalo la sera."
+},
+"cut":{
+"pl":"Prosta baza i jedna rzecz jak ze snu: peleryna, przezroczysty rękaw, tren.",
+"en":"A plain base and one thing out of a dream: a cape, a sheer sleeve, a train.",
+"it":"Una base semplice e una cosa da sogno: una cappa, una manica trasparente, uno strascico."
+},
+"fabric":{
+"pl":"Organza, lamé, szyfon, mora.",
+"en":"Organza, lamé, chiffon, moiré.",
+"it":"Organza, lamé, chiffon, moiré."
+},
+"colour":{
+"pl":"Srebro, lawenda, biel księżyca, elektryczny błękit.",
+"en":"Silver, lavender, moon white, electric blue.",
+"it":"Argento, lavanda, bianco luna, blu elettrico."
+},
+"detail":{
+"pl":"Kamień księżycowy, asymetryczne kolczyki, szpilka w kształcie gwiazdy.",
+"en":"A moonstone, mismatched earrings, a star-shaped pin.",
+"it":"Una pietra di luna, orecchini spaiati, uno spillo a forma di stella."
+},
+"scent":{
+"pl":"Aldehydy, fiołek, zimne powietrze.",
+"en":"Aldehydes, violet, cold air.",
+"it":"Aldeidi, violetta, aria fredda."
+},
+"letgo":{
+"pl":"Wszystko, co drapie, uciska i nie daje myśleć.",
+"en":"Everything that scratches, pinches and stops you thinking.",
+"it":"Tutto ciò che punge, stringe e non lascia pensare."
+}
+},
+"22":{
+"kw":{
+"pl":"wizja, dzieło, odpowiedzialność",
+"en":"vision, great work, responsibility",
+"it":"visione, grande opera, responsabilità"
+},
+"is":{
+"pl":"Dwudziestka dwójka widzi katedrę tam, gdzie inni widzą kamienie. To liczba ludzi, którzy marzą na wielką skalę i naprawdę kładą pierwszy fundament.",
+"en":"Twenty-two sees a cathedral where others see stones. It is the number of people who dream on a grand scale and truly lay the first foundation.",
+"it":"Il Ventidue vede una cattedrale dove altri vedono pietre. È il numero di chi sogna in grande e posa davvero la prima fondamenta."
+},
+"light":{
+"pl":"Rozmach połączony z praktyką, wytrwałość, zaufanie ludzi.",
+"en":"Scale joined to practice, endurance, the trust of others.",
+"it":"Ampiezza unita alla pratica, tenacia, la fiducia degli altri."
+},
+"shadow":{
+"pl":"Ciężar oczekiwań, który potrafi zatrzymać przed pierwszym krokiem. Katedry też zaczyna się od łopaty.",
+"en":"The weight of expectations, which can stop you before the first step. Cathedrals too begin with a spade.",
+"it":"Il peso delle aspettative, che può fermare prima del primo passo. Anche le cattedrali cominciano con una pala."
+},
+"love":{
+"pl":"Potrzebujesz towarzysza budowy: kogoś, kto wierzy w plan i pilnuje, żeby był też czas na kolację.",
+"en":"You need a fellow builder: someone who believes in the plan and sees that there is also time for dinner.",
+"it":"Serve qualcuno con cui costruire: che creda nel progetto e badi che ci sia anche il tempo per la cena."
+},
+"work":{
+"pl":"Architektura, duże organizacje, fundacje, przedsięwzięcia na pokolenia.",
+"en":"Architecture, large organisations, foundations, ventures meant for generations.",
+"it":"Architettura, grandi organizzazioni, fondazioni, imprese pensate per generazioni."
+},
+"money":{
+"pl":"Duże sumy przychodzą z dużych planów. Dziel je na etapy, a nie przytłoczą.",
+"en":"Large sums come from large plans. Split them into stages and they will not crush you.",
+"it":"Grandi somme vengono da grandi piani. Dividili in tappe e non ti schiacceranno."
+},
+"rest":{
+"pl":"Regularny dzień bez celu, w kalendarzu zapisany jak ważne spotkanie.",
+"en":"A regular day without a goal, written in the diary like an important meeting.",
+"it":"Un giorno fisso senza scopo, scritto in agenda come un appuntamento importante."
+},
+"gift":{
+"pl":"Dar budowania: umiesz zebrać ludzi wokół czegoś, czego jeszcze nie widać.",
+"en":"The gift of building: you can gather people around something not yet visible.",
+"it":"Il dono di costruire: sai riunire persone attorno a qualcosa che ancora non si vede."
+},
+"soul":{
+"pl":"Serce chce zostawić świat z czymś, co stoi mocno.",
+"en":"The heart wants to leave the world with something that stands firm.",
+"it":"Il cuore vuole lasciare al mondo qualcosa che stia in piedi."
+},
+"mask":{
+"pl":"Z zewnątrz widać spokój kogoś, kto wie, co robi. Nikt nie widzi nieprzespanych nocy.",
+"en":"From outside people see the calm of someone who knows what they are doing. Nobody sees the sleepless nights.",
+"it":"Da fuori si vede la calma di chi sa quello che fa. Nessuno vede le notti insonni."
+},
+"make":{
+"pl":"Umiesz przełożyć marzenie na harmonogram, i to taki, który działa.",
+"en":"You can translate a dream into a schedule, and one that works.",
+"it":"Sai tradurre un sogno in un calendario, e uno che funziona."
+},
+"step":{
+"pl":"Zapisz dziś wielki plan w jednym zdaniu i wykonaj jego najmniejszą część.",
+"en":"Write the great plan in one sentence today, and do its smallest part.",
+"it":"Oggi scrivi il grande piano in una frase e fanne la parte più piccola."
+},
+"cut":{
+"pl":"Architektura na ciele: konstrukcja, plisa, płaszcz jak budynek.",
+"en":"Architecture on the body: structure, pleats, a coat like a building.",
+"it":"Architettura sul corpo: struttura, plissé, un cappotto come un edificio."
+},
+"fabric":{
+"pl":"Gabardyna, neopren, filc, wełna podwójnie tkana.",
+"en":"Gabardine, neoprene, felt, double-woven wool.",
+"it":"Gabardine, neoprene, feltro, lana doppia."
+},
+"colour":{
+"pl":"Grafit, piaskowiec, terakota, głęboka zieleń.",
+"en":"Graphite, sandstone, terracotta, deep green.",
+"it":"Grafite, arenaria, terracotta, verde profondo."
+},
+"detail":{
+"pl":"Geometryczna biżuteria, metalowa klamra, torba, która stoi sama.",
+"en":"Geometric jewellery, a metal clasp, a bag that stands on its own.",
+"it":"Gioielli geometrici, una fibbia di metallo, una borsa che sta in piedi da sola."
+},
+"scent":{
+"pl":"Cyprys, kamień po deszczu, ambra.",
+"en":"Cypress, stone after rain, amber.",
+"it":"Cipresso, pietra dopo la pioggia, ambra."
+},
+"letgo":{
+"pl":"Rzeczy «tymczasowe», które są z Tobą od dziesięciu lat.",
+"en":"The «temporary» things that have been with you for ten years.",
+"it":"Le cose «provvisorie» che sono con te da dieci anni."
+}
+},
+"33":{
+"kw":{
+"pl":"miłość, służba, uzdrawianie",
+"en":"love, service, healing",
+"it":"amore, servizio, guarigione"
+},
+"is":{
+"pl":"Trzydziestka trójka to szóstka Wenus podniesiona o piętro wyżej. Uczysz innych samym swoim sposobem bycia: cierpliwością, czułością, dobrym słowem.",
+"en":"Thirty-three is the Six of Venus one floor higher. You teach others simply by the way you are: patience, tenderness, a kind word.",
+"it":"Il Trentatré è il Sei di Venere un piano più su. Insegni agli altri con il tuo solo modo di essere: pazienza, tenerezza, una buona parola."
+},
+"light":{
+"pl":"Bezinteresowność, ciepło, zdolność wyciszania cudzych burz.",
+"en":"Selflessness, warmth, the power to quiet other people's storms.",
+"it":"Altruismo, calore, la capacità di calmare le tempeste degli altri."
+},
+"shadow":{
+"pl":"Poświęcenie, o które nikt nie prosił. Pusta filiżanka nikomu nie naleje.",
+"en":"Sacrifice nobody asked for. An empty cup pours for no one.",
+"it":"Il sacrificio che nessuno ha chiesto. Una tazza vuota non versa a nessuno."
+},
+"love":{
+"pl":"Kochasz całą istotą. Sprawdzaj, czy ta druga osoba niesie swoją połowę.",
+"en":"You love with your whole being. Check that the other person carries their half.",
+"it":"Ami con tutto l'essere. Controlla che l'altra persona porti la sua metà."
+},
+"work":{
+"pl":"Nauczanie, medycyna, opieka, sztuka, która pociesza.",
+"en":"Teaching, medicine, care, art that comforts.",
+"it":"Insegnamento, medicina, cura, un'arte che consola."
+},
+"money":{
+"pl":"Wynagrodzenie nie odbiera wartości pomocy. Miej cennik i trzymaj się go.",
+"en":"Being paid does not cheapen help. Have a price list, and keep to it.",
+"it":"Essere pagati non toglie valore all'aiuto. Tieni un listino e rispettalo."
+},
+"rest":{
+"pl":"Ktoś, kto dla odmiany zajmie się Tobą.",
+"en":"Someone who, for a change, takes care of you.",
+"it":"Qualcuno che, per una volta, si prenda cura di te."
+},
+"gift":{
+"pl":"Dar pocieszenia: wystarczy, że usiądziesz obok.",
+"en":"The gift of comfort: it is enough for you to sit down beside someone.",
+"it":"Il dono di consolare: basta che ti sieda accanto."
+},
+"soul":{
+"pl":"Serce chce, żeby nikomu nie działa się krzywda.",
+"en":"The heart wants nobody to be hurt.",
+"it":"Il cuore vuole che nessuno soffra."
+},
+"mask":{
+"pl":"Z zewnątrz widać dobroć, na którą wielu liczy. Pokaż też, gdzie jest granica.",
+"en":"From outside people see a kindness many rely on. Show where the limit is, too.",
+"it":"Da fuori si vede una bontà su cui molti contano. Mostra anche dov'è il limite."
+},
+"make":{
+"pl":"Umiesz sprawić, że ludzie stają się dla siebie nawzajem lepsi.",
+"en":"You can make people better to one another.",
+"it":"Sai rendere le persone migliori fra loro."
+},
+"step":{
+"pl":"Przyjmij dziś pomoc, komplement albo prezent i powiedz tylko «dziękuję».",
+"en":"Accept help, a compliment or a gift today, and say only «thank you».",
+"it":"Oggi accetta un aiuto, un complimento o un regalo, e di' soltanto «grazie»."
+},
+"cut":{
+"pl":"Otulające formy: płaszcz jak koc, szeroka spódnica, rękaw do objęcia.",
+"en":"Enfolding shapes: a coat like a blanket, a full skirt, a sleeve made for embracing.",
+"it":"Forme che avvolgono: un cappotto come una coperta, una gonna ampia, una manica fatta per abbracciare."
+},
+"fabric":{
+"pl":"Moher, alpaka, miękki jedwab, stary len.",
+"en":"Mohair, alpaca, soft silk, old linen.",
+"it":"Mohair, alpaca, seta morbida, lino antico."
+},
+"colour":{
+"pl":"Różany, kremowy, turkus wody, ciepłe złoto.",
+"en":"Rose, cream, water turquoise, warm gold.",
+"it":"Rosa antico, crema, turchese d'acqua, oro caldo."
+},
+"detail":{
+"pl":"Serce ukryte pod kołnierzem, szal, który pożyczasz innym.",
+"en":"A heart hidden under the collar, a shawl you lend to others.",
+"it":"Un cuore nascosto sotto il colletto, uno scialle che presti agli altri."
+},
+"scent":{
+"pl":"Róża, mleko, ciepły chleb.",
+"en":"Rose, milk, warm bread.",
+"it":"Rosa, latte, pane caldo."
+},
+"letgo":{
+"pl":"Strój, w którym nie da się nikogo przytulić.",
+"en":"The outfit in which you cannot hug anyone.",
+"it":"L'abito con cui non si può abbracciare nessuno."
+}
+}
+},
+"pairs":{
+"1-1":{
+"pl":"Dwa razy ten sam ogień: ogromny rozpęd i mało cierpliwości. Warto z góry ustalić, kto hamuje.",
+"en":"The same fire twice: huge momentum, little patience. Agree beforehand who holds the brake.",
+"it":"Lo stesso fuoco due volte: slancio enorme e poca pazienza. Meglio decidere prima chi tiene il freno."
+},
+"1-2":{
+"pl":"Jedynka idzie przodem, dwójka pilnuje, żeby nikt nie został z tyłu. Razem to siła, która słucha.",
+"en":"One goes ahead, Two sees that nobody is left behind. Together they are a strength that listens.",
+"it":"L'Uno va avanti, il Due bada che nessuno resti indietro. Insieme sono una forza che ascolta."
+},
+"1-3":{
+"pl":"Decyzja i pomysł: rzeczy zaczynają się szybko, z humorem. Przyda się lista spraw do skończenia.",
+"en":"Decision and idea: things start fast and with humour. A list of what to finish will help.",
+"it":"Decisione e idea: le cose partono in fretta e con allegria. Serve una lista di ciò che va finito."
+},
+"1-4":{
+"pl":"Jedna liczba chce ruszać, druga sprawdzić plan. Spór znika, gdy ustalicie datę startu.",
+"en":"One number wants to go, the other to check the plan. The quarrel ends once there is a starting date.",
+"it":"Un numero vuole partire, l'altro controllare il piano. Il contrasto sparisce appena c'è una data di partenza."
+},
+"1-5":{
+"pl":"Wiatr i ogień. Dużo odwagi i ani chwili nudy, ale ktoś musi pamiętać o powrocie do domu.",
+"en":"Wind and fire. Plenty of courage and never a dull hour, but someone must remember the way home.",
+"it":"Vento e fuoco. Tanto coraggio e mai noia, ma qualcuno deve ricordarsi della strada di casa."
+},
+"1-6":{
+"pl":"Ambicja spotyka troskę. Jedynka zdobywa, szóstka nadaje temu sens: pytaj obu przed dużą decyzją.",
+"en":"Ambition meets care. One conquers, Six gives it meaning: ask both before a big decision.",
+"it":"L'ambizione incontra la cura. L'Uno conquista, il Sei dà un senso: prima di una grande decisione chiedi a tutti e due."
+},
+"1-7":{
+"pl":"Czyn i namysł. Najlepsze ruchy powstają tu po jednej spokojnej nocy.",
+"en":"Action and thought. Here the best moves are made after one quiet night.",
+"it":"Azione e riflessione. Qui le mosse migliori nascono dopo una notte tranquilla."
+},
+"1-8":{
+"pl":"Dwie liczby władzy: mogą przenosić góry, jeśli podzielą się tym, kto która.",
+"en":"Two numbers of power: they can move mountains, if they share out which mountain belongs to whom.",
+"it":"Due numeri di comando: possono spostare le montagne, se si dividono quale tocca a chi."
+},
+"1-9":{
+"pl":"Początek i koniec w jednym ręku. Umiejętność zaczynania na nowo bez żalu.",
+"en":"Beginning and end in one hand. The skill of starting over without regret.",
+"it":"Inizio e fine nella stessa mano. La capacità di ricominciare senza rimpianti."
+},
+"2-2":{
+"pl":"Podwójna wrażliwość: cudowne porozumienie i nikt, kto podejmie decyzję o kolacji.",
+"en":"Double sensitivity: wonderful understanding, and nobody to decide about dinner.",
+"it":"Doppia sensibilità: un'intesa meravigliosa, e nessuno che decida per la cena."
+},
+"2-3":{
+"pl":"Słuchacz i opowiadacz. Rozmowa płynie, o ile trójka od czasu do czasu zada pytanie.",
+"en":"A listener and a storyteller. Talk flows, provided Three asks a question now and then.",
+"it":"Chi ascolta e chi racconta. La conversazione scorre, purché ogni tanto il Tre faccia una domanda."
+},
+"2-4":{
+"pl":"Spokój, zaufanie, stałość. Jedno z najtrwalszych połączeń: dodaj mu odrobinę niespodzianki.",
+"en":"Calm, trust, steadiness. One of the most lasting pairings: add a little surprise.",
+"it":"Calma, fiducia, costanza. Uno degli abbinamenti più duraturi: aggiungi un pizzico di sorpresa."
+},
+"2-5":{
+"pl":"Bliskość i wolność ciągną w dwie strony. Pomaga stały rytuał, do którego zawsze się wraca.",
+"en":"Closeness and freedom pull two ways. A fixed ritual to come back to helps.",
+"it":"Vicinanza e libertà tirano in due direzioni. Aiuta un rito fisso a cui tornare sempre."
+},
+"2-6":{
+"pl":"Dom, czułość, piękno drobnych gestów. Uważaj, by troska nie zastąpiła szczerości.",
+"en":"Home, tenderness, the beauty of small gestures. See that care does not replace frankness.",
+"it":"Casa, tenerezza, la bellezza dei piccoli gesti. Attenzione che la cura non prenda il posto della franchezza."
+},
+"2-7":{
+"pl":"Dwie ciche liczby. Rozumieją się bez słów, a jednak słowa czasem są potrzebne.",
+"en":"Two quiet numbers. They understand without words, and still words are needed now and then.",
+"it":"Due numeri silenziosi. Si capiscono senza parole, eppure ogni tanto le parole servono."
+},
+"2-8":{
+"pl":"Takt i siła. Ósemka otwiera drzwi, dwójka sprawia, że chce się przez nie wejść.",
+"en":"Tact and power. Eight opens the door, Two makes people want to walk through it.",
+"it":"Tatto e forza. L'Otto apre la porta, il Due fa venire voglia di entrarci."
+},
+"2-9":{
+"pl":"Dwa miękkie serca. Dużo zrozumienia dla świata: zostaw trochę dla siebie.",
+"en":"Two soft hearts. Much understanding for the world: keep some for yourself.",
+"it":"Due cuori morbidi. Tanta comprensione per il mondo: tienine un po' per te."
+},
+"3-3":{
+"pl":"Fajerwerki: śmiech, pomysły, wieczory do rana. Rachunkami niech zajmie się kalendarz.",
+"en":"Fireworks: laughter, ideas, evenings until dawn. Let the calendar deal with the bills.",
+"it":"Fuochi d'artificio: risate, idee, serate fino all'alba. Alle bollette ci pensi il calendario."
+},
+"3-4":{
+"pl":"Wyobraźnia dostaje rusztowanie, a porządek kolor. Drażnią się, ale razem kończą rzeczy piękne i solidne.",
+"en":"Imagination gets scaffolding, and order gets colour. They irritate each other, yet together finish things both lovely and solid.",
+"it":"L'immaginazione riceve un'impalcatura e l'ordine il colore. Si punzecchiano, ma insieme finiscono cose belle e solide."
+},
+"3-5":{
+"pl":"Lekkość do kwadratu. Świetna podróż: zapiszcie, dokąd miała prowadzić.",
+"en":"Lightness squared. A splendid trip: write down where it was supposed to lead.",
+"it":"Leggerezza al quadrato. Un viaggio splendido: segnate dove doveva portare."
+},
+"3-6":{
+"pl":"Radość i piękno: talent do domu, w którym zawsze ktoś jest. Jedno z najszczęśliwszych spotkań.",
+"en":"Joy and beauty: a talent for a house that always has someone in it. One of the happiest meetings.",
+"it":"Gioia e bellezza: il talento per una casa in cui c'è sempre qualcuno. Uno degli incontri più felici."
+},
+"3-7":{
+"pl":"Słowo i milczenie. Gdy się wzajemnie uszanują, powstaje twórczość z drugim dnem.",
+"en":"Word and silence. When they respect each other, creations with a second depth are born.",
+"it":"Parola e silenzio. Quando si rispettano nascono creazioni con un secondo fondo."
+},
+"3-8":{
+"pl":"Pomysł i biznes. Trójka przyciąga ludzi, ósemka dba, żeby się to opłaciło.",
+"en":"Idea and business. Three draws people in, Eight sees that it pays.",
+"it":"Idea e impresa. Il Tre attira le persone, l'Otto fa in modo che renda."
+},
+"3-9":{
+"pl":"Sztuka i serce. To, co robisz, może poruszyć wielu: nie rozdaj wszystkiego za darmo.",
+"en":"Art and heart. What you make can move many: do not give it all away for free.",
+"it":"Arte e cuore. Ciò che fai può commuovere molti: non regalare tutto."
+},
+"4-4":{
+"pl":"Mur z najlepszej cegły. Bezpiecznie i trwale; raz w tygodniu trzeba otworzyć okno.",
+"en":"A wall of the finest brick. Safe and lasting; once a week a window must be opened.",
+"it":"Un muro del mattone migliore. Sicuro e duraturo; una volta alla settimana va aperta una finestra."
+},
+"4-5":{
+"pl":"Korzeń i skrzydło, najtrudniejsza z rozmów. Rozwiązanie: stała baza i częste wyjazdy.",
+"en":"Root and wing, the hardest of talks. The answer: a fixed base and frequent departures.",
+"it":"Radice e ala, la conversazione più difficile. La soluzione: una base fissa e partenze frequenti."
+},
+"4-6":{
+"pl":"Dom, który stoi i w którym chce się mieszkać. Praktyczność i ciepło w dobrej proporcji.",
+"en":"A house that stands, and that one wants to live in. Practicality and warmth in good proportion.",
+"it":"Una casa che sta in piedi e in cui si vuole abitare. Praticità e calore nella giusta misura."
+},
+"4-7":{
+"pl":"Metoda i głębia: cierpliwe badanie, które prowadzi do czegoś pewnego. Pamiętaj o towarzystwie.",
+"en":"Method and depth: patient study that leads to something certain. Remember company.",
+"it":"Metodo e profondità: uno studio paziente che porta a qualcosa di certo. Ricordati della compagnia."
+},
+"4-8":{
+"pl":"Najmocniejsza para do spraw materialnych. Zbudujecie wszystko, byle nie kosztem snu.",
+"en":"The strongest pair for material matters. Everything can be built, only not at the price of sleep.",
+"it":"La coppia più forte per le cose concrete. Si può costruire tutto, purché non a spese del sonno."
+},
+"4-9":{
+"pl":"Jedna liczba trzyma, druga puszcza. Ucz się od obu, w tej kolejności.",
+"en":"One number holds, the other lets go. Learn from both, in that order.",
+"it":"Un numero trattiene, l'altro lascia andare. Impara da tutti e due, in quest'ordine."
+},
+"5-5":{
+"pl":"Podwójny wiatr: nic nie stoi w miejscu. Kotwicą może być przyjaźń, praca albo pies.",
+"en":"Double wind: nothing stands still. The anchor can be a friendship, a job or a dog.",
+"it":"Doppio vento: niente sta fermo. L'ancora può essere un'amicizia, un lavoro o un cane."
+},
+"5-6":{
+"pl":"Walizka i stół z obrusem. Udaje się, gdy dom jest portem, a nie smyczą.",
+"en":"A suitcase and a table with a cloth. It works when home is a harbour, not a leash.",
+"it":"Una valigia e una tavola apparecchiata. Funziona quando la casa è un porto e non un guinzaglio."
+},
+"5-7":{
+"pl":"Ciekawość świata i ciekawość sensu. Najlepsze odkrycia przychodzą w drodze, w ciszy.",
+"en":"Curiosity about the world and about meaning. The best finds come on the road, in silence.",
+"it":"Curiosità per il mondo e per il senso. Le scoperte migliori arrivano in viaggio, in silenzio."
+},
+"5-8":{
+"pl":"Ryzyko i rozsądek w interesach. Piątka znajduje okazję, ósemka sprawdza umowę.",
+"en":"Risk and good sense in business. Five finds the opening, Eight reads the contract.",
+"it":"Rischio e buon senso negli affari. Il Cinque trova l'occasione, l'Otto controlla il contratto."
+},
+"5-9":{
+"pl":"Obywatelstwo całego świata. Mnóstwo serca dla obcych: zadzwoń też do najbliższych.",
+"en":"Citizenship of the whole world. Lots of heart for strangers: phone your own people too.",
+"it":"Cittadinanza del mondo intero. Tanto cuore per gli sconosciuti: telefona anche ai tuoi."
+},
+"6-6":{
+"pl":"Wenus w lustrze: miłość, piękno i wielka potrzeba bycia docenionym. Pochwal też siebie.",
+"en":"Venus in the mirror: love, beauty and a great need to be appreciated. Praise yourself too.",
+"it":"Venere allo specchio: amore, bellezza e un gran bisogno di apprezzamento. Fatti anche tu un complimento."
+},
+"6-7":{
+"pl":"Pełny salon i zamknięty gabinet. Jeden potrzebuje ludzi, drugi ciszy: oba mają rację, o różnych porach.",
+"en":"A full drawing room and a closed study. One needs people, the other silence: both are right, at different hours.",
+"it":"Un salotto pieno e uno studio chiuso. Uno ha bisogno di gente, l'altro di silenzio: hanno ragione entrambi, a ore diverse."
+},
+"6-8":{
+"pl":"Piękno, które umie na siebie zarobić. Dobra para dla własnej marki i dla rodziny z zasadami.",
+"en":"Beauty that can earn its own living. A good pair for a brand of one's own, and for a family with rules.",
+"it":"Una bellezza che sa mantenersi. Un buon abbinamento per un marchio proprio e per una famiglia con delle regole."
+},
+"6-9":{
+"pl":"Najcieplejsza z par. Kocha dom i cały świat naraz: ustal, kto dziś ma pierwszeństwo.",
+"en":"The warmest of pairs. It loves home and the whole world at once: decide who comes first today.",
+"it":"La più calda delle coppie. Ama la casa e il mondo intero insieme: decidi chi viene prima oggi."
+},
+"7-7":{
+"pl":"Studnia bez dna: wiedza, intuicja i ryzyko zamknięcia się w wieży. Raz w tygodniu zejdź na kawę.",
+"en":"A bottomless well: knowledge, intuition, and the risk of locking yourself in a tower. Come down for coffee once a week.",
+"it":"Un pozzo senza fondo: sapere, intuizione e il rischio di chiudersi in una torre. Una volta alla settimana scendi per un caffè."
+},
+"7-8":{
+"pl":"Myśl i wpływ. Gdy siódemka doradza, a ósemka działa, błędów jest niewiele.",
+"en":"Thought and influence. When Seven advises and Eight acts, mistakes are few.",
+"it":"Pensiero e influenza. Quando il Sette consiglia e l'Otto agisce, gli errori sono pochi."
+},
+"7-9":{
+"pl":"Mądrość z głowy i mądrość z życia. Połączenie nauczycieli, pisarzy i dobrych przyjaciół.",
+"en":"Wisdom from the mind and wisdom from life. The pairing of teachers, writers and good friends.",
+"it":"Saggezza della mente e saggezza della vita. L'abbinamento di insegnanti, scrittori e buoni amici."
+},
+"8-8":{
+"pl":"Dwie korony na jednym stole. Wszystko się uda, jeśli zwycięstwo da się świętować razem.",
+"en":"Two crowns on one table. Everything will work if victory can be celebrated together.",
+"it":"Due corone sullo stesso tavolo. Tutto riesce, se la vittoria si può festeggiare insieme."
+},
+"8-9":{
+"pl":"Zdobywanie i oddawanie. Najlepiej czuje się przy celu, który służy też innym.",
+"en":"Gaining and giving back. It feels best with a goal that serves others too.",
+"it":"Conquistare e restituire. Sta meglio con una meta che serva anche agli altri."
+},
+"9-9":{
+"pl":"Ocean współczucia. Piękny i głęboki; trzeba tylko umieć wrócić na brzeg.",
+"en":"An ocean of compassion. Beautiful and deep; you only need to know how to get back to shore.",
+"it":"Un oceano di compassione. Bello e profondo; bisogna solo saper tornare a riva."
+}
+},
+"lack":{
+"m1":{
+"pl":"Uczysz się stawiać siebie na pierwszym miejscu bez poczucia winy. Zacznij od małych decyzji podejmowanych bez pytania o zgodę.",
+"en":"You are learning to put yourself first without guilt. Begin with small decisions made without asking permission.",
+"it":"Impari a metterti al primo posto senza sentirti in colpa. Comincia da piccole decisioni prese senza chiedere il permesso."
+},
+"m2":{
+"pl":"Uczysz się cierpliwości do innych i do siebie. Pomaga praca we dwoje i zadawanie pytań.",
+"en":"You are learning patience with others and with yourself. Working in twos and asking questions helps.",
+"it":"Impari la pazienza con gli altri e con te. Aiutano il lavoro in due e le domande."
+},
+"m3":{
+"pl":"Uczysz się mówić o tym, co czujesz, i bawić się bez powodu. Śpiewaj w samochodzie: to też ćwiczenie.",
+"en":"You are learning to say what you feel and to play for no reason. Sing in the car: that counts as practice.",
+"it":"Impari a dire ciò che senti e a giocare senza motivo. Canta in macchina: anche questo è esercizio."
+},
+"m4":{
+"pl":"Uczysz się rytmu i porządku. Jedna stała pora dnia daje więcej niż wielki plan.",
+"en":"You are learning rhythm and order. One fixed hour of the day gives more than a grand plan.",
+"it":"Impari il ritmo e l'ordine. Un'ora fissa della giornata vale più di un grande piano."
+},
+"m5":{
+"pl":"Uczysz się przyjmować zmiany. Wprowadzaj je drobne i własne, zanim przyjdą duże i cudze.",
+"en":"You are learning to welcome change. Bring in small ones of your own before large ones arrive from others.",
+"it":"Impari ad accogliere i cambiamenti. Portane di piccoli e tuoi, prima che ne arrivino di grandi e altrui."
+},
+"m6":{
+"pl":"Uczysz się bliskości i odpowiedzialności, która nie ciąży. Zadbaj o jedną roślinę, jedną osobę, jeden kąt w domu.",
+"en":"You are learning closeness, and responsibility that does not weigh. Look after one plant, one person, one corner of the house.",
+"it":"Impari la vicinanza e una responsabilità che non pesa. Prenditi cura di una pianta, una persona, un angolo di casa."
+},
+"m7":{
+"pl":"Uczysz się zaufania do intuicji i czasu w pojedynkę. Dziesięć minut ciszy dziennie wystarczy na początek.",
+"en":"You are learning to trust intuition and time alone. Ten minutes of silence a day is enough to begin.",
+"it":"Impari a fidarti dell'intuito e del tempo in solitudine. Per cominciare bastano dieci minuti di silenzio al giorno."
+},
+"m8":{
+"pl":"Uczysz się swobody w sprawach pieniędzy i władzy. Mów na głos, ile coś kosztuje i czego chcesz.",
+"en":"You are learning ease with money and power. Say out loud what something costs and what you want.",
+"it":"Impari la disinvoltura con soldi e potere. Di' ad alta voce quanto costa una cosa e che cosa vuoi."
+},
+"m9":{
+"pl":"Uczysz się patrzeć szerzej i wybaczać. Pomaga każda rzecz zrobiona dla kogoś, kogo nie znasz.",
+"en":"You are learning to look wider and to forgive. Anything done for someone you do not know helps.",
+"it":"Impari a guardare più largo e a perdonare. Aiuta ogni cosa fatta per qualcuno che non conosci."
+},
+"r1":{
+"pl":"Silna wola, której wszyscy się trzymają. Zostaw miejsce na cudze pomysły.",
+"en":"A strong will everyone holds on to. Leave room for other people's ideas.",
+"it":"Una volontà forte a cui tutti si aggrappano. Lascia posto alle idee degli altri."
+},
+"r2":{
+"pl":"Wyjątkowe wyczucie nastrojów. Naucz się zostawiać cudze humory przed swoimi drzwiami.",
+"en":"An exceptional sense of moods. Learn to leave other people's outside your door.",
+"it":"Un fiuto eccezionale per gli umori. Impara a lasciare quelli altrui fuori dalla porta."
+},
+"r3":{
+"pl":"Bogata wyobraźnia i potrzeba wyrażania się. Bez ujścia zamienia się w niepokój: twórz cokolwiek, byle regularnie.",
+"en":"A rich imagination and a need to express it. Without an outlet it turns into unrest: make anything, as long as it is regular.",
+"it":"Immaginazione ricca e bisogno di esprimersi. Senza sfogo diventa inquietudine: crea qualunque cosa, purché con regolarità."
+},
+"r4":{
+"pl":"Ogromna pracowitość. Odpoczynek też wpisz do planu, inaczej się nie wydarzy.",
+"en":"Immense diligence. Put rest in the plan too, otherwise it will not happen.",
+"it":"Una laboriosità immensa. Metti nel piano anche il riposo, altrimenti non arriva."
+},
+"r5":{
+"pl":"Głód wrażeń. Wybieraj głębsze doświadczenia, a nie tylko następne.",
+"en":"A hunger for sensations. Choose deeper experiences, not only the next one.",
+"it":"Fame di sensazioni. Scegli esperienze più profonde, non solo la prossima."
+},
+"r6":{
+"pl":"Wielkie serce i skłonność do brania wszystkiego na siebie. Oddaj komuś jeden obowiązek.",
+"en":"A great heart, and a habit of taking everything on. Hand one duty to someone.",
+"it":"Un cuore grande e la tendenza a farsi carico di tutto. Affida a qualcuno un compito."
+},
+"r7":{
+"pl":"Rzadka głębia. Raz na jakiś czas opowiedz komuś, co tam w środku znajdujesz.",
+"en":"A rare depth. Now and then tell someone what you found down there.",
+"it":"Una profondità rara. Ogni tanto racconta a qualcuno che cosa hai trovato là dentro."
+},
+"r8":{
+"pl":"Talent do dużych spraw i dużych pieniędzy. Mierz sukces także spokojnym snem.",
+"en":"A talent for large affairs and large sums. Measure success by sound sleep too.",
+"it":"Talento per grandi affari e grandi somme. Misura il successo anche dal buon sonno."
+},
+"r9":{
+"pl":"Współczucie, które ogarnia wszystkich. Wybierz jedną sprawę i jej się trzymaj.",
+"en":"A compassion that takes in everyone. Choose one cause and keep to it.",
+"it":"Una compassione che abbraccia tutti. Scegli una causa e tieni quella."
+}
+}
+}

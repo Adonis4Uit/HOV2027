@@ -33,6 +33,8 @@ const NAMES: Record<string, Record<L, string>> = {
   "present.taken": { pl: "Prezent odebrany", en: "Present taken", it: "Regalo ritirato" },
   "room.start": { pl: "Pokój tarota: początek rozkładu", en: "Tarot room: spread started", it: "Sala dei tarocchi: stesa cominciata" },
   "room.read": { pl: "Pokój tarota: czytanie", en: "Tarot room: reading", it: "Sala dei tarocchi: lettura" },
+  "sheet.number": { pl: "Czytanie liczb", en: "Reading of the numbers", it: "Lettura dei numeri" },
+  "sheet.matrix": { pl: "Czytanie Matrycy", en: "Reading of the Matrix", it: "Lettura della Matrice" },
   "level.deep": { pl: "Czytanie pogłębione", en: "Deeper reading", it: "Lettura approfondita" },
   "level.deeper": { pl: "Czytanie najgłębsze", en: "Deepest reading", it: "Lettura ancora più profonda" },
   "level.talk": { pl: "Pytanie do kart, liczb lub Matrycy", en: "Question to the cards, numbers or Matrix", it: "Domanda alle carte, ai numeri o alla Matrice" },

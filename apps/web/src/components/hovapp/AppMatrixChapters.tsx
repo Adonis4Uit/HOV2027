@@ -13,6 +13,9 @@ import { pickLang } from "@/lib/tarot";
 import { DeepReading } from "./DeepReading";
 import { useAppAccount } from "./useAppAccount";
 import { useMyChart } from "./useMyChart";
+import { SheetBand } from "@/components/sheet/SheetBand";
+import type { SheetSlot } from "@/components/matrix/NumerologyExperience";
+import { sheetWho } from "@/lib/sheet";
 import { SiteLink } from "@/components/hovapp/SiteLink";
 
 type Chapter = { key: string; icon: IconName; points: MatrixPointKey[]; free?: boolean; year?: boolean };
@@ -34,7 +37,7 @@ const DIAGRAM: MatrixPointKey[] = ["core", "personality", "talent", "material", 
  * HOV app › the Destiny Matrix in chapters. The first three are open to everyone; Premium or credits open the rest
  * (once, for good). The diagram is the map: tap a point and its chapter opens.
  */
-export function AppMatrixChapters({ cost }: { cost: number }) {
+export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: SheetSlot }) {
   const t = useTranslations("HovApp.matrix");
   const tm = useTranslations("Matrix");
   const tr = useTranslations("Readings");
@@ -59,6 +62,9 @@ export function AppMatrixChapters({ cost }: { cost: number }) {
     if (premium) return setAll(true);
     if (account) void unlocked("matrix").then((l) => l.length > 0 && setAll(true));
   }, [account, premium, unlocked]);
+  // Coming from Matrix Couture: the same date, already read.
+  useEffect(() => { if (!sheet) return; const w = sheetWho(); if (w) { setDate(w.date); setShown(w.date); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const who = useMemo(() => ({ date: shown, name: "" }), [shown]);
   const m = useMemo(() => (shown ? destinyMatrix(shown) : null), [shown]);
   const locked = useMemo(() => new Set<MatrixPointKey>(all ? [] : CHAPTERS.filter((c) => !c.free).flatMap((c) => c.points)), [all]);
   const pay = async () => {
@@ -181,7 +187,8 @@ export function AppMatrixChapters({ cost }: { cost: number }) {
               );
             })}
           </ol>
-          {all && (
+          {sheet && <SheetBand about="matrix" who={who} {...sheet} fold className="mt-8" />}
+          {all && !sheet && (
             <DeepReading
               key={shown}
               kind="matrix"

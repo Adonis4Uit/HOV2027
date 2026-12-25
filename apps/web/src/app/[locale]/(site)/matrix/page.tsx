@@ -1,3 +1,4 @@
+import { arcanumFace } from "@/lib/tarot";
 import { pageMeta } from "@/lib/page-meta";
 import { MatrixTree } from "@/components/matrix/MatrixTree";
 import { MatrixPoster } from "@/components/matrix/MatrixPoster";
@@ -27,6 +28,8 @@ import { TwelveMonths } from "@/components/mine/TwelveMonths";
 import { YearArcanum } from "@/components/matrix/YearArcanum";
 import { MatrixPro } from "@/components/matrix/MatrixPro";
 import { getUiMedia } from "@/lib/site-media";
+import { SheetLinks } from "@/components/sheet/SheetLinks";
+import { pageOn } from "@/lib/places";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -46,6 +49,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const pro = await sectionOn("matrixPro");
   const tn = await getTranslations("PageNav");
   const f = (await getSettings("matrix")).features;
+  const uiNum = await getUiMedia(), set = await getSettings("matrix"), room = set.readingRooms.matrix, coutureOn = pageOn("/matrix/couture", f, set.placeOff), classic = room.classic.on ? { cfg: room.classic, other: coutureOn && room.couture.on, gates: set.appPlans.gates } : undefined;
   const questions = f.matrixDiary !== false;
   const chapters = ([["calc", true], ["pro", pro], ["lesson", f.matrixLesson !== false], ["questions", questions], ["year", true], ["months", f.twelveMonths !== false], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["tree", f.matrixTree !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
@@ -60,7 +64,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       <ArcanaRibbon locale={locale} className="mt-10" mobileArrows={(await getSettings("matrix")).floatDock.ribbonArrows} />
       <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-8">
         <Suspense>
-          <MatrixExperience />
+          <MatrixExperience sheet={classic} />
         </Suspense>
       </section>
       {pro && (
@@ -150,6 +154,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
         <Link href="/tarot" className="inline-flex h-12 items-center gap-3 border border-ink px-8 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg"><Icon name="tarot" className="h-4 w-4" /> {t("toTarot")}</Link>
         <Link href="/numerology" className="inline-flex h-12 items-center gap-3 border border-ink px-8 text-[11px] tracking-[0.24em] uppercase hover:bg-ink hover:text-bg"><Icon name="numerology" className="h-4 w-4" /> {t("toNumerology")}</Link>
       </div>
+      <section className="mx-auto max-w-[1440px] hov-x pt-20"><SheetLinks list={[...(coutureOn ? ["matC" as const] : []), "num"]} img={{ matC: arcanumFace(3), num: uiNum["number.7"] }} /></section>
       <HubTiles hub="numbers" here={"/matrix"} />
     </>
   );

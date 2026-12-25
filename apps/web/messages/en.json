@@ -66,7 +66,9 @@
     "bestDays": "Best days",
     "home": "Home",
     "couture": "Tarot Couture",
-    "tarotLibrary": "Tarot library"
+    "tarotLibrary": "Tarot library",
+    "numbersCouture": "Numerology Couture",
+    "matrixCouture": "Matrix Couture"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -6947,6 +6949,14 @@
         "library": {
           "t": "Tarot library",
           "s": "78 cards, spreads, pairs and symbols."
+        },
+        "numcouture": {
+          "t": "Numerology Couture",
+          "s": "Cut, fabric, colour and scent from your numbers."
+        },
+        "matcouture": {
+          "t": "Matrix Couture",
+          "s": "The arcana of your date read for the wardrobe."
         }
       }
     },
@@ -9814,6 +9824,14 @@
       "tarotLibrary": {
         "n": "The tarot library",
         "d": "78 cards, spreads, symbols."
+      },
+      "numbersCouture": {
+        "n": "Numerology Couture",
+        "d": "Cut, fabric, colour and scent from your numbers."
+      },
+      "matrixCouture": {
+        "n": "Matrix Couture",
+        "d": "The arcana of your date read for the wardrobe."
       }
     },
     "next": "Go on from here"
@@ -10922,7 +10940,9 @@
     "symbols": "Symbols",
     "history": "History",
     "asking": "How to ask",
-    "words": "Glossary"
+    "words": "Glossary",
+    "sheet": "The reading",
+    "wardrobe": "The whole wardrobe"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -22511,5 +22531,246 @@
       "join": "Open the HOV APP once to create your profile.",
       "net": "No connection: try again."
     }
+  },
+  "SheetSay": {
+    "number": "Numerology",
+    "open": {
+      "classic": "Your road is led by the number {n}: {kw}. The other numbers say what you carry along it.",
+      "couture": "Your wardrobe is led by the number {n}: {kw}. The other numbers add colour, scent and detail."
+    },
+    "master": "{n} is a master number: it carries {b} inside and asks for more. On ordinary days you may live as a {b}, and reach for {n} when something truly matters.",
+    "again": "{n} again. The same number in two places speaks twice as loud: all you read about it above returns here.",
+    "lack": "{n} is missing",
+    "plenty": "Many {n}s",
+    "ages": "{a}–{b} years",
+    "after": "from {a} on",
+    "test": "The test:",
+    "sec": {
+      "pairs": "The numbers among themselves",
+      "name": "What the letters say",
+      "nameLead": "Every letter has its number. The ones missing from the name are a lesson; the ones that come back often are a store of strength.",
+      "line": {
+        "classic": "The four great periods",
+        "couture": "A style for every age of life"
+      },
+      "lineLead": {
+        "classic": "In numerology a life has four peaks. The one you stand on now is lit.",
+        "couture": "Four periods, four ways of dressing. The current one is lit."
+      },
+      "months": {
+        "classic": "The twelve months ahead",
+        "couture": "A detail for every month"
+      },
+      "monthsLead": {
+        "classic": "The personal number of each month, and one small thing to do.",
+        "couture": "The colours of the month's personal number, and one accessory that suits it."
+      },
+      "pairsArc": "The arcana among themselves",
+      "family": "What the family gave you",
+      "familyLead": "The four corners of the square of the ancestors: the father's line and the mother's line, each with a gift and a task.",
+      "age": {
+        "classic": "The arcanum of every decade",
+        "couture": "The cut of every decade"
+      },
+      "ageLead": {
+        "classic": "Eight points on the rim of the matrix, one for every ten years. The current one is lit.",
+        "couture": "Every ten years another arcanum takes the scissors. The one cutting now is lit."
+      },
+      "monthsLeadArc": {
+        "classic": "The arcanum of each month and its advice in one sentence.",
+        "couture": "The colours of the month's arcanum, and one accessory that suits it."
+      }
+    },
+    "part": {
+      "light": "Light",
+      "shadow": "Shadow",
+      "love": "Love",
+      "work": "Work",
+      "money": "Money",
+      "rest": "Rest",
+      "step": "A small step",
+      "fabric": "Fabrics",
+      "colour": "Colours",
+      "detail": "Detail",
+      "scent": "Scent",
+      "letgo": "To let go",
+      "cut": "Cut",
+      "plus": "Light",
+      "minus": "Shadow",
+      "body": "Body",
+      "aff": "A sentence for you",
+      "gift": "Gift",
+      "crystal": "Stone",
+      "style": "Style",
+      "shade": "The trap"
+    },
+    "most": {
+      "classic": {
+        "0": "Movement and thought (1, 5, 7) prevail in your numbers: you need freedom, new questions and an opinion of your own. See that body and heart have their say too.",
+        "1": "Earth (2, 4, 8) prevails in your numbers: bonds, work and things one can touch. You know how to build; leave some room in the plan for chance.",
+        "2": "The heart (3, 6, 9) prevails in your numbers: words, beauty and people. You give much; learn also to finish and to ask.",
+        "3": "Thought, earth and heart are balanced in you. It is rare: you easily understand very different people, and find it harder to choose one road. Go back then to the life path number, it decides."
+      },
+      "couture": {
+        "0": "Yours is a wardrobe of air (1, 5, 7): a clear line, pieces that move, and one secret. Fewer sets, more character.",
+        "1": "Yours is a wardrobe of earth (2, 4, 8): good materials, careful seams, things for years. Each season add one colour that surprises you.",
+        "2": "Yours is a wardrobe of fire and water (3, 6, 9): colour, softness and things with a past. Settle on one calm base and all the rest will play.",
+        "3": "Line, fabric and colour have an equal voice in you. You can wear almost anything, so choose by your life path number: it sets the tone."
+      }
+    },
+    "matrix": "Destiny Matrix",
+    "openArc": {
+      "classic": "At the very heart of your matrix stands the arcanum {n}: {kw}. All the rest gathers round it.",
+      "couture": "At the heart of your wardrobe stands the arcanum {n}: {kw}. The others add colour, line and occasion."
+    },
+    "againArc": "{n} again. An arcanum that returns elsewhere in the matrix speaks twice as loud: read it once more, this time with this question.",
+    "code": "The arcana that return most often: {list}. This is your code, a voice stronger than the others.",
+    "codeNone": "No arcanum repeats. It is rare: you have many voices, and none drowns the others.",
+    "arc": {
+      "centre": {
+        "t": "The centre",
+        "d": "Who you are when nobody is looking",
+        "s": "The tone of the whole wardrobe"
+      },
+      "personality": {
+        "t": "Personality",
+        "d": "How others see you",
+        "s": "The first impression"
+      },
+      "talent": {
+        "t": "Talent",
+        "d": "What comes easily",
+        "s": "The cut that fits at once"
+      },
+      "love": {
+        "t": "Love",
+        "d": "How you love and whom you attract",
+        "s": "For an evening for two"
+      },
+      "money": {
+        "t": "Money",
+        "d": "The way they come",
+        "s": "For work and important talks"
+      },
+      "karma": {
+        "t": "Karmic tail",
+        "d": "The lesson that returns",
+        "s": "What it is time to give away"
+      },
+      "purpose": {
+        "t": "Personal purpose",
+        "d": "Where all this leads",
+        "s": "The style you are growing into"
+      },
+      "year": {
+        "t": "Arcanum of the year",
+        "d": "What this year asks",
+        "s": "What to wear this year"
+      },
+      "fam": {
+        "0": "From the father, the gift",
+        "1": "From the father, the task",
+        "2": "From the mother, the gift",
+        "3": "From the mother, the task"
+      }
+    },
+    "stepOut": "To pass on: {x}",
+    "stepIn": "To add: {x}"
+  },
+  "SheetRoom": {
+    "number": {
+      "classic": {
+        "name": "Numerology",
+        "title": "Your whole numerology",
+        "text": "Six numbers, what they say to one another, the four periods of life and the next twelve months. Free, to the end.",
+        "done": "What your numbers say",
+        "steps": "Where to begin"
+      },
+      "couture": {
+        "name": "Numerology Couture",
+        "title": "The wardrobe of your numbers",
+        "text": "Cut, fabrics, colours, scent and detail from the six numbers of your birth and name. Plus a style for every age of life and every month.",
+        "done": "What hangs in your wardrobe of numbers",
+        "steps": "Two things to do in the wardrobe"
+      }
+    },
+    "date": "Date of birth",
+    "name": "Full name at birth",
+    "nameHelp": "Optional: without it we read three numbers instead of six.",
+    "go": "Read",
+    "busy": "Reading…",
+    "fail": "The reading could not be opened. Try again.",
+    "note": "The date and the name never leave the browser: only the finished numbers are sent.",
+    "other": "Another person",
+    "most": "As a whole",
+    "now": "now",
+    "venus": "How close you are to the six of Venus",
+    "pdf": "Save as PDF",
+    "pdfBusy": "Preparing the PDF…",
+    "toStyle": "And for your style?",
+    "toStyleText": "The same numbers read as cut, fabric, colour and scent. It opens at once with your date.",
+    "toStyleBtn": "Open the Couture version",
+    "toLife": "And in life?",
+    "toLifeText": "The same numbers in the classic reading: character, love, work, money and the year ahead. It opens at once with your date.",
+    "toLifeBtn": "Open the classic reading",
+    "foot": "This is play and inspiration, not medical, legal or financial advice.",
+    "matrix": {
+      "classic": {
+        "name": "Destiny Matrix",
+        "title": "Your whole matrix, step by step",
+        "text": "The eight arcana of your date, what they say to one another, the four lines of the family, every decade of life and the next twelve months. Free, to the end.",
+        "done": "What your matrix says",
+        "steps": "Where to begin"
+      },
+      "couture": {
+        "name": "Matrix Couture",
+        "title": "The wardrobe of your arcana",
+        "text": "The eight arcana of your date read as cut, colour, accessory and stone: for every day, for work, for an evening for two and for this year.",
+        "done": "What hangs in your wardrobe of arcana",
+        "steps": "Two things to do in the wardrobe"
+      }
+    },
+    "noteDate": "The date never leaves the browser: only the finished numbers are sent.",
+    "links": {
+      "numC": {
+        "t": "Numerology Couture",
+        "d": "The same numbers as cut, fabric, colour and scent."
+      },
+      "num": {
+        "t": "Numerology",
+        "d": "The classic reading: character, love, work, the whole year."
+      },
+      "matC": {
+        "t": "Matrix Couture",
+        "d": "The arcana of your date read for the wardrobe."
+      },
+      "mat": {
+        "t": "Destiny Matrix",
+        "d": "The classic reading: the centre, the gifts, the family, the decades of life."
+      },
+      "tarC": {
+        "t": "Tarot Couture",
+        "d": "Cards that look at your clothes."
+      }
+    },
+    "wall": {
+      "number": {
+        "t": "The twelve numbers in the wardrobe",
+        "d": "Every number has its cut, its colours and the detail that gives it away."
+      },
+      "matrix": {
+        "t": "The twenty-two arcana in the wardrobe",
+        "d": "The card, its colours and the cut that comes from it. Find yours, then everybody else's."
+      },
+      "all": "Show all ({n})"
+    },
+    "human": {
+      "t": "Would you rather have a person write it?",
+      "d": "A reading written by the house, for you and in your account.",
+      "b": "See the readings of the house"
+    },
+    "toStyleArc": "The same arcana read as cut, colour, accessory and stone. It opens at once with your date.",
+    "toLifeArc": "The same arcana in the classic reading: the centre, the gifts, love, money, the family and every decade of life. It opens at once with your date.",
+    "whole": "Open the whole reading"
   }
 }

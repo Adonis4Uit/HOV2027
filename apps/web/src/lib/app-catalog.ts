@@ -21,6 +21,8 @@ export const APP_ITEMS: AppItem[] = [
   { key: "minor", cat: "oracle", href: "/hovapp/library#minor", icon: "tarot", t: "more.minor", feature: "appMinor", img: "decor.letters" },
   { key: "matrix", cat: "oracle", href: "/hovapp/oracle#matrix", icon: "matrix", t: "tools.matrix", img: "kind.matrix", star: true },
   { key: "numbers", cat: "oracle", href: "/hovapp/oracle#numbers", icon: "numerology", t: "tools.numbers", img: "kind.numerology" },
+  { key: "numcouture", cat: "oracle", href: "/hovapp/numbers-couture", icon: "numerology", t: "more.numcouture", feature: "numbersCouture", img: "lab.wardrobe", star: true },
+  { key: "matcouture", cat: "oracle", href: "/hovapp/matrix-couture", icon: "matrix", t: "more.matcouture", feature: "matrixCouture", img: "decor.coupes", star: true },
   { key: "numcourse", cat: "oracle", href: "/hovapp/course/numbers", icon: "journal", t: "more.numcourse", feature: "numbersCourse", img: "kind.numerology", star: true },
   { key: "after", cat: "oracle", href: "/hovapp/after", icon: "tarot", t: "more.after", feature: "cameTrue", img: "decor.letters", star: true },
   { key: "season", cat: "oracle", href: "/hovapp/season", icon: "tarot", t: "more.season", feature: "seasonSpread", img: "kind.astral", star: true },

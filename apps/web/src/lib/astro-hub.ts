@@ -18,7 +18,7 @@ export type Area = {
   id: AreaId; icon: IconName; name: L3; lead: L3; words: string;
   topics: string[]; themes: string[]; sections: SectionKey[]; plus: PlusTool[]; lab: LabKey[]; home: HomeBlockKey[];
   /** What its «Settings» tab holds, for the search. */ settings: { tab: string; name: L3; info: L3; words: string }[];
-  /** Tabs of the oracle editor shown here. */ oracle: ("rooms" | "classic" | "decks" | "tarot" | "minor" | "numbers" | "energies")[];
+  /** Tabs of the oracle editor shown here. */ oracle: ("rooms" | "classic" | "sheets" | "lore" | "decks" | "tarot" | "minor" | "numbers" | "energies")[];
   media: string[]; pages: HubPage[]; tools: HubTool[];
 };
 const p = (path: string, name: L3, texts: string, app = false): HubPage => ({ path, name, texts: texts.split(" "), app });
@@ -63,14 +63,18 @@ export const AREAS: Area[] = [
   {
     id: "numerology", icon: "matrix", name: l("Numerologia i Matryca", "Numerology and Matrix", "Numerologia e Matrice"), words: "numbers numeri liczby numerology numerologia matrix matrice matryca destiny destino energies energie angel angeli",
     lead: l("Liczby, imię, godziny lustrzane, Matryca przeznaczenia i 22 energie.", "Numbers, name, mirror hours, the Destiny Matrix and the 22 energies.", "Numeri, nome, ore doppie, la Matrice del destino e le 22 energie."),
-    topics: ["numbers", "matrix"], themes: ["numbers", "matrix"], sections: ["numerology", "matrix", "matrixPro", "energies", "angelHours", "numbers", "calculators"], plus: [], lab: [], home: ["skyToday", "oracleTrio"], oracle: ["numbers", "energies"],
+    topics: ["numbers", "matrix"], themes: ["numbers", "matrix"], sections: ["numerology", "matrix", "matrixPro", "energies", "angelHours", "numbers", "calculators"], plus: [], lab: [], home: ["skyToday", "oracleTrio"], oracle: ["sheets", "lore", "numbers", "energies"],
     settings: [
+      { tab: "sheets", name: l("Czytania: klasyczne i Couture", "Readings: classic and Couture", "Letture: classiche e Couture"), info: l("Co pokazuje każde z czterech czytań, części bezpłatne i poziomy płatne.", "What each of the four readings shows, the free parts and the paid levels.", "Che cosa mostra ognuna delle quattro letture, parti gratuite e livelli a pagamento."), words: "rooms sale pokoje couture levels livelli poziomy" },
+      { tab: "lore", name: l("Teksty czytań", "Texts of the readings", "Testi delle letture"), info: l("Mózg domu: 12 liczb i 22 arkana, pole po polu, w trzech językach.", "The brain of the house: 12 numbers and 22 arcana, field by field, in three languages.", "Il cervello della casa: 12 numeri e 22 arcani, campo per campo, in tre lingue."), words: "brain cervello mózg texts testi teksty" },
       { tab: "numbers", name: l("Znaczenie liczb", "Meanings of the numbers", "Significato dei numeri"), info: l("Nazwa i teksty liczb 1–9, 11, 22, 33 w trzech językach.", "Name and texts of the numbers 1–9, 11, 22, 33 in three languages.", "Nome e testi dei numeri 1–9, 11, 22, 33 in tre lingue."), words: "meaning significati znaczenia" },
       { tab: "energies", name: l("22 energie Matrycy", "The 22 energies of the Matrix", "Le 22 energie della Matrice"), info: l("Plus, minus, miłość, pieniądze, afirmacja każdej energii.", "Plus, minus, love, money, affirmation of each energy.", "Più, meno, amore, soldi, affermazione di ogni energia."), words: "energy energia arcana arcani" },
     ],
     media: ["numbers", "purposes"],
     pages: [
       p("/numerology", l("Numerologia", "Numerology", "Numerologia"), "Numerology NumerologyMore NumberCompat Cycles ArcanaQuiz Angel Square NameNumber NameChange NineSteps LifePeaks AroundNumbers GoodDates CoupleNumbers MissingNumbers NameStars SigilMaker"),
+      p("/numerology/couture", l("Numerologia Couture", "Numerology Couture", "Numerologia Couture"), "SheetRoom SheetSay"),
+      p("/matrix/couture", l("Matryca Couture", "Matrix Couture", "Matrice Couture"), "SheetRoom SheetSay"),
       p("/numerology/diary", l("Liczby, które za Tobą chodzą", "The numbers that follow you", "I numeri che ti seguono"), "NumberDiary"),
       p("/numerology/course", l("Kurs w siedmiu lekcjach", "The course in seven lessons", "Il corso in sette lezioni"), "NumbersCourse"),
       p("/matrix", l("Matryca przeznaczenia", "Destiny Matrix", "Matrice del destino"), "Matrix MatrixPro MatrixFull MatrixCompat MatrixLesson MatrixPoster MatrixTree KindMatrix LoveYear YearArcanum ShadowCard"),

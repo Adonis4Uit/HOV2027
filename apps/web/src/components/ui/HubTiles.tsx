@@ -20,7 +20,7 @@ type Tile = { k: string; href: string; img: string };
 const GROUPS: Record<Hub, TileKey[]> = {
   venus: ["passport", "signs", "venusChapter", "goddesses", "seasonChange", "feast", "venusMars", "uniform", "work", "mother", "cabin", "guest", "styles", "quiz", "wardrobe", "colours", "fitting", "birthday", "icons", "dateNight"],
   sky: ["astrology", "together", "today", "tonight", "horoscope", "jupiter", "ruler", "sunRising", "emptyHouses", "transitDiary", "sidereal", "moonSign", "myMars", "myMercury", "lifeLine", "oneLine", "starMap", "returns", "lilith", "chinese", "flower", "pet", "planets", "houses", "calendar", "glossary"],
-  numbers: ["numerology", "matrix", "matrixFive", "energies", "tarot", "tarotCouture", "tarotLibrary", "season", "after", "court", "yearCards", "buyOrNot", "numbers", "numberDiary", "dayWhen", "calculators"],
+  numbers: ["numerology", "numbersCouture", "matrix", "matrixCouture", "matrixFive", "energies", "tarot", "tarotCouture", "tarotLibrary", "season", "after", "court", "yearCards", "buyOrNot", "numbers", "numberDiary", "dayWhen", "calculators"],
   readings: ["reports", "readings", "scanner"],
 };
 

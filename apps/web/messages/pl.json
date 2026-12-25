@@ -66,7 +66,9 @@
     "bestDays": "Najlepsze dni",
     "home": "Strona główna",
     "couture": "Tarot Couture",
-    "tarotLibrary": "Biblioteka tarota"
+    "tarotLibrary": "Biblioteka tarota",
+    "numbersCouture": "Numerologia Couture",
+    "matrixCouture": "Matryca Couture"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -6947,6 +6949,14 @@
         "library": {
           "t": "Biblioteka tarota",
           "s": "78 kart, rozkłady, pary i symbole."
+        },
+        "numcouture": {
+          "t": "Numerologia Couture",
+          "s": "Krój, tkanina, kolor i zapach z Twoich liczb."
+        },
+        "matcouture": {
+          "t": "Matryca Couture",
+          "s": "Arkana Twojej daty czytane dla szafy."
         }
       }
     },
@@ -9814,6 +9824,14 @@
       "tarotLibrary": {
         "n": "Biblioteka tarota",
         "d": "78 kart, rozkłady, symbole."
+      },
+      "numbersCouture": {
+        "n": "Numerologia Couture",
+        "d": "Krój, tkanina, kolor i zapach z Twoich liczb."
+      },
+      "matrixCouture": {
+        "n": "Matryca Couture",
+        "d": "Arkana Twojej daty czytane dla szafy."
       }
     },
     "next": "Co dalej"
@@ -10922,7 +10940,9 @@
     "symbols": "Symbole",
     "history": "Historia",
     "asking": "Jak pytać",
-    "words": "Słowniczek"
+    "words": "Słowniczek",
+    "sheet": "Czytanie",
+    "wardrobe": "Cała szafa"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -22511,5 +22531,246 @@
       "join": "Otwórz raz HOV APP, żeby założyć profil.",
       "net": "Brak połączenia: spróbuj ponownie."
     }
+  },
+  "SheetSay": {
+    "number": "Numerologia",
+    "open": {
+      "classic": "Twoją drogę prowadzi liczba {n}: {kw}. Pozostałe liczby mówią, z czym po niej idziesz.",
+      "couture": "Twoją szafę prowadzi liczba {n}: {kw}. Pozostałe liczby dodają kolor, zapach i szczegół."
+    },
+    "master": "{n} to liczba mistrzowska: niesie w sobie {b} i prosi o więcej. W zwykłe dni można żyć jak {b}, a po {n} sięgać, gdy coś naprawdę ma znaczenie.",
+    "again": "Znowu {n}. Ta sama liczba w dwóch miejscach mówi podwójnie głośno: wszystko, co o niej przeczytasz powyżej, tu wraca jeszcze raz.",
+    "lack": "Brakuje {n}",
+    "plenty": "Dużo {n}",
+    "ages": "{a}–{b} lat",
+    "after": "od {a} lat",
+    "test": "Próba:",
+    "sec": {
+      "pairs": "Liczby między sobą",
+      "name": "Co mówią litery",
+      "nameLead": "Każda litera ma swoją liczbę. Te, których brakuje w imieniu i nazwisku, są lekcją; te, które wracają często, są zapasem siły.",
+      "line": {
+        "classic": "Cztery wielkie okresy",
+        "couture": "Styl na każdy okres życia"
+      },
+      "lineLead": {
+        "classic": "Życie w numerologii ma cztery szczyty. Podświetlony jest ten, na którym teraz stoisz.",
+        "couture": "Cztery okresy, cztery sposoby ubierania się. Podświetlony jest ten, który trwa."
+      },
+      "months": {
+        "classic": "Dwanaście miesięcy przed Tobą",
+        "couture": "Szczegół na każdy miesiąc"
+      },
+      "monthsLead": {
+        "classic": "Liczba osobista każdego miesiąca i jedna mała rzecz do zrobienia.",
+        "couture": "Kolory liczby osobistej miesiąca i jeden dodatek, który do niej pasuje."
+      },
+      "pairsArc": "Arkana między sobą",
+      "family": "Co dał Ci ród",
+      "familyLead": "Cztery rogi kwadratu przodków: linia ojca i linia matki, każda z darem i z zadaniem.",
+      "age": {
+        "classic": "Arkan każdej dekady",
+        "couture": "Krój każdej dekady"
+      },
+      "ageLead": {
+        "classic": "Osiem punktów na obwodzie matrycy, po jednym na dziesięć lat. Podświetlony jest ten, który trwa.",
+        "couture": "Co dziesięć lat inny arkan bierze nożyczki. Podświetlony jest ten, który kroi teraz."
+      },
+      "monthsLeadArc": {
+        "classic": "Arkan każdego miesiąca i jego rada w jednym zdaniu.",
+        "couture": "Kolory arkanu miesiąca i jeden dodatek, który do niego pasuje."
+      }
+    },
+    "part": {
+      "light": "Światło",
+      "shadow": "Cień",
+      "love": "Miłość",
+      "work": "Praca",
+      "money": "Pieniądze",
+      "rest": "Odpoczynek",
+      "step": "Mały krok",
+      "fabric": "Tkaniny",
+      "colour": "Kolory",
+      "detail": "Szczegół",
+      "scent": "Zapach",
+      "letgo": "Do oddania",
+      "cut": "Krój",
+      "plus": "Światło",
+      "minus": "Cień",
+      "body": "Ciało",
+      "aff": "Zdanie dla Ciebie",
+      "gift": "Dar",
+      "crystal": "Kamień",
+      "style": "Styl",
+      "shade": "Pułapka"
+    },
+    "most": {
+      "classic": {
+        "0": "W Twoich liczbach przeważa ruch i myśl (1, 5, 7): potrzebujesz wolności, nowych pytań i własnego zdania. Pilnuj, żeby ciało i serce też miały coś do powiedzenia.",
+        "1": "W Twoich liczbach przeważa ziemia (2, 4, 8): więzi, praca i rzeczy, których można dotknąć. Umiesz budować; zostaw w planie miejsce na przypadek.",
+        "2": "W Twoich liczbach przeważa serce (3, 6, 9): słowo, piękno i ludzie. Dajesz dużo; naucz się także kończyć i prosić.",
+        "3": "Myśl, ziemia i serce są u Ciebie w równowadze. To rzadkie: łatwo rozumiesz bardzo różnych ludzi, trudniej wybrać jedną drogę. Wracaj wtedy do liczby przeznaczenia, ona rozstrzyga."
+      },
+      "couture": {
+        "0": "Twoja szafa jest z powietrza (1, 5, 7): wyraźna linia, rzeczy do ruchu i jeden sekret. Mniej kompletów, więcej charakteru.",
+        "1": "Twoja szafa jest z ziemi (2, 4, 8): dobre materiały, staranne szwy, rzeczy na lata. Co sezon dodaj jeden kolor, który Cię zaskoczy.",
+        "2": "Twoja szafa jest z ognia i wody (3, 6, 9): kolor, miękkość i rzeczy z historią. Ustal jedną spokojną bazę, a wszystko inne zagra.",
+        "3": "Linia, materiał i kolor mają u Ciebie równy głos. Możesz nosić prawie wszystko, więc wybieraj według liczby przeznaczenia: ona nadaje ton."
+      }
+    },
+    "matrix": "Matryca przeznaczenia",
+    "openArc": {
+      "classic": "W samym środku Twojej matrycy stoi arkan {n}: {kw}. Wszystko inne układa się wokół niego.",
+      "couture": "W środku Twojej szafy stoi arkan {n}: {kw}. Pozostałe dodają kolor, linię i okazję."
+    },
+    "againArc": "Znowu {n}. Arkan, który wraca w innym miejscu matrycy, mówi podwójnie głośno: przeczytaj go jeszcze raz, tym razem z tym pytaniem.",
+    "code": "Najczęściej wracają u Ciebie: {list}. To Twój kod, głos silniejszy od innych.",
+    "codeNone": "Żaden arkan się nie powtarza. To rzadkie: masz wiele głosów i żaden nie zagłusza reszty.",
+    "arc": {
+      "centre": {
+        "t": "Środek",
+        "d": "Kim jesteś, gdy nikt nie patrzy",
+        "s": "Ton całej szafy"
+      },
+      "personality": {
+        "t": "Osobowość",
+        "d": "Jak widzą Cię inni",
+        "s": "Pierwsze wrażenie"
+      },
+      "talent": {
+        "t": "Talent",
+        "d": "Co przychodzi łatwo",
+        "s": "Krój, który leży od razu"
+      },
+      "love": {
+        "t": "Miłość",
+        "d": "Jak kochasz i kogo przyciągasz",
+        "s": "Na spotkanie we dwoje"
+      },
+      "money": {
+        "t": "Pieniądze",
+        "d": "Którędy przychodzą",
+        "s": "Do pracy i na ważne rozmowy"
+      },
+      "karma": {
+        "t": "Ogon karmiczny",
+        "d": "Lekcja, która wraca",
+        "s": "Co czas oddać"
+      },
+      "purpose": {
+        "t": "Cel osobisty",
+        "d": "Dokąd to wszystko prowadzi",
+        "s": "Styl, do którego dojrzewasz"
+      },
+      "year": {
+        "t": "Arkan roku",
+        "d": "O co pyta ten rok",
+        "s": "Co nosić w tym roku"
+      },
+      "fam": {
+        "0": "Od ojca, dar",
+        "1": "Od ojca, zadanie",
+        "2": "Od matki, dar",
+        "3": "Od matki, zadanie"
+      }
+    },
+    "stepOut": "Do oddania dalej: {x}",
+    "stepIn": "Do dodania: {x}"
+  },
+  "SheetRoom": {
+    "number": {
+      "classic": {
+        "name": "Numerologia",
+        "title": "Cała Twoja numerologia",
+        "text": "Sześć liczb, to, co mówią sobie nawzajem, cztery okresy życia i dwanaście najbliższych miesięcy. Bezpłatnie i do końca.",
+        "done": "Co mówią Twoje liczby",
+        "steps": "Od czego zacząć"
+      },
+      "couture": {
+        "name": "Numerologia Couture",
+        "title": "Szafa Twoich liczb",
+        "text": "Krój, tkaniny, kolory, zapach i szczegół z sześciu liczb urodzenia i imienia. Plus styl na każdy okres życia i na każdy miesiąc.",
+        "done": "Co wisi w Twojej szafie z liczb",
+        "steps": "Dwie rzeczy do zrobienia w szafie"
+      }
+    },
+    "date": "Data urodzenia",
+    "name": "Imię i nazwisko z aktu urodzenia",
+    "nameHelp": "Nieobowiązkowe: bez niego czytamy trzy liczby zamiast sześciu.",
+    "go": "Czytaj",
+    "busy": "Czytam…",
+    "fail": "Nie udało się otworzyć czytania. Spróbuj jeszcze raz.",
+    "note": "Data i imię nie opuszczają przeglądarki: wysyłamy tylko gotowe liczby.",
+    "other": "Inna osoba",
+    "most": "W całości",
+    "now": "teraz",
+    "venus": "Jak blisko masz do szóstki Wenus",
+    "pdf": "Zapisz jako PDF",
+    "pdfBusy": "Przygotowuję PDF…",
+    "toStyle": "A dla Twojego stylu?",
+    "toStyleText": "Te same liczby czytane jako krój, tkanina, kolor i zapach. Otworzy się od razu z Twoją datą.",
+    "toStyleBtn": "Otwórz wersję Couture",
+    "toLife": "A w życiu?",
+    "toLifeText": "Te same liczby w czytaniu klasycznym: charakter, miłość, praca, pieniądze i najbliższy rok. Otworzy się od razu z Twoją datą.",
+    "toLifeBtn": "Otwórz czytanie klasyczne",
+    "foot": "To zabawa i inspiracja, nie porada medyczna, prawna ani finansowa.",
+    "matrix": {
+      "classic": {
+        "name": "Matryca przeznaczenia",
+        "title": "Cała Twoja matryca, po kolei",
+        "text": "Osiem arkanów Twojej daty, co mówią sobie nawzajem, cztery linie rodu, każda dekada życia i dwanaście najbliższych miesięcy. Bezpłatnie i do końca.",
+        "done": "Co mówi Twoja matryca",
+        "steps": "Od czego zacząć"
+      },
+      "couture": {
+        "name": "Matryca Couture",
+        "title": "Szafa Twoich arkanów",
+        "text": "Osiem arkanów Twojej daty czytanych jako krój, kolor, dodatek i kamień: na co dzień, do pracy, na spotkanie we dwoje i na ten rok.",
+        "done": "Co wisi w Twojej szafie z arkanów",
+        "steps": "Dwie rzeczy do zrobienia w szafie"
+      }
+    },
+    "noteDate": "Data nie opuszcza przeglądarki: wysyłamy tylko gotowe liczby.",
+    "links": {
+      "numC": {
+        "t": "Numerologia Couture",
+        "d": "Te same liczby jako krój, tkanina, kolor i zapach."
+      },
+      "num": {
+        "t": "Numerologia",
+        "d": "Klasyczne czytanie: charakter, miłość, praca, cały rok."
+      },
+      "matC": {
+        "t": "Matryca Couture",
+        "d": "Arkana Twojej daty czytane dla szafy."
+      },
+      "mat": {
+        "t": "Matryca przeznaczenia",
+        "d": "Klasyczne czytanie: środek, dary, ród, dekady życia."
+      },
+      "tarC": {
+        "t": "Tarot Couture",
+        "d": "Karty, które patrzą na Twoje ubrania."
+      }
+    },
+    "wall": {
+      "number": {
+        "t": "Dwanaście liczb w szafie",
+        "d": "Każda liczba ma swój krój, swoje kolory i szczegół, po którym ją poznasz."
+      },
+      "matrix": {
+        "t": "Dwadzieścia dwa arkana w szafie",
+        "d": "Karta, jej kolory i krój, który z niej wynika. Znajdź swoje, a potem resztę świata."
+      },
+      "all": "Pokaż wszystkie ({n})"
+    },
+    "human": {
+      "t": "Wolisz, żeby napisał to człowiek?",
+      "d": "Czytanie napisane przez dom, dla Ciebie i w Twoim koncie.",
+      "b": "Zobacz czytania domu"
+    },
+    "toStyleArc": "Te same arkana czytane jako krój, kolor, dodatek i kamień. Otwiera się od razu z Twoją datą.",
+    "toLifeArc": "Te same arkana w czytaniu klasycznym: środek, dary, miłość, pieniądze, ród i każda dekada życia. Otwiera się od razu z Twoją datą.",
+    "whole": "Otwórz całe czytanie"
   }
 }

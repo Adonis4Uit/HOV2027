@@ -46,6 +46,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
   const [t, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.oracle"), getUiMedia(), signNames(), getSettings("app-oracle")]);
   const [pro, angel] = await Promise.all([sectionOn("matrixPro"), sectionOn("angelHours")]);
   const couture = settings.sections.tarot && pageOn("/hovapp/couture", settings.features, settings.placeOff), library = settings.sections.tarot && pageOn("/hovapp/library", settings.features, settings.placeOff);
+  const slot = (a: "number" | "matrix") => { const r = settings.readingRooms[a]; return r.classic.on ? { cfg: r.classic, other: r.couture.on && pageOn(a === "number" ? "/hovapp/numbers-couture" : "/hovapp/matrix-couture", settings.features, settings.placeOff), gates: settings.appPlans.gates, app: true } : undefined; };
   const minor = !library && settings.features.appMinor !== false && settings.sections.tarot;
   const themes = !couture && settings.features.themeSpreads !== false && settings.sections.tarot, two = !couture && settings.features.twoCards !== false && settings.sections.tarot, around = settings.features.aroundNumbers !== false && settings.sections.numerology, peaks = settings.features.lifePeaks !== false && settings.sections.numerology;
   const ask = settings.features.askCard !== false && settings.sections.tarot, lesson = settings.features.matrixLesson !== false && settings.sections.matrix, questions = settings.features.matrixDiary !== false && settings.sections.matrix;
@@ -84,7 +85,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       {dice && <section id="dice" className="scroll-mt-32"><SkyDice /></section>}
       <section id="matrix" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.matrix")}</h2>
-        <AppMatrixChapters cost={settings.appPlans.costs.matrix} />
+        <AppMatrixChapters cost={settings.appPlans.costs.matrix} sheet={slot("matrix")} />
       </section>
       {pro && <section id="pro" className="scroll-mt-32"><MatrixPro reportHref="/hovapp/oracle#matrix" /></section>}
       {lesson && <section id="lesson" className="scroll-mt-32"><MatrixLesson app /></section>}
@@ -93,7 +94,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       {poster && <section id="poster" className="scroll-mt-32"><MatrixPoster /></section>}
       <section id="numbers" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.numbers")}</h2>
-        <Suspense><NumerologyExperience signNames={signs} /></Suspense>
+        <Suspense><NumerologyExperience signNames={signs} sheet={slot("number")} /></Suspense>
       </section>
       {course && <CourseDoor app />}
       {change && <section id="change" className="scroll-mt-32"><NameChange /></section>}

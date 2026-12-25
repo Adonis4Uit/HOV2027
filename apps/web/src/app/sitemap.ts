@@ -66,6 +66,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("venus")) for (const [k, p] of [["venusChapter", "chapter"], ["venusGoddesses", "goddesses"], ["seasonChange", "season"]] as const) if (settings.features[k] !== false) paths.push({ p: `/venus/${p}`, prio: 0.7, freq: "monthly" });
   if (on("astrology") && settings.features.sunRising !== false) paths.push({ p: "/astrology/sun-rising", prio: 0.7, freq: "monthly" });
   if (on("astrology") && settings.features.sunRising !== false) paths.push(...allPairs().map((x) => ({ p: `/astrology/sun-rising/${x}`, prio: 0.6, freq: "monthly" as const })));
+  if (on("numerology") && settings.features.numbersCouture !== false) paths.push({ p: "/numerology/couture", prio: 0.8, freq: "monthly" });
+  if (on("matrix") && settings.features.matrixCouture !== false) paths.push({ p: "/matrix/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
   if (on("numerology") && settings.features.dayWhen !== false) paths.push({ p: "/numerology/day-when", prio: 0.7, freq: "monthly" });
   if (on("tarot")) for (const [k, p] of [["tarotCouture", "couture"], ["tarotLibrary", "library"]] as const) if (settings.features[k] !== false) paths.push({ p: `/tarot/${p}`, prio: 0.8, freq: "weekly" });

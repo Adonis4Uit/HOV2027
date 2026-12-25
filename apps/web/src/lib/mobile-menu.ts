@@ -113,12 +113,14 @@ export const MM_TREE_DEFAULT: MMItem[] = [
   ]),
   m("matrix", "/matrix", "matrix", l("Matryca", "Matrix", "Matrice"), [
     c("/matrix", "matrix", l("Twoja matryca", "Your matrix", "La tua matrice")),
+    c("/matrix/couture", "matrix", l("Matryca Couture", "Matrix Couture", "Matrice Couture")),
     c("/matrix/five", "matrix", l("Matryca w pięciu zdaniach", "The matrix in five sentences", "La matrice in cinque frasi")),
     c("/matrix#months", "star", l("Dwanaście miesięcy przed Tobą", "The twelve months ahead", "I dodici mesi davanti a te")),
     c("/matrix/energy", "sun", l("Energie 1–22", "Energies 1–22", "Energie 1–22")),
   ]),
   m("numerology", "/numerology", "numerology", l("Numerologia", "Numerology", "Numerologia"), [
     c("/numerology", "numerology", l("Twoje liczby", "Your numbers", "I tuoi numeri")),
+    c("/numerology/couture", "numerology", l("Numerologia Couture", "Numerology Couture", "Numerologia Couture")),
     c("/numerology/course", "journal", l("Kurs w siedmiu lekcjach", "Course in seven lessons", "Corso in sette lezioni")),
     c("/numerology/diary", "star", l("Liczby, które za Tobą chodzą", "The numbers that follow you", "I numeri che ti seguono")),
     c("/numerology/day-when", "star", l("Liczba dnia, w którym…", "The number of the day when…", "Il numero del giorno in cui…")),

@@ -66,7 +66,9 @@
     "bestDays": "Giorni migliori",
     "home": "Home",
     "couture": "Tarot Couture",
-    "tarotLibrary": "Biblioteca tarocchi"
+    "tarotLibrary": "Biblioteca tarocchi",
+    "numbersCouture": "Numerologia Couture",
+    "matrixCouture": "Matrice Couture"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -6947,6 +6949,14 @@
         "library": {
           "t": "Biblioteca dei tarocchi",
           "s": "78 carte, stese, coppie e simboli."
+        },
+        "numcouture": {
+          "t": "Numerologia Couture",
+          "s": "Taglio, tessuto, colore e profumo dai tuoi numeri."
+        },
+        "matcouture": {
+          "t": "Matrice Couture",
+          "s": "Gli arcani della tua data letti per l'armadio."
         }
       }
     },
@@ -9814,6 +9824,14 @@
       "tarotLibrary": {
         "n": "La biblioteca dei tarocchi",
         "d": "78 carte, stese, simboli."
+      },
+      "numbersCouture": {
+        "n": "Numerologia Couture",
+        "d": "Taglio, tessuto, colore e profumo dai tuoi numeri."
+      },
+      "matrixCouture": {
+        "n": "Matrice Couture",
+        "d": "Gli arcani della tua data letti per l'armadio."
       }
     },
     "next": "Continua da qui"
@@ -10922,7 +10940,9 @@
     "symbols": "Simboli",
     "history": "Storia",
     "asking": "Come chiedere",
-    "words": "Glossario"
+    "words": "Glossario",
+    "sheet": "La lettura",
+    "wardrobe": "Tutto l'armadio"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -22511,5 +22531,246 @@
       "join": "Apri una volta la HOV APP per creare il profilo.",
       "net": "Nessuna connessione: riprova."
     }
+  },
+  "SheetSay": {
+    "number": "Numerologia",
+    "open": {
+      "classic": "La tua strada è guidata dal numero {n}: {kw}. Gli altri numeri dicono che cosa porti con te.",
+      "couture": "Il tuo armadio è guidato dal numero {n}: {kw}. Gli altri numeri aggiungono colore, profumo e dettaglio."
+    },
+    "master": "{n} è un numero maestro: porta in sé il {b} e chiede di più. Nei giorni normali si può vivere da {b}, e salire al {n} quando qualcosa conta davvero.",
+    "again": "Di nuovo {n}. Lo stesso numero in due posti parla con voce doppia: tutto ciò che hai letto sopra qui ritorna.",
+    "lack": "Manca il {n}",
+    "plenty": "Tanti {n}",
+    "ages": "{a}–{b} anni",
+    "after": "dai {a} anni",
+    "test": "La prova:",
+    "sec": {
+      "pairs": "I numeri tra loro",
+      "name": "Che cosa dicono le lettere",
+      "nameLead": "Ogni lettera ha il suo numero. Quelli che mancano nel nome sono una lezione; quelli che tornano spesso sono una riserva di forza.",
+      "line": {
+        "classic": "I quattro grandi periodi",
+        "couture": "Uno stile per ogni periodo della vita"
+      },
+      "lineLead": {
+        "classic": "Nella numerologia una vita ha quattro vette. È accesa quella su cui sei adesso.",
+        "couture": "Quattro periodi, quattro modi di vestirsi. È acceso quello in corso."
+      },
+      "months": {
+        "classic": "I dodici mesi davanti a te",
+        "couture": "Un dettaglio per ogni mese"
+      },
+      "monthsLead": {
+        "classic": "Il numero personale di ogni mese e una piccola cosa da fare.",
+        "couture": "I colori del numero personale del mese e un accessorio che gli va bene."
+      },
+      "pairsArc": "Gli arcani tra loro",
+      "family": "Che cosa ti ha dato la famiglia",
+      "familyLead": "I quattro angoli del quadrato degli antenati: la linea del padre e quella della madre, ognuna con un dono e un compito.",
+      "age": {
+        "classic": "L'arcano di ogni decennio",
+        "couture": "Il taglio di ogni decennio"
+      },
+      "ageLead": {
+        "classic": "Otto punti sul bordo della matrice, uno ogni dieci anni. È acceso quello in corso.",
+        "couture": "Ogni dieci anni un altro arcano prende le forbici. È acceso quello che taglia adesso."
+      },
+      "monthsLeadArc": {
+        "classic": "L'arcano di ogni mese e il suo consiglio in una frase.",
+        "couture": "I colori dell'arcano del mese e un accessorio che gli va bene."
+      }
+    },
+    "part": {
+      "light": "Luce",
+      "shadow": "Ombra",
+      "love": "Amore",
+      "work": "Lavoro",
+      "money": "Soldi",
+      "rest": "Riposo",
+      "step": "Un piccolo passo",
+      "fabric": "Tessuti",
+      "colour": "Colori",
+      "detail": "Dettaglio",
+      "scent": "Profumo",
+      "letgo": "Da lasciare andare",
+      "cut": "Taglio",
+      "plus": "Luce",
+      "minus": "Ombra",
+      "body": "Corpo",
+      "aff": "Una frase per te",
+      "gift": "Dono",
+      "crystal": "Pietra",
+      "style": "Stile",
+      "shade": "La trappola"
+    },
+    "most": {
+      "classic": {
+        "0": "Nei tuoi numeri prevalgono movimento e pensiero (1, 5, 7): servono libertà, domande nuove e un'idea tua. Bada che anche il corpo e il cuore abbiano voce.",
+        "1": "Nei tuoi numeri prevale la terra (2, 4, 8): legami, lavoro e cose che si toccano. Sai costruire; nel piano lascia un posto al caso.",
+        "2": "Nei tuoi numeri prevale il cuore (3, 6, 9): parola, bellezza e persone. Dai molto; impara anche a finire e a chiedere.",
+        "3": "Pensiero, terra e cuore sono in equilibrio. È raro: capisci con facilità persone molto diverse, ed è più difficile scegliere una strada sola. Torna allora al numero del destino, è lui che decide."
+      },
+      "couture": {
+        "0": "Il tuo è un armadio d'aria (1, 5, 7): una linea netta, capi che si muovono e un segreto. Meno completi, più carattere.",
+        "1": "Il tuo è un armadio di terra (2, 4, 8): buoni materiali, cuciture curate, capi per anni. A ogni stagione aggiungi un colore che ti sorprenda.",
+        "2": "Il tuo è un armadio di fuoco e d'acqua (3, 6, 9): colore, morbidezza e capi con un passato. Fissa una base tranquilla e tutto il resto suonerà.",
+        "3": "Linea, tessuto e colore hanno in te la stessa voce. Puoi portare quasi tutto, quindi scegli secondo il numero del destino: è lui a dare il tono."
+      }
+    },
+    "matrix": "Matrice del destino",
+    "openArc": {
+      "classic": "Nel cuore della tua matrice c'è l'arcano {n}: {kw}. Tutto il resto gli si dispone intorno.",
+      "couture": "Al centro del tuo armadio c'è l'arcano {n}: {kw}. Gli altri aggiungono colore, linea e occasione."
+    },
+    "againArc": "Di nuovo {n}. Un arcano che torna in un altro punto della matrice parla con voce doppia: rileggilo, questa volta con questa domanda.",
+    "code": "Gli arcani che tornano più spesso: {list}. È il tuo codice, una voce più forte delle altre.",
+    "codeNone": "Nessun arcano si ripete. È raro: hai molte voci e nessuna copre le altre.",
+    "arc": {
+      "centre": {
+        "t": "Il centro",
+        "d": "Chi sei quando nessuno guarda",
+        "s": "Il tono di tutto l'armadio"
+      },
+      "personality": {
+        "t": "Personalità",
+        "d": "Come ti vedono gli altri",
+        "s": "La prima impressione"
+      },
+      "talent": {
+        "t": "Talento",
+        "d": "Che cosa ti viene facile",
+        "s": "Il taglio che cade subito bene"
+      },
+      "love": {
+        "t": "Amore",
+        "d": "Come ami e chi attiri",
+        "s": "Per un incontro a due"
+      },
+      "money": {
+        "t": "Soldi",
+        "d": "Da dove arrivano",
+        "s": "Per il lavoro e i colloqui importanti"
+      },
+      "karma": {
+        "t": "Coda karmica",
+        "d": "La lezione che ritorna",
+        "s": "Che cosa è ora di dare via"
+      },
+      "purpose": {
+        "t": "Scopo personale",
+        "d": "Dove porta tutto questo",
+        "s": "Lo stile verso cui cresci"
+      },
+      "year": {
+        "t": "Arcano dell'anno",
+        "d": "Che cosa chiede quest'anno",
+        "s": "Che cosa portare quest'anno"
+      },
+      "fam": {
+        "0": "Dal padre, il dono",
+        "1": "Dal padre, il compito",
+        "2": "Dalla madre, il dono",
+        "3": "Dalla madre, il compito"
+      }
+    },
+    "stepOut": "Da dare via: {x}",
+    "stepIn": "Da aggiungere: {x}"
+  },
+  "SheetRoom": {
+    "number": {
+      "classic": {
+        "name": "Numerologia",
+        "title": "La tua numerologia, tutta",
+        "text": "Sei numeri, che cosa si dicono, i quattro periodi della vita e i prossimi dodici mesi. Gratis, fino in fondo.",
+        "done": "Che cosa dicono i tuoi numeri",
+        "steps": "Da dove cominciare"
+      },
+      "couture": {
+        "name": "Numerologia Couture",
+        "title": "L'armadio dei tuoi numeri",
+        "text": "Taglio, tessuti, colori, profumo e dettaglio dai sei numeri di nascita e del nome. Più uno stile per ogni periodo della vita e per ogni mese.",
+        "done": "Che cosa c'è nel tuo armadio di numeri",
+        "steps": "Due cose da fare nell'armadio"
+      }
+    },
+    "date": "Data di nascita",
+    "name": "Nome e cognome alla nascita",
+    "nameHelp": "Facoltativo: senza, leggiamo tre numeri invece di sei.",
+    "go": "Leggi",
+    "busy": "Sto leggendo…",
+    "fail": "La lettura non si è aperta. Riprova.",
+    "note": "La data e il nome non escono dal browser: inviamo solo i numeri già calcolati.",
+    "other": "Un'altra persona",
+    "most": "Nell'insieme",
+    "now": "adesso",
+    "venus": "Quanto è vicino il sei di Venere",
+    "pdf": "Salva in PDF",
+    "pdfBusy": "Preparo il PDF…",
+    "toStyle": "E per il tuo stile?",
+    "toStyleText": "Gli stessi numeri letti come taglio, tessuto, colore e profumo. Si apre subito con la tua data.",
+    "toStyleBtn": "Apri la versione Couture",
+    "toLife": "E nella vita?",
+    "toLifeText": "Gli stessi numeri nella lettura classica: carattere, amore, lavoro, soldi e l'anno che viene. Si apre subito con la tua data.",
+    "toLifeBtn": "Apri la lettura classica",
+    "foot": "È gioco e ispirazione, non un consiglio medico, legale o finanziario.",
+    "matrix": {
+      "classic": {
+        "name": "Matrice del destino",
+        "title": "La tua matrice, dall'inizio alla fine",
+        "text": "Gli otto arcani della tua data, che cosa si dicono, le quattro linee della famiglia, ogni decennio della vita e i prossimi dodici mesi. Gratis, fino in fondo.",
+        "done": "Che cosa dice la tua matrice",
+        "steps": "Da dove cominciare"
+      },
+      "couture": {
+        "name": "Matrice Couture",
+        "title": "L'armadio dei tuoi arcani",
+        "text": "Gli otto arcani della tua data letti come taglio, colore, accessorio e pietra: per ogni giorno, per il lavoro, per un incontro a due e per quest'anno.",
+        "done": "Che cosa c'è nel tuo armadio di arcani",
+        "steps": "Due cose da fare nell'armadio"
+      }
+    },
+    "noteDate": "La data non esce dal browser: inviamo solo i numeri già calcolati.",
+    "links": {
+      "numC": {
+        "t": "Numerologia Couture",
+        "d": "Gli stessi numeri come taglio, tessuto, colore e profumo."
+      },
+      "num": {
+        "t": "Numerologia",
+        "d": "La lettura classica: carattere, amore, lavoro, tutto l'anno."
+      },
+      "matC": {
+        "t": "Matrice Couture",
+        "d": "Gli arcani della tua data letti per l'armadio."
+      },
+      "mat": {
+        "t": "Matrice del destino",
+        "d": "La lettura classica: il centro, i doni, la famiglia, i decenni della vita."
+      },
+      "tarC": {
+        "t": "Tarot Couture",
+        "d": "Le carte che guardano i tuoi vestiti."
+      }
+    },
+    "wall": {
+      "number": {
+        "t": "I dodici numeri nell'armadio",
+        "d": "Ogni numero ha il suo taglio, i suoi colori e il dettaglio da cui si riconosce."
+      },
+      "matrix": {
+        "t": "I ventidue arcani nell'armadio",
+        "d": "La carta, i suoi colori e il taglio che ne nasce. Trova la tua, poi quelle di tutti gli altri."
+      },
+      "all": "Mostrali tutti ({n})"
+    },
+    "human": {
+      "t": "Preferisci che la scriva una persona?",
+      "d": "Una lettura scritta dalla maison, per te e nel tuo account.",
+      "b": "Vedi le letture della maison"
+    },
+    "toStyleArc": "Gli stessi arcani letti come taglio, colore, accessorio e pietra. Si apre subito con la tua data.",
+    "toLifeArc": "Gli stessi arcani nella lettura classica: il centro, i doni, l'amore, i soldi, la famiglia e ogni decennio della vita. Si apre subito con la tua data.",
+    "whole": "Apri tutta la lettura"
   }
 }

@@ -206,3 +206,6 @@ export function applyArcanaPatches(patches: Record<number, ArcanumPatch>): Arcan
 }
 export const arcanumIn = (deck: Arcanum[], n: number) => deck[((n - 1) % 22 + 22) % 22]!;
 export const placeholderFor = (src: StaticImageData | string) => (typeof src === "string" ? "empty" : "blur");
+
+/** The picture of an arcanum of the house deck, for small doors and links. */
+export const arcanumFace = (n: number) => { const i = ARCANA[n - 1]!.image as string | { src: string }; return typeof i === "string" ? i : i.src; };

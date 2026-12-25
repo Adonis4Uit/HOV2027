@@ -14,14 +14,18 @@ import { useOracle } from "./OracleProvider";
 import { ArcanumCard } from "./ArcanumCard";
 import { MatrixChapters } from "./MatrixChapters";
 import { MatrixMap } from "./MatrixFull";
+import type { SheetSlot } from "./NumerologyExperience";
+import { SheetBand } from "@/components/sheet/SheetBand";
+import { sheetWho } from "@/lib/sheet";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { useScrollToResult } from "@/lib/useScrollToResult";
 
 const FREE: MatrixPointKey[] = ["core", "personality", "talent"];
 const ALL: MatrixPointKey[] = ["core", "personality", "talent", "material", "karmic", "love", "money", "fatherAncestry", "motherAncestry", "fatherKarma", "motherKarma"];
 
-export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium or credits open every point. */ unlockAll?: boolean } = {}) {
-  const t = useTranslations("Matrix");
+export function MatrixExperience({ unlockAll: all = false, sheet }: { /** HOV app: Premium or credits open every point. */ unlockAll?: boolean; sheet?: SheetSlot } = {}) {
+  const unlockAll = all || !!sheet;
+  const t = useTranslations("Matrix"), tr = useTranslations("SheetRoom.human");
   const { arcanum } = useOracle();
   const lang = pickLang(useLocale());
   const params = useSearchParams();
@@ -42,6 +46,9 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
     setSel("core");
   });
 
+  // Coming from Matrix Couture: the same person, already read.
+  useEffect(() => { if (!sheet) return; const w = sheetWho(); if (w) { setDate((d) => d || w.date); setShown((s) => s || w.date); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const who = useMemo(() => ({ date: shown, name: "" }), [shown]);
   // Signed-in visitors with a saved profile see their own matrix straight away.
   useEffect(() => {
     if (shown || !user) return;
@@ -136,7 +143,16 @@ export function MatrixExperience({ unlockAll = false }: { /** HOV app: Premium o
           </div>
         </div>
       )}
-      {m && <MatrixChapters key={`ch-${shown}`} date={shown} m={m} unlockAll={unlockAll} onSelect={(k) => { setSel(k); document.querySelector("[data-print-area]")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />}
+      {m && sheet && (
+        <>
+          <SheetBand about="matrix" who={who} {...sheet} className="-mx-2 mt-20 sm:mx-0" />
+          <div className="mt-10 flex flex-col items-start justify-between gap-6 border-y border-hairline py-8 md:flex-row md:items-center">
+            <div><p className="font-display text-[1.7rem] leading-tight">{tr("t")}</p><p className="mt-2 text-[16.5px] text-muted">{tr("d")}</p></div>
+            <Link href="/readings?kind=matrix#reading-matrix" className="inline-flex min-h-13 shrink-0 items-center gap-3 rounded-full border border-ink px-7 text-[16px] hover:bg-ink hover:text-bg">{tr("b")}<Icon name="arrow" className="h-4 w-4" /></Link>
+          </div>
+        </>
+      )}
+      {m && !sheet && <MatrixChapters key={`ch-${shown}`} date={shown} m={m} unlockAll={unlockAll} onSelect={(k) => { setSel(k); document.querySelector("[data-print-area]")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />}
     </div>
   );
 }

@@ -197,6 +197,8 @@ venusChapter|tool|birth tap|venus|venus-chapter app-chapter
 venusGoddesses|tool|tap birth|venus|venus-goddesses app-goddesses
 seasonChange|tool|tap type save live|venus|venus-season app-change
 sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
+numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
+matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
 dayWhen|tool|choose type|numbers|numerology-day-when app-day
 tarotCouture|3d tool|tap type drag sound|tarot|tarot-couture app-couture

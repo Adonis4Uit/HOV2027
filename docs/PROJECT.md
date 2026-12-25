@@ -353,3 +353,8 @@ New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.t
 - **Photo check and price hint** work in the browser and on our own data (`lib/photo-check.ts`, `lib/price-hint.ts`): nothing goes to outside services.
 - **Words under the phone tabs**: `tabWord()` in `lib/cn.ts` closes the letters of a long word instead of cutting it with dots.
 - **Computer header** between 1280 and 1440 px: the gaps shrink little by little (`lib/header-style.ts`); classes on `SiteHeader` do not win over that CSS.
+
+### Readings of numbers and Matrix, classic and Couture (N67, 25/12/2026)
+- `components/sheet/*` + `lib/sheet.ts`: `SheetBand` (a finished reading; `fold` in the app Oracle page), `SheetRoom` (date form + reading, the Couture pages), `SheetWall` (whole wardrobe), `SheetLinks` (strip classic / Couture).
+- Facts counted in the browser (`lib/number-facts.ts`, `lib/matrix-facts.ts`) → `app/api/sheet/route.ts` → `lib/brain/number-read.ts` / `matrix-read.ts` (see `docs/BRAIN.md`).
+- Setting `reading_rooms`; texts `site_content` `numlore.*` / `arclore.*`; switches `numbersCouture`, `matrixCouture`; admin tabs `sheets` and `lore`. The person stays in sessionStorage `hov.sheet`, this tab only.

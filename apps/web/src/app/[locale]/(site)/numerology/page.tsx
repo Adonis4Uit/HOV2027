@@ -20,13 +20,15 @@ import { LetterGrid } from "@/components/numerology/LetterGrid";
 import { PythagorasSquare } from "@/components/numerology/PythagorasSquare";
 import { dayNumber, NUMBER_PLANET } from "@/lib/numerology";
 import { getOracleHelpers } from "@/lib/oracle";
-import { pickLang } from "@/lib/tarot";
+import { arcanumFace, pickLang } from "@/lib/tarot";
 import { AroundNumbers } from "@/components/numerology/AroundNumbers";
 import { GoodDates } from "@/components/numerology/GoodDates";
 import { NineSteps } from "@/components/numerology/NineSteps";
 import { LifePeaks } from "@/components/numerology/LifePeaks";
 import { NameNumber } from "@/components/numerology/NameNumber";
 import { getSettings } from "@/lib/settings";
+import { SheetLinks } from "@/components/sheet/SheetLinks";
+import { pageOn } from "@/lib/places";
 import { NameChange } from "@/components/numerology/NameChange";
 import { CourseDoor } from "@/components/numerology/CourseDoor";
 import { Cycles, NumberCompat } from "@/components/numerology/Cycles";
@@ -53,6 +55,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
   const today = dayNumber();
   const tn = await getTranslations("PageNav");
   const f = (await getSettings("numerology")).features;
+  const set = await getSettings("numerology"), room = set.readingRooms.number, coutureOn = pageOn("/numerology/couture", f, set.placeOff), classic = room.classic.on ? { cfg: room.classic, other: coutureOn && room.couture.on, gates: set.appPlans.gates } : undefined;
   const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["change", f.nameChange !== false], ["missing", f.missingNumbers !== false], ["around", f.aroundNumbers !== false], ["peaks", f.lifePeaks !== false], ["steps", f.nineSteps !== false], ["dates", f.goodDates !== false], ["couple", true], ["square", true], ["stars", f.nameStars !== false], ["sigil", f.sigilMaker !== false]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   const todayMeaning = meaning(today);
   return (
@@ -62,7 +65,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       {f.pageNav !== false && <SignChapterNav items={chapters} />}
       <section id="numbers" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-10">
         <Suspense>
-          <NumerologyExperience signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
+          <NumerologyExperience signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} sheet={classic} />
         </Suspense>
       </section>
 
@@ -142,6 +145,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
           })}
         </div>
       </section>
+      <section className="mx-auto max-w-[1440px] hov-x pt-20"><SheetLinks list={[...(coutureOn ? ["numC" as const] : []), "mat"]} img={{ numC: ui["number.6"], mat: arcanumFace(21) }} /></section>
       <HubTiles hub="numbers" here={"/numerology"} />
     </>
   );

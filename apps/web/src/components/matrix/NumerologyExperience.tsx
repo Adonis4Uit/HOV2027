@@ -17,8 +17,14 @@ import { NUMBER_PLANET, numerology, reduce, SIGN_NUMBER } from "@/lib/numerology
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { pickLang } from "@/lib/tarot";
 import { useOracle } from "./OracleProvider";
+import { SheetBand } from "@/components/sheet/SheetBand";
+import type { Gate } from "@/lib/app-access";
+import { sheetWho, type SheetCfg } from "@/lib/sheet";
 
-export function NumerologyExperience({ signNames }: { signNames: Record<string, string> }) {
+/** What the pages pass when the classic reading of the numbers or of the Matrix is on (N67): it takes the place of the locked cards. */
+export type SheetSlot = { cfg: SheetCfg; other: boolean; gates?: Record<string, Gate>; app?: boolean };
+
+export function NumerologyExperience({ signNames, sheet }: { signNames: Record<string, string>; sheet?: SheetSlot }) {
   const t = useTranslations("Numerology");
   const { meaning } = useOracle();
   const lang = pickLang(useLocale());
@@ -33,6 +39,8 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
   const [name, setName] = useState((params.get("n") ?? "").slice(0, 120));
   const [shown, setShown] = useState<{ date: string; name: string } | null>(/^\d{4}-\d{2}-\d{2}$/.test(params.get("d") ?? "") ? { date: params.get("d")!, name: (params.get("n") ?? "").slice(0, 120) } : null);
 
+  // Coming from Numerology Couture: the same person, already read.
+  useEffect(() => { if (!sheet) return; const w = sheetWho(); if (w) { setDate(w.date); setName(w.name); setShown((s) => s ?? w); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (shown || !user) return;
     supabaseBrowser().from("profiles").select("birth_date, full_name").eq("id", user.id).single().then(({ data }) => {
@@ -111,6 +119,7 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
       {n && (
         <div ref={resultRef} key={`${shown?.date}${shown?.name}`} className="mt-16 scroll-mt-[var(--hov-header-h)] space-y-6">
           {shown && fall && <DigitsFall date={shown.date} result={n.lifePath} title={t("fall")} replay={t("fallAgain")} />}
+          {sheet && shown ? <SheetBand about="number" who={shown} {...sheet} fold={sheet.app} className="-mx-2 sm:mx-0" /> : <>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <NumberCard k="lifePath" value={n.lifePath} />
             <NumberCard k="birthday" value={n.birthday} />
@@ -133,6 +142,7 @@ export function NumerologyExperience({ signNames }: { signNames: Record<string, 
               {[1, 2, 3, 4, 5].map((i) => <Icon key={i} name="venus" className={cn("h-8 w-8", i <= n.venusResonance ? "text-[#C6A15B]" : "text-bg/20")} />)}
             </div>
           </div>
+          </>}
           <div className="flex flex-col items-start justify-between gap-6 border border-gold/50 bg-gold/5 p-8 md:flex-row md:items-center">
             <p className="max-w-xl font-display text-2xl leading-snug">{t("deepTitle")}</p>
             <Link href="/readings?kind=numerology#reading-numerology" className="inline-flex h-12 shrink-0 items-center gap-3 bg-ink px-8 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("deepCta")} <Icon name="arrow" className="h-4 w-4" /></Link>
