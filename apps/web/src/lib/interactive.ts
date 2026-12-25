@@ -189,6 +189,8 @@ twelveMonths|tool|birth save|matrix|matrix#months app-months
 moonSign|tool|birth tap save|sky|moon moon-sign app-moon
 tonightSky|tool|tap type live|sky|tonight app-tonight
 jupiterYear|tool|birth live|sky|jupiter app-jupiter
+birthChart|tool|birth choose|sky|astrology-chart app-chart
+chartCouture|tool|birth choose|sky|astrology-chart-couture app-chart-couture
 chartRuler|tool|birth|sky|ruler app-ruler
 emptyHouses|tool|birth tap|sky|empty-houses app-empty
 siderealVenus|tool|birth|sky|sidereal app-sidereal

@@ -108,7 +108,7 @@
 - [x] N67. (fatto 25/12 sera: `/numerology/couture`, `/matrix/couture`, letture classiche intere, HOV APP, pannello «Letture» e «Testi delle letture») (25/12 ore 16:12) **Numerologia e Matrice del Destino: stessa divisione** classica / stile, ben organizzata, su computer, tablet, telefono e HOV APP.
 - [x] N68. (fatto 25/12, tarocchi; numeri e Matrice con N67) (25/12 ore 16:14) **Letture a livelli, con interazione a pagamento**: lettura completa gratis; approfondita, ancora più approfondita e «parla con le tue carte» (domande sulla stesa) a crediti, perché le API costano. Ogni livello si accende o si spegne dal pannello, con prezzo e limiti. Per ora crediti di prova; non toccare le letture a pagamento scritte da noi.
 - [x] N70. ✅ (25/12 sera) (25/12 ore 16:16) **«E per il tuo stile?»** sotto ogni lettura classica: la stessa stesa riletta per abbigliamento e stile (facoltativo, con interruttore); e al contrario da Tarot Couture alla lettura classica.
-- [ ] N71. (capitoli 1 tarocchi, 2 numerologia e 3 Matrice fatti; restano astrologia e stile, e gli estratti per report e IA) (25/12 ore 16:18) **Il «cervello» (base di conoscenza)** per materia: tarocchi, numerologia, Matrice, astrologia, stile. Testi sul server (pochi MB), letture composte con incroci (carta × posizione × argomento × verso, coppie, semi, numeri, corti, sintesi, tempi), stessa base per report e IA (solo gli estratti che servono), ampliabile dal pannello. Riprendere anche i contenuti di NOVAdonis, riscritti in tre lingue.
+- [ ] N71. (capitoli 1 tarocchi, 2 numerologia, 3 Matrice e 4 carta natale fatti; resta lo stile, e gli estratti per report e IA) (25/12 ore 16:18) **Il «cervello» (base di conoscenza)** per materia: tarocchi, numerologia, Matrice, astrologia, stile. Testi sul server (pochi MB), letture composte con incroci (carta × posizione × argomento × verso, coppie, semi, numeri, corti, sintesi, tempi), stessa base per report e IA (solo gli estratti che servono), ampliabile dal pannello. Riprendere anche i contenuti di NOVAdonis, riscritti in tre lingue.
 - [ ] N72. (25/12 ore 16:24) **«Aggiorna il cervello»** = regola: ampliare la base di conoscenza (regola 20 di CLAUDE.md). Può crescere anche a 100–500 MB, «più informazione è, meglio è».
 - [ ] N73. (25/12 ore 16:28) **Le 40 idee D approvate**, una riga ciascuna:
   - [ ] D3. **Avvisami se torna qualcosa di simile**: su un capo venduto lasci l'email e scatta quando arriva un gemello.
@@ -123,11 +123,11 @@
   - [ ] D14. **Il colore proibito**: la tinta che eviti da sempre e come provarla senza paura.
   - [ ] D15. **Venere dopo i cinquanta**: una guida per età, senza regole tristi.
   - [ ] D16. **Sposarsi con la propria Venere**: abito, fiori, data e palette per ogni segno.
-  - [ ] D17. **Il tema in una pagina sola**: tutto il tuo cielo spiegato in dieci righe, prima dei dettagli.
+  - [x] D17. (fatta 25/12, «La carta in una pagina») **Il tema in una pagina sola**: tutto il tuo cielo spiegato in dieci righe, prima dei dettagli.
   - [ ] D18. **Gli ascendenti uno per uno**: dodici pagine su come ti vedono gli altri e che cosa indossi per primo.
   - [ ] D19. **Tutte le combinazioni**: Sole, Luna e Ascendente insieme, un ritratto per ogni incrocio.
-  - [ ] D21. **Pianeti retrogradi alla nascita**: che cosa vuol dire averli nel tema.
-  - [ ] D22. **Le stelle fisse**: Sirio, Regolo, Spica e le altre, e quali toccano il tuo tema.
+  - [x] D21. (fatta 25/12, dentro la carta natale) **Pianeti retrogradi alla nascita**: che cosa vuol dire averli nel tema.
+  - [x] D22. (fatta 25/12, dentro la carta natale) **Le stelle fisse**: Sirio, Regolo, Spica e le altre, e quali toccano il tuo tema.
   - [ ] D23. **Ore planetarie**: quale pianeta governa quest'ora nella tua città, e per che cosa usarla.
   - [ ] D25. **Il mio mazzo delle risposte**: tieni le letture importanti e il sito ti mostra le carte che tornano insieme.
   - [ ] D28. **Stesa per immagini**: scegli le carte guardandole scoperte, quella che ti chiama.
@@ -151,6 +151,7 @@
   - [ ] D57. **Il manifesto della casa**: perché vintage e Venere stanno insieme, in una pagina bella da mandare. (spiegata il 25/12 alle 16:30)
   - [ ] D60. **Cerca con una frase**: «vestito verde per una cena, taglia 38» e trovi capi, guide e carte insieme.
 - [x] N74. ✅ (25/12 sera) (25/12 ore 16:28) **Glossario astrologico**: Ariete e Toro apparivano come emoji del telefono: mettere i nostri SVG dei segni; controllare tutto il sito, niente emoji dei segni da nessuna parte
+- [ ] N75. (25/12 ore 17:54) **Completare tutto quello che non è stato fatto e ricontrollare tutto il lavoro di prima**: «analizza tutto quello che hai fatto anche prima, se è tutto corretto». Giro di controllo di pagine, app, pannello, testi nelle tre lingue, link, interruttori, funzioni e database; gli errori trovati si correggono e si scrivono nell'HANDOFF.
 - [ ] N69. (25/12 ore 16:15) **Grafica con Higgsfield**: banner, icone, animazioni dove mancano, risparmiando crediti (dirgli prima cosa e quanto). Adonis cambierà account Higgsfield: PRIMA del cambio controllare che sul sito ci sia una copia di tutto quello che si usa e dei riferimenti (medaglioni, carte, stile).
 - Nota (25/12 ore 16:12): partita IVA, IBAN, BLIK e telefono aspettano il lancio vero; per ora il negozio resta in prova. Stripe e Furgonetka: manda tutto lui quando ha gli account; poi pagamento di prova, email, stato dell'ordine e tracking da sito e pannello.
 

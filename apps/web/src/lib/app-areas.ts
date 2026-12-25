@@ -54,6 +54,8 @@ export const AREA_DEFS = [
   { key: "letters", path: "/hovapp/letters", label: { pl: "Listy klientek", en: "Letters from clients", it: "Le lettere delle clienti" } },
   { key: "tonight", path: "/hovapp/tonight", label: { pl: "Co widać dziś na niebie", en: "What to see in the sky tonight", it: "Che cosa si vede stasera" } },
   { key: "jupiter", path: "/hovapp/jupiter", label: { pl: "Twój Jowisz w tym roku", en: "Your Jupiter this year", it: "Il tuo Giove quest'anno" } },
+  { key: "birthchart", path: "/hovapp/chart", label: { pl: "Karta urodzenia", en: "Birth chart", it: "Carta natale" } },
+  { key: "chartcouture", path: "/hovapp/chart-couture", label: { pl: "Karta Couture", en: "Chart Couture", it: "Carta Couture" } },
   { key: "ruler", path: "/hovapp/ruler", label: { pl: "Twoja planeta przewodnia", en: "Your ruling planet", it: "Il tuo pianeta guida" } },
   { key: "empty", path: "/hovapp/empty", label: { pl: "Puste domy", en: "The empty houses", it: "Le case vuote" } },
   { key: "sidereal", path: "/hovapp/sidereal", label: { pl: "Wenus syderyczna (Indie)", en: "Sidereal Venus (India)", it: "Venere siderale (India)" } },

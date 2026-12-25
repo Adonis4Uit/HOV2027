@@ -68,7 +68,9 @@
     "couture": "Tarot Couture",
     "tarotLibrary": "Tarot library",
     "numbersCouture": "Numerology Couture",
-    "matrixCouture": "Matrix Couture"
+    "matrixCouture": "Matrix Couture",
+    "birthChart": "Birth chart",
+    "chartCouture": "Chart Couture"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -6957,6 +6959,14 @@
         "matcouture": {
           "t": "Matrix Couture",
           "s": "The arcana of your date read for the wardrobe."
+        },
+        "birthchart": {
+          "t": "Birth chart",
+          "s": "Planets, houses, aspects and fixed stars."
+        },
+        "chartcouture": {
+          "t": "Chart Couture",
+          "s": "Each planet adds a thing to the wardrobe."
         }
       }
     },
@@ -9832,6 +9842,14 @@
       "matrixCouture": {
         "n": "Matrix Couture",
         "d": "The arcana of your date read for the wardrobe."
+      },
+      "birthChart": {
+        "n": "Birth chart",
+        "d": "Planets, houses, aspects and fixed stars, in full."
+      },
+      "chartCouture": {
+        "n": "Chart Couture",
+        "d": "Each planet adds one thing to your wardrobe."
       }
     },
     "next": "Go on from here"
@@ -10942,7 +10960,8 @@
     "asking": "How to ask",
     "words": "Glossary",
     "sheet": "The reading",
-    "wardrobe": "The whole wardrobe"
+    "wardrobe": "The whole wardrobe",
+    "parts": "Parts of the chart"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -22602,7 +22621,22 @@
       "gift": "Gift",
       "crystal": "Stone",
       "style": "Style",
-      "shade": "The trap"
+      "shade": "The trap",
+      "night": "At night",
+      "reply": "When you write back",
+      "slip": "What gets lost on the way",
+      "calm": "What calms you",
+      "energy": "Where your energy comes from",
+      "house": "In this house",
+      "back": "Retrograde at birth",
+      "maybe": "Note",
+      "day": "By day",
+      "hair": "Hair",
+      "face": "Face",
+      "heart": "Heart",
+      "age": "With the years",
+      "talk": "When you have to speak",
+      "call": "For an important talk"
     },
     "most": {
       "classic": {
@@ -22675,7 +22709,89 @@
       }
     },
     "stepOut": "To pass on: {x}",
-    "stepIn": "To add: {x}"
+    "stepIn": "To add: {x}",
+    "sky": {
+      "name": "Birth chart",
+      "asc": "Ascendant",
+      "mc": "Midheaven",
+      "at": "{d}°, {h}",
+      "open3": "Sun: {sun}. Moon: {moon}. Ascendant: {asc}. These are the three voices heard most often in you; the other planets say about what.",
+      "open2": "Sun: {sun}. Moon: {moon}. Venus: {venus}. These are the voices heard most often in you; the other planets say about what.",
+      "noTime": "Without the hour and the city we read the planets in the signs. Add them, and the Ascendant, the houses and the Midheaven appear.",
+      "moon2": "that day the Moon was changing sign. Depending on the hour it may be in {sign}",
+      "role": {
+        "Sun": {
+          "classic": "who you are",
+          "couture": "the silhouette"
+        },
+        "Moon": {
+          "classic": "what you feel",
+          "couture": "for evenings at home"
+        },
+        "asc": {
+          "classic": "how you enter a room",
+          "couture": "the first impression"
+        },
+        "Mercury": {
+          "classic": "how you speak and think",
+          "couture": "accessories"
+        },
+        "Venus": {
+          "classic": "how you love",
+          "couture": "colours and fabrics"
+        },
+        "Mars": {
+          "classic": "how you act",
+          "couture": "shoes for a day on the run"
+        },
+        "Jupiter": {
+          "classic": "where luck favours you",
+          "couture": "one rich thing"
+        },
+        "Saturn": {
+          "classic": "what you learn slowly",
+          "couture": "the thing for twenty years"
+        },
+        "mc": {
+          "classic": "what you are known for",
+          "couture": "for work"
+        }
+      },
+      "pairs": {
+        "classic": "What the planets say to each other",
+        "couture": "The pairs of planets in the wardrobe"
+      },
+      "pairsLead": {
+        "classic": "Aspects are the angles between planets. We begin with the closest ones, because those are felt the most.",
+        "couture": "Two planets in conversation ask for one detail that brings them together."
+      },
+      "orb": "off by {n}°",
+      "balance": "The balance of the elements",
+      "balanceLead": "We count seven planets, from the Sun to Saturn: what is plentiful, what is missing, and the rhythm you work in.",
+      "el": {
+        "fire": "Fire",
+        "earth": "Earth",
+        "air": "Air",
+        "water": "Water"
+      },
+      "mode": {
+        "cardinal": "Rhythm: beginning",
+        "fixed": "Rhythm: staying",
+        "mutable": "Rhythm: changing"
+      },
+      "stars": "Fixed stars",
+      "starsLead": "Not everyone has them: a bright star that stood on the same degree as one of your planets.",
+      "starOn": "Right beside: {who}",
+      "age": "What you share with your generation",
+      "ageLead": "Uranus, Neptune and Pluto move slowly: their sign unites people born in similar years.",
+      "noAsc": "The Sun, the Moon and Venus are enough to begin. With the hour and the city we will also read how others see you and in which part of life each planet works.",
+      "mostWear": "When you do not know where to begin, begin with Venus. {x}",
+      "step": {
+        "mars": "When anger comes: {x}",
+        "moon": "When there is a storm inside: {x}",
+        "door": "When you walk in: {x}"
+      }
+    }
   },
   "SheetRoom": {
     "number": {
@@ -22751,6 +22867,14 @@
       "tarC": {
         "t": "Tarot Couture",
         "d": "Cards that look at your clothes."
+      },
+      "sky": {
+        "t": "Birth chart",
+        "d": "Planets, houses, aspects and fixed stars, in full."
+      },
+      "skyC": {
+        "t": "Chart Couture",
+        "d": "Each planet adds one thing to your wardrobe."
       }
     },
     "wall": {
@@ -22771,6 +22895,40 @@
     },
     "toStyleArc": "The same arcana read as cut, colour, accessory and stone. It opens at once with your date.",
     "toLifeArc": "The same arcana in the classic reading: the centre, the gifts, love, money, the family and every decade of life. It opens at once with your date.",
-    "whole": "Open the whole reading"
+    "whole": "Open the whole reading",
+    "sky": {
+      "classic": {
+        "name": "Birth chart",
+        "title": "Your whole birth chart",
+        "text": "Seven planets, the Ascendant, the houses, the aspects, the fixed stars and your generation. Free, to the last page.",
+        "done": "What your chart says",
+        "steps": "Where to begin"
+      },
+      "couture": {
+        "name": "Chart Couture",
+        "title": "The wardrobe of your chart",
+        "text": "Each planet adds one thing: a silhouette, an accessory, colours, shoes, a piece for years. And the Ascendant says how to walk in wearing it.",
+        "done": "What is in the wardrobe of your chart",
+        "steps": "Last, in front of the mirror"
+      }
+    },
+    "noteSky": "The date, the hour and the city do not reach us: your browser works out the sky, and we receive only signs and degrees.",
+    "toStyleSky": "The same chart read for the wardrobe: silhouette, accessories, colours, shoes. It opens straight away with your details.",
+    "toLifeSky": "The same chart in the classic reading: character, feelings, love, work, aspects and stars. It opens straight away with your details.",
+    "page": {
+      "b": "The chart on one page",
+      "busy": "Drawing the chart…",
+      "t": "Chart of the sky",
+      "none": "no hour",
+      "planets": "Planets",
+      "aspects": "Closest aspects",
+      "retro": "retrograde",
+      "elements": "Elements"
+    },
+    "parts": {
+      "t": "Read on",
+      "d": "Each part of the chart has its own page in the house."
+    },
+    "hintSky": "The hour and the city add the Ascendant, the houses and the Midheaven. Without them we read the planets in the signs."
   }
 }

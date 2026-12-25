@@ -34,6 +34,7 @@ const NAMES: Record<string, Record<L, string>> = {
   "room.start": { pl: "Pokój tarota: początek rozkładu", en: "Tarot room: spread started", it: "Sala dei tarocchi: stesa cominciata" },
   "room.read": { pl: "Pokój tarota: czytanie", en: "Tarot room: reading", it: "Sala dei tarocchi: lettura" },
   "sheet.number": { pl: "Czytanie liczb", en: "Reading of the numbers", it: "Lettura dei numeri" },
+  "sheet.sky": { pl: "Czytanie karty urodzenia", en: "Reading of the birth chart", it: "Lettura della carta natale" },
   "sheet.matrix": { pl: "Czytanie Matrycy", en: "Reading of the Matrix", it: "Lettura della Matrice" },
   "level.deep": { pl: "Czytanie pogłębione", en: "Deeper reading", it: "Lettura approfondita" },
   "level.deeper": { pl: "Czytanie najgłębsze", en: "Deepest reading", it: "Lettura ancora più profonda" },

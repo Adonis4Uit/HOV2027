@@ -94,6 +94,8 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/astrology/tonight", "moon", l("Co widać dziś wieczorem", "Tonight's sky", "Il cielo di stasera")),
     c("/astrology/jupiter", "star", l("Twój Jowisz w tym roku", "Your Jupiter this year", "Il tuo Giove quest'anno")),
     c("/astrology/sun-rising", "sun", l("Słońce i Ascendent", "Sun and Ascendant", "Sole e Ascendente")),
+    c("/astrology/chart", "star", l("Karta urodzenia", "Birth chart", "Carta natale")),
+    c("/astrology/chart/couture", "venus", l("Karta Couture", "Chart Couture", "Carta Couture")),
     c("/astrology/ruler", "ascendant", l("Twoja planeta przewodnia", "Your ruling planet", "Il tuo pianeta guida")),
     c("/astrology/empty-houses", "globe", l("Puste domy", "The empty houses", "Le case vuote")),
     c("/astrology/sidereal", "venus", l("Wenus syderyczna (Indie)", "Sidereal Venus (India)", "Venere siderale (India)")),

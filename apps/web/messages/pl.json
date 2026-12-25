@@ -68,7 +68,9 @@
     "couture": "Tarot Couture",
     "tarotLibrary": "Biblioteka tarota",
     "numbersCouture": "Numerologia Couture",
-    "matrixCouture": "Matryca Couture"
+    "matrixCouture": "Matryca Couture",
+    "birthChart": "Karta urodzenia",
+    "chartCouture": "Karta Couture"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -6957,6 +6959,14 @@
         "matcouture": {
           "t": "Matryca Couture",
           "s": "Arkana Twojej daty czytane dla szafy."
+        },
+        "birthchart": {
+          "t": "Karta urodzenia",
+          "s": "Planety, domy, aspekty i gwiazdy stałe."
+        },
+        "chartcouture": {
+          "t": "Karta Couture",
+          "s": "Każda planeta dokłada rzecz do szafy."
         }
       }
     },
@@ -9832,6 +9842,14 @@
       "matrixCouture": {
         "n": "Matryca Couture",
         "d": "Arkana Twojej daty czytane dla szafy."
+      },
+      "birthChart": {
+        "n": "Karta urodzenia",
+        "d": "Planety, domy, aspekty i gwiazdy stałe, w całości."
+      },
+      "chartCouture": {
+        "n": "Karta Couture",
+        "d": "Każda planeta dokłada jedną rzecz do Twojej szafy."
       }
     },
     "next": "Co dalej"
@@ -10942,7 +10960,8 @@
     "asking": "Jak pytać",
     "words": "Słowniczek",
     "sheet": "Czytanie",
-    "wardrobe": "Cała szafa"
+    "wardrobe": "Cała szafa",
+    "parts": "Części karty"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -22602,7 +22621,22 @@
       "gift": "Dar",
       "crystal": "Kamień",
       "style": "Styl",
-      "shade": "Pułapka"
+      "shade": "Pułapka",
+      "night": "Na noc",
+      "reply": "Gdy odpisujesz",
+      "slip": "Co ginie po drodze",
+      "calm": "Co Cię uspokaja",
+      "energy": "Skąd bierzesz energię",
+      "house": "W tym domu",
+      "back": "Retrogradacja przy narodzinach",
+      "maybe": "Uwaga",
+      "day": "Na dzień",
+      "hair": "Włosy",
+      "face": "Twarz",
+      "heart": "Serce",
+      "age": "Z wiekiem",
+      "talk": "Gdy trzeba przemówić",
+      "call": "Na ważną rozmowę"
     },
     "most": {
       "classic": {
@@ -22675,7 +22709,89 @@
       }
     },
     "stepOut": "Do oddania dalej: {x}",
-    "stepIn": "Do dodania: {x}"
+    "stepIn": "Do dodania: {x}",
+    "sky": {
+      "name": "Karta urodzenia",
+      "asc": "Ascendent",
+      "mc": "Medium Coeli",
+      "at": "{d}°, {h}",
+      "open3": "Słońce: {sun}. Księżyc: {moon}. Ascendent: {asc}. To trzy głosy, które słychać u Ciebie najczęściej; pozostałe planety mówią, w jakiej sprawie.",
+      "open2": "Słońce: {sun}. Księżyc: {moon}. Wenus: {venus}. To głosy, które słychać u Ciebie najczęściej; pozostałe planety mówią, w jakiej sprawie.",
+      "noTime": "Bez godziny i miasta czytamy planety w znakach. Dodaj je, a pojawią się Ascendent, domy i Medium Coeli.",
+      "moon2": "tego dnia Księżyc zmieniał znak. Zależnie od godziny może być w znaku {sign}",
+      "role": {
+        "Sun": {
+          "classic": "kim jesteś",
+          "couture": "sylwetka"
+        },
+        "Moon": {
+          "classic": "co czujesz",
+          "couture": "na domowe wieczory"
+        },
+        "asc": {
+          "classic": "jak wchodzisz do pokoju",
+          "couture": "pierwsze wrażenie"
+        },
+        "Mercury": {
+          "classic": "jak mówisz i myślisz",
+          "couture": "dodatki"
+        },
+        "Venus": {
+          "classic": "jak kochasz",
+          "couture": "kolory i tkaniny"
+        },
+        "Mars": {
+          "classic": "jak działasz",
+          "couture": "buty na dzień w biegu"
+        },
+        "Jupiter": {
+          "classic": "gdzie sprzyja Ci szczęście",
+          "couture": "jedna rzecz na bogato"
+        },
+        "Saturn": {
+          "classic": "czego uczysz się powoli",
+          "couture": "rzecz na dwadzieścia lat"
+        },
+        "mc": {
+          "classic": "z czego Cię znają",
+          "couture": "do pracy"
+        }
+      },
+      "pairs": {
+        "classic": "Co planety mówią do siebie",
+        "couture": "Pary planet w szafie"
+      },
+      "pairsLead": {
+        "classic": "Aspekty to kąty między planetami. Zaczynamy od najdokładniejszych, bo te czuć najmocniej.",
+        "couture": "Dwie planety w rozmowie proszą o jeden szczegół, który je pogodzi."
+      },
+      "orb": "różnica {n}°",
+      "balance": "Równowaga żywiołów",
+      "balanceLead": "Liczymy siedem planet, od Słońca do Saturna: czego jest dużo, czego brakuje i w jakim rytmie działasz.",
+      "el": {
+        "fire": "Ogień",
+        "earth": "Ziemia",
+        "air": "Powietrze",
+        "water": "Woda"
+      },
+      "mode": {
+        "cardinal": "Rytm: zaczynać",
+        "fixed": "Rytm: trwać",
+        "mutable": "Rytm: zmieniać"
+      },
+      "stars": "Gwiazdy stałe",
+      "starsLead": "Niewiele osób je ma: jasna gwiazda, która stała w tym samym stopniu co jedna z Twoich planet.",
+      "starOn": "Tuż obok: {who}",
+      "age": "Co masz wspólnego z rówieśnikami",
+      "ageLead": "Uran, Neptun i Pluton idą powoli: ich znak łączy ludzi urodzonych w podobnych latach.",
+      "noAsc": "Słońce, Księżyc i Wenus wystarczą, żeby zacząć. Z godziną i miastem przeczytamy też, jak widzą Cię inni i w której części życia działa każda planeta.",
+      "mostWear": "Gdy nie wiesz, od czego zacząć, zacznij od Wenus. {x}",
+      "step": {
+        "mars": "Kiedy bierze Cię złość: {x}",
+        "moon": "Kiedy masz burzę w środku: {x}",
+        "door": "Kiedy wchodzisz: {x}"
+      }
+    }
   },
   "SheetRoom": {
     "number": {
@@ -22751,6 +22867,14 @@
       "tarC": {
         "t": "Tarot Couture",
         "d": "Karty, które patrzą na Twoje ubrania."
+      },
+      "sky": {
+        "t": "Karta urodzenia",
+        "d": "Planety, domy, aspekty i gwiazdy stałe, w całości."
+      },
+      "skyC": {
+        "t": "Karta Couture",
+        "d": "Każda planeta dokłada jedną rzecz do Twojej szafy."
       }
     },
     "wall": {
@@ -22771,6 +22895,40 @@
     },
     "toStyleArc": "Te same arkana czytane jako krój, kolor, dodatek i kamień. Otwiera się od razu z Twoją datą.",
     "toLifeArc": "Te same arkana w czytaniu klasycznym: środek, dary, miłość, pieniądze, ród i każda dekada życia. Otwiera się od razu z Twoją datą.",
-    "whole": "Otwórz całe czytanie"
+    "whole": "Otwórz całe czytanie",
+    "sky": {
+      "classic": {
+        "name": "Karta urodzenia",
+        "title": "Twoja karta nieba, cała",
+        "text": "Siedem planet, Ascendent, domy, aspekty, gwiazdy stałe i Twoje pokolenie. Bezpłatnie, do ostatniej strony.",
+        "done": "Co mówi Twoja karta",
+        "steps": "Od czego zacząć"
+      },
+      "couture": {
+        "name": "Karta Couture",
+        "title": "Szafa Twojej karty",
+        "text": "Każda planeta dokłada jedną rzecz: sylwetkę, dodatek, kolory, buty, rzecz na lata. A Ascendent mówi, jak w tym wejść.",
+        "done": "Co jest w szafie Twojej karty",
+        "steps": "Na koniec, przed lustrem"
+      }
+    },
+    "noteSky": "Data, godzina i miasto nie trafiają do nas: niebo liczy Twoja przeglądarka, a my dostajemy tylko znaki i stopnie.",
+    "toStyleSky": "Ta sama karta czytana dla szafy: sylwetka, dodatki, kolory, buty. Otworzy się od razu z Twoimi danymi.",
+    "toLifeSky": "Ta sama karta w czytaniu klasycznym: charakter, uczucia, miłość, praca, aspekty i gwiazdy. Otworzy się od razu z Twoimi danymi.",
+    "page": {
+      "b": "Karta na jednej stronie",
+      "busy": "Rysuję kartę…",
+      "t": "Karta nieba",
+      "none": "bez godziny",
+      "planets": "Planety",
+      "aspects": "Najbliższe aspekty",
+      "retro": "retrogradacja",
+      "elements": "Żywioły"
+    },
+    "parts": {
+      "t": "Poczytaj dalej",
+      "d": "Każda część karty ma w domu własną stronę."
+    },
+    "hintSky": "Godzina i miasto dodają Ascendent, domy i Medium Coeli. Bez nich czytamy planety w znakach."
   }
 }

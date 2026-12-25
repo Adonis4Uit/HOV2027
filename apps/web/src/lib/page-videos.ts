@@ -6,7 +6,7 @@
 import { HERO_VIDEOS, pickHeroVideo, VIDEO_PICKS, videoForPlace, type HeroVideoKey, type VideoPick } from "./hero-videos";
 
 export type PageVideoPage =
-  | "venus" | "astrology" | "calculator" | "shop" | "matrix" | "numerology" | "tarot" | "tarotCouture" | "numbersCouture" | "matrixCouture" | "readings" | "journal" | "drops"
+  | "venus" | "astrology" | "calculator" | "shop" | "matrix" | "numerology" | "tarot" | "tarotCouture" | "numbersCouture" | "matrixCouture" | "birthChart" | "chartCouture" | "readings" | "journal" | "drops"
   | "social" | "salon" | "today" | "gifts" | "zine" | "wardrobe" | "scanner" | "hunt" | "date-night" | "trade-in" | "help" | "extra";
 
 type L3 = { pl: string; en: string; it: string };
@@ -17,6 +17,8 @@ export const PAGE_VIDEO_PAGES: { key: PageVideoPage; path: string; label: L3 }[]
   { key: "shop", path: "/shop", label: { pl: "Sklep", en: "Shop", it: "Negozio" } },
   { key: "matrix", path: "/matrix", label: { pl: "Matryca Przeznaczenia", en: "Destiny Matrix", it: "Matrice del Destino" } },
   { key: "numerology", path: "/numerology", label: { pl: "Numerologia", en: "Numerology", it: "Numerologia" } },
+  { key: "birthChart", path: "/astrology/chart", label: { pl: "Karta urodzenia", en: "Birth chart", it: "Carta natale" } },
+  { key: "chartCouture", path: "/astrology/chart/couture", label: { pl: "Karta Couture", en: "Chart Couture", it: "Carta Couture" } },
   { key: "matrixCouture", path: "/matrix/couture", label: { pl: "Matryca Couture", en: "Matrix Couture", it: "Matrice Couture" } },
   { key: "numbersCouture", path: "/numerology/couture", label: { pl: "Numerologia Couture", en: "Numerology Couture", it: "Numerologia Couture" } },
   { key: "tarot", path: "/tarot", label: { pl: "Tarot", en: "Tarot", it: "Tarocchi" } },

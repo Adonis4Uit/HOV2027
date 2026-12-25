@@ -38,6 +38,14 @@ Il significato per stile e abbigliamento (Tarot Couture) resta con le carte dell
 
 Un numero o un arcano che torna due volte non si ripete: il compositore risponde con un campo non ancora detto.
 
+## Capitolo 4, la carta natale
+
+| File | Che cosa sa |
+| --- | --- |
+| `sky-lore.json` | 7 pianeti × 12 case, Giove e Saturno nei segni (vita e stile), Sole e Mercurio nei segni per lo stile, 5 pianeti retrogradi, elementi e modi, 21 stelle fisse, le generazioni di Urano, Nettuno e Plutone. |
+| `sky-read.ts` | Il compositore: pianeti, Ascendente e Medio Cielo, aspetti, equilibrio, stelle, generazione, l'insieme, i passi; classica e Couture. Riusa i testi già scritti per Luna, Mercurio, Marte, Ascendente, Medio Cielo, aspetti e i 144 ritratti Sole e Ascendente. |
+| `lib/sky-facts.ts` | Il calcolo, fatto nel browser: data, ora e città non ne escono, viaggiano solo segni, gradi, case e angoli. |
+
 ## Cambiarlo senza codice
 
 * **Admin › Astro, Num, Matrix & Tarot › Tarocchi › Testi classici**: ogni testo delle 78 carte, tre lingue. Un campo vuoto
@@ -48,7 +56,7 @@ Un numero o un arcano che torna due volte non si ripete: il compositore risponde
 * **Numerologia › Testi delle letture**: ogni campo dei 12 numeri e dei 22 arcani. **… › Letture**: parti, passi, ponte e
   livelli a pagamento delle quattro letture.
 
-Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1–22>`, `classic.<1–78>`, `tarot.<1–22>`, `minor.<seme>-<n>`, e in
+Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1–22>`, `skylore.<capitolo>`, `classic.<1–78>`, `tarot.<1–22>`, `minor.<seme>-<n>`, e in
 `site_settings` con le chiavi `tarot_rooms` e `reading_rooms`.
 
 ## Regole per aggiungere conoscenza
@@ -66,8 +74,8 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 * 25/12/2026: capitolo 1, i tarocchi (maggiori, minori per seme/numero/corte, coppie, posti, compositore).
 * 25/12/2026: capitolo 2, la numerologia, e capitolo 3, la Matrice del destino (testi, compositori, armadi).
 * 25/12/2026: incroci dei tarocchi completi: tutte le 231 coppie dei 22 Arcani Maggiori (166 nuove).
+* 25/12/2026: capitolo 4, la carta natale (case, segni, retrogradi, elementi, stelle fisse, generazioni; classica e Couture).
 
 ## Prossimi capitoli
 
-Astrologia (Sole × Luna × Ascendente, retrogradi, stelle fisse,
-ore) · stile (gioielli, profumo, trucco, colore proibito, occasioni).
+Astrologia, seconda parte (Sole × Luna × Ascendente, ore dei pianeti) · stile (gioielli, profumo, trucco, colore proibito, occasioni).

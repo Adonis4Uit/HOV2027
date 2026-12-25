@@ -38,6 +38,14 @@ The meaning for style and clothes (Tarot Couture) stays with the cards of the ho
 
 A number or an arcanum met twice never repeats itself: the composer answers with a field not said yet.
 
+## Chapter 4, the birth chart
+
+| File | What it knows |
+| --- | --- |
+| `sky-lore.json` | 7 planets × 12 houses, Jupiter and Saturn in the signs (life and style), Sun and Mercury in the signs for style, 5 retrograde planets, elements and modes, 21 fixed stars, the generations of Uranus, Neptune and Pluto. |
+| `sky-read.ts` | The composer: planets, Ascendant and Midheaven, aspects, balance, stars, generation, the whole, the steps; classic and Couture. It reuses the texts already written for Moon, Mercury, Mars, Ascendant, Midheaven, aspects and the 144 portraits of Sun and Ascendant. |
+| `lib/sky-facts.ts` | The sums, done in the browser: date, hour and city never leave it, only signs, degrees, houses and angles travel. |
+
 ## Changing it without code
 
 * **Admin › Astro, Num, Matrix & Tarot › Tarot › Classic texts**: every text of the 78 cards, three languages. An empty
@@ -66,8 +74,9 @@ with keys `tarot_rooms` and `reading_rooms`.
 * 25/12/2026: chapter 1, tarot (majors, minors by suit/number/court, pairs, places, composer).
 * 25/12/2026: chapter 2, numerology, and chapter 3, Destiny Matrix (texts, composers, wardrobes).
 * 25/12/2026: tarot crossings completed: all the 231 pairs of the 22 Major Arcana (166 new).
+* 25/12/2026: chapter 4, the birth chart (houses, signs, retrogrades, elements, fixed stars, generations; classic and Couture).
 
 ## Next chapters
 
-Astrology (Sun × Moon × Ascendant, retrogrades, fixed stars, hours) ·
+Astrology, second part (Sun × Moon × Ascendant, planetary hours) ·
 style (jewels, perfume, make-up, forbidden colour, occasions).

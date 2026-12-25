@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const f = settings.features;
     for (const [k, p] of [["marsAnger", "mars"], ["mercuryWrites", "mercury"]] as const) if (f[k] !== false) paths.push(...SIGNS.map((s) => ({ p: `/astrology/${p}/${s}`, prio: 0.6, freq: "monthly" as const })));
     if (f.moonSign !== false) paths.push({ p: "/astrology/moon", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/astrology/moon/${s}`, prio: 0.6, freq: "monthly" as const })));
-    for (const [k, p] of [["planetReturns", "returns"], ["tonightSky", "tonight"], ["jupiterYear", "jupiter"], ["chartRuler", "ruler"], ["emptyHouses", "empty-houses"], ["siderealVenus", "sidereal"], ["lilithChiron", "lilith"], ["chineseVenus", "chinese"], ["petChart", "pet"], ["starMap", "star-map"], ["birthFlower", "flower"]] as const) if (f[k] !== false) paths.push({ p: `/astrology/${p}`, prio: 0.6, freq: "monthly" });
+    for (const [k, p] of [["planetReturns", "returns"], ["tonightSky", "tonight"], ["jupiterYear", "jupiter"], ["birthChart", "chart"], ["chartCouture", "chart/couture"], ["chartRuler", "ruler"], ["emptyHouses", "empty-houses"], ["siderealVenus", "sidereal"], ["lilithChiron", "lilith"], ["chineseVenus", "chinese"], ["petChart", "pet"], ["starMap", "star-map"], ["birthFlower", "flower"]] as const) if (f[k] !== false) paths.push({ p: `/astrology/${p}`, prio: 0.6, freq: "monthly" });
   }
   paths.push({ p: "/astrology/calendar", prio: 0.5, freq: "weekly" });
   paths.push({ p: "/astrology/icons", prio: 0.4, freq: "monthly" });

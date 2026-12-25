@@ -68,7 +68,9 @@
     "couture": "Tarot Couture",
     "tarotLibrary": "Biblioteca tarocchi",
     "numbersCouture": "Numerologia Couture",
-    "matrixCouture": "Matrice Couture"
+    "matrixCouture": "Matrice Couture",
+    "birthChart": "Carta natale",
+    "chartCouture": "Carta Couture"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -6957,6 +6959,14 @@
         "matcouture": {
           "t": "Matrice Couture",
           "s": "Gli arcani della tua data letti per l'armadio."
+        },
+        "birthchart": {
+          "t": "Carta natale",
+          "s": "Pianeti, case, aspetti e stelle fisse."
+        },
+        "chartcouture": {
+          "t": "Carta Couture",
+          "s": "Ogni pianeta aggiunge un capo all'armadio."
         }
       }
     },
@@ -9832,6 +9842,14 @@
       "matrixCouture": {
         "n": "Matrice Couture",
         "d": "Gli arcani della tua data letti per l'armadio."
+      },
+      "birthChart": {
+        "n": "Carta natale",
+        "d": "Pianeti, case, aspetti e stelle fisse, per intero."
+      },
+      "chartCouture": {
+        "n": "Carta Couture",
+        "d": "Ogni pianeta aggiunge una cosa al tuo armadio."
       }
     },
     "next": "Continua da qui"
@@ -10942,7 +10960,8 @@
     "asking": "Come chiedere",
     "words": "Glossario",
     "sheet": "La lettura",
-    "wardrobe": "Tutto l'armadio"
+    "wardrobe": "Tutto l'armadio",
+    "parts": "Le parti della carta"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -22538,7 +22557,7 @@
       "classic": "La tua strada è guidata dal numero {n}: {kw}. Gli altri numeri dicono che cosa porti con te.",
       "couture": "Il tuo armadio è guidato dal numero {n}: {kw}. Gli altri numeri aggiungono colore, profumo e dettaglio."
     },
-    "master": "{n} è un numero maestro: porta in sé il {b} e chiede di più. Nei giorni normali si può vivere da {b}, e salire al {n} quando qualcosa conta davvero.",
+    "master": "{n} è un numero maestro: porta in sé il {b} e chiede di più. Nei giorni normali si può vivere da {b}, e chiamare il {n} quando qualcosa conta davvero.",
     "again": "Di nuovo {n}. Lo stesso numero in due posti parla con voce doppia: tutto ciò che hai letto sopra qui ritorna.",
     "lack": "Manca il {n}",
     "plenty": "Tanti {n}",
@@ -22602,7 +22621,22 @@
       "gift": "Dono",
       "crystal": "Pietra",
       "style": "Stile",
-      "shade": "La trappola"
+      "shade": "La trappola",
+      "night": "Di notte",
+      "reply": "Quando rispondi",
+      "slip": "Che cosa si perde per strada",
+      "calm": "Che cosa ti calma",
+      "energy": "Da dove prendi energia",
+      "house": "In questa casa",
+      "back": "Retrogrado alla nascita",
+      "maybe": "Nota",
+      "day": "Di giorno",
+      "hair": "Capelli",
+      "face": "Viso",
+      "heart": "Cuore",
+      "age": "Con gli anni",
+      "talk": "Quando devi parlare",
+      "call": "Per un colloquio importante"
     },
     "most": {
       "classic": {
@@ -22675,7 +22709,89 @@
       }
     },
     "stepOut": "Da dare via: {x}",
-    "stepIn": "Da aggiungere: {x}"
+    "stepIn": "Da aggiungere: {x}",
+    "sky": {
+      "name": "Carta natale",
+      "asc": "Ascendente",
+      "mc": "Medio Cielo",
+      "at": "{d}°, {h}",
+      "open3": "Sole: {sun}. Luna: {moon}. Ascendente: {asc}. Sono le tre voci che in te si sentono più spesso; gli altri pianeti dicono a proposito di che cosa.",
+      "open2": "Sole: {sun}. Luna: {moon}. Venere: {venus}. Sono le voci che in te si sentono più spesso; gli altri pianeti dicono a proposito di che cosa.",
+      "noTime": "Senza ora e città leggiamo i pianeti nei segni. Se le aggiungi compaiono l'Ascendente, le case e il Medio Cielo.",
+      "moon2": "quel giorno la Luna cambiava segno. A seconda dell'ora può essere in {sign}",
+      "role": {
+        "Sun": {
+          "classic": "chi sei",
+          "couture": "la silhouette"
+        },
+        "Moon": {
+          "classic": "che cosa senti",
+          "couture": "per le sere in casa"
+        },
+        "asc": {
+          "classic": "come entri in una stanza",
+          "couture": "la prima impressione"
+        },
+        "Mercury": {
+          "classic": "come parli e pensi",
+          "couture": "gli accessori"
+        },
+        "Venus": {
+          "classic": "come ami",
+          "couture": "colori e tessuti"
+        },
+        "Mars": {
+          "classic": "come agisci",
+          "couture": "le scarpe per un giorno di corsa"
+        },
+        "Jupiter": {
+          "classic": "dove la fortuna ti aiuta",
+          "couture": "una cosa in abbondanza"
+        },
+        "Saturn": {
+          "classic": "che cosa impari piano",
+          "couture": "il capo per vent'anni"
+        },
+        "mc": {
+          "classic": "per che cosa ti conoscono",
+          "couture": "per il lavoro"
+        }
+      },
+      "pairs": {
+        "classic": "Che cosa si dicono i pianeti",
+        "couture": "Le coppie di pianeti nell'armadio"
+      },
+      "pairsLead": {
+        "classic": "Gli aspetti sono gli angoli tra i pianeti. Cominciamo dai più precisi, che sono quelli che si sentono di più.",
+        "couture": "Due pianeti che si parlano chiedono un dettaglio che li metta d'accordo."
+      },
+      "orb": "scarto {n}°",
+      "balance": "L'equilibrio degli elementi",
+      "balanceLead": "Contiamo sette pianeti, dal Sole a Saturno: che cosa abbonda, che cosa manca e con quale ritmo agisci.",
+      "el": {
+        "fire": "Fuoco",
+        "earth": "Terra",
+        "air": "Aria",
+        "water": "Acqua"
+      },
+      "mode": {
+        "cardinal": "Ritmo: iniziare",
+        "fixed": "Ritmo: restare",
+        "mutable": "Ritmo: cambiare"
+      },
+      "stars": "Stelle fisse",
+      "starsLead": "Non tutti le hanno: una stella luminosa che stava nello stesso grado di uno dei tuoi pianeti.",
+      "starOn": "Proprio accanto: {who}",
+      "age": "Che cosa hai in comune con la tua generazione",
+      "ageLead": "Urano, Nettuno e Plutone vanno piano: il loro segno unisce chi è nato in anni vicini.",
+      "noAsc": "Sole, Luna e Venere bastano per cominciare. Con l'ora e la città leggeremo anche come ti vedono gli altri e in quale parte della vita lavora ogni pianeta.",
+      "mostWear": "Quando non sai da dove cominciare, comincia da Venere. {x}",
+      "step": {
+        "mars": "Quando sale la rabbia: {x}",
+        "moon": "Quando dentro c'è tempesta: {x}",
+        "door": "Quando entri: {x}"
+      }
+    }
   },
   "SheetRoom": {
     "number": {
@@ -22751,6 +22867,14 @@
       "tarC": {
         "t": "Tarot Couture",
         "d": "Le carte che guardano i tuoi vestiti."
+      },
+      "sky": {
+        "t": "Carta natale",
+        "d": "Pianeti, case, aspetti e stelle fisse, per intero."
+      },
+      "skyC": {
+        "t": "Carta Couture",
+        "d": "Ogni pianeta aggiunge una cosa al tuo armadio."
       }
     },
     "wall": {
@@ -22771,6 +22895,40 @@
     },
     "toStyleArc": "Gli stessi arcani letti come taglio, colore, accessorio e pietra. Si apre subito con la tua data.",
     "toLifeArc": "Gli stessi arcani nella lettura classica: il centro, i doni, l'amore, i soldi, la famiglia e ogni decennio della vita. Si apre subito con la tua data.",
-    "whole": "Apri tutta la lettura"
+    "whole": "Apri tutta la lettura",
+    "sky": {
+      "classic": {
+        "name": "Carta natale",
+        "title": "La tua carta natale, intera",
+        "text": "Sette pianeti, l'Ascendente, le case, gli aspetti, le stelle fisse e la tua generazione. Gratis, fino all'ultima pagina.",
+        "done": "Che cosa dice la tua carta",
+        "steps": "Da dove cominciare"
+      },
+      "couture": {
+        "name": "Carta Couture",
+        "title": "L'armadio della tua carta",
+        "text": "Ogni pianeta aggiunge una cosa: una silhouette, un accessorio, i colori, le scarpe, un capo per anni. E l'Ascendente dice come entrarci.",
+        "done": "Che cosa c'è nell'armadio della tua carta",
+        "steps": "Alla fine, davanti allo specchio"
+      }
+    },
+    "noteSky": "Data, ora e città non arrivano a noi: il cielo lo calcola il tuo browser e riceviamo solo segni e gradi.",
+    "toStyleSky": "La stessa carta letta per l'armadio: silhouette, accessori, colori, scarpe. Si apre subito con i tuoi dati.",
+    "toLifeSky": "La stessa carta nella lettura classica: carattere, sentimenti, amore, lavoro, aspetti e stelle. Si apre subito con i tuoi dati.",
+    "page": {
+      "b": "La carta in una pagina",
+      "busy": "Disegno la carta…",
+      "t": "Carta del cielo",
+      "none": "senza ora",
+      "planets": "Pianeti",
+      "aspects": "Aspetti più vicini",
+      "retro": "retrogrado",
+      "elements": "Elementi"
+    },
+    "parts": {
+      "t": "Continua a leggere",
+      "d": "Ogni parte della carta ha una pagina tutta sua nella maison."
+    },
+    "hintSky": "Ora e città aggiungono l'Ascendente, le case e il Medio Cielo. Senza, leggiamo i pianeti nei segni."
   }
 }

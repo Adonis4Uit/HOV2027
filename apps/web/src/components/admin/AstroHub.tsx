@@ -46,7 +46,7 @@ type Hit = { kind: HubTab | "more"; name: string; sub: string; href: string; hay
 function index(a: Area, L: L, can: string[]): Hit[] {
   const at = (t: string, more = "") => `/admin/astro/${a.id}?t=${t}${more}`, out: Hit[] = [], ok = (s: string) => can.includes(s);
   const add = (kind: Hit["kind"], name: string, sub: string, href: string, icon: IconName, words = "") => out.push({ kind, name, sub, href, icon, hay: plain(`${name} ${sub} ${words}`) });
-  for (const s of a.settings) if (ok(a.id === "astrology" ? (s.tab === "palette" ? "venustraits" : "sections") : "oracle")) add("set", s.name[L], s.info[L], at("set", `&tab=${s.tab}`), "settings", `${s.words} ${s.name.en}`);
+  for (const s of a.settings) if (ok(a.id === "astrology" ? (s.tab === "palette" ? "venustraits" : s.tab === "symbols" ? "sections" : "oracle") : "oracle")) add("set", s.name[L], s.info[L], at("set", `&tab=${s.tab}`), "settings", `${s.words} ${s.name.en}`);
   if (ok("sections")) { for (const k of a.sections) add("on", SECTION[k].name[L], SECTION[k].help[L], at("on", `#s-${k}`), SECTION[k].icon, SECTION[k].name.en); for (const k of a.home) add("on", HOME[k][L], T.home[L], at("on", `#s-${k}`), "filter", HOME[k].en); }
   if (ok("plus")) for (const k of a.plus) add("on", PLUS[k].name[L], T.plus[L], at("on", `#s-${k}`), "filter", PLUS[k].name.en);
   if (ok("lab")) for (const k of a.lab) add("on", LAB[k][L], T.lab[L], at("on", `#s-${k}`), "filter", LAB[k].en);
@@ -100,7 +100,7 @@ export function HubDoors({ pics, can }: { pics: Record<AreaId, string>; can: str
           <div className="flex flex-1 flex-col p-5">
             <p className="text-[15px] leading-relaxed text-black/75 dark:text-white/75">{a.lead[L]}</p>
             <ul className="mt-3 divide-y divide-black/[0.06] dark:divide-white/10">
-              {([...a.settings.map((s) => [`set&tab=${s.tab}`, s.name[L], a.id === "astrology" ? (s.tab === "palette" ? "venustraits" : "sections") : "oracle"]), ["on", `${T.on[L]} · ${switchesOf(a).length + a.sections.length + a.plus.length + a.lab.length + a.home.length}`, "options"], ["3d", `${T["3d"][L]} · ${thingsOf(a).length}`, "interactive"], ["pages", `${T.pages[L]} · ${a.pages.length}`, ""], ["media", T.media[L], "media"]] as [string, string, string][]).filter(([, , s]) => !s || can.includes(s)).map(([t, name]) => (
+              {([...a.settings.map((s) => [`set&tab=${s.tab}`, s.name[L], a.id === "astrology" ? (s.tab === "palette" ? "venustraits" : s.tab === "symbols" ? "sections" : "oracle") : "oracle"]), ["on", `${T.on[L]} · ${switchesOf(a).length + a.sections.length + a.plus.length + a.lab.length + a.home.length}`, "options"], ["3d", `${T["3d"][L]} · ${thingsOf(a).length}`, "interactive"], ["pages", `${T.pages[L]} · ${a.pages.length}`, ""], ["media", T.media[L], "media"]] as [string, string, string][]).filter(([, , s]) => !s || can.includes(s)).map(([t, name]) => (
                 <li key={t}><Link href={`/admin/astro/${a.id}?t=${t}`} className="flex min-h-11 items-center justify-between gap-3 text-[15px] hover:text-[#8A6A33] dark:hover:text-[#C6A15B]"><span>{name}</span><Icon name="arrow" className="h-4 w-4 shrink-0 opacity-50" /></Link></li>
               ))}
             </ul>

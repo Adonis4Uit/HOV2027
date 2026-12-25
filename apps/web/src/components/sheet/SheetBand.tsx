@@ -2,6 +2,9 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { EMBLEMS } from "@/lib/emblems";
+import type { SkyChart } from "@/lib/sky-facts";
+import { OnePage, SkyDot, SkyWheel } from "./Sky";
 import { Levels } from "@/components/deep/Levels";
 import { Icon } from "@/components/icons/Icon";
 import { ROOM_BTN, ROOM_GHOST } from "@/components/tarot-room/kit";
@@ -12,21 +15,30 @@ import { cn } from "@/lib/cn";
 import { matrixFacts } from "@/lib/matrix-facts";
 import { numberFacts } from "@/lib/number-facts";
 import { downloadPdf } from "@/lib/pdf/download";
-import { keepWho, type Sheet, type SheetAbout, type SheetCfg, type SheetSection, type SheetWho } from "@/lib/sheet";
+import { keepWho, type Sheet, type SheetAbout, type SheetCfg, type SheetMain, type SheetSection, type SheetWho } from "@/lib/sheet";
 import { track } from "@/lib/track";
 
 const H = "font-display text-[clamp(1.8rem,4.4vw,2.7rem)] leading-[1.05] text-balance";
 const P = "text-[17.5px] leading-[1.7] text-[#F3E9DD]/90";
-export const SHEET_PATH = { site: { number: ["/numerology", "/numerology/couture"], matrix: ["/matrix", "/matrix/couture"] }, app: { number: ["/hovapp/oracle", "/hovapp/numbers-couture"], matrix: ["/hovapp/oracle", "/hovapp/matrix-couture"] } } as const;
-const tone = (about: SheetAbout, couture: boolean) => (couture ? "bg-[#4a1735]" : about === "number" ? "bg-[#14212b]" : "bg-[#21101c]");
+export const SHEET_PATH = { site: { number: ["/numerology", "/numerology/couture"], matrix: ["/matrix", "/matrix/couture"], sky: ["/astrology/chart", "/astrology/chart/couture"] }, app: { number: ["/hovapp/oracle", "/hovapp/numbers-couture"], matrix: ["/hovapp/oracle", "/hovapp/matrix-couture"], sky: ["/hovapp/chart", "/hovapp/chart-couture"] } } as const;
+const tone = (about: SheetAbout, couture: boolean) => (couture ? "bg-[#4a1735]" : about === "number" ? "bg-[#14212b]" : about === "sky" ? "bg-[#12172e]" : "bg-[#21101c]");
 const Swatches = ({ list, big }: { list: string[]; big?: boolean }) => <span aria-hidden className="flex flex-wrap gap-2">{list.map((c) => <span key={c} className={cn("rounded-full ring-1 ring-white/30", big ? "h-9 w-9" : "h-6 w-6")} style={{ background: c }} />)}</span>;
 
-/** A finished reading of numbers or Matrix (N67), classic or Couture. The texts arrive already composed and translated from /api/sheet. */
+/** A finished reading of numbers, Matrix (N67) or birth chart (N71), classic or Couture. The texts arrive already composed and translated from /api/sheet. */
 export function SheetBand({ about, couture = false, who, cfg, other, gates, app, fold, className }: { about: SheetAbout; couture?: boolean; who: SheetWho; cfg: SheetCfg; /** The other room is open. */ other: boolean; gates?: Record<string, Gate>; app?: boolean; /** Opens with the first two; the rest after a tap (a page that holds other things too). */ fold?: boolean; className?: string }) {
-  const t = useTranslations("SheetRoom"), locale = useLocale(), { media } = useSiteUi(), [s, setS] = useState<Sheet | null>(null), [bad, setBad] = useState(false), [again, setAgain] = useState(0), [at, setAt] = useState(0), [busy, setBusy] = useState(false), [shut, setShut] = useState(!!fold), refs = useRef<(HTMLElement | null)[]>([]);
-  const facts = useMemo(() => (about === "number" ? numberFacts(who.date, who.name) : matrixFacts(who.date)), [about, who.date, who.name]), side = couture ? "couture" : "classic", k = `${about}.${side}` as const;
+  const t = useTranslations("SheetRoom"), locale = useLocale(), { media, emblems } = useSiteUi(), [s, setS] = useState<Sheet | null>(null), [bad, setBad] = useState(false), [again, setAgain] = useState(0), [at, setAt] = useState(0), [busy, setBusy] = useState(false), [shut, setShut] = useState(!!fold), refs = useRef<(HTMLElement | null)[]>([]);
+  const sky = about === "sky", [chart, setChart] = useState<SkyChart | null>(null);
+  // The sky needs the ephemeris: worked out here in the browser, a moment later than numbers and arcana.
   useEffect(() => {
-    const c = new AbortController(); setS(null); setBad(false); keepWho(who);
+    if (!sky) return;
+    let off = false; setChart(null); setBad(false);
+    void import("@/lib/sky-facts").then(({ skyChart }) => skyChart({ date: who.date, time: who.time ?? "", city: who.city ?? null })).then((c) => { if (!off) setChart(c); }, () => { if (!off) setBad(true); });
+    return () => { off = true; };
+  }, [sky, who, again]);
+  const facts = useMemo(() => (sky ? (chart?.facts ?? null) : about === "number" ? numberFacts(who.date, who.name) : matrixFacts(who.date)), [sky, chart, about, who.date, who.name]), side = couture ? "couture" : "classic", k = `${about}.${side}` as const;
+  useEffect(() => {
+    setS(null); if (!facts) return;
+    const c = new AbortController(); setBad(false); keepWho(who);
     fetch("/api/sheet", { method: "POST", signal: c.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ about, room: side, lang: locale, facts }) })
       .then(async (r) => { if (!r.ok) throw new Error(String(r.status)); setS((await r.json()) as Sheet); track(`sheet.${about}`); }).catch((e: Error) => { if (e.name !== "AbortError") setBad(true); });
     return () => c.abort();
@@ -37,15 +49,15 @@ export function SheetBand({ about, couture = false, who, cfg, other, gates, app,
     refs.current.forEach((e) => e && io.observe(e));
     return () => io.disconnect();
   }, [s, shut]);
-  const face = (m: { n: number; img?: string; title: string }, sizes: string) => m.img ? <Image src={m.img} alt="" fill sizes={sizes} className="rounded-[8px] object-cover" /> : media?.[`number.${m.n}`] ? <Image src={media[`number.${m.n}`]!} alt="" fill sizes={sizes} className="object-contain" /> : <span className="flex h-full w-full items-center justify-center font-display text-[2.6rem] leading-none text-[#F0D9A4]">{m.n}</span>;
-  const sections = (s?.sections ?? []).filter((x) => cfg[x.k as "pairs"] !== false), there = SHEET_PATH[app ? "app" : "site"][about], classicAt = about === "number" ? "#numbers" : app ? "#matrix" : "#calc", hash = couture ? classicAt : "#sheet";
+  const face = (m: SheetMain, sizes: string) => m.body && m.sign ? <><Image src={emblems?.[m.sign] || EMBLEMS[m.sign]} alt="" fill sizes={sizes} className="object-contain" /><span className="absolute -right-1 -bottom-1"><SkyDot body={m.body} className={cn("h-9 w-9 text-[18px] ring-[3px] sm:h-12 sm:w-12 sm:text-[24px]", couture ? "ring-[#4a1735]" : "ring-[#12172e]")} /></span></> : m.img ? <Image src={m.img} alt="" fill sizes={sizes} className="rounded-[8px] object-cover" /> : media?.[`number.${m.n}`] ? <Image src={media[`number.${m.n}`]!} alt="" fill sizes={sizes} className="object-contain" /> : <span className="flex h-full w-full items-center justify-center font-display text-[2.6rem] leading-none text-[#F0D9A4]">{m.n}</span>;
+  const sections = (s?.sections ?? []).filter((x) => cfg[x.k as "pairs"] !== false), there = SHEET_PATH[app ? "app" : "site"][about], classicAt = sky ? "#sheet" : about === "number" ? "#numbers" : app ? "#matrix" : "#calc", hash = couture ? classicAt : "#sheet";
   // Who comes from the other room asked for this reading: it is open already.
   useEffect(() => { if (fold && location.hash === classicAt) setShut(false); }, [fold, classicAt]);
   const list = shut ? (s?.main ?? []).slice(0, 2) : (s?.main ?? []);
   const pdf = async () => {
     if (!s) return;
     setBusy(true);
-    const L = [s.open, s.master ?? "", ...s.main.flatMap((m) => [`## ${m.label}: ${m.n}, ${m.title}`, m.text, ...m.parts.map((p) => `${p.label}: ${p.text}`)]), ...sections.flatMap((x) => [`## ${x.title}`, ...x.rows.map((r) => `${r.label}${r.n && x.kind !== "rows" ? ` · ${r.n}` : ""}: ${r.text} ${r.note && x.kind === "line" ? r.note : ""}`.trim())]), `## ${t("most")}`, s.most, ...(cfg.steps && s.steps.length ? [`## ${t(`${k}.steps`)}`, ...s.steps] : [])];
+    const L = [s.open, s.master ?? "", ...s.main.flatMap((m) => [sky ? `## ${m.label}: ${m.title}, ${m.n}°` : `## ${m.label}: ${m.n}, ${m.title}`, m.text, ...m.parts.map((p) => `${p.label}: ${p.text}`)]), ...sections.flatMap((x) => [`## ${x.title}`, ...x.rows.map((r) => `${r.label}${r.n && x.kind !== "rows" ? ` · ${r.n}` : ""}: ${r.text} ${r.note && x.kind === "line" ? r.note : ""}`.trim())]), `## ${t("most")}`, s.most, ...(cfg.steps && s.steps.length ? [`## ${t(`${k}.steps`)}`, ...s.steps] : [])];
     await downloadPdf({ title: t(`${k}.name`), kicker: "House of Venus", subtitle: who.name || new Date().toLocaleDateString(locale), body: L.filter(Boolean).join("\n\n"), footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-${about}-${side}` }).catch(() => {});
     setBusy(false);
   };
@@ -53,15 +65,18 @@ export function SheetBand({ about, couture = false, who, cfg, other, gates, app,
   if (!s) return <div role="status" className={cn("flex min-h-[320px] items-center justify-center rounded-[28px] text-[18px] text-[#F3E9DD]/80", tone(about, couture), className)}><span className="animate-pulse">{t("busy")}</span></div>;
   return (
     <article className={cn("hov-rise relative rounded-[28px] px-5 py-10 text-left text-[#F3E9DD] sm:px-9 sm:py-14 lg:px-14 lg:py-18", tone(about, couture), className)}>
+      <div className={cn(chart && "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-16")}>
       <header className="max-w-3xl">
         <h2 className="font-display text-[clamp(2.2rem,6vw,3.9rem)] leading-[1.02] text-balance">{t(`${k}.done`)}</h2>
         <p className="mt-5 text-[19px] leading-relaxed text-white/90">{s.open}</p>
         {s.master && <p className="mt-6 border-l-2 border-[#C9A46A] pl-5 font-display text-[clamp(1.3rem,3.4vw,1.65rem)] leading-snug">{s.master}</p>}
       </header>
+      {chart && <SkyWheel chart={chart} />}
+      </div>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-16">
         <nav aria-label={t(`${k}.name`)} className="hidden lg:block">
-          <ul className="sticky top-32 space-y-1.5">{list.map((m, i) => <li key={m.k}><button type="button" aria-current={at === i} onClick={() => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" })} className={cn("flex min-h-13 w-full items-center gap-4 rounded-2xl px-3 text-left text-[16px] leading-tight transition-colors", at === i ? "bg-white/12" : "text-white/75 hover:bg-white/6")}><span className="w-8 shrink-0 text-center font-display text-[1.7rem] text-[#F0D9A4]">{m.n}</span>{m.label}</button></li>)}</ul>
+          <ul className="sticky top-32 space-y-1.5">{list.map((m, i) => <li key={m.k}><button type="button" aria-current={at === i} onClick={() => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" })} className={cn("flex min-h-13 w-full items-center gap-4 rounded-2xl px-3 text-left text-[16px] leading-tight transition-colors", at === i ? "bg-white/12" : "text-white/75 hover:bg-white/6")}>{m.body ? <SkyDot body={m.body} className="h-8 w-8 text-[17px]" /> : <span className="w-8 shrink-0 text-center font-display text-[1.7rem] text-[#F0D9A4]">{m.n}</span>}{m.label}</button></li>)}</ul>
         </nav>
         <ol className="min-w-0 space-y-12">
           {list.map((m, i) => (
@@ -69,7 +84,7 @@ export function SheetBand({ about, couture = false, who, cfg, other, gates, app,
               <span className={cn("relative block w-full self-start sm:row-span-2", m.img ? "aspect-[2/3] shadow-[0_22px_44px_-20px_rgba(0,0,0,.85)]" : "aspect-square")}>{face(m, "(min-width: 640px) 132px, 84px")}</span>
               <div className="min-w-0 self-center sm:self-start">
                 <p className="text-[16px] leading-snug text-[#E3C98F]">{m.label}</p>
-                <h3 className="mt-1 font-display text-[clamp(1.6rem,4vw,2.3rem)] leading-tight text-balance">{m.n}. {m.title}</h3>
+                <h3 className="mt-1 font-display text-[clamp(1.6rem,4vw,2.3rem)] leading-tight text-balance">{m.body ? m.title : `${m.n}. ${m.title}`}</h3>
                 <p className="mt-1.5 text-[15.5px] leading-snug text-white/70">{m.hint}</p>
               </div>
               <div className="col-span-2 space-y-4 sm:col-span-1 sm:col-start-2">
@@ -95,12 +110,12 @@ export function SheetBand({ about, couture = false, who, cfg, other, gates, app,
       {cfg.bridge && other && (
         <section className="mt-20 rounded-[26px] border border-[#C9A46A]/45 bg-[linear-gradient(140deg,rgba(201,164,106,.16),rgba(0,0,0,.2))] p-6 sm:p-10">
           <h2 className={H}>{t(couture ? "toLife" : "toStyle")}</h2>
-          <p className={cn(P, "mt-4 max-w-2xl")}>{t(about === "matrix" ? (couture ? "toLifeArc" : "toStyleArc") : couture ? "toLifeText" : "toStyleText")}</p>
+          <p className={cn(P, "mt-4 max-w-2xl")}>{t(sky ? (couture ? "toLifeSky" : "toStyleSky") : about === "matrix" ? (couture ? "toLifeArc" : "toStyleArc") : couture ? "toLifeText" : "toStyleText")}</p>
           <Link href={`${there[couture ? 0 : 1]}${hash}`} className={cn(ROOM_BTN, "mt-7")}>{t(couture ? "toLifeBtn" : "toStyleBtn")}</Link>
         </section>
       )}
-      <Levels about={about} couture={couture} subject={s.subject} data={{ numbers: Object.fromEntries(s.main.map((m) => [m.label, `${m.n} ${m.title}`])), facts }} show={cfg} gates={gates} app={app} path={`${there[couture ? 1 : 0]}${couture ? "#sheet" : classicAt}`} />
-      <button type="button" disabled={busy} onClick={() => void pdf()} className={cn(ROOM_GHOST, "mt-14")}><Icon name="journal" className="h-4 w-4" />{t(busy ? "pdfBusy" : "pdf")}</button>
+      {about !== "sky" && <Levels about={about} couture={couture} subject={s.subject} data={{ numbers: Object.fromEntries(s.main.map((m) => [m.label, `${m.n} ${m.title}`])), facts }} show={cfg} gates={gates} app={app} path={`${there[couture ? 1 : 0]}${couture ? "#sheet" : classicAt}`} />}
+      <div className="mt-14 flex flex-wrap gap-3"><button type="button" disabled={busy} onClick={() => void pdf()} className={ROOM_GHOST}><Icon name="journal" className="h-4 w-4" />{t(busy ? "pdfBusy" : "pdf")}</button>{chart && <OnePage chart={chart} sheet={s} who={who} />}</div>
       <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-white/65">{t("foot")}</p>
       </>}
     </article>

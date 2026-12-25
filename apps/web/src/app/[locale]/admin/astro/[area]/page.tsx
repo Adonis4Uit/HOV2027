@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { HubHead, HubNote, HubPages, HubSwitches, SignSymbols } from "@/components/admin/AstroHub";
 import { FeaturesEditor } from "@/components/admin/FeaturesEditor";
 import { InteractiveManager } from "@/components/admin/InteractiveManager";
+import { LoreEditor } from "@/components/admin/LoreEditor";
 import { MediaManager } from "@/components/admin/MediaManager";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { OracleEditor } from "@/components/admin/OracleEditor";
+import { SheetRoomsEditor } from "@/components/admin/SheetRoomsEditor";
 import { PageHead } from "@/components/admin/ui";
 import { VenusTraitsEditor } from "@/components/admin/VenusTraitsEditor";
 import { Link } from "@/i18n/navigation";
@@ -33,16 +35,17 @@ export default async function AdminAstroArea({ params, searchParams }: { params:
   if (!allowed("astro")) return <NoAccess text={d.common.noAccess} />;
   const L = (["pl", "en", "it"].includes(locale) ? locale : "en") as "pl" | "en" | "it", { t, tab: sub } = await searchParams;
   const can = Object.keys(ACCESS).filter((k) => allowed(k)), has = (...k: string[]) => k.some((x) => can.includes(x));
-  const OK: Record<HubTab, boolean> = { set: a.id === "astrology" ? has("venustraits", "sections") : has("oracle"), on: has("options", "sections", "plus", "lab"), "3d": has("interactive"), pages: true, media: has("media") };
+  const OK: Record<HubTab, boolean> = { set: a.id === "astrology" ? has("venustraits", "sections", "oracle") : has("oracle"), on: has("options", "sections", "plus", "lab"), "3d": has("interactive"), pages: true, media: has("media") };
   const tabs = HUB_TABS.filter((k) => OK[k]), tab = tabs.find((k) => k === t) ?? tabs[0]!;
 
   let body: React.ReactNode = null;
   if (tab === "set" && a.id === "astrology") {
-    const list = a.settings.filter((x) => can.includes(x.tab === "palette" ? "venustraits" : "sections")), on = list.find((x) => x.tab === sub) ?? list[0]!, [s, { signs }] = await Promise.all([getSettings(), signNames()]);
+    const list = a.settings.filter((x) => can.includes(x.tab === "palette" ? "venustraits" : x.tab === "symbols" ? "sections" : "oracle")), on = list.find((x) => x.tab === sub) ?? list[0]!, [s, { signs }] = await Promise.all([getSettings(), signNames()]);
+    const lore = on.tab === "lore" ? Object.fromEntries(((await supabase.from("site_content").select("key, value").like("key", "skylore.%")).data ?? []).map((r) => [r.key, r.value as Record<string, unknown>])) : {};
     body = (
       <>
         <nav className="mb-5 flex flex-wrap gap-2">{list.map((x) => <Link key={x.tab} href={`/admin/astro/astrology?t=set&tab=${x.tab}`} aria-current={x === on ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-4 text-[15px]", x === on ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{x.name[L]}</Link>)}</nav>
-        {on.tab === "palette" ? <VenusTraitsEditor initial={s.venusTraits} signs={signs} /> : <SignSymbols value={s.zodiacStyle} />}
+        {on.tab === "palette" ? <VenusTraitsEditor initial={s.venusTraits} signs={signs} /> : on.tab === "symbols" ? <SignSymbols value={s.zodiacStyle} /> : on.tab === "sheets" ? <SheetRoomsEditor initial={s.readingRooms} about={["sky"]} /> : <LoreEditor sky patches={lore} signs={signs} />}
       </>
     );
   } else if (tab === "set") {

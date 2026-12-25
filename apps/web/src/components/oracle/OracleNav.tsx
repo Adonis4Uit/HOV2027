@@ -10,6 +10,8 @@ import { getSettings } from "@/lib/settings";
 /** The astrology and oracle tools, in the order a visitor discovers them. Shared by the menu groups and the strip. */
 export const ORACLE_TOOLS: { href: string; key: string; icon: IconName }[] = [
   { href: "/astrology", key: "astrology", icon: "star" },
+  { href: "/astrology/chart", key: "birthChart", icon: "star" },
+  { href: "/astrology/chart/couture", key: "chartCouture", icon: "venus" },
   { href: "/horoscope", key: "horoscope", icon: "moon" },
   { href: "/astrology/planets", key: "planets", icon: "sun" },
   { href: "/astrology/houses", key: "houses", icon: "globe" },
