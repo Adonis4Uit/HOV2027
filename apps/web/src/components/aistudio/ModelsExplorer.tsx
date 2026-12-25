@@ -45,7 +45,7 @@ export function ModelsExplorer() {
       </div>
       <p className="text-xs text-black/55 dark:text-white/55">{t.help}</p>
       {kind === "text" && (
-        <div className="flex gap-2 overflow-x-auto pb-1">
+        <div className="hov-tabs flex gap-2 overflow-x-auto pb-1">
           {AI_PROVIDERS.map((x) => (
             <button key={x.k} type="button" onClick={() => loadText(x.k)} className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs whitespace-nowrap ${p === x.k ? "bg-[#17151A] text-white dark:bg-white dark:text-[#1c1424]" : "border border-black/15 dark:border-white/15"}`}>
               <span className={`h-2 w-2 rounded-full ${prov[x.k]?.ready ? "bg-emerald-400" : "bg-black/25 dark:bg-white/25"}`} />{x.name}

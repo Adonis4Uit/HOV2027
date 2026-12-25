@@ -18,7 +18,7 @@ export function DockPreview({ locale }: { locale: string }) {
     return () => window.removeEventListener("hov-saved", on);
   }, []);
   return (
-    <aside className="xl:sticky xl:top-6 xl:self-start">
+    <aside className="xl:sticky xl:top-[calc(var(--admin-top,0px)+1.5rem)] xl:self-start">
       <DevicePreview src={`/${locale}?dock=open`} title={t.title} locale={locale} initial="phone" reloadKey={k} note={t.note} />
     </aside>
   );

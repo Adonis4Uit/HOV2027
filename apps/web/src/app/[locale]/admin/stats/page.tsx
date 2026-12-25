@@ -1,9 +1,11 @@
 import { setRequestLocale } from "next-intl/server";
 import { MiniChart } from "@/components/admin/MiniChart";
+import { SaleSources } from "@/components/admin/SaleSources";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { StatsSwitch } from "@/components/admin/StatsSwitch";
 import { Card, PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
+import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 type Row = { day: string; kind: string; key: string; n: number };
@@ -25,6 +27,8 @@ export default async function AdminStats({ params, searchParams }: { params: Pro
     supabase.from("site_stats").select("day, kind, key, n").gte("day", since).limit(20000),
     supabase.from("site_settings").select("value").eq("key", "analytics").maybeSingle(),
   ]);
+  const set = await getSettings(), src = set.features.saleSource !== false && allowed("orders") ? await supabase.from("orders").select("id, total, currency, order_sources(data)" as "*").gte("created_at", since).neq("status", "cancelled").limit(5000) : null;
+  const sales = (src?.data ?? []) as unknown as { total: number; currency: string; order_sources: { data: unknown } | { data: unknown }[] | null }[];
   const rows = (data ?? []) as Row[];
   const sum = (kind: string) => {
     const m = new Map<string, number>();
@@ -73,6 +77,7 @@ export default async function AdminStats({ params, searchParams }: { params: Pro
         {allowed("settings") && <span className="ml-auto"><StatsSwitch initial={enabled} label={t.on} saved={t.saved} /></span>}
       </div>
       <Card><MiniChart data={series} labels={{ orders: t.views, users: t.visits }} /></Card>
+      {src && <div className="mt-6"><SaleSources locale={locale} all={sales.length} orders={sales.flatMap((o) => { const x = Array.isArray(o.order_sources) ? o.order_sources[0] : o.order_sources; return x ? [{ data: x.data, total: Number(o.total) * (o.currency === "EUR" ? set.fx.eur_pln : 1) }] : []; })} /></div>}
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <List items={[...pages].sort((a, b) => b[1] - a[1])} label={t.pages} />
         <List items={pieces} label={t.pieces} />

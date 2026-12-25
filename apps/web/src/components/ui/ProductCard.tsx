@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import type { Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { productImage } from "@/lib/media";
+import { TrialPhoto, TrialTitle } from "@/components/shop/PieceTrial";
 import { Placeholder } from "./Placeholder";
 
 export type ProductCardLabels = {
@@ -68,6 +69,7 @@ export function ProductCard({
                 p.sold && "grayscale-[60%]",
               )}
             />
+            {!p.sold && <TrialPhoto slug={p.slug} className="object-cover transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-[1.05]" />}
           </div>
         ) : (
           <Placeholder tone={p.tone} className="aspect-[3/4]">
@@ -110,7 +112,7 @@ export function ProductCard({
           <p className="truncate text-[11px] tracking-[0.2em] text-muted uppercase">
             {p.era} · {p.origin} · {p.size}
           </p>
-          <h3 className="mt-1 font-display text-lg leading-snug">{p.title}</h3>
+          <h3 className="mt-1 font-display text-lg leading-snug"><TrialTitle slug={p.slug} title={p.title} count /></h3>
         </div>
         <p className={cn("flex flex-col items-end font-mono text-xs whitespace-nowrap", p.sold && "text-muted line-through")}>
           <span className={cn(off > 0 && !p.sold && "font-semibold text-plum dark:text-gold")}>{p.priceEur ? <Price pln={p.price} eur={p.priceEur} /> : price}</span>

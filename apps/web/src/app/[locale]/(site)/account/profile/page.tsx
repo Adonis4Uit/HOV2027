@@ -70,7 +70,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
             <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("placements")}</p>
             <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-stagger>
               {placements.map((x, i) => (
-                <li key={x.k} style={{ ["--i" as string]: i }} className={x.k === "venus" ? "border border-gold/60 bg-gold/[0.06] p-4" : "border border-hairline p-4"}>
+                <li key={x.k} style={{ ["--i" as string]: i }} className={x.k === "venus" ? "rounded-xl border border-gold/60 bg-gold/[0.06] p-4" : "rounded-xl border border-hairline p-4"}>
                   <p className="text-[9px] tracking-[0.24em] text-muted uppercase">{x.label}</p>
                   <p className="mt-2 flex items-center gap-2 font-display text-xl leading-tight">
                     <SignGlyph sign={x.pos!.sign} className="h-5 w-5 text-gold" />
@@ -109,7 +109,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
             ["/matrix?d=" + profile.birth_date, "matrix"],
             ["/numerology?d=" + profile.birth_date, "numerology"],
           ].map(([href, key]) => (
-            <Link key={key} href={href!} className="group border border-hairline p-6 transition-colors hover:border-gold">
+            <Link key={key} href={href!} className="group rounded-2xl border border-hairline p-6 transition-colors hover:border-gold">
               <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t(`links.${key}.kicker`)}</p>
               <p className="mt-3 font-display text-2xl leading-tight">{t(`links.${key}.title`)}</p>
               <p className="mt-6 text-[11px] tracking-[0.24em] uppercase transition-colors group-hover:text-gold">{t("open")} →</p>

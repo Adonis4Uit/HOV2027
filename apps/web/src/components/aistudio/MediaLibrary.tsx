@@ -109,7 +109,7 @@ function Library({ pick, onPick, onReuse, onRef, source = "studio" }: { pick?: {
 
   return (
     <div className="space-y-3">
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" data-lenis-prevent>
+      <div className="hov-tabs -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" data-lenis-prevent>
         {CATS.map((c) => <button key={c} type="button" onClick={() => setCat(c)} className={chip(cat === c)}>{c === "fav" && <Icon name="heart" size={12} className="mr-1 inline-block align-[-2px]" />}{t.cats[c]}</button>)}
         <span className="mx-1 w-px shrink-0 bg-black/10 dark:bg-white/15" />
         {FROM.map((f) => <button key={f} type="button" onClick={() => setFrom(f)} className={chip(from === f)}>{t.from[f]}</button>)}

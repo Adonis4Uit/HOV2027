@@ -16,6 +16,8 @@ import { AreaGate } from "./AreaGate";
 import { PromoRunner } from "./Promo";
 import { SimBanner } from "./SimBanner";
 import { AppLogo } from "./AppLogo";
+import { AppRail } from "./AppRail";
+import { useFeature } from "@/components/ui/SiteUi";
 import { Starfield } from "./Starfield";
 import { SKIN_MAT } from "@/lib/app-skins";
 import { AppSystem } from "./extras/AppSystem";
@@ -59,7 +61,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
   const tabs = brand.tabs.filter((x) => x.on && areas.rules[TAB_AREA[x.key] ?? ""]?.mode !== "hidden");
   const label = (x: AppTab) => say3(x.label, locale) || t(`tabs.${x.key}`);
   const style = { "--app-r": String(look.radius), ...(myFontVars(useMyLook().font) ?? fontVars(look.display, look.body)), ...colorVars(brand.colors) } as CSSProperties;
-  const isAdmin = profile?.role === "admin";
+  const isAdmin = profile?.role === "admin", desk = useFeature("appDesk");
   const center = look.header === "center";
   const premium = brand.premium && (
     <Link href="/hovapp/me#premium" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[color:var(--app-gold)]/50 bg-[color:var(--app-gold)]/10 px-3.5 text-[10px] tracking-[0.18em] max-[374px]:gap-1 max-[374px]:px-2.5 max-[374px]:tracking-[0.1em] whitespace-nowrap text-[color:var(--app-glow)] uppercase">
@@ -86,12 +88,13 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
     <div
       data-theme="dark"
       data-app-skin={current}
+      data-app-desk={desk ? "" : undefined}
       data-app-look={look.design}
       data-app-mat={brand.mat || SKIN_MAT[current] || look.mat}
       data-app-bg={look.bg}
       data-app-rs={look.radius !== 1 ? "" : undefined}
       style={{ ...style, fontFamily: "var(--font-inter-tight), system-ui, sans-serif", ["--hov-x" as string]: "20px", ["--fx-z" as string]: "39" }}
-      className={cn("relative isolate min-h-[100svh] bg-[color:var(--app-bg)] text-[color:var(--app-ink)]", fontClass)}
+      className={cn("relative isolate min-h-[100svh] bg-[color:var(--app-bg)] text-[color:var(--app-ink)]", desk && "lg:pl-64", fontClass)}
     >
       {look.bg === "plain" && <div aria-hidden className="hov-app-plain" />}
       {look.bg === "mesh" && <div aria-hidden className="hov-app-mesh"><i /><i /><i /></div>}
@@ -102,16 +105,17 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       {look.bg === "velvet" && <div aria-hidden className="hov-app-velvet" />}
       {(look.bg === "stars" || look.bg === "aurora") && brand.stars > 0 && <Starfield density={brand.stars} />}
 
+      {desk && <AppRail tabs={tabs.map((x) => ({ href: APP_TAB_HREF[x.key], label: label(x), on: active(APP_TAB_HREF[x.key]), icon: <TabGlyph tab={x} set={look.icons} className="h-5 w-5" /> }))} />}
       <header className={cn("sticky top-0 z-40 pt-[env(safe-area-inset-top)]", look.header === "solid" ? "border-b border-white/10 bg-[color:var(--app-panel)]" : "border-b border-white/5 bg-[color:var(--app-bg)]/70 backdrop-blur-xl")}>
         {center ? (
-          <div className="mx-auto grid h-16 max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4">
+          <div className={cn("mx-auto grid h-16 max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4", desk && "lg:max-w-[1160px] lg:px-8")}>
             <span className="flex min-w-0 items-center gap-2">{premium}</span>
-            <Link href="/hovapp" aria-label={t("name")} className="min-w-0"><AppLogo compact /></Link>
+            <Link href="/hovapp" aria-label={t("name")} className={cn("min-w-0", desk && "lg:invisible")}><AppLogo compact /></Link>
             <span className="flex items-center justify-end gap-2">{more}{adminLink}{me}</span>
           </div>
         ) : (
-          <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-2 px-5">
-            <Link href="/hovapp" aria-label={t("name")} className="min-w-0"><AppLogo /></Link>
+          <div className={cn("mx-auto flex h-16 max-w-3xl items-center justify-between gap-2 px-5", desk && "lg:max-w-[1160px] lg:px-8")}>
+            <Link href="/hovapp" aria-label={t("name")} className={cn("min-w-0", desk && "lg:invisible")}><AppLogo /></Link>
             <div className="flex shrink-0 items-center gap-2">
               {premium}
               {more}
@@ -128,11 +132,11 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       <AppSystem />
       <Suspense fallback={null}><PromoRunner /></Suspense>
 
-      <main key={path} data-enter={brand.fx.enter} data-scrollfx={brand.fx.scroll} className={cn("hov-page mx-auto px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl")}>
+      <main key={path} data-enter={brand.fx.enter} data-scrollfx={brand.fx.scroll} className={cn("hov-page mx-auto px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl", desk && (["/hovapp", "/hovapp/more"].includes(path) ? "lg:max-w-[1160px] lg:px-8" : "lg:max-w-[960px] lg:px-8"), desk && "lg:pb-20")}>
         <AreaGate>{children}</AreaGate>
       </main>
 
-      <Dock tabs={tabs} dock={look.dock} labels={look.labels} iconSet={look.icons} active={active} label={label} name={t("name")} />
+      <div className={desk ? "lg:hidden" : undefined}><Dock tabs={tabs} dock={look.dock} labels={look.labels} iconSet={look.icons} active={active} label={label} name={t("name")} /></div>
       <AppInstall variant="sheet" />
     </div>
   );

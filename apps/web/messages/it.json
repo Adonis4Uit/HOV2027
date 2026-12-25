@@ -3836,7 +3836,12 @@
         "gift_back": "Regalo tornato",
         "club": "Regalo del club",
         "join_in": "Dall'altro tuo account",
-        "join_out": "Spostati nell'altro account"
+        "join_out": "Spostati nell'altro account",
+        "trial": "Giorno di prova",
+        "birthday": "Regalo di compleanno",
+        "invited": "Regalo dell'invito",
+        "invite": "Hai invitato un'amica",
+        "report": "Report"
       },
       "buy": "Stai acquistando",
       "method": {
@@ -4780,7 +4785,8 @@
         "join": "Apri l'app una volta per creare il tuo profilo.",
         "net": "Nessuna connessione: riprova."
       }
-    }
+    },
+    "toSite": "La boutique"
   },
   "Fitting": {
     "metaTitle": "Camerino 3D",
@@ -5823,7 +5829,7 @@
       "exit": "Esci dallo schermo intero",
       "spread": "Doppia pagina",
       "single": "Una pagina",
-      "hint": "Scorri col dito per girare pagina",
+      "hint": "Scorri col dito o con il mouse per girare pagina",
       "issue": "Numero",
       "listen": "Ascolta",
       "stop": "Ferma"
@@ -8576,7 +8582,7 @@
     "globe": {
       "zoomIn": "Ingrandisci",
       "zoomOut": "Rimpicciolisci",
-      "hint": "Giralo con il dito · la luce del Sole di oggi"
+      "hint": "Giralo con il dito o con il mouse · la luce del Sole di oggi"
     },
     "rose": {
       "title": "Il pentagramma di Venere",
@@ -9830,7 +9836,7 @@
     "none": "Adesso è sotto l'orizzonte",
     "now": "Adesso",
     "hours": "Sposta le ore, da 12 ore fa a tra 12 ore",
-    "hint": "Girala con un dito, tocca una città",
+    "hint": "Girala con un dito o con il mouse, tocca una città",
     "high": "sopra l'orizzonte",
     "credit": "Mappa: Solar System Scope, CC BY 4.0"
   },
@@ -9987,7 +9993,7 @@
       "lit": "illuminata: {n}%",
       "play": "Fai scorrere il mese",
       "stop": "Ferma",
-      "hint": "Girala con un dito",
+      "hint": "Girala con un dito o con il mouse",
       "credit": "Mappa: Solar System Scope, CC BY 4.0",
       "moonIn": "Luna in"
     },
@@ -10014,8 +10020,8 @@
     },
     "fabric": {
       "title": "Tocca i tessuti",
-      "lead": "Passa il dito: la seta scappa, il denim resiste, le perline pesano. Ogni tessuto si muove a modo suo.",
-      "hint": "muovilo con il dito",
+      "lead": "Passa il dito o il mouse: la seta scappa, il denim resiste, le perline pesano. Ogni tessuto si muove a modo suo.",
+      "hint": "muovilo con il dito o con il mouse",
       "touch": "Tocca il tessuto",
       "close": "Chiudi il tessuto"
     },
@@ -10050,7 +10056,7 @@
     "medal": {
       "won": "Tua",
       "locked": "Da conquistare",
-      "turn": "Girala con un dito",
+      "turn": "Girala con un dito o con il mouse",
       "new": "Nuovo badge"
     }
   },
@@ -10061,7 +10067,7 @@
     "mixes": "Abbinamenti pronti",
     "mixesHint": "Base, struttura, accento: tre colori per un look.",
     "fabrics": "Tessuti",
-    "fabricsHint": "Passa il dito per vedere la luce. 3D appende il tessuto qui sotto, ↻ gira la carta.",
+    "fabricsHint": "Passa il dito o il mouse per vedere la luce. 3D appende il tessuto qui sotto, ↻ gira la carta.",
     "silhouette": "Silhouette",
     "copied": "Copiato",
     "turn": "gira",
@@ -10070,7 +10076,7 @@
     "season": "Quando",
     "keep": "Cura",
     "stage": "Guardalo muoversi in 3D",
-    "stageHint": "passa il dito sul tessuto",
+    "stageHint": "passa il dito o il mouse sul tessuto",
     "close": "Chiudi",
     "shop": "Capi per questa Venere",
     "full": "Pagina completa: Venere in {sign}",
@@ -10491,7 +10497,7 @@
   "Constellation": {
     "kicker": "Il cielo del tuo segno",
     "title": "La costellazione: {sign}",
-    "lead": "Passa il dito sulle stelle: un filo d'oro le unisce. Sono stelle vere, ognuna al suo posto nel cielo.",
+    "lead": "Passa il dito o il mouse sulle stelle: un filo d'oro le unisce. Sono stelle vere, ognuna al suo posto nel cielo.",
     "draw": "Disegnala per me",
     "again": "Ancora una volta",
     "done": "Fatto: tutta la costellazione è accesa.",
@@ -10575,14 +10581,14 @@
     "play": "Avvia l'anno",
     "stop": "Ferma",
     "slider": "Giorno dell'anno",
-    "note": "Distanze e grandezze non sono in scala. Si gira con il dito."
+    "note": "Distanze e grandezze non sono in scala. Si gira con il dito o con il mouse."
   },
   "AstralClock": {
     "title": "L'orologio del cielo",
     "lead": "Al centro la tua ora, sul bordo i dodici segni con il Sole e la Luna dove sono adesso.",
     "sun": "Sole in {at}",
     "moon": "Luna in {at}",
-    "hint": "Si gira con il dito. La Luna cambia segno circa ogni due giorni e mezzo."
+    "hint": "Si gira con il dito o con il mouse. La Luna cambia segno circa ogni due giorni e mezzo."
   },
   "HouseRooms": {
     "title": "La casa a dodici stanze",
@@ -10592,7 +10598,7 @@
     "house": "Casa",
     "empty": "La stanza è vuota: qui comanda il segno.",
     "open": "Entra in questa casa",
-    "hint": "Giri la casa con il dito. Con un segno, o con il profilo e l'ora di nascita, le stanze sono le tue."
+    "hint": "Giri la casa con il dito o con il mouse. Con un segno, o con il profilo e l'ora di nascita, le stanze sono le tue."
   },
   "Scenes2": {
     "gift": {
@@ -10674,7 +10680,7 @@
     "quiet": "Silenzio",
     "town": "Città",
     "none": "Adesso nessun pianeta è sopra l'orizzonte.",
-    "hint": "Muovi il dito per guardarti intorno. Tocca un pianeta qui sotto e la cupola si gira verso di lui.",
+    "hint": "Muovi il dito o il mouse per guardarti intorno. Tocca un pianeta qui sotto e la cupola si gira verso di lui.",
     "noGl": "Questo browser non mostra le scene 3D.",
     "dir": {
       "N": "nord",
@@ -11542,7 +11548,7 @@
   "Kaleidoscope": {
     "kicker": "Vetro e specchi",
     "title": "Il caleidoscopio: {sign}",
-    "lead": "I colori di questa Venere girano fra gli specchi. Muovi il dito e, quando trovi la tua immagine, salvala come sfondo del telefono.",
+    "lead": "I colori di questa Venere girano fra gli specchi. Muovi il dito o il mouse e, quando trovi la tua immagine, salvala come sfondo del telefono.",
     "alt": "Un caleidoscopio con i colori di {sign}",
     "mirrors": "Specchi",
     "save": "Salva come sfondo"
@@ -11852,14 +11858,14 @@
         "d": "Saluti quello che è finito e fai spazio. Regala i vestiti che non ti somigliano più."
       }
     },
-    "tap": "Tocca un gradino o gira la scala con il dito"
+    "tap": "Tocca un gradino o gira la scala con il dito o con il mouse"
   },
   "CardDome": {
     "title": "La sala delle 78 carte",
     "lead": "Entri in una sala rotonda con tutto il mazzo intorno. Gira lo sguardo e tocca la carta che ti chiama.",
     "enter": "Entra nella sala",
     "wait": "Dispongo le carte…",
-    "hint": "Muovi il dito per guardarti intorno",
+    "hint": "Muovi il dito o il mouse per guardarti intorno",
     "chance": "Lascia scegliere al caso",
     "back": "Rimettila a posto",
     "prev": "Carta precedente",
@@ -11946,7 +11952,7 @@
   },
   "Loom": {
     "title": "Il telaio",
-    "lead": "I fili da vicinissimo. Scegli un tessuto, guarda come nasce e muovi il dito per vedere la luce.",
+    "lead": "I fili da vicinissimo. Scegli un tessuto, guarda come nasce e muovi il dito o il mouse per vedere la luce.",
     "again": "Tessilo di nuovo",
     "k": {
       "silk": {
@@ -12216,7 +12222,7 @@
   },
   "Labyrinth": {
     "title": "Il labirinto",
-    "lead": "Pensa a una domanda e guida la luce con il dito. La strada è una sola, non ci si perde. Al centro ti aspetta una frase.",
+    "lead": "Pensa a una domanda e guida la luce con il dito o con il mouse. La strada è una sola, non ci si perde. Al centro ti aspetta una frase.",
     "walk": "Fai camminare la luce",
     "pause": "Ferma",
     "restart": "Dall'inizio",
@@ -12449,7 +12455,7 @@
   },
   "PaletteFan": {
     "title": "Il ventaglio dei dodici segni",
-    "lead": "Dodici stecche, dodici palette. Aprilo con un dito e scegli un segno.",
+    "lead": "Dodici stecche, dodici palette. Aprilo con un dito o con il mouse e scegli un segno.",
     "tap": "Tocca una stecca per vedere i suoi colori.",
     "more": "Vedi il segno"
   },
@@ -12595,7 +12601,7 @@
   },
   "MatrixTree": {
     "title": "L'albero della tua matrice",
-    "lead": "A sinistra i rami del padre, a destra quelli della madre, al centro ci sei tu. Tocca una carta per sentire che cosa porta. L'albero si gira con il dito.",
+    "lead": "A sinistra i rami del padre, a destra quelli della madre, al centro ci sei tu. Tocca una carta per sentire che cosa porta. L'albero si gira con il dito o con il mouse.",
     "date": "Data di nascita",
     "empty": "Scrivi la data di nascita e l'albero metterà le foglie.",
     "careful": "Attenzione:",
@@ -12629,7 +12635,7 @@
   },
   "FabricGlobe": {
     "title": "La via dei tessuti",
-    "lead": "Da dove arrivano i grandi tessuti, fino a Varsavia. Scegline uno e gira il globo con il dito.",
+    "lead": "Da dove arrivano i grandi tessuti, fino a Varsavia. Scegline uno e gira il globo con il dito o con il mouse.",
     "pick": "Scegli un tessuto",
     "w": {
       "silk": {
@@ -12696,7 +12702,7 @@
     "coloursText": "Tre toni che stanno sempre bene insieme. Parti da uno e aggiungi gli altri due negli accessori.",
     "cover": "Apri il libro",
     "coverText": "Sette scene di carta che si alzano tra le pagine.",
-    "swipe": "Gira la pagina con il dito",
+    "swipe": "Gira la pagina con il dito o con il mouse",
     "auto": "Racconta tutta la storia",
     "stop": "Ferma"
   },

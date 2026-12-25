@@ -301,7 +301,7 @@ function AgeLine({ m, date, onPick }: { m: ProMatrix; date: string; onPick: (n: 
         <div className="border border-gold/60 bg-gold/5 p-4"><p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("ageNow", { age })}</p><p className="mt-1 font-display text-3xl">{now.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${now.n}.light`)}</p></div>
         <div className="border border-hairline p-4"><p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("ageNext", { age: Math.ceil(next.age) })}</p><p className="mt-1 font-display text-3xl">{next.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${next.n}.light`)}</p></div>
       </div>
-      <div ref={box} className="relative hov-bleed hov-x overflow-x-auto pb-3 [scrollbar-width:thin]">
+      <div ref={box} className="relative hov-bleed hov-x overflow-x-auto pb-3">
         <ol className="flex w-max gap-1.5">
           {line.map((p) => {
             const cur = p === now;

@@ -46,7 +46,7 @@ export function SavedCharts({ charts, signNames, cityOf }: { charts: SavedChart[
               <ChartForm initial={c} city={cityOf[c.id] ?? null} onDone={() => setEditing(null)} />
             </li>
           ) : (
-            <li key={c.id} className="group relative overflow-hidden border border-hairline p-5 transition-colors hover:border-gold">
+            <li key={c.id} className="group relative overflow-hidden rounded-2xl border border-hairline p-5 transition-colors hover:border-gold">
               {c.venus_sign && <SignGlyph sign={c.venus_sign as Sign} variant="emblem" className="pointer-events-none absolute -top-4 -right-4 h-28 w-28 opacity-25 transition duration-700 group-hover:rotate-12 group-hover:opacity-50" />}
               <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t(`relations.${(RELATIONS as readonly string[]).includes(c.relation) ? c.relation : "other"}`)}</p>
               <p className="mt-2 font-display text-2xl leading-tight">{c.label}</p>

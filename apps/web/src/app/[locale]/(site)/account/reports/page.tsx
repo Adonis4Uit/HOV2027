@@ -31,7 +31,7 @@ export default async function MyReports({ params }: { params: Promise<{ locale: 
         const p = g.products[r.product];
         return (
           <li key={r.id}>
-            <Link href={`/account/reports/${r.id}`} className="group flex items-center justify-between gap-4 border border-hairline p-4 transition-colors hover:border-gold sm:p-5">
+            <Link href={`/account/reports/${r.id}`} className="group flex items-center justify-between gap-4 rounded-xl border border-hairline p-4 transition-colors hover:border-gold sm:p-5">
               <div className="flex min-w-0 items-center gap-4">
                 {p?.icon ? (
                   // eslint-disable-next-line @next/next/no-img-element

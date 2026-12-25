@@ -218,7 +218,7 @@ export function HovAppManager({ initial, savedLabel, errorLabel, fontClass, inAp
 
   return (
     <div className="space-y-6">
-      <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+      <div className="hov-tabs -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
         {TABS.map((k) => (
           <button key={k} type="button" onClick={() => (k === "ai" && !aiPanel ? router.push("/admin/hovapp?tab=ai") : setTab(k))} className={cn("h-10 shrink-0 rounded-full border px-4 text-[13px] transition", tab === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-[#111014]" : "border-black/10 hover:bg-black/[0.04] dark:border-white/15 dark:hover:bg-white/5")}>
             {t.tabs[k]}

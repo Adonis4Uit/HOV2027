@@ -62,7 +62,7 @@ export function ArticleEditor({ initial, d }: { initial: ArticleInput; d: AdminD
           </div>
         )}
       </Card>
-      <div className="space-y-4 xl:sticky xl:top-6 xl:self-start">
+      <div className="space-y-4 xl:sticky xl:top-[calc(var(--admin-top,0px)+1.5rem)] xl:self-start">
         <Card>
           <div className="space-y-5">
             <Field label={f.cover}>

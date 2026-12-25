@@ -115,7 +115,7 @@ export function PassportCard({
           ].map(([k, v], i) => (
             <div key={k} className={i === 0 ? "col-span-2 min-w-0 sm:col-span-1" : "min-w-0"}>
               <dt className="font-mono text-[9px] tracking-[0.28em] text-[#EDE6DA]/45 uppercase">{k}</dt>
-              <dd className="mt-1 truncate font-mono text-[13px]">{v}</dd>
+              <dd className="mt-1 font-mono leading-snug text-[13px]">{v}</dd>
             </div>
           ))}
         </dl>

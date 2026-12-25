@@ -107,7 +107,7 @@ export function AdminCommand({ sections, nav, icons, lang, dark, compact, keys =
       ) : (
       <button type="button" onClick={() => setOpen(true)} className={cn("flex h-10 w-full max-w-md items-center gap-2 rounded-full border px-4 text-left text-xs", dark ? "border-white/10 bg-white/5 text-white/55 hover:bg-white/10" : "border-black/10 bg-white text-black/55 hover:border-black/25 dark:border-white/10 dark:bg-white/5 dark:text-white/55")}>
         <Icon name="search" className="h-4 w-4" />
-        <span className="flex-1 truncate">{t.open}</span>
+        <span className="flex-1 truncate">{t.open.split(" (")[0]}<span className="hidden [@media(hover:hover)]:inline"> (Ctrl K)</span></span>
       </button>
       )}
       {/* On the page itself (not inside the menu that opened it): the whole screen on a phone, a window on a computer. */}

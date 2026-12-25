@@ -157,7 +157,7 @@ export function ProductsTable({ rows: initial, d, ai = false }: { /** The role m
       </div>
 
       {sel.size > 0 ? (
-        <div className="sticky top-2 z-20 space-y-2 rounded-xl bg-[#17151A] p-3 text-sm text-white shadow-xl dark:bg-[#2A272E]">
+        <div className="sticky top-[calc(var(--admin-top,0px)+0.5rem)] z-20 space-y-2 rounded-xl bg-[#17151A] p-3 text-sm text-white shadow-xl dark:bg-[#2A272E]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2 font-medium">{sel.size} {x.selected}</span>
             <select

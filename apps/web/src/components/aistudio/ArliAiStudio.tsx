@@ -370,7 +370,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
       </div>
       {arliOff && <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs break-words">{t.off}</p>}
 
-      <div className="flex gap-1.5 overflow-x-auto pb-1">
+      <div className="hov-tabs flex gap-1.5 overflow-x-auto pb-1">
         {(["txt", "img", "inp", "up", "q"] as Mode[]).map((m) => (
           <button key={m} type="button" onClick={() => setMode(m)} className={pill(mode === m)}>{t.modes[m]}{m === "q" && queue.length ? ` · ${queue.length}` : ""}</button>
         ))}
@@ -387,7 +387,7 @@ export function ArliAiStudio({ ai, seed: seedPrompt }: { ai: AiSettings; seed?: 
               </div>
               {showOthers && <ProviderFilter counts={counts} value={mp} onChange={setMp} className="mt-2" />}
               <input value={mq} onChange={(e) => setMq(e.target.value)} placeholder={t.search} className={field} />
-              <div className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
+              <div className="hov-tabs mt-2 flex gap-1.5 overflow-x-auto pb-1">
                 {CATS.filter((c) => c !== "other" || showOthers).map((c) => <button key={c} type="button" onClick={() => setMc(c)} className={pill(mc === c)}>{t.cats[c]}</button>)}
               </div>
               <div className="mt-2 max-h-72 space-y-1 overflow-y-auto pr-1">

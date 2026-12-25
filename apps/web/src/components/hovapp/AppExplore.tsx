@@ -147,7 +147,7 @@ export function AppHubView() {
       </label>
       {found ? (
         found.length ? (
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">{found.map((x) => <AppTile key={x.key} href={x.href} icon={x.icon} title={x.title} text={x.text} external={x.site} badge={x.badge} />)}</div>
+          <div className="hov-app-tiles grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">{found.map((x) => <AppTile key={x.key} href={x.href} icon={x.icon} title={x.title} text={x.text} external={x.site} badge={x.badge} />)}</div>
         ) : (
           <p className="py-10 text-center text-sm text-[color:var(--app-ink)]/55">{t("none")}</p>
         )
@@ -184,7 +184,7 @@ export function AppHubView() {
                     <span className="block text-[11.5px] leading-snug text-[color:var(--app-ink)]/62">{t(`cats.${c.key}.s`)}</span>
                   </span>
                 </div>
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                <div className="hov-app-tiles grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
                   {list.map((x, i) => <AppTile key={x.key} href={x.href} icon={x.icon} title={x.title} text={x.text} external={x.site} badge={x.badge} style={{ animation: `hov-app-in .5s ${i * 40}ms backwards` }} />)}
                 </div>
               </section>

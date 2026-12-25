@@ -69,7 +69,7 @@ export function TwoCards() {
         </article>
       </div>
       <p className="mt-8 text-[14px]">{t("pick", { w: t(slot === 0 ? "first" : "second").toLowerCase() })}</p>
-      <ul ref={strip} aria-label={t("strip")} className="relative mt-3 flex gap-2 overflow-x-auto pb-3 [scrollbar-width:thin]">
+      <ul ref={strip} aria-label={t("strip")} className="relative mt-3 flex gap-2 overflow-x-auto pb-3">
         {arcana.map((x) => (
           <li key={x.n} className="w-[66px] shrink-0">
             <button type="button" onClick={() => put(x.n)} aria-label={x.title[lang]} aria-pressed={pair[slot] === x.n} className="block w-full">

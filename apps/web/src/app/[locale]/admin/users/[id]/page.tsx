@@ -3,6 +3,7 @@ import type { Sign } from "@hov/astro/zodiac";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { normalizeReplies } from "@/lib/reply-templates";
+import { LearnReply } from "@/components/admin/LearnReply";
 import { ReplyBox } from "@/components/admin/ReplyBox";
 import { Reminders } from "@/components/admin/Reminders";
 import { MORE_TEXT } from "@/lib/admin-more-text";
@@ -13,6 +14,7 @@ import { Card, PageHead } from "@/components/admin/ui";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
+import { getSettings } from "@/lib/settings";
 
 const L = {
   pl: { back: "Użytkownicy", profile: "Profil", astro: "Profil astralny", orders: "Zamówienia", readings: "Odczyty", charts: "Zapisane daty", referral: "Polecenia", spent: "Wydane", avg: "Średnie zamówienie", joined: "Dołączyła", lang: "Język", phone: "Telefon", newsletter: "Newsletter", address: "Adres", none: "Brak", code: "Kod polecający", friends: "Polecone osoby", referredBy: "Polecona przez", notes: "Notatki zespołu", save: "Zapisz", placeholder: "Rozmiary, preferencje, rozmowy, przymiarki… (widoczne tylko dla zespołu)", tags: "Tagi", mail: "Napisz e-mail", wishlist: "Ulubione", discount: "rabat", acc: "Konto", paused: "Wstrzymane", active: "Aktywne", pause: "Wstrzymaj", restore: "Przywróć", reason: "Powód (tylko dla zespołu)", nlSwitch: "Zapisana do newslettera", saved: "Zapisano", help: "Wstrzymane konto nie może zamawiać rzeczy ani czytań i widzi komunikat po zalogowaniu." },
@@ -49,6 +51,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
   const pln = new Intl.NumberFormat(locale, { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
   const date = (s: string) => new Date(s).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
   const sign = (s: string | null) => (s ? <span className="inline-flex items-center gap-1.5"><Icon name={ZODIAC_ICONS[s as Sign]} className="h-4 w-4 text-[#B08D57]" />{ts(s as Sign)}</span> : <span className="text-black/40">—</span>);
+  const learn = !!p.email && (await getSettings()).features.replyMemory !== false;
   const addr = (p.address ?? {}) as Record<string, string>;
 
   return (
@@ -135,6 +138,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
               <div className="flex justify-between gap-3"><dt className="text-black/50">✦</dt><dd className="font-mono text-xs">{p.birth_date ?? "—"} {p.birth_time ? String(p.birth_time).slice(0, 5) : ""} {p.birth_city_name ?? ""}</dd></div>
             </dl>
           </Card>
+          {learn && <Card title={({ pl: "Napisz w trzech słowach", it: "Scrivi con tre parole" } as Record<string, string>)[locale] ?? "Write with three words"}><LearnReply source={`client-${id.slice(0, 8)}`} email={p.email ?? ""} name={(p.full_name ?? "").trim().split(" ")[0] ?? ""} lang={p.locale ?? "pl"} /></Card>}
           {p.email && <ReplyBox initial={normalizeReplies(rt?.value)} email={p.email} lang={p.locale ?? "pl"} canEdit={role === "admin"} vars={{ name: (p.full_name ?? "").trim().split(" ")[0] ?? "" }} />}
           <Card title={t.profile}>
             <dl className="space-y-2 text-sm">

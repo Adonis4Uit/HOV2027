@@ -2,6 +2,7 @@ import { pieceMissing } from "@/lib/piece-i18n";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { ChangesLog, type LogLine } from "@/components/admin/ChangesLog";
 import { Reminders } from "@/components/admin/Reminders";
+import { type CheckRow, MorningCheck } from "@/components/admin/MorningCheck";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { Card, PageHead } from "@/components/admin/ui";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -25,6 +26,7 @@ type Health = {
 type Light = "ok" | "look" | "bad";
 const STILL = { pl: "rzeczy, których nikt nie ogląda", en: "pieces nobody looks at", it: "capi che nessuno guarda" };
 const STALE = { pl: "tłumaczenia do sprawdzenia", en: "translations to review", it: "traduzioni da rivedere" };
+const MORNING = { pl: ["Poranna kontrola", "Co noc strona sama sprawdza, czy wszystko działa."], en: ["Morning check", "Every night the site tries by itself whether everything works."], it: ["Controllo del mattino", "Ogni notte il sito prova da solo se funziona tutto."] };
 const GB = 1024 ** 3, FREE_FILES = GB, FREE_DB = 500 * 1024 ** 2;
 
 /** Admin › Today: what waits for the team, the log of the changes with «undo», the health of the site. */
@@ -33,19 +35,24 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
   setRequestLocale(locale);
   const { supabase, role, d, allowed } = await getAdmin();
   if (!allowed("today")) return <NoAccess text={d.common.noAccess} />;
-  const t = TODAY_TEXT[locale as "it"] ?? TODAY_TEXT.en, boss = role === "admin", more = MORE_TEXT[locale] ?? MORE_TEXT.en!;
-  const q = (await searchParams).tab, tab = boss && (q === "log" || q === "health" || q === "content") ? q : "todo";
+  const t = TODAY_TEXT[locale as "it"] ?? TODAY_TEXT.en, boss = role === "admin", more = MORE_TEXT[locale] ?? MORE_TEXT.en!, morn = MORNING[locale as "it"] ?? MORNING.en;
+  const q = (await searchParams).tab, tab = boss && (q === "log" || q === "health" || q === "content" || q === "morning") ? q : "todo";
   return (
     <>
-      <PageHead title={t.title} lead={tab === "content" ? more.lead : t.lead[tab]} />
+      <PageHead title={t.title} lead={tab === "content" ? more.lead : tab === "morning" ? morn[1] : t.lead[tab]} />
       {boss && (
         <nav aria-label={t.title} className="mb-6 flex flex-wrap gap-2">
-          {(["todo", "content", "log", "health"] as const).map((k) => <Link key={k} href={k === "todo" ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{k === "content" ? more.tab : t.tabs[k]}</Link>)}
+          {(["todo", "morning", "content", "log", "health"] as const).map((k) => <Link key={k} href={k === "todo" ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#B08D57] bg-[#B08D57]/15" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{k === "content" ? more.tab : k === "morning" ? morn[0] : t.tabs[k]}</Link>)}
         </nav>
       )}
-      {tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : tab === "content" ? <Content /> : <State />}
+      {tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : tab === "content" ? <Content /> : tab === "morning" ? <Morning /> : <State />}
     </>
   );
+
+  async function Morning() {
+    const [{ data }, s] = await Promise.all([supabase.from("site_checks" as never).select("id, started_at, done_at, bad, results").order("id", { ascending: false }).limit(31), getSettings()]);
+    return <MorningCheck rows={(data ?? []) as unknown as CheckRow[]} on={s.features.morningCheck !== false} />;
+  }
 
   async function Todo() {
     const [{ data: td }, settings, { data: prod }, { data: arts }, { data: auc }, tw, tb, tin, fmt] = await Promise.all([

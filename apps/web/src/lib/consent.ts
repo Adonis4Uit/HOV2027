@@ -43,7 +43,7 @@ export function saveConsent(choice: Record<OptionalCat, boolean>, months: number
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${CONSENT_COOKIE}=${encodeURIComponent(consentValue(c))}; Path=/; Max-Age=${Math.round(months * 30.44 * 86400)}; SameSite=Lax${secure}`;
   const kill = (n: string) => { document.cookie = `${n}=; Path=/; Max-Age=0; SameSite=Lax`; };
-  if (!c.a) { kill("hov_ab"); try { localStorage.removeItem("hov.seen"); sessionStorage.removeItem("hov.seen"); } catch {} }
+  if (!c.a) { kill("hov_ab"); try { localStorage.removeItem("hov.seen"); sessionStorage.removeItem("hov.seen"); localStorage.removeItem("hov.from"); } catch {} }
   if (!c.p) { kill("hov_cc"); try { localStorage.removeItem("hov.visit"); localStorage.removeItem("hov.trail"); } catch {} }
   emit();
   window.dispatchEvent(new CustomEvent("hov:consent", { detail: c }));

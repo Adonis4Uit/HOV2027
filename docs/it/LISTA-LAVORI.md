@@ -93,11 +93,11 @@
   - [x] 4 · Cliente: C29, C30, C31, C33, C34
   - [x] 5 · Negozio e sito: C2, C4, C40, C41, C44
   - [x] 6 · Journal: C36, C37, C38
-  - [ ] 7 · Pannello: C45, C46, C47, C48, C49, C50
+  - [x] 7 · Pannello: C45, C46, C47, C48, C49, C50
 - [x] N57. (25/12 ore 12:21; fatto il 25/12) **Sole + Ascendente**: ha mandato 12 screenshot di Gemini sulla combinazione del suo segno con l'ascendente («sono tutte vere») e chiede di ampliare la conoscenza del sito «per tutti i segni e combinazioni vari con ascendenti». Da fare: le 144 combinazioni Sole × Ascendente (carattere, empatia, amore, forza, sfida), decade di nascita (inizio, metà, fine del segno), quanto pesa l'ascendente con l'età, e il tutto corretto con Luna, Venere e pianeti veri. Sito, HOV APP, tre lingue, pagine per ogni coppia, testi modificabili.
 - [x] N58. (25/12 ore 13:41; fatto il 25/12) **Menu a tendina di Astrologia schiacciato sul computer** (screenshot): due colonne nella larghezza di una. Ora ogni voce lunga ha la sua colonna intera.
 - [x] N58b. (25/12 ore 13:45; fatto il 25/12) **Menu della pagina profilo sul computer**: via la barra di scorrimento grigia; scheda con i gruppi che si aprono uno alla volta.
-- [ ] N59. (25/12 ore 13:48) **Desktop perfetto ovunque**: ricontrollare tutte le pagine e tutti i menu del sito, della HOV APP e del pannello in versione desktop (poi tablet e telefono, touch e mouse), correggere e aggiungere quello che serve per ogni tipo di schermo.
+- [ ] N59. (25/12 ore 13:48) **Desktop perfetto ovunque**: ricontrollare tutte le pagine e tutti i menu del sito, della HOV APP e del pannello in versione desktop (poi tablet e telefono, touch e mouse), correggere e aggiungere quello che serve per ogni tipo di schermo. **Fatto finora:** pannello (barra in alto, menu a gruppi), HOV APP (menu di lato, due colonne), account (schede tutte uguali), varie pagine del sito. **In corso:** resto delle pagine, poi 1280/1680/1920, tablet e telefono.
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 

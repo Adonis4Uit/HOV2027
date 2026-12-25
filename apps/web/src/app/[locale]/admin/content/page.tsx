@@ -31,7 +31,7 @@ export default async function AdminContent({ params, searchParams }: { params: P
   const review = (await getSettings()).features.staleTexts !== false, now = tab === "search" ? 1 : tab === "stale" && review ? 2 : 0;
   const { data: left } = review ? await supabase.rpc("stale_texts" as never) : { data: null }, rows = (left ?? []) as unknown as StaleRow[];
   const bar = (
-    <nav className="mb-6 flex gap-1 overflow-x-auto">
+    <nav className="hov-tabs mb-6 flex gap-1 overflow-x-auto">
       {names.slice(0, review ? 3 : 2).map((n, i) => <Link key={n} href={["/admin/content", "/admin/content?tab=search", "/admin/content?tab=stale"][i]!} aria-current={now === i ? "page" : undefined} className={cn("inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm transition", now === i ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>{n}{i === 2 && rows.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#B08D57] px-1.5 font-mono text-[11px] text-white">{rows.length}</span>}</Link>)}
     </nav>
   );

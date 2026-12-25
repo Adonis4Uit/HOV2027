@@ -3836,7 +3836,12 @@
         "gift_back": "Present returned",
         "club": "Present of the club",
         "join_in": "From your other account",
-        "join_out": "Moved to your other account"
+        "join_out": "Moved to your other account",
+        "trial": "Trial day",
+        "birthday": "Birthday gift",
+        "invited": "Gift for being invited",
+        "invite": "You invited a friend",
+        "report": "Report"
       },
       "buy": "You are buying",
       "method": {
@@ -4780,7 +4785,8 @@
         "join": "Open the app once to create your profile.",
         "net": "No connection: try again."
       }
-    }
+    },
+    "toSite": "The boutique"
   },
   "Fitting": {
     "metaTitle": "3D fitting room",
@@ -8576,7 +8582,7 @@
     "globe": {
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out",
-      "hint": "Turn it with a finger · today's sunlight"
+      "hint": "Turn it with a finger or the mouse · today's sunlight"
     },
     "rose": {
       "title": "The pentagram of Venus",
@@ -9830,7 +9836,7 @@
     "none": "Below the horizon now",
     "now": "Now",
     "hours": "Move the hours, from 12 hours ago to 12 hours ahead",
-    "hint": "Turn it with a finger, tap a city",
+    "hint": "Turn it with a finger or the mouse, tap a city",
     "high": "above the horizon",
     "credit": "Map: Solar System Scope, CC BY 4.0"
   },
@@ -9987,7 +9993,7 @@
       "lit": "{n}% lit",
       "play": "Play the month",
       "stop": "Stop",
-      "hint": "Turn it with a finger",
+      "hint": "Turn it with a finger or the mouse",
       "credit": "Map: Solar System Scope, CC BY 4.0",
       "moonIn": "Moon in"
     },
@@ -10014,8 +10020,8 @@
     },
     "fabric": {
       "title": "Touch the fabrics",
-      "lead": "Run a finger over them: silk slips away, denim resists, beads weigh. Every fabric moves its own way.",
-      "hint": "move it with a finger",
+      "lead": "Run a finger or the mouse over them: silk slips away, denim resists, beads weigh. Every fabric moves its own way.",
+      "hint": "move it with a finger or the mouse",
       "touch": "Touch the fabric",
       "close": "Close the fabric"
     },
@@ -10050,7 +10056,7 @@
     "medal": {
       "won": "Yours",
       "locked": "Still to win",
-      "turn": "Turn it with a finger",
+      "turn": "Turn it with a finger or the mouse",
       "new": "New badge"
     }
   },
@@ -10061,7 +10067,7 @@
     "mixes": "Ready-made mixes",
     "mixesHint": "Base, structure, accent: three colours for one outfit.",
     "fabrics": "Fabrics",
-    "fabricsHint": "Slide a finger to see the light. 3D hangs the fabric below, ↻ turns the card over.",
+    "fabricsHint": "Slide a finger or the mouse to see the light. 3D hangs the fabric below, ↻ turns the card over.",
     "silhouette": "Silhouette",
     "copied": "Copied",
     "turn": "turn over",
@@ -10070,7 +10076,7 @@
     "season": "When",
     "keep": "Care",
     "stage": "See it move in 3D",
-    "stageHint": "slide a finger over the fabric",
+    "stageHint": "slide a finger or the mouse over the fabric",
     "close": "Close",
     "shop": "Pieces for this Venus",
     "full": "Full page: Venus in {sign}",
@@ -10491,7 +10497,7 @@
   "Constellation": {
     "kicker": "The sky of your sign",
     "title": "The constellation of {sign}",
-    "lead": "Move your finger over the stars: a gold thread joins them. They are real stars, each in its place in the sky.",
+    "lead": "Move your finger or the mouse over the stars: a gold thread joins them. They are real stars, each in its place in the sky.",
     "draw": "Draw it for me",
     "again": "Once more",
     "done": "Done: the whole constellation is shining.",
@@ -10575,14 +10581,14 @@
     "play": "Play the year",
     "stop": "Pause",
     "slider": "Day of the year",
-    "note": "Distances and sizes are not to scale. Turn it with a finger."
+    "note": "Distances and sizes are not to scale. Turn it with a finger or the mouse."
   },
   "AstralClock": {
     "title": "The clock of the sky",
     "lead": "Your time in the middle, the twelve signs round the edge, with the Sun and the Moon where they are now.",
     "sun": "Sun in {at}",
     "moon": "Moon in {at}",
-    "hint": "Turn it with a finger. The Moon changes sign about every two and a half days."
+    "hint": "Turn it with a finger or the mouse. The Moon changes sign about every two and a half days."
   },
   "HouseRooms": {
     "title": "The house with twelve rooms",
@@ -10592,7 +10598,7 @@
     "house": "House",
     "empty": "The room is empty: here the sign rules alone.",
     "open": "Enter this house",
-    "hint": "Turn the house with a finger. With a sign, or a profile with the birth time, the rooms are yours."
+    "hint": "Turn the house with a finger or the mouse. With a sign, or a profile with the birth time, the rooms are yours."
   },
   "Scenes2": {
     "gift": {
@@ -10674,7 +10680,7 @@
     "quiet": "Quiet",
     "town": "Town",
     "none": "No planet is over the horizon now.",
-    "hint": "Move your finger to look around. Tap a planet below and the dome turns to it.",
+    "hint": "Move your finger or the mouse to look around. Tap a planet below and the dome turns to it.",
     "noGl": "This browser cannot show 3D scenes.",
     "dir": {
       "N": "north",
@@ -11542,7 +11548,7 @@
   "Kaleidoscope": {
     "kicker": "Glass and mirrors",
     "title": "The kaleidoscope: {sign}",
-    "lead": "The colours of this Venus turn between the mirrors. Move your finger and, when you find your picture, keep it as a wallpaper.",
+    "lead": "The colours of this Venus turn between the mirrors. Move your finger or the mouse and, when you find your picture, keep it as a wallpaper.",
     "alt": "A kaleidoscope in the colours of {sign}",
     "mirrors": "Mirrors",
     "save": "Save as a wallpaper"
@@ -11852,14 +11858,14 @@
         "d": "You say goodbye to what is over and make room. Pass on the clothes that are no longer you."
       }
     },
-    "tap": "Tap a step or turn the staircase with a finger"
+    "tap": "Tap a step or turn the staircase with a finger or the mouse"
   },
   "CardDome": {
     "title": "The hall of the 78 cards",
     "lead": "You step into a round hall with the whole deck around you. Look about and tap the card that calls you.",
     "enter": "Step inside",
     "wait": "Setting out the cards…",
-    "hint": "Move your finger to look around",
+    "hint": "Move your finger or the mouse to look around",
     "chance": "Let chance choose",
     "back": "Put it back",
     "prev": "Previous card",
@@ -11946,7 +11952,7 @@
   },
   "Loom": {
     "title": "The loom",
-    "lead": "Threads from very close. Choose a cloth, watch it being woven and move your finger to see the light.",
+    "lead": "Threads from very close. Choose a cloth, watch it being woven and move your finger or the mouse to see the light.",
     "again": "Weave it again",
     "k": {
       "silk": {
@@ -12216,7 +12222,7 @@
   },
   "Labyrinth": {
     "title": "The labyrinth",
-    "lead": "Think of a question and lead the light with your finger. There is only one way, you cannot get lost. A sentence waits at the centre.",
+    "lead": "Think of a question and lead the light with your finger or the mouse. There is only one way, you cannot get lost. A sentence waits at the centre.",
     "walk": "Let it walk",
     "pause": "Stop",
     "restart": "From the start",
@@ -12449,7 +12455,7 @@
   },
   "PaletteFan": {
     "title": "The fan of the twelve signs",
-    "lead": "Twelve ribs, twelve palettes. Open it with a finger and choose a sign.",
+    "lead": "Twelve ribs, twelve palettes. Open it with a finger or the mouse and choose a sign.",
     "tap": "Tap a rib to see its colours.",
     "more": "See the sign"
   },
@@ -12595,7 +12601,7 @@
   },
   "MatrixTree": {
     "title": "The tree of your matrix",
-    "lead": "On the left the branches of your father, on the right those of your mother, in the middle you. Tap a card to hear what it carries. Turn the tree with a finger.",
+    "lead": "On the left the branches of your father, on the right those of your mother, in the middle you. Tap a card to hear what it carries. Turn the tree with a finger or the mouse.",
     "date": "Date of birth",
     "empty": "Type your birth date and the tree will put out its leaves.",
     "careful": "Careful:",
@@ -12629,7 +12635,7 @@
   },
   "FabricGlobe": {
     "title": "The ways of the fabrics",
-    "lead": "Where the great fabrics come from, all the way to Warsaw. Choose one and turn the globe with a finger.",
+    "lead": "Where the great fabrics come from, all the way to Warsaw. Choose one and turn the globe with a finger or the mouse.",
     "pick": "Choose a fabric",
     "w": {
       "silk": {
@@ -12696,7 +12702,7 @@
     "coloursText": "Three tones that always go together. Start from one and add the other two as accessories.",
     "cover": "Open the book",
     "coverText": "Seven paper scenes that stand up between the pages.",
-    "swipe": "Turn the page with your finger",
+    "swipe": "Turn the page with your finger or the mouse",
     "auto": "Tell the whole story",
     "stop": "Stop"
   },

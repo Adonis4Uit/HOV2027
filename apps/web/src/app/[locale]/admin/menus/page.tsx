@@ -57,7 +57,7 @@ export default async function AdminMenus({ params, searchParams }: { params: Pro
   return (
     <>
       <PageHead title={t.title} lead={t.lead} />
-      <nav className="sticky top-14 z-20 -mx-4 mb-6 flex gap-1 overflow-x-auto border-b border-black/5 bg-[#F6F3EE]/90 px-4 py-2 backdrop-blur lg:top-0 md:-mx-10 md:px-10 dark:border-white/10 dark:bg-[#0E0D10]/90">
+      <nav className="sticky top-[var(--admin-top,0px)] z-20 hov-tabs -mx-4 mb-6 flex gap-1 overflow-x-auto border-b border-black/5 bg-[#F6F3EE]/90 px-4 py-2 backdrop-blur md:-mx-10 md:px-10 dark:border-white/10 dark:bg-[#0E0D10]/90">
         {MENUS.map((k) => (
           <Link key={k} href={`/admin/menus?m=${k}`} className={cn("shrink-0 rounded-full px-4 py-2 text-sm transition", m === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/5")}>{t.tabs[k]}</Link>
         ))}

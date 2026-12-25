@@ -169,7 +169,7 @@ export function VideoManager({ locale, heroVideo: hero0, videoSet: set0, pageVid
 
       {tab === "pages" && (
         <>
-          <div className="hov-noscrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+          <div className="hov-tabs hov-noscrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
             {PAGE_VIDEO_PAGES.map((p) => (
               <button key={p.key} type="button" onClick={() => setPage(p.key)} className={cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition", page === p.key ? "border-[#B08D57] bg-[#B08D57]/15 text-[#7A5A22] dark:text-[#E3C98F]" : "border-black/10 hover:border-black/25 dark:border-white/15")}>
                 {p.label[L]}

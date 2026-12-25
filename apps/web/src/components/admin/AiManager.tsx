@@ -318,7 +318,7 @@ export function AiManager({ initial, aiInitial, calls, startTab, genInitial }: {
         </span>
       </div>
 
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div className="hov-tabs -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {TABS.map((k) => (
           <button key={k} type="button" onClick={() => setTab(k)} className={cn("h-10 shrink-0 rounded-full border px-4 text-[13px] whitespace-nowrap transition", tab === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-[#111014]" : "border-black/10 hover:bg-black/[0.04] dark:border-white/15 dark:hover:bg-white/5")}>
             {t.tabs[k]}

@@ -95,7 +95,7 @@ export function DiscountsManager({ rows, referral, savedLabel, errorLabel, canSe
         </div>
       </div>
 
-      <div className="space-y-4 xl:sticky xl:top-6 xl:self-start">
+      <div className="space-y-4 xl:sticky xl:top-[calc(var(--admin-top,0px)+1.5rem)] xl:self-start">
         <Card title={edit?.id ? `${t.edit} · ${edit.code}` : t.new}>
           <CodeForm key={edit?.id ?? "new"} initial={edit ?? blank} t={t} pending={pending}
             onSave={(v) => run(() => saveDiscount(v), () => setEdit(null))}

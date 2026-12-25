@@ -200,7 +200,7 @@ export function VaultSection() {
         <button type="button" onClick={() => void load()} className={chip(false)}><Icon name="refresh" size={14} />{t.reload}</button>
         <button type="button" onClick={vaultLock} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#8a2b4b]/40 px-3 text-xs text-[#8a2b4b] dark:text-[#f0b6c8]"><Icon name="lock" size={14} />{t.lock}</button>
       </div>
-      <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" data-lenis-prevent>
+      <div className="hov-tabs -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" data-lenis-prevent>
         <button type="button" onClick={() => { setKind(""); setFav(false); }} className={chip(!kind && !fav)}>{t.all}</button>
         <button type="button" onClick={() => setFav(!fav)} className={chip(fav)}><Icon name="heart" size={13} />{t.fav}</button>
         {(["gen", "edit", "upload"] as const).map((k) => <button key={k} type="button" onClick={() => setKind(kind === k ? "" : k)} className={chip(kind === k)}>{gt.kinds[k]}</button>)}

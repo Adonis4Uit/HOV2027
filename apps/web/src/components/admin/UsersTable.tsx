@@ -78,7 +78,7 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
         ))}
       </div>
       {sel.size > 0 && (
-        <div className="sticky top-2 z-20 flex flex-wrap items-center gap-2 rounded-xl bg-[#17151A] p-3 text-sm text-white shadow-xl dark:bg-[#2A272E]">
+        <div className="sticky top-[calc(var(--admin-top,0px)+0.5rem)] z-20 flex flex-wrap items-center gap-2 rounded-xl bg-[#17151A] p-3 text-sm text-white shadow-xl dark:bg-[#2A272E]">
           <span className="px-2 font-medium">{sel.size} {x.selected}</span>
           <button type="button" disabled={pending} onClick={() => bulk({ blocked: true })} className="rounded-md bg-red-500/20 px-3 py-1.5 text-red-100 hover:bg-red-500/30">{x.pause}</button>
           <button type="button" disabled={pending} onClick={() => bulk({ blocked: false })} className="rounded-md bg-white/10 px-3 py-1.5 hover:bg-white/20">{x.restore}</button>

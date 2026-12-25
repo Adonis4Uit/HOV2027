@@ -173,7 +173,7 @@ export function AiEasy({ gen, ai, startTab, startOrder }: { gen: GenSettings; ai
           <span className="text-xs">{t.open} →</span>
         </button>
       )}
-      <div role="tablist" className="flex gap-2 overflow-x-auto pb-1">{(["home", "reports", "keys", "terminal", "help"] as Tab[]).map((k) => <TabBtn key={k} k={k} />)}</div>
+      <div role="tablist" className="hov-tabs flex gap-2 overflow-x-auto pb-1">{(["home", "reports", "keys", "terminal", "help"] as Tab[]).map((k) => <TabBtn key={k} k={k} />)}</div>
 
       {tab === "home" && (
         <>

@@ -53,13 +53,13 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
   return (
     <div className="space-y-6">
     {form && !steps && (
-      <Link href="/withdrawal" className="flex items-center justify-between gap-3 border border-hairline px-5 py-4 text-sm transition-colors hover:border-gold">
+      <Link href="/withdrawal" className="flex items-center justify-between gap-3 rounded-2xl border border-hairline px-5 py-4 text-sm transition-colors hover:border-gold">
         <span className="flex items-center gap-3"><Icon name="arrow" className="h-4 w-4 rotate-180 text-gold" />{tl("w.open")}</span>
         <span className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("orders.days14")}</span>
       </Link>
     )}
     {/* What each state means (also in the e-mails sent at every change). */}
-    <details className="group border border-hairline px-5 py-4 open:pb-5">
+    <details className="group rounded-2xl border border-hairline px-5 py-4 open:pb-5">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[11px] tracking-[0.24em] uppercase">
         {t("orders.legendTitle")}
         <span aria-hidden className="text-gold transition-transform group-open:rotate-45">＋</span>
@@ -75,7 +75,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
     </details>
     <ul className="space-y-6">
       {orders.map((o) => (
-        <li key={o.id} id={`o-${o.number}`} className="scroll-mt-28 border border-hairline">
+        <li key={o.id} id={`o-${o.number}`} className="scroll-mt-28 overflow-hidden rounded-2xl border border-hairline">
           <header className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline bg-ink/[0.02] px-6 py-4">
             <div className="flex items-center gap-4">
               <p className="font-mono text-sm">#{o.number}</p>

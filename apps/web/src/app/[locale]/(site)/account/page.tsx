@@ -1,3 +1,4 @@
+import { pointReason } from "@/lib/points-reason";
 import { isTeam } from "@/lib/team";
 import { lightImg } from "@/lib/light-img";
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
@@ -230,14 +231,14 @@ export default async function AccountOverview({ params, searchParams }: { params
           ["/account/calendar", "moon", fmt.dateTime(new Date(), { day: "numeric", month: "short" }), t("nav.calendar"), set.features.myCalendar !== false],
           ["/account/passports", "calculator", "♀", t("nav.passports"), true],
         ] as [string, IconName, string, string, boolean][]).filter((x) => x[4]).map(([href, icon, big, name]) => (
-          <Link key={href} href={href} className="group border border-hairline p-5 transition-colors hover:border-gold md:p-7">
+          <Link key={href} href={href} className="group rounded-2xl border border-hairline p-5 transition-colors hover:border-gold md:p-7">
             <Icon name={icon} className="h-6 w-6 text-gold" />
             <p className="mt-5 font-display text-3xl whitespace-nowrap md:text-4xl">{big}</p>
             <p className="mt-1 text-[10px] leading-relaxed tracking-[0.2em] text-muted uppercase">{name}</p>
           </Link>
         ))}
         {set.sections.readings && (
-          <Link href="/readings" className="col-span-2 flex items-center justify-between gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:p-8 lg:col-span-4">
+          <Link href="/readings" className="col-span-2 flex items-center justify-between gap-4 rounded-2xl bg-ink p-6 text-bg transition-colors hover:bg-plum md:p-8 lg:col-span-4">
             <span>
               <span className="block text-[10px] tracking-[0.24em] text-bg/60 uppercase">{t("overview.deepKicker")}</span>
               <span className="mt-2 block font-display text-2xl italic">{t("overview.deepTitle")}</span>
@@ -261,7 +262,7 @@ export default async function AccountOverview({ params, searchParams }: { params
             <ul className="min-w-0 flex-1 divide-y divide-hairline">
               {vpRows.map((e) => (
                 <li key={e.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-                  <span className="min-w-0 truncate">{tw(`reason.${["welcome", "order", "premium", "unlock", "grant"].includes(e.reason) ? e.reason : "other"}` as "reason.other")}<span className="ml-2 text-[11px] text-muted">{fmt.dateTime(new Date(e.created_at), { dateStyle: "medium" })}</span></span>
+                  <span className="min-w-0 truncate">{tw(pointReason(e.reason))}<span className="ml-2 text-[11px] text-muted">{fmt.dateTime(new Date(e.created_at), { dateStyle: "medium" })}</span></span>
                   <span className={`shrink-0 font-mono tabular-nums ${e.delta < 0 ? "text-muted" : "text-gold"}`}>{e.delta > 0 ? "+" : ""}{e.delta}</span>
                 </li>
               ))}
@@ -276,7 +277,7 @@ export default async function AccountOverview({ params, searchParams }: { params
     <div className="grid grid-cols-1 gap-6 xl:grid-flow-dense xl:grid-cols-2">
       {set.features.venusPortal !== false && <VenusPortal created={user.created_at ?? null} force={portal === "1"} labels={{ hello: firstName ? tpo("helloName", { name: firstName }) : tpo("hello"), text: tpo("text"), enter: tpo("enter"), skip: tpo("skip") }} />}
       {staff && (
-        <Link href="/admin" className="group flex flex-col gap-4 bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
+        <Link href="/admin" className="group flex flex-col gap-4 rounded-2xl bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
           <span className="flex items-center gap-4">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#C6A15B] text-[#C6A15B]"><Icon name="shield" className="h-5 w-5" /></span>
             <span>

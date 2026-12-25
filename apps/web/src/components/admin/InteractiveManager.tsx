@@ -197,7 +197,7 @@ export function InteractiveManager({ initial, only }: { initial: State; /** Only
           <input type="search" value={f.q} onChange={(e) => put({ q: e.target.value })} placeholder={T.search[L]} aria-label={T.search[L]} className={cn(inputClass, "h-11 min-w-0 flex-1 text-base")} />
           <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className={cn(btnGhost, "h-11 md:hidden", nSet > 0 && "border-[#B08D57]")}>{T.filters[L]}{nSet > 0 ? ` (${nSet})` : ""}</button>
         </div>
-        <div className="hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1">
+        <div className="hov-tabs hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1">
           {([["all", T.all[L]], ["gl", T.real[L]], ...Object.entries(KINDS).map(([k, w]) => [k, w[L]])] as [F["kind"], string][]).map(([k, w]) => (
             <button key={k} type="button" aria-pressed={f.kind === k} onClick={() => put({ kind: k })} className={cn(pill(f.kind === k), k === "gl" && "order-1", k !== "all" && k !== "gl" && k !== "3d" && "order-2")}>{w} <span className="ml-1 font-mono text-[12px] opacity-60">{near.filter((x) => k === "all" || (k === "gl" ? x.gl : x.kinds.includes(k))).length}</span></button>
           ))}

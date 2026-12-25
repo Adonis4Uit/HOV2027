@@ -26,16 +26,18 @@ export function Card({ children, className, title, action }: { children: React.R
   );
 }
 
+/* Size, width and padding of the fields and buttons live in globals.css (.hov-in, .hov-ta, .hov-bt), in the components layer: whatever is added
+   with cn(inputClass, "w-auto") or cn(btnGhost, "h-9 px-3") wins, without «!». */
 export const inputClass =
-  "h-10 w-full rounded-md border border-black/10 bg-white px-3 text-sm outline-none transition focus:border-[#B08D57] focus:ring-2 focus:ring-[#B08D57]/20 dark:border-white/15 dark:bg-white/5";
+  "hov-in rounded-md border border-black/10 bg-white outline-none transition focus:border-[#B08D57] focus:ring-2 focus:ring-[#B08D57]/20 dark:border-white/15 dark:bg-white/5";
 export const textareaClass =
-  "w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm leading-relaxed outline-none transition focus:border-[#B08D57] focus:ring-2 focus:ring-[#B08D57]/20 dark:border-white/15 dark:bg-white/5";
+  "hov-ta rounded-md border border-black/10 bg-white outline-none transition focus:border-[#B08D57] focus:ring-2 focus:ring-[#B08D57]/20 dark:border-white/15 dark:bg-white/5";
 export const labelClass = "mb-1.5 block text-[11px] font-medium tracking-[0.08em] text-black/55 uppercase dark:text-white/55";
 export const btnPrimary =
-  "inline-flex h-10 items-center justify-center gap-2 rounded-md bg-[#17151A] px-4 text-sm font-medium text-white transition hover:bg-[#3B2A3F] disabled:opacity-50 dark:bg-[#C6A15B] dark:text-[#111014]";
+  "hov-bt rounded-md bg-[#17151A] font-medium text-white transition hover:bg-[#3B2A3F] disabled:opacity-50 dark:bg-[#C6A15B] dark:text-[#111014]";
 export const btnGhost =
-  "inline-flex h-10 items-center justify-center gap-2 rounded-md border border-black/10 px-4 text-sm transition hover:bg-black/[0.04] disabled:opacity-50 dark:border-white/15 dark:hover:bg-white/5";
-export const btnDanger = "inline-flex h-10 items-center justify-center gap-2 rounded-md px-4 text-sm text-red-700 transition hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/10";
+  "hov-bt rounded-md border border-black/10 transition hover:bg-black/[0.04] disabled:opacity-50 dark:border-white/15 dark:hover:bg-white/5";
+export const btnDanger = "hov-bt rounded-md text-red-700 transition hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/10";
 
 export function Field({ label, help, children, className }: { label: string; help?: string; children: React.ReactNode; className?: string }) {
   return (

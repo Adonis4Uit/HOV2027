@@ -83,7 +83,7 @@ export function SiteEditor({
   return (
     <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_440px]">
       <div className="min-w-0 space-y-4">
-        <div className={cn("hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-1", only && "hidden")}>
+        <div className={cn("hov-tabs hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-1", only && "hidden")}>
           {(["nav", "footer", "pay", "hero", ...(initial.authPages ? ["auth"] : []), "more"] as Tab[]).map((k) => (
             <button key={k} type="button" onClick={() => setTab(k)} className={cn("shrink-0 rounded-full px-4 py-1.5 text-sm transition", tab === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>
               {k === "auth" ? at.tab : t[`tab${k === "nav" ? "Nav" : k === "footer" ? "Footer" : k === "pay" ? "Pay" : k === "hero" ? "Hero" : "More"}` as "tabNav"]}
@@ -178,7 +178,7 @@ export function SiteEditor({
       </div>
 
       {/* Live preview */}
-      <aside className="hidden 2xl:sticky 2xl:top-6 2xl:block 2xl:self-start">
+      <aside className="hidden 2xl:sticky 2xl:top-[calc(var(--admin-top,0px)+1.5rem)] 2xl:block 2xl:self-start">
         <DevicePreview src={`/${locale}`} title={t.preview} locale={locale} initial={menu === "main" ? "desktop" : "phone"} frameRef={frame} />
       </aside>
     </div>

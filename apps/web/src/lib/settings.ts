@@ -1,3 +1,4 @@
+import { normalizeTrials, type Trial } from "./trials";
 import { CHAT_DEFAULT, normalizeChatHelp, type ChatHelp } from "./chat-help";
 import { LINKS_DEFAULT, normalizeLinks, type LinksPage } from "./links-page";
 import { normalizeSkyLines, SKY_LINES, type SkyLines } from "./sky-sentence";
@@ -213,6 +214,7 @@ export type SiteSettings = {
   /** The entrance page for Instagram (/links). */ linksPage: LinksPage;
   /** Vintage near you: hidden, corrected and added places (Admin › Journal). */ vintagePlaces: VintagePlaces;
   /** The reading paths of the Journal; null = the ones of the house (Admin › Journal). */ readingPaths: ReadingPaths;
+  /** Pieces with two versions at once (Admin › Pieces › Two versions). */ trials: Trial[];
   /** The word and the story of the week; null = a new one every Monday (Admin › Journal). */ journalWeek: JournalWeek;
 };
 
@@ -290,6 +292,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   linksPage: LINKS_DEFAULT,
   vintagePlaces: { off: [], own: [] },
   readingPaths: { list: null },
+  trials: [],
   journalWeek: { word: null, house: null },
   contact: { email: "hov@houseofvenus.pl", phone: "", address: "Warszawa, Polska", instagram: "https://www.instagram.com/houseofvenus.pl", pinterest: "", tiktok: "https://www.tiktok.com/@houseofvenus.pl", facebook: "https://www.instagram.com/houseofvenus.pl", company: "House of Venus", nip: "PL0000000000", regon: "", legal_visible: true },
 };
@@ -322,6 +325,7 @@ async function readSettings(): Promise<SiteSettings> {
       linksPage: normalizeLinks(m.links_page),
       vintagePlaces: normalizeVintage(m.vintage_places),
       readingPaths: normalizeReadingPaths(m.reading_paths),
+      trials: normalizeTrials(m.trials),
       journalWeek: normalizeJournalWeek(m.journal_week),
       paymentMethods: normalizeMethods(m.payment_methods),
       nav: Array.isArray(m.nav) && m.nav.length ? readNav(m.nav as NavItem[]) : NAV_DEFAULT,

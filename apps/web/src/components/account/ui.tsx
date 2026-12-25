@@ -25,7 +25,7 @@ export function StatusBadge({ status, label }: { status: string; label: string }
 
 export function Panel({ title, action, children, className }: { title?: React.ReactNode; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={cn("border border-hairline p-6 md:p-8", className)}>
+    <section className={cn("rounded-2xl border border-hairline p-6 md:p-8", className)}>
       {(title || action) && (
         <header className="mb-6 flex items-center justify-between gap-4">
           {title && <h2 className="text-[11px] tracking-[0.28em] text-muted uppercase">{title}</h2>}

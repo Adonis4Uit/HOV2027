@@ -168,7 +168,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
         <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("wearLead", { element: te(ELEMENT_OF[sky.moon.sign]).toLowerCase(), sign: tin(sky.moon.sign) })}</p>
         {myVenus && (
           <div className="mt-5 flex items-center gap-3">
-            {COLOURS[myVenus].map((c) => <span key={c} className="h-10 w-10 rounded-full ring-1 ring-white/20 shadow-[0_6px_20px_-6px_rgba(0,0,0,.8)]" style={{ background: c }} />)}
+            {COLOURS[myVenus].map((c) => <span key={c} className="h-10 w-10 shrink-0 rounded-full ring-1 ring-white/20 shadow-[0_6px_20px_-6px_rgba(0,0,0,.8)]" style={{ background: c }} />)}
             <span className="text-xs text-[color:var(--app-ink)]/60">{t("yourColours", { sign: tin(myVenus) })}</span>
           </div>
         )}
@@ -203,7 +203,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
     tools: (
       <>
 {/* Tools */}
-      <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+      <section className="hov-app-tools grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
         {([["/hovapp/oracle#tarot", "tarot", "tarot"], ["/hovapp/oracle#matrix", "matrix", "matrix"], ["/hovapp/oracle#numbers", "numbers", "numerology"], ["/hovapp/venus", "compat", "heart"], ["/hovapp/scanner", "scanner", "eye"], ["/hovapp/me#readings", "readings", "reading"]] as [string, string, IconName][]).map(([href, k, icon], i) => (
           <AppTile key={k} href={href} icon={icon} title={t(`tools.${k}.title`)} text={t(`tools.${k}.text`)} style={{ animation: `hov-app-in .6s ${i * 60}ms backwards` }} />
         ))}
@@ -212,9 +212,9 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
     ),
   };
   return (
-    <div className="space-y-6">
+    <div className="hov-app-cols space-y-6">
       <SinceLast app />
-      {line && <Link href="/hovapp/line" className="block px-1 py-3"><span className="text-[15px] text-[#E8CB8F]">{line.because}</span><span className="mt-1.5 block font-display text-[clamp(1.9rem,8.4vw,2.7rem)] leading-[1.06] text-balance">{line.words}</span></Link>}
+      {line && <Link href="/hovapp/line" data-wide className="block px-1 py-3"><span className="text-[15px] text-[#E8CB8F]">{line.because}</span><span className="mt-1.5 block font-display text-[clamp(1.9rem,8.4vw,2.7rem)] leading-[1.06] text-balance">{line.words}</span></Link>}
       {brand.home.filter((b) => b.on).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
       <TodayExtras sky={sky} question={question} />
       <SiteBanner place="home" />

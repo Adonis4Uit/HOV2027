@@ -15,7 +15,7 @@ export async function IngressTimeline({ list, signs }: { list: Ingress[]; signs:
     <div>
       <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
       <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] leading-[0.95]">{t("title")}</h2>
-      <ol className="relative mt-10 flex snap-x gap-4 overflow-x-auto pb-4" data-stagger>
+      <ol className="relative mt-10 flex snap-x gap-4 overflow-x-auto overflow-y-hidden pb-4" data-stagger>
         <span aria-hidden className="pointer-events-none absolute top-[27px] right-0 left-0 h-px bg-gradient-to-r from-gold/0 via-gold/60 to-gold/0" />
         {list.map((i, k) => {
           const days = Math.max(0, Math.ceil((Date.parse(i.date) - now) / 86_400_000));

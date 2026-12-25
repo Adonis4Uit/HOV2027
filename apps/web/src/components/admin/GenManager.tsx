@@ -111,7 +111,7 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
           <span aria-hidden>→</span>
         </button>
       )}
-      <div className="hov-scroll-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div className="hov-scroll-x hov-tabs -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {(Object.keys(t.tabs) as (keyof typeof t.tabs)[]).map((k) => (
           <button key={k} type="button" onClick={() => setTab(k)} className={cn("h-10 shrink-0 rounded-full border px-4 text-[13px] whitespace-nowrap", tab === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-[#111014]" : "border-black/10 dark:border-white/15")}>{t.tabs[k]}{k === "problems" && issues > 0 && <span className="ml-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] text-white">{issues}</span>}</button>
         ))}
@@ -293,7 +293,7 @@ function Orders({ g, t, banner }: { g: GenSettings; t: T; banner?: string }) {
   const set = async (id: string, s: string) => { await supabaseBrowser().rpc("gen_set_status", { p_id: id, p_status: s }); void load(); };
   return (
     <Card>
-      <div className="hov-scroll-x -mx-1 mb-4 flex gap-2 overflow-x-auto px-1">
+      <div className="hov-scroll-x hov-tabs -mx-1 mb-4 flex gap-2 overflow-x-auto px-1">
         {["", ...GEN_STATUS].map((s) => <button key={s} type="button" onClick={() => setSt(s)} className={cn("h-9 shrink-0 rounded-full border px-3 text-xs", st === s ? "border-[#B08D57] bg-[#B08D57] text-white" : "border-black/10 dark:border-white/15")}>{s || t.all}</button>)}
       </div>
       <BulkTests rows={rows} name={(r) => gl(g.products[r.product]?.title, lcO as "en") || r.product} reload={load} />

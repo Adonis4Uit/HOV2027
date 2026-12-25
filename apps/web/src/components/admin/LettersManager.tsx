@@ -244,7 +244,7 @@ function Editor({ start, row, sent, t, loc, counts, pieces, canSend, design, lim
             </Card>
           )}
         </div>
-        <div className="min-w-0 space-y-4 xl:sticky xl:top-6">
+        <div className="min-w-0 space-y-4 xl:sticky xl:top-[calc(var(--admin-top,0px)+1.5rem)]">
           {draft && (
             <Card>
               {!full("pl") ? <p className="mb-4 text-[15px] leading-snug text-[#9A3B2E] dark:text-[#E9A79A]">{t.needPl}</p> : !!less.length && <p className="mb-4 text-[15px] leading-snug text-black/70 dark:text-white/70">{t.missing.replace("{x}", less.map((g) => g.toUpperCase()).join(", "))}</p>}

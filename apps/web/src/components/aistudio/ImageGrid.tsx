@@ -39,7 +39,7 @@ export function AlbumChips({ albums, value, set }: { albums: string[]; value: st
   const t = useGridT();
   if (!albums.length && !value) return null;
   return (
-    <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" data-lenis-prevent>
+    <div className="hov-tabs -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" data-lenis-prevent>
       <span className="inline-flex h-9 shrink-0 items-center gap-1 px-1 text-[11px] opacity-60"><Icon name="folder" size={14} />{t.albums}</span>
       <button type="button" onClick={() => set("")} className={chip(!value)}>{t.allAlbums}</button>
       {[...new Set([value, ...albums].filter(Boolean))].map((a) => <button key={a} type="button" onClick={() => set(a)} className={chip(value === a)}>{a}</button>)}
@@ -109,7 +109,7 @@ export function BulkBar({ count, total, albums, onAll, onNone, onAlbum, onFav, o
   const b = "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-black/10 px-3 text-xs whitespace-nowrap disabled:opacity-40 dark:border-white/15";
   const dis = busy || !count;
   return (
-    <div className="sticky top-2 z-20 space-y-2 rounded-xl border border-[#B08D57]/40 bg-white/95 p-2 shadow-lg backdrop-blur dark:bg-[#1c1424]/95">
+    <div className="sticky top-[calc(var(--admin-top,0px)+0.5rem)] z-20 space-y-2 rounded-xl border border-[#B08D57]/40 bg-white/95 p-2 shadow-lg backdrop-blur dark:bg-[#1c1424]/95">
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="px-1 text-xs font-medium">{count} / {total} {t.sel}</span>
         <button type="button" onClick={onAll} className={b}>{t.all}</button>

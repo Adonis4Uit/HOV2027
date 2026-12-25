@@ -132,7 +132,7 @@ export function YearStories({ year, data, app }: { year: number; data: MyYear | 
       <p className="mt-4 max-w-2xl text-[17px] leading-relaxed opacity-80">{t("lead")}</p>
       {!data ? <p role="status" className="mt-8 text-[16px] opacity-70">{t("wait")}</p> : <>
         {data.empty && <p className={cn("mt-6 max-w-2xl rounded-[18px] border p-5 text-[16px] leading-relaxed", line)}>{t(user ? "empty" : "guest")} <Link href={app ? "/hovapp/oracle#tarot" : "/tarot#table"} className="underline decoration-[#C9A46A] underline-offset-[5px]">{t("begin")}</Link></p>}
-        <ul className="-mx-[var(--hov-x,20px)] mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--hov-x,20px)] pb-4 [scrollbar-width:thin] md:gap-6">
+        <ul className="-mx-[var(--hov-x,20px)] mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--hov-x,20px)] pb-4 md:gap-6">
           {slides.map((s) => <li key={s.k} className="w-[min(66vw,270px)] shrink-0 snap-center md:snap-start">
             <canvas data-slide={s.k} width={W} height={H} role="img" aria-label={t(`alt.${s.k}` as "alt.cover")} className={cn("block aspect-[9/16] w-full rounded-[18px] border bg-[#0E0B10] opacity-40 transition-opacity duration-700 data-[ready='1']:opacity-100", line)} />
             <button type="button" onClick={() => { const c = canvas(s.k); if (c) void savePicture(c, file(s.k), "jpg"); }} className={cn("mt-3 flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border px-4 text-[15px] transition-colors hover:border-[#C9A46A]", line)}><Icon name="upload" className="h-4 w-4 rotate-180 text-gold" />{t("one")}</button>

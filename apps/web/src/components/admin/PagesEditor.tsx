@@ -20,7 +20,7 @@ export function PagesEditor({ pages, d }: { pages: Page[]; d: AdminDict }) {
   const lang = useLocale();
   return (
     <div className="grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
-      <aside className="space-y-1 lg:sticky lg:top-6 lg:self-start">
+      <aside className="space-y-1 lg:sticky lg:top-[calc(var(--admin-top,0px)+1.5rem)] lg:self-start">
         {pages.map((p) => (
           <button key={p.slug} type="button" onClick={() => { setSel(p.slug); setCreating(false); }} className={cn("block w-full truncate rounded-md px-3 py-2 text-left text-sm", sel === p.slug && !creating ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "hover:bg-black/5 dark:hover:bg-white/10")}>
             {p.title[lang] || p.title.en || p.title.pl || p.slug} <span className="block font-mono text-[10px] opacity-60">/{p.slug}</span>

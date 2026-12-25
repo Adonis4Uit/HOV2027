@@ -150,7 +150,7 @@ export function NewsManager({ plus, lab, podcast, capsule, pieceDay, features, c
           <input type="search" value={f.q} onChange={(e) => put({ q: e.target.value })} placeholder={T.search[L]} aria-label={T.search[L]} className={cn(inputClass, "h-11 min-w-0 flex-1 text-base")} />
           <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className={cn(btnGhost, "h-11 md:hidden", nSet > 0 && "border-[#B08D57]")}>{T.filters[L]}{nSet > 0 ? ` (${nSet})` : ""}</button>
         </div>
-        <div className="hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1">
+        <div className="hov-tabs hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1">
           <button type="button" onClick={() => put({ area: "all" })} className={pill(f.area === "all")}>{T.all[L]} <span className="ml-1 font-mono text-[11px] opacity-60">{near.length}</span></button>
           {(Object.keys(AREAS) as NewsArea[]).map((a) => (
             <button key={a} type="button" onClick={() => put({ area: a })} className={pill(f.area === a)}>{AREAS[a][L]} <span className="ml-1 font-mono text-[11px] opacity-60">{near.filter((n) => n.area === a).length}</span></button>

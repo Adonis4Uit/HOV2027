@@ -210,14 +210,14 @@ export function MobileMenuEditor({ initial, locale, shopEnabled, note, classic }
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
       <div className="min-w-0 space-y-5">
-        <div className="sticky top-28 z-10 flex flex-wrap items-center gap-2 rounded-xl border border-black/10 bg-white/95 p-3 backdrop-blur lg:top-16 dark:border-white/10 dark:bg-[#17151A]/95">
+        <div className="sticky top-[calc(var(--admin-top,0px)+3.5rem)] z-10 flex flex-wrap items-center gap-2 rounded-xl border border-black/10 bg-white/95 p-3 backdrop-blur dark:border-white/10 dark:bg-[#17151A]/95">
           <button type="button" disabled={busy || !dirty} onClick={() => save()} className={btnPrimary}>{t.save}</button>
           <button type="button" onClick={() => setSheet(true)} className={cn(btnGhost, "xl:hidden")}><Icon name="eye" className="h-4 w-4" /> {t.preview}</button>
           <button type="button" disabled={busy} onClick={() => { if (!ask) { setAsk(true); window.setTimeout(() => setAsk(false), 4000); return; } setAsk(false); void save(MM_DEFAULT); }} className={cn(btnGhost, "ml-auto", ask && "text-red-700 dark:text-red-300")}>↺ {ask ? t.sure : t.reset}</button>
           {dirty && <span className="w-full text-xs text-[#7A1E4E] dark:text-[#E0A9C6]">● {t.unsaved}</span>}
         </div>
         <p className="text-sm text-black/60 dark:text-white/60">{t.tablet}</p>
-        <div className="hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-1">{(Object.keys(t.tabs) as (keyof Tx["tabs"])[]).map((k) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={cn("shrink-0 rounded-full px-4 py-2 text-sm transition", tab === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>{t.tabs[k]}</button>)}</div>
+        <div className="hov-tabs hov-noscrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-1">{(Object.keys(t.tabs) as (keyof Tx["tabs"])[]).map((k) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={cn("shrink-0 rounded-full px-4 py-2 text-sm transition", tab === k ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>{t.tabs[k]}</button>)}</div>
 
         {tab === "items" && (
           <Card>
@@ -312,7 +312,7 @@ export function MobileMenuEditor({ initial, locale, shopEnabled, note, classic }
         {tab === "classic" && <><p className="text-sm leading-relaxed text-black/60 dark:text-white/60">{t.classicLead}</p>{classic}</>}
       </div>
 
-      <aside className="hidden xl:sticky xl:top-20 xl:block xl:self-start">{phone}</aside>
+      <aside className="hidden xl:sticky xl:top-[calc(var(--admin-top,0px)+5rem)] xl:block xl:self-start">{phone}</aside>
       {sheet && (
         <div className="fixed inset-0 z-[90] overflow-y-auto bg-black/70 p-4 xl:hidden" data-lenis-prevent>
           <button type="button" onClick={() => setSheet(false)} className="mx-auto mb-3 flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm text-black">✕ {t.hide}</button>

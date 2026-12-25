@@ -3836,7 +3836,12 @@
         "gift_back": "Prezent wrócił",
         "club": "Prezent z klubu",
         "join_in": "Z Twojego drugiego konta",
-        "join_out": "Przeniesione na drugie konto"
+        "join_out": "Przeniesione na drugie konto",
+        "trial": "Dzień próbny",
+        "birthday": "Prezent urodzinowy",
+        "invited": "Prezent za zaproszenie",
+        "invite": "Zaprosiłaś koleżankę",
+        "report": "Raport"
       },
       "buy": "Kupujesz",
       "method": {
@@ -4780,7 +4785,8 @@
         "join": "Otwórz aplikację raz, aby utworzyć profil.",
         "net": "Brak połączenia: spróbuj ponownie."
       }
-    }
+    },
+    "toSite": "Butik"
   },
   "Fitting": {
     "metaTitle": "Przymierzalnia 3D",
@@ -5823,7 +5829,7 @@
       "exit": "Zamknij pełny ekran",
       "spread": "Rozkładówki",
       "single": "Jedna strona",
-      "hint": "Przesuń palcem, aby przewrócić stronę",
+      "hint": "Przesuń palcem lub myszą, aby przewrócić stronę",
       "issue": "Numer",
       "listen": "Słuchaj",
       "stop": "Zatrzymaj"
@@ -8576,7 +8582,7 @@
     "globe": {
       "zoomIn": "Przybliż",
       "zoomOut": "Oddal",
-      "hint": "Obróć palcem · światło Słońca na dziś"
+      "hint": "Obróć palcem lub myszą · światło Słońca na dziś"
     },
     "rose": {
       "title": "Pentagram Wenus",
@@ -9830,7 +9836,7 @@
     "none": "Teraz pod horyzontem",
     "now": "Teraz",
     "hours": "Przesuń godziny, od 12 godzin temu do za 12 godzin",
-    "hint": "Obracaj palcem, dotknij miasta",
+    "hint": "Obracaj palcem lub myszą, dotknij miasta",
     "high": "nad horyzontem",
     "credit": "Mapa: Solar System Scope, CC BY 4.0"
   },
@@ -9987,7 +9993,7 @@
       "lit": "oświetlony w {n}%",
       "play": "Odtwórz miesiąc",
       "stop": "Zatrzymaj",
-      "hint": "Obróć go palcem",
+      "hint": "Obróć go palcem lub myszą",
       "credit": "Mapa: Solar System Scope, CC BY 4.0",
       "moonIn": "Księżyc w znaku"
     },
@@ -10014,8 +10020,8 @@
     },
     "fabric": {
       "title": "Dotknij tkanin",
-      "lead": "Przesuń palcem: jedwab ucieka, denim stawia opór, koraliki ciążą. Każda tkanina porusza się po swojemu.",
-      "hint": "porusz ją palcem",
+      "lead": "Przesuń palcem lub myszą: jedwab ucieka, denim stawia opór, koraliki ciążą. Każda tkanina porusza się po swojemu.",
+      "hint": "porusz ją palcem lub myszą",
       "touch": "Dotknij tkaniny",
       "close": "Zamknij tkaninę"
     },
@@ -10050,7 +10056,7 @@
     "medal": {
       "won": "Twoja",
       "locked": "Do zdobycia",
-      "turn": "Obróć ją palcem",
+      "turn": "Obróć ją palcem lub myszą",
       "new": "Nowa odznaka"
     }
   },
@@ -10061,7 +10067,7 @@
     "mixes": "Gotowe połączenia",
     "mixesHint": "Baza, struktura, akcent: trzy kolory na jeden strój.",
     "fabrics": "Tkaniny",
-    "fabricsHint": "Przesuń palcem, żeby zobaczyć światło. 3D zawiesza tkaninę poniżej, ↻ odwraca kartę.",
+    "fabricsHint": "Przesuń palcem lub myszą, żeby zobaczyć światło. 3D zawiesza tkaninę poniżej, ↻ odwraca kartę.",
     "silhouette": "Sylwetka",
     "copied": "Skopiowano",
     "turn": "odwróć",
@@ -10070,7 +10076,7 @@
     "season": "Kiedy",
     "keep": "Pielęgnacja",
     "stage": "Zobacz w ruchu 3D",
-    "stageHint": "przesuń palcem po tkaninie",
+    "stageHint": "przesuń palcem lub myszą po tkaninie",
     "close": "Zamknij",
     "shop": "Rzeczy dla tej Wenus",
     "full": "Pełna strona: Wenus {sign}",
@@ -10491,7 +10497,7 @@
   "Constellation": {
     "kicker": "Niebo Twojego znaku",
     "title": "Gwiazdozbiór: {sign}",
-    "lead": "Przesuń palcem po gwiazdach: połączą się złotą nitką. To prawdziwe gwiazdy, w swoich miejscach na niebie.",
+    "lead": "Przesuń palcem lub myszą po gwiazdach: połączą się złotą nitką. To prawdziwe gwiazdy, w swoich miejscach na niebie.",
     "draw": "Narysuj za mnie",
     "again": "Jeszcze raz",
     "done": "Gotowe: gwiazdozbiór świeci w całości.",
@@ -10575,14 +10581,14 @@
     "play": "Odtwórz rok",
     "stop": "Zatrzymaj",
     "slider": "Dzień roku",
-    "note": "Odległości i wielkości nie są w skali. Obracasz palcem."
+    "note": "Odległości i wielkości nie są w skali. Obracasz palcem lub myszą."
   },
   "AstralClock": {
     "title": "Zegar nieba",
     "lead": "W środku Twoja godzina, na obrzeżu dwanaście znaków ze Słońcem i Księżycem tam, gdzie są teraz.",
     "sun": "Słońce w znaku {at}",
     "moon": "Księżyc w znaku {at}",
-    "hint": "Obracasz palcem. Księżyc zmienia znak mniej więcej co dwa i pół dnia."
+    "hint": "Obracasz palcem lub myszą. Księżyc zmienia znak mniej więcej co dwa i pół dnia."
   },
   "HouseRooms": {
     "title": "Dom o dwunastu pokojach",
@@ -10592,7 +10598,7 @@
     "house": "Dom",
     "empty": "Pokój jest pusty: tu rządzi sam znak.",
     "open": "Wejdź do tego domu",
-    "hint": "Obracasz dom palcem. Ze znakiem lub profilem z godziną urodzenia pokoje są Twoje."
+    "hint": "Obracasz dom palcem lub myszą. Ze znakiem lub profilem z godziną urodzenia pokoje są Twoje."
   },
   "Scenes2": {
     "gift": {
@@ -10674,7 +10680,7 @@
     "quiet": "Cisza",
     "town": "Miasto",
     "none": "Teraz żadna planeta nie jest nad horyzontem.",
-    "hint": "Przesuwaj palcem, żeby się rozejrzeć. Dotknij planety na dole, a kopuła się do niej obróci.",
+    "hint": "Przesuwaj palcem lub myszą, żeby się rozejrzeć. Dotknij planety na dole, a kopuła się do niej obróci.",
     "noGl": "Ta przeglądarka nie pokazuje scen 3D.",
     "dir": {
       "N": "północ",
@@ -11542,7 +11548,7 @@
   "Kaleidoscope": {
     "kicker": "Szkło i lustra",
     "title": "Kalejdoskop: {sign}",
-    "lead": "Kolory tej Wenus obracają się między lustrami. Przesuń palcem, a gdy trafisz na swój obraz, zapisz go jako tapetę telefonu.",
+    "lead": "Kolory tej Wenus obracają się między lustrami. Przesuń palcem lub myszą, a gdy trafisz na swój obraz, zapisz go jako tapetę telefonu.",
     "alt": "Kalejdoskop w kolorach znaku {sign}",
     "mirrors": "Lustra",
     "save": "Zapisz jako tapetę"
@@ -11852,14 +11858,14 @@
         "d": "Żegnasz to, co skończone, i robisz miejsce. Oddaj ubrania, które już nie są twoje."
       }
     },
-    "tap": "Dotknij stopnia albo obróć schody palcem"
+    "tap": "Dotknij stopnia albo obróć schody palcem lub myszą"
   },
   "CardDome": {
     "title": "Sala 78 kart",
     "lead": "Wchodzisz do okrągłej sali, a cała talia stoi wokół Ciebie. Rozejrzyj się i dotknij karty, która Cię woła.",
     "enter": "Wejdź do sali",
     "wait": "Układam karty…",
-    "hint": "Przesuń palcem, by się rozejrzeć",
+    "hint": "Przesuń palcem lub myszą, by się rozejrzeć",
     "chance": "Niech wybierze los",
     "back": "Odłóż na miejsce",
     "prev": "Poprzednia karta",
@@ -11946,7 +11952,7 @@
   },
   "Loom": {
     "title": "Krosno",
-    "lead": "Nitki z bardzo bliska. Wybierz tkaninę, popatrz, jak powstaje, i przesuń palcem, by obejrzeć światło.",
+    "lead": "Nitki z bardzo bliska. Wybierz tkaninę, popatrz, jak powstaje, i przesuń palcem lub myszą, by obejrzeć światło.",
     "again": "Utkaj od nowa",
     "k": {
       "silk": {
@@ -12216,7 +12222,7 @@
   },
   "Labyrinth": {
     "title": "Labirynt",
-    "lead": "Pomyśl o pytaniu i prowadź światło palcem. Droga jest jedna, nie można się zgubić. W środku czeka zdanie.",
+    "lead": "Pomyśl o pytaniu i prowadź światło palcem lub myszą. Droga jest jedna, nie można się zgubić. W środku czeka zdanie.",
     "walk": "Idź sam",
     "pause": "Zatrzymaj",
     "restart": "Od początku",
@@ -12595,7 +12601,7 @@
   },
   "MatrixTree": {
     "title": "Drzewo Twojej matrycy",
-    "lead": "Po lewej gałęzie ojca, po prawej matki, w środku Ty. Dotknij karty, żeby usłyszeć, co niesie. Drzewo obracasz palcem.",
+    "lead": "Po lewej gałęzie ojca, po prawej matki, w środku Ty. Dotknij karty, żeby usłyszeć, co niesie. Drzewo obracasz palcem lub myszą.",
     "date": "Data urodzenia",
     "empty": "Wpisz datę urodzenia, a drzewo wypuści liście.",
     "careful": "Uwaga:",
@@ -12629,7 +12635,7 @@
   },
   "FabricGlobe": {
     "title": "Szlaki tkanin",
-    "lead": "Skąd przyjeżdżają wielkie tkaniny, aż do Warszawy. Wybierz jedną i obracaj globus palcem.",
+    "lead": "Skąd przyjeżdżają wielkie tkaniny, aż do Warszawy. Wybierz jedną i obracaj globus palcem lub myszą.",
     "pick": "Wybierz tkaninę",
     "w": {
       "silk": {
@@ -12696,7 +12702,7 @@
     "coloursText": "Trzy tony, które zawsze do siebie pasują. Zacznij od jednego, dwa pozostałe dodaj w dodatkach.",
     "cover": "Otwórz książkę",
     "coverText": "Siedem scen z papieru, które wstają między kartkami.",
-    "swipe": "Przewróć kartkę palcem",
+    "swipe": "Przewróć kartkę palcem lub myszą",
     "auto": "Opowiedz całą historię",
     "stop": "Zatrzymaj"
   },

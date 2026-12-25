@@ -689,11 +689,11 @@ main .lg\:mb-32{margin-bottom:6rem}
 main .lg\:mb-40{margin-bottom:7rem}
 }
 
-/* Dashboard rail: a gold scrollbar that is always visible, so it is clear the list goes on. */
-.hov-admin-nav { scrollbar-width: thin; scrollbar-color: #C6A15B rgba(255,255,255,.06); }
+/* Dashboard rail: a thin gold bar, without arrows. */
 .hov-admin-nav::-webkit-scrollbar { width: 6px; }
-.hov-admin-nav::-webkit-scrollbar-track { background: rgba(255,255,255,.06); border-radius: 6px; }
-.hov-admin-nav::-webkit-scrollbar-thumb { background: linear-gradient(#E3C98F, #A8834F); border-radius: 6px; }
+.hov-admin-nav::-webkit-scrollbar-track { background: transparent; }
+.hov-admin-nav::-webkit-scrollbar-thumb { background: linear-gradient(#E3C98F, #A8834F); border: 0; border-radius: 6px; }
+@supports not selector(::-webkit-scrollbar) { .hov-admin-nav { scrollbar-width: thin; scrollbar-color: #C6A15B transparent; } }
 
 /* Fan menu trigger animations. */
 @keyframes hov-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
@@ -1192,3 +1192,39 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 @keyframes hov-why-line { from { stroke-dashoffset: 1; } 99% { stroke-dasharray: 1 1; } to { stroke-dashoffset: 0; stroke-dasharray: none; } }
 @keyframes hov-why-light { from { opacity: 0; } }
+
+/* Fields and buttons of the dashboard: the size is in the components layer, so every class added to them wins (components/admin/ui.tsx). */
+@layer components {
+  .hov-in { height: 2.5rem; width: 100%; padding-inline: 0.75rem; font-size: 0.875rem; line-height: 1.25rem; }
+  .hov-ta { width: 100%; padding: 0.5rem 0.75rem; font-size: 0.875rem; line-height: 1.625; }
+  .hov-bt { display: inline-flex; height: 2.5rem; align-items: center; justify-content: center; gap: 0.5rem; padding-inline: 1rem; font-size: 0.875rem; line-height: 1.25rem; }
+}
+/* A finger needs room: never lower than 40 px on a touch screen, unless the place asks for it with «!». */
+@media (pointer: coarse) { .hov-in:not([class*="!h-"]):not([type="checkbox"]):not([type="radio"]), .hov-bt:not([class*="!h-"]) { min-height: 2.5rem; } }
+
+/* Rows of tabs: one line that slides on a phone, as many lines as needed on a computer. Never a scrollbar. */
+.hov-tabs { scrollbar-width: none; }
+.hov-tabs::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) { .hov-tabs { flex-wrap: wrap; overflow: visible; } }
+
+/* Scrollbars with a mouse: thin, rounded, in the ink of the page, without arrows (touch screens draw their own). */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--hov-ink) 26%, transparent); background-clip: padding-box; border: 3px solid transparent; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--hov-gold) 85%, transparent); }
+  html::-webkit-scrollbar { width: 12px; background: var(--hov-bg); }
+  @supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--hov-ink) 26%, transparent) transparent; } .hov-noscrollbar, .hov-scroll-x, .hov-tabs { scrollbar-width: none; } }
+}
+
+/* HOV APP on a computer (switch «appDesk»): the first screen in two columns, the tiles of «Explore» in four. */
+@media (min-width: 1024px) {
+  [data-app-desk] .hov-app-cols { column-count: 2; column-gap: 1.5rem; }
+  [data-app-desk] .hov-app-cols > * { break-inside: avoid; margin-block: 0 1.5rem; }
+  [data-app-desk] .hov-app-cols > [data-wide] { column-span: all; }
+  [data-app-desk] .hov-app-cols [data-hscroll] { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+  [data-app-desk] .hov-app-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { [data-app-desk] .hov-app-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hov-app-rail { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.18) transparent; }

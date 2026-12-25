@@ -166,7 +166,7 @@ export function GenProblems({ g, onProduct, onRules, recovery, onRecovery, focus
             </div>
           ))}
         </div>
-        <div className="hov-scroll-x -mx-1 mt-4 flex gap-2 overflow-x-auto px-1">
+        <div className="hov-scroll-x hov-tabs -mx-1 mt-4 flex gap-2 overflow-x-auto px-1">
           {(Object.keys(t.f) as (keyof T["f"])[]).map((k) => (
             <button key={k} type="button" onClick={() => setFilter(k)} className={cn("h-9 shrink-0 rounded-full border px-3 text-xs whitespace-nowrap", filter === k ? "border-[#B08D57] bg-[#B08D57] text-white" : "border-black/10 dark:border-white/15")}>{t.f[k]}</button>
           ))}

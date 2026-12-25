@@ -178,7 +178,7 @@ export function UserMenuEditor({ initial, locale, texts }: { initial: UserMenu; 
         </div>
       </div>
 
-      <div className="xl:sticky xl:top-20 xl:self-start">
+      <div className="xl:sticky xl:top-[calc(var(--admin-top,0px)+5rem)] xl:self-start">
         <div className="mb-3 flex items-center justify-between gap-2">
           <p className="text-xs tracking-[0.2em] uppercase text-black/50 dark:text-white/50">{t.preview}</p>
           <div className="flex gap-1">

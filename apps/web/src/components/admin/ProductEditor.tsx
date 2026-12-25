@@ -179,7 +179,7 @@ export function ProductEditor({
         </Card>
       </div>
 
-      <div className="min-w-0 space-y-4 xl:sticky xl:top-6 xl:self-start">
+      <div className="min-w-0 space-y-4 xl:sticky xl:top-[calc(var(--admin-top,0px)+1.5rem)] xl:self-start">
         <Card title={t.sPrice}>
           <div className="space-y-5">
             <Field label={f.status}>

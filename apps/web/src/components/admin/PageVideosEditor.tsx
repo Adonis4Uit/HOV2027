@@ -54,7 +54,7 @@ export function PageVideosEditor({ locale, initial }: { locale: string; initial:
   return (
     <Card title={T.title[L]}>
       <p className="max-w-3xl text-sm text-black/60 dark:text-white/60">{T.lead[L]}</p>
-      <div className="hov-noscrollbar -mx-1 mt-4 flex gap-1.5 overflow-x-auto px-1 pb-1">
+      <div className="hov-tabs hov-noscrollbar -mx-1 mt-4 flex gap-1.5 overflow-x-auto px-1 pb-1">
         {PAGE_VIDEO_PAGES.map((p) => (
           <button key={p.key} type="button" onClick={() => setPage(p.key)} className={cn("flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition", page === p.key ? "border-[#B08D57] bg-[#B08D57]/15 text-[#7A5A22] dark:text-[#E3C98F]" : "border-black/10 text-black/65 hover:border-black/30 dark:border-white/15 dark:text-white/65")}>
             {p.label[L]}

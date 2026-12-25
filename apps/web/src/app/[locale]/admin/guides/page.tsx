@@ -22,7 +22,7 @@ export default async function AdminGuides({ params }: { params: Promise<{ locale
   return (
     <>
       <PageHead title={d.nav.guides} lead={LEAD[l]} />
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         {GUIDES.map((g, i) => (
           <details key={g.slug} open={i === 0} className="group rounded-xl border border-black/[0.06] bg-white p-5 open:shadow-sm md:p-6 dark:border-white/10 dark:bg-white/[0.03]">
             <summary className="flex cursor-pointer list-none items-center gap-4">

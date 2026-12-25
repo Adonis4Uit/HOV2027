@@ -74,7 +74,7 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
               <p className="mt-2 text-sm text-muted">{t(`f.${f}.lead`)}</p>
               <dl className="mt-5 space-y-3">
                 {ROWS.map((r) => (
-                  <div key={r} className="grid grid-cols-[6.5rem_1fr] gap-3 text-sm">
+                  <div key={r} className="grid grid-cols-[6.5rem_1fr] gap-3 text-sm sm:grid-cols-[8.5rem_1fr]">
                     <dt className="text-[10px] tracking-[0.2em] text-gold uppercase">{t(`row.${r}`)}</dt>
                     <dd className="leading-relaxed">{t(`f.${f}.${r}`)}</dd>
                   </div>

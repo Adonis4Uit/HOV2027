@@ -26,7 +26,7 @@ export function ReferralCard() {
     }
   };
   return (
-    <section className="relative overflow-hidden border border-gold/50 bg-[#0C0B0D] p-6 text-[#EDE6DA] md:p-8">
+    <section className="relative overflow-hidden rounded-2xl border border-gold/50 bg-[#0C0B0D] p-6 text-[#EDE6DA] md:p-8">
       <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,0.35),transparent_70%)]" />
       <p className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("kicker")}</p>
       <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl">{t("title", { friend: r.friend_percent ?? 10, owner: r.owner_percent ?? 10 })}</h2>

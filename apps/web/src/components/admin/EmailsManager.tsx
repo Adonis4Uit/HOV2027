@@ -142,7 +142,7 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
 
   return (
     <div className="grid min-w-0 gap-4 xl:grid-cols-[270px_minmax(0,1fr)] [&>*]:min-w-0">
-      <aside className="space-y-4 xl:sticky xl:top-6 xl:self-start">
+      <aside className="space-y-4 xl:sticky xl:top-[calc(var(--admin-top,0px)+1.5rem)] xl:self-start">
         {GROUPS.map((g) => (
           <div key={g.id}>
             <p className="mb-1.5 px-3 text-[10px] font-medium tracking-[0.14em] text-black/45 uppercase dark:text-white/45">{t.groups[g.id]}</p>

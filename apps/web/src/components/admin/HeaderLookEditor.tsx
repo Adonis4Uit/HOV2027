@@ -132,7 +132,7 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
   return (
     <div className="grid gap-6 2xl:grid-cols-[minmax(0,1fr)_560px]">
       <div className="space-y-6">
-        <div className="sticky top-14 z-10 flex flex-wrap items-center gap-2 rounded-xl border border-black/10 bg-white/90 p-3 backdrop-blur lg:top-2 dark:border-white/10 dark:bg-[#17151A]/90">
+        <div className="sticky top-[calc(var(--admin-top,0px)+0.5rem)] z-10 flex flex-wrap items-center gap-2 rounded-xl border border-black/10 bg-white/90 p-3 backdrop-blur dark:border-white/10 dark:bg-[#17151A]/90">
           <button type="button" disabled={busy || !dirty} onClick={save} className={btnPrimary}>{t.save}</button>
           {dirty && <span className="text-xs text-[#7A1E4E]">● {t.unsaved}</span>}
           <span className="ml-auto flex gap-2">
@@ -252,7 +252,7 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
         </Card>
       </div>
 
-      <aside className="2xl:sticky 2xl:top-6 2xl:self-start">
+      <aside className="2xl:sticky 2xl:top-[calc(var(--admin-top,0px)+1.5rem)] 2xl:self-start">
         <DevicePreview src={`/${locale}`} title={t.preview} locale={locale} initial="desktop" frameRef={frame} onLoad={inject} crop={520} maxHeight={560} />
       </aside>
     </div>

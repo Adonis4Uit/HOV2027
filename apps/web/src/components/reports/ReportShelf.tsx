@@ -65,7 +65,7 @@ export function ReportShelf({ books, labels: t }: { books: ShelfBook[]; labels: 
   return (
     <section className="relative mb-8 overflow-hidden rounded-[22px] bg-[radial-gradient(70%_70%_at_50%_30%,#4a2d2a,#1b1016_80%)] text-[#F3E8D6]">
       <div className="px-5 pt-6 md:px-8"><h2 className="font-display text-2xl">{t.title}</h2><p className="mt-1 text-[15px] text-white/70">{t.hint}</p></div>
-      <div className="overflow-x-auto [scrollbar-width:thin]">
+      <div data-hscroll className="hov-noscrollbar overflow-x-auto">
         <div className="w-max min-w-full">
           <ul ref={row} className="flex items-end gap-[3px] px-6 pt-10 md:px-10">
             {books.map((b) => {

@@ -1,5 +1,6 @@
 "use client";
 import { useLocale } from "next-intl";
+import { adminLang } from "@/lib/admin-print-text";
 import { useMemo, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
@@ -25,6 +26,12 @@ const TABS = ["cookies", "notices", "docs", "pdf", "gen", "withdrawals", "consen
 type Tab = (typeof TABS)[number];
 const TAB_ICON: Record<Tab, Parameters<typeof Icon>[0]["name"]> = { cookies: "eye", notices: "star", docs: "journal", pdf: "upload", gen: "edit", withdrawals: "arrow", consent: "chart", options: "settings" };
 
+/** What each text of the cookie banner is, in plain words. */
+const BANNER_NAMES = {
+  pl: { kicker: "Mały napis u góry", title: "Tytuł", body: "Tekst", accept: "Przycisk: zgadzam się na wszystko", reject: "Przycisk: tylko niezbędne", settings: "Przycisk: wybieram sam(a)", save: "Przycisk: zapisz wybór", close: "Zamknij", policy: "Link do polityki cookies", privacy: "Link do prywatności", alwaysOn: "«Zawsze włączone»", floating: "Mały przycisk cookies", gpc: "Notatka o sygnale przeglądarki", list: "Tytuł listy cookies", colName: "Kolumna: nazwa", colProvider: "Kolumna: kto", colPurpose: "Kolumna: po co", colDuration: "Kolumna: jak długo", embedTitle: "Treść z zewnątrz: tytuł", embedBody: "Treść z zewnątrz: tekst", embedLoad: "Treść z zewnątrz: pokaż raz", embedAlways: "Treść z zewnątrz: pokazuj zawsze" },
+  en: { kicker: "Small line above", title: "Title", body: "Text", accept: "Button: accept everything", reject: "Button: only the necessary", settings: "Button: I choose", save: "Button: save the choice", close: "Close", policy: "Link to the cookie policy", privacy: "Link to privacy", alwaysOn: "«Always on»", floating: "Small cookie button", gpc: "Note about the browser's signal", list: "Title of the cookie list", colName: "Column: name", colProvider: "Column: who", colPurpose: "Column: what for", colDuration: "Column: how long", embedTitle: "Outside content: title", embedBody: "Outside content: text", embedLoad: "Outside content: show once", embedAlways: "Outside content: always show" },
+  it: { kicker: "Scritta piccola sopra", title: "Titolo", body: "Testo", accept: "Pulsante: accetto tutto", reject: "Pulsante: solo i necessari", settings: "Pulsante: scelgo io", save: "Pulsante: salva la scelta", close: "Chiudi", policy: "Link alla cookie policy", privacy: "Link alla privacy", alwaysOn: "«Sempre attivi»", floating: "Pulsantino dei cookie", gpc: "Nota sul segnale del browser", list: "Titolo dell'elenco dei cookie", colName: "Colonna: nome", colProvider: "Colonna: chi", colPurpose: "Colonna: a che serve", colDuration: "Colonna: per quanto", embedTitle: "Contenuto esterno: titolo", embedBody: "Contenuto esterno: testo", embedLoad: "Contenuto esterno: mostra una volta", embedAlways: "Contenuto esterno: mostra sempre" },
+};
 const T = {
   it: {
     tabs: { cookies: "Banner cookie", notices: "Avvisi di prova", docs: "Pagine legali", pdf: "PDF", gen: "Generatore PDF e testi", withdrawals: "Recessi", consent: "Registro consensi", options: "Altre regole" },
@@ -111,7 +118,7 @@ export function LegalManager({ initial, docs, missing, withdrawals, consent, isA
 
   return (
     <div className="space-y-6">
-      <nav className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 [scrollbar-width:thin]" aria-label="Legal">
+      <nav className="hov-tabs -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2" aria-label="Legal">
         {tabs.map((k) => (
           <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex min-h-10 shrink-0 snap-start items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap", tab === k ? "border-[#C6A15B] bg-[#C6A15B]/12 text-[#7A5A22] dark:text-[#E3C98F]" : "border-black/10 text-black/65 dark:border-white/15 dark:text-white/65")}>
             <Icon name={TAB_ICON[k]} className="h-4 w-4" />{t.tabs[k]}
@@ -155,7 +162,7 @@ export function LegalManager({ initial, docs, missing, withdrawals, consent, isA
                   const set = (x: string) => setCk({ texts: { ...ck.texts, [k]: { ...(ck.texts[k] ?? emptyL3()), [lang]: x } } });
                   return (
                     <label key={k} className={cn("block", long && "md:col-span-2")}>
-                      <span className={labelClass}>{k}</span>
+                      <span className={labelClass}>{(BANNER_NAMES[adminLang(loc)] as Record<string, string>)[k] ?? k}</span>
                       {long ? <textarea rows={3} value={v} placeholder={BANNER_TEXT_DEFAULT[k as BannerTextKey][lang]} onChange={(e) => set(e.target.value)} className={textareaClass} /> : <input value={v} placeholder={BANNER_TEXT_DEFAULT[k as BannerTextKey][lang]} onChange={(e) => set(e.target.value)} className={inputClass} />}
                     </label>
                   );

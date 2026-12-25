@@ -3,7 +3,9 @@ import { cleanFlaws, type Flaw } from "@/lib/flaws";
 import { OCCASIONS } from "@/lib/catalog";
 import type { Deck } from "@/lib/decks";
 import { revalidatePath } from "next/cache";
-import { cleanPieceI18n, type PieceI18n } from "@/lib/piece-i18n";
+import { LANGS3, sayL3 } from "@/lib/l3";
+import { normalizeTrials } from "@/lib/trials";
+import { cleanPieceI18n, mainLang, type PieceI18n } from "@/lib/piece-i18n";
 import { ALL_ROLES, can, type ACCESS } from "@/lib/admin-i18n";
 import { feastYear } from "@/lib/feast-year";
 import { feastCode, normalizeSignFeast } from "@/lib/perks";
@@ -34,9 +36,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "campaigns" ? "pages" : key === "house_letters" ? "letters" : key === "week_questions" ? "community" : key === "vintage_places" || key === "reading_paths" || key === "journal_week" ? "journal" : key === "decks_limit" || key === "card_back" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" || key === "account_page" || key === "page_look" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" || key === "app_offline" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" || key === "piece_day" || key === "capsule" || key === "look_price" || key === "bag_mail" || key === "club_gifts" || key === "point_gifts" || key === "sign_feast" ? "lab" : key === "account_join" ? "users" : key === "venus_plus" ? "plus" : key === "podcast" ? "podcast" : key === "notifications" || key === "admin_events" || key === "reminder_texts" ? "notifications" : key === "social" || key === "sky_lines" || key === "links_page" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "place_off" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" || key === "member_look" ? "theme" : key === "notices" ? "notices" : key === "legal" ? "legal" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" || key === "menu_groups" || key === "mobile_menu" ? "menus" : key === "media_defaults" ? "media" : key === "auth_pages" ? "site" : key === "client_news" ? "news" : key === "venus_traits" ? "venustraits" : key === "admin_nav" ? "paneleditor" : "settings");
+  const g = await guard(key === "campaigns" ? "pages" : key === "house_letters" ? "letters" : key === "week_questions" ? "community" : key === "vintage_places" || key === "reading_paths" || key === "journal_week" ? "journal" : key === "trials" ? "products" : key === "decks_limit" || key === "card_back" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" || key === "account_page" || key === "page_look" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" || key === "app_offline" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" || key === "piece_day" || key === "capsule" || key === "look_price" || key === "bag_mail" || key === "club_gifts" || key === "point_gifts" || key === "sign_feast" ? "lab" : key === "account_join" ? "users" : key === "venus_plus" ? "plus" : key === "podcast" ? "podcast" : key === "notifications" || key === "admin_events" || key === "reminder_texts" ? "notifications" : key === "social" || key === "sky_lines" || key === "links_page" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "place_off" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" || key === "member_look" ? "theme" : key === "notices" ? "notices" : key === "legal" ? "legal" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" || key === "menu_groups" || key === "mobile_menu" ? "menus" : key === "media_defaults" ? "media" : key === "auth_pages" ? "site" : key === "client_news" ? "news" : key === "venus_traits" ? "venustraits" : key === "admin_nav" ? "paneleditor" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["chat_help", "links_page", "sky_lines", "point_gifts", "sign_feast", "account_join", "house_letters", "vintage_places", "reading_paths", "journal_week", "shop_enabled", "member_look", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "card_back", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "auth_pages", "video_set", "test_mode", "bottom_nav", "lab", "hold", "piece_day", "capsule", "look_price", "bag_mail", "club_gifts", "venus_plus", "podcast", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "app_areas", "app_promo", "app_offline", "files", "legal", "media_defaults", "menu_groups", "mobile_menu", "admin_nav", "venus_traits", "place_off", "client_news", "account_page", "page_look", "reply_templates", "campaigns", "reminder_texts", "week_questions"];
+  const allowed = ["chat_help", "links_page", "sky_lines", "point_gifts", "sign_feast", "account_join", "house_letters", "vintage_places", "reading_paths", "journal_week", "trials", "shop_enabled", "member_look", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "card_back", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "auth_pages", "video_set", "test_mode", "bottom_nav", "lab", "hold", "piece_day", "capsule", "look_price", "bag_mail", "club_gifts", "venus_plus", "podcast", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "app_areas", "app_promo", "app_offline", "files", "legal", "media_defaults", "menu_groups", "mobile_menu", "admin_nav", "venus_traits", "place_off", "client_news", "account_page", "page_look", "reply_templates", "campaigns", "reminder_texts", "week_questions"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -151,6 +153,61 @@ export async function savePieceTexts(id: string, i18n: PieceI18n): Promise<Resul
   return { ok: true };
 }
 const noI18n = (e: { code?: string; message?: string }) => e.code === "PGRST204" || e.code === "42703" || /'i18n' column|column .*i18n/i.test(e.message ?? "");
+
+/** The quick table (C46): price, state, category, size of many pieces, each with its own values. */
+export async function tableProducts(changes: { id: string; patch: Record<string, unknown> }[]): Promise<Result & { done?: string[] }> {
+  const g = await guard("products");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const money = (v: unknown) => { const n = Number(v); return Number.isFinite(n) && n >= 0 && n < 1_000_000 ? Math.round(n * 100) / 100 : undefined; };
+  const done: string[] = [];
+  for (const c of changes.slice(0, 200)) {
+    if (!/^[0-9a-f-]{36}$/.test(c.id)) continue;
+    const p = c.patch, set: Record<string, unknown> = {};
+    if ("price" in p) { const n = money(p.price); if (n === undefined) return { ok: false, error: "price", done }; set.price = n; }
+    for (const k of ["price_eur", "sale_price"]) if (k in p) { const n = p[k] === null || p[k] === "" ? null : money(p[k]); if (n === undefined) return { ok: false, error: "price", done }; set[k] = n; }
+    // A sale taken away takes its dates, its label and its euro price along.
+    if (set.sale_price === null) Object.assign(set, { sale_price_eur: null, sale_starts_at: null, sale_ends_at: null, sale_label: null });
+    // A new sale price in złoty: the euro one written before does not belong to it any more, the rate of the day takes its place.
+    else if ("sale_price" in set) set.sale_price_eur = null;
+    if (["draft", "available", "reserved", "sold"].includes(String(p.status))) set.status = p.status;
+    if (typeof p.category === "string" && p.category) set.category = str(p.category, 60);
+    if ("size" in p) set.size = str(p.size, 20) || null;
+    if (typeof p.is_new === "boolean") set.is_new = p.is_new;
+    if (!Object.keys(set).length) continue;
+    const { error } = await g.supabase.from("products").update(set).eq("id", c.id);
+    if (error) { if (done.length) refresh(); return { ok: false, error: error.message, done }; }
+    done.push(c.id);
+  }
+  if (done.length) refresh();
+  return { ok: true, done };
+}
+
+/** Two versions at once (C47): the chosen one stays. For B its title or its photo goes into the piece; the test is closed. */
+export async function endTrial(id: string, won: "a" | "b"): Promise<Result> {
+  const g = await guard("products");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const { data: s } = await g.supabase.from("site_settings").select("value").eq("key", "trials").maybeSingle();
+  const list = normalizeTrials(s?.value), t = list.find((x) => x.id === id);
+  if (!t) return { ok: false, error: "gone" };
+  if (won === "b") {
+    const { data: p } = await g.supabase.from("products").select("id, title, images, i18n, sale_label").eq("slug", t.slug).maybeSingle();
+    if (!p) return { ok: false, error: "gone" };
+    const i18n = (p.i18n ?? {}) as PieceI18n, main = mainLang(i18n), set: Record<string, unknown> = {};
+    if (t.kind === "photo") set.images = [t.photo, ...((p.images as string[] | null) ?? []).filter((x) => x !== t.photo)];
+    else {
+      set.title = str(sayL3(t.title, main), 160);
+      const next: PieceI18n = { ...i18n };
+      for (const l of LANGS3) if (l !== main && t.title[l]) next[l] = { ...next[l], title: t.title[l] };
+      set.i18n = cleanPieceI18n(next, p.sale_label as string | null);
+    }
+    const { error } = await g.supabase.from("products").update(set).eq("id", p.id);
+    if (error) return { ok: false, error: error.message };
+  }
+  const { error } = await g.supabase.from("site_settings").upsert({ key: "trials", value: { list: list.map((x) => (x.id === id ? { ...x, status: "done", won, to: new Date().toISOString().slice(0, 10) } : x)) } });
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
 
 /** One change for many pieces at once: status, "new" flag, a sale in percent, or the end of a sale. */
 export async function bulkProducts(

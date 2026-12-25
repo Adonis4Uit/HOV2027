@@ -352,7 +352,7 @@ export function AppDesignEditor({ initial, defaultSkin, inApp = false, fontClass
       </div>
 
       {!inApp && (
-        <div className="2xl:sticky 2xl:top-6 2xl:self-start">
+        <div className="2xl:sticky 2xl:top-[calc(var(--admin-top,0px)+1.5rem)] 2xl:self-start">
           <DevicePreview src={`/${locale}/hovapp`} title={t.preview} locale={locale} initial="phone" reloadKey={reload} maxHeight={760} note={t.previewNote} />
         </div>
       )}

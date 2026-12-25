@@ -131,7 +131,7 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
         </div>
       </Card>
 
-      <div className="space-y-4 xl:sticky xl:top-6 xl:self-start">
+      <div className="space-y-4 xl:sticky xl:top-[calc(var(--admin-top,0px)+1.5rem)] xl:self-start">
         <Card title={t.cover}><ImageUploader value={one(v.cover)} onChange={(x) => setV({ ...v, cover: x[0] ?? null })} folder="decks/covers" max={1} labels={{ upload: d.common.upload, uploading: d.common.uploading, help: "2:3" }} /></Card>
         <Card title={t.back}>
           <ImageUploader value={v.back?.startsWith("#") ? [] : one(v.back)} onChange={(x) => setV({ ...v, back: x[0] ?? null })} folder="decks/backs" max={1} labels={{ upload: d.common.upload, uploading: d.common.uploading, help: "2:3" }} />

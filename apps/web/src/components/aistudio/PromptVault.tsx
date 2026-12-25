@@ -93,7 +93,7 @@ export function PromptVault({ onUse, pickKind }: { onUse?: (p: Prompt) => void; 
 
   return (
     <div className="space-y-3">
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div className="hov-tabs -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         <button type="button" onClick={() => { setKind(""); setFav(false); setPriv(false); }} className={chip(!kind && !fav && !priv)}>{t.all}</button>
         {(privOk || (list ?? []).some((p) => p.private)) && <button type="button" onClick={() => setPriv(!priv)} className={chip(priv)}><Icon name="lock" size={14} className="mr-1 inline-block align-[-2px]" />{t.priv} · {(list ?? []).filter((p) => p.private).length}</button>}
         <button type="button" onClick={() => setFav(!fav)} className={chip(fav)}><Icon name="heart" size={14} className="mr-1 inline-block align-[-2px]" />{t.fav}</button>

@@ -414,7 +414,7 @@ export function FileManager({ initial, admin, root = "", use: use0 = USE_DEFAULT
           </form>
         )}
         {selecting && (
-          <div className="sticky top-2 z-20 mt-3 space-y-2 rounded-xl border border-[#B08D57]/40 bg-white/95 p-2 shadow-lg backdrop-blur dark:bg-[#1c1424]/95">
+          <div className="sticky top-[calc(var(--admin-top,0px)+0.5rem)] z-20 mt-3 space-y-2 rounded-xl border border-[#B08D57]/40 bg-white/95 p-2 shadow-lg backdrop-blur dark:bg-[#1c1424]/95">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="px-1 text-xs font-medium">{chosen.length} / {files.length}</span>
               <button type="button" onClick={() => setSel(new Set(files.map((f) => f.path)))} className={pill}>{T.all[L]}</button>

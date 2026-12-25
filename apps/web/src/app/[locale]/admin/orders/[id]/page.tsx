@@ -4,6 +4,7 @@ import { getFormatter, setRequestLocale } from "next-intl/server";
 import { StatusBadge } from "@/components/account/ui";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { normalizeReplies } from "@/lib/reply-templates";
+import { LearnReply } from "@/components/admin/LearnReply";
 import { ReplyBox } from "@/components/admin/ReplyBox";
 import { OrderControls } from "@/components/admin/OrderControls";
 import { Card, PageHead } from "@/components/admin/ui";
@@ -11,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { OrderPdfButton } from "@/components/account/OrderPdfButton";
 import { getSettings } from "@/lib/settings";
+import { cleanSource, sourceName, type Touch } from "@/lib/source";
 
 export default async function AdminOrder({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -23,7 +25,10 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
   const money = (n: number) => fmt.number(Number(n), { style: "currency", currency: o.currency, maximumFractionDigits: 0 });
   const a = (o.shipping_address ?? {}) as Record<string, string>;
   const W = (m: Record<string, string>) => m[locale] ?? m.en!;
-  const c = (await getSettings()).contact;
+  const set = await getSettings(), c = set.contact;
+  // Where the client came from (C45), if she said yes to the statistics.
+  const from = set.features.saleSource !== false ? cleanSource(((await supabase.from("order_sources" as never).select("data").eq("order_id", id).maybeSingle()).data as { data?: unknown } | null)?.data) : null;
+  const touch = (x: Touch) => [sourceName(x.s, locale), x.c, x.p, x.d && fmt.dateTime(new Date(`${x.d}T12:00:00`), { day: "numeric", month: "long" })].filter(Boolean).join(" · ");
   // Ready answers: in the client's own language, filled in with this order.
   const [{ data: rt }, { data: who }] = await Promise.all([supabase.from("site_settings").select("value").eq("key", "reply_templates").maybeSingle(), o.user_id ? supabase.from("profiles").select("locale").eq("id", o.user_id).maybeSingle() : Promise.resolve({ data: null })]);
   const items = (o.order_items as { title: string; price: number }[]).map((i) => ({ title: i.title, price: money(i.price) }));
@@ -69,9 +74,17 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
               <p className="flex items-center gap-2 text-sm font-medium">🎁 {new Date(`${o.deliver_on}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
             </Card>
           )}
+          {from && (
+            <Card title={W({ pl: "Co przyniosło to zamówienie", en: "What brought this order", it: "Che cosa ha portato questo ordine" })}>
+              <dl className="grid gap-4 text-sm sm:grid-cols-3">
+                {[[W({ pl: "Pierwsza wizyta", en: "First visit", it: "Prima visita" }), touch(from.f)], [W({ pl: "Ostatnia przed zakupem", en: "Last before buying", it: "Ultima prima di comprare" }), touch(from.l)], [W({ pl: "Dni wizyt", en: "Days of visits", it: "Giorni di visite" }), String(from.n)]].map(([k, v]) => <div key={k}><dt className="text-[13px] text-black/55 dark:text-white/55">{k}</dt><dd className="mt-1 break-words">{v}</dd></div>)}
+              </dl>
+            </Card>
+          )}
           {o.notes && <Card title={d.orders.notes}><p className="text-sm whitespace-pre-line">{o.notes}</p></Card>}
         </div>
-        <div className="h-fit space-y-4 xl:sticky xl:top-6">
+        <div className="h-fit space-y-4 xl:sticky xl:top-[calc(var(--admin-top,0px)+1.5rem)]">
+        {set.features.replyMemory !== false && <Card title={W({ pl: "Odpowiedz w trzech słowach", en: "Answer with three words", it: "Rispondi con tre parole" })}><LearnReply source={`order-${o.number}`} question={o.notes ?? ""} email={o.email} name={(a.name ?? "").trim().split(" ")[0] ?? ""} lang={(who as { locale?: string } | null)?.locale ?? "pl"} subject={`House of Venus · #${o.number}`} /></Card>}
         <ReplyBox initial={normalizeReplies(rt?.value)} email={o.email} lang={(who as { locale?: string } | null)?.locale ?? "pl"} canEdit={role === "admin"} vars={{ name: (a.name ?? "").trim().split(" ")[0] ?? "", number: `#${o.number}`, total: money(o.total), tracking: o.tracking ?? "" }} />
         <Card title="PDF">
           <div className="flex flex-wrap gap-2">

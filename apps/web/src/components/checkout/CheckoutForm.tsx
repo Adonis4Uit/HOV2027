@@ -14,6 +14,9 @@ import { cleanAddress, orderFields, type Address } from "@/lib/my-addresses";
 import { newRef, useItems } from "@/lib/my-items";
 import { useFeature } from "@/components/ui/SiteUi";
 import { useTogether } from "@/lib/together";
+import { hasConsent } from "@/lib/consent";
+import { readSource } from "@/lib/source";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import type { Payment, Shipping } from "@/lib/settings";
 
 type Method = "pl" | "eu" | "pickup";
@@ -47,7 +50,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
   const [giftDay, setGiftDay] = useState("");
   const tg = useTranslations("Extras.gift"), ta = useTranslations("Addresses");
   // My addresses (Account › My addresses): one tap fills the fields. The key makes the fields start again with the chosen address.
-  const book = useFeature("addressBook"), saved = useItems<Address>("address"), [from, setFrom] = useState<{ ref: string; a: Address | null; v: Record<string, string> }>({ ref: "", a: null, v: initial }), [keep, setKeep] = useState(false);
+  const from45 = useFeature("saleSource"), book = useFeature("addressBook"), saved = useItems<Address>("address"), [from, setFrom] = useState<{ ref: string; a: Address | null; v: Record<string, string> }>({ ref: "", a: null, v: initial }), [keep, setKeep] = useState(false);
   const pick = (ref: string, a: Address) => { setFrom({ ref, a, v: orderFields(a) }); setKeep(false); if (a.gift) setIsGift(true); if (method === "pickup" || (method === "eu" && a.t === "point")) setMethod("pl"); if (a.t === "home" && a.country && !/pol|^pl$/i.test(a.country)) setMethod("eu"); };
   const favourite = book ? saved.items?.find((x) => x.data.fav && !x.data.gift) : undefined;
   useEffect(() => { if (favourite && !from.ref) pick(favourite.ref, favourite.data); /* only the first time */ }, [favourite?.ref]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -139,6 +142,9 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
           });
           if (r.ok) {
             if (book && keep && method !== "pickup" && s("line1")) void saved.put(newRef(), cleanAddress({ l: (isGift && s("name")) || s("city"), t: "home", name: s("name"), phone: s("phone"), line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country"), gift: isGift, fav: !isGift && !saved.items?.length }));
+            // What brought her here, if she said yes to «Statistics» (C45).
+            const src = from45 && hasConsent("analytics") ? readSource() : null;
+            if (src) void supabaseBrowser().rpc("order_source" as never, { p_order: r.id, p_data: src } as never).then(() => undefined, () => undefined);
             setDone({ id: r.id, number: r.number, total });
             clear();
             try {

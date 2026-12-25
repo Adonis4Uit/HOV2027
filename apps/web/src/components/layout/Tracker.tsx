@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname } from "@/i18n/navigation";
+import { useFeature } from "@/components/ui/SiteUi";
 import { useConsent } from "@/lib/consent";
+import { noteSource } from "@/lib/source";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 /**
@@ -12,7 +14,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 export function Tracker({ locale }: { locale: string }) {
   const path = usePathname();
   const last = useRef("");
-  const ok = useConsent("analytics");
+  const ok = useConsent("analytics"), from = useFeature("saleSource");
   useEffect(() => {
     if (!ok) return;
     if (navigator.webdriver || /bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent)) return;
@@ -20,6 +22,7 @@ export function Tracker({ locale }: { locale: string }) {
     const full = `/${locale}${path === "/" ? "" : path}`;
     if (last.current === full) return;
     const first = !last.current;
+    if (first && from) noteSource(full);
     let isNew = false;
     try {
       const day = new Date().toISOString().slice(0, 10);
@@ -39,6 +42,6 @@ export function Tracker({ locale }: { locale: string }) {
       supabaseBrowser().rpc("track_hit", { p_path: full, p_ref: ref, p_dev: dev, p_lang: locale, p_new: isNew }).then(() => {}, () => {});
     }, 1200);
     return () => clearTimeout(t);
-  }, [path, locale, ok]);
+  }, [path, locale, ok, from]);
   return null;
 }

@@ -5,6 +5,7 @@ import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
 import { loadInbox } from "@/lib/admin-inbox";
+import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 const LEAD: Record<string, string> = {
@@ -19,5 +20,5 @@ export default async function AdminInbox({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const { supabase, user, d, allowed } = await getAdmin();
   if (!allowed("inbox") || !user) return <NoAccess text={d.common.noAccess} />;
-  return <><PageHead title={(d.nav as Record<string, string>).inbox ?? "Notices"} lead={LEAD[locale] ?? LEAD.en ?? ""} /><LeftMessages /><InboxCentre {...await loadInbox(supabase, user.id)} /></>;
+  return <><PageHead title={(d.nav as Record<string, string>).inbox ?? "Notices"} lead={LEAD[locale] ?? LEAD.en ?? ""} /><LeftMessages learn={(await getSettings()).features.replyMemory !== false} /><InboxCentre {...await loadInbox(supabase, user.id)} /></>;
 }

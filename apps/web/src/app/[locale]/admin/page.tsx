@@ -64,7 +64,7 @@ export default async function AdminOverview({ params, searchParams }: { params: 
     <>
       <PageHead title={`${o.title}, ${(profile?.full_name ?? "").split(" ")[0] || ""}`.replace(/, $/, "")} lead={o.lead} />
       {settings.features.pocketPanel !== false && <PocketPanel locale={locale} />}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:flex xl:flex-wrap xl:[&>*]:min-w-0 xl:[&>*]:shrink-0 xl:[&>*]:grow xl:[&>*]:basis-[23%]">
         {!kpis.some((k) => k.icon === "eye") && strip}
         {kpis.map((k, i) => {
           const wide = i === kpis.length - 1 && kpis.length % 2 ? "max-xl:col-span-2 " : "";

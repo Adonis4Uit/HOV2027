@@ -75,12 +75,12 @@ Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = 
 - ✅ C44. **Pagina d'ingresso per Instagram**: un indirizzo corto con i link del momento, ordinati dal pannello.
 
 **Pannello**
-- 🟡 C45. ⭐ **Che cosa ha portato la vendita**: da dove è arrivata ogni cliente (Google, Instagram, Lettera) fino all'ordine.
-- 🟡 C46. ⭐ **Tabella veloce dei capi**: cambi prezzo, stato e categoria di venti capi insieme, come in un foglio di calcolo.
-- 🟡 C47. **Prova due versioni**: due titoli o due foto dello stesso capo, e il sito ti dice quale funziona meglio.
-- 🟡 C48. ⭐ **Controllo del mattino**: ogni notte il sito prova da solo borsa, registrazione, email e pagine, e ti avvisa se qualcosa non va.
-- 🟡 C49. **Archivio dei fornitori**: da chi hai comprato ogni capo, quanto l'hai pagato e i suoi documenti.
-- 🟡 C50. ⭐ **Risposte pronte che imparano**: scrivi tre parole e la risposta esce completa nella lingua della cliente, da rileggere prima di inviare.
+- ✅ C45. ⭐ **Che cosa ha portato la vendita**: da dove è arrivata ogni cliente (Google, Instagram, Lettera) fino all'ordine.
+- ✅ C46. ⭐ **Tabella veloce dei capi**: cambi prezzo, stato e categoria di venti capi insieme, come in un foglio di calcolo.
+- ✅ C47. **Prova due versioni**: due titoli o due foto dello stesso capo, e il sito ti dice quale funziona meglio.
+- ✅ C48. ⭐ **Controllo del mattino**: ogni notte il sito prova da solo borsa, registrazione, email e pagine, e ti avvisa se qualcosa non va.
+- ✅ C49. **Archivio dei fornitori**: da chi hai comprato ogni capo, quanto l'hai pagato e i suoi documenti.
+- ✅ C50. ⭐ **Risposte pronte che imparano**: scrivi tre parole e la risposta esce completa nella lingua della cliente, da rileggere prima di inviare.
 
 ## 50 idee nuove, seconda lista del 24/12 (chieste alle 20:32): Venere, astrologia, area utente, pannello. 21 fatte il 25/12
 Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Risposta il 24/12 alle 23:57:** ✅ = sì, fatte e online il 25/12 (N50) · 💬 B36 = spiegata, aspetta l'ok. Le altre non vanno iniziate senza il suo sì.

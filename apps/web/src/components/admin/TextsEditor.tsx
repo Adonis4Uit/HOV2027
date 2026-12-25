@@ -57,7 +57,7 @@ export function TextsEditor({ entries, d, lang, initialNs = "all", initialQ = ""
 
   return (
     <div className="grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
-      <aside className="lg:sticky lg:top-6 lg:self-start">
+      <aside className="lg:sticky lg:top-[calc(var(--admin-top,0px)+1.5rem)] lg:self-start">
         <select value={ns} onChange={(e) => { setNs(e.target.value); setLimit(40); }} className={cn(inputClass, "lg:hidden")} aria-label={t.section}>
           <option value="all">{d.common.all} ({entries.length})</option>
           {spaces.map((s) => <option key={s} value={s}>{s}</option>)}
