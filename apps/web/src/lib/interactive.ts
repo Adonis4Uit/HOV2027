@@ -193,6 +193,7 @@ transitDiary|tool|birth tap type save|sky|transit-diary app-transits
 venusChapter|tool|birth tap|venus|venus-chapter app-chapter
 venusGoddesses|tool|tap birth|venus|venus-goddesses app-goddesses
 seasonChange|tool|tap type save live|venus|venus-season app-change
+sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 matrixFive|tool|birth save|matrix|matrix-five app-five
 dayWhen|tool|choose type|numbers|numerology-day-when app-day
 courtPeople|tool|choose tap type|tarot|tarot-court app-court

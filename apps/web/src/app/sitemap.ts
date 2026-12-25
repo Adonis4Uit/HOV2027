@@ -1,3 +1,4 @@
+import { allPairs } from "@/lib/sun-rising";
 import { LESSONS } from "@/lib/venus-school";
 import { allAspects } from "@/lib/aspects";
 import { minorSlug, RANKS, SUITS } from "@/lib/minor";
@@ -63,6 +64,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("numerology") && settings.features.numberDiary !== false) paths.push({ p: "/numerology/diary", prio: 0.6, freq: "monthly" });
   if (on("numerology") && settings.features.numbersCourse !== false) paths.push({ p: "/numerology/course", prio: 0.7, freq: "monthly" });
   if (on("venus")) for (const [k, p] of [["venusChapter", "chapter"], ["venusGoddesses", "goddesses"], ["seasonChange", "season"]] as const) if (settings.features[k] !== false) paths.push({ p: `/venus/${p}`, prio: 0.7, freq: "monthly" });
+  if (on("astrology") && settings.features.sunRising !== false) paths.push({ p: "/astrology/sun-rising", prio: 0.7, freq: "monthly" });
+  if (on("astrology") && settings.features.sunRising !== false) paths.push(...allPairs().map((x) => ({ p: `/astrology/sun-rising/${x}`, prio: 0.6, freq: "monthly" as const })));
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
   if (on("numerology") && settings.features.dayWhen !== false) paths.push({ p: "/numerology/day-when", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.courtPeople !== false) paths.push({ p: "/tarot/court", prio: 0.7, freq: "monthly" });

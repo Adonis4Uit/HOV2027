@@ -6904,6 +6904,10 @@
         "my-style": {
           "t": "Il mio stile in un foglio",
           "s": "Per il negozio e per la sarta."
+        },
+        "sun-rising": {
+          "t": "Sole e Ascendente",
+          "s": "144 ritratti: chi sei e come ti vedono."
         }
       }
     },
@@ -9747,6 +9751,10 @@
       "matrixFive": {
         "n": "La matrice in cinque frasi",
         "d": "Tu, il dono, l'amore, i soldi, quest'anno."
+      },
+      "sunRising": {
+        "n": "Sole e Ascendente",
+        "d": "144 ritratti: chi sei e come ti vedono."
       }
     },
     "next": "Continua da qui"
@@ -20856,6 +20864,916 @@
       "hips": "Fianchi",
       "inseam": "Interno gamba",
       "foot": "Lunghezza del piede"
+    }
+  },
+  "SunRisingBook": {
+    "sun": {
+      "aries": {
+        "core": "Hai bisogno di un inizio. La decisione arriva nel corpo prima che ci sia una frase per dirla, e aspettare ti stanca più della fatica.",
+        "heart": "Aiuti facendo: vai, chiami, risolvi. I sospiri lunghi ti perdono per strada, ma di notte rispondi al telefono prima di tutti.",
+        "love": "Dici la prima frase e anche il primo «scusa». L'amore ha bisogno di un po' di rincorsa, se no diventa la lista della spesa.",
+        "gift": "Un coraggio che si attacca: vicino a te cominciano anche gli altri.",
+        "shadow": "Lasciare una cosa quando non è più nuova. Anche l'ultimo tratto è tuo."
+      },
+      "taurus": {
+        "core": "Hai bisogno di quello che resta. Provi con la mano, con la bocca, con il tempo, e solo dopo ci credi.",
+        "heart": "La tua tenerezza ha un peso: una cena, una coperta, un'ora di silenzio accanto. Poche parole, ma da casa tua nessuno esce con la fame.",
+        "love": "Scegli piano e resti a lungo. La gelosia arriva quando qualcuno tocca i tuoi riti.",
+        "gift": "Una calma che tiene in piedi gli altri.",
+        "shadow": "Difendere un posto che ormai ti va stretto."
+      },
+      "gemini": {
+        "core": "Hai bisogno di domande. Pensi parlando, e spesso scopri che cosa credi davvero a metà della frase.",
+        "heart": "Capisci in fretta e trovi la parola che a qualcuno mancava. Più difficile è restare accanto a un dolore che non si racconta.",
+        "love": "Comincia da una conversazione e da quella dipende. Chi ti fa ridere e ti sorprende ha la strada aperta.",
+        "gift": "Metti insieme persone e idee che da sole non si sarebbero mai incontrate.",
+        "shadow": "La battuta nel punto in cui qualcuno aspetta una risposta."
+      },
+      "cancer": {
+        "core": "Hai bisogno di una casa, anche quando la casa è una persona sola. Ricordi le date, gli odori e chi quel giorno è rimasto zitto.",
+        "heart": "Senti l'umore degli altri attraverso il muro. È un dono e un lavoro a tempo pieno, quindi tieniti una sera solo per te.",
+        "love": "Ami prendendoti cura. Chiedi lo stesso di rado e a mezza voce: qualche volta bisogna dirlo chiaro.",
+        "gift": "Una memoria che fa sentire importanti le persone.",
+        "shadow": "Sparire nel guscio e aspettare che qualcuno indovini."
+      },
+      "leo": {
+        "core": "Hai bisogno di fare le cose con il cuore e con il tuo nome sopra. La sciatteria ti ferisce più di una sconfitta.",
+        "heart": "Incoraggi come nessuno: vedi di che cosa le persone possono andare fiere e lo dici ad alta voce.",
+        "love": "Ami in grande, con i regali e i gesti. Hai bisogno di sentirti dire «ti vedo», e non una volta l'anno.",
+        "gift": "Un calore che fa crescere chi ti sta vicino.",
+        "shadow": "Scambiare il silenzio per mancanza d'amore."
+      },
+      "virgo": {
+        "core": "Hai bisogno che le cose funzionino. Vedi il dettaglio che rovina l'insieme, e la mano parte da sola per sistemarlo.",
+        "heart": "Ti prendi cura in silenzio: la medicina sul tavolo, il biglietto già stampato, la domanda giusta. Gli altri se ne accorgono quando manca.",
+        "love": "Dimostri l'amore stando vicino e ricordandoti. Impara a prendere un complimento senza aggiungere un «ma».",
+        "gift": "Lasci ogni cosa meglio di come l'hai trovata.",
+        "shadow": "Aspettare la versione senza errori."
+      },
+      "libra": {
+        "core": "Hai bisogno dell'altra parte: uno sguardo, un parere, qualcuno a tavola. Per te l'equilibrio si fa ogni volta, non si possiede.",
+        "heart": "Sai metterti nei panni di uno e anche di quello con cui litiga. Per questo ti chiamano tutti e due.",
+        "love": "Ti piace essere in due e ne fai un'arte. Di' presto che cosa ti dà fastidio, prima che diventi un elenco.",
+        "gift": "Addolcisci una stanza soltanto entrando.",
+        "shadow": "Dire di sì ad alta voce e di no dentro."
+      },
+      "scorpio": {
+        "core": "Hai bisogno della verità, anche di quella scomoda. Vai a fondo oppure niente, e le cose tiepide le lasci perdere.",
+        "heart": "A te si può dire tutto: non distogli lo sguardo. Il tuo dolore lo mostri a una persona sola, a volte a nessuna.",
+        "love": "Ami per intero e per intero ricordi. La fiducia si costruisce in anni e si regge su piccole parole mantenute.",
+        "gift": "Una forza che torna dopo ogni fine.",
+        "shadow": "Mettere alla prova le persone senza dire che c'è un esame."
+      },
+      "sagittarius": {
+        "core": "Hai bisogno di senso e di spazio. Una giornata senza un orizzonte è troppo piccola per te, anche se è comoda.",
+        "heart": "Tiri su le persone perché credi davvero che andrà bene. A volte la sincerità corre più del tatto, e poi ci stai peggio tu di loro.",
+        "love": "Ami come un compagno di viaggio: insieme, ma con il finestrino aperto. Gelosia e controllo ti spengono in una settimana.",
+        "gift": "Un entusiasmo che apre le porte anche agli altri.",
+        "shadow": "Promettere più di quanto entri in una settimana."
+      },
+      "capricorn": {
+        "core": "Hai bisogno di una meta da salire un passo alla volta. Il rispetto per te vale più degli applausi.",
+        "heart": "Ti carichi di quello che gli altri non reggono, e non lo dici. Sotto c'è una tenerezza che bisogna chiedere due volte.",
+        "love": "Per te l'amore è una parola mantenuta. Il romanticismo arriva dopo la fiducia, ma con gli anni cresce.",
+        "gift": "Una tenuta su cui gli altri costruiscono i loro piani.",
+        "shadow": "Riposare solo quando sarà finito tutto."
+      },
+      "aquarius": {
+        "core": "Hai bisogno di pensare in libertà. Se sono tutti d'accordo, cominci a cercare che cosa è sfuggito.",
+        "heart": "Ti stanno a cuore tutti, anche quelli che nessuno ha invitato. Da vicino ti serve un po' di distanza per dare un nome a quello che senti.",
+        "love": "Prima l'amicizia, poi il resto, e l'amicizia deve restare. Delle persone ami quello che hanno di strano.",
+        "gift": "Vedi con cinque anni di anticipo quello che oggi gli altri chiamano stranezza.",
+        "shadow": "Spiegare un sentimento invece di mostrarlo."
+      },
+      "pisces": {
+        "core": "Hai bisogno di qualcosa di più grande del programma del giorno: musica, fede, acqua, una storia. Tra te e il mondo i muri sono sottili.",
+        "heart": "Senti insieme agli altri, non accanto. Per questo ti serve silenzio: per dividere il tuo dal loro.",
+        "love": "Ami con l'immaginazione e vedi quello che una persona potrebbe essere. Guarda anche chi è il mercoledì mattina.",
+        "gift": "Una dolcezza che disarma anche i duri.",
+        "shadow": "Scivolare via in silenzio invece di dire no."
+      }
+    },
+    "rise": {
+      "aries": {
+        "heart": "Da fuori vai veloce e dritto al punto: pensano che niente ti tocchi. Ti tocca, solo che passa di corsa.",
+        "love": "Attiri con il ritmo e con lo sguardo coraggioso, e ti innamori di chi sa rallentare con grazia.",
+        "age": "Da giovane apri le porte con la spalla. Con gli anni resta il coraggio e se ne va la fretta."
+      },
+      "taurus": {
+        "heart": "Dai calma, e le persone si siedono più vicino e raccontano. Non si vede quanto te ne porti a casa.",
+        "love": "Attiri con la voce, con il tatto e con il fatto che non hai mai fretta. Ti piacciono le persone un po' pericolose.",
+        "age": "Sembri grande presto, poi il tempo si ferma. Dopo i quaranta impari a cambiare idea senza vergogna."
+      },
+      "gemini": {
+        "heart": "Parlare con te è leggero, così nessuno immagina con quanta attenzione ascolti.",
+        "love": "Attiri con l'ironia e gli occhi vivi, e cerchi qualcuno che abbia progetti lontani e ti porti con sé.",
+        "age": "Per molto tempo dimostri meno anni di quelli sul documento. Con l'età parli di meno e fai centro più spesso."
+      },
+      "cancer": {
+        "heart": "Si vede che senti, prima ancora che parli. Gli sconosciuti si confidano con te in coda, e poi le loro storie te le porti dietro.",
+        "love": "Attiri con il calore e perché ti ricordi. Cerchi una persona solida, con cui togliere la corazza.",
+        "age": "Da giovane l'umore comanda il viso. Con l'età impari a scegliere a chi mostrarlo, e diventi una casa per molti."
+      },
+      "leo": {
+        "heart": "Entri e fa più caldo. Pochi ti chiedono come stai, perché sembra sempre che vada benissimo.",
+        "love": "Attiri con la luce e con i gesti, e ti innamori di persone indipendenti, che non si lasciano abbagliare.",
+        "age": "Prima il palco, poi una casa con la porta aperta. Con gli anni gli applausi non servono più, e resta la classe."
+      },
+      "virgo": {
+        "heart": "Sembri una persona fredda, e invece noti tutto. Chi ha avuto un tuo consiglio sa che era fatto su misura.",
+        "love": "Attiri con la discrezione e con una linea pulita. Ti piacciono i sognatori, che ogni tanto vanno riportati a terra.",
+        "age": "Parti dalla timidezza e arrivi alla disinvoltura. Ogni decennio ti alleggerisce."
+      },
+      "libra": {
+        "heart": "Hai un viso che dice «capisco». Per questo a lungo nessuno si accorge che non sei d'accordo.",
+        "love": "Attiri con una grazia senza sforzo, e scegli persone decise, che parlano chiaro.",
+        "age": "Da giovane piaci a tutti. Poi scegli a chi vuoi piacere, ed è la cosa che ti sta meglio."
+      },
+      "scorpio": {
+        "heart": "Guardi, e la gente raddrizza la schiena. Poi scopre che nessuno tiene un segreto come te.",
+        "love": "Attiri con il mistero e con il silenzio tra una frase e l'altra. Ti serve una persona calma, che non abbia paura dell'acqua profonda.",
+        "age": "Cambi pelle più volte, e ogni volta si vede dai vestiti. Con gli anni lo sguardo si addolcisce, la forza resta."
+      },
+      "sagittarius": {
+        "heart": "Ridi e tutti stanno meglio. Della tristezza parli solo quando è già diventata un racconto.",
+        "love": "Attiri con la libertà. Cerchi una persona curiosa, con cui la conversazione non finisce al dolce.",
+        "age": "Cresci viaggiando. Con gli anni il viaggio diventa sapere, e tu la persona da cui si va per un consiglio."
+      },
+      "capricorn": {
+        "heart": "Sembra che ti si possa caricare di tutto, e infatti ti caricano. Di' ad alta voce quando pesa troppo.",
+        "love": "Attiri con la serietà e con l'umorismo asciutto. Ti sciogli con chi è tenero e non ha paura del tuo silenzio.",
+        "age": "Il tuo orologio va al contrario: seria la gioventù, leggera la maturità. Gli anni migliori sono davanti."
+      },
+      "aquarius": {
+        "heart": "Stai vicino a tutti e un po' di lato. Con te le persone si sentono libere, e di rado ti chiedono di che cosa hai bisogno tu.",
+        "love": "Attiri perché non somigli a nessuno. Cerchi un cuore caldo e coraggioso, che scaldi le tue idee.",
+        "age": "Da giovane ti distingui per caso, poi per scelta. Di solito la moda ti raggiunge dieci anni dopo."
+      },
+      "pisces": {
+        "heart": "Le persone vedono in te quello di cui hanno bisogno loro. È bello e stanca: ogni tanto mostra chi c'è davvero.",
+        "love": "Attiri con la morbidezza e con uno sguardo che ascolta. Ti serve chi si ricorda delle bollette e anche di te.",
+        "age": "Cominci senza contorni. Con gli anni impari a mettere dei limiti, e la tua dolcezza prende peso."
+      }
+    },
+    "house": {
+      "1": "Il Sole splende dove comincia il tuo viso: quello che si vede è quello che c'è. Ti dà forza stare al mondo senza correzioni.",
+      "2": "Il Sole abita nella casa del valore e dei soldi. Cresci quando guadagni con quello che sai fare davvero, e sai quanto vale.",
+      "3": "Il Sole abita nella casa delle parole, dei fratelli e delle strade brevi. Splendi quando parli, scrivi, insegni, colleghi.",
+      "4": "Il Sole abita sottoterra, nella casa della famiglia e delle radici. Le cose più importanti le fai dove nessuno fotografa.",
+      "5": "Il Sole abita nella casa della gioia, dei figli e degli amori. Hai bisogno di creare qualcosa che non sia utile, solo tuo.",
+      "6": "Il Sole abita nella casa del lavoro di ogni giorno e della salute. Stai bene quando servi a qualcuno e la giornata ha un ritmo.",
+      "7": "Il Sole abita di fronte, nella casa dell'altro. Ti conosci in coppia, in società, in una conversazione.",
+      "8": "Il Sole abita nella casa di ciò che si divide e cambia: fiducia, soldi in comune, fini e ritorni. Le crisi tirano fuori il tuo meglio.",
+      "9": "Il Sole abita nella casa dei viaggi, degli studi e di ciò in cui credi. Senza un progetto lontano ti spegni, con quello hai forza per tutto.",
+      "10": "Il Sole sta in alto, nella casa del mestiere e del nome. Prima o poi quello che fai lo fai davanti a tutti.",
+      "11": "Il Sole abita nella casa degli amici e dei progetti. Un successo ha sapore solo se c'è con chi dividerlo.",
+      "12": "Il Sole abita dietro le quinte, nella casa del silenzio e dei sogni. Splendi in un altro modo: con l'immaginazione, con la cura, con un lavoro di cui si parla dopo."
+    },
+    "talk": {
+      "0": "Una voce sola, dentro e fuori. Su di te nessuno si sbaglia, però manca una seconda versione: prendila dalla Luna e da Venere.",
+      "1": "Due segni vicini parlano lingue diverse, come due persone ai lati di una siepe. Ci vuole tempo, poi l'uno insegna all'altro quello che non ha.",
+      "2": "Si capiscono senza fatica: uno porta l'idea, l'altro la sedia. È una squadra che funziona, se le dai un compito.",
+      "3": "Tirano da due parti, e si sente, soprattutto prima dei trent'anni. Da quella tensione viene la tua energia.",
+      "4": "Stesso elemento, quindi tutto scorre. Attenzione solo che la facilità non prenda il posto della scelta.",
+      "5": "Non hanno niente in comune, così chi ti incontra conosce prima una parte e poi l'altra. Ogni tanto vanno ripresentate.",
+      "6": "Stanno uno di fronte all'altro e si vedono. Di solito una metà la trovi negli altri, finché non ti accorgi che c'è anche in te."
+    },
+    "p": {
+      "aries": {
+        "aries": {
+          "t": "Il fiammifero",
+          "x": "Pensiero, decisione e primo passo per te sono un momento solo. Gli altri ricevono la verità subito: o la amano o si spostano."
+        },
+        "taurus": {
+          "t": "La locomotiva",
+          "x": "Sembri la calma in persona, e dentro il treno è già partito. Prendi velocità piano, poi non ti ferma più niente."
+        },
+        "gemini": {
+          "t": "La scintilla nel discorso",
+          "x": "Chiacchieri, scherzi, e a metà frase stai già sistemando qualcosa. Hai idee per tre vite: ti serve qualcuno che le finisca."
+        },
+        "cancer": {
+          "t": "La guardia alla porta di casa",
+          "x": "Sopra dolcezza, sotto una sentinella. Per te chiedi con timidezza, ma chi tocca i tuoi conosce l'Ariete."
+        },
+        "leo": {
+          "t": "L'ingresso con la fanfara",
+          "x": "Fuoco su fuoco: guidi, e ti piace che si veda. La generosità ti salva da ogni scivolone."
+        },
+        "virgo": {
+          "t": "Il bisturi",
+          "x": "Con cortesia, con precisione, poi un solo gesto e sei al punto. L'impazienza la nascondi negli elenchi, e nessuno sa quanto ti costa aspettare."
+        },
+        "libra": {
+          "t": "Il guanto e il pugno",
+          "x": "Sorriso da diplomatico e un cuore che vuole vincere. Cedi a lungo, poi dici «basta» e si stupiscono tutti."
+        },
+        "scorpio": {
+          "t": "La miccia silenziosa",
+          "x": "Parli poco, vedi molto, agisci senza avvisare. L'energia è enorme: dalle uno scopo, se no si cerca un avversario."
+        },
+        "sagittarius": {
+          "t": "Il biglietto di sola andata",
+          "x": "Lo zaino è sempre quasi pronto. Parli senza giri di parole, ridi di te e ti porti dietro gli altri verso l'ignoto."
+        },
+        "capricorn": {
+          "t": "L'ariete con l'agenda",
+          "x": "Slancio, ma con un piano di dieci anni. Da fuori sembri controllo puro, dentro conti i minuti alla partenza."
+        },
+        "aquarius": {
+          "t": "Le prime orme sulla neve",
+          "x": "Fai una cosa prima che esista la parola per dirla. Gli amici ti adorano, i capi hanno bisogno di un attimo."
+        },
+        "pisces": {
+          "t": "La spada tra i fiori",
+          "x": "Occhi sognanti e decisioni dure come la pietra. Vorrebbero proteggerti, e invece sei tu che li fai attraversare."
+        }
+      },
+      "taurus": {
+        "aries": {
+          "t": "Partenza veloce, corsa lunga",
+          "x": "Entri come il vento, resti come un albero. Il primo sì è rapido, quello vero arriva con il tempo."
+        },
+        "taurus": {
+          "t": "La quercia",
+          "x": "Quello che si vede è vero: calma, gusto e testardaggine. Nessuno ti mette fretta due volte."
+        },
+        "gemini": {
+          "t": "Il mercato del sabato",
+          "x": "Chiacchiera leggera, mani svelte e un occhio sicuro per le cose di valore. Sembra che cambi idea, invece stai confrontando i prezzi."
+        },
+        "cancer": {
+          "t": "La cucina con la luce accesa",
+          "x": "Con te si mangia, si riposa e si dice che cosa pesa. Stai solo imparando a non portare tutto per tutti."
+        },
+        "leo": {
+          "t": "Velluto e oro",
+          "x": "Ti piacciono le cose belle, e che si vedano. Hai un orgoglio tranquillo e impossibile da spostare."
+        },
+        "virgo": {
+          "t": "La matita ben temperata",
+          "x": "Con misura, per bene, per anni. Conosci il valore del lavoro fatto a mano, perché le cose ti parlano."
+        },
+        "libra": {
+          "t": "Due volte Venere",
+          "x": "Hai lo stesso pianeta nel cuore e sul viso: il fascino arriva senza sforzo. Le frasi difficili le rimandi finché diventano pesanti."
+        },
+        "scorpio": {
+          "t": "Il giardino chiuso",
+          "x": "Lo sguardo dice «oltre non si passa», e dietro il muro ci sono i ciliegi. La tua lealtà è assoluta, e la vuoi uguale."
+        },
+        "sagittarius": {
+          "t": "La valigia con il tuo cuscino",
+          "x": "Vuoi andare lontano e dormire comodo. Parli di libertà e torni sempre negli stessi posti."
+        },
+        "capricorn": {
+          "t": "Le fondamenta",
+          "x": "Tutto in te dice: sul serio e per tanto tempo. Premiati prima, non solo all'ultimo mattone."
+        },
+        "aquarius": {
+          "t": "Il pezzo antico nella casa di vetro",
+          "x": "Facciata moderna, dentro l'attaccamento alle cose con un'anima. Stupisci: la persona più insolita della stanza ha abitudini fisse."
+        },
+        "pisces": {
+          "t": "Il mare caldo",
+          "x": "Morbidezza fuori, costanza dentro. Chi entra non vuole più uscire, quindi l'orario di chiusura decidilo tu."
+        }
+      },
+      "gemini": {
+        "aries": {
+          "t": "Il primo messaggio del mattino",
+          "x": "Parli prima che gli altri accendano il telefono. La velocità è il tuo fascino e il tuo unico nemico."
+        },
+        "taurus": {
+          "t": "La radio di legno",
+          "x": "Una voce calma e dentro venti stazioni insieme. La gente ti crede sulla parola, e di solito fa bene."
+        },
+        "gemini": {
+          "t": "La chiacchiera sulle scale",
+          "x": "Un buongiorno e passa un'ora. Conosci tutti, ma per conoscere te davvero bisogna volerlo."
+        },
+        "cancer": {
+          "t": "La lettera scritta a mano",
+          "x": "Hai parole leggere e sentimenti che non lo sono. Scrivi quello che non riesci a dire, e arriva dritto al cuore."
+        },
+        "leo": {
+          "t": "Il microfono",
+          "x": "Sai parlare a una sala e a una persona sola dentro la sala. Il pubblico ti nutre, il silenzio dopo può essere difficile."
+        },
+        "virgo": {
+          "t": "Le note a margine",
+          "x": "Due volte Mercurio: leggi tra le righe e correggi le virgole. La testa fa il doppio turno, dalle un giorno libero."
+        },
+        "libra": {
+          "t": "Il salotto dopo mezzanotte",
+          "x": "Grazia, ironia e le domande migliori della serata. Le decisioni le rimandi, perché per te ogni parte ha un buon argomento."
+        },
+        "scorpio": {
+          "t": "L'indagine con il sorriso",
+          "x": "Chiedi come per caso e ricordi tutto. Sotto il tono leggero c'è una mente che non molla la presa."
+        },
+        "sagittarius": {
+          "t": "La mappa e la cartolina",
+          "x": "Curiosità da vicino e da lontano insieme. Impari per strada, insegni a cena e perdi le chiavi in tutti e due i posti."
+        },
+        "capricorn": {
+          "t": "Faccia seria, battuta pronta",
+          "x": "Sembri un contratto e parli come il migliore degli amici. Una combinazione rara: ti ascoltano e ridono."
+        },
+        "aquarius": {
+          "t": "L'antenna",
+          "x": "Capti quello che sta appena arrivando e lo traduci in parole semplici. Anche i sentimenti hanno bisogno di un traduttore, meglio se paziente."
+        },
+        "pisces": {
+          "t": "La favola della buonanotte",
+          "x": "Parli per immagini, e chi ascolta le vede. I fatti scrivili, perché l'immaginazione ama correggerli."
+        }
+      },
+      "cancer": {
+        "aries": {
+          "t": "Lo scudo",
+          "x": "La prima linea è il coraggio, la seconda è la tenerezza, e alla seconda arrivano in pochi. Difendi prima di lamentarti."
+        },
+        "taurus": {
+          "t": "Il pane appena sfornato",
+          "x": "Calore, profumo, costanza. Dai sicurezza con tanta naturalezza che nessuno pensa a chiederti se ce l'hai tu."
+        },
+        "gemini": {
+          "t": "L'album e le sue storie",
+          "x": "Copri la commozione con una battuta, ma ricordi il nome di ogni zia. Le storie di famiglia vivono perché le racconti tu."
+        },
+        "cancer": {
+          "t": "La casa con l'albero dentro",
+          "x": "Senti il doppio e ricordi il doppio. Chi entra nella tua vita ha un posto a tavola per sempre."
+        },
+        "leo": {
+          "t": "La fata madrina di tutti",
+          "x": "Un gesto generoso e sotto il timore che non basti. Basta: splendi di più quando scaldi gli altri."
+        },
+        "virgo": {
+          "t": "La cassetta del pronto soccorso",
+          "x": "Hai sempre con te quello che qualcuno sta cercando. Le tue preoccupazioni stanno in fondo alla borsa."
+        },
+        "libra": {
+          "t": "La cena a lume di candela",
+          "x": "Fai in modo che sia bello e che nessuno vada via triste. Della tua tristezza parli solo mentre lavi i piatti."
+        },
+        "scorpio": {
+          "t": "Il pozzo profondo",
+          "x": "Acqua su acqua: un intuito che sbaglia di rado. Taci, sai, e aspetti che lo dica l'altro."
+        },
+        "sagittarius": {
+          "t": "La casa con le ruote",
+          "x": "Ridi forte e vai lontano, con la ricetta di famiglia in tasca. Hai nostalgia in tutte e due le direzioni."
+        },
+        "capricorn": {
+          "t": "Il palazzo con il giardino in cortile",
+          "x": "Dalla strada serietà e finestre in fila, dentro qualcuno innaffia i fiori. La tenerezza la mostri a chi ha bussato due volte."
+        },
+        "aquarius": {
+          "t": "La famiglia che si sceglie",
+          "x": "La tua casa sono gli amici, anche quelli strani, soprattutto quelli strani. Fingi distacco e ricordi il compleanno di tutti."
+        },
+        "pisces": {
+          "t": "La ninna nanna",
+          "x": "Tenerezza senza buccia. Vengono a piangere da te, e dopo a te servono il mare oppure otto ore di sonno."
+        }
+      },
+      "leo": {
+        "aries": {
+          "t": "Lo stendardo",
+          "x": "Cammini davanti e controlli che gli altri ti seguano. Una sconfitta con te dura una sera."
+        },
+        "taurus": {
+          "t": "Il trono di legno massiccio",
+          "x": "Senza fretta e senza dubbi. Ti piacciono la qualità, la comodità e le persone che restano."
+        },
+        "gemini": {
+          "t": "La stella del talk show",
+          "x": "Parli con chiunque, e alla fine si ricordano di te. Sotto le battute c'è un cuore che se la prende per tutto."
+        },
+        "cancer": {
+          "t": "Il sole dietro la tenda",
+          "x": "Timidezza sulla porta, luce dentro. Il tuo orgoglio lo scoprono solo quando qualcuno lo ferisce."
+        },
+        "leo": {
+          "t": "Mezzogiorno",
+          "x": "Luce senza ombra: dai, diverti, guidi. Impara a stare in platea e ad applaudire con lo stesso piacere."
+        },
+        "virgo": {
+          "t": "Il diamante nella busta",
+          "x": "Confezione modesta, e dentro qualcuno che sa quanto vale. Lavori in silenzio per un risultato che fa rumore."
+        },
+        "libra": {
+          "t": "Il tappeto rosso",
+          "x": "Fascino e splendore a braccetto. Vuoi piacere a tutti, ma ti serve davvero uno spettatore sincero."
+        },
+        "scorpio": {
+          "t": "Il sole nero",
+          "x": "Non chiedi attenzione e ce l'hai lo stesso. L'orgoglio è profondo e ha buona memoria, l'amore anche."
+        },
+        "sagittarius": {
+          "t": "Il falò sulla spiaggia",
+          "x": "Chi passa si siede. Racconti in grande, dai senza contare e ti fidi delle persone un po' in abbondanza."
+        },
+        "capricorn": {
+          "t": "La corona sotto il cappotto",
+          "x": "Ambizione con stile: il titolo arriverà, non serve chiamarlo. Lascia vedere che ti fa piacere."
+        },
+        "aquarius": {
+          "t": "Il palco senza sipario",
+          "x": "Vuoi mostrarti come sei davanti a tutti e cambiare le regole dello spettacolo. Gli applausi ti servono più di quanto ammetti."
+        },
+        "pisces": {
+          "t": "Il cinema muto",
+          "x": "Grandi sentimenti senza grandi parole. Sembra che ti si possa portare via, e invece il copione lo scrivi tu."
+        }
+      },
+      "virgo": {
+        "aries": {
+          "t": "La punta della matita",
+          "x": "Parli chiaro e hai ragione, cosa difficile per tutte e due le parti. Agisci subito e di notte controlli se andava bene."
+        },
+        "taurus": {
+          "t": "L'erbario",
+          "x": "Occhio paziente, buone mani, cose al loro posto. La tua eleganza sta nel fatto che niente è lì per caso."
+        },
+        "gemini": {
+          "t": "Il caporedattore",
+          "x": "Mente svelta e penna rossa. Senti l'errore prima che la frase finisca, e stai imparando a lasciarne passare qualcuno."
+        },
+        "cancer": {
+          "t": "Il thermos con la minestra",
+          "x": "Una cura concreta, in tempo e alla giusta temperatura. Se qualcuno non ringrazia ci stai male una settimana: diglielo."
+        },
+        "leo": {
+          "t": "La prova generale",
+          "x": "Sul palco splendore, dietro le quinte dieci elenchi. Nessuno sa quanto lavoro c'è in quello che sembra un dono."
+        },
+        "virgo": {
+          "t": "L'orologio svizzero",
+          "x": "Precisione, discrezione, lavoro fatto bene. Il critico più severo abita in casa tua: dagli i fine settimana liberi."
+        },
+        "libra": {
+          "t": "La giacca tagliata bene",
+          "x": "Misura e grazia nella stessa cucitura. La cortesia a volte è un'armatura, e il parere vero esce solo se qualcuno lo chiede."
+        },
+        "scorpio": {
+          "t": "La radiografia",
+          "x": "Vedi la crepa sotto l'intonaco, nei muri e nelle persone. La usi per riparare, ed è qui che sei grande."
+        },
+        "sagittarius": {
+          "t": "La guida con le note",
+          "x": "Disinvoltura fuori, e in tasca gli orari del museo. Sogni in grande e nel gruppo i biglietti li hai solo tu."
+        },
+        "capricorn": {
+          "t": "La firma del notaio",
+          "x": "Un'affidabilità su cui costruire una casa. Il tuo umorismo è asciutto e bellissimo, peccato che lo conoscano in cinque."
+        },
+        "aquarius": {
+          "t": "Il laboratorio",
+          "x": "Smonti il mondo e lo rimonti meglio. Sembri con la testa tra le nuvole, e sotto i piedi hai le istruzioni."
+        },
+        "pisces": {
+          "t": "L'acquerello nella cornice a squadra",
+          "x": "Bordi sfumati e centro preciso. Aiuti le persone con cuore e buon senso, e a riposare impari come si impara una lingua."
+        }
+      },
+      "libra": {
+        "aries": {
+          "t": "La rivoluzione di velluto",
+          "x": "Cominci come un temporale e finisci alla stessa tavola. Ti piace discutere, perché dopo si può fare pace."
+        },
+        "taurus": {
+          "t": "La porcellana di tutti i giorni",
+          "x": "Una bellezza che si usa. Due volte Venere: gusto, calma e un debole per «ancora cinque minuti»."
+        },
+        "gemini": {
+          "t": "La farfalla",
+          "x": "Ti posi un attimo e lasci colore. Scegliere una cosa su due per te è perderne una: impara a piangerla poco."
+        },
+        "cancer": {
+          "t": "La camera degli ospiti",
+          "x": "Tutto preparato perché gli altri stiano bene. I tuoi bisogni li annunci con un sospiro, e meritano una frase."
+        },
+        "leo": {
+          "t": "Il gran ballo",
+          "x": "Entri e diventa sera. Fai sentire belle le persone, e lo specchio te lo tieni per ultimo."
+        },
+        "virgo": {
+          "t": "La camicia bianca",
+          "x": "Pulita, leggera, senza un bottone di troppo. Vedi ogni stortura e hai il tatto di sistemarla quando nessuno guarda."
+        },
+        "libra": {
+          "t": "Lo specchio nello specchio",
+          "x": "Armonia dentro e fuori, e la domanda «io che cosa voglio?» che aspetta in fila. Fattela prima di colazione."
+        },
+        "scorpio": {
+          "t": "Il vino rosso nel calice sottile",
+          "x": "Sopra una calamita scura, dentro voglia di pace. Temono la tua rabbia, che non usi quasi mai."
+        },
+        "sagittarius": {
+          "t": "Il vernissage in un'altra città",
+          "x": "Compagnia, risate, indirizzi nuovi. Hai amici in cinque fusi orari e un rimorso per quello che non hai richiamato."
+        },
+        "capricorn": {
+          "t": "La diplomazia",
+          "x": "Eleganza con la spina dorsale. Cedi sulle piccole cose, e su quelle importanti di colpo non si tratta."
+        },
+        "aquarius": {
+          "t": "La finestra aperta al concerto",
+          "x": "Leggerezza, idee, giustizia per tutti. In coppia ti serve aria, e qualcuno che lo capisca senza spiegazioni."
+        },
+        "pisces": {
+          "t": "La perla",
+          "x": "Una delicatezza con dentro qualcosa di duro, come il granello di sabbia. Perdoni in fretta e dimentichi più piano di come sembra."
+        }
+      },
+      "scorpio": {
+        "aries": {
+          "t": "La freccia di ossidiana",
+          "x": "Veloce e fino in fondo. Prima ti muovi, poi taci su quello che è successo."
+        },
+        "taurus": {
+          "t": "La roccia sul lago",
+          "x": "Un'immobilità che fa effetto e accanto un'acqua senza fondo. Quando hai scelto, il mondo può cambiare: tu resti."
+        },
+        "gemini": {
+          "t": "Il codice nella canzone allegra",
+          "x": "Diverti con le parole e lasci l'importante tra una e l'altra. Solo chi sta attento nota che di te non hai detto niente."
+        },
+        "cancer": {
+          "t": "La marea",
+          "x": "Un viso dolce e sotto una forza che sposta la riva. Ami in un modo che la gente torna dopo anni a raccontarlo."
+        },
+        "leo": {
+          "t": "L'opera, terzo atto",
+          "x": "Sentimenti a voce piena e la luce in viso. L'orgoglio non ti lascia chiedere, e basterebbe una parola."
+        },
+        "virgo": {
+          "t": "L'archivio",
+          "x": "Sai tutto, cataloghi in silenzio, lo usi di rado. Il tuo aiuto è discreto e cambia la vita alle persone."
+        },
+        "libra": {
+          "t": "La maschera di seta",
+          "x": "Un fascino senza difetti e dietro qualcuno che vede tutto. La cortesia non vuol dire assenso, e conviene avvisare."
+        },
+        "scorpio": {
+          "t": "La notte senza lampioni",
+          "x": "Intensità allo stato puro: amore, lavoro, silenzio. Hai due vite, prima e dopo quello che ti ha cambiato, e sono vere tutte e due."
+        },
+        "sagittarius": {
+          "t": "Il vulcano con vista",
+          "x": "Risate, disinvoltura e la lava sotto l'erba. Cerchi la verità in viaggio e la riporti nello sguardo."
+        },
+        "capricorn": {
+          "t": "La fortezza",
+          "x": "Un controllo che impone rispetto. Dentro c'è un fuoco acceso e una sedia per l'ospite: ogni tanto aggiungine un'altra."
+        },
+        "aquarius": {
+          "t": "Il profondo sotto il ghiaccio",
+          "x": "Superficie fredda e curiosa, e una passione che conoscono in pochi. Dici di non avere bisogno di nessuno e ricordi tutti."
+        },
+        "pisces": {
+          "t": "La sirena",
+          "x": "Voce morbida e una volontà che trascina sott'acqua. Una bugia la senti come una corrente fredda, e ti allontani senza parole."
+        }
+      },
+      "sagittarius": {
+        "aries": {
+          "t": "Il salto oltre il fiume",
+          "x": "Prima salti, poi chiedi quanto è profondo. La fortuna ti vuole bene perché le dai tante occasioni."
+        },
+        "taurus": {
+          "t": "La carovana",
+          "x": "Strada lunga, al tuo passo, con buon cibo a ogni sosta. La libertà ti piace insieme a un letto come si deve."
+        },
+        "gemini": {
+          "t": "L'aeroporto",
+          "x": "Chiacchiere, biglietti, piani cambiati alle sette di mattina. Trovi una lingua comune con chiunque, e il silenzio al massimo per un'ora."
+        },
+        "cancer": {
+          "t": "Il viaggio con la luce alla finestra",
+          "x": "Chi ti incontra conosce prima la tenerezza e solo dopo l'arco e le frecce. Vai lontano perché sai che qualcuno ha lasciato una luce accesa, e porti i dolori degli altri con più leggerezza di quanto sembri possibile."
+        },
+        "leo": {
+          "t": "I fuochi d'artificio",
+          "x": "Grandezza, risate, il cuore in mano. Fai di un giorno una festa, e i conti arrivano lunedì."
+        },
+        "virgo": {
+          "t": "Il diario di viaggio a quadretti",
+          "x": "Entusiasmo scritto per punti. Vuoi tutto insieme e intanto sai che il treno è alle 6:42."
+        },
+        "libra": {
+          "t": "L'invito",
+          "x": "Con te gli sconosciuti diventano amici prima del dolce. Dici la verità con tanta grazia che la prendono sorridendo."
+        },
+        "scorpio": {
+          "t": "Il viaggio verso il fondo",
+          "x": "Fuori mistero, dentro ottimismo. Cerchi il senso dove gli altri hanno paura di guardare, e torni con una buona notizia."
+        },
+        "sagittarius": {
+          "t": "L'orizzonte",
+          "x": "Più ti avvicini più si sposta, e ti piace così. Libertà, battute, sincerità: non sopporti solo la gabbia piccola con tutte le comodità."
+        },
+        "capricorn": {
+          "t": "La bussola nel panciotto",
+          "x": "Hai l'aria di chi conosce la strada, e di solito la conosci. I sogni li tratti come progetti, con un budget e una data."
+        },
+        "aquarius": {
+          "t": "Il satellite",
+          "x": "Guardi dall'alto e vedi l'insieme. Hai amici ovunque, e i sentimenti te li annoti per dopo: non rimandarli troppo."
+        },
+        "pisces": {
+          "t": "Il pellegrino",
+          "x": "Segui qualcosa che non sai nominare, e le persone camminano con te. Due volte Giove: un cuore enorme e i confini ancora da disegnare."
+        }
+      },
+      "capricorn": {
+        "aries": {
+          "t": "L'alpinista",
+          "x": "Parti il primo giorno e finisci dopo anni, in cima. Ti dimentichi solo di sederti a guardare."
+        },
+        "taurus": {
+          "t": "La vigna",
+          "x": "Lavoro, pazienza e qualcosa di buono alla fine. Il tempo gioca nella tua squadra."
+        },
+        "gemini": {
+          "t": "Il banchiere con il mazzo di carte",
+          "x": "Conversazione leggera e in testa un foglio di calcolo. Nessuno sa di essere appena stato preso sul serio."
+        },
+        "cancer": {
+          "t": "Le chiavi di casa",
+          "x": "Viene voglia di abbracciarti, e intanto sei tu che tieni le chiavi, le bollette e il tetto. Chiedi a qualcuno di tenerle per un fine settimana."
+        },
+        "leo": {
+          "t": "La direzione del teatro",
+          "x": "Davanti lo splendore, dietro un'organizzazione di ferro. Il rispetto ti serve come l'aria, e te lo guadagni onestamente."
+        },
+        "virgo": {
+          "t": "La bottega dell'orologiaio",
+          "x": "Concentrazione, ordine, niente scorciatoie. Fai le cose così bene che nessuno si accorge di quanto erano difficili."
+        },
+        "libra": {
+          "t": "Il marmo",
+          "x": "Liscio, fresco, di classe, finché qualcuno lo tocca e lo sente caldo di sole. Stai imparando a dire «ho bisogno»."
+        },
+        "scorpio": {
+          "t": "Il caveau",
+          "x": "Poche parole, volontà d'acciaio e memoria per i fatti. Chi ha la tua fiducia ce l'ha per sempre, e sa che è un premio."
+        },
+        "sagittarius": {
+          "t": "L'ambasciata",
+          "x": "Tono disinvolto e missione seria. Sali in alto perché vedi lontano, e una battuta aiuta a portare i pesi."
+        },
+        "capricorn": {
+          "t": "La cima d'inverno",
+          "x": "Silenzio, resistenza, aria pulita. Si comincia con la serietà, quindi la leggerezza la riscuoti dopo, con gli interessi."
+        },
+        "aquarius": {
+          "t": "Il ponte di vetro e acciaio",
+          "x": "Aspetto innovativo, struttura solida. Le regole le cambi da dentro, sapendole a memoria."
+        },
+        "pisces": {
+          "t": "Il faro",
+          "x": "Nebbia, e una luce sulla roccia. Sembri fragile, e le navi arrivano in porto grazie a te."
+        }
+      },
+      "aquarius": {
+        "aries": {
+          "t": "Il prototipo",
+          "x": "L'idea la mattina, la versione di prova il pomeriggio. Le regole per te sono proposte, e le persone sono tue pari."
+        },
+        "taurus": {
+          "t": "Il meteorite sulla mensola",
+          "x": "Fuori calma e stile classico, dentro qualcosa che non è di questa terra. Cambi il mondo senza alzare la voce, e senza cambiare idea."
+        },
+        "gemini": {
+          "t": "Il microfono aperto",
+          "x": "Dici quello che gli altri stanno solo pensando, e lo dici con ironia. La testa corre, il corpo chiede una passeggiata."
+        },
+        "cancer": {
+          "t": "La casa di tutti",
+          "x": "Tenerezza sulla soglia, libertà nelle stanze. Vuoi vicinanza e una porta tutta tua, e hai diritto a tutte e due."
+        },
+        "leo": {
+          "t": "L'insegna al neon",
+          "x": "Splendi in modo diverso da tutti, ed è difficile guardare altrove. Fai parte del gruppo, e il gruppo sa sempre dove sei."
+        },
+        "virgo": {
+          "t": "L'ingegneria dei sogni",
+          "x": "Un'idea strana con un disegno tecnico perfetto. Sembri una persona rigida, finché non mostri gli appunti."
+        },
+        "libra": {
+          "t": "I colloqui di pace",
+          "x": "Sai mettere alla stessa tavola persone che non si sopportano. Con chi ami a volte hai una distanza così gentile che bisogna chiamarti."
+        },
+        "scorpio": {
+          "t": "La scatola nera",
+          "x": "Nessuno sa che cosa c'è dentro, e ti va bene così. A chi può aprirla, il codice lo dai dopo anni."
+        },
+        "sagittarius": {
+          "t": "La mongolfiera",
+          "x": "In su, più lontano, con il cesto pieno di amici. Le promesse le prendi alla leggera, le idee sul serio."
+        },
+        "capricorn": {
+          "t": "Il progetto di cent'anni",
+          "x": "Un completo con la sorpresa nella fodera. Si fidano di te i tradizionalisti e i ribelli, perché conosci da dentro tutte e due le lingue."
+        },
+        "aquarius": {
+          "t": "Il segnale dal futuro",
+          "x": "Non provi a distinguerti: trasmetti su un'altra frequenza. Trova chi la riceve, e una persona che ti abbracci."
+        },
+        "pisces": {
+          "t": "L'aurora boreale",
+          "x": "In te c'è qualcosa di inafferrabile, e la gente prova a fotografarlo. Provi compassione per il mondo intero: comincia da te."
+        }
+      },
+      "pisces": {
+        "aries": {
+          "t": "L'onda contro la riva",
+          "x": "Slancio fuori, mare dentro. Corri ad aiutare senza che ti chiamino, poi sparisci per riprendere fiato."
+        },
+        "taurus": {
+          "t": "Il giardino dopo la pioggia",
+          "x": "Calma, odore di terra, qualcosa di morbido nella voce. Hai sogni enormi, e per fortuna sai anche preparare la cena."
+        },
+        "gemini": {
+          "t": "Due volte doppio",
+          "x": "Le parole vanno da una parte e il sentimento dall'altra. Ascolti come nessuno e testimoni malissimo: ricordi l'atmosfera, non l'ora."
+        },
+        "cancer": {
+          "t": "La pioggia calda",
+          "x": "Tenerezza su tenerezza. Ti commuovi per una pubblicità, e sai stare una notte intera accanto a qualcuno senza dare un solo consiglio."
+        },
+        "leo": {
+          "t": "Il teatro delle ombre",
+          "x": "In scena c'è sicurezza, dopo lo spettacolo sei a pelle nuda. L'immaginazione ti offre le parti, il cuore sceglie solo quelle vere."
+        },
+        "virgo": {
+          "t": "La poesia in tabella",
+          "x": "Metti in ordine l'oceano, e qualche volta ci riesci. Aiuti in modo concreto per motivi che non sai spiegare."
+        },
+        "libra": {
+          "t": "Il valzer",
+          "x": "Scivoli con gli altri e non pesti i piedi a nessuno. Il tuo «per me è uguale» di rado è vero: una volta scegli tu la musica."
+        },
+        "scorpio": {
+          "t": "La luna nel pozzo",
+          "x": "Magnetismo e compassione. Temono che tu veda la verità, e tu la vedi e resti."
+        },
+        "sagittarius": {
+          "t": "La vela",
+          "x": "Vento, fiducia e un cuore buono. Cambi spesso direzione, la meta meno di quanto pensino gli altri."
+        },
+        "capricorn": {
+          "t": "La sciarpa sotto la giacca",
+          "x": "In riunione concretezza, e sotto qualcuno che stamattina ascoltava la pioggia. Il senso pratico ti aiuta a difendere quello che è fragile."
+        },
+        "aquarius": {
+          "t": "Il messaggio nella bottiglia",
+          "x": "Un po' da un altro mondo, con un messaggio per questo. Senti la folla, e preferisci una persona sola e molto cielo."
+        },
+        "pisces": {
+          "t": "Il mare senza riva",
+          "x": "In te scorre tutto: sentimenti, immagini, persone. Disegna una riva, anche con il gesso, e vedrai quanto è grande quel mare."
+        }
+      }
+    }
+  },
+  "SunRising": {
+    "moon": {
+      "aries": "Le emozioni arrivano di colpo e forti, e dopo un'ora è già passata.",
+      "taurus": "Ti calma quello che conosci: la stessa tazza, la stessa persona, il buon cibo.",
+      "gemini": "Prima lo racconti, poi lo senti. Una telefonata a chi ti vuole bene funziona come una medicina.",
+      "cancer": "Senti tutto e ricordi tutto. Ti serve un posto dove poter chiudere la porta.",
+      "leo": "Hai bisogno di sentirti speciale per qualcuno. L'indifferenza fa più male di un litigio.",
+      "virgo": "Quando ti preoccupi metti in ordine, programmi, ripari. Essere d'aiuto ti fa stare meglio.",
+      "libra": "La tensione in una stanza la senti come un rumore. Riposi dove è bello e nessuno grida.",
+      "scorpio": "Sotto l'acqua liscia c'è la corrente. Le emozioni le tieni a lungo, e non le dividi in piccole porzioni.",
+      "sagittarius": "La tristezza la curi con una strada, una risata e un progetto. Qualche volta vale la pena starci seduti un momento.",
+      "capricorn": "Ti tieni in piedi, e ti serve, finché non basta più. Anche per piangere si può prendere appuntamento.",
+      "aquarius": "Le emozioni le guardi dal balcone. Ti serve tempo prima di scendere.",
+      "pisces": "Assorbi l'umore dei posti e delle persone. Musica, acqua e sonno ti riportano a te."
+    },
+    "venus": {
+      "aries": "In amore cominci tu, e ti piace che ci sia un po' di fuoco.",
+      "taurus": "Ami con il tatto, con la tavola e con il tempo che non ha fretta.",
+      "gemini": "Ti seducono le parole: un messaggio al momento giusto vale un mazzo di fiori.",
+      "cancer": "Ami come chi lascia la luce accesa sulle scale.",
+      "leo": "Ti piacciono i grandi gesti, fatti e ricevuti.",
+      "virgo": "Ami nei dettagli: sai che caffè beve e a che ora si alza.",
+      "libra": "L'amore deve essere bello e gentile, anche quando si litiga.",
+      "scorpio": "Tutto o niente: le mezze misure ti annoiano.",
+      "sagittarius": "Ami le persone con cui il mondo diventa più grande.",
+      "capricorn": "Dimostri l'affetto con i fatti e con il tempo, con discrezione e sul serio.",
+      "aquarius": "Hai bisogno di un amore che respira e non chiede rapporti.",
+      "pisces": "Ami senza fare i conti. Fai attenzione che qualcuno ami te allo stesso modo."
+    },
+    "part": {
+      "start": "Il Sole all'inizio del segno: i tratti sono freschi, un po' grezzi, come chi è appena sceso dal treno. Si sente ancora il segno di prima.",
+      "middle": "Il Sole a metà del segno: qui è più che mai se stesso, senza niente di mescolato.",
+      "end": "Il Sole alla fine del segno: i tratti sono maturi e un po' stanchi di sé, e il segno dopo è già sulla porta."
+    },
+    "dec": {
+      "Sun": "il Sole: più orgoglio, più calore, più voglia di firmare quello che fai.",
+      "Moon": "la Luna: più sensibilità, più memoria, più umori.",
+      "Mercury": "Mercurio: più parole, più curiosità, mani che non stanno ferme.",
+      "Venus": "Venere: più grazia, più gusto, più bisogno di armonia.",
+      "Mars": "Marte: più ritmo, più ostinazione, più coraggio.",
+      "Jupiter": "Giove: più ampiezza, più fiducia, più fortuna con le persone.",
+      "Saturn": "Saturno: più serietà, più pazienza, più parole mantenute."
+    },
+    "who": {
+      "sun": "In te vince il Sole: dei pianeti importanti di più stanno dalla sua parte ({n} su cinque). Quello che hai dentro esce presto, anche attraverso la prima impressione.",
+      "rising": "In te l'Ascendente ha rinforzi ({n} pianeti su cinque nel suo elemento): il modo di fare non è una maschera, è una seconda natura.",
+      "even": "In te Sole e Ascendente hanno gli stessi alleati: un giorno vince uno, il giorno dopo l'altro.",
+      "same": "Sole e Ascendente sono dello stesso elemento (ci stanno {n} pianeti importanti su cinque): è il tono che in te si sente di più."
+    },
+    "metaTitle": "Sole e Ascendente: le 144 combinazioni",
+    "metaDescription": "Chi sei dentro e come ti vedono: il ritratto di ogni combinazione di Sole e Ascendente, con amore, empatia, decano e il tuo cielo.",
+    "title": "Sole e Ascendente",
+    "lead": "Il Sole dice chi sei quando nessuno guarda. L'Ascendente entra nella stanza per primo. Insieme fanno 144 ritratti: trova il tuo.",
+    "go": "Trova il mio ritratto",
+    "pair": "Sole: {sun}, Ascendente: {rising}",
+    "read": "Leggi il tuo ritratto",
+    "noTime": "Il tuo Sole: {sun}. Manca l'Ascendente",
+    "noTimeX": "L'Ascendente cambia ogni due ore, quindi servono l'ora e la città di nascita. Se lo conosci già, sceglilo dall'elenco.",
+    "addTime": "Aggiungi l'ora",
+    "chooseBelow": "Lo scelgo dall'elenco",
+    "howT": "Come si legge la combinazione",
+    "how": {
+      "sun": {
+        "t": "Il Sole, dentro",
+        "x": "Quello che vuoi e che ti dà forza. Di solito cresce con l'età, e lo vede meglio chi ti sta vicino."
+      },
+      "rising": {
+        "t": "L'Ascendente, fuori",
+        "x": "La prima impressione, il modo di entrare nelle situazioni nuove, la linea dei vestiti. Gli sconosciuti incontrano prima lui."
+      },
+      "both": {
+        "t": "Il resto del cielo",
+        "x": "Due persone con la stessa combinazione non sono uguali: Luna, Venere e decano spostano gli accenti. Nella tua pagina li calcoliamo dalla tua data."
+      }
+    },
+    "allT": "Tutte e 144",
+    "allX": "Scegli il Sole e poi l'Ascendente. Puoi anche guardare quella di una persona cara.",
+    "sunIs": "Sole",
+    "sunWith": "{sign} come Sole, con ogni Ascendente",
+    "risingIs": "Ascendente: {sign}",
+    "back": "Sole e Ascendente",
+    "inside": "Dentro",
+    "outside": "Fuori",
+    "twoT": "Due voci",
+    "insideOf": "Dentro: {sign}",
+    "outsideOf": "Fuori: {sign}",
+    "heart": "Empatia e sensibilità",
+    "love": "Amore",
+    "gift": "Il dono",
+    "shadow": "La trappola",
+    "houseT": "Il Sole nella casa {n}",
+    "age": "Con gli anni",
+    "yoursAsk": "E il tuo cielo?",
+    "yoursAskX": "Scrivi data, ora e città: aggiungiamo il decano, la Luna, Venere e il pianeta che guida il tuo Ascendente.",
+    "yours": "Questa combinazione è tua: che cosa aggiunge il tuo cielo",
+    "yoursX": "Calcolato dalle posizioni vere dei pianeti alla tua nascita.",
+    "other": "Questa combinazione è di qualcun altro",
+    "otherX": "La tua è: {pair}.",
+    "goMine": "Vai alla mia",
+    "row": {
+      "sun": "Sole: {sign}, {n}°",
+      "who": "Chi vince",
+      "moon": "Luna in {sign}",
+      "venus": "Venere in {sign}",
+      "guide": "{body} in {sign} guida il tuo Ascendente",
+      "edge": "Ascendente a {n}°: vicino al confine"
+    },
+    "edge": "Pochi minuti di differenza nell'ora di nascita e l'Ascendente sarebbe {sign}. Se l'ora è approssimativa, leggi anche questo ritratto:",
+    "moonGuide": "Guida anche il tuo Ascendente, quindi in te conta doppio.",
+    "venusMore": "Tutto su questa Venere",
+    "guideMore": "Il tuo pianeta guida",
+    "decIs": "Decano {n}. Lo guida {who}",
+    "decT": "I tre decani: {sign}",
+    "decX": "Un segno ha trenta gradi e si divide in tre parti. Ognuna ha un secondo pianeta che aggiunge il suo tono.",
+    "decN": "{a}°–{b}°",
+    "decLed": "Lo guida {who}",
+    "wearT": "Come vestirla",
+    "wear": "La linea la dà l'Ascendente: {cut}. Ogni giorno: {day}. Colori e tessuti li sceglie Venere.",
+    "wearMore": "Tutto su questo Ascendente: {sign}",
+    "wearVenus": "Trova la tua Venere",
+    "sameSun": "Stesso Sole, altro Ascendente",
+    "mirror": "La combinazione rovesciata ({pair})",
+    "linkX": "Chi sei dentro e come ti vedono",
+    "withSuns": "Con ogni Sole",
+    "withSunsX": "Lo stesso Ascendente cambia con il Sole che ha dentro.",
+    "body": {
+      "Sun": "Il Sole",
+      "Moon": "La Luna",
+      "Mercury": "Mercurio",
+      "Venus": "Venere",
+      "Mars": "Marte",
+      "Jupiter": "Giove",
+      "Saturn": "Saturno"
     }
   }
 }

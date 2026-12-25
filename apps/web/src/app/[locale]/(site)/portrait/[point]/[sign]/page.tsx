@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Pillars } from "@/components/portrait/Pillars";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { NextPages } from "@/components/ui/NextPages";
+import { pairTitles } from "@/components/sunrising/PairPage";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { signNames } from "@/lib/i18n-helpers";
@@ -13,6 +14,7 @@ import { lightImg, lightUrl } from "@/lib/light-img";
 import { pageOn } from "@/lib/places";
 import { coloursFor } from "@/lib/portrait-colours";
 import { getSettings } from "@/lib/settings";
+import { pairSlug } from "@/lib/sun-rising";
 import { oneSign, sheetData } from "@/lib/venus-sheet";
 import { swatchStyle } from "@/lib/venus-traits";
 
@@ -34,6 +36,7 @@ export default async function PointPage({ params }: P) {
   const set = await getSettings("portrait");
   if (!pageOn("/portrait", set.features, set.placeOff)) notFound();
   const [t, tr, tm, ts, tl, { signs, signsIn }, d] = await Promise.all([getTranslations("Portrait"), getTranslations("Rising"), getTranslations("MidSky"), getTranslations("Sheet"), getTranslations("Lab.tension"), signNames(), sheetData(locale)]);
+  const [tp, titles] = await Promise.all([getTranslations("SunRising"), pairTitles(locale)]);
   const i = SIGNS.indexOf(s), prev = SIGNS[(i + 11) % 12]!, next = SIGNS[(i + 1) % 12]!, cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1), base = `/portrait/${point}`;
   const rows: [IconName, string, string][] = rising
     ? [["ascendant", t("rows.line"), cap(tr(`${s}.cut`))], ["shop", t("day"), cap(tr(`${s}.day`))], ["moon", t("rows.hair"), tr(`${s}.hair`)], ["eye", t("rows.face"), tr(`${s}.face`)], ["star", t("entry"), tr(`${s}.entry`)], ["shield", t("trap"), tr(`${s}.trap`)]]
@@ -70,6 +73,13 @@ export default async function PointPage({ params }: P) {
                 </div>
               </details>
             ); })}</div>
+          </section>
+        )}
+        {rising && set.features.sunRising !== false && (
+          <section>
+            <h2 className="font-display text-[clamp(2rem,5.6vw,3.2rem)] leading-[1]">{tp("withSuns")}</h2>
+            <p className="mt-4 max-w-2xl text-[17px] leading-relaxed opacity-80">{tp("withSunsX")}</p>
+            <ul className="mt-6 grid border-b border-hairline md:grid-cols-2 md:gap-x-12">{SIGNS.map((x) => <li key={x} className="border-t border-hairline"><Link href={`/astrology/sun-rising/${pairSlug(x, s)}`} className="group flex min-h-[4.5rem] items-center gap-4 py-3"><SignGlyph sign={x} variant="line" className="h-6 w-6 shrink-0 text-gold" /><span className="min-w-0 flex-1"><span className="block text-[15px] opacity-70">{tp("sunIs")}: {signs[x]}</span><span className="block font-display text-[clamp(1.25rem,4vw,1.5rem)] leading-tight group-hover:text-gold">{titles[pairSlug(x, s)]}</span></span><Icon name="arrow" className="h-4 w-4 shrink-0 opacity-50" /></Link></li>)}</ul>
           </section>
         )}
         <Pillars cta />

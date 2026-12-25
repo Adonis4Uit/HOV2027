@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { EclipticWheel } from "@/components/home/EclipticWheel";
 import { Button } from "@/components/ui/Button";
+import { PairLink } from "@/components/sunrising/Mine";
 import { cn } from "@/lib/cn";
 import { useScrollToResult } from "@/lib/useScrollToResult";
 import type { StaticImageData } from "next/image";
@@ -467,6 +468,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                   </div>
                 ))}
               </dl>
+              {chart.ascendant && <PairLink sun={chart.sun.sign} rising={chart.ascendant.sign} className="mt-8 text-[#EDE6DA] md:mt-10 md:max-w-xl" />}
             </div>
           </section>
 

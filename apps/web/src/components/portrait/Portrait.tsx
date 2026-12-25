@@ -12,6 +12,7 @@ import { SignGlyph } from "@/components/ui/SignGlyph";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { saveAstroProfile } from "@/lib/actions/account";
+import { PairLink } from "@/components/sunrising/Mine";
 import { cn } from "@/lib/cn";
 import { tensionOf } from "@/lib/lab";
 import { lightImg, lightUrl } from "@/lib/light-img";
@@ -186,6 +187,7 @@ export function Portrait({ data, app }: { data: PortraitData; app?: boolean }) {
 
       <section>
         <h2 className={h2}>{t("back")}</h2>
+        {a && <PairLink sun={P.Sun.sign} rising={a} app={app} className="mt-6" />}
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {a && <div className={box}><h3 className="font-display text-2xl leading-tight">{t("ruler")}</h3><p className="mt-3 text-[17px] leading-relaxed">{t(`rul.${RULER_OF[a]}`)}</p></div>}
           <div className={box}><h3 className="font-display text-2xl leading-tight">{t("element")}</h3><p className="mt-3 text-[17px] leading-relaxed">{t(`el.${sky.element}`)}</p></div>

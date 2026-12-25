@@ -6904,6 +6904,10 @@
         "my-style": {
           "t": "My style on one sheet",
           "s": "For the shop and the tailor."
+        },
+        "sun-rising": {
+          "t": "Sun and Ascendant",
+          "s": "144 portraits: who you are and how you are seen."
         }
       }
     },
@@ -9747,6 +9751,10 @@
       "matrixFive": {
         "n": "The matrix in five sentences",
         "d": "You, your gift, love, money, this year."
+      },
+      "sunRising": {
+        "n": "Sun and Ascendant",
+        "d": "144 portraits: who you are and how you are seen."
       }
     },
     "next": "Go on from here"
@@ -20856,6 +20864,916 @@
       "hips": "Hips",
       "inseam": "Inside leg",
       "foot": "Foot length"
+    }
+  },
+  "SunRisingBook": {
+    "sun": {
+      "aries": {
+        "core": "You need a beginning. The decision arrives in the body before there is a sentence for it, and waiting tires you more than effort.",
+        "heart": "You help by doing: you drive over, you call, you sort it out. Long sighing loses you, but you are the first to pick up the phone at night.",
+        "love": "You say the first line and the first sorry. Love needs a little chase, or it turns into a shopping list.",
+        "gift": "Courage that spreads: next to you, others start too.",
+        "shadow": "Dropping a thing once it stops being new. The last stretch is yours too."
+      },
+      "taurus": {
+        "core": "You need what stays. You test with your hand, your tongue, with time, and only then do you believe.",
+        "heart": "Your tenderness has weight: a dinner, a blanket, an hour of silence side by side. Few words, but nobody leaves you hungry.",
+        "love": "You choose slowly and stay long. Jealousy shows up when someone touches your rituals.",
+        "gift": "A calm that keeps other people standing.",
+        "shadow": "Defending a place you have already outgrown."
+      },
+      "gemini": {
+        "core": "You need questions. You think by talking, and often you find out what you really believe halfway through the sentence.",
+        "heart": "You understand fast and find the word somebody was missing. It is harder to stay with a pain that cannot be told.",
+        "love": "It starts with a conversation and depends on conversation. Whoever makes you laugh and surprises you has the way open.",
+        "gift": "You connect people and ideas that would never have met.",
+        "shadow": "A joke in the place where somebody is waiting for an answer."
+      },
+      "cancer": {
+        "core": "You need a home, even when home is one person. You remember dates, smells, and who kept silent that day.",
+        "heart": "You feel other people's moods through the wall. It is a gift and a full-time job, so keep an evening for yourself alone.",
+        "love": "You love by taking care. You ask for the same rarely and under your breath: sometimes it has to be said plainly.",
+        "gift": "A memory that makes people feel they matter.",
+        "shadow": "Disappearing into the shell and waiting for someone to guess."
+      },
+      "leo": {
+        "core": "You need to do things wholeheartedly and under your own name. Carelessness hurts you more than failure.",
+        "heart": "You encourage like nobody else: you see what people can be proud of and you say it out loud.",
+        "love": "You love generously, with presents and gestures. You need to hear «I see you», and not once a year.",
+        "gift": "A warmth that makes others grow.",
+        "shadow": "Taking silence for a lack of love."
+      },
+      "virgo": {
+        "core": "You need things to work. You see the detail that spoils the whole, and your hand goes to fix it by itself.",
+        "heart": "You care quietly: the medicine on the table, the ticket printed, the right question. People notice only when it is missing.",
+        "love": "You show love by being near and remembering. Learn to take a compliment without adding a «but».",
+        "gift": "You leave everything in a better state than you found it.",
+        "shadow": "Waiting for the version without a mistake."
+      },
+      "libra": {
+        "core": "You need another side: a look, an opinion, someone at the table. For you balance is something you do, not something you have.",
+        "heart": "You can step into someone's shoes and into the shoes of the person they are arguing with. That is why both of them call you.",
+        "love": "You like being two and make an art of it. Say early what chafes, before it becomes a list.",
+        "gift": "You soften a room just by coming in.",
+        "shadow": "Agreeing out loud and disagreeing inside."
+      },
+      "scorpio": {
+        "core": "You need the truth, the uncomfortable kind too. You go deep or not at all, and lukewarm things you pass by.",
+        "heart": "People can tell you anything: you do not look away. Your own pain you show to one person, sometimes to none.",
+        "love": "You love with all of you and remember with all of you. Trust takes years and rests on small promises kept.",
+        "gift": "A strength that comes back after every ending.",
+        "shadow": "Testing people without telling them there is an exam."
+      },
+      "sagittarius": {
+        "core": "You need meaning and room. A day without a further horizon is too small for you, however comfortable it is.",
+        "heart": "You lift people up because you truly believe it will be all right. Honesty can be faster than tact, and afterwards you are sorrier than they are.",
+        "love": "You love like a travelling companion: together, with the window open. Jealousy and control put you out within a week.",
+        "gift": "An enthusiasm that opens doors for others too.",
+        "shadow": "Promising more than fits into a week."
+      },
+      "capricorn": {
+        "core": "You need a goal you can climb step by step. You value respect more than applause.",
+        "heart": "You carry what others cannot, and you say nothing about it. Underneath there is a tenderness that has to be asked for twice.",
+        "love": "For you love is a promise kept. Romance comes later than trust, but it grows with the years.",
+        "gift": "A staying power other people build their plans on.",
+        "shadow": "Resting only once everything is done."
+      },
+      "aquarius": {
+        "core": "You need freedom to think. If everyone agrees, you start looking for what they missed.",
+        "heart": "You care about everyone, including those nobody invited. Close up you need a little distance before you can name what you feel.",
+        "love": "Friendship first, then the rest, and the friendship has to stay. You love people for what is odd in them.",
+        "gift": "You see five years ahead what others now call a quirk.",
+        "shadow": "Explaining a feeling instead of showing it."
+      },
+      "pisces": {
+        "core": "You need something bigger than the day's plan: music, faith, water, a story. The walls between you and the world are thin.",
+        "heart": "You feel with others, not beside them. That is why you need silence, to sort what is yours from what is theirs.",
+        "love": "You love with imagination and see what a person could be. Look at who they are on a Wednesday morning too.",
+        "gift": "A gentleness that disarms even the hard ones.",
+        "shadow": "Slipping away quietly instead of saying no."
+      }
+    },
+    "rise": {
+      "aries": {
+        "heart": "From outside, sharp and quick: people think nothing touches you. It does, it just passes at a run.",
+        "love": "You attract with pace and a brave look, and you fall for people who slow down gracefully.",
+        "age": "When young you open doors with your shoulder. Over the years the courage stays and the hurry falls away."
+      },
+      "taurus": {
+        "heart": "You give off calm, so people sit closer and talk. It does not show how much of it you take home.",
+        "love": "You attract with your voice, your touch and the way you never hurry. You are drawn to people who are a little dangerous.",
+        "age": "You look grown up early, and then time seems to stop. After forty you learn to change your mind without shame."
+      },
+      "gemini": {
+        "heart": "Talking to you is light, so nobody guesses how closely you listen.",
+        "love": "You attract with wit and lively eyes, and you look for someone with far plans who takes you along.",
+        "age": "For a long time you look younger than your papers say. Over the years you say less and hit the mark more often."
+      },
+      "cancer": {
+        "heart": "It shows that you feel before you say anything. Strangers confide in you in a queue, and then you carry their stories.",
+        "love": "You attract with warmth and because you remember. You look for someone solid with whom the armour can come off.",
+        "age": "When young, the mood rules your face. With age you learn to choose who sees it, and you become a home for many."
+      },
+      "leo": {
+        "heart": "You come in and it gets warmer. Few people ask how you are, because you look as if all were well.",
+        "love": "You attract with light and gesture, and fall for independent people who cannot be dazzled.",
+        "age": "First a stage, then a house with open doors. Over the years you stop needing the applause, and the class remains."
+      },
+      "virgo": {
+        "heart": "You seem cool, and you are attentive. Whoever got advice from you knows it was made to measure.",
+        "love": "You attract with discretion and a clean line. You are drawn to dreamers who sometimes need bringing down to earth.",
+        "age": "You start shy and arrive at ease. Every decade makes you lighter."
+      },
+      "libra": {
+        "heart": "You have a face that says «I understand». So for a long time nobody notices that you disagree.",
+        "love": "You attract with effortless grace, and choose decided people who speak plainly.",
+        "age": "When young you please everyone. Later you choose whom you want to please, and that suits you best."
+      },
+      "scorpio": {
+        "heart": "You look, and people straighten their backs. Then they find out that nobody keeps a secret as you do.",
+        "love": "You attract with mystery and the silence between sentences. You need someone calm who is not afraid of deep water.",
+        "age": "You change your skin several times, and each time it shows in your clothes. Over the years the gaze softens, the strength stays."
+      },
+      "sagittarius": {
+        "heart": "You laugh and everyone feels lighter. You talk about sadness only once it has turned into a story.",
+        "love": "You attract with ease. You look for someone curious about the world, with whom the talk does not end at dessert.",
+        "age": "You grow up by travelling. Over the years the journey turns into knowledge, and you into the person people go to for advice."
+      },
+      "capricorn": {
+        "heart": "You look as if everything could be put on your shoulders, so they put it there. Say aloud when it is too heavy.",
+        "love": "You attract with gravity and dry humour. You melt with someone tender who is not afraid of your silence.",
+        "age": "Your clock runs backwards: serious when young, light later. The best years are ahead of you."
+      },
+      "aquarius": {
+        "heart": "You are close to everyone and slightly to the side. People feel free around you and seldom ask what you need.",
+        "love": "You attract by being like nobody else. You look for a warm, brave heart to heat up your ideas.",
+        "age": "When young you stand out by accident. Later by choice. Fashion usually catches up with you ten years on."
+      },
+      "pisces": {
+        "heart": "People see in you what they themselves need. It is lovely and tiring: now and then show who is really there.",
+        "love": "You attract with softness and a gaze that listens. You need someone who remembers the bills and you.",
+        "age": "You begin without outlines. Over the years you learn to set limits, and your gentleness gains weight."
+      }
+    },
+    "house": {
+      "1": "The Sun shines where your face begins: what shows is what there is. Being yourself without corrections gives you the most strength.",
+      "2": "The Sun lives in the house of value and money. You grow when you earn with what you can truly do, and know its price.",
+      "3": "The Sun lives in the house of words, siblings and short roads. You shine when you speak, write, teach, connect.",
+      "4": "The Sun lives underground, in the house of family and roots. You do the most important things where nobody takes pictures.",
+      "5": "The Sun lives in the house of joy, children and romance. You need to make something that is not useful, only yours.",
+      "6": "The Sun lives in the house of daily work and health. You feel well when someone needs you and the day has a rhythm.",
+      "7": "The Sun lives opposite, in the house of the other person. You get to know yourself in a couple, a partnership, a conversation.",
+      "8": "The Sun lives in the house of what is shared and changes: trust, common money, endings and returns. A crisis brings out your best.",
+      "9": "The Sun lives in the house of travel, study and belief. Without a distant plan you fade; with one you have strength for everything.",
+      "10": "The Sun stands at the top, in the house of career and name. Sooner or later, what you do you do in front of others.",
+      "11": "The Sun lives in the house of friends and plans. Success tastes good only when there is someone to share it with.",
+      "12": "The Sun lives backstage, in the house of silence and dreams. You shine differently: through imagination, care, work people speak of afterwards."
+    },
+    "talk": {
+      "0": "One voice inside and out. Nobody is wrong about you, but you lack a second version: borrow it from the Moon and Venus.",
+      "1": "Two neighbouring signs speak different languages, like people over a fence. They need time, and then each teaches the other what it lacks.",
+      "2": "They get on easily: one brings the idea, the other the chair. It is a team that works if you give it a task.",
+      "3": "They pull two ways and it shows, especially before thirty. That tension is where your energy comes from.",
+      "4": "The same element, so everything flows. Just see that ease does not take the place of choice.",
+      "5": "They have nothing in common, so people meet one of you and later the other. Every so often the two have to be introduced again.",
+      "6": "They stand opposite and see each other. Usually you find one half in other people, until you notice it is in you too."
+    },
+    "p": {
+      "aries": {
+        "aries": {
+          "t": "The struck match",
+          "x": "Thought, decision and first step are one moment for you. People get the truth straight away and either love it or step aside."
+        },
+        "taurus": {
+          "t": "The locomotive",
+          "x": "You look like calm in person, and inside the train has already left. You gather speed slowly, and then nothing stops you."
+        },
+        "gemini": {
+          "t": "The spark in the conversation",
+          "x": "You chat, you joke, and halfway through a sentence you are already getting something done. Ideas for three lives; somebody to finish them would help."
+        },
+        "cancer": {
+          "t": "The guard at the gentle door",
+          "x": "Softness on top, a guard underneath. You ask for yourself shyly, but whoever touches your people meets the Ram."
+        },
+        "leo": {
+          "t": "The entrance with a fanfare",
+          "x": "Fire on fire: you lead and you like it to be seen. Generosity saves you from every blunder."
+        },
+        "virgo": {
+          "t": "The scalpel",
+          "x": "Polite, precise, and then one move to the heart of the matter. You hide impatience in to-do lists, and nobody knows what waiting costs you."
+        },
+        "libra": {
+          "t": "The glove and the fist",
+          "x": "A diplomat's smile and a heart that wants to win. You give way for a long time, then say «enough» and everyone is surprised."
+        },
+        "scorpio": {
+          "t": "The silent fuse",
+          "x": "You say little, see much and act without warning. The energy is huge: give it a goal, or it looks for an opponent."
+        },
+        "sagittarius": {
+          "t": "The one-way ticket",
+          "x": "The bag is always nearly packed. You speak bluntly, laugh at yourself and pull people into the unknown."
+        },
+        "capricorn": {
+          "t": "The battering ram with a diary",
+          "x": "Zeal with a ten-year plan. You look composed, and inside you are counting the minutes to the start."
+        },
+        "aquarius": {
+          "t": "First tracks in the snow",
+          "x": "You do a thing before there is a word for it. Friends adore you; bosses need a moment."
+        },
+        "pisces": {
+          "t": "The sword among flowers",
+          "x": "Dreamy eyes and a decision hard as stone. People want to protect you, and you are the one who walks them across the road."
+        }
+      },
+      "taurus": {
+        "aries": {
+          "t": "Quick start, long run",
+          "x": "You come in like wind and stay like a tree. The first yes is quick, but the real one comes with time."
+        },
+        "taurus": {
+          "t": "The oak",
+          "x": "What shows is true: calm, taste and stubbornness. Nobody hurries you twice."
+        },
+        "gemini": {
+          "t": "The Saturday market",
+          "x": "Light talk, quick hands and a sure eye for what has value. It seems you change your mind; you are only comparing prices."
+        },
+        "cancer": {
+          "t": "The kitchen with the light on",
+          "x": "Around you people eat, rest and say what weighs on them. You are only learning not to carry everything for everybody."
+        },
+        "leo": {
+          "t": "Velvet and gold",
+          "x": "You like good things and you like them on show. Your pride is quiet and cannot be moved."
+        },
+        "virgo": {
+          "t": "The well-sharpened pencil",
+          "x": "Modest, sound, made to last. You know what handwork is worth, because things speak to you."
+        },
+        "libra": {
+          "t": "Venus twice",
+          "x": "You have the same planet in your heart and on your face: charm comes without trying. You put off difficult sentences until they grow heavy."
+        },
+        "scorpio": {
+          "t": "The walled garden",
+          "x": "The look says «no further», and behind the wall there are cherry trees. Your loyalty is absolute and you expect the same."
+        },
+        "sagittarius": {
+          "t": "The suitcase with your own pillow",
+          "x": "You want to go far and sleep well. You talk about freedom and always return to the same places."
+        },
+        "capricorn": {
+          "t": "The foundation",
+          "x": "Everything about you says: in earnest and for long. Reward yourself earlier, not only at the last brick."
+        },
+        "aquarius": {
+          "t": "The antique in the glass house",
+          "x": "A modern front, and inside a love of things with a soul. You surprise people: the most unusual person in the room has fixed habits."
+        },
+        "pisces": {
+          "t": "The warm sea",
+          "x": "Softness outside, steadiness within. People come in and will not leave, so set the closing time yourself."
+        }
+      },
+      "gemini": {
+        "aries": {
+          "t": "The first message of the morning",
+          "x": "You speak before others have switched on the phone. Speed is your charm and your only enemy."
+        },
+        "taurus": {
+          "t": "The radio in old wood",
+          "x": "A calm voice, and inside twenty stations at once. People take your word for it and are usually right."
+        },
+        "gemini": {
+          "t": "The chat on the stairs",
+          "x": "One good morning turns into an hour. You know everyone, but to really know you takes some wanting."
+        },
+        "cancer": {
+          "t": "The handwritten letter",
+          "x": "Your words are light and your feelings are not. You write what you cannot say, and it goes straight to the heart."
+        },
+        "leo": {
+          "t": "The microphone",
+          "x": "You can speak to a room and to one person in it. The audience feeds you; the silence afterwards can be hard."
+        },
+        "virgo": {
+          "t": "Notes in the margin",
+          "x": "Mercury twice: you read between the lines and correct the commas. Your head works two shifts; give it a day off."
+        },
+        "libra": {
+          "t": "The salon after midnight",
+          "x": "Grace, wit and the best questions of the evening. You put off decisions, because with you every side has a good argument."
+        },
+        "scorpio": {
+          "t": "The smiling investigation",
+          "x": "You ask in passing and remember everything. Under the light tone there is a mind that does not let go."
+        },
+        "sagittarius": {
+          "t": "The map and the postcard",
+          "x": "Curious close up and far away at once. You learn on the road, teach at dinner and lose your keys in both places."
+        },
+        "capricorn": {
+          "t": "Straight face, quick joke",
+          "x": "You look like a contract and talk like a best friend. A rare mix: they listen to you and they laugh."
+        },
+        "aquarius": {
+          "t": "The antenna",
+          "x": "You catch what is only just coming and translate it into plain words. Feelings need a translator too, ideally a patient one."
+        },
+        "pisces": {
+          "t": "The bedtime story",
+          "x": "You speak in pictures and people see what you say. Write the facts down: imagination likes to improve them."
+        }
+      },
+      "cancer": {
+        "aries": {
+          "t": "The shield",
+          "x": "The first line is courage, the second is tenderness, and few get to the second. You defend faster than you complain."
+        },
+        "taurus": {
+          "t": "Bread from the oven",
+          "x": "Warmth, scent, steadiness. You give safety so naturally that people forget to ask whether you have it."
+        },
+        "gemini": {
+          "t": "The album and its stories",
+          "x": "You cover emotion with a joke, but you remember every aunt's name. Family stories stay alive because you tell them."
+        },
+        "cancer": {
+          "t": "The house with a tree inside",
+          "x": "You feel twice over and remember twice over. Whoever enters your life has a place at the table for good."
+        },
+        "leo": {
+          "t": "Everybody's fairy godparent",
+          "x": "A generous gesture, and beneath it the worry whether it is enough. It is: you shine best when you warm others."
+        },
+        "virgo": {
+          "t": "The first-aid kit",
+          "x": "You always have with you what someone is looking for. Your own worries sit at the bottom of the bag."
+        },
+        "libra": {
+          "t": "Dinner by candlelight",
+          "x": "You see that it is beautiful and that nobody leaves sad. Your own sadness you mention only over the washing-up."
+        },
+        "scorpio": {
+          "t": "The deep well",
+          "x": "Water on water: an intuition that is rarely wrong. You are silent, you know, and you wait for them to say it."
+        },
+        "sagittarius": {
+          "t": "The house on wheels",
+          "x": "You laugh loudly and travel far, with the family recipe in your pocket. You are homesick in both directions."
+        },
+        "capricorn": {
+          "t": "The town house with a courtyard garden",
+          "x": "From the street, gravity and even windows; inside, someone waters the flowers. You show tenderness to those who knocked twice."
+        },
+        "aquarius": {
+          "t": "The chosen family",
+          "x": "Your home is your friends, even the odd ones, especially the odd ones. You pretend distance and remember everybody's birthday."
+        },
+        "pisces": {
+          "t": "The lullaby",
+          "x": "Tenderness without a rind. People come to cry with you, and afterwards you need the sea or eight hours of sleep."
+        }
+      },
+      "leo": {
+        "aries": {
+          "t": "The banner",
+          "x": "You walk in front and check that everyone keeps up. With you defeat lasts one evening."
+        },
+        "taurus": {
+          "t": "The solid wood throne",
+          "x": "No hurry and no doubt. You like quality, comfort and people who stay."
+        },
+        "gemini": {
+          "t": "The talk-show star",
+          "x": "You can chat up anyone, and in the end it is you they remember. Under the jokes there is a heart that takes everything personally."
+        },
+        "cancer": {
+          "t": "The sun through a curtain",
+          "x": "Shy on the doorstep, radiant inside. People discover your pride only when somebody hurts it."
+        },
+        "leo": {
+          "t": "High noon",
+          "x": "Light without a shadow: you give, you entertain, you lead. Learn to sit in the audience and clap with the same pleasure."
+        },
+        "virgo": {
+          "t": "The diamond in an envelope",
+          "x": "Modest wrapping, and inside someone who knows their worth. You work quietly for a very loud result."
+        },
+        "libra": {
+          "t": "The red carpet",
+          "x": "Charm and brilliance walk arm in arm. You want to please everyone, and what you truly need is one honest spectator."
+        },
+        "scorpio": {
+          "t": "The black sun",
+          "x": "You do not ask for attention and you get it anyway. Your pride is deep and has a long memory; so does your love."
+        },
+        "sagittarius": {
+          "t": "The bonfire on the beach",
+          "x": "Whoever passes sits down. You tell it big, give without counting and trust people a size too large."
+        },
+        "capricorn": {
+          "t": "The crown under the coat",
+          "x": "Ambition in good taste: the title will come, no need to call it. Let people see that it makes you happy."
+        },
+        "aquarius": {
+          "t": "The stage without a curtain",
+          "x": "You want to be yourself in front of everyone and change the rules of the show. You need the applause more than you admit."
+        },
+        "pisces": {
+          "t": "The silent film",
+          "x": "Great feelings without great words. You look like someone who can be carried away, and you are the one writing the script."
+        }
+      },
+      "virgo": {
+        "aries": {
+          "t": "The sharp pencil",
+          "x": "You speak plainly and you are right, which can be hard for both sides. You act at once and check at night whether it was good."
+        },
+        "taurus": {
+          "t": "The herbarium",
+          "x": "A patient eye, good hands, things in their place. Your elegance is that nothing is there by chance."
+        },
+        "gemini": {
+          "t": "The editor in chief",
+          "x": "A quick mind and a red pen. You hear the mistake before the sentence ends, and you are learning to let some of them be."
+        },
+        "cancer": {
+          "t": "The flask of soup",
+          "x": "Care that is concrete, on time and at the right temperature. When someone forgets to say thank you it hurts for a week: tell them."
+        },
+        "leo": {
+          "t": "The dress rehearsal",
+          "x": "Brilliance on stage, ten lists backstage. Nobody knows how much work goes into what looks like a gift."
+        },
+        "virgo": {
+          "t": "The Swiss watch",
+          "x": "Precision, discretion, good work. Your harshest critic lives in your own house: give them weekends off."
+        },
+        "libra": {
+          "t": "The well-cut jacket",
+          "x": "Measure and grace in one seam. Politeness can be your armour, and the real opinion comes out only when asked for."
+        },
+        "scorpio": {
+          "t": "The X-ray",
+          "x": "You see the crack under the plaster, in a wall and in a person. You use it to repair, and that is your greatness."
+        },
+        "sagittarius": {
+          "t": "The annotated travel guide",
+          "x": "Easy-going outside, with the museum opening hours in your pocket. You dream wide and are the only one in the group with the tickets."
+        },
+        "capricorn": {
+          "t": "The notary's signature",
+          "x": "Reliability you could build a house on. Your humour is dry and excellent; a pity only five people know it."
+        },
+        "aquarius": {
+          "t": "The laboratory",
+          "x": "You take the world apart and put it back together better. You seem to have your head in the clouds, with the manual under your feet."
+        },
+        "pisces": {
+          "t": "The watercolour in a ruled frame",
+          "x": "Blurred edges and an exact centre. You serve people with heart and sense, and learn to rest like a foreign language."
+        }
+      },
+      "libra": {
+        "aries": {
+          "t": "The velvet revolution",
+          "x": "You begin like a storm and end at a shared table. You like an argument because afterwards you can make up."
+        },
+        "taurus": {
+          "t": "The everyday porcelain",
+          "x": "Beauty that gets used. Venus twice: taste, calm and a weakness for five more minutes."
+        },
+        "gemini": {
+          "t": "The butterfly",
+          "x": "You settle for a moment and leave colour behind. To choose one of two is to lose one: learn to mourn it briefly."
+        },
+        "cancer": {
+          "t": "The guest room",
+          "x": "Everything prepared so that others feel well. You announce your own needs with a sigh, and they deserve a sentence."
+        },
+        "leo": {
+          "t": "The ball",
+          "x": "You come in and it becomes evening. You make people feel beautiful and keep the mirror for the end."
+        },
+        "virgo": {
+          "t": "The white shirt",
+          "x": "Clean, light, not one button too many. You see every unevenness and have the tact to fix it when nobody is looking."
+        },
+        "libra": {
+          "t": "The mirror in the mirror",
+          "x": "Harmony inside and out, and the question «what do I want?» waiting its turn. Ask it before breakfast."
+        },
+        "scorpio": {
+          "t": "Red wine in thin glass",
+          "x": "A dark magnet on top, a wish for peace inside. People fear your anger, which you hardly ever use."
+        },
+        "sagittarius": {
+          "t": "An opening in a foreign city",
+          "x": "Company, laughter, new addresses. Friends in five time zones, and a conscience about the one you did not call."
+        },
+        "capricorn": {
+          "t": "Diplomacy",
+          "x": "Elegance with a backbone. You give way on trifles, and on what matters there is suddenly nothing to negotiate."
+        },
+        "aquarius": {
+          "t": "The open window at a concert",
+          "x": "Lightness, ideas, justice for all. In a couple you need air, and someone who understands that without a lecture."
+        },
+        "pisces": {
+          "t": "The pearl",
+          "x": "Delicacy with something hard in it, like a grain of sand. You forgive quickly and forget more slowly than you show."
+        }
+      },
+      "scorpio": {
+        "aries": {
+          "t": "The obsidian arrow",
+          "x": "Fast, and all the way down. First you move, then you keep silent about what happened."
+        },
+        "taurus": {
+          "t": "The rock above the lake",
+          "x": "A stillness that impresses, and beside it water without a bottom. Once you choose, the world may be rebuilt; you stay."
+        },
+        "gemini": {
+          "t": "The code in a cheerful song",
+          "x": "You entertain with talk and leave what matters between the words. Only the attentive notice that you said nothing about yourself."
+        },
+        "cancer": {
+          "t": "The tide",
+          "x": "A gentle face, and under it a force that moves the shore. You love so that people come back years later to tell of it."
+        },
+        "leo": {
+          "t": "The opera, act three",
+          "x": "Feelings at full voice and light on the face. Pride will not let you ask, and one word would be enough."
+        },
+        "virgo": {
+          "t": "The archive",
+          "x": "You know everything, file it quietly and use it rarely. Your help is discreet and changes people's lives."
+        },
+        "libra": {
+          "t": "The silk mask",
+          "x": "Flawless charm, and behind it someone who sees it all. Courtesy does not mean consent, and people should be told."
+        },
+        "scorpio": {
+          "t": "The night without street lamps",
+          "x": "Intensity in its pure form: love, work, silence. You have two lives, before and after what changed you, and both are true."
+        },
+        "sagittarius": {
+          "t": "The volcano with a view",
+          "x": "Laughter, ease, and lava under the grass. You look for truth on the road and bring it home in your eyes."
+        },
+        "capricorn": {
+          "t": "The fortress",
+          "x": "A self-control that commands respect. Inside there is a fire and one chair for a guest: now and then add another."
+        },
+        "aquarius": {
+          "t": "The deep under the ice",
+          "x": "A cool, curious surface and a passion few know about. You say you need nobody and remember everybody."
+        },
+        "pisces": {
+          "t": "The siren",
+          "x": "A soft voice and a will that pulls under. You feel a lie like a cold current and swim away without a word."
+        }
+      },
+      "sagittarius": {
+        "aries": {
+          "t": "The leap over the river",
+          "x": "You jump first and ask how deep it is later. Luck likes you because you give it chances."
+        },
+        "taurus": {
+          "t": "The caravan",
+          "x": "A long road at your own pace, with good food at every stop. You like freedom together with a decent bed."
+        },
+        "gemini": {
+          "t": "The airport",
+          "x": "Conversations, tickets, plans changed at seven in the morning. You find a common language with anyone, and silence for an hour at most."
+        },
+        "cancer": {
+          "t": "The journey with a lamp in the window",
+          "x": "People meet the tenderness first and the bow and arrows later. You go far because you know someone has left a light on, and you carry other people's sorrows more lightly than should be possible."
+        },
+        "leo": {
+          "t": "Fireworks",
+          "x": "Scale, laughter, heart on your sleeve. You turn a day into a holiday, and the bills come on Monday."
+        },
+        "virgo": {
+          "t": "The squared-paper travel diary",
+          "x": "Enthusiasm in bullet points. You want everything at once and also know that the train leaves at 6:42."
+        },
+        "libra": {
+          "t": "The invitation",
+          "x": "With you strangers become acquaintances before dessert. You tell the truth so nicely that it is taken with a smile."
+        },
+        "scorpio": {
+          "t": "The journey inward",
+          "x": "Mystery on top, optimism inside. You look for meaning where others fear to look, and come back with good news."
+        },
+        "sagittarius": {
+          "t": "The horizon",
+          "x": "The closer you get the further it moves, and you like that. Freedom, jokes, honesty: the one thing you cannot bear is a small cage with comforts."
+        },
+        "capricorn": {
+          "t": "The compass in the waistcoat",
+          "x": "You look like someone who knows the way, and usually you do. You treat dreams as projects, with a budget and a date."
+        },
+        "aquarius": {
+          "t": "The satellite",
+          "x": "You look from above and see the whole. Friends everywhere, and feelings noted down for later: do not put them too far off."
+        },
+        "pisces": {
+          "t": "The pilgrim",
+          "x": "You follow something you cannot name, and people walk with you. Jupiter twice: an enormous heart, limits still to be drawn."
+        }
+      },
+      "capricorn": {
+        "aries": {
+          "t": "The mountaineer",
+          "x": "You set off on day one and finish years later, at the top. You only forget to sit down and look."
+        },
+        "taurus": {
+          "t": "The vineyard",
+          "x": "Work, patience and something good at the end. Time plays on your team."
+        },
+        "gemini": {
+          "t": "The banker with a pack of cards",
+          "x": "Light talk, and a spreadsheet in your head. People do not know they have just been seriously considered."
+        },
+        "cancer": {
+          "t": "The keys to the house",
+          "x": "You look like someone to hug, and you are the one holding the keys, the bills and the roof. Ask someone to hold them for a weekend."
+        },
+        "leo": {
+          "t": "The theatre management",
+          "x": "Sparkle in front, iron organisation behind. You need respect like air, and you earn it honestly."
+        },
+        "virgo": {
+          "t": "The watchmaker's workshop",
+          "x": "Focus, order, no shortcuts. You do things so well that nobody notices they were hard."
+        },
+        "libra": {
+          "t": "Marble",
+          "x": "Smooth, cool, classy, until someone touches it and finds it warm from the sun. You are learning to say «I need»."
+        },
+        "scorpio": {
+          "t": "The vault",
+          "x": "Few words, a will of steel and a memory for facts. Whoever has won your trust has it for ever, and knows it is a prize."
+        },
+        "sagittarius": {
+          "t": "The embassy",
+          "x": "An easy tone and a serious mission. You climb high because you see far, and a joke helps to carry the weight."
+        },
+        "capricorn": {
+          "t": "The peak in winter",
+          "x": "Silence, endurance, clean air. It begins in earnest, so you collect lightness later, with interest."
+        },
+        "aquarius": {
+          "t": "The bridge of glass and steel",
+          "x": "A daring look, a sound structure. You change the rules from inside, knowing them by heart."
+        },
+        "pisces": {
+          "t": "The lighthouse",
+          "x": "Mist, and a light on the rock. You look delicate, and the ships reach harbour thanks to you."
+        }
+      },
+      "aquarius": {
+        "aries": {
+          "t": "The prototype",
+          "x": "An idea in the morning, a trial version in the afternoon. You treat rules as suggestions and people as equals."
+        },
+        "taurus": {
+          "t": "The meteorite on the shelf",
+          "x": "Calm and classic outside, inside something not of this earth. You change the world without raising your voice, or changing your mind."
+        },
+        "gemini": {
+          "t": "The open mic",
+          "x": "You say what others are only thinking, and you say it with humour. The head runs, the body asks for a walk."
+        },
+        "cancer": {
+          "t": "A house for everyone",
+          "x": "Tenderness at the door, freedom in the rooms. You want closeness and a separate entrance, and you have a right to both."
+        },
+        "leo": {
+          "t": "The neon sign",
+          "x": "You shine unlike anyone else and it is hard to look away. You are part of the group, and the group always knows where you sit."
+        },
+        "virgo": {
+          "t": "The engineering of dreams",
+          "x": "A strange idea with an exact technical drawing. You seem strict until you show your notes."
+        },
+        "libra": {
+          "t": "The peace talks",
+          "x": "You can seat people who cannot stand each other at one table. With those close to you, you can be so politely far away that they have to call you."
+        },
+        "scorpio": {
+          "t": "The black box",
+          "x": "Nobody knows what is inside, and that suits you. If someone is to open it, you give them the code after years."
+        },
+        "sagittarius": {
+          "t": "The hot-air balloon",
+          "x": "Up and away, with a basket full of friends. You take promises lightly and ideas seriously."
+        },
+        "capricorn": {
+          "t": "The hundred-year project",
+          "x": "A suit with a surprise in the lining. Conservatives and rebels both trust you, because you know both languages from inside."
+        },
+        "aquarius": {
+          "t": "The signal from the future",
+          "x": "You do not try to stand out, you simply broadcast on another frequency. Find those who receive it, and one who will hug you."
+        },
+        "pisces": {
+          "t": "The northern lights",
+          "x": "Something about you cannot be caught, and people try to photograph it. You feel for the whole world: start with yourself."
+        }
+      },
+      "pisces": {
+        "aries": {
+          "t": "The wave against the shore",
+          "x": "Zeal outside, the sea inside. You rush to help without being called, and then vanish to breathe."
+        },
+        "taurus": {
+          "t": "The garden after rain",
+          "x": "Calm, the smell of earth, something soft in the voice. Your dreams are big, and it is good that you can also cook dinner."
+        },
+        "gemini": {
+          "t": "Double twice over",
+          "x": "The talk runs one way and the feeling another. The best of listeners and the worst of witnesses: you remember the mood, not the hour."
+        },
+        "cancer": {
+          "t": "Warm rain",
+          "x": "Tenderness on tenderness. An advert makes you cry, and you can sit with someone all night without one piece of advice."
+        },
+        "leo": {
+          "t": "The shadow theatre",
+          "x": "You perform with confidence, and after the show you have no skin. Imagination gives you the parts; the heart picks only the true ones."
+        },
+        "virgo": {
+          "t": "Poetry in a table",
+          "x": "You tidy the ocean, and sometimes you succeed. You help in practical ways for reasons you cannot explain."
+        },
+        "libra": {
+          "t": "The waltz",
+          "x": "You glide with people and tread on nobody's toes. Your «I don't mind» is seldom true: choose the music for once."
+        },
+        "scorpio": {
+          "t": "The moon in the well",
+          "x": "Magnetism and compassion. People fear you will see the truth; you see it, and you stay."
+        },
+        "sagittarius": {
+          "t": "The sail",
+          "x": "Wind, faith and a good heart. You change direction often, and your goal less often than others think."
+        },
+        "capricorn": {
+          "t": "The scarf under the jacket",
+          "x": "Businesslike in the meeting, and underneath someone who listened to the rain that morning. Your practical sense protects what is fragile."
+        },
+        "aquarius": {
+          "t": "The message in a bottle",
+          "x": "A little from another world, with a message for this one. You feel the crowd and prefer one person and a lot of sky."
+        },
+        "pisces": {
+          "t": "The sea without a shore",
+          "x": "Everything in you flows: feelings, images, people. Draw a shore, even in chalk, and you will see how large that sea is."
+        }
+      }
+    }
+  },
+  "SunRising": {
+    "moon": {
+      "aries": "Feelings come suddenly and loud, and an hour later it is over.",
+      "taurus": "What you know calms you: the same mug, the same person, good food.",
+      "gemini": "First you tell it, then you feel it. A call to someone close works like medicine.",
+      "cancer": "You feel everything and remember everything. You need a place where the door can be closed.",
+      "leo": "You need to feel special to someone. Indifference hurts more than a quarrel.",
+      "virgo": "When you worry you tidy, plan, repair. Being useful soothes you.",
+      "libra": "You feel tension in a room like noise. You rest where it is beautiful and nobody shouts.",
+      "scorpio": "Under the smooth water there is a current. You hold feelings long and do not cut them into small portions.",
+      "sagittarius": "You cure sadness with a road, a laugh and a plan. Sometimes it is worth sitting with it first.",
+      "capricorn": "You hold yourself together and it serves you, until it does not. Crying can be scheduled too.",
+      "aquarius": "You watch your feelings from the balcony. You need time before you go down.",
+      "pisces": "You soak up the mood of places and people. Music, water and sleep bring you back to yourself."
+    },
+    "venus": {
+      "aries": "In love you make the first move, and you like a little fire.",
+      "taurus": "You love with touch, a table and time that does not hurry.",
+      "gemini": "Words seduce you: a message at the right moment is worth flowers.",
+      "cancer": "You love like someone who leaves the light on in the hall.",
+      "leo": "You like grand gestures, given and received.",
+      "virgo": "You love in details: you know how they take their coffee and when they get up.",
+      "libra": "Love has to be beautiful and polite, even in a quarrel.",
+      "scorpio": "All or nothing: half measures bore you.",
+      "sagittarius": "You love the people who make the world bigger.",
+      "capricorn": "You show feeling through deeds and time, discreetly and in earnest.",
+      "aquarius": "You need a love that breathes and does not ask for reports.",
+      "pisces": "You love without keeping accounts. Make sure someone loves you the same way."
+    },
+    "part": {
+      "start": "The Sun at the start of the sign: its traits are fresh and a little raw, like someone just off the train. The sign before can still be felt.",
+      "middle": "The Sun in the middle of the sign: here it is most itself, with nothing mixed in.",
+      "end": "The Sun at the end of the sign: its traits are ripe and slightly tired of themselves, and the next sign is already at the door."
+    },
+    "dec": {
+      "Sun": "the Sun: more pride, more warmth, more wish to sign what you do.",
+      "Moon": "the Moon: more sensitivity, more memory, more moods.",
+      "Mercury": "Mercury: more words, more curiosity, busier hands.",
+      "Venus": "Venus: more grace, more taste, more need of harmony.",
+      "Mars": "Mars: more pace, more stubbornness, more courage.",
+      "Jupiter": "Jupiter: more breadth, more faith, more luck with people.",
+      "Saturn": "Saturn: more gravity, more patience, more promises kept."
+    },
+    "who": {
+      "sun": "In you the Sun prevails: more of the important planets stand on its side ({n} of five). What is inside comes through quickly, even through the first impression.",
+      "rising": "In you the Ascendant has support ({n} of five planets in its element): the way you come across is no mask but a second nature.",
+      "even": "In you the Sun and the Ascendant have the same number of allies: one day one wins, the next day the other.",
+      "same": "The Sun and the Ascendant share one element ({n} of five important planets stand in it): that is the tone heard loudest in you."
+    },
+    "metaTitle": "Sun and Ascendant: the 144 combinations",
+    "metaDescription": "Who you are inside and how you are seen: a portrait of every combination of Sun and Ascendant, with love, empathy, the decan and your own sky.",
+    "title": "Sun and Ascendant",
+    "lead": "The Sun says who you are when nobody is watching. The Ascendant enters the room first. Together they make 144 portraits: find yours.",
+    "go": "Find my portrait",
+    "pair": "Sun: {sun}, Ascendant: {rising}",
+    "read": "Read your portrait",
+    "noTime": "Your Sun: {sun}. The Ascendant is missing",
+    "noTimeX": "The Ascendant changes every two hours, so it needs the time and the city of birth. If you already know it, simply pick it from the list.",
+    "addTime": "Add the time",
+    "chooseBelow": "I'll pick from the list",
+    "howT": "How to read the combination",
+    "how": {
+      "sun": {
+        "t": "The Sun, inside",
+        "x": "What you want and what gives you strength. It usually grows with age, and those close to you see it best."
+      },
+      "rising": {
+        "t": "The Ascendant, outside",
+        "x": "The first impression, the way you enter new situations, the line of your clothes. Strangers meet it first."
+      },
+      "both": {
+        "t": "The rest of the sky",
+        "x": "Two people with the same combination are not the same: the Moon, Venus and the decan shift the accents. On your page we work them out from your date."
+      }
+    },
+    "allT": "All 144",
+    "allX": "Choose the Sun, then the Ascendant. You can also look up someone close to you.",
+    "sunIs": "Sun",
+    "sunWith": "{sign} as the Sun, with every Ascendant",
+    "risingIs": "Ascendant: {sign}",
+    "back": "Sun and Ascendant",
+    "inside": "Inside",
+    "outside": "Outside",
+    "twoT": "Two voices",
+    "insideOf": "Inside: {sign}",
+    "outsideOf": "Outside: {sign}",
+    "heart": "Empathy and sensitivity",
+    "love": "Love",
+    "gift": "The gift",
+    "shadow": "The trap",
+    "houseT": "The Sun in house {n}",
+    "age": "With the years",
+    "yoursAsk": "And your sky?",
+    "yoursAskX": "Write the date, time and city: we add the decan, the Moon, Venus and the planet that guides your Ascendant.",
+    "yours": "This is you: what your sky adds",
+    "yoursX": "Worked out from the real positions of the planets at the moment of your birth.",
+    "other": "This is somebody else's combination",
+    "otherX": "Yours is: {pair}.",
+    "goMine": "Go to mine",
+    "row": {
+      "sun": "Sun: {sign}, {n}°",
+      "who": "Who wins",
+      "moon": "Moon in {sign}",
+      "venus": "Venus in {sign}",
+      "guide": "{body} in {sign} guides your Ascendant",
+      "edge": "Ascendant at {n}°: close to the border"
+    },
+    "edge": "A few minutes' difference in the time of birth and the Ascendant would be {sign}. If the time is approximate, read this portrait too:",
+    "moonGuide": "It also guides your Ascendant, so in you it counts double.",
+    "venusMore": "All about this Venus",
+    "guideMore": "Your ruling planet",
+    "decIs": "Decan {n}, led by {who}",
+    "decT": "The three decans: {sign}",
+    "decX": "A sign has thirty degrees and is divided into three parts. Each has a second planet that adds its tone.",
+    "decN": "{a}°–{b}°",
+    "decLed": "Led by {who}",
+    "wearT": "How to wear it",
+    "wear": "The line comes from the Ascendant: {cut}. Every day: {day}. Colours and fabrics are up to Venus.",
+    "wearMore": "All about this Ascendant: {sign}",
+    "wearVenus": "Find your Venus",
+    "sameSun": "The same Sun, another Ascendant",
+    "mirror": "The combination turned round ({pair})",
+    "linkX": "Who you are inside and how you are seen",
+    "withSuns": "With every Sun",
+    "withSunsX": "The same Ascendant changes with the Sun it has inside.",
+    "body": {
+      "Sun": "The Sun",
+      "Moon": "The Moon",
+      "Mercury": "Mercury",
+      "Venus": "Venus",
+      "Mars": "Mars",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn"
     }
   }
 }

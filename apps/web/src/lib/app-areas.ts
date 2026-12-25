@@ -58,6 +58,7 @@ export const AREA_DEFS = [
   { key: "chapter", path: "/hovapp/chapter", label: { pl: "Osiem rozdziałów Wenus", en: "The eight chapters of Venus", it: "Gli otto capitoli di Venere" } },
   { key: "goddesses", path: "/hovapp/goddesses", label: { pl: "Wenus świata", en: "The Venuses of the world", it: "Le Veneri del mondo" } },
   { key: "change", path: "/hovapp/change", label: { pl: "Zmiana szafy z Wenus", en: "The change of season with Venus", it: "Il cambio di stagione con Venere" } },
+  { key: "sun-rising", path: "/hovapp/sun-rising", label: { pl: "Słońce i Ascendent", en: "Sun and Ascendant", it: "Sole e Ascendente" } },
   { key: "my-style", path: "/hovapp/my-style", label: { pl: "Mój styl na jednej stronie", en: "My style on one page", it: "Il mio stile in una pagina" } },
   { key: "colours", path: "/hovapp/colours", label: { pl: "Moje kolory", en: "My colours", it: "I miei colori" } },
   { key: "continue", path: "/hovapp/continue", label: { pl: "Kontynuuj na komputerze", en: "Continue on the computer", it: "Continua sul computer" } },

@@ -94,7 +94,7 @@
   - [ ] 5 · Negozio e sito: C2, C4, C40, C41, C44
   - [ ] 6 · Journal: C36, C37, C38
   - [ ] 7 · Pannello: C45, C46, C47, C48, C49, C50
-- [ ] N57. (25/12 ore 12:21) **Sole + Ascendente**: ha mandato 12 screenshot di Gemini sulla combinazione del suo segno con l'ascendente («sono tutte vere») e chiede di ampliare la conoscenza del sito «per tutti i segni e combinazioni vari con ascendenti». Da fare: le 144 combinazioni Sole × Ascendente (carattere, empatia, amore, forza, sfida), decade di nascita (inizio, metà, fine del segno), quanto pesa l'ascendente con l'età, e il tutto corretto con Luna, Venere e pianeti veri. Sito, HOV APP, tre lingue, pagine per ogni coppia, testi modificabili.
+- [x] N57. (25/12 ore 12:21; fatto il 25/12) **Sole + Ascendente**: ha mandato 12 screenshot di Gemini sulla combinazione del suo segno con l'ascendente («sono tutte vere») e chiede di ampliare la conoscenza del sito «per tutti i segni e combinazioni vari con ascendenti». Da fare: le 144 combinazioni Sole × Ascendente (carattere, empatia, amore, forza, sfida), decade di nascita (inizio, metà, fine del segno), quanto pesa l'ascendente con l'età, e il tutto corretto con Luna, Venere e pianeti veri. Sito, HOV APP, tre lingue, pagine per ogni coppia, testi modificabili.
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 
