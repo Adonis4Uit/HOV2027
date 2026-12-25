@@ -36,12 +36,12 @@ export default async function CouturePage({ params }: { params: Promise<{ locale
   const items = [...(s.tarotRooms.couture.on ? ["room-door"] : []), "daily", "table", "week", ...(on("themeSpreads") ? ["themes"] : []), ...(on("twoCards") ? ["two"] : []), ...(on("nightSpread") ? ["night"] : []), "celtic-cross", "rooms"], box = "mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28";
   return (
     <HouseDeck>
-      <PageHero page="tarotCouture" image={ui["tarot.couture"] || images.pages.tarot} align="center" kicker={t("title1") + " " + t("title2")} title1="Tarot" title2="Couture" lead={t("lead")}>
+      <PageHero page="tarotCouture" image={images.pages.tarot} align="center" kicker={t("title1") + " " + t("title2")} title1="Tarot" title2="Couture" lead={t("lead")}>
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <OracleNav current="/tarot/couture" />
       {on("pageNav") && <SignChapterNav items={items.map((id) => ({ id, label: tn(id as "daily") }))} />}
-      <div id="room-door" className="scroll-mt-24"><RoomDoor room="couture" rooms={s.tarotRooms} signs={signs} image={ui["tarot.couture"] || undefined} /></div>
+      <div id="room-door" className="scroll-mt-24"><RoomDoor room="couture" rooms={s.tarotRooms} signs={signs} image={s.tarotRooms.couture.image || undefined} /></div>
       <div className="pt-10 md:pt-14"><TarotDeck signs={signs} chooser={false} /></div>
       <section id="week" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-16 md:pt-20"><CardOfWeek signs={signs} /></section>
       {on("themeSpreads") && <section id="themes" className={box}><ThemeSpreads /></section>}

@@ -19,6 +19,7 @@
 | Notifications on the phone and card of the day — *Notifiche sul telefono e carta del giorno* | [NOTIFICATIONS.md](NOTIFICATIONS.md) | [it/NOTIFICHE.md](it/NOTIFICHE.md) |
 | Selling: market mode, still pieces, Google and Pinterest, team alerts — *Vendere: mercatino, capi fermi, Google e Pinterest, avvisi del team* | [SELLING.md](SELLING.md) | [it/VENDERE.md](it/VENDERE.md) |
 | Plan, drafts from the sky, groups of clients and Letters — *Programma, dal cielo, gruppi e Lettere* | [PLAN-AND-LETTERS.md](PLAN-AND-LETTERS.md) | [it/PROGRAMMA-E-LETTERE.md](it/PROGRAMMA-E-LETTERE.md) |
+| The brain: knowledge base of the readings — *Il cervello: la base di conoscenza* | [BRAIN.md](BRAIN.md) | [it/CERVELLO.md](it/CERVELLO.md) |
 | Native apps: Android APK, Windows / Linux — *App native: APK Android, Windows / Linux* | [NATIVE-APPS.md](NATIVE-APPS.md) | [it/APP-NATIVE.md](it/APP-NATIVE.md) |
 
 Technical references (English, for developers and Claude):

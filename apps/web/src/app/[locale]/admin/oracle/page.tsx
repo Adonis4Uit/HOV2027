@@ -21,10 +21,11 @@ export default async function AdminOracle({ params }: { params: Promise<{ locale
   ]);
   const patches = Object.fromEntries((data ?? []).map((r) => [r.key, r.value as Record<string, unknown>]));
   const minor = Object.fromEntries(SUITS.flatMap((s) => RANKS.map((r) => [minorSlug(s, r), { pl: minorBase(s, r, "pl"), en: minorBase(s, r, "en"), it: minorBase(s, r, "it") }])));
+  const s = await getSettings();
   return (
     <>
       <PageHead title={d.oracle.title} lead={d.oracle.lead} />
-      <OracleEditor patches={patches} minor={minor} d={d} decks={(decks ?? []) as Deck[]} decksLimit={(await getSettings()).decksLimit} cardBack={(await getSettings()).cardBack} features={await savedFeatures()} />
+      <OracleEditor patches={patches} minor={minor} d={d} decks={(decks ?? []) as Deck[]} rooms={s.tarotRooms} decksLimit={s.decksLimit} cardBack={s.cardBack} features={await savedFeatures()} />
     </>
   );
 }

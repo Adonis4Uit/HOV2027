@@ -33,6 +33,14 @@ The same pages are in the HOV APP («Style» menu). A page that is off leaves me
 * Back of face-down cards: the deck's own, the striped one with ♀, or the frame; for each deck or for all.
 * The deck picked on the tarot page changes the cards of that page, the 22 major arcana and the page of every card. The minors stay those of Venus.
 
+## The two tarots and the reading room
+Admin › Astro, Num, Matrix & Tarot › Tarot:
+- **Rooms and spreads**: choose «Tarot (classic)» or «Tarot Couture». For each room: open or closed, shuffle, cut, 22 cards
+  only, sounds, parts of the reading, chance of reversed cards, picture on the door. Below, every spread has its switch and
+  its texts (name, when to lay it, places and questions). At the bottom, **your own spreads**: name, shape, up to 12 places.
+- **Classic texts**: what the 78 cards say (meaning, love, work, money, advice) in three languages.
+An empty field uses the house text. What a reading is made of: `docs/BRAIN.md`.
+
 ## Palettes and textures
 Admin › **Palettes and textures of Venus**: up to 5 models for the 12 signs. Model 1 = the colours of before, model 2 = the reviewed ones. Each sign can mix parts of different models.
 

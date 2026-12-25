@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "tarot-rooms-admin", date: "2026-12-25", area: "admin", admin: "/admin/astro/tarot?t=set&tab=rooms",
+    title: l("Panel dwóch tarotów", "Dashboard of the two tarots", "Pannello dei due tarocchi"),
+    what: l("Osobne opcje dla Tarota i Tarot Couture, każdy rozkład do wyłączenia i przepisania, własne rozkłady z miejscami i pytaniami, zdjęcie na drzwiach pokoju i klasyczne teksty 78 kart w trzech językach.", "Separate options for Tarot and Tarot Couture, every spread can be turned off or rewritten, your own spreads with places and questions, the picture on the door of the room and the classic texts of the 78 cards in three languages.", "Opzioni separate per Tarocchi e Tarot Couture, ogni stesa si può spegnere o riscrivere, stese tue con posti e domande, l'immagine sulla porta della sala e i testi classici delle 78 carte in tre lingue."),
+    where: l("Admin › Astro, Num, Matrix & Tarot › Tarot › Pokoje i rozkłady oraz Teksty klasyczne.", "Admin › Astro, Num, Matrix & Tarot › Tarot › Rooms and spreads, Classic texts.", "Admin › Astro, Num, Matrix & Tarot › Tarocchi › Sale e stese, e Testi classici.") },
   { id: "tarot-room", date: "2026-12-25", area: "oracle", page: "/tarot#room", admin: "/admin/astro/tarot",
     title: l("Czytelnia tarota na pełnym ekranie", "The tarot reading room, full screen", "La sala di lettura dei tarocchi, a tutto schermo"),
     what: l("Klientka zadaje pytanie, wybiera rozkład i talię, miesza karty dłonią, przekłada talię i ciągnie z wachlarza. Czytanie łączy karty między sobą i jest bezpłatne, bez AI.", "The customer asks a question, picks the spread and the deck, stirs the cards by hand, cuts and draws from the fan. The reading weaves the cards together; it is free and uses no AI.", "La cliente fa una domanda, sceglie stesa e mazzo, mescola le carte con la mano, taglia e pesca dal ventaglio. La lettura intreccia le carte fra loro, è gratuita e non usa l'IA."),

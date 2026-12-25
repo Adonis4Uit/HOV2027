@@ -1,0 +1,161 @@
+"use client";
+import { useLocale } from "next-intl";
+import { useState, useTransition } from "react";
+import { Icon } from "@/components/icons/Icon";
+import { SpreadMap } from "@/components/tarot-room/kit";
+import { useRouter } from "@/i18n/navigation";
+import { setSetting } from "@/lib/actions/admin";
+import { cn } from "@/lib/cn";
+import { GROUPS, SPREADS, type Room, type SpreadGroup } from "@/lib/spreads";
+import type { Lang } from "@/lib/tarot";
+import { ownSpread, patched, ROOMS_DEFAULT, SHAPES, type OwnSpread, type RoomCfg, type Shape, type SpreadPatch, type T as Txt, type TarotRooms } from "@/lib/tarot-rooms";
+import { ImageUploader } from "./ImageUploader";
+import { useToast } from "./Toaster";
+import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
+
+/** Admin › Tarot › Reading rooms (N66): the options of the two rooms, the 23 spreads and the ones invented by the owner. */
+type L3 = Record<Lang, string>;
+const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it }), LANGS: Lang[] = ["pl", "en", "it"];
+const X = {
+  classic: l("Tarot (klasyczny)", "Tarot (classic)", "Tarocchi (classici)"), couture: l("Tarot Couture", "Tarot Couture", "Tarot Couture"),
+  lead: l("Dwa pokoje na pełnym ekranie. Każdy ma swoje opcje i swoje rozkłady; nic nie wychodzi na stronę, dopóki nie zapiszesz.", "Two full-screen rooms. Each has its own options and its own spreads; nothing reaches the site until you save.", "Due sale a schermo intero. Ognuna ha le sue opzioni e le sue stese; niente arriva sul sito finché non salvi."),
+  options: l("Opcje pokoju", "Options of the room", "Opzioni della sala"), picture: l("Zdjęcie na drzwiach pokoju", "Picture on the door of the room", "Immagine sulla porta della sala"), pictureHelp: l("Poziome, co najmniej 1600 px. Puste = malowane sukno domu.", "Landscape, at least 1600 px. Empty = the painted cloth of the house.", "Orizzontale, almeno 1600 px. Vuota = il drappo dipinto della casa."),
+  reversed: l("Szansa na kartę odwróconą", "Chance of a reversed card", "Probabilità di una carta rovesciata"),
+  spreads: l("Rozkłady", "Spreads", "Stese"), own: l("Twoje rozkłady", "Your own spreads", "Le tue stese"), ownLead: l("Wymyśl rozkład: nazwa, miejsca kart i ich pytania. Pojawia się w pokoju obok innych, a karty czytają się same.", "Invent a spread: name, places of the cards and their questions. It shows in the room next to the others, and the cards read themselves.", "Inventa una stesa: nome, posti delle carte e le loro domande. Appare nella sala accanto alle altre, e le carte si leggono da sole."),
+  cards: l("kart", "cards", "carte"), card1: l("karta", "card", "carta"), cards2: l("karty", "cards", "carte"), edit: l("Teksty", "Texts", "Testi"), close: l("Zamknij", "Close", "Chiudi"), add: l("Nowy rozkład", "New spread", "Nuova stesa"), addPos: l("Dodaj kartę", "Add a card", "Aggiungi una carta"), del: l("Usuń", "Delete", "Elimina"), delPos: l("Usuń kartę", "Remove the card", "Togli la carta"),
+  name: l("Nazwa", "Name", "Nome"), when: l("Kiedy się go kładzie", "When to lay it", "Quando si usa"), place: l("Miejsce", "Place", "Posto"), hint: l("Pytanie tego miejsca", "Question of this place", "Domanda di questo posto"), group: l("Grupa", "Group", "Gruppo"), shape: l("Kształt", "Shape", "Forma"),
+  back: l("Teksty domu", "House texts", "Testi della casa"), save: l("Zapisz", "Save", "Salva"), undo: l("Cofnij zmiany", "Undo the changes", "Annulla le modifiche"), reset: l("Domyślne opcje pokoju", "Default options of the room", "Opzioni predefinite della sala"), saved: l("Pokoje tarota zapisane", "Tarot rooms saved", "Sale dei tarocchi salvate"), changed: l("Zmiany niezapisane", "Changes not saved", "Modifiche non salvate"),
+  empty: l("Puste pole = tekst domu.", "Empty field = house text.", "Campo vuoto = testo della casa."), need: l("Podaj nazwę choć w jednym języku.", "Give the name in at least one language.", "Scrivi il nome almeno in una lingua."), upload: l("Wgraj", "Upload", "Carica"), uploading: l("Wgrywam…", "Uploading…", "Carico…"),
+};
+const OPT: [Exclude<keyof RoomCfg, "reversed" | "image">, L3, L3][] = [
+  ["on", l("Pokój otwarty", "Room open", "Sala aperta"), l("Wyłączony: na stronie zostają karta dnia i małe narzędzia.", "Off: the page keeps the card of the day and the small tools.", "Spenta: sulla pagina restano la carta del giorno e gli strumenti piccoli.")],
+  ["shuffle", l("Tasowanie palcem lub myszą", "Shuffling with finger or mouse", "Mescolare col dito o col mouse"), l("Wyłączone: karty są już potasowane.", "Off: the cards are already shuffled.", "Spento: le carte sono già mescolate.")],
+  ["cut", l("Przełożenie talii na kupki", "Cutting the deck into piles", "Taglio del mazzo in mazzetti"), l("Klientka wybiera, od której kupki zacząć.", "The visitor chooses which pile to start from.", "Chi legge sceglie da quale mazzetto partire.")],
+  ["majorsOnly", l("Można czytać samymi 22 Arkanami Wielkimi", "May read with the 22 Major Arcana only", "Si può leggere con i soli 22 Arcani Maggiori"), l("Wybór «22 / 78 kart» przed rozkładem.", "The «22 / 78 cards» choice before the spread.", "La scelta «22 / 78 carte» prima della stesa.")],
+  ["sound", l("Dźwięki włączone od początku", "Sounds on from the start", "Suoni accesi da subito"), l("Szelest kart. Każdy może go wyłączyć na górze.", "The rustle of the cards. Anyone can turn it off at the top.", "Il fruscio delle carte. Chiunque può spegnerlo in alto.")],
+  ["synthesis", l("Synteza całego rozkładu", "Synthesis of the whole spread", "Sintesi di tutta la stesa"), l("Żywioły, liczby, dwory, karta-klucz.", "Elements, numbers, courts, the key card.", "Elementi, numeri, corti, la carta chiave.")],
+  ["pairs", l("Karty razem", "The cards together", "Le carte insieme"), l("Co mówią dwie karty położone w tym samym rozkładzie.", "What two cards of the same spread say to each other.", "Che cosa si dicono due carte della stessa stesa.")],
+  ["steps", l("Co możesz zrobić", "What you can do", "Che cosa puoi fare"), l("Trzy małe kroki z kart.", "Three small steps from the cards.", "Tre piccoli passi dalle carte.")],
+  ["time", l("Kiedy", "When", "Quando"), l("Orientacyjny czas z żywiołów.", "A rough time from the elements.", "Un tempo indicativo dagli elementi.")],
+  ["cross", l("Sprzymierzeniec i przeszkoda", "Ally and obstacle", "Alleato e ostacolo"), l("Najmocniejsza i najtrudniejsza karta.", "The strongest and the hardest card.", "La carta più forte e la più difficile.")],
+  ["bridge", l("Most do drugiego tarota", "Bridge to the other tarot", "Ponte verso l'altro tarocco"), l("«A dla Twojego stylu?» pod klasycznym, «A w życiu?» pod Couture.", "«And for your style?» under the classic one, «And in life?» under Couture.", "«E per il tuo stile?» sotto i classici, «E nella vita?» sotto il Couture.")],
+];
+const G: Record<SpreadGroup, L3> = { base: l("Na każdą okazję", "For every occasion", "Per ogni occasione"), love: l("Miłość i więzi", "Love and bonds", "Amore e legami"), work: l("Praca i pieniądze", "Work and money", "Lavoro e soldi"), choice: l("Wybory", "Choices", "Scelte"), time: l("W czasie", "In time", "Nel tempo"), deep: l("Głębiej", "Deeper", "Per andare a fondo"), look: l("Twój styl", "Your style", "Il tuo stile"), occasion: l("Na okazję", "For an occasion", "Per un'occasione"), wardrobe: l("Cała szafa", "The whole wardrobe", "Tutto l'armadio") };
+const SH: Record<Shape, L3> = { row: l("Rząd", "Row", "Fila"), two: l("Dwa rzędy", "Two rows", "Due file"), cross: l("Krzyż", "Cross", "Croce"), arch: l("Łuk", "Arch", "Arco"), circle: l("Krąg", "Circle", "Cerchio") };
+
+function Switch({ on, set, label, help }: { on: boolean; set: (v: boolean) => void; label: string; help?: string }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} onClick={() => set(!on)} className="flex min-h-14 w-full items-start justify-between gap-4 border-b border-black/5 py-3 text-left last:border-0 dark:border-white/10">
+      <span><span className="block text-[15px] font-medium">{label}</span>{help && <span className="mt-0.5 block text-[13px] leading-relaxed text-black/60 dark:text-white/60">{help}</span>}</span>
+      <Dot on={on} />
+    </button>
+  );
+}
+const Dot = ({ on }: { on: boolean }) => <span aria-hidden className={cn("relative mt-0.5 block h-6 w-11 shrink-0 rounded-full transition-colors", on ? "bg-[#B08D57]" : "bg-black/15 dark:bg-white/20")}><span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", on ? "left-[22px]" : "left-0.5")} /></span>;
+
+/** One text in the three languages, one under the other. */
+function Three({ label, value, base, set, area }: { label: string; value?: Txt; base?: L3; set: (v: Txt) => void; area?: boolean }) {
+  return (
+    <fieldset className="min-w-0">
+      <legend className="mb-1.5 text-[13px] font-medium text-black/65 dark:text-white/65">{label}</legend>
+      <div className="space-y-1.5">{LANGS.map((k) => <label key={k} className="flex items-center gap-2"><span className="w-6 shrink-0 text-[12px] text-black/50 uppercase dark:text-white/50">{k}</span><input value={value?.[k] ?? ""} placeholder={base?.[k]} maxLength={area ? 300 : 120} aria-label={`${label} ${k}`} onChange={(e) => set({ ...value, [k]: e.target.value })} className={cn(inputClass, "min-w-0 flex-1")} /></label>)}</div>
+    </fieldset>
+  );
+}
+
+export function TarotRoomsEditor({ initial }: { initial: TarotRooms }) {
+  const L = useLocale() as Lang, t = (k: keyof typeof X) => X[k][L] ?? X[k].en, toast = useToast(), router = useRouter(), [pending, start] = useTransition();
+  const [v, setV] = useState(initial), [was, setWas] = useState(() => JSON.stringify(initial)), [room, setRoom] = useState<Room>("classic"), [open, setOpen] = useState<string | null>(null);
+  const howMany = (n: number) => `${n} ${t(n === 1 ? "card1" : n < 5 ? "cards2" : "cards")}`;
+  const cfg = v[room], dirty = JSON.stringify(v) !== was, d = ROOMS_DEFAULT[room];
+  const opt = (p: Partial<RoomCfg>) => setV((x) => ({ ...x, [room]: { ...x[room], ...p } }));
+  const patch = (id: string, p: Partial<SpreadPatch>) => setV((x) => ({ ...x, spreads: { ...x.spreads, [id]: { ...x.spreads[id], ...p } } }));
+  const own = (id: string, p: Partial<OwnSpread>) => setV((x) => ({ ...x, own: x.own.map((s) => (s.id === id ? { ...s, ...p } : s)) }));
+  const add = () => { const id = `my-${Date.now().toString(36)}`; setV((x) => ({ ...x, own: [...x.own, { id, room, group: GROUPS[room][0]!, shape: "row", name: {}, when: {}, pos: [{ name: {}, hint: {} }, { name: {}, hint: {} }, { name: {}, hint: {} }] }] })); setOpen(id); };
+  const save = () => {
+    if (v.own.some((s) => !LANGS.some((k) => s.name[k]?.trim()))) { toast(t("need"), "error"); return; }
+    start(async () => { const r = await setSetting("tarot_rooms", v); toast(r.ok ? t("saved") : `✗ ${r.error}`, r.ok ? "ok" : "error"); if (r.ok) { setWas(JSON.stringify(v)); router.refresh(); } });
+  };
+  const mine = v.own.filter((s) => s.room === room);
+  const mini = "h-14 w-20 shrink-0 rounded-md bg-[#2a1022] p-1.5";
+  return (
+    <div className="space-y-5 pb-24">
+      <p className="max-w-3xl text-[15px] leading-relaxed text-black/65 dark:text-white/65">{t("lead")}</p>
+      <div className="flex flex-wrap gap-2">{(["classic", "couture"] as const).map((r) => <button key={r} type="button" aria-pressed={room === r} onClick={() => { setRoom(r); setOpen(null); }} className={cn("min-h-11 rounded-full border px-5 text-[15px]", room === r ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/15 dark:border-white/20")}>{t(r)}</button>)}</div>
+      <Card title={t("options")}>
+        <div className="grid gap-x-10 lg:grid-cols-2">
+          <div>{OPT.slice(0, 6).map(([k, a, b]) => <Switch key={k} on={cfg[k]} set={(x) => opt({ [k]: x })} label={a[L]} help={b[L]} />)}</div>
+          <div>{OPT.slice(6).map(([k, a, b]) => <Switch key={k} on={cfg[k]} set={(x) => opt({ [k]: x })} label={a[L]} help={b[L]} />)}
+            <label className="block pt-4"><span className="flex justify-between gap-4 text-[15px] font-medium"><span>{t("reversed")}</span><output>{cfg.reversed}%</output></span><input type="range" min={0} max={60} step={5} value={cfg.reversed} onChange={(e) => opt({ reversed: Number(e.target.value) })} className="mt-3 h-6 w-full accent-[#B08D57]" /></label>
+          </div>
+        </div>
+        <div className="mt-6 border-t border-black/5 pt-5 dark:border-white/10"><p className="mb-3 text-[15px] font-medium">{t("picture")}</p><div className="max-w-sm"><ImageUploader value={cfg.image ? [cfg.image] : []} onChange={(x) => opt({ image: x[0] ?? "" })} folder="tarot" max={1} labels={{ upload: t("upload"), uploading: t("uploading"), help: t("pictureHelp") }} /></div></div>
+        <button type="button" disabled={JSON.stringify(cfg) === JSON.stringify(d)} onClick={() => opt(d)} className={cn(btnGhost, "mt-5")}>↺ {t("reset")}</button>
+      </Card>
+
+      <Card title={`${t("spreads")} · ${SPREADS.filter((s) => s.room === room).length}`}>
+        {GROUPS[room].map((g) => (
+          <div key={g} className="mb-6 last:mb-0">
+            <h3 className="font-display text-xl">{G[g][L]}</h3>
+            <ul className="mt-2">
+              {SPREADS.filter((s) => s.room === room && s.group === g).map((s) => {
+                const p = v.spreads[s.id], x = patched(s, p), on = !p?.off, ed = open === s.id, changed = !!(p?.name || p?.when || p?.pos);
+                return (
+                  <li key={s.id} className="border-b border-black/5 py-3 last:border-0 dark:border-white/10">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <SpreadMap pos={s.pos} on className={cn(mini, !on && "opacity-40")} />
+                      <span className={cn("min-w-0 flex-1 basis-40", !on && "opacity-50")}><span className="block text-[15.5px] leading-tight font-medium">{x.name[L]}{changed && <span className="ml-2 inline-block h-2 w-2 rounded-full bg-[#C6A15B]" />}</span><span className="mt-0.5 block text-[13px] text-black/60 dark:text-white/60">{howMany(s.pos.length)} · {x.when[L]}</span></span>
+                      <button type="button" onClick={() => setOpen(ed ? null : s.id)} aria-expanded={ed} className={btnGhost}><Icon name="edit" className="h-4 w-4" /> {t(ed ? "close" : "edit")}</button>
+                      <button type="button" role="switch" aria-checked={on} aria-label={x.name[L]} onClick={() => patch(s.id, { off: on })} className="ml-auto p-2 sm:ml-0"><Dot on={on} /></button>
+                    </div>
+                    {ed && (
+                      <div className="mt-4 rounded-xl bg-black/[0.03] p-4 dark:bg-white/[0.04]">
+                        <p className="mb-4 text-[13px] text-black/60 dark:text-white/60">{t("empty")}</p>
+                        <div className="grid gap-5 md:grid-cols-2"><Three label={t("name")} value={p?.name} base={s.name} set={(n) => patch(s.id, { name: n })} /><Three label={t("when")} value={p?.when} base={s.when} area set={(n) => patch(s.id, { when: n })} /></div>
+                        {s.pos.map((q, i) => { const e = p?.pos?.[i], put = (y: { name?: Txt; hint?: Txt }) => patch(s.id, { pos: s.pos.map((_, j) => ({ ...p?.pos?.[j], ...(j === i ? y : {}) })) }); return <div key={i} className="mt-5 grid gap-5 border-t border-black/5 pt-4 md:grid-cols-2 dark:border-white/10"><Three label={`${i + 1}. ${t("place")}`} value={e?.name} base={q.name} set={(n) => put({ name: n })} /><Three label={t("hint")} value={e?.hint} base={q.hint} area set={(n) => put({ hint: n })} /></div>; })}
+                        {changed && <button type="button" onClick={() => setV((y) => ({ ...y, spreads: { ...y.spreads, [s.id]: p?.off ? { off: true } : {} } }))} className={cn(btnGhost, "mt-5")}>↺ {t("back")}</button>}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </Card>
+
+      <Card title={`${t("own")} · ${mine.length}`}>
+        <p className="mb-4 max-w-3xl text-[15px] leading-relaxed text-black/65 dark:text-white/65">{t("ownLead")}</p>
+        <ul>
+          {mine.map((s) => {
+            const ed = open === s.id, x = ownSpread(s);
+            return (
+              <li key={s.id} className="border-b border-black/5 py-3 last:border-0 dark:border-white/10">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <SpreadMap pos={x.pos} on className={cn(mini, s.off && "opacity-40")} />
+                  <span className={cn("min-w-0 flex-1 basis-40", s.off && "opacity-50")}><span className="block text-[15.5px] leading-tight font-medium">{x.name[L] || t("add")}</span><span className="mt-0.5 block text-[13px] text-black/60 dark:text-white/60">{howMany(s.pos.length)} · {G[s.group][L]}</span></span>
+                  <button type="button" onClick={() => setOpen(ed ? null : s.id)} aria-expanded={ed} className={btnGhost}><Icon name="edit" className="h-4 w-4" /> {t(ed ? "close" : "edit")}</button>
+                  <button type="button" role="switch" aria-checked={!s.off} aria-label={x.name[L] || t("add")} onClick={() => own(s.id, { off: !s.off })} className="ml-auto p-2 sm:ml-0"><Dot on={!s.off} /></button>
+                </div>
+                {ed && (
+                  <div className="mt-4 rounded-xl bg-black/[0.03] p-4 dark:bg-white/[0.04]">
+                    <div className="grid gap-5 md:grid-cols-2"><Three label={t("name")} value={s.name} set={(n) => own(s.id, { name: n })} /><Three label={t("when")} value={s.when} area set={(n) => own(s.id, { when: n })} /></div>
+                    <div className="mt-5 flex flex-wrap items-end gap-5">
+                      <Field label={t("group")}><select value={s.group} onChange={(e) => own(s.id, { group: e.target.value as SpreadGroup })} className={cn(inputClass, "w-56")}>{GROUPS[room].map((g) => <option key={g} value={g}>{G[g][L]}</option>)}</select></Field>
+                      <div role="group" aria-label={t("shape")} className="flex flex-wrap gap-2">{SHAPES.map((k) => <button key={k} type="button" aria-pressed={s.shape === k} onClick={() => own(s.id, { shape: k })} className={cn("min-h-11 rounded-full border px-4 text-[14px]", s.shape === k ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{SH[k][L]}</button>)}</div>
+                    </div>
+                    {s.pos.map((q, i) => { const put = (y: Partial<{ name: Txt; hint: Txt }>) => own(s.id, { pos: s.pos.map((z, j) => (j === i ? { ...z, ...y } : z)) }); return <div key={i} className="mt-5 grid gap-5 border-t border-black/5 pt-4 md:grid-cols-2 dark:border-white/10"><Three label={`${i + 1}. ${t("place")}`} value={q.name} set={(n) => put({ name: n })} /><div><Three label={t("hint")} value={q.hint} area set={(n) => put({ hint: n })} />{s.pos.length > 1 && <button type="button" onClick={() => own(s.id, { pos: s.pos.filter((_, j) => j !== i) })} className={cn(btnDanger, "mt-2")}>{t("delPos")}</button>}</div></div>; })}
+                    <div className="mt-5 flex flex-wrap gap-2"><button type="button" disabled={s.pos.length >= 12} onClick={() => own(s.id, { pos: [...s.pos, { name: {}, hint: {} }] })} className={btnGhost}><Icon name="plus" className="h-4 w-4" /> {t("addPos")}</button><button type="button" onClick={() => setV((y) => ({ ...y, own: y.own.filter((z) => z.id !== s.id) }))} className={btnDanger}>{t("del")}</button></div>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <button type="button" onClick={add} disabled={v.own.length >= 40} className={cn(btnGhost, "mt-4")}><Icon name="plus" className="h-4 w-4" /> {t("add")}</button>
+      </Card>
+
+      {dirty && <div className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white p-3 shadow-xl dark:border-white/15 dark:bg-[#1C1A20]"><span className="px-2 text-[14px]">{t("changed")}</span><span className="flex gap-2"><button type="button" onClick={() => setV(JSON.parse(was) as TarotRooms)} className={btnGhost}>{t("undo")}</button><button type="button" disabled={pending} onClick={save} className={btnPrimary}><Icon name="check" className="h-4 w-4" /> {t("save")}</button></span></div>}
+    </div>
+  );
+}

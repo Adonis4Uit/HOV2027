@@ -3314,3 +3314,5 @@ why some numbers differ, where our calculation comes from, a check against that 
 - Looked at: 390 and 1280, light and dark, three languages, hydration; whole room walked 6 times. Next: N66 dashboard, N71 docs, N68 paid levels, N67 numerology and Matrix split, N73.
 
 - **House signs font** (N74): `apps/web/scripts/fonts/signs.py` → `public/fonts/hov-signs.woff2` (2.6 KB, 12 signs + 13 planets/nodes, our own line drawings), first in `--font-display/sans/mono` and in the canvases: no phone emoji for signs or planets anywhere, also in SVG, canvas and downloaded pictures.
+
+- (25/12 evening) **N66 done**: `components/admin/TarotRoomsEditor.tsx` (options of the two rooms, 23 spreads with switch and texts, own spreads `own[]` ids `my-…`, shapes `shapePos`, door picture `RoomCfg.image`) and `ClassicEditor.tsx` (78 cards, `site_content classic.<n>`, base texts by the server action `classicTexts`); tabs `rooms`/`classic` in OracleEditor; setting `tarot_rooms` in `setSetting`. **N71 docs**: `docs/BRAIN.md`, `docs/it/CERVELLO.md`. Next: N68 paid levels, N67 numerology and matrix.

@@ -18,7 +18,7 @@ export type Area = {
   id: AreaId; icon: IconName; name: L3; lead: L3; words: string;
   topics: string[]; themes: string[]; sections: SectionKey[]; plus: PlusTool[]; lab: LabKey[]; home: HomeBlockKey[];
   /** What its «Settings» tab holds, for the search. */ settings: { tab: string; name: L3; info: L3; words: string }[];
-  /** Tabs of the oracle editor shown here. */ oracle: ("decks" | "tarot" | "minor" | "numbers" | "energies")[];
+  /** Tabs of the oracle editor shown here. */ oracle: ("rooms" | "classic" | "decks" | "tarot" | "minor" | "numbers" | "energies")[];
   media: string[]; pages: HubPage[]; tools: HubTool[];
 };
 const p = (path: string, name: L3, texts: string, app = false): HubPage => ({ path, name, texts: texts.split(" "), app });
@@ -82,11 +82,13 @@ export const AREAS: Area[] = [
   {
     id: "tarot", icon: "tarot", name: l("Tarot", "Tarot", "Tarocchi"), words: "tarot tarocchi carte karty cards decks mazzi talie oracle oracolo wyrocznia arcana arcani arkana",
     lead: l("Talie, rewersy, 78 kart i ich znaczenia, rozkłady, gry i pytania.", "Decks, backs, the 78 cards and their meanings, spreads, games and questions.", "Mazzi, retro, le 78 carte e i loro significati, stese, giochi e domande."),
-    topics: ["tarot"], themes: ["tarot"], sections: ["tarot"], plus: [], lab: [], home: ["dailyOracle", "oracleTrio", "readings"], oracle: ["decks", "tarot", "minor"],
+    topics: ["tarot"], themes: ["tarot"], sections: ["tarot"], plus: [], lab: [], home: ["dailyOracle", "oracleTrio", "readings"], oracle: ["rooms", "decks", "tarot", "minor", "classic"],
     settings: [
+      { tab: "rooms", name: l("Pokoje: Tarot i Tarot Couture", "Rooms: Tarot and Tarot Couture", "Sale: Tarocchi e Tarot Couture"), info: l("Opcje czytelni, rozkłady włączone i ich teksty, Twoje własne rozkłady, zdjęcie na drzwiach.", "Options of the reading room, spreads that are on and their texts, your own spreads, picture on the door.", "Opzioni della sala di lettura, stese accese e i loro testi, le tue stese, immagine sulla porta."), words: "spread stesa rozklad pokoj sala room couture rovesciata odwrocona mescolare tasowanie taglio suoni" },
       { tab: "decks", name: l("Talie i rewers kart", "Decks and back of the cards", "Mazzi e retro delle carte"), info: l("Talia domyślna, aktywne talie, okładki, rewers, nazwy kart.", "Default deck, active decks, covers, back, names of the cards.", "Mazzo predefinito, mazzi attivi, copertine, retro, nomi delle carte."), words: "back retro dorso rewers cover copertina angeli venere rider" },
       { tab: "tarot", name: l("22 Arkana Wielkie", "The 22 Major Arcana", "I 22 Arcani Maggiori"), info: l("Obraz, nazwa i znaczenie każdej karty.", "Picture, name and meaning of each card.", "Immagine, nome e significato di ogni carta."), words: "meaning significato znaczenie major maggiori wielkie" },
       { tab: "minor", name: l("56 Arkanów Mniejszych", "The 56 Minor Arcana", "I 56 Arcani Minori"), info: l("Teksty i obrazy: Buławy, Kielichy, Miecze, Denary.", "Texts and pictures: Wands, Cups, Swords, Pentacles.", "Testi e immagini: Bastoni, Coppe, Spade, Denari."), words: "minor minori mniejsze bastoni coppe spade denari" },
+      { tab: "classic", name: l("Teksty klasyczne 78 kart", "Classic texts of the 78 cards", "Testi classici delle 78 carte"), info: l("Co mówi karta w klasycznym tarocie: znaczenie, miłość, praca, pieniądze, rada, prosta i odwrócona.", "What a card says in the classic tarot: meaning, love, work, money, advice, upright and reversed.", "Che cosa dice una carta nei tarocchi classici: significato, amore, lavoro, soldi, consiglio, dritta e rovesciata."), words: "classic classico klasyczny amore milosc lavoro praca soldi pieniadze consiglio rovesciata" },
     ],
     media: ["oracle"],
     pages: [

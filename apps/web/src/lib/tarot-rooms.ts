@@ -1,11 +1,11 @@
-import { GROUPS, SPREADS, type Room, type Spread, type SpreadPos } from "./spreads";
+import { GROUPS, SPREADS, type Room, type Spread, type SpreadGroup, type SpreadPos } from "./spreads";
 import type { Lang } from "./tarot";
 
 /**
  * The options of the two reading rooms (site_settings `tarot_rooms`, Admin › Tarot rooms): Tarot (classic) and Tarot Couture.
  * Everything has a default here; the dashboard keeps only what was changed. `normalizeRooms` is safe on both sides (no server code).
  */
-type T = Partial<Record<Lang, string>>;
+export type T = Partial<Record<Lang, string>>;
 export type SpreadPatch = { off?: boolean; name?: T; when?: T; pos?: { name?: T; hint?: T }[] };
 export type RoomCfg = {
   /** The «sit down for a reading» room opens. */ on: boolean;
@@ -15,12 +15,17 @@ export type RoomCfg = {
   /** «And for your style?» under the classic reading, «And for your life?» under the couture one. */ bridge: boolean;
   /** Parts of the finished reading. */ cross: boolean; pairs: boolean; synthesis: boolean; steps: boolean; time: boolean;
   /** Paid levels under the free reading (they also need the AI switched on). */ deep: boolean; deeper: boolean; talk: boolean;
+  /** Picture behind the door of the room (own upload), empty = the painted cloth. */ image: string;
 };
-export type TarotRooms = { classic: RoomCfg; couture: RoomCfg; spreads: Record<string, SpreadPatch> };
+/** A spread invented in the dashboard: the cards lie in one of five shapes. */
+export type Shape = "row" | "two" | "cross" | "arch" | "circle";
+export const SHAPES: Shape[] = ["row", "two", "cross", "arch", "circle"];
+export type OwnSpread = { id: string; room: Room; group: SpreadGroup; shape: Shape; off?: boolean; name: T; when: T; pos: { name: T; hint: T }[] };
+export type TarotRooms = { classic: RoomCfg; couture: RoomCfg; spreads: Record<string, SpreadPatch>; own: OwnSpread[] };
 
-const BASE: RoomCfg = { on: true, reversed: 30, majorsOnly: true, shuffle: true, cut: true, sound: false, bridge: true, cross: true, pairs: true, synthesis: true, steps: true, time: true, deep: true, deeper: true, talk: true };
-export const ROOMS_DEFAULT: TarotRooms = { classic: { ...BASE }, couture: { ...BASE, reversed: 20 }, spreads: {} };
-export const ROOM_KEYS = Object.keys(BASE).filter((k) => k !== "reversed") as Exclude<keyof RoomCfg, "reversed">[];
+const BASE: RoomCfg = { on: true, reversed: 30, majorsOnly: true, shuffle: true, cut: true, sound: false, bridge: true, cross: true, pairs: true, synthesis: true, steps: true, time: true, deep: true, deeper: true, talk: true, image: "" };
+export const ROOMS_DEFAULT: TarotRooms = { classic: { ...BASE }, couture: { ...BASE, reversed: 20 }, spreads: {}, own: [] };
+export const ROOM_KEYS = Object.keys(BASE).filter((k) => k !== "reversed" && k !== "image") as Exclude<keyof RoomCfg, "reversed" | "image">[];
 
 const text = (v: unknown): T | undefined => {
   const o = (v ?? {}) as Record<string, unknown>, out: T = {};
@@ -33,6 +38,7 @@ export function normalizeRooms(v: unknown): TarotRooms {
     const r = (x ?? {}) as Partial<RoomCfg>, out = { ...d }, n = Number(r.reversed);
     if (r.reversed !== undefined && Number.isFinite(n)) out.reversed = Math.min(60, Math.max(0, Math.round(n)));
     for (const k of ROOM_KEYS) if (typeof r[k] === "boolean") out[k] = r[k]!;
+    if (typeof r.image === "string" && /^(https:\/\/|\/)[^\s"'<>]{3,400}$/.test(r.image)) out.image = r.image;
     return out;
   };
   const spreads: Record<string, SpreadPatch> = {}, raw = (o.spreads ?? {}) as Record<string, SpreadPatch>;
@@ -42,8 +48,31 @@ export function normalizeRooms(v: unknown): TarotRooms {
     const p: SpreadPatch = { ...(x.off === true ? { off: true } : {}), ...(text(x.name) ? { name: text(x.name) } : {}), ...(text(x.when) ? { when: text(x.when) } : {}), ...(pos?.some((q) => q.name || q.hint) ? { pos } : {}) };
     if (Object.keys(p).length) spreads[s.id] = p;
   }
-  return { classic: room(o.classic, ROOMS_DEFAULT.classic), couture: room(o.couture, ROOMS_DEFAULT.couture), spreads };
+  return { classic: room(o.classic, ROOMS_DEFAULT.classic), couture: room(o.couture, ROOMS_DEFAULT.couture), spreads, own: ownList(o.own) };
 }
+
+function ownList(v: unknown): OwnSpread[] {
+  const out: OwnSpread[] = [], seen = new Set(SPREADS.map((s) => s.id));
+  for (const x of (Array.isArray(v) ? v : []).slice(0, 40) as Partial<OwnSpread>[]) {
+    const id = String(x?.id ?? ""), rm: Room = x?.room === "couture" ? "couture" : "classic", name = text(x?.name), pos = (Array.isArray(x?.pos) ? x.pos : []).slice(0, 12).map((q) => ({ name: text(q?.name) ?? {}, hint: text(q?.hint) ?? {} }));
+    if (!/^my-[a-z0-9]{3,20}$/.test(id) || seen.has(id) || !name || !pos.length) continue;
+    seen.add(id);
+    out.push({ id, room: rm, group: GROUPS[rm].includes(x.group as SpreadGroup) ? x.group! : GROUPS[rm][0]!, shape: SHAPES.includes(x.shape as Shape) ? x.shape! : "row", ...(x.off === true ? { off: true } : {}), name, when: text(x.when) ?? {}, pos });
+  }
+  return out;
+}
+/** Where the n cards of a shape lie. */
+export function shapePos(shape: Shape, n: number): { x: number; y: number }[] {
+  const r2 = (v: number) => Math.round(v * 100) / 100, per = n > 6 ? Math.ceil(n / 2) : n;
+  if (shape === "cross" && n >= 4) return Array.from({ length: n }, (_, i) => [{ x: 1, y: 1 }, { x: 0, y: 1 }, { x: 2, y: 1 }, { x: 1, y: 0 }, { x: 1, y: 2 }][i] ?? { x: 3.2 + Math.floor((i - 5) / 3) * 1.05, y: (i - 5) % 3 });
+  if (shape === "arch" && n >= 3) return Array.from({ length: n }, (_, i) => { const a = Math.PI * (i / (n - 1)), w = (n - 1) / 2; return { x: r2(w - Math.cos(a) * w), y: r2((1 - Math.sin(a)) * Math.min(1.6, n * 0.24)) }; });
+  if (shape === "circle" && n >= 5) return Array.from({ length: n }, (_, i) => { const a = -Math.PI / 2 + (i / n) * 2 * Math.PI, R = Math.max(1.35, n * 0.235); return { x: r2(R + Math.cos(a) * R), y: r2((1 + Math.sin(a)) * R * 0.86) }; });
+  const cols = shape === "two" && n > 2 ? Math.ceil(n / 2) : per;
+  return Array.from({ length: n }, (_, i) => { const y = Math.floor(i / cols), inRow = Math.min(cols, n - y * cols); return { x: r2((i % cols) + (cols - inRow) / 2), y: y * 1.06 }; });
+}
+/** A text of the dashboard in all three languages: a missing one takes the first that there is. */
+const full = (t: T, d = ""): Record<Lang, string> => { const f = t.pl || t.en || t.it || d; return { pl: t.pl || f, en: t.en || f, it: t.it || f }; };
+export const ownSpread = (o: OwnSpread): Spread => { const xy = shapePos(o.shape, o.pos.length); return { id: o.id, room: o.room, group: o.group, level: o.pos.length < 4 ? 1 : o.pos.length < 8 ? 2 : 3, name: full(o.name), when: full(o.when), pos: o.pos.map((q, i) => ({ ...xy[i]!, name: full(q.name, String(i + 1)), hint: full(q.hint) })) }; };
 
 /** A spread with the texts of the dashboard on it. */
 export function patched(s: Spread, p?: SpreadPatch): Spread {
@@ -52,5 +81,5 @@ export function patched(s: Spread, p?: SpreadPatch): Spread {
   return { ...s, name: m(s.name, p.name), when: m(s.when, p.when), pos: s.pos.map((q, i): SpreadPos => ({ ...q, name: m(q.name, p.pos?.[i]?.name), hint: m(q.hint, p.pos?.[i]?.hint) })) };
 }
 /** The spreads open in a room, in the order of its groups. */
-export const openSpreads = (r: TarotRooms, room: Room) => GROUPS[room].flatMap((g) => SPREADS.filter((s) => s.room === room && s.group === g && !r.spreads[s.id]?.off)).map((s) => patched(s, r.spreads[s.id]));
+export const openSpreads = (r: TarotRooms, room: Room) => GROUPS[room].flatMap((g) => [...SPREADS.filter((s) => s.room === room && s.group === g && !r.spreads[s.id]?.off).map((s) => patched(s, r.spreads[s.id])), ...r.own.filter((s) => s.room === room && s.group === g && !s.off).map(ownSpread)]);
 export const planOf = (r: TarotRooms, room: Room, id: string) => (r[room].on ? openSpreads(r, room).find((s) => s.id === id) ?? null : null);

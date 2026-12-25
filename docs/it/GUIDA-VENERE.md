@@ -33,6 +33,15 @@ Le stesse pagine sono nella HOV APP (menu «Stile»). Una pagina spenta sparisce
 * Retro delle carte coperte: quello del mazzo, quello a righe con ♀, o la cornice; per ogni mazzo o per tutti.
 * Il mazzo scelto nella pagina dei tarocchi cambia le carte di quella pagina, i 22 arcani maggiori e la pagina di ogni carta. I minori restano di Venere.
 
+## I due tarocchi e la sala di lettura
+Admin › Astro, Num, Matrix & Tarot › Tarocchi:
+- **Sale e stese**: scegli «Tarocchi (classici)» o «Tarot Couture». Per ogni sala: aperta o chiusa, mescolare, taglio,
+  solo 22 carte, suoni, parti della lettura, probabilità delle rovesciate, immagine sulla porta. Sotto, ogni stesa ha il
+  suo interruttore e i suoi testi (nome, quando si usa, posti e domande). In fondo, **le tue stese**: nome, forma, fino a
+  12 posti.
+- **Testi classici**: che cosa dicono le 78 carte (significato, amore, lavoro, soldi, consiglio) in tre lingue.
+Un campo vuoto usa il testo della casa. Di che cosa è fatta la lettura: `docs/it/CERVELLO.md`.
+
 ## Palette e texture
 Admin › **Palette e texture di Venere**: fino a 5 modelli per i 12 segni. Modello 1 = i colori di prima, modello 2 = quelli rivisti. Ogni segno può mescolare parti di modelli diversi.
 

@@ -1,4 +1,8 @@
 "use client";
+import { useLocale } from "next-intl";
+import type { TarotRooms } from "@/lib/tarot-rooms";
+import { ClassicEditor } from "./ClassicEditor";
+import { TarotRoomsEditor } from "./TarotRoomsEditor";
 import { MinorEditor, type MinorBase } from "./MinorEditor";
 import Image from "next/image";
 import { useEffect, useState, useTransition } from "react";
@@ -23,12 +27,14 @@ const LANGS: Lang[] = ["pl", "en", "it"];
 type T = Record<Lang, string>;
 type Patch = Record<string, unknown>;
 
-export const OTABS = ["decks", "tarot", "minor", "numbers", "energies", "matrix"] as const;
+export const OTABS = ["rooms", "decks", "tarot", "minor", "classic", "numbers", "energies", "matrix"] as const;
 export type OTab = (typeof OTABS)[number];
 
+const NEW_TABS: Record<"rooms" | "classic", T> = { rooms: { pl: "Pokoje i rozkłady", en: "Rooms and spreads", it: "Sale e stese" }, classic: { pl: "Teksty klasyczne", en: "Classic texts", it: "Testi classici" } };
+
 /** Venus Tarot and numbers: images, names and meanings in three languages, over the built-in texts. */
-export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, features, cardBack = "own", only }: { /** Only these tabs (Admin › Astro, Num, Matrix & Tarot). */ only?: readonly OTab[]; cardBack?: "own" | "stripes" | "frame"; features?: Features; /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
-  const t = d.oracle;
+export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, rooms, features, cardBack = "own", only }: { /** Only these tabs (Admin › Astro, Num, Matrix & Tarot). */ only?: readonly OTab[]; cardBack?: "own" | "stripes" | "frame"; /** Options of the two reading rooms. */ rooms: TarotRooms; features?: Features; /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
+  const t = d.oracle, L = useLocale() as Lang;
   const tabs = only ?? OTABS, [tab, setTab] = useState<OTab>(tabs[0]!);
   // ?tab=<name> (admin search): open that tab.
   useEffect(() => {
@@ -42,7 +48,7 @@ export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, feature
     <div className="space-y-4">
       <div className="hov-scroll-x flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit dark:bg-white/10">
         {tabs.map((k) => (
-          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{t[k]}</button>
+          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{k === "rooms" || k === "classic" ? NEW_TABS[k][L] : t[k]}</button>
         ))}
       </div>
 
@@ -67,6 +73,8 @@ export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, feature
         </>
       )}
 
+      {tab === "rooms" && <TarotRoomsEditor initial={rooms} />}
+      {tab === "classic" && <ClassicEditor patches={patches} />}
       {tab === "minor" && <MinorEditor patches={patches} base={minor} d={d} />}
 
       {tab === "numbers" && (

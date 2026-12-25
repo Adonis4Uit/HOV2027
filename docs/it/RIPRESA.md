@@ -23,7 +23,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   (in fondo), scorri la 40.
 - docs/it/LISTA-LAVORI.md (la parte «ADESSO» in cima e l'elenco numerato), docs/it/IDEE.md, questo docs/it/RIPRESA.md.
 - Guide (inglese in docs/, italiano in docs/it/), indice docs/README.md. Le più utili ora: GUIDA-VENERE / VENUS-GUIDE,
-  CARATTERISTICHE-VENERI, HOV-APP, REPORT, NEGOZIO-E-CLUB / SHOP-CLUB, NOTIFICHE / NOTIFICATIONS, VENDERE / SELLING, EFFETTI, IA, FILE, LEGALE, APP-NATIVE,
+  CARATTERISTICHE-VENERI, HOV-APP, REPORT, NEGOZIO-E-CLUB / SHOP-CLUB, NOTIFICHE / NOTIFICATIONS, CERVELLO / BRAIN (base di conoscenza delle letture), VENDERE / SELLING, EFFETTI, IA, FILE, LEGALE, APP-NATIVE,
   PROGRAMMA-E-LETTERE / PLAN-AND-LETTERS, PAGAMENTI-E-SPEDIZIONI, STRIPE, SPEDIZIONI / SHIPPING, DEPLOY.
 
 3) COME SI LAVORA

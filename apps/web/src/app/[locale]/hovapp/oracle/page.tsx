@@ -69,7 +69,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       {question && <section id="question" className="scroll-mt-32"><RightQuestion app to="#tarot" /></section>}
       <section id="tarot" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.tarot")}</h2>
-        <RoomDoor app room="classic" rooms={settings.tarotRooms} signs={signs} image={ui["tarot.room"] || undefined} className="mb-10" />
+        <RoomDoor app room="classic" rooms={settings.tarotRooms} signs={signs} image={settings.tarotRooms.classic.image || undefined} className="mb-10" />
         {!couture && <AppTarot signs={signs} cost={settings.appPlans.costs.tarot} />}
         {doors && <TarotDoors app className="mt-8" />}
         {(couture || library) && <div className="mt-8"><RoomLinks app here="classic" couture={couture} library={library} /></div>}

@@ -49,7 +49,7 @@ export default async function AdminAstroArea({ params, searchParams }: { params:
     const [{ data }, { data: decks }, s, features] = await Promise.all([supabase.from("site_content").select("key, value"), supabase.from("tarot_decks").select("*").order("sort").order("slug"), getSettings(), savedFeatures()]);
     const patches = Object.fromEntries((data ?? []).map((r) => [r.key, r.value as Record<string, unknown>]));
     const minor = Object.fromEntries(SUITS.flatMap((x) => RANKS.map((r) => [minorSlug(x, r), { pl: minorBase(x, r, "pl"), en: minorBase(x, r, "en"), it: minorBase(x, r, "it") }])));
-    body = <OracleEditor key={sub ?? ""} only={a.oracle} patches={patches} minor={minor} d={d} decks={(decks ?? []) as Deck[]} decksLimit={s.decksLimit} cardBack={s.cardBack} features={features} />;
+    body = <OracleEditor key={sub ?? ""} only={a.oracle} patches={patches} minor={minor} rooms={s.tarotRooms} d={d} decks={(decks ?? []) as Deck[]} decksLimit={s.decksLimit} cardBack={s.cardBack} features={features} />;
   } else if (tab === "on") {
     const [s, sections, features] = await Promise.all([getSettings(), savedSections(), savedFeatures()]);
     body = <div className="space-y-6"><HubSwitches area={a.id} can={can} initial={{ sections, plus: s.plus, lab: s.lab, home: s.home }} />{can.includes("options") && <FeaturesEditor initial={features} only={a.topics} />}</div>;
