@@ -2303,7 +2303,9 @@
     "title": "Account paused",
     "lead": "This account has been paused by the house. Orders and readings are not available for now.",
     "contact": "Think it's a mistake? Write to us:",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "joined": "Account joined",
+    "joinedX": "Everything that was here is now in your other account. Sign out and sign in to that one."
   },
   "Unsubscribe": {
     "kicker": "Letters from Venus",
@@ -3829,7 +3831,9 @@
         "gift_out": "Given to a friend",
         "gift_in": "Present from a friend",
         "gift_back": "Present returned",
-        "club": "Present of the club"
+        "club": "Present of the club",
+        "join_in": "From your other account",
+        "join_out": "Moved to your other account"
       },
       "buy": "You are buying",
       "method": {
@@ -18465,5 +18469,68 @@
     "amount": "Refund: {n}",
     "reply": "From the house",
     "err": "It could not be saved. Try again in a moment."
+  },
+  "JoinAccounts": {
+    "title": "Join two accounts",
+    "lead": "Did you sign up twice, with two e-mails? Bring everything into this account: orders, readings, reports, saved things, wardrobe, Salon posts and Venus Points.",
+    "step": "Step {n} of 3",
+    "mail": "Which is the other account?",
+    "mailX": "You are now using <b>{me}</b>: this is the account that stays. Write the e-mail of the other one and we send a code to that address, so we know it is yours.",
+    "other": "E-mail of the other account",
+    "send": "Send me the code",
+    "code": "Enter the code",
+    "codeX": "If there is an account with <b>{mail}</b>, the code is on its way. Look in spam too. It works for twenty minutes.",
+    "digits": "Six-digit code",
+    "check": "Check the code",
+    "again": "Change the e-mail",
+    "look": "This is what comes here",
+    "empty": "The other account is empty",
+    "lookX": "From the account <b>{mail}</b>, opened on {date}.",
+    "daysN": "{n, plural, one {# day} other {# days}}",
+    "fill": "We also complete your profile with what is missing: {what}.",
+    "yes": "I understand: I bring everything here and close the other account.",
+    "join": "Join the accounts",
+    "busy": "Joining…",
+    "no": "Cancel",
+    "done": "Done, you have one account now",
+    "doneX": "Everything is already here. We have sent a confirmation e-mail to both addresses.",
+    "see": "See my account",
+    "past": "Accounts already joined",
+    "closed": "The other account closes at once and is removed in {n, plural, one {# day} other {# days}}.",
+    "back": "Changed your mind? Write to us within {n, plural, one {# day} other {# days}} and we take them apart.",
+    "not": "Welcome points and the newsletter sign-up of the other account do not move.",
+    "t": {
+      "orders": "Orders",
+      "reports": "Reports",
+      "readings": "Readings",
+      "saved": "Saved",
+      "wishes": "Wishlist",
+      "closet": "Pieces in the wardrobe",
+      "diary": "Diary pages",
+      "salon": "Salon posts",
+      "messages": "Messages",
+      "requests": "Requests",
+      "codes": "Discount codes",
+      "points": "Venus Points",
+      "premium": "Premium"
+    },
+    "f": {
+      "birth": "birth details",
+      "phone": "phone",
+      "measures": "measurements"
+    },
+    "e": {
+      "auth": "Sign in again and retry.",
+      "off": "Accounts cannot be joined right now.",
+      "help": "This account cannot be joined from here. Write to hov@houseofvenus.pl and we will take care of it.",
+      "email": "Check the e-mail: it looks incomplete.",
+      "same": "This is the e-mail of the account you are already using.",
+      "many": "Too many tries for today. Try again tomorrow.",
+      "gone": "This request is no longer valid. Start again from the e-mail.",
+      "late": "The code has expired. Ask for a new one.",
+      "tries": "Too many wrong codes. Ask for a new one.",
+      "code": "The code is not right. {n, plural, one {# try left} other {# tries left}}.",
+      "other": "Something did not work. Try again shortly."
+    }
   }
 }

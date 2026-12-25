@@ -16,4 +16,8 @@ export const normalizeClubGifts = (v: unknown): ClubGiftsCfg => ({ percent: four
 /** Giving Venus Points to a friend (B34): the size of a present, how much in a month, how long the link waits. Same limits in point_gift_rules(). */
 export type PointGiftsCfg = { min: number; max: number; month: number; days: number };
 export const POINT_GIFTS: PointGiftsCfg = { min: 5, max: 100, month: 200, days: 30 };
+/** Joining two accounts (N51): days before the closed one is removed. The database reads the same setting (account_join_days). */
+export type AccountJoinCfg = { days: number };
+export const ACCOUNT_JOIN: AccountJoinCfg = { days: 30 };
+export const normalizeAccountJoin = (v: unknown): AccountJoinCfg => ({ days: n(o(v).days, 30, 1, 365) });
 export const normalizePointGifts = (v: unknown): PointGiftsCfg => { const min = n(o(v).min, 5, 1, 1000), max = Math.max(min, n(o(v).max, 100, 1, 5000)); return { min, max, month: Math.max(max, n(o(v).month, 200, 1, 20000)), days: n(o(v).days, 30, 1, 180) }; };

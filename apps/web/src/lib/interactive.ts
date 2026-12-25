@@ -199,6 +199,7 @@ myVoice|tool|choose save|sky|horoscope-sign acc-settings#voice app-me#voice app 
 yearStories|tool|auto save|account|acc-year#stories app-year#stories
 yearBook|tool|choose save|account|acc-year#book app-year#book
 pointGift|tool|choose type|account|acc-club#gift app-me
+accountJoin|tool|type choose|account|acc-settings#join app-me
 addressBook|tool|type save|account|acc-addresses checkout app-me
 savedAll|tool|choose save|account|acc-saved app-saved app
 horoscopeThree|tool|birth choose|sky|horoscope horoscope-sign app-horoscope

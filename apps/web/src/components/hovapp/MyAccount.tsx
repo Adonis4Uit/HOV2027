@@ -13,6 +13,7 @@ const PointGift = dynamic(() => import("@/components/mine/PointGift").then((m) =
 const Returns = dynamic(() => import("@/components/account/Returns").then((m) => m.Returns), { ssr: false, loading: wait });
 const Addresses = dynamic(() => import("@/components/mine/Addresses").then((m) => m.Addresses), { ssr: false, loading: wait });
 const Devices = dynamic(() => import("@/components/mine/Devices").then((m) => m.Devices), { ssr: false, loading: wait });
+const JoinAccounts = dynamic(() => import("@/components/mine/JoinAccounts").then((m) => m.JoinAccounts), { ssr: false, loading: wait });
 const Trash = dynamic(() => import("@/components/mine/Trash").then((m) => m.Trash), { ssr: false, loading: wait });
 
 function Room({ id, icon, title, lead, children }: { id: string; icon: IconName; title: string; lead?: string; children: React.ReactNode }) {
@@ -29,9 +30,9 @@ function Room({ id, icon, title, lead, children }: { id: string; icon: IconName;
 
 export function MyAccount({ contact }: { contact: { address: string; withdrawal: boolean } }) {
   const { user, profile } = useAuth(), { refresh } = useAppAccount(), t = useTranslations("HovApp.me");
-  const tp = useTranslations("PointGift"), tr = useTranslations("PieceReturns"), ta = useTranslations("Addresses"), td = useTranslations("Devices"), tb = useTranslations("Trash");
-  const gift = useFeature("pointGift"), back = useFeature("returnSteps"), book = useFeature("addressBook"), dev = useFeature("myDevices"), bin = useFeature("memberTrash");
-  if (!user || !(gift || back || book || dev || bin)) return null;
+  const tp = useTranslations("PointGift"), tr = useTranslations("PieceReturns"), ta = useTranslations("Addresses"), td = useTranslations("Devices"), tb = useTranslations("Trash"), tj = useTranslations("JoinAccounts");
+  const gift = useFeature("pointGift"), back = useFeature("returnSteps"), book = useFeature("addressBook"), dev = useFeature("myDevices"), bin = useFeature("memberTrash"), join = useFeature("accountJoin");
+  if (!user || !(gift || back || book || dev || bin || join)) return null;
   return (
     <section id="account" className="scroll-mt-24">
       <h2 className="font-display text-3xl">{t("mine")}</h2>
@@ -40,6 +41,7 @@ export function MyAccount({ contact }: { contact: { address: string; withdrawal:
         {back && <Room id="returns" icon="bag" title={tr("title")}><Returns address={contact.address} form={contact.withdrawal} app /></Room>}
         {book && <Room id="addresses" icon="truck" title={ta("title")} lead={ta("lead")}><Addresses start={{ name: profile?.full_name ?? "", phone: (profile as { phone?: string } | null)?.phone ?? "" }} /></Room>}
         {dev && <Room id="devices" icon="lock" title={td("title")} lead={td("lead")}><Devices /></Room>}
+        {join && <Room id="join" icon="users" title={tj("title")}><JoinAccounts changed={() => void refresh()} /></Room>}
         {bin && <Room id="trash" icon="trash" title={tb("title")} lead={tb("lead")}><Trash /></Room>}
       </div>
     </section>

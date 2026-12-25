@@ -2303,7 +2303,9 @@
     "title": "Account sospeso",
     "lead": "Questo account è stato sospeso dalla casa. Ordini e letture per ora non sono disponibili.",
     "contact": "Pensi che sia un errore? Scrivici:",
-    "signOut": "Esci"
+    "signOut": "Esci",
+    "joined": "Account unito",
+    "joinedX": "Tutto quello che c'era qui ora è nell'altro tuo account. Esci e rientra da quello."
   },
   "Unsubscribe": {
     "kicker": "Lettere da Venere",
@@ -3829,7 +3831,9 @@
         "gift_out": "Regalati a un'amica",
         "gift_in": "Regalo di un'amica",
         "gift_back": "Regalo tornato",
-        "club": "Regalo del club"
+        "club": "Regalo del club",
+        "join_in": "Dall'altro tuo account",
+        "join_out": "Spostati nell'altro account"
       },
       "buy": "Stai acquistando",
       "method": {
@@ -18465,5 +18469,68 @@
     "amount": "Rimborso: {n}",
     "reply": "Dalla casa",
     "err": "Non siamo riusciti a salvare. Riprova tra poco."
+  },
+  "JoinAccounts": {
+    "title": "Unisci due account",
+    "lead": "Ti sei iscritta due volte, con due email diverse? Porta tutto in questo account: ordini, letture, report, salvati, armadio, post del Salone e Venus Points.",
+    "step": "Passo {n} di 3",
+    "mail": "Qual è l'altro account?",
+    "mailX": "Ora stai usando <b>{me}</b>: è l'account che resta. Scrivi l'email dell'altro e ti mandiamo un codice a quell'indirizzo, così siamo sicuri che è tuo.",
+    "other": "Email dell'altro account",
+    "send": "Mandami il codice",
+    "code": "Scrivi il codice",
+    "codeX": "Se esiste un account con <b>{mail}</b>, il codice è appena partito. Guarda anche nello spam. Vale venti minuti.",
+    "digits": "Codice di sei cifre",
+    "check": "Controlla il codice",
+    "again": "Cambia email",
+    "look": "Ecco che cosa arriva qui",
+    "empty": "L'altro account è vuoto",
+    "lookX": "Dall'account <b>{mail}</b>, aperto il {date}.",
+    "daysN": "{n, plural, one {# giorno} other {# giorni}}",
+    "fill": "Completiamo anche il tuo profilo con quello che manca: {what}.",
+    "yes": "Ho capito: porto tutto qui e chiudo l'altro account.",
+    "join": "Unisci gli account",
+    "busy": "Sto unendo…",
+    "no": "Annulla",
+    "done": "Fatto, ora hai un solo account",
+    "doneX": "Tutto è già qui. Ti abbiamo scritto un'email di conferma a tutti e due gli indirizzi.",
+    "see": "Guarda il mio account",
+    "past": "Account già uniti",
+    "closed": "L'altro account si chiude subito e tra {n, plural, one {# giorno} other {# giorni}} viene eliminato.",
+    "back": "Hai cambiato idea? Scrivici entro {n, plural, one {# giorno} other {# giorni}} e li separiamo.",
+    "not": "I punti di benvenuto e l'iscrizione alla newsletter dell'altro account non si spostano.",
+    "t": {
+      "orders": "Ordini",
+      "reports": "Report",
+      "readings": "Letture",
+      "saved": "Salvati",
+      "wishes": "Preferiti",
+      "closet": "Capi nell'armadio",
+      "diary": "Pagine di diario",
+      "salon": "Post del Salone",
+      "messages": "Messaggi",
+      "requests": "Richieste",
+      "codes": "Codici sconto",
+      "points": "Venus Points",
+      "premium": "Premium"
+    },
+    "f": {
+      "birth": "dati di nascita",
+      "phone": "telefono",
+      "measures": "misure"
+    },
+    "e": {
+      "auth": "Entra di nuovo nel tuo account e riprova.",
+      "off": "Al momento non è possibile unire gli account.",
+      "help": "Questo account non si può unire da qui. Scrivici a hov@houseofvenus.pl e ci pensiamo noi.",
+      "email": "Controlla l'email: sembra incompleta.",
+      "same": "Questa è l'email dell'account che stai già usando.",
+      "many": "Troppi tentativi per oggi. Riprova domani.",
+      "gone": "Questa richiesta non è più valida. Ricomincia dall'email.",
+      "late": "Il codice è scaduto. Chiedine uno nuovo.",
+      "tries": "Troppi codici sbagliati. Chiedine uno nuovo.",
+      "code": "Il codice non è giusto. {n, plural, one {Resta # tentativo} other {Restano # tentativi}}.",
+      "other": "Qualcosa non ha funzionato. Riprova tra poco."
+    }
   }
 }

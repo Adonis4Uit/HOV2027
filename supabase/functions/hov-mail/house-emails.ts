@@ -18,6 +18,8 @@ export const KINDS = [
   // Accounts (Supabase Auth, through the send-email hook)
   "signup", "invite", "magiclink", "recovery", "email_change_current", "email_change_new", "reauthentication",
   "password_changed", "email_changed", "security_notice",
+  // Joining two accounts: the code (to the address of the other one) and the notice when it is done (to both)
+  "account_join_code", "account_joined",
   // House life (database events)
   "welcome", "newsletter_welcome",
   "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled",
@@ -38,7 +40,7 @@ export const KINDS = [
 export type Kind = (typeof KINDS)[number];
 
 export const GROUPS: { id: "account" | "house" | "campaign"; kinds: Kind[] }[] = [
-  { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice"] },
+  { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice", "account_join_code", "account_joined"] },
   { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "bag_reminder", "withdrawal_received"] },
   { id: "campaign", kinds: ["house_letter", "newsletter"] },
 ];
@@ -51,6 +53,8 @@ export type MailVars = {
   token?: string;
   email?: string;
   newEmail?: string;
+  /** Joined accounts: days before the closed one is removed. */
+  days?: number;
   /** How the person asked to be addressed: f / m / x (neutral). Unknown = neutral. */
   gender?: "f" | "m" | "x" | null;
   /** Newsletter: personal unsubscribe page. */
@@ -228,6 +232,16 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     pl: () => ({ subject: "Zmiana na koncie · House of Venus", pre: "Coś zmieniło się w ustawieniach konta.", kicker: "Bezpieczeństwo", title: "Zmiana", italic: "na koncie.", text: "W ustawieniach bezpieczeństwa twojego konta zaszła zmiana. Jeśli to ty, nie musisz nic robić.", button: "Moje konto", small: "To nie ty? Zmień hasło i napisz do nas." }),
     en: () => ({ subject: "A change to your account · House of Venus", pre: "Something changed in your account settings.", kicker: "Security", title: "A change", italic: "to your account.", text: "A security setting of your account has changed. If it was you, there is nothing to do.", button: "My account", small: "Not you? Change your password and write to us." }),
     it: () => ({ subject: "Una modifica al tuo account · House of Venus", pre: "Qualcosa è cambiato nelle impostazioni.", kicker: "Sicurezza", title: "Una modifica", italic: "al tuo account.", text: "Un'impostazione di sicurezza del tuo account è cambiata. Se l'hai fatto tu, non serve fare nulla.", button: "Il mio account", small: "Non sei tu? Cambia la password e scrivici." }),
+  },
+  account_join_code: {
+    pl: (v) => ({ subject: "Kod do połączenia kont · House of Venus", pre: "Ktoś chce przenieść to konto do innego.", kicker: "Bezpieczeństwo", title: "Połączenie", italic: "kont.", text: `Z konta ${esc(v.newEmail)} poproszono, aby przenieść tam wszystko z konta ${esc(v.email)}. Jeśli to Ty, wpisz ten kod na stronie. Działa dwadzieścia minut.`, small: "To nie Ty? Nikomu nie podawaj tego kodu. Bez niego nic się nie stanie, a Twoje konto zostaje takie, jakie jest." }),
+    en: (v) => ({ subject: "Code to join your accounts · House of Venus", pre: "Someone wants to move this account into another one.", kicker: "Security", title: "Joining", italic: "two accounts.", text: `From the account ${esc(v.newEmail)} someone asked to bring over everything in the account ${esc(v.email)}. If it is you, enter this code on the site. It works for twenty minutes.`, small: "Not you? Do not give this code to anyone. Without it nothing happens, and your account stays as it is." }),
+    it: (v) => ({ subject: "Codice per unire i tuoi account · House of Venus", pre: "Qualcuno vuole portare questo account in un altro.", kicker: "Sicurezza", title: "Unire", italic: "due account.", text: `Dall'account ${esc(v.newEmail)} è stato chiesto di portare lì tutto quello che c'è nell'account ${esc(v.email)}. Se sei tu, scrivi questo codice sul sito. Vale venti minuti.`, small: "Non sei tu? Non dare questo codice a nessuno. Senza il codice non succede niente e il tuo account resta com'è." }),
+  },
+  account_joined: {
+    pl: (v) => ({ subject: "Konta zostały połączone · House of Venus", pre: "Wszystko jest teraz w jednym miejscu.", kicker: "Twoje konto", title: "Jedno", italic: "konto.", text: `Wszystko z konta ${esc(v.email)} jest teraz w koncie ${esc(v.newEmail)}. Od dziś loguj się tylko tam. Drugie konto jest zamknięte i za ${v.days ?? 30} dni zostanie usunięte.`, button: "Moje konto", small: "To nie Ty? Napisz do nas od razu, możemy to jeszcze cofnąć: hov@houseofvenus.pl" }),
+    en: (v) => ({ subject: "Your accounts are joined · House of Venus", pre: "Everything is in one place now.", kicker: "Your account", title: "One", italic: "account.", text: `Everything from the account ${esc(v.email)} is now in the account ${esc(v.newEmail)}. From today sign in only there. The other account is closed and will be removed in ${v.days ?? 30} days.`, button: "My account", small: "Not you? Write to us right away, we can still undo it: hov@houseofvenus.pl" }),
+    it: (v) => ({ subject: "I tuoi account sono uniti · House of Venus", pre: "Ora è tutto in un posto solo.", kicker: "Il tuo account", title: "Un solo", italic: "account.", text: `Tutto quello che c'era nell'account ${esc(v.email)} ora è nell'account ${esc(v.newEmail)}. Da oggi entra solo da lì. L'altro account è chiuso e tra ${v.days ?? 30} giorni sarà eliminato.`, button: "Il mio account", small: "Non sei tu? Scrivici subito, possiamo ancora tornare indietro: hov@houseofvenus.pl" }),
   },
   welcome: {
     pl: (v) => ({ subject: "Witaj w House of Venus", pre: "Twój profil astralny jest gotowy do odkrycia.", kicker: "Konto otwarte", title: "Witaj", italic: "w domu.", text: `${cap(hi(v, "pl"))}twoje konto jest aktywne. Zacznij od kalkulatora: data, godzina i miejsce urodzenia odsłonią twoją Wenus, a z nią kolory, tkaniny i rzeczy, które do ciebie mówią.`, button: "Odkryj swoją Wenus", small: "Wszystko o koncie, zamówieniach i czytaniach znajdziesz w zakładce Profil." }),
@@ -509,7 +523,7 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
   const L = LABELS[locale];
 
   let extra = "";
-  if (kind === "reauthentication") extra += codeBox(p, L.code, vars.token || "000000");
+  if (kind === "reauthentication" || kind === "account_join_code") extra += codeBox(p, L.code, vars.token || "000000");
   if (kind.startsWith("order_")) extra += orderTable(p, vars, locale);
   if (kind === "order_reserved") extra += bankBox(p, vars, locale);
   if (kind === "reading_received" && vars.reading) {
@@ -544,7 +558,7 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
     "",
     kind === "house_letter" ? (vars.letter?.text ?? "").trim() : c.text.replace(/<[^>]+>/g, ""),
     c.button ? `\n${c.button}: ${href}` : "",
-    vars.token && kind === "reauthentication" ? `\n${L.code}: ${vars.token}` : "",
+    vars.token && (kind === "reauthentication" || kind === "account_join_code") ? `\n${L.code}: ${vars.token}` : "",
     vars.order ? `\n${vars.order.items.map((i) => `· ${i.title} — ${money(i.price, vars.order!.currency, locale)}`).join("\n")}\n${L.total}: ${money(vars.order.total, vars.order.currency, locale)}` : "",
     c.small ? `\n${c.small.replace(/<[^>]+>/g, "")}` : "",
     "\n— House of Venus · houseofvenus.pl",
@@ -588,6 +602,8 @@ export const KIND_NAMES: Record<Kind, Record<Locale, string>> = {
   reauthentication: { pl: "Kod weryfikacyjny", en: "Verification code", it: "Codice di verifica" },
   password_changed: { pl: "Hasło zmienione", en: "Password changed", it: "Password cambiata" },
   email_changed: { pl: "E-mail zmieniony", en: "E-mail changed", it: "Email cambiata" },
+  account_join_code: { pl: "Kod do połączenia kont", en: "Code to join two accounts", it: "Codice per unire due account" },
+  account_joined: { pl: "Konta połączone (do obu adresów)", en: "Accounts joined (to both addresses)", it: "Account uniti (ai due indirizzi)" },
   security_notice: { pl: "Inna zmiana bezpieczeństwa", en: "Other security change", it: "Altra modifica di sicurezza" },
   welcome: { pl: "Powitanie (konto aktywne)", en: "Welcome (account active)", it: "Benvenuto (account attivo)" },
   newsletter_welcome: { pl: "Zapis do newslettera", en: "Newsletter sign-up", it: "Iscrizione newsletter" },

@@ -203,6 +203,24 @@ async function onEvent(event: string, ref: string) {
     return send({ kind, to: o.email, locale, vars, ref });
   }
 
+  // Two accounts of the same person (Account › Settings): the code goes to the other address, the notice to both.
+  if (kind === "account_join_code" || kind === "account_joined") {
+    const { data: j } = await db.from("account_joins").select("id, keep_id, old_email, locale, code, status, expires_at").eq("id", ref).maybeSingle();
+    if (!j) throw new Error("join_not_found");
+    const { data: p } = await db.from("profiles").select("email, locale, full_name, gender").eq("id", j.keep_id).maybeSingle();
+    const mask = (m: string) => `${m.slice(0, 1)}***@${m.split("@")[1] ?? ""}`;
+    const locale = pickLocale(j.locale, p?.locale);
+    if (kind === "account_join_code") {
+      if (j.status !== "asked" || !j.code || Date.parse(j.expires_at) < Date.now()) return { skipped: true };
+      return send({ kind, to: j.old_email, locale, ref, vars: { token: j.code, email: j.old_email, newEmail: mask(p?.email ?? "") } });
+    }
+    if (j.status !== "done") return { skipped: true };
+    const { data: s } = await db.from("site_settings").select("value").eq("key", "account_join").maybeSingle();
+    const days = Math.min(365, Math.max(1, Number((s?.value as { days?: number } | null)?.days) || 30));
+    if (p?.email) await send({ kind, to: p.email, locale, ref, vars: { gender: p.gender, email: j.old_email, newEmail: p.email, days } });
+    return send({ kind, to: j.old_email, locale, ref: `${ref}:old`, vars: { email: j.old_email, newEmail: mask(p?.email ?? ""), days } });
+  }
+
   if (kind.startsWith("reading_")) {
     const { data: r } = await db.from("readings").select("id, number, kind, price, currency, user_id, contact_email, subject").eq("id", ref).maybeSingle();
     if (!r) throw new Error("reading_not_found");

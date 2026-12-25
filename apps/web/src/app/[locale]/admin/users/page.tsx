@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import { JoinedAccounts } from "@/components/admin/JoinedAccounts";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { PageHead } from "@/components/admin/ui";
 import { PrivacyRequests, type PrivacyRow } from "@/components/admin/PrivacyRequests";
@@ -30,6 +31,7 @@ export default async function AdminUsers({ params }: { params: Promise<{ locale:
   const list = (
     <>
       {role === "admin" && <PrivacyRequests initial={(privacy as PrivacyRow[] | null) ?? []} />}
+      {role === "admin" && s && <JoinedAccounts cfg={s.accountJoin} />}
       <UsersTable
         users={rows}
         me={user!.id}

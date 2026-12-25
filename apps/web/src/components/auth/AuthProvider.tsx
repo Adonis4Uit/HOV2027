@@ -21,6 +21,8 @@ export type Profile = {
   birth_tz?: string | null;
   mobile_nav?: string | null;
   blocked?: boolean | null;
+  /** "joined" = everything moved into another account of hers. */
+  blocked_reason?: string | null;
 };
 
 type AuthState = {
@@ -63,8 +65,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .eq("id", u.id)
       .single();
     // Paused accounts (column added by the user_flags migration; ignored if it is not there yet).
-    const { data: b } = await supabaseBrowser().from("profiles").select("blocked").eq("id", u.id).maybeSingle();
-    const mine = data ? ({ ...(data as Profile), blocked: !!(b as { blocked?: boolean } | null)?.blocked }) : null;
+    const { data: b } = await supabaseBrowser().from("profiles").select("blocked, blocked_reason").eq("id", u.id).maybeSingle();
+    const mine = data ? ({ ...(data as Profile), blocked: !!(b as { blocked?: boolean } | null)?.blocked, blocked_reason: (b as { blocked_reason?: string | null } | null)?.blocked_reason ?? null }) : null;
     setProfile(mine);
     if (mine && onAppPage()) keepMe({ user: { id: u.id, email: u.email }, profile: mine });
     // Birth data given at sign-up (user_metadata): turn it into the chart once, at the first sign-in.

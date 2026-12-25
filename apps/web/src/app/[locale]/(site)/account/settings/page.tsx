@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FacePicker } from "@/components/account/FacePicker";
 import { SettingsForm } from "@/components/account/SettingsForm";
 import { TarotDeckChoice } from "@/components/account/TarotDeckChoice";
+import { JoinAccounts } from "@/components/mine/JoinAccounts";
 import { VoiceChoice } from "@/components/mine/Voice";
 import { MyLookChoice } from "@/components/account/MyLookChoice";
 import { MyData } from "@/components/account/MyData";
@@ -16,7 +17,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
   const { supabase: sb, user, profile } = await getSession();
   const [tf, set] = await Promise.all([getTranslations("Face"), getSettings()]);
   const salon = !!user && !!set.sections.community && !!(await sb.from("community_profiles").select("id").eq("id", user.id).maybeSingle()).data;
-  const [tv, tl, t, tm, td] = await Promise.all([getTranslations("Voice"), getTranslations("MyLook"), getTranslations("Account.settings"), getTranslations("MyData"), getTranslations("DeckChoice")]);
+  const [tj, tv, tl, t, tm, td] = await Promise.all([getTranslations("JoinAccounts"), getTranslations("Voice"), getTranslations("MyLook"), getTranslations("Account.settings"), getTranslations("MyData"), getTranslations("DeckChoice")]);
   return (
     <>
     <div id="face" className="scroll-mt-32"><Panel title={tf("title")} className="mb-6"><FacePicker salon={salon} /></Panel></div>
@@ -49,6 +50,9 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
     <div id="tarot" className="scroll-mt-32"><Panel title={td("title")} className="mt-6">
       <TarotDeckChoice />
     </Panel></div>
+    {set.features.accountJoin !== false && user && <Panel title={tj("title")} className="mt-6">
+      <JoinAccounts />
+    </Panel>}
     <Panel title={tm("title")} className="mt-6">
       <MyData />
     </Panel>

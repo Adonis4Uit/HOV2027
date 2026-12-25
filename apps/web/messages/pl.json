@@ -2303,7 +2303,9 @@
     "title": "Konto wstrzymane",
     "lead": "To konto zostało wstrzymane przez dom. Zamówienia i czytania są na razie niedostępne.",
     "contact": "Myślisz, że to pomyłka? Napisz do nas:",
-    "signOut": "Wyloguj się"
+    "signOut": "Wyloguj się",
+    "joined": "Konto połączone",
+    "joinedX": "Wszystko, co tu było, jest teraz w Twoim drugim koncie. Wyloguj się i zaloguj na tamto."
   },
   "Unsubscribe": {
     "kicker": "Listy od Wenus",
@@ -3829,7 +3831,9 @@
         "gift_out": "Podarowane przyjaciółce",
         "gift_in": "Prezent od przyjaciółki",
         "gift_back": "Prezent wrócił",
-        "club": "Prezent z klubu"
+        "club": "Prezent z klubu",
+        "join_in": "Z Twojego drugiego konta",
+        "join_out": "Przeniesione na drugie konto"
       },
       "buy": "Kupujesz",
       "method": {
@@ -18465,5 +18469,68 @@
     "amount": "Zwrot: {n}",
     "reply": "Od domu",
     "err": "Nie udało się zapisać. Spróbuj za chwilę."
+  },
+  "JoinAccounts": {
+    "title": "Połącz dwa konta",
+    "lead": "Masz dwa konta, na dwa różne e-maile? Przenieś wszystko do tego: zamówienia, odczyty, raporty, zapisane rzeczy, szafę, posty z Salonu i Venus Points.",
+    "step": "Krok {n} z 3",
+    "mail": "Które to drugie konto?",
+    "mailX": "Korzystasz teraz z <b>{me}</b>: to konto zostaje. Wpisz e-mail drugiego, a wyślemy na ten adres kod. Dzięki temu wiemy, że jest Twoje.",
+    "other": "E-mail drugiego konta",
+    "send": "Wyślij mi kod",
+    "code": "Wpisz kod",
+    "codeX": "Jeśli istnieje konto z adresem <b>{mail}</b>, kod właśnie do Ciebie idzie. Sprawdź też spam. Działa dwadzieścia minut.",
+    "digits": "Kod z sześciu cyfr",
+    "check": "Sprawdź kod",
+    "again": "Zmień e-mail",
+    "look": "To trafi tutaj",
+    "empty": "Drugie konto jest puste",
+    "lookX": "Z konta <b>{mail}</b>, założonego {date}.",
+    "daysN": "{n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+    "fill": "Uzupełnimy też Twój profil o to, czego brakuje: {what}.",
+    "yes": "Rozumiem: przenoszę wszystko tutaj i zamykam drugie konto.",
+    "join": "Połącz konta",
+    "busy": "Łączę…",
+    "no": "Anuluj",
+    "done": "Gotowe, masz teraz jedno konto",
+    "doneX": "Wszystko już tu jest. Potwierdzenie wysłaliśmy na oba adresy.",
+    "see": "Zobacz moje konto",
+    "past": "Konta już połączone",
+    "closed": "Drugie konto zamyka się od razu. Zostanie usunięte za {n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
+    "back": "Zmienisz zdanie? Napisz do nas, zanim minie {n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}, a je rozdzielimy.",
+    "not": "Punkty powitalne i zapis do newslettera z drugiego konta nie są przenoszone.",
+    "t": {
+      "orders": "Zamówienia",
+      "reports": "Raporty",
+      "readings": "Odczyty",
+      "saved": "Zapisane",
+      "wishes": "Ulubione",
+      "closet": "Rzeczy w szafie",
+      "diary": "Strony dziennika",
+      "salon": "Posty w Salonie",
+      "messages": "Wiadomości",
+      "requests": "Prośby",
+      "codes": "Kody rabatowe",
+      "points": "Venus Points",
+      "premium": "Premium"
+    },
+    "f": {
+      "birth": "dane urodzenia",
+      "phone": "telefon",
+      "measures": "wymiary"
+    },
+    "e": {
+      "auth": "Zaloguj się ponownie i spróbuj jeszcze raz.",
+      "off": "W tej chwili nie można łączyć kont.",
+      "help": "Tego konta nie da się połączyć stąd. Napisz na hov@houseofvenus.pl, zajmiemy się tym.",
+      "email": "Sprawdź e-mail: wygląda na niepełny.",
+      "same": "To e-mail konta, z którego już korzystasz.",
+      "many": "Za dużo prób na dziś. Spróbuj jutro.",
+      "gone": "Ta prośba już nie działa. Zacznij od e-maila.",
+      "late": "Kod wygasł. Poproś o nowy.",
+      "tries": "Za dużo błędnych kodów. Poproś o nowy.",
+      "code": "Kod się nie zgadza. {n, plural, one {Została # próba} few {Zostały # próby} many {Zostało # prób} other {Zostało # próby}}.",
+      "other": "Coś nie zadziałało. Spróbuj za chwilę."
+    }
   }
 }
