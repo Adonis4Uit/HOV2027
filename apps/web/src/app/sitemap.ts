@@ -8,6 +8,7 @@ import { listArticles } from "@/lib/articles";
 import { listProducts } from "@/lib/catalog";
 import { READING_KINDS } from "@/lib/reading-kinds";
 import { SECTION_PATHS, type SectionKey } from "@/lib/sections";
+import { secretOn, SECRETS } from "@/lib/secrets";
 import { getSettings } from "@/lib/settings";
 import { SITE_URL } from "@/lib/site-url";
 import { publishedIssues } from "@/lib/zine";
@@ -82,6 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("astrology") && settings.features.marsAnger !== false) paths.push({ p: "/astrology/mars", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusUniform !== false) paths.push({ p: "/venus/uniform", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusWork !== false) paths.push({ p: "/venus/work", prio: 0.7, freq: "monthly" });
+  if (on("venus")) { const open = SECRETS.filter((k) => secretOn(k, settings.features)); if (open.length) paths.push({ p: "/venus/secrets", prio: 0.7, freq: "monthly" }); for (const k of open) paths.push({ p: `/venus/secrets/${k}`, prio: 0.7, freq: k === "weather" ? "daily" : "monthly" }); }
   if (on("venus") && settings.features.venusMother !== false) paths.push({ p: "/venus/mother", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusCabin !== false) paths.push({ p: "/venus/cabin", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusGuest !== false) paths.push({ p: "/venus/guest", prio: 0.7, freq: "monthly" });

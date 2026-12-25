@@ -1,4 +1,4 @@
-# Il cervello della casa (base di conoscenza)
+# Il cervello di House of Venus (base di conoscenza)
 
 Che cos'è: la conoscenza con cui il sito legge quando risponde senza nessuna IA. Testi, incroci e regole in polacco,
 inglese e italiano, tenuti sul server in `apps/web/src/lib/brain/`. Il browser di chi visita non lo scarica mai: riceve
@@ -17,7 +17,7 @@ Quando Adonis dice **«aggiorna il cervello»**, qui si aggiunge conoscenza nuov
 | `tarot-read.ts` | Il compositore: prende le carte uscite e scrive la lettura (carte, coppie, alleato e ostacolo, sintesi, quando, tre passi, ponte verso l'altro tarocco). |
 | `minor-kit.ts` | Il collegamento con le 56 carte minori del sito. |
 
-Il significato per stile e abbigliamento (Tarot Couture) resta con le carte della casa: `lib/tarot.ts` e la base delle minori.
+Il significato per stile e abbigliamento (Tarot Couture) resta con le carte di House of Venus: `lib/tarot.ts` e la base delle minori.
 
 ## Capitolo 2, la numerologia
 
@@ -31,10 +31,10 @@ Il significato per stile e abbigliamento (Tarot Couture) resta con le carte dell
 
 | File | Che cosa sa |
 | --- | --- |
-| `matrix-lore.json` | 22 arcani × 9 campi (chi è, dono, lezione, famiglia, scopo, anno, taglio, dettaglio, da lasciare). Luce, ombra, amore, soldi e corpo restano nelle energie della casa (`lib/energies.ts`). |
+| `matrix-lore.json` | 22 arcani × 9 campi (chi è, dono, lezione, famiglia, scopo, anno, taglio, dettaglio, da lasciare). Luce, ombra, amore, soldi e corpo restano nelle energie di House of Venus (`lib/energies.ts`). |
 | `matrix-read.ts` | Il compositore: otto posti, gli arcani tra loro (le 231 coppie di `tarot-cross.json`), i quattro angoli della famiglia, gli otto decenni, i dodici mesi, il codice; classica e Couture. |
 | `wall.ts` | L'armadio intero: i 12 numeri e i 22 arcani come taglio, colori e dettaglio. |
-| `lore.ts` | Mette i testi cambiati nel pannello sopra quelli della casa. |
+| `lore.ts` | Mette i testi cambiati nel pannello sopra quelli di House of Venus. |
 
 Un numero o un arcano che torna due volte non si ripete: il compositore risponde con un campo non ancora detto.
 
@@ -46,17 +46,26 @@ Un numero o un arcano che torna due volte non si ripete: il compositore risponde
 | `sky-read.ts` | Il compositore: pianeti, Ascendente e Medio Cielo, aspetti, equilibrio, stelle, generazione, l'insieme, i passi; classica e Couture. Riusa i testi già scritti per Luna, Mercurio, Marte, Ascendente, Medio Cielo, aspetti e i 144 ritratti Sole e Ascendente. |
 | `lib/sky-facts.ts` | Il calcolo, fatto nel browser: data, ora e città non ne escono, viaggiano solo segni, gradi, case e angoli. |
 
+## Capitolo 5, lo stile: i segreti di Venere
+
+| File | Che cosa sa |
+| --- | --- |
+| `style-lore.json` | Per ogni segno di Venere: profumo (note, come portarlo, sera, stagione, da evitare, come sceglierlo), gioielli e metalli, colore proibito, trucco e capelli, dopo i cinquanta, matrimonio. Per ogni elemento: sei tempi (caldo, mite, pioggia, vento, freddo, neve) e la Luna del giorno. 364 testi in ogni lingua. |
+| `style-read.ts` | Dà a ogni pagina solo i testi di un argomento in una lingua, con sopra le correzioni del pannello; `secretOf()` dà un segno solo, anche per le IA. |
+| `lib/secrets.ts` | Le sei pagine `/venus/secrets/<argomento>`, i colori proibiti e la regola che trasforma una previsione in uno dei sei tempi. |
+
 ## Cambiarlo senza codice
 
 * **Admin › Astro, Num, Matrix & Tarot › Tarocchi › Testi classici**: ogni testo delle 78 carte, tre lingue. Un campo vuoto
-  usa il testo della casa; «Testi della casa» rimette tutto com'era.
+  usa il testo di House of Venus; «Testi di House of Venus» rimette tutto com'era.
 * **… › Sale e stese**: nomi, momenti e domande delle 23 stese, e stese tue.
 * **… › Arcani Maggiori / Minori**: i testi dello stile.
 
 * **Numerologia › Testi delle letture**: ogni campo dei 12 numeri e dei 22 arcani. **… › Letture**: parti, passi, ponte e
   livelli a pagamento delle quattro letture.
+* **Astrologia › Segreti di Venere: testi** e **Carta natale: testi**: il testo è già nel campo, si corregge e si salva.
 
-Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1–22>`, `skylore.<capitolo>`, `classic.<1–78>`, `tarot.<1–22>`, `minor.<seme>-<n>`, e in
+Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1–22>`, `skylore.<capitolo>`, `stylelore.<argomento>-<segno>`, `classic.<1–78>`, `tarot.<1–22>`, `minor.<seme>-<n>`, e in
 `site_settings` con le chiavi `tarot_rooms` e `reading_rooms`.
 
 ## Regole per aggiungere conoscenza
@@ -75,7 +84,8 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 * 25/12/2026: capitolo 2, la numerologia, e capitolo 3, la Matrice del destino (testi, compositori, armadi).
 * 25/12/2026: incroci dei tarocchi completi: tutte le 231 coppie dei 22 Arcani Maggiori (166 nuove).
 * 25/12/2026: capitolo 4, la carta natale (case, segni, retrogradi, elementi, stelle fisse, generazioni; classica e Couture).
+* 25/12/2026: capitolo 5, lo stile: profumo, gioielli, meteo e Luna, colore proibito, trucco e capelli, dopo i cinquanta, matrimonio (D10–D16).
 
 ## Prossimi capitoli
 
-Astrologia, seconda parte (Sole × Luna × Ascendente, ore dei pianeti) · stile (gioielli, profumo, trucco, colore proibito, occasioni).
+Astrologia, seconda parte (Sole × Luna × Ascendente, ore dei pianeti).

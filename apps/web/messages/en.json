@@ -6967,6 +6967,10 @@
         "chartcouture": {
           "t": "Chart Couture",
           "s": "Each planet adds a thing to the wardrobe."
+        },
+        "secrets": {
+          "t": "The secrets of Venus",
+          "s": "Scent, jewels, weather, wedding."
         }
       }
     },
@@ -9850,6 +9854,10 @@
       "chartCouture": {
         "n": "Chart Couture",
         "d": "Each planet adds one thing to your wardrobe."
+      },
+      "secrets": {
+        "n": "The secrets of Venus",
+        "d": "Scent, jewels, weather, wedding and the forbidden colour."
       }
     },
     "next": "Go on from here"
@@ -15071,7 +15079,14 @@
     },
     "enterT": "When you walk in",
     "open": "Make-up, hair, photos: open the page",
-    "mine": "Your Venus: {sign}"
+    "mine": "Your Venus: {sign}",
+    "goodT": "Four rules for this Venus only",
+    "good": {
+      "day": "Every day",
+      "evening": "When evening comes",
+      "hair": "The rule for hair",
+      "drop": "What you can drop"
+    }
   },
   "BeautyOf": {
     "aries": {
@@ -22930,5 +22945,104 @@
       "d": "Each part of the chart has its own page on House of Venus."
     },
     "hintSky": "The hour and the city add the Ascendant, the houses and the Midheaven. Without them we read the planets in the signs."
+  },
+  "Secrets": {
+    "title": "The secrets of Venus",
+    "lead": "Scent, jewels, weather, the forbidden colour, maturity, the wedding. Six subjects on which your Venus already has an opinion.",
+    "metaTitle": "The secrets of Venus: scent, jewels, colours, wedding",
+    "metaDescription": "Scent, jewels, clothes for the weather, the forbidden colour, style after fifty and the wedding by Venus sign.",
+    "ring": "Choose the sign of your Venus",
+    "more": "The other secrets",
+    "beautyT": "Make-up and hair",
+    "beautyN": "Day, evening and two rules for your Venus.",
+    "yours": "The colours that light you up",
+    "all12": "The twelve forbidden colours",
+    "all12X": "Tap a colour to read whose it is and what to do with it.",
+    "city": "City",
+    "wind": "wind {n} km/h",
+    "asking": "Asking the sky above the city…",
+    "chooseCity": "Choose a city from the list.",
+    "noWeather": "The forecast is not answering now. Choose the weather from the list below.",
+    "source": "Forecast: MET Norway. The city is used only for this question.",
+    "allSkies": "And in other weather",
+    "for": "Venus in {sign}",
+    "sky": {
+      "hot": "Hot",
+      "mild": "Mild",
+      "rain": "Rain",
+      "wind": "Wind",
+      "cold": "Cold",
+      "snow": "Snow"
+    },
+    "k": {
+      "scent": {
+        "t": "The perfume of your Venus",
+        "n": "The three floors of the scent, how to wear it, what to avoid.",
+        "lead": "A scent enters the room before you and leaves it last. Here is the one that speaks the language of your Venus.",
+        "meta": "The perfume of each Venus sign: top, heart and base notes, how to wear them, the scent for the evening and the season."
+      },
+      "jewels": {
+        "t": "Jewels and metals",
+        "n": "Metal, stones and the right place on the body.",
+        "lead": "One good ring says more than a full box. See which metal and which stones are yours.",
+        "meta": "Jewellery by Venus sign: metal, stones, where to wear it, what to look for at the flea market and how to mix."
+      },
+      "weather": {
+        "t": "Dress for the weather and the sky",
+        "n": "The forecast of your city and the Moon of the day.",
+        "lead": "The weather says how many layers. Venus says which ones. Choose a city and see what to wear today.",
+        "meta": "What to wear today? The forecast of your city, your Venus sign and the Moon of the day in one suggestion."
+      },
+      "forbidden": {
+        "t": "The forbidden colour",
+        "n": "The one that puts you out, and how to wear it anyway.",
+        "lead": "Every Venus has a colour that puts her out. It is a warning, not a ban. And if you love it, there is a way.",
+        "meta": "The colour each Venus sign should avoid, what to wear instead and how to wear it if you love it."
+      },
+      "fifty": {
+        "t": "Venus after fifty",
+        "n": "What stays, what changes, what is worth the money.",
+        "lead": "After fifty Venus does not go quiet. She knows what she no longer has to prove.",
+        "meta": "Style after fifty by Venus sign: what stays, what changes, what is worth buying and what you can let go."
+      },
+      "wedding": {
+        "t": "Marry with your Venus",
+        "n": "Dress or suit, white, head, guests, the day after.",
+        "lead": "One day, many pictures and one rule: in every one of them you should look like yourself.",
+        "meta": "The wedding by Venus sign: cut, shade of white, head, what to wear as a guest and the dress the day after."
+      }
+    },
+    "f": {
+      "scent": {
+        "how": "How to wear it",
+        "evening": "In the evening",
+        "season": "The season",
+        "choose": "How to choose",
+        "avoid": "What to avoid"
+      },
+      "jewels": {
+        "where": "Where to wear them",
+        "market": "At the flea market",
+        "mix": "How to mix",
+        "leave": "What to leave at home"
+      },
+      "forbidden": {
+        "allowed": "When it is allowed",
+        "love": "If you love it",
+        "instead": "Instead"
+      },
+      "fifty": {
+        "stays": "What stays",
+        "change": "What changes",
+        "worth": "What is worth the money",
+        "letgo": "What you can let go"
+      },
+      "wedding": {
+        "white": "Your white",
+        "head": "Head and detail",
+        "guest": "When you are a guest",
+        "after": "The day after"
+      }
+    }
   }
 }

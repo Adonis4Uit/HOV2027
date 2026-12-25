@@ -6967,6 +6967,10 @@
         "chartcouture": {
           "t": "Carta Couture",
           "s": "Ogni pianeta aggiunge un capo all'armadio."
+        },
+        "secrets": {
+          "t": "I segreti di Venere",
+          "s": "Profumo, gioielli, tempo, matrimonio."
         }
       }
     },
@@ -9850,6 +9854,10 @@
       "chartCouture": {
         "n": "Carta Couture",
         "d": "Ogni pianeta aggiunge una cosa al tuo armadio."
+      },
+      "secrets": {
+        "n": "I segreti di Venere",
+        "d": "Profumo, gioielli, tempo, matrimonio e colore proibito."
       }
     },
     "next": "Continua da qui"
@@ -15071,7 +15079,14 @@
     },
     "enterT": "Quando entri",
     "open": "Trucco, capelli, foto: apri la pagina",
-    "mine": "La tua Venere: {sign}"
+    "mine": "La tua Venere: {sign}",
+    "goodT": "Quattro regole solo per questa Venere",
+    "good": {
+      "day": "Ogni giorno",
+      "evening": "Quando arriva la sera",
+      "hair": "La regola per i capelli",
+      "drop": "Che cosa puoi lasciar perdere"
+    }
   },
   "BeautyOf": {
     "aries": {
@@ -22930,5 +22945,104 @@
       "d": "Ogni parte della carta ha una pagina tutta sua su House of Venus."
     },
     "hintSky": "Ora e città aggiungono l'Ascendente, le case e il Medio Cielo. Senza, leggiamo i pianeti nei segni."
+  },
+  "Secrets": {
+    "title": "I segreti di Venere",
+    "lead": "Profumo, gioielli, tempo, colore proibito, maturità, matrimonio. Sei argomenti su cui la tua Venere ha già un’opinione.",
+    "metaTitle": "I segreti di Venere: profumo, gioielli, colori, matrimonio",
+    "metaDescription": "Profumo, gioielli, vestiti per il tempo che fa, colore proibito, stile dopo i cinquanta e matrimonio secondo il segno di Venere.",
+    "ring": "Scegli il segno della tua Venere",
+    "more": "Gli altri segreti",
+    "beautyT": "Trucco e capelli",
+    "beautyN": "Giorno, sera e due regole per la tua Venere.",
+    "yours": "I colori che ti accendono",
+    "all12": "I dodici colori proibiti",
+    "all12X": "Tocca un colore per leggere di chi è e che cosa farne.",
+    "city": "Città",
+    "wind": "vento {n} km/h",
+    "asking": "Chiedo al cielo sopra la città…",
+    "chooseCity": "Scegli una città dall’elenco.",
+    "noWeather": "Il meteo in questo momento non risponde. Scegli il tempo dall’elenco qui sotto.",
+    "source": "Meteo: MET Norway. La città serve solo a questa domanda.",
+    "allSkies": "E con un altro tempo",
+    "for": "Venere in {sign}",
+    "sky": {
+      "hot": "Caldo",
+      "mild": "Mite",
+      "rain": "Pioggia",
+      "wind": "Vento",
+      "cold": "Freddo",
+      "snow": "Neve"
+    },
+    "k": {
+      "scent": {
+        "t": "Il profumo della tua Venere",
+        "n": "I tre piani del profumo, come portarlo, che cosa evitare.",
+        "lead": "Un profumo entra nella stanza prima di te ed esce per ultimo. Ecco quello che parla la lingua della tua Venere.",
+        "meta": "Il profumo di ogni segno di Venere: note di testa, cuore e fondo, come portarlo, la sera e la stagione giusta."
+      },
+      "jewels": {
+        "t": "Gioielli e metalli",
+        "n": "Metallo, pietre e il punto giusto del corpo.",
+        "lead": "Un anello giusto dice più di un cofanetto pieno. Guarda quale metallo e quali pietre sono tuoi.",
+        "meta": "I gioielli secondo il segno di Venere: metallo, pietre, dove portarli, che cosa cercare al mercatino e come mescolarli."
+      },
+      "weather": {
+        "t": "Vestiti con il tempo e il cielo",
+        "n": "Il meteo della tua città e la Luna del giorno.",
+        "lead": "Il tempo dice quanti strati. Venere dice quali. Scegli una città e guarda che cosa mettere oggi.",
+        "meta": "Che cosa mettere oggi? Il meteo della tua città, il segno di Venere e la Luna del giorno in un solo consiglio."
+      },
+      "forbidden": {
+        "t": "Il colore proibito",
+        "n": "Quello che ti spegne, e come portarlo lo stesso.",
+        "lead": "Ogni Venere ha un colore che la spegne. È un avviso, non un divieto. E se lo ami, un modo c’è.",
+        "meta": "Il colore da evitare per ogni segno di Venere, che cosa mettere al suo posto e come portarlo se lo ami."
+      },
+      "fifty": {
+        "t": "Venere dopo i cinquanta",
+        "n": "Che cosa resta, che cosa cambia, per che cosa vale la spesa.",
+        "lead": "Dopo i cinquanta Venere non si fa più piccola. Sa che cosa non deve più dimostrare.",
+        "meta": "Lo stile dopo i cinquanta secondo il segno di Venere: che cosa resta, che cosa cambia, che cosa comprare e che cosa lasciare."
+      },
+      "wedding": {
+        "t": "Sposarsi con la propria Venere",
+        "n": "Abito o completo, bianco, testa, invitati, il giorno dopo.",
+        "lead": "Un giorno, tante foto e una regola: in ognuna devi somigliare a te.",
+        "meta": "Il matrimonio secondo il segno di Venere: taglio, tono di bianco, testa, abito da invitati e il vestito il giorno dopo."
+      }
+    },
+    "f": {
+      "scent": {
+        "how": "Come portarlo",
+        "evening": "La sera",
+        "season": "La stagione",
+        "choose": "Come sceglierlo",
+        "avoid": "Che cosa evitare"
+      },
+      "jewels": {
+        "where": "Dove portarli",
+        "market": "Al mercatino",
+        "mix": "Come mescolarli",
+        "leave": "Che cosa lasciare a casa"
+      },
+      "forbidden": {
+        "allowed": "Quando si può",
+        "love": "Se lo ami",
+        "instead": "Al suo posto"
+      },
+      "fifty": {
+        "stays": "Che cosa resta",
+        "change": "Che cosa cambia",
+        "worth": "Per che cosa vale la spesa",
+        "letgo": "Che cosa puoi lasciare"
+      },
+      "wedding": {
+        "white": "Il tuo bianco",
+        "head": "Testa e dettaglio",
+        "guest": "Se sei tra gli invitati",
+        "after": "Il giorno dopo"
+      }
+    }
   }
 }

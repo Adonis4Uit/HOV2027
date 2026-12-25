@@ -39,6 +39,7 @@ export const VENUS_GROUPS: VenusGroup[] = [
       { href: "/venus/mars", icon: "heart", label: l("Wenus i Mars razem", "Venus and Mars together", "Venere e Marte insieme") },
       { href: "/venus/uniform", icon: "shop", label: l("Uniform Twojej Wenus", "The uniform of your Venus", "La divisa della tua Venere") },
       { href: "/venus/work", icon: "orders", label: l("Wenus w pracy", "Venus at work", "Venere al lavoro") },
+      { href: "/venus/secrets", icon: "eye", label: l("Sekrety Wenus", "The secrets of Venus", "I segreti di Venere") },
       { href: "/venus/mother", icon: "heart", label: l("Wenus Twojej mamy", "Your mother's Venus", "La Venere di tua madre") },
       { href: "/venus/cabin", icon: "bag", label: l("Wenus w małej walizce", "Venus in a small case", "Venere in valigia") },
       { href: "/venus/guest", icon: "gift", label: l("Twoja Wenus w gościach", "Your Venus as a guest", "La tua Venere a tavola dagli altri") },

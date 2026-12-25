@@ -1,0 +1,1976 @@
+{
+ "scent-aries": {
+  "notes": {
+   "pl": "Góra: różowy pieprz i grejpfrut. Serce: imbir i geranium. Baza: skóra i suchy cedr.",
+   "en": "Top: pink pepper and grapefruit. Heart: ginger and geranium. Base: leather and dry cedar.",
+   "it": "Testa: pepe rosa e pompelmo. Cuore: zenzero e geranio. Fondo: cuoio e cedro secco."
+  },
+  "how": {
+   "pl": "Jeden psik na kark, zanim założysz koszulę. Zapach ma wejść do pokoju razem z Tobą, a nie minutę wcześniej.",
+   "en": "One spray on the nape before the shirt goes on. The scent should enter the room with you, not a minute earlier.",
+   "it": "Uno spruzzo sulla nuca prima della camicia. Il profumo deve entrare nella stanza con te, non un minuto prima."
+  },
+  "evening": {
+   "pl": "Dołóż skórę albo dym: skórzana kurtka sama jest już połową tego zapachu.",
+   "en": "Add leather or smoke: a biker jacket is already half of this perfume.",
+   "it": "Aggiungi cuoio o fumo: un giubbotto di pelle è già metà di questo profumo."
+  },
+  "season": {
+   "pl": "Latem sam imbir i cytrusy, zimą przyprawy. Nie zmieniaj rodziny, zmieniaj temperaturę.",
+   "en": "Ginger and citrus alone in summer, spices in winter. Don't change the family, change the temperature.",
+   "it": "D'estate solo zenzero e agrumi, d'inverno le spezie. Non cambiare famiglia, cambia temperatura."
+  },
+  "avoid": {
+   "pl": "Słodkie zapachy deserowe: po godzinie wydają Ci się cudze i zaczynasz się w nich wiercić.",
+   "en": "Sugary dessert scents: after an hour they feel like somebody else's and you start to fidget.",
+   "it": "I profumi dolci da pasticceria: dopo un'ora ti sembrano di qualcun altro e cominci ad agitarti."
+  },
+  "choose": {
+   "pl": "Wybieraj szybko, ale kupuj następnego dnia. Jeśli rano wciąż o nim myślisz, jest Twój.",
+   "en": "Choose fast, but buy the next day. If you still think about it in the morning, it's yours.",
+   "it": "Scegli in fretta, ma compra il giorno dopo. Se la mattina ci pensi ancora, è il tuo."
+  }
+ },
+ "scent-taurus": {
+  "notes": {
+   "pl": "Góra: zielona figa i mandarynka. Serce: róża i irys. Baza: sandałowiec i fasolka tonka.",
+   "en": "Top: green fig and mandarin. Heart: rose and iris. Base: sandalwood and tonka bean.",
+   "it": "Testa: fico verde e mandarino. Cuore: rosa e iris. Fondo: sandalo e fava tonka."
+  },
+  "how": {
+   "pl": "Najpierw krem do ciała bez zapachu, potem perfumy na nadgarstki: na nawilżonej skórze trzymają się do wieczora.",
+   "en": "First an unscented body cream, then perfume on the wrists: on moisturised skin it lasts until evening.",
+   "it": "Prima una crema corpo senza profumo, poi il profumo sui polsi: sulla pelle idratata dura fino a sera."
+  },
+  "evening": {
+   "pl": "Na kolację skrop wnętrze kaszmirowego szala. Ciepło ciała będzie go oddawać powoli, przez całą noc.",
+   "en": "For dinner, spray the inside of a cashmere shawl. The warmth of your body gives it back slowly, all night.",
+   "it": "Per cena spruzza l'interno di uno scialle di cashmere. Il calore del corpo lo restituisce piano, tutta la notte."
+  },
+  "season": {
+   "pl": "Wiosną róża z zielonym liściem, zimą irys z sandałowcem. Latem wystarczy olejek różany na włosach.",
+   "en": "Rose with a green leaf in spring, iris with sandalwood in winter. In summer rose oil on the hair is enough.",
+   "it": "In primavera rosa con una foglia verde, d'inverno iris e sandalo. D'estate basta un olio di rosa sui capelli."
+  },
+  "avoid": {
+   "pl": "Ostre, morskie, metaliczne nuty. Pachną biurem, a Ty chcesz pachnieć domem, do którego się wraca.",
+   "en": "Sharp, marine, metallic notes. They smell of an office, and you want to smell of a home one returns to.",
+   "it": "Le note taglienti, marine, metalliche. Sanno di ufficio, e tu vuoi sapere di casa a cui si torna."
+  },
+  "choose": {
+   "pl": "Trzymaj flakon w szufladzie z bielizną, w ciemności. Perfumy lepiej znoszą czas, a jedwab nabiera zapachu.",
+   "en": "Keep the bottle in the lingerie drawer, in the dark. The perfume ages better and the silk picks up its scent.",
+   "it": "Tieni il flacone nel cassetto della biancheria, al buio. Il profumo invecchia meglio e la seta prende il suo odore."
+  }
+ },
+ "scent-gemini": {
+  "notes": {
+   "pl": "Góra: bergamotka i mięta. Serce: neroli i zielona herbata. Baza: białe piżmo i lekki wetiwer.",
+   "en": "Top: bergamot and mint. Heart: neroli and green tea. Base: white musk and light vetiver.",
+   "it": "Testa: bergamotto e menta. Cuore: neroli e tè verde. Fondo: muschio bianco e vetiver leggero."
+  },
+  "how": {
+   "pl": "Noś mały flakonik i odświeżaj po południu. Cytrusy znikają szybko: to nie wada, to okazja, by zmienić zdanie.",
+   "en": "Carry a small bottle and refresh in the afternoon. Citrus fades quickly: not a fault, a chance to change your mind.",
+   "it": "Porta un flaconcino e rinfresca nel pomeriggio. Gli agrumi svaniscono in fretta: non è un difetto, è l'occasione per cambiare idea."
+  },
+  "evening": {
+   "pl": "Połącz dwa zapachy: na jednym nadgarstku cytrus, na drugim drewno. Kiedy gestykulujesz, mieszają się w powietrzu.",
+   "en": "Pair two scents: citrus on one wrist, wood on the other. When you talk with your hands they mix in the air.",
+   "it": "Unisci due profumi: agrume su un polso, legno sull'altro. Quando gesticoli si mescolano nell'aria."
+  },
+  "season": {
+   "pl": "Latem woda kolońska prosto z lodówki, zimą ta sama z kroplą wanilii na szaliku.",
+   "en": "In summer a cologne straight from the fridge, in winter the same one with a drop of vanilla on the scarf.",
+   "it": "D'estate un'acqua di colonia presa dal frigo, d'inverno la stessa con una goccia di vaniglia sulla sciarpa."
+  },
+  "avoid": {
+   "pl": "Ciężkie kwiaty białe w zamkniętym pokoju: przytłaczają rozmowę, a rozmowa to Twój najlepszy dodatek.",
+   "en": "Heavy white flowers in a closed room: they weigh on the conversation, and conversation is your best accessory.",
+   "it": "I fiori bianchi pesanti in una stanza chiusa: schiacciano la conversazione, e la conversazione è il tuo accessorio migliore."
+  },
+  "choose": {
+   "pl": "Zbieraj próbki i opisuj każdą jednym słowem. Po miesiącu zobaczysz, które słowo wraca.",
+   "en": "Collect samples and describe each with one word. After a month you'll see which word comes back.",
+   "it": "Raccogli campioni e descrivi ognuno con una parola. Dopo un mese vedrai quale parola ritorna."
+  }
+ },
+ "scent-cancer": {
+  "notes": {
+   "pl": "Góra: gruszka i liść fiołka. Serce: fiołek i jaśmin. Baza: piżmo, mleko figowe i ambra.",
+   "en": "Top: pear and violet leaf. Heart: violet and jasmine. Base: musk, fig milk and amber.",
+   "it": "Testa: pera e foglia di violetta. Cuore: violetta e gelsomino. Fondo: muschio, latte di fico e ambra."
+  },
+  "how": {
+   "pl": "Psiknij na wewnętrzną stronę łokci. To zapach dla tych, których przytulasz, nie dla windy.",
+   "en": "Spray the inside of the elbows. It's a scent for the people you hug, not for the lift.",
+   "it": "Spruzza all'interno dei gomiti. È un profumo per chi abbracci, non per l'ascensore."
+  },
+  "evening": {
+   "pl": "Kropla jaśminu za uchem i nic więcej. Kto się pochyli, dowie się reszty.",
+   "en": "A drop of jasmine behind the ear and nothing else. Whoever leans in will learn the rest.",
+   "it": "Una goccia di gelsomino dietro l'orecchio e basta. Chi si avvicina saprà il resto."
+  },
+  "season": {
+   "pl": "Latem sól i figa, zimą puder i mleko. Zmieniaj zapach razem z pościelą: tak robi ta Wenus.",
+   "en": "Salt and fig in summer, powder and milk in winter. Change scent when you change the bed linen: that's how this Venus does it.",
+   "it": "D'estate sale e fico, d'inverno cipria e latte. Cambia profumo quando cambi le lenzuola: questa Venere fa così."
+  },
+  "avoid": {
+   "pl": "Zapachy chłodne i sterylne, jak świeżo umyta szyba. Odsuwają ludzi o krok za daleko.",
+   "en": "Cold, sterile scents, like a freshly washed window. They push people one step too far.",
+   "it": "I profumi freddi e sterili, come un vetro appena lavato. Allontanano le persone di un passo di troppo."
+  },
+  "choose": {
+   "pl": "Zapytaj w rodzinie, czym pachniała babcia. Często odpowiedź prowadzi do nuty, która uspokaja Cię od dziecka.",
+   "en": "Ask your family what grandmother smelled of. The answer often leads to the note that has calmed you since childhood.",
+   "it": "Chiedi in famiglia di che cosa profumava la nonna. Spesso la risposta porta alla nota che ti calma dall'infanzia."
+  }
+ },
+ "scent-leo": {
+  "notes": {
+   "pl": "Góra: gorzka pomarańcza i szafran. Serce: tuberoza i miód. Baza: ambra, labdanum i drewno gwajakowe.",
+   "en": "Top: bitter orange and saffron. Heart: tuberose and honey. Base: amber, labdanum and guaiac wood.",
+   "it": "Testa: arancia amara e zafferano. Cuore: tuberosa e miele. Fondo: ambra, labdano e legno di guaiaco."
+  },
+  "how": {
+   "pl": "W dzień połowa dawki: jeden psik w powietrze i krok przez złotą mgłę.",
+   "en": "Half the dose by day: one spray in the air and a step through the golden mist.",
+   "it": "Di giorno metà dose: uno spruzzo nell'aria e un passo dentro la nebbia dorata."
+  },
+  "evening": {
+   "pl": "Dekolt i włosy. Tuberoza lubi ciepło, światła i zejście po schodach.",
+   "en": "The neckline and the hair. Tuberose loves warmth, lights and a staircase to come down.",
+   "it": "Scollo e capelli. La tuberosa ama il caldo, le luci e una scala da scendere."
+  },
+  "season": {
+   "pl": "Latem słońce na skórze: kwiat pomarańczy i olejek. Zimą ambra na podszewce płaszcza.",
+   "en": "Sun on the skin in summer: orange blossom and oil. In winter amber on the lining of the coat.",
+   "it": "D'estate sole sulla pelle: fiore d'arancio e olio. D'inverno ambra sulla fodera del cappotto."
+  },
+  "avoid": {
+   "pl": "Zapachy, które „nikomu nie przeszkadzają”. Skromność w perfumach wygląda u Ciebie jak zły humor.",
+   "en": "Scents that «bother nobody». On you, modesty in perfume looks like a bad mood.",
+   "it": "I profumi che «non danno fastidio a nessuno». La modestia, nel profumo, addosso a te sembra malumore."
+  },
+  "choose": {
+   "pl": "Miej jeden zapach na wielkie dni i nie noś go w zwykłe. Po latach wystarczy go otworzyć, by wróciło całe święto.",
+   "en": "Keep one scent for the great days and never wear it on ordinary ones. Years later one sniff brings back the whole feast.",
+   "it": "Tieni un profumo per i grandi giorni e non metterlo nei giorni normali. Dopo anni basta aprirlo e torna tutta la festa."
+  }
+ },
+ "scent-virgo": {
+  "notes": {
+   "pl": "Góra: rumianek i cytryna. Serce: lawenda i zielona pokrzywa. Baza: wetiwer, len i czyste piżmo.",
+   "en": "Top: chamomile and lemon. Heart: lavender and green nettle. Base: vetiver, linen and clean musk.",
+   "it": "Testa: camomilla e limone. Cuore: lavanda e ortica verde. Fondo: vetiver, lino e muschio pulito."
+  },
+  "how": {
+   "pl": "Zapach świeżo wyprasowanej koszuli. Psiknij na chusteczkę i włóż ją do kieszeni.",
+   "en": "The scent of a freshly ironed shirt. Spray a handkerchief and put it in your pocket.",
+   "it": "L'odore di una camicia appena stirata. Spruzza un fazzoletto e mettilo in tasca."
+  },
+  "evening": {
+   "pl": "Ten sam wetiwer z kroplą irysa: nadal porządek, ale przy świecach.",
+   "en": "The same vetiver with a drop of iris: still order, but by candlelight.",
+   "it": "Lo stesso vetiver con una goccia di iris: sempre ordine, ma a lume di candela."
+  },
+  "season": {
+   "pl": "Wiosną zioła, jesienią suchy tytoń i herbata. Notuj, co nosisz: za rok będziesz mieć własny kalendarz.",
+   "en": "Herbs in spring, dry tobacco and tea in autumn. Write down what you wear: next year you'll have your own calendar.",
+   "it": "In primavera erbe, in autunno tabacco secco e tè. Annota che cosa metti: tra un anno avrai il tuo calendario."
+  },
+  "avoid": {
+   "pl": "Zapachy, które zmieniają się co godzinę w coś innego. Lubisz wiedzieć, czym pachniesz o szesnastej.",
+   "en": "Scents that turn into something else every hour. You like to know what you smell of at four o'clock.",
+   "it": "I profumi che ogni ora diventano un'altra cosa. A te piace sapere di che cosa sai alle quattro."
+  },
+  "choose": {
+   "pl": "Testuj na papierku, potem na skórze, potem przez cały dzień pracy. Dopiero trzecia próba się liczy.",
+   "en": "Test on paper, then on skin, then through a whole working day. Only the third test counts.",
+   "it": "Prova sulla cartina, poi sulla pelle, poi per un'intera giornata di lavoro. Conta solo la terza prova."
+  }
+ },
+ "scent-libra": {
+  "notes": {
+   "pl": "Góra: różowy pieprz i liczi. Serce: róża i piwonia. Baza: irys, białe drewno i piżmo.",
+   "en": "Top: pink pepper and lychee. Heart: rose and peony. Base: iris, white wood and musk.",
+   "it": "Testa: pepe rosa e litchi. Cuore: rosa e peonia. Fondo: iris, legno bianco e muschio."
+  },
+  "how": {
+   "pl": "Tyle samo na obu nadgarstkach, nic na szyi: symetria też ma zapach.",
+   "en": "The same amount on both wrists, nothing on the neck: symmetry has a scent too.",
+   "it": "La stessa quantità sui due polsi, niente sul collo: anche la simmetria ha un profumo."
+  },
+  "evening": {
+   "pl": "Róża ciemnieje: dodaj paczulę i odsłonięte plecy. Zapach najlepiej słychać tam, gdzie kończy się suwak.",
+   "en": "The rose turns darker: add patchouli and a bare back. A scent is heard best where the zip ends.",
+   "it": "La rosa si scurisce: aggiungi patchouli e schiena scoperta. Il profumo si sente meglio dove finisce la zip."
+  },
+  "season": {
+   "pl": "Latem woda różana w sprayu na rajstopy i halkę, zimą pudrowy irys na rękawiczkach.",
+   "en": "In summer rose water sprayed on tights and slip, in winter powdery iris on the gloves.",
+   "it": "D'estate acqua di rose spruzzata su calze e sottoveste, d'inverno iris cipriato sui guanti."
+  },
+  "avoid": {
+   "pl": "Zapachy z jedną głośną nutą. Jeśli wszyscy pytają o wanilię, nikt nie zauważył Ciebie.",
+   "en": "Scents with a single loud note. If everyone asks about the vanilla, nobody noticed you.",
+   "it": "I profumi con una sola nota rumorosa. Se tutti chiedono della vaniglia, nessuno ha notato te."
+  },
+  "choose": {
+   "pl": "Nie pytaj pięciu osób o zdanie. Zapytaj jednej, potem zamknij oczy i zapytaj siebie.",
+   "en": "Don't ask five people. Ask one, then close your eyes and ask yourself.",
+   "it": "Non chiedere a cinque persone. Chiedi a una, poi chiudi gli occhi e chiedi a te."
+  }
+ },
+ "scent-scorpio": {
+  "notes": {
+   "pl": "Góra: czarna porzeczka i pieprz. Serce: ciemna róża i kadzidło. Baza: oud, paczula i skóra.",
+   "en": "Top: blackcurrant and pepper. Heart: dark rose and incense. Base: oud, patchouli and leather.",
+   "it": "Testa: ribes nero e pepe. Cuore: rosa scura e incenso. Fondo: oud, patchouli e cuoio."
+  },
+  "how": {
+   "pl": "W dzień tylko pod ubraniem, na mostku. Ma być tajemnicą, nie ogłoszeniem.",
+   "en": "By day only under the clothes, on the breastbone. It should be a secret, not an announcement.",
+   "it": "Di giorno solo sotto i vestiti, sullo sterno. Deve essere un segreto, non un annuncio."
+  },
+  "evening": {
+   "pl": "Kropla pod kolanem i jedna w zgięciu łokcia: zapach zostaje na krześle po Twoim wyjściu.",
+   "en": "A drop behind the knee and one in the crook of the elbow: the scent stays on the chair after you leave.",
+   "it": "Una goccia dietro il ginocchio e una nella piega del gomito: il profumo resta sulla sedia quando te ne vai."
+  },
+  "season": {
+   "pl": "Oud i skóra od października do marca. Latem ten sam cień w lekkiej wersji: porzeczka i mokre drewno.",
+   "en": "Oud and leather from October to March. In summer the same shadow, lighter: blackcurrant and wet wood.",
+   "it": "Oud e cuoio da ottobre a marzo. D'estate la stessa ombra più leggera: ribes e legno bagnato."
+  },
+  "avoid": {
+   "pl": "Wesołe owocowe mgiełki. Nie jesteś z tych, których można rozgryźć przy wejściu.",
+   "en": "Cheerful fruity mists. You're not someone who can be worked out at the door.",
+   "it": "Gli spray fruttati e allegri. Non sei una persona che si capisce sulla porta."
+  },
+  "choose": {
+   "pl": "Nie zdradzaj nazwy swoich perfum. To jedyne kłamstwo z uśmiechem, które Ci wolno.",
+   "en": "Never reveal the name of your perfume. It's the one smiling lie you're allowed.",
+   "it": "Non rivelare il nome del tuo profumo. È l'unica bugia col sorriso che ti è concessa."
+  }
+ },
+ "scent-sagittarius": {
+  "notes": {
+   "pl": "Góra: mandarynka i kardamon. Serce: figa i kwiat afrykański. Baza: tytoń, cedr i drewno palone słońcem.",
+   "en": "Top: mandarin and cardamom. Heart: fig and African flower. Base: tobacco, cedar and sun-baked wood.",
+   "it": "Testa: mandarino e cardamomo. Cuore: fico e fiori d'Africa. Fondo: tabacco, cedro e legno scaldato dal sole."
+  },
+  "how": {
+   "pl": "Psiknij na szalik z podróży. Zapach i tkanina razem opowiadają, skąd wracasz.",
+   "en": "Spray the scarf from your last trip. Scent and fabric together tell where you've come back from.",
+   "it": "Spruzza la sciarpa dell'ultimo viaggio. Profumo e stoffa insieme raccontano da dove torni."
+  },
+  "evening": {
+   "pl": "Tytoń i miód na zamszowej kurtce, przy ognisku albo tak, jakby było.",
+   "en": "Tobacco and honey on a suede jacket, by the fire or as if there were one.",
+   "it": "Tabacco e miele su una giacca di camoscio, vicino al fuoco o come se ci fosse."
+  },
+  "season": {
+   "pl": "W każdej podróży kup jeden mały zapach z tego miejsca. Zimą otwieraj je zamiast albumu ze zdjęciami.",
+   "en": "On every trip buy one small scent of the place. In winter open them instead of the photo album.",
+   "it": "In ogni viaggio compra un piccolo profumo del posto. D'inverno aprili al posto dell'album di foto."
+  },
+  "avoid": {
+   "pl": "Zapachy pudrowe i zamknięte. Czujesz się w nich jak w za małym pokoju hotelowym.",
+   "en": "Powdery, shut-in scents. They feel like a hotel room that's too small.",
+   "it": "I profumi cipriati e chiusi. Ti sembrano una camera d'albergo troppo piccola."
+  },
+  "choose": {
+   "pl": "Wypróbuj perfumy na spacerze, nie w sklepie. Potrzebujesz wiatru, żeby wiedzieć.",
+   "en": "Try a perfume on a walk, not in the shop. You need wind to know.",
+   "it": "Prova un profumo camminando, non in negozio. Ti serve il vento per capire."
+  }
+ },
+ "scent-capricorn": {
+  "notes": {
+   "pl": "Góra: szałwia i czarna herbata. Serce: irys i kakao bez cukru. Baza: wetiwer, mech dębowy i drewno cedrowe.",
+   "en": "Top: sage and black tea. Heart: iris and unsweetened cocoa. Base: vetiver, oakmoss and cedarwood.",
+   "it": "Testa: salvia e tè nero. Cuore: iris e cacao amaro. Fondo: vetiver, muschio di quercia e cedro."
+  },
+  "how": {
+   "pl": "Jeden psik na podszewkę marynarki, zawsze ten sam. Po roku ludzie rozpoznają Cię, zanim skręcisz w korytarz.",
+   "en": "One spray on the jacket lining, always the same. After a year people know it's you before you turn the corner.",
+   "it": "Uno spruzzo sulla fodera della giacca, sempre lo stesso. Dopo un anno ti riconoscono prima che tu giri l'angolo."
+  },
+  "evening": {
+   "pl": "Irys i skóra rękawiczek. Elegancja starej biblioteki, w której ktoś zostawił kieliszek.",
+   "en": "Iris and glove leather. The elegance of an old library where someone left a glass.",
+   "it": "Iris e pelle dei guanti. L'eleganza di una vecchia biblioteca dove qualcuno ha lasciato un bicchiere."
+  },
+  "season": {
+   "pl": "Mech i wetiwer jesienią i zimą. Latem szałwia z solą: tak samo poważnie, tylko w cieniu.",
+   "en": "Moss and vetiver in autumn and winter. In summer sage with salt: just as serious, only in the shade.",
+   "it": "Muschio e vetiver in autunno e inverno. D'estate salvia e sale: con la stessa serietà, solo all'ombra."
+  },
+  "avoid": {
+   "pl": "Nowości sezonu. Kupujesz je z ciekawości i wracasz do klasyki po trzech dniach.",
+   "en": "The novelties of the season. You buy them out of curiosity and go back to the classic after three days.",
+   "it": "Le novità di stagione. Le compri per curiosità e dopo tre giorni torni al classico."
+  },
+  "choose": {
+   "pl": "Wydaj więcej, kup mniejszy flakon. Dobra baza to ta część, której nie widać na półce, a czuć po ośmiu godzinach.",
+   "en": "Spend more, buy a smaller bottle. A good base is the part nobody sees on the shelf and everybody smells after eight hours.",
+   "it": "Spendi di più, compra un flacone più piccolo. Un buon fondo è la parte che sullo scaffale non si vede e dopo otto ore si sente."
+  }
+ },
+ "scent-aquarius": {
+  "notes": {
+   "pl": "Góra: aldehydy i jałowiec. Serce: mięta pieprzowa i fiołek. Baza: metaliczne piżmo i deszcz na kamieniu.",
+   "en": "Top: aldehydes and juniper. Heart: peppermint and violet. Base: metallic musk and rain on stone.",
+   "it": "Testa: aldeidi e ginepro. Cuore: menta piperita e violetta. Fondo: muschio metallico e pioggia sulla pietra."
+  },
+  "how": {
+   "pl": "Psiknij na dżins albo na nylon, nie na skórę. Nowoczesne materiały trzymają dziwne nuty lepiej niż Ty.",
+   "en": "Spray denim or nylon, not the skin. Modern fabrics hold strange notes better than you do.",
+   "it": "Spruzza il jeans o il nylon, non la pelle. I tessuti moderni tengono le note strane meglio di te."
+  },
+  "evening": {
+   "pl": "Zapach, którego nikt nie umie nazwać: atrament, prąd, zimne światło. Rozmowa zaczyna się sama.",
+   "en": "A scent nobody can name: ink, electricity, cold light. The conversation starts by itself.",
+   "it": "Un profumo che nessuno sa nominare: inchiostro, elettricità, luce fredda. La conversazione comincia da sola."
+  },
+  "season": {
+   "pl": "Zimą mróz i jałowiec, latem ozon i ogórek. Dla Ciebie pora roku to pomysł, nie temperatura.",
+   "en": "Frost and juniper in winter, ozone and cucumber in summer. For you a season is an idea, not a temperature.",
+   "it": "D'inverno gelo e ginepro, d'estate ozono e cetriolo. Per te la stagione è un'idea, non una temperatura."
+  },
+  "avoid": {
+   "pl": "Bestsellery. Jeśli w tramwaju pachną tak trzy osoby, oddaj flakon przyjaciółce albo przyjacielowi.",
+   "en": "Bestsellers. If three people on the tram smell of it, give the bottle to a friend.",
+   "it": "I più venduti. Se sul tram lo portano in tre, regala il flacone a un'amica o a un amico."
+  },
+  "choose": {
+   "pl": "Szukaj w małych pracowniach i w starych butikach. Wycofany zapach vintage to najlepszy żart z reklamy.",
+   "en": "Look in small workshops and old boutiques. A discontinued vintage scent is the best joke on advertising.",
+   "it": "Cerca nei piccoli laboratori e nelle vecchie botteghe. Un profumo vintage fuori produzione è la miglior beffa alla pubblicità."
+  }
+ },
+ "scent-pisces": {
+  "notes": {
+   "pl": "Góra: sól morska i lotos. Serce: jaśmin i mimoza. Baza: ambra, drewno wyrzucone przez morze i kadzidło.",
+   "en": "Top: sea salt and lotus. Heart: jasmine and mimosa. Base: amber, driftwood and incense.",
+   "it": "Testa: sale marino e loto. Cuore: gelsomino e mimosa. Fondo: ambra, legno portato dal mare e incenso."
+  },
+  "how": {
+   "pl": "Na wilgotne włosy, zaraz po prysznicu. Każdy ruch głowy przypomina zapach na nowo.",
+   "en": "On damp hair, right after the shower. Every turn of the head brings the scent back.",
+   "it": "Sui capelli umidi, subito dopo la doccia. Ogni movimento della testa riporta il profumo."
+  },
+  "evening": {
+   "pl": "Kadzidło i mimoza na szyfonie. Tkanina porusza się jak woda i niesie zapach przed Tobą.",
+   "en": "Incense and mimosa on chiffon. The fabric moves like water and carries the scent ahead of you.",
+   "it": "Incenso e mimosa sullo chiffon. La stoffa si muove come l'acqua e porta il profumo davanti a te."
+  },
+  "season": {
+   "pl": "Latem sól, wiosną mimoza, zimą ciepła ambra. Wybieraj według snu, nie według pogody.",
+   "en": "Salt in summer, mimosa in spring, warm amber in winter. Choose by the dream you had, not by the forecast.",
+   "it": "D'estate sale, in primavera mimosa, d'inverno ambra calda. Scegli secondo il sogno, non secondo il meteo."
+  },
+  "avoid": {
+   "pl": "Ostre zioła i suche drewno bez miękkości. Czujesz się w nich na przesłuchaniu.",
+   "en": "Sharp herbs and dry wood with no softness. They make you feel questioned.",
+   "it": "Le erbe aspre e i legni secchi senza morbidezza. Ti fanno sentire sotto interrogatorio."
+  },
+  "choose": {
+   "pl": "Przydziel zapach do wspomnienia i trzymaj go tylko dla niego. Nos pamięta dłużej niż zdjęcia.",
+   "en": "Give a scent to one memory and keep it only for that. The nose remembers longer than photographs.",
+   "it": "Assegna un profumo a un ricordo e tienilo solo per quello. Il naso ricorda più a lungo delle fotografie."
+  }
+ },
+ "jewels-aries": {
+  "metal": {
+   "pl": "Różowe złoto i kamienie z ogniem: granat, karneol, czerwony jaspis. Diament tylko pojedynczy.",
+   "en": "Rose gold and stones with fire: garnet, carnelian, red jasper. A diamond only on its own.",
+   "it": "Oro rosa e pietre con il fuoco: granato, corniola, diaspro rosso. Il diamante solo da solo."
+  },
+  "where": {
+   "pl": "Uszy. Jeden duży kolczyk albo rząd małych: twarz ma wejść pierwsza.",
+   "en": "Ears. One large earring or a row of small ones: the face should enter first.",
+   "it": "Le orecchie. Un orecchino grande o una fila di piccoli: il viso deve entrare per primo."
+  },
+  "market": {
+   "pl": "Na targu szukaj sygnetów męskich na mały palec i klipsów z lat osiemdziesiątych.",
+   "en": "At the market look for men's signet rings for the little finger and bold eighties clip-ons.",
+   "it": "Al mercatino cerca anelli con sigillo da uomo per il mignolo e clip decise degli anni Ottanta."
+  },
+  "mix": {
+   "pl": "Metalu nie mieszaj: jeden kolor, jeden gest. Kontrast zrób kształtem, okrągłe z ostrym.",
+   "en": "Don't mix metals: one colour, one gesture. Make the contrast with shape, round against sharp.",
+   "it": "Non mescolare i metalli: un colore, un gesto. Il contrasto fallo con la forma, tondo contro appuntito."
+  },
+  "leave": {
+   "pl": "Zostaw w pudełku delikatne łańcuszki, które się plączą. Zerwiesz je w pośpiechu do środy.",
+   "en": "Leave in the box the thin chains that tangle. You'll have snapped them in a hurry by Wednesday.",
+   "it": "Lascia nella scatola le catenine che si annodano. Le rompi per la fretta entro mercoledì."
+  }
+ },
+ "jewels-taurus": {
+  "metal": {
+   "pl": "Żółte złoto, szmaragd, różowy kwarc, bursztyn: kamienie, które chce się trzymać w dłoni.",
+   "en": "Yellow gold, emerald, rose quartz, amber: stones you want to hold in your hand.",
+   "it": "Oro giallo, smeraldo, quarzo rosa, ambra: pietre che si vogliono tenere in mano."
+  },
+  "where": {
+   "pl": "Szyja. Krótki naszyjnik tuż pod obojczykiem albo ciężki łańcuch na golfie.",
+   "en": "The neck. A short necklace right under the collarbone or a heavy chain over a polo neck.",
+   "it": "Il collo. Una collana corta appena sotto la clavicola o una catena pesante sul dolcevita."
+  },
+  "market": {
+   "pl": "Szukaj medalionów z zawiasem i grubych łańcuchów z drugiej ręki: złoto z historią waży tyle samo, a kosztuje mniej.",
+   "en": "Look for hinged lockets and thick second-hand chains: gold with a history weighs the same and costs less.",
+   "it": "Cerca medaglioni con la cerniera e catene spesse di seconda mano: l'oro con una storia pesa uguale e costa meno."
+  },
+  "mix": {
+   "pl": "Trzy łańcuchy tego samego koloru, trzy długości. Bogato, ale spokojnie.",
+   "en": "Three chains of the same colour, three lengths. Rich, but calm.",
+   "it": "Tre catene dello stesso colore, tre lunghezze. Ricco, ma calmo."
+  },
+  "leave": {
+   "pl": "Unikaj plastiku udającego metal. Skóra szyi czuje różnicę, zanim zobaczy ją oko.",
+   "en": "Avoid plastic pretending to be metal. The skin of the neck feels the difference before the eye sees it.",
+   "it": "Evita la plastica che finge di essere metallo. La pelle del collo sente la differenza prima dell'occhio."
+  }
+ },
+ "jewels-gemini": {
+  "metal": {
+   "pl": "Srebro i złoto razem, agat, cytryn, tygrysie oko: kamienie w paski i w dwóch kolorach.",
+   "en": "Silver and gold together, agate, citrine, tiger's eye: striped stones in two colours.",
+   "it": "Argento e oro insieme, agata, citrino, occhio di tigre: pietre a righe e in due colori."
+  },
+  "where": {
+   "pl": "Dłonie. Trzy cienkie pierścionki na różnych palcach i bransoletki, które dzwonią, gdy mówisz.",
+   "en": "Hands. Three thin rings on different fingers and bracelets that ring when you speak.",
+   "it": "Le mani. Tre anelli sottili su dita diverse e bracciali che suonano quando parli."
+  },
+  "market": {
+   "pl": "Szukaj kolczyków bez pary. Dwa różne z jednego dziesięciolecia wyglądają jak rozmowa.",
+   "en": "Look for earrings that lost their twin. Two different ones from the same decade look like a conversation.",
+   "it": "Cerca orecchini rimasti senza il gemello. Due diversi dello stesso decennio sembrano una conversazione."
+  },
+  "mix": {
+   "pl": "Mieszaj śmiało, byle powtórzyć każdy metal dwa razy. Raz to przypadek, dwa razy to styl.",
+   "en": "Mix freely, as long as each metal appears twice. Once is chance, twice is style.",
+   "it": "Mescola senza paura, basta ripetere ogni metallo due volte. Una volta è un caso, due è stile."
+  },
+  "leave": {
+   "pl": "Unikaj kompletów z jednego pudełka. Naszyjnik, kolczyki i pierścionek w tym samym wzorze zamykają dyskusję.",
+   "en": "Avoid sets from one box. Necklace, earrings and ring in the same pattern close the discussion.",
+   "it": "Evita le parure. Collana, orecchini e anello con lo stesso disegno chiudono il discorso."
+  }
+ },
+ "jewels-cancer": {
+  "metal": {
+   "pl": "Srebro, perły, kamień księżycowy, opal mleczny. Wszystko, co świeci od środka.",
+   "en": "Silver, pearls, moonstone, milky opal. Everything that glows from within.",
+   "it": "Argento, perle, pietra di luna, opale lattiginoso. Tutto ciò che brilla da dentro."
+  },
+  "where": {
+   "pl": "Serce: długi wisiorek pod swetrem albo broszka po lewej stronie.",
+   "en": "The heart: a long pendant under the jumper or a brooch on the left.",
+   "it": "Il cuore: un ciondolo lungo sotto il maglione o una spilla a sinistra."
+  },
+  "market": {
+   "pl": "Najpierw przejrzyj rodzinne szkatułki, potem targ. Perły noszone latami mają inny blask niż nowe.",
+   "en": "First the family jewel boxes, then the market. Pearls worn for years have a different glow from new ones.",
+   "it": "Prima le scatole di famiglia, poi il mercatino. Le perle portate per anni hanno una luce diversa da quelle nuove."
+  },
+  "mix": {
+   "pl": "Łącz jeden rodzinny drobiazg z jednym własnym. Dwa pokolenia na tej samej szyi.",
+   "en": "Pair one family trinket with one of your own. Two generations on the same neck.",
+   "it": "Unisci un piccolo gioiello di famiglia e uno tuo. Due generazioni sullo stesso collo."
+  },
+  "leave": {
+   "pl": "Zdejmij to, co masz od kogoś, o kim nie chcesz myśleć. Kamień też pamięta.",
+   "en": "Take off what came from someone you'd rather not think of. Stones remember too.",
+   "it": "Togli quello che viene da qualcuno a cui non vuoi pensare. Anche le pietre ricordano."
+  }
+ },
+ "jewels-leo": {
+  "metal": {
+   "pl": "Żółte złoto wysokiej próby, topaz cesarski, cytryn, rubin. Światło ma się odbijać, nie prosić.",
+   "en": "High-carat yellow gold, imperial topaz, citrine, ruby. Light should bounce back, not ask permission.",
+   "it": "Oro giallo pieno, topazio imperiale, citrino, rubino. La luce deve rimbalzare, non chiedere permesso."
+  },
+  "where": {
+   "pl": "Dekolt i nadgarstek: sztywna bransoleta na rękawie, naszyjnik jak słońce.",
+   "en": "Neckline and wrist: a stiff cuff over the sleeve, a necklace like a sun.",
+   "it": "Scollo e polso: un bracciale rigido sopra la manica, una collana come un sole."
+  },
+  "market": {
+   "pl": "Szukaj biżuterii scenicznej z lat osiemdziesiątych: duża, pozłacana, z zapięciem, które się trzyma.",
+   "en": "Look for eighties stage jewellery: big, gilded, with a clasp that holds.",
+   "it": "Cerca i bijoux da scena degli anni Ottanta: grandi, dorati, con una chiusura che tiene."
+  },
+  "mix": {
+   "pl": "Jedna gwiazda i reszta w tle. Wielkie kolczyki wykluczają wielki naszyjnik.",
+   "en": "One star and the rest in the background. Large earrings rule out a large necklace.",
+   "it": "Una stella e il resto sullo sfondo. Orecchini enormi escludono la collana enorme."
+  },
+  "leave": {
+   "pl": "Unikaj złota, które już odpryskuje. Połowa blasku wygląda gorzej niż żaden.",
+   "en": "Avoid gilding that already flakes. Half a shine looks worse than none.",
+   "it": "Evita le dorature che si sfogliano. Mezzo splendore è peggio di nessuno."
+  }
+ },
+ "jewels-virgo": {
+  "metal": {
+   "pl": "Białe złoto lub stal, szafir, agat mszysty, perydot. Małe kamienie, czyste szlify.",
+   "en": "White gold or steel, sapphire, moss agate, peridot. Small stones, clean cuts.",
+   "it": "Oro bianco o acciaio, zaffiro, agata muschiata, peridoto. Pietre piccole, tagli puliti."
+  },
+  "where": {
+   "pl": "Nadgarstek. Dobry zegarek z drugiej ręki mówi o Tobie więcej niż pierścionek.",
+   "en": "The wrist. A good second-hand watch says more about you than a ring.",
+   "it": "Il polso. Un buon orologio di seconda mano dice di te più di un anello."
+  },
+  "market": {
+   "pl": "Szukaj małych mechanicznych zegarków i cienkich obrączek. Poproś o lupę: próba i zapięcie mówią prawdę.",
+   "en": "Look for small mechanical watches and thin bands. Ask for a loupe: hallmark and clasp tell the truth.",
+   "it": "Cerca piccoli orologi meccanici e fedine sottili. Chiedi una lente: punzone e chiusura dicono la verità."
+  },
+  "mix": {
+   "pl": "Jeden metal na cały dzień, także w klamrze paska i w guzikach. Nikt nie powie dlaczego, ale każdy to zauważy.",
+   "en": "One metal for the whole day, belt buckle and buttons included. Nobody will say why, everybody will notice.",
+   "it": "Un solo metallo per tutto il giorno, fibbia e bottoni compresi. Nessuno dirà perché, tutti lo noteranno."
+  },
+  "leave": {
+   "pl": "Unikaj pierścionków, które zahaczają o rajstopy i swetry. Zdejmiesz je przy pierwszym zaciągnięciu.",
+   "en": "Avoid rings that catch on tights and knits. You'll take them off at the first snag.",
+   "it": "Evita gli anelli che si impigliano in calze e maglie. Li togli al primo filo tirato."
+  }
+ },
+ "jewels-libra": {
+  "metal": {
+   "pl": "Różowe złoto, opal, różowy turmalin, lapis lazuli. Kamienie, które zmieniają kolor razem ze światłem.",
+   "en": "Rose gold, opal, pink tourmaline, lapis lazuli. Stones that change colour with the light.",
+   "it": "Oro rosa, opale, tormalina rosa, lapislazzuli. Pietre che cambiano colore con la luce."
+  },
+  "where": {
+   "pl": "Uszy i plecy: para idealnie równa z przodu, a z tyłu długi łańcuszek wzdłuż kręgosłupa.",
+   "en": "Ears and back: a perfectly even pair in front, a long chain down the spine behind.",
+   "it": "Orecchie e schiena: una coppia perfetta davanti, una catenina lunga sulla spina dorsale dietro."
+  },
+  "market": {
+   "pl": "Szukaj kolczyków w kształtach déco i kamei. Sprawdź, czy para jest naprawdę parą.",
+   "en": "Look for deco-shaped earrings and cameos. Check that the pair really is a pair.",
+   "it": "Cerca orecchini dalle linee déco e cammei. Controlla che la coppia sia davvero una coppia."
+  },
+  "mix": {
+   "pl": "Równowaga po obu stronach: jeśli lewa ręka ma pierścionek, prawa dostaje bransoletkę.",
+   "en": "Balance both sides: if the left hand has a ring, the right gets a bracelet.",
+   "it": "Equilibra i due lati: se la mano sinistra ha un anello, la destra prende un bracciale."
+  },
+  "leave": {
+   "pl": "Unikaj ostatniego dodatku przed wyjściem. Trzymasz go w dłoni, bo już wiesz, że jest zbędny.",
+   "en": "Avoid the last accessory before going out. You're holding it because you already know it's too much.",
+   "it": "Evita l'ultimo accessorio prima di uscire. Lo tieni in mano perché sai già che è di troppo."
+  }
+ },
+ "jewels-scorpio": {
+  "metal": {
+   "pl": "Czernione srebro, ciemne złoto, granat, czarny onyks, labradoryt.",
+   "en": "Blackened silver, dark gold, garnet, black onyx, labradorite.",
+   "it": "Argento brunito, oro scuro, granato, onice nero, labradorite."
+  },
+  "where": {
+   "pl": "Miejsca, których nie widać od razu: łańcuszek pod koszulą, bransoletka na kostce, pierścień na kciuku.",
+   "en": "Places not seen at once: a chain under the shirt, an anklet, a ring on the thumb.",
+   "it": "I posti che non si vedono subito: una catenina sotto la camicia, una cavigliera, un anello sul pollice."
+  },
+  "market": {
+   "pl": "Szukaj pierścieni ze schowkiem, sekretników i starych motywów węża.",
+   "en": "Look for rings with a compartment, lockets and old snake motifs.",
+   "it": "Cerca anelli con lo scomparto, portafoto e antichi motivi a serpente."
+  },
+  "mix": {
+   "pl": "Dwa ciemne metale i jeden kamień jak kropla wina. Więcej nie potrzeba.",
+   "en": "Two dark metals and one stone like a drop of wine. Nothing more is needed.",
+   "it": "Due metalli scuri e una pietra come una goccia di vino. Non serve altro."
+  },
+  "leave": {
+   "pl": "Unikaj brzęczących bransoletek. Zdradzają Twoje wejście, a Ty lubisz już być w pokoju.",
+   "en": "Avoid jingling bracelets. They give away your entrance, and you like to be already in the room.",
+   "it": "Evita i bracciali che tintinnano. Annunciano il tuo arrivo, e a te piace essere già nella stanza."
+  }
+ },
+ "jewels-sagittarius": {
+  "metal": {
+   "pl": "Mosiądz i stare złoto, turkus, lapis, bursztyn, kamienie z podróży.",
+   "en": "Brass and old gold, turquoise, lapis, amber, stones from your travels.",
+   "it": "Ottone e oro vecchio, turchese, lapislazzuli, ambra, pietre dei viaggi."
+  },
+  "where": {
+   "pl": "Biodra i uda: pas z metalową klamrą, długi łańcuch, breloki przy torbie.",
+   "en": "Hips and thighs: a belt with a metal buckle, a long chain, charms on the bag.",
+   "it": "Fianchi e cosce: una cintura con fibbia di metallo, una catena lunga, ciondoli sulla borsa."
+  },
+  "market": {
+   "pl": "Szukaj biżuterii etnicznej z podaną historią. Pytaj sprzedawcę, skąd jest i kto ją robił.",
+   "en": "Look for folk jewellery with a known history. Ask the seller where it's from and who made it.",
+   "it": "Cerca gioielli popolari con una storia. Chiedi a chi vende da dove vengono e chi li ha fatti."
+  },
+  "mix": {
+   "pl": "Warstwy tak, ale z jednym wspólnym kolorem. Inaczej wygląda to jak walizka, nie jak strój.",
+   "en": "Layers yes, but with one shared colour. Otherwise it looks like a suitcase, not an outfit.",
+   "it": "Strati sì, ma con un colore in comune. Altrimenti sembra una valigia, non un look."
+  },
+  "leave": {
+   "pl": "Unikaj biżuterii, o którą trzeba się bać. Jeśli nie możesz w niej biec na pociąg, zostaje w domu.",
+   "en": "Avoid jewellery you must worry about. If you can't run for a train in it, it stays at home.",
+   "it": "Evita i gioielli per cui bisogna avere paura. Se non puoi correrci per prendere un treno, restano a casa."
+  }
+ },
+ "jewels-capricorn": {
+  "metal": {
+   "pl": "Stare żółte złoto, granat, onyks, kwarc dymny. Rzeczy, które mogłyby przejść na wnuki.",
+   "en": "Old yellow gold, garnet, onyx, smoky quartz. Things that could go to grandchildren.",
+   "it": "Oro giallo antico, granato, onice, quarzo fumé. Cose che potrebbero passare ai nipoti."
+  },
+  "where": {
+   "pl": "Dłoń i klapa marynarki: sygnet, spinki do mankietów, jedna broszka.",
+   "en": "Hand and lapel: a signet ring, cufflinks, one brooch.",
+   "it": "Mano e bavero: un anello con sigillo, i gemelli, una spilla."
+  },
+  "market": {
+   "pl": "Szukaj starych sygnetów i zegarków z papierami. Grawer z cudzymi inicjałami to nie wada, to rodowód.",
+   "en": "Look for old signets and watches with papers. Someone else's initials are not a flaw, they're a pedigree.",
+   "it": "Cerca vecchi sigilli e orologi con i documenti. Le iniziali di un altro non sono un difetto, sono un pedigree."
+  },
+  "mix": {
+   "pl": "Najwyżej trzy sztuki, wszystkie prawdziwe. Reszta to krój.",
+   "en": "Three pieces at most, all real. The rest is cut.",
+   "it": "Tre pezzi al massimo, tutti veri. Il resto è taglio."
+  },
+  "leave": {
+   "pl": "Unikaj modnych kryształków na cały sezon. Ty mierzysz czas dekadami.",
+   "en": "Avoid the crystals that are in for one season. You measure time in decades.",
+   "it": "Evita i cristalli di moda per una stagione. Tu misuri il tempo in decenni."
+  }
+ },
+ "jewels-aquarius": {
+  "metal": {
+   "pl": "Srebro, tytan, stal, ametyst, fluoryt, szkło. Materiał może być dziwny, byle uczciwy.",
+   "en": "Silver, titanium, steel, amethyst, fluorite, glass. The material may be strange as long as it's honest.",
+   "it": "Argento, titanio, acciaio, ametista, fluorite, vetro. Il materiale può essere strano, basta che sia onesto."
+  },
+  "where": {
+   "pl": "Kostka, ucho wysoko na chrząstce, włosy: tam, gdzie nikt się nie spodziewa.",
+   "en": "Ankle, high on the ear, hair: where nobody expects it.",
+   "it": "Caviglia, orecchio in alto sulla cartilagine, capelli: dove nessuno se lo aspetta."
+  },
+  "market": {
+   "pl": "Szukaj biżuterii z epoki kosmicznej: metal, kule, pleksi z lat sześćdziesiątych.",
+   "en": "Look for space-age jewellery: metal, spheres, sixties perspex.",
+   "it": "Cerca i gioielli dell'era spaziale: metallo, sfere, plexiglas degli anni Sessanta."
+  },
+  "mix": {
+   "pl": "Zestaw jedną cenną rzecz z jedną za kilka złotych i nie mów, która jest która.",
+   "en": "Pair one precious thing with one that cost pennies and don't say which is which.",
+   "it": "Abbina una cosa preziosa e una da pochi spiccioli e non dire qual è quale."
+  },
+  "leave": {
+   "pl": "Unikaj pereł „jak należy”. Chyba że nosisz je do dresu.",
+   "en": "Avoid pearls worn «properly». Unless you wear them with a tracksuit.",
+   "it": "Evita le perle portate «come si deve». A meno che tu non le metta con la tuta."
+  }
+ },
+ "jewels-pisces": {
+  "metal": {
+   "pl": "Srebro, akwamaryn, ametyst, masa perłowa, szkło morskie. Kamienie, przez które widać wodę.",
+   "en": "Silver, aquamarine, amethyst, mother-of-pearl, sea glass. Stones through which you see water.",
+   "it": "Argento, acquamarina, ametista, madreperla, vetro di mare. Pietre da cui si vede l'acqua."
+  },
+  "where": {
+   "pl": "Stopy i nadgarstki: łańcuszek na kostce, cienkie bransoletki, które ześlizgują się na dłoń.",
+   "en": "Feet and wrists: an anklet, thin bracelets that slide onto the hand.",
+   "it": "Piedi e polsi: una cavigliera, bracciali sottili che scivolano sulla mano."
+  },
+  "market": {
+   "pl": "Szukaj masy perłowej i drobnych srebrnych wisiorków z lat siedemdziesiątych.",
+   "en": "Look for mother-of-pearl and small silver pendants from the seventies.",
+   "it": "Cerca madreperla e piccoli ciondoli d'argento degli anni Settanta."
+  },
+  "mix": {
+   "pl": "Wszystko w jednym odcieniu światła: srebro, perła, blady błękit. Jak odbicie, nie jak zestaw.",
+   "en": "Everything in one shade of light: silver, pearl, pale blue. Like a reflection, not a set.",
+   "it": "Tutto in un'unica luce: argento, perla, azzurro pallido. Come un riflesso, non come una parure."
+  },
+  "leave": {
+   "pl": "Unikaj ciężkich pierścieni o twardych krawędziach. Dłonie robią się od nich smutne.",
+   "en": "Avoid heavy rings with hard edges. They make your hands look sad.",
+   "it": "Evita gli anelli pesanti dai bordi duri. Ti rendono tristi le mani."
+  }
+ },
+ "forbidden-aries": {
+  "colour": {
+   "pl": "Beż w kolorze kartonu. Gasi Ci twarz i robi z Ciebie poczekalnię, a nie wejście.",
+   "en": "Cardboard beige. It turns your face off and makes you look like the waiting room, not the arrival.",
+   "it": "Il beige cartone. Ti spegne il viso e ti fa sembrare la sala d'attesa, non l'arrivo."
+  },
+  "allowed": {
+   "pl": "Wolno mu wejść jako spodnie albo trencz, byle daleko od szyi.",
+   "en": "It may come in as trousers or a trench, as long as it stays far from the neck.",
+   "it": "Può entrare come pantalone o trench, purché lontano dal collo."
+  },
+  "love": {
+   "pl": "Jeśli kochasz beż: czerwone usta albo koralowy kołnierzyk między nim a twarzą.",
+   "en": "If you love beige: red lips or a coral collar between it and your face.",
+   "it": "Se ami il beige: labbra rosse o un colletto corallo tra lui e il viso."
+  },
+  "instead": {
+   "pl": "Cegła, rdza albo czysta biel.",
+   "en": "Brick, rust or pure white.",
+   "it": "Mattone, ruggine o bianco puro."
+  }
+ },
+ "forbidden-taurus": {
+  "colour": {
+   "pl": "Neon. Krzyczy, zanim ktokolwiek dotknie tkaniny, a u Ciebie najpierw mówi dotyk.",
+   "en": "Neon. It shouts before anyone can touch the cloth, and with you touch speaks first.",
+   "it": "I colori fluo. Gridano prima che qualcuno possa toccare la stoffa, e in te parla prima il tatto."
+  },
+  "allowed": {
+   "pl": "Może zostać na podszewce, sznurówce albo okładce notesu.",
+   "en": "It can stay on a lining, a shoelace or the cover of a notebook.",
+   "it": "Può restare in una fodera, in un laccio, sulla copertina di un quaderno."
+  },
+  "love": {
+   "pl": "Jeśli masz ochotę: jeden pas neonu na kremowej wełnie. Wełna go uspokoi.",
+   "en": "If you feel like it: one neon stripe on cream wool. The wool calms it down.",
+   "it": "Se ti va: una riga fluo su lana crema. La lana lo calma."
+  },
+  "instead": {
+   "pl": "Szmaragd, malina, żółtko. Mocne, ale z ziemi.",
+   "en": "Emerald, raspberry, egg yolk. Strong, but grown in soil.",
+   "it": "Smeraldo, lampone, tuorlo. Forti, ma nati dalla terra."
+  }
+ },
+ "forbidden-gemini": {
+  "colour": {
+   "pl": "Jednolity ciemny brąz od stóp do głów. Zamyka rozmowę, zanim się zacznie.",
+   "en": "Solid dark brown from head to toe. It ends the conversation before it starts.",
+   "it": "Il marrone scuro dalla testa ai piedi. Chiude la conversazione prima che cominci."
+  },
+  "allowed": {
+   "pl": "Wolno mu być torbą, butami albo oprawką okularów.",
+   "en": "It is welcome as a bag, shoes or the frame of your glasses.",
+   "it": "Va bene come borsa, scarpe o montatura degli occhiali."
+  },
+  "love": {
+   "pl": "Jeśli go lubisz: w kratę, w prążek, w kropki. Wzór otwiera okno.",
+   "en": "If you like it: checked, striped, dotted. A pattern opens a window.",
+   "it": "Se ti piace: a quadri, a righe, a pois. La fantasia apre una finestra."
+  },
+  "instead": {
+   "pl": "Żółć, miętowy, jasny denim.",
+   "en": "Yellow, mint, pale denim.",
+   "it": "Giallo, menta, denim chiaro."
+  }
+ },
+ "forbidden-cancer": {
+  "colour": {
+   "pl": "Pomarańczowy. Jest głośny jak czyjeś mieszkanie z otwartymi drzwiami, a Ty wolisz drzwi przymknięte.",
+   "en": "Orange. It is loud like someone else's home with the door open, and you prefer yours ajar.",
+   "it": "L'arancione. È rumoroso come casa d'altri con la porta aperta, e tu la preferisci socchiusa."
+  },
+  "allowed": {
+   "pl": "Może mieszkać w kuchni: fartuch, szal na plażę, ręcznik.",
+   "en": "Let it live in the kitchen: an apron, a beach scarf, a towel.",
+   "it": "Può vivere in cucina: un grembiule, un telo, un foulard da spiaggia."
+  },
+  "love": {
+   "pl": "Jeśli tęsknisz za jego ciepłem, wybierz morelę i połóż ją przy perle.",
+   "en": "If you miss its warmth, take apricot and lay it next to a pearl.",
+   "it": "Se ti manca il suo calore, scegli l'albicocca e mettila accanto a una perla."
+  },
+  "instead": {
+   "pl": "Perłowy róż, mgła, srebrzysty błękit.",
+   "en": "Pearly pink, fog, silvery blue.",
+   "it": "Rosa perla, nebbia, azzurro argento."
+  }
+ },
+ "forbidden-leo": {
+  "colour": {
+   "pl": "Mysi szary. Na innych jest dyskretny, na Tobie wygląda jak żarówka, której ktoś nie włączył.",
+   "en": "Mouse grey. On others it is discreet, on you it looks like a lamp nobody switched on.",
+   "it": "Il grigio topo. Sugli altri è discreto, su di te sembra una lampada che nessuno ha acceso."
+  },
+  "allowed": {
+   "pl": "Wolno mu być garniturem, jeśli guziki są złote.",
+   "en": "It may be a suit, if the buttons are gold.",
+   "it": "Può essere un completo, se i bottoni sono d'oro."
+  },
+  "love": {
+   "pl": "Jeśli musisz: satyna zamiast matu, i kolczyki, które widać z drugiego końca sali.",
+   "en": "If you must: satin instead of matt, and earrings visible from across the room.",
+   "it": "Se proprio devi: raso al posto dell'opaco, e orecchini che si vedano dall'altra parte della sala."
+  },
+  "instead": {
+   "pl": "Miód, bursztyn, ciepła biel.",
+   "en": "Honey, amber, warm white.",
+   "it": "Miele, ambra, bianco caldo."
+  }
+ },
+ "forbidden-virgo": {
+  "colour": {
+   "pl": "Fuksja od góry do dołu. Zostawia plamę w oku i nie słychać już szczegółu, a szczegół to Twój język.",
+   "en": "Head-to-toe fuchsia. It leaves a stain in the eye and the detail can't be heard, and detail is your language.",
+   "it": "Il fucsia totale. Lascia una macchia negli occhi e non si sente più il dettaglio, che è la tua lingua."
+  },
+  "allowed": {
+   "pl": "Może być podszewką marynarki albo wstążką przy bieliźnie.",
+   "en": "It can be the lining of a jacket or a ribbon on lingerie.",
+   "it": "Può essere la fodera di una giacca o un nastro sulla biancheria."
+  },
+  "love": {
+   "pl": "Jeśli Cię kusi: jeden guzik, jedna chusteczka w kieszonce. Nikt nie zapomni.",
+   "en": "If it tempts you: one button, one pocket square. Nobody will forget it.",
+   "it": "Se ti tenta: un bottone, un fazzoletto nel taschino. Nessuno lo dimenticherà."
+  },
+  "instead": {
+   "pl": "Szałwia, len, granat, przygaszony róż.",
+   "en": "Sage, linen, navy, muted rose.",
+   "it": "Salvia, lino, blu notte, rosa smorzato."
+  }
+ },
+ "forbidden-libra": {
+  "colour": {
+   "pl": "Khaki prosto z magazynu. Odbiera sylwetce taniec i zostawia same kieszenie.",
+   "en": "Khaki straight from the stockroom. It takes the dance out of the figure and leaves only pockets.",
+   "it": "Il kaki da magazzino. Toglie il ballo alla figura e lascia solo tasche."
+  },
+  "allowed": {
+   "pl": "Wolno mu być kurtką na spacer, z jedwabną chustką pod szyją.",
+   "en": "It may be a jacket for walks, with a silk scarf at the neck.",
+   "it": "Può essere una giacca da passeggiata, con un foulard di seta al collo."
+  },
+  "love": {
+   "pl": "Jeśli je nosisz: ściągnij paskiem i dodaj róż na usta. Symetria wróci.",
+   "en": "If you wear it: belt it and add pink to the lips. Symmetry comes back.",
+   "it": "Se lo porti: stringilo in vita e aggiungi rosa alle labbra. La simmetria torna."
+  },
+  "instead": {
+   "pl": "Pudrowy róż, pistacja, gołębi błękit.",
+   "en": "Powder pink, pistachio, dove blue.",
+   "it": "Rosa cipria, pistacchio, azzurro tortora."
+  }
+ },
+ "forbidden-scorpio": {
+  "colour": {
+   "pl": "Cukierkowe pastele w komplecie. Obiecują, że nic się nie wydarzy, a to nieprawda.",
+   "en": "Candy pastels as a set. They promise that nothing will happen, and that isn't true.",
+   "it": "I pastelli zuccherini in completo. Promettono che non succederà niente, e non è vero."
+  },
+  "allowed": {
+   "pl": "Wolno im być pod spodem, tam, gdzie wie tylko jedna osoba.",
+   "en": "They are allowed underneath, where only one person knows.",
+   "it": "Possono stare sotto, dove lo sa una persona sola."
+  },
+  "love": {
+   "pl": "Jeśli lubisz pudrowy róż: połóż go na czarnej skórze. Zacznie szeptać co innego.",
+   "en": "If you like powder pink: put it over black leather. It will start whispering something else.",
+   "it": "Se ti piace il rosa cipria: mettilo sopra la pelle nera. Comincerà a sussurrare altro."
+  },
+  "instead": {
+   "pl": "Wino, bakłażan, atrament, dymna oliwka.",
+   "en": "Wine, aubergine, ink, smoky olive.",
+   "it": "Vino, melanzana, inchiostro, oliva affumicata."
+  }
+ },
+ "forbidden-sagittarius": {
+  "colour": {
+   "pl": "Sztywna czerń biurowa. Zapina Cię pod szyję w dniu, w którym masz ochotę iść dalej.",
+   "en": "Stiff office black. It buttons you up on the very day you want to walk on.",
+   "it": "Il nero rigido da ufficio. Ti abbottona proprio il giorno in cui vuoi andare avanti."
+  },
+  "allowed": {
+   "pl": "Wolno jej wyjść wieczorem, w aksamicie albo w haftowanym kimonie.",
+   "en": "It may go out at night, in velvet or an embroidered kimono.",
+   "it": "Può uscire la sera, in velluto o in un kimono ricamato."
+  },
+  "love": {
+   "pl": "Jeśli praca jej wymaga: duży kolczyk z podróży i buty, w których da się uciec.",
+   "en": "If work asks for it: a big earring from a journey and shoes you can run in.",
+   "it": "Se il lavoro lo chiede: un orecchino grande preso in viaggio e scarpe con cui si può scappare."
+  },
+  "instead": {
+   "pl": "Indygo, szafran, tabaka, turkus.",
+   "en": "Indigo, saffron, tobacco, turquoise.",
+   "it": "Indaco, zafferano, tabacco, turchese."
+  }
+ },
+ "forbidden-capricorn": {
+  "colour": {
+   "pl": "Fluorescencyjna żółć. Wygląda jak żart opowiedziany na zebraniu, a Ty żarty opowiadasz ciszej.",
+   "en": "Fluorescent yellow. It looks like a joke told at a meeting, and you tell your jokes more quietly.",
+   "it": "Il giallo evidenziatore. Sembra una battuta detta in riunione, e tu le battute le dici piano."
+  },
+  "allowed": {
+   "pl": "Może być wewnętrzną stroną paska albo brelokiem.",
+   "en": "It can be the inside of a belt or a key ring.",
+   "it": "Può essere l'interno di una cintura o un portachiavi."
+  },
+  "love": {
+   "pl": "Jeśli chcesz żółci: weź musztardę i noś ją pod grafitem.",
+   "en": "If you want yellow: take mustard and wear it under charcoal.",
+   "it": "Se vuoi il giallo: prendi la senape e portala sotto l'antracite."
+  },
+  "instead": {
+   "pl": "Butelkowa zieleń, burgund, kość słoniowa.",
+   "en": "Bottle green, burgundy, ivory.",
+   "it": "Verde bottiglia, bordeaux, avorio."
+  }
+ },
+ "forbidden-aquarius": {
+  "colour": {
+   "pl": "Grzeczny pudrowy beż, ten z każdej witryny. Nudzi Ci się w nim przed południem.",
+   "en": "Polite nude beige, the one in every window. It bores you before noon.",
+   "it": "Il beige nude educato, quello di ogni vetrina. Ti annoia prima di mezzogiorno."
+  },
+  "allowed": {
+   "pl": "Wolno mu być tłem dla czegoś, czego nikt inny nie ma.",
+   "en": "It may be the background of something no one else owns.",
+   "it": "Può fare da sfondo a qualcosa che nessun altro ha."
+  },
+  "love": {
+   "pl": "Jeśli już go masz: przefarbuj, przetnij, zawiąż inaczej. Wtedy staje się Twój.",
+   "en": "If you already own it: dye it, cut it, tie it differently. Then it becomes yours.",
+   "it": "Se ce l'hai già: tingilo, taglialo, annodalo in un altro modo. Allora diventa tuo."
+  },
+  "instead": {
+   "pl": "Kobalt, srebro, elektryczny fiolet, lodowa biel.",
+   "en": "Cobalt, silver, electric violet, ice white.",
+   "it": "Cobalto, argento, viola elettrico, bianco ghiaccio."
+  }
+ },
+ "forbidden-pisces": {
+  "colour": {
+   "pl": "Ostra czerń z bielą w szachownicę. Granice są zbyt twarde: znika Twój półton.",
+   "en": "Hard black-and-white check. The borders are too sharp: your half-tone disappears.",
+   "it": "La scacchiera netta bianca e nera. I confini sono troppo duri: il tuo mezzotono sparisce."
+  },
+  "allowed": {
+   "pl": "Wolno jej być torebką albo parą skarpet.",
+   "en": "It may be a handbag or a pair of socks.",
+   "it": "Può essere una borsetta o un paio di calze."
+  },
+  "love": {
+   "pl": "Jeśli ją lubisz: przykryj szyfonem. Kontrast zmięknie jak pod wodą.",
+   "en": "If you like it: cover it with chiffon. The contrast softens as if under water.",
+   "it": "Se ti piace: coprila di chiffon. Il contrasto si ammorbidisce come sott'acqua."
+  },
+  "instead": {
+   "pl": "Morska zieleń, lawenda, muszla, granat nocy.",
+   "en": "Sea green, lavender, shell, night blue.",
+   "it": "Verde mare, lavanda, conchiglia, blu notte."
+  }
+ },
+ "beauty-aries": {
+  "day": {
+   "pl": "Zamień pudrowy róż na ciepły koral i połóż go wysoko na kościach policzkowych, jak po biegu.",
+   "en": "Swap powder pink for warm coral and place it high on the cheekbones, as after a run.",
+   "it": "Cambia il rosa cipria con un corallo caldo e mettilo alto sugli zigomi, come dopo una corsa."
+  },
+  "evening": {
+   "pl": "Na wieczór kreska ruda albo miedziana zamiast czarnej. Oczy robią się bliższe.",
+   "en": "For the evening a russet or copper line instead of black. The eyes come closer.",
+   "it": "Per la sera una riga ramata al posto di quella nera. Gli occhi si avvicinano."
+  },
+  "hair": {
+   "pl": "Fryzura ma przeżyć kask, wiatr i pośpiech: krótko przy karku albo mocny ogon.",
+   "en": "The hair must survive helmet, wind and hurry: short at the nape or a firm ponytail.",
+   "it": "I capelli devono reggere casco, vento e fretta: corti sulla nuca o una coda decisa."
+  },
+  "drop": {
+   "pl": "Odłóż konturowanie na trzy pędzle. Twoja twarz woli jedną decyzję.",
+   "en": "Put down the three-brush contouring. Your face prefers one decision.",
+   "it": "Lascia stare il contouring a tre pennelli. Il tuo viso preferisce una decisione sola."
+  }
+ },
+ "beauty-taurus": {
+  "day": {
+   "pl": "Krem z odrobiną olejku zamiast pudru: skóra ma wyglądać, jakby dało się ją pogłaskać.",
+   "en": "Cream with a drop of oil instead of powder: the skin should look touchable.",
+   "it": "Crema con una goccia d'olio al posto della cipria: la pelle deve sembrare da accarezzare."
+  },
+  "evening": {
+   "pl": "Na wieczór usta w kolorze dojrzałej wiśni, bez konturówki, rozmyte palcem.",
+   "en": "For the evening lips the colour of ripe cherry, no liner, blurred with a finger.",
+   "it": "Per la sera labbra color ciliegia matura, senza matita, sfumate con il dito."
+  },
+  "hair": {
+   "pl": "Włosy lubią ciężar: grube fale, warkocz na bok, szczotka z naturalnego włosia.",
+   "en": "The hair likes weight: thick waves, a side braid, a natural bristle brush.",
+   "it": "I capelli amano il peso: onde piene, una treccia di lato, una spazzola di setole naturali."
+  },
+  "drop": {
+   "pl": "Odłóż matowe pomadki, które ściągają. Po godzinie i tak je zjesz.",
+   "en": "Put down the matt lipsticks that tighten. You'll have eaten them within the hour.",
+   "it": "Lascia i rossetti opachi che tirano. Dopo un'ora li avrai mangiati."
+  }
+ },
+ "beauty-gemini": {
+  "day": {
+   "pl": "Tusz w granacie albo śliwce. Niby zwykły makijaż, a ktoś zawsze zapyta.",
+   "en": "Mascara in navy or plum. Ordinary make-up, and yet someone always asks.",
+   "it": "Mascara blu notte o prugna. Un trucco normale, eppure qualcuno chiede sempre."
+  },
+  "evening": {
+   "pl": "Wieczorem dwie różne kreski: na górze czarna, na dole kolor.",
+   "en": "In the evening two different lines: black above, colour below.",
+   "it": "La sera due righe diverse: nera sopra, colorata sotto."
+  },
+  "hair": {
+   "pl": "Grzywka do rozpięcia: spinki, wsuwki, przedziałek w nowym miejscu co kilka dni.",
+   "en": "A fringe you can change: clips, pins, a parting in a new place every few days.",
+   "it": "Una frangia da cambiare: mollette, forcine, la riga in un posto nuovo ogni pochi giorni."
+  },
+  "drop": {
+   "pl": "Odłóż paletę na czterdzieści cieni. Używasz trzech i sprawdzasz pozostałe z ciekawości.",
+   "en": "Put down the forty-shade palette. You use three and try the rest out of curiosity.",
+   "it": "Lascia la palette da quaranta ombretti. Ne usi tre e gli altri li provi per curiosità."
+  }
+ },
+ "beauty-cancer": {
+  "day": {
+   "pl": "Rozświetlacz tylko w kąciku oka i na łuku ust: światło księżyca, nie reflektor.",
+   "en": "Highlighter only in the corner of the eye and on the cupid's bow: moonlight, not a spotlight.",
+   "it": "Illuminante solo nell'angolo dell'occhio e sull'arco delle labbra: luce di luna, non un riflettore."
+  },
+  "evening": {
+   "pl": "Na wieczór szary cień rozmyty jak dym nad wodą i usta prawie gołe.",
+   "en": "For the evening grey shadow blurred like smoke over water, and lips almost bare.",
+   "it": "Per la sera un ombretto grigio sfumato come fumo sull'acqua, e labbra quasi nude."
+  },
+  "hair": {
+   "pl": "Włosy miękkie przy twarzy: pasma, które można schować za ucho, kiedy robi się poważnie.",
+   "en": "Soft hair by the face: strands to tuck behind the ear when things get serious.",
+   "it": "Capelli morbidi vicino al viso: ciocche da mettere dietro l'orecchio quando il discorso si fa serio."
+  },
+  "drop": {
+   "pl": "Odłóż ciężki tusz w dni wzruszeń. Weź wodoodporny i chusteczkę z monogramem.",
+   "en": "Put down heavy mascara on days of emotion. Take a waterproof one and a monogrammed handkerchief.",
+   "it": "Lascia il mascara pesante nei giorni di emozione. Prendine uno resistente all'acqua e un fazzoletto con le iniziali."
+  }
+ },
+ "beauty-leo": {
+  "day": {
+   "pl": "Bronzer w ciepłym złocie na czole, nosie i dekolcie: tam, gdzie całuje słońce.",
+   "en": "Warm golden bronzer on forehead, nose and décolleté: where the sun kisses.",
+   "it": "Terra dorata su fronte, naso e décolleté: dove bacia il sole."
+  },
+  "evening": {
+   "pl": "Na wieczór złoto na powiekach i usta w odcieniu ceglastym. Biżuteria może wtedy odpocząć.",
+   "en": "For the evening gold on the lids and brick lips. The jewels can rest.",
+   "it": "Per la sera oro sulle palpebre e labbra mattone. I gioielli possono riposare."
+  },
+  "hair": {
+   "pl": "Włosy mają prawo do objętości. Susz je z głową w dół i nie wygładzaj z lęku.",
+   "en": "Your hair has a right to volume. Dry it upside down and don't flatten it out of fear.",
+   "it": "I capelli hanno diritto al volume. Asciugali a testa in giù e non appiattirli per paura."
+  },
+  "drop": {
+   "pl": "Odłóż chłodny, siny róż. Odbiera Ci ciepło, na które wszyscy czekają.",
+   "en": "Put down cold bluish pink. It takes away the warmth everyone is waiting for.",
+   "it": "Lascia il rosa freddo e livido. Ti toglie il calore che tutti aspettano."
+  }
+ },
+ "beauty-virgo": {
+  "day": {
+   "pl": "Brwi uczesane i ułożone włosek po włosku. To pięć minut, które robią resztę.",
+   "en": "Brows combed hair by hair. Those are the five minutes that do the rest.",
+   "it": "Sopracciglia pettinate pelo per pelo. Sono i cinque minuti che fanno il resto."
+  },
+  "evening": {
+   "pl": "Na wieczór cienka brązowa kreska i usta o ton ciemniejsze niż własne.",
+   "en": "For the evening a thin brown line and lips one shade darker than your own.",
+   "it": "Per la sera una riga marrone sottile e labbra di un tono più scure delle tue."
+  },
+  "hair": {
+   "pl": "Fryzura czysta w linii: niski węzeł, przedziałek jak od linijki, jedna szpilka.",
+   "en": "A clean line: a low knot, a parting as if ruled, one pin.",
+   "it": "Una linea pulita: nodo basso, riga come tracciata col righello, una forcina sola."
+  },
+  "drop": {
+   "pl": "Odłóż lusterko powiększające. Nikt nie stoi tak blisko.",
+   "en": "Put down the magnifying mirror. Nobody stands that close.",
+   "it": "Metti via lo specchio che ingrandisce. Nessuno sta così vicino."
+  }
+ },
+ "beauty-libra": {
+  "day": {
+   "pl": "Róż i usta z tego samego tonu. Twarz od razu ma temat.",
+   "en": "Blush and lips from the same tone. The face has a subject at once.",
+   "it": "Fard e labbra dello stesso tono. Il viso ha subito un tema."
+  },
+  "evening": {
+   "pl": "Na wieczór błyszczyk na środku ust i cień w kolorze szampana.",
+   "en": "For the evening gloss in the middle of the lips and champagne shadow.",
+   "it": "Per la sera lucido al centro delle labbra e ombretto color champagne."
+  },
+  "hair": {
+   "pl": "Włosy ułożone tak, by wyglądały na przypadek: luźny kok, który trzyma się na trzech wsuwkach.",
+   "en": "Hair arranged to look like chance: a loose bun held by three pins.",
+   "it": "Capelli sistemati per sembrare un caso: uno chignon morbido retto da tre forcine."
+  },
+  "drop": {
+   "pl": "Odłóż pytanie «a może jednak inaczej?». Druga wersja jest zwykle tą samą.",
+   "en": "Put down the question «or maybe differently?». The second version is usually the same one.",
+   "it": "Lascia la domanda «e se facessi in un altro modo?». La seconda versione di solito è la stessa."
+  }
+ },
+ "beauty-scorpio": {
+  "day": {
+   "pl": "Ciemna kredka roztarta w linii rzęs, nie na powiece. Widać spojrzenie, nie makijaż.",
+   "en": "Dark pencil smudged into the lash line, not on the lid. One sees the gaze, not the make-up.",
+   "it": "Matita scura sfumata tra le ciglia, non sulla palpebra. Si vede lo sguardo, non il trucco."
+  },
+  "evening": {
+   "pl": "Na wieczór albo oczy, albo usta w kolorze wina. Oba naraz mówią za dużo.",
+   "en": "For the evening either the eyes or wine-coloured lips. Both at once say too much.",
+   "it": "Per la sera o gli occhi o le labbra color vino. Tutti e due insieme dicono troppo."
+  },
+  "hair": {
+   "pl": "Włosy gładkie i lśniące, jakby prosto z wody. Długość albo cięcie, nigdy pół decyzji.",
+   "en": "Sleek, shining hair, as if just out of water. Length or a cut, never half a decision.",
+   "it": "Capelli lisci e lucidi, come appena usciti dall'acqua. Lunghi o tagliati, mai mezza decisione."
+  },
+  "drop": {
+   "pl": "Odłóż perłowe, cukrowe cienie. Rozbrajają coś, co działa.",
+   "en": "Put down the pearly sugar shadows. They disarm something that works.",
+   "it": "Lascia gli ombretti perlati e zuccherini. Disarmano qualcosa che funziona."
+  }
+ },
+ "beauty-sagittarius": {
+  "day": {
+   "pl": "Krem z filtrem, tusz, balsam do ust w kieszeni. Zestaw, który przeżyje pociąg nocny.",
+   "en": "Sun cream, mascara, lip balm in the pocket. A kit that survives a night train.",
+   "it": "Crema solare, mascara, balsamo in tasca. Un kit che sopravvive al treno di notte."
+  },
+  "evening": {
+   "pl": "Na wieczór turkus albo miedź przy dolnych rzęsach, pamiątka z miejsca, za którym tęsknisz.",
+   "en": "For the evening turquoise or copper by the lower lashes, a souvenir of a place you miss.",
+   "it": "Per la sera turchese o rame sotto l'occhio, ricordo di un posto che ti manca."
+  },
+  "hair": {
+   "pl": "Włosy, które schną same: naturalny skręt, chusta, warkocz na drogę.",
+   "en": "Hair that dries by itself: its own curl, a scarf, a braid for the road.",
+   "it": "Capelli che si asciugano da soli: il loro riccio, un foulard, una treccia per il viaggio."
+  },
+  "drop": {
+   "pl": "Odłóż wszystko, co wymaga poprawek co dwie godziny. Nie będziesz ich robić.",
+   "en": "Put down anything that needs touching up every two hours. You won't do it.",
+   "it": "Lascia tutto quello che va ritoccato ogni due ore. Non lo farai."
+  }
+ },
+ "beauty-capricorn": {
+  "day": {
+   "pl": "Podkład tylko tam, gdzie trzeba, i kości policzkowe zaznaczone chłodnym brązem.",
+   "en": "Foundation only where needed, cheekbones drawn with a cool brown.",
+   "it": "Fondotinta solo dove serve e zigomi segnati con un marrone freddo."
+  },
+  "evening": {
+   "pl": "Na wieczór klasyczna czerwień, dokładna jak podpis. Ta sama od lat.",
+   "en": "For the evening a classic red, exact as a signature. The same for years.",
+   "it": "Per la sera un rosso classico, preciso come una firma. Lo stesso da anni."
+  },
+  "hair": {
+   "pl": "Struktura włosów na pierwszym miejscu: dobre cięcie co sześć tygodni zamiast stylizacji co rano.",
+   "en": "Structure first: a good cut every six weeks instead of styling every morning.",
+   "it": "Prima la struttura: un buon taglio ogni sei settimane al posto della piega ogni mattina."
+  },
+  "drop": {
+   "pl": "Odłóż chęć ukrywania siwych pasm, jeśli Ci się podobają. Wyglądają jak srebro rodowe.",
+   "en": "Put down the urge to hide grey strands if you like them. They look like family silver.",
+   "it": "Lascia la voglia di nascondere i fili grigi, se ti piacciono. Sembrano argento di famiglia."
+  }
+ },
+ "beauty-aquarius": {
+  "day": {
+   "pl": "Goła skóra i jeden element z przyszłości: srebrna kropka, biała kreska, lazurowe rzęsy.",
+   "en": "Bare skin and one element from the future: a silver dot, a white line, azure lashes.",
+   "it": "Pelle nuda e un elemento dal futuro: un punto argento, una riga bianca, ciglia azzurre."
+  },
+  "evening": {
+   "pl": "Na wieczór połysk zamiast koloru: powieki jak mokre szkło.",
+   "en": "For the evening shine instead of colour: lids like wet glass.",
+   "it": "Per la sera lucido al posto del colore: palpebre come vetro bagnato."
+  },
+  "hair": {
+   "pl": "Cięcie, które ma nazwę dopiero za rok. Pokaż fryzjerowi zdjęcie budynku, nie gwiazdy.",
+   "en": "A cut that will only have a name next year. Show the hairdresser a building, not a star.",
+   "it": "Un taglio che avrà un nome solo l'anno prossimo. Al parrucchiere mostra la foto di un palazzo, non di una star."
+  },
+  "drop": {
+   "pl": "Odłóż tutoriale. Zrób krok trzeci bez pierwszego i drugiego.",
+   "en": "Put down the tutorials. Do step three without one and two.",
+   "it": "Lascia i tutorial. Fai il terzo passo senza il primo e il secondo."
+  }
+ },
+ "beauty-pisces": {
+  "day": {
+   "pl": "Kolor położony palcami i rozmyty tak, żeby nie było widać, gdzie się zaczyna.",
+   "en": "Colour laid with the fingers and blurred so no one can see where it begins.",
+   "it": "Colore steso con le dita e sfumato finché non si vede dove comincia."
+  },
+  "evening": {
+   "pl": "Na wieczór lawenda albo morska zieleń na powiece i mokry blask na środku.",
+   "en": "For the evening lavender or sea green on the lid and a wet gleam in the middle.",
+   "it": "Per la sera lavanda o verde mare sulla palpebra e un bagliore bagnato al centro."
+  },
+  "hair": {
+   "pl": "Fale jak po soli morskiej, dłuższe z tyłu, z czymś wplecionym: wstążką, perłą, muszlą.",
+   "en": "Waves as after sea salt, longer at the back, with something woven in: ribbon, pearl, shell.",
+   "it": "Onde come dopo il mare, più lunghe dietro, con qualcosa intrecciato: nastro, perla, conchiglia."
+  },
+  "drop": {
+   "pl": "Odłóż ostre kontury ust. Twoje granice są piękniejsze nieostre.",
+   "en": "Put down sharp lip contours. Your borders are lovelier out of focus.",
+   "it": "Lascia i contorni netti delle labbra. I tuoi confini sono più belli sfocati."
+  }
+ },
+ "fifty-aries": {
+  "stays": {
+   "pl": "Zostaje skórzana kurtka. Z biegiem lat mówi mniej o buncie, a więcej o tym, że wiesz, dokąd idziesz.",
+   "en": "The leather jacket stays. With the years it speaks less of rebellion and more of knowing where you are going.",
+   "it": "Il giubbotto di pelle resta. Con gli anni parla meno di ribellione e più di sapere dove stai andando."
+  },
+  "change": {
+   "pl": "Zmieniasz obcas na but, który trzyma kostkę i krok. Szybkość zostaje, spada tylko ryzyko.",
+   "en": "Trade the heel for a boot that holds ankle and stride. The speed stays, only the risk drops.",
+   "it": "Cambi il tacco con uno stivaletto che tiene caviglia e passo. La velocità resta, scende solo il rischio."
+  },
+  "worth": {
+   "pl": "Płaszcz w jednym mocnym kolorze, uszyty na Twoje ramiona.",
+   "en": "A coat in one strong colour, made for your shoulders.",
+   "it": "Un cappotto in un colore forte, fatto sulle tue spalle."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć udowadnianie. Wchodzisz i już wiadomo.",
+   "en": "You may put down the proving. You walk in and it's clear.",
+   "it": "Puoi smettere di dimostrare. Entri e si capisce."
+  }
+ },
+ "fifty-taurus": {
+  "stays": {
+   "pl": "Zostaje kaszmir, i to coraz grubszy. Dotyk nie ma daty ważności.",
+   "en": "Cashmere stays, and gets thicker. Touch has no expiry date.",
+   "it": "Resta il cashmere, sempre più spesso. Il tatto non ha scadenza."
+  },
+  "change": {
+   "pl": "Zmieniasz obcisłe na otulające: mniej gumek, więcej krawiectwa.",
+   "en": "Swap tight for enveloping: fewer elastics, more tailoring.",
+   "it": "Cambi l'aderente con l'avvolgente: meno elastici, più sartoria."
+  },
+  "worth": {
+   "pl": "Jedwabna koszula, którą da się prać w domu i nosić codziennie.",
+   "en": "A silk shirt you can wash at home and wear every day.",
+   "it": "Una camicia di seta che si lava in casa e si porta ogni giorno."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć rzeczy «na lepszą okazję». To jest ta okazja.",
+   "en": "You may put down the things kept «for a better occasion». This is the occasion.",
+   "it": "Puoi smettere di tenere le cose «per un'occasione migliore». L'occasione è questa."
+  }
+ },
+ "fifty-gemini": {
+  "stays": {
+   "pl": "Zostaje poczucie humoru: skarpety, broszki, oprawki. Wiek go tylko wyostrza.",
+   "en": "The sense of humour stays: socks, brooches, frames. Age only sharpens it.",
+   "it": "Resta il senso dell'umorismo: calze, spille, montature. L'età lo affila e basta."
+  },
+  "change": {
+   "pl": "Zmieniasz ilość na rozmowę: trzy rzeczy, które się kłócą, zamiast dziesięciu, które milczą.",
+   "en": "Swap quantity for conversation: three pieces that argue instead of ten that say nothing.",
+   "it": "Cambi la quantità con la conversazione: tre capi che discutono al posto di dieci che tacciono."
+  },
+  "worth": {
+   "pl": "Okulary. Dwie pary, dwa charaktery.",
+   "en": "Glasses. Two pairs, two characters.",
+   "it": "Gli occhiali. Due paia, due caratteri."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć nadążanie za wszystkim. Moda i tak wraca po Twoje zdanie.",
+   "en": "You may put down keeping up with everything. Fashion comes back to ask your opinion anyway.",
+   "it": "Puoi smettere di stare dietro a tutto. Tanto la moda torna a chiederti un parere."
+  }
+ },
+ "fifty-cancer": {
+  "stays": {
+   "pl": "Zostaje perła i wszystko, co ma historię. Teraz to Ty jesteś osobą, od której się dziedziczy.",
+   "en": "The pearl stays, and all that has a story. Now you are the one people inherit from.",
+   "it": "Resta la perla e tutto ciò che ha una storia. Adesso sei tu la persona da cui si eredita."
+  },
+  "change": {
+   "pl": "Zmieniasz za duży sweter na kardigan o dobrej linii. Otulenie zostaje, znika chowanie się.",
+   "en": "Swap the oversized jumper for a cardigan with a good line. The comfort stays, the hiding goes.",
+   "it": "Cambi il maglione enorme con un cardigan dalla linea giusta. L'abbraccio resta, il nascondersi va via."
+  },
+  "worth": {
+   "pl": "Piękna bielizna nocna, nawet jeśli widzisz ją tylko Ty.",
+   "en": "Beautiful nightwear, even if only you see it.",
+   "it": "Una bella vestaglia, anche se la vedi solo tu."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć rzeczy, które trzymasz z obowiązku. Zrób zdjęcie, pamięć zostanie.",
+   "en": "You may put down the things you keep out of duty. Take a photo, the memory stays.",
+   "it": "Puoi lasciare le cose che tieni per dovere. Fai una foto, il ricordo resta."
+  }
+ },
+ "fifty-leo": {
+  "stays": {
+   "pl": "Zostaje złoto, i to większe. Drobne łańcuszki noś komuś młodszemu na szczęście.",
+   "en": "Gold stays, and grows. Give the thin chains to someone younger for luck.",
+   "it": "L'oro resta, e cresce. Le catenine sottili regalale a chi è più giovane, per fortuna."
+  },
+  "change": {
+   "pl": "Zmieniasz błysk na światło: satyna, jedwab, żakard zamiast cekinów od rana.",
+   "en": "Swap glitter for light: satin, silk, jacquard instead of sequins from morning.",
+   "it": "Cambi il luccichio con la luce: raso, seta, jacquard al posto delle paillettes dal mattino."
+  },
+  "worth": {
+   "pl": "Suknia do ziemi, w której zagrasz siebie na każdym przyjęciu.",
+   "en": "A floor-length dress in which you play yourself at every party.",
+   "it": "Un abito lungo in cui a ogni festa fai la parte di te."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć pytanie, czy wypada. Scena jest Twoja od dawna.",
+   "en": "You may put down asking whether it's proper. The stage has long been yours.",
+   "it": "Puoi smettere di chiederti se sta bene. Il palco è tuo da un pezzo."
+  }
+ },
+ "fifty-virgo": {
+  "stays": {
+   "pl": "Zostaje biała koszula. Masz już tę właściwą, a jeśli nie, to wiesz dokładnie, czego jej brakuje.",
+   "en": "The white shirt stays. You already own the right one, or you know exactly what it lacks.",
+   "it": "La camicia bianca resta. Hai già quella giusta, oppure sai esattamente che cosa le manca."
+  },
+  "change": {
+   "pl": "Zmieniasz surowość na miękkość: len zamiast popeliny, mokasyn zamiast sznurówek.",
+   "en": "Swap severity for softness: linen instead of poplin, a loafer instead of laces.",
+   "it": "Cambi la severità con la morbidezza: lino al posto del popeline, mocassino al posto dei lacci."
+  },
+  "worth": {
+   "pl": "Dobra krawcowa. Dwa centymetry zmieniają dziesięć lat.",
+   "en": "A good tailor. Two centimetres change ten years.",
+   "it": "Una brava sarta. Due centimetri cambiano dieci anni."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć listę swoich wad. Nikt poza Tobą jej nie czyta.",
+   "en": "You may put down the list of your flaws. Nobody but you reads it.",
+   "it": "Puoi mettere via la lista dei tuoi difetti. Non la legge nessuno tranne te."
+  }
+ },
+ "fifty-libra": {
+  "stays": {
+   "pl": "Zostaje harmonia, a dochodzi odwaga: jeden element, który ją celowo psuje.",
+   "en": "Harmony stays and courage joins: one element that spoils it on purpose.",
+   "it": "Resta l'armonia e arriva il coraggio: un elemento che la rovina apposta."
+  },
+  "change": {
+   "pl": "Zmieniasz słodkie na czyste: róż bez falbanek, jedwab bez kokardy.",
+   "en": "Swap sweet for clean: pink without frills, silk without a bow.",
+   "it": "Cambi il dolce con il pulito: rosa senza volant, seta senza fiocco."
+  },
+  "worth": {
+   "pl": "Sukienka kopertowa w pięknym splocie, wiązana na Twoją miarę każdego dnia.",
+   "en": "A wrap dress in a beautiful weave, tied to your measure every day.",
+   "it": "Un abito a portafoglio in un bel tessuto, che ogni giorno si allaccia sulla tua misura."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć ubieranie się dla czyjegoś gustu. Twój był lepszy od początku.",
+   "en": "You may put down dressing for someone else's taste. Yours was better from the start.",
+   "it": "Puoi smettere di vestirti per il gusto di qualcun altro. Il tuo era migliore dall'inizio."
+  }
+ },
+ "fifty-scorpio": {
+  "stays": {
+   "pl": "Zostaje czerń, tylko bliżej skóry i lepszej jakości. Tania czerń szarzeje, dobra się pogłębia.",
+   "en": "Black stays, only closer to the skin and better made. Cheap black goes grey, good black goes deep.",
+   "it": "Il nero resta, più vicino alla pelle e di qualità migliore. Quello scadente ingrigisce, quello buono si fa profondo."
+  },
+  "change": {
+   "pl": "Zmieniasz odsłonięte na domyślne: rozcięcie, które widać dopiero w ruchu.",
+   "en": "Swap the bare for the guessed: a slit seen only when you move.",
+   "it": "Cambi lo scoperto con l'intuito: uno spacco che si vede solo quando ti muovi."
+  },
+  "worth": {
+   "pl": "Aksamitna marynarka w kolorze wina.",
+   "en": "A velvet jacket the colour of wine.",
+   "it": "Una giacca di velluto color vino."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć tajemnice, które ciążą. Zostaw te, które bawią.",
+   "en": "You may put down the secrets that weigh. Keep the ones that amuse.",
+   "it": "Puoi lasciare i segreti che pesano. Tieni quelli che divertono."
+  }
+ },
+ "fifty-sagittarius": {
+  "stays": {
+   "pl": "Zostaje kapelusz i wszystko, co przyjechało w walizce. Szafa jest Twoim paszportem.",
+   "en": "The hat stays, and everything that came in a suitcase. The wardrobe is your passport.",
+   "it": "Resta il cappello e tutto quello che è arrivato in valigia. L'armadio è il tuo passaporto."
+  },
+  "change": {
+   "pl": "Zmieniasz plecak na dużą skórzaną torbę, a wygodę zostawiasz tam, gdzie była.",
+   "en": "Swap the backpack for a large leather bag, and leave comfort where it was.",
+   "it": "Cambi lo zaino con una grande borsa di pelle, e la comodità la lasci dov'era."
+  },
+  "worth": {
+   "pl": "Haftowany płaszcz albo kimono. Działa na dżinsach i na jedwabiu.",
+   "en": "An embroidered coat or kimono. It works over jeans and over silk.",
+   "it": "Un cappotto ricamato o un kimono. Funziona sui jeans e sulla seta."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć ubrania na podróż, której już nie chcesz. Kup coś na następną.",
+   "en": "You may put down the clothes for a trip you no longer want. Buy something for the next.",
+   "it": "Puoi lasciare i vestiti per il viaggio che non vuoi più fare. Compra qualcosa per il prossimo."
+  }
+ },
+ "fifty-capricorn": {
+  "stays": {
+   "pl": "Zostaje dyscyplina kroju. Z latami robi się z niej elegancja, której nie da się podrobić.",
+   "en": "The discipline of the cut stays. With the years it becomes an elegance no one can fake.",
+   "it": "Resta la disciplina del taglio. Con gli anni diventa un'eleganza che non si può imitare."
+  },
+  "change": {
+   "pl": "Zmieniasz zbroję na wygodę: marynarka bez podszewki, spodnie z zakładką.",
+   "en": "Swap the armour for ease: an unlined jacket, pleated trousers.",
+   "it": "Cambi l'armatura con l'agio: giacca sfoderata, pantaloni con la pince."
+  },
+  "worth": {
+   "pl": "Zegarek albo pierścień z drugiej ręki, starszy od Ciebie.",
+   "en": "A second-hand watch or ring, older than you.",
+   "it": "Un orologio o un anello di seconda mano, più vecchio di te."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć ubrania do pracy, z której już wychodzisz. Zacznij od koloru.",
+   "en": "You may put down the clothes of a job you are leaving. Start with colour.",
+   "it": "Puoi lasciare i vestiti di un lavoro da cui stai uscendo. Comincia dal colore."
+  }
+ },
+ "fifty-aquarius": {
+  "stays": {
+   "pl": "Zostaje dziwność. Teraz nazywa się stylem i ludzie robią notatki.",
+   "en": "The strangeness stays. Now it is called style and people take notes.",
+   "it": "La stranezza resta. Adesso si chiama stile e la gente prende appunti."
+  },
+  "change": {
+   "pl": "Zmieniasz gadżet na rzeźbę: jedna geometryczna forma zamiast pięciu ciekawostek.",
+   "en": "Swap the gadget for sculpture: one geometric form instead of five curiosities.",
+   "it": "Cambi il gadget con la scultura: una forma geometrica al posto di cinque curiosità."
+  },
+  "worth": {
+   "pl": "Ubranie od kogoś, kto dopiero zaczyna. Będzie po latach wspominane.",
+   "en": "Something by a maker who is just starting. It will be talked about in years to come.",
+   "it": "Qualcosa di chi ha appena cominciato. Tra qualche anno se ne parlerà."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć tłumaczenie się z wyborów. Kto ma zrozumieć, już rozumie.",
+   "en": "You may put down explaining your choices. Whoever needs to understand already does.",
+   "it": "Puoi smettere di spiegare le tue scelte. Chi deve capire ha già capito."
+  }
+ },
+ "fifty-pisces": {
+  "stays": {
+   "pl": "Zostaje miękkość i warstwy. Przejrzystość z wiekiem wygląda jak spokój, nie jak naiwność.",
+   "en": "Softness and layers stay. With age, transparency looks like calm, not naivety.",
+   "it": "Restano la morbidezza e gli strati. Con l'età la trasparenza sembra calma, non ingenuità."
+  },
+  "change": {
+   "pl": "Zmieniasz rozmyte na zakotwiczone: szyfon tak, ale na dobrze skrojonych spodniach.",
+   "en": "Swap the blurred for the anchored: chiffon yes, but over well-cut trousers.",
+   "it": "Cambi lo sfocato con l'ancorato: chiffon sì, ma sopra pantaloni tagliati bene."
+  },
+  "worth": {
+   "pl": "Buty, które niosą. Resztą i tak zajmuje się wiatr.",
+   "en": "Shoes that carry you. The wind takes care of the rest.",
+   "it": "Scarpe che ti portano. Al resto pensa il vento."
+  },
+  "letgo": {
+   "pl": "Możesz odłożyć bycie dla każdego kimś innym. Najlepiej Ci w swojej wersji.",
+   "en": "You may put down being someone different for everyone. Your own version suits you best.",
+   "it": "Puoi smettere di essere diverso per ciascuno. La versione che ti sta meglio è la tua."
+  }
+ },
+ "wedding-aries": {
+  "dress": {
+   "pl": "Krótka suknia albo garnitur. Coś, w czym da się wejść szybkim krokiem i wybiec tańczyć.",
+   "en": "A short dress or a suit. Something to walk in fast and run out dancing.",
+   "it": "Un abito corto o un completo. Qualcosa con cui entrare a passo svelto e uscire ballando."
+  },
+  "white": {
+   "pl": "Biel śnieżna, bez wahania, i jeden czerwony sekret: podszewka, buty, usta.",
+   "en": "Snow white without hesitation, and one red secret: lining, shoes, lips.",
+   "it": "Bianco neve, senza esitare, e un segreto rosso: fodera, scarpe, labbra."
+  },
+  "head": {
+   "pl": "Zamiast welonu opaska, toczek albo krótka siatka nad oczami.",
+   "en": "Instead of a veil a headband, a pillbox hat or a short net over the eyes.",
+   "it": "Al posto del velo un cerchietto, una toque o una veletta corta sugli occhi."
+  },
+  "guest": {
+   "pl": "Jeden mocny kolor i żadnych torebek, które trzeba pilnować.",
+   "en": "One strong colour and no bag that needs watching.",
+   "it": "Un colore forte e nessuna borsa da sorvegliare."
+  },
+  "after": {
+   "pl": "Marynarkę z garnituru noś do dżinsów. Ślub nie kończy się w szafie.",
+   "en": "Wear the suit jacket with jeans. A wedding shouldn't end in a wardrobe.",
+   "it": "Porta la giacca del completo con i jeans. Un matrimonio non finisce in un armadio."
+  }
+ },
+ "wedding-taurus": {
+  "dress": {
+   "pl": "Jedwab satynowy, ciężki, krojony po skosie. Goście będą chcieli go dotknąć i mają rację.",
+   "en": "Heavy satin silk cut on the bias. Guests will want to touch it, and they're right.",
+   "it": "Raso di seta pesante, tagliato in sbieco. Gli invitati vorranno toccarlo, e hanno ragione."
+  },
+  "white": {
+   "pl": "Kość słoniowa, krem, kolor świeżego masła. Czysta biel jest dla Ciebie za głodna.",
+   "en": "Ivory, cream, the colour of fresh butter. Pure white is too hungry for you.",
+   "it": "Avorio, panna, il colore del burro fresco. Il bianco puro per te è troppo affamato."
+  },
+  "head": {
+   "pl": "Prawdziwe kwiaty we włosach i wokół szyi naszyjnik, który ktoś już kiedyś kochał.",
+   "en": "Real flowers in the hair and at the neck a necklace someone has loved before.",
+   "it": "Fiori veri nei capelli e al collo una collana che qualcuno ha già amato."
+  },
+  "guest": {
+   "pl": "Róż, zieleń, coś z wygodnym pasem. Kolacja będzie długa.",
+   "en": "Rose, green, something with a kind waistband. Dinner will be long.",
+   "it": "Rosa, verde, qualcosa con una vita gentile. La cena sarà lunga."
+  },
+  "after": {
+   "pl": "Skróć suknię do połowy łydki i noś ją na każdą rocznicę.",
+   "en": "Shorten the dress to mid-calf and wear it on every anniversary.",
+   "it": "Accorcia l'abito a metà polpaccio e portalo a ogni anniversario."
+  }
+ },
+ "wedding-gemini": {
+  "dress": {
+   "pl": "Dwuczęściowy strój: góra i dół, które da się zamienić między ceremonią a przyjęciem.",
+   "en": "Two pieces: a top and a bottom that can change between ceremony and party.",
+   "it": "Un due pezzi: sopra e sotto che si cambiano tra la cerimonia e la festa."
+  },
+  "white": {
+   "pl": "Biel z wzorem: koronka, haft, drobny prążek, który widać dopiero z bliska.",
+   "en": "White with a pattern: lace, embroidery, a fine stripe seen only up close.",
+   "it": "Bianco con un disegno: pizzo, ricamo, una riga sottile che si vede solo da vicino."
+  },
+  "head": {
+   "pl": "Rękawiczki albo wyhaftowane wewnątrz mankietu słowa z przysięgi.",
+   "en": "Gloves, or words of the vow embroidered inside the cuff.",
+   "it": "Guanti, oppure le parole della promessa ricamate dentro il polsino."
+  },
+  "guest": {
+   "pl": "Strój, o który ktoś zapyta przy stole. Rozmowa zacznie się sama.",
+   "en": "An outfit someone will ask about at the table. The conversation starts itself.",
+   "it": "Un abito di cui qualcuno chiederà a tavola. La conversazione parte da sola."
+  },
+  "after": {
+   "pl": "Góra do dżinsów, dół do koszulki. Jedna suknia, dwa życia.",
+   "en": "The top with jeans, the skirt with a T-shirt. One dress, two lives.",
+   "it": "Il sopra con i jeans, la gonna con una maglietta. Un abito, due vite."
+  }
+ },
+ "wedding-cancer": {
+  "dress": {
+   "pl": "Suknia z historią: po mamie, po babci albo z drugiej ręki, dopasowana do Ciebie.",
+   "en": "A dress with a story: your mother's, your grandmother's or second-hand, fitted to you.",
+   "it": "Un abito con una storia: della mamma, della nonna o di seconda mano, sistemato su di te."
+  },
+  "white": {
+   "pl": "Perłowa biel, mleko, cień różu na podszewce, który znasz tylko Ty.",
+   "en": "Pearl white, milk, a shade of pink in the lining that only you know of.",
+   "it": "Bianco perla, latte, un'ombra di rosa nella fodera che conosci solo tu."
+  },
+  "head": {
+   "pl": "Długi welon jak firanka w letnim oknie i chusteczka z inicjałami rodziny.",
+   "en": "A long veil like a curtain in a summer window and a handkerchief with the family initials.",
+   "it": "Un velo lungo come una tenda alla finestra d'estate e un fazzoletto con le iniziali di famiglia."
+  },
+  "guest": {
+   "pl": "Miękka sukienka, szal na wieczór, druga chusteczka dla sąsiadki.",
+   "en": "A soft dress, a shawl for the evening, a second handkerchief for your neighbour.",
+   "it": "Un abito morbido, uno scialle per la sera, un secondo fazzoletto per chi ti siede accanto."
+  },
+  "after": {
+   "pl": "Kawałek welonu do pudełka, reszta na chrzest albo na firankę w sypialni.",
+   "en": "A piece of the veil in a box, the rest for a christening or a bedroom curtain.",
+   "it": "Un pezzo di velo in una scatola, il resto per un battesimo o per la finestra della camera."
+  }
+ },
+ "wedding-leo": {
+  "dress": {
+   "pl": "Tren. Nawet mały. Wejście ma mieć początek, środek i koniec.",
+   "en": "A train. Even a small one. The entrance should have a beginning, a middle and an end.",
+   "it": "Lo strascico. Anche piccolo. L'entrata deve avere un inizio, un centro e una fine."
+  },
+  "white": {
+   "pl": "Biel z ciepłem w środku: szampan, złota nić, satyna, która łapie świece.",
+   "en": "White with warmth inside: champagne, gold thread, satin that catches candles.",
+   "it": "Bianco con il caldo dentro: champagne, filo d'oro, raso che prende la luce delle candele."
+  },
+  "head": {
+   "pl": "Diadem, wieniec albo kolczyki do ramion. Jedna korona wystarczy.",
+   "en": "A tiara, a wreath or shoulder-long earrings. One crown is enough.",
+   "it": "Diadema, coroncina o orecchini fino alle spalle. Una corona basta."
+  },
+  "guest": {
+   "pl": "Błyszcz, ale zostaw środek zdjęcia tym, którzy się pobierają.",
+   "en": "Shine, but leave the centre of the picture to the couple.",
+   "it": "Brilla, ma lascia il centro della foto agli sposi."
+  },
+  "after": {
+   "pl": "Odepnij tren i przefarbuj suknię na złoto albo na granat. Następny bal już czeka.",
+   "en": "Unpin the train and dye the dress gold or navy. The next ball is waiting.",
+   "it": "Stacca lo strascico e tingi l'abito d'oro o di blu. Il prossimo ballo aspetta."
+  }
+ },
+ "wedding-virgo": {
+  "dress": {
+   "pl": "Prosta linia, idealne szwy, guziki na plecach. Cała praca jest w tym, czego nie widać.",
+   "en": "A plain line, perfect seams, buttons down the back. All the work is in what can't be seen.",
+   "it": "Una linea semplice, cuciture perfette, bottoni sulla schiena. Il lavoro sta tutto in quello che non si vede."
+  },
+  "white": {
+   "pl": "Biel lnu albo papieru czerpanego. Bez brokatu, z jednym haftowanym listkiem.",
+   "en": "The white of linen or handmade paper. No glitter, one embroidered leaf.",
+   "it": "Il bianco del lino o della carta fatta a mano. Niente brillantini, una foglia ricamata."
+  },
+  "head": {
+   "pl": "Zioła zamiast wielkiego bukietu: rozmaryn, mirt, gałązka oliwna.",
+   "en": "Herbs instead of a big bouquet: rosemary, myrtle, an olive branch.",
+   "it": "Erbe al posto del grande bouquet: rosmarino, mirto, un rametto d'ulivo."
+  },
+  "guest": {
+   "pl": "Komplet, w którym masz kieszeń na igłę, nitkę i plaster dla kogoś.",
+   "en": "A set with a pocket for needle, thread and a plaster for someone.",
+   "it": "Un completo con una tasca per ago, filo e un cerotto per qualcuno."
+  },
+  "after": {
+   "pl": "Suknia w bibule, bez folii, z karteczką, co i kiedy prać.",
+   "en": "The dress in tissue paper, no plastic, with a note on what to wash and when.",
+   "it": "L'abito nella velina, senza plastica, con un biglietto su che cosa lavare e quando."
+  }
+ },
+ "wedding-libra": {
+  "dress": {
+   "pl": "Suknia, która wygląda dobrze ze wszystkich stron, bo wszyscy będą patrzeć. Odkryte plecy, lekki dół.",
+   "en": "A dress that looks good from every side, because everyone will look. Open back, light skirt.",
+   "it": "Un abito bello da ogni lato, perché guarderanno tutti. Schiena scoperta, gonna leggera."
+  },
+  "white": {
+   "pl": "Róż tak blady, że nazwiesz go bielą. Albo odwrotnie.",
+   "en": "A pink so pale you'll call it white. Or the other way round.",
+   "it": "Un rosa così pallido che lo chiamerai bianco. O il contrario."
+  },
+  "head": {
+   "pl": "Bukiet dopasowany do czegoś, co ma na sobie druga osoba: krawata, wstążki, haftu.",
+   "en": "A bouquet matching something your partner wears: tie, ribbon, embroidery.",
+   "it": "Il bouquet abbinato a qualcosa che porta l'altra persona: cravatta, nastro, ricamo."
+  },
+  "guest": {
+   "pl": "Zapytaj o kolory przyjęcia i zostań ton niżej.",
+   "en": "Ask about the colours of the party and stay one tone below.",
+   "it": "Chiedi i colori della festa e resta un tono sotto."
+  },
+  "after": {
+   "pl": "Góra sukni jako top na kolacje we dwoje, z czarnymi spodniami.",
+   "en": "The bodice as a top for dinners for two, with black trousers.",
+   "it": "Il corpetto come top per le cene in due, con pantaloni neri."
+  }
+ },
+ "wedding-scorpio": {
+  "dress": {
+   "pl": "Dopasowana linia, długi rękaw, plecy, które wyjawiają wszystko, gdy już mija ołtarz.",
+   "en": "A close line, a long sleeve, a back that reveals everything once the altar is behind.",
+   "it": "Linea aderente, manica lunga, una schiena che rivela tutto quando l'altare è ormai alle spalle."
+  },
+  "white": {
+   "pl": "Biel z cieniem: popiół, ciemna koronka pod spodem, albo suknia w kolorze wina.",
+   "en": "White with a shadow: ash, dark lace beneath, or a dress the colour of wine.",
+   "it": "Bianco con un'ombra: cenere, pizzo scuro sotto, oppure un abito color vino."
+  },
+  "head": {
+   "pl": "Welon gęsty i długi. Odsłonięcie twarzy to najważniejsza chwila dnia.",
+   "en": "A dense, long veil. Uncovering the face is the moment of the day.",
+   "it": "Un velo fitto e lungo. Scoprire il viso è il momento più importante del giorno."
+  },
+  "guest": {
+   "pl": "Ciemna zieleń albo śliwka. Czerń, jeśli zaproszenie na to pozwala.",
+   "en": "Dark green or plum. Black, if the invitation allows it.",
+   "it": "Verde scuro o prugna. Nero, se l'invito lo permette."
+  },
+  "after": {
+   "pl": "Przefarbuj suknię na czarno. Będzie najpiękniejszą czernią, jaką masz.",
+   "en": "Dye the dress black. It will be the most beautiful black you own.",
+   "it": "Tingi l'abito di nero. Sarà il nero più bello che hai."
+  }
+ },
+ "wedding-sagittarius": {
+  "dress": {
+   "pl": "Suknia na wiatr i trawę: lekka, z rękawem, bez stelaża. Ślub może być na plaży albo w innym kraju.",
+   "en": "A dress for wind and grass: light, with sleeves, no frame. The wedding may be on a beach or in another country.",
+   "it": "Un abito per vento ed erba: leggero, con le maniche, senza strutture. Le nozze possono essere in spiaggia o in un altro paese."
+  },
+  "white": {
+   "pl": "Biel z haftem w kolorach miejsca, w którym się poznaliście.",
+   "en": "White with embroidery in the colours of the place where you met.",
+   "it": "Bianco con ricami nei colori del posto in cui vi siete conosciuti."
+  },
+  "head": {
+   "pl": "Płaskie sandały albo kowbojki. Zatańczysz trzy godziny dłużej.",
+   "en": "Flat sandals or cowboy boots. You'll dance three hours longer.",
+   "it": "Sandali bassi o stivali da cowboy. Ballerai tre ore di più."
+  },
+  "guest": {
+   "pl": "Wzór z podróży i prezent, który nie jest sprzętem kuchennym.",
+   "en": "A print from a journey and a gift that isn't kitchenware.",
+   "it": "Una fantasia presa in viaggio e un regalo che non sia per la cucina."
+  },
+  "after": {
+   "pl": "Suknia jedzie z Wami w podróż i wraca z piaskiem w rąbku.",
+   "en": "The dress travels with you and comes home with sand in the hem.",
+   "it": "L'abito parte con voi e torna con la sabbia nell'orlo."
+  }
+ },
+ "wedding-capricorn": {
+  "dress": {
+   "pl": "Klasyka, która wytrzyma album: czysty kołnierz, mocna talia, gruba tkanina.",
+   "en": "A classic that will survive the album: a clean collar, a firm waist, a substantial cloth.",
+   "it": "Un classico che resisterà all'album: collo pulito, vita netta, tessuto corposo."
+  },
+  "white": {
+   "pl": "Kość słoniowa. Kolor rzeczy, które są w rodzinie od pokoleń, nawet jeśli to pierwsze pokolenie.",
+   "en": "Ivory. The colour of things kept in a family for generations, even if this is the first.",
+   "it": "Avorio. Il colore delle cose che stanno in famiglia da generazioni, anche se questa è la prima."
+  },
+  "head": {
+   "pl": "Jedna stara rzecz jako pieczęć: zegarek, broszka, spinki do mankietów.",
+   "en": "One old thing as a seal: a watch, a brooch, cufflinks.",
+   "it": "Una cosa antica come sigillo: un orologio, una spilla, dei gemelli."
+  },
+  "guest": {
+   "pl": "Ciemny garnitur albo prosta suknia i punktualność. Wszyscy to zauważą.",
+   "en": "A dark suit or a plain dress, and punctuality. Everyone will notice.",
+   "it": "Un completo scuro o un abito semplice, e la puntualità. La noteranno tutti."
+  },
+  "after": {
+   "pl": "Oddaj suknię do czyszczenia w tym samym tygodniu. Plamy lubią czekać.",
+   "en": "Have the dress cleaned that same week. Stains like to wait.",
+   "it": "Porta l'abito a pulire nella stessa settimana. Alle macchie piace aspettare."
+  }
+ },
+ "wedding-aquarius": {
+  "dress": {
+   "pl": "Kombinezon, płaszcz zamiast sukni, suknia zamiast garnituru. Zasady są dekoracją, nie prawem.",
+   "en": "A jumpsuit, a coat instead of a dress, a dress instead of a suit. The rules are decoration, not law.",
+   "it": "Una tuta, un cappotto al posto dell'abito, un abito al posto del completo. Le regole sono decorazione, non legge."
+  },
+  "white": {
+   "pl": "Biel optyczna, srebro, lód. Albo błękit, i niech pytają.",
+   "en": "Optical white, silver, ice. Or blue, and let them ask.",
+   "it": "Bianco ottico, argento, ghiaccio. Oppure azzurro, e che chiedano."
+  },
+  "head": {
+   "pl": "Biżuteria zrobiona dla Was przez kogoś znajomego, z jednego kawałka metalu dla dwojga.",
+   "en": "Jewels made for you both by a friend, from one piece of metal for two.",
+   "it": "Gioielli fatti per voi da un amico, da un solo pezzo di metallo per due."
+  },
+  "guest": {
+   "pl": "Zapytaj, czy wolno przyjść po swojemu. Zwykle na to czekali.",
+   "en": "Ask if you may come your own way. They were usually hoping for it.",
+   "it": "Chiedi se puoi venire a modo tuo. Di solito ci speravano."
+  },
+  "after": {
+   "pl": "Potnij, przerób, pożycz dalej. Ta rzecz ma krążyć.",
+   "en": "Cut it, remake it, lend it on. This piece is meant to circulate.",
+   "it": "Taglia, trasforma, presta. Questo capo deve girare."
+  }
+ },
+ "wedding-pisces": {
+  "dress": {
+   "pl": "Warstwy tiulu i szyfonu, które poruszają się chwilę po Tobie. Jak echo.",
+   "en": "Layers of tulle and chiffon that move a moment after you. Like an echo.",
+   "it": "Strati di tulle e chiffon che si muovono un attimo dopo di te. Come un'eco."
+  },
+  "white": {
+   "pl": "Biel wody: odrobina zieleni, odrobina szarości, blask muszli.",
+   "en": "The white of water: a touch of green, a touch of grey, the gleam of a shell.",
+   "it": "Il bianco dell'acqua: un po' di verde, un po' di grigio, il bagliore di una conchiglia."
+  },
+  "head": {
+   "pl": "Welon do ziemi, bose stopy pod koniec wieczoru i ktoś, kto pilnuje butów.",
+   "en": "A floor-length veil, bare feet by the end of the evening and someone minding the shoes.",
+   "it": "Un velo fino a terra, i piedi nudi a fine serata e qualcuno che tiene d'occhio le scarpe."
+  },
+  "guest": {
+   "pl": "Miękkie kolory i wodoodporny tusz. Na pewno się wzruszysz.",
+   "en": "Soft colours and waterproof mascara. You will certainly be moved.",
+   "it": "Colori morbidi e mascara resistente all'acqua. Ti commuoverai di sicuro."
+  },
+  "after": {
+   "pl": "Tiul na baldachim, na lampę, na dziecięcy teatr. Sen może trwać.",
+   "en": "The tulle becomes a canopy, a lampshade, a children's theatre. The dream may go on.",
+   "it": "Il tulle per un baldacchino, per una lampada, per un teatrino. Il sogno può continuare."
+  }
+ },
+ "weather-fire": {
+  "hot": {
+   "pl": "Goły dekolt, len, jeden mocny kolor. W upale to Ty jesteś słońcem, nie musisz się z nim ścigać.",
+   "en": "Bare neckline, linen, one strong colour. In the heat you are the sun, no need to race it.",
+   "it": "Scollatura libera, lino, un colore forte. Con il caldo il sole sei tu, non serve fargli concorrenza."
+  },
+  "mild": {
+   "pl": "Koszula z podwiniętym rękawem i marynarka na ramionach, gotowa na wieczór.",
+   "en": "A shirt with rolled sleeves and a jacket over the shoulders, ready for the evening.",
+   "it": "Camicia con le maniche arrotolate e giacca sulle spalle, pronta per la sera."
+  },
+  "rain": {
+   "pl": "Czerwony trencz albo żółta parasolka. Niech ulica wie, że idziesz.",
+   "en": "A red trench or a yellow umbrella. Let the street know you're coming.",
+   "it": "Trench rosso o ombrello giallo. Che la strada sappia che arrivi."
+  },
+  "wind": {
+   "pl": "Skórzana kurtka zapięta pod szyję i nic, co mogłoby odlecieć.",
+   "en": "A leather jacket zipped to the neck and nothing that could fly away.",
+   "it": "Giubbotto di pelle chiuso fino al collo e niente che possa volare via."
+  },
+  "cold": {
+   "pl": "Golf, wysoki but i szal, który da się zobaczyć z tramwaju.",
+   "en": "A turtleneck, a high boot and a scarf visible from the tram.",
+   "it": "Dolcevita, stivale alto e una sciarpa che si vede dal tram."
+  },
+  "snow": {
+   "pl": "Biały śnieg prosi o czerwień. Płaszcz, czapka albo same rękawiczki.",
+   "en": "White snow asks for red. A coat, a hat or just the gloves.",
+   "it": "La neve bianca chiede il rosso. Un cappotto, un berretto o solo i guanti."
+  }
+ },
+ "weather-earth": {
+  "hot": {
+   "pl": "Gruby len i skórzane sandały. Tkanina, która oddycha, zamiast takiej, która udaje chłód.",
+   "en": "Heavy linen and leather sandals. A cloth that breathes, not one that pretends to be cool.",
+   "it": "Lino spesso e sandali di cuoio. Una stoffa che respira, non una che finge il fresco."
+  },
+  "mild": {
+   "pl": "Bawełna, zamsz, kolor chleba. Dzień, w którym wystarczy dobrze dotykać świata.",
+   "en": "Cotton, suede, the colour of bread. A day when touching the world well is enough.",
+   "it": "Cotone, scamosciato, color pane. Un giorno in cui basta toccare bene il mondo."
+  },
+  "rain": {
+   "pl": "Woskowana kurtka i buty na grubej podeszwie. Zamsz zostaje dziś w domu.",
+   "en": "A waxed jacket and thick soles. Suede stays at home today.",
+   "it": "Giacca cerata e suola spessa. Oggi lo scamosciato resta a casa."
+  },
+  "wind": {
+   "pl": "Ciężka spódnica albo spodnie z wełny: wiatr je obejdzie, nie podniesie.",
+   "en": "A heavy skirt or wool trousers: the wind goes round them, it won't lift them.",
+   "it": "Gonna pesante o pantaloni di lana: il vento gli gira intorno, non li solleva."
+  },
+  "cold": {
+   "pl": "Kaszmir przy skórze, tweed na wierzchu, coś zielonego, żeby pamiętać o wiośnie.",
+   "en": "Cashmere on the skin, tweed on top, something green to remember spring.",
+   "it": "Cashmere sulla pelle, tweed sopra, qualcosa di verde per ricordarsi la primavera."
+  },
+  "snow": {
+   "pl": "Kożuch z drugiej ręki, wełniane skarpety, termos. Luksus to suche stopy.",
+   "en": "A second-hand sheepskin, wool socks, a flask. Luxury is dry feet.",
+   "it": "Montone di seconda mano, calze di lana, un thermos. Il lusso sono i piedi asciutti."
+  }
+ },
+ "weather-air": {
+  "hot": {
+   "pl": "Koszula tak luźna, że przechodzi przez nią przeciąg. I kapelusz, bo myśli też się grzeją.",
+   "en": "A shirt so loose a draught passes through it. And a hat, because thoughts heat up too.",
+   "it": "Una camicia così larga che ci passa la corrente. E un cappello, perché si scaldano anche i pensieri."
+  },
+  "mild": {
+   "pl": "Dwie cienkie warstwy i chustka: trzy różne stroje do wieczora.",
+   "en": "Two thin layers and a scarf: three different outfits before evening.",
+   "it": "Due strati sottili e un foulard: tre abiti diversi prima di sera."
+  },
+  "rain": {
+   "pl": "Przezroczysty płaszcz na kolorową sukienkę. Deszcz też chce coś zobaczyć.",
+   "en": "A clear raincoat over a coloured dress. The rain wants to see something too.",
+   "it": "Impermeabile trasparente sopra un vestito colorato. Anche la pioggia vuole vedere qualcosa."
+  },
+  "wind": {
+   "pl": "To Twoja pogoda. Weź coś, co faluje, i przypnij to jedną broszką.",
+   "en": "This is your weather. Take something that flutters and pin it with one brooch.",
+   "it": "È il tuo tempo. Prendi qualcosa che ondeggia e fermalo con una spilla."
+  },
+  "cold": {
+   "pl": "Puch lekki jak zdanie, rękawiczki do pisania w telefonie, oprawki w kolorze.",
+   "en": "Down as light as a sentence, gloves for typing, coloured frames.",
+   "it": "Un piumino leggero come una frase, guanti per scrivere al telefono, montatura colorata."
+  },
+  "snow": {
+   "pl": "Długi szal owinięty trzy razy i czapka, o którą ktoś zapyta.",
+   "en": "A long scarf wound three times and a hat someone will ask about.",
+   "it": "Una sciarpa lunga avvolta tre volte e un cappello di cui qualcuno chiederà."
+  }
+ },
+ "weather-water": {
+  "hot": {
+   "pl": "Jedwab albo wiskoza w chłodnym błękicie, włosy spięte, perfumy na karku.",
+   "en": "Silk or viscose in cool blue, hair up, perfume on the nape.",
+   "it": "Seta o viscosa in un azzurro fresco, capelli raccolti, profumo sulla nuca."
+  },
+  "mild": {
+   "pl": "Miękki kardigan na sukience. Światło jest dziś łagodne, nie przerywaj mu.",
+   "en": "A soft cardigan over a dress. The light is gentle today, don't interrupt it.",
+   "it": "Un cardigan morbido sul vestito. Oggi la luce è dolce, non interromperla."
+  },
+  "rain": {
+   "pl": "Deszcz jest po Twojej stronie. Granatowy płaszcz, lakierowane buty, wracanie dłuższą drogą.",
+   "en": "Rain is on your side. A navy coat, patent shoes, the long way home.",
+   "it": "La pioggia sta dalla tua parte. Cappotto blu notte, scarpe lucide, la strada lunga per tornare."
+  },
+  "wind": {
+   "pl": "Coś, co otula plecy: duży szal albo płaszcz z kapturem. Wiatr nie musi wszystkiego wiedzieć.",
+   "en": "Something that wraps the back: a large shawl or a hooded coat. The wind needn't know everything.",
+   "it": "Qualcosa che avvolga la schiena: uno scialle grande o un cappotto con cappuccio. Il vento non deve sapere tutto."
+  },
+  "cold": {
+   "pl": "Aksamit pod wełną. Ciepło, o którym wiesz tylko Ty.",
+   "en": "Velvet under wool. A warmth only you know about.",
+   "it": "Velluto sotto la lana. Un calore che conosci solo tu."
+  },
+  "snow": {
+   "pl": "Perłowa szarość, biała czapka, zniknięcie w krajobrazie na jeden spacer.",
+   "en": "Pearl grey, a white hat, vanishing into the landscape for one walk.",
+   "it": "Grigio perla, berretto bianco, sparire nel paesaggio per una passeggiata."
+  }
+ },
+ "weather-moon": {
+  "fire": {
+   "pl": "Księżyc jest dziś w znaku ognia ({moon}): pozwól sobie na coś, co widać z daleka.",
+   "en": "The Moon is in a fire sign today ({moon}): allow yourself something visible from afar.",
+   "it": "Oggi la Luna è in un segno di fuoco ({moon}): concediti qualcosa che si veda da lontano."
+  },
+  "earth": {
+   "pl": "Księżyc jest dziś w znaku ziemi ({moon}): wybierz tkaninę ręką, nie okiem.",
+   "en": "The Moon is in an earth sign today ({moon}): choose the cloth with your hand, not your eye.",
+   "it": "Oggi la Luna è in un segno di terra ({moon}): scegli la stoffa con la mano, non con l'occhio."
+  },
+  "air": {
+   "pl": "Księżyc jest dziś w znaku powietrza ({moon}): dodaj jedną rzecz, która zacznie rozmowę.",
+   "en": "The Moon is in an air sign today ({moon}): add one thing that starts a conversation.",
+   "it": "Oggi la Luna è in un segno d'aria ({moon}): aggiungi una cosa che faccia iniziare una conversazione."
+  },
+  "water": {
+   "pl": "Księżyc jest dziś w znaku wody ({moon}): weź coś miękkiego przy skórze, nawet jeśli nikt tego nie zobaczy.",
+   "en": "The Moon is in a water sign today ({moon}): wear something soft against the skin, even if no one sees it.",
+   "it": "Oggi la Luna è in un segno d'acqua ({moon}): porta qualcosa di morbido sulla pelle, anche se nessuno lo vede."
+  }
+ }
+}

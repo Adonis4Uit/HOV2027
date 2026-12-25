@@ -42,11 +42,11 @@ export default async function AdminAstroArea({ params, searchParams }: { params:
   let body: React.ReactNode = null;
   if (tab === "set" && a.id === "astrology") {
     const list = a.settings.filter((x) => can.includes(x.tab === "palette" ? "venustraits" : x.tab === "symbols" ? "sections" : "oracle")), on = list.find((x) => x.tab === sub) ?? list[0]!, [s, { signs }] = await Promise.all([getSettings(), signNames()]);
-    const lore = on.tab === "lore" ? Object.fromEntries(((await supabase.from("site_content").select("key, value").like("key", "skylore.%")).data ?? []).map((r) => [r.key, r.value as Record<string, unknown>])) : {};
+    const lk = on.tab === "secrets" ? "stylelore" : "skylore", lore = on.tab === "lore" || on.tab === "secrets" ? Object.fromEntries(((await supabase.from("site_content").select("key, value").like("key", `${lk}.%`)).data ?? []).map((r) => [r.key, r.value as Record<string, unknown>])) : {};
     body = (
       <>
         <nav className="mb-5 flex flex-wrap gap-2">{list.map((x) => <Link key={x.tab} href={`/admin/astro/astrology?t=set&tab=${x.tab}`} aria-current={x === on ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-4 text-[15px]", x === on ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{x.name[L]}</Link>)}</nav>
-        {on.tab === "palette" ? <VenusTraitsEditor initial={s.venusTraits} signs={signs} /> : on.tab === "symbols" ? <SignSymbols value={s.zodiacStyle} /> : on.tab === "sheets" ? <SheetRoomsEditor initial={s.readingRooms} about={["sky"]} /> : <LoreEditor sky patches={lore} signs={signs} />}
+        {on.tab === "palette" ? <VenusTraitsEditor initial={s.venusTraits} signs={signs} /> : on.tab === "symbols" ? <SignSymbols value={s.zodiacStyle} /> : on.tab === "sheets" ? <SheetRoomsEditor initial={s.readingRooms} about={["sky"]} /> : <LoreEditor key={lk} book={lk} patches={lore} signs={signs} />}
       </>
     );
   } else if (tab === "set") {

@@ -4,6 +4,7 @@ import { Icon, type IconName } from "@/components/icons/Icon";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { secretOf } from "@/lib/brain/style-read";
 import { signNames } from "@/lib/i18n-helpers";
 import { lightImg } from "@/lib/light-img";
 import { getSettings } from "@/lib/settings";
@@ -27,7 +28,7 @@ export async function BeautyIndex({ locale, app }: { locale: string; app?: boole
 
 /** /venus/[sign]/beauty: the point of the body, make-up in five minutes, hair, nails, photos and the entrance of one Venus. */
 export async function VenusBeauty({ sign: s, locale, app }: { sign: Sign; locale: string; app?: boolean }) {
-  const [t, b, tr, tm, { signs, signsIn }, d, set] = await Promise.all([getTranslations("VenusBeauty"), getTranslations("BeautyOf"), getTranslations("SignRitual"), getTranslations("SignPage"), signNames(), sheetData(locale), getSettings()]);
+  const [t, b, tr, tm, { signs, signsIn }, d, set, more] = await Promise.all([getTranslations("VenusBeauty"), getTranslations("BeautyOf"), getTranslations("SignRitual"), getTranslations("SignPage"), signNames(), sheetData(locale), getSettings(), secretOf("beauty", s, locale)]);
   const base = app ? "/hovapp/venus" : "/venus", line = app ? "border-white/15" : "border-hairline", cap = (v: string) => v.charAt(0).toUpperCase() + v.slice(1), end = (v: string) => (/[.!?]$/.test(v) ? cap(v) : `${cap(v)}.`), point = b(`${s}.point`), i = SIGNS.indexOf(s);
   const Steps = ({ k }: { k: "mk" | "hair" }) => <ol className="mt-6">{(b.raw(`${s}.${k}`) as string[]).map((x, n) => <li key={n} className={cn("grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-3 border-t py-4", line)}><span aria-hidden className="font-display text-3xl leading-none text-gold tabular-nums">{n + 1}</span><span className="text-[17.5px] leading-relaxed">{end(x)}</span></li>)}</ol>;
   const photo: [string, IconName][] = [["pose", "account"], ["eyes", "eye"], ["hands", "atelier"], ["light", "sun"]];
@@ -42,6 +43,8 @@ export async function VenusBeauty({ sign: s, locale, app }: { sign: Sign; locale
         </div>
       </div>
       <section className="grid gap-12 md:grid-cols-2 md:gap-14"><div><h2 className={H2}>{t("mkT")}</h2><Steps k="mk" /></div><div><h2 className={H2}>{t("hairT")}</h2><Steps k="hair" /><div className={cn("border-t pt-5", line)}><h3 className="font-display text-2xl">{t("nailsT")}</h3><p className="mt-1.5 text-[17.5px] leading-relaxed">{end(b(`${s}.nails`))}</p></div><div className={cn("mt-5 border-t pt-5", line)}><h3 className="font-display text-2xl">{tm("scent")}</h3><p className="mt-1.5 text-[17.5px] leading-relaxed">{tr(`${s}.scent`)}</p></div></div></section>
+      {/* D11 (25/12): the chapter «make-up and hair» of the brain (Admin › Astrology › Secrets of Venus). */}
+      <section><h2 className={H2}>{t("goodT")}</h2><dl className="mt-7">{(["day", "evening", "hair", "drop"] as const).map((k) => more[k] && <div key={k} className={cn("grid gap-x-14 gap-y-2 border-t py-6 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:py-7", line)}><dt className="font-display text-[clamp(1.35rem,3.6vw,1.8rem)] leading-tight text-gold">{t(`good.${k}`)}</dt><dd className="max-w-2xl text-[17.5px] leading-relaxed md:text-[18.5px]">{more[k]}</dd></div>)}</dl></section>
       <section className="grid items-start gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img {...lightImg(d.pics[s].portrait, 828)} alt="" loading="lazy" className="aspect-[4/5] w-full rounded-[24px] object-cover object-[50%_15%]" />

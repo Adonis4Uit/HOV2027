@@ -13,7 +13,7 @@ const reach = (p: string) => { const seen = new Set([p]), q = [p]; while (q.leng
 const fileOf = (r: string) => (r === "/account/[...]" ? "src/app/[locale]/(site)/account/layout.tsx" : `src/app/[locale]/${r.startsWith("/hovapp") ? r.slice(1) : `(site)${r === "/" ? "" : r}`}/page.tsx`);
 let bad = 0;
 const say = (x: string) => { bad++; console.log(x); };
-const pages = new Map(PLACES.map((p) => { const f = fileOf(p.route); if (!existsSync(f)) say(`no page for ${p.id}: ${f}`); return [p.id as string, reach(f)]; }));
+const pages = new Map(PLACES.map((p) => { let f = fileOf(p.route); if (!existsSync(f)) f = f.replace(/\/[^/]+\/page\.tsx$/, "/[kind]/page.tsx"); if (!existsSync(f)) say(`no page for ${p.id}: ${f}`); return [p.id as string, reach(f)]; }));
 for (const x of INTERACTIVE) {
   if (x.toggle.set !== "feature" || x.all) continue;
   const uses = [...src].filter(([f, s]) => !f.startsWith("src/lib/") && !f.includes("/admin") && new RegExp(`(\\.|useFeature\\("|\\bon\\(")${x.toggle.key}\\b`).test(s)).map(([f]) => f);

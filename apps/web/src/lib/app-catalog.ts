@@ -93,6 +93,7 @@ export const APP_ITEMS: AppItem[] = [
   { key: "mars", cat: "sky", href: "/hovapp/mars", icon: "star", t: "more.mars", feature: "marsAnger", img: "planet.mars", star: true },
   { key: "uniform", cat: "style", href: "/hovapp/uniform", icon: "shop", t: "more.uniform", feature: "venusUniform", img: "lab.wardrobe", star: true },
   { key: "work", cat: "style", href: "/hovapp/work", icon: "orders", t: "more.work", feature: "venusWork", img: "lab.wardrobe", star: true },
+  { key: "secrets", cat: "style", href: "/hovapp/secrets", icon: "eye", t: "more.secrets", img: "planet.venus", star: true },
   { key: "mother", cat: "style", href: "/hovapp/mother", icon: "heart", t: "more.mother", feature: "venusMother", img: "planet.venus", star: true },
   { key: "cabin", cat: "style", href: "/hovapp/cabin", icon: "bag", t: "more.cabin", feature: "venusCabin", img: "lab.wardrobe", star: true },
   { key: "guest", cat: "style", href: "/hovapp/guest", icon: "gift", t: "more.guest", feature: "venusGuest", img: "decor.coupes", star: true },

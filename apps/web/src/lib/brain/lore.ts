@@ -13,7 +13,7 @@ export async function lorePatches(kind: "numlore" | "arclore"): Promise<Record<n
 }
 
 /** The same for a chapter kept by groups of texts instead of numbers (`skylore.house-sun`). */
-export async function lorePatchesBy(kind: "skylore"): Promise<Record<string, LorePatch>> {
+export async function lorePatchesBy(kind: "skylore" | "stylelore"): Promise<Record<string, LorePatch>> {
   const out: Record<string, LorePatch> = {};
   try {
     const { data } = await createPublicClient().from("site_content").select("key, value").like("key", `${kind}.%`);

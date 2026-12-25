@@ -28,13 +28,13 @@ Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Rispo
 
 **Venere e stile**
 - ❔ D9. ⭐ **Test del guardaroba in sei domande**: esce il tuo stile, con Venere come conferma e i capi giusti.
-- 🟡 D10. **Il profumo della tua Venere**: famiglie olfattive, note da cercare e quando metterle.
-- 🟡 D11. **Trucco e capelli per segno**: tre idee facili, giorno e sera.
-- 🟡 D12. **Gioielli e metalli**: oro, argento o rame, e quale pietra portare, per ogni Venere.
-- 🟡 D13. ⭐ **Vestirsi con il meteo e con il cielo**: temperatura della tua città più Luna del giorno, e un consiglio solo.
-- 🟡 D14. **Il colore proibito**: la tinta che eviti da sempre e come provarla senza paura.
-- 🟡 D15. **Venere dopo i cinquanta**: una guida per età, senza regole tristi.
-- 🟡 D16. **Sposarsi con la propria Venere**: abito, fiori, data e palette per ogni segno.
+- ✅ D10. **Il profumo della tua Venere**: famiglie olfattive, note da cercare e quando metterle.
+- ✅ D11. **Trucco e capelli per segno**: tre idee facili, giorno e sera.
+- ✅ D12. **Gioielli e metalli**: oro, argento o rame, e quale pietra portare, per ogni Venere.
+- ✅ D13. ⭐ **Vestirsi con il meteo e con il cielo**: temperatura della tua città più Luna del giorno, e un consiglio solo.
+- ✅ D14. **Il colore proibito**: la tinta che eviti da sempre e come provarla senza paura.
+- ✅ D15. **Venere dopo i cinquanta**: una guida per età, senza regole tristi.
+- ✅ D16. **Sposarsi con la propria Venere**: abito, fiori, data e palette per ogni segno.
 
 **Astrologia**
 - 🟡 D17. ⭐ **Il tema in una pagina sola**: tutto il tuo cielo spiegato in dieci righe, prima dei dettagli.

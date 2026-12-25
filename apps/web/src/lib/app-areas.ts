@@ -84,6 +84,7 @@ export const AREA_DEFS = [
   { key: "mars", path: "/hovapp/mars", label: { pl: "Twój Mars", en: "Your Mars", it: "Il tuo Marte" } },
   { key: "uniform", path: "/hovapp/uniform", label: { pl: "Uniform Twojej Wenus", en: "The uniform of your Venus", it: "La divisa della tua Venere" } },
   { key: "work", path: "/hovapp/work", label: { pl: "Wenus w pracy", en: "Venus at work", it: "Venere al lavoro" } },
+  { key: "secrets", path: "/hovapp/secrets", label: { pl: "Sekrety Wenus", en: "The secrets of Venus", it: "I segreti di Venere" } },
   { key: "mother", path: "/hovapp/mother", label: { pl: "Wenus Twojej mamy", en: "Your mother's Venus", it: "La Venere di tua madre" } },
   { key: "cabin", path: "/hovapp/cabin", label: { pl: "Wenus w małej walizce", en: "Venus in a small case", it: "Venere in valigia" } },
   { key: "guest", path: "/hovapp/guest", label: { pl: "Twoja Wenus w gościach", en: "Your Venus as a guest", it: "La tua Venere a tavola dagli altri" } },

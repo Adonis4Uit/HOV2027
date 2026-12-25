@@ -6967,6 +6967,10 @@
         "chartcouture": {
           "t": "Karta Couture",
           "s": "Każda planeta dokłada rzecz do szafy."
+        },
+        "secrets": {
+          "t": "Sekrety Wenus",
+          "s": "Zapach, biżuteria, pogoda, ślub."
         }
       }
     },
@@ -9850,6 +9854,10 @@
       "chartCouture": {
         "n": "Karta Couture",
         "d": "Każda planeta dokłada jedną rzecz do Twojej szafy."
+      },
+      "secrets": {
+        "n": "Sekrety Wenus",
+        "d": "Zapach, biżuteria, pogoda, ślub i zakazany kolor."
       }
     },
     "next": "Co dalej"
@@ -15071,7 +15079,14 @@
     },
     "enterT": "Gdy wchodzisz",
     "open": "Makijaż, włosy, zdjęcia: otwórz stronę",
-    "mine": "Twoja Wenus: {sign}"
+    "mine": "Twoja Wenus: {sign}",
+    "goodT": "Cztery zasady tylko dla tej Wenus",
+    "good": {
+      "day": "Na co dzień",
+      "evening": "Kiedy robi się wieczór",
+      "hair": "Zasada dla włosów",
+      "drop": "Co możesz odpuścić"
+    }
   },
   "BeautyOf": {
     "aries": {
@@ -22930,5 +22945,104 @@
       "d": "Każda część karty ma w House of Venus własną stronę."
     },
     "hintSky": "Godzina i miasto dodają Ascendent, domy i Medium Coeli. Bez nich czytamy planety w znakach."
+  },
+  "Secrets": {
+    "title": "Sekrety Wenus",
+    "lead": "Zapach, biżuteria, pogoda, zakazany kolor, dojrzałość, ślub. Sześć tematów, w których Twoja Wenus ma już zdanie.",
+    "metaTitle": "Sekrety Wenus: zapach, biżuteria, kolory, ślub",
+    "metaDescription": "Zapach, biżuteria, strój do pogody, zakazany kolor, styl po pięćdziesiątce i ślub według znaku Wenus.",
+    "ring": "Wybierz znak swojej Wenus",
+    "more": "Pozostałe sekrety",
+    "beautyT": "Makijaż i włosy",
+    "beautyN": "Dzień, wieczór i dwie zasady dla Twojej Wenus.",
+    "yours": "Kolory, które Cię zapalają",
+    "all12": "Dwanaście zakazanych kolorów",
+    "all12X": "Dotknij koloru, żeby przeczytać, czyj jest i co z nim zrobić.",
+    "city": "Miasto",
+    "wind": "wiatr {n} km/h",
+    "asking": "Pytam o niebo nad miastem…",
+    "chooseCity": "Wybierz miasto z listy.",
+    "noWeather": "Prognoza teraz nie odpowiada. Wybierz pogodę z listy poniżej.",
+    "source": "Prognoza: MET Norway. Miasto służy tylko do tego pytania.",
+    "allSkies": "A przy innej pogodzie",
+    "for": "Wenus w znaku {sign}",
+    "sky": {
+      "hot": "Upał",
+      "mild": "Łagodnie",
+      "rain": "Deszcz",
+      "wind": "Wiatr",
+      "cold": "Zimno",
+      "snow": "Śnieg"
+    },
+    "k": {
+      "scent": {
+        "t": "Perfumy Twojej Wenus",
+        "n": "Trzy piętra zapachu, jak go nosić i czego unikać.",
+        "lead": "Zapach wchodzi do pokoju przed Tobą i wychodzi ostatni. Oto ten, który mówi językiem Twojej Wenus.",
+        "meta": "Perfumy dla każdego znaku Wenus: nuty głowy, serca i bazy, jak je nosić, zapach na wieczór i na porę roku."
+      },
+      "jewels": {
+        "t": "Biżuteria i metale",
+        "n": "Metal, kamienie i miejsce na ciele.",
+        "lead": "Jeden dobry pierścionek mówi więcej niż pełna szkatułka. Zobacz, jaki metal i jakie kamienie są Twoje.",
+        "meta": "Biżuteria według znaku Wenus: metal, kamienie, gdzie ją nosić, czego szukać na targu staroci i jak łączyć."
+      },
+      "weather": {
+        "t": "Ubierz się do pogody i nieba",
+        "n": "Prognoza z Twojego miasta i Księżyc dnia.",
+        "lead": "Pogoda mówi, ile warstw. Wenus mówi, których. Wybierz miasto i zobacz dzisiejszy strój.",
+        "meta": "W co się dziś ubrać? Prognoza dla Twojego miasta, znak Wenus i Księżyc dnia w jednej podpowiedzi."
+      },
+      "forbidden": {
+        "t": "Zakazany kolor",
+        "n": "Ten, który Cię gasi, i jak go nosić mimo wszystko.",
+        "lead": "Każda Wenus ma kolor, przy którym gaśnie. To nie zakaz, tylko ostrzeżenie. A jeśli go kochasz, jest na to sposób.",
+        "meta": "Kolor, którego lepiej unikać przy każdym znaku Wenus, co założyć zamiast niego i jak go nosić, jeśli go kochasz."
+      },
+      "fifty": {
+        "t": "Wenus po pięćdziesiątce",
+        "n": "Co zostaje, co się zmienia, na co warto wydać.",
+        "lead": "Po pięćdziesiątce Wenus nie cichnie. Wie, czego nie musi już udowadniać.",
+        "meta": "Styl po pięćdziesiątce według znaku Wenus: co zostaje, co się zmienia, na co warto wydać i co można oddać."
+      },
+      "wedding": {
+        "t": "Ślub z Twoją Wenus",
+        "n": "Suknia albo garnitur, biel, głowa, goście, dzień po.",
+        "lead": "Jeden dzień, wiele zdjęć i jedna zasada: na każdym masz przypominać siebie.",
+        "meta": "Ślub według znaku Wenus: krój, odcień bieli, głowa, strój gościa i suknia dzień po."
+      }
+    },
+    "f": {
+      "scent": {
+        "how": "Jak go nosić",
+        "evening": "Na wieczór",
+        "season": "Pora roku",
+        "choose": "Jak wybrać",
+        "avoid": "Czego unikać"
+      },
+      "jewels": {
+        "where": "Gdzie je nosić",
+        "market": "Na targu staroci",
+        "mix": "Jak łączyć",
+        "leave": "Czego nie zakładać"
+      },
+      "forbidden": {
+        "allowed": "Kiedy wolno",
+        "love": "Jeśli go kochasz",
+        "instead": "Zamiast niego"
+      },
+      "fifty": {
+        "stays": "Co zostaje",
+        "change": "Co się zmienia",
+        "worth": "Na co warto wydać",
+        "letgo": "Co można oddać"
+      },
+      "wedding": {
+        "white": "Twoja biel",
+        "head": "Głowa i detal",
+        "guest": "Kiedy idziesz jako gość",
+        "after": "Dzień po"
+      }
+    }
   }
 }

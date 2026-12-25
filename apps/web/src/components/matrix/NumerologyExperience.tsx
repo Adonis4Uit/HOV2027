@@ -155,11 +155,11 @@ export function NumerologyExperience({ signNames, sheet }: { signNames: Record<s
         <h2 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.02]">{t("signsTitle")}</h2>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{t("signsLead")}</p>
         <div className="mt-12 grid grid-cols-2 gap-px bg-hairline sm:grid-cols-3 lg:grid-cols-4" data-stagger>
-          {SIGNS.map((s: Sign) => {
+          {SIGNS.map((s: Sign, i) => {
             const num = SIGN_NUMBER[s]!;
             const mine = venus === s;
             return (
-              <Link key={s} href={`/venus/${s}`} className={cn("group bg-bg p-6 transition-colors hover:bg-gold/5", mine && "bg-gold/10")}>
+              <Link key={s} href={`/venus/${s}`} style={{ ["--i" as string]: i }} className={cn("group bg-bg p-6 transition-colors hover:bg-gold/5", mine && "bg-gold/10")}>
                 <div className="flex items-center justify-between">
                   <Icon name={ZODIAC_ICONS[s]} className="h-7 w-7 text-gold" />
                   <span className="font-display text-5xl leading-none">{num}</span>

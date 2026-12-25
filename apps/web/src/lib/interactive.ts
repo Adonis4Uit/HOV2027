@@ -216,6 +216,12 @@ mercuryWrites|tool|birth choose live|sky|astrology-mercury app-mercury
 marsAnger|tool|birth choose drag live|sky|astrology-mars app-mars
 venusUniform|tool|choose live|venus|venus-uniform app-uniform
 venusWork|tool|choose tap live|venus|venus-work app-work
+venusScent|tool|choose tap live|venus|venus-secret-scent app-secret-scent
+venusJewels|tool|choose live|venus|venus-secret-jewels app-secret-jewels
+venusWeather|tool|choose live|venus|venus-secret-weather app-secret-weather
+forbiddenColour|tool|choose live|venus|venus-secret-forbidden app-secret-forbidden
+venusFifty|tool|choose live|venus|venus-secret-fifty app-secret-fifty
+venusWedding|tool|choose live|venus|venus-secret-wedding app-secret-wedding
 venusMother|tool|birth live|venus|venus-mother app-mother
 venusCabin|tool|choose tap save live|venus|venus-cabin app-cabin
 venusGuest|tool|choose live|venus|venus-guest app-guest

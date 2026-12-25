@@ -436,7 +436,7 @@ export async function saveMessage(key: string, values: Record<string, string>): 
 export async function saveContent(key: string, value: Record<string, unknown> | null): Promise<Result> {
   const g = await guard("oracle");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  if (!/^(tarot|classic|number|matrix|energy|numlore|arclore|skylore)\.[a-z0-9_-]{1,40}$/.test(key)) return { ok: false, error: "key" };
+  if (!/^(tarot|classic|number|matrix|energy|numlore|arclore|skylore|stylelore)\.[a-z0-9_-]{1,40}$/.test(key)) return { ok: false, error: "key" };
   const json = value ? JSON.stringify(value) : "";
   if (json.length > 50000) return { ok: false, error: "too_long" };
   const { error } = value
@@ -456,10 +456,11 @@ export async function classicTexts(n: number): Promise<{ ok: true; base: Record<
 }
 
 /** The house texts of the readings of numbers and Matrix (Admin › Numerology and Matrix › Texts of the readings). */
-export async function loreTexts(kind: "numlore" | "arclore" | "skylore"): Promise<{ ok: true; base: Record<string, Record<string, Record<Lang, string>>> } | { ok: false }> {
+export async function loreTexts(kind: "numlore" | "arclore" | "skylore" | "stylelore"): Promise<{ ok: true; base: Record<string, Record<string, Record<Lang, string>>> } | { ok: false }> {
   const g = await guard("oracle");
   if (!g.ok) return { ok: false };
   const { numberLore } = await import("../brain/number-read"), { matrixLore } = await import("../brain/matrix-read");
+  if (kind === "stylelore") return { ok: true, base: (await import("../brain/style-read")).styleLore };
   if (kind === "skylore") return { ok: true, base: (await import("../brain/sky-read")).skyLore };
   return { ok: true, base: kind === "numlore" ? numberLore : matrixLore };
 }

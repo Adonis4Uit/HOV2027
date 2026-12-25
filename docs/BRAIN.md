@@ -1,4 +1,4 @@
-# The brain of the house (knowledge base)
+# The brain of House of Venus (knowledge base)
 
 What it is: the knowledge the site reads with when it answers without any AI. Texts, crossings and rules, in Polish,
 English and Italian, kept on the server in `apps/web/src/lib/brain/`. A visitor's browser never downloads it: it only
@@ -17,7 +17,7 @@ When Adonis says **«aggiorna il cervello»**, new knowledge is added here (rule
 | `tarot-read.ts` | The composer: takes the drawn cards and writes the reading (cards, pairs, ally and obstacle, synthesis, when, three steps, bridge to the other tarot). |
 | `minor-kit.ts` | Link with the 56 minor cards of the site. |
 
-The meaning for style and clothes (Tarot Couture) stays with the cards of the house: `lib/tarot.ts` and the minor base.
+The meaning for style and clothes (Tarot Couture) stays with the cards of House of Venus: `lib/tarot.ts` and the minor base.
 
 ## Chapter 2, numerology
 
@@ -31,10 +31,10 @@ The meaning for style and clothes (Tarot Couture) stays with the cards of the ho
 
 | File | What it knows |
 | --- | --- |
-| `matrix-lore.json` | 22 arcana × 9 fields (who, gift, lesson, family, purpose, year, cut, detail, what to let go). Light, shadow, love, money and body stay in the energies of the house (`lib/energies.ts`). |
+| `matrix-lore.json` | 22 arcana × 9 fields (who, gift, lesson, family, purpose, year, cut, detail, what to let go). Light, shadow, love, money and body stay in the energies of House of Venus (`lib/energies.ts`). |
 | `matrix-read.ts` | The composer: eight places, arcana among themselves (the 231 pairs of `tarot-cross.json`), the four family corners, the eight decades, the twelve months, the code; classic and Couture. |
 | `wall.ts` | The whole wardrobe: the 12 numbers and the 22 arcana as cut, colours and detail. |
-| `lore.ts` | Puts the texts changed in the dashboard over the house ones. |
+| `lore.ts` | Puts the texts changed in the dashboard over the ones of House of Venus. |
 
 A number or an arcanum met twice never repeats itself: the composer answers with a field not said yet.
 
@@ -46,17 +46,26 @@ A number or an arcanum met twice never repeats itself: the composer answers with
 | `sky-read.ts` | The composer: planets, Ascendant and Midheaven, aspects, balance, stars, generation, the whole, the steps; classic and Couture. It reuses the texts already written for Moon, Mercury, Mars, Ascendant, Midheaven, aspects and the 144 portraits of Sun and Ascendant. |
 | `lib/sky-facts.ts` | The sums, done in the browser: date, hour and city never leave it, only signs, degrees, houses and angles travel. |
 
+## Chapter 5, style: the secrets of Venus
+
+| File | What it knows |
+| --- | --- |
+| `style-lore.json` | For each Venus sign: scent (notes, how to wear it, evening, season, what to avoid, how to choose), jewels and metals, forbidden colour, make-up and hair, after fifty, wedding. For each element: six kinds of weather (hot, mild, rain, wind, cold, snow) and the Moon of the day. 364 texts in each language. |
+| `style-read.ts` | Gives each page only the texts of one subject in one language, with the corrections of the dashboard on top; `secretOf()` gives one sign only, also for the AI. |
+| `lib/secrets.ts` | The six pages `/venus/secrets/<subject>`, the forbidden colours and the rule that turns a forecast into one of the six kinds of weather. |
+
 ## Changing it without code
 
 * **Admin › Astro, Num, Matrix & Tarot › Tarot › Classic texts**: every text of the 78 cards, three languages. An empty
-  field uses the house text; «House texts» puts everything back.
+  field uses the House of Venus text; «House of Venus texts» puts everything back.
 * **… › Rooms and spreads**: names, moments and questions of the 23 spreads, and spreads of your own.
 * **… › Major / Minor Arcana**: the texts about style.
 
 * **Numerology › Texts of the readings**: every field of the 12 numbers and of the 22 arcana. **… › Readings**: parts, steps,
   bridge and paid levels of the four readings.
+* **Astrology › Secrets of Venus: texts** and **Birth chart: texts**: the text is already in the field, correct it and save.
 
-Saved in the table `site_content` with keys `numlore.<n>`, `arclore.<1–22>`, `classic.<1–78>`, `tarot.<1–22>`, `minor.<suit>-<n>`, and in `site_settings`
+Saved in the table `site_content` with keys `numlore.<n>`, `arclore.<1–22>`, `skylore.<chapter>`, `stylelore.<subject>-<sign>`, `classic.<1–78>`, `tarot.<1–22>`, `minor.<suit>-<n>`, and in `site_settings`
 with keys `tarot_rooms` and `reading_rooms`.
 
 ## Rules for adding knowledge
@@ -75,8 +84,8 @@ with keys `tarot_rooms` and `reading_rooms`.
 * 25/12/2026: chapter 2, numerology, and chapter 3, Destiny Matrix (texts, composers, wardrobes).
 * 25/12/2026: tarot crossings completed: all the 231 pairs of the 22 Major Arcana (166 new).
 * 25/12/2026: chapter 4, the birth chart (houses, signs, retrogrades, elements, fixed stars, generations; classic and Couture).
+* 25/12/2026: chapter 5, style: scent, jewels, weather and Moon, forbidden colour, make-up and hair, after fifty, wedding (D10–D16).
 
 ## Next chapters
 
-Astrology, second part (Sun × Moon × Ascendant, planetary hours) ·
-style (jewels, perfume, make-up, forbidden colour, occasions).
+Astrology, second part (Sun × Moon × Ascendant, planetary hours).
