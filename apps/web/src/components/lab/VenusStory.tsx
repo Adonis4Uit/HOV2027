@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { ELEMENT_OF } from "@hov/astro/zodiac";
 import { decanOf, SCENT } from "@/lib/lab";
@@ -26,15 +26,17 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number) {
  */
 export function VenusStory({ signs }: { signs: Record<string, string> }) {
   const t = useTranslations("Lab");
-  const ts = useTranslations("Style");
-  const { pts } = useLabChart();
+  const ts = useTranslations("Style"), lang = useLocale();
+  const { pts, ready } = useLabChart();
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
-  const blob = useRef<Blob | null>(null);
+  const blob = useRef<Blob | null>(null), turn = useRef(0);
   const sign = pts.venus;
 
   const draw = async () => {
+    // Two drawings may be on their way (the sign changed while the first was being made): only the last one is shown.
+    const me = ++turn.current;
     setBusy(true);
     try {
       const probe = document.querySelector(".font-display");
@@ -86,18 +88,26 @@ export function VenusStory({ signs }: { signs: Record<string, string> }) {
       }
       x.fillStyle = INK;
       x.font = `400 44px ${display}`;
-      wrap(x, ts(`${sign}.essence`), W - 240).slice(0, 5).forEach((l, i) => x.fillText(l, W / 2, 760 + i * 62));
+      const essence = wrap(x, ts(`${sign}.essence`), W - 240).slice(0, 5);
+      // The three rows are measured first and everything stands above the address: long words (Italian, Polish) never run over it.
+      x.font = `400 38px ${display}`;
+      const rows = ([[t("story.fabrics"), ts(`${sign}.fabrics`)], [t("story.signature"), ts(`${sign}.signature`)], [t("story.scent"), SCENT[sign].map((n) => t(`notes.${n}`)).join(" · ")]] as [string, string][])
+        .map(([k, v]) => ({ k, lines: wrap(x, v, W - 220).slice(0, 2) }));
+      const tall = rows.reduce((n, r) => n + 80 + r.lines.length * 46, 0) - 72;
+      let y = Math.min(1400, H - 188 - tall);
+      const dots = y - 180;
+      x.font = `400 44px ${display}`;
+      const first = Math.min(760, dots - 130 - (essence.length - 1) * 62);
+      essence.forEach((l, i) => x.fillText(l, W / 2, first + i * 62));
       pal.forEach((col, i) => {
         x.beginPath();
-        x.arc(W / 2 + (i - 1) * 170, 1220, 66, 0, Math.PI * 2);
+        x.arc(W / 2 + (i - 1) * 170, dots, 66, 0, Math.PI * 2);
         x.fillStyle = col;
         x.fill();
         x.strokeStyle = `${INK}55`;
         x.stroke();
       });
-      const rows: [string, string][] = [[t("story.fabrics"), ts(`${sign}.fabrics`)], [t("story.signature"), ts(`${sign}.signature`)], [t("story.scent"), SCENT[sign].map((n) => t(`notes.${n}`)).join(" · ")]];
-      let y = 1400;
-      for (const [k, v] of rows) {
+      for (const { k, lines } of rows) {
         x.font = `500 22px ${sans}`;
         x.letterSpacing = "8px";
         x.fillStyle = GOLD;
@@ -105,7 +115,6 @@ export function VenusStory({ signs }: { signs: Record<string, string> }) {
         x.letterSpacing = "0px";
         x.font = `400 38px ${display}`;
         x.fillStyle = INK;
-        const lines = wrap(x, v, W - 220).slice(0, 2);
         lines.forEach((l, i) => x.fillText(l, W / 2, y + 54 + i * 46));
         y += 80 + lines.length * 46;
       }
@@ -115,14 +124,16 @@ export function VenusStory({ signs }: { signs: Record<string, string> }) {
       x.fillText("HOUSEOFVENUS.PL", W / 2, H - 110);
       x.letterSpacing = "0px";
       const b = await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));
-      if (!b) return;
+      if (!b || me !== turn.current) return;
       blob.current = b;
       setUrl((old) => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(b); });
     } finally {
-      setBusy(false);
+      if (me === turn.current) setBusy(false);
     }
   };
-  useEffect(() => { void draw(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [sign]);
+  // Not before we know whose Venus it is: a member must never see the card of the example.
+  useEffect(() => { if (ready) void draw(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [sign, ready, lang]);
+  useEffect(() => () => { turn.current += 1; }, []);
   const save = async () => {
     if (!blob.current) return;
     const file = new File([blob.current], `venus-dna-${sign}.png`, { type: "image/png" });
@@ -139,6 +150,7 @@ export function VenusStory({ signs }: { signs: Record<string, string> }) {
     <section id="story" className="grid items-center gap-10 lg:grid-cols-[minmax(0,300px)_1fr]">
       <div className="relative mx-auto aspect-[9/16] w-full max-w-[300px] overflow-hidden rounded-[28px] border border-hairline bg-[#0C0B0D] shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
+        {!url && <span aria-hidden className="absolute inset-0 animate-pulse bg-white/5" />}
         {url && <img src={url} alt="My Venus DNA" className="h-full w-full object-cover" />}
       </div>
       <div>

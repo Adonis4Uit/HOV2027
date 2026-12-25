@@ -1,5 +1,5 @@
 "use client";
-import { setBirthOwner } from "./useBirth";
+import { dropBirth, setBirthOwner } from "./useBirth";
 import { useTheme } from "next-themes";
 import type { User } from "@supabase/supabase-js";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
@@ -55,6 +55,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const kept = readMe();
     if (kept && kept.user.id !== u?.id) await forgetMine();
     if (!u) {
+      dropBirth();
       setProfile(null);
       setLoading(false);
       return;

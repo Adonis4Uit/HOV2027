@@ -28,7 +28,9 @@ export function useGate(kind: string, key = "") {
   useEffect(() => {
     setPaid(false);
     if (!account || g.per !== "once" || g.mode === "free") return;
-    void unlocked(kind).then((l) => l.includes(key) && setPaid(true));
+    let off = false;
+    void unlocked(kind).then((l) => { if (!off && l.includes(key)) setPaid(true); });
+    return () => { off = true; };
   }, [account?.id, sim?.id, kind, key, g.per, g.mode, unlocked]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const free = g.mode === "free" || vip || (premium && (g.mode === "premium" || g.mode === "either"));

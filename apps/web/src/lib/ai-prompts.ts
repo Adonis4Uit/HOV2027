@@ -18,6 +18,8 @@ export const REPORT_ASK = `Write {brief}
 {sections}Length: {min}–{max} words.{gift}
 The person: {person}
 The numbers (already computed, explain them): {numbers}`;
+/** Always added, also to the owner's own prompts (rule 21). */
+const BRAND_LINE = "\nThe brand is always written «House of Venus», in every language: never «the house», «la casa», «dom» for it.";
 /** «Explain it simply» under a report. */
 export const REPORT_EXPLAIN = `You explain astrology, numerology and tarot in very simple words, warm and kind, for someone who knows nothing about it. Write in {language} only. 5 to 9 sentences in two short paragraphs, no titles, no lists, no jargon (or explain each term in a few words): first what this part says in everyday words, then what it means for the person's daily life and one practical tip for style. Keep to what the text says; add no new predictions.`;
 /** The answers to the questions about a report (hov-ask). */
@@ -26,8 +28,8 @@ Rules: start with the answer itself. Stay with what the report says and what fol
 /** Every text empty = the one of the house, above. */
 export type ReportPrompts = { /** Who writes and how. */ system: string; /** The request with the data. */ ask: string; explain: string; answer: string };
 export const normalizeReportPrompts = (v: unknown): ReportPrompts => { const s = (v && typeof v === "object" ? v : {}) as Record<string, unknown>; return { system: str(s.system), ask: str(s.ask), explain: str(s.explain), answer: str(s.answer) }; };
-export const explainSystem = (v: unknown, language: string) => fill(normalizeReportPrompts(v).explain.trim() || REPORT_EXPLAIN, { language });
-export const answerSystem = (v: unknown, language: string) => fill(normalizeReportPrompts(v).answer.trim() || REPORT_ANSWER, { language });
+export const explainSystem = (v: unknown, language: string) => fill(normalizeReportPrompts(v).explain.trim() || REPORT_EXPLAIN, { language }) + BRAND_LINE;
+export const answerSystem = (v: unknown, language: string) => fill(normalizeReportPrompts(v).answer.trim() || REPORT_ANSWER, { language }) + BRAND_LINE;
 export function fillReport(p: ReportPrompts, own: string, v: { language: string; voice: string; brief: string; sections: string; min: string; max: string; gift: string; person: string; numbers: string }) {
   const system = fill(own.trim() || p.system.trim() || REPORT_SYSTEM, v), t = p.ask.trim() || REPORT_ASK;
   let ask = fill(t, v);
@@ -51,7 +53,7 @@ export type DeepSettings = {
   /** Empty = the text of the house. */ system: string; ask: string; talk: string; couture: string;
   kinds: Record<DeepKind, DeepKindCfg>;
 };
-export const DEEP_SYSTEM = `You are the senior astrologer and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise readings for the members of the house. Write in {language}, addressing the person as "you". Use only the data given (never invent dates, numbers or placements); where the data is thin, say what it suggests, not more. Structure: a short opening paragraph, then {sections} sections, each starting with a line "## Title", 2–4 paragraphs each, and a final section with 3–5 concrete suggestions. {words} words. Avoid gendered forms for the reader. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text with the "## " headings only (no other markdown, no emojis).`;
+export const DEEP_SYSTEM = `You are the senior astrologer and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise readings for the members of House of Venus. Write in {language}, addressing the person as "you". Use only the data given (never invent dates, numbers or placements); where the data is thin, say what it suggests, not more. Structure: a short opening paragraph, then {sections} sections, each starting with a line "## Title", 2–4 paragraphs each, and a final section with 3–5 concrete suggestions. {words} words. Avoid gendered forms for the reader. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text with the "## " headings only (no other markdown, no emojis).`;
 export const DEEP_ASK = `Write the deep reading of {brief}.{couture}
 {subject}Member: {member}
 Data of the reading: {data}`;

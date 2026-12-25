@@ -2,7 +2,7 @@
 // 3D idea 60 (23/12): an envelope closed with sealing wax. The wax is poured, the brass stamp comes down and leaves the sign in it; the light follows the finger.
 // The picture is made in the browser and can be saved for a card or a message.
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useMyChart } from "@/components/hovapp/useMyChart";
 import { cn } from "@/lib/cn";
@@ -14,11 +14,11 @@ const GLYPH = [..."♈♉♊♋♌♍♎♏♐♑♒♓"];
 
 export function WaxSeal() {
   const t = useTranslations("WaxSeal"), ts = useTranslations("Signs");
-  const { chart } = useMyChart();
+  const { chart, ready } = useMyChart();
   const [sign, setSign] = useState<Sign>("libra"), [mine, setMine] = useState(false), [wax, setWax] = useState(0), [paper, setPaper] = useState(0), [to, setTo] = useState(""), [off, setOff] = useState(false);
   const box = useRef<HTMLDivElement>(null), face = useRef<HTMLSpanElement>(null), api = useRef<{ press: () => void; look: (s: number, w: number, p: number, n: string) => void; save: () => string } | null>(null), now = useRef({ s: 6, w: 0, p: 0, n: "" });
   now.current = { s: SIGNS.indexOf(sign), w: wax, p: paper, n: to };
-  useEffect(() => { if (chart && !mine) setSign(chart.venus.sign); }, [chart, mine]);
+  useLayoutEffect(() => { if (chart && !mine) setSign(chart.venus.sign); }, [chart, mine]);
   useEffect(() => { const c = now.current; api.current?.look(c.s, c.w, c.p, c.n); }, [sign, wax, paper, to]);
   useEffect(() => {
     const el = box.current;
@@ -84,7 +84,7 @@ export function WaxSeal() {
   if (off) return null;
   const dot = "h-11 w-11 rounded-full border-2 transition";
   return (
-    <div className="grid items-center gap-8 md:grid-cols-[minmax(0,460px)_minmax(0,1fr)] md:gap-16">
+    <div data-sign-wait={ready ? undefined : ""} className="grid items-center gap-8 md:grid-cols-[minmax(0,460px)_minmax(0,1fr)] md:gap-16">
       <div ref={box} role="img" aria-label={t("title")} className="mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-[22px] shadow-[0_34px_70px_-30px_rgba(0,0,0,.6)]" />
       <div>
         <h2 className="font-display text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[0.98]">{t("title")}</h2>

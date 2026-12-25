@@ -8,9 +8,9 @@ import { getSettings } from "@/lib/settings";
 export const dynamic = "force-dynamic";
 
 const LEAD = {
-  pl: "Wszystkie pliki domu: serwer strony (foldery, szybki dostęp) i Supabase Storage. Wybierz, gdzie zapisywać nowe pliki, przenieś stare bez duplikatów, pobieraj ZIP i udostępniaj.",
-  en: "Every file of the house: the site server (folders, fast) and Supabase Storage. Choose where new files are saved, move the old ones without duplicates, download ZIPs and share.",
-  it: "Tutti i file della casa: il server del sito (cartelle, veloce) e Supabase Storage. Scegli dove salvare i nuovi file, sposta i vecchi senza doppioni, scarica ZIP e condividi.",
+  pl: "Wszystkie pliki House of Venus: serwer strony (foldery, szybki dostęp) i Supabase Storage. Wybierz, gdzie zapisywać nowe pliki, przenieś stare bez duplikatów, pobieraj ZIP i udostępniaj.",
+  en: "Every file of House of Venus: the site server (folders, fast) and Supabase Storage. Choose where new files are saved, move the old ones without duplicates, download ZIPs and share.",
+  it: "Tutti i file di House of Venus: il server del sito (cartelle, veloce) e Supabase Storage. Scegli dove salvare i nuovi file, sposta i vecchi senza doppioni, scarica ZIP e condividi.",
 } as const;
 
 const CARDS = {

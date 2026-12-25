@@ -6,9 +6,9 @@ import { getAdmin } from "@/lib/admin";
 import type { MailSettings } from "@/lib/emails/house-emails";
 
 const LEAD: Record<string, string> = {
-  pl: "Wszystkie e-maile domu w trzech językach i trzech stylach: podgląd na żywo, test na twoją skrzynkę, połączenie z Resend i historia wysyłek.",
-  en: "Every e-mail of the house in three languages and three designs: live preview, a test to your inbox, the Resend connection and the send history.",
-  it: "Tutte le email della casa in tre lingue e tre stili: anteprima dal vivo, test nella tua casella, collegamento a Resend e storico degli invii.",
+  pl: "Wszystkie e-maile House of Venus w trzech językach i trzech stylach: podgląd na żywo, test na twoją skrzynkę, połączenie z Resend i historia wysyłek.",
+  en: "Every e-mail of House of Venus in three languages and three designs: live preview, a test to your inbox, the Resend connection and the send history.",
+  it: "Tutte le email di House of Venus in tre lingue e tre stili: anteprima dal vivo, test nella tua casella, collegamento a Resend e storico degli invii.",
 };
 
 export default async function AdminEmails({ params }: { params: Promise<{ locale: string }> }) {

@@ -101,7 +101,7 @@ Twoją decyzję zapisujemy w pliku hov_consent na 12 miesięcy, a anonimowy dow�
 
 - **Niezbędne**: logowanie, koszyk, język, motyw, zapis Twojej decyzji. Bez nich serwis nie działa, dlatego nie wymagają zgody.
 - **Preferencje**: pamiętamy Twój kraj, by od razu pokazać ceny w odpowiedniej walucie.
-- **Statystyki**: własne statystyki domu, bez Google i bez identyfikatora osoby; serwer zapisuje tylko dzienne sumy.
+- **Statystyki**: własne statystyki House of Venus, bez Google i bez identyfikatora osoby; serwer zapisuje tylko dzienne sumy.
 - **Treści zewnętrzne**: posty i filmy z Instagrama i TikToka. Ładują się dopiero po zgodzie; wtedy te serwisy zapisują własne pliki zgodnie ze swoimi zasadami.
 - **Marketing**: obecnie nie używamy plików reklamowych.
 
@@ -326,7 +326,7 @@ Dokładamy starań, by informacje były aktualne i poprawne. Treści astrologicz
 
 ## Gdzie używamy AI
 
-- **Raporty HOV** (astrologia, Matryca Wenus, numerologia, tarot i inne zamawiane raporty): tekst pisze model językowy na podstawie Twoich danych urodzenia i zasad pisania domu.
+- **Raporty HOV** (astrologia, Matryca Wenus, numerologia, tarot i inne zamawiane raporty): tekst pisze model językowy na podstawie Twoich danych urodzenia i zasad pisania House of Venus.
 - **Venus Mini i wyrocznia**: odpowiedzi na czacie pisze model językowy.
 - **Obrazy**: część zdjęć redakcyjnych, kart tarota, emblematów i banerów powstaje z pomocą modeli graficznych. Zdjęcia rzeczy na sprzedaż to prawdziwe zdjęcia ubrania.
 - **Pomoc w panelu**: zespół może używać AI do przygotowania opisów, tłumaczeń i tekstów, które przed publikacją sprawdza człowiek.

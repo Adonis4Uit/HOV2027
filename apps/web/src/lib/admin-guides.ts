@@ -118,7 +118,7 @@ export const GUIDES: Guide[] = [
     icon: "mail",
     href: "/admin/emails",
     title: { pl: "E-maile", en: "E-mails", it: "Email" },
-    intro: { pl: "Szablony w stylu domu do Supabase, newslettera i zamówień.", en: "House-style templates for Supabase, newsletter and orders.", it: "Modelli nello stile della casa per Supabase, newsletter e ordini." },
+    intro: { pl: "Szablony w stylu House of Venus do Supabase, newslettera i zamówień.", en: "House-style templates for Supabase, newsletter and orders.", it: "Modelli nello stile di House of Venus per Supabase, newsletter e ordini." },
     steps: {
       pl: ["E-maile: wybierz szablon, sprawdź podgląd w każdym języku i na telefonie.", "„Kopiuj HTML” i „Kopiuj temat”, potem wklej we wskazanym miejscu.", "Ustaw nadawcę SMTP (Brevo lub Resend) według instrukcji na stronie E-maile."],
       en: ["E-mails: pick a template, check the preview in each language and on the phone.", "“Copy HTML” and “Copy subject”, then paste where indicated.", "Set the SMTP sender (Brevo or Resend) following the steps on the E-mails page."],

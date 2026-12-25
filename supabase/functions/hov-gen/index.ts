@@ -114,7 +114,7 @@ type WriteOut = { ok: true; text: string; model: string; ms: number; cost: numbe
 
 async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string, housePol?: Partial<GenPolicy>, job?: { id: string; from: number; deadline: number; first?: number; modelWait?: number }, texts?: unknown) {
   const pol = productPolicy(normalizePolicy(housePol ?? {}), p.policy);
-  const know = pol.know.house && ai.brain?.on !== false && ai.brain?.knowledge?.trim() ? `\nAbout the house:\n${ai.brain.knowledge.trim().slice(0, 2000)}` : "";
+  const know = pol.know.house && ai.brain?.on !== false && ai.brain?.knowledge?.trim() ? `\nAbout House of Venus:\n${ai.brain.knowledge.trim().slice(0, 2000)}` : "";
   // Colours and fabrics of the person's Venus sign, as set in the dashboard.
   const vs = pol.know.house ? venusIn(o.input) : null;
   const guide = vs ? await venusGuide(vs) : "";
@@ -376,7 +376,7 @@ async function afterPass(o: Order, title: string, error: string, rec: Recovery, 
     await tellUser(o, "refunded", title, rec.mailUser).catch(() => {});
     await tellAdmins(o, "failed", title, rec, [...lines, "→ Venus Point restituiti in automatico."]).catch(() => {});
   } else if (kind === "money_due") {
-    await ev(o.id, jkind, "warn", "refund-due", { msg: "paid with money: refund to do by the house" });
+    await ev(o.id, jkind, "warn", "refund-due", { msg: "paid with money: refund to do by hand" });
     await tellUser(o, "refund_due", title, rec.mailUser).catch(() => {});
     await tellAdmins(o, "refund_due", title, rec, lines).catch(() => {});
   } else {
@@ -548,8 +548,8 @@ Deno.serve(async (req) => {
     // The buyer cannot jump the queue of automatic retries; the house can.
     if (o.status === "retry" && !staff && o.next_at && new Date(o.next_at).getTime() > Date.now()) return json({ ok: true, status: "retry" });
     if (o.status === "failed" && !staff) return json({ ok: false, error: "tries" });
-    if (again || staff) await ev(o.id, `gen:${o.product}`, "info", "admin", { msg: `the house asked to write again${body.model ? ` with ${String(body.model)}` : ""}` });
-    return json(await start(o, products, ai, gen, { only: staff && body.model ? String(body.model) : undefined, reason: again ? "the house asked again" : staff ? "the house" : "the buyer's page", reset: !!staff }));
+    if (again || staff) await ev(o.id, `gen:${o.product}`, "info", "admin", { msg: `asked again from the dashboard${body.model ? ` with ${String(body.model)}` : ""}` });
+    return json(await start(o, products, ai, gen, { only: staff && body.model ? String(body.model) : undefined, reason: again ? "asked again from the dashboard" : staff ? "the dashboard" : "the buyer's page", reset: !!staff }));
   }
 
   if (!staff) return json({ ok: false, error: "forbidden" }, 403);
@@ -560,20 +560,20 @@ Deno.serve(async (req) => {
     const kind = String(body.kind ?? "failed") as MailKind;
     if (!["retry", "refunded", "refund_due", "failed", "ready"].includes(kind)) return json({ ok: false, error: "kind" });
     await tellUser(o, kind, title, true);
-    await ev(o.id, `gen:${o.product}`, "info", "told-user", { msg: `the house sent «${kind}» to the buyer` });
+    await ev(o.id, `gen:${o.product}`, "info", "told-user", { msg: `sent from the dashboard: «${kind}» to the buyer` });
     return json({ ok: true });
   }
   if (body.op === "refund") {
     const { data: rf, error } = await user.rpc("gen_refund", { p_id: o.id, p_auto: false });
     if (error) return json({ ok: false, error: error.message });
     const kind = (rf as { kind?: string } | null)?.kind;
-    await ev(o.id, `gen:${o.product}`, "ok", "refund", { msg: `refund by the house (${kind})` });
+    await ev(o.id, `gen:${o.product}`, "ok", "refund", { msg: `refund from the dashboard (${kind})` });
     if (kind === "credits" || kind === "money") await tellUser(o, "refunded", title, true);
     return json({ ok: true, kind });
   }
   if (body.op === "resolve") {
     await db.from("gen_orders").update({ resolved_at: new Date().toISOString(), refund_due: body.refund === true ? false : undefined }).eq("id", o.id);
-    await ev(o.id, `gen:${o.product}`, "info", "resolved", { msg: "marked as handled by the house" });
+    await ev(o.id, `gen:${o.product}`, "info", "resolved", { msg: "marked as handled in the dashboard" });
     return json({ ok: true });
   }
   return json({ ok: false, error: "op" }, 400);

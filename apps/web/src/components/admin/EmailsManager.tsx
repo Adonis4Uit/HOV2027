@@ -23,7 +23,7 @@ const ACCOUNT_KINDS = new Set(GROUPS[0]!.kinds);
 const L = {
   pl: {
     keySaved: "Klucz jest zapisany i działa. Nie musisz wklejać go ponownie.", keyNew: "Wklej nowy klucz", cancel: "Anuluj", fAll: "Wszystkie", fSent: "Wysłane", fErr: "Błędy", fFind: "Szukaj adresu lub rodzaju…", shown: "Widoczne",
-    groups: { account: "Konto (Supabase Auth)", house: "Życie domu (automatyczne)", campaign: "Kampanie" },
+    groups: { account: "Konto (Supabase Auth)", house: "Życie House of Venus (automatyczne)", campaign: "Kampanie" },
     preview: "Podgląd", code: "Kod HTML", copy: "Kopiuj HTML", copied: "Skopiowano", download: "Pobierz .html", desktop: "Komputer", mobile: "Telefon", subject: "Temat", preheader: "Zajawka w skrzynce",
     design: "Wygląd", useHere: "Ustaw dla tego e-maila", useAll: "Ustaw dla wszystkich", current: "W użyciu", on: "Wysyłany", off: "Wyłączony", saved: "Zapisano",
     test: "Wyślij test do mnie", testSent: "Test wysłany na", testFail: "Test nie wyszedł",
@@ -49,7 +49,7 @@ const L = {
   },
   it: {
     keySaved: "La chiave è salvata e funziona. Non serve incollarla di nuovo.", keyNew: "Incolla una chiave nuova", cancel: "Annulla", fAll: "Tutte", fSent: "Inviate", fErr: "Errori", fFind: "Cerca un indirizzo o un tipo…", shown: "Visibili",
-    groups: { account: "Account (Supabase Auth)", house: "Vita della casa (automatiche)", campaign: "Campagne" },
+    groups: { account: "Account (Supabase Auth)", house: "Vita di House of Venus (automatiche)", campaign: "Campagne" },
     preview: "Anteprima", code: "Codice HTML", copy: "Copia HTML", copied: "Copiato", download: "Scarica .html", desktop: "Desktop", mobile: "Telefono", subject: "Oggetto", preheader: "Anteprima in casella",
     design: "Stile", useHere: "Usa per questa email", useAll: "Usa per tutte", current: "In uso", on: "Inviata", off: "Disattivata", saved: "Salvato",
     test: "Mandami un test", testSent: "Test inviato a", testFail: "Test non riuscito",

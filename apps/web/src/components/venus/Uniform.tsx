@@ -11,9 +11,9 @@ import { Garment } from "./Garment";
 import { type RoomData, RoomTop, useNames, usePick } from "./rooms";
 
 export function Uniform(d: RoomData) {
-  const t = useTranslations("Uniform"), [s, pick, mine] = usePick(), n = useNames(), line = lineOf(d.app), sets = uniformOf(s, d.traits[s].colours.slice(0, 6));
+  const t = useTranslations("Uniform"), [s, pick, mine, ready] = usePick(), n = useNames(), line = lineOf(d.app), sets = uniformOf(s, d.traits[s].colours.slice(0, 6));
   return (
-    <div className="space-y-14 md:space-y-20">
+    <div data-sign-wait={ready ? undefined : ""} className="space-y-14 md:space-y-20">
       <RoomTop title={t("title")} lead={t("lead")} d={d} sign={s} pick={pick} mine={mine} label={t("ring")} />
       <div aria-live="polite" className="space-y-14 md:space-y-20">
         <h2 className={H2}>{t("for", { sign: d.signsIn[s] })}</h2>

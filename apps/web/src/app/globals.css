@@ -1269,3 +1269,9 @@ html:has([data-app-skin="linen"]) { --hov-edge: #0C110B; }
 .hov-room-fan { animation: hov-room-fan .5s var(--hov-ease) backwards; }
 @keyframes hov-room-fan { from { opacity: 0; transform: translateY(70px); } }
 @media (prefers-reduced-motion: reduce) { .hov-room-fly, .hov-room-fan { animation: none; } }
+
+/* What depends on her own signs stays blank for the instant in which they are read: never the signs of an example first (N77). */
+html[data-knows] [data-sign-wait] { border-radius: 22px; background: color-mix(in srgb, currentColor 5%, transparent); animation: hov-wait 1.6s ease-in-out infinite alternate; }
+html[data-knows] [data-sign-wait] > * { visibility: hidden; }
+@keyframes hov-wait { to { background: color-mix(in srgb, currentColor 9%, transparent); } }
+@media (prefers-reduced-motion: reduce) { html[data-knows] [data-sign-wait] { animation: none; } }

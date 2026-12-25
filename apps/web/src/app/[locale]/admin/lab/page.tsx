@@ -10,9 +10,9 @@ import { getSettings } from "@/lib/settings";
 export const dynamic = "force-dynamic";
 
 const LEAD: Record<string, string> = {
-  it: "Gli esperimenti di stile della maison: ruota del guardaroba, tensione, decani, profumo, palette, suono, luce, story, oggi, date night, certificati, misure, caccia al tesoro, permuta, club e capsula di compleanno. Ognuno si accende e si spegne qui.",
-  en: "The house's styling experiments: wardrobe wheel, tension, decans, scent, palette, sound, light, story, today, date night, certificates, measures, treasure hunt, trade-in, club and birthday capsule. Each one is switched here.",
-  pl: "Stylowe eksperymenty domu: koło garderoby, napięcie, dekany, zapach, paleta, dźwięk, światło, story, dziś, randka, certyfikaty, wymiary, poszukiwania, wymiana, klub i kapsuła urodzinowa. Każdy włącza się tutaj.",
+  it: "Gli esperimenti di stile di House of Venus: ruota del guardaroba, tensione, decani, profumo, palette, suono, luce, story, oggi, date night, certificati, misure, caccia al tesoro, permuta, club e capsula di compleanno. Ognuno si accende e si spegne qui.",
+  en: "House of Venus's styling experiments: wardrobe wheel, tension, decans, scent, palette, sound, light, story, today, date night, certificates, measures, treasure hunt, trade-in, club and birthday capsule. Each one is switched here.",
+  pl: "Stylowe eksperymenty House of Venus: koło garderoby, napięcie, dekany, zapach, paleta, dźwięk, światło, story, dziś, randka, certyfikaty, wymiary, poszukiwania, wymiana, klub i kapsuła urodzinowa. Każdy włącza się tutaj.",
 };
 
 export default async function AdminLab({ params }: { params: Promise<{ locale: string }> }) {

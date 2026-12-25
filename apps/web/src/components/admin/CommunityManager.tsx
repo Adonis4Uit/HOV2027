@@ -28,7 +28,7 @@ const T = {
   approve: { pl: "Zatwierdź", en: "Approve", it: "Approva" },
   reject: { pl: "Odrzuć", en: "Reject", it: "Rifiuta" },
   feature: { pl: "Na stronie głównej", en: "On the home page", it: "In home" },
-  reply: { pl: "Odpowiedź domu", en: "The house's reply", it: "Risposta della maison" },
+  reply: { pl: "Odpowiedź House of Venus", en: "House of Venus's reply", it: "Risposta di House of Venus" },
   save: { pl: "Zapisz", en: "Save", it: "Salva" },
   del: { pl: "Usuń", en: "Delete", it: "Elimina" },
   samples: { pl: "Przykładowe opinie (widoczne tylko dla zespołu)", en: "Sample reviews (visible to the team only)", it: "Recensioni di esempio (visibili solo al team)" },

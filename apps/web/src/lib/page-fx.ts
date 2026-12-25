@@ -58,7 +58,7 @@ export const FX_NAMES: { [G in FxGroup]: Record<(typeof FX_LISTS)[G][number], [L
     silk: [l("Jedwab", "Silk", "Velo di seta"), l("Jedwab przesuwa się po ekranie od dołu do góry", "A silk cloth crosses the screen from the bottom up", "Un telo di seta attraversa lo schermo dal basso verso l'alto")],
     iris: [l("Przesłona", "Iris", "Iride"), l("Koło zamyka się na Wenus i otwiera na nowej stronie", "A circle closes on Venus and opens on the new page", "Un cerchio si chiude su Venere e si riapre sulla pagina nuova")],
     moon: [l("Fazy Księżyca", "Phases of the Moon", "Fasi della Luna"), l("Księżyc przechodzi od nowiu do pełni", "The Moon goes from new to full", "La Luna passa da nuova a piena")],
-    card: [l("Karta tarota", "Tarot card", "Carta dei tarocchi"), l("Karta domu obraca się na środku", "A card of the house turns in the middle", "Una carta della casa gira al centro")],
+    card: [l("Karta tarota", "Tarot card", "Carta dei tarocchi"), l("Karta House of Venus obraca się na środku", "A card of House of Venus turns in the middle", "Una carta di House of Venus gira al centro")],
     doors: [l("Drzwi butiku", "Boutique doors", "Porte della boutique"), l("Dwoje drzwi ze złotymi ramami", "Two doors with golden frames", "Due ante con le cornici d'oro")],
     thread: [l("Złota nić", "Gold thread", "Filo d'oro"), l("Igła wyszywa znak Wenus", "A needle embroiders the Venus sign", "Un ago ricama il simbolo di Venere")],
     none: [l("Brak", "None", "Nessuno"), l("Tylko złota linia u góry", "Only the golden line at the top", "Solo la linea dorata in alto")],

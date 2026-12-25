@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { WHERE_UI } from "@/lib/text-kind";
 import type { Area, Lg, TextHit } from "@/lib/text-search";
 
 const LANGS: Lg[] = ["pl", "en", "it"], AREAS: Area[] = ["site", "panel", "content", "reports"], ICON: Record<Area, IconName> = { site: "globe", panel: "dashboard", content: "journal", reports: "reading" };
@@ -30,7 +31,7 @@ export function TextSearch({ lang, start = "" }: { lang: string; start?: string 
     const id = window.setTimeout(async () => {
       setState("busy");
       try {
-        const r = await fetch(`/api/admin/textsearch?${new URLSearchParams({ q: s, a: areas.join(","), l: langs.join(","), ...(exact ? { x: "1" } : {}), ...(big ? { n: "300" } : {}) })}`, { signal: c.signal, cache: "no-store" });
+        const r = await fetch(`/api/admin/textsearch?${new URLSearchParams({ q: s, ui: lang, a: areas.join(","), l: langs.join(","), ...(exact ? { x: "1" } : {}), ...(big ? { n: "300" } : {}) })}`, { signal: c.signal, cache: "no-store" });
         if (!r.ok) throw new Error();
         setRes(await r.json()); setState("");
       } catch { if (!c.signal.aborted) setState("err"); }
@@ -59,6 +60,7 @@ export function TextSearch({ lang, start = "" }: { lang: string; start?: string 
                 <li key={`${h.key}${i}`} className="min-w-0 rounded-xl border border-black/[0.08] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">
                   <p className="text-[15px] leading-relaxed [overflow-wrap:anywhere]"><Mark s={h.text} q={s} x={exact} /></p>
                   <p className="mt-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-black/50 dark:text-white/50">{h.lang && <span className="rounded bg-[#B08D57]/20 px-1.5 py-0.5 font-mono text-[11px] text-black/80 uppercase dark:text-white/80">{h.lang}</span>}<span className="min-w-0 font-mono text-[11px] [overflow-wrap:anywhere]">{h.title}</span>{h.edited && <span>{t.edited}</span>}</p>
+                  {h.part && <p className="mt-1 text-[13px] leading-snug text-black/70 [overflow-wrap:anywhere] dark:text-white/70">({WHERE_UI[(lang in WHERE_UI ? lang : "en") as Lg].part} {h.part})</p>}
                   {others.length > 0 && <details className="mt-2"><summary className="cursor-pointer text-sm text-black/60 dark:text-white/60">{t.also}</summary><dl className="mt-2 space-y-1.5 text-sm">{others.map((l) => <div key={l} className="flex gap-2.5"><dt className="font-mono text-[11px] leading-5 uppercase opacity-60">{l}</dt><dd className="min-w-0 [overflow-wrap:anywhere]">{h.also![l]}</dd></div>)}</dl></details>}
                   <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
                     {h.edit && <Link href={h.edit} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#17151A] px-4 text-white dark:bg-[#C6A15B] dark:text-black"><Icon name="edit" className="h-4 w-4" /> {t.edit}</Link>}

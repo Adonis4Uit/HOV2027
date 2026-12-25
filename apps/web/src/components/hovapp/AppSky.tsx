@@ -46,7 +46,7 @@ export function AppSky() {
   // A tab with nothing switched on in it is not shown.
   const has: Record<Tab, boolean> = { clock: clock || dome, venus: venusStar, mine: window3d || balls || roomsOn, stars, glass, seasons, retro, game: boardOn || memory };
   const tabs = TABS.filter((k) => has[k]);
-  const { chart } = useMyChart();
+  const { chart, ready } = useMyChart();
   const [picked, setTab] = useState<Tab>("clock"), tab = has[picked] ? picked : (tabs[0] ?? "clock");
   // The sky is read on the phone after the page opens: the saved page may be days old.
   const [now, setNow] = useState<Date | null>(null);
@@ -59,7 +59,7 @@ export function AppSky() {
   const rooms = tab === "mine" ? HOUSES.map((n) => { const s = from ? signOfHouse(from, n) : naturalSign(n); return { n, name: th(`h.${n}.name` as "h.1.name"), tag: th(`h.${n}.tag` as "h.1.tag"), sign: signs[s] ?? s, colour: PALETTES[s][1], mine: asc ? who(PLANETS.filter((p) => mine?.[p]?.sign === s)) : [], now: who(visitors(s).map((x) => x.slug)) }; }) : [];
   const star = mine?.venus?.sign ?? "libra";
   return (
-    <div className="space-y-5">
+    <div data-sign-wait={ready ? undefined : ""} className="space-y-5">
       <div role="tablist" aria-label={t("title")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {tabs.map((k) => <button key={k} type="button" role="tab" aria-selected={k === tab} onClick={() => setTab(k)} className={cn("min-h-11 shrink-0 rounded-full border px-4 text-[14px] transition-colors", k === tab ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[#120C10]" : "border-white/20")}>{t(`tab.${k}`)}</button>)}
       </div>

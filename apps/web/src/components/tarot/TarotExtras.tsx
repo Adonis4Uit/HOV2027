@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { useAuth } from "@/components/auth/AuthProvider";
+import { useMyChart } from "@/components/hovapp/useMyChart";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { CardSheet } from "@/components/matrix/ArcanaRibbon";
@@ -139,20 +139,18 @@ export function ArcanaGrid() {
 export function CardOfWeek({ signs }: { signs: Record<string, string> }) {
   const t = useTranslations("CardOfWeek");
   const { arcanum } = useOracle();
-  const { profile } = useAuth();
   const lang = pickLang(useLocale());
-  const [sign, setSign] = useState<Sign>("libra");
+  const { chart, ready } = useMyChart(), [chosen, setSign] = useState<Sign | null>(null), sign: Sign = chosen ?? chart?.venus.sign ?? "libra";
   const [week, setWeek] = useState(0);
   useEffect(() => {
     const d = new Date();
     const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
     setWeek(Math.floor(monday.getTime() / 604_800_000));
-    if (profile?.venus_sign && (SIGNS as readonly string[]).includes(profile.venus_sign)) setSign(profile.venus_sign as Sign);
-  }, [profile?.venus_sign]);
+  }, []);
   const n = ((week * 7 + SIGNS.indexOf(sign) * 5) % 22) + 1;
   const a = arcanum(n);
   return (
-    <div className="grid items-center gap-10 rounded-3xl border border-hairline p-7 md:grid-cols-[minmax(0,1fr)_260px] md:p-12">
+    <div data-sign-wait={ready ? undefined : ""} className="grid items-center gap-10 rounded-3xl border border-hairline p-7 md:grid-cols-[minmax(0,1fr)_260px] md:p-12">
       <div className="min-w-0">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
         <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] leading-[0.95]">{t("title")}</h2>

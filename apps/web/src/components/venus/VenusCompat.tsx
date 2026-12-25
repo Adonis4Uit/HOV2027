@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
-import { useAuth } from "@/components/auth/AuthProvider";
+import { useState } from "react";
+import { useMyChart } from "@/components/hovapp/useMyChart";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -21,12 +21,8 @@ export function harmony(a: Sign, b: Sign) {
 /** Two Venus signs side by side: how their tastes meet, and how to dress the pair. */
 export function VenusCompat({ signs, cover, extra }: { signs: Record<string, string>; cover?: string; /** Something more under the result for the chosen pair (the couple styling). */ extra?: (a: Sign, b: Sign) => React.ReactNode }) {
   const t = useTranslations("VenusCompat");
-  const { profile } = useAuth();
-  const [a, setA] = useState<Sign>("libra");
+  const { chart, ready } = useMyChart(), own = chart?.venus.sign, [chosen, setA] = useState<Sign | null>(null), a: Sign = chosen ?? own ?? "libra";
   const [b, setB] = useState<Sign>("aries");
-  useEffect(() => {
-    if (profile?.venus_sign && (SIGNS as readonly string[]).includes(profile.venus_sign)) setA(profile.venus_sign as Sign);
-  }, [profile?.venus_sign]);
   const h = harmony(a, b);
   const pick = (v: Sign, set: (s: Sign) => void, label: string) => (
     <div>
@@ -42,7 +38,7 @@ export function VenusCompat({ signs, cover, extra }: { signs: Record<string, str
     </div>
   );
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-hairline">
+    <div data-sign-wait={ready ? undefined : ""} className="relative overflow-hidden rounded-3xl border border-hairline">
       {cover && <Image src={cover} alt="" fill sizes="100vw" className="object-cover opacity-15" />}
       <div className="relative grid gap-10 p-7 md:p-12 lg:grid-cols-[1fr_1fr]">
         <div>

@@ -174,7 +174,7 @@ async function houseLine(): Promise<string> {
   const b = (await aiCfg()).brain ?? {};
   if (b.on === false || b.places?.vision === "pure") return "";
   const k = (b.knowledge ?? "").trim();
-  return `Context: you work for House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus sign, with an app (HOV APP) for members.${k ? `\nMore about the house:\n${k.slice(0, 2500)}` : ""}\n\n`;
+  return `Context: you work for House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus sign, with an app (HOV APP) for members.${k ? `\nMore about House of Venus:\n${k.slice(0, 2500)}` : ""}\n\n`;
 }
 
 async function settings(): Promise<Cfg> {

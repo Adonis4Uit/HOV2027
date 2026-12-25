@@ -19,7 +19,7 @@ type Show = { wheel: boolean; tension: boolean; decans: boolean };
 export function WardrobeWheel({ signs, cats, shop, show }: { signs: Record<string, string>; cats: Record<string, string>; shop: boolean; show: Show }) {
   const t = useTranslations("Lab");
   const ts = useTranslations("Style");
-  const { pts, set, hasChart } = useLabChart();
+  const { pts, set, ready, hasChart } = useLabChart();
   const [sel, setSel] = useState<WheelKey>("venus");
   const signOf = (k: WheelKey): Sign => (k === "ascendant" ? (pts.ascendant ?? pts.venus) : pts[k]);
   const w = WHEEL.find((x) => x.key === sel)!;
@@ -48,7 +48,7 @@ export function WardrobeWheel({ signs, cats, shop, show }: { signs: Record<strin
   );
 
   return (
-    <div className="space-y-20">
+    <div data-sign-wait={ready ? undefined : ""} className="space-y-20">
       {show.wheel && (
         <section id="wheel" className="grid items-center gap-10 lg:grid-cols-[minmax(0,420px)_1fr]">
           <div>

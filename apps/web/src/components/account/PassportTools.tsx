@@ -42,6 +42,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
 
   useEffect(() => {
     if (!va || !vb) return;
+    let off = false;
     setPieces(null);
     supabaseBrowser()
       .from("products")
@@ -51,8 +52,9 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
       .limit(24)
       .then(({ data }) => {
         const list = ((data ?? []) as Piece[]).sort((x, y) => Number((y.venus ?? []).includes(va) && (y.venus ?? []).includes(vb)) - Number((x.venus ?? []).includes(va) && (x.venus ?? []).includes(vb)));
-        setPieces(list.slice(0, 6));
+        if (!off) setPieces(list.slice(0, 6));
       });
+    return () => { off = true; };
   }, [va, vb]);
 
   const birthdays = useMemo(

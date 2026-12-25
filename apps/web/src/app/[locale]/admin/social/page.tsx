@@ -11,9 +11,9 @@ import { getSettings } from "@/lib/settings";
 import { getSocialSettings, type SocialPost } from "@/lib/social";
 
 const LEAD: Record<string, string> = {
-  pl: "Instagram i TikTok domu: linki do profili, posty pokazywane na stronie /social i w pasie na stronie głównej, synchronizacja z Instagramem.",
-  en: "The house's Instagram and TikTok: profile links, the posts shown on /social and in the home band, and the Instagram sync.",
-  it: "Instagram e TikTok della maison: link dei profili, i post mostrati su /social e nella fascia della home, la sincronizzazione con Instagram.",
+  pl: "Instagram i TikTok House of Venus: linki do profili, posty pokazywane na stronie /social i w pasie na stronie głównej, synchronizacja z Instagramem.",
+  en: "House of Venus's Instagram and TikTok: profile links, the posts shown on /social and in the home band, and the Instagram sync.",
+  it: "Instagram e TikTok di House of Venus: link dei profili, i post mostrati su /social e nella fascia della home, la sincronizzazione con Instagram.",
 };
 
 export default async function AdminSocial({ params }: { params: Promise<{ locale: string }> }) {

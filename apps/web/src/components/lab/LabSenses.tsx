@@ -2,7 +2,7 @@
 import { NumInput } from "@/components/ui/NumInput";
 import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ELEMENT_OF, type Element, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -21,10 +21,10 @@ const dist = (a: string, b: string) => { const p = rgb(a), q = rgb(b); return Ma
 /** Olfactory astrology: the perfume pyramid of a Venus sign, and the note each vintage fabric wears like. */
 export function ScentBar({ signs }: { signs: Record<string, string> }) {
   const t = useTranslations("Lab");
-  const { pts } = useLabChart();
+  const { pts, ready } = useLabChart();
   const notes = SCENT[pts.venus];
   return (
-    <section id="scent" className="grid gap-10 lg:grid-cols-2">
+    <section id="scent" data-sign-wait={ready ? undefined : ""} className="grid gap-10 lg:grid-cols-2">
       <div>
         <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("scent.kicker")}</p>
         <h2 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.98]">{t("scent.title", { sign: signs[pts.venus]! })}</h2>
@@ -68,7 +68,7 @@ export function FabricScent({ fabric }: { fabric: string | null | undefined }) {
 /** Astro-armocromia: the colour season of the face (from the self scan, or chosen) met with the element of Venus. */
 export function AstroPalette({ signs, shop }: { signs: Record<string, string>; shop: boolean }) {
   const t = useTranslations("Lab");
-  const { pts } = useLabChart();
+  const { pts, ready } = useLabChart();
   const { user } = useAuth();
   const [season, setSeason] = useState<Season>("autumn");
   const [scanned, setScanned] = useState(false);
@@ -84,7 +84,7 @@ export function AstroPalette({ signs, shop }: { signs: Record<string, string>; s
   const clash = venus.filter((v) => pal.avoid.some((a) => dist(a, v) < 90));
   const el = ELEMENT_OF[pts.venus];
   return (
-    <section id="palette" className="rounded-[28px] bg-[#170b16] p-7 text-[#F3ECE0] md:p-12">
+    <section id="palette" data-sign-wait={ready ? undefined : ""} className="rounded-[28px] bg-[#170b16] p-7 text-[#F3ECE0] md:p-12">
       <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{t("palette.kicker")}</p>
       <h2 className="mt-3 max-w-2xl font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.98]">{t("palette.title", { season: t(`palette.season.${season}`), sign: signs[pts.venus]! })}</h2>
       <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -119,12 +119,12 @@ export function AstroPalette({ signs, shop }: { signs: Record<string, string>; s
 /** A small generated atmosphere for the element of Venus: nothing is downloaded, the browser plays it. */
 export function ElementSound({ signs }: { signs: Record<string, string> }) {
   const t = useTranslations("Lab");
-  const { pts } = useLabChart();
+  const { pts, ready } = useLabChart();
   const [el, setEl] = useState<Element>(ELEMENT_OF[pts.venus]);
   const [on, setOn] = useState(false);
   const [vol, setVol] = useState(0.5);
   const audio = useRef<{ ctx: AudioContext; out: GainNode; stop: () => void } | null>(null);
-  useEffect(() => setEl(ELEMENT_OF[pts.venus]), [pts.venus]);
+  useLayoutEffect(() => setEl(ELEMENT_OF[pts.venus]), [pts.venus]);
   const stop = () => {
     const a = audio.current;
     if (!a) return;
@@ -199,7 +199,7 @@ export function ElementSound({ signs }: { signs: Record<string, string> }) {
     if (on) start(e);
   };
   return (
-    <section id="sound" className="relative overflow-hidden rounded-[28px] border border-hairline p-7 md:p-12">
+    <section id="sound" data-sign-wait={ready ? undefined : ""} className="relative overflow-hidden rounded-[28px] border border-hairline p-7 md:p-12">
       <div aria-hidden className="absolute inset-0 opacity-20 transition-colors duration-1000" style={{ background: `radial-gradient(80% 120% at 85% 20%, ${SOUND[el].colour}, transparent 65%)` }} />
       <div className="relative grid items-center gap-8 md:grid-cols-[auto_1fr]">
         <button type="button" onClick={toggle} aria-pressed={on} aria-label={on ? t("sound.stop") : t("sound.play")} className="relative mx-auto flex h-32 w-32 items-center justify-center rounded-full border border-gold text-gold transition hover:scale-105">

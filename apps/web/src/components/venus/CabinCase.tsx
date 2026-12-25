@@ -13,12 +13,12 @@ import { type RoomData, RoomTop, useNames, usePick } from "./rooms";
 
 const KEY = "hov.cabin.v1";
 export function CabinCase({ suitcase, ...d }: RoomData & { suitcase?: boolean }) {
-  const t = useTranslations("CabinCase"), n = useNames(), [s, pick, mine] = usePick(), line = lineOf(d.app), eight = cabinOf(s, d.traits[s].colours.slice(0, 6)), shoes = eight[7]!, [done, setDone] = useState<string[]>([]);
+  const t = useTranslations("CabinCase"), n = useNames(), [s, pick, mine, ready] = usePick(), line = lineOf(d.app), eight = cabinOf(s, d.traits[s].colours.slice(0, 6)), shoes = eight[7]!, [done, setDone] = useState<string[]>([]);
   useEffect(() => { try { const v = JSON.parse(localStorage.getItem(KEY) ?? "null") as { s: string; done: string[] } | null; setDone(v?.s === s ? v.done : []); } catch { setDone([]); } }, [s]);
   const flip = (id: string) => setDone((x) => { const next = x.includes(id) ? x.filter((y) => y !== id) : [...x, id]; try { localStorage.setItem(KEY, JSON.stringify({ s, done: next })); } catch { /* storage blocked */ } return next; });
   const count = eight.filter((p) => done.includes(p.id)).length;
   return (
-    <div className="space-y-14 md:space-y-20">
+    <div data-sign-wait={ready ? undefined : ""} className="space-y-14 md:space-y-20">
       <RoomTop title={t("title")} lead={t("lead")} d={d} sign={s} pick={pick} mine={mine} label={t("ring")} />
       <section>
         <h2 className={H2}>{t("for", { sign: d.signsIn[s] })}</h2><p className="mt-4 max-w-2xl text-[18px] leading-relaxed">{t(`s.${s}.case`)}</p>

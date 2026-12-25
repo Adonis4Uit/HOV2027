@@ -1,7 +1,7 @@
 "use client";
 // 3D idea 66 (23/12): bowls of pigment around a mortar. A tap adds a spoon; the powders mix as real colours do (they darken, they do not turn grey).
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type * as T from "three";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useMyChart } from "@/components/hovapp/useMyChart";
@@ -27,9 +27,9 @@ function mate(h: string): string[] {
 
 export function Pigments() {
   const t = useTranslations("Pigments"), ts = useTranslations("Signs");
-  const { chart } = useMyChart();
+  const { chart, ready } = useMyChart();
   const [sign, setSign] = useState<Sign>("libra"), [mine, setMine] = useState(false), [n, setN] = useState([0, 0, 0, 0, 0, 0]), [off, setOff] = useState(false);
-  useEffect(() => { if (chart && !mine) setSign(chart.venus.sign); }, [chart, mine]);
+  useLayoutEffect(() => { if (chart && !mine) setSign(chart.venus.sign); }, [chart, mine]);
   const list = [...PALETTES[sign], ...EXTRA].slice(0, 6) as string[], total = n.reduce((a, b) => a + b, 0), out = blend(list, n);
   const add = (i: number) => setN((v) => (v.reduce((a, b) => a + b, 0) >= 12 ? v : v.map((x, k) => (k === i ? x + 1 : x))));
   const near = out ? (SIGNS as readonly Sign[]).flatMap((s) => PALETTES[s].map((c) => ({ s, c, d: gap(c, out) }))).sort((a, b) => a.d - b.d)[0]! : null;
@@ -79,7 +79,7 @@ export function Pigments() {
   };
   const pill = "min-h-11 rounded-full border border-ink/40 px-5 text-[14px] disabled:opacity-40";
   return (
-    <div className="overflow-hidden rounded-[22px] border border-hairline">
+    <div data-sign-wait={ready ? undefined : ""} className="overflow-hidden rounded-[22px] border border-hairline">
       <div className="grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         {!off && <div ref={box} role="img" aria-label={t("title")} className="h-[360px] bg-[radial-gradient(80%_80%_at_50%_30%,#f3e9da,#c9b79f)] md:h-auto md:min-h-[540px]" />}
         <div className="p-6 md:p-10">

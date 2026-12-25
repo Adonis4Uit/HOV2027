@@ -12,5 +12,5 @@ export async function GET(req: Request) {
   const p = new URL(req.url).searchParams, q = (p.get("q") ?? "").trim().slice(0, 200);
   const areas = AREAS.filter((k) => (p.get("a") ?? AREAS.join(",")).split(",").includes(k)), langs = LANGS.filter((k) => (p.get("l") ?? LANGS.join(",")).split(",").includes(k));
   if (q.length < 2) return Response.json({ hits: [], total: { site: 0, panel: 0, content: 0, reports: 0 } });
-  return Response.json(await textSearch(supabase, { q, areas, langs: langs.length ? langs : LANGS, exact: p.get("x") === "1", role, limit: Math.min(300, Number(p.get("n")) || 60) }), { headers: { "Cache-Control": "no-store" } });
+  return Response.json(await textSearch(supabase, { q, areas, langs: langs.length ? langs : LANGS, exact: p.get("x") === "1", role, ui: LANGS.find((k) => k === p.get("ui")), limit: Math.min(300, Number(p.get("n")) || 60) }), { headers: { "Cache-Control": "no-store" } });
 }

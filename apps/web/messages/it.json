@@ -56,7 +56,7 @@
     "oracleTools": "Strumenti dell'oracolo",
     "grpOracle": "Astrologia e oracolo",
     "grpBoutique": "Boutique",
-    "grpHouse": "Casa e comunità",
+    "grpHouse": "House of Venus e comunità",
     "grpMore": "Altro",
     "moreBelow": "Scorri, c’è altro",
     "back": "Indietro",
@@ -97,7 +97,7 @@
       "line1": "Il Sole è chi sei.",
       "line2": "La tua Venere",
       "line3": "è ciò che ami indossare.",
-      "lead": "Ogni pezzo della House è unico, scelto a mano dagli archivi di tutta Europa e letto secondo il cielo della tua nascita.",
+      "lead": "Ogni pezzo di House of Venus è unico, scelto a mano dagli archivi di tutta Europa e letto secondo il cielo della tua nascita.",
       "cyclerPrefix": "La tua Venere in",
       "cyclerCta": "Apri il guardaroba"
     },
@@ -122,7 +122,7 @@
     "passport": {
       "kicker": "Passaporto di Venere",
       "title": "Il tuo tema, su misura.",
-      "lead": "Data, ora e città di nascita. In pochi secondi calcoliamo Venere, Ascendente, Sole e Luna, e tutta la House si riorganizza intorno a te.",
+      "lead": "Data, ora e città di nascita. In pochi secondi calcoliamo Venere, Ascendente, Sole e Luna, e tutta House of Venus si riorganizza intorno a te.",
       "cta": "Crea il mio Passaporto di Venere",
       "rows": {
         "venus": "Venere",
@@ -225,7 +225,7 @@
     "sold": "The Sold Archive",
     "drops": "Transit Drops",
     "gift": "Venus Gift Finder",
-    "house": "La House",
+    "house": "House of Venus",
     "guide": "Guida a Venere",
     "journal": "Journal",
     "sourcing": "Astro-Sourcing",
@@ -520,7 +520,7 @@
       "shipping": "Spedizioni e resi",
       "shippingText": "Consegna assicurata in Polonia e UE in 2–5 giorni, in confezione regalo. Resi entro 14 giorni.",
       "authenticity": "Autenticità",
-      "authenticityText": "Controllato e datato dalla maison. Ogni capo arriva con la sua scheda d'archivio.",
+      "authenticityText": "Controllato e datato da House of Venus. Ogni capo arriva con la sua scheda d'archivio.",
       "related": "Anche per Venere in {sign}",
       "back": "Torna alla boutique",
       "photosSoon": "Foto in arrivo",
@@ -713,7 +713,7 @@
     "calendarTitle": "I prossimi ingressi di Venere",
     "calendarLead": "Ogni volta che Venere cambia segno il guardaroba cambia umore. Ecco cosa arriva e cosa indossare.",
     "wear": "Indossa",
-    "guidesKicker": "Guide della casa",
+    "guidesKicker": "Le guide di House of Venus",
     "guidesTitle": "Tutto quello che serve sapere",
     "glossaryTitle": "Glossario A–Z",
     "glossaryLead": "Le parole della couture e del cielo, in parole semplici.",
@@ -875,7 +875,7 @@
     "wait": "Un momento…",
     "signIn": "Accedi",
     "createAccount": "Crea account",
-    "noAccount": "Prima volta nella maison?",
+    "noAccount": "Prima volta su House of Venus?",
     "haveAccount": "Hai già un account?",
     "passwordHint": "Almeno 8 caratteri.",
     "newsletter": "Mandami le lettere di Venere: nuovi capi 1 of 1, drop e la previsione della mia Venere.",
@@ -899,7 +899,7 @@
       "lead": "Ordini, profilo astrale, letture e capi salvati, tutto in un posto."
     },
     "register": {
-      "kicker": "Entra nella maison",
+      "kicker": "Entra in House of Venus",
       "title": "Crea il tuo account",
       "lead": "Salva il tuo tema, segui gli ordini e sblocca le letture approfondite di Venere, Matrice e numeri."
     },
@@ -1109,7 +1109,7 @@
         "none": "Preferisco non dirlo"
       },
       "venusAlerts": "Avvisi Venus match",
-      "venusAlertsHint": "Un'email quando entra in casa un capo 1 of 1 per la tua Venere. Di rado, una per capo.",
+      "venusAlertsHint": "Un'email quando arriva da House of Venus un capo 1 of 1 per la tua Venere. Di rado, una per capo.",
       "notify": "Notifiche sul sito",
       "notifyKinds": {
         "order": "I miei ordini",
@@ -1260,7 +1260,7 @@
       "postcode": "CAP",
       "city": "Città",
       "country": "Paese",
-      "notes": "Note per noi (facoltative)"
+      "notes": "Note per House of Venus (facoltative)"
     },
     "errors": {
       "auth": "Accedi di nuovo.",
@@ -1489,7 +1489,7 @@
       },
       "cards": {
         "title": "I nostri Tarocchi di Venere",
-        "text": "I 22 Arcani Maggiori ridisegnati dalla maison come figurini di moda. Ogni carta ha uno stile, un'ombra e una palette, così ogni punto della matrice diventa un modo di vestire."
+        "text": "I 22 Arcani Maggiori ridisegnati da House of Venus come figurini di moda. Ogni carta ha uno stile, un'ombra e una palette, così ogni punto della matrice diventa un modo di vestire."
       },
       "deep": {
         "title": "La lettura approfondita",
@@ -1500,7 +1500,7 @@
     "linesTitle": "Sette linee del destino, un solo guardaroba",
     "linesLead": "La matrice legge la data di nascita come sette linee: cosa sei qui per imparare, padroneggiare, donare. Ognuna ha la sua chiave di stile.",
     "linesCta": "Ordina la lettura completa della matrice",
-    "linesNote": "I tuoi arcani personali per ogni linea, scritti dalla maison e consegnati nel tuo account.",
+    "linesNote": "I tuoi arcani personali per ogni linea, scritti da House of Venus e consegnati nel tuo account.",
     "pairCta": "Due date, un guardaroba",
     "ribbon": {
       "open": "Apri",
@@ -1521,7 +1521,7 @@
       "title": "La tua Matrice in otto capitoli",
       "lead": "Il diagramma è la mappa; queste sono le pagine. Chi sei, i tuoi talenti e il tuo anno sono aperti a tutti. Amore, denaro, la coda karmica, le linee di famiglia e i sette scopi appartengono alla lettura scritta.",
       "lockedTitle": "Questo capitolo fa parte della lettura scritta",
-      "lockedText": "La maison legge per te i capitoli chiusi: ogni punto con il suo arcano, la sua ombra e ciò che ti chiede di indossare. Puoi aprirli anche nella HOV APP con i Venus Point o con Premium.",
+      "lockedText": "House of Venus legge per te i capitoli chiusi: ogni punto con il suo arcano, la sua ombra e ciò che ti chiede di indossare. Puoi aprirli anche nella HOV APP con i Venus Point o con Premium.",
       "reading": "Ordina la lettura",
       "app": "Apri nella HOV APP"
     },
@@ -1679,10 +1679,10 @@
   },
   "Astrology": {
     "metaTitle": "Astrologia · House of Venus",
-    "kicker": "L'astrologia della casa",
+    "kicker": "L'astrologia di House of Venus",
     "title1": "Il cielo,",
     "title2": "cucito su misura.",
-    "lead": "La tua Venere, il tema natale, la Matrice del destino, le carte e i numeri: tutti gli strumenti della casa in un solo posto, letti come un guardaroba.",
+    "lead": "La tua Venere, il tema natale, la Matrice del destino, le carte e i numeri: tutti gli strumenti di House of Venus in un solo posto, letti come un guardaroba.",
     "ctaPassport": "Crea il mio Passaporto di Venere",
     "ctaSky": "Il cielo di stasera",
     "skyKicker": "Dal vivo · aggiornato ogni ora",
@@ -1737,7 +1737,7 @@
       },
       "tarot": {
         "title": "Il tavolo dei tarocchi",
-        "text": "Estrai le carte dei mazzi della casa e leggile per lo stile."
+        "text": "Estrai le carte dei mazzi di House of Venus e leggile per lo stile."
       },
       "numerology": {
         "title": "Numerologia",
@@ -1783,7 +1783,7 @@
   },
   "Maintenance": {
     "title": "House of Venus · Torniamo presto",
-    "lead": "Stiamo riordinando il guardaroba. La casa riapre prestissimo.",
+    "lead": "Stiamo riordinando il guardaroba. House of Venus riapre prestissimo.",
     "strip": "Manutenzione attiva: chi visita vede la pagina di chiusura",
     "staff": "Accesso team",
     "manage": "Disattiva",
@@ -1797,8 +1797,8 @@
   },
   "About": {
     "metaTitle": "Chi siamo · House of Venus",
-    "kicker": "La casa",
-    "title1": "Una casa",
+    "kicker": "House of Venus",
+    "title1": "House of Venus",
     "title2": "per ogni Venere.",
     "lead": "House of Venus è una boutique di vintage e couture in pezzi unici a Varsavia, dove ogni capo è scelto secondo il pianeta che governa il tuo gusto.",
     "storyKicker": "La nostra storia",
@@ -1826,7 +1826,7 @@
       }
     ],
     "valuesKicker": "In cosa crediamo",
-    "valuesTitle": "Le regole della casa",
+    "valuesTitle": "Le regole di House of Venus",
     "values": [
       {
         "title": "Pezzo unico",
@@ -1884,7 +1884,7 @@
       }
     ],
     "contactKicker": "Vieni a trovarci, scrivici",
-    "contactTitle": "La casa a Varsavia",
+    "contactTitle": "House of Venus a Varsavia",
     "contactLead": "Prove su appuntamento. Scrivici per un capo, una lettura o semplicemente per salutarci.",
     "shop": "Entra in boutique",
     "calc": "Trova la tua Venere",
@@ -2044,7 +2044,7 @@
     "heroKicker": "Beta · con IA",
     "heroTitle1": "Scansiona un capo,",
     "heroTitle2": "scopri la sua Venere.",
-    "heroLead": "Fotografa un capo che ami: leggiamo i suoi colori e ti diciamo a quale Venere parla, con i capi della casa in tono.",
+    "heroLead": "Fotografa un capo che ami: leggiamo i suoi colori e ti diciamo a quale Venere parla, con i capi di House of Venus in tono.",
     "kicker": "Scanner dei vestiti",
     "title": "Quale Venere è?",
     "lead": "Riempi l'inquadratura con il tessuto, alla luce del giorno. La foto la legge un'IA per trovare i colori veri del capo: non viene conservata.",
@@ -2055,7 +2055,7 @@
     "scanning": "Leggo i colori…",
     "palette": "La sua palette",
     "speaks": "Parla a",
-    "pieces": "Capi della casa nello stesso tono",
+    "pieces": "Capi di House of Venus nello stesso tono",
     "light": "Chiaro",
     "dark": "Scuro",
     "mid": "Mezzo tono",
@@ -2310,7 +2310,7 @@
   },
   "Blocked": {
     "title": "Account sospeso",
-    "lead": "Questo account è stato sospeso dalla casa. Ordini e letture per ora non sono disponibili.",
+    "lead": "Questo account è stato sospeso da House of Venus. Ordini e letture per ora non sono disponibili.",
     "contact": "Pensi che sia un errore? Scrivici:",
     "signOut": "Esci",
     "joined": "Account unito",
@@ -2500,7 +2500,7 @@
   "Social": {
     "metaTitle": "Social",
     "kicker": "Social · @houseofvenus.pl",
-    "title1": "La maison,",
+    "title1": "House of Venus,",
     "title2": "ogni giorno.",
     "lead": "I capi nuovi prima che arrivino nello shop, il cielo della settimana, il dietro le quinte da Varsavia. Seguici su Instagram e TikTok.",
     "follow": "Segui",
@@ -2514,12 +2514,12 @@
     "reel": "Reel",
     "carousel": "Galleria",
     "emptyTitle": "I primi post stanno arrivando.",
-    "emptyLead": "Segui la maison adesso e scopri in anteprima i nuovi capi.",
+    "emptyLead": "Segui House of Venus adesso e scopri in anteprima i nuovi capi.",
     "bandKicker": "Social",
     "bandTitle1": "Segui",
-    "bandTitle2": "la maison.",
+    "bandTitle2": "House of Venus.",
     "bandLead": "Le anteprime dei nostri ultimi post. Tocca per aprirli sul social.",
-    "tagTitle": "Indossi un capo della maison?",
+    "tagTitle": "Indossi un capo di House of Venus?",
     "tagLead": "Tagga @houseofvenus.pl su Instagram o TikTok: condividiamo volentieri i tuoi look.",
     "profiles": "I nostri profili",
     "liveTitle": "Il feed TikTok dal vivo",
@@ -2535,10 +2535,10 @@
     "igNote": "Caricato da Instagram solo quando premi il pulsante.",
     "igOpen": "Apri su Instagram",
     "igEmpty": "Aggiungi il link di un post in Admin › Social e comparirà qui, mostrato da Instagram.",
-    "igHouseTitle": "Instagram, dalla maison",
+    "igHouseTitle": "House of Venus su Instagram",
     "igHouseLead": "I nostri ultimi post Instagram, scelti da noi. Scorri e tocca per aprirli su Instagram.",
     "igView": "Apri",
-    "ttHouseTitle": "TikTok, dalla maison",
+    "ttHouseTitle": "House of Venus su TikTok",
     "ttHouseLead": "I nostri video, scelti da noi. Tocca: parte a schermo intero.",
     "ttOpen": "Apri TikTok"
   },
@@ -2582,7 +2582,7 @@
     }
   },
   "TarotGuide": {
-    "kicker": "Come legge la maison",
+    "kicker": "Come legge House of Venus",
     "title": "Tre stese, da un minuto a una serata",
     "lead": "I nostri mazzi contengono i 22 Arcani Maggiori. Fai una domanda chiara, mescola pensandoci e disponi le carte coperte prima di girarle.",
     "spreads": [
@@ -2642,7 +2642,7 @@
     "kicker": "Il Salotto · community",
     "title1": "Il Salotto",
     "title2": "di Venere.",
-    "lead": "Parla di Venere, vintage e cielo con la maison e chi ne fa parte: stanze, discussioni, pagine personali, bacheche e messaggi privati.",
+    "lead": "Parla di Venere, vintage e cielo con House of Venus e chi ne fa parte: stanze, discussioni, pagine personali, bacheche e messaggi privati.",
     "join": "Entra nel Salotto",
     "joinLead": "Scegli un nome e una foto: la tua pagina di Venere è pronta in un minuto.",
     "login": "Accedi per partecipare",
@@ -2691,7 +2691,7 @@
     "private": "Questa pagina è privata.",
     "you": "Tu",
     "edit_page": "Modifica la mia pagina",
-    "rules": "Regole della casa: gentilezza, niente spam, niente dati personali altrui. I moderatori possono nascondere o rimuovere i messaggi.",
+    "rules": "Regole di House of Venus: gentilezza, niente spam, niente dati personali altrui. I moderatori possono nascondere o rimuovere i messaggi.",
     "sayHello": "Presentati",
     "helloLead": "Nuova persona qui? Presentati: chi sei, la tua Venere, cosa ami indossare.",
     "sky": "Il tuo cielo",
@@ -2708,7 +2708,7 @@
     "lastIn": "Ultima",
     "search": "Cerca nel Salotto…",
     "emoji": "Emoji",
-    "emojiTip": "Scrivi :) :D <3 ;) e diventano emoji. Glifi della Casa: :venere: :luna: :leone: :tarocchi:…",
+    "emojiTip": "Scrivi :) :D <3 ;) e diventano emoji. Glifi di House of Venus: :venere: :luna: :leone: :tarocchi:…",
     "preview": "Anteprima",
     "needBody": "Scrivi prima qualche parola.",
     "needTitle": "Aggiungi un titolo.",
@@ -2769,13 +2769,13 @@
     "sample": "Esempio · la vede solo il team",
     "avg": "{n} su 5",
     "count": "{n} recensioni",
-    "reply": "Risponde la maison",
+    "reply": "Risponde House of Venus",
     "none": "Ancora nessuna recensione: scrivi la prima.",
     "login": "Accedi per lasciare una recensione",
     "bandKicker": "Recensioni",
-    "bandTitle": "Parole delle Veneri della maison",
+    "bandTitle": "Parole delle Veneri di House of Venus",
     "all": "Tutte le recensioni",
-    "house": "La maison",
+    "house": "House of Venus",
     "photoAdd": "Aggiungi una foto",
     "photoChange": "Cambia la foto",
     "photoHint": "Tu con questo capo (facoltativa, la controlliamo prima di pubblicarla).",
@@ -3243,7 +3243,7 @@
   "YesNo": {
     "kicker": "Sì o no",
     "title": "Chiedi alle carte",
-    "lead": "Tieni a mente una domanda, semplice. Pesca una carta: la casa la legge come sì, forse o no, con una parola per il tuo guardaroba.",
+    "lead": "Tieni a mente una domanda, semplice. Pesca una carta: House of Venus la legge come sì, forse o no, con una parola per il tuo guardaroba.",
     "ph": "La tua domanda (facoltativa)",
     "draw": "Pesca una carta",
     "again": "Pesca ancora",
@@ -3257,7 +3257,7 @@
   },
   "ArcanaGrid": {
     "kicker": "I 22 arcani",
-    "title": "Ogni carta della casa",
+    "title": "Tutte le carte di House of Venus",
     "ph": "Cerca una carta, una parola…",
     "none": "Nessuna carta corrisponde."
   },
@@ -3361,7 +3361,7 @@
     "tarot": "Tarocchi",
     "readings": "Letture",
     "gifts": "Regali",
-    "about": "La casa",
+    "about": "Chi è House of Venus",
     "profile": "Mio profilo astrale",
     "g": {
       "piece": "Capi",
@@ -3411,14 +3411,14 @@
   "Birthday": {
     "kicker": "Il tuo compleanno",
     "days": "giorni al compleanno · compi {age} anni",
-    "today": "Buon compleanno, da tutta la casa.",
+    "today": "Buon compleanno, da tutta House of Venus.",
     "solar": "Rivoluzione solare",
     "solarLead": "Il momento esatto in cui il Sole torna al punto della tua nascita: l'inizio del tuo anno astrologico.",
     "year": "L'arcano del {year}"
   },
   "AboutTimeline": {
     "kicker": "La storia finora",
-    "title": "Come è cresciuta la casa",
+    "title": "Come è cresciuta House of Venus",
     "steps": [
       {
         "y": "2026",
@@ -3735,7 +3735,7 @@
       },
       "fitting": {
         "title": "Il camerino 3D",
-        "text": "La tenda si apre su un manichino che indossa i capi della casa, e i tuoi. Giralo, cambia look, scatta la foto.",
+        "text": "La tenda si apre su un manichino che indossa i capi di House of Venus, e i tuoi. Giralo, cambia look, scatta la foto.",
         "open": "Entra"
       },
       "chooseTitle": "Cosa scansioniamo?",
@@ -3808,7 +3808,7 @@
       },
       "adminTitle": "Pannello admin HOV APP",
       "adminText": "Aspetto, skin, scanner e tutti i testi dell'app, sincronizzati con il sito.",
-      "lookReset": "Torna alla skin della casa",
+      "lookReset": "Torna alla skin di House of Venus",
       "mine": "Il mio account"
     },
     "bannerEyebrow": "L'app HOV",
@@ -4068,7 +4068,7 @@
       "error": "Non si è aperto. Riprova.",
       "balance": "Hai {n} Venus Point",
       "toCompat": "Venere con Venere",
-      "toReading": "La lettura scritta della casa",
+      "toReading": "La lettura scritta di House of Venus",
       "ch": {
         "self": {
           "title": "Chi sei",
@@ -4992,7 +4992,7 @@
         "off": "Lontano"
       },
       "why": {
-        "named": "scelto dalla casa per questo segno",
+        "named": "scelto da House of Venus per questo segno",
         "colour": "colore della sua palette",
         "fabric": "tessuto che ama",
         "neutral": "un neutro che sta a tutti",
@@ -5056,7 +5056,7 @@
   },
   "Extra": {
     "kicker": "Extra",
-    "title": "La maison, oltre il guardaroba.",
+    "title": "House of Venus, oltre il guardaroba.",
     "lead": "Gli strumenti che non trovi altrove: un manichino 3D che prova i capi, scanner che leggono un capo o i tuoi colori, e la HOV APP.",
     "open": "Apri",
     "fitting": {
@@ -5097,11 +5097,11 @@
     "salon": {
       "kicker": "Community",
       "title": "Il Salon",
-      "text": "Stanze, discussioni e membri della maison."
+      "text": "Stanze, discussioni e membri di House of Venus."
     },
     "zine": {
       "kicker": "Rivista",
-      "title": "La zine della maison",
+      "title": "La zine di House of Venus",
       "text": "Un numero a stagione, pagina per pagina: capi con un passato, il cielo e lo stile."
     },
     "help": {
@@ -5127,7 +5127,7 @@
     "birthday": {
       "kicker": "Il tuo giorno",
       "title": "Compleanno",
-      "text": "Il ritorno solare esatto, la carta del tuo anno e un regalo della casa."
+      "text": "Il ritorno solare esatto, la carta del tuo anno e un regalo di House of Venus."
     },
     "news": {
       "kicker": "Novità",
@@ -5140,7 +5140,7 @@
     "kicker": "Sinastria di stile",
     "pageTitle1": "Date night,",
     "pageTitle2": "vestita da due Veneri",
-    "lead": "Scegli la tua Venere e la sua: la casa compone due look da sera che si rispondono, il colore che vi lega e il piano della serata.",
+    "lead": "Scegli la tua Venere e la sua: House of Venus compone due look da sera che si rispondono, il colore che vi lega e il piano della serata.",
     "title": "{a} e {b}, stasera",
     "one": "Il tuo look",
     "two": "Il suo look",
@@ -5513,14 +5513,14 @@
       "kicker": "Ricerca su richiesta",
       "title1": "Caccia",
       "title2": "al tesoro",
-      "lead": "Dicci il capo che stai cercando. Quando la maison lo trova, è prima tuo — per 24 ore, prima che lo veda chiunque altro.",
+      "lead": "Dicci il capo che stai cercando. Quando House of Venus lo trova, è prima tuo — per 24 ore, prima che lo veda chiunque altro.",
       "step1": {
         "title": "Descrivilo",
         "text": "Marca, epoca, taglia, budget — tutto quello che sai."
       },
       "step2": {
         "title": "Cerchiamo",
-        "text": "Archivi, guardaroba privati e le fonti della maison."
+        "text": "Archivi, guardaroba privati e le fonti di House of Venus."
       },
       "step3": {
         "title": "24 ore di prelazione",
@@ -5563,7 +5563,7 @@
       "none": "Ancora niente di inviato.",
       "signIn": "Accedi per inviare una richiesta e seguirne lo stato.",
       "join": "Accedi",
-      "sent": "Inviata. La maison ti risponderà qui.",
+      "sent": "Inviata. House of Venus ti risponderà qui.",
       "error": "Invio non riuscito. Riprova.",
       "tooMany": "Hai già dodici richieste aperte. Prima chiudine una.",
       "withdraw": "Ritira",
@@ -5642,7 +5642,7 @@
     "birthday": {
       "kicker": "Capsula ritorno solare",
       "guestTitle": "Un codice privato nel mese del tuo compleanno",
-      "guestText": "Accedi e aggiungi la data di nascita: quando il Sole torna sul tuo grado, la maison apre una selezione privata e un codice personale.",
+      "guestText": "Accedi e aggiungi la data di nascita: quando il Sole torna sul tuo grado, House of Venus apre una selezione privata e un codice personale.",
       "join": "Accedi",
       "title": "Buon ritorno solare",
       "text": "Il tuo codice personale: −{percent}% su un ordine, valido fino al {date}.",
@@ -5659,7 +5659,7 @@
     "club": {
       "kicker": "Club «I 4 Elementi»",
       "title": "Il tuo club degli elementi",
-      "lead": "Ogni capo che compri appartiene a un elemento. Collezionali e sali i livelli della maison.",
+      "lead": "Ogni capo che compri appartiene a un elemento. Collezionali e sali i livelli di House of Venus.",
       "signIn": "Accedi per vedere il tuo livello nel club.",
       "login": "Accedi",
       "pieces": "{n, plural, one {# capo} other {# capi}}",
@@ -5683,7 +5683,7 @@
         },
         "3": {
           "name": "Musa",
-          "perk": "Una selezione personale della maison, su richiesta."
+          "perk": "Una selezione personale di House of Venus, su richiesta."
         },
         "4": {
           "name": "Cerchio di Venere",
@@ -5721,7 +5721,7 @@
     },
     "cards": {
       "kicker": "Venus Lab",
-      "title": "Gli esperimenti della maison",
+      "title": "Gli esperimenti di House of Venus",
       "wardrobe": {
         "title": "Guardaroba astrale",
         "text": "Venere, Ascendente, Luna e Marte — ognuno veste una parte diversa di te."
@@ -5744,7 +5744,7 @@
       },
       "club": {
         "title": "Club «I 4 Elementi»",
-        "text": "Colleziona gli elementi, sali i livelli della maison."
+        "text": "Colleziona gli elementi, sali i livelli di House of Venus."
       },
       "certificate": {
         "title": "Certificati",
@@ -5805,7 +5805,7 @@
       "reading": "Lettura",
       "reply": "Salon",
       "venus": "Venus match",
-      "house": "Dalla casa",
+      "house": "Da House of Venus",
       "message": "Messaggio",
       "wall": "Bacheca",
       "like": "Mi piace",
@@ -5820,7 +5820,7 @@
   },
   "Zine": {
     "metaTitle": "Zine",
-    "kicker": "La rivista della maison",
+    "kicker": "La rivista di House of Venus",
     "title1": "La",
     "title2": "Zine",
     "lead": "Un numero per ogni stagione: capi con un passato, il cielo e come vestirsi. Sfogliala pagina per pagina, sul telefono o a doppia pagina.",
@@ -5853,7 +5853,7 @@
   },
   "MyData": {
     "title": "I tuoi dati",
-    "lead": "Scarica tutto ciò che la maison conserva su di te (profilo, ordini, letture, carte salvate, post nel Salotto, notifiche e i dati di questo dispositivo) in un unico file JSON.",
+    "lead": "Scarica tutto ciò che House of Venus conserva su di te (profilo, ordini, letture, carte salvate, post nel Salotto, notifiche e i dati di questo dispositivo) in un unico file JSON.",
     "download": "Scarica i miei dati",
     "downloaded": "File pronto: {n} gruppi di dati.",
     "askTitle": "Una richiesta sui tuoi dati",
@@ -6514,7 +6514,7 @@
       "kicker": "Il tuo compleanno",
       "title": "Il tuo nuovo anno",
       "titleName": "{name}, il tuo nuovo anno",
-      "lead": "Il ritorno esatto del Sole, la carta del tuo anno e un piccolo regalo della casa.",
+      "lead": "Il ritorno esatto del Sole, la carta del tuo anno e un piccolo regalo di House of Venus.",
       "countdown": "{days, plural, one {Manca # giorno} other {Mancano # giorni}} al tuo compleanno.",
       "happy": "Buon compleanno! Questo mese è tuo.",
       "signIn": "Accedi",
@@ -7990,7 +7990,7 @@
   "Calculators": {
     "metaTitle": "Tutti i calcolatori: matrice, numerologia, numeri",
     "kicker": "Calcolatori",
-    "title": "Tutti i calcolatori della casa",
+    "title": "Tutti i calcolatori di House of Venus",
     "lead": "Matrice, numerologia, numeri angelici, passaporto astrale e report: tutto ciò che si calcola da una data, un nome e un numero, in un solo posto.",
     "open": "Apri",
     "free": "Gratis",
@@ -8200,7 +8200,7 @@
         "s": "Venere oggi, affinità, rituali, audio"
       },
       "house": {
-        "t": "La maison",
+        "t": "House of Venus",
         "s": "Look, aste, cura dei capi, compleanno"
       }
     },
@@ -8222,7 +8222,7 @@
   "CelticCross": {
     "kicker": "La stesa di dieci carte",
     "title": "La croce celtica",
-    "lead": "La grande stesa classica, letta alla maniera della casa: dieci arcani su chi sei ora, cosa ti frena e dove sta andando la tua immagine. Tocca una carta per leggerla.",
+    "lead": "La grande stesa classica, letta alla maniera di House of Venus: dieci arcani su chi sei ora, cosa ti frena e dove sta andando la tua immagine. Tocca una carta per leggerla.",
     "ph": "La tua domanda (facoltativa)",
     "lay": "Stendi la croce",
     "again": "Nuova stesa",
@@ -8581,7 +8581,7 @@
     },
     "Venus": {
       "tag": "Il tuo gusto e il tuo amore",
-      "meaning": "Venere è il pianeta della casa: bellezza, amore, piacere e valori. Dice cosa ti incanta, come ami e cosa trovi bello. Il segno della tua Venere è il cuore del tuo stile. Ogni anno e mezzo è retrograda per circa sei settimane.",
+      "meaning": "Venere è il pianeta di House of Venus: bellezza, amore, piacere e valori. Dice cosa ti incanta, come ami e cosa trovi bello. Il segno della tua Venere è il cuore del tuo stile. Ogni anno e mezzo è retrograda per circa sei settimane.",
       "style": "Ciò di cui ti innamori: i colori, le texture e i tagli del tuo segno di Venere.",
       "fabrics": "Velluto, seta, pizzo, rosa",
       "day": "Venerdì",
@@ -8828,7 +8828,7 @@
         "glyph": "♀",
         "href": "/astrology/planets/venus",
         "title": "Venere",
-        "text": "Gusto, amore e bellezza: il pianeta della casa e il cuore del tuo stile."
+        "text": "Gusto, amore e bellezza: il pianeta di House of Venus e il cuore del tuo stile."
       },
       "mars": {
         "cat": "planets",
@@ -9118,7 +9118,7 @@
     "noTime": "senza l'ora di nascita niente ascendente"
   },
   "HouseStory": {
-    "kicker": "La storia della maison",
+    "kicker": "La storia di una casa di moda",
     "source": "Fonte:"
   },
   "SkyCard": {
@@ -9422,8 +9422,8 @@
     "shop": "Vai al negozio"
   },
   "Hub": {
-    "kicker": "Esplora la casa",
-    "lead": "Tutto quello che c'entra con questa pagina, e il resto della casa, a un tocco.",
+    "kicker": "Esplora House of Venus",
+    "lead": "Tutto quello che c'entra con questa pagina, e il resto di House of Venus, a un tocco.",
     "here": "questa pagina",
     "go": "Apri",
     "title": {
@@ -9529,7 +9529,7 @@
       },
       "calculators": {
         "n": "Calcolatori",
-        "d": "Tutti i calcoli della casa."
+        "d": "Tutti i calcoli di House of Venus."
       },
       "reports": {
         "n": "Report di HOV",
@@ -9537,14 +9537,14 @@
       },
       "readings": {
         "n": "Letture",
-        "d": "Le letture della casa."
+        "d": "Le letture di House of Venus."
       },
       "scanner": {
         "n": "Scanner",
         "d": "La tua palette dal viso o da un capo."
       },
       "ai": {
-        "n": "Chiedi alla casa",
+        "n": "Chiedi a House of Venus",
         "d": "L'assistente di House of Venus."
       },
       "shop": {
@@ -9565,7 +9565,7 @@
       },
       "auctions": {
         "n": "Le aste",
-        "d": "Pezzi rari per chi fa parte della casa."
+        "d": "Pezzi rari per chi fa parte di House of Venus."
       },
       "looks": {
         "n": "Look della settimana",
@@ -9597,7 +9597,7 @@
       },
       "zine": {
         "n": "La zine",
-        "d": "La rivista della casa da sfogliare."
+        "d": "La rivista di House of Venus da sfogliare."
       },
       "podcast": {
         "n": "La voce di Venere",
@@ -9637,7 +9637,7 @@
       },
       "extra": {
         "n": "Extra",
-        "d": "Tutti gli extra della casa in una pagina."
+        "d": "Tutti gli extra di House of Venus in una pagina."
       },
       "news": {
         "n": "Novità",
@@ -10727,8 +10727,8 @@
       "label": "Vicinanza: {n} su 100"
     },
     "portal": {
-      "hello": "La House of Venus ti aspetta",
-      "helloName": "{name}, la casa ti aspetta",
+      "hello": "House of Venus ti aspetta",
+      "helloName": "{name}, House of Venus ti aspetta",
       "text": "Il tuo account è pronto: dentro trovi il tuo cielo, i tuoi colori e i tuoi capi.",
       "enter": "Entra",
       "skip": "Salta"
@@ -10759,7 +10759,7 @@
       "Sun": "Oggi dà luce al tuo stile.",
       "Moon": "Parla di ciò che è morbido e vicino alla pelle.",
       "Mercury": "Ama i dettagli, le fantasie e i discorsi.",
-      "Venus": "È la padrona di questa casa: bellezza e affetto.",
+      "Venus": "Il pianeta di House of Venus: bellezza e affetto.",
       "Mars": "Chiede coraggio e un colore deciso.",
       "Jupiter": "Aggiunge ampiezza: tagli larghi, grandi progetti.",
       "Saturn": "Sceglie quello che dura negli anni."
@@ -10869,7 +10869,7 @@
   },
   "Cross78": {
     "which": "Quante carte nel mazzo",
-    "major": "I 22 arcani della casa",
+    "major": "I 22 arcani di House of Venus",
     "all": "Il mazzo intero, 78 carte",
     "wait": "Mescolo…",
     "fail": "Non è stato possibile caricare i 56 arcani minori. Riprova tra poco, oppure usa i 22."
@@ -11285,8 +11285,8 @@
     "reversed": "rovesciata",
     "tap": "Tocca la prima carta.",
     "wait": "Un momento…",
-    "fail": "Il mazzo non si è caricato. Usiamo i 22 arcani della casa.",
-    "d22": "I 22 arcani della casa",
+    "fail": "Il mazzo non si è caricato. Usiamo i 22 arcani di House of Venus.",
+    "d22": "I 22 arcani di House of Venus",
     "d78": "Il mazzo intero, 78 carte",
     "deck": "Mazzo",
     "note": "Le carte sono ispirazione e gioco con lo stile, non una previsione né un consiglio.",
@@ -11758,14 +11758,14 @@
     }
   },
   "HomeHello": {
-    "label": "Oggi a casa di Venere",
+    "label": "Oggi su House of Venus",
     "moon": "{phase} in {sign}.",
     "number": "Il numero del giorno: {n}.",
     "three": "In tre minuti",
     "read": "Leggi",
     "try": "Prova",
     "look": "Guarda",
-    "tour": "Prima volta qui? Ti facciamo vedere la casa",
+    "tour": "Prima volta qui? Ti facciamo vedere House of Venus",
     "hello": {
       "morning": "Buongiorno",
       "day": "Buon pomeriggio",
@@ -12165,7 +12165,7 @@
   },
   "DeckCompare": {
     "title": "Stessa carta, altri mazzi",
-    "lead": "Scegli una carta e guardala in tutti i mazzi della casa. Tocca il mazzo che ti piace: da quel momento legge per te.",
+    "lead": "Scegli una carta e guardala in tutti i mazzi di House of Venus. Tocca il mazzo che ti piace: da quel momento legge per te.",
     "card": "Carta",
     "prev": "Carta precedente",
     "next": "Carta successiva",
@@ -12853,7 +12853,7 @@
     "metaTitle": "La scheda di stile della tua Venere: segno e casa",
     "kicker": "Scheda di stile",
     "title": "Come si veste la tua Venere",
-    "lead": "Il segno di Venere dice che cosa ami indossare. La casa dice dove e quando. Insieme fanno 144 schede diverse: colori, tessuti, fantasie, capi, accessori, trucco.",
+    "lead": "Il segno di Venere dice che cosa ami indossare. La sua casa astrologica, una delle 12 aree della vita nel tuo tema natale, dice dove e quando. Insieme fanno 144 schede diverse: colori, tessuti, fantasie, capi, accessori, trucco.",
     "doorRising": "Ascendente",
     "doorVenus": "Venere",
     "doorMc": "Medio Cielo",
@@ -12863,9 +12863,9 @@
     "lensRising": "L'Ascendente è il tuo guardaroba di ogni giorno: prendi i colori calmi della scheda e lascia quello forte a un solo capo.",
     "lensMc": "Il Medio Cielo è la tua immagine nel lavoro: il colore scuro della scheda, una struttura netta e una firma sola.",
     "pickSign": "Segno",
-    "pickHouse": "Casa di Venere",
+    "pickHouse": "Casa astrologica di Venere",
     "houseN": "casa {n}",
-    "anyHouse": "Non so la casa",
+    "anyHouse": "Non so la casa astrologica",
     "heading": "{placement} in {sign}",
     "colours": "Colori",
     "fabrics": "Tessuti",
@@ -12887,7 +12887,7 @@
     "mine": "La mia Venere",
     "shop": "Capi per questa Venere",
     "whenTitle": "Quando vestirti come la tua Venere",
-    "whenLead": "Nei giorni normali guida l'Ascendente. Venere la indossi quando vuoi mostrare il tuo lato più bello, e la casa ti suggerisce l'occasione.",
+    "whenLead": "Nei giorni normali guida l'Ascendente. Venere la indossi quando vuoi mostrare il tuo lato più bello, e la sua casa astrologica ti suggerisce l'occasione.",
     "open": "Apri la scheda",
     "signs": {
       "aries": {
@@ -13786,7 +13786,7 @@
   },
   "Live": {
     "title": "Lettura dal vivo",
-    "lead": "Una conversazione con una persona della casa: Venere, matrice, carte o stile. Proponi due momenti e ti rispondiamo con il prezzo e il link. Paghi solo quando sei d'accordo.",
+    "lead": "Una conversazione con una persona di House of Venus: Venere, matrice, carte o stile. Proponi due momenti e ti rispondiamo con il prezzo e il link. Paghi solo quando sei d'accordo.",
     "topic": "Di che cosa parliamo",
     "topics": {
       "venus": "La mia Venere e lo stile",
@@ -13866,7 +13866,7 @@
     "send": "Invia",
     "bell": "Ti rispondiamo nella campanella.",
     "guest": "Leggiamo ogni domanda. Se vuoi una risposta, accedi prima di inviarla.",
-    "thanks": "Grazie. La leggerà una persona della casa.",
+    "thanks": "Grazie. La leggerà una persona di House of Venus.",
     "err": "Invio non riuscito. Riprova."
   },
   "MatrixFull": {
@@ -13880,7 +13880,7 @@
   },
   "VenusWorld": {
     "title": "Tutto il mondo di Venere",
-    "lead": "Ogni pagina e ogni strumento della casa che parla di Venere. Tutto in un posto solo."
+    "lead": "Ogni pagina e ogni strumento di House of Venus che parla di Venere. Tutto in un posto solo."
   },
   "MyVenus": {
     "nav": {
@@ -15744,7 +15744,7 @@
         "Si salva con un sarto: spalle troppo grandi, maniche lunghe.",
         "Non si salva: seta che si strappa da sola, pelle screpolata a scaglie, aloni vecchi."
       ],
-      "shop": "I pezzi della House"
+      "shop": "I capi di House of Venus"
     }
   },
   "NumbersCourse": {
@@ -16161,11 +16161,11 @@
     "leadApp": "Scegli il carattere con cui leggi. Vale per te, nell'app e sul sito.",
     "theme": "Tema del sito",
     "font": "Carattere",
-    "house": "Quello della casa",
-    "houseFont": "Quello della casa",
+    "house": "Quello di House of Venus",
+    "houseFont": "Quello di House of Venus",
     "saved": "Salvato nel tuo account.",
     "error": "Non salvato. Riprova.",
-    "reset": "Torna all'aspetto della casa"
+    "reset": "Torna all'aspetto di House of Venus"
   },
   "LookPrice": {
     "kind": "Prezzo del look completo",
@@ -17446,7 +17446,7 @@
     "title": "Con che voce ti parliamo",
     "lead": "L'oroscopo e la carta del giorno possono avere il tono che preferisci. Il cambio è immediato.",
     "name": {
-      "house": "Voce della casa",
+      "house": "La voce di House of Venus",
       "soft": "Dolce",
       "direct": "Diretta",
       "wry": "Ironica"
@@ -17912,7 +17912,7 @@
     "rx": "Dal {from} al {to} Giove torna indietro. La fortuna non sparisce: hai tempo per correggere, finire e scegliere.",
     "daysT": "I tuoi giorni con Giove",
     "daysX": "Quando tocca il posto di un pianeta del giorno in cui sei nata.",
-    "noDays": "Nei prossimi mesi non tocca nessuno dei tuoi pianeti: conta la casa.",
+    "noDays": "Nei prossimi mesi non tocca nessuno dei tuoi pianeti: conta la casa astrologica che attraversa.",
     "good": {
       "Sun": "Ti vedono. Chiedi, presentati, candidati.",
       "Moon": "Leggera in casa e nel cuore. Buon giorno per i tuoi.",
@@ -18514,7 +18514,7 @@
       },
       "house": {
         "n": "Per qualcun'altra",
-        "d": "È buono, ma non è più tuo. Proponilo alla casa: lo valutiamo e ricevi credito boutique.",
+        "d": "È buono, ma non è più tuo. Proponilo a House of Venus: lo valutiamo e ricevi credito boutique.",
         "off": "È buono, ma non è più tuo. Regalalo a qualcuna che ne sarà felice."
       },
       "go": {
@@ -18527,7 +18527,7 @@
     "empty": "L'appendiabiti è vuoto. Comincia dal capo di cui non sei sicura.",
     "next": "Il prossimo capo",
     "remove": "Togli",
-    "toHouse": "Proponili alla casa",
+    "toHouse": "Proponili a House of Venus",
     "toMend": "Come ripariamo e curiamo",
     "toStain": "Pronto soccorso macchie",
     "beforeT": "L'altra volta",
@@ -18732,7 +18732,7 @@
     "sentBtn": "L'ho spedito",
     "sentOn": "Spedito il {date}",
     "amount": "Rimborso: {n}",
-    "reply": "Dalla casa",
+    "reply": "Risponde House of Venus",
     "err": "Non siamo riusciti a salvare. Riprova tra poco."
   },
   "JoinAccounts": {
@@ -19937,7 +19937,7 @@
     "title": "{sign}, tocca a te",
     "until": "Il Sole fa festa qui fino al {date}",
     "from": "dal {from} al {to}",
-    "wishT": "Gli auguri della casa",
+    "wishT": "Gli auguri di House of Venus",
     "giftT": "Che cosa regalare",
     "partyT": "Come festeggiare",
     "wearT": "I colori di questo mese",
@@ -20853,7 +20853,7 @@
     "stopsList": {
       "a": "Il tuo profilo nella community: non lo vede nessuno",
       "b": "Gli avvisi sul telefono e nell'account",
-      "c": "Le lettere della casa e la newsletter"
+      "c": "Le lettere di House of Venus e la newsletter"
     },
     "staysList": {
       "a": "Gli ordini e tutto quello che li riguarda",
@@ -22461,7 +22461,7 @@
   },
   "Levels": {
     "title": "Vuoi andare più a fondo?",
-    "lead": "La lettura qui sopra è completa e resta gratuita. Se vuoi, la casa ne scrive un'altra solo per te, oppure risponde alle tue domande.",
+    "lead": "La lettura qui sopra è completa e resta gratuita. Se vuoi, House of Venus ne scrive un'altra solo per te, oppure risponde alle tue domande.",
     "join": "Entra o crea un account",
     "joinText": "L'account è gratuito e parte con dei Venus Point. Questa lettura ti aspetta: torni esattamente qui.",
     "tester": "Account di prova: è tutto aperto.",
@@ -22510,7 +22510,7 @@
       "number": "Parla con i tuoi numeri",
       "matrix": "Parla con la tua Matrice",
       "text": "Chiedi di quello che hai davanti e continua a chiedere: la conversazione ricorda ciò che è stato detto e resta nel tuo profilo.",
-      "auto": "Risponde un sistema automatico della casa, non una persona.",
+      "auto": "Risponde un sistema automatico di House of Venus, non una persona.",
       "label": "La tua domanda",
       "send": "Chiedi",
       "busy": "Sto rispondendo…",
@@ -22890,8 +22890,8 @@
     },
     "human": {
       "t": "Preferisci che la scriva una persona?",
-      "d": "Una lettura scritta dalla maison, per te e nel tuo account.",
-      "b": "Vedi le letture della maison"
+      "d": "Una lettura scritta da House of Venus, per te e nel tuo account.",
+      "b": "Vedi le letture di House of Venus"
     },
     "toStyleArc": "Gli stessi arcani letti come taglio, colore, accessorio e pietra. Si apre subito con la tua data.",
     "toLifeArc": "Gli stessi arcani nella lettura classica: il centro, i doni, l'amore, i soldi, la famiglia e ogni decennio della vita. Si apre subito con la tua data.",
@@ -22927,7 +22927,7 @@
     },
     "parts": {
       "t": "Continua a leggere",
-      "d": "Ogni parte della carta ha una pagina tutta sua nella maison."
+      "d": "Ogni parte della carta ha una pagina tutta sua su House of Venus."
     },
     "hintSky": "Ora e città aggiungono l'Ascendente, le case e il Medio Cielo. Senza, leggiamo i pianeti nei segni."
   }

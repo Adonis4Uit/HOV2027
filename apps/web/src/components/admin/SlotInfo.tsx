@@ -28,7 +28,7 @@ const T = {
   kind: {
     supabase: { pl: "Supabase Storage", en: "Supabase Storage", it: "Supabase Storage" },
     server: { pl: "Serwer strony (/files)", en: "Site server (/files)", it: "Server del sito (/files)" },
-    gen: { pl: "Obraz domu (/gen): kopia wybrana w Menedżerze plików", en: "House picture (/gen): the copy chosen in File manager", it: "Immagine della casa (/gen): la copia scelta in Gestione file" },
+    gen: { pl: "Obraz House of Venus (/gen): kopia wybrana w Menedżerze plików", en: "House picture (/gen): the copy chosen in File manager", it: "Immagine di House of Venus (/gen): la copia scelta in Gestione file" },
     site: { pl: "Pliki strony (kod)", en: "Site files (code)", it: "File del sito (codice)" },
     other: { pl: "Inna strona", en: "Another website", it: "Altro sito" },
   },

@@ -13,7 +13,7 @@ import { btnPrimary, Card } from "./ui";
 
 const T = {
   it: {
-    title: "Menu utente (avatar)", lead: "La tendina che si apre toccando l'avatar in alto a destra e le voci account del menu del telefono. Ogni voce: ordine, testo nelle 3 lingue, icona (della casa o tua), stile, chi la vede, se compare anche nel menu del telefono.",
+    title: "Menu utente (avatar)", lead: "La tendina che si apre toccando l'avatar in alto a destra e le voci account del menu del telefono. Ogni voce: ordine, testo nelle 3 lingue, icona (di House of Venus o tua), stile, chi la vede, se compare anche nel menu del telefono.",
     save: "Salva il menu utente", reset: "Torna all'origine", resetSure: "Tocca di nuovo per confermare", saved: "Salvato", error: "Errore",
     add: "Aggiungi una voce", addLabel: "Nuova voce", href: "Indirizzo (es. /shop o https://…)", up: "Su", down: "Giù", del: "Elimina", custom: "personalizzata",
     styles: { list: "Riga semplice", dark: "Barra scura (come Admin)", soft: "Barra tenue in risalto", pill: "Pillola dorata" } as Record<UMStyle, string>,
@@ -25,7 +25,7 @@ const T = {
     sample: "Antonio Gagliardi", role: "Amministratore", hovNote: "Compare solo se l'HOV APP è collegata dal menu account (Admin › HOV APP).",
   },
   en: {
-    title: "Member menu (avatar)", lead: "The drop-down that opens from the avatar at the top right and the account entries of the phone menu. For each entry: order, text in 3 languages, icon (the house's or your own), style, who sees it, whether it also shows in the phone menu.",
+    title: "Member menu (avatar)", lead: "The drop-down that opens from the avatar at the top right and the account entries of the phone menu. For each entry: order, text in 3 languages, icon (those of House of Venus or your own), style, who sees it, whether it also shows in the phone menu.",
     save: "Save the member menu", reset: "Back to the original", resetSure: "Tap again to confirm", saved: "Saved", error: "Error",
     add: "Add an entry", addLabel: "New entry", href: "Address (e.g. /shop or https://…)", up: "Up", down: "Down", del: "Delete", custom: "custom",
     styles: { list: "Plain line", dark: "Dark bar (like Admin)", soft: "Pale highlighted bar", pill: "Gold pill" } as Record<UMStyle, string>,
@@ -37,7 +37,7 @@ const T = {
     sample: "Antonio Gagliardi", role: "Administrator", hovNote: "Shows only when the HOV APP is linked from the account menu (Admin › HOV APP).",
   },
   pl: {
-    title: "Menu użytkownika (awatar)", lead: "Lista rozwijana otwierana z awatara w prawym górnym rogu oraz pozycje konta w menu telefonu. Dla każdej pozycji: kolejność, tekst w 3 językach, ikona (domu lub własna), styl, kto ją widzi, czy pojawia się też w menu telefonu.",
+    title: "Menu użytkownika (awatar)", lead: "Lista rozwijana otwierana z awatara w prawym górnym rogu oraz pozycje konta w menu telefonu. Dla każdej pozycji: kolejność, tekst w 3 językach, ikona (House of Venus lub własna), styl, kto ją widzi, czy pojawia się też w menu telefonu.",
     save: "Zapisz menu użytkownika", reset: "Wróć do oryginału", resetSure: "Dotknij ponownie, aby potwierdzić", saved: "Zapisano", error: "Błąd",
     add: "Dodaj pozycję", addLabel: "Nowa pozycja", href: "Adres (np. /shop lub https://…)", up: "W górę", down: "W dół", del: "Usuń", custom: "własna",
     styles: { list: "Zwykła linia", dark: "Ciemny pasek (jak Admin)", soft: "Delikatny wyróżniony pasek", pill: "Złota pigułka" } as Record<UMStyle, string>,

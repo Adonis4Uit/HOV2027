@@ -271,9 +271,9 @@ const LANG: Record<string, string> = { it: "Italian", en: "English", pl: "Polish
 function system(task: string, lang: string, cfg: Cfg, who: { name: string; role: string }) {
   const L = LANG[lang] ?? "English";
   const now = new Date().toLocaleString("en-GB", { timeZone: "Europe/Warsaw", dateStyle: "full", timeStyle: "short" });
-  const house = "House of Venus (houseofvenus.pl) is a vintage clothing boutique in Poland joined with astrology: every piece is matched to a Venus sign; there is a community and an app, the HOV APP. Prices are in PLN (EUR shown too).";
+  const house = "House of Venus (houseofvenus.pl) is a vintage clothing boutique in Poland joined with astrology: every piece is matched to a Venus sign; there is a community and an app, the HOV APP. Prices are in PLN (EUR shown too). The brand is always written «House of Venus», in every language: never «the house», «la casa», «la maison» or «dom» for the brand.";
   const know = cfg.brain?.knowledge?.trim() ? `\nWhat you know about House of Venus (always stay coherent with it):\n${cfg.brain.knowledge.trim().slice(0, 6000)}` : "";
-  const persona = (cfg.persona.trim() ? `\nHouse style: ${cfg.persona.trim().slice(0, 1500)}` : "") + know;
+  const persona = (cfg.persona.trim() ? `\nStyle of House of Venus: ${cfg.persona.trim().slice(0, 1500)}` : "") + know;
   if (task === "translate") return `You translate texts for ${house} Keep meaning, tone, names and formatting (markdown, line breaks); never add comments, quotes or notes. Reply with the translation only.${persona}`;
   if (task === "summary") return `You summarise texts for the team of ${house} Short, clear, in ${L}, with the key facts first.${persona}`;
   if (task === "write") return `You are the copywriter of ${house} Elegant, warm, precise; no clichés, no invented facts (measurements, brands, years) beyond what is given. Answer in ${L} unless asked otherwise. When asked for JSON, reply with JSON only.${persona}`;

@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
 import { getSettings } from "@/lib/settings";
+import { textWhere } from "@/lib/text-where";
 import { STALE_LEAD, staleItems, type StaleRow } from "@/lib/stale-texts";
 import en from "../../../../../messages/en.json";
 import it from "../../../../../messages/it.json";
@@ -50,7 +51,7 @@ export default async function AdminContent({ params, searchParams }: { params: P
     <>
       <PageHead title={d.content.title} lead={d.content.lead} />
       {bar}
-      <TextsEditor key={q ?? ""} initialQ={q ?? ""} entries={entries} d={d} lang={locale} initialNs={ns && entries.some((e) => e.key.startsWith(`${ns}.`)) ? ns : "all"} />
+      <TextsEditor key={q ?? ""} initialQ={q ?? ""} entries={entries} where={textWhere((["pl", "en", "it"].includes(locale) ? locale : "en") as "it")} d={d} lang={locale} initialNs={ns && entries.some((e) => e.key.startsWith(`${ns}.`)) ? ns : "all"} />
     </>
   );
 }

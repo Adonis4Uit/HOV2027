@@ -32,7 +32,7 @@ function One({ r, ai, done }: { r: Row; ai: boolean; done: () => void }) {
     // Everything missing in a language is translated on the way; when that fails the letter goes out all the same, in the original.
     if (status === "published" && ai && todo) {
       const f = (x: L3p, about: string) => fillL3(x, about).catch(() => { toast(t.half, "error"); return x; });
-      [ti, bo, re] = await Promise.all([f(ti, "the title of a letter written by a client"), f(bo, "a letter in which a client tells the story of a second-hand garment she bought; keep her voice and the paragraphs"), f(re, "the answer of the house to a letter of a client")]);
+      [ti, bo, re] = await Promise.all([f(ti, "the title of a letter written by a client"), f(bo, "a letter in which a client tells the story of a second-hand garment she bought; keep her voice and the paragraphs"), f(re, "the answer of House of Venus to a letter of a client")]);
     }
     const rest = { ...bo }; delete rest[r.locale];
     const { error } = await db().update({ title: ti, body_i18n: rest, reply: re, status } as never).eq("id", r.id);
@@ -54,7 +54,7 @@ function One({ r, ai, done }: { r: Row; ai: boolean; done: () => void }) {
       <div className="mt-6 space-y-5">
         <L3Field label={t.title} value={title} onChange={setTitle} about="the title of a letter written by a client" max={120} placeholder={{ pl: T.pl.tph, en: T.en.tph, it: T.it.tph }} ai={ai} />
         {r.status !== "new" && <L3Field label={t.body} value={body} onChange={(v) => setBody({ ...v, [r.locale]: r.body })} about="a letter in which a client tells the story of a second-hand garment; keep her voice" rows={6} max={6000} help={t.bodyH} ai={ai} />}
-        <L3Field label={t.reply} value={reply} onChange={setReply} about="the answer of the house to a letter of a client" rows={3} max={1500} ai={ai} />
+        <L3Field label={t.reply} value={reply} onChange={setReply} about="the answer of House of Venus to a letter of a client" rows={3} max={1500} ai={ai} />
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <button type="button" disabled={!!busy} onClick={() => void save("published")} className={btnPrimary}>{busy ? "…" : r.status === "published" ? t.save : t.pub}</button>

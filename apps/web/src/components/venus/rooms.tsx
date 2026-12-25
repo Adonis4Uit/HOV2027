@@ -14,10 +14,10 @@ import type { SheetPics } from "./VenusSheet";
 
 export type RoomData = { signsIn: Record<Sign, string>; signs: Record<Sign, string>; traits: Record<Sign, LocalTraits>; pics: SheetPics; shop?: boolean; app?: boolean };
 /** Her own Venus when the birth date is known, otherwise Libra, the home of Venus, until she chooses. */
-export function usePick(): [Sign, (s: Sign) => void, Sign | undefined] {
-  const { chart } = useMyChart(), mine = chart?.venus.sign, [s, setS] = useState<Sign | null>(null);
+export function usePick(): [Sign, (s: Sign) => void, Sign | undefined, boolean] {
+  const { chart, ready } = useMyChart(), mine = chart?.venus.sign, [s, setS] = useState<Sign | null>(null);
   useEffect(() => { const q = new URLSearchParams(location.search).get("sign"); if (q && (SIGNS as readonly string[]).includes(q)) setS(q as Sign); }, []);
-  return [s ?? mine ?? "libra", setS, mine];
+  return [s ?? mine ?? "libra", setS, mine, ready || !!s];
 }
 export function SignRing({ now, pick, names, label, mine, className }: { now: Sign; pick: (s: Sign) => void; names: Record<Sign, string>; label: string; mine?: Sign; className?: string }) {
   return <div role="group" aria-label={label} className={cn("grid grid-cols-6 gap-2 md:grid-cols-12", className)}>{SIGNS.map((s) => <button key={s} type="button" aria-pressed={s === now} aria-label={names[s]} title={names[s]} onClick={() => pick(s)} className={cn("relative grid min-h-13 place-items-center rounded-2xl border transition-colors", s === now ? "border-[#C9A46A] bg-[#C9A46A]/20" : "border-white/20 hover:border-[#C9A46A]")}><SignGlyph sign={s} variant="line" className="h-6 w-6 text-[#D9B36A]" />{s === mine && <span aria-hidden className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#E8CB8F]" />}</button>)}</div>;

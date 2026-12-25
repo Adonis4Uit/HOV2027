@@ -2,7 +2,7 @@
 import { KeepColour } from "@/components/mine/KeepColour";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useMyChart } from "@/components/hovapp/useMyChart";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { SignGlyph } from "@/components/ui/SignGlyph";
@@ -37,7 +37,7 @@ export function VenusSheet({ traits, pics, signs, signsIn, start, startHouse, st
 }) {
   const t = useTranslations("Sheet");
   const notice = useNotice();
-  const { chart } = useMyChart();
+  const { chart, ready } = useMyChart();
   const [sign, setSign] = useState<Sign>(start ?? "taurus");
   const [house, setHouse] = useState<number>(startHouse ?? 0);
   const [place, setPlace] = useState<Placement>(startPlace);
@@ -46,7 +46,7 @@ export function VenusSheet({ traits, pics, signs, signsIn, start, startHouse, st
   const face = useRef<HTMLHeadingElement>(null);
   // Known birth data: the visitor's own sheet opens by itself (unless a sign was asked for).
   const mine = chart ? { sign: chart.venus.sign, house: chart.ascendant ? ((SIGNS.indexOf(chart.venus.sign) - SIGNS.indexOf(chart.ascendant.sign) + 12) % 12) + 1 : 0, rising: chart.ascendant?.sign } : null;
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!mine) return;
     if (fixedSign) { if (mine.sign === sign && !picked.current) setHouse(mine.house); return; }
     if (picked.current) return;
@@ -93,7 +93,7 @@ export function VenusSheet({ traits, pics, signs, signsIn, start, startHouse, st
   const tab = (on: boolean) => cn("min-h-[58px] min-w-0 rounded-2xl border px-2.5 py-2.5 sm:px-4 text-left transition-colors", on ? "border-[#C9A46A] bg-[#C9A46A]/15" : app ? "border-white/15" : "border-hairline hover:border-gold");
   const cap = "text-[13px] font-medium text-[#8A6424]";
   return (
-    <div className={cn("scroll-mt-32", className)} id={fixedSign ? "sheet" : undefined}>
+    <div data-sign-wait={ready ? undefined : ""} className={cn("scroll-mt-32", className)} id={fixedSign ? "sheet" : undefined}>
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {([["rising", "ascendant"], ["venus", "venus"], ["mc", "star"]] as const).map(([k, ic]) => (
           <button key={k} type="button" aria-pressed={place === k} onClick={() => choose(() => { setPlace(k); if (k === "rising" && mine?.rising && !fixedSign) setSign(mine.rising); if (k === "venus" && mine && !fixedSign) setSign(mine.sign); })} className={tab(place === k)}>

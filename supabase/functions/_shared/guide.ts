@@ -24,5 +24,5 @@ export function venusIn(data: unknown): string | null {
 export async function venusGuide(sign?: string | null): Promise<string> {
   const l = await lines();
   const pick = sign ? l.filter((x) => x.startsWith(`House of Venus guide for Venus in ${sign}:`)) : l;
-  return pick.length ? `\nWhen you speak of colours, fabrics or shapes for a Venus sign, follow this guide of the house (name them naturally, never list codes):\n${pick.join("\n")}\n` : "";
+  return pick.length ? `\nWhen you speak of colours, fabrics or shapes for a Venus sign, follow this guide of House of Venus (name them naturally, never list codes):\n${pick.join("\n")}\n` : "";
 }

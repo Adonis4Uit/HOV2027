@@ -1,7 +1,7 @@
 "use client";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useBirth } from "@/components/auth/useBirth";
 import { useMyChart } from "@/components/hovapp/useMyChart";
 import { Icon } from "@/components/icons/Icon";
@@ -41,8 +41,8 @@ const far = (a: string, b: string) => { const [r, g, c] = rgb(a), [x, y, z] = rg
 type CmpT = { a: string; b: string; mine: string; colours: string; fabrics: string; pieces: string; jewels: string; meet: string; bridge: string; date: string };
 /** V19: two Venuses side by side, and the two colours of theirs that are closest. */
 export function CompareVenus({ t, traits, looks, signs, words, app, night }: { t: CmpT; traits: Record<Sign, LocalTraits>; looks: Record<Sign, string>; signs: Record<string, string>; words: Record<Sign, { pieces: string; jewels: string }>; app?: boolean; night?: boolean }) {
-  const tl = useTranslations("Lab.tension"), { chart } = useMyChart(), touched = useRef(false), [a, setA] = useState<Sign>("taurus"), [b, setB] = useState<Sign>("scorpio"), line = app ? "border-white/15" : "border-hairline";
-  useEffect(() => { if (chart && !touched.current) { setA(chart.venus.sign); if (chart.venus.sign === "scorpio") setB("taurus"); } }, [chart]);
+  const tl = useTranslations("Lab.tension"), { chart, ready } = useMyChart(), touched = useRef(false), [a, setA] = useState<Sign>("taurus"), [b, setB] = useState<Sign>("scorpio"), line = app ? "border-white/15" : "border-hairline";
+  useLayoutEffect(() => { if (chart && !touched.current) { setA(chart.venus.sign); if (chart.venus.sign === "scorpio") setB("taurus"); } }, [chart]);
   const A = traits[a], B = traits[b], kind = tensionOf(a, b), cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
   const plain = (x: LocalTraits) => { const l = x.colours.slice(0, 6), p = l.filter((c) => !c.img && !c.fx); return p.length ? p : l; };
   const pair = plain(A).flatMap((x) => plain(B).map((y) => ({ x, y, d: far(x.hex, y.hex) }))).sort((m, n) => m.d - n.d)[0]!;
@@ -52,7 +52,7 @@ export function CompareVenus({ t, traits, looks, signs, words, app, night }: { t
     [t.fabrics, (_, x) => x.fabrics.slice(0, 4).map((f) => f.name).join(", ")], [t.pieces, (s) => cap(words[s].pieces)], [t.jewels, (s) => cap(words[s].jewels)],
   ];
   return (
-    <div>
+    <div data-sign-wait={ready ? undefined : ""}>
       <div className="grid gap-6 md:grid-cols-2 md:gap-10"><Pick now={a} set={setA} label={t.a} /><Pick now={b} set={setB} label={t.b} /></div>
       <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-6">{([[a, 0], [b, 1]] as const).map(([s, i]) => <figure key={i} className="min-w-0">{/* eslint-disable-next-line @next/next/no-img-element */}<img {...lightImg(looks[s], 640)} alt="" className="aspect-[3/4] w-full rounded-[20px] object-cover object-top" /><figcaption className="mt-3 flex items-center gap-2.5 font-display text-[clamp(1.6rem,6vw,3rem)] leading-none"><SignGlyph sign={s} variant="line" className="h-6 w-6 shrink-0 text-gold sm:h-8 sm:w-8" />{signs[s]}</figcaption></figure>)}</div>
       <dl className="mt-8">{rows.map(([k, f]) => <div key={k} className={cn("border-t py-5", line)}><dt className="text-[15px] text-gold">{k}</dt><dd className="mt-2 grid grid-cols-2 gap-4 text-[16.5px] leading-relaxed sm:gap-6"><div className="min-w-0">{f(a, A)}</div><div className="min-w-0">{f(b, B)}</div></dd></div>)}</dl>
@@ -63,8 +63,8 @@ export function CompareVenus({ t, traits, looks, signs, words, app, night }: { t
 
 /** V13: which planets touch the visitor's own Venus, from the birth data already known. */
 export function MyAspects({ t, words, names, portrait, app }: { t: { yours: string; none: string; need: string; add: string; kind: Record<string, string> }; words: Record<string, string[]>; names: Record<string, string>; portrait: string | null; app?: boolean }) {
-  const birth = useBirth(), [sky, setSky] = useState<Portrait | null>(null);
-  useEffect(() => { if (birth.ready && birth.date) void portraitOf({ date: birth.date, time: birth.city && birth.time ? birth.time : undefined, cityId: birth.city?.id }).then(setSky).catch(() => {}); }, [birth.ready, birth.date, birth.time, birth.city]);
+  const birth = useBirth(), [sky, setSky] = useState<Portrait | null>(null), cityId = birth.city?.id;
+  useEffect(() => { if (!birth.ready || !birth.date) return; let off = false; void portraitOf({ date: birth.date, time: cityId && birth.time ? birth.time : undefined, cityId }).then((p) => { if (!off) setSky(p); }).catch(() => {}); return () => { off = true; }; }, [birth.ready, birth.date, birth.time, cityId]);
   const line = app ? "border-white/20" : "border-white/20";
   return (
     <div className="rounded-[26px] bg-[radial-gradient(120%_90%_at_85%_0%,#3a1230_0%,#160d14_60%)] p-6 text-[#F3E9DD] sm:p-10"><h2 className="font-display text-[clamp(2rem,5.6vw,3.2rem)] leading-none">{t.yours}</h2>

@@ -30,7 +30,9 @@ export function useArea(key: string | null) {
   useEffect(() => {
     setPaid(false);
     if (!account || !key || !paidMode) return;
-    void unlocked(kind).then((l) => l.length > 0 && setPaid(true));
+    let off = false;
+    void unlocked(kind).then((l) => { if (!off && l.length > 0) setPaid(true); });
+    return () => { off = true; };
   }, [account?.id, sim?.id, key, paidMode]); // eslint-disable-line react-hooks/exhaustive-deps
   const mode = rule?.mode ?? "open";
   const open = vip || mode === "open" || (mode === "account" && !!account) || (paidMode && (paid || (premium && mode !== "credits")));

@@ -65,7 +65,7 @@ export const AI_KNOWLEDGE = `House of Venus (houseofvenus.pl) is a fashion magaz
 - Astrology: natal chart and Venus sign of every member, oracle with tarot decks (22 major arcana) and numbers, readings by an astrologer (paid), zodiac pages, horoscope and journal articles.
 - Community: members (Venus Users) with profile, saved charts, newsletter, notices.
 - HOV APP (/hovapp): the members' app with a digital wardrobe, scanners (garment, face colours, outfit, Venus sign of a piece) that use AI on photos, a 3D fitting room with a mannequin, looks and style advice.
-- Languages: Polish (default), English, Italian. Tone of the house: elegant, warm, precise, a little mystical, never pushy; no clichés; never invent measurements, brands, years or prices.
+- Languages: Polish (default), English, Italian. Tone of House of Venus: elegant, warm, precise, a little mystical, never pushy; no clichés; never invent measurements, brands, years or prices.
 - Team roles: admin, shop manager, editor, astrologer, moderator. Everything on the site is edited from the dashboard (Admin).`;
 export const AI_BRAIN_DEFAULT: AiBrain = {
   on: true,

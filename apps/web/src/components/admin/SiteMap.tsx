@@ -16,7 +16,7 @@ type Row = { path: string; name: L3; group: "house" | "sky" | "shop" | "lab" | "
 const IMG = W("Obrazy", "Pictures", "Immagini"), TXT = W("Teksty", "Texts", "Testi");
 const PAGES: Row[] = [
   { path: "/", name: W("Strona główna", "Home", "Home"), group: "house", icon: "venus", texts: "Home", admin: [["/admin/sections", W("Bloki i kolejność", "Blocks and order", "Blocchi e ordine")], ["/admin/site", W("Wideo hero", "Hero video", "Video hero")]] },
-  { path: "/about", name: W("O domu", "About", "La maison"), group: "house", icon: "star", section: "about", texts: "About" },
+  { path: "/about", name: W("O House of Venus", "About", "House of Venus"), group: "house", icon: "star", section: "about", texts: "About" },
   { path: "/journal", name: W("Journal", "Journal", "Journal"), group: "house", icon: "journal", section: "journal", texts: "Journal", admin: [["/admin/journal", W("Artykuły", "Articles", "Articoli")]] },
   { path: "/zine", name: W("Zin", "Zine", "Zine"), group: "house", icon: "journal", section: "zine", texts: "Zine", admin: [["/admin/zine", W("Numery", "Issues", "Numeri")]] },
   { path: "/social", name: W("Social", "Social", "Social"), group: "house", icon: "social", section: "social", texts: "Social", admin: [["/admin/social", W("Posty i opcje", "Posts and options", "Post e opzioni")]] },
@@ -52,7 +52,7 @@ const PAGES: Row[] = [
   { path: "/terms", name: W("Regulamin", "Terms", "Termini"), group: "legal", icon: "reading", admin: [["/admin/pages", W("Strony", "Pages", "Pagine")]] },
   { path: "/shipping", name: W("Wysyłka i zwroty", "Shipping and returns", "Spedizioni e resi"), group: "legal", icon: "orders", admin: [["/admin/pages", W("Strony", "Pages", "Pagine")]] },
 ];
-const GROUPS: Record<Row["group"], L3> = { house: W("Dom", "The house", "La maison"), sky: W("Niebo i wyrocznia", "Sky and oracle", "Cielo e oracolo"), shop: W("Butik", "Boutique", "Boutique"), lab: W("Venus Lab i narzędzia", "Venus Lab and tools", "Venus Lab e strumenti"), app: W("Aplikacja", "App", "App"), member: W("Konto", "Account", "Account"), legal: W("Strony prawne", "Legal pages", "Pagine legali") };
+const GROUPS: Record<Row["group"], L3> = { house: W("Dom", "House of Venus", "House of Venus"), sky: W("Niebo i wyrocznia", "Sky and oracle", "Cielo e oracolo"), shop: W("Butik", "Boutique", "Boutique"), lab: W("Venus Lab i narzędzia", "Venus Lab and tools", "Venus Lab e strumenti"), app: W("Aplikacja", "App", "App"), member: W("Konto", "Account", "Account"), legal: W("Strony prawne", "Legal pages", "Pagine legali") };
 const T = {
   search: W("Szukaj strony…", "Search a page…", "Cerca una pagina…"), on: W("Włączona", "On", "Accesa"), off: W("Wyłączona", "Off", "Spenta"), always: W("Zawsze", "Always", "Sempre"),
   shopOff: W("sklep wyłączony", "shop off", "shop spento"), open: W("Otwórz", "Open", "Apri"), saved: W("Zapisano", "Saved", "Salvato"),

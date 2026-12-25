@@ -12,12 +12,12 @@ import { btnGhost } from "./ui";
 const T = {
   pl: {
     title: "Cena podpowiadana", between: "między {a} a {b}", use: "Wpisz tę cenę", used: "To jest cena, którą masz.", why: "Skąd ta cena", shut: "Zwiń", real: "Z {n} podobnych rzeczy naprawdę sprzedanych.", asked: "Za mało sprzedanych podobnych rzeczy: to średnia z {n} cen w witrynie, więc traktuj ją ostrożnie.",
-    fast: "Takie rzeczy znikają szybko (zwykle w {d} dni): możesz zacząć od wyższej ceny.", fair: "Takie rzeczy czekają zwykle {d} dni.", slow: "Takie rzeczy czekają długo (zwykle {d} dni): lepiej zacząć niżej.", none: "Podpowiedź pojawi się, gdy w domu będą co najmniej dwie podobne rzeczy (ta sama kategoria albo marka).", wait: "Szukam podobnych rzeczy…",
+    fast: "Takie rzeczy znikają szybko (zwykle w {d} dni): możesz zacząć od wyższej ceny.", fair: "Takie rzeczy czekają zwykle {d} dni.", slow: "Takie rzeczy czekają długo (zwykle {d} dni): lepiej zacząć niżej.", none: "Podpowiedź pojawi się, gdy w House of Venus będą co najmniej dwie podobne rzeczy (ta sama kategoria albo marka).", wait: "Szukam podobnych rzeczy…",
     sold: "sprzedana", soldIn: "sprzedana po {d} dniach", window: "w witrynie", above: "Twoja cena jest o {p}% wyższa.", below: "Twoja cena jest o {p}% niższa.", like: { category: "ta sama kategoria", fabric: "ta sama tkanina", maker: "ta sama marka", time: "te same lata", state: "ten sam stan" },
   },
   en: {
     title: "Suggested price", between: "between {a} and {b}", use: "Write this price", used: "This is the price you have.", why: "Where it comes from", shut: "Close", real: "From {n} similar pieces really sold.", asked: "Too few similar pieces sold so far: this is the average of {n} prices in the window, so take it with care.",
-    fast: "Pieces like this leave quickly (usually {d} days): you can start higher.", fair: "Pieces like this usually wait {d} days.", slow: "Pieces like this wait long (usually {d} days): better to start lower.", none: "The hint appears when the house has at least two similar pieces (same category or maker).", wait: "Looking for similar pieces…",
+    fast: "Pieces like this leave quickly (usually {d} days): you can start higher.", fair: "Pieces like this usually wait {d} days.", slow: "Pieces like this wait long (usually {d} days): better to start lower.", none: "The hint appears when House of Venus has at least two similar pieces (same category or maker).", wait: "Looking for similar pieces…",
     sold: "sold", soldIn: "sold after {d} days", window: "in the window", above: "Your price is {p}% higher.", below: "Your price is {p}% lower.", like: { category: "same category", fabric: "same fabric", maker: "same maker", time: "same years", state: "same condition" },
   },
   it: {

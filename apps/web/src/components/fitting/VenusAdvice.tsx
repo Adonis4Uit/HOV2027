@@ -1,6 +1,6 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
@@ -17,7 +17,7 @@ export function VenusAdvice({ wear, all, gender, mine, lead, presets, onWear, on
   const t = useTranslations("Fitting.advice"), tf = useTranslations("Fitting.fabric"), ts = useTranslations("Signs"), tin = useTranslations("SignsIn"), locale = useLocale();
   const [sign, setSign] = useState<Sign>(mine ?? lead ?? "libra"), [picked, setPicked] = useState(false);
   // Until a sign is picked by hand, follow the visitor's own Venus (it arrives a moment after the page).
-  useEffect(() => { if (!picked && mine) setSign(mine); }, [mine, picked]);
+  useLayoutEffect(() => { if (!picked && mine) setSign(mine); }, [mine, picked]);
   const score = useMemo(() => lookScore(wear, sign), [wear, sign]);
   const rows = useMemo(() => wear.map((g) => ({ g, r: readPiece(g, sign) })), [wear, sign]);
   const swap = useMemo(() => swapFor(sign, wear, all, gender), [sign, wear, all, gender]);

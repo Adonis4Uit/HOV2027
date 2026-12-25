@@ -6,11 +6,14 @@ import pl from "../../messages/pl.json";
 import { can } from "./admin-i18n";
 import { mainLang, PIECE_FIELDS, STORY_FIELDS, type PieceI18n } from "./piece-i18n";
 import index from "./text-index.json";
+import { partLine } from "./text-kind";
+import { openable } from "./text-open";
+import { textWhere } from "./text-where";
 
 /** Admin › Content › Search everywhere: every text of the site, the dashboard, the contents and the reports, with its language and where it is. */
 export type Lg = "pl" | "en" | "it";
 export type Area = "site" | "panel" | "content" | "reports";
-export type TextHit = { area: Area; key: string; lang?: Lg; title: string; text: string; /** The same text in the other languages. */ also?: Partial<Record<Lg, string>>; edited?: boolean; /** Pages that show it. */ where: string[]; /** Shown on every page. */ all?: boolean; edit?: string };
+export type TextHit = { area: Area; key: string; lang?: Lg; title: string; /** What it belongs to, for people. */ part?: string; text: string; /** The same text in the other languages. */ also?: Partial<Record<Lg, string>>; edited?: boolean; /** Pages that show it. */ where: string[]; /** Shown on every page. */ all?: boolean; edit?: string };
 type Tree = { [k: string]: string | Tree | unknown };
 const LANGS: Lg[] = ["pl", "en", "it"];
 const IDX = index as unknown as { ns: Record<string, string[]>; files: [string, string[], string][]; hard: [string, number, number][] };
@@ -28,12 +31,6 @@ function pieceTexts(r: Record<string, unknown>): [string, unknown][] {
   return [...PIECE_FIELDS, ...STORY_FIELDS].map((f) => [f, Object.fromEntries(LANGS.map((l) => [l, l === own ? r[f] : all[l]?.[f]]).filter(([, v]) => typeof v === "string" && v))]);
 }
 
-/** An address that opens, for the pages written with a variable part. */
-const SAMPLE: Record<string, string> = { "[sign]": "taurus", "[planet]": "venus", "[n]": "3", "[kind]": "complete" };
-export function openable(r: string): string | null {
-  const x = r.split("/").map((s) => SAMPLE[s] ?? s).join("/");
-  return x.includes("[") ? null : x;
-}
 const pagesOf = (list: string[]) => [...new Set(list.map(openable).filter((x): x is string => !!x))].slice(0, 6);
 
 /** Where each setting is edited. */
@@ -43,7 +40,7 @@ const SETTING: [RegExp, string][] = [
 ];
 const FILE: Record<string, string[]> = { "lib/features.ts": ["/admin/extras?tab=switches"], "lib/whats-new.ts": ["/admin/news", "/whats-new"], "lib/admin-index.ts": ["/admin"], "lib/admin-i18n.ts": ["/admin"], "lib/help.ts": ["/help", "/admin/help"], "lib/tarot.ts": ["/tarot"], "lib/energies.ts": ["/matrix/energy"] };
 
-export type Ask = { q: string; areas: Area[]; langs: Lg[]; exact?: boolean; role: string; limit?: number };
+export type Ask = { q: string; areas: Area[]; langs: Lg[]; exact?: boolean; role: string; limit?: number; /** The language of the dashboard. */ ui?: Lg };
 export async function textSearch(sb: SupabaseClient, a: Ask): Promise<{ hits: TextHit[]; total: Record<Area, number> }> {
   const fold = (s: string) => (a.exact ? s : s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L").replace(/[’‘]/g, "'").toLowerCase());
   const q = fold(a.q.trim()), has = (s: string) => fold(s).includes(q), max = a.limit ?? 60;
@@ -53,13 +50,14 @@ export async function textSearch(sb: SupabaseClient, a: Ask): Promise<{ hits: Te
     const B = base(), ed: Record<Lg, Record<string, string>> = { pl: {}, en: {}, it: {} };
     const { data } = await sb.from("site_messages").select("locale, key, value").limit(20000);
     for (const r of data ?? []) if (r.locale in ed && r.value) ed[r.locale as Lg][r.key] = r.value;
+    const ui = a.ui ?? "en", where = textWhere(ui), get = (k: string) => ed[ui][k] || B[ui][k];
     for (const key of Object.keys(B.en)) {
       const now = Object.fromEntries(LANGS.map((l) => [l, ed[l][key] || B[l][key] || ""])) as Record<Lg, string>;
       const by = /[.]/.test(a.q) && key.toLowerCase() === a.q.trim().toLowerCase();
       const hit = a.langs.find((l) => has(now[l])) ?? (by ? a.langs[0] : undefined);
       if (!hit) continue;
       const pages = IDX.ns[key.split(".")[0]!] ?? [];
-      put({ area: "site", key, lang: hit, title: key, text: now[hit], also: now, edited: !!ed[hit][key], where: pages[0] === "*" ? ["/"] : pagesOf(pages), all: pages[0] === "*", edit: `/admin/content?q=${encodeURIComponent(key)}` });
+      put({ area: "site", key, lang: hit, title: key, part: partLine(key, now[ui], ui, get, where[key.split(".")[0]!]), text: now[hit], also: now, edited: !!ed[hit][key], where: pages[0] === "*" ? ["/"] : pagesOf(pages), all: pages[0] === "*", edit: `/admin/content?q=${encodeURIComponent(key)}` });
     }
   }
   if (a.areas.includes("panel")) for (const [text, l, f] of IDX.hard) {

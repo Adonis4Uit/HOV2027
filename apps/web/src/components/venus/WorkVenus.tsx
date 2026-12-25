@@ -11,9 +11,9 @@ import { volumeColours } from "@/lib/venus-looks";
 
 const DAYS = ["interview", "meeting", "first"] as const;
 export function WorkVenus(d: RoomData) {
-  const t = useTranslations("WorkVenus"), [s, pick, mine] = usePick(), [k, setK] = useState<(typeof DAYS)[number]>("interview"), line = lineOf(d.app), calm = volumeColours(d.traits[s].colours.slice(0, 6), 1);
+  const t = useTranslations("WorkVenus"), [s, pick, mine, ready] = usePick(), [k, setK] = useState<(typeof DAYS)[number]>("interview"), line = lineOf(d.app), calm = volumeColours(d.traits[s].colours.slice(0, 6), 1);
   return (
-    <div className="space-y-14 md:space-y-20">
+    <div data-sign-wait={ready ? undefined : ""} className="space-y-14 md:space-y-20">
       <RoomTop title={t("title")} lead={t("lead")} d={d} sign={s} pick={pick} mine={mine} label={t("ring")} pic="portrait" />
       <section>
         <h2 className={H2}>{t("for", { sign: d.signsIn[s] })}</h2>

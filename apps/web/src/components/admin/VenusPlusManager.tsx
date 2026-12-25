@@ -24,12 +24,12 @@ export const TOOL: Record<PlusTool, { name: ReturnType<typeof W>; where: string 
   icons: { name: W("Ikony mody i ich niebo", "Fashion icons and their sky", "Icone della moda e il loro cielo"), where: "/astrology/icons" },
   colours: { name: W("Kolory ze zdjęcia", "Colours from a photo", "Colori da una foto"), where: "/shop/colours" },
   reviewPhotos: { name: W("Zdjęcia w opiniach (moderowane)", "Photos in reviews (moderated)", "Foto nelle recensioni (moderate)"), where: "/shop/…#reviews" },
-  story: { name: W("Historia domu mody (Wikipedia)", "Story of the house (Wikipedia)", "Storia della maison (Wikipedia)"), where: "/shop/…" },
+  story: { name: W("Historia domu mody (Wikipedia)", "Story of a fashion house (Wikipedia)", "Storia di una casa di moda (Wikipedia)"), where: "/shop/…" },
 };
 const T = {
   tools: W("Narzędzia strony", "Tools of the site", "Strumenti del sito"),
   toolsLead: W("Wyłączone narzędzie znika ze strony (strona daje 404, linki się chowają).", "A tool switched off disappears from the site (its page gives 404, its links hide).", "Uno strumento spento sparisce dal sito (la sua pagina dà 404, i link si nascondono)."),
-  story: W("Historia domu mody · źródła", "Story of the house · sources", "Storia della maison · fonti"),
+  story: W("Historia domu mody · źródła", "Story of a fashion house · sources", "Storia di una casa di moda · fonti"),
   storyLead: W("Na stronie rzeczy krótki opis domu mody lub projektanta z Wikipedii, w języku strony, potem w językach zapasowych. Tekst na licencji CC BY-SA, zawsze z linkiem do źródła. Przeglądarka klienta nie łączy się z Wikipedią.", "On the piece page a short summary of the fashion house or designer from Wikipedia, in the page's language, then in the fallback languages. Text under CC BY-SA, always linked to its source. The visitor's browser never calls Wikipedia.", "Sulla pagina del capo un breve riassunto della maison o dello stilista da Wikipedia, nella lingua della pagina, poi nelle lingue di riserva. Testo con licenza CC BY-SA, sempre con il link alla fonte. Il browser della cliente non chiama mai Wikipedia."),
   fallback: W("Języki zapasowe", "Fallback languages", "Lingue di riserva"),
   need: W("Tylko strony o modzie (sprawdza słowa w opisie)", "Only pages about fashion (checks the words of the summary)", "Solo pagine sulla moda (controlla le parole del riassunto)"),

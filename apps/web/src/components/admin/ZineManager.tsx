@@ -29,7 +29,7 @@ const T = {
   missing: W("brak tłumaczenia", "missing translation", "traduzione mancante"), back: W("← Wszystkie numery", "← All issues", "← Tutti i numeri"), dupPage: W("Duplikuj stronę", "Duplicate page", "Duplica pagina"),
 };
 const KIND: Record<ZineKind, L3> = {
-  cover: W("Okładka", "Cover", "Copertina"), letter: W("List od domu", "Letter from the house", "Lettera della maison"), feature: W("Artykuł ze zdjęciem", "Feature with picture", "Articolo con foto"),
+  cover: W("Okładka", "Cover", "Copertina"), letter: W("List od House of Venus", "Letter from House of Venus", "Lettera di House of Venus"), feature: W("Artykuł ze zdjęciem", "Feature with picture", "Articolo con foto"),
   quote: W("Cytat", "Quote", "Citazione"), look: W("Look", "Look", "Look"), list: W("Lista numerowana", "Numbered list", "Elenco numerato"), signs: W("Dwanaście znaków", "Twelve signs", "Dodici segni"),
   picture: W("Zdjęcie na całą stronę", "Full-page picture", "Foto a tutta pagina"), back: W("Ostatnia strona", "Back page", "Ultima pagina"),
 };

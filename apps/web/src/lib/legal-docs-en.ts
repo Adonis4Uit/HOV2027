@@ -101,7 +101,7 @@ Your choice is saved in the hov_consent cookie for 12 months, and an anonymous p
 
 - **Necessary**: login, bag, language, theme, the record of your choice. The site does not work without them, so they need no consent.
 - **Preferences**: we remember your country to show prices in the right currency.
-- **Statistics**: the house's own statistics, without Google and without any personal identifier; the server keeps only daily totals.
+- **Statistics**: House of Venus' own statistics, without Google and without any personal identifier; the server keeps only daily totals.
 - **Outside content**: Instagram and TikTok posts and videos. They load only after consent; those services then save their own files under their own rules.
 - **Marketing**: we do not use advertising files at the moment.
 
@@ -326,7 +326,7 @@ We do our best to keep information current and correct. Astrology, tarot and num
 
 ## Where we use AI
 
-- **HOV reports** (astrology, Venus Matrix, numerology, tarot and the other reports you order): the text is written by a language model from your birth data and the house's writing rules.
+- **HOV reports** (astrology, Venus Matrix, numerology, tarot and the other reports you order): the text is written by a language model from your birth data and the writing rules of House of Venus.
 - **Venus Mini and the oracle**: the answers in the chat are written by a language model.
 - **Pictures**: some editorial pictures, tarot cards, emblems and banners are made with image models. Photos of the pieces for sale are real photos of the garment.
 - **Help in the dashboard**: the team may use AI to draft descriptions, translations and texts, which a person checks before publishing.

@@ -10,9 +10,9 @@ import { type RoomData, RoomTop, usePick } from "./rooms";
 
 const HOURS = ["arrive", "gift", "table", "thanks"] as const;
 export function GuestVenus({ gifts, ...d }: RoomData & { gifts?: boolean }) {
-  const t = useTranslations("GuestVenus"), [s, pick, mine] = usePick(), line = lineOf(d.app);
+  const t = useTranslations("GuestVenus"), [s, pick, mine, ready] = usePick(), line = lineOf(d.app);
   return (
-    <div className="space-y-14 md:space-y-20">
+    <div data-sign-wait={ready ? undefined : ""} className="space-y-14 md:space-y-20">
       <RoomTop title={t("title")} lead={t("lead")} d={d} sign={s} pick={pick} mine={mine} label={t("ring")} pic="still" />
       <section aria-live="polite">
         <h2 className={H2}>{t("for", { sign: d.signsIn[s] })}</h2>

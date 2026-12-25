@@ -143,7 +143,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/reports", "journal", l("Raporty HOV", "HOV reports", "Report di HOV")),
     c("/calculators", "calculator", l("Kalkulatory", "Calculators", "Calcolatori")),
   ]),
-  m("house", "/about", "atelier", l("Dom i ludzie", "The house", "La casa"), [
+  m("house", "/about", "atelier", l("House of Venus", "House of Venus", "House of Venus"), [
     c("/about", "heart", l("O nas", "About us", "Chi siamo")),
     c("/atelier", "atelier", l("Atelier", "Atelier", "Atelier")),
     c("/journal", "journal", l("Journal", "Journal", "Journal")),

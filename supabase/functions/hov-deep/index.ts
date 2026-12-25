@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
   }
 
   const { data: prof } = await db.from("app_profiles").select("display_name, birth_date, sun_sign, moon_sign, venus_sign").eq("id", uid).maybeSingle();
-  const know = cfg.brain?.on !== false && cfg.brain?.knowledge?.trim() ? `\nAbout the house:\n${cfg.brain.knowledge.trim().slice(0, 2000)}` : "";
+  const know = cfg.brain?.on !== false && cfg.brain?.knowledge?.trim() ? `\nAbout House of Venus:\n${cfg.brain.knowledge.trim().slice(0, 2000)}` : "";
   const vs = venusIn({ venus_sign: prof?.venus_sign }) ?? venusIn(data);
   const guide = vs && !talk ? await venusGuide(vs) : "";
   // A conversation keeps its thread: the row holds the questions and the answers so far.

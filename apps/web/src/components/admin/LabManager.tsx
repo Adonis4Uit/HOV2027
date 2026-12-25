@@ -42,7 +42,7 @@ const T = {
   percentHelp: { pl: "Osobisty kod SOL-… tworzy się sam w miesiącu urodzin, jest jednorazowy i wygasa z końcem miesiąca.", en: "The personal SOL-… code is created by itself in the birthday month, works once and ends with the month.", it: "Il codice personale SOL-… si crea da solo nel mese del compleanno, vale una volta e scade a fine mese." },
   save: { pl: "Zapisz", en: "Save", it: "Salva" },
   saved: { pl: "Zapisano", en: "Saved", it: "Salvato" },
-  requests: { pl: "Prośby do domu", en: "Requests to the house", it: "Richieste alla maison" },
+  requests: { pl: "Prośby do House of Venus", en: "Requests to House of Venus", it: "Richieste a House of Venus" },
   all: { pl: "Wszystkie", en: "All", it: "Tutte" },
   hunt: { pl: "Poszukiwania", en: "Treasure hunt", it: "Caccia al tesoro" },
   live: { pl: "Na żywo", en: "Live reading", it: "Dal vivo" }, print: { pl: "Wydruk raportu", en: "Printed report", it: "Report stampato" },

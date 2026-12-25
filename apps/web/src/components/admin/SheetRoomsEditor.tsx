@@ -13,7 +13,7 @@ import { btnGhost, btnPrimary, Card } from "./ui";
 type L3 = Record<Lang, string>;
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 const X = {
-  lead: l("Czytania z mózgu domu, każde klasyczne i Couture. Bezpłatne i bez AI; płatne poziomy, jeśli są, stoją pod spodem.", "Readings from the brain of the house, each classic and Couture. Free and without AI; the paid levels, where there are any, stand below.", "Letture dal cervello della casa, ognuna classica e Couture. Gratuite e senza AI; i livelli a pagamento, dove ci sono, stanno sotto."),
+  lead: l("Czytania z mózgu House of Venus, każde klasyczne i Couture. Bezpłatne i bez AI; płatne poziomy, jeśli są, stoją pod spodem.", "Readings from the brain of House of Venus, each classic and Couture. Free and without AI; the paid levels, where there are any, stand below.", "Letture dal cervello di House of Venus, ognuna classica e Couture. Gratuite e senza AI; i livelli a pagamento, dove ci sono, stanno sotto."),
   prices: l("Ceny w Venus Point: HOV APP › Dostęp › Głębokie odczyty", "Prices in Venus Point: HOV APP › Access › Deep readings", "Prezzi in Venus Point: HOV APP › Accesso › Letture profonde"),
   pages: l("Strony Couture włącza się w zakładce Włącz / wyłącz.", "The Couture pages are switched in the On / off tab.", "Le pagine Couture si accendono nella scheda Acceso / spento."),
   save: l("Zapisz", "Save", "Salva"), undo: l("Cofnij zmiany", "Undo the changes", "Annulla le modifiche"), reset: l("Domyślne opcje", "Default options", "Opzioni predefinite"), saved: l("Pokoje zapisane", "Rooms saved", "Sale salvate"), changed: l("Zmiany niezapisane", "Changes not saved", "Modifiche non salvate"),

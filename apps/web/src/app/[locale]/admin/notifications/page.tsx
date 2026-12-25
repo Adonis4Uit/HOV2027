@@ -11,9 +11,9 @@ import type { ReminderTexts } from "@/lib/reminder-texts";
 export const dynamic = "force-dynamic";
 
 const LEAD: Record<string, string> = {
-  it: "Messaggi della casa ai membri (campanella del sito), notifiche automatiche ai membri e avvisi per il team nel pannello.",
-  en: "Messages from the house to members (the site's bell), automatic member notifications and alerts for the team in the dashboard.",
-  pl: "Wiadomości domu do członków (dzwonek na stronie), automatyczne powiadomienia członków i alerty dla zespołu w panelu.",
+  it: "Messaggi di House of Venus ai membri (campanella del sito), notifiche automatiche ai membri e avvisi per il team nel pannello.",
+  en: "Messages from House of Venus to members (the site's bell), automatic member notifications and alerts for the team in the dashboard.",
+  pl: "Wiadomości House of Venus do członków (dzwonek na stronie), automatyczne powiadomienia członków i alerty dla zespołu w panelu.",
 };
 
 export default async function AdminNotifications({ params }: { params: Promise<{ locale: string }> }) {

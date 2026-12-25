@@ -78,3 +78,7 @@ done and what comes next) before touching anything.
     server) + the additions made in the dashboard. When he says «aggiorna il cervello», add NEW knowledge there: definitions, interpretations, crossings, readings (tarot, numerology,
     Destiny Matrix, astrology, style). More is better, no size limit, but everything is loaded only by who asks for it (never in the browser bundle). The same base feeds the
     readings, the reports and what is sent to the AI models. Write every addition in `docs/BRAIN.md` / `docs/it/CERVELLO.md`.
+21. **The brand is «House of Venus», full stop (owner's rule, 25/12/2026, 19:11).** In Polish, English and Italian, everywhere (site, HOV APP, e-mails, dashboard, AI prompts and AI
+    answers): never «the house», «our house», «la casa», «la maison», «dom», «nasz dom» to mean the brand. The word house / casa / dom stays only for a real home, for another
+    fashion house («casa di moda», «dom mody») and for the 12 astrological houses; there say «astrological house» / «casa astrologica» / «dom astrologiczny» wherever it could be
+    taken for the brand. For the AI the rule is `BRAND_RULE` in `apps/web/src/lib/gen-policy.ts`.

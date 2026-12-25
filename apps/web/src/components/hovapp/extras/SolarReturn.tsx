@@ -51,9 +51,11 @@ export function SolarReturn() {
     const date = `${parts.year}-${parts.month}-${parts.day}`;
     const time = `${parts.hour}:${parts.minute}`;
     const body = birth.city ? { date, time, cityId: birth.city.id } : { date };
+    let off = false;
     natalChart(body)
-      .then((d) => { if (d.chart) setRc(d.chart as never); })
+      .then((d) => { if (d.chart && !off) setRc(d.chart as never); })
       .catch(() => {});
+    return () => { off = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [retMs, cityId]);
   if (!on) return <p className="text-center text-sm opacity-70">{t("off")}</p>;

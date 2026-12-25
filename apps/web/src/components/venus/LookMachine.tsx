@@ -2,7 +2,7 @@
 // Idea V18: the outfit machine. Three real cylinders in CSS 3D with the capsule of a Venus (or the member's own wardrobe): lever, button, finger, arrows; one piece can be held.
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useMyChart } from "@/components/hovapp/useMyChart";
 import { Icon } from "@/components/icons/Icon";
@@ -69,13 +69,13 @@ function Reel({ list, to, ms, onStop, onNudge, label, up, down }: { list: Piece[
 
 const DARK = "bg-[radial-gradient(120%_90%_at_85%_0%,#3a1230_0%,#160d14_60%)] text-[#F3E9DD]";
 export function LookMachine({ colours, signs, signsIn, shop, app }: { colours: Record<Sign, Ink[]>; signs: Record<string, string>; signsIn: Record<string, string>; shop: boolean; app?: boolean }) {
-  const lc = useLocale(), t = useTranslations("LookMachine"), tc = useTranslations("Closet"), { user } = useAuth(), { chart } = useMyChart();
+  const lc = useLocale(), t = useTranslations("LookMachine"), tc = useTranslations("Closet"), { user } = useAuth(), { chart, ready: known } = useMyChart();
   const [sign, setSign] = useState<Sign>("libra"), [chosen, setChosen] = useState(false), [own, setOwn] = useState(false), [items, setItems] = useState<ClosetItem[] | null>(null);
   const [to, setTo] = useState([0, 0, 0]), [ms, setMs] = useState([0, 0, 0]), [hold, setHold] = useState([false, false, false]), [run, setRun] = useState([false, false, false]), [pull, setPull] = useState(false), [spun, setSpun] = useState(false);
   const kept = useKept<Saved>("look"), saved = useMemo(() => (kept.items ?? []).map((x) => x.data), [kept.items]), [busy, setBusy] = useState(false), [canShare, setCanShare] = useState(false), head = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => { setCanShare(!!navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.png", { type: "image/png" })] })); const q = new URLSearchParams(location.search).get("sign") as Sign | null; if (q && SIGNS.includes(q)) { setSign(q); setChosen(true); } }, []);
-  useEffect(() => { if (!chosen && chart?.venus.sign) setSign(chart.venus.sign as Sign); }, [chart, chosen]);
+  useLayoutEffect(() => { if (!chosen && chart?.venus.sign) setSign(chart.venus.sign as Sign); }, [chart, chosen]);
   useEffect(() => { if (!user) { setItems(null); setOwn(false); return; } void supabaseBrowser().from("closet_items" as never).select("id,name,kind,type,colors,fabric,thumb").then(({ data }) => setItems((data as unknown as ClosetItem[] | null) ?? [])); }, [user]);
 
   const mine = useMemo(() => closetReels(items ?? []), [items]), ready = mine.every((r) => r.length > 0), reels = useMemo(() => (own && ready ? mine : capsuleReels(sign, colours[sign])), [own, ready, mine, sign, colours]);
@@ -119,7 +119,7 @@ export function LookMachine({ colours, signs, signsIn, shop, app }: { colours: R
 
   const line = app ? "border-white/15" : "border-hairline", names = [t("reel.0"), t("reel.1"), t("reel.2")], quiet = "inline-flex min-h-12 items-center gap-2.5 text-[16px] underline decoration-gold/60 underline-offset-[6px] hover:text-gold";
   return (
-    <div>
+    <div data-sign-wait={known ? undefined : ""}>
       <div className={cn("rounded-[26px] p-3.5 pt-6 sm:p-8 lg:p-12", DARK)}>
         <h1 ref={head} className="scroll-mt-28 px-2 font-display text-[clamp(2.7rem,9vw,5.2rem)] leading-[0.93] sm:px-0">{t("title")}</h1>
         <p className="mt-4 max-w-xl px-2 text-[17.5px] leading-relaxed text-white/80 sm:px-0">{t("lead")}</p>

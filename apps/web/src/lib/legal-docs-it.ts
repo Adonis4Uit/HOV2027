@@ -101,7 +101,7 @@ La tua scelta è salvata nel cookie hov_consent per 12 mesi e una prova anonima 
 
 - **Necessari**: accesso, borsa, lingua, tema, la registrazione della tua scelta. Senza di loro il sito non funziona, quindi non richiedono consenso.
 - **Preferenze**: ricordiamo il paese per mostrarti i prezzi nella valuta giusta.
-- **Statistiche**: statistiche della casa, senza Google e senza identificativi personali; il server conserva solo i totali giornalieri.
+- **Statistiche**: statistiche proprie di House of Venus, senza Google e senza identificativi personali; il server conserva solo i totali giornalieri.
 - **Contenuti esterni**: post e video di Instagram e TikTok. Si caricano solo dopo il consenso; quei servizi salvano allora i propri file secondo le loro regole.
 - **Marketing**: al momento non usiamo file pubblicitari.
 
@@ -326,7 +326,7 @@ Facciamo il possibile perché le informazioni siano aggiornate e corrette. I con
 
 ## Dove usiamo l'IA
 
-- **Report di HOV** (astrologia, Matrice di Venere, numerologia, tarocchi e gli altri report che ordini): il testo lo scrive un modello linguistico partendo dai tuoi dati di nascita e dalle regole di scrittura della casa.
+- **Report di HOV** (astrologia, Matrice di Venere, numerologia, tarocchi e gli altri report che ordini): il testo lo scrive un modello linguistico partendo dai tuoi dati di nascita e dalle regole di scrittura di House of Venus.
 - **Venus Mini e l'oracolo**: le risposte della chat le scrive un modello linguistico.
 - **Immagini**: alcune immagini editoriali, carte dei tarocchi, emblemi e banner sono fatti con modelli per immagini. Le foto dei capi in vendita sono foto vere del capo.
 - **Aiuto nella dashboard**: il team può usare l'IA per preparare descrizioni, traduzioni e testi, che una persona controlla prima di pubblicarli.

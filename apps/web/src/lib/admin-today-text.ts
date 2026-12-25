@@ -206,7 +206,7 @@ const en: Text = {
   "once": {
     "nip": "The company's VAT number (NIP)",
     "regon": "The REGON number",
-    "phone": "The phone number of the house",
+    "phone": "The phone number of House of Venus",
     "iban": "The bank account for transfers",
     "shop": "The shop is off: switch it on when you are ready"
   },
@@ -373,7 +373,7 @@ const pl: Text = {
   "once": {
     "nip": "Numer NIP firmy",
     "regon": "Numer REGON",
-    "phone": "Numer telefonu domu",
+    "phone": "Numer telefonu House of Venus",
     "iban": "Numer konta do przelewów",
     "shop": "Sklep jest wyłączony: włącz go, gdy będziesz gotowy"
   },
