@@ -1,3 +1,7 @@
+import { RoomDoor } from "@/components/tarot-room/RoomDoor";
+import { RoomLinks } from "@/components/tarot-room/LibraryParts";
+import { HashMove } from "@/components/tarot-room/HashMove";
+import { pageOn } from "@/lib/places";
 import { AskCard } from "@/components/tarot/AskCard";
 import { MatrixDiary } from "@/components/matrix/MatrixDiary";
 import { MatrixLesson } from "@/components/matrix/MatrixLesson";
@@ -41,18 +45,20 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const [t, ui, { signs }, settings] = await Promise.all([getTranslations("HovApp.oracle"), getUiMedia(), signNames(), getSettings("app-oracle")]);
   const [pro, angel] = await Promise.all([sectionOn("matrixPro"), sectionOn("angelHours")]);
-  const minor = settings.features.appMinor !== false && settings.sections.tarot;
-  const themes = settings.features.themeSpreads !== false && settings.sections.tarot, two = settings.features.twoCards !== false && settings.sections.tarot, around = settings.features.aroundNumbers !== false && settings.sections.numerology, peaks = settings.features.lifePeaks !== false && settings.sections.numerology;
+  const couture = settings.sections.tarot && pageOn("/hovapp/couture", settings.features, settings.placeOff), library = settings.sections.tarot && pageOn("/hovapp/library", settings.features, settings.placeOff);
+  const minor = !library && settings.features.appMinor !== false && settings.sections.tarot;
+  const themes = !couture && settings.features.themeSpreads !== false && settings.sections.tarot, two = !couture && settings.features.twoCards !== false && settings.sections.tarot, around = settings.features.aroundNumbers !== false && settings.sections.numerology, peaks = settings.features.lifePeaks !== false && settings.sections.numerology;
   const ask = settings.features.askCard !== false && settings.sections.tarot, lesson = settings.features.matrixLesson !== false && settings.sections.matrix, questions = settings.features.matrixDiary !== false && settings.sections.matrix;
   const scratch = settings.features.scratchMoon !== false, yes = settings.features.yesNo !== false;
   const steps = settings.features.nineSteps !== false && settings.sections.numerology;
   const change = settings.features.nameChange !== false && settings.sections.numerology, course = settings.features.numbersCourse !== false && settings.sections.numerology;
-  const dome = settings.features.cardDome !== false && settings.sections.tarot, poster = settings.features.matrixPoster !== false && settings.sections.matrix;
+  const dome = !library && settings.features.cardDome !== false && settings.sections.tarot, poster = settings.features.matrixPoster !== false && settings.sections.matrix;
   const dice = settings.features.skyDice !== false, dates = settings.features.goodDates !== false && settings.sections.numerology, kind = settings.features.kindMatrix !== false && settings.sections.matrix;
   const question = settings.features.rightQuestion !== false && settings.sections.tarot, doors = settings.sections.tarot && (settings.features.seasonSpread !== false || settings.features.cameTrue !== false);
   const parts = [...(question ? ["question"] : []), "tarot", ...(dome ? ["dome"] : []), ...(scratch ? ["scratch"] : []), ...(themes ? ["themes"] : []), ...(two ? ["two"] : []), ...(ask ? ["ask"] : []), ...(minor ? ["minor"] : []), ...(yes ? ["yesno"] : []), ...(dice ? ["dice"] : []), "matrix", ...(pro ? ["pro"] : []), ...(lesson ? ["lesson"] : []), ...(questions ? ["questions"] : []), ...(kind ? ["kind"] : []), ...(poster ? ["poster"] : []), "numbers", ...(change ? ["change"] : []), ...(peaks ? ["peaks"] : []), ...(steps ? ["steps"] : []), ...(dates ? ["dates"] : []), ...(around ? ["around"] : []), ...(angel ? ["angel"] : [])] as ("tarot" | "scratch" | "steps" | "themes" | "dice" | "dates" | "kind" | "change" | "two" | "peaks" | "around" | "minor" | "yesno" | "matrix" | "pro" | "numbers" | "angel")[];
   return (
     <div className="space-y-12 [&>section+section]:relative [&>section+section]:border-t [&>section+section]:border-white/10 [&>section+section]:pt-12 [&>section+section]:before:absolute [&>section+section]:before:-top-[5px] [&>section+section]:before:left-1/2 [&>section+section]:before:h-2.5 [&>section+section]:before:w-2.5 [&>section+section]:before:-translate-x-1/2 [&>section+section]:before:rotate-45 [&>section+section]:before:border [&>section+section]:before:border-[color:var(--app-gold)]/60 [&>section+section]:before:bg-[color:var(--app-bg)] [&>section+section]:before:content-['']">
+      <HashMove to={{ ...(couture ? { themes: "/hovapp/couture#themes", two: "/hovapp/couture#two" } : {}), ...(library ? { dome: "/hovapp/library#dome", minor: "/hovapp/library#minor" } : {}) }} />
       <header className="text-center">
         <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
@@ -63,8 +69,10 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       {question && <section id="question" className="scroll-mt-32"><RightQuestion app to="#tarot" /></section>}
       <section id="tarot" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.tarot")}</h2>
-        <AppTarot signs={signs} cost={settings.appPlans.costs.tarot} />
+        <RoomDoor app room="classic" rooms={settings.tarotRooms} signs={signs} image={ui["tarot.room"] || undefined} className="mb-10" />
+        {!couture && <AppTarot signs={signs} cost={settings.appPlans.costs.tarot} />}
         {doors && <TarotDoors app className="mt-8" />}
+        {(couture || library) && <div className="mt-8"><RoomLinks app here="classic" couture={couture} library={library} /></div>}
       </section>
       {dome && <section id="dome" className="scroll-mt-32"><SiteDeck><CardDome app /></SiteDeck></section>}
       {scratch && <section id="scratch" className="scroll-mt-32"><ScratchMoon /></section>}

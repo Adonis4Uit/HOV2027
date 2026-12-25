@@ -47,7 +47,7 @@ function Flip({ a, back, flipped, lang, onOpen, delay = 0, ratio = 2 / 3, classi
  * A full reading: choose the deck and the spread, shuffle, pick face-down cards from a fan,
  * reveal them one by one, then read the cards together as a look, with a way into the shop.
  */
-export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcanum) => void; signs: Record<string, string>; /** Shown under a finished reading (the app adds the deep reading). */ after?: (r: { spread: SpreadKey; cards: Arcanum[]; positions: string[] }) => React.ReactNode; /** Asked before a spread is dealt (the app charges credits for the large one). */ gate?: (spread: "one" | "three" | "five") => Promise<boolean> }) {
+export function TarotReading({ onOpen, signs, gate, after }: { onOpen?: (a: Arcanum) => void; signs: Record<string, string>; /** Shown under a finished reading (the app adds the deep reading). */ after?: (r: { spread: SpreadKey; cards: Arcanum[]; positions: string[] }) => React.ReactNode; /** Asked before a spread is dealt (the app charges credits for the large one). */ gate?: (spread: "one" | "three" | "five") => Promise<boolean> }) {
   const t = useTranslations("Tarot");
   const lang = pickLang(useLocale());
   const asked = useQuestion().trim();
@@ -213,7 +213,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen: (a: Arcan
                 return (
                   <div key={i} className="text-center">
                     <div className={cn("transition-all duration-700", a ? "translate-y-0 opacity-100" : "translate-y-3 opacity-30")}>
-                      {a ? <Flip a={a} back={deck?.back} flipped={revealed > i} lang={lang} onOpen={() => onOpen(a)} ratio={deckRatio(deck)} classic={isClassic(deck)} /> : <span style={{ aspectRatio: deckRatio(deck) }} className="block rounded-[9px] border border-dashed border-white/20" />}
+                      {a ? <Flip a={a} back={deck?.back} flipped={revealed > i} lang={lang} onOpen={onOpen ? () => onOpen(a) : undefined} ratio={deckRatio(deck)} classic={isClassic(deck)} /> : <span style={{ aspectRatio: deckRatio(deck) }} className="block rounded-[9px] border border-dashed border-white/20" />}
                     </div>
                     <p className="mt-3 text-[10px] tracking-[0.24em] text-[#C6A15B] uppercase">{positions[i]}</p>
                     {a && revealed > i && (

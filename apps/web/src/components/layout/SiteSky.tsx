@@ -62,7 +62,7 @@ export function SiteSky({ kind, planets, moon = 180 }: { kind: SkyFx; planets?: 
         // The ecliptic as a gentle wave across the screen; each planet at its real longitude.
         const wave = (x: number) => H * 0.5 + Math.sin((x / W) * Math.PI * 2 + t * 0.03) * H * 0.2;
         g.globalAlpha = dark ? 0.5 : 0.55; g.strokeStyle = "#b8862f"; g.lineWidth = 1.2; g.setLineDash([2, 7]); g.beginPath(); for (let x = 0; x <= W; x += 12) { if (x) g.lineTo(x, wave(x)); else g.moveTo(x, wave(x)); } g.stroke(); g.setLineDash([]);
-        g.textAlign = "center"; g.textBaseline = "middle"; g.font = "26px 'Noto Sans Symbols', 'Segoe UI Symbol', 'Apple Symbols', serif";
+        g.textAlign = "center"; g.textBaseline = "middle"; g.font = "26px 'HOV Signs', 'Noto Sans Symbols', 'Segoe UI Symbol', 'Apple Symbols', serif";
         for (const p of data.current.planets) { const x = ((p.lon / 360 + t * 0.0015) % 1) * W, y = wave(x), v = p.body === "Venus"; const f = g.createRadialGradient(x, y, 0, x, y, 30); f.addColorStop(0, v ? "rgba(222,120,150,.6)" : "rgba(226,180,92,.5)"); f.addColorStop(1, "rgba(226,180,92,0)"); g.globalAlpha = 1; g.fillStyle = f; g.fillRect(x - 30, y - 30, 60, 60); g.globalAlpha = 0.95; g.fillStyle = v ? (dark ? "#ffc3d6" : "#a83a62") : dark ? "#ffe2a6" : "#8a6128"; g.fillText((GLYPH[p.body] ?? "•") + "\uFE0E", x, y); }
       }
       if (kind === "constellations" && figures.length) {

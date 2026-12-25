@@ -83,7 +83,7 @@ export function NatalWheel() {
             return (
               <g key={s}>
                 <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(255,255,255,.25)" />
-                <text x={tx} y={ty} fill={ELC[i % 4]} fontSize="15" textAnchor="middle" dominantBaseline="central"><title>{tSign(s)}</title>{SG[i]}</text>
+                <text x={tx} y={ty} fill={ELC[i % 4]} fontSize="15" textAnchor="middle" dominantBaseline="central"><title>{tSign(s)}</title>{SG[i]}{"\uFE0E"}</text>
               </g>
             );
           })}

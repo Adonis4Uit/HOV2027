@@ -13,6 +13,85 @@
 32 pagina eventi e dirette con iscrizione · 39 accesso con impronta o viso.
 Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16 «cosa è cambiato»** (N46).
 
+## 60 idee nuove del 25/12 (chieste alle 16:12): sito, HOV APP, opzioni, pannello, utente, generale
+Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Risposta di Adonis il 25/12 alle 16:28: 🟡 = approvata, da fare; ❔ = indecisa, non iniziarla.**
+
+**Negozio**
+- ❔ D1. ⭐ **Taglia vera**: scrivi tre misure tue e ogni capo dice «ti sta», «stretto in vita» o «largo di spalle».
+- ❔ D2. ⭐ **Look completo dell'atelier**: tre capi del negozio scelti insieme, con un prezzo unico se li prendi tutti.
+- 🟡 D3. **Avvisami se torna qualcosa di simile**: su un capo venduto lasci l'email e scatta quando arriva un gemello.
+- ❔ D4. **La storia del prezzo**: quanto costava da nuovo un capo così e quanto costa qui.
+- 🟡 D5. ⭐ **Vetrina del giovedì**: i capi nuovi escono tutti insieme, a un'ora fissa, con conto alla rovescia. (spenta di partenza)
+- 🟡 D6. **Buono regalo con la carta**: scegli un arcano e la cifra, e arriva un biglietto illustrato.
+- 🟡 D7. **Cura inclusa**: per ogni tessuto, come lavarlo e stirarlo, salvato nel tuo armadio dopo l'acquisto.
+- 🟡 D8. **Confronta tre capi**: misure, tessuto, stato e prezzo su una sola tabella.
+
+**Venere e stile**
+- ❔ D9. ⭐ **Test del guardaroba in sei domande**: esce il tuo stile, con Venere come conferma e i capi giusti.
+- 🟡 D10. **Il profumo della tua Venere**: famiglie olfattive, note da cercare e quando metterle.
+- 🟡 D11. **Trucco e capelli per segno**: tre idee facili, giorno e sera.
+- 🟡 D12. **Gioielli e metalli**: oro, argento o rame, e quale pietra portare, per ogni Venere.
+- 🟡 D13. ⭐ **Vestirsi con il meteo e con il cielo**: temperatura della tua città più Luna del giorno, e un consiglio solo.
+- 🟡 D14. **Il colore proibito**: la tinta che eviti da sempre e come provarla senza paura.
+- 🟡 D15. **Venere dopo i cinquanta**: una guida per età, senza regole tristi.
+- 🟡 D16. **Sposarsi con la propria Venere**: abito, fiori, data e palette per ogni segno.
+
+**Astrologia**
+- 🟡 D17. ⭐ **Il tema in una pagina sola**: tutto il tuo cielo spiegato in dieci righe, prima dei dettagli.
+- 🟡 D18. **Gli ascendenti uno per uno**: dodici pagine su come ti vedono gli altri e che cosa indossi per primo.
+- 🟡 D19. ⭐ **Tutte le combinazioni**: Sole, Luna e Ascendente insieme, un ritratto per ogni incrocio.
+- ❔ D20. **Il cielo dei primi cento giorni**: per un lavoro, un amore o una casa nuova, le date che contano.
+- 🟡 D21. **Pianeti retrogradi alla nascita**: che cosa vuol dire averli nel tema.
+- 🟡 D22. **Le stelle fisse**: Sirio, Regolo, Spica e le altre, e quali toccano il tuo tema.
+- 🟡 D23. **Ore planetarie**: quale pianeta governa quest'ora nella tua città, e per che cosa usarla.
+- ❔ D24. **Quiz «riconosci il segno»**: dieci frasi vere, indovini chi le direbbe.
+
+**Tarocchi, numeri e matrice**
+- 🟡 D25. ⭐ **Il mio mazzo delle risposte**: tieni le letture importanti e il sito ti mostra le carte che tornano insieme.
+- ❔ D26. **Corso di tarocchi in ventuno giorni**: una lezione breve al giorno, con esercizio.
+- ❔ D27. ⭐ **Lettura a voce**: la stesa letta piano, con musica scelta da te, da ascoltare a occhi chiusi.
+- 🟡 D28. **Stesa per immagini**: scegli le carte guardandole scoperte, quella che ti chiama.
+- 🟡 D29. **Il numero della tua casa**: civico e appartamento, che energia hanno e come arredarla.
+- ❔ D30. **Il numero del telefono e della targa**: una lettura leggera, da condividere.
+- 🟡 D31. **La matrice della famiglia**: fino a sei persone, chi dà e chi riceve. (anche per la matrice di se stessi)
+- ❔ D32. **Le ventidue energie nei film**: per ogni energia tre personaggi famosi e che cosa insegnano.
+
+**HOV APP**
+- ❔ D33. ⭐ **Rituale del mattino in due minuti**: carta, colore, frase e outfit in fila, con un solo pulsante «avanti».
+- 🟡 D34. **Armadio con fotocamera**: fotografi i tuoi capi e l'app li ordina per tipo e colore.
+- 🟡 D35. ⭐ **Riquadri per la schermata del telefono**: carta e Luna del giorno (dove il telefono lo permette).
+- 🟡 D36. **Modalità viaggio**: letture, valigia e guide disponibili senza rete.
+- ❔ D37. **Obiettivi gentili**: un'abitudine alla volta, senza punteggi e senza sensi di colpa.
+- 🟡 D38. **Tocca e tieni**: su qualsiasi carta, capo o segno un menu rapido (salva, manda, spiegami).
+- ❔ D39. **Un'amica al giorno**: mandi la tua carta e lei risponde con la sua.
+
+**Utente e opzioni**
+- 🟡 D40. ⭐ **Tre livelli di spiegazione**: «dimmi in breve», «normale», «voglio tutto», validi in tutto il sito.
+- ❔ D41. ⭐ **Scegli che cosa non vuoi vedere**: nascondi astrologia, tarocchi o negozio dal tuo sito.
+- 🟡 D42. **Il mio centro privacy**: che cosa sappiamo di te, scarica o cancella pezzo per pezzo.
+- 🟡 D43. **Note private ovunque**: una nota tua su un capo, un segno, un articolo o una carta. (spiegata il 25/12 alle 16:30)
+- ❔ D44. **Più profili in un account**: figlia, mamma, amica, ognuna con il suo tema e le sue letture.
+- 🟡 D45. **Riprendi la lettura**: in cima, l'ultima cosa rimasta a metà. (spiegata il 25/12 alle 16:30)
+- 🟡 D46. **Lettura facile**: caratteri più grandi, frasi brevi e niente animazioni con un tocco solo.
+
+**Pannello**
+- 🟡 D47. ⭐ **Il cervello della casa**: una pagina per vedere, correggere e ampliare tutte le schede (carte, numeri, segni) usate da letture, report e IA.
+- 🟡 D48. ⭐ **Prima pagina del mattino**: ordini, messaggi, errori e tre cose da fare, in una schermata.
+- 🟡 D49. **Storico delle modifiche**: chi ha cambiato che cosa, con «torna a com'era ieri». (assolutamente, con più personalizzazioni)
+- 🟡 D50. ⭐ **Costo di ogni lettura**: quanto spendono le IA per ogni tipo di lettura e quanto incassa.
+- ❔ D51. **Capo in dieci secondi a voce**: racconti il capo al telefono e i campi si riempiono.
+- 🟡 D52. **Bozza dell'articolo dalle domande**: ciò che le clienti chiedono diventa una scaletta per il Journal.
+- ❔ D53. **Calendario unico**: articoli, Lettere, sconti, cielo e feste polacche e italiane insieme.
+- 🟡 D54. **Link rotti e pagine lente**: controllo settimanale con il pulsante «sistema».
+
+**Generale**
+- ❔ D55. ⭐ **Benvenuta su misura**: tre domande alla prima visita e la home si dispone per te.
+- ❔ D56. **Glossario che si apre nel testo**: tocchi una parola difficile e la spieghiamo lì, senza cambiare pagina.
+- 🟡 D57. **Il manifesto della casa**: perché vintage e Venere stanno insieme, in una pagina bella da mandare. (spiegata il 25/12 alle 16:30)
+- ❔ D58. **Programma ambasciatrici**: un link tuo, e quando un'amica compra ricevete un pensiero tutte e due.
+- ❔ D59. **Le stagioni del sito**: atmosfera leggermente diversa per primavera, estate, autunno e inverno, da accendere.
+- 🟡 D60. ⭐ **Cerca con una frase**: «vestito verde per una cena, taglia 38» e trovi capi, guide e carte insieme.
+
 ## 50 idee miste del 25/12 (chieste alle 09:10): 36 confermate alle 10:11
 Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = fatta · ❔ = in attesa, non iniziarla.
 

@@ -72,6 +72,13 @@ export function SiteDeck({ children }: { children: React.ReactNode }) {
   return <C.Provider value={ctx}>{children}</C.Provider>;
 }
 
+/** Tarot Couture: always the House of Venus deck, whatever deck the visitor uses elsewhere (N63). */
+export function HouseDeck({ children }: { children: React.ReactNode }) {
+  const o = useContext(C);
+  const ctx = useMemo<Ctx>(() => { const v = o.decks.find((d) => d.slug === "venus"); return !v || o.deck === v ? o : { ...o, deck: v, arcana: withDeck(o.plain, v) }; }, [o]);
+  return <C.Provider value={ctx}>{children}</C.Provider>;
+}
+
 export function useOracle() {
   const o = useContext(C);
   return { ...o, arcanum: (n: number) => arcanumIn(o.arcana, n), meaning: (n: number) => meaningIn(o.numbers, n) };

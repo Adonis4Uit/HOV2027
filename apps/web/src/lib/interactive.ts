@@ -107,18 +107,18 @@ planetNecklace|3d|birth login|sky|profile
 planetRecords|game|sound tap|sky|app-play#records
 natalWheel|tool|tap birth|sky|app-wheel
 askCard|tool|type tap|tarot|tarot#ask app-oracle#ask
-learnCard|game|tap|tarot|tarot#learn app-play#learn
-cardDome|3d|drag tap|tarot|tarot#dome app-oracle#dome
+learnCard|game|tap|tarot|tarot-library#learn app-play#learn
+cardDome|3d|drag tap|tarot|tarot-library#dome app-library#dome
 scratchMoon|game|draw|tarot|tarot#scratch app-oracle#scratch
 yesNo|tool|type tap|tarot|tarot#yesno app-oracle#yesno
 oracleLantern|3d|type|tarot|tarot#yesno app-oracle#yesno
 labyrinth|game|draw|tarot|tarot#labyrinth app-play#labyrinth
-themeSpreads|tool|tap|tarot|tarot#themes app-oracle#themes
-twoCards|tool|choose|tarot|tarot#two app-oracle#two
-cross78|tool|tap|tarot|tarot#celtic-cross app-oracle#themes
-nightSpread|tool|tap|tarot|tarot#night app-play#night
-cardPuzzle|game|tap|tarot|tarot#puzzle app-play#puzzle
-deckCompare|tool|tap|tarot|tarot#compare app-play#compare
+themeSpreads|tool|tap|tarot|tarot-couture#themes app-couture#themes
+twoCards|tool|choose|tarot|tarot-couture#two app-couture#two
+cross78|tool|tap|tarot|tarot-couture#celtic-cross app-couture#celtic-cross
+nightSpread|tool|tap|tarot|tarot-couture#night app-play#night
+cardPuzzle|game|tap|tarot|tarot-library#puzzle app-play#puzzle
+deckCompare|tool|tap|tarot|tarot-library#compare app-play#compare
 wishCandle|game|mic|tarot|app-play#candle
 cards3d|3d|tap sound|tarot|app app-diary app-sos
 diaryBook|3d|drag login|tarot|app-diary
@@ -181,7 +181,7 @@ readingPaths|tool|tap|journal|journal article reading-paths app-paths
 wordWhy|tool|tap|journal|journal fashion-words app-words
 houseStories|tool|tap audio|journal|journal fashion-houses app-houses
 readerLetters|tool|type|journal|journal reader-letters app-letters
-cameTrue|tool|choose type|tarot|reading-after app-after tarot#table app-oracle#tarot
+cameTrue|tool|choose type|tarot|reading-after app-after tarot-couture#table app-couture#table
 rightQuestion|tool|type live|tarot|tarot#question app-oracle#question
 seasonSpread|3d tool|tap type|tarot|season-spread app-season
 numberDiary|tool|type tap|numbers|number-diary app-numbers numerology#angel app-oracle#angel
@@ -199,6 +199,8 @@ seasonChange|tool|tap type save live|venus|venus-season app-change
 sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 matrixFive|tool|birth save|matrix|matrix-five app-five
 dayWhen|tool|choose type|numbers|numerology-day-when app-day
+tarotCouture|3d tool|tap type drag sound|tarot|tarot-couture app-couture
+tarotLibrary|tool|choose tap|tarot|tarot-library app-library
 courtPeople|tool|choose tap type|tarot|tarot-court app-court
 yearCards|3d tool|tap type live|tarot|tarot-year app-year-cards
 buyOrNot|3d tool|tap type|tarot|tarot-buy app-buy

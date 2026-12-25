@@ -55,7 +55,7 @@ export function StainedChart() {
         asp: { value: 1 }, t: { value: 0 }, sun: { value: 0 }, turn: { value: 0 }, on: { value: 3 },
         a: { value: SIGNS.map((s) => sat(col(PALETTES[s][0]))) }, b: { value: SIGNS.map((s) => sat(col(PALETTES[s][1]))) }, c: { value: SIGNS.map((s) => sat(col(PALETTES[s][2] ?? PALETTES[s][0]))) },
         lon: { value: pos.map((p) => (p.lon * Math.PI) / 180) }, tint: { value: TINT.map(col) }, rad: { value: rad }, K: { value: 1.2 }, up: { value: 0.12 },
-        gl: { value: paint(THREE, 1792, 256, (x) => { x.clearRect(0, 0, 1792, 256); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "bold 190px 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif"; GLYPH.forEach((g, i) => x.fillText(`${g}\uFE0E`, i * 256 + 128, 136)); }) },
+        gl: { value: paint(THREE, 1792, 256, (x) => { x.clearRect(0, 0, 1792, 256); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "bold 190px 'HOV Signs', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif"; GLYPH.forEach((g, i) => x.fillText(`${g}\uFE0E`, i * 256 + 128, 136)); }) },
       };
       const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
         uniforms: u, depthTest: false, vertexShader: "varying vec2 v; void main(){ v = position.xy; gl_Position = vec4(position.xy, 0., 1.); }",

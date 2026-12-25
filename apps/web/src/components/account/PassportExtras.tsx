@@ -113,7 +113,7 @@ table{border-collapse:collapse;margin-top:24px;width:100%}th{font-weight:400;fon
 .sw{display:flex;gap:10px;margin-top:22px}.sw span{width:42px;height:42px;border-radius:50%;border:1px solid #ccc}.ar{font-family:${display};font-size:24px;margin:26px 0 6px}.es{font-size:14px;line-height:1.6;color:#444;max-width:150mm}
 .f{position:absolute;bottom:12mm;left:14mm;right:14mm;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#8A6A33}</style></head><body>
 <div class="p"><div class="top"><div><p class="k">${esc(t("print.kicker"))}</p><h1>${esc(card.name)}</h1>${v ? `<p class="v">${esc(t("print.venus", { sign: signsIn[v] ?? v }))}</p>` : ""}</div>
-${emblem ? `<img class="em" src="${new URL(emblem, location.href).href}" alt="">` : `<div class="g">${v ? GLYPH[v] : "♀"}</div>`}</div>
+${emblem ? `<img class="em" src="${new URL(emblem, location.href).href}" alt="">` : `<div class="g">${v ? GLYPH[v] : "♀"}&#xFE0E;</div>`}</div>
 <table>${row(t("print.born"), born + (card.time ? ` · ${card.time.slice(0, 5)}` : ""))}${row(t("print.venusRow"), v ? signsIn[v] ?? v : null)}${row(t("print.sun"), card.sun ? signsIn[card.sun] ?? card.sun : null)}${row(t("print.moon"), card.moon ? signsIn[card.moon] ?? card.moon : null)}${row(t("print.asc"), card.asc ? signsIn[card.asc] ?? card.asc : null)}</table>
 ${pal.length ? `<p class="k" style="margin-top:26px">${esc(t("print.palette"))}</p><div class="sw">${pal.map((h) => `<span style="background:${h}"></span>`).join("")}</div>` : ""}
 ${archetype ? `<p class="ar">${esc(archetype)}</p>` : ""}${essence ? `<p class="es">${esc(essence)}</p>` : ""}

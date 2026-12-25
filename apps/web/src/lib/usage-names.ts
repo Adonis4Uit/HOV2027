@@ -31,6 +31,8 @@ const NAMES: Record<string, Record<L, string>> = {
   "points.gift": { pl: "Punkty w prezencie", en: "Points as a gift", it: "Punti in regalo" },
   "present.open": { pl: "Prezent rozpakowany", en: "Present unwrapped", it: "Regalo scartato" },
   "present.taken": { pl: "Prezent odebrany", en: "Present taken", it: "Regalo ritirato" },
+  "room.start": { pl: "Pokój tarota: początek rozkładu", en: "Tarot room: spread started", it: "Sala dei tarocchi: stesa cominciata" },
+  "room.read": { pl: "Pokój tarota: czytanie", en: "Tarot room: reading", it: "Sala dei tarocchi: lettura" },
   "reading.keep": { pl: "Czytanie zapisane", en: "Reading kept", it: "Lettura salvata" },
   "saved.card": { pl: "Karta zapisana", en: "Card saved", it: "Carta salvata" },
   "skyline.picture": { pl: "Niebo w jednej linijce: obrazek", en: "The sky in a line: picture", it: "Il cielo in una riga: immagine" },

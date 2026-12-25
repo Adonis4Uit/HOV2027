@@ -35,7 +35,8 @@ export function DeckText({ n, field, hideSame }: { n: number; field: "title" | "
 export function useCardHref() { const { deck, siteDeck } = useOracle(); return (n: number) => `/tarot/${n}${deck && deck.slug !== siteDeck?.slug ? `?deck=${deck.slug}` : ""}`; }
 
 /** The 22 arcana, each with its own page. */
-export function ArcanaGallery() {
+/** classic = the names every tarot reader knows (the library); otherwise the names of the house. */
+export function ArcanaGallery({ classic = false }: { classic?: boolean }) {
   const { arcana } = useOracle(), to = useCardHref();
   const lang = pickLang(useLocale());
   return (
@@ -44,7 +45,7 @@ export function ArcanaGallery() {
         <li key={a.n}>
           <Link href={to(a.n)} className="group block">
             <span className="relative block aspect-[2/3] overflow-hidden rounded-xl ring-1 ring-hairline transition group-hover:-translate-y-1 group-hover:ring-gold"><DeckFace n={a.n} sizes="(min-width:1280px) 9vw, (min-width:768px) 16vw, 33vw" /></span>
-            <span className="mt-2 block truncate text-center text-[11px]"><span className="font-mono text-gold">{a.mark ?? a.numeral}</span> {a.title[lang]}</span>
+            <span className="mt-2 block text-center text-[13px] leading-snug text-balance"><span className="font-mono text-[11.5px] text-gold">{a.mark ?? a.numeral}</span> {classic ? a.name[lang] : a.title[lang]}</span>
           </Link>
         </li>
       ))}

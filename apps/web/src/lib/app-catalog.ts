@@ -16,7 +16,9 @@ export const APP_CATS: { key: AppCat; icon: IconName; img: string }[] = [
 ];
 export const APP_ITEMS: AppItem[] = [
   { key: "tarot", cat: "oracle", href: "/hovapp/oracle#tarot", icon: "tarot", t: "tools.tarot", img: "kind.astral" },
-  { key: "minor", cat: "oracle", href: "/hovapp/oracle#minor", icon: "tarot", t: "more.minor", feature: "appMinor", img: "decor.letters" },
+  { key: "couture", cat: "oracle", href: "/hovapp/couture", icon: "tarot", t: "more.couture", feature: "tarotCouture", img: "lab.wardrobe", star: true },
+  { key: "library", cat: "oracle", href: "/hovapp/library", icon: "journal", t: "more.library", feature: "tarotLibrary", img: "decor.letters", star: true },
+  { key: "minor", cat: "oracle", href: "/hovapp/library#minor", icon: "tarot", t: "more.minor", feature: "appMinor", img: "decor.letters" },
   { key: "matrix", cat: "oracle", href: "/hovapp/oracle#matrix", icon: "matrix", t: "tools.matrix", img: "kind.matrix", star: true },
   { key: "numbers", cat: "oracle", href: "/hovapp/oracle#numbers", icon: "numerology", t: "tools.numbers", img: "kind.numerology" },
   { key: "numcourse", cat: "oracle", href: "/hovapp/course/numbers", icon: "journal", t: "more.numcourse", feature: "numbersCourse", img: "kind.numerology", star: true },

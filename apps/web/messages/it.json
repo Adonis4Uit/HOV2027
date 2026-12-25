@@ -16,7 +16,7 @@
     "view": "Vedi",
     "matrix": "Matrice",
     "numerology": "Numerologia",
-    "tarot": "Tarocchi di Venere",
+    "tarot": "Tarocchi",
     "readings": "Letture approfondite",
     "login": "Accedi",
     "myAccount": "Il mio account",
@@ -64,7 +64,9 @@
     "planets": "I pianeti",
     "houses": "Le case",
     "bestDays": "Giorni migliori",
-    "home": "Home"
+    "home": "Home",
+    "couture": "Tarot Couture",
+    "tarotLibrary": "Biblioteca tarocchi"
   },
   "Transit": {
     "now": "Venere in {sign}",
@@ -184,10 +186,10 @@
         "tag": "22 arcani"
       },
       "tarot": {
-        "title": "Tarocchi di Venere",
-        "text": "Il nostro mazzo di 22 figurini di moda. Pesca la carta del giorno.",
-        "cta": "Apri il mazzo",
-        "tag": "22 carte"
+        "title": "Tarocchi",
+        "text": "Siediti, mescola e pesca le carte a tutto schermo. Oppure chiedi loro del tuo armadio.",
+        "cta": "Al tavolo",
+        "tag": "78 carte"
       },
       "numerology": {
         "title": "I numeri di Venere",
@@ -238,7 +240,7 @@
     "oracle": "L'Oracolo",
     "matrix": "Matrice del destino",
     "numerology": "Numerologia",
-    "tarot": "Tarocchi di Venere",
+    "tarot": "Tarocchi",
     "readings": "Letture approfondite",
     "account": "Il mio account",
     "motto": "Il tuo Sole è chi sei. La tua Venere è ciò che ami indossare.",
@@ -6932,6 +6934,14 @@
         "words": {
           "t": "Il perché di una parola",
           "s": "Ogni settimana una parola della moda, con il disegno e la sua storia."
+        },
+        "couture": {
+          "t": "Tarot Couture",
+          "s": "Le carte lette per l'armadio."
+        },
+        "library": {
+          "t": "Biblioteca dei tarocchi",
+          "s": "78 carte, stese, coppie e simboli."
         }
       }
     },
@@ -9791,6 +9801,14 @@
       "fashionWords": {
         "n": "Il perché di una parola",
         "d": "Ogni settimana una parola della moda, con il disegno e la sua storia."
+      },
+      "tarotCouture": {
+        "n": "Tarot Couture",
+        "d": "Le carte lette per l'armadio."
+      },
+      "tarotLibrary": {
+        "n": "La biblioteca dei tarocchi",
+        "d": "78 carte, stese, simboli."
       }
     },
     "next": "Continua da qui"
@@ -10892,7 +10910,14 @@
     "change": "Due nomi",
     "questions": "Domande",
     "question": "La domanda giusta",
-    "months": "Dodici mesi"
+    "months": "Dodici mesi",
+    "room-door": "La sala",
+    "rooms": "Altre sale",
+    "together": "Le coppie",
+    "symbols": "Simboli",
+    "history": "Storia",
+    "asking": "Come chiedere",
+    "words": "Glossario"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -22223,5 +22248,170 @@
     "del": "Elimina la lettera",
     "delSure": "Elimino per sempre?",
     "all": "Leggi le lettere"
+  },
+  "TarotRoom": {
+    "classic": {
+      "name": "Tarocchi",
+      "title": "Siediti al tavolo.",
+      "lead": "Fai la tua domanda, scegli la stesa e il mazzo. Poi mescoli, tagli e peschi le carte con la tua mano.",
+      "q": "Che cosa vuoi chiedere?",
+      "ph": "Per esempio: che cosa mi aiuterà a decidere sul nuovo lavoro?",
+      "done": "La tua lettura",
+      "door": "La sala di lettura",
+      "doorText": "A tutto schermo, con le carte da mescolare, tagliare e pescare dal ventaglio. {n, plural, one {# stesa} other {# stese}} fra cui scegliere{d, plural, one {} other { e # mazzi}}. La lettura è gratuita."
+    },
+    "couture": {
+      "name": "Tarot Couture",
+      "title": "Le carte che guardano nell'armadio.",
+      "lead": "Il mazzo House of Venus legge il tuo stile: colori, tessuti, taglio e che cosa è ora di mettere via.",
+      "q": "Che cosa vuoi indossare o cambiare?",
+      "ph": "Per esempio: che cosa metto a un primo appuntamento?",
+      "done": "Il tuo look dalle carte",
+      "door": "La sala Couture",
+      "doorText": "La stessa cerimonia, altre domande: vestiti, colore, Venere. {n, plural, one {# stesa letta} other {# stese lette}} con il mazzo House of Venus. La lettura è gratuita."
+    },
+    "qNote": "Puoi anche lasciarla vuota e chiedere con il pensiero.",
+    "topic": "Argomento",
+    "topics": {
+      "general": "In generale",
+      "love": "Amore",
+      "work": "Lavoro",
+      "money": "Soldi",
+      "self": "Me stessa"
+    },
+    "deck": "Mazzo",
+    "majorsOnly": "Solo i 22 Arcani Maggiori",
+    "majorsDeck": "Questo mazzo ha i 22 Arcani Maggiori.",
+    "withReversed": "Le carte possono uscire rovesciate",
+    "spread": "Stesa",
+    "groups": {
+      "base": "Per ogni occasione",
+      "love": "Amore e legami",
+      "work": "Lavoro e soldi",
+      "choice": "Scelte",
+      "time": "Nel tempo",
+      "deep": "Per andare a fondo",
+      "look": "Il tuo stile",
+      "occasion": "Per un'occasione",
+      "wardrobe": "Tutto l'armadio"
+    },
+    "n": "{n, plural, one {# carta} other {# carte}}",
+    "start": "Al tavolo",
+    "shuffle": "Mescola le carte",
+    "shuffleText": "Passaci sopra la mano pensando alla domanda. Fermati quando senti che basta.",
+    "enough": "Basta così, raccogli",
+    "gather": "Raccogli le carte",
+    "cut": "Taglia il mazzo",
+    "cutText": "Tocca il mazzo e si divide in tre mazzetti.",
+    "cutOpen": "Taglia in tre",
+    "cutPick": "Scegli un mazzetto",
+    "cutPickText": "Quello che tocchi va in cima.",
+    "pile": "Mazzetto {n}",
+    "reversed": "rovesciata",
+    "turnOne": "Gira la carta: {p}",
+    "drawFor": "La carta per: {p}",
+    "allDrawn": "Tutte le carte sono sul tavolo",
+    "take": "Prendi la carta {n} dal ventaglio",
+    "chooseForMe": "Scegli tu per me",
+    "failed": "Non sono riuscita a leggere le carte. Sono ancora sul tavolo.",
+    "retry": "Riprova",
+    "turn": "Gira le carte",
+    "allOpen": "Tutte le carte sono scoperte",
+    "read": "Leggi",
+    "turnAll": "Girale tutte",
+    "wait": "Un momento…",
+    "shadow": "Ombra",
+    "together": "Le carte insieme",
+    "synthesis": "La carta di sintesi",
+    "synthesisHow": "I numeri delle tue carte, sommati, indicano un Arcano Maggiore: il filo che tiene insieme tutta la lettura.",
+    "steps": "Che cosa puoi fare",
+    "time": "Quando:",
+    "on": {
+      "general": "Oggi.",
+      "love": "In amore.",
+      "work": "Nel lavoro.",
+      "money": "Con i soldi.",
+      "self": "Per te."
+    },
+    "ally": "Il sostegno più forte di questa stesa",
+    "obstacle": "La carta che chiede più attenzione",
+    "lookTitle": "Il look di questa lettura",
+    "shop": "I capi sotto il segno: {sign}",
+    "toStyle": "E per il tuo stile?",
+    "toStyleText": "Le stesse carte negli stessi posti, rilette per l'armadio: colori, tessuti, che cosa indossare.",
+    "toStyleBtn": "Mostrami il mio stile",
+    "toLife": "E fuori dall'armadio?",
+    "toLifeText": "Le stesse carte negli stessi posti, lette alla maniera classica: su di te e sulla tua situazione.",
+    "toLifeBtn": "Leggila in modo classico",
+    "again": "Una nuova domanda",
+    "same": "La stessa stesa, ancora",
+    "pdf": "Salva in PDF",
+    "pdfBusy": "Preparo…",
+    "note": "I tarocchi servono a riflettere e a divertirsi. Non sostituiscono il parere di un medico, di un avvocato o di un consulente finanziario.",
+    "back": "Torna alle scelte",
+    "close": "Chiudi la sala di lettura",
+    "soundOn": "Accendi il suono delle carte",
+    "soundOff": "Spegni il suono delle carte",
+    "enter": "Entra nella sala",
+    "page": {
+      "meta": "Tarocchi: la sala di lettura",
+      "kicker": "78 carte, la tua domanda",
+      "t1": "Tarocchi,",
+      "t2": "come dalla cartomante",
+      "lead": "Una domanda, un mazzo, una stesa. Mescoli, tagli e peschi tu, e le carte rispondono su amore, lavoro, soldi e su di te."
+    },
+    "day": "La carta del giorno, {d}",
+    "dayPage": "Tutta la carta",
+    "layIt": "Stendi queste carte",
+    "first": "Prima carta",
+    "second": "Seconda carta",
+    "noPair": "Questa coppia non ha ancora una frase sua. Leggi le due carte in fila: la prima dice che cosa c'è, la seconda dove va.",
+    "also": "{a} parla anche con:",
+    "anyPair": "Mostra un'altra coppia",
+    "allSymbols": "Tutti i simboli ({n})",
+    "links": {
+      "classic": {
+        "t": "Tarocchi",
+        "d": "La lettura classica: la tua domanda, il mazzo che vuoi e la stesa a tutto schermo."
+      },
+      "couture": {
+        "t": "Tarot Couture",
+        "d": "Le stesse carte lette per l'armadio: colori, tessuti, occasioni e la tua Venere."
+      },
+      "library": {
+        "t": "La biblioteca dei tarocchi",
+        "d": "I significati delle 78 carte, le stese, le coppie, i simboli e la storia."
+      }
+    },
+    "meaning": {
+      "title": "Che cosa dice questa carta",
+      "up": "Dritta",
+      "rev": "Rovesciata",
+      "revShort": "Rovesciata:"
+    },
+    "lib": {
+      "title": "La biblioteca dei tarocchi",
+      "lead": "Tutto quello che serve prima che le carte comincino a parlare, e a cui tornare dopo.",
+      "arcana": "I 22 Arcani Maggiori",
+      "arcanaText": "Le grandi tappe della vita, dal Mago al Matto. Apri una carta: significato dritta e rovesciata, amore, lavoro, soldi e, per ultimo, l'armadio.",
+      "spreads": "Le stese",
+      "spreadsText": "Ogni posto fa la sua domanda. Scegli una stesa, guarda che cosa chiede e stendila subito.",
+      "together": "Le carte insieme",
+      "togetherText": "Due carte vicine dicono qualcosa che da sole non direbbero. Mettine due e leggi.",
+      "numbers": "Quando si ripete un numero",
+      "elements": "Quando domina un elemento",
+      "courts": "Le carte di corte",
+      "symbols": "I simboli sulle carte",
+      "symbolsText": "Il disegno parla prima del testo. Questi sono i segni da cercare per primi.",
+      "history": "Da dove vengono i tarocchi",
+      "asking": "Come fare le domande",
+      "words": "Le parole del mestiere",
+      "tips": [
+        "Comincia con «che cosa» o «come». Chiedere «che cosa posso fare» dà più di «andrà bene?».",
+        "Una domanda per ogni stesa. Due insieme confondono le risposte.",
+        "Non chiedere la stessa cosa tre volte di fila. Le carte rispondono, ma tu smetti di sentirle.",
+        "Se la risposta fa male, chiedi ancora: che cosa mi insegna?"
+      ]
+    }
   }
 }

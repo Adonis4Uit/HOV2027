@@ -68,6 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("astrology") && settings.features.sunRising !== false) paths.push(...allPairs().map((x) => ({ p: `/astrology/sun-rising/${x}`, prio: 0.6, freq: "monthly" as const })));
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
   if (on("numerology") && settings.features.dayWhen !== false) paths.push({ p: "/numerology/day-when", prio: 0.7, freq: "monthly" });
+  if (on("tarot")) for (const [k, p] of [["tarotCouture", "couture"], ["tarotLibrary", "library"]] as const) if (settings.features[k] !== false) paths.push({ p: `/tarot/${p}`, prio: 0.8, freq: "weekly" });
   if (on("tarot") && settings.features.courtPeople !== false) paths.push({ p: "/tarot/court", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.yearCards !== false) paths.push({ p: "/tarot/year", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.buyOrNot !== false) paths.push({ p: "/tarot/buy", prio: 0.7, freq: "monthly" });

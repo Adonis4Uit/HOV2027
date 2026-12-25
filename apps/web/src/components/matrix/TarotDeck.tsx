@@ -45,7 +45,7 @@ function Detail({ a, onClose }: { a: Arcanum; onClose: () => void }) {
 }
 
 /** Card of the day (same for everyone on a given date), and a full reading table (the 22 cards are in the gallery of the page). */
-export function TarotDeck({ signs, before }: { signs: Record<string, string>; /** Between the card of the day and the table (the question for the cards). */ before?: React.ReactNode }) {
+export function TarotDeck({ signs, before, chooser = true }: { signs: Record<string, string>; /** Between the card of the day and the table (the question for the cards). */ before?: React.ReactNode; /** The choice of the deck above the card of the day. */ chooser?: boolean }) {
   const t = useTranslations("Tarot");
   const { arcana: ARCANA, deck } = useOracle();
   const lang = pickLang(useLocale());
@@ -58,7 +58,7 @@ export function TarotDeck({ signs, before }: { signs: Record<string, string>; /*
   const sky = ARCANUM_SKY[daily.n];
   return (
     <>
-      <DeckChooser />
+      {chooser && <DeckChooser />}
       <section id="daily" className="mx-auto scroll-mt-32 grid max-w-[1200px] grid-cols-1 items-center gap-10 hov-x pt-10 pb-24 md:pt-16 md:grid-cols-[280px_1fr] md:gap-16">
         <button type="button" onClick={() => setOpen(daily)} className="mx-auto w-[240px] md:w-full" data-reveal="rise">
           <ArcanumCard a={daily} lang={lang} sizes="280px" priority />

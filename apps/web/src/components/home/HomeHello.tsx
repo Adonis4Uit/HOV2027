@@ -12,7 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { dayNumber } from "@/lib/numerology";
 
 const READ = ["/journal", "/horoscope", "/care", "/astrology/glossary", "/icons", "/astrology/planets", "/whats-new"] as const;
-const TRY = ["/astrology#dice", "/tarot#two", "/numerology#dates", "/shop/colours", "/venus-quiz", "/numerology#around", "/matrix#calc"] as const;
+const TRY = ["/astrology#dice", "/tarot/couture#two", "/numerology#dates", "/shop/colours", "/venus-quiz", "/numerology#around", "/matrix#calc"] as const;
 const LOOK = ["/numerology#peaks", "/astrology#moon", "/astrology#seasons", "/astrology#eclipses", "/venus", "/astrology#clock", "/icons"] as const;
 
 export function HomeHello() {

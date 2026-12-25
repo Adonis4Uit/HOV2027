@@ -16,7 +16,7 @@ const say = (x: string) => { bad++; console.log(x); };
 const pages = new Map(PLACES.map((p) => { const f = fileOf(p.route); if (!existsSync(f)) say(`no page for ${p.id}: ${f}`); return [p.id as string, reach(f)]; }));
 for (const x of INTERACTIVE) {
   if (x.toggle.set !== "feature" || x.all) continue;
-  const uses = [...src].filter(([f, s]) => !f.startsWith("src/lib/") && !f.includes("/admin") && new RegExp(`(\\.|useFeature\\(")${x.toggle.key}\\b`).test(s)).map(([f]) => f);
+  const uses = [...src].filter(([f, s]) => !f.startsWith("src/lib/") && !f.includes("/admin") && new RegExp(`(\\.|useFeature\\("|\\bon\\(")${x.toggle.key}\\b`).test(s)).map(([f]) => f);
   for (const s of x.spots) {
     const r = pages.get(s.place)!, by = uses.filter((u) => r.has(u));
     // A whole page can hang on its switch (PAGE_SWITCH in lib/places.ts).

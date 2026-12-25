@@ -125,7 +125,9 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/numbers", "search", l("Znaczenie liczb", "Meaning of numbers", "Significato dei numeri")),
   ]),
   m("tarot", "/tarot", "tarot", l("Tarot", "Tarot", "Tarocchi"), [
-    c("/tarot", "tarot", l("Karty i rozkłady", "Cards and spreads", "Carte e stese")),
+    c("/tarot", "tarot", l("Czytelnia tarota", "The reading room", "La sala di lettura")),
+    c("/tarot/couture", "tarot", l("Tarot Couture", "Tarot Couture", "Tarot Couture")),
+    c("/tarot/library", "journal", l("Biblioteka tarota", "Tarot library", "Biblioteca dei tarocchi")),
     c("/tarot/season", "star", l("Rozkład na porę roku", "The spread of the season", "La stesa della stagione")),
     c("/tarot/after", "journal", l("Sprawdziło się?", "Did it come true?", "Com'è andata?")),
     c("/tarot/buy", "bag", l("Kupić czy nie?", "Buy it or not?", "Lo compro o no?")),

@@ -100,13 +100,57 @@
 - [x] N59. (25/12 ore 13:48) **Desktop perfetto ovunque**: ricontrollare tutte le pagine e tutti i menu del sito, della HOV APP e del pannello in versione desktop (poi tablet e telefono, touch e mouse), correggere e aggiungere quello che serve per ogni tipo di schermo. **Fatto finora:** pannello (barra in alto, menu a gruppi), HOV APP (menu di lato, due colonne), account (schede tutte uguali), varie pagine del sito. Tutte le 152 pagine di sito e app riviste anche a larghezza tablet (820 px) e le principali a 1920, 1100 e 390. Guardate dal vivo (senza toccare niente) tutte le voci del menu del pannello, le pagine principali dell'account e di AI Venus Studio, e corretto quello che non andava. Se Adonis trova altro, manda lo screenshot.
 - [x] N60. (25/12 ore 15:31) **Ventaglio dei dodici segni** (Astrologia › Ventaglio delle palette, e nella stanza dei giochi dell'app): linee e spicchi che si coprivano male. Ridisegnato da capo: seta a pieghe, stecche laccate, filo d'oro, nappa, pulsante apri/chiudi, frecce della tastiera, colori da mettere nel cassetto.
 - [ ] N61. (25/12 ore 16:12) **Finire quello che è rimasto indietro**: tutte le cose non fatte o non complete della lista che non dipendono da Adonis.
-- [ ] N62. (25/12 ore 16:12) **Altre 60 idee** per sito, HOV APP, opzioni, pannello, utente e generale.
-- [ ] N63. (25/12 ore 16:12) **Tarocchi divisi in due sezioni.** (1) **Tarocchi** classici: letture normali, come le farebbe una cartomante, con tutti i mazzi abilitati (anche quello di Venere), approfondite, per posizioni e per temi; (2) **tarocchi dello stile** (nome che funzioni in pl/en/it): abiti, moda, Venere; usa SOLO il mazzo House of Venus (quello completo degli Arcani Minori). Le letture di oggi (stile) passano nella seconda sezione e si ampliano.
-- [ ] N64. (25/12 ore 16:12) **Lettura a schermo intero («avanzata»)** per tutte e due le sezioni: scelta del mazzo, mischio, taglio in mazzetti, ventaglio, vari tipi di stese, effetti, come davanti a chi legge le carte; molto professionale, stile House of Venus.
-- [ ] N65. (25/12 ore 16:12) **Biblioteca dei tarocchi** come sottosezione della pagina Tarocchi. Prendere ispirazione da NOVAdonis (lettura, letture approfondite, biblioteca, IA), senza copiarne lo stile, e fare meglio.
+- [x] N62 (idee D1–D60 mandate in chat il 25/12, in IDEE.md: aspettano i suoi numeri). (25/12 ore 16:12) **Altre 60 idee** per sito, HOV APP, opzioni, pannello, utente e generale.
+- [x] N63. ✅ (25/12 sera) (25/12 ore 16:12) **Tarocchi divisi in due sezioni.** (1) **Tarocchi** classici: letture normali, come le farebbe una cartomante, con tutti i mazzi abilitati (anche quello di Venere), approfondite, per posizioni e per temi; (2) **tarocchi dello stile** (nome che funzioni in pl/en/it): abiti, moda, Venere; usa SOLO il mazzo House of Venus (quello completo degli Arcani Minori). Le letture di oggi (stile) passano nella seconda sezione e si ampliano.
+- [x] N64. ✅ (25/12 sera) (25/12 ore 16:12) **Lettura a schermo intero («avanzata»)** per tutte e due le sezioni: scelta del mazzo, mischio, taglio in mazzetti, ventaglio, vari tipi di stese, effetti, come davanti a chi legge le carte; molto professionale, stile House of Venus.
+- [x] N65. ✅ (25/12 sera) (25/12 ore 16:12) **Biblioteca dei tarocchi** come sottosezione della pagina Tarocchi. Prendere ispirazione da NOVAdonis (lettura, letture approfondite, biblioteca, IA), senza copiarne lo stile, e fare meglio.
 - [ ] N66. (25/12 ore 16:12) **Pannello: sezione dei tarocchi dello stile** accanto a quella dei tarocchi, con tutte le opzioni di tutte e due (mazzi, stese, testi, interruttori).
 - [ ] N67. (25/12 ore 16:12) **Numerologia e Matrice del Destino: stessa divisione** classica / stile, ben organizzata, su computer, tablet, telefono e HOV APP.
 - [ ] N68. (25/12 ore 16:14) **Letture a livelli, con interazione a pagamento**: lettura completa gratis; approfondita, ancora più approfondita e «parla con le tue carte» (domande sulla stesa) a crediti, perché le API costano. Ogni livello si accende o si spegne dal pannello, con prezzo e limiti. Per ora crediti di prova; non toccare le letture a pagamento scritte da noi.
+- [x] N70. ✅ (25/12 sera) (25/12 ore 16:16) **«E per il tuo stile?»** sotto ogni lettura classica: la stessa stesa riletta per abbigliamento e stile (facoltativo, con interruttore); e al contrario da Tarot Couture alla lettura classica.
+- [ ] N71. (25/12 ore 16:18) **Il «cervello» (base di conoscenza)** per materia: tarocchi, numerologia, Matrice, astrologia, stile. Testi sul server (pochi MB), letture composte con incroci (carta × posizione × argomento × verso, coppie, semi, numeri, corti, sintesi, tempi), stessa base per report e IA (solo gli estratti che servono), ampliabile dal pannello. Riprendere anche i contenuti di NOVAdonis, riscritti in tre lingue.
+- [ ] N72. (25/12 ore 16:24) **«Aggiorna il cervello»** = regola: ampliare la base di conoscenza (regola 20 di CLAUDE.md). Può crescere anche a 100–500 MB, «più informazione è, meglio è».
+- [ ] N73. (25/12 ore 16:28) **Le 40 idee D approvate**, una riga ciascuna:
+  - [ ] D3. **Avvisami se torna qualcosa di simile**: su un capo venduto lasci l'email e scatta quando arriva un gemello.
+  - [ ] D5. **Vetrina del giovedì**: i capi nuovi escono tutti insieme, a un'ora fissa, con conto alla rovescia. (spenta di partenza)
+  - [ ] D6. **Buono regalo con la carta**: scegli un arcano e la cifra, e arriva un biglietto illustrato.
+  - [ ] D7. **Cura inclusa**: per ogni tessuto, come lavarlo e stirarlo, salvato nel tuo armadio dopo l'acquisto.
+  - [ ] D8. **Confronta tre capi**: misure, tessuto, stato e prezzo su una sola tabella.
+  - [ ] D10. **Il profumo della tua Venere**: famiglie olfattive, note da cercare e quando metterle.
+  - [ ] D11. **Trucco e capelli per segno**: tre idee facili, giorno e sera.
+  - [ ] D12. **Gioielli e metalli**: oro, argento o rame, e quale pietra portare, per ogni Venere.
+  - [ ] D13. **Vestirsi con il meteo e con il cielo**: temperatura della tua città più Luna del giorno, e un consiglio solo.
+  - [ ] D14. **Il colore proibito**: la tinta che eviti da sempre e come provarla senza paura.
+  - [ ] D15. **Venere dopo i cinquanta**: una guida per età, senza regole tristi.
+  - [ ] D16. **Sposarsi con la propria Venere**: abito, fiori, data e palette per ogni segno.
+  - [ ] D17. **Il tema in una pagina sola**: tutto il tuo cielo spiegato in dieci righe, prima dei dettagli.
+  - [ ] D18. **Gli ascendenti uno per uno**: dodici pagine su come ti vedono gli altri e che cosa indossi per primo.
+  - [ ] D19. **Tutte le combinazioni**: Sole, Luna e Ascendente insieme, un ritratto per ogni incrocio.
+  - [ ] D21. **Pianeti retrogradi alla nascita**: che cosa vuol dire averli nel tema.
+  - [ ] D22. **Le stelle fisse**: Sirio, Regolo, Spica e le altre, e quali toccano il tuo tema.
+  - [ ] D23. **Ore planetarie**: quale pianeta governa quest'ora nella tua città, e per che cosa usarla.
+  - [ ] D25. **Il mio mazzo delle risposte**: tieni le letture importanti e il sito ti mostra le carte che tornano insieme.
+  - [ ] D28. **Stesa per immagini**: scegli le carte guardandole scoperte, quella che ti chiama.
+  - [ ] D29. **Il numero della tua casa**: civico e appartamento, che energia hanno e come arredarla.
+  - [ ] D31. **La matrice della famiglia**: fino a sei persone, chi dà e chi riceve. (anche per la matrice di se stessi)
+  - [ ] D34. **Armadio con fotocamera**: fotografi i tuoi capi e l'app li ordina per tipo e colore.
+  - [ ] D35. **Riquadri per la schermata del telefono**: carta e Luna del giorno (dove il telefono lo permette).
+  - [ ] D36. **Modalità viaggio**: letture, valigia e guide disponibili senza rete.
+  - [ ] D38. **Tocca e tieni**: su qualsiasi carta, capo o segno un menu rapido (salva, manda, spiegami).
+  - [ ] D40. **Tre livelli di spiegazione**: «dimmi in breve», «normale», «voglio tutto», validi in tutto il sito.
+  - [ ] D42. **Il mio centro privacy**: che cosa sappiamo di te, scarica o cancella pezzo per pezzo.
+  - [ ] D43. **Note private ovunque**: una nota tua su un capo, un segno, un articolo o una carta. (spiegata il 25/12 alle 16:30)
+  - [ ] D45. **Riprendi la lettura**: in cima, l'ultima cosa rimasta a metà. (spiegata il 25/12 alle 16:30)
+  - [ ] D46. **Lettura facile**: caratteri più grandi, frasi brevi e niente animazioni con un tocco solo.
+  - [ ] D47. **Il cervello della casa**: una pagina per vedere, correggere e ampliare tutte le schede (carte, numeri, segni) usate da letture, report e IA.
+  - [ ] D48. **Prima pagina del mattino**: ordini, messaggi, errori e tre cose da fare, in una schermata.
+  - [ ] D49. **Storico delle modifiche**: chi ha cambiato che cosa, con «torna a com'era ieri». (assolutamente, con più personalizzazioni)
+  - [ ] D50. **Costo di ogni lettura**: quanto spendono le IA per ogni tipo di lettura e quanto incassa.
+  - [ ] D52. **Bozza dell'articolo dalle domande**: ciò che le clienti chiedono diventa una scaletta per il Journal.
+  - [ ] D54. **Link rotti e pagine lente**: controllo settimanale con il pulsante «sistema».
+  - [ ] D57. **Il manifesto della casa**: perché vintage e Venere stanno insieme, in una pagina bella da mandare. (spiegata il 25/12 alle 16:30)
+  - [ ] D60. **Cerca con una frase**: «vestito verde per una cena, taglia 38» e trovi capi, guide e carte insieme.
+- [x] N74. ✅ (25/12 sera) (25/12 ore 16:28) **Glossario astrologico**: Ariete e Toro apparivano come emoji del telefono: mettere i nostri SVG dei segni; controllare tutto il sito, niente emoji dei segni da nessuna parte
 - [ ] N69. (25/12 ore 16:15) **Grafica con Higgsfield**: banner, icone, animazioni dove mancano, risparmiando crediti (dirgli prima cosa e quanto). Adonis cambierà account Higgsfield: PRIMA del cambio controllare che sul sito ci sia una copia di tutto quello che si usa e dei riferimenti (medaglioni, carte, stile).
 - Nota (25/12 ore 16:12): partita IVA, IBAN, BLIK e telefono aspettano il lancio vero; per ora il negozio resta in prova. Stripe e Furgonetka: manda tutto lui quando ha gli account; poi pagamento di prova, email, stato dell'ordine e tracking da sito e pannello.
 

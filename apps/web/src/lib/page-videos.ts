@@ -6,7 +6,7 @@
 import { HERO_VIDEOS, pickHeroVideo, VIDEO_PICKS, videoForPlace, type HeroVideoKey, type VideoPick } from "./hero-videos";
 
 export type PageVideoPage =
-  | "venus" | "astrology" | "calculator" | "shop" | "matrix" | "numerology" | "tarot" | "readings" | "journal" | "drops"
+  | "venus" | "astrology" | "calculator" | "shop" | "matrix" | "numerology" | "tarot" | "tarotCouture" | "readings" | "journal" | "drops"
   | "social" | "salon" | "today" | "gifts" | "zine" | "wardrobe" | "scanner" | "hunt" | "date-night" | "trade-in" | "help" | "extra";
 
 type L3 = { pl: string; en: string; it: string };
@@ -17,7 +17,8 @@ export const PAGE_VIDEO_PAGES: { key: PageVideoPage; path: string; label: L3 }[]
   { key: "shop", path: "/shop", label: { pl: "Sklep", en: "Shop", it: "Negozio" } },
   { key: "matrix", path: "/matrix", label: { pl: "Matryca Przeznaczenia", en: "Destiny Matrix", it: "Matrice del Destino" } },
   { key: "numerology", path: "/numerology", label: { pl: "Numerologia", en: "Numerology", it: "Numerologia" } },
-  { key: "tarot", path: "/tarot", label: { pl: "Tarot Wenus", en: "Venus Tarot", it: "Tarocchi di Venere" } },
+  { key: "tarot", path: "/tarot", label: { pl: "Tarot", en: "Tarot", it: "Tarocchi" } },
+  { key: "tarotCouture", path: "/tarot/couture", label: { pl: "Tarot Couture", en: "Tarot Couture", it: "Tarot Couture" } },
   { key: "readings", path: "/readings", label: { pl: "Czytania", en: "Readings", it: "Letture" } },
   { key: "journal", path: "/journal", label: { pl: "Dziennik", en: "Journal", it: "Journal" } },
   { key: "drops", path: "/drops", label: { pl: "Dropy", en: "Drops", it: "Drop" } },

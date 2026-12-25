@@ -57,7 +57,7 @@ export function AstralClock({ signsIn, first }: { signsIn: Record<string, string
       x.strokeStyle = "rgba(234,211,160,.55)"; x.lineWidth = 2;
       for (let i = 0; i < 12; i++) {
         const a = (180 + i * 30) * D; x.beginPath(); x.moveTo(Math.cos(a) * px(1.1), -Math.sin(a) * px(1.1)); x.lineTo(Math.cos(a) * 512, -Math.sin(a) * 512); x.stroke();
-        const b = a + 15 * D; x.font = "62px 'Noto Sans Symbols', serif"; x.fillText(G[i] + "\uFE0E", Math.cos(b) * px(1.47), -Math.sin(b) * px(1.47));
+        const b = a + 15 * D; x.font = "62px 'HOV Signs', 'Noto Sans Symbols', serif"; x.fillText(G[i] + "\uFE0E", Math.cos(b) * px(1.47), -Math.sin(b) * px(1.47));
       }
       const face = new THREE.CanvasTexture(c); face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4;
       add(new THREE.CircleGeometry(R, 96), new THREE.MeshStandardMaterial({ map: face, roughness: 0.5, metalness: 0.1, emissive: 0xffffff, emissiveMap: face, emissiveIntensity: 0.62 }));

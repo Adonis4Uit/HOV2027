@@ -176,7 +176,7 @@ export function SkyStage({ onClose, birth, signs, place }: { onClose: () => void
         ctx.fillStyle = PALETTES[s][1] + "55"; ctx.fill();
         ctx.strokeStyle = "rgba(198,161,91,0.45)"; ctx.lineWidth = 0.8; ctx.stroke();
         const m = proj(((i * 30 + 15) * Math.PI) / 180, 1.1);
-        ctx.font = `${Math.round(15 * m.f)}px serif`; ctx.fillStyle = "#F3ECE0"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.font = `${Math.round(15 * m.f)}px 'HOV Signs', serif`; ctx.fillStyle = "#F3ECE0"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(ZG[s] + "\uFE0E", m.x, m.y);
       }
       // The birth horizon: ascendant (east) to descendant (west), with their signs.
@@ -189,7 +189,7 @@ export function SkyStage({ onClose, birth, signs, place }: { onClose: () => void
         ctx.strokeStyle = hg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
         for (const [p, lab, sg] of [[p1, "ASC", SIGNS[Math.floor(ax.asc / 30) % 12]!], [p2, "DSC", SIGNS[Math.floor(((ax.asc + 180) % 360) / 30) % 12]!]] as const) {
           ctx.fillStyle = "#E6CB91"; ctx.beginPath(); ctx.arc(p.x, p.y, 5 * p.f, 0, Math.PI * 2); ctx.fill();
-          ctx.font = `600 ${Math.round(12 * p.f)}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.font = `600 ${Math.round(12 * p.f)}px 'HOV Signs', sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillText(`${lab} ${ZG[sg]}\uFE0E`, p.x, p.y - 16 * p.f);
         }
       }
@@ -220,7 +220,7 @@ export function SkyStage({ onClose, birth, signs, place }: { onClose: () => void
           ctx.strokeStyle = COLOUR[b] + "55"; ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.setLineDash([]);
           if (pick === b) { const glow = ctx.createRadialGradient(p.x, p.y, r, p.x, p.y, r * 2.6); glow.addColorStop(0, COLOUR[b] + "88"); glow.addColorStop(1, COLOUR[b] + "00"); ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.6, 0, Math.PI * 2); ctx.fill(); }
           drawBody(ctx, b, p.x, p.y, r, now, Math.max(0.18, Math.abs(Math.sin(v.pitch)) * 0.55 + 0.12));
-          ctx.font = `${Math.round(12 * p.f)}px serif`; ctx.fillStyle = "#F3ECE0"; ctx.fillText(GLYPH[b] + (P[b].retro ? " ℞" : ""), p.x, p.y - r - 10 * p.f);
+          ctx.font = `${Math.round(12 * p.f)}px 'HOV Signs', serif`; ctx.fillStyle = "#F3ECE0"; ctx.fillText(GLYPH[b] + (P[b].retro ? " ℞" : ""), p.x, p.y - r - 10 * p.f);
           hits.current.push({ b, x: p.x, y: p.y, r: Math.max(18, r * 2) });
         }
       }

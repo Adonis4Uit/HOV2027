@@ -39,7 +39,7 @@ export function AskCard({ talk }: { talk: CardTalk }) {
           </button>
           <button type="button" onClick={draw} className="mt-5 min-h-12 w-full rounded-full bg-[#C9A46A] px-6 text-[15px] text-[#1A0A14] hover:bg-[#d8b67e]">{n ? t("again") : t("draw")}</button>
         </div>
-        <div className="flex min-w-0 flex-col">
+        <div className={cn("flex min-w-0 flex-col", !a && "md:justify-center md:pb-16")}>
           <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] leading-[0.98]">{a ? a.name[lang] : t("title")}</h2>
           {!a && <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-white/80">{t("lead")}</p>}
           {a && <>

@@ -5,6 +5,9 @@
    (AI Venus Studio light skins stay light even when the site is in dark mode). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-hov-light], [data-hov-light] *)));
 
+/* The signs and the planets are our own drawings everywhere, also inside SVG and canvas: never the phone's emoji (scripts/fonts/signs.py). */
+@font-face { font-family: "HOV Signs"; src: url("/fonts/hov-signs.woff2") format("woff2"); font-weight: 100 900; font-display: block; unicode-range: U+2609-260B, U+263D-2647, U+2648-2653, U+263F-2640, U+2642; }
+
 @theme inline {
   --color-bg: var(--hov-bg);
   --color-surface: var(--hov-surface);
@@ -14,9 +17,9 @@
   --color-gold: var(--hov-gold);
   --color-plum: var(--hov-plum);
   --color-celeste: var(--hov-celeste);
-  --font-display: var(--font-bodoni), var(--hov-font-display);
-  --font-sans: var(--font-inter-tight), var(--hov-font-sans);
-  --font-mono: var(--font-jetbrains), var(--hov-font-mono);
+  --font-display: "HOV Signs", var(--font-bodoni), var(--hov-font-display);
+  --font-sans: "HOV Signs", var(--font-inter-tight), var(--hov-font-sans);
+  --font-mono: "HOV Signs", var(--font-jetbrains), var(--hov-font-mono);
 }
 
 :root { --hov-header-h: 68px; --hov-x: 20px; --hov-h1: clamp(2.3rem, 5.6vw, 4.1rem); }
@@ -716,7 +719,7 @@ html[data-contrast] { --hov-muted: var(--hov-ink); --hov-hairline: color-mix(in 
 html[data-contrast] .text-muted, html[data-contrast] [class*="text-black/"], html[data-contrast] [class*="text-white/"] { opacity: 1; }
 html[data-contrast] img { filter: contrast(1.05); }
 html[data-calm] *, html[data-calm] *::before, html[data-calm] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-html[data-readable] body, html[data-readable] input, html[data-readable] textarea, html[data-readable] button { font-family: Verdana, "Atkinson Hyperlegible", Tahoma, var(--font-sans), sans-serif; }
+html[data-readable] body, html[data-readable] input, html[data-readable] textarea, html[data-readable] button { font-family: "HOV Signs", Verdana, "Atkinson Hyperlegible", Tahoma, var(--font-sans), sans-serif; }
 html[data-readable] .font-display { font-family: Georgia, "Times New Roman", serif; font-style: normal; }
 html[data-links] main a:not([class*="rounded"]):not(:has(img)) { text-decoration: underline; text-underline-offset: 3px; }
 html[data-spacing] p, html[data-spacing] li { line-height: 1.85 !important; letter-spacing: 0.02em; word-spacing: 0.08em; }
@@ -1260,3 +1263,9 @@ html:has([data-app-skin="damask"]) { --hov-edge: #14060B; }
 html:has([data-app-skin="linen"]) { --hov-edge: #0C110B; }
 /* Dashboard: ticks and sliders always in the gold of the house (they were blue in some pages and plum in others). */
 :is(.hov-admin-main, .hov-ticks) :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: #B08D57; }
+/* The tarot reading room: a drawn card flies from the fan to its place; the fan opens card after card. */
+.hov-room-fly { animation: hov-room-fly .75s var(--hov-ease) both; }
+@keyframes hov-room-fly { from { translate: var(--fx) var(--fy); } to { translate: 0 0; } }
+.hov-room-fan { animation: hov-room-fan .5s var(--hov-ease) backwards; }
+@keyframes hov-room-fan { from { opacity: 0; transform: translateY(70px); } }
+@media (prefers-reduced-motion: reduce) { .hov-room-fly, .hov-room-fan { animation: none; } }

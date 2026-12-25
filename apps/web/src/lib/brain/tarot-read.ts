@@ -1,0 +1,170 @@
+import "server-only";
+/**
+ * The «brain» of the tarot (N71, 25/12): a finished reading made from the knowledge base, without any AI. Card × position × subject × upright or reversed, plus
+ * the crossings (pairs, elements, numbers, courts, card of synthesis, times). Everything stays on the server: the browser gets only the cards that came out.
+ * Sources: tarot-classic.json (78 cards for life), tarot-cross.json (crossings), minor-texts.json and lib/tarot.ts (the cards read for style). Changes made in the
+ * dashboard: site_content «classic.<1–78>» here, «tarot.*» for names, pictures and style.
+ */
+import { SUIT, SUITS, minorBase, minorClassic, minorImage, minorName, minorPatches, minorSlug } from "./minor-kit";
+import { ARCANUM_SKY, isHouse, withDeck } from "../decks";
+import { getOracle } from "../oracle";
+import { getSettings } from "../settings";
+import { planOf } from "../tarot-rooms";
+import type { Room, Topic } from "../spreads";
+import type { Lang } from "../tarot";
+import { createPublicClient } from "../supabase/public";
+import BASE from "./tarot-classic.json";
+import X from "./tarot-cross.json";
+import { PLACE, placeOf } from "./tarot-place";
+
+type T = Record<Lang, string>;
+const cross = X as unknown as { pairs: Record<string, T>; element: Record<string, { name: T; dom: T; miss: T; time: T }>; mix: Record<string, T>; rank: Record<string, T>; court: Record<string, T>; courtMany: T; major: Record<string, T>; rev: Record<string, T>; tone: Record<string, T>; yes: Record<string, T>; fabric: Record<string, T> };
+
+/** The classic meaning of a card. A major has ten texts, a minor six (its upright meaning is the one of the card page). */
+export type Classic = { up: string; rev: string; love: [string, string]; work: [string, string]; money: [string, string]; self: string; tip: string };
+export const CLASSIC_FIELDS = ["up", "rev", "loveUp", "loveRev", "workUp", "workRev", "moneyUp", "moneyRev", "self", "tip"] as const;
+export type ClassicPatch = Partial<Record<(typeof CLASSIC_FIELDS)[number], Partial<T>>>;
+const raw = BASE as unknown as Record<string, Record<Lang, string[]>>;
+
+/** 1–22 the major arcana, 23–78 cups, wands, pentacles, swords from ace to king (the same numbering as the Celtic cross and the diary). */
+export const minorOf = (n: number) => (n > 22 && n <= 78 ? { suit: SUITS[Math.floor((n - 23) / 14)]!, rank: ((n - 23) % 14) + 1 } : null);
+
+export function classicBase(n: number, l: Lang): Classic {
+  const m = minorOf(n);
+  if (!m) { const c = raw[String(n)]![l]; return { up: c[0]!, rev: c[1]!, love: [c[2]!, c[3]!], work: [c[4]!, c[5]!], money: [c[6]!, c[7]!], self: c[8]!, tip: c[9]! }; }
+  const c = raw[minorSlug(m.suit, m.rank)]![l], up = minorBase(m.suit, m.rank, l).meaning;
+  return { up, rev: c[0]!, love: [c[1]!, c[1]!], work: [c[2]!, c[2]!], money: [c[3]!, c[3]!], self: "", tip: c[4]! };
+}
+export async function classicPatches(): Promise<Record<string, ClassicPatch>> {
+  try {
+    const { data } = await createPublicClient().from("site_content").select("key, value").like("key", "classic.%");
+    return Object.fromEntries((data ?? []).map((r) => [String(r.key).slice(8), r.value as ClassicPatch]));
+  } catch { return {}; }
+}
+export function classicWith(n: number, l: Lang, p?: ClassicPatch): Classic {
+  const b = classicBase(n, l), g = (k: keyof ClassicPatch, d: string) => p?.[k]?.[l]?.trim() || d, minor = n > 22;
+  const two = (a: keyof ClassicPatch, r: keyof ClassicPatch, d: [string, string]): [string, string] => { const up = g(a, d[0]); return [up, g(r, minor ? up : d[1])]; };
+  return { up: g("up", b.up), rev: g("rev", b.rev), love: two("loveUp", "loveRev", b.love), work: two("workUp", "workRev", b.work), money: two("moneyUp", "moneyRev", b.money), self: g("self", b.self), tip: g("tip", b.tip) };
+}
+
+/** How bright a card is, −1 to 1: for the general tone, yes and no, the ally and the obstacle. */
+const MAJOR = [0, .6, .2, .8, .4, .2, .7, .7, .2, -.1, .4, .6, -.3, -.4, .5, -.7, -.8, .9, -.4, 1, .4, 1, .4];
+const MINOR: Record<string, number[]> = {
+  cups: [.8, .8, .7, -.3, -.7, .4, -.2, -.3, .9, 1, .4, .5, .5, .5], wands: [.8, .3, .6, .9, -.3, .8, .1, .5, -.2, -.6, .4, .3, .6, .6],
+  pentacles: [.8, 0, .6, 0, -.8, .6, .1, .5, .8, .9, .4, .3, .6, .7], swords: [.4, -.2, -.9, 0, -.6, .1, -.5, -.6, -.8, -1, 0, 0, .1, .2],
+};
+export function toneOf(n: number, rev: boolean) {
+  const m = minorOf(n), v = m ? MINOR[m.suit]![m.rank - 1]! : MAJOR[n]!;
+  return !rev ? v : v <= -0.5 ? 0.25 : v > 0 ? -0.35 * v - 0.1 : 0;
+}
+const SIGN_EL: Record<string, string> = { aries: "fire", leo: "fire", sagittarius: "fire", taurus: "earth", virgo: "earth", capricorn: "earth", gemini: "air", libra: "air", aquarius: "air", cancer: "water", scorpio: "water", pisces: "water" };
+const PLANET_EL: Record<string, string> = { sun: "fire", mars: "fire", jupiter: "fire", moon: "water", venus: "earth", mercury: "air", saturn: "earth" };
+const elementOf = (n: number) => { const m = minorOf(n); if (m) return SUIT[m.suit].element as string; const s = ARCANUM_SKY[n]!; return s.element ?? (s.sign ? SIGN_EL[s.sign] : PLANET_EL[s.planet!])!; };
+
+/** The subject read in the question, when the visitor did not choose one. */
+const WORDS: [Topic, RegExp][] = [
+  ["love", /amor|innamor|fidanz|partner|marit|mogli|coppia|relazion|sentiment|ritorn|\bex\b|bacio|love|relationship|husband|wife|boyfriend|girlfriend|dating|crush|miłoś|milos|kocha|związ|zwiaz|mąż|\bmaz\b|\bżon|\bzon[aęy]|chłopak|chlopak|dziewczyn|partner|randk|wróci|wroci/i],
+  ["work", /lavor|carrier|capo|colloqu|uffici|collega|progett|esam|studi|work|\bjob|career|boss|interview|office|project|exam|prac|szef|rozmow. kwalif|karier|karier|biur|projekt|egzamin|studi/i],
+  ["money", /sold|denar|debit|affitt|mutu|guadagn|risparm|stipend|compr[ao]|money|debt|rent|salary|loan|savings|invest|pieni|dług|dlug|kredyt|zarob|oszczęd|oszczed|czynsz|pensj/i],
+  ["self", /me stess|crescit|paur|ansia|felic|chi sono|myself|growth|fear|anxi|happy|who am i|siebie|sob[ąa]|strach|lęk|lek\b|szczęś|szczes|kim jestem/i],
+];
+export type Asked = "yesno" | "when" | "who" | "how" | "why" | "what";
+export function askedOf(q: string): Asked | null {
+  const s = q.trim().toLowerCase();
+  if (!s) return null;
+  if (/^(quando|when|kiedy)\b|tra quanto|fra quanto|how long|jak długo|jak dlugo|za ile/.test(s)) return "when";
+  if (/^(chi|who|kto|z kim|kim|con chi)\b/.test(s)) return "who";
+  if (/^(perch|why|dlaczego|czemu)/.test(s)) return "why";
+  if (/^(come|how|jak)\b/.test(s)) return "how";
+  if (/^(czy|will|is|are|do|does|did|can|should|would|am i|has|have|devo|posso|sar|riusc|torner|avr|mi |è |e' |ci |vale)/.test(s)) return "yesno";
+  return /\?$/.test(s) && !/^(che|cosa|qual|what|which|co |jaki|jaka|jakie|dove|where|gdzie)/.test(s) ? "yesno" : "what";
+}
+
+export type ReadCard = {
+  n: number; rev: boolean; name: string; sub: string; mark: string; img: string; kw: string[]; pos: string; hint: string; x: number; y: number; r: number;
+  /** The meaning for life, and for the chosen subject. */ text: string; on: string; tip: string; /** What the place adds to the card (classic room). */ here: string; /** One to three cards without a subject: love, work and money of the card. */ life: [string, string, string] | null;
+  style: string; shadow: string; palette: string[]; fabric: string; element: string; tone: number; page: string;
+};
+export type Reading = {
+  room: Room; spread: { id: string; name: string }; topic: Topic; cards: ReadCard[]; open: string; answer: { kind: Asked; text: string } | null;
+  crossings: { k: string; text: string }[]; pairs: { a: string; b: string; text: string }[]; synthesis: { n: number; name: string; img: string; text: string; page: string } | null;
+  ally: number | null; obstacle: number | null; time: string; steps: string[]; tone: number;
+  look: { words: string[]; palette: string[]; fabrics: string[]; sign: string | null; wear: string; avoid: string };
+};
+
+const S = {
+  open: { one: { pl: "Na stole leży {a}.", en: "On the table lies {a}.", it: "Sul tavolo c'è {a}." }, many: { pl: "Rozkład zaczyna się od karty {a} i dochodzi do karty {b}.", en: "The spread starts from {a} and reaches {b}.", it: "La stesa parte da {a} e arriva a {b}." } },
+  answer: {
+    when: { pl: "Kiedy? Karty mówią: {time}.", en: "When? The cards say: {time}.", it: "Quando? Le carte dicono: {time}." },
+    who: { pl: "Szukaj osoby, którą opisuje karta {c}: {t}", en: "Look for the person described by {c}: {t}", it: "Cerca la persona descritta da {c}: {t}" },
+    how: { pl: "Klucz podaje karta {c}. {t}", en: "The key is given by {c}. {t}", it: "La chiave la dà {c}. {t}" },
+    why: { pl: "Źródło pokazuje karta {c}. {t}", en: "The source is shown by {c}. {t}", it: "L'origine la mostra {c}. {t}" },
+    what: { pl: "Najwyraźniej mówi karta {c}. {t}", en: "The clearest voice is {c}. {t}", it: "La voce più chiara è {c}. {t}" },
+    yesno: { pl: "{y} {t}", en: "{y} {t}", it: "{y} {t}" },
+  },
+} satisfies { open: Record<string, T>; answer: Record<Asked, T> };
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
+const uniq = <A,>(a: A[]) => [...new Set(a)];
+
+export async function readTarot(o: { room: Room; spread: string; topic: Topic; deck?: string; lang: Lang; q?: string; cards: { n: number; rev: boolean }[] }): Promise<Reading | null> {
+  const { tarotRooms } = await getSettings(), plan = planOf(tarotRooms, o.room, o.spread), l = o.lang;
+  if (!plan || o.cards.length !== plan.pos.length || o.cards.some((c) => !Number.isInteger(c.n) || c.n < 1 || c.n > 78) || uniq(o.cards.map((c) => c.n)).length !== o.cards.length) return null;
+  const [oracle, mp, cp] = await Promise.all([getOracle(), minorPatches(), classicPatches()]);
+  const deck = o.room === "couture" ? oracle.decks.find((d) => d.slug === "venus") : oracle.decks.find((d) => d.slug === o.deck) ?? oracle.decks[0];
+  const majors = withDeck(oracle.arcana, deck), house = isHouse(deck), couture = o.room === "couture", q = (o.q ?? "").slice(0, 240);
+  const found = q ? WORDS.find(([, re]) => re.test(q))?.[0] : undefined, topic: Topic = plan.topic ?? (o.topic !== "general" ? o.topic : found ?? "general");
+  const face = (n: number): Pick<ReadCard, "name" | "sub" | "mark" | "img" | "kw" | "style" | "shadow" | "palette" | "page"> => {
+    const m = minorOf(n);
+    if (m) {
+      const slug = minorSlug(m.suit, m.rank), p = mp[slug], b = minorBase(m.suit, m.rank, l);
+      return { name: p?.name?.[l]?.trim() || minorName(m.suit, m.rank)[l], sub: "", mark: "", img: deck?.slug === "rws" ? minorClassic(m.suit, m.rank, true) : p?.image || minorImage(m.suit, m.rank, true), kw: p?.keywords?.[l]?.length ? p.keywords[l]! : b.keywords, style: p?.style?.[l]?.trim() || b.style, shadow: p?.shadow?.[l]?.trim() || b.shadow, palette: [...SUIT[m.suit].palette], page: `/tarot/${slug}` };
+    }
+    const a = majors.find((x) => x.n === n)!, other = a.title[l] !== a.name[l], main = couture || !house ? a.title[l] : a.name[l];
+    return { name: main, sub: other ? (couture || !house ? a.name[l] : a.title[l]) : "", mark: a.mark ?? a.numeral, img: typeof a.image === "string" ? a.image : a.image.src, kw: a.keywords[l], style: a.style[l], shadow: a.shadow[l], palette: [...a.palette], page: `/tarot/${n}` };
+  };
+  const said = new Set<string>();
+  const cards: ReadCard[] = o.cards.map((c, i) => {
+    const pos = plan.pos[i]!, m = classicWith(c.n, l, cp[String(c.n)]), k = c.rev ? 1 : 0, element = elementOf(c.n);
+    const on = topic === "love" ? m.love[k]! : topic === "work" ? m.work[k]! : topic === "money" ? m.money[k]! : topic === "self" ? m.self : "";
+    const v = toneOf(c.n, c.rev), way = couture ? null : PLACE[placeOf(pos.name.en, pos.hint.en)][v > 0.25 ? 0 : v < -0.2 ? 2 : 1]!, here = way ? (way.map((x) => x[l]).find((x) => !said.has(x)) ?? "") : ""; said.add(here);
+    return { here, life: !couture && topic === "general" && o.cards.length <= 3 ? [m.love[k]!, m.work[k]!, m.money[k]!] : null, n: c.n, rev: c.rev, ...face(c.n), pos: pos.name[l], hint: pos.hint[l], x: pos.x, y: pos.y, r: pos.r ?? 0, text: c.rev ? m.rev : m.up, on, tip: m.tip, fabric: cross.fabric[element]![l], element, tone: v };
+  });
+  const n = cards.length, tone = cards.reduce((s, c) => s + c.tone, 0) / n, mood = tone > 0.3 ? "high" : tone < -0.12 ? "low" : "mid", last = cards[n - 1]!, first = cards[0]!;
+  const crossings: Reading["crossings"] = [], add = (k: string, t?: T) => { if (t) crossings.push({ k, text: t[l] }); };
+  const count: Record<string, number> = {}; for (const c of cards) count[c.element] = (count[c.element] ?? 0) + 1;
+  const order = Object.entries(count).sort((a, b) => b[1] - a[1]), top = order[0]!, second = order[1];
+  if (n >= 3) {
+    if (!second || top[1] > second[1]) add("element", cross.element[top[0]]!.dom);
+    else add("mix", cross.mix[[top[0], second[0]].sort().join("-")]);
+    if (n >= 5) { const miss = ["fire", "water", "air", "earth"].filter((e) => !count[e]); if (miss.length === 1 || miss.length === 2) add("missing", cross.element[miss[0]!]!.miss); }
+    const maj = cards.filter((c) => c.n <= 22).length;
+    if (maj < n) add("major", cross.major[maj / n >= 0.5 ? "many" : maj ? "some" : "none"]);
+    const rev = cards.filter((c) => c.rev).length;
+    add("reversed", cross.rev[rev / n > 0.5 ? "many" : rev ? "some" : "none"]);
+    const ranks: Record<number, number> = {}; for (const c of cards) { const m = minorOf(c.n); if (m && m.rank <= 10) ranks[m.rank] = (ranks[m.rank] ?? 0) + 1; }
+    for (const [r, k] of Object.entries(ranks)) if (k > 1) add("number", cross.rank[r]);
+    const courts = cards.map((c) => minorOf(c.n)?.rank ?? 0).filter((r) => r > 10);
+    if (courts.length > 2) add("court", cross.courtMany); else for (const r of uniq(courts)) add("court", cross.court[String(r)]);
+  }
+  const pairs: Reading["pairs"] = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const [a, b] = [cards[i]!, cards[j]!], t = cross.pairs[[a.n, b.n].sort((x, y) => x - y).join("-")]; if (t && a.n <= 22 && b.n <= 22) pairs.push({ a: a.name, b: b.name, text: t[l] }); }
+  // The card of synthesis: the numbers of the cards added and brought back within 22 (22 = the Fool).
+  let sum = cards.reduce((s, c) => s + (minorOf(c.n)?.rank ?? c.n), 0); while (sum > 22) sum = String(sum).split("").reduce((s, d) => s + Number(d), 0);
+  const sf = face(sum), synthesis = n >= 3 ? { n: sum, name: sf.name, img: sf.img, page: sf.page, text: couture ? sf.style : classicWith(sum, l, cp[String(sum)]).up } : null;
+  const byTone = cards.map((c, i) => [c.tone, i] as const).sort((a, b) => b[0] - a[0]), ally = n >= 3 && byTone[0]![0] > 0.2 ? byTone[0]![1] : null, low = byTone[n - 1]!, obstacle = n >= 3 && low[0] < 0 ? low[1] : null;
+  const time = cross.element[top[0]]!.time[l], key = plan.pos.findIndex((x) => /advice|step/i.test(x.name.en)), lead = cards[key >= 0 ? key : ally ?? n - 1]!;
+  const kind: Asked | null = plan.yesno ? "yesno" : askedOf(q);
+  const court = cards.find((c) => (minorOf(c.n)?.rank ?? 0) > 10), yes = plan.yesno ? tone * 0.5 + last.tone * 0.7 : tone;
+  const answer = !kind || couture ? null : { kind, text: fill(S.answer[kind][l], {
+    time, y: cross.yes[yes > 0.22 ? "yes" : yes < -0.1 ? "no" : "maybe"]![l], c: (kind === "who" ? court ?? lead : kind === "why" ? first : kind === "what" ? cards[byTone[0]![1]]! : lead).name,
+    t: kind === "who" ? (court ? cross.court[String(minorOf(court.n)!.rank)]![l] : lead.text) : kind === "how" ? lead.tip : kind === "why" ? first.text : kind === "what" ? cards[byTone[0]![1]]!.text : last.tip,
+  }) };
+  const sky = cards.map((c) => (c.n <= 22 ? ARCANUM_SKY[c.n]?.sign : SUIT[minorOf(c.n)!.suit].signs[0])).find(Boolean) ?? null;
+  return {
+    room: o.room, spread: { id: plan.id, name: plan.name[l] }, topic, cards, tone,
+    open: `${n > 1 ? fill(S.open.many[l], { a: first.name, b: last.name }) : fill(S.open.one[l], { a: first.name })} ${couture ? "" : cross.tone[mood]![l]}`.trim(),
+    answer, crossings: couture ? crossings.filter((c) => c.k === "element" || c.k === "mix") : crossings, pairs: couture ? [] : pairs, synthesis, ally, obstacle, time,
+    steps: uniq([lead, last, first, ...cards].map((c) => c.tip)).slice(0, Math.min(3, n)),
+    look: { words: uniq(cards.flatMap((c) => c.kw)).slice(0, 6), palette: uniq(cards.flatMap((c) => c.palette)).slice(0, 7), fabrics: uniq(order.map(([e]) => cross.fabric[e]![l])).slice(0, 2), sign: sky, wear: lead.style, avoid: (obstacle !== null ? cards[obstacle]! : last).shadow },
+  };
+}

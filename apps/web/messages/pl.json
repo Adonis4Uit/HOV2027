@@ -16,7 +16,7 @@
     "view": "Zobacz",
     "matrix": "Matryca",
     "numerology": "Numerologia",
-    "tarot": "Tarot Wenus",
+    "tarot": "Tarot",
     "readings": "Pełne odczyty",
     "login": "Zaloguj się",
     "myAccount": "Moje konto",
@@ -64,7 +64,9 @@
     "planets": "Planety",
     "houses": "Domy",
     "bestDays": "Najlepsze dni",
-    "home": "Strona główna"
+    "home": "Strona główna",
+    "couture": "Tarot Couture",
+    "tarotLibrary": "Biblioteka tarota"
   },
   "Transit": {
     "now": "Wenus w znaku {sign}",
@@ -184,10 +186,10 @@
         "tag": "22 arkana"
       },
       "tarot": {
-        "title": "Tarot Wenus",
-        "text": "Nasza własna talia 22 rycin modowych. Wylosuj kartę dnia.",
-        "cta": "Otwórz talię",
-        "tag": "22 karty"
+        "title": "Tarot",
+        "text": "Usiądź przy stole, potasuj i wyciągnij karty na pełnym ekranie. Albo zapytaj je o swoją szafę.",
+        "cta": "Do stołu",
+        "tag": "78 kart"
       },
       "numerology": {
         "title": "Liczby Wenus",
@@ -238,7 +240,7 @@
     "oracle": "Wyrocznia",
     "matrix": "Matryca przeznaczenia",
     "numerology": "Numerologia",
-    "tarot": "Tarot Wenus",
+    "tarot": "Tarot",
     "readings": "Pełne odczyty",
     "account": "Moje konto",
     "motto": "Słońce to to, kim jesteś. Wenus to to, co kochasz nosić.",
@@ -6932,6 +6934,14 @@
         "words": {
           "t": "Dlaczego to słowo",
           "s": "Co tydzień jedno słowo mody, z rysunkiem i historią."
+        },
+        "couture": {
+          "t": "Tarot Couture",
+          "s": "Karty czytane dla szafy."
+        },
+        "library": {
+          "t": "Biblioteka tarota",
+          "s": "78 kart, rozkłady, pary i symbole."
         }
       }
     },
@@ -9791,6 +9801,14 @@
       "fashionWords": {
         "n": "Dlaczego to słowo",
         "d": "Co tydzień jedno słowo mody, z rysunkiem i historią."
+      },
+      "tarotCouture": {
+        "n": "Tarot Couture",
+        "d": "Karty czytane dla szafy."
+      },
+      "tarotLibrary": {
+        "n": "Biblioteka tarota",
+        "d": "78 kart, rozkłady, symbole."
       }
     },
     "next": "Co dalej"
@@ -10892,7 +10910,14 @@
     "change": "Dwa imiona",
     "questions": "Pytania",
     "question": "Dobre pytanie",
-    "months": "Dwanaście miesięcy"
+    "months": "Dwanaście miesięcy",
+    "room-door": "Czytelnia",
+    "rooms": "Dalej",
+    "together": "Pary kart",
+    "symbols": "Symbole",
+    "history": "Historia",
+    "asking": "Jak pytać",
+    "words": "Słowniczek"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -22223,5 +22248,170 @@
     "del": "Usuń list",
     "delSure": "Na pewno usunąć?",
     "all": "Czytaj listy"
+  },
+  "TarotRoom": {
+    "classic": {
+      "name": "Tarot",
+      "title": "Usiądź przy stole.",
+      "lead": "Zadaj pytanie, wybierz rozkład i talię. Potem tasujesz, przekładasz i ciągniesz karty własną ręką.",
+      "q": "O co chcesz zapytać?",
+      "ph": "Na przykład: co pomoże mi podjąć decyzję o nowej pracy?",
+      "done": "Twoje czytanie",
+      "door": "Czytelnia tarota",
+      "doorText": "Pełny ekran, prawdziwe tasowanie, przekładanie i wachlarz kart. {n, plural, one {# rozkład} few {# rozkłady} many {# rozkładów} other {# rozkładu}} do wyboru{d, plural, one {} few { i # talie} many { i # talii} other { i # talii}}. Czytanie jest bezpłatne."
+    },
+    "couture": {
+      "name": "Tarot Couture",
+      "title": "Karty, które zaglądają do szafy.",
+      "lead": "Talia House of Venus czyta Twój styl: kolory, tkaniny, krój i to, co czas odłożyć.",
+      "q": "Co chcesz ubrać albo zmienić?",
+      "ph": "Na przykład: w czym pójść na pierwszą randkę?",
+      "done": "Twój look z kart",
+      "door": "Czytelnia Couture",
+      "doorText": "Ta sama ceremonia, inne pytania: ubranie, kolor, Wenus. {n, plural, one {# rozkład} few {# rozkłady} many {# rozkładów} other {# rozkładu}} czytane talią House of Venus. Czytanie jest bezpłatne."
+    },
+    "qNote": "Pytanie możesz też zostawić puste i zapytać w myślach.",
+    "topic": "Temat",
+    "topics": {
+      "general": "Ogólnie",
+      "love": "Miłość",
+      "work": "Praca",
+      "money": "Pieniądze",
+      "self": "Ja sama"
+    },
+    "deck": "Talia",
+    "majorsOnly": "Tylko 22 Wielkie Arkana",
+    "majorsDeck": "Ta talia ma 22 Wielkie Arkana.",
+    "withReversed": "Karty mogą wypaść odwrócone",
+    "spread": "Rozkład",
+    "groups": {
+      "base": "Na każdą okazję",
+      "love": "Miłość i relacje",
+      "work": "Praca i pieniądze",
+      "choice": "Wybory",
+      "time": "W czasie",
+      "deep": "Dla głębokiego czytania",
+      "look": "Twój styl",
+      "occasion": "Na okazję",
+      "wardrobe": "Cała szafa"
+    },
+    "n": "{n, plural, one {# karta} few {# karty} many {# kart} other {# karty}}",
+    "start": "Do stołu",
+    "shuffle": "Pomieszaj karty",
+    "shuffleText": "Przesuwaj po nich dłonią i myśl o pytaniu. Przestań, kiedy poczujesz, że to już.",
+    "enough": "Już, zbierz karty",
+    "gather": "Zbierz karty",
+    "cut": "Przełóż talię",
+    "cutText": "Dotknij talii, a podzieli się na trzy stosy.",
+    "cutOpen": "Podziel na trzy",
+    "cutPick": "Wybierz stos",
+    "cutPickText": "Ten, którego dotkniesz, trafi na wierzch.",
+    "pile": "Stos {n}",
+    "reversed": "odwrócona",
+    "turnOne": "Odkryj kartę: {p}",
+    "drawFor": "Karta na miejsce: {p}",
+    "allDrawn": "Wszystkie karty leżą na stole",
+    "take": "Weź kartę {n} z wachlarza",
+    "chooseForMe": "Wybierz za mnie",
+    "failed": "Nie udało się odczytać kart. Leżą dalej na stole.",
+    "retry": "Spróbuj jeszcze raz",
+    "turn": "Odkryj karty",
+    "allOpen": "Wszystkie karty są odkryte",
+    "read": "Czytaj",
+    "turnAll": "Odkryj wszystkie",
+    "wait": "Chwila…",
+    "shadow": "Cień",
+    "together": "Karty razem",
+    "synthesis": "Karta podsumowania",
+    "synthesisHow": "Suma liczb Twoich kart wskazuje jeden z Wielkich Arkanów: to nić, która łączy całe czytanie.",
+    "steps": "Co możesz zrobić",
+    "time": "Kiedy:",
+    "on": {
+      "general": "Dziś.",
+      "love": "W miłości.",
+      "work": "W pracy.",
+      "money": "W pieniądzach.",
+      "self": "Dla Ciebie."
+    },
+    "ally": "Najmocniejsze wsparcie w tym rozkładzie",
+    "obstacle": "Karta, która prosi o najwięcej uwagi",
+    "lookTitle": "Look z tego czytania",
+    "shop": "Rzeczy pod znakiem: {sign}",
+    "toStyle": "A co na to Twój styl?",
+    "toStyleText": "Te same karty w tych samych miejscach, przeczytane jeszcze raz dla szafy: kolory, tkaniny, co założyć.",
+    "toStyleBtn": "Pokaż mi mój styl",
+    "toLife": "A co mówią poza szafą?",
+    "toLifeText": "Te same karty w tych samych miejscach, przeczytane klasycznie: o Tobie i o sytuacji.",
+    "toLifeBtn": "Przeczytaj klasycznie",
+    "again": "Nowe pytanie",
+    "same": "Ten sam rozkład jeszcze raz",
+    "pdf": "Zapisz PDF",
+    "pdfBusy": "Przygotowuję…",
+    "note": "Tarot służy refleksji i zabawie. Nie zastępuje porady lekarza, prawnika ani doradcy finansowego.",
+    "back": "Wróć do wyboru",
+    "close": "Zamknij czytelnię",
+    "soundOn": "Włącz dźwięk kart",
+    "soundOff": "Wyłącz dźwięk kart",
+    "enter": "Wejdź do czytelni",
+    "page": {
+      "meta": "Tarot: czytelnia kart",
+      "kicker": "78 kart, Twoje pytanie",
+      "t1": "Tarot,",
+      "t2": "jak u kartomantki",
+      "lead": "Pytanie, talia, rozkład. Tasujesz, przekładasz i ciągniesz karty sama, a one odpowiadają o miłości, pracy, pieniądzach i o Tobie."
+    },
+    "day": "Karta dnia, {d}",
+    "dayPage": "Cała karta",
+    "layIt": "Rozłóż te karty",
+    "first": "Pierwsza karta",
+    "second": "Druga karta",
+    "noPair": "Ta para nie ma jeszcze swojego zdania. Przeczytaj obie karty po kolei: pierwsza mówi, co jest, druga, dokąd idzie.",
+    "also": "{a} mówi też z:",
+    "anyPair": "Pokaż inną parę",
+    "allSymbols": "Wszystkie symbole ({n})",
+    "links": {
+      "classic": {
+        "t": "Tarot",
+        "d": "Klasyczne czytanie z pytaniem, talią do wyboru i rozkładem na całym ekranie."
+      },
+      "couture": {
+        "t": "Tarot Couture",
+        "d": "Te same karty czytane dla szafy: kolory, tkaniny, okazje i Twoja Wenus."
+      },
+      "library": {
+        "t": "Biblioteka tarota",
+        "d": "Znaczenia 78 kart, rozkłady, pary, symbole i historia."
+      }
+    },
+    "meaning": {
+      "title": "Co mówi ta karta",
+      "up": "Prosta",
+      "rev": "Odwrócona",
+      "revShort": "Odwrócona:"
+    },
+    "lib": {
+      "title": "Biblioteka tarota",
+      "lead": "Wszystko, co warto wiedzieć, zanim karty zaczną mówić, i do czego wraca się potem.",
+      "arcana": "22 Wielkie Arkana",
+      "arcanaText": "Wielkie etapy życia, od Maga do Głupca. Otwórz kartę: znaczenie prosto i na odwrót, miłość, praca, pieniądze, a na końcu szafa.",
+      "spreads": "Rozkłady",
+      "spreadsText": "Każde miejsce zadaje własne pytanie. Wybierz rozkład, zobacz, o co pyta, i rozłóż go od razu.",
+      "together": "Karty razem",
+      "togetherText": "Dwie karty obok siebie mówią coś, czego żadna nie powie sama. Ustaw dwie i przeczytaj.",
+      "numbers": "Gdy powtarza się liczba",
+      "elements": "Gdy rządzi jeden żywioł",
+      "courts": "Karty dworskie",
+      "symbols": "Symbole na kartach",
+      "symbolsText": "Rysunek mówi, zanim przeczytasz tekst. Tych znaków szukaj najpierw.",
+      "history": "Skąd się wziął tarot",
+      "asking": "Jak pytać",
+      "words": "Słowniczek",
+      "tips": [
+        "Zacznij od „co” albo „jak”. Pytanie „co mogę zrobić” daje więcej niż „czy się uda”.",
+        "Jedno pytanie na jeden rozkład. Dwa naraz mieszają odpowiedzi.",
+        "Nie zadawaj tego samego pytania trzy razy pod rząd. Karty odpowiadają, ale przestajesz je słyszeć.",
+        "Jeśli odpowiedź boli, zapytaj jeszcze: czego mnie to uczy."
+      ]
+    }
   }
 }

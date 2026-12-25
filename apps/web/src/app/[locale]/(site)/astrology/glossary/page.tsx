@@ -30,7 +30,7 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
         title={t("title")}
         lead={t("lead")}
         glow={{ light: "radial-gradient(50% 60% at 80% 30%, rgba(198,161,91,.2), transparent 70%), radial-gradient(40% 50% at 10% 90%, rgba(155,107,255,.18), transparent 70%)" }}
-        extra={<div aria-hidden className="pointer-events-none absolute -right-10 -bottom-16 font-display text-[16rem] leading-none text-[#C6A15B]/10 select-none">☉☽♀</div>}
+        extra={<div aria-hidden className="pointer-events-none absolute -right-10 -bottom-16 font-display text-[16rem] leading-none text-[#C6A15B]/10 select-none">☉☽♀{"\uFE0E"}</div>}
       />
       <div className="mx-auto max-w-[1440px] hov-x pt-8">
         <Glossary terms={terms} cats={cats} labels={{ search: t("search"), all: t("all"), none: t("none"), see: t("see"), count: t.raw("count") as string, random: t("random") }} />

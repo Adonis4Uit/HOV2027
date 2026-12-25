@@ -1,3 +1,4 @@
+import { ClassicMeaning } from "@/components/tarot/ClassicMeaning";
 import { Price } from "@/components/shop/Price";
 import Image from "next/image";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -43,7 +44,7 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
         <div aria-hidden className="absolute inset-0 opacity-70" style={{ background: `radial-gradient(55% 70% at 75% 30%, ${S.glow}, transparent 70%)` }} />
         <div className="hov-x relative mx-auto grid max-w-[1200px] items-center gap-10 pt-6 pb-12 md:grid-cols-[1fr_minmax(0,290px)] md:pt-8 md:pb-16">
           <div className="min-w-0">
-            <PageTitle tone="dark" up={["tarot", { href: "/tarot#minor", label: t("short") }]} kicker={<><Icon name={ELEMENT_ICONS[S.element]} className="h-4 w-4" /> {S.name[lang]} · {tc(S.element)}</>} title={c.name} />
+            <PageTitle tone="dark" up={["tarot", { href: "/tarot/library#minor", label: t("short") }]} kicker={<><Icon name={ELEMENT_ICONS[S.element]} className="h-4 w-4" /> {S.name[lang]} · {tc(S.element)}</>} title={c.name} />
             <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/85">{c.meaning}</p>
             <p className="mt-6 flex flex-wrap gap-2">{c.keywords.map((w) => <span key={w} className="rounded-full border border-white/20 px-3 py-1.5 text-[12px]">{w}</span>)}</p>
             <div className="mt-6 flex items-center gap-2" aria-hidden>{S.palette.map((x) => <span key={x} className="h-9 w-9 rounded-full ring-1 ring-white/20" style={{ background: x }} />)}</div>
@@ -55,6 +56,7 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
       </section>
 
       <div className="hov-x mx-auto max-w-[1200px] space-y-14 pt-14">
+        <ClassicMeaning n={22 + SUITS.indexOf(suit) * 14 + rank} lang={lang} />
         <section className="grid gap-6 md:grid-cols-2">
           {field(t("style"), c.style)}
           {field(t("shadow"), c.shadow)}

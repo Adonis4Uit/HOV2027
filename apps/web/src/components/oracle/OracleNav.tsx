@@ -22,6 +22,8 @@ export const ORACLE_TOOLS: { href: string; key: string; icon: IconName }[] = [
   { href: "/numerology", key: "numerology", icon: "numerology" },
   { href: "/numbers", key: "numbers", icon: "search" },
   { href: "/tarot", key: "tarot", icon: "tarot" },
+  { href: "/tarot/couture", key: "couture", icon: "tarot" },
+  { href: "/tarot/library", key: "tarotLibrary", icon: "journal" },
   { href: "/readings", key: "readings", icon: "reading" },
   { href: "/reports", key: "reports", icon: "journal" },
 ];

@@ -3,6 +3,7 @@ import { EmptyBox } from "@/components/ui/EmptyBox";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { GlossGlyph } from "./GlossGlyph";
 import { finder } from "@/lib/find";
 
 export type Term = { key: string; cat: string; glyph: string; href: string; title: string; text: string };
@@ -43,7 +44,7 @@ export function Glossary({ terms, cats, labels }: { terms: Term[]; cats: Record<
               <li key={t.key} id={`g-${t.key}`} className="scroll-mt-48">
                 <button type="button" onClick={() => setOpen(on ? null : t.key)} aria-expanded={on} className={cn("group flex w-full flex-col rounded-[22px] border p-5 text-left transition duration-500", on ? "border-gold bg-[#0F0C16] text-[#F3ECE0] shadow-[0_24px_50px_-30px_rgba(198,161,91,.8)]" : "border-hairline hover:-translate-y-0.5 hover:border-gold")}>
                   <span className="flex items-center gap-4">
-                    <span className={cn("flex h-14 w-14 shrink-0 items-center justify-center rounded-full border font-display text-2xl transition-transform duration-700", on ? "rotate-[360deg] border-[#C6A15B] text-[#C6A15B]" : "border-hairline text-gold group-hover:rotate-12")}>{t.glyph}</span>
+                    <span className={cn("flex h-14 w-14 shrink-0 items-center justify-center rounded-full border font-display text-2xl transition-transform duration-700", on ? "rotate-[360deg] border-[#C6A15B] text-[#C6A15B]" : "border-hairline text-gold group-hover:rotate-12")}><GlossGlyph k={t.key} className="h-7 w-7" /></span>
                     <span className="min-w-0">
                       <span className={cn("block text-[9px] tracking-[0.24em] uppercase", on ? "text-[#C6A15B]" : "text-muted")}>{cats[t.cat]}</span>
                       <span className="block font-display text-xl leading-tight">{t.title}</span>

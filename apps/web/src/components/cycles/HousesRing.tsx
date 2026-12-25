@@ -26,7 +26,7 @@ export function HousesRing({ first, bodies, on, lit = [], pick, label, name, cla
           </g>); })}
         <circle r="101" fill="none" stroke="#E8CB8F" strokeOpacity=".5" strokeWidth=".7" />
         <path d="M-104 0H-82" stroke="#E8CB8F" strokeWidth="1.4" />
-        {placed.map((p) => { const [x, y] = pt(p.a, p.r), [tx, ty] = pt(p.a, 82), [ux, uy] = pt(p.a, 78); return <g key={p.body} pointerEvents="none"><path d={`M${tx} ${ty}L${ux} ${uy}`} stroke={DISC[p.body][0]} strokeWidth="1.1" /><circle cx={x} cy={y} r="6.6" fill={DISC[p.body][0]} /><text x={x} y={y + 0.3} fill="#1c1016" fontSize="8.6" textAnchor="middle" dominantBaseline="central" style={{ fontFamily: "'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols2','Noto Sans Symbols',serif" }}>{DISC[p.body][1]}{"︎"}</text></g>; })}
+        {placed.map((p) => { const [x, y] = pt(p.a, p.r), [tx, ty] = pt(p.a, 82), [ux, uy] = pt(p.a, 78); return <g key={p.body} pointerEvents="none"><path d={`M${tx} ${ty}L${ux} ${uy}`} stroke={DISC[p.body][0]} strokeWidth="1.1" /><circle cx={x} cy={y} r="6.6" fill={DISC[p.body][0]} /><text x={x} y={y + 0.3} fill="#1c1016" fontSize="8.6" textAnchor="middle" dominantBaseline="central" style={{ fontFamily: "'HOV Signs','Segoe UI Symbol','Apple Symbols','Noto Sans Symbols2','Noto Sans Symbols',serif" }}>{DISC[p.body][1]}{"︎"}</text></g>; })}
       </svg>
       {SIGNS.map((s, i) => { const [x, y] = pt(180 + (i - first) * 30 + 15, 91.5); return <span key={s} className="pointer-events-none absolute grid h-[8%] w-[8%] -translate-x-1/2 -translate-y-1/2 place-items-center text-[#D9B36A]" style={{ left: `${50 + (x / 208) * 100}%`, top: `${50 + (y / 208) * 100}%` }}><SignGlyph sign={s} variant="line" className="h-[86%] w-[86%]" /></span>; })}
     </div>

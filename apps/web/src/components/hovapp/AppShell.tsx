@@ -93,7 +93,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       data-app-mat={brand.mat || SKIN_MAT[current] || look.mat}
       data-app-bg={look.bg}
       data-app-rs={look.radius !== 1 ? "" : undefined}
-      style={{ ...style, fontFamily: "var(--font-inter-tight), system-ui, sans-serif", ["--hov-x" as string]: "20px", ["--fx-z" as string]: "39" }}
+      style={{ ...style, fontFamily: "'HOV Signs', var(--font-inter-tight), system-ui, sans-serif", ["--hov-x" as string]: "20px", ["--fx-z" as string]: "39" }}
       className={cn("relative isolate min-h-[100svh] bg-[color:var(--app-bg)] text-[color:var(--app-ink)]", desk && "lg:pl-64", fontClass)}
     >
       {look.bg === "plain" && <div aria-hidden className="hov-app-plain" />}

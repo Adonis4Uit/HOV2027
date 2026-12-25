@@ -16,7 +16,7 @@
     "view": "View",
     "matrix": "Matrix",
     "numerology": "Numerology",
-    "tarot": "Venus Tarot",
+    "tarot": "Tarot",
     "readings": "Deep readings",
     "login": "Sign in",
     "myAccount": "My account",
@@ -64,7 +64,9 @@
     "planets": "The planets",
     "houses": "The houses",
     "bestDays": "Best days",
-    "home": "Home"
+    "home": "Home",
+    "couture": "Tarot Couture",
+    "tarotLibrary": "Tarot library"
   },
   "Transit": {
     "now": "Venus in {sign}",
@@ -184,10 +186,10 @@
         "tag": "22 arcana"
       },
       "tarot": {
-        "title": "Venus Tarot",
-        "text": "Our own deck of 22 fashion plates. Draw the card of the day.",
-        "cta": "Open the deck",
-        "tag": "22 cards"
+        "title": "Tarot",
+        "text": "Sit down, shuffle and draw your cards on the whole screen. Or ask them about your wardrobe.",
+        "cta": "To the table",
+        "tag": "78 cards"
       },
       "numerology": {
         "title": "Numbers of Venus",
@@ -238,7 +240,7 @@
     "oracle": "The Oracle",
     "matrix": "Destiny Matrix",
     "numerology": "Numerology",
-    "tarot": "Venus Tarot",
+    "tarot": "Tarot",
     "readings": "Deep readings",
     "account": "My account",
     "motto": "Your Sun is who you are. Your Venus is what you love to wear.",
@@ -6932,6 +6934,14 @@
         "words": {
           "t": "Why this word",
           "s": "One fashion word a week, with a drawing and its story."
+        },
+        "couture": {
+          "t": "Tarot Couture",
+          "s": "The cards read for your wardrobe."
+        },
+        "library": {
+          "t": "Tarot library",
+          "s": "78 cards, spreads, pairs and symbols."
         }
       }
     },
@@ -9791,6 +9801,14 @@
       "fashionWords": {
         "n": "Why this word",
         "d": "One fashion word a week, with a drawing and its story."
+      },
+      "tarotCouture": {
+        "n": "Tarot Couture",
+        "d": "The cards read for your wardrobe."
+      },
+      "tarotLibrary": {
+        "n": "The tarot library",
+        "d": "78 cards, spreads, symbols."
       }
     },
     "next": "Go on from here"
@@ -10892,7 +10910,14 @@
     "change": "Two names",
     "questions": "Questions",
     "question": "The right question",
-    "months": "Twelve months"
+    "months": "Twelve months",
+    "room-door": "The room",
+    "rooms": "More rooms",
+    "together": "Pairs",
+    "symbols": "Symbols",
+    "history": "History",
+    "asking": "How to ask",
+    "words": "Glossary"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -22223,5 +22248,170 @@
     "del": "Delete the letter",
     "delSure": "Delete it for good?",
     "all": "Read the letters"
+  },
+  "TarotRoom": {
+    "classic": {
+      "name": "Tarot",
+      "title": "Take a seat at the table.",
+      "lead": "Ask your question, choose the spread and the deck. Then you shuffle, cut and draw the cards with your own hand.",
+      "q": "What would you like to ask?",
+      "ph": "For example: what will help me decide about the new job?",
+      "done": "Your reading",
+      "door": "The reading room",
+      "doorText": "Full screen, a real shuffle, a cut and a fan of cards. {n, plural, one {# spread} other {# spreads}} to choose from{d, plural, one {} other { and # decks}}. The reading is free."
+    },
+    "couture": {
+      "name": "Tarot Couture",
+      "title": "The cards that look into your wardrobe.",
+      "lead": "The House of Venus deck reads your style: colours, fabrics, cut, and what it is time to put away.",
+      "q": "What would you like to wear or change?",
+      "ph": "For example: what should I wear on a first date?",
+      "done": "Your look from the cards",
+      "door": "The Couture room",
+      "doorText": "The same ceremony, other questions: clothes, colour, Venus. {n, plural, one {# spread} other {# spreads}} read with the House of Venus deck. The reading is free."
+    },
+    "qNote": "You can also leave it empty and ask in your mind.",
+    "topic": "Subject",
+    "topics": {
+      "general": "In general",
+      "love": "Love",
+      "work": "Work",
+      "money": "Money",
+      "self": "Myself"
+    },
+    "deck": "Deck",
+    "majorsOnly": "Only the 22 Major Arcana",
+    "majorsDeck": "This deck has the 22 Major Arcana.",
+    "withReversed": "Cards may come out reversed",
+    "spread": "Spread",
+    "groups": {
+      "base": "For every occasion",
+      "love": "Love and bonds",
+      "work": "Work and money",
+      "choice": "Choices",
+      "time": "Through time",
+      "deep": "To go deep",
+      "look": "Your style",
+      "occasion": "For an occasion",
+      "wardrobe": "The whole wardrobe"
+    },
+    "n": "{n, plural, one {# card} other {# cards}}",
+    "start": "To the table",
+    "shuffle": "Stir the cards",
+    "shuffleText": "Move your hand over them and think of your question. Stop when it feels right.",
+    "enough": "That's it, gather them",
+    "gather": "Gather the cards",
+    "cut": "Cut the deck",
+    "cutText": "Touch the deck and it parts into three piles.",
+    "cutOpen": "Cut in three",
+    "cutPick": "Choose a pile",
+    "cutPickText": "The one you touch goes on top.",
+    "pile": "Pile {n}",
+    "reversed": "reversed",
+    "turnOne": "Turn the card: {p}",
+    "drawFor": "The card for: {p}",
+    "allDrawn": "All the cards are on the table",
+    "take": "Take card {n} from the fan",
+    "chooseForMe": "Choose for me",
+    "failed": "The cards could not be read. They are still on the table.",
+    "retry": "Try again",
+    "turn": "Turn your cards",
+    "allOpen": "All the cards are open",
+    "read": "Read them",
+    "turnAll": "Turn them all",
+    "wait": "One moment…",
+    "shadow": "Shadow",
+    "together": "The cards together",
+    "synthesis": "The summary card",
+    "synthesisHow": "The numbers of your cards, added up, point to one Major Arcanum: the thread that runs through the whole reading.",
+    "steps": "What you can do",
+    "time": "When:",
+    "on": {
+      "general": "Today.",
+      "love": "In love.",
+      "work": "At work.",
+      "money": "With money.",
+      "self": "For you."
+    },
+    "ally": "The strongest support in this spread",
+    "obstacle": "The card that asks for the most attention",
+    "lookTitle": "The look of this reading",
+    "shop": "Pieces under {sign}",
+    "toStyle": "And for your style?",
+    "toStyleText": "The same cards in the same places, read again for your wardrobe: colours, fabrics, what to wear.",
+    "toStyleBtn": "Show me my style",
+    "toLife": "And beyond the wardrobe?",
+    "toLifeText": "The same cards in the same places, read the classic way: about you and your situation.",
+    "toLifeBtn": "Read it the classic way",
+    "again": "A new question",
+    "same": "Same spread once more",
+    "pdf": "Save as PDF",
+    "pdfBusy": "Preparing…",
+    "note": "Tarot is for reflection and pleasure. It does not replace the advice of a doctor, a lawyer or a financial adviser.",
+    "back": "Back to the choices",
+    "close": "Close the reading room",
+    "soundOn": "Turn the card sound on",
+    "soundOff": "Turn the card sound off",
+    "enter": "Enter the room",
+    "page": {
+      "meta": "Tarot: the reading room",
+      "kicker": "78 cards, your question",
+      "t1": "Tarot,",
+      "t2": "as at the reader's table",
+      "lead": "A question, a deck, a spread. You shuffle, cut and draw the cards yourself, and they answer about love, work, money and you."
+    },
+    "day": "Card of the day, {d}",
+    "dayPage": "The whole card",
+    "layIt": "Lay these cards",
+    "first": "First card",
+    "second": "Second card",
+    "noPair": "This pair has no line of its own yet. Read the two cards in turn: the first says what is, the second where it goes.",
+    "also": "{a} also speaks with:",
+    "anyPair": "Show another pair",
+    "allSymbols": "All the symbols ({n})",
+    "links": {
+      "classic": {
+        "t": "Tarot",
+        "d": "The classic reading: your question, a deck of your choice and the spread on the whole screen."
+      },
+      "couture": {
+        "t": "Tarot Couture",
+        "d": "The same cards read for your wardrobe: colours, fabrics, occasions and your Venus."
+      },
+      "library": {
+        "t": "The tarot library",
+        "d": "The meanings of the 78 cards, spreads, pairs, symbols and history."
+      }
+    },
+    "meaning": {
+      "title": "What this card says",
+      "up": "Upright",
+      "rev": "Reversed",
+      "revShort": "Reversed:"
+    },
+    "lib": {
+      "title": "The tarot library",
+      "lead": "All you may want to know before the cards begin to speak, and to come back to afterwards.",
+      "arcana": "The 22 Major Arcana",
+      "arcanaText": "The great stages of life, from the Magician to the Fool. Open a card: its meaning upright and reversed, love, work, money and, last, the wardrobe.",
+      "spreads": "The spreads",
+      "spreadsText": "Every place asks its own question. Choose a spread, see what it asks and lay it at once.",
+      "together": "Cards together",
+      "togetherText": "Two cards side by side say something neither says alone. Set two and read.",
+      "numbers": "When a number repeats",
+      "elements": "When one element rules",
+      "courts": "The court cards",
+      "symbols": "The symbols on the cards",
+      "symbolsText": "The picture speaks before the text does. Look for these signs first.",
+      "history": "Where tarot comes from",
+      "asking": "How to ask",
+      "words": "Words of the trade",
+      "tips": [
+        "Begin with what or how. Asking what you can do gives more than asking whether it will work.",
+        "One question for one spread. Two at once mix the answers.",
+        "Do not ask the same thing three times in a row. The cards do answer, but you stop hearing them.",
+        "If the answer hurts, ask one more thing: what is it teaching me?"
+      ]
+    }
   }
 }

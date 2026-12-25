@@ -3303,3 +3303,14 @@ why some numbers differ, where our calculation comes from, a check against that 
 
 - **25/12 16:14–16:15 (N68, N69):** readings in levels: the full classic one is free; deep, deeper and «talk with your cards» cost credits (API cost), each with its own switch, price and limits in the dashboard; test credits for now. Graphics with Higgsfield allowed, saving credits, telling him first. He will move to ANOTHER Higgsfield account: before that, check that the site keeps a copy of every picture and reference in use.
 - **Decisions:** classic room = «Tarot», style room = «Tarot Couture» (same word in pl/en/it, already in the logo; House of Venus deck only), library = `/tarot/library`; numerology and matrix get the same split (classic / couture). Classic meanings of the 22 majors written in /home/claude/cards/major.txt (pl/en/it: up, rev, love±, work±, money±, self, advice); the 56 minors come next, then `lib/tarot-classic.json`.
+
+### 25/12 17:00–19:30 · Two tarots, reading room, library (N63, N64, N65, N70, N74)
+- **`/tarot` = classic tarot, `/tarot/couture` = Tarot Couture (House of Venus deck, 78 cards), `/tarot/library` = library.** Same in the HOV APP: `/hovapp/oracle#tarot`, `/hovapp/couture`, `/hovapp/library`. Old # links go to the new page by themselves (`components/tarot-room/HashMove.tsx`).
+- **Reading room** (`components/tarot-room/*`): full screen; question, topic, spread, deck → shuffle → cut in piles → fan → turn → reading. 23 spreads in `lib/spreads.ts` (14 classic, 9 couture). Setting `tarot_rooms` (`lib/tarot-rooms.ts`; the dashboard page is still to be written, N66). Reading made on the server: `app/api/tarot-read/route.ts` → `lib/brain/tarot-read.ts`.
+- **The brain, tarot chapter** (`lib/brain/`): `tarot-classic.json` (22 arcana × upright/reversed/love/work/money/advice/yes-no…), `minor-kit.ts`, `tarot-cross.json` (pairs), `tarot-place.ts` (what a bright/mixed/hard card means in a kind of place: past, now, obstacle, advice, future, others, self; two versions), `tarot-lore.ts` (symbols, history, how to ask, words).
+- Under each classic reading: «E per il tuo stile?» (same cards read for clothes) and the other way round.
+- N74: glossary with our own line icons (`components/astrology/GlossGlyph.tsx`), never phone emoji for the signs.
+- Switches `tarotCouture`, `tarotLibrary`; events `room.start`, `room.read`; `scripts/check-interactive.ts` understands `on("key")` too.
+- Looked at: 390 and 1280, light and dark, three languages, hydration; whole room walked 6 times. Next: N66 dashboard, N71 docs, N68 paid levels, N67 numerology and Matrix split, N73.
+
+- **House signs font** (N74): `apps/web/scripts/fonts/signs.py` → `public/fonts/hov-signs.woff2` (2.6 KB, 12 signs + 13 planets/nodes, our own line drawings), first in `--font-display/sans/mono` and in the canvases: no phone emoji for signs or planets anywhere, also in SVG, canvas and downloaded pictures.

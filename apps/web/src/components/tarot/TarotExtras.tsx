@@ -156,7 +156,7 @@ export function CardOfWeek({ signs }: { signs: Record<string, string> }) {
       <div className="min-w-0">
         <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
         <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] leading-[0.95]">{t("title")}</h2>
-        <div className="-mx-1 mt-6 flex gap-2 overflow-x-auto px-1 pb-2">
+        <div className="-mx-1 mt-6 flex gap-2 hov-noscrollbar overflow-x-auto px-1 pb-2">
           {SIGNS.map((s) => (
             <button key={s} type="button" onClick={() => setSign(s)} aria-pressed={sign === s} className={cn("flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] tracking-[0.14em] uppercase transition-colors", sign === s ? "border-gold bg-ink text-bg" : "border-hairline text-muted hover:border-ink")}>
               <Icon name={ZODIAC_ICONS[s]} className="h-3.5 w-3.5" /> {signs[s]}

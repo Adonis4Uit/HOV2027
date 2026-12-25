@@ -1,4 +1,5 @@
 import { normalizeTrials, type Trial } from "./trials";
+import { normalizeRooms, ROOMS_DEFAULT, type TarotRooms } from "./tarot-rooms";
 import { CHAT_DEFAULT, normalizeChatHelp, type ChatHelp } from "./chat-help";
 import { LINKS_DEFAULT, normalizeLinks, type LinksPage } from "./links-page";
 import { normalizeSkyLines, SKY_LINES, type SkyLines } from "./sky-sentence";
@@ -176,6 +177,7 @@ export type SiteSettings = {
   lab: LabSettings;
   plus: VenusPlus;
   podcast: Podcast;
+  /** The two tarot reading rooms (Admin › Tarot rooms). */ tarotRooms: TarotRooms;
   /** Cosmic Hold (Admin › Venus Lab): members keep a piece aside for some hours. */
   hold: { enabled: boolean; hours: number; max: number };
   lookPrice: LookPrice;
@@ -265,6 +267,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   lab: LAB_DEFAULT,
   plus: PLUS_DEFAULT,
   podcast: PODCAST_DEFAULT,
+  tarotRooms: ROOMS_DEFAULT,
   hold: { enabled: true, hours: 24, max: 1 },
   lookPrice: LOOK_PRICE,
   bagMail: BAG_MAIL,
@@ -369,6 +372,7 @@ async function readSettings(): Promise<SiteSettings> {
       lab: normalizeLab(m.lab),
       plus: normalizePlus(m.venus_plus),
       podcast: normalizePodcast(m.podcast),
+      tarotRooms: normalizeRooms(m.tarot_rooms),
       hold: normalizeHold(m.hold),
       lookPrice: normalizeLookPrice(m.look_price),
       bagMail: normalizeBagMail(m.bag_mail),

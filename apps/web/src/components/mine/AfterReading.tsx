@@ -17,7 +17,7 @@ export function AfterReading({ app }: { app?: boolean }) {
   const now = Date.now(), all = items ?? [], open = all.filter((r) => !r.data.answer), due = open.filter((r) => dueOn(r.at).getTime() <= now).reverse(), wait = open.filter((r) => dueOn(r.at).getTime() > now).reverse(), told = all.filter((r) => r.data.answer);
   const yes = told.filter((r) => r.data.answer === "yes"), part = told.filter((r) => r.data.answer === "part"), seen = new Map<number, number>();
   yes.forEach((r) => r.data.cards.forEach((c) => seen.set(c.n, (seen.get(c.n) ?? 0) + 1)));
-  const best = [...seen].sort((a, b) => b[1] - a[1])[0], top = best && best[1] > 1 ? best[0] : 0, line = lineOf(app), here = app ? "/hovapp/after" : "/tarot/after", cards = app ? "/hovapp/oracle#tarot" : "/tarot#table";
+  const best = [...seen].sort((a, b) => b[1] - a[1])[0], top = best && best[1] > 1 ? best[0] : 0, line = lineOf(app), here = app ? "/hovapp/after" : "/tarot/after", cards = app ? "/hovapp/oracle#tarot" : "/tarot#room";
   const row = { app, onSave: (r: R, d: Reading) => put(r.ref, d, r.at), onDrop: (r: R) => void drop(r.ref) };
   return (
     <div className="space-y-16 md:space-y-24">

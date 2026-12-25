@@ -63,7 +63,7 @@ export function PerfumeBottle({ sign, notes, label, className }: { sign: Sign; n
       const print = paint(THREE, 512, 384, (x) => {
         const l = x.createLinearGradient(0, 0, 512, 384); l.addColorStop(0, "#FFF0C4"); l.addColorStop(0.5, "#D9AE62"); l.addColorStop(1, "#A8792F"); x.fillStyle = l; x.strokeStyle = l; x.textAlign = "center";
         x.beginPath(); x.roundRect(6, 6, 500, 372, 26); x.fill(); const e = x.createLinearGradient(0, 0, 0, 384); e.addColorStop(0, "#3B1429"); e.addColorStop(1, "#1E0915"); x.fillStyle = e; x.beginPath(); x.roundRect(16, 16, 480, 352, 20); x.fill(); x.fillStyle = l; x.lineWidth = 2; x.beginPath(); x.roundRect(28, 28, 456, 328, 14); x.stroke();
-        x.font = "150px 'Noto Sans Symbols', 'Segoe UI Symbol', serif"; x.textBaseline = "middle"; x.fillText(G[sign] + "\uFE0E", 256, 122);
+        x.font = "150px 'HOV Signs', 'Noto Sans Symbols', 'Segoe UI Symbol', serif"; x.textBaseline = "middle"; x.fillText(G[sign] + "\uFE0E", 256, 122);
         x.font = "500 46px 'Playfair Display', Georgia, serif"; x.fillText("HOUSE OF VENUS", 256, 258); x.font = "italic 30px Georgia, serif"; x.fillText("eau de Vénus", 256, 314);
       });
       const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.615), new THREE.MeshBasicMaterial({ map: print, transparent: true, depthWrite: false, toneMapped: false })); tag.position.set(0, 0.86, DEEP / 2 + 0.006); tag.renderOrder = 4; g.add(tag);
