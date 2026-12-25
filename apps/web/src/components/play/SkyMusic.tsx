@@ -13,7 +13,7 @@ const GLYPH = ["☉", "☽", "☿", "♀", "♂", "♃", "♄"], TINT = ["#FFC94
 const STEP = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26], BASE = [57, 69, 69, 64, 52, 45, 45], LANES = [148, 118, 88, 58], ROUND = 11;
 type P = { lon: number; sign: Sign };
 // Counter-clockwise, as in a chart.
-const xy = (lon: number, r: number): [number, number] => { const a = (lon * Math.PI) / 180; return [200 + Math.cos(a) * r, 200 - Math.sin(a) * r]; };
+const xy = (lon: number, r: number): [number, number] => { const a = (lon * Math.PI) / 180; return [Math.round((200 + Math.cos(a) * r) * 100) / 100, Math.round((200 - Math.sin(a) * r) * 100) / 100]; };
 /** Planets close to each other stand on different rings, so that every one can be seen and tapped. */
 function places(pos: P[]): [number, number][] { const out: [number, number][] = []; for (const p of pos) { const all = LANES.map((r) => xy(p.lon, r)), room = (q: [number, number]) => Math.min(999, ...out.map((o) => Math.hypot(o[0] - q[0], o[1] - q[1]))); out.push(all.find((q) => room(q) > 29) ?? all.sort((a, b) => room(b) - room(a))[0]!); } return out; }
 

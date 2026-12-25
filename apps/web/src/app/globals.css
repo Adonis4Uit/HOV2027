@@ -1230,3 +1230,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 @media (min-width: 1024px) and (max-width: 1279px) { [data-app-desk] .hov-app-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .hov-app-rail { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.18) transparent; }
+
+/* The tassel of the fan of the twelve signs. */
+.hov-fan-tassel { animation: hov-swing 4.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hov-fan-tassel { animation: none; } }

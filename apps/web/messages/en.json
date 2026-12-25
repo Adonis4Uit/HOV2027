@@ -2486,7 +2486,10 @@
     "venus": "The Venus guide",
     "journal": "The Journal",
     "detour": "A detour for today",
-    "detourSign": "Venus in {sign}"
+    "detourSign": "Venus in {sign}",
+    "appLead": "The address has changed or no longer exists. The rest of the app is where you left it.",
+    "appToday": "Back to Today",
+    "appMore": "All the rooms"
   },
   "Social": {
     "metaTitle": "Social",
@@ -12459,7 +12462,9 @@
     "title": "The fan of the twelve signs",
     "lead": "Twelve ribs, twelve palettes. Open it with a finger or the mouse and choose a sign.",
     "tap": "Tap a rib to see its colours.",
-    "more": "See the sign"
+    "more": "See the sign",
+    "open": "Open the fan",
+    "shut": "Close the fan"
   },
   "Astrolabe": {
     "title": "The astrolabe",

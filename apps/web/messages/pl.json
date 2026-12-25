@@ -2486,7 +2486,10 @@
     "venus": "Przewodnik Wenus",
     "journal": "Journal",
     "detour": "Objazd na dziś",
-    "detourSign": "Wenus w znaku {sign}"
+    "detourSign": "Wenus w znaku {sign}",
+    "appLead": "Adres się zmienił albo już nie istnieje. Reszta aplikacji jest na swoim miejscu.",
+    "appToday": "Wróć do Dziś",
+    "appMore": "Wszystkie pokoje"
   },
   "Social": {
     "metaTitle": "Social",
@@ -12459,7 +12462,9 @@
     "title": "Wachlarz dwunastu znaków",
     "lead": "Dwanaście listków, dwanaście palet. Otwórz go ruchem palca i wybierz znak.",
     "tap": "Dotknij listka, aby zobaczyć jego kolory.",
-    "more": "Zobacz znak"
+    "more": "Zobacz znak",
+    "open": "Otwórz wachlarz",
+    "shut": "Zamknij wachlarz"
   },
   "Astrolabe": {
     "title": "Astrolabium",

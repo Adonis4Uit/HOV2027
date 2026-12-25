@@ -9,6 +9,8 @@ type City = keyof typeof CITY;
 const STAR: [string, number, number][] = [["Sirius", 101.29, -16.72], ["Vega", 279.23, 38.78], ["Arcturus", 213.92, 19.18], ["Capella", 79.17, 46], ["Rigel", 78.63, -8.2], ["Betelgeuse", 88.79, 7.41], ["Aldebaran", 68.98, 16.51], ["Regulus", 152.09, 11.97], ["Spica", 201.3, -11.16], ["Altair", 297.7, 8.87], ["Deneb", 310.36, 45.28], ["Procyon", 114.83, 5.22], ["Pollux", 116.33, 28.03]];
 const BODY = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn"] as const, GL = ["☉", "☽", "☿", "♀", "♂", "♃", "♄"], TINT = ["#FFC94D", "#EEF1FF", "#A8E0CF", "#FF9DBB", "#FF8468", "#D3B2FF", "#E6CE97"], SG = [..."♈♉♊♋♌♍♎♏♐♑♒♓"];
 const D = Math.PI / 180, EPS = 23.436, OUT = 186, EQ = OUT / Math.tan(((90 + EPS) / 2) * D), rho = (polar: number) => EQ * Math.tan((polar / 2) * D);
+// The same number on the server and in the browser.
+const r2 = (n: number) => Math.round(n * 100) / 100;
 const equ = (lon: number): [number, number] => [Math.atan2(Math.cos(EPS * D) * Math.sin(lon * D), Math.cos(lon * D)) / D, Math.asin(Math.sin(EPS * D) * Math.sin(lon * D)) / D];
 
 export function Astrolabe() {
@@ -19,9 +21,9 @@ export function Astrolabe() {
   useEffect(() => { if (!slot) return; let stop = false; void import("@hov/astro").then((A) => { if (!stop) setLon(BODY.map((b) => A.eclipticLongitude(b, new Date(slot * 18e5)))); }); return () => { stop = true; }; }, [slot]);
   const [lat, east] = CITY[city], lst = at === null ? 0 : (((280.46061837 + 360.98564736629 * (at / 864e5 - 10957.5) + east) % 360) + 360) % 360;
   // South above, east on the left: the net turns clockwise with the hours.
-  const xy = (ra: number, dec: number): [number, number] => { const H = -ra * D, r = rho(90 - dec); return [200 + Math.sin(H) * r, 200 - Math.cos(H) * r]; };
+  const xy = (ra: number, dec: number): [number, number] => { const H = -ra * D, r = rho(90 - dec); return [r2(200 + Math.sin(H) * r), r2(200 - Math.cos(H) * r)]; };
   const high = (ra: number, dec: number) => Math.asin(Math.sin(lat * D) * Math.sin(dec * D) + Math.cos(lat * D) * Math.cos(dec * D) * Math.cos((lst - ra) * D)) / D;
-  const plate = useMemo(() => { const z0 = 90 - lat; return [0, 10, 20, 30, 40, 50, 60, 70, 80].map((alt) => { const z = 90 - alt, a = rho(z0 - z), b = rho(z0 + z); return { alt, cy: 200 - (a + b) / 2, r: Math.abs(b - a) / 2 }; }); }, [lat]);
+  const plate = useMemo(() => { const z0 = 90 - lat; return [0, 10, 20, 30, 40, 50, 60, 70, 80].map((alt) => { const z = 90 - alt, a = rho(z0 - z), b = rho(z0 + z); return { alt, cy: r2(200 - (a + b) / 2), r: r2(Math.abs(b - a) / 2) }; }); }, [lat]);
   const ecl = useMemo(() => Array.from({ length: 73 }, (_, i) => { const [r, d] = equ(i * 5), p = xy(r, d); return `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`; }).join(""), []);
   const pl = (lon ?? []).map((l, i) => { const [r, d] = equ(l); return { i, p: xy(r, d), up: high(r, d) }; }), sun = pl[0]?.up ?? 0, seen = pl.filter((x) => x.i > 0 && x.up > 0).map((x) => tb(BODY[x.i]!)), stars = STAR.filter(([, r, d]) => high(r, d) > 8).map(([s]) => s);
   const upright = (x: number, y: number) => `rotate(${-lst} ${x} ${y})`;
@@ -35,11 +37,11 @@ export function Astrolabe() {
         </defs>
         <circle cx="200" cy="8" r="9" fill="none" stroke="url(#al-b)" strokeWidth="4" transform="translate(0 2)" />
         <circle cx="200" cy="210" r="199" fill="url(#al-b)" /><g transform="translate(0 10)">
-          {Array.from({ length: 24 }, (_, i) => { const a = i * 15 * D, x = 200 + Math.sin(a) * 192.6, y = 200 - Math.cos(a) * 192.6; return <text key={i} x={x} y={y + 3.6} textAnchor="middle" fontSize="10.5" fontFamily="Georgia, serif" fill="#3a2508" transform={`rotate(${i * 15} ${x} ${y})`}>{(i + 12) % 24}</text>; })}
+          {Array.from({ length: 24 }, (_, i) => { const a = i * 15 * D, x = r2(200 + Math.sin(a) * 192.6), y = r2(200 - Math.cos(a) * 192.6); return <text key={i} x={x} y={y + 3.6} textAnchor="middle" fontSize="10.5" fontFamily="Georgia, serif" fill="#3a2508" transform={`rotate(${i * 15} ${x} ${y})`}>{(i + 12) % 24}</text>; })}
           <g clipPath="url(#al-c)">
             <rect width="400" height="400" fill="url(#al-d)" /><rect width="400" height="400" fill="#05070F" opacity=".62" mask="url(#al-n)" />
             {plate.map((c) => <circle key={c.alt} cx="200" cy={c.cy} r={c.r} fill="none" stroke="#E9C987" strokeWidth={c.alt ? 0.6 : 2} opacity={c.alt ? 0.42 : 0.95} />)}
-            {[rho(90 - EPS), EQ].map((r) => <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#fff" strokeOpacity=".2" strokeDasharray="3 4" />)}
+            {[r2(rho(90 - EPS)), r2(EQ)].map((r) => <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#fff" strokeOpacity=".2" strokeDasharray="3 4" />)}
             <path d="M200 0V400M0 200H400" stroke="#E9C987" strokeOpacity=".25" />
             <g transform={`rotate(${lst} 200 200)`} style={{ transition: "transform .5s ease-out" }}>
               <path d={ecl} fill="none" stroke="url(#al-b)" strokeWidth="14" /><path d={ecl} fill="none" stroke="#2a1a06" strokeOpacity=".35" strokeWidth=".7" />

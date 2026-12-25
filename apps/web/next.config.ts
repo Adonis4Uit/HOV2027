@@ -11,7 +11,7 @@ const config: NextConfig = {
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   transpilePackages: ["@hov/ui", "@hov/api-client"],
   // Shared hosts (Hostinger) block loopback TCP between Turbopack and its PostCSS workers.
-  experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
+  experimental: { turbopackPluginRuntimeStrategy: "workerThreads", ...(process.env.HOV_NO_DEV_CACHE ? { turbopackFileSystemCacheForDev: false } : {}) },
   // Browsers that once saw the site always go straight to https (no http step that some show as «not secure»).
   async headers() {
     return [

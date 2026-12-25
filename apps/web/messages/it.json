@@ -2486,7 +2486,10 @@
     "venus": "La guida di Venere",
     "journal": "Il Journal",
     "detour": "Una deviazione per oggi",
-    "detourSign": "Venere in {sign}"
+    "detourSign": "Venere in {sign}",
+    "appLead": "L'indirizzo è cambiato o non esiste più. Il resto dell'app è al suo posto.",
+    "appToday": "Torna a Oggi",
+    "appMore": "Tutte le stanze"
   },
   "Social": {
     "metaTitle": "Social",
@@ -12459,7 +12462,9 @@
     "title": "Il ventaglio dei dodici segni",
     "lead": "Dodici stecche, dodici palette. Aprilo con un dito o con il mouse e scegli un segno.",
     "tap": "Tocca una stecca per vedere i suoi colori.",
-    "more": "Vedi il segno"
+    "more": "Vedi il segno",
+    "open": "Apri il ventaglio",
+    "shut": "Chiudi il ventaglio"
   },
   "Astrolabe": {
     "title": "L'astrolabio",

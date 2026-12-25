@@ -16,8 +16,8 @@ export function AspectExplorer({ app, pics }: { app?: boolean; pics?: Partial<Re
   const chip = (on: boolean) => cn("inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[15px] transition-colors", on ? "border-[#C9A46A] bg-[#C9A46A] text-[#160B14]" : "border-current/25 hover:border-[#C9A46A]");
   const Row = ({ v, set, no }: { v: PlanetSlug; set: (x: PlanetSlug) => void; no: PlanetSlug }) => <div role="group" aria-label={t("pick")} className="flex flex-wrap gap-2">{PLANETS.filter((x) => x !== no).map((x) => <button key={x} type="button" aria-pressed={x === v} onClick={() => set(x)} className={chip(x === v)}><span aria-hidden>{GLYPH[x]}</span>{nm(x)}</button>)}</div>;
   return (
-    <div className="overflow-hidden rounded-[26px] bg-[radial-gradient(80%_90%_at_80%_30%,#3b1630,#120810)] text-[#F3E9DD]">
-      <div className="grid items-center gap-8 p-5 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,400px)] md:gap-12 md:p-12">
+    <div className="@container overflow-hidden rounded-[26px] bg-[radial-gradient(80%_90%_at_80%_30%,#3b1630,#120810)] text-[#F3E9DD]">
+      <div className="grid items-center gap-8 p-5 sm:p-8 @[54rem]:grid-cols-[minmax(0,1fr)_minmax(0,400px)] @[54rem]:gap-12 @[54rem]:p-12">
         <div className="min-w-0">
           {Row({ v: a, set: setA, no: b })}
           <span aria-hidden className="my-3 block h-px bg-white/15" />

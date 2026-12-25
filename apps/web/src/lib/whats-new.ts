@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "silk-fan", date: "2026-12-25", area: "astro", page: "/astrology#fan", toggle: { set: "feature", key: "paletteFan" },
+    title: l("Nowy wachlarz dwunastu znaków", "The fan of the twelve signs, drawn again", "Il ventaglio dei dodici segni, ridisegnato"),
+    what: l("Plisowany jedwab, lakierowane listewki, złota nić i chwost. Otwierasz go palcem, myszą, przyciskiem albo strzałkami. Kolory znaku można odłożyć do szuflady.", "Pleated silk, lacquered ribs, gold thread and a tassel. Open it with a finger, the mouse, the button or the arrow keys. The colours of a sign can go into your drawer.", "Seta a pieghe, stecche laccate, filo d'oro e nappa. Si apre con il dito, il mouse, il pulsante o le frecce. I colori del segno si possono mettere nel cassetto."),
+    where: l("Astrologia › Wachlarz palet i HOV APP › Pokój gier.", "Astrology › Fan of palettes and HOV APP › The games room.", "Astrologia › Ventaglio delle palette e HOV APP › La stanza dei giochi.") },
   { id: "app-desk", date: "2026-12-25", area: "app", page: "/hovapp", toggle: { set: "feature", key: "appDesk" },
     title: l("HOV APP wygodna na komputerze", "HOV APP comfortable on a computer", "HOV APP comoda su computer"),
     what: l("Menu z boku z wyszukiwaniem (klawisz «/») i wszystkimi pokojami, «Dziś» w dwóch kolumnach, szersze strony. Telefon i tablet bez zmian.", "A menu at the side with a search (key «/») and all the rooms, «Today» in two columns, wider pages. Phone and tablet do not change.", "Un menu di lato con la ricerca (tasto «/») e tutte le stanze, «Oggi» in due colonne, pagine più larghe. Telefono e tablet non cambiano."),
