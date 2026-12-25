@@ -3,6 +3,7 @@ import { Icon } from "@/components/icons/Icon";
 import Image from "next/image";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { CancelOrderButton } from "@/components/account/CancelOrderButton";
+import { Returns } from "@/components/account/Returns";
 import { StatusBadge } from "@/components/account/ui";
 import { TestPay } from "@/components/sim/TestPay";
 import { Link } from "@/i18n/navigation";
@@ -36,9 +37,14 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
   const names = await pieceNames(locale), orders = ((data ?? []) as Order[]).map((o) => ({ ...o, order_items: o.order_items.map((i) => ({ ...i, title: names.of(i.slug, i.title) })) }));
   const mail = (await getSettings()).contact.email;
   const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
+  const st0 = await getSettings("acc-orders"), steps = st0.features.returnSteps !== false, form = st0.legal.withdrawal.on, tr = await getTranslations("PieceReturns");
+  const returns = steps ? <Returns address={[st0.contact.company || "House of Venus", st0.contact.address].filter(Boolean).join("\n")} form={form} /> : null;
   if (!orders.length)
     return (
-      <EmptyBox image={(await getUiMedia())["empty.orders"]!} title={t("orders.empty")} href="/shop" cta={t("orders.browse")} />
+      <div className="space-y-12">
+        <EmptyBox image={(await getUiMedia())["empty.orders"]!} title={t("orders.empty")} href="/shop" cta={t("orders.browse")} />
+        {returns}
+      </div>
     );
   const legend = ["pending", "paid", "shipped", "delivered", "cancelled", "refunded"] as const;
   const tl = await getTranslations("Legal");
@@ -46,7 +52,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
   const pdfL = { pdf: t("orders.pdf"), title: t("orders.pdfTitle"), pieces: t("orders.pdfPieces"), subtotal: t("orders.subtotal"), shipping: t("orders.shipping"), total: t("orders.total"), status: t("orders.pdfStatus"), method: t("orders.pdfMethod"), tracking: t("orders.tracking"), note: t("orders.pdfNote"), footer: [st.contact.company || "House of Venus", st.contact.nip ? `NIP ${st.contact.nip}` : "", "houseofvenus.pl"].filter(Boolean).join(" · ") };
   return (
     <div className="space-y-6">
-    {(await getSettings()).legal.withdrawal.on && (
+    {form && !steps && (
       <Link href="/withdrawal" className="flex items-center justify-between gap-3 border border-hairline px-5 py-4 text-sm transition-colors hover:border-gold">
         <span className="flex items-center gap-3"><Icon name="arrow" className="h-4 w-4 rotate-180 text-gold" />{tl("w.open")}</span>
         <span className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("orders.days14")}</span>
@@ -106,6 +112,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
               )}
               <div className="flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs">
                 <Link href="/help" className="text-muted underline-offset-4 hover:text-ink hover:underline">{t("orders.help")}</Link>
+                {form && steps && ["shipped", "delivered"].includes(o.status) && <Link href={`/withdrawal?order=HOV-${o.number}&items=${encodeURIComponent(o.order_items.map((i) => i.title).join("; ").slice(0, 600))}`} className="text-muted underline-offset-4 hover:text-ink hover:underline">{tr("start")}</Link>}
                 {mail && <a href={`mailto:${mail}?subject=${encodeURIComponent(`House of Venus #${o.number}`)}`} className="text-muted underline-offset-4 hover:text-ink hover:underline">{t("orders.write")}</a>}
                 <OrderPdfButton lang={locale} L={pdfL} o={{ number: o.number, date: fmt.dateTime(new Date(o.created_at), { dateStyle: "long" }), status: t(`status.${o.status}`), method: o.shipping_method, tracking: o.tracking, items: o.order_items.map((i) => ({ title: i.title, price: money(i.price, o.currency) })), subtotal: money(o.subtotal, o.currency), shipping: money(o.shipping, o.currency), total: money(o.total, o.currency) }} />
               </div>
@@ -121,6 +128,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
         </li>
       ))}
     </ul>
+    {returns && <div className="pt-8">{returns}</div>}
     </div>
   );
 }

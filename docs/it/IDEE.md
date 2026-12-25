@@ -48,12 +48,12 @@ Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Rispo
 - B26. ⭐ **Ore di silenzio**: niente avvisi di notte e un massimo al giorno, per email, campanella e telefono.
 - B27. ⭐ **I compleanni delle amiche**: data, segno di Venere, promemoria e idea regalo.
 - B28. **Materiali che evito**: lana, pelle, pelliccia… con l'avviso sul capo e il filtro nel negozio.
-- 🟢 B29. **I miei indirizzi**: più indirizzi e il punto di ritiro preferito, anche per i regali.
-- 🟢 B30. **I miei dispositivi**: vedi da dove sei entrata ed esci ovunque con un tocco.
-- 🟢 B31. **Il cestino dell'account**: note e letture cancellate si recuperano per trenta giorni.
+- ✅ B29. **I miei indirizzi**: più indirizzi e il punto di ritiro preferito, anche per i regali.
+- ✅ B30. **I miei dispositivi**: vedi da dove sei entrata ed esci ovunque con un tocco.
+- ✅ B31. **Il cestino dell'account**: note e letture cancellate si recuperano per trenta giorni.
 - B32. ⭐ **Il mio impatto**: acqua, CO₂ ed euro risparmiati con i tuoi capi usati, in un'immagine da condividere.
 - B33. **Segui una maison o un'epoca**: ti avvisiamo quando arriva un capo così.
-- 🟢 B34. **Regala i tuoi Venus Points** a un'amica.
+- ✅ B34. **Regala i tuoi Venus Points** a un'amica.
 - B35. ⭐ **Regalami bene**: un link privato con taglia, colori, desideri e materiali da evitare, per chi ti fa un regalo.
 - 💬 B36. **Unisci due account**: se ti sei iscritta due volte, letture e ordini tornano insieme.
 - B37. **Come cambia il tuo gusto**: i colori, i tessuti e le epoche che salvi, mese dopo mese.
@@ -65,7 +65,7 @@ Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Rispo
 - 🟢 B41. **Gruppi di clienti automatici**: nuove, fedeli, ferme da novanta giorni, per segno, con una Lettera per ognuno.
 - 🟢 B42. **Programma tutto**: saldi, capi e banner partono e finiscono da soli a data e ora.
 - 🟢 B43. ⭐ **Dal cielo ai contenuti**: per ogni luna, eclissi e ingresso trovi pronte le bozze di post, Lettera e banner.
-- 🟢 B44. **Resi passo passo**: richiesta, arrivo, controllo e rimborso, con le scadenze di legge.
+- ✅ B44. **Resi passo passo**: richiesta, arrivo, controllo e rimborso, con le scadenze di legge.
 - 🟢 B45. **Controllo delle foto**: scure, sfocate, piccole o doppie, con il rimedio.
 - 🟢 B46. **Traduzioni invecchiate**: se cambi un testo in una lingua, le altre due vengono segnate da rivedere.
 - B47. **La giornata in numeri**: ogni sera una notifica con visite, vendite e messaggi.

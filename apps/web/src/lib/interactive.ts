@@ -198,6 +198,8 @@ voidMoon|tool|live|sky|astrology calendar app-sky
 myVoice|tool|choose save|sky|horoscope-sign acc-settings#voice app-me#voice app account
 yearStories|tool|auto save|account|acc-year#stories app-year#stories
 yearBook|tool|choose save|account|acc-year#book app-year#book
+pointGift|tool|choose type|account|acc-club#gift app-me
+addressBook|tool|type save|account|acc-addresses checkout app-me
 savedAll|tool|choose save|account|acc-saved app-saved app
 horoscopeThree|tool|birth choose|sky|horoscope horoscope-sign app-horoscope
 coupleWeek|tool|birth live|sky|together

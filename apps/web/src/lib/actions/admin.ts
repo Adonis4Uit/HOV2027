@@ -622,13 +622,22 @@ export async function saveLegalPage(p: { slug: string; title: Record<string, str
   return { ok: true };
 }
 
-export async function setWithdrawal(id: string, status: string, admin_note: string): Promise<Result> {
+export type ReturnPatch = { status?: string; admin_note?: string; reply?: string; arrived_on?: string | null; checked_on?: string | null; state?: string | null; refund?: number | null; refund_currency?: string; refunded_on?: string | null };
+/** A step of a return. The database tells the client (trigger withdrawal_step). */
+export async function saveReturn(id: string, p: ReturnPatch): Promise<Result> {
   const g = await guard("legal");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  if (!["new", "accepted", "done", "rejected"].includes(status)) return { ok: false, error: "status" };
-  const { error } = await g.supabase.from("withdrawals").update({ status, admin_note: str(admin_note, 2000), updated_at: new Date().toISOString() }).eq("id", id);
-  if (error) return { ok: false, error: error.message };
-  return { ok: true };
+  if (p.status && !["new", "accepted", "done", "rejected"].includes(p.status)) return { ok: false, error: "status" };
+  const day = (v: unknown) => (v == null ? null : /^\d{4}-\d\d-\d\d$/.test(String(v)) ? String(v) : undefined), row: Record<string, unknown> = { updated_at: new Date().toISOString() };
+  if (p.status) row.status = p.status;
+  if (p.admin_note !== undefined) row.admin_note = str(p.admin_note, 2000);
+  if (p.reply !== undefined) row.reply = str(p.reply, 3000) || null;
+  for (const k of ["arrived_on", "checked_on", "refunded_on"] as const) if (p[k] !== undefined && day(p[k]) !== undefined) row[k] = day(p[k]);
+  if (p.state !== undefined) row.state = p.state ? str(p.state, 200) : null;
+  if (p.refund !== undefined) row.refund = p.refund == null ? null : Math.min(99999999, Math.max(0, Math.round(Number(p.refund) * 100) / 100 || 0));
+  if (p.refund_currency) row.refund_currency = p.refund_currency === "EUR" ? "EUR" : "PLN";
+  const { error } = await g.supabase.from("withdrawals").update(row as never).eq("id", id);
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
 // Master options (super admin only) ------------------------------------------------

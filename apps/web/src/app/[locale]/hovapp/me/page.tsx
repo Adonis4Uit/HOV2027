@@ -32,5 +32,5 @@ export default async function AppMe({ params }: { params: Promise<{ locale: stri
   };
   const moonSign = skyNow(new Date()).planets.find((p) => p.body === "Moon")!.sign;
   const readings = READING_KINDS.map((k) => ({ kind: k, price: fmt.format(s.readingPrices[k].PLN), priceEur: fe.format(eurOf(s.readingPrices[k].PLN, s.readingPrices[k].EURfix, rate)) }));
-  return <MeView memberLook={s.memberLook} at={new Date().toISOString()} moonSign={moonSign} plans={plans} readings={readings} pay={{ iban: s.payment.iban, holder: s.payment.holder, blik: s.payment.blik_phone, note: s.payment.note }} />;
+  return <MeView contact={{ address: [s.contact.company || "House of Venus", s.contact.address].filter(Boolean).join("\n"), withdrawal: s.legal.withdrawal.on }} memberLook={s.memberLook} at={new Date().toISOString()} moonSign={moonSign} plans={plans} readings={readings} pay={{ iban: s.payment.iban, holder: s.payment.holder, blik: s.payment.blik_phone, note: s.payment.note }} />;
 }

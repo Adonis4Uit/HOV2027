@@ -4,20 +4,21 @@ import { useMemo, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
 import { askAi } from "@/lib/ai-client";
-import { saveLegalPage, setWithdrawal } from "@/lib/actions/admin";
+import { saveLegalPage } from "@/lib/actions/admin";
 import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { uploadMedia } from "@/lib/files/upload";
 import { BANNER_TEXT_DEFAULT, BANNER_TEXT_KEYS, CAT_DEFAULT, LEGAL_DEFAULT, NOTICE_AREAS, OPTIONAL_CATS, type BannerTextKey, type CookieCat, type L3, type LegalSettings, type NoticeArea } from "@/lib/legal";
 import { LEGAL_SLUGS, type LegalSlug } from "@/lib/legal-docs";
 import { downloadPdf, downloadText } from "@/lib/pdf/download";
+import { ReturnCard, type ReturnOrder } from "./ReturnCard";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
 
 type Lang = "pl" | "en" | "it";
 const LANGS: Lang[] = ["pl", "en", "it"];
 export type LegalDocRow = { slug: LegalSlug; title: L3; body: L3; tpl: { title: L3; body: L3 }; updated: string | null };
-export type WithdrawalRow = { id: string; kind: string; order_ref: string; name: string; email: string; items: string | null; note: string | null; status: string; admin_note: string | null; created_at: string; locale: string };
+export type WithdrawalRow = { id: string; kind: string; order_ref: string; name: string; email: string; items: string | null; note: string | null; status: string; admin_note: string | null; created_at: string; locale: string; order_id?: string | null; sent_on?: string | null; tracking?: string | null; arrived_on?: string | null; checked_on?: string | null; state?: string | null; refund?: number | null; refund_currency?: string | null; refunded_on?: string | null; reply?: string | null };
 export type ConsentStats = { total: number; all: number; none: number; custom: number; days30: number; byCat: Record<string, number> };
 
 const TABS = ["cookies", "notices", "docs", "pdf", "gen", "withdrawals", "consent", "options"] as const;
@@ -91,7 +92,7 @@ function LangTabs({ lang, set }: { lang: Lang; set: (l: Lang) => void }) {
   return <div className="flex gap-1">{LANGS.map((l) => <button key={l} type="button" onClick={() => set(l)} className={cn("min-h-8 rounded-md px-2.5 text-xs", lang === l ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/50 dark:text-white/50")}>{l.toUpperCase()}</button>)}</div>;
 }
 
-export function LegalManager({ initial, docs, missing, withdrawals, consent, isAdmin, startTab }: { initial: LegalSettings; docs: LegalDocRow[]; missing: string[]; withdrawals: WithdrawalRow[]; consent: ConsentStats; isAdmin: boolean; startTab?: string }) {
+export function LegalManager({ initial, docs, missing, withdrawals, consent, isAdmin, startTab, orders, address }: { orders: Record<number, ReturnOrder>; address: string; initial: LegalSettings; docs: LegalDocRow[]; missing: string[]; withdrawals: WithdrawalRow[]; consent: ConsentStats; isAdmin: boolean; startTab?: string }) {
   const loc = useLocale();
   const t = T[(loc in T ? loc : "en") as keyof typeof T];
   const [tab, setTab] = useState<Tab>((TABS as readonly string[]).includes(startTab ?? "") ? (startTab as Tab) : isAdmin ? "cookies" : "withdrawals");
@@ -234,7 +235,7 @@ export function LegalManager({ initial, docs, missing, withdrawals, consent, isA
               <Sw on={cfg.withdrawal.footer} set={(v) => { const n = { ...cfg, withdrawal: { ...cfg.withdrawal, footer: v } }; setCfg(n); save(n); }} label={t.wd.footer} />
             </div>
           )}
-          {withdrawals.length ? <ul className="space-y-3">{withdrawals.map((w) => <WithdrawalItem key={w.id} w={w} t={t} />)}</ul> : <p className="py-8 text-center text-sm text-black/50 dark:text-white/50">{t.wd.none}</p>}
+          {withdrawals.length ? <ul className="space-y-3">{withdrawals.map((w) => <ReturnCard key={w.id} w={w} order={orders[Number(/\d+/.exec(w.order_ref ?? "")?.[0] ?? 0)] ?? null} address={address} />)}</ul> : <p className="py-8 text-center text-sm text-black/50 dark:text-white/50">{t.wd.none}</p>}
         </Card>
       )}
       {tab === "consent" && (
@@ -287,32 +288,6 @@ export function LegalManager({ initial, docs, missing, withdrawals, consent, isA
 }
 
 type TT = (typeof T)["en"];
-
-function WithdrawalItem({ w, t }: { w: WithdrawalRow; t: TT }) {
-  const [status, setStatus] = useState(w.status);
-  const [note, setNote] = useState(w.admin_note ?? "");
-  const [pending, start] = useTransition();
-  const toast = useToast();
-  return (
-    <li className="rounded-2xl border border-black/10 p-4 dark:border-white/15">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <strong>W-{w.id.slice(0, 6).toUpperCase()}</strong>
-        <span className="text-black/50 dark:text-white/50">{new Date(w.created_at).toLocaleString()}</span>
-        <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10px] uppercase dark:bg-white/10">{w.kind}</span>
-        <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10px] uppercase dark:bg-white/10">{w.locale}</span>
-      </div>
-      <p className="mt-2 text-sm">{w.name} · <a href={`mailto:${w.email}`} className="underline">{w.email}</a></p>
-      <p className="mt-1 text-sm text-black/65 dark:text-white/65">{t.wd.ref}: {w.order_ref}</p>
-      {w.items && <p className="mt-1 text-sm whitespace-pre-line text-black/65 dark:text-white/65">{t.wd.items}: {w.items}</p>}
-      {w.note && <p className="mt-1 text-sm whitespace-pre-line text-black/65 dark:text-white/65">“{w.note}”</p>}
-      <div className="mt-3 grid gap-2 md:grid-cols-[200px_1fr_auto]">
-        <select value={status} onChange={(e) => setStatus(e.target.value)} className={inputClass}>{Object.entries(t.wd.status).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t.wd.note} className={inputClass} />
-        <button type="button" disabled={pending} onClick={() => start(async () => { const r = await setWithdrawal(w.id, status, note); toast(r.ok ? t.saved : r.error, r.ok ? "ok" : "error"); })} className={btnPrimary}>{t.save}</button>
-      </div>
-    </li>
-  );
-}
 
 function DocsTab({ t, docs, missing, lang, setLang }: { t: TT; docs: LegalDocRow[]; missing: string[]; lang: Lang; setLang: (l: Lang) => void }) {
   const [slug, setSlug] = useState<LegalSlug>(docs[0]?.slug ?? "terms");

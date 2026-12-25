@@ -69,20 +69,21 @@
   - [x] B21. Che cosa vedo stasera
   - [x] B23. Il diario dei transiti
   - [x] B24. La Venere siderale
-  - [ ] B29. I miei indirizzi
-  - [ ] B30. I miei dispositivi
-  - [ ] B31. Il cestino dell'account
-  - [ ] B34. Regala i tuoi Venus Points
+  - [x] B29. I miei indirizzi
+  - [x] B30. I miei dispositivi
+  - [x] B31. Il cestino dell'account
+  - [x] B34. Regala i tuoi Venus Points
   - [ ] B40. Pannello in tasca
   - [ ] B41. Gruppi di clienti automatici
   - [ ] B42. Programma tutto
   - [ ] B43. Dal cielo ai contenuti
-  - [ ] B44. Resi passo passo
+  - [x] B44. Resi passo passo
   - [ ] B45. Controllo delle foto
   - [ ] B46. Traduzioni invecchiate
   - [ ] B50. Prezzo consigliato
 - [ ] N51. (24/12 ore 23:57) B36 **Unisci due account**: vuole prima la spiegazione (chi può, come). Mandata alle 23:59: **non iniziare senza il suo ok**.
 - [ ] N52. (24/12 ore 23:57) «Vedi tu se c'è qualcos'altro da finire o da completare»: giro delle cose rimaste indietro (avvisi del pannello senza i tipi privacy e recesso, pagine mai guardate, ricontrolli).
+- [ ] N53. (25/12 ore 00:52) **Spedizioni vere e Stripe**: studiare a fondo come funzionano davvero le spedizioni che si possono usare da Varsavia (Furgonetka è un'opzione, lui la vuole confrontata con le altre), dirgli che cosa conviene; su spirit-candle.com aveva già collegato l'API di Furgonetka al pannello (dieci giorni di lavoro, in modalità di prova) e Stripe in modalità test. Poi **guide profonde e dettagliate** (come avere le chiavi API, impostazioni, prova, passaggio al vero) per Stripe, Furgonetka e le alternative, in italiano e inglese. Decide lui dopo la nostra proposta.
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 

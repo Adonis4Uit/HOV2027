@@ -13,3 +13,7 @@ const four = (v: unknown, d: number[], hi: number) => d.map((x, i) => n(Array.is
 export const normalizeLookPrice = (v: unknown): LookPrice => ({ percent: n(o(v).percent, 8, 1, 50), pieces: n(o(v).pieces, 3, 2, 6) });
 export const normalizeBagMail = (v: unknown): BagMail => ({ hours: n(o(v).hours, 24, 1, 72) });
 export const normalizeClubGifts = (v: unknown): ClubGiftsCfg => ({ percent: four(o(v).percent, CLUB_GIFTS.percent, 50), points: four(o(v).points, CLUB_GIFTS.points, 2000), days: n(o(v).days, 180, 7, 730) });
+/** Giving Venus Points to a friend (B34): the size of a present, how much in a month, how long the link waits. Same limits in point_gift_rules(). */
+export type PointGiftsCfg = { min: number; max: number; month: number; days: number };
+export const POINT_GIFTS: PointGiftsCfg = { min: 5, max: 100, month: 200, days: 30 };
+export const normalizePointGifts = (v: unknown): PointGiftsCfg => { const min = n(o(v).min, 5, 1, 1000), max = Math.max(min, n(o(v).max, 100, 1, 5000)); return { min, max, month: Math.max(max, n(o(v).month, 200, 1, 20000)), days: n(o(v).days, 30, 1, 180) }; };

@@ -25,9 +25,13 @@ export default async function AdminLegal({ params, searchParams }: { params: Pro
   const [s, pages, wd, cl] = await Promise.all([
     getSettings(),
     supabase.from("site_pages").select("slug,title,body,updated_at").in("slug", LEGAL_SLUGS.map((x) => `legal-${x}`)),
-    supabase.from("withdrawals").select("id,kind,order_ref,name,email,items,note,status,admin_note,created_at,locale").order("created_at", { ascending: false }).limit(200),
+    supabase.from("withdrawals").select("id,kind,order_ref,name,email,items,note,status,admin_note,created_at,locale,order_id,sent_on,tracking,arrived_on,checked_on,state,refund,refund_currency,refunded_on,reply").order("created_at", { ascending: false }).limit(200),
     supabase.from("consent_log").select("choice,action,created_at").order("created_at", { ascending: false }).limit(5000),
   ]);
+  // The orders the returns speak about (the number is written in the form: «HOV-123»).
+  const nrs = [...new Set((wd.data ?? []).filter((w) => w.kind === "shop").map((w) => Number(/\d+/.exec(String(w.order_ref ?? ""))?.[0] ?? 0)).filter((n) => n > 0 && n < 2 ** 31))];
+  const { data: od } = nrs.length ? await supabase.from("orders").select("id, number, total, currency, status").in("number", nrs) : { data: [] };
+  const orders = Object.fromEntries((od ?? []).map((o) => [Number(o.number), { ...o, number: Number(o.number), total: Number(o.total) }]));
   const byPage = new Map((pages.data ?? []).map((p) => [String(p.slug).replace(/^legal-/, ""), p]));
   const docs: LegalDocRow[] = LEGAL_SLUGS.map((slug) => {
     const p = byPage.get(slug) as { title?: Record<string, string>; body?: Record<string, string>; updated_at?: string } | undefined;
@@ -45,7 +49,7 @@ export default async function AdminLegal({ params, searchParams }: { params: Pro
   return (
     <>
       <PageHead title={d.nav.legal ?? "Legal & cookies"} lead={LEAD[locale] ?? LEAD.en} />
-      <LegalManager initial={s.legal} docs={docs} missing={missingCompany(s.contact)} withdrawals={(wd.data ?? []) as WithdrawalRow[]} consent={consent} isAdmin={role === "admin"} startTab={t} />
+      <LegalManager initial={s.legal} docs={docs} missing={missingCompany(s.contact)} withdrawals={(wd.data ?? []) as WithdrawalRow[]} consent={consent} isAdmin={role === "admin"} startTab={t} orders={orders} address={[s.contact.company || "House of Venus", s.contact.address].filter(Boolean).join("\n")} />
     </>
   );
 }

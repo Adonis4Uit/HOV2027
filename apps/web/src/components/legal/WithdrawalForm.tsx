@@ -24,6 +24,8 @@ export function WithdrawalForm({ order, kind: kind0 }: { order?: string; kind?: 
   useEffect(() => {
     setF((x) => ({ ...x, name: x.name || profile?.full_name || "", email: x.email || user?.email || "" }));
   }, [user, profile]);
+  // From Account › Orders: /withdrawal?order=HOV-123&items=… opens the form with the order already written.
+  useEffect(() => { const q = new URLSearchParams(window.location.search), o = q.get("order"); if (o) { setF((x) => ({ ...x, kind: "shop", ref: o.slice(0, 80), items: (q.get("items") ?? "").slice(0, 1000) })); setStep((x) => x || 1); } }, []);
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setF((x) => ({ ...x, [k]: e.target.value }));
   const ok = f.name.trim().length > 1 && /^\S+@\S+\.\S+$/.test(f.email.trim());
   const field = "mt-1.5 w-full rounded-xl border border-hairline bg-bg px-4 py-3 text-[15px] outline-none transition-colors focus:border-gold";

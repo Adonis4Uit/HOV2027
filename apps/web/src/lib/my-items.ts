@@ -59,3 +59,5 @@ export function useItems<T extends object>(kind: string) {
   return { items: store ? (store.list as Item<T>[]) : null, put, drop, where: store?.where ?? "device", signed: !!uid };
 }
 export const newRef = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+/** Forget what was read of a kind: the next page that shows it asks again (something came back from the basket). */
+export const rereadItems = (kind: string) => { stores.delete(kind); };

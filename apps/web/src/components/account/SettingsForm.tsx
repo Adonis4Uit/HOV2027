@@ -107,7 +107,8 @@ export function SettingsForm({ email, initial }: { email: string; initial: Initi
       </form>
 
       <form
-        className="grid grid-cols-1 gap-6 border-t border-hairline pt-10 md:grid-cols-[1fr_auto] md:items-end"
+        id="password"
+        className="scroll-mt-32 grid grid-cols-1 gap-6 border-t border-hairline pt-10 md:grid-cols-[1fr_auto] md:items-end"
         onSubmit={async (e) => {
           e.preventDefault();
           if (pw.length < 8) return setPwMsg(t("pwShort"));

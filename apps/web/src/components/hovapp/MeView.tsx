@@ -23,6 +23,7 @@ import { Aura } from "@/components/ui/Aura";
 import { useFeature } from "@/components/ui/SiteUi";
 import { PALETTES } from "@/lib/style";
 import { useMyChart } from "./useMyChart";
+import { MyAccount } from "./MyAccount";
 import { AppTodo } from "./AppTodo";
 import { PassportsBlock } from "./PassportsBlock";
 import { InviteCard } from "./Promo";
@@ -33,7 +34,7 @@ import { SiteLink } from "@/components/hovapp/SiteLink";
 type Reading = { kind: string; price: string; priceEur?: string };
 
 /** HOV app › Me: your profile and sky, Premium, credit packs, the paid readings, language and the boutique. */
-export function MeView({ plans, readings, pay, moonSign: made, at, memberLook }: { memberLook?: MemberLook; plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign; at?: string }) {
+export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, contact }: { contact: { address: string; withdrawal: boolean }; memberLook?: MemberLook; plans: WalletPlans; readings: Reading[]; pay: PayInfo; moonSign: Sign; at?: string }) {
   const moonSign = useLiveSky<Sign>(made, at, (m, now) => m.skyNow(now).planets.find((p) => p.body === "Moon")!.sign);
   const t = useTranslations("HovApp.me");
   const tr = useTranslations("Readings"), td = useTranslations("DeckChoice"), tl = useTranslations("MyLook"), fontsOn = useFeature("personalLook"), tv = useTranslations("Voice"), voiceOn = useFeature("myVoice");
@@ -111,6 +112,7 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook }:
       )}
 
       <AppWallet plans={plans} pay={pay} />
+      <MyAccount contact={contact} />
       <InviteCard />
       <DeepShelf />
 

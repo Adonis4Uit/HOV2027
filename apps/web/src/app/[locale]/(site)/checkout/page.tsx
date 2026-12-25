@@ -18,7 +18,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Checkout");
-  const [settings, { user, profile }] = await Promise.all([getSettings(), getSession()]);
+  const [settings, { user, profile }] = await Promise.all([getSettings("checkout"), getSession()]);
   return (
     <section className="mx-auto max-w-[1200px] hov-x pt-6 md:pt-8">
       <PageTitle up={["shop"]} kicker={t("kicker")} title={t("title")} />

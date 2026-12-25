@@ -1,5 +1,5 @@
 import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
-import { BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeBagMail, normalizeClubGifts, normalizeLookPrice } from "./perks";
+import { BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
 import { normalizeCampaigns, type Campaign } from "./campaigns";
 import { normalizeWeekQuestions, type WeekQuestions } from "./week-question";
 import { normalizeVintage, type VintagePlaces } from "./vintage-places";
@@ -176,6 +176,7 @@ export type SiteSettings = {
   lookPrice: LookPrice;
   bagMail: BagMail;
   clubGifts: ClubGiftsCfg;
+  pointGifts: PointGiftsCfg;
   /** Skins and typefaces a member may choose for herself (lib/my-look.ts). */
   memberLook: MemberLook;
   authProviders: AuthProviders;
@@ -256,6 +257,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   lookPrice: LOOK_PRICE,
   bagMail: BAG_MAIL,
   clubGifts: CLUB_GIFTS,
+  pointGifts: POINT_GIFTS,
   memberLook: MEMBER_LOOK,
   authProviders: { google: false, facebook: false, apple: false },
   bottomNav: normalizeBottomNav(null),
@@ -348,6 +350,7 @@ async function readSettings(): Promise<SiteSettings> {
       lookPrice: normalizeLookPrice(m.look_price),
       bagMail: normalizeBagMail(m.bag_mail),
       clubGifts: normalizeClubGifts(m.club_gifts),
+      pointGifts: normalizePointGifts(m.point_gifts),
       memberLook: normalizeMemberLook(m.member_look),
       authProviders: normalizeProviders(m.auth_providers),
       bottomNav: normalizeBottomNav(m.bottom_nav),

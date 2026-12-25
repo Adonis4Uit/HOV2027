@@ -4,7 +4,7 @@ import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { NumInput } from "@/components/ui/NumInput";
 import { Link } from "@/i18n/navigation";
-import { BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice } from "@/lib/perks";
+import { BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "@/lib/perks";
 import { setSetting } from "@/lib/save-setting";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
@@ -15,9 +15,15 @@ const L = {
   pl: { title: "Look, torba i klub", lead: "Trzy rzeczy w sklepie i ich liczby. Włącza się je i wyłącza w Opcjach.", sw: "Otwórz przełączniki", look: "Cena całego looku", lookNote: "Kilka rzeczy różnych rodzajów w jednej torbie = rabat. Nie łączy się z kapsułą znaku: liczy się wyższy rabat.", percent: "Rabat %", pieces: "Rzeczy różnych rodzajów", bag: "Przypomnienie o torbie", bagNote: "Tylko dla osób, które zaznaczyły to w swojej torbie. Jeden e-mail, nie częściej niż raz w tygodniu.", hours: "Godziny do e-maila (1–72)", club: "Prezenty klubu", clubNote: "Gdy klientka dojdzie do kręgu, dostaje własny kod, ważny jeden raz, i Venus Points. 0 = nic. Prezenty już dane się nie zmieniają.", circle: ["1 rzecz", "3 rzeczy", "6 rzeczy", "10 rzeczy"], points: "Venus Points", days: "Ile dni ważny jest kod", save: "Zapisz", saved: "Zapisano", reset: "Wróć do domyślnych" },
 };
 
-export function ShopPerks({ look, bag, club }: { look: LookPrice; bag: BagMail; club: ClubGiftsCfg }) {
+const G = {
+  it: { h: "Regalare Venus Points", n: "Una cliente può dare i suoi punti a un'amica con un link privato. I punti di benvenuto non si regalano mai; un regalo non aperto torna indietro da solo.", min: "Minimo per regalo", max: "Massimo per regalo", month: "Massimo in 30 giorni", days: "Giorni per aprirlo" },
+  en: { h: "Giving Venus Points", n: "A client can give her points to a friend with a private link. Welcome points can never be given; a present nobody opens comes back by itself.", min: "Smallest present", max: "Largest present", month: "Most in 30 days", days: "Days to open it" },
+  pl: { h: "Podarowanie Venus Points", n: "Klientka może dać swoje punkty przyjaciółce prywatnym linkiem. Punktów powitalnych nigdy nie da się podarować; nieotwarty prezent wraca sam.", min: "Najmniejszy prezent", max: "Największy prezent", month: "Najwięcej w 30 dni", days: "Dni na otwarcie" },
+};
+
+export function ShopPerks({ look, bag, club, gifts }: { look: LookPrice; bag: BagMail; club: ClubGiftsCfg; gifts: PointGiftsCfg }) {
   const loc = useLocale(), t = L[(loc in L ? loc : "en") as keyof typeof L], toast = useToast(), [pending, start] = useTransition();
-  const [l, setL] = useState(look), [b, setB] = useState(bag), [c, setC] = useState(club);
+  const [l, setL] = useState(look), [b, setB] = useState(bag), [c, setC] = useState(club), [g, setG] = useState(gifts), tg = G[(loc in G ? loc : "en") as keyof typeof G];
   const save = (key: string, v: unknown) => start(async () => { const r = await setSetting(key, v); r.ok ? toast(t.saved) : toast(r.error, "error"); });
   const buttons = (key: string, v: unknown, reset: () => void) => (
     <div className="flex flex-wrap items-end gap-2">
@@ -49,6 +55,10 @@ export function ShopPerks({ look, bag, club }: { look: LookPrice; bag: BagMail; 
           </div>
           <div className="mt-4 grid max-w-xs"><Field label={t.days}>{num(c.days, 7, 730, (days) => setC({ ...c, days }))}</Field></div>
           <div className="mt-4">{buttons("club_gifts", { ...c, days: Math.max(7, c.days) }, () => { setC(CLUB_GIFTS); save("club_gifts", CLUB_GIFTS); })}</div>
+        </section>
+        <section id="gift" className="scroll-mt-28 border-t border-black/[0.06] pt-8 lg:col-span-2 dark:border-white/10"><h3 className={head}>{tg.h}</h3><p className={note}>{tg.n}</p>
+          <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">{([["min", 1, 1000], ["max", 1, 5000], ["month", 1, 20000], ["days", 1, 180]] as const).map(([k, lo, hi]) => <Field key={k} label={tg[k]}>{num(g[k], lo, hi, (x) => setG({ ...g, [k]: x }))}</Field>)}</div>
+          <div className="mt-4">{buttons("point_gifts", normalizePointGifts(g), () => { setG(POINT_GIFTS); save("point_gifts", POINT_GIFTS); })}</div>
         </section>
       </div>
     </Card>

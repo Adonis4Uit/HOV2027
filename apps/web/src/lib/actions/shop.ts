@@ -22,6 +22,8 @@ export async function placeOrder(input: {
   if (!ids.length) return { ok: false, error: "empty" };
   const clean = (s: unknown, n = 160) => String(s ?? "").trim().slice(0, n);
   const address = Object.fromEntries(["name", "phone", "line1", "line2", "city", "postcode", "country"].map((k) => [k, clean(input.address?.[k])]));
+  // A pick-up point (Account › My addresses): the network and its code, for the label of the parcel.
+  for (const k of ["point", "net"]) if (input.address?.[k]) address[k] = clean(input.address[k], 60);
   const { data, error } = await supabase.rpc("place_order", {
     p_product_ids: ids,
     p_address: address,
@@ -39,7 +41,7 @@ export async function placeOrder(input: {
   const row = (data as { order_id: string; order_number: number }[])[0]!;
   if (input.deliverOn && /^\d{4}-\d{2}-\d{2}$/.test(input.deliverOn)) await supabase.rpc("order_set_deliver", { p_order: row.order_id, p_date: input.deliverOn });
   // Keep the saved address for next time when the profile has none yet.
-  await supabase.from("profiles").update({ address }).eq("id", u.user.id).is("address", null);
+  if (!address.point) await supabase.from("profiles").update({ address }).eq("id", u.user.id).is("address", null);
   revalidatePath("/[locale]/shop", "layout");
   revalidatePath("/[locale]", "page");
   return { ok: true, id: row.order_id, number: row.order_number };

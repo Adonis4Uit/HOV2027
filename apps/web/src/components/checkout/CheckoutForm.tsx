@@ -9,6 +9,10 @@ import { Link } from "@/i18n/navigation";
 import { checkDiscount, placeOrder } from "@/lib/actions/shop";
 import { TestPay } from "@/components/sim/TestPay";
 import { cn } from "@/lib/cn";
+import { SavedAddresses } from "./SavedAddresses";
+import { cleanAddress, orderFields, type Address } from "@/lib/my-addresses";
+import { newRef, useItems } from "@/lib/my-items";
+import { useFeature } from "@/components/ui/SiteUi";
 import { useTogether } from "@/lib/together";
 import type { Payment, Shipping } from "@/lib/settings";
 
@@ -41,7 +45,13 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
   const [checking, startCheck] = useTransition();
   const [isGift, setIsGift] = useState(false);
   const [giftDay, setGiftDay] = useState("");
-  const tg = useTranslations("Extras.gift");
+  const tg = useTranslations("Extras.gift"), ta = useTranslations("Addresses");
+  // My addresses (Account › My addresses): one tap fills the fields. The key makes the fields start again with the chosen address.
+  const book = useFeature("addressBook"), saved = useItems<Address>("address"), [from, setFrom] = useState<{ ref: string; a: Address | null; v: Record<string, string> }>({ ref: "", a: null, v: initial }), [keep, setKeep] = useState(false);
+  const pick = (ref: string, a: Address) => { setFrom({ ref, a, v: orderFields(a) }); setKeep(false); if (a.gift) setIsGift(true); if (method === "pickup" || (method === "eu" && a.t === "point")) setMethod("pl"); if (a.t === "home" && a.country && !/pol|^pl$/i.test(a.country)) setMethod("eu"); };
+  const favourite = book ? saved.items?.find((x) => x.data.fav && !x.data.gift) : undefined;
+  useEffect(() => { if (favourite && !from.ref) pick(favourite.ref, favourite.data); /* only the first time */ }, [favourite?.ref]); // eslint-disable-line react-hooks/exhaustive-deps
+  const v = from.v, point = from.a?.t === "point";
   const dayIso = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
   // A code from a referral link (?ref=…) or ?code=… waits here, ready to apply.
@@ -123,11 +133,12 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
             method,
             currency,
             notes: s("notes"),
-            address: { name: s("name"), phone: s("phone"), line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country") },
+            address: { name: s("name"), phone: s("phone"), line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country"), ...(point && method !== "pickup" ? { point: v.point ?? "", net: v.net ?? "" } : {}) },
             code: applied?.code,
             deliverOn: gift && isGift && giftDay ? giftDay : null,
           });
           if (r.ok) {
+            if (book && keep && method !== "pickup" && s("line1")) void saved.put(newRef(), cleanAddress({ l: (isGift && s("name")) || s("city"), t: "home", name: s("name"), phone: s("phone"), line1: s("line1"), line2: s("line2"), city: s("city"), postcode: s("postcode"), country: s("country"), gift: isGift, fav: !isGift && !saved.items?.length }));
             setDone({ id: r.id, number: r.number, total });
             clear();
             try {
@@ -159,17 +170,19 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
             })}
           </div>
         </fieldset>
-        <fieldset className="grid grid-cols-1 gap-7 sm:grid-cols-2">
+        <fieldset key={from.ref || "own"} className="grid grid-cols-1 gap-7 sm:grid-cols-2">
           <legend className="mb-6 text-[11px] tracking-[0.28em] text-muted uppercase">{method === "pickup" ? t("contact") : t("address")}</legend>
-          <label className="block"><span className={labelClass}>{t("fields.name")}</span><input name="name" required defaultValue={initial.name} autoComplete="name" className={fieldClass} /></label>
-          <label className="block"><span className={labelClass}>{t("fields.phone")}</span><input name="phone" required type="tel" defaultValue={initial.phone} autoComplete="tel" className={fieldClass} /></label>
+          {book && method !== "pickup" && !!saved.items?.length && <SavedAddresses items={saved.items} now={from.ref} pick={pick} other={() => setFrom({ ref: "-", a: null, v: { country: "Polska" } })} />}
+          <label className="block"><span className={labelClass}>{t("fields.name")}</span><input name="name" required defaultValue={v.name} autoComplete="name" className={fieldClass} /></label>
+          <label className="block"><span className={labelClass}>{t("fields.phone")}</span><input name="phone" required type="tel" defaultValue={v.phone} autoComplete="tel" className={fieldClass} /></label>
           {method !== "pickup" && (
             <>
-              <label className="block sm:col-span-2"><span className={labelClass}>{t("fields.line1")}</span><input name="line1" required defaultValue={initial.line1} autoComplete="address-line1" className={fieldClass} /></label>
-              <label className="block sm:col-span-2"><span className={labelClass}>{t("fields.line2")}</span><input name="line2" defaultValue={initial.line2} autoComplete="address-line2" className={fieldClass} /></label>
-              <label className="block"><span className={labelClass}>{t("fields.postcode")}</span><input name="postcode" required defaultValue={initial.postcode} autoComplete="postal-code" className={fieldClass} /></label>
-              <label className="block"><span className={labelClass}>{t("fields.city")}</span><input name="city" required defaultValue={initial.city} autoComplete="address-level2" className={fieldClass} /></label>
-              <label className="block sm:col-span-2"><span className={labelClass}>{t("fields.country")}</span><input name="country" required defaultValue={initial.country || (method === "pl" ? "Polska" : "")} autoComplete="country-name" className={fieldClass} /></label>
+              <label className="block sm:col-span-2"><span className={labelClass}>{t("fields.line1")}</span><input name="line1" required defaultValue={v.line1} autoComplete="address-line1" className={fieldClass} /></label>
+              <label className="block sm:col-span-2"><span className={labelClass}>{t("fields.line2")}</span><input name="line2" defaultValue={v.line2} autoComplete="address-line2" className={fieldClass} /></label>
+              <label className="block"><span className={labelClass}>{t("fields.postcode")}</span><input name="postcode" required={!point} defaultValue={v.postcode} autoComplete="postal-code" className={fieldClass} /></label>
+              <label className="block"><span className={labelClass}>{t("fields.city")}</span><input name="city" required defaultValue={v.city} autoComplete="address-level2" className={fieldClass} /></label>
+              <label className="block sm:col-span-2"><span className={labelClass}>{t("fields.country")}</span><input name="country" required defaultValue={v.country || (method === "pl" ? "Polska" : "")} autoComplete="country-name" className={fieldClass} /></label>
+              {book && !from.a && <label className="flex cursor-pointer items-start gap-3 text-[16px] sm:col-span-2"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#C9A46A]" />{ta("keep")}</label>}
             </>
           )}
           <label className="block sm:col-span-2"><span className={labelClass}>{t("fields.notes")}</span><textarea name="notes" rows={3} maxLength={2000} className={`${fieldClass} h-auto py-3`} /></label>
