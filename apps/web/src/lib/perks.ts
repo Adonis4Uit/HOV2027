@@ -21,3 +21,8 @@ export type AccountJoinCfg = { days: number };
 export const ACCOUNT_JOIN: AccountJoinCfg = { days: 30 };
 export const normalizeAccountJoin = (v: unknown): AccountJoinCfg => ({ days: n(o(v).days, 30, 1, 365) });
 export const normalizePointGifts = (v: unknown): PointGiftsCfg => { const min = n(o(v).min, 5, 1, 1000), max = Math.max(min, n(o(v).max, 100, 1, 5000)); return { min, max, month: Math.max(max, n(o(v).month, 200, 1, 20000)), days: n(o(v).days, 30, 1, 180) }; };
+/** «Capricorn, it's your turn» (C23): the discount of the sign the Sun is in. The codes are written by saveSignFeast() and are good from ingress to ingress; «until» = the last day covered. */
+export type SignFeastCfg = { on: boolean; percent: number; until: string };
+export const SIGN_FEAST: SignFeastCfg = { on: false, percent: 10, until: "" };
+export const normalizeSignFeast = (v: unknown): SignFeastCfg => ({ on: o(v).on === true, percent: n(o(v).percent, 10, 1, 50), until: typeof o(v).until === "string" ? (o(v).until as string).slice(0, 30) : "" });
+export const feastCode = (sign: string, percent: number) => `${sign.toUpperCase()}-${percent}`;

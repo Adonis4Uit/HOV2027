@@ -73,3 +73,16 @@ export type StyleKey = keyof typeof STYLES;
 export const STYLE_KEYS = Object.keys(STYLES) as StyleKey[];
 export const styleSigns = (k: StyleKey) => STYLES[k][0].split(" ") as Sign[];
 export const stylePieces = (k: StyleKey): Piece[] => STYLES[k][1].split(" ").map((x) => { const [type, fabric, hex] = x.split(":") as [string, string, string]; return { id: type, kind: kindOf(type), type, fabric, ink: { hex: `#${hex}` } }; });
+
+/** «Mars, how you get angry» (C18): a comfortable pair of shoes for each Mars. */
+const pair = (type: string, fabric: string, ink: string): Piece => ({ id: type, kind: kindOf(type), type, fabric, ink: { hex: `#${ink}`, name: "" } });
+export const MARS_SHOES: Record<Sign, Piece> = {
+  aries: pair("sneakers", "leather", "b5302a"), taurus: pair("loafers", "suede", "8a5a36"), gemini: pair("sneakers", "canvas", "f2e6c4"), cancer: pair("flats", "leather", "c9b7b0"), leo: pair("boots", "leather", "a8651f"), virgo: pair("laceups", "leather", "4b3325"),
+  libra: pair("heels", "leather", "d9a9a6"), scorpio: pair("ankleboots", "leather", "17151a"), sagittarius: pair("ankleboots", "suede", "9c5f34"), capricorn: pair("laceups", "leather", "241f1e"), aquarius: pair("sneakers", "technical", "2f8fb8"), pisces: pair("sandals", "leather", "8fb0ad"),
+};
+/** «Venus and Mars together» (C22): what is seen comes from Venus, shoes and outer layer from Mars. */
+const MARS_LAYER: Record<Sign, Piece> = {
+  aries: pair("biker", "leather", "7d1a1f"), taurus: pair("coat", "wool", "7a6a4a"), gemini: pair("trench", "cotton", "d2b47c"), cancer: pair("cardigan", "knit", "dfe0e4"), leo: pair("blazer", "velvet", "a3642a"), virgo: pair("blazer", "wool", "6f6a5a"),
+  libra: pair("blazer", "wool", "e2c3bd"), scorpio: pair("coat", "leather", "1b1519"), sagittarius: pair("denimjacket", "denim", "4f6d92"), capricorn: pair("coat", "wool", "2c2b30"), aquarius: pair("raincoat", "technical", "79b7cf"), pisces: pair("cape", "wool", "87a7ae"),
+};
+export const venusMarsLook = (v: Sign, m: Sign, colours: Ink[]): Piece[] => { const top = uniformOf(v, colours).full.filter((p) => p.kind !== "outer" && p.kind !== "shoes").slice(0, 2); return [...top.map((p, i) => ({ ...p, id: `v${i}` })), { ...MARS_LAYER[m], id: "layer" }, { ...MARS_SHOES[m], id: "shoes" }]; };

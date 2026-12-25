@@ -188,6 +188,11 @@ transitDiary|tool|birth tap type save|sky|transit-diary app-transits
 venusChapter|tool|birth tap|venus|venus-chapter app-chapter
 venusGoddesses|tool|tap birth|venus|venus-goddesses app-goddesses
 seasonChange|tool|tap type save live|venus|venus-season app-change
+signFeast|tool|auto live|venus|venus-feast app-feast
+venusMars|tool|birth choose live|venus|venus-mars app-venus-mars
+lifeLine|tool|birth live|sky|astrology-life-line app-life
+mercuryWrites|tool|birth choose live|sky|astrology-mercury app-mercury
+marsAnger|tool|birth choose drag live|sky|astrology-mars app-mars
 venusUniform|tool|choose live|venus|venus-uniform app-uniform
 venusWork|tool|choose tap live|venus|venus-work app-work
 venusMother|tool|birth live|venus|venus-mother app-mother

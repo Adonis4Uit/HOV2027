@@ -4,7 +4,10 @@ import type { Deck } from "@/lib/decks";
 import { revalidatePath } from "next/cache";
 import { cleanPieceI18n, type PieceI18n } from "@/lib/piece-i18n";
 import { ALL_ROLES, can, type ACCESS } from "@/lib/admin-i18n";
+import { feastYear } from "@/lib/feast-year";
+import { feastCode, normalizeSignFeast } from "@/lib/perks";
 import { getSession } from "@/lib/supabase/server";
+import { SIGNS } from "@hov/astro/zodiac";
 import { isScopeRole, roleOf, SCOPE_ROLES } from "@/lib/team";
 
 type Result = { ok: true; id?: string } | { ok: false; error: string };
@@ -30,9 +33,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "campaigns" ? "pages" : key === "house_letters" ? "letters" : key === "week_questions" ? "community" : key === "vintage_places" || key === "reading_paths" ? "journal" : key === "decks_limit" || key === "card_back" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" || key === "account_page" || key === "page_look" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" || key === "app_offline" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" || key === "piece_day" || key === "capsule" || key === "look_price" || key === "bag_mail" || key === "club_gifts" || key === "point_gifts" ? "lab" : key === "account_join" ? "users" : key === "venus_plus" ? "plus" : key === "podcast" ? "podcast" : key === "notifications" || key === "admin_events" || key === "reminder_texts" ? "notifications" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "place_off" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" || key === "member_look" ? "theme" : key === "notices" ? "notices" : key === "legal" ? "legal" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" || key === "menu_groups" || key === "mobile_menu" ? "menus" : key === "media_defaults" ? "media" : key === "auth_pages" ? "site" : key === "client_news" ? "news" : key === "venus_traits" ? "venustraits" : key === "admin_nav" ? "paneleditor" : "settings");
+  const g = await guard(key === "campaigns" ? "pages" : key === "house_letters" ? "letters" : key === "week_questions" ? "community" : key === "vintage_places" || key === "reading_paths" ? "journal" : key === "decks_limit" || key === "card_back" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" || key === "account_page" || key === "page_look" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" || key === "app_offline" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" || key === "piece_day" || key === "capsule" || key === "look_price" || key === "bag_mail" || key === "club_gifts" || key === "point_gifts" || key === "sign_feast" ? "lab" : key === "account_join" ? "users" : key === "venus_plus" ? "plus" : key === "podcast" ? "podcast" : key === "notifications" || key === "admin_events" || key === "reminder_texts" ? "notifications" : key === "social" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "place_off" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" || key === "member_look" ? "theme" : key === "notices" ? "notices" : key === "legal" ? "legal" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" || key === "menu_groups" || key === "mobile_menu" ? "menus" : key === "media_defaults" ? "media" : key === "auth_pages" ? "site" : key === "client_news" ? "news" : key === "venus_traits" ? "venustraits" : key === "admin_nav" ? "paneleditor" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["point_gifts", "account_join", "house_letters", "vintage_places", "reading_paths", "shop_enabled", "member_look", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "card_back", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "auth_pages", "video_set", "test_mode", "bottom_nav", "lab", "hold", "piece_day", "capsule", "look_price", "bag_mail", "club_gifts", "venus_plus", "podcast", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "app_areas", "app_promo", "app_offline", "files", "legal", "media_defaults", "menu_groups", "mobile_menu", "admin_nav", "venus_traits", "place_off", "client_news", "account_page", "page_look", "reply_templates", "campaigns", "reminder_texts", "week_questions"];
+  const allowed = ["point_gifts", "sign_feast", "account_join", "house_letters", "vintage_places", "reading_paths", "shop_enabled", "member_look", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "card_back", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "auth_pages", "video_set", "test_mode", "bottom_nav", "lab", "hold", "piece_day", "capsule", "look_price", "bag_mail", "club_gifts", "venus_plus", "podcast", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "app_areas", "app_promo", "app_offline", "files", "legal", "media_defaults", "menu_groups", "mobile_menu", "admin_nav", "venus_traits", "place_off", "client_news", "account_page", "page_look", "reply_templates", "campaigns", "reminder_texts", "week_questions"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -524,6 +527,30 @@ export async function saveDiscount(d: DiscountInput): Promise<Result> {
   const { error } = await q;
   if (error) return { ok: false, error: error.code === "23505" ? "exists" : error.message };
   return { ok: true };
+}
+
+const FEAST = "sign_feast";
+/** C23: the twelve codes «CAPRICORN-10», one for each sign, good only while the Sun is there, for the next twelve signs. Off = the codes stop working. Other codes with the same name are never touched. */
+export async function saveSignFeast(on: boolean, percent: number): Promise<Result & { until?: string }> {
+  const g = await guard("discounts");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  const cfg = normalizeSignFeast({ on, percent }), db = () => g.supabase.from("discount_codes");
+  const { data: old, error: e0 } = await db().select("id,code,note").or(`note.eq.${FEAST},code.in.(${SIGNS.map((s) => feastCode(s, cfg.percent)).join(",")})`);
+  if (e0) return { ok: false, error: e0.message };
+  const mine = (old ?? []).filter((x) => x.note === FEAST), taken = (old ?? []).find((x) => x.note !== FEAST);
+  if (cfg.on && taken) return { ok: false, error: `exists: ${taken.code}` };
+  if (mine.length) { const { error } = await db().update({ active: false }).in("id", mine.map((x) => x.id)); if (error) return { ok: false, error: error.message }; }
+  if (cfg.on) {
+    const year = feastYear(new Date());
+    for (const y of year) {
+      const row = { code: feastCode(y.sign, cfg.percent), kind: "percent" as const, value: cfg.percent, min_subtotal: 0, starts_at: y.from.toISOString(), ends_at: y.to.toISOString(), max_uses: null, per_user: 1, first_order_only: false, active: true, note: FEAST }, was = mine.find((x) => x.code === row.code);
+      const { error } = await (was ? db().update(row).eq("id", was.id) : db().insert(row));
+      if (error) return { ok: false, error: error.message };
+    }
+    cfg.until = year.at(-1)!.to.toISOString();
+  }
+  const r = await setSetting(FEAST, cfg);
+  return r.ok ? { ok: true, until: cfg.until } : r;
 }
 
 export type GiftInput = { value: number; from: string; to: string; sign: string; message: string; ends_at: string | null; note: string };

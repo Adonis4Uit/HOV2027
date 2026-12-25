@@ -29,7 +29,7 @@ export default async function AdminLab({ params }: { params: Promise<{ locale: s
     <>
       <PageHead title="Venus Lab" lead={LEAD[locale] ?? LEAD.en} />
       <HoldSettings initial={settings.hold} />
-      <ShopPerks look={settings.lookPrice} bag={settings.bagMail} club={settings.clubGifts} gifts={settings.pointGifts} />
+      <ShopPerks look={settings.lookPrice} bag={settings.bagMail} club={settings.clubGifts} gifts={settings.pointGifts} feast={settings.signFeast} />
       <LabManager initial={settings.lab} requests={rows.map((r) => ({ ...r, email: who.get(r.user_id)?.email as string | null, name: who.get(r.user_id)?.full_name as string | null }))} />
     </>
   );

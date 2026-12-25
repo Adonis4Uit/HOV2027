@@ -88,7 +88,7 @@
 - [x] N55. (25/12 ore 09:10) **Altre 50 idee miste**: scritte in `IDEE.md`, numeri C1–C50. Le conferma un po' alla volta.
 - [ ] N56. (25/12 ore 10:11) **36 idee C confermate** (le altre 14 in attesa, ❔ in `IDEE.md`). C2 dev'essere facoltativa e spenta di serie; C4 si deve poter spegnere. Ordine di lavoro:
   - [x] 1 · Venere e stile: C9, C10, C11, C13, C14, C15
-  - [ ] 2 · Pianeti: C18, C19, C21, C22, C23
+  - [x] 2 · Pianeti: C18, C19, C21, C22, C23
   - [ ] 3 · Carte, numeri e cielo: C16, C24, C25, C26, C27, C28
   - [ ] 4 · Cliente: C29, C30, C31, C33, C34
   - [ ] 5 · Negozio e sito: C2, C4, C40, C41, C44

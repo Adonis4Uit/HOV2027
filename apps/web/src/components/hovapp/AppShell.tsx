@@ -53,7 +53,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
   const { current, brand } = useAppConfig();
   const look = resolveLook(brand);
   const first = (profile?.full_name ?? "").split(" ")[0];
-  const active = (href: string) => (href === "/hovapp" ? path === href : path.startsWith(href));
+  const active = (href: string) => (href === "/hovapp" ? path === href : path === href || path.startsWith(`${href}/`) || (href === "/hovapp/venus" && path.startsWith("/hovapp/venus")));
   const { areas } = useAppConfig();
   const TAB_AREA: Record<string, string> = { venus: "venus", oracle: "oracle", fitting: "fitting", scanner: "scanner" };
   const tabs = brand.tabs.filter((x) => x.on && areas.rules[TAB_AREA[x.key] ?? ""]?.mode !== "hidden");

@@ -1,5 +1,5 @@
 import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
-import { ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
+import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
 import { normalizeCampaigns, type Campaign } from "./campaigns";
 import { normalizeWeekQuestions, type WeekQuestions } from "./week-question";
 import { normalizeVintage, type VintagePlaces } from "./vintage-places";
@@ -178,6 +178,7 @@ export type SiteSettings = {
   clubGifts: ClubGiftsCfg;
   pointGifts: PointGiftsCfg;
   accountJoin: AccountJoinCfg;
+  signFeast: SignFeastCfg;
   /** Skins and typefaces a member may choose for herself (lib/my-look.ts). */
   memberLook: MemberLook;
   authProviders: AuthProviders;
@@ -260,6 +261,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   clubGifts: CLUB_GIFTS,
   pointGifts: POINT_GIFTS,
   accountJoin: ACCOUNT_JOIN,
+  signFeast: SIGN_FEAST,
   memberLook: MEMBER_LOOK,
   authProviders: { google: false, facebook: false, apple: false },
   bottomNav: normalizeBottomNav(null),
@@ -354,6 +356,7 @@ async function readSettings(): Promise<SiteSettings> {
       clubGifts: normalizeClubGifts(m.club_gifts),
       pointGifts: normalizePointGifts(m.point_gifts),
       accountJoin: normalizeAccountJoin(m.account_join),
+      signFeast: normalizeSignFeast(m.sign_feast),
       memberLook: normalizeMemberLook(m.member_look),
       authProviders: normalizeProviders(m.auth_providers),
       bottomNav: normalizeBottomNav(m.bottom_nav),

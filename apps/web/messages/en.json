@@ -6846,6 +6846,26 @@
         "uniform": {
           "t": "The uniform of your Venus",
           "s": "Three outfits for mornings with no time."
+        },
+        "mars": {
+          "t": "Your Mars",
+          "s": "How you get angry and what cools you down."
+        },
+        "mercury": {
+          "t": "Your Mercury",
+          "s": "How you write and how you are understood."
+        },
+        "life": {
+          "t": "The line of your life",
+          "s": "The important passages from 12 to 84."
+        },
+        "venus-mars": {
+          "t": "Venus and Mars together",
+          "s": "What attracts you and what you do about it."
+        },
+        "feast": {
+          "t": "The feast of the sign",
+          "s": "Wishes, colours and presents of the month."
         }
       }
     },
@@ -9645,6 +9665,26 @@
       "uniform": {
         "n": "The uniform of your Venus",
         "d": "Three outfits for mornings with no time."
+      },
+      "myMars": {
+        "n": "Your Mars",
+        "d": "How you get angry and what cools you down."
+      },
+      "myMercury": {
+        "n": "Your Mercury",
+        "d": "How you write and how you are understood."
+      },
+      "lifeLine": {
+        "n": "The line of your life",
+        "d": "The important passages from 12 to 84."
+      },
+      "venusMars": {
+        "n": "Venus and Mars together",
+        "d": "What attracts you and what you do about it."
+      },
+      "feast": {
+        "n": "The feast of the sign",
+        "d": "Wishes, colours and presents of the month."
       }
     },
     "next": "Go on from here"
@@ -19233,6 +19273,569 @@
         "from": "From houses by the sea where the keys are under the flowerpot and lunch lasts until evening.",
         "start": "With wide linen trousers, the kind that may crease.",
         "avoid": "White without a single wrinkle: the sea does not know it."
+      }
+    }
+  },
+  "MarsIn": {
+    "metaTitle": "Your Mars: how you get angry and where your drive comes from",
+    "metaDescription": "Mars in the twelve signs: anger, energy, how to cool down, comfortable shoes for running days.",
+    "title": "Mars, how you get angry",
+    "lead": "Venus picks the dress. Mars puts on the shoes and leaves. See what sets you off and what cools you down.",
+    "go": "Show my Mars",
+    "ring": "Choose a sign",
+    "of": "Mars in {sign}",
+    "mine": "This is your Mars",
+    "all": "Twelve ways of being angry",
+    "f": {
+      "anger": "When you blow up",
+      "energy": "Where your energy comes from",
+      "cool": "What cools you down",
+      "near": "When someone close gets angry this way"
+    },
+    "shoes": "Shoes for a running day",
+    "nowT": "Mars today",
+    "now": "It is in {sign} until {date}.",
+    "nowRx": "He is moving backwards: start no wars, finish old business.",
+    "nowSame": "Exactly your sign: plenty of strength, a short fuse.",
+    "venus": "See Venus and Mars together",
+    "s": {
+      "aries": {
+        "line": "From zero to fire in three seconds",
+        "anger": "At once, aloud, in front of everyone. A quarter of an hour later you can't remember what it was about.",
+        "energy": "From the first step. What you begin right away goes best.",
+        "cool": "Movement: stairs, a fast walk, beating a carpet. Then an apology, a short one.",
+        "near": "Don't answer in the middle of it. Let her leave the room and come back.",
+        "shoes": "Trainers you can run for the bus in, and catch it."
+      },
+      "taurus": {
+        "line": "Silence, silence, then the door",
+        "anger": "Rarely. You put up with a lot, then you say “enough” and the talking is over.",
+        "energy": "From rhythm: the same hour, the same road, a proper breakfast.",
+        "cool": "Hands in dough, in soil or in warm water.",
+        "near": "Don't push. Say what you will change, and really change it.",
+        "shoes": "Loafers in soft leather, already shaped to the foot."
+      },
+      "gemini": {
+        "line": "Anger with footnotes",
+        "anger": "With words. You have an argument, a counter-argument and a quote from last summer.",
+        "energy": "From talk and change. Two things at once tire you less than one.",
+        "cool": "Write the message and don't send it. Then ring somebody funny.",
+        "near": "Stick to one subject. If she laughs, the storm is over.",
+        "shoes": "Light canvas shoes: three addresses today, perhaps four."
+      },
+      "cancer": {
+        "line": "A sulk that smells of soup",
+        "anger": "Sideways. You say “it's nothing” and wash the pans a little too loudly.",
+        "energy": "From caring: not always for yourself, always for your own people.",
+        "cool": "Your own blanket, your own mug and an hour with no questions.",
+        "near": "Ask a second time, more gently. The second time she tells the truth.",
+        "shoes": "Flats with a soft sole, so you needn't change at home."
+      },
+      "leo": {
+        "line": "Grand scene, grand heart",
+        "anger": "When someone failed to appreciate you. Up go the head and the voice, and you take the floor.",
+        "energy": "From applause, even one person's.",
+        "cool": "Sun on your face and an honest “you were right about that one thing”.",
+        "near": "Never mock. Praise what was good, only then speak.",
+        "shoes": "Boots with a flat heel: the step is heard and the foot doesn't suffer."
+      },
+      "virgo": {
+        "line": "A list of complaints, point by point",
+        "anger": "First with yourself, then with the crumbs, last with the guilty one.",
+        "energy": "From order. A finished task gives you more than coffee.",
+        "cool": "Tidy one drawer. One.",
+        "near": "Don't say “you're exaggerating”. Say which item on the list you'll do today.",
+        "shoes": "Lace-ups, polished last night."
+      },
+      "libra": {
+        "line": "Politeness as sharp as scissors",
+        "anger": "Very politely. The more beautifully you speak, the worse the sign.",
+        "energy": "From company: in two you do three times as much.",
+        "cool": "Music, a pretty street and someone who hears both sides.",
+        "near": "Ask straight out what she wants. She'll say “I don't mind”, and it isn't true.",
+        "shoes": "Pumps on a low block heel, the colour of your tights."
+      },
+      "scorpio": {
+        "line": "Says nothing, remembers everything",
+        "anger": "Inwards. A calm face, and in your head a plan with dates.",
+        "energy": "From a goal. When you truly want something you don't feel tired.",
+        "cool": "Water: a long shower, a pool, rain. Then tell one person.",
+        "near": "Don't pretend not to notice. The truth, even an ugly one, calms her at once.",
+        "shoes": "Black ankle boots that cross the whole city without a sound."
+      },
+      "sagittarius": {
+        "line": "A blast, a joke and a suitcase",
+        "anger": "With the truth straight in the face. Then you're surprised it hurt.",
+        "energy": "From the horizon: a ticket or a map on the table is enough.",
+        "cool": "Walk until the landscape changes. You come back different.",
+        "near": "Don't shut the door. Those who may leave are glad to stay.",
+        "shoes": "Suede ankle boots, broken in on three trips."
+      },
+      "capricorn": {
+        "line": "Cold, punctual, in writing",
+        "anger": "In cold blood. You don't shout: you change the terms.",
+        "energy": "From a five-year plan and a day ticked off.",
+        "cool": "Finish one thing, then truly switch off the phone.",
+        "near": "Be on time and keep your word. That's her kind of apology.",
+        "shoes": "Sturdy lace-ups, resoled twice already."
+      },
+      "aquarius": {
+        "line": "Gone, though still standing there",
+        "anger": "With distance. You say “interesting” and in your mind you're already on another planet.",
+        "energy": "From an idea nobody has done yet.",
+        "cool": "Cool air, headphones, an hour alone with a plan.",
+        "near": "Speak of facts. Ask about feelings tomorrow, in passing.",
+        "shoes": "Technical trainers, best in a colour people ask about."
+      },
+      "pisces": {
+        "line": "Tears first, words tomorrow",
+        "anger": "Seldom openly. You vanish, you sleep, you forget to call back.",
+        "energy": "From music and from a dream that already has a title.",
+        "cool": "Crying, a bath, a song. In that order.",
+        "near": "Sit beside her with no advice. Being there works better than solutions.",
+        "shoes": "Sandals or soft flats: the foot must feel the floor."
+      }
+    }
+  },
+  "MercuryIn": {
+    "metaTitle": "Your Mercury: how you talk, how you write, how others understand you",
+    "metaDescription": "Mercury in the twelve signs: talking, answering messages and one dinner invitation written in twelve ways.",
+    "title": "Mercury, how you write",
+    "lead": "The same dinner invitation, twelve different messages. Which one is yours?",
+    "go": "Show my Mercury",
+    "ring": "Choose a sign",
+    "of": "Mercury in {sign}",
+    "mine": "This is your Mercury",
+    "all": "Dinner on Friday, written by all twelve",
+    "f": {
+      "talk": "How you talk",
+      "reply": "How you reply",
+      "slip": "What gets lost on the way"
+    },
+    "toT": "Who are you writing to?",
+    "toL": "Choose the other person's Mercury. Don't know it? Take their Sun sign, it is often the same.",
+    "same": "The same Mercury as yours: half a word is enough, so write the other half too.",
+    "easy": "The same element: talk flows by itself.",
+    "good": "Elements that like each other: you only need to begin.",
+    "hard": "Different elements: say the same thing again in other words.",
+    "sent": "sent {time}",
+    "nowT": "Mercury today",
+    "now": "It is in {sign} until {date}.",
+    "nowRx": "He is moving backwards: read twice before you send.",
+    "nowSame": "Exactly your sign: words come by themselves.",
+    "retro": "When Mercury moves backwards",
+    "s": {
+      "aries": {
+        "talk": "Short and to the point. Sometimes the point is still being born.",
+        "reply": "At once, one word, with a typo.",
+        "slip": "The tone. It sounds like an order and it was enthusiasm.",
+        "to": "Begin with what matters. The second sentence may not be read.",
+        "msg": "Friday, 8, dinner. You in?"
+      },
+      "taurus": {
+        "talk": "Slowly and concretely. First you think, then you speak, then you eat.",
+        "reply": "In the evening, once you sit down. But you answer everything.",
+        "slip": "The silence. To you it is thinking, to others it is offence.",
+        "to": "Give time and details: where, when, what there is to eat.",
+        "msg": "I'm making lasagne on Friday. The three-hour one. Come hungry at eight."
+      },
+      "gemini": {
+        "talk": "Fast, witty, with three threads in the air.",
+        "reply": "In two seconds or in two days. Nothing in between.",
+        "slip": "Promises thrown out in passing. Someone wrote them down.",
+        "to": "Be funny and leave a question at the end.",
+        "msg": "Friday? Dinner? Or a film? Or both?? I have something to tell you!!"
+      },
+      "cancer": {
+        "talk": "Warmly and in circles. First “how are you feeling”, then the rest.",
+        "reply": "By mood. You read three times, checking whether someone is cross.",
+        "slip": "The request. You put it between the lines and nobody sees it.",
+        "to": "Ask about home and remember the cat's name.",
+        "msg": "Will you eat at mine on Friday? You looked tired last time. I'll make grandma's soup."
+      },
+      "leo": {
+        "talk": "With gestures and a punchline. You tell it so that the next table listens.",
+        "reply": "With a voice message. Three minutes, with effects.",
+        "slip": "The question to the other person. You forgot to ask it.",
+        "to": "First praise, honest and precise.",
+        "msg": "Friday. You, me, my best table. Dress beautifully, there will be candles."
+      },
+      "virgo": {
+        "talk": "Precisely. You correct the date, other people's too.",
+        "reply": "In bullet points, commas in place.",
+        "slip": "The feeling. Everything adds up, only nobody knows whether you're glad.",
+        "to": "Be specific and don't change your mind in the afternoon.",
+        "msg": "Friday, 7:45 pm at mine. Bell 12. Still no nuts for you, right?"
+      },
+      "libra": {
+        "talk": "Kindly and with care. You always see the other side too.",
+        "reply": "After three drafts, with a heart.",
+        "slip": "The decision. The chat was lovely and there's still no time set.",
+        "to": "Offer two choices, not ten.",
+        "msg": "I was thinking of dinner on Friday, if it suits you, but maybe you'd rather Saturday? Either is lovely 💛"
+      },
+      "scorpio": {
+        "talk": "Few words, each with weight. You ask the question nobody wanted.",
+        "reply": "When you decide. It shows as read. That's an answer too.",
+        "slip": "The explanation. You think it's obvious. It isn't.",
+        "to": "Write the truth and don't send the same thing to five people.",
+        "msg": "Friday. Just the two of us. Don't tell anyone where."
+      },
+      "sagittarius": {
+        "talk": "Loudly, honestly, with a story from a trip.",
+        "reply": "On the road, with a photo instead of an answer.",
+        "slip": "The details. The time, the address and the bread you were to buy.",
+        "to": "Don't torment her with rules. Tell her what it's all for.",
+        "msg": "I found a place at the end of the tram line. Friday. No idea what they serve, that's the best part."
+      },
+      "capricorn": {
+        "talk": "Matter-of-fact. There is a joke, with a stone face.",
+        "reply": "In working hours, a full sentence, with a full stop.",
+        "slip": "The warmth. That full stop sounds like a closed door.",
+        "to": "Respect her time: one message instead of seven.",
+        "msg": "Dinner on Friday at 8:00 pm. Table booked. Confirm by Wednesday."
+      },
+      "aquarius": {
+        "talk": "Originally and from above. You start in the middle of the thought.",
+        "reply": "At three in the morning, with a link.",
+        "slip": "The start of the story. You thought you had told it already.",
+        "to": "Make her curious. “We must” doesn't work, “what if” always does.",
+        "msg": "Friday experiment: a dinner that starts with dessert."
+      },
+      "pisces": {
+        "talk": "In pictures and silences. You finish the sentence with a look.",
+        "reply": "In your head at once, on the phone never.",
+        "slip": "The information. The mood is there, the address isn't.",
+        "to": "Speak gently and check that the time got through.",
+        "msg": "I dreamt we were eating together on a beach… maybe Friday? I have no beach, but I have pasta"
+      }
+    }
+  },
+  "LifeLine": {
+    "metaTitle": "The line of your life: the important passages from 12 to 84 with your own dates",
+    "metaDescription": "The returns of Jupiter and Saturn, the squares of Uranus, the return of Chiron: write your birth date and see them on one line.",
+    "title": "The line of your life",
+    "lead": "There are moments everyone goes through at about the same age, because planets are punctual. Here are yours, with the dates.",
+    "go": "Draw my line",
+    "draw": "Drawing the line…",
+    "map": "Your life from 12 to 84",
+    "here": "You are here, aged {age, number}",
+    "age": "{age, plural, one {# year} other {# years}}",
+    "nextT": "The next stop",
+    "nowT": "This is happening now",
+    "lastT": "The last one behind you",
+    "doneT": "The whole line is behind you: now you draw your own",
+    "on": "{date}",
+    "span": "from {from} to {to}",
+    "times": "{n, plural, one {once} other {# times}} in this period",
+    "part": {
+      "1": "You learn",
+      "2": "You build",
+      "3": "You change",
+      "4": "You gather"
+    },
+    "share": "Copy my dates",
+    "copied": "Copied",
+    "noteT": "Where the dates come from",
+    "note": "We work out the real path of the planets from the day you were born. Some of them pass the same point three times, that is why you sometimes see a period and not a day.",
+    "note2": "It is a map, not a sentence: it tells which question arrives, the answer is yours.",
+    "who": {
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn",
+      "Uranus": "Uranus",
+      "Neptune": "Neptune",
+      "Pluto": "Pluto",
+      "Chiron": "Chiron",
+      "Node": "The Moon's node"
+    },
+    "way": {
+      "0": "comes back to its place",
+      "90": "is a quarter of the way round",
+      "180": "stands opposite"
+    },
+    "e": {
+      "j12": {
+        "n": "The world grows larger",
+        "d": "The first serious friendship, the first taste of your own. Your mother no longer picks your sweater."
+      },
+      "s14": {
+        "n": "The first “no”",
+        "d": "The rules of adults creak. Black must be only black, and the door closed."
+      },
+      "n18": {
+        "n": "A direction",
+        "d": "Something pulls you one way while everyone points another. Remember the feeling, it will come back."
+      },
+      "u21": {
+        "n": "The first leap",
+        "d": "A move, a change of studies, hair cut on a Wednesday evening."
+      },
+      "j24": {
+        "n": "A window wide open",
+        "d": "People, trips, chances. Take more than you can carry, just this once."
+      },
+      "s29": {
+        "n": "Adulthood knocks for the first time",
+        "d": "Saturn checks what is yours and what is borrowed: work, home, wardrobe. What stays is what holds at the seams."
+      },
+      "j36": {
+        "n": "A second wind",
+        "d": "You know what you can do, and someone finally notices."
+      },
+      "n37": {
+        "n": "That direction again",
+        "d": "The feeling of eighteen years ago comes back with a better plan."
+      },
+      "p38": {
+        "n": "The great clear-out",
+        "d": "What you kept out of fear grows heavy. You give it away without regret and suddenly there is room."
+      },
+      "ne41": {
+        "n": "A fog where dreams show",
+        "d": "Old goals fade, the new ones have no name yet. Don't sign until you see the shore."
+      },
+      "u42": {
+        "n": "The middle of the bridge",
+        "d": "“Is this me or a habit?” A good time for the change you have been talking about for years."
+      },
+      "s44": {
+        "n": "Settling up with yourself",
+        "d": "Fewer people at the table, but the right ones."
+      },
+      "j48": {
+        "n": "An appetite for more",
+        "d": "You learn something from scratch, and it makes you laugh instead of worry."
+      },
+      "c50": {
+        "n": "An old wound becomes advice",
+        "d": "What you were ashamed of is now what you can help others with."
+      },
+      "n56": {
+        "n": "The same road, a third time",
+        "d": "Now you know where it leads. You walk more slowly and see more."
+      },
+      "s59": {
+        "n": "Mastery",
+        "d": "Saturn returns a second time and asks no more: he counts what you have made. You choose whom to pass it to."
+      },
+      "j60": {
+        "n": "A feast",
+        "d": "Two clocks, Jupiter and Saturn, meet in almost the same year. Wear what it was always “too soon” for."
+      },
+      "u63": {
+        "n": "Nobody is looking any more",
+        "d": "And that is why everything is allowed: red shoes, a new city, an old hobby."
+      },
+      "j72": {
+        "n": "Generosity",
+        "d": "You give away things with a history and watch someone wear them their own way."
+      },
+      "s73": {
+        "n": "Lightness",
+        "d": "The calendar becomes yours. You say “no” with a smile and no explanation."
+      },
+      "j83": {
+        "n": "Curiosity without end",
+        "d": "The seventh return of Jupiter. Someone young asks how it was, and you have plenty to tell."
+      },
+      "u84": {
+        "n": "The full circle",
+        "d": "Uranus has gone round the whole sky, together with you. Few people see him twice in the same place."
+      }
+    }
+  },
+  "VenusMars": {
+    "metaTitle": "Venus and Mars together: what attracts you and what you do to get it",
+    "metaDescription": "Your Venus and your Mars on one page: taste, courage, how they talk to each other and an outfit that pleases both.",
+    "title": "Venus and Mars together",
+    "lead": "She points a finger, he gets up from the chair. See whether they are looking the same way.",
+    "go": "Show my pair",
+    "venus": "Venus",
+    "mars": "Mars",
+    "pickV": "Sign of Venus",
+    "pickM": "Sign of Mars",
+    "mine": "Back to my own pair",
+    "yours": "This is your pair",
+    "vIn": "Venus in {sign}",
+    "mIn": "Mars in {sign}",
+    "want": "What attracts you",
+    "get": "What you do to get it",
+    "between": "Between the two",
+    "lookT": "An outfit that pleases both",
+    "lookX": "From Venus's wardrobe what is seen. From Mars's wardrobe what carries you: shoes and the layer on top.",
+    "tryT": "Try it this week",
+    "marsPage": "More about Mars",
+    "venusPage": "More about this Venus",
+    "r": {
+      "0": {
+        "n": "One voice",
+        "d": "You want it and you're already on your way. Nobody has time to stop you, not even you.",
+        "t": "Before you buy or ring, walk round the block. Once."
+      },
+      "1": {
+        "n": "Neighbours through the wall",
+        "d": "They live next door and speak different languages. What you like and what you do pass each other on the stairs.",
+        "t": "Write down one wish and next to it one step. A small one, for tomorrow."
+      },
+      "2": {
+        "n": "A good conspiracy",
+        "d": "She whispers, he nods. You get what you want without any noise.",
+        "t": "Ask for something you usually don't ask for. You'll be surprised how easy it is."
+      },
+      "3": {
+        "n": "Sparks",
+        "d": "He pushes, she wrinkles her nose. From this tension come your best ideas and your worst Mondays.",
+        "t": "When you get angry, ask: “what did I actually want?”"
+      },
+      "4": {
+        "n": "A dance",
+        "d": "The same element, the same step. People say you have charm, and you're only being yourself.",
+        "t": "Do something hard, since the easy things come by themselves."
+      },
+      "5": {
+        "n": "A deal to be settled",
+        "d": "She wants one thing, he takes care of quite another. Surprisingly often something better comes of it.",
+        "t": "Once a week take stock: how much of what you did did you truly like?"
+      },
+      "6": {
+        "n": "A mirror",
+        "d": "They stand face to face and can't look away. You are drawn to people who do what you can't.",
+        "t": "What you admire in someone, try on yourself, if only for one evening."
+      }
+    },
+    "s": {
+      "aries": {
+        "v": "The first time: new, daring, the kind others still watch from the side.",
+        "m": "You go straight up and ask. If you hear “no”, you ask the next person."
+      },
+      "taurus": {
+        "v": "What one wants to touch: wool, warm skin, bread still hot.",
+        "m": "You wait. Long, calmly and to good effect, until it comes by itself."
+      },
+      "gemini": {
+        "v": "Wit, a clever answer, a thing you can tell stories about.",
+        "m": "You strike up a chat. About the weather, the way, anything, and in a quarter of an hour you have what you wanted."
+      },
+      "cancer": {
+        "v": "Tenderness and things with a past: somebody's sweater, an old photograph.",
+        "m": "You feed, remember, take care. After that it's hard to tell you “no”."
+      },
+      "leo": {
+        "v": "Glow and generosity. Someone who walks in and it gets brighter.",
+        "m": "You show yourself. The best dress, the best story, and you wait for applause."
+      },
+      "virgo": {
+        "v": "Things made well and people who arrive on time.",
+        "m": "You prepare. You know everything about it before you ask for it."
+      },
+      "libra": {
+        "v": "Harmony: beautiful hands, good manners, two colours that like each other.",
+        "m": "You smile and leave room. The other side thinks it was their idea."
+      },
+      "scorpio": {
+        "v": "Mystery and the whole of it. Half a truth or half a feeling doesn't interest you.",
+        "m": "You watch and wait for the right moment. Then you don't let go."
+      },
+      "sagittarius": {
+        "v": "The wide world: a different accent, a faraway market, laughing aloud.",
+        "m": "You invite people on a trip. Whoever gets on board is yours."
+      },
+      "capricorn": {
+        "v": "Quality that ages beautifully, and someone who keeps their word.",
+        "m": "You work for it. A year, two, as long as it takes, and you have the receipt."
+      },
+      "aquarius": {
+        "v": "The odd, the personal, like nothing else. Friendship before anything.",
+        "m": "You pretend not to care, and you change the rules of the game."
+      },
+      "pisces": {
+        "v": "A dream: a song in the background, soft light, someone slightly absent.",
+        "m": "You go with the current. Surprisingly often it takes you right there."
+      }
+    }
+  },
+  "SignFeast": {
+    "metaTitle": "{sign}, it's your turn: colours, pieces and wishes of the month",
+    "metaDescription": "Every month a festive page for the sign the Sun is in: wishes, gift ideas, colours and pieces from the shop.",
+    "title": "{sign}, it's your turn",
+    "until": "The Sun celebrates here until {date}",
+    "from": "from {from} to {to}",
+    "wishT": "Wishes from the house",
+    "giftT": "What to give",
+    "partyT": "How to celebrate",
+    "wearT": "Colours for this month",
+    "piecesT": "Pieces for the feast",
+    "all": "All the pieces for this sign",
+    "codeT": "A present from us",
+    "code": "{n}% off until {date}, once per person. Write the code in your bag.",
+    "copy": "Copy the code",
+    "copied": "Copied",
+    "nextT": "Next in line",
+    "yearT": "A year of feasts",
+    "send": "Send the wishes",
+    "sent": "Copied, ready to paste",
+    "gifts": "Gift ideas by Venus",
+    "birthday": "The birthday page",
+    "s": {
+      "aries": {
+        "wish": "May every beginning be yours, and the brakes only on your bicycle.",
+        "gift": "Something red that can be worn at once, on the way out.",
+        "party": "The party begins on time and ends on the roof."
+      },
+      "taurus": {
+        "wish": "May nobody hurry you, and may the table always be too small for so many guests.",
+        "gift": "Something soft: cashmere, a scarf, a thing one can't stop touching.",
+        "party": "A long lunch in the garden, dessert in two rounds."
+      },
+      "gemini": {
+        "wish": "May the conversations never end, and the phone always have ten per cent left.",
+        "gift": "Two small things instead of a big one. And a note.",
+        "party": "Three addresses in one evening, a toast in each."
+      },
+      "cancer": {
+        "wish": "May there always be someone to come home to and someone to give seconds to.",
+        "gift": "Something with a past: an old brooch, a blouse from grandma's photograph.",
+        "party": "At home, barefoot, an album on your knees."
+      },
+      "leo": {
+        "wish": "May the light always fall on your good side, and the applause be sincere.",
+        "gift": "Gold, or something they'll notice from the other end of the room.",
+        "party": "The cake carried in with the lights off. Twice, because the first time was too quiet."
+      },
+      "virgo": {
+        "wish": "May everything be in its place, and you, now and then, not at all.",
+        "gift": "Something proper, with a faultless lining and the receipt in the envelope.",
+        "party": "Few people, good wine, an end at a sensible hour. Then one hour more."
+      },
+      "libra": {
+        "wish": "May someone else choose the restaurant, and choose well.",
+        "gift": "Anything pretty, wrapped even more prettily.",
+        "party": "Flowers in the middle, guests matched like colours."
+      },
+      "scorpio": {
+        "wish": "May nobody learn all your secrets, and one person every one of them.",
+        "gift": "Something black and real: silk, leather, an old ring.",
+        "party": "Dinner for two, no pictures online."
+      },
+      "sagittarius": {
+        "wish": "May the suitcase stand by the door, and the ticket be one-way only sometimes.",
+        "gift": "A bag, shoes or a map. Best the one that will outlive ten countries.",
+        "party": "On the road: a candle in a sandwich counts too."
+      },
+      "capricorn": {
+        "wish": "May work value you, and may you value a free afternoon.",
+        "gift": "A thing for twenty years: a coat, a watch, a proper handbag.",
+        "party": "A table booked a month ahead, and nobody talks about work."
+      },
+      "aquarius": {
+        "wish": "May tomorrow come a little early, and in your colour.",
+        "gift": "Something others will ask about: “what is that, exactly?”",
+        "party": "On a Wednesday, for no reason, with people who don't know each other yet."
+      },
+      "pisces": {
+        "wish": "May your dreams be remembered, and the alarm clock forget.",
+        "gift": "Something floaty, the colour of the sea, and a song sent in the morning.",
+        "party": "By the water, barefoot, with music from one phone in a glass."
       }
     }
   }

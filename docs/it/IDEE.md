@@ -38,12 +38,12 @@ Numeri di QUESTA lista, preceduti da **C**. 🟡 = confermata, da fare · ✅ = 
 **Astrologia**
 - 🟡 C16. ⭐ **Il cielo in una riga**: ogni mattina una frase sola, la stessa per sito, app e Storie, con l'archivio dell'anno.
 - ❔ C17. ⭐ **Il giorno giusto per…**: scrivi che cosa devi fare (parlare al capo, tagliare i capelli, comprare casa) e escono tre date con il perché.
-- 🟡 C18. **Marte, come ti arrabbi**: dodici pagine su energia, rabbia e scarpe comode.
-- 🟡 C19. **Mercurio, come scrivi**: come parli, come rispondi ai messaggi e come farti capire dagli altri segni.
+- ✅ C18. **Marte, come ti arrabbi**: dodici pagine su energia, rabbia e scarpe comode.
+- ✅ C19. **Mercurio, come scrivi**: come parli, come rispondi ai messaggi e come farti capire dagli altri segni.
 - ❔ C20. **Il cielo del primo appuntamento**: data e ora, e ti diciamo che aria tira e che cosa mettere.
-- 🟡 C21. **La linea della tua vita**: i passaggi importanti dai 12 agli 84 anni su una sola linea, con le date tue.
-- 🟡 C22. ⭐ **Venere e Marte insieme**: che cosa ti attira e che cosa fai per averlo, in una pagina sola.
-- 🟡 C23. **Capricorno, tocca a te**: ogni mese una pagina di festa per il segno del momento, con colori, capi e uno sconto acceso da te.
+- ✅ C21. **La linea della tua vita**: i passaggi importanti dai 12 agli 84 anni su una sola linea, con le date tue.
+- ✅ C22. ⭐ **Venere e Marte insieme**: che cosa ti attira e che cosa fai per averlo, in una pagina sola.
+- ✅ C23. **Capricorno, tocca a te**: ogni mese una pagina di festa per il segno del momento, con colori, capi e uno sconto acceso da te.
 
 **Tarocchi, numeri e matrice**
 - 🟡 C24. ⭐ **La stesa del «lo compro o no?»**: tre carte davanti a un capo (desiderio, bisogno, futuro).

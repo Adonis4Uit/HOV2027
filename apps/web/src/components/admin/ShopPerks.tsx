@@ -1,10 +1,13 @@
 "use client";
 /** Admin › Venus Lab › Look, bag and club (ideas 34, 35, 36): the numbers; each one also has its switch (Options › Shop / Account). */
+import { eclipticLongitude } from "@hov/astro";
+import { SIGNS } from "@hov/astro/zodiac";
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
 import { NumInput } from "@/components/ui/NumInput";
 import { Link } from "@/i18n/navigation";
-import { BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "@/lib/perks";
+import { BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, feastCode, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg, SIGN_FEAST, type SignFeastCfg } from "@/lib/perks";
+import { saveSignFeast } from "@/lib/actions/admin";
 import { setSetting } from "@/lib/save-setting";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
@@ -21,10 +24,18 @@ const G = {
   pl: { h: "Podarowanie Venus Points", n: "Klientka może dać swoje punkty przyjaciółce prywatnym linkiem. Punktów powitalnych nigdy nie da się podarować; nieotwarty prezent wraca sam.", min: "Najmniejszy prezent", max: "Największy prezent", month: "Najwięcej w 30 dni", days: "Dni na otwarcie" },
 };
 
-export function ShopPerks({ look, bag, club, gifts }: { look: LookPrice; bag: BagMail; club: ClubGiftsCfg; gifts: PointGiftsCfg }) {
+const F = {
+  it: { h: "Sconto del segno del momento", n: "Nella pagina «{segno}, tocca a te» compare un codice che vale solo finché il Sole è in quel segno, una volta a persona. Il cambio di segno avviene da solo. I dodici codici si vedono in Codici sconto.", on: "Sconto acceso", pc: "Sconto %", now: "Codice di oggi", until: "Codici pronti fino al", again: "Dopo quella data premi di nuovo Salva.", page: "Apri la pagina", exists: "Esiste già un tuo codice con questo nome. Cambia la percentuale:" },
+  en: { h: "Discount of the sign of the moment", n: "The page “{sign}, it's your turn” shows a code that is good only while the Sun is in that sign, once per person. The sign changes by itself. The twelve codes are listed in Discount codes.", on: "Discount on", pc: "Discount %", now: "Today's code", until: "Codes ready until", again: "After that date press Save again.", page: "Open the page", exists: "You already have a code with this name. Change the percentage:" },
+  pl: { h: "Rabat znaku miesiąca", n: "Na stronie „{znak}, Twoja kolej” pojawia się kod ważny tylko wtedy, gdy Słońce jest w tym znaku, raz na osobę. Znak zmienia się sam. Dwanaście kodów widać w Kodach rabatowych.", on: "Rabat włączony", pc: "Rabat %", now: "Dzisiejszy kod", until: "Kody gotowe do", again: "Po tej dacie zapisz jeszcze raz.", page: "Otwórz stronę", exists: "Masz już kod o tej nazwie. Zmień procent:" },
+};
+const signToday = (d = new Date()) => SIGNS[Math.floor(eclipticLongitude("Sun", d) / 30) % 12]!;
+
+export function ShopPerks({ look, bag, club, gifts, feast }: { look: LookPrice; bag: BagMail; club: ClubGiftsCfg; gifts: PointGiftsCfg; feast: SignFeastCfg }) {
   const loc = useLocale(), t = L[(loc in L ? loc : "en") as keyof typeof L], toast = useToast(), [pending, start] = useTransition();
-  const [l, setL] = useState(look), [b, setB] = useState(bag), [c, setC] = useState(club), [g, setG] = useState(gifts), tg = G[(loc in G ? loc : "en") as keyof typeof G];
+  const [l, setL] = useState(look), [b, setB] = useState(bag), [c, setC] = useState(club), [g, setG] = useState(gifts), [fe, setFe] = useState(feast), tf = F[(loc in F ? loc : "en") as keyof typeof F], tg = G[(loc in G ? loc : "en") as keyof typeof G];
   const save = (key: string, v: unknown) => start(async () => { const r = await setSetting(key, v); r.ok ? toast(t.saved) : toast(r.error, "error"); });
+  const saveFeast = (v: SignFeastCfg) => start(async () => { const r = await saveSignFeast(v.on, v.percent); if (r.ok) { setFe({ ...v, until: r.until ?? "" }); toast(t.saved); } else toast(r.error.startsWith("exists") ? `${tf.exists} ${r.error.slice(8)}` : r.error, "error"); });
   const buttons = (key: string, v: unknown, reset: () => void) => (
     <div className="flex flex-wrap items-end gap-2">
       <button type="button" disabled={pending} className={btnPrimary} onClick={() => save(key, v)}>{t.save}</button>
@@ -59,6 +70,12 @@ export function ShopPerks({ look, bag, club, gifts }: { look: LookPrice; bag: Ba
         <section id="gift" className="scroll-mt-28 border-t border-black/[0.06] pt-8 lg:col-span-2 dark:border-white/10"><h3 className={head}>{tg.h}</h3><p className={note}>{tg.n}</p>
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">{([["min", 1, 1000], ["max", 1, 5000], ["month", 1, 20000], ["days", 1, 180]] as const).map(([k, lo, hi]) => <Field key={k} label={tg[k]}>{num(g[k], lo, hi, (x) => setG({ ...g, [k]: x }))}</Field>)}</div>
           <div className="mt-4">{buttons("point_gifts", normalizePointGifts(g), () => { setG(POINT_GIFTS); save("point_gifts", POINT_GIFTS); })}</div>
+        </section>
+        <section id="feast" className="scroll-mt-28 border-t border-black/[0.06] pt-8 lg:col-span-2 dark:border-white/10"><h3 className={head}>{tf.h}</h3><p className={note}>{tf.n}</p>
+          <label className="mt-4 flex min-h-11 w-fit cursor-pointer items-center gap-3 text-[15px]"><input type="checkbox" checked={fe.on} onChange={(e) => setFe({ ...fe, on: e.target.checked })} className="h-5 w-5 accent-[#C9A46A]" />{tf.on}</label>
+          <div className="mt-3 grid max-w-xs"><Field label={tf.pc}>{num(fe.percent, 1, 50, (percent) => setFe({ ...fe, percent }))}</Field></div>
+          {fe.on && fe.until && <p className={note}>{tf.now}: <strong>{feastCode(signToday(), fe.percent)}</strong>. {tf.until} {new Date(fe.until).toLocaleDateString(loc)}. {tf.again}</p>}
+          <div className="mt-4 flex flex-wrap items-center gap-2"><button type="button" disabled={pending} className={btnPrimary} onClick={() => saveFeast({ ...fe, percent: Math.max(1, fe.percent) })}>{t.save}</button><button type="button" disabled={pending} className={btnGhost} onClick={() => { setFe(SIGN_FEAST); saveFeast(SIGN_FEAST); }}>{t.reset}</button><Link href="/venus/feast" className="inline-flex min-h-11 items-center px-2 text-[15px] underline underline-offset-4">{tf.page}</Link></div>
         </section>
       </div>
     </Card>

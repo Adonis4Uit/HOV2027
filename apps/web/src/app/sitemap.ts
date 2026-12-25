@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("readings") && settings.features.liveReading !== false) paths.push({ p: "/live", prio: 0.5, freq: "monthly" });
   if (on("astrology")) {
     const f = settings.features;
+    for (const [k, p] of [["marsAnger", "mars"], ["mercuryWrites", "mercury"]] as const) if (f[k] !== false) paths.push(...SIGNS.map((s) => ({ p: `/astrology/${p}/${s}`, prio: 0.6, freq: "monthly" as const })));
     if (f.moonSign !== false) paths.push({ p: "/astrology/moon", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/astrology/moon/${s}`, prio: 0.6, freq: "monthly" as const })));
     for (const [k, p] of [["planetReturns", "returns"], ["tonightSky", "tonight"], ["jupiterYear", "jupiter"], ["chartRuler", "ruler"], ["emptyHouses", "empty-houses"], ["siderealVenus", "sidereal"], ["lilithChiron", "lilith"], ["chineseVenus", "chinese"], ["petChart", "pet"], ["starMap", "star-map"], ["birthFlower", "flower"]] as const) if (f[k] !== false) paths.push({ p: `/astrology/${p}`, prio: 0.6, freq: "monthly" });
   }
@@ -62,6 +63,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("numerology") && settings.features.numberDiary !== false) paths.push({ p: "/numerology/diary", prio: 0.6, freq: "monthly" });
   if (on("numerology") && settings.features.numbersCourse !== false) paths.push({ p: "/numerology/course", prio: 0.7, freq: "monthly" });
   if (on("venus")) for (const [k, p] of [["venusChapter", "chapter"], ["venusGoddesses", "goddesses"], ["seasonChange", "season"]] as const) if (settings.features[k] !== false) paths.push({ p: `/venus/${p}`, prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.signFeast !== false) paths.push({ p: "/venus/feast", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.venusMars !== false) paths.push({ p: "/venus/mars", prio: 0.7, freq: "monthly" });
+  if (on("astrology") && settings.features.lifeLine !== false) paths.push({ p: "/astrology/life-line", prio: 0.7, freq: "monthly" });
+  if (on("astrology") && settings.features.mercuryWrites !== false) paths.push({ p: "/astrology/mercury", prio: 0.7, freq: "monthly" });
+  if (on("astrology") && settings.features.marsAnger !== false) paths.push({ p: "/astrology/mars", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusUniform !== false) paths.push({ p: "/venus/uniform", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusWork !== false) paths.push({ p: "/venus/work", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusMother !== false) paths.push({ p: "/venus/mother", prio: 0.7, freq: "monthly" });

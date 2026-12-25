@@ -39,6 +39,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 /* Motion: entrance on load, reveal on scroll where supported, all off for reduced motion. */
 @keyframes hov-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes hov-deep { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+@keyframes hov-flag { from { transform: rotate(-3.5deg) skewX(2deg); } to { transform: rotate(3.5deg) skewX(-3deg); } }
 @keyframes hov-drift { to { transform: rotate(-360deg); } }
 @keyframes hov-pulse { 0%, 100% { opacity: .9; transform: scale(1); } 50% { opacity: .2; transform: scale(1.6); } }
 

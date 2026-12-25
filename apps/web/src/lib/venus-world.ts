@@ -35,6 +35,8 @@ export const VENUS_GROUPS: VenusGroup[] = [
       { href: "/wardrobe#sound", icon: "chart", label: l("Dźwięk żywiołu", "Sound of your element", "Il suono dell'elemento") },
       { href: "/wardrobe#light", icon: "sun", label: l("Światło dnia i wieczoru", "Day and evening light", "Luce di giorno e di sera") },
       { href: "/venus/season", icon: "check", label: l("Zmiana szafy z Wenus", "The change of season with Venus", "Il cambio di stagione con Venere") },
+      { href: "/venus/feast", icon: "gift", label: l("Święto znaku", "The feast of the sign", "La festa del segno") },
+      { href: "/venus/mars", icon: "heart", label: l("Wenus i Mars razem", "Venus and Mars together", "Venere e Marte insieme") },
       { href: "/venus/uniform", icon: "shop", label: l("Uniform Twojej Wenus", "The uniform of your Venus", "La divisa della tua Venere") },
       { href: "/venus/work", icon: "orders", label: l("Wenus w pracy", "Venus at work", "Venere al lavoro") },
       { href: "/venus/mother", icon: "heart", label: l("Wenus Twojej mamy", "Your mother's Venus", "La Venere di tua madre") },
