@@ -120,14 +120,14 @@ export async function SiteHeader({ shopEnabled = true, items, extra, locale, sec
                   {it.label}
                   <svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform duration-300 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg>
                 </Link>
-                <div className={cn("hov-hd-drop invisible absolute top-full left-1/2 z-[80] ", it.children.length > 6 ? "w-[34rem]" : "w-64", " -translate-x-1/2 translate-y-1 pt-7 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100")}>
-                  <ul role="menu" className={cn("border border-hairline bg-bg py-2 ", it.children.length > 6 && "grid grid-cols-2", " shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]")}>
+                <div className={cn("hov-hd-drop invisible absolute top-full z-[80] ", it.children.length > 6 ? "hov-hd-drop2 -left-6" : "left-1/2 -translate-x-1/2", " translate-y-1 pt-7 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[var(--hov-ease)] group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:translate-y-0 group-focus-within/sub:opacity-100")}>
+                  <ul role="menu" className={cn("border border-hairline bg-bg py-2 ", it.children.length > 6 && "grid grid-cols-2 gap-x-2 px-2", " shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)]")}>
                     {it.children.map((c) => (
                       <li key={c.href} role="none">
                         <Link href={c.href} role="menuitem" className="group/it flex items-center gap-3 px-4 py-3 text-[11px] tracking-[0.22em] text-muted uppercase transition-colors hover:bg-surface hover:text-ink">
                           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline text-gold transition-colors group-hover/it:border-gold"><NavIcon name={c.icon} url={c.iconUrl} className="h-4 w-4" /></span>
-                          {c.label}
-                          <Icon name="arrow" className="ml-auto h-3.5 w-3.5 opacity-0 transition-[opacity,transform] duration-300 group-hover/it:translate-x-1 group-hover/it:opacity-100" />
+                          <span className="min-w-0">{c.label}</span>
+                          <Icon name="arrow" className="ml-auto h-3.5 w-3.5 shrink-0 opacity-0 transition-[opacity,transform] duration-300 group-hover/it:translate-x-1 group-hover/it:opacity-100" />
                         </Link>
                       </li>
                     ))}

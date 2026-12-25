@@ -20,7 +20,7 @@ const T = {
     menu: "Voci del menu", font: "Carattere", size: "Grandezza", weight: "Spessore", tracking: "Spaziatura lettere", gap: "Distanza tra le voci", upper: "MAIUSCOLO", italic: "Corsivo", color: "Colore (vuoto = del tema)", hoverColor: "Colore al passaggio",
     hover: "Effetto al passaggio", hovers: { fade: "Sfuma", underline: "Linea da sinistra", grow: "Linea dal centro", gold: "Oro", lift: "Si alza", none: "Nessuno" },
     enter: "Animazione all'apertura", enters: { none: "Nessuna", fade: "Dissolvenza", drop: "Cade dall'alto", stagger: "Una dopo l'altra" },
-    drop: "Menu a tendina", dropW: "Larghezza", dropS: "Grandezza testo", dropI: "Icone nelle voci",
+    drop: "Menu a tendina", dropW: "Larghezza di una colonna", dropS: "Grandezza testo", dropI: "Icone nelle voci",
     logo: "Logo", logoH: "Altezza", logoLight: "Logo per tema chiaro", logoDark: "Logo per tema scuro e sfondi scuri", upload: "Carica", remove: "Togli (torna al logo originale)", logoHover: "Effetto sul logo", logoHovers: { fade: "Sfuma", glow: "Bagliore oro", tilt: "Si inclina", none: "Nessuno" },
     right: "Parte destra", aSize: "Grandezza testi", aGap: "Distanza tra gli elementi (computer)", aGapM: "Spazio tra le icone (telefono)", iconM: "Grandezza icone (telefono)", clearM: "Spazio libero accanto al logo (telefono)", avM: "Grandezza cerchio profilo (telefono)", spreadM: "Distribuisci le icone fino al bordo (telefono)", gGapM: "Spazio tra le icone senza accesso (telefono)", sLoc: "Lingue", sCur: "Valute", sTheme: "Pulsante tema",
     items: "Ogni singola voce", itemsLead: "Cambia solo la voce scelta; vuoto = come le altre.", hide: "Nascondi", same: "come le altre",
@@ -34,7 +34,7 @@ const T = {
     menu: "Menu entries", font: "Typeface", size: "Size", weight: "Weight", tracking: "Letter spacing", gap: "Space between entries", upper: "UPPER CASE", italic: "Italic", color: "Colour (empty = theme)", hoverColor: "Hover colour",
     hover: "Hover effect", hovers: { fade: "Fade", underline: "Line from the left", grow: "Line from the centre", gold: "Gold", lift: "Lift", none: "None" },
     enter: "Opening animation", enters: { none: "None", fade: "Fade in", drop: "Drop from above", stagger: "One after another" },
-    drop: "Drop-down menu", dropW: "Width", dropS: "Text size", dropI: "Icons in entries",
+    drop: "Drop-down menu", dropW: "Width of a column", dropS: "Text size", dropI: "Icons in entries",
     logo: "Logo", logoH: "Height", logoLight: "Logo for the light theme", logoDark: "Logo for the dark theme and dark backgrounds", upload: "Upload", remove: "Remove (back to the original logo)", logoHover: "Logo effect", logoHovers: { fade: "Fade", glow: "Gold glow", tilt: "Tilt", none: "None" },
     right: "Right side", aSize: "Text size", aGap: "Space between items (desktop)", aGapM: "Space between icons (phone)", iconM: "Icon size (phone)", clearM: "Free space beside the logo (phone)", avM: "Profile circle size (phone)", spreadM: "Spread the icons to the edge (phone)", gGapM: "Space between the icons when signed out (phone)", sLoc: "Languages", sCur: "Currencies", sTheme: "Theme button",
     items: "Each single entry", itemsLead: "Changes only that entry; empty = like the others.", hide: "Hide", same: "like the others",
@@ -48,7 +48,7 @@ const T = {
     menu: "Pozycje menu", font: "Krój pisma", size: "Rozmiar", weight: "Grubość", tracking: "Odstęp liter", gap: "Odstęp między pozycjami", upper: "WERSALIKI", italic: "Kursywa", color: "Kolor (puste = motyw)", hoverColor: "Kolor po najechaniu",
     hover: "Efekt po najechaniu", hovers: { fade: "Przygaszenie", underline: "Linia od lewej", grow: "Linia od środka", gold: "Złoto", lift: "Uniesienie", none: "Brak" },
     enter: "Animacja przy otwarciu", enters: { none: "Brak", fade: "Pojawienie", drop: "Spada z góry", stagger: "Jedna po drugiej" },
-    drop: "Menu rozwijane", dropW: "Szerokość", dropS: "Rozmiar tekstu", dropI: "Ikony w pozycjach",
+    drop: "Menu rozwijane", dropW: "Szerokość kolumny", dropS: "Rozmiar tekstu", dropI: "Ikony w pozycjach",
     logo: "Logo", logoH: "Wysokość", logoLight: "Logo dla jasnego motywu", logoDark: "Logo dla ciemnego motywu i ciemnego tła", upload: "Wgraj", remove: "Usuń (wraca oryginalne logo)", logoHover: "Efekt logo", logoHovers: { fade: "Przygaszenie", glow: "Złoty blask", tilt: "Przechylenie", none: "Brak" },
     right: "Prawa strona", aSize: "Rozmiar tekstów", aGap: "Odstęp między elementami (komputer)", aGapM: "Odstęp między ikonami (telefon)", iconM: "Rozmiar ikon (telefon)", clearM: "Wolne miejsce obok logo (telefon)", avM: "Rozmiar kółka profilu (telefon)", spreadM: "Rozłóż ikony do krawędzi (telefon)", gGapM: "Odstęp między ikonami bez logowania (telefon)", sLoc: "Języki", sCur: "Waluty", sTheme: "Przycisk motywu",
     items: "Każda pozycja osobno", itemsLead: "Zmienia tylko tę pozycję; puste = jak pozostałe.", hide: "Ukryj", same: "jak pozostałe",
@@ -199,7 +199,7 @@ export function HeaderLookEditor({ initial, items, locale }: { initial: HeaderSt
         </Card>
 
         <Card title={t.drop}>
-          <div className="grid gap-5 sm:grid-cols-2">{N({ k: "dropWidth", label: t.dropW, min: 180, max: 420 })}{N({ k: "dropSize", label: t.dropS, min: 8, max: 18, step: 0.5 })}</div>
+          <div className="grid gap-5 sm:grid-cols-2">{N({ k: "dropWidth", label: t.dropW, min: 300, max: 420 })}{N({ k: "dropSize", label: t.dropS, min: 8, max: 18, step: 0.5 })}</div>
           <div className="mt-4">{B({ k: "dropIcons", label: t.dropI })}</div>
         </Card>
 

@@ -110,7 +110,7 @@ export const HEADER_DEFAULT: HeaderStyle = {
   hoverColor: "",
   hover: "underline",
   enter: "none",
-  dropWidth: 256,
+  dropWidth: 300,
   dropSize: 10,
   dropIcons: true,
   logoH: 40,
@@ -212,7 +212,7 @@ export function normalizeHeader(v: unknown): HeaderStyle {
     hoverColor: colour(d.hoverColor),
     hover: one(d.hover, ["fade", "underline", "grow", "gold", "lift", "none"] as const, D.hover),
     enter: one(d.enter, ["none", "fade", "drop", "stagger"] as const, D.enter),
-    dropWidth: num(d.dropWidth, D.dropWidth, 180, 420),
+    dropWidth: num(d.dropWidth, D.dropWidth, 300, 420),
     dropSize: num(d.dropSize, D.dropSize, 8, 18),
     dropIcons: bool(d.dropIcons, D.dropIcons),
     logoH: num(d.logoH, D.logoH, 16, 90),
@@ -283,7 +283,8 @@ export function headerCss(s: HeaderStyle): string {
     css.push(`@keyframes hov-hd-in{${kf}}.hov-hd-link{animation:hov-hd-in .7s both var(--hov-ease,ease);animation-delay:${s.enter === "stagger" ? "calc(var(--i,0) * 70ms)" : "0ms"}}html[data-calm] .hov-hd-link{animation:none}`);
   }
   // Sub-menu panel.
-  css.push(`.hov-hd-drop{width:${s.dropWidth}px}.hov-hd-drop a{font-family:${f};font-size:${s.dropSize}px}`);
+  // The width is that of one column; a long menu has two of them, each wide enough for a whole name on one line.
+  css.push(`.hov-hd-drop{width:${Math.max(300, s.dropWidth)}px}.hov-hd-drop2{width:${Math.max(300, s.dropWidth) * 2 + 26}px;max-width:calc(100vw - 3rem)}.hov-hd-drop a{font-family:${f};font-size:${s.dropSize}px;letter-spacing:.06em;line-height:1.35}`);
   if (!s.dropIcons) css.push(`.hov-hd-drop a>span:first-child{display:none}`);
   // Per-entry overrides.
   for (const [href, it] of Object.entries(s.items)) {
