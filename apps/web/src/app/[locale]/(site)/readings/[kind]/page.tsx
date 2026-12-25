@@ -1,5 +1,6 @@
 import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
+import { Price } from "@/components/shop/Price";
 import { eurOf } from "@/lib/money";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -51,7 +52,7 @@ export default async function ReadingDetail({ params }: { params: Promise<{ loca
         lead={d(`k.${kind}.lead`)}
         className="mb-16"
       >
-        <a href="#order" className={heroBtn}><Icon name="reading" className="h-4 w-4" /> {d("orderNow")} · {money[`${kind}-PLN`]}</a>
+        <a href="#order" className={heroBtn}><Icon name="reading" className="h-4 w-4" /> {d("orderNow")} · <Price pln={s.readingPrices[kind].PLN} eur={eurOf(s.readingPrices[kind].PLN, s.readingPrices[kind].EURfix, s.fx.eur_pln)} /></a>
         <Link href="/readings" className={heroBtnGhost}>← {d("back")}</Link>
       </PageHero>
 
@@ -127,7 +128,7 @@ export default async function ReadingDetail({ params }: { params: Promise<{ loca
               </span>
               <span className="flex items-baseline justify-between gap-3 p-5">
                 <span className="font-display text-xl">{t(`kinds.${k}.title`)}</span>
-                <span className="font-mono text-sm">{money[`${k}-PLN`]}</span>
+                <span className="font-mono text-sm"><Price pln={s.readingPrices[k].PLN} eur={eurOf(s.readingPrices[k].PLN, s.readingPrices[k].EURfix, s.fx.eur_pln)} /></span>
               </span>
             </Link>
           ))}

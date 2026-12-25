@@ -11,7 +11,7 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { categoryLabel, getCategories } from "@/lib/categories";
 import { available, listProducts, type Product } from "@/lib/catalog";
-import { priceFormatter, signNames } from "@/lib/i18n-helpers";
+import { signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { getSettings } from "@/lib/settings";
 
@@ -32,7 +32,6 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
   const [t, ts, { signs }, all, cats] = await Promise.all([getTranslations("Compare"), getTranslations("Shop"), signNames(), listProducts(locale), getCategories()]);
   const pool = await available(locale);
   const A = all.find((p) => p.slug === a) ?? null, B = all.find((p) => p.slug === b) ?? null, C = all.find((p) => p.slug === c) ?? null;
-  const price = priceFormatter(locale);
   const pair = C ? [A, B, C] : [A, B], three = pair.length === 3;
   /** The words of a row, to know where the pieces differ. */
   const raw: ((p: Product) => string)[] = [(p) => String(p.price), (p) => p.category, (p) => p.maker ?? "", (p) => `${p.era}${p.year ?? ""}`, (p) => p.origin ?? "", (p) => p.size ?? "", (p) => p.fabric ?? "", (p) => p.color ?? "", (p) => p.condition ?? "", (p) => String(p.flaws?.length ?? 0), (p) => p.measurements ?? "", (p) => p.venus.join()];
@@ -54,7 +53,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
   const select = (name: "a" | "b" | "c", value: string | undefined) => (
     <select name={name} defaultValue={value ?? ""} className="h-12 w-full min-w-0 rounded-full border border-hairline bg-bg px-4 text-[16px]" aria-label={t("pickN", { n: name === "a" ? 1 : name === "b" ? 2 : 3 })}>
       <option value="">{name === "c" ? t("third") : t("choose")}</option>
-      {pool.map((p) => <option key={p.slug} value={p.slug}>{p.title}{p.maker ? ` · ${p.maker}` : ""} · {price.format(p.price)}</option>)}
+      {pool.map((p) => <option key={p.slug} value={p.slug}>{p.title}{p.maker ? ` · ${p.maker}` : ""}</option>)}
     </select>
   );
   return (

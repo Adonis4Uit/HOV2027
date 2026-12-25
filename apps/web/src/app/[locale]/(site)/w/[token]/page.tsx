@@ -1,3 +1,5 @@
+import { Price } from "@/components/shop/Price";
+import { eurOf } from "@/lib/money";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -6,7 +8,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ExtrasHead } from "@/components/extras/ExtrasHead";
 import { Link } from "@/i18n/navigation";
 import { pieceNames } from "@/lib/catalog";
-import { priceFormatter } from "@/lib/i18n-helpers";
 import { getSettings } from "@/lib/settings";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -19,14 +20,14 @@ type Item = { slug: string; title: string; price: number; image: string | null; 
 export default async function SharedWishlist({ params }: { params: Promise<{ locale: string; token: string }> }) {
   const { locale, token } = await params;
   setRequestLocale(locale);
-  if (!(await getSettings()).features.wishlistShare || !/^[0-9a-f]{12,40}$/.test(token)) notFound();
+  const s = await getSettings();
+  if (!s.features.wishlistShare || !/^[0-9a-f]{12,40}$/.test(token)) notFound();
   const { data } = await createPublicClient().rpc("shared_wishlist", { p_token: token });
   const w = data as { name: string; items: Item[] } | null;
   if (!w) notFound();
   const names = await pieceNames(locale);
   w.items = w.items.map((i) => ({ ...i, title: names.of(i.slug, i.title) }));
   const t = await getTranslations("Extras.wishShare");
-  const fmt = priceFormatter(locale);
   return (
     <div className="pb-24">
       <ExtrasHead icon="gift" kicker={t("pageKicker")} title={w.name ? t("pageTitle", { name: w.name }) : t("pageTitleAnon")} lead={t("pageLead")} />
@@ -39,7 +40,7 @@ export default async function SharedWishlist({ params }: { params: Promise<{ loc
               {p.status !== "available" && <span className="absolute top-3 left-3 bg-bg/90 px-3 py-1 text-[11px] tracking-[0.16em] uppercase">{t(p.status === "sold" ? "sold" : "reserved")}</span>}
             </div>
             <h2 className="mt-3 font-display text-xl leading-tight">{p.title}</h2>
-            <p className="mt-1 font-mono text-sm">{fmt.format(Number(p.price))}{p.year ? <span className="text-muted"> · {p.year}</span> : null}</p>
+            <p className="mt-1 font-mono text-sm"><Price pln={Number(p.price)} eur={eurOf(Number(p.price), null, s.fx.eur_pln)} />{p.year ? <span className="text-muted"> · {p.year}</span> : null}</p>
           </Link>
         ))}
       </section>

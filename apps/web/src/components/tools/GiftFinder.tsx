@@ -1,7 +1,8 @@
 "use client";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { formatMoney, useBag } from "@/components/bag/BagProvider";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
@@ -9,14 +10,16 @@ import { cn } from "@/lib/cn";
 import { Matches, type ToolProducts } from "./ToolsShared";
 
 const WHO = ["partner", "friend", "mother", "sister", "me"] as const;
-const BUDGETS = [500, 1000, 2000, 4000, null] as const;
+/** Budgets in złoty and in euro, step by step (null: any). */
+const BUDGETS = { PLN: [500, 1000, 2000, 4000, null], EUR: [120, 250, 500, 1000, null] } as const;
 
 /** Gift finder: the recipient's birth date gives their Venus; pieces for it within a budget. */
 export function GiftFinder({ data, archetypes, names }: { data: ToolProducts; archetypes: Record<string, string>; names: Record<string, string> }) {
   const t = useTranslations("Gifts");
   const [who, setWho] = useState<(typeof WHO)[number]>("partner");
   const [date, setDate] = useState("");
-  const [budget, setBudget] = useState<number | null>(2000);
+  const [step, setStep] = useState(2), { currency, eurRate } = useBag(), locale = useLocale(), steps = BUDGETS[currency];
+  const cap = steps[step] ?? null, budget = cap == null ? null : currency === "EUR" ? Math.round(cap * eurRate) : cap; // the pieces are compared in złoty
   const [sign, setSign] = useState<Sign | null>(null);
   const [busy, setBusy] = useState(false);
   // Charts the member saved for other people (Profile › Saved charts): one tap fills the date and the Venus.
@@ -67,8 +70,8 @@ export function GiftFinder({ data, archetypes, names }: { data: ToolProducts; ar
           <div>
             <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("budget")}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {BUDGETS.map((b) => (
-                <button key={String(b)} type="button" onClick={() => setBudget(b)} className={cn("h-10 border px-3 font-mono text-xs transition-colors", budget === b ? "border-gold bg-gold/15" : "border-hairline hover:border-ink")}>{b == null ? t("any") : `≤ ${b} zł`}</button>
+              {steps.map((b, i) => (
+                <button key={i} type="button" aria-pressed={step === i} onClick={() => setStep(i)} className={cn("h-10 border px-3 font-mono text-xs transition-colors", step === i ? "border-gold bg-gold/15" : "border-hairline hover:border-ink")}>{b == null ? t("any") : `≤ ${formatMoney(b, currency, locale)}`}</button>
               ))}
             </div>
           </div>

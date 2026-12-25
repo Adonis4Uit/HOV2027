@@ -13,9 +13,11 @@ import { usePieceNames } from "@/lib/piece-names";
 import { PALETTES } from "@/lib/style";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { AffinityRank, BirthdayVideoButton } from "./PassportExtras";
+import { useBag } from "@/components/bag/BagProvider";
+import { Price } from "@/components/shop/Price";
 import { TiltCard } from "@/components/ui/TiltCard";
 
-type Piece = { slug: string; title: string; images: string[] | null; price: number; venus: string[] | null };
+type Piece = { slug: string; title: string; images: string[] | null; price: number; price_eur: number | null; venus: string[] | null };
 const GLYPH: Record<string, string> = { aries: "♈", taurus: "♉", gemini: "♊", cancer: "♋", leo: "♌", virgo: "♍", libra: "♎", scorpio: "♏", sagittarius: "♐", capricorn: "♑", aquarius: "♒", pisces: "♓" };
 const TONES = [
   { k: "plum", bg: "#0C0B0D", glow: "rgba(122,46,82,0.6)", line: "#C9A46A" },
@@ -26,7 +28,7 @@ const TONES = [
 /** Compare two passports, send one as a gift postcard, and see whose birthday is near (with the sky for them today). */
 export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale }: { cards: PassportCard[]; signs: Record<string, string>; signsIn: Record<string, string>; emblems: Record<string, string>; moonSign: Sign; locale: string }) {
   const t = useTranslations("PassportTools");
-  const tc = useTranslations("VenusCompat");
+  const tc = useTranslations("VenusCompat"), { eurRate } = useBag();
   const ty = useTranslations("YourDay");
   const ts = useTranslations("Style");
   const withVenus = cards.filter((c) => isSign(c.venus));
@@ -46,7 +48,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
     setPieces(null);
     supabaseBrowser()
       .from("products")
-      .select("slug, title, images, price, venus")
+      .select("slug, title, images, price, price_eur, venus")
       .eq("status", "available")
       .overlaps("venus", [va, vb])
       .limit(24)
@@ -126,7 +128,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
                             {both && <span className="absolute top-2 left-2 rounded-full bg-[#C9A46A] px-2 py-0.5 text-[10px] tracking-[0.09em] text-[#0C0B0D] uppercase">{t("both")}</span>}
                           </span>
                           <span className="mt-2 block truncate text-[13px]">{names?.[p.slug]?.[0] ?? p.title}</span>
-                          <span className="block font-mono text-[11px] text-[#EDE6DA]/55">{Math.round(p.price)} zł</span>
+                          <span className="block font-mono text-[11px] text-[#EDE6DA]/55"><Price pln={p.price} eur={p.price_eur ?? Math.round(p.price / eurRate)} /></span>
                         </Link>
                       </li>
                     );
