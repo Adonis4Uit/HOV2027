@@ -127,7 +127,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
                 <Link href={`/salon/t/${th.id}`} className="group flex items-center gap-4 py-4 transition-colors hover:bg-surface md:px-3">
                   <Avatar src={th.author?.avatar_url} name={th.author?.display_name ?? "?"} size={40} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-display text-xl group-hover:text-gold">{th.pinned && "📌 "}{th.title}</span>
+                    <span className="block truncate font-display text-xl group-hover:text-gold">{th.pinned && <Icon name="star" className="mr-2 inline h-4 w-4 align-baseline text-gold" />}{th.title}</span>
                     <span className="block truncate text-[11px] text-muted">{th.author?.display_name} · {tx(categories.find((c) => c.id === th.category_id)?.name, locale)} · {fmt.relativeTime(new Date(th.last_post_at))}</span>
                   </span>
                   <span className="shrink-0 rounded-full border border-hairline px-3 py-1 font-mono text-[11px]">{th.reply_count}</span>

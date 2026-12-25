@@ -27,7 +27,7 @@ export function VenusYear({ year, days, today, months, pearls, colours, labels: 
   if (!n) return null;
   const c = pearls[cur]!;
   // Position on the ring: angle 0 = in front. y is flattened by the tilt, size and light follow the depth.
-  const pos = (deg: number, r: number) => { const a = ((deg + rot) * Math.PI) / 180; const z = Math.cos(a); return { x: Math.sin(a) * r, y: z * r * 0.36, z, s: 0.62 + (z + 1) * 0.24 }; };
+  const pos = (deg: number, r: number) => { const a = ((deg + rot) * Math.PI) / 180; const q = (n: number) => Math.round(n * 1000) / 1000, z = q(Math.cos(a)); return { x: q(Math.sin(a) * r), y: q(z * r * 0.36), z, s: q(0.62 + (z + 1) * 0.24) }; };
   const trans = anim ? "transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s" : "none";
   return (
     <section className={cn("relative overflow-hidden rounded-[28px] bg-[#0F0A14] text-[#EDE6DA]", className)} aria-label={t.title}>

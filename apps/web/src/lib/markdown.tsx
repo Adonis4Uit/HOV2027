@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { Fragment, type ReactNode } from "react";
+import { Link } from "@/i18n/navigation";
 
 /**
  * A small, safe Markdown subset for the Journal and text pages. It builds React elements,
@@ -26,8 +27,11 @@ function inline(text: string, key: string): ReactNode[] {
     else if (m[4] && m[5]) {
       const href = m[5];
       const safe = /^(https?:\/\/|\/|mailto:)/.test(href) ? href : "#";
+      const cls = "underline decoration-gold underline-offset-4 hover:text-gold";
+      // A page of the house keeps the language of the reader; files and services have no language.
+      if (safe.startsWith("/") && !/^\/(\/|(api|files|gen|feeds|pl|en|it)(\/|$))/.test(safe)) { out.push(<Link key={k} href={safe} className={cls}>{m[4]}</Link>); last = m.index + m[0].length; continue; }
       out.push(
-        <a key={k} href={safe} className="underline decoration-gold underline-offset-4 hover:text-gold" {...(safe.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        <a key={k} href={safe} className={cls} {...(safe.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           {m[4]}
         </a>,
       );

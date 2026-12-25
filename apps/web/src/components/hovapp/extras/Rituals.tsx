@@ -2,6 +2,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -49,7 +50,7 @@ export function Rituals({ events: all, signs }: { events: MoonEvent[]; signs: Re
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           {events.map((x, i) => (
             <button key={x.at} type="button" onClick={() => setPick(i)} className={cn("shrink-0 rounded-2xl border px-4 py-3 text-left transition-colors", i === pick ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/12" : "border-white/12")}>
-              <span className="block text-2xl leading-none">{x.kind === "new" ? "🌑" : "🌕"}</span>
+              <MoonGlyph angle={x.kind === "new" ? 0 : 180} className="block h-7 w-7" />
               <span className="mt-1 block text-[10px] tracking-[0.18em] uppercase">{t(x.kind)}</span>
               <span className="block text-xs opacity-70">{new Date(x.at).toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "Europe/Warsaw" })}</span>
             </button>

@@ -23,5 +23,7 @@ if (!env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY && process.cwd().includes("/hbuilds/
   }
 }
 console.log(`next-build: action key ${env.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY ? "lasting" : "of this build"}`);
-const r = spawnSync("next", ["build"], { stdio: "inherit", env, shell: process.platform === "win32" });
+// On the hosting the build steps aside for the live site («nice»): the visitors come first.
+const gentle = process.cwd().includes("/hbuilds/") && existsSync("/usr/bin/nice");
+const r = spawnSync(gentle ? "/usr/bin/nice" : "next", gentle ? ["-n", "15", "next", "build"] : ["build"], { stdio: "inherit", env, shell: process.platform === "win32" });
 process.exit(r.status ?? 1);

@@ -32,6 +32,7 @@ import { atPlace, normalizePlaceOff, type PlaceId, type PlaceOff } from "@/lib/p
 import { EXTRAS_DEFAULT, normalizeExtras, type ExtrasSettings } from "@/lib/extras";
 import { TAB_SETS, type TabSet } from "@/components/icons/TabIcons";
 import { LAB_DEFAULT, normalizeLab, type LabSettings } from "./lab";
+import { DEEP_DEFAULT, normalizeDeep, type DeepSettings } from "./ai-prompts";
 import { GEN_DEFAULT, normalizeGen, type GenSettings } from "./gen";
 import { normalizeVision, VISION_DEFAULT, type VisionSettings } from "./vision-settings";
 import { AI_DEFAULT, normalizeAi, type AiSettings } from "./ai-settings";
@@ -175,6 +176,7 @@ export type SiteSettings = {
   ai: AiSettings;
   /** AI generators: reports the AI writes on demand, free or paid (Admin › AI › Generators). */
   gen: GenSettings;
+  deep: DeepSettings;
   lab: LabSettings;
   plus: VenusPlus;
   podcast: Podcast;
@@ -265,6 +267,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   vision: VISION_DEFAULT,
   ai: AI_DEFAULT,
   gen: GEN_DEFAULT,
+  deep: DEEP_DEFAULT,
   lab: LAB_DEFAULT,
   plus: PLUS_DEFAULT,
   podcast: PODCAST_DEFAULT,
@@ -371,6 +374,8 @@ async function readSettings(): Promise<SiteSettings> {
       vision: normalizeVision(m.vision),
       ai: normalizeAi(m.ai),
       gen: normalizeGen(m.ai_gen),
+      /** Deep readings: prompts, models, limits (Admin › AI › Deep readings). Never passed to public pages. */
+      deep: normalizeDeep(m.ai_deep),
       lab: normalizeLab(m.lab),
       plus: normalizePlus(m.venus_plus),
       podcast: normalizePodcast(m.podcast),

@@ -19,6 +19,7 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { venusGuide, venusIn } from "../_shared/guide.ts";
 import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { allowedInput, fixModel, modelChain, normalizePolicy, productPolicy, styleRules, type GenPolicy } from "../../../apps/web/src/lib/gen-policy.ts";
+import { explainSystem, fillReport, normalizeReportPrompts } from "../../../apps/web/src/lib/ai-prompts.ts";
 import { cleanReport, fixElision, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 // The default products (the same file the site uses); what the house saved in `ai_gen` goes on top.
 import DEF from "../../../apps/web/src/lib/gen-defaults.json" with { type: "json" };
@@ -59,23 +60,28 @@ async function cfg() {
     db.from("site_settings").select("value").eq("key", "ai").maybeSingle(),
     db.from("site_settings").select("value").eq("key", "ai_gen").maybeSingle(),
   ]);
-  return { ai: (a?.value ?? {}) as { on?: boolean; models?: Record<string, string[]>; off?: string[]; subs?: Sub[]; brain?: { on?: boolean; knowledge?: string } }, gen: (g?.value ?? {}) as { on?: boolean; products?: Record<string, Product>; policy?: Partial<GenPolicy>; recovery?: Partial<Recovery>; look?: { explain?: boolean; explainModel?: string } } };
+  return { ai: (a?.value ?? {}) as { on?: boolean; models?: Record<string, string[]>; off?: string[]; subs?: Sub[]; brain?: { on?: boolean; knowledge?: string } }, gen: (g?.value ?? {}) as { on?: boolean; prompts?: unknown; products?: Record<string, Product>; policy?: Partial<GenPolicy>; recovery?: Partial<Recovery>; look?: { explain?: boolean; explainModel?: string } } };
 }
 
 const t = (x: L | undefined, lang: string) => (x ? (x as Record<string, string>)[lang] || x.en || x.pl || "" : "");
 
-function prompts(p: Product, o: Pick<Order, "lang" | "input" | "voice" | "gift">, know: string, pol: GenPolicy = normalizePolicy({})) {
+function prompts(p: Product, o: Pick<Order, "lang" | "input" | "voice" | "gift">, know: string, pol: GenPolicy = normalizePolicy({}), texts?: unknown) {
   const lang = LANG[o.lang] ?? "Polish";
   const w0 = Array.isArray(p.words) ? p.words : [1500, 2500];
   const words = [Math.round((w0[0] * pol.length) / 100), Math.round((w0[1] * pol.length) / 100)];
   const sections = String(p.sections ?? "").split("\n").map((s) => s.trim()).filter(Boolean);
   const gift = pol.know.gift && o.gift && (o.gift.to || o.gift.message) ? `\nThis report is a gift${o.gift.to ? ` for ${String(o.gift.to).slice(0, 60)}` : ""}${o.gift.from ? ` from ${String(o.gift.from).slice(0, 60)}` : ""}. Start with one short warm line of dedication${o.gift.message ? ` that includes this message: "${String(o.gift.message).slice(0, 300)}"` : ""}, then write the report to the person it is for.` : "";
-  const base = `You are the senior astrologer, numerologist and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise reports for its clients. Write in ${lang}, addressing the person as "you". ${VOICE[o.voice] ?? VOICE.f}${VOICE2[String(o.input?.voice2 ?? "")] ? ` ${VOICE2[String(o.input.voice2)]!.replace("{name}", String(o.input.name2 || "the other person"))}` : ""} Use only the data given: never invent numbers, dates or placements; if a number is given, explain it, do not recompute it. Where the data is thin, say what it suggests, not more. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text: each section starts with a line "## Title" (titles in ${lang}).`;
-  const system = (p.system?.trim() ? p.system.trim() : base) + know + "\n" + styleRules(pol, lang);
   const fields: Record<string, unknown> = {};
   const seen = allowedInput(pol, o.input);
   for (const f of p.fields ?? []) if (seen[f.k] != null && seen[f.k] !== "") fields[t(f.l, "en") || f.k] = seen[f.k];
-  const prompt = `Write ${p.brief || "a personal report"}\n${sections.length ? `Sections, in this order (translate the titles): ${sections.join(" | ")}\n` : ""}Length: ${words[0]}–${words[1]} words.${gift}\nThe person: ${JSON.stringify(fields).slice(0, 3000)}\nThe numbers (already computed, explain them): ${JSON.stringify(o.input.calc ?? {}).slice(0, 7000)}`;
+  // The two texts are in lib/ai-prompts.ts and can be changed in Admin › Reports › AI rules › Prompts (ai_gen.prompts).
+  const v2 = VOICE2[String(o.input?.voice2 ?? "")];
+  const f = fillReport(normalizeReportPrompts(texts), p.system ?? "", {
+    language: lang, voice: `${VOICE[o.voice] ?? VOICE.f}${v2 ? ` ${v2.replace("{name}", String(o.input.name2 || "the other person"))}` : ""}`, brief: p.brief || "a personal report",
+    sections: sections.length ? `Sections, in this order (translate the titles): ${sections.join(" | ")}\n` : "", min: String(words[0]), max: String(words[1]), gift,
+    person: JSON.stringify(fields).slice(0, 3000), numbers: JSON.stringify(o.input.calc ?? {}).slice(0, 7000),
+  });
+  const system = f.system + know + "\n" + styleRules(pol, lang), prompt = f.ask;
   return { system, prompt };
 }
 
@@ -106,13 +112,13 @@ function ev(orderId: string | null, job: string, level: "info" | "ok" | "warn" |
 
 type WriteOut = { ok: true; text: string; model: string; ms: number; cost: number | null; tried: string[] } | { ok: false; error: string; timeUp?: boolean; next?: number; tried?: string[] };
 
-async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string, housePol?: Partial<GenPolicy>, job?: { id: string; from: number; deadline: number; first?: number; modelWait?: number }) {
+async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | "voice" | "gift">, who: string, uid: string | null, ai: Awaited<ReturnType<typeof cfg>>["ai"], only?: string, housePol?: Partial<GenPolicy>, job?: { id: string; from: number; deadline: number; first?: number; modelWait?: number }, texts?: unknown) {
   const pol = productPolicy(normalizePolicy(housePol ?? {}), p.policy);
   const know = pol.know.house && ai.brain?.on !== false && ai.brain?.knowledge?.trim() ? `\nAbout the house:\n${ai.brain.knowledge.trim().slice(0, 2000)}` : "";
   // Colours and fabrics of the person's Venus sign, as set in the dashboard.
   const vs = pol.know.house ? venusIn(o.input) : null;
   const guide = vs ? await venusGuide(vs) : "";
-  const { system, prompt } = prompts(p, o, know + guide, pol);
+  const { system, prompt } = prompts(p, o, know + guide, pol, texts);
   const off = Array.isArray(ai.off) ? ai.off.map(String) : [];
   const own = Array.isArray(p.models) ? p.models.filter(Boolean).map(fixModel) : [];
   const house = Array.isArray(ai.models?.write) ? ai.models!.write.map(fixModel) : [];
@@ -316,7 +322,7 @@ async function run(o: Order, p: Product, ai: Awaited<ReturnType<typeof cfg>>["ai
   const name = String(o.gift?.to || o.input.name || o.input.brand || o.input.surname || "").slice(0, 60);
   const title = `${t(p.title, o.lang) || o.product}${name ? ` · ${name}` : ""}`;
   await ev(o.id, jkind, "info", "start", { msg: `writer ${o.tries} · pass ${o.rounds + 1}/${rec.rounds} · from model ${o.chain_pos + 1}${opt.reason ? ` · ${opt.reason}` : ""}${opt.only ? ` · only ${opt.only}` : ""}`, detail: { budget: rec.budget, lang: o.lang, test: o.is_test } });
-  const r = await write(p, o.product, o, o.user_id ? `u:${o.user_id}` : "gen", o.user_id, ai, opt.only, gen.policy, { id: o.id, from: opt.only ? 0 : o.chain_pos, deadline, first: rec.first, modelWait: rec.modelWait }) as WriteOut;
+  const r = await write(p, o.product, o, o.user_id ? `u:${o.user_id}` : "gen", o.user_id, ai, opt.only, gen.policy, { id: o.id, from: opt.only ? 0 : o.chain_pos, deadline, first: rec.first, modelWait: rec.modelWait }, gen.prompts) as WriteOut;
   const now = new Date().toISOString();
   if (r.ok) {
     await db.from("gen_orders").update({ status: "ready", title, body: r.text, model: r.model, error: null, ready_at: now, updated_at: now, next_at: null, cur_model: null, chain_pos: 0, refund_due: false, body_ai: null, edited_at: null, resolved_at: o.alerted_at || o.warned_at ? now : null }).eq("id", o.id);
@@ -463,7 +469,7 @@ Deno.serve(async (req) => {
     const lang = ["pl", "en", "it"].includes(String(body.lang)) ? String(body.lang) : "pl";
     const o = { lang, input: (body.input ?? {}) as Record<string, unknown>, voice: String(body.voice ?? "f"), gift: (body.gift ?? null) as Record<string, string> | null };
     const housePol = body.policy && typeof body.policy === "object" ? (body.policy as Partial<GenPolicy>) : gen.policy;
-    if (body.show) return json({ ok: true, ...prompts(p, o, "", productPolicy(normalizePolicy(housePol ?? {}), p.policy)) });
+    if (body.show) return json({ ok: true, ...prompts(p, o, "", productPolicy(normalizePolicy(housePol ?? {}), p.policy), body.prompts ?? gen.prompts) });
     if (body.chain) {
       const pol = productPolicy(normalizePolicy(housePol ?? {}), p.policy);
       const subs = Array.isArray(ai.subs) ? ai.subs : [];
@@ -474,7 +480,7 @@ Deno.serve(async (req) => {
       const chain = modelChain(pol, { product: own, house, fallback: WRITE }, (m) => bill.get(m) !== "paid", Array.isArray(ai.off) ? ai.off.map(String) : [], (m) => (bill.get(m) === "free" ? 0 : bill.get(m) === "sub" ? 1 : 2));
       return json({ ok: true, chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })) });
     }
-    const r = await write(p, key || "test", o, `u:${uid}`, uid, ai, body.model ? String(body.model) : undefined, housePol);
+    const r = await write(p, key || "test", o, `u:${uid}`, uid, ai, body.model ? String(body.model) : undefined, housePol, undefined, body.prompts ?? gen.prompts);
     return json(r);
   }
 
@@ -510,7 +516,7 @@ Deno.serve(async (req) => {
     for (const model of chain.slice(0, 4)) {
       const t0 = Date.now();
       try {
-        const sys = `You explain astrology, numerology and tarot in very simple words, warm and kind, for someone who knows nothing about it. Write in ${LANG[lang]} only. 5 to 9 sentences in two short paragraphs, no titles, no lists, no jargon (or explain each term in a few words): first what this part says in everyday words, then what it means for the person's daily life and one practical tip for style. Keep to what the text says; add no new predictions.`;
+        const sys = explainSystem(gen.prompts, LANG[lang] ?? "Polish");
         // Thinking models spend part of max_tokens on their reasoning: plenty of room, little thinking; an answer cut at
         // the limit (or not ending a sentence) is never shown, the next model tries.
         let r = await chat(model, { messages: [{ role: "system", content: sys }, { role: "user", content: part }], temperature: 0.5, max_tokens: 6000 }, 40, "nano", Date.now() + 60_000, undefined, { src: "hov-gen", kind: `gen:${o.product}:explain`, uid: o.user_id, order: o.id });

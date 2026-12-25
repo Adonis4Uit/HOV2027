@@ -24,9 +24,9 @@ type Lang = "pl" | "en" | "it";
  *  next writer starts at once; etaMin/etaMax = the minutes the buyer reads while the report is written. */
 export type Recovery = { rounds: number; backoff: number[]; budget: number; warnUser: number; alertAdmin: number; autoRefund: boolean; adminEmails: string; mailUser: boolean; first: number; modelWait: number; chainNow: boolean; etaMin: number; etaMax: number };
 export const RECOVERY_DEFAULT: Recovery = { rounds: 4, backoff: [2, 10, 30, 60], budget: 130, warnUser: 1, alertAdmin: 1, autoRefund: true, adminEmails: "", mailUser: true, first: 25, modelWait: 120, chainNow: true, etaMin: 3, etaMax: 10 };
-type Ev = { id: number; at: string; order_id: string | null; job: string; level: "info" | "ok" | "warn" | "error"; step: string; model: string | null; ms: number | null; msg: string | null; detail: Record<string, unknown> | null };
+export type Ev = { id: number; at: string; order_id: string | null; job: string; level: "info" | "ok" | "warn" | "error"; step: string; model: string | null; ms: number | null; msg: string | null; detail: Record<string, unknown> | null };
 
-const TX = {
+export const TX = {
   it: {
     d: { created: "Creato", paid: "Pagato", ready: "Pronto", took: "Durata", chars: "Caratteri", lang: "Lingua", pay: "Pagamento", noLog: "Ancora nessuna riga nel terminale (i report scritti prima del 20/12 non ne hanno; si riempie a ogni nuova scrittura).", info: "Info", infoT: "Info e terminale", strip: "{n} report con problemi: bloccati, in nuovo tentativo o non riusciti. Tocca per vederli." },
     title: "Problemi e stalli", lead: "Report e lavori dell’IA bloccati, in attesa di un nuovo tentativo, non riusciti o da rimborsare. L’app riprova da sola secondo le regole sotto; qui vedi tutto quello che è successo e puoi intervenire.",
@@ -221,7 +221,7 @@ export function GenProblems({ g, onProduct, onRules, recovery, onRecovery, focus
 
 const TF = { all: { pl: "Wszystko", en: "All", it: "Tutto" }, tokens: { pl: "Tokeny", en: "Tokens", it: "Token" }, bad: { pl: "Problemy", en: "Problems", it: "Problemi" }, find: { pl: "Szukaj w terminalu", en: "Search the terminal", it: "Cerca nel terminale" }, save: { pl: "Zapisz .txt", en: "Save .txt", it: "Salva .txt" } } as const;
 /** The terminal of the writers: filters, search, copy, save; the time since the first line on the right of the clock; every line opens its data. */
-function Terminal({ evs, t, toast, live, lang = "it" }: { evs: Ev[]; t: T; toast: (s: string) => void; live?: boolean; lang?: Lang }) {
+export function Terminal({ evs, t, toast, live, lang = "it" }: { evs: Ev[]; t: T; toast: (s: string) => void; live?: boolean; lang?: Lang }) {
   const [only, setOnly] = useState<"all" | "tokens" | "bad">("all");
   const [q, setQ] = useState("");
   const shown = evs.filter((e) => (only === "all" || (only === "bad" ? e.level === "warn" || e.level === "error" : /tokens|cut|try|written|retry-model|language/.test(e.step))) && (!q || `${e.step} ${e.model ?? ""} ${e.msg ?? ""}`.toLowerCase().includes(q.toLowerCase())));
@@ -518,7 +518,7 @@ const DI = {
 } as const;
 
 /** What the writer really sent and received for this order (gen_events «chain», «written», «explain», «ask»). */
-function DetailedInfo({ evs, L, toast }: { evs: Ev[]; L: Lang; toast: (s: string) => void }) {
+export function DetailedInfo({ evs, L, toast }: { evs: Ev[]; L: Lang; toast: (s: string) => void }) {
   const chain = [...evs].reverse().find((e) => e.step === "chain" && e.detail?.prompt);
   const done = [...evs].reverse().find((e) => e.step === "written" && e.detail?.raw);
   const ex = evs.filter((e) => (e.step === "explain" || e.step === "ask") && e.detail?.answer);

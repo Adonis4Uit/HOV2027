@@ -216,6 +216,10 @@ Guide: [AI.md](AI.md). Two Supabase Edge Functions (verify_jwt off, they check t
 * App shell: `AreaGate` around the page, `PromoRunner` in a Suspense. `SiteLink` for links leaving the app.
 * Server rules: `app_gate(kind)` handles `area.*` and `deep.*`; `app_unlock` returns `need: "closed"` for closed areas.
 * Deep readings: edge function `hov-deep`, table `app_deep_readings`, UI `components/hovapp/DeepReading.tsx`.
+* **Deep readings, managed (session 41, 25/12):** settings in `site_settings.ai_deep` (`normalizeDeep` in `lib/ai-prompts.ts`, shared by the
+  dashboard and the edge functions: no `@/` imports there). `components/admin/DeepManager.tsx` = Admin › AI › Deep readings and the `ai` tab of the three doors
+  (`DEEP_OF` in `lib/astro-hub.ts`). Diary = `gen_events` rows with `job = "deep:<kind>"`, one `detail.run` per reading; staff ops `test` / `clear`
+  (`lib/deep-client.ts`). Prompts of the reports: `ai_gen.prompts` (`ReportPromptsCard.tsx`), used by `hov-gen` and `hov-ask`.
 * Promotions: `app_join` (trial), `app_birthday_gift()`, `app_invite_redeem(code)`; code = first 10 hex chars of the id.
 
 ## Session 25 additions (2026-12-19)

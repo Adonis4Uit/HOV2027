@@ -178,3 +178,14 @@ Under the chosen model a gold card shows the best starting values (steps, CFG, s
 tags Uncensored / 18+ / From a photo / Retouch. Values already in use are green. «Use the model's settings» applies
 them, «Service defaults» clears them; «Apply automatically when I choose a model» (on by default) does it at every
 choice.
+
+## Deep readings (tarot, numbers, Matrix, sky, talk)
+Admin › AI › **Deep readings**, or the **AI readings** tab inside Tarot, Numerology and Astrology (there only the readings of that subject).
+* **Readings and terminal**: every reading, live. Open one: who asked, the text, the automatic mark, the terminal, the tokens step by step, what was sent and what came back.
+* **Models**: the order for all the readings (first, second, third…) and, if you like, one just for a reading. «Show who will write» tells the real order. After yours the house models are tried, unless the reserve is off in Reports › AI rules.
+* **Prompts**: who writes, the request, the Couture addition, the talk; then, for each reading, what it is about, words, chapters, freedom, tokens, on/off. «Back to default» puts the house text back. Words in braces are filled in when sent.
+* **Test**: writes with the settings on the screen, also unsaved. No points taken, nothing in anyone's account. «Show what is sent» costs nothing.
+* **Numbers**: calls, time, tokens and cost of the last 30 days, by reading and by model.
+* **Limits and diary**: readings and questions a day per person, days to keep the diary, switch it off, empty it. Before the shop opens switch it off or shorten it: it holds names, birth dates and questions of clients.
+
+The prompts of the **reports** are in Admin › AI › Generators · reports › **AI rules**, under the rules.

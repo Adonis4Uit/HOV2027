@@ -27,7 +27,7 @@ const W = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 const T = {
   find: W("Szukaj: retro, Księżyc, imię, krzyż…", "Search: back, Moon, name, cross…", "Cerca: retro, Luna, nome, croce…"), findIn: W("Szukaj w: {n}…", "Search in {n}…", "Cerca in {n}…"),
   none: W("Nic nie pasuje. Spróbuj innego słowa.", "Nothing matches. Try another word.", "Nessun risultato. Prova con un'altra parola."), clear: W("Wyczyść", "Clear", "Togli"),
-  set: W("Ustawienia", "Settings", "Impostazioni"), on: W("Przełączniki", "Switches", "Interruttori"), "3d": W("3D i interaktywne", "3D and interactive", "3D e interattivi"), pages: W("Strony i teksty", "Pages and texts", "Pagine e testi"), media: W("Obrazy", "Pictures", "Immagini"), more: W("Reszta w panelu", "The rest in the dashboard", "Il resto nella Dashboard"),
+  set: W("Ustawienia", "Settings", "Impostazioni"), ai: W("Odczyty AI", "AI readings", "Letture IA"), on: W("Przełączniki", "Switches", "Interruttori"), "3d": W("3D i interaktywne", "3D and interactive", "3D e interattivi"), pages: W("Strony i teksty", "Pages and texts", "Pagine e testi"), media: W("Obrazy", "Pictures", "Immagini"), more: W("Reszta w panelu", "The rest in the dashboard", "Il resto nella Dashboard"),
   texts: W("Teksty", "Texts", "Testi"), open: W("Otwórz", "Open", "Apri"), other: W("Inne teksty tej strony", "Other texts of this page", "Altri testi di questa pagina"), doors: W("Wszystkie trzy", "All three", "Tutte e tre"), saved: W("Zapisano", "Saved", "Salvato"),
   nOn: W("przełączników", "switches", "interruttori"), n3d: W("rzeczy 3D i interaktywnych", "3D and interactive things", "cose 3D e interattive"), nPages: W("stron", "pages", "pagine"), enter: W("Wejdź", "Go in", "Entra"),
   secs: W("Całe strony", "Whole pages", "Pagine intere"), secsLead: W("Wyłączona strona znika z menu i stopki, a jej adres nie działa.", "A page switched off disappears from menus and footer and its address does not work.", "Una pagina spenta sparisce da menu e footer e il suo indirizzo non funziona."),
@@ -47,6 +47,7 @@ function index(a: Area, L: L, can: string[]): Hit[] {
   const at = (t: string, more = "") => `/admin/astro/${a.id}?t=${t}${more}`, out: Hit[] = [], ok = (s: string) => can.includes(s);
   const add = (kind: Hit["kind"], name: string, sub: string, href: string, icon: IconName, words = "") => out.push({ kind, name, sub, href, icon, hay: plain(`${name} ${sub} ${words}`) });
   for (const s of a.settings) if (ok(a.id === "astrology" ? (s.tab === "palette" ? "venustraits" : s.tab === "symbols" ? "sections" : "oracle") : "oracle")) add("set", s.name[L], s.info[L], at("set", `&tab=${s.tab}`), "settings", `${s.words} ${s.name.en}`);
+  if (ok("ai")) add("ai", T.ai[L], W("Modele, prompty, terminal, próby i koszty pogłębionych odczytów", "Models, prompts, terminal, tests and costs of the deep readings", "Modelli, prompt, terminale, prove e costi delle letture approfondite")[L], at("ai"), "star", "ai ia modele modelli models prompt prompty terminal terminale log dziennik registro diary lettura approfondita deep reading odczyt token koszt costo cost");
   if (ok("sections")) { for (const k of a.sections) add("on", SECTION[k].name[L], SECTION[k].help[L], at("on", `#s-${k}`), SECTION[k].icon, SECTION[k].name.en); for (const k of a.home) add("on", HOME[k][L], T.home[L], at("on", `#s-${k}`), "filter", HOME[k].en); }
   if (ok("plus")) for (const k of a.plus) add("on", PLUS[k].name[L], T.plus[L], at("on", `#s-${k}`), "filter", PLUS[k].name.en);
   if (ok("lab")) for (const k of a.lab) add("on", LAB[k][L], T.lab[L], at("on", `#s-${k}`), "filter", LAB[k].en);
@@ -69,7 +70,7 @@ export function HubSearch({ area, can }: { area?: AreaId; can: string[] }) {
       <div className="flex gap-2"><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={one ? T.findIn[L].replace("{n}", one.name[L]) : T.find[L]} aria-label={one ? T.findIn[L].replace("{n}", one.name[L]) : T.find[L]} className={cn(inputClass, "h-12 text-base")} />{q && <button type="button" onClick={() => setQ("")} className={cn(btnGhost, "h-12")}>{T.clear[L]}</button>}</div>
       {words.length > 0 && (
         <Card className="mt-3">
-          {!hits.length ? <p className="text-sm">{T.none[L]}</p> : (["set", "on", "3d", "pages", "more"] as const).map((k) => {
+          {!hits.length ? <p className="text-sm">{T.none[L]}</p> : (["set", "ai", "on", "3d", "pages", "more"] as const).map((k) => {
             const list = hits.filter((x) => x.kind === k).sort((a, b) => rank(a) - rank(b)).slice(0, 10);
             return list.length > 0 && (
               <section key={k} className="mb-5 last:mb-0">
@@ -100,7 +101,7 @@ export function HubDoors({ pics, can }: { pics: Record<AreaId, string>; can: str
           <div className="flex flex-1 flex-col p-5">
             <p className="text-[15px] leading-relaxed text-black/75 dark:text-white/75">{a.lead[L]}</p>
             <ul className="mt-3 divide-y divide-black/[0.06] dark:divide-white/10">
-              {([...a.settings.map((s) => [`set&tab=${s.tab}`, s.name[L], a.id === "astrology" ? (s.tab === "palette" ? "venustraits" : s.tab === "symbols" ? "sections" : "oracle") : "oracle"]), ["on", `${T.on[L]} · ${switchesOf(a).length + a.sections.length + a.plus.length + a.lab.length + a.home.length}`, "options"], ["3d", `${T["3d"][L]} · ${thingsOf(a).length}`, "interactive"], ["pages", `${T.pages[L]} · ${a.pages.length}`, ""], ["media", T.media[L], "media"]] as [string, string, string][]).filter(([, , s]) => !s || can.includes(s)).map(([t, name]) => (
+              {([...a.settings.map((s) => [`set&tab=${s.tab}`, s.name[L], a.id === "astrology" ? (s.tab === "palette" ? "venustraits" : s.tab === "symbols" ? "sections" : "oracle") : "oracle"]), ["ai", T.ai[L], "ai"], ["on", `${T.on[L]} · ${switchesOf(a).length + a.sections.length + a.plus.length + a.lab.length + a.home.length}`, "options"], ["3d", `${T["3d"][L]} · ${thingsOf(a).length}`, "interactive"], ["pages", `${T.pages[L]} · ${a.pages.length}`, ""], ["media", T.media[L], "media"]] as [string, string, string][]).filter(([, , s]) => !s || can.includes(s)).map(([t, name]) => (
                 <li key={t}><Link href={`/admin/astro/${a.id}?t=${t}`} className="flex min-h-11 items-center justify-between gap-3 text-[15px] hover:text-[#8A6A33] dark:hover:text-[#C6A15B]"><span>{name}</span><Icon name="arrow" className="h-4 w-4 shrink-0 opacity-50" /></Link></li>
               ))}
             </ul>

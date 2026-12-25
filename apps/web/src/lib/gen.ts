@@ -1,3 +1,4 @@
+import { normalizeReportPrompts } from "./ai-prompts";
 import type { GenPolicy } from "./gen-policy";
 /**
  * AI generators (reports): products that the AI of the house writes on demand, free or paid, on the site and in
@@ -106,7 +107,7 @@ export function normalizeLook(v: unknown): GenLook {
   };
 }
 
-export type GenSettings = { /** Idea 48: the same report a year later costs less (days since the last one, percent). Read by the database too (gen_again_for). */ again?: { days: number; percent: number }; /** The automatic mark of the reports (Admin › Reports › Quality). */ quality?: { on: boolean; min: number }; look: GenLook; on: boolean; showReviews: boolean; launch: boolean; products: Record<string, GenProduct>; /** The house writing rules (Admin › AI › Generators › Rules). */ policy: Partial<GenPolicy>; /** Retries, alerts, refunds (Admin › AI › Generators › Problems). */ recovery?: Record<string, unknown>; /** «AI made simple»: how each report picks its models (auto | opt | custom | mix); the models themselves are in products[k].policy.models. */ simple?: Record<string, "auto" | "opt" | "custom" | "mix"> };
+export type GenSettings = { /** Idea 48: the same report a year later costs less (days since the last one, percent). Read by the database too (gen_again_for). */ again?: { days: number; percent: number }; /** The automatic mark of the reports (Admin › Reports › Quality). */ quality?: { on: boolean; min: number }; look: GenLook; on: boolean; showReviews: boolean; launch: boolean; products: Record<string, GenProduct>; /** The house writing rules (Admin › AI › Generators › Rules). */ policy: Partial<GenPolicy>; /** The texts sent to the models (Admin › Reports › AI rules › Prompts); defaults in lib/ai-prompts.ts. */ prompts?: unknown; /** Retries, alerts, refunds (Admin › AI › Generators › Problems). */ recovery?: Record<string, unknown>; /** «AI made simple»: how each report picks its models (auto | opt | custom | mix); the models themselves are in products[k].policy.models. */ simple?: Record<string, "auto" | "opt" | "custom" | "mix"> };
 
 export const GEN_AGAIN = { days: 335, percent: 20 };
 export const GEN_DEFAULT = { ...(DEF as unknown as GenSettings), look: LOOK_DEFAULT } as GenSettings;
@@ -120,7 +121,7 @@ export function normalizeGen(v: unknown): GenSettings {
   for (const [k, d] of Object.entries(GEN_DEFAULT.products)) products[k] = { ...d, ...(saved[k] ?? {}) } as GenProduct;
   for (const [k, p] of Object.entries(saved)) if (!products[k] && p && typeof p === "object") products[k] = { ...GEN_DEFAULT.products.first_letter!, ...p, calc: (p.calc ?? "none") as GenCalc } as GenProduct;
   const lim = (v: unknown, d: number, lo: number, hi: number) => (v !== "" && v != null && Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Math.round(Number(v)))) : d);
-  return { look: normalizeLook(s.look), again: { days: lim(s.again?.days, GEN_AGAIN.days, 30, 730), percent: lim(s.again?.percent, GEN_AGAIN.percent, 0, 90) }, on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch === true, products, policy: s.policy && typeof s.policy === "object" ? s.policy : {}, ...(s.recovery && typeof s.recovery === "object" ? { recovery: s.recovery } : {}), ...(s.quality && typeof s.quality === "object" ? { quality: { on: s.quality.on !== false, min: Math.max(40, Math.min(95, Number(s.quality.min) || 70)) } } : {}), ...(s.simple && typeof s.simple === "object" ? { simple: Object.fromEntries(Object.entries(s.simple).filter(([, v]) => ["auto", "opt", "custom", "mix"].includes(String(v)))) as GenSettings["simple"] } : {}) };
+  return { look: normalizeLook(s.look), again: { days: lim(s.again?.days, GEN_AGAIN.days, 30, 730), percent: lim(s.again?.percent, GEN_AGAIN.percent, 0, 90) }, on: s.on !== false, showReviews: s.showReviews !== false, launch: s.launch === true, products, policy: s.policy && typeof s.policy === "object" ? s.policy : {}, ...(s.prompts && typeof s.prompts === "object" ? { prompts: normalizeReportPrompts(s.prompts) } : {}), ...(s.recovery && typeof s.recovery === "object" ? { recovery: s.recovery } : {}), ...(s.quality && typeof s.quality === "object" ? { quality: { on: s.quality.on !== false, min: Math.max(40, Math.min(95, Number(s.quality.min) || 70)) } } : {}), ...(s.simple && typeof s.simple === "object" ? { simple: Object.fromEntries(Object.entries(s.simple).filter(([, v]) => ["auto", "opt", "custom", "mix"].includes(String(v)))) as GenSettings["simple"] } : {}) };
 }
 
 export const genList = (g: GenSettings, place: "site" | "app") =>

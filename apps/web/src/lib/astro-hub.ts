@@ -108,7 +108,9 @@ export const AREAS: Area[] = [
   },
 ];
 export const areaOf = (id: string) => AREAS.find((a) => a.id === id);
-export const HUB_TABS = ["set", "on", "3d", "pages", "media"] as const;
+/** The deep readings of each door (tab «AI»): keys of lib/ai-prompts.ts. */
+export const DEEP_OF = { tarot: ["tarot", "tarotplus", "talk"], numerology: ["number", "numberplus", "matrix", "matrixplus", "talk"], astrology: ["solar", "compat", "scan"] } as const;
+export const HUB_TABS = ["set", "ai", "on", "3d", "pages", "media"] as const;
 export type HubTab = (typeof HUB_TABS)[number];
 
 /** Names of the text groups that are not the group of a switch (those take the name of their switch). */

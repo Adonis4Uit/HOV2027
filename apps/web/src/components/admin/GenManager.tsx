@@ -17,6 +17,7 @@ import { GEN_AGAIN, GEN_DEFAULT, GEN_STATUS, LOOK_DEFAULT, gl, type GenLook, typ
 import { genChain, genStart, genTest } from "@/lib/gen-client";
 import { DefOpt, GenPolicyEditor, HX, ModelList, ModelPicker, optimizedModels } from "./GenPolicyEditor";
 import { ReportTalks } from "./ReportTalks";
+import { ReportPromptsCard } from "./ReportPromptsCard";
 import { GenProblems, OrderDetail, StatusPill, stale, type Recovery } from "./GenProblems";
 import { GenQuality, QualityMark, qualityOf } from "./GenQuality";
 import { ReportPreview } from "./ReportPreview";
@@ -138,11 +139,12 @@ export function GenManager({ initial, banner }: { initial: GenSettings; banner?:
         </div>
       )}
       {tab === "rules" && (
-        <Card>
+        <><Card>
           <p className="mb-5 text-sm text-black/60 dark:text-white/60">{t.rulesLead}</p>
           <GenPolicyEditor value={g.policy ?? {}} set={(policy) => setG((o) => ({ ...o, policy }))} onChain={p ? async () => { const r = await genChain(sel, p, g.policy); return r.ok ? (r.chain ?? []) : null; } : undefined} />
           <div className="sticky bottom-3 z-10 mt-6 flex justify-end"><button type="button" disabled={pending} onClick={() => save()} className={cn(btnPrimary, "shadow-lg")}>{t.save}</button></div>
         </Card>
+        <ReportPromptsCard L={locale} value={g.prompts} onSave={(prompts) => { const next = { ...g, prompts }; setG(next); save(next); }} /></>
       )}
       {tab === "orders" && <Orders g={g} t={t} banner={banner} />}
       {tab === "talks" && <ReportTalks L={locale} titles={Object.fromEntries(Object.entries(g.products).map(([k, x]) => [k, gl(x.title, locale) || k]))} onOpen={(id) => { setFocus(null); setTab("problems"); window.setTimeout(() => setFocus(id), 0); }} />}

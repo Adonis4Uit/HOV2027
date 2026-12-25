@@ -185,3 +185,14 @@ Sotto il modello scelto una scheda dorata mostra i valori di partenza migliori (
 negativo) e i tag Senza censura / 18+ / Da foto / Ritocco. I valori già in uso sono verdi. «Usa le impostazioni del
 modello» li applica, «Predefinite del servizio» li toglie; «Applica da sole quando scelgo un modello» (accesa di base)
 lo fa a ogni scelta.
+
+## Letture approfondite (tarocchi, numeri, Matrice, cielo, «parla con le carte»)
+Dashboard › IA › **Letture approfondite**, oppure la scheda **Letture IA** dentro Tarocchi, Numerologia e Astrologia (lì solo le letture di quell'argomento).
+* **Letture e terminale**: tutte le letture, in diretta. Aprendone una: chi l'ha chiesta, il testo, il voto automatico, il terminale, i token passo per passo, che cosa è stato inviato e che cosa è tornato.
+* **Modelli**: l'ordine per tutte le letture (primo, secondo, terzo…) e, se vuoi, uno solo per una lettura. «Mostra chi scriverà» dice l'ordine reale. Dopo i tuoi provano i modelli della casa, a meno che la riserva sia spenta in Report › Regole IA.
+* **Prompt**: chi scrive, la richiesta, l'aggiunta Couture, la conversazione; poi, per ogni lettura, di che cosa parla, parole, capitoli, libertà, token, accesa/spenta. «Torna al predefinito» rimette il testo della casa. Le parole tra graffe si riempiono all'invio.
+* **Prova**: scrive con le impostazioni che vedi, anche non salvate. Non toglie punti e non finisce nel conto di nessuno. «Mostra che cosa inviamo» non costa niente.
+* **Numeri**: chiamate, tempo, token e costo degli ultimi 30 giorni, per lettura e per modello.
+* **Limiti e registro**: letture e domande al giorno a persona, giorni di registro, spegnerlo, svuotarlo. Prima dell'apertura spegnilo o accorcialo: contiene nomi, date di nascita e domande dei clienti.
+
+I prompt dei **report** sono in Dashboard › IA › Generatori · report › **Regole IA**, sotto le regole.

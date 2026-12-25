@@ -25,7 +25,7 @@ export default async function AdminAi({ params, searchParams }: { params: Promis
   return (
     <>
       <PageHead title={d.nav.ai ?? "AI"} lead={LEAD[locale] ?? LEAD.en} />
-      <AiManager initial={s.vision} aiInitial={s.ai} calls={calls} startTab={tab} genInitial={s.gen} />
+      <AiManager initial={s.vision} aiInitial={s.ai} calls={calls} startTab={tab} genInitial={s.gen} deepInitial={s.deep} />
     </>
   );
 }

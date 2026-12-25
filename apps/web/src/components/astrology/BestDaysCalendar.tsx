@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import type { Act, BestDay } from "@/lib/best-days";
 
 const ICON: Record<Act, string> = { shop: "♀", hair: "✂", date: "♡", start: "✦", rest: "☾" };
-const MOON = ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"];
 
 /** The month grid of good days, with a filter by activity and the details of a tapped day. */
 export function BestDaysCalendar({ days, first, acts, labels, signs, today }: { days: BestDay[]; first: number; acts: readonly Act[]; labels: { all: string; acts: Record<Act, string>; why: Record<Act, string>; week: string[]; mercuryRx: string; venusRx: string; moonIn: string; pickDay: string; nothing: string }; signs: Record<string, string>; today: number | null }) {
@@ -26,7 +26,7 @@ export function BestDaysCalendar({ days, first, acts, labels, signs, today }: { 
             return (
               <li key={x.day}>
                 <button type="button" onClick={() => setPick(x.day)} aria-pressed={pick === x.day} className={cn("flex aspect-square w-full flex-col items-center justify-between rounded-xl border p-1 transition sm:p-1.5", pick === x.day ? "border-ink" : hit ? "border-gold/60 bg-gold/10" : "border-hairline opacity-60", today === x.day && "ring-2 ring-gold")}>
-                  <span className="flex w-full items-center justify-between"><span className="font-mono text-[11px]">{x.day}</span><span className="text-[10px] leading-none">{x.peak ? MOON[x.phase] : ""}</span></span>
+                  <span className="flex w-full items-center justify-between"><span className="font-mono text-[11px]">{x.day}</span>{x.peak && <MoonGlyph angle={x.phase * 45} className="h-3 w-3" />}</span>
                   <span className="flex flex-wrap justify-center gap-0.5 text-[11px] leading-none text-gold">{(act ? x.acts.filter((a) => a === act) : x.acts).map((a) => <span key={a}>{ICON[a]}</span>)}</span>
                 </button>
               </li>
@@ -38,7 +38,7 @@ export function BestDaysCalendar({ days, first, acts, labels, signs, today }: { 
         {!d ? <p className="text-sm text-muted">{labels.pickDay}</p> : (
           <>
             <p className="font-display text-5xl leading-none">{d.day}</p>
-            <p className="mt-2 text-sm text-muted">{MOON[d.phase]} {labels.moonIn.replace("{sign}", signs[d.sign] ?? d.sign)}</p>
+            <p className="mt-2 flex items-center gap-2 text-sm text-muted"><MoonGlyph angle={d.phase * 45} className="h-5 w-5 shrink-0" /> {labels.moonIn.replace("{sign}", signs[d.sign] ?? d.sign)}</p>
             {d.acts.length ? (
               <ul className="mt-5 space-y-3">
                 {d.acts.map((a) => <li key={a} className="flex gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">{ICON[a]}</span><span><span className="block font-display text-lg leading-tight">{labels.acts[a]}</span><span className="block text-sm text-muted">{labels.why[a]}</span></span></li>)}

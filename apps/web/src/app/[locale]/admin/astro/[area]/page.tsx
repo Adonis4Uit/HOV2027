@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { HubHead, HubNote, HubPages, HubSwitches, SignSymbols } from "@/components/admin/AstroHub";
+import { DeepManager } from "@/components/admin/DeepManager";
 import { FeaturesEditor } from "@/components/admin/FeaturesEditor";
 import { InteractiveManager } from "@/components/admin/InteractiveManager";
 import { LoreEditor } from "@/components/admin/LoreEditor";
@@ -13,7 +14,7 @@ import { VenusTraitsEditor } from "@/components/admin/VenusTraitsEditor";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { ACCESS } from "@/lib/admin-i18n";
-import { areaOf, HUB_TABS, type HubTab } from "@/lib/astro-hub";
+import { areaOf, DEEP_OF, HUB_TABS, type HubTab } from "@/lib/astro-hub";
 import { cn } from "@/lib/cn";
 import type { Deck } from "@/lib/decks";
 import { signNames } from "@/lib/i18n-helpers";
@@ -35,7 +36,7 @@ export default async function AdminAstroArea({ params, searchParams }: { params:
   if (!allowed("astro")) return <NoAccess text={d.common.noAccess} />;
   const L = (["pl", "en", "it"].includes(locale) ? locale : "en") as "pl" | "en" | "it", { t, tab: sub } = await searchParams;
   const can = Object.keys(ACCESS).filter((k) => allowed(k)), has = (...k: string[]) => k.some((x) => can.includes(x));
-  const OK: Record<HubTab, boolean> = { set: a.id === "astrology" ? has("venustraits", "sections", "oracle") : has("oracle"), on: has("options", "sections", "plus", "lab"), "3d": has("interactive"), pages: true, media: has("media") };
+  const OK: Record<HubTab, boolean> = { set: a.id === "astrology" ? has("venustraits", "sections", "oracle") : has("oracle"), ai: has("ai"), on: has("options", "sections", "plus", "lab"), "3d": has("interactive"), pages: true, media: has("media") };
   const tabs = HUB_TABS.filter((k) => OK[k]), tab = tabs.find((k) => k === t) ?? tabs[0]!;
 
   let body: React.ReactNode = null;
@@ -53,6 +54,8 @@ export default async function AdminAstroArea({ params, searchParams }: { params:
     const patches = Object.fromEntries((data ?? []).map((r) => [r.key, r.value as Record<string, unknown>]));
     const minor = Object.fromEntries(SUITS.flatMap((x) => RANKS.map((r) => [minorSlug(x, r), { pl: minorBase(x, r, "pl"), en: minorBase(x, r, "en"), it: minorBase(x, r, "it") }])));
     body = <OracleEditor key={sub ?? ""} only={a.oracle} patches={patches} minor={minor} rooms={s.tarotRooms} sheets={s.readingRooms} d={d} decks={(decks ?? []) as Deck[]} decksLimit={s.decksLimit} cardBack={s.cardBack} features={features} />;
+  } else if (tab === "ai") {
+    body = <DeepManager initial={(await getSettings()).deep} scope={DEEP_OF[a.id]} />;
   } else if (tab === "on") {
     const [s, sections, features] = await Promise.all([getSettings(), savedSections(), savedFeatures()]);
     body = <div className="space-y-6"><HubSwitches area={a.id} can={can} initial={{ sections, plus: s.plus, lab: s.lab, home: s.home }} />{can.includes("options") && <FeaturesEditor initial={features} only={a.topics} />}</div>;
