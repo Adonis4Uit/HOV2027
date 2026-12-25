@@ -21,7 +21,7 @@ export async function VenusNow({ v, emblem, signs, signsIn }: { v: V; emblem?: s
         {emblem ? <Image src={emblem} alt="" fill sizes="176px" className="rounded-full object-contain p-5" /> : <Icon name={ZODIAC_ICONS[v.sign as Sign]} className="absolute inset-0 m-auto h-14 w-14 text-gold" />}
       </div>
       <div className="relative text-center md:text-left">
-        <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("kicker")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("kicker")}</p>
         <p className="mt-2 font-display text-[clamp(2rem,4vw,3.2rem)] leading-[0.95]">{t("title", { sign: signsIn[v.sign] ?? signs[v.sign] ?? v.sign })}</p>
         <p className="mt-3 font-mono text-sm text-muted">{v.degree}° · {t("through", { n: Math.round(v.progress * 100) })}{v.retro ? ` · ${t("retro")}` : ""}</p>
         {v.next && <p className="mt-3 text-[15px]">{t("next", { sign: signsIn[v.next.sign] ?? signs[v.next.sign] ?? v.next.sign, date: fmt.dateTime(new Date(v.next.date), { day: "numeric", month: "long" }), n: days ?? 0 })}</p>}

@@ -30,13 +30,13 @@ export function VenusAdvice({ wear, all, gender, mine, lead, presets, onWear, on
     <section className="rounded-3xl border border-hairline p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{t("kicker")}</p>
-          <p className="mt-1.5 font-display text-2xl leading-tight">{t("title", { sign: tin(sign) })}{mine === sign && <span className="ml-2 align-middle text-[10px] tracking-[0.2em] text-gold uppercase">· {t("mine")}</span>}</p>
+          <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{t("kicker")}</p>
+          <p className="mt-1.5 font-display text-2xl leading-tight">{t("title", { sign: tin(sign) })}{mine === sign && <span className="ml-2 align-middle text-[11px] tracking-[0.16em] text-gold uppercase">· {t("mine")}</span>}</p>
         </div>
         {wear.length > 0 && (
           <div className="text-right">
             <p className="font-display text-3xl leading-none tabular-nums">{score}<span className="text-base text-muted">%</span></p>
-            <p className="mt-1 text-[10px] tracking-[0.2em] text-muted uppercase">{t("score")}</p>
+            <p className="mt-1 text-[11px] tracking-[0.16em] text-muted uppercase">{t("score")}</p>
           </div>
         )}
       </div>
@@ -51,7 +51,7 @@ export function VenusAdvice({ wear, all, gender, mine, lead, presets, onWear, on
       </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl bg-gold/8 p-4">
-          <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("loves")}</p>
+          <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t("loves")}</p>
           <p className="mt-2 text-sm leading-relaxed">{t(`sign.${sign}.loves`)}</p>
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             {SIGN_FABRICS[sign].map((f) => <span key={f} className="rounded-full border border-hairline px-2.5 py-1 text-[11px]">{tf(f)}</span>)}
@@ -59,7 +59,7 @@ export function VenusAdvice({ wear, all, gender, mine, lead, presets, onWear, on
           </div>
         </div>
         <div className="rounded-2xl border border-hairline p-4">
-          <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("avoids")}</p>
+          <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("avoids")}</p>
           <p className="mt-2 text-sm leading-relaxed text-muted">{t(`sign.${sign}.avoids`)}</p>
         </div>
       </div>
@@ -73,7 +73,7 @@ export function VenusAdvice({ wear, all, gender, mine, lead, presets, onWear, on
                 <span className="block truncate">{gname(g, locale)}</span>
                 <span className="block truncate text-[11px] text-muted">{r.why.length ? r.why.map((w) => t(`why.${w}`)).join(" · ") : t("why.none")}</span>
               </span>
-              <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase", r.verdict === "tune" ? "bg-gold text-black" : r.verdict === "ok" ? "bg-ink/8" : "bg-transparent text-muted ring-1 ring-hairline")}>{r.verdict === "tune" ? "✦ " : ""}{t(`verdict.${r.verdict}`)}</span>
+              <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[11px] tracking-[0.11em] uppercase", r.verdict === "tune" ? "bg-gold text-black" : r.verdict === "ok" ? "bg-ink/8" : "bg-transparent text-muted ring-1 ring-hairline")}>{r.verdict === "tune" ? "✦ " : ""}{t(`verdict.${r.verdict}`)}</span>
             </li>
           ))}
         </ul>

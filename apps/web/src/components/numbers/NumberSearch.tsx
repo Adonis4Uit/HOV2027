@@ -76,11 +76,11 @@ export function NumberSearch({ energies, start = "" }: { energies: Record<number
               </div>
             </Link>
             <div className="min-w-0 md:mt-3 md:text-center">
-              <p className="text-[10px] tracking-[0.22em] text-gold uppercase">{t("cardOf", { n: shown })}</p>
+              <p className="text-[11px] tracking-[0.18em] text-gold uppercase">{t("cardOf", { n: shown })}</p>
               <p className="mt-1 font-display text-2xl leading-tight md:text-xl">{arcanum(r.arc).name[l]}</p>
               <p className="mt-1 text-[11px] tracking-[0.18em] text-muted uppercase">{t("energy")} {r.arc}</p>
               <p className="mt-2 text-xs leading-relaxed text-muted">{t("cardWhy")}</p>
-              <Link href="/matrix" className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase underline-offset-4 hover:text-gold hover:underline">{t("yourCard")} <Icon name="arrow" className="h-3.5 w-3.5" /></Link>
+              <Link href="/matrix" className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-[11px] tracking-[0.14em] uppercase underline-offset-4 hover:text-gold hover:underline">{t("yourCard")} <Icon name="arrow" className="h-3.5 w-3.5" /></Link>
             </div>
           </div>
           <div className="min-w-0 space-y-4">

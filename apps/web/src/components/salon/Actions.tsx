@@ -20,14 +20,14 @@ export function Actions({ table, id, body, mine, mod, state, after }: { table: T
     await sb.from(table).update(patch).eq("id", id);
     router.refresh();
   };
-  const btn = "text-[10px] tracking-[0.18em] uppercase text-muted transition-colors hover:text-ink";
+  const btn = "text-[11px] tracking-[0.14em] uppercase text-muted transition-colors hover:text-ink";
   return (
     <div className="mt-3">
       {editing && (
         <div className="mb-3 space-y-2">
           <textarea value={text} onChange={(e) => setText(e.target.value)} rows={4} className="w-full border border-hairline bg-transparent p-3 text-sm focus:border-gold focus:outline-none" />
           <div className="flex gap-3">
-            <button type="button" className="h-9 bg-ink px-4 text-[10px] tracking-[0.2em] text-bg uppercase" onClick={async () => { await set({ body: text }); setEditing(false); }}>{t("save")}</button>
+            <button type="button" className="h-9 bg-ink px-4 text-[11px] tracking-[0.16em] text-bg uppercase" onClick={async () => { await set({ body: text }); setEditing(false); }}>{t("save")}</button>
             <button type="button" className={btn} onClick={() => setEditing(false)}>{t("cancel")}</button>
           </div>
         </div>

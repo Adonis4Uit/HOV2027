@@ -51,7 +51,7 @@ export function MaintenanceGate({ message, labels, maint }: { message: string; l
           <Orbits className="mt-10 w-72 text-[#EDE6DA] md:w-96" />
           <p className="mt-8 text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{labels.title}</p>
           <p className="mt-5 font-display text-[clamp(2rem,5vw,3.4rem)] leading-[1.05]">{message || labels.lead}</p>
-          <Link href="/ciaobella" className="mt-12 text-[10px] tracking-[0.24em] text-[#EDE6DA]/40 uppercase hover:text-[#C9A46A]">{labels.staff}</Link>
+          <Link href="/ciaobella" className="mt-12 text-[11px] tracking-[0.19em] text-[#EDE6DA]/40 uppercase hover:text-[#C9A46A]">{labels.staff}</Link>
         </div>
       </div>
     </>
@@ -101,11 +101,11 @@ function StaffBar({ labels, maint }: { labels: Labels; maint: Maintenance }) {
           type="button"
           disabled={pending}
           onClick={() => start(async () => { const r = await setSetting("maintenance", { ...maint, enabled: false }); if (r.ok) router.refresh(); })}
-          className="relative shrink-0 rounded-full bg-[#1A140C] px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] text-[#F3E9D2] uppercase transition hover:bg-black"
+          className="relative shrink-0 rounded-full bg-[#1A140C] px-3 py-1.5 text-[11px] font-semibold tracking-[0.11em] text-[#F3E9D2] uppercase transition hover:bg-black"
         >
           {pending ? labels.disabling : labels.manage}
         </button>
-        <button type="button" onClick={() => setHidden(true)} className="relative shrink-0 rounded-full border border-[#1A140C]/30 px-3 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase transition hover:bg-white/30">
+        <button type="button" onClick={() => setHidden(true)} className="relative shrink-0 rounded-full border border-[#1A140C]/30 px-3 py-1.5 text-[11px] font-semibold tracking-[0.11em] uppercase transition hover:bg-white/30">
           {labels.hide}
         </button>
       </div>

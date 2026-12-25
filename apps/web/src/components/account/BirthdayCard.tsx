@@ -24,17 +24,17 @@ export async function BirthdayCard({ birthDate, sun, locale }: { birthDate: stri
       <span aria-hidden className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,.3),transparent_65%)]" />
       <div className="relative grid gap-8 md:grid-cols-3">
         <div>
-          <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("kicker")}</p>
           <p className="mt-3 font-display text-6xl leading-none">{days === 0 ? "✦" : days}</p>
           <p className="mt-2 text-sm text-[#EDE6DA]/70">{days === 0 ? t("today") : t("days", { n: days, age })}</p>
         </div>
         <div>
-          <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("solar")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("solar")}</p>
           <p className="mt-3 font-display text-2xl leading-tight">{sr ? fmt.dateTime(sr, { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"}</p>
           <p className="mt-2 text-sm leading-relaxed text-[#EDE6DA]/70">{t("solarLead")}</p>
         </div>
         <div>
-          <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("year", { year: next.getFullYear() })}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("year", { year: next.getFullYear() })}</p>
           <p className="mt-3 font-display text-2xl leading-tight">{a.numeral} · {a.title[lang]}</p>
           <p className="mt-2 text-sm leading-relaxed text-[#EDE6DA]/70">{a.style[lang]}</p>
         </div>

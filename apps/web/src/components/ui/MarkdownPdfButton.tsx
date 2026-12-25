@@ -12,7 +12,7 @@ export function MarkdownPdfButton({ label, title, kicker, subtitle, body, file, 
         const { downloadPdf } = await import("@/lib/pdf/download");
         await downloadPdf({ title, kicker: kicker ?? "House of Venus", subtitle, body, lang, footer: "House of Venus · houseofvenus.pl", file });
       } finally { setBusy(false); }
-    }} className={className ?? "inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink disabled:opacity-50"}>
+    }} className={className ?? "inline-flex items-center gap-1.5 text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink disabled:opacity-50"}>
       <Icon name="upload" className="h-3.5 w-3.5 rotate-180" />{busy ? "…" : label}
     </button>
   );

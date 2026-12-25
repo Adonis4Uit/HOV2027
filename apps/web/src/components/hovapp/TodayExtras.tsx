@@ -14,8 +14,8 @@ import { useMyChart } from "./useMyChart";
 import { SiteLink } from "@/components/hovapp/SiteLink";
 
 const card = "rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur";
-const kicker = "text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase";
-const btn = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border px-4 text-center text-[10px] tracking-[0.18em] uppercase";
+const kicker = "text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase";
+const btn = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border px-4 text-center text-[11px] tracking-[0.14em] uppercase";
 const WATCH = "hov.app.venusWatch";
 const VOICE_LANG: Record<string, string> = { pl: "pl-PL", en: "en-GB", it: "it-IT" };
 
@@ -110,7 +110,7 @@ function VenusChange({ sky }: { sky: TodaySky }) {
         <div className="min-w-0">
           <p className="font-display text-xl leading-tight">{tst(`${sign}.archetype`)}</p>
           <p className="mt-1 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{tst(`${sign}.essence`)}</p>
-          <p className="mt-3 text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/55 uppercase">{t("outfit.piece")}</p>
+          <p className="mt-3 text-[11px] tracking-[0.16em] text-[color:var(--app-ink)]/55 uppercase">{t("outfit.piece")}</p>
           <p className="mt-1 text-sm">{tst(`${sign}.signature`)}</p>
           <p className="mt-2 text-xs text-[color:var(--app-ink)]/60">{tst(`${sign}.fabrics`)}</p>
         </div>

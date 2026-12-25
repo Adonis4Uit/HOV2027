@@ -70,7 +70,7 @@ export function OfflineCard({ className }: { className?: string }) {
   if (!on) return null;
   const run = s.state === "run", pct = s.total ? Math.min(99, Math.floor((s.done / s.total) * 100)) : 0;
   const ok = meta && meta.locale === locale;
-  const btn = "inline-flex min-h-11 items-center justify-center rounded-full border px-5 text-center text-[10px] leading-snug tracking-[0.16em] uppercase transition-colors disabled:opacity-45";
+  const btn = "inline-flex min-h-11 items-center justify-center rounded-full border px-5 text-center text-[11px] leading-snug tracking-[0.13em] uppercase transition-colors disabled:opacity-45";
   return (
     <section id="offline" className={cn("scroll-mt-24 rounded-3xl border border-white/10 bg-white/[0.03] p-5", className)}>
       <div className="flex items-start justify-between gap-4">

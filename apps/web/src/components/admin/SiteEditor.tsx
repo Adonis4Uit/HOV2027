@@ -17,6 +17,7 @@ import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { FOOTER_DEFAULT, NAV_DEFAULT, NAV_EXTRA_DEFAULT, PAYMENT_DEFAULT, PAYMENT_FILES, type FooterCol, type L, type NavItem, type PaymentMethod } from "@/lib/site-structure";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { OwnInput } from "./OwnInput";
 import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
 import { uploadMedia } from "@/lib/files/upload";
 
@@ -204,7 +205,7 @@ function LabelInputs({ value, placeholder, onChange }: { value?: Partial<Record<
       {LANGS.map((l) => (
         <label key={l} className="relative">
           <span className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 font-mono text-[10px] text-black/35 uppercase">{l}</span>
-          <input value={value?.[l] ?? ""} placeholder={placeholder?.[l] ?? ""} onChange={(e) => onChange({ ...value, [l]: e.target.value })} className={cn(inputClass, "h-10 pl-8")} />
+          <OwnInput value={value?.[l]} base={placeholder?.[l]} onChange={(x) => onChange({ ...value, [l]: x })} className="h-10 pl-8" />
         </label>
       ))}
     </div>

@@ -66,7 +66,7 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, c
         {chart && (
           <div className="mt-5 flex flex-wrap gap-2">
             {(["venus", "sun", "moon"] as const).map((k) => (
-              <span key={k} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase">
+              <span key={k} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-[11px] tracking-[0.13em] uppercase">
                 <Icon name={ZODIAC_ICONS[chart[k].sign as Sign]} className="h-3.5 w-3.5 text-[color:var(--app-glow)]" /> {t(`pos.${k}`)} · {ts(chart[k].sign)}
               </span>
             ))}
@@ -75,13 +75,13 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, c
         <div className="mt-5 flex flex-wrap gap-2">
           {user ? (
             <>
-              <Link href="/account/profile" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase">{t("editProfile")}</Link>
-              <button type="button" onClick={() => void signOut()} className="inline-flex h-10 items-center rounded-full border border-white/10 px-4 text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/60 uppercase">{t("signOut")}</button>
+              <Link href="/account/profile" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[11px] tracking-[0.16em] uppercase">{t("editProfile")}</Link>
+              <button type="button" onClick={() => void signOut()} className="inline-flex h-10 items-center rounded-full border border-white/10 px-4 text-[11px] tracking-[0.16em] text-[color:var(--app-ink)]/60 uppercase">{t("signOut")}</button>
             </>
           ) : (
             <>
-              <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full bg-[color:var(--app-ink)] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
-              <Link href={`/hovapp/login?mode=login&next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase">{t("signIn")}</Link>
+              <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full bg-[color:var(--app-ink)] px-5 text-[11px] tracking-[0.16em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+              <Link href={`/hovapp/login?mode=login&next=${encodeURIComponent("/hovapp/me")}`} className="inline-flex h-10 items-center rounded-full border border-white/20 px-5 text-[11px] tracking-[0.16em] uppercase">{t("signIn")}</Link>
             </>
           )}
         </div>
@@ -118,7 +118,7 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, c
 
       {/* Readings */}
       <section id="readings" className="scroll-mt-24">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("readingsKicker")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("readingsKicker")}</p>
         <h2 className="mt-2 font-display text-3xl">{t("readingsTitle")}</h2>
         <ul className="mt-4 space-y-2">
           {readings.map((r) => (
@@ -141,7 +141,7 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, c
       {/* The look of the app */}
       {skinPicker && skins.length > 1 && (
         <section id="look" className="scroll-mt-24">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("lookKicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("lookKicker")}</p>
           <h2 className="mt-2 font-display text-3xl">{t("lookTitle")}</h2>
           <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
             {skins.map((k) => {
@@ -150,14 +150,14 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, c
                 <button key={k} type="button" aria-pressed={current === k} onClick={() => setSkin(k)} className={cn("group rounded-2xl border p-2 text-center transition-all duration-300", current === k ? "border-[color:var(--app-gold)] bg-white/[0.06]" : "border-white/10 hover:border-white/30")}>
                   <span className="relative block aspect-[4/5] overflow-hidden rounded-xl" style={{ background: `radial-gradient(120% 80% at 50% 0%, ${w.halo}, ${w.bg} 70%)` }}>
                     <span className="absolute top-1/2 left-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_14px_currentColor]" style={{ background: w.accent, color: w.accent }} />
-                    {current === k && <span className="absolute right-1.5 bottom-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] text-black">✓</span>}
+                    {current === k && <span className="absolute right-1.5 bottom-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-[10px] text-black">✓</span>}
                   </span>
-                  <span className="mt-1.5 block text-[9px] tracking-[0.14em] uppercase">{t(`skins.${k}`)}</span>
+                  <span className="mt-1.5 block text-[11px] tracking-[0.08em] uppercase">{t(`skins.${k}`)}</span>
                 </button>
               );
             })}
           </div>
-          {current !== houseSkin && <button type="button" onClick={resetSkin} className="mt-3 min-h-10 rounded-full border border-white/15 px-4 text-center text-[10px] leading-snug tracking-[0.16em] uppercase hover:border-[color:var(--app-gold)]">{t("lookReset")}</button>}
+          {current !== houseSkin && <button type="button" onClick={resetSkin} className="mt-3 min-h-10 rounded-full border border-white/15 px-4 text-center text-[11px] leading-snug tracking-[0.13em] uppercase hover:border-[color:var(--app-gold)]">{t("lookReset")}</button>}
         </section>
       )}
 

@@ -61,6 +61,7 @@ Some providers are based or have servers outside the EEA (for example in the USA
 - orders and invoices: 5 years from the end of the year in which the tax obligation arose;
 - complaints and withdrawals: until the limitation periods for claims expire;
 - readings and reports: as long as you have an account or until you delete them;
+- in-depth readings with questions: a copy of the reading and of the questions stays visible to our team for at most 60 days, to check quality and errors, then it is deleted by itself;
 - newsletter and other consents: until you withdraw consent;
 - phone notifications: until you switch them off, or the browser stops answering;
 - proof of your cookie choice: up to 3 years;

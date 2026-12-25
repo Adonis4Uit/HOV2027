@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { setSetting } from "@/lib/save-setting";
 import type { SkyOwn } from "@/lib/sky-sentence";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
 
 const LANGS = ["pl", "en", "it"] as const;
@@ -40,7 +41,7 @@ export function SkyLinesCard({ own: saved, days }: { own: SkyOwn; days: SkyDay[]
         </ul>
         <div>
           <p className="mb-4 text-sm"><span className="font-medium">{day.date[loc] ?? day.date.en}</span>, {day.why[loc] ?? day.why.en}</p>
-          <div className="space-y-4">{LANGS.map((l) => <Field key={l} label={l.toUpperCase()}><input value={v[l] ?? ""} maxLength={160} placeholder={day.text[l]} onChange={(e) => setV({ ...v, [l]: e.target.value })} className={inputClass} /></Field>)}</div>
+          <div className="space-y-4">{LANGS.map((l) => <Field key={l} label={l.toUpperCase()}><OwnInput value={v[l]} base={day.text[l]} maxLength={160} onChange={(x) => setV({ ...v, [l]: x })} /></Field>)}</div>
           {some && !full && <p className="mt-3 text-xs text-black/60 dark:text-white/60">{t.all3}</p>}
           <div className="mt-5 flex flex-wrap gap-2">
             <button type="button" disabled={pending} onClick={save} className={btnPrimary}>{t.save}</button>

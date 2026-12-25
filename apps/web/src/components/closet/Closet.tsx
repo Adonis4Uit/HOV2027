@@ -6,6 +6,8 @@ import type { Sign } from "@hov/astro/zodiac";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { appSignIn } from "@/components/hovapp/Gate";
 import { Link } from "@/i18n/navigation";
+import { CareSheet } from "@/components/care/CareSheet";
+import { fabricOf } from "@/lib/fabrics";
 import { careDue, careKey, CLOSET_KINDS, CLOSET_OCCASIONS, daysSince, dayOf, feelNow, lastWorn, outfits, wearsSince, type ClosetItem, type ClosetKind, type Feel } from "@/lib/closet";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -47,7 +49,7 @@ export function Closet({ sky, signsIn, tab: tab0 = "today", app }: { app?: boole
     <li key={x.id} className="flex min-w-0 flex-col">
       <button type="button" onClick={() => { const { id, name, kind, type, colors, fabric, seasons, occasions, venus, thumb, slug } = x; setDraft({ id, name, kind, type, colors, fabric, seasons, occasions, venus, thumb, slug }); }} className="group block text-left" aria-label={`${t("edit")}: ${x.name}`}><Pic x={x} className={cn(care ? "aspect-[4/3]" : "aspect-[3/4]", "transition-transform duration-500 group-hover:-translate-y-1")} /><span className="mt-3 block truncate font-display text-xl leading-tight">{x.name}</span></button>
       {care ? <><p className="mt-1 text-[14px] opacity-70">{t("since", { n: wearsSince(x) })}</p><p className="mt-1 text-[15px] leading-relaxed">{t(`care.${careKey(x)}` as "care.other")}</p><button type="button" onClick={() => void patch(x.id, { cared_at: today })} className="mt-2 min-h-11 self-start rounded-full border border-gold px-5 text-[15px]">{t("cared")}</button></> : <>
-        {x.type && <p className="mt-0.5 text-[14px] leading-snug opacity-70 first-letter:uppercase">{typeName(t, x)}</p>}<p className="mt-1 text-[14px] leading-snug opacity-70">{l ? t("last", { date: fmt(l) }) : t("neverWorn")}{x.worn.length > 1 && <> · {t("times", { n: x.worn.length })}</>}{l && daysSince(l) > 90 && <> · {t("sleeping")}</>}</p>
+        {x.type && <p className="mt-0.5 text-[14px] leading-snug opacity-70 first-letter:uppercase">{typeName(t, x)}</p>}<p className="mt-1 text-[14px] leading-snug opacity-70">{l ? t("last", { date: fmt(l) }) : t("neverWorn")}{x.worn.length > 1 && <> · {t("times", { n: x.worn.length })}</>}{l && daysSince(l) > 90 && <> · {t("sleeping")}</>}</p>{fabricOf(x.fabric) && <CareSheet fabric={fabricOf(x.fabric)!} closet fold />}
         <div className="mt-2 flex flex-wrap items-center gap-2"><button type="button" aria-pressed={x.worn.includes(today)} onClick={() => void patch(x.id, { worn: x.worn.includes(today) ? x.worn.filter((d) => d !== today) : [...x.worn, today] })} className={cn("min-h-11 rounded-full border px-4 text-[14px]", x.worn.includes(today) ? "border-transparent bg-[#7A1E4E] text-white" : "border-current/20 hover:border-gold")}>{t("today")}</button><label className="relative inline-flex min-h-11 items-center px-1 text-[14px] underline underline-offset-4">{t("onDay")}<input type="date" max={today} aria-label={`${t("onDay")}: ${x.name}`} value="" onChange={(e) => { const d = e.target.value; if (d && d <= today && !x.worn.includes(d)) void patch(x.id, { worn: [...x.worn, d].sort() }); }} onClick={(e) => { try { e.currentTarget.showPicker(); } catch { /* old browsers open it themselves */ } }} className="absolute inset-0 cursor-pointer opacity-0" /></label></div></>}
     </li>); };
 

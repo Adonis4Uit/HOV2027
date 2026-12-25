@@ -39,7 +39,7 @@ export async function ReviewsBand() {
           <span className="font-display text-6xl leading-none">{avg.toFixed(1)}</span>
           <span>
             <Stars n={avg} className="text-lg" />
-            <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t("count", { n })}</span>
+            <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t("count", { n })}</span>
           </span>
         </div>
       </div>
@@ -54,7 +54,7 @@ export async function ReviewsBand() {
                   <figure className="flex h-full w-[300px] flex-col rounded-2xl border border-hairline bg-surface p-6 transition-transform duration-500 hover:-translate-y-1 md:w-[360px]">
                     <div className="flex items-center justify-between">
                       <Stars n={rv.rating} />
-                      {rv.is_sample ? <span className="rounded-full bg-plum/10 px-2 py-0.5 text-[9px] tracking-[0.14em] text-plum uppercase dark:bg-gold/15 dark:text-gold">{t("sample")}</span> : rv.verified ? <span className="text-[9px] tracking-[0.14em] text-gold uppercase">✓ {t("verified")}</span> : null}
+                      {rv.is_sample ? <span className="rounded-full bg-plum/10 px-2 py-0.5 text-[11px] tracking-[0.08em] text-plum uppercase dark:bg-gold/15 dark:text-gold">{t("sample")}</span> : rv.verified ? <span className="text-[11px] tracking-[0.08em] text-gold uppercase">✓ {t("verified")}</span> : null}
                     </div>
                     {rv.title && <p className="mt-4 font-display text-xl leading-snug">“{rv.title}”</p>}
                     {rv.body && <blockquote className="mt-2 line-clamp-4 text-sm leading-relaxed text-muted">{rv.body}</blockquote>}

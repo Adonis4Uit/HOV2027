@@ -19,11 +19,11 @@ export async function FlashAuction({ locale, className }: { locale: string; clas
       <Link href={`/auctions/${a.id}`} className="group flex items-center gap-4 overflow-hidden rounded-[24px] border border-[#B4442F]/50 bg-[#B4442F]/10 p-3 pr-5 transition hover:border-[#B4442F]">
         <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[#0C0B0D]">{a.image && <Image src={a.image} alt="" fill sizes="80px" className="object-cover" />}</span>
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2 text-[10px] tracking-[0.24em] text-[#B4442F] uppercase dark:text-[#E07A4E]"><span className="h-2 w-2 animate-ping rounded-full bg-current" /> {t("kicker")}</span>
+          <span className="flex items-center gap-2 text-[11px] tracking-[0.19em] text-[#B4442F] uppercase dark:text-[#E07A4E]"><span className="h-2 w-2 animate-ping rounded-full bg-current" /> {t("kicker")}</span>
           <span className="mt-1 block truncate font-display text-xl leading-tight">{a.title}</span>
           <span className="mt-0.5 block text-[12px] text-muted">{t("from", { price: fmt.format(a.start_price) })} · <Countdown to={a.ends_at} compact /></span>
         </span>
-        <span className="hidden shrink-0 text-[10px] tracking-[0.22em] uppercase group-hover:text-[#B4442F] sm:block">{t("cta")} →</span>
+        <span className="hidden shrink-0 text-[11px] tracking-[0.18em] uppercase group-hover:text-[#B4442F] sm:block">{t("cta")} →</span>
       </Link>
     </section>
   );

@@ -59,7 +59,7 @@ export default async function HousesPage({ params, searchParams }: { params: Pro
           </div>
         }
       >
-        <p className="mb-3 text-[10px] tracking-[0.24em] text-white/50 uppercase">{t("forSign")}</p>
+        <p className="mb-3 text-[11px] tracking-[0.19em] text-white/50 uppercase">{t("forSign")}</p>
         <SignPicker base="/astrology/houses" sign={sign} signs={signs} dark />
       </InnerHead>
       {settings.features.houseRooms !== false && (
@@ -81,7 +81,7 @@ export default async function HousesPage({ params, searchParams }: { params: Pro
                 <span className="mt-4 font-display text-2xl leading-tight">{t(`h.${n}.name` as "h.1.name")}</span>
                 <span className="mt-1 text-sm text-muted">{t(`h.${n}.tag` as "h.1.tag")}</span>
                 {sign && <span className="mt-4 text-[11px] text-muted">{v.length ? `${t("visitors")}: ${v.map((x) => GLYPH[x.slug]).join(" ")}` : "—"}</span>}
-                <span className="mt-auto pt-4 text-[10px] tracking-[0.22em] uppercase group-hover:text-gold">{t("open")} →</span>
+                <span className="mt-auto pt-4 text-[11px] tracking-[0.18em] uppercase group-hover:text-gold">{t("open")} →</span>
               </Link>
             </li>
           );

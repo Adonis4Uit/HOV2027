@@ -6,7 +6,7 @@ export async function PaymentInstructions({ payment, reference, amount }: { paym
   const t = await getTranslations("Checkout.pay");
   return (
     <div className="space-y-2 border-l-2 border-gold bg-gold/5 p-4 text-sm">
-      <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("title")}</p>
+      <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("title")}</p>
       <p>{t("amount")}: <span className="font-mono">{amount}</span></p>
       <p>{t("reference")}: <span className="font-mono">{reference}</span></p>
       {payment.iban ? (

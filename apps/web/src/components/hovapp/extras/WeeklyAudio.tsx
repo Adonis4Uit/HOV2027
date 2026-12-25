@@ -78,14 +78,14 @@ export function WeeklyAudio({ rate, at, ...made }: Week & { rate: number; at?: s
     return (
       <div className="rounded-3xl border border-white/10 p-6 text-center">
         <p className="text-sm opacity-80">{t("noBirth")}</p>
-        <Link href="/hovapp/me" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("addBirth")}</Link>
+        <Link href="/hovapp/me" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase">{t("addBirth")}</Link>
       </div>
     );
   return (
     <Gated kind="weeklyAudio" keyId={week}>
       <div className="space-y-5">
         <section className="flex flex-col items-center gap-4 rounded-3xl border border-white/10 bg-[radial-gradient(100%_100%_at_50%_0%,rgb(var(--app-tint)/.45),transparent_65%)] p-6 text-center">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("forSigns", { venus: tSign(chart.venus.sign), sun: tSign(chart.sun.sign) })}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("forSigns", { venus: tSign(chart.venus.sign), sun: tSign(chart.sun.sign) })}</p>
           <div className="flex items-end gap-1" aria-hidden>{Array.from({ length: 14 }, (_, i) => <span key={i} className={cn("w-1.5 rounded-full bg-[color:var(--app-gold)] transition-all", state === "play" ? "animate-[hov-eq_1s_ease-in-out_infinite]" : "")} style={{ height: `${10 + ((i * 7) % 23)}px`, animationDelay: `${i * 0.07}s` }} />)}</div>
           <div className="flex flex-wrap justify-center gap-2">
             {state !== "play" ? (

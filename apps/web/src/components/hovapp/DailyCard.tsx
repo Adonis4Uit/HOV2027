@@ -56,7 +56,7 @@ export function DailyCard({ seed }: { seed: string }) {
   }, [asked, loading, seed]);
   return (
     <section ref={box} className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">
-      <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+      <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
       <div className="mt-4 grid grid-cols-[130px_1fr] items-center gap-5 sm:grid-cols-[160px_1fr]">
         <div className="[perspective:900px]">
           {fancy ? (
@@ -69,7 +69,7 @@ export function DailyCard({ seed }: { seed: string }) {
             <button type="button" onClick={turn} aria-label={t("turn")} className="group relative block aspect-[2/3] w-full overflow-hidden rounded-[10px] border border-[color:var(--app-gold)]/50 bg-[radial-gradient(circle_at_50%_40%,#7A1E4E,#2A0B1D_70%)] shadow-[0_20px_50px_-20px_rgba(0,0,0,.9)] transition-transform duration-500 hover:-translate-y-1 hover:rotate-[-1.5deg]">
               <span className="absolute inset-2 rounded-[6px] border border-[color:var(--app-gold)]/40" />
               <span className="absolute inset-0 flex items-center justify-center font-display text-5xl text-[color:var(--app-glow)] drop-shadow-[0_0_12px_rgba(255,226,170,.7)]">♀</span>
-              <span className="absolute inset-x-0 bottom-3 text-center text-[9px] tracking-[0.3em] text-[color:var(--app-glow)]/80 uppercase animate-pulse">{t("turn")}</span>
+              <span className="absolute inset-x-0 bottom-3 text-center text-[11px] tracking-[0.17em] text-[color:var(--app-glow)]/80 uppercase animate-pulse">{t("turn")}</span>
             </button>
           )}
         </div>
@@ -80,7 +80,7 @@ export function DailyCard({ seed }: { seed: string }) {
               <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
               <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{a.style[lang]}</p>
               <CardVoice n={n} className="mt-3 border-t border-white/15 pt-3 font-display text-[1.15rem] leading-snug text-[color:var(--app-glow)]" />
-              <p className="mt-3 flex flex-wrap gap-1.5">{a.keywords[lang].slice(0, 3).map((k) => <span key={k} className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] tracking-[0.16em] uppercase">{k}</span>)}</p>
+              <p className="mt-3 flex flex-wrap gap-1.5">{a.keywords[lang].slice(0, 3).map((k) => <span key={k} className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] tracking-[0.09em] uppercase">{k}</span>)}</p>
             </div>
           ) : (
             <>

@@ -33,7 +33,7 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
   const lead = Object.fromEntries(SUITS.map((s) => [s, t(`suit.${s}`)])) as Record<Suit, string>;
   const field = (label: string, text: string) => (
     <div className="border-t border-hairline pt-4">
-      <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{label}</p>
+      <p className="text-[11px] tracking-[0.21em] text-gold uppercase">{label}</p>
       <p className="mt-2 text-[15px] leading-relaxed">{text}</p>
     </div>
   );
@@ -62,7 +62,7 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
           {field(t("shadow"), c.shadow)}
         </section>
         <section className="rounded-[28px] border border-hairline p-6 md:p-10">
-          <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{t("sky")}</p>
+          <p className="text-[11px] tracking-[0.21em] text-gold uppercase">{t("sky")}</p>
           {sky ? (
             <>
               <p className="mt-3 flex items-center gap-3 font-display text-2xl leading-tight"><Icon name={ZODIAC_ICONS[sky.sign]} className="h-6 w-6 shrink-0 text-gold" /> <span className="min-w-0">{tb(sky.planet)} · {signs[sky.sign]} {sky.from}°–{sky.from + 10}°</span></p>

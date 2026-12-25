@@ -33,6 +33,6 @@ export function AuthShell({ image, kicker, title, lead, children, o = AUTH_PAGES
 /** Shared input look for account forms. */
 export const fieldClass =
   "h-12 w-full border-b border-hairline bg-transparent text-[15px] transition-colors placeholder:text-muted focus:border-ink focus:outline-none";
-export const labelClass = "block text-[10px] tracking-[0.24em] text-muted uppercase";
+export const labelClass = "block text-[11px] tracking-[0.19em] text-muted uppercase";
 export const buttonClass =
   "inline-flex h-14 w-full items-center justify-center gap-3 bg-ink text-[11px] font-medium tracking-[0.28em] text-bg uppercase transition-colors duration-500 hover:bg-plum disabled:opacity-50 dark:hover:bg-gold";

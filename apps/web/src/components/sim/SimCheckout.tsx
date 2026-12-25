@@ -62,7 +62,7 @@ export function SimCheckout({
   const main = app
     ? "mt-5 h-12 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[11px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-50"
     : "mt-5 flex h-12 w-full items-center justify-center bg-ink text-[11px] tracking-[0.22em] text-bg uppercase disabled:opacity-50";
-  const ghost = app ? "h-11 rounded-xl border border-white/15 text-[10px] tracking-[0.18em] uppercase" : "h-11 border border-hairline text-[10px] tracking-[0.18em] uppercase";
+  const ghost = app ? "h-11 rounded-xl border border-white/15 text-[11px] tracking-[0.14em] uppercase" : "h-11 border border-hairline text-[11px] tracking-[0.14em] uppercase";
   const field = app ? "mt-1 h-11 w-full rounded-xl border border-white/15 bg-black/30 px-3 font-mono text-sm" : "mt-1 h-11 w-full border border-hairline bg-transparent px-3 font-mono text-sm";
   const bal = typeof balance === "number" ? money(balance) : balance ? `${money(balance.pln, "PLN")} · ${money(balance.eur, "EUR")}` : null;
 
@@ -72,8 +72,8 @@ export function SimCheckout({
     <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center" style={app ? appVars() : undefined} onClick={() => step !== "work" && onClose()}>
       <div className={shell} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={t("title")}>
         <div className="flex items-center justify-between gap-3">
-          <p className={cn("text-[10px] tracking-[0.28em] uppercase", app ? "text-[color:var(--app-gold)]" : "text-gold")}>{t("kicker")}</p>
-          <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[9px] tracking-[0.16em] text-emerald-500 uppercase">{t("badge")}</span>
+          <p className={cn("text-[11px] tracking-[0.22em] uppercase", app ? "text-[color:var(--app-gold)]" : "text-gold")}>{t("kicker")}</p>
+          <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[11px] tracking-[0.09em] text-emerald-500 uppercase">{t("badge")}</span>
         </div>
         <p className="mt-2 font-display text-2xl leading-tight">{title}</p>
         <p className={cn("mt-1 font-mono text-lg", app && "text-[color:var(--app-glow)]")}>{money(amount)}</p>
@@ -82,7 +82,7 @@ export function SimCheckout({
         {step === "method" && (
           <>
             <p className={cn("mt-4 text-xs leading-relaxed", muted)}>{t("intro")}</p>
-            <p className={cn("mt-5 text-[10px] tracking-[0.22em] uppercase", muted)}>{t("how")}</p>
+            <p className={cn("mt-5 text-[11px] tracking-[0.18em] uppercase", muted)}>{t("how")}</p>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {METHODS.map((m) => <button key={m} type="button" aria-pressed={method === m} onClick={() => setMethod(m)} className={choice(method === m)}>{t(`m.${m}`)}</button>)}
             </div>
@@ -92,7 +92,7 @@ export function SimCheckout({
 
         {step === "gate" && (
           <div className="mt-5 space-y-3">
-            <p className={cn("text-[10px] tracking-[0.22em] uppercase", muted)}>{t(`gate.${method}`)}</p>
+            <p className={cn("text-[11px] tracking-[0.18em] uppercase", muted)}>{t(`gate.${method}`)}</p>
             {method === "card" && (
               <>
                 <label className="block text-xs">{t("cardNumber")}<input readOnly value="4242 4242 4242 4242" className={field} /></label>
@@ -119,7 +119,7 @@ export function SimCheckout({
 
         {step === "confirm" && (
           <div className="mt-5">
-            <p className={cn("text-[10px] tracking-[0.22em] uppercase", muted)}>{t(method === "card" ? "secure" : method === "blik" ? "bankApp" : method === "p24" ? "bankPage" : method === "transfer" ? "bankTransfer" : "wallet", { bank })}</p>
+            <p className={cn("text-[11px] tracking-[0.18em] uppercase", muted)}>{t(method === "card" ? "secure" : method === "blik" ? "bankApp" : method === "p24" ? "bankPage" : method === "transfer" ? "bankTransfer" : "wallet", { bank })}</p>
             <p className={cn("mt-2 text-sm leading-relaxed", muted)}>{t("choose")}</p>
             <div className="mt-4 grid gap-2">
               <button type="button" className={main.replace("mt-5 ", "")} onClick={() => void finish("success")}>✓ {t("approve")}</button>
@@ -133,7 +133,7 @@ export function SimCheckout({
           <div className="mt-6 space-y-2" aria-live="polite">
             {[0, 1, 2, 3].map((i) => (
               <p key={i} className={cn("flex items-center gap-3 text-sm transition-opacity", i <= phase ? "opacity-100" : "opacity-30")}>
-                <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px]", i < phase ? "border-emerald-500 bg-emerald-500/20 text-emerald-500" : "border-current", i === phase && "animate-pulse")}>{i < phase ? "✓" : ""}</span>
+                <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px]", i < phase ? "border-emerald-500 bg-emerald-500/20 text-emerald-500" : "border-current", i === phase && "animate-pulse")}>{i < phase ? "✓" : ""}</span>
                 {t(`work.${i}`)}
               </p>
             ))}

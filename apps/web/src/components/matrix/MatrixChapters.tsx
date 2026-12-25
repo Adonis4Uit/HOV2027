@@ -35,7 +35,7 @@ export function MatrixChapters({ date, m, unlockAll, onSelect }: { date: string;
   useEffect(() => setYear(new Date().getFullYear()), []);
   return (
     <section className="mt-24" data-print-hide>
-      <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("chapters.kicker")}</p>
+      <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("chapters.kicker")}</p>
       <h2 className="mt-3 max-w-2xl font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.98]">{t("chapters.title")}</h2>
       <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{t("chapters.lead")}</p>
       <ol className="mt-10 grid gap-3 lg:grid-cols-2">
@@ -47,7 +47,7 @@ export function MatrixChapters({ date, m, unlockAll, onSelect }: { date: string;
               <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : c.key)} className="flex w-full flex-wrap items-center gap-x-3 gap-y-3 p-5 text-left sm:flex-nowrap sm:gap-4">
                 <span className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-full border", isLocked ? "border-hairline text-muted" : "border-gold text-gold")}><Icon name={isLocked ? "lock" : c.icon} className="h-5 w-5" /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[10px] tracking-[0.12em] text-muted uppercase sm:tracking-[0.24em]">{tc("chapter", { n: i + 1 })}{c.free ? ` · ${tc("free")}` : ""}</span>
+                  <span className="block text-[11px] tracking-[0.10em] text-muted uppercase sm:tracking-[0.24em]">{tc("chapter", { n: i + 1 })}{c.free ? ` · ${tc("free")}` : ""}</span>
                   <span className="block font-display text-2xl leading-tight">{tc(`ch.${c.key}.title`)}</span>
                   <span className="mt-0.5 hidden text-xs leading-snug text-muted sm:block">{tc(`ch.${c.key}.lead`)}</span>
                 </span>
@@ -78,14 +78,14 @@ export function MatrixChapters({ date, m, unlockAll, onSelect }: { date: string;
                           <li key={p.id} className="grid grid-cols-[6rem_1fr] gap-5">
                             <button type="button" disabled={!p.k || !onSelect} onClick={() => p.k && onSelect?.(p.k)} className="self-start text-left disabled:cursor-default" aria-label={p.label}><ArcanumCard a={a} lang={lang} className="w-24" sizes="100px" /></button>
                             <div className="min-w-0">
-                              <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{p.label}</p>
+                              <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{p.label}</p>
                               <p className="mt-1 font-display text-2xl leading-none">{a.numeral} · {a.title[lang]}</p>
                               {p.text && <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>}
                               <p className="mt-3 font-display text-lg leading-snug">{a.style[lang]}</p>
                               <p className="mt-2 text-xs text-muted"><span className="tracking-[0.2em] uppercase">{t("shadow")}</span> · {a.shadow[lang]}</p>
                               <p className="mt-3 flex flex-wrap items-center gap-1.5">
                                 {a.palette.map((col) => <span key={col} className="h-5 w-5 rounded-full ring-1 ring-hairline" style={{ background: col }} />)}
-                                {a.keywords[lang].slice(0, 3).map((w) => <span key={w} className="border border-hairline px-2 py-0.5 text-[9px] tracking-[0.14em] uppercase">{w}</span>)}
+                                {a.keywords[lang].slice(0, 3).map((w) => <span key={w} className="border border-hairline px-2 py-0.5 text-[11px] tracking-[0.08em] uppercase">{w}</span>)}
                               </p>
                             </div>
                           </li>

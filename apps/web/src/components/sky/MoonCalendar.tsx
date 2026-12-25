@@ -38,7 +38,7 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
           <p className="font-display text-2xl capitalize md:text-3xl">{fmt.dateTime(new Date(Date.UTC(month.year, month.month, 15)), { month: "long", year: "numeric" })}</p>
           <button type="button" aria-label={t("next")} disabled={m === months.length - 1} onClick={() => setM(m + 1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline transition hover:border-gold disabled:opacity-30"><Icon name="arrow" className="h-4 w-4" /></button>
         </div>
-        <div className="mt-6 grid grid-cols-7 gap-1 text-center text-[10px] tracking-[0.18em] text-muted uppercase">
+        <div className="mt-6 grid grid-cols-7 gap-1 text-center text-[11px] tracking-[0.14em] text-muted uppercase">
           {weekdays.map((w) => <span key={w} className="py-2">{w}</span>)}
         </div>
         <div key={m} className="grid animate-[hov-fade-in_.4s_both] grid-cols-7 gap-1">
@@ -62,7 +62,7 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
             </button>
           ))}
         </div>
-        <a href={`/api/sky-ics?locale=${locale}`} download className="mt-5 inline-flex h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[10px] tracking-[0.2em] uppercase transition-colors hover:border-gold hover:text-gold">
+        <a href={`/api/sky-ics?locale=${locale}`} download className="mt-5 inline-flex h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[11px] tracking-[0.16em] uppercase transition-colors hover:border-gold hover:text-gold">
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" /></svg>
           {t("ics")}
         </a>
@@ -77,7 +77,7 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
           {image && <Image src={image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover opacity-35" />}
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/70 to-transparent" />
           <div className="relative">
-            <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{fmt.dateTime(new Date(`${day.iso}T12:00:00Z`), { weekday: "long", day: "numeric", month: "long" })}</p>
+            <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{fmt.dateTime(new Date(`${day.iso}T12:00:00Z`), { weekday: "long", day: "numeric", month: "long" })}</p>
             <div className="mt-5 flex items-center gap-5">
               <MoonGlyph angle={day.angle} className="h-20 w-20 shrink-0 animate-[hov-float_7s_ease-in-out_infinite] text-white" />
               <div>
@@ -88,7 +88,7 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
             <p className="mt-6 flex items-center gap-2 text-sm">
               <Icon name="moon" className="h-4 w-4 text-[#C9A46A]" /> {t("moonIn")} <Icon name={ZODIAC_ICONS[day.sign as Sign]} className="h-4 w-4 text-[#C9A46A]" /> <strong className="font-normal">{signs[day.sign]}</strong>
             </p>
-            <p className="mt-5 text-[10px] tracking-[0.24em] text-[#EDE6DA]/50 uppercase">{t("wear")}</p>
+            <p className="mt-5 text-[11px] tracking-[0.19em] text-[#EDE6DA]/50 uppercase">{t("wear")}</p>
             <p className="mt-2 font-display text-xl leading-snug italic">{(t.raw("phaseTips") as string[])[day.phase]}</p>
             <p className="mt-3 text-sm leading-relaxed text-[#EDE6DA]/75">{t(`element.${ELEMENT_OF[day.sign as Sign]}` as "element.fire")}</p>
             {shop && (() => {
@@ -97,7 +97,7 @@ export function MoonCalendar({ months, image, signs }: { months: MoonMonth[]; im
               return (
                 <div className="mt-6 rounded-2xl border border-white/15 bg-white/[0.04] p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="min-w-0 text-[10px] tracking-[0.24em] text-[#C9A46A] uppercase">{tl("kicker")}</p>
+                    <p className="min-w-0 text-[11px] tracking-[0.19em] text-[#C9A46A] uppercase">{tl("kicker")}</p>
                     <p className="shrink-0 text-[#C9A46A]" aria-label={`${tl("score")}: ${sd.score}/5`}>{"★".repeat(sd.score)}<span className="text-white/25">{"★".repeat(5 - sd.score)}</span></p>
                   </div>
                   <p className="mt-2 font-display text-xl leading-tight">{title}</p>

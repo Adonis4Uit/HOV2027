@@ -45,7 +45,7 @@ export function TestPay({ kind, id, title, onPaid, className }: { kind: "order" 
   return (
     <div className={className}>
       {rec.status === "pending" && <div className="border border-emerald-600/40 bg-emerald-600/5 p-5">
-        <p className="text-[10px] tracking-[0.24em] text-emerald-700 uppercase dark:text-emerald-300">{t("badge")}</p>
+        <p className="text-[11px] tracking-[0.19em] text-emerald-700 uppercase dark:text-emerald-300">{t("badge")}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">{t("testNote")}</p>
         <button type="button" onClick={() => setOpen(true)} className="mt-4 flex h-12 w-full items-center justify-center bg-ink text-[11px] tracking-[0.22em] text-bg uppercase">{t("payTest")}</button>
       </div>}

@@ -87,11 +87,11 @@ export function BagDrawer() {
                     {i.image && <Image src={i.image} alt={i.title} fill sizes="80px" className="object-cover" />}
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col">
-                    <p className="truncate text-[10px] tracking-[0.2em] text-muted uppercase">{i.meta}</p>
+                    <p className="truncate text-[11px] tracking-[0.16em] text-muted uppercase">{i.meta}</p>
                     <Link href={`/shop/${i.slug}`} className="mt-1 font-display text-lg leading-snug">{i.title}</Link>
                     <p className="mt-1 font-mono text-xs">{formatMoney(itemPrice(i), currency, locale)}</p>
                     {open && <BagPulse productId={i.id} />}
-                    <button type="button" onClick={() => remove(i.id)} className="mt-auto self-start text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">
+                    <button type="button" onClick={() => remove(i.id)} className="mt-auto self-start text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">
                       {t("remove")}
                     </button>
                   </div>

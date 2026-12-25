@@ -34,10 +34,10 @@ export function DocumentsList({ docs, labels }: { docs: Doc[]; labels: { search:
               <Link href={d.href} className="group flex items-center gap-4 py-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-hairline text-gold group-hover:border-gold"><Icon name={ICON[d.kind]} className="h-5 w-5" /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[10px] tracking-[0.22em] text-muted uppercase">{labels.kinds[d.kind]} · #{d.number} · {d.dateLabel}</span>
+                  <span className="block text-[11px] tracking-[0.18em] text-muted uppercase">{labels.kinds[d.kind]} · #{d.number} · {d.dateLabel}</span>
                   <span className="block truncate font-display text-lg leading-tight">{d.title}</span>
                 </span>
-                <span className="hidden shrink-0 text-[10px] tracking-[0.18em] text-muted uppercase sm:block">{d.status}</span>
+                <span className="hidden shrink-0 text-[11px] tracking-[0.14em] text-muted uppercase sm:block">{d.status}</span>
                 <span aria-hidden className="shrink-0 text-muted group-hover:text-ink">→</span>
               </Link>
             </li>

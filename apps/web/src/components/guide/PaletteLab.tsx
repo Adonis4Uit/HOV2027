@@ -34,7 +34,7 @@ export function PaletteLab({ colors, roles, items, labels }: { colors: string[];
           >
             <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent_30%,rgba(255,255,255,0.18)_50%,transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
             <span className="absolute top-5 left-5 text-left">
-              <span className="block text-[10px] tracking-[0.24em] uppercase opacity-70">{roles[i]}</span>
+              <span className="block text-[11px] tracking-[0.19em] uppercase opacity-70">{roles[i]}</span>
             </span>
             <span className="absolute bottom-5 left-5 font-mono text-sm tracking-wider uppercase">{copied === c ? labels.copied : c}</span>
           </button>

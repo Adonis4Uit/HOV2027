@@ -12,6 +12,7 @@ import type { Sheet, SheetMain, SheetPart, SheetRow, SheetSection } from "@/lib/
 import { SKY_SEVEN, SKY_SLOW, SKY_STARS, type SkyBody, type SkyFacts, type SkyPoint } from "@/lib/sky-facts";
 import type { Lang } from "@/lib/tarot";
 import { localTraits, tintsOf } from "@/lib/venus-traits-server";
+import { threeKeys } from "@/lib/three";
 import { lorePatchesBy } from "./lore";
 import LORE from "./sky-lore.json";
 
@@ -72,7 +73,11 @@ export async function readSky(f: SkyFacts, couture: boolean, lang: Lang): Promis
   const pairs: SheetRow[] = f.aspects.slice(0, couture ? 6 : 10).map(([pair, kind, orb]) => { const [, a, b] = PAIRS.find((q) => q[0] === pair)!; return { label: asp("name", { a: who(big(a)), asp: asp(`a.${kind}.link`), b: who(big(b)) }), note: say("sky.orb", { n: String(orb).replace(".", lang === "en" ? "." : ",") }), text: asp(`p.${pair}.${couture ? "w" : toneOf(kind)}`) }; });
   const seven = SKY_SEVEN.map((b) => f.p[b].s), el = (["fire", "earth", "air", "water"] as const).map((e) => [e, seven.filter((x) => ELEMENT_OF[x] === e).length] as const), md = (["cardinal", "fixed", "mutable"] as const).map((m) => [m, seven.filter((x) => MODE[x] === m).length] as const), lead = [...md].sort((a, b) => b[1] - a[1]);
   const balance: SheetRow[] = [...el.filter(([, n]) => n >= 3).map(([e, n]) => ({ label: `${say(`sky.el.${e}`)}: ${n}/7`, text: lore("balance", `${e}.much`) })), ...el.filter(([, n]) => n === 0).map(([e]) => ({ label: `${say(`sky.el.${e}`)}: 0/7`, text: lore("balance", `${e}.none`) })), ...(lead[0]![1] > lead[1]![1] ? [{ label: say(`sky.mode.${lead[0]![0]}`), text: lore("balance", lead[0]![0]) }] : [])];
+  const q3 = f.asc ? threeKeys(f.p.Sun.s, f.p.Moon.s, f.asc.s) : null, three: SheetRow[] = !q3 ? [] : couture
+    ? [{ label: say("sky.three.style"), text: lore("three-moon", `${f.p.Moon.s}.style`) }, { label: say("sky.three.wear"), text: lore("three-wear", q3.wear) }]
+    : [{ label: say("sky.three.mix"), text: lore("three-mix", q3.mix) }, { label: say("sky.three.sun"), text: lore("three-link", q3.sun) }, { label: say("sky.three.asc"), text: lore("three-link", q3.asc) }, ...(q3.odd ? [{ label: say("sky.three.odd"), text: lore("three-odd", q3.odd) }] : []), { label: say("sky.three.mode"), text: lore("three-mode", q3.mode) }];
   const sections = ([
+    { k: "three", kind: "rows", title: say("sky.three.t"), lead: say("sky.three.x"), rows: three },
     { k: "pairs", kind: "pairs", title: say(`sky.pairs.${side}`), lead: say(`sky.pairsLead.${side}`), rows: pairs },
     ...(couture ? [] : [
       { k: "name", kind: "rows", title: say("sky.balance"), lead: say("sky.balanceLead"), rows: balance },
@@ -83,7 +88,7 @@ export async function readSky(f: SkyFacts, couture: boolean, lang: Lang): Promis
   const sun = f.p.Sun.s, up = f.asc?.s, love = wear(f.p.Venus.s), low = (x: string) => x.replace(/^./, (c) => c.toLowerCase());
   const tip = (k: string, x: string) => say(`sky.step.${k}`, { x: low(x) });
   const most = couture ? (up ? sr("wear", { cut: low(rise(`${up}.cut`)), day: low(rise(`${up}.day`)) }) : say("sky.mostWear", { x: love.silText })) : up ? `${book(`p.${sun}.${up}.t`)}. ${book(`p.${sun}.${up}.x`)}` : say("sky.noAsc");
-  const none = el.find(([, n]) => n === 0)?.[0], steps = couture ? (up ? [rise(`${up}.entry`), rise(`${up}.trap`)] : [love.quote]) : [tip("mars", mars(`${f.p.Mars.s}.cool`)), tip("moon", moon(`${f.p.Moon.s}.storm`)), ...(up ? [tip("door", rise(`${up}.entry`))] : []), ...(none && !up ? [lore("balance", `${none}.none`)] : [])];
+  const none = el.find(([, n]) => n === 0)?.[0], steps = couture ? (up ? [rise(`${up}.first`), rise(`${up}.entry`), rise(`${up}.trap`)] : [love.quote]) : [tip("mars", mars(`${f.p.Mars.s}.cool`)), tip("moon", moon(`${f.p.Moon.s}.storm`)), ...(up ? [tip("door", rise(`${up}.entry`))] : []), ...(none && !up ? [lore("balance", `${none}.none`)] : [])];
   return {
     about: "sky", couture, subject: `${say("sky.name")}: ${main.map((m) => `${m.label} ${m.title}`).join(", ")}`,
     open: say(up ? "sky.open3" : "sky.open2", { sun: signs[sun], moon: signs[f.p.Moon.s], asc: up ? signs[up] : "", venus: signs[f.p.Venus.s] }) + (up ? "" : ` ${say("sky.noTime")}`), master: couture ? love.quote : null, main, sections, most, steps,

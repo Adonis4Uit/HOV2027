@@ -203,7 +203,7 @@ export function ColourTry({ pieces }: { pieces: Piece[] }) {
         </div>
         {(phase === "check" || phase === "done" || phase === "fixSkin" || phase === "fixHair") && (
           <div className="mt-4 rounded-2xl border border-hairline p-4">
-            {auto && phase !== "done" && <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{t("found")}</p>}
+            {auto && phase !== "done" && <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{t("found")}</p>}
             <div className="mt-2 flex flex-wrap gap-4 text-sm">{sw(skin, t("skin"))}{sw(hair, t("hair"))}{sw(eyes, t("eyes"))}</div>
             {phase === "check" && (
               <>
@@ -228,7 +228,7 @@ export function ColourTry({ pieces }: { pieces: Piece[] }) {
       <div>
         {season && reading ? (
           <div className="hov-rise">
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("your")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("your")}</p>
             <h2 className="mt-2 font-display text-[clamp(2rem,5vw,3.4rem)] leading-none">{t(`season.${season}.name`)}</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">{t(`season.${season}.text`)}</p>
             <p className="mt-3 flex flex-wrap gap-2 text-[11px] tracking-[0.14em] uppercase">
@@ -238,7 +238,7 @@ export function ColourTry({ pieces }: { pieces: Piece[] }) {
             <div className="mt-5 grid grid-cols-8 gap-1.5">{SEASON[season].map((c) => <span key={c} className="aspect-square rounded-full ring-1 ring-hairline" style={{ background: c }} title={c} />)}</div>
             {best.length > 0 && (
               <>
-                <p className="mt-8 text-[10px] tracking-[0.3em] text-muted uppercase">{t("pieces")}</p>
+                <p className="mt-8 text-[11px] tracking-[0.24em] text-muted uppercase">{t("pieces")}</p>
                 <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {best.map((p) => (
                     <li key={p.slug}><Link href={`/shop/${p.slug}`} className="group block"><span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-[#0C0B0D]">{p.image && <Image src={p.image} alt={p.title} fill sizes="160px" className="object-cover transition duration-700 group-hover:scale-105" />}</span><span className="mt-1.5 block truncate text-xs">{p.title}</span><span className="block text-[11px] text-muted">{p.price}</span></Link></li>

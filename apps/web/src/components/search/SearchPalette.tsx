@@ -9,6 +9,7 @@ import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { finder, findWords, flatText } from "@/lib/find";
+import { isSentence, readSentence } from "@/lib/sentence";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Item = { type: "piece" | "sign" | "article" | "page"; title: string; sub: string; href: string; image?: string; text?: string; price?: string; pln?: number; eur?: number; colours?: string[]; keys: string };
@@ -77,6 +78,7 @@ export function SearchPalette() {
     };
   }, [open, items, locale]);
 
+  const talk = useFeature("sentenceSearch"), ts = useTranslations("Sentence"), sentence = useMemo(() => talk && isSentence(q, readSentence(q).parts), [q, talk]);
   const found = useMemo(() => {
     if (!items) return [];
     const hit = finder(q);
@@ -99,7 +101,7 @@ export function SearchPalette() {
   const results = useMemo(() => (["piece", "sign", "article", "page"] as const).flatMap((g) => found.filter((r) => r.type === g)), [found]);
   useEffect(() => setActive(0), [q]);
   // Words with no result: one line in the statistics of the day (no personal data), when the visitor stops typing.
-  const asked = useRef(new Set<string>()), none = !!items?.length && q.trim().length > 2 && !results.length;
+  const asked = useRef(new Set<string>()), none = !!items?.length && q.trim().length > 2 && !results.length && !sentence;
   useEffect(() => {
     const w = q.trim().toLowerCase();
     if (!none || asked.current.has(w)) return;
@@ -137,11 +139,12 @@ export function SearchPalette() {
               if (e.key === "ArrowDown") (e.preventDefault(), setActive((a) => Math.min(results.length - 1, a + 1)));
               if (e.key === "ArrowUp") (e.preventDefault(), setActive((a) => Math.max(0, a - 1)));
               if (e.key === "Enter" && results[active]) go(results[active]!);
+              else if (e.key === "Enter" && sentence) { setOpen(false); const s = q.trim(); setQ(""); router.push(`/shop?q=${encodeURIComponent(s)}`); }
             }}
             placeholder={t("ph")}
             className="h-16 w-full bg-transparent font-display text-xl focus:outline-none"
           />
-          <kbd className="hidden rounded border border-hairline px-1.5 py-0.5 font-mono text-[10px] text-muted md:block">Esc</kbd>
+          <kbd className="hidden rounded border border-hairline px-1.5 py-0.5 font-mono text-[11px] text-muted md:block">Esc</kbd>
         </div>
         <div className={rich ? "lg:grid lg:grid-cols-[minmax(0,1fr)_380px]" : undefined}>
         <div className={cn("overflow-y-auto p-3", rich ? "max-h-[72vh] lg:h-[62vh]" : "max-h-[60vh]")}>
@@ -149,13 +152,17 @@ export function SearchPalette() {
             <p className="p-6 text-center text-sm text-muted">…</p>
           ) : !q.trim() && recent.length ? (
             <div className="px-2 pb-3">
-              <p className="px-1 pt-2 text-[10px] tracking-[0.24em] text-muted uppercase">{t("recent")}</p>
+              <p className="px-1 pt-2 text-[11px] tracking-[0.19em] text-muted uppercase">{t("recent")}</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {recent.map((r) => <button key={r} type="button" onClick={() => setQ(r)} className="rounded-full border border-hairline px-3 py-1.5 text-xs hover:border-gold">{r}</button>)}
               </div>
             </div>
           ) : null}
-          {items && q.trim() && !results.length && (
+          {sentence && (
+            <button type="button" onClick={() => { setOpen(false); const s = q.trim(); setQ(""); router.push(`/shop?q=${encodeURIComponent(s)}`); }} className="mb-2 flex min-h-16 w-full items-center gap-4 rounded-2xl border border-gold/60 px-4 py-3 text-left transition-colors hover:bg-gold/[0.08]">
+              <Icon name="shop" className="h-6 w-6 shrink-0 text-gold" /><span className="min-w-0 flex-1 text-[16.5px] leading-snug">{ts("inShop", { q: q.trim() })}</span><Icon name="arrow" className="h-4 w-4 shrink-0" />
+            </button>)}
+          {items && q.trim() && !results.length && !sentence && (
             <div className="flex flex-col items-center gap-4 p-8 text-center">
               {media?.["decor.search"] && <span className="relative h-28 w-28 overflow-hidden rounded-full"><Image src={media["decor.search"]!} alt="" fill sizes="112px" className="object-cover" /></span>}
               <p className="font-display text-2xl">{t("none")}</p>
@@ -164,7 +171,7 @@ export function SearchPalette() {
           )}
           {groups.map(({ g, list }) => (
             <div key={g} className="mb-2">
-              <p className="px-3 pt-2 pb-1 text-[10px] tracking-[0.24em] text-muted uppercase">{t(`g.${g}` as "g.piece")}</p>
+              <p className="px-3 pt-2 pb-1 text-[11px] tracking-[0.19em] text-muted uppercase">{t(`g.${g}` as "g.piece")}</p>
               {list.map((it) => {
                 idx += 1;
                 const me = idx;
@@ -219,7 +226,7 @@ export function SearchField({ className, label }: { className?: string; label?: 
     <button type="button" onClick={openSearch} className={cn("group flex h-14 w-full items-center gap-3 rounded-full border px-5 text-left transition-colors", className)}>
       <Icon name="search" className="h-5 w-5 shrink-0 opacity-70 transition-transform group-hover:scale-110" />
       <span className="flex-1 truncate text-[15px] opacity-70">{label ?? t("ph")}</span>
-      <kbd className="hidden rounded border border-current px-1.5 font-mono text-[10px] opacity-50 md:inline">⌘K</kbd>
+      <kbd className="hidden rounded border border-current px-1.5 font-mono text-[11px] opacity-50 md:inline">⌘K</kbd>
     </button>
   );
 }

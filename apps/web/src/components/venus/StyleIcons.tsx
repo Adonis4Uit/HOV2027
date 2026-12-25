@@ -26,7 +26,7 @@ export async function StyleIconCard({ x, link = true, dark }: { x: StyleIcon; li
       </div>
       <dl className={cn("mt-4 grid grid-cols-2 gap-2 border-y py-3 text-center", line)}>
         {([["sun", x.sun], ["venus", x.venus]] as const).map(([k, s]) => (
-          <div key={k}><dt className={cn("text-[10px] tracking-[0.2em] uppercase", soft)}>{t(k)}</dt><dd className="mt-1 flex items-center justify-center gap-1.5 text-sm"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4 text-gold" /> {signs[s]}</dd></div>
+          <div key={k}><dt className={cn("text-[11px] tracking-[0.16em] uppercase", soft)}>{t(k)}</dt><dd className="mt-1 flex items-center justify-center gap-1.5 text-sm"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4 text-gold" /> {signs[s]}</dd></div>
         ))}
       </dl>
       <p className={cn("mt-4 text-[15px] leading-relaxed", soft)}>{x.style}</p>

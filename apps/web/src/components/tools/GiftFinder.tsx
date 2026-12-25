@@ -83,7 +83,7 @@ export function GiftFinder({ data, archetypes, names }: { data: ToolProducts; ar
             <p className="mt-5 text-[11px] tracking-[0.3em] text-muted uppercase">{t("their", { who: t(`whoList.${who}`) })}</p>
             <p className="mt-3 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-none italic text-plum dark:text-gold">{names[sign]}</p>
             <p className="mt-3 text-[11px] tracking-[0.28em] uppercase">{archetypes[sign]}</p>
-            <Link href={`/venus/${sign}`} className="mt-6 border-b border-gold pb-1 text-[10px] tracking-[0.28em] uppercase">{t("guide")} →</Link>
+            <Link href={`/venus/${sign}`} className="mt-6 border-b border-gold pb-1 text-[11px] tracking-[0.22em] uppercase">{t("guide")} →</Link>
           </div>
           <div className="mt-14">
             <Matches signs={kin} max={budget} data={data} groups={{ exact: t("exact", { sign: names[sign] ?? sign }), kin: t("kin") }} />

@@ -57,7 +57,7 @@ export function ArcanumCard({ a, lang, className, sizes = "300px", priority, con
         <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[10px] p-[1.5px] transition-opacity duration-300 [opacity:calc(0.35+var(--lit,0)*0.65)] [background:conic-gradient(from_var(--ga,0deg),rgba(227,201,143,.95),rgba(227,201,143,.15)_25%,rgba(227,201,143,.15)_75%,rgba(227,201,143,.95))] [mask:linear-gradient(#000_0_0)_content-box_exclude,linear-gradient(#000_0_0)] [-webkit-mask-composite:xor]" />
         {!isPrinted(deck) && !contain && (
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-[6%] pt-10 pb-[7%] text-center text-white">
-            <p className="font-mono text-[10px] tracking-[0.3em] text-[#E3C98F]">{a.numeral}</p>
+            <p className="font-mono text-[11px] tracking-[0.24em] text-[#E3C98F]">{a.numeral}</p>
             <p className="mt-1 font-display leading-tight [font-size:clamp(.72rem,13cqw,1.15rem)]">{a.title[lang]}</p>
           </div>
         )}

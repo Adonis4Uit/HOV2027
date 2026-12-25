@@ -33,7 +33,7 @@ export function PassportRows({ labels, cta, ctaMine, preview }: { labels: Record
   const demo = (i: number): Pos => ({ sign: SIGNS[(tick * (i + 3) + i * 5) % 12]!, degree: (tick * 7 + i * 11) % 30 });
   return (
     <div className="col-span-12 self-end md:col-span-5 md:col-start-8">
-      {!chart && <p className="mb-3 flex items-center gap-2 text-[10px] tracking-[0.28em] text-[#C9A46A] uppercase"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C9A46A]" /> {preview}</p>}
+      {!chart && <p className="mb-3 flex items-center gap-2 text-[11px] tracking-[0.22em] text-[#C9A46A] uppercase"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C9A46A]" /> {preview}</p>}
       <dl className="border-t border-bg/20">
         {ROWS.map((r, i) => {
           const pos = r === "element" ? null : chart ? chart[r] : demo(i);

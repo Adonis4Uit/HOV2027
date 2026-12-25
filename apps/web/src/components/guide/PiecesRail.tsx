@@ -61,7 +61,7 @@ export function PiecesRail({ pieces, prices, was, signsIn, labels, extras, hint,
             <div className="relative">
               <p className="font-display text-3xl leading-tight">{e.title}</p>
               <p className="mt-3 text-sm text-[#EDE6DA]/75">{e.text}</p>
-              <p className="mt-6 inline-flex items-center gap-2 border-b border-[#C9A46A] pb-1 text-[10px] tracking-[0.28em] uppercase">→</p>
+              <p className="mt-6 inline-flex items-center gap-2 border-b border-[#C9A46A] pb-1 text-[11px] tracking-[0.22em] uppercase">→</p>
             </div>
           </Link>
         ))}
@@ -70,7 +70,7 @@ export function PiecesRail({ pieces, prices, was, signsIn, labels, extras, hint,
         <div className="relative h-px flex-1 bg-hairline">
           <span className="absolute inset-y-0 left-0 bg-gold transition-[width] duration-200" style={{ width: `${Math.max(8, p * 100)}%`, height: 2, top: -0.5 }} />
         </div>
-        <span className="hidden text-[10px] tracking-[0.24em] text-muted uppercase sm:inline">{hint}</span>
+        <span className="hidden text-[11px] tracking-[0.19em] text-muted uppercase sm:inline">{hint}</span>
         <div className="hidden gap-2 md:flex">
           <button type="button" aria-label={ta("prev")} onClick={() => go(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline transition hover:border-ink disabled:opacity-30" disabled={p <= 0.01}>←</button>
           <button type="button" aria-label={ta("next")} onClick={() => go(1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-hairline transition hover:border-ink disabled:opacity-30" disabled={p >= 0.99}>→</button>

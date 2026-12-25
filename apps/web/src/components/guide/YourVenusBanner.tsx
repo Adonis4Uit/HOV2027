@@ -18,7 +18,7 @@ export function YourVenusBanner({ sign, names, labels }: { sign: Sign; names: Re
           <p className="font-display text-2xl leading-tight italic">{labels.yours}</p>
           <p className="text-sm text-muted">{labels.yoursText}</p>
         </div>
-        <Link href="/account/profile" className="text-[10px] tracking-[0.24em] uppercase hover:text-gold">{labels.profile} →</Link>
+        <Link href="/account/profile" className="text-[11px] tracking-[0.19em] uppercase hover:text-gold">{labels.profile} →</Link>
       </div>
     );
   if (mine)
@@ -26,14 +26,14 @@ export function YourVenusBanner({ sign, names, labels }: { sign: Sign; names: Re
       <div className="flex flex-wrap items-center gap-4 border border-hairline px-5 py-4">
         <SignGlyph sign={mine} className="h-6 w-6 text-gold" />
         <p className="flex-1 text-sm">{labels.other.replace("{sign}", names[mine] ?? mine)}</p>
-        <Link href={`/venus/${mine}`} className="text-[10px] tracking-[0.24em] uppercase hover:text-gold">{labels.otherCta} →</Link>
+        <Link href={`/venus/${mine}`} className="text-[11px] tracking-[0.19em] uppercase hover:text-gold">{labels.otherCta} →</Link>
       </div>
     );
   return (
     <div className="flex flex-wrap items-center gap-4 border border-hairline px-5 py-4">
       <Icon name="venus" className="h-6 w-6 text-gold" />
       <p className="flex-1 font-display text-xl italic">{labels.guest}</p>
-      <Link href="/calculator" className="inline-flex h-10 items-center bg-ink px-5 text-[10px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{labels.guestCta}</Link>
+      <Link href="/calculator" className="inline-flex h-10 items-center bg-ink px-5 text-[11px] tracking-[0.19em] text-bg uppercase hover:bg-plum">{labels.guestCta}</Link>
     </div>
   );
 }

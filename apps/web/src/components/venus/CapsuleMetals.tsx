@@ -15,7 +15,7 @@ export function CapsuleMetals({ sign, className }: { sign: Sign; className?: str
         <ol className="mt-5 space-y-3" data-stagger>
           {(t.raw(`capsules.${el}`) as string[]).map((x, i) => (
             <li key={x} className="flex gap-3 border-b border-hairline pb-3" style={{ ["--i" as string]: i }}>
-              <span className="font-mono text-[10px] text-gold">0{i + 1}</span>
+              <span className="font-mono text-[11px] text-gold">0{i + 1}</span>
               <span className="font-display text-lg leading-snug">{x}</span>
             </li>
           ))}
@@ -27,7 +27,7 @@ export function CapsuleMetals({ sign, className }: { sign: Sign; className?: str
           <p className="mt-5 font-display text-3xl leading-snug">{t(`metalsList.${el}`)}</p>
         </div>
         <div className="space-y-3">
-          <p className="text-[10px] tracking-[0.24em] text-[#EDE6DA]/50 uppercase">{tDeep("care")}</p>
+          <p className="text-[11px] tracking-[0.19em] text-[#EDE6DA]/50 uppercase">{tDeep("care")}</p>
           <p className="text-sm text-[#EDE6DA]/80">{tDeep(`elements.${el}.care`)}</p>
         </div>
       </div>

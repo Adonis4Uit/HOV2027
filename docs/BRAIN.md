@@ -79,13 +79,14 @@ with keys `tarot_rooms` and `reading_rooms`.
 6. Every addition gets a line in the list below.
 
 ## Additions
-
 * 25/12/2026: chapter 1, tarot (majors, minors by suit/number/court, pairs, places, composer).
 * 25/12/2026: chapter 2, numerology, and chapter 3, Destiny Matrix (texts, composers, wardrobes).
 * 25/12/2026: tarot crossings completed: all the 231 pairs of the 22 Major Arcana (166 new).
 * 25/12/2026: chapter 4, the birth chart (houses, signs, retrogrades, elements, fixed stars, generations; classic and Couture).
 * 25/12/2026: chapter 5, style: scent, jewels, weather and Moon, forbidden colour, make-up and hair, after fifty, wedding (D10–D16).
+* 25/12/2026: the three voices together (Sun × Moon × Ascendant: 1728 crossings put together by `three.ts` and `three-read.ts`, texts in `sky-lore.json`) and the planetary hours (D19, D23).
+* 25/12/2026: what every ascendant wears first (D18), the numbers of the home (D29), the energies of the family in the Matrix (D31), the spread of pictures (D28), the cards that come back (D25).
 
 ## Next chapters
 
-Astrology, second part (Sun × Moon × Ascendant, planetary hours).
+Excerpts of the brain for the reports and the AI prompts.

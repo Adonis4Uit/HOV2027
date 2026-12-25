@@ -46,7 +46,7 @@ export function Glossary({ terms, cats, labels }: { terms: Term[]; cats: Record<
                   <span className="flex items-center gap-4">
                     <span className={cn("flex h-14 w-14 shrink-0 items-center justify-center rounded-full border font-display text-2xl transition-transform duration-700", on ? "rotate-[360deg] border-[#C6A15B] text-[#C6A15B]" : "border-hairline text-gold group-hover:rotate-12")}><GlossGlyph k={t.key} className="h-7 w-7" /></span>
                     <span className="min-w-0">
-                      <span className={cn("block text-[9px] tracking-[0.24em] uppercase", on ? "text-[#C6A15B]" : "text-muted")}>{cats[t.cat]}</span>
+                      <span className={cn("block text-[11px] tracking-[0.13em] uppercase", on ? "text-[#C6A15B]" : "text-muted")}>{cats[t.cat]}</span>
                       <span className="block font-display text-xl leading-tight">{t.title}</span>
                     </span>
                   </span>
@@ -56,7 +56,7 @@ export function Glossary({ terms, cats, labels }: { terms: Term[]; cats: Record<
                     </span>
                   </span>
                 </button>
-                {on && <Link href={t.href} className="mt-2 inline-flex min-h-10 items-center px-2 text-[10px] tracking-[0.22em] uppercase hover:text-gold">{labels.see} →</Link>}
+                {on && <Link href={t.href} className="mt-2 inline-flex min-h-10 items-center px-2 text-[11px] tracking-[0.18em] uppercase hover:text-gold">{labels.see} →</Link>}
               </li>
             );
           })}

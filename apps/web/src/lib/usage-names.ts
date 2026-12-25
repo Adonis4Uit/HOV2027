@@ -1,6 +1,7 @@
 /** Admin › Extra › Usage: readable names for the things counted with track() that are not switches of lib/features.ts. A new track("x.y") gets its line here. */
 type L = "pl" | "en" | "it";
 const NAMES: Record<string, Record<L, string>> = {
+  "voucher.ask": { pl: "Bon z kartą: prośba", en: "Voucher with a card: request", it: "Buono con una carta: richiesta" },
   "spread.love": { pl: "Rozkład: miłość", en: "Spread: love", it: "Stesa: amore" },
   "spread.work": { pl: "Rozkład: praca", en: "Spread: work", it: "Stesa: lavoro" },
   "spread.moon": { pl: "Rozkład: Księżyc", en: "Spread: Moon", it: "Stesa: Luna" },
@@ -40,6 +41,8 @@ const NAMES: Record<string, Record<L, string>> = {
   "level.deeper": { pl: "Czytanie najgłębsze", en: "Deepest reading", it: "Lettura ancora più profonda" },
   "level.talk": { pl: "Pytanie do kart, liczb lub Matrycy", en: "Question to the cards, numbers or Matrix", it: "Domanda alle carte, ai numeri o alla Matrice" },
   "reading.keep": { pl: "Czytanie zapisane", en: "Reading kept", it: "Lettura salvata" },
+  "note.write": { pl: "Prywatna notatka zapisana", en: "Private note written", it: "Nota privata scritta" },
+  "hold.open": { pl: "Menu po przytrzymaniu otwarte", en: "Touch-and-hold menu opened", it: "Menu «tocca e tieni» aperto" },
   "saved.card": { pl: "Karta zapisana", en: "Card saved", it: "Carta salvata" },
   "skyline.picture": { pl: "Niebo w jednej linijce: obrazek", en: "The sky in a line: picture", it: "Il cielo in una riga: immagine" },
   "skyline.share": { pl: "Niebo w jednej linijce: udostępnione", en: "The sky in a line: shared", it: "Il cielo in una riga: condiviso" },

@@ -62,12 +62,12 @@ export function PieceSheet({ onClose, onAdd }: { onClose: () => void; onAdd: (g:
     const label = name.trim() || t(`cat.${cat}`);
     onAdd({ id, slug: id, name: { pl: label, en: label, it: label }, note: {}, category: cat, gender: "unisex", packshot: cut.dataUrl, color: cut.color, finish: fin, cut: (() => { const c = Object.fromEntries(Object.entries(shape).filter(([k, v]) => v && fields.includes(k))); return Object.keys(c).length ? (c as Cut) : null; })(), renders: {}, venus: signs.slice(0, 2), style: null, product_slug: null, is_sample: false, visible: true, sort: 0 });
   };
-  const chip = "rounded-full border px-3.5 py-2 text-[10px] tracking-[0.18em] uppercase transition-colors";
+  const chip = "rounded-full border px-3.5 py-2 text-[11px] tracking-[0.14em] uppercase transition-colors";
   return (
     <div className="fixed inset-0 z-[110] flex items-end justify-center bg-black/55 backdrop-blur-sm md:items-center" onClick={onClose} role="dialog" aria-modal aria-label={t("mineAdd")}>
       <div onClick={(e) => e.stopPropagation()} className="relative max-h-[92svh] w-full max-w-lg animate-[hov-sheet-up_.5s_cubic-bezier(.2,.9,.25,1)_both] overflow-y-auto rounded-t-[2rem] bg-bg p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-ink md:rounded-[2rem]">
         <button type="button" onClick={onClose} aria-label={t("close")} className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-hairline"><Icon name="close" className="h-4 w-4" /></button>
-        <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{t("mineKicker")}</p>
+        <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{t("mineKicker")}</p>
         <h3 className="mt-2 pr-10 font-display text-3xl leading-tight">{t("mineTitle")}</h3>
         <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void load(e.target.files?.[0])} />
         <input ref={lib} type="file" accept="image/*" hidden onChange={(e) => void load(e.target.files?.[0])} />
@@ -90,33 +90,33 @@ export function PieceSheet({ onClose, onAdd }: { onClose: () => void; onAdd: (g:
                   <img src={raw} alt="" className="absolute inset-0 h-full w-full object-cover" />
                   {busy && <span className="absolute inset-x-0 h-10 hov-scanline bg-gradient-to-b from-transparent via-gold/70 to-transparent" />}
                 </div>
-                <figcaption className="mt-1.5 text-center text-[9px] tracking-[0.2em] text-muted uppercase">{t("minePhoto")}</figcaption>
+                <figcaption className="mt-1.5 text-center text-[11px] tracking-[0.11em] text-muted uppercase">{t("minePhoto")}</figcaption>
               </figure>
               <figure>
                 <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-xl bg-[#EFE9DF]">
                   {cut ? <img src={cut.dataUrl} alt="" className="absolute inset-0 h-full w-full animate-[hov-fade-in_.6s_both] object-cover" /> : <span className="px-4 text-center text-xs text-black/50">{busy ? t("mineWorking") : failed ? t("mineFailed") : ""}</span>}
                 </div>
-                <figcaption className="mt-1.5 text-center text-[9px] tracking-[0.2em] text-muted uppercase">{t("minePack")}</figcaption>
+                <figcaption className="mt-1.5 text-center text-[11px] tracking-[0.11em] text-muted uppercase">{t("minePack")}</figcaption>
               </figure>
             </div>
             {failed && <p className="mt-3 text-sm text-muted">{t("mineFailedHelp")}</p>}
             {cut && (
               <div className="mt-5 space-y-4 animate-[hov-fade-in_.5s_both]">
                 <div>
-                  <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("mineWhat")}</p>
+                  <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("mineWhat")}</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {CLOTHES.map((c) => <button key={c} type="button" onClick={() => setCat(c)} aria-pressed={cat === c} className={cn(chip, cat === c ? "border-ink bg-ink text-bg" : "border-hairline text-muted")}>{t(`cat.${c}`)}</button>)}
                   </div>
                 </div>
                 <div>
-                  <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("mineFabric")}</p>
+                  <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("mineFabric")}</p>
                   <div className="hov-noscrollbar -mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 pb-1 [&>button]:shrink-0">
                     {FIN.map((f) => <button key={f} type="button" onClick={() => setFin(f)} aria-pressed={fin === f} className={cn(chip, fin === f ? "border-ink bg-ink text-bg" : "border-hairline text-muted")}>{t(`fabric.${f}`)}</button>)}
                   </div>
                 </div>
                 {fields.length > 0 && (
                   <div>
-                    <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("mineCut")}</p>
+                    <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("mineCut")}</p>
                     <div className="mt-2 grid grid-cols-2 gap-2">
                       {fields.map((k) => (
                         <label key={k} className="block text-[11px] text-muted">
@@ -134,7 +134,7 @@ export function PieceSheet({ onClose, onAdd }: { onClose: () => void; onAdd: (g:
                 <p className="flex flex-wrap items-center gap-2 text-sm">
                   <span className="h-6 w-6 rounded-full ring-1 ring-black/15" style={{ background: cut.color }} />
                   {t("mineSpeaks")}
-                  {signs.map((s) => <span key={s} className="inline-flex items-center gap-1 rounded-full border border-hairline px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase"><Icon name={ZODIAC_ICONS[s]} className="h-3 w-3 text-gold" />{ts(s)}</span>)}
+                  {signs.map((s) => <span key={s} className="inline-flex items-center gap-1 rounded-full border border-hairline px-2.5 py-1 text-[11px] tracking-[0.11em] uppercase"><Icon name={ZODIAC_ICONS[s]} className="h-3 w-3 text-gold" />{ts(s)}</span>)}
                 </p>
               </div>
             )}

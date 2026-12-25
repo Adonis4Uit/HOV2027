@@ -16,6 +16,7 @@ import { lightUrl } from "@/lib/light-img";
 import { capsuleReels, closetReels, type Piece } from "@/lib/look-machine";
 import { productImage } from "@/lib/media";
 import { newRef, useItems } from "@/lib/my-items";
+import { useNotes } from "@/lib/my-notes";
 import { lookRef, type MachineLook, useFolders, useKept } from "@/lib/my-saved";
 import { usePieceNames } from "@/lib/piece-names";
 import { SEASON_PALETTE, type Season } from "@/lib/season";
@@ -26,15 +27,15 @@ import { Kept, lineOf, MiniCard, useCardName } from "./kit";
 import { Ribbon } from "./SaveCard";
 
 export type SavedArticle = { slug: string; title: string; img: string | null };
-const TYPES = ["piece", "article", "card", "look"] as const;
+const TYPES = ["piece", "article", "card", "look", "note"] as const;
 type Type = (typeof TYPES)[number];
-type Thing = { key: string; type: Type; title: string; sub?: string; at: string; href: string; img?: string | null; cards?: { n: number; rev?: boolean }[]; look?: Piece[]; colours?: string[]; gone?: boolean; drop?: () => void };
+type Thing = { key: string; type: Type; title: string; sub?: string; at: string; href: string; img?: string | null; cards?: { n: number; rev?: boolean }[]; look?: Piece[]; colours?: string[]; note?: string; gone?: boolean; drop?: () => void };
 type Row = { pieces: { at: string; id: string; slug: string; title: string; img: string | null; gone: boolean }[]; boards: { id: string; title: string; at: string }[]; saves: { id: string; kind: string; title: string; at: string; season?: Season }[]; closet: ClosetItem[] };
 const EMPTY: Row = { pieces: [], boards: [], saves: [], closet: [] };
 
 export function Saved({ articles, app }: { articles: SavedArticle[]; app?: boolean }) {
   const t = useTranslations("Saved"), tIn = useTranslations("SignsIn"), fmt = useFormatter(), locale = useLocale(), on = useFeature("savedAll"), { user, loading } = useAuth(), uid = user?.id ?? null, { name } = useCardName(), siteOk = useSiteLink(), line = lineOf(app);
-  const art = useKept("article"), card = useKept("card"), look = useKept<MachineLook>("look"), reading = useItems<Reading>("reading"), fold = useFolders();
+  const art = useKept("article"), card = useKept("card"), look = useKept<MachineLook>("look"), reading = useItems<Reading>("reading"), fold = useFolders(), notes = useNotes(), noteOn = useFeature("privateNotes");
   const [rows, setRows] = useState<{ uid: string | null; r: Row } | null>(null), [type, setType] = useState<Type | "">(""), [folder, setFolder] = useState(""), [q, setQ] = useState(""), [open, setOpen] = useState<Thing | null>(null), names = usePieceNames(!!rows?.r.pieces.length);
   useEffect(() => {
     if (loading) return;
@@ -60,7 +61,7 @@ export function Saved({ articles, app }: { articles: SavedArticle[]; app?: boole
   }, [uid, loading]);
 
   const unheart = async (id: string) => { setRows((s) => s && { ...s, r: { ...s.r, pieces: s.r.pieces.filter((x) => x.id !== id) } }); await supabaseBrowser().from("wishlist").delete().eq("product_id", id).eq("user_id", uid!); };
-  const ready = !!rows && rows.uid === uid && !!art.items && !!card.items && !!look.items && !!reading.items && !!fold.folders;
+  const ready = !!rows && rows.uid === uid && !!art.items && !!card.items && !!look.items && !!reading.items && !!notes.items && !!fold.folders;
   const all = useMemo<Thing[]>(() => {
     if (!ready) return [];
     const r = rows!.r, reels = closetReels(r.closet), href = (h: string) => (app && !siteOk(h) ? "" : h);
@@ -71,16 +72,17 @@ export function Saved({ articles, app }: { articles: SavedArticle[]; app?: boole
       // A kept reading is thrown away only from its own page, where the answer is: here it can be found and put in a folder.
       ...reading.items!.map((x): Thing => ({ key: `reading:${x.ref}`, type: "card", title: x.data.q || t("reading"), sub: x.data.cards.map((c) => name(c)).slice(0, 3).join(", "), at: x.at, href: app ? "/hovapp/after" : "/tarot/after", cards: x.data.cards.slice(0, 3) })),
       ...look.items!.map((x): Thing => { const own = !!x.data.own, s = x.data.s as Sign, R = own ? reels : SIGNS.includes(s) ? capsuleReels(s, COLOURS[s].map((hex) => ({ hex }))) : [], ps = x.data.p.map((id, i) => R[i]?.find((y) => y.id === id)); return { key: `look:${x.ref}`, type: "look", title: own ? t("lookMine") : t("lookOf", { sign: tIn(s) }), at: x.at, href: `${app ? "/hovapp" : ""}/venus/machine?look=${encodeURIComponent(lookRef(x.data))}`, look: ps.every(Boolean) ? (ps as Piece[]) : undefined, drop: () => void look.drop(x.ref) }; }),
+      ...(noteOn ? notes.items! : []).map((x): Thing => ({ key: `note:${x.ref}`, type: "note", title: x.data.t || x.ref.split("/").pop()!.replace(/-/g, " "), at: x.at, href: href(x.ref), note: x.data.x, drop: () => void notes.drop(x.ref) })),
       ...r.boards.map((x): Thing => ({ key: `board:${x.id}`, type: "look", title: x.title, sub: t("board"), at: x.at, href: "/hovapp/boards" })),
       ...r.saves.map((x): Thing => ({ key: `save:${x.id}`, type: "look", title: x.title || t(x.kind === "tryon" ? "tryon" : "scan"), sub: t(x.kind === "tryon" ? "tryon" : "scan"), at: x.at, href: x.kind === "tryon" ? "/hovapp/fitting" : "/hovapp/self", colours: x.season ? SEASON_PALETTE[x.season]?.colors.slice(0, 6) : undefined })),
     ].sort((a, b) => b.at.localeCompare(a.at));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, rows, art.items, card.items, look.items, reading.items, names, articles, app, locale]);
+  }, [ready, rows, art.items, card.items, look.items, reading.items, notes.items, noteOn, names, articles, app, locale]);
   if (!on) return null;
   if (!ready) return <p role="status" className="py-10 text-[16px] opacity-70">{t("wait")}</p>;
 
   const inFolder = (f: string) => all.filter((x) => fold.of(x.key).includes(f)), cur = fold.folders!.find((x) => x.ref === folder), hit = finder(q);
-  const base = cur ? inFolder(cur.ref) : all, list = base.filter((x) => (!type || x.type === type) && (!hit || hit(`${x.title} ${x.sub ?? ""} ${t(`type.${x.type}`)}`))), n = (k: Type) => base.filter((x) => x.type === k).length;
+  const base = cur ? inFolder(cur.ref) : all, list = base.filter((x) => (!type || x.type === type) && (!hit || hit(`${x.title} ${x.sub ?? ""} ${x.note ?? ""} ${t(`type.${x.type}`)}`))), n = (k: Type) => base.filter((x) => x.type === k).length;
   const where = user && art.where === "account" ? "account" : "device";
   return (
     <div>
@@ -117,6 +119,7 @@ function Face({ x, small }: { x: Thing; small?: boolean }) {
   if (x.img) return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={lightUrl(x.img, small ? 256 : 640)} alt="" loading="lazy" className={cn("absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none", x.gone && "opacity-55 grayscale-[.4]")} />);
+  if (x.note) return <span className={cn("absolute inset-0 overflow-hidden bg-[#F6EFE2] text-[#2A1720]", small ? "p-1.5" : "p-5")}><span className={cn("whitespace-pre-wrap [overflow-wrap:anywhere]", small ? "line-clamp-6 text-[7px] leading-tight" : "line-clamp-[9] text-[16px] leading-relaxed")}>{x.note}</span></span>;
   if (x.cards) return <span className="absolute inset-0 grid place-items-center bg-[radial-gradient(90%_70%_at_50%_30%,#4a2038,#1b1016)]">{x.cards.length === 1 ? <MiniCard c={x.cards[0]!} className="!w-[54%]" sizes="220px" alt={false} /> : <span className="flex w-[84%] justify-center">{x.cards.map((c, i) => <span key={i} className="w-[42%] first:-rotate-6 last:rotate-6 [&:not(:first-child)]:-ml-[12%]"><MiniCard c={c} sizes="140px" alt={false} /></span>)}</span>}</span>;
   if (x.look) return <span className="absolute inset-0 grid grid-cols-2 content-center items-center gap-x-1 bg-[#EFE7DA] p-[9%] text-[#1d1218]">{x.look.map((p, j) => <Garment key={j} p={p} className={cn("aspect-square w-full", j === 2 && "col-span-2 mx-auto !w-1/2")} />)}</span>;
   if (x.colours?.length) return <span className="absolute inset-0 grid grid-cols-2">{x.colours.map((c) => <span key={c} style={{ background: c }} />)}</span>;

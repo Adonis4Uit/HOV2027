@@ -18,8 +18,8 @@ import { SiteLink } from "@/components/hovapp/SiteLink";
 export type PalettePiece = { slug: string; title: string; colour: string | null; price: React.ReactNode; img: string | null };
 
 const card = "rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-6";
-const kicker = "text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase";
-const btn = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border px-4 text-center text-[10px] tracking-[0.18em] uppercase";
+const kicker = "text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase";
+const btn = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border px-4 text-center text-[11px] tracking-[0.14em] uppercase";
 const ghost = "border-white/20 text-[color:var(--app-ink)]";
 const gold = "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/15 text-[color:var(--app-glow)]";
 const sw = (h: string, s = "h-6 w-6") => <span className={cn("inline-block shrink-0 rounded-full border border-white/20", s)} style={{ background: h }} />;
@@ -74,7 +74,7 @@ function History({ list, nuance }: { list: ScanEntry[]; nuance: (e: ScanEntry) =
         <path d={line("value")} fill="none" stroke="#9FD8FF" strokeWidth="2" strokeDasharray="4 3" />
         {pts.map((p, i) => <circle key={p.at} cx={x(i)} cy={H - 8 - (p.gauges.warmth / 100) * (H - 16)} r="3" fill="#E8B26A" />)}
       </svg>
-      <p className="mt-1 flex flex-wrap gap-4 text-[10px] tracking-[0.14em] text-[color:var(--app-ink)]/60 uppercase"><span className="text-[#E8B26A]">— {t("history.warmth")}</span><span className="text-[#9FD8FF]">- - {t("history.light")}</span></p>
+      <p className="mt-1 flex flex-wrap gap-4 text-[11px] tracking-[0.11em] text-[color:var(--app-ink)]/60 uppercase"><span className="text-[#E8B26A]">— {t("history.warmth")}</span><span className="text-[#9FD8FF]">- - {t("history.light")}</span></p>
       <p className="mt-3 text-sm text-[color:var(--app-ink)]/75">{summer != null && winter != null ? t("history.seasons", { summer, winter }) : t("history.seasonsHint")}</p>
       <ul className="mt-4 space-y-2">
         {list.slice(0, 8).map((e) => (
@@ -82,7 +82,7 @@ function History({ list, nuance }: { list: ScanEntry[]; nuance: (e: ScanEntry) =
             <span className="flex -space-x-1.5">{sw(e.skin)}{sw(e.hair)}{sw(e.eyes)}</span>
             <span className="min-w-0 flex-1">
               <span className="block truncate font-display text-lg leading-tight">{nuance(e)}</span>
-              <span className="block text-[10px] tracking-[0.14em] text-[color:var(--app-ink)]/55 uppercase">{new Date(e.at).toLocaleDateString()}</span>
+              <span className="block text-[11px] tracking-[0.11em] text-[color:var(--app-ink)]/55 uppercase">{new Date(e.at).toLocaleDateString()}</span>
             </span>
             <button type="button" onClick={() => dropScan(e.at)} aria-label={t("history.remove")} className="h-9 w-9 shrink-0 rounded-full border border-white/10 text-[color:var(--app-ink)]/60">×</button>
           </li>
@@ -108,8 +108,8 @@ function Compare({ list, nuance }: { list: ScanEntry[]; nuance: (e: ScanEntry) =
       <p className={kicker}>{t("compare.title")}</p>
       <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("compare.lead")}</p>
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="min-w-0"><p className="mb-1 text-[10px] tracking-[0.2em] uppercase">{t("compare.before")}</p>{sel(a, setA)}</div>
-        <div className="min-w-0"><p className="mb-1 text-[10px] tracking-[0.2em] uppercase">{t("compare.after")}</p>{sel(b, setB)}</div>
+        <div className="min-w-0"><p className="mb-1 text-[11px] tracking-[0.16em] uppercase">{t("compare.before")}</p>{sel(a, setA)}</div>
+        <div className="min-w-0"><p className="mb-1 text-[11px] tracking-[0.16em] uppercase">{t("compare.after")}</p>{sel(b, setB)}</div>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 text-center">
         {[A, B].map((e, i) => (
@@ -275,7 +275,7 @@ function Couple() {
       {err && <p className="mt-3 text-sm text-[#ffb3b3]">{err}</p>}
       {shared.length > 0 && (
         <div className="mt-5">
-          <p className="text-[10px] tracking-[0.2em] uppercase">{t("couple.shared")}</p>
+          <p className="text-[11px] tracking-[0.16em] uppercase">{t("couple.shared")}</p>
           <div className="mt-3 flex flex-wrap gap-2">{shared.map((h) => sw(h, "h-10 w-10"))}</div>
           <p className="mt-3 text-sm text-[color:var(--app-ink)]/70">{A!.reading.season === B!.reading.season ? t("couple.same") : t("couple.mix")}</p>
         </div>
@@ -356,14 +356,14 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
       {err && <p className="mt-3 text-sm text-[#ffb3b3]">{err}</p>}
       {ai && (
         <div className="mt-5 animate-[hov-fade-in_.6s_both] space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-[10px] tracking-[0.2em] text-[color:var(--app-glow)] uppercase">{t("garment.aiTitle")}</p>
+          <p className="text-[11px] tracking-[0.16em] text-[color:var(--app-glow)] uppercase">{t("garment.aiTitle")}</p>
           {ai.type && <p className="font-display text-2xl leading-tight break-words">{ai.type}</p>}
           {ai.summary && <p className="text-sm leading-relaxed text-[color:var(--app-ink)]/85">{ai.summary}</p>}
           {!!ai.colors?.length && (
             <div className="flex flex-wrap gap-2">
               {ai.colors.map((x) => (
                 <span key={x.hex} className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 text-xs">
-                  {sw(x.hex, "h-4 w-4")}<span className="truncate">{x.name}</span><span className="font-mono text-[10px] opacity-60">{Math.round(x.share * 100)}%</span>
+                  {sw(x.hex, "h-4 w-4")}<span className="truncate">{x.name}</span><span className="font-mono text-[11px] opacity-60">{Math.round(x.share * 100)}%</span>
                 </span>
               ))}
             </div>
@@ -371,13 +371,13 @@ function Garment({ season, hasScan }: { season: Season; hasScan: boolean }) {
           {facts.length > 0 && (
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
               {facts.map(([k, v]) => (
-                <div key={k} className="min-w-0"><dt className="text-[10px] tracking-[0.15em] uppercase opacity-55">{t(`garment.f.${k}`)}</dt><dd className="break-words">{v}</dd></div>
+                <div key={k} className="min-w-0"><dt className="text-[11px] tracking-[0.12em] uppercase opacity-55">{t(`garment.f.${k}`)}</dt><dd className="break-words">{v}</dd></div>
               ))}
             </dl>
           )}
           {!!ai.details?.length && <p className="text-xs text-[color:var(--app-ink)]/70">{ai.details.join(" · ")}</p>}
           {!!ai.pairs_with?.length && (
-            <div><p className="text-[10px] tracking-[0.15em] uppercase opacity-55">{t("garment.pairs")}</p><ul className="mt-1 list-disc space-y-0.5 ps-4 text-xs">{ai.pairs_with.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div><p className="text-[11px] tracking-[0.12em] uppercase opacity-55">{t("garment.pairs")}</p><ul className="mt-1 list-disc space-y-0.5 ps-4 text-xs">{ai.pairs_with.map((x) => <li key={x}>{x}</li>)}</ul></div>
           )}
           {ai.care && <p className="text-xs text-[color:var(--app-ink)]/70">{t("garment.care")}: {ai.care}</p>}
         </div>

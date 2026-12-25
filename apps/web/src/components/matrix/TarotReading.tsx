@@ -116,7 +116,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen?: (a: Arca
         <div className="mx-auto mt-14 flex max-w-5xl flex-col items-center gap-12">
           {decks.length > 1 && (
             <div className="w-full text-center">
-              <p className="mb-6 text-[10px] tracking-[0.32em] text-[#C6A15B] uppercase">{t("chooseDeck")}</p>
+              <p className="mb-6 text-[11px] tracking-[0.26em] text-[#C6A15B] uppercase">{t("chooseDeck")}</p>
               <p className="-mt-3 mb-6 text-[13px] text-white/60">{t(old ? "pickHere" : "readHere")}</p>
               <div className="flex flex-wrap items-end justify-center gap-6 md:gap-10">
                 {decks.map((d) => {
@@ -135,12 +135,12 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen?: (a: Arca
             </div>
           )}
           <div className="w-full max-w-2xl text-center">
-            <p className="mb-6 text-[10px] tracking-[0.32em] text-[#C6A15B] uppercase">{t("chooseSpread")}</p>
+            <p className="mb-6 text-[11px] tracking-[0.26em] text-[#C6A15B] uppercase">{t("chooseSpread")}</p>
             <div className="grid grid-cols-3 gap-3">
               {(Object.keys(SPREADS) as SpreadKey[]).map((k) => (
                 <button key={k} type="button" disabled={busy} onClick={() => { setSpread(k); setPhase("idle"); setPicked([]); setRevealed(0); }} className={cn("flex flex-col items-center gap-4 border px-2 py-5 transition duration-500", spread === k ? "border-[#C6A15B] bg-[#C6A15B]/10 shadow-[0_0_40px_-12px_rgba(198,161,91,0.5)]" : "border-white/15 hover:border-white/40")}>
                   <SpreadIcon n={SPREADS[k]} on={spread === k} />
-                  <span className="text-[10px] tracking-[0.18em] uppercase">{t(`spreads.${k}`)}</span>
+                  <span className="text-[11px] tracking-[0.14em] uppercase">{t(`spreads.${k}`)}</span>
                 </button>
               ))}
             </div>
@@ -215,11 +215,11 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen?: (a: Arca
                     <div className={cn("transition-all duration-700", a ? "translate-y-0 opacity-100" : "translate-y-3 opacity-30")}>
                       {a ? <Flip a={a} back={deck?.back} flipped={revealed > i} lang={lang} onOpen={onOpen ? () => onOpen(a) : undefined} ratio={deckRatio(deck)} classic={isClassic(deck)} /> : <span style={{ aspectRatio: deckRatio(deck) }} className="block rounded-[9px] border border-dashed border-white/20" />}
                     </div>
-                    <p className="mt-3 text-[10px] tracking-[0.24em] text-[#C6A15B] uppercase">{positions[i]}</p>
+                    <p className="mt-3 text-[11px] tracking-[0.19em] text-[#C6A15B] uppercase">{positions[i]}</p>
                     {a && revealed > i && (
                       <>
                         <p className="mt-1 animate-[hov-fade_0.8s_both] font-display text-lg leading-tight">{a.title[lang]}</p>
-                        <p className="mt-0.5 animate-[hov-fade_0.8s_both] font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase">{a.mark ?? a.numeral}{a.title[lang] !== a.name[lang] ? ` · ${a.name[lang]}` : ""}</p>
+                        <p className="mt-0.5 animate-[hov-fade_0.8s_both] font-mono text-[11px] tracking-[0.16em] text-white/50 uppercase">{a.mark ?? a.numeral}{a.title[lang] !== a.name[lang] ? ` · ${a.name[lang]}` : ""}</p>
                       </>
                     )}
                   </div>
@@ -235,10 +235,10 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen?: (a: Arca
             <div className="space-y-8">
               {cards.map((a, i) => (
                 <div key={a.n} className="grid gap-4 md:grid-cols-[180px_1fr]">
-                  <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{positions[i]} · {a.mark ?? a.numeral}<span className="mt-1 block tracking-[0.12em] text-white/60 normal-case">{a.title[lang]}</span></p>
+                  <p className="text-[11px] tracking-[0.22em] text-[#C6A15B] uppercase">{positions[i]} · {a.mark ?? a.numeral}<span className="mt-1 block tracking-[0.12em] text-white/60 normal-case">{a.title[lang]}</span></p>
                   <div>
                     <p className="font-display text-2xl leading-snug">{a.style[lang]}</p>
-                    <p className="mt-2 text-sm text-white/55"><span className="text-[10px] tracking-[0.2em] uppercase">{t("shadow")}</span> · {a.shadow[lang]}</p>
+                    <p className="mt-2 text-sm text-white/55"><span className="text-[11px] tracking-[0.16em] uppercase">{t("shadow")}</span> · {a.shadow[lang]}</p>
                   </div>
                 </div>
               ))}
@@ -246,7 +246,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen?: (a: Arca
 
             <div className="mt-14 grid gap-8 border border-[#C6A15B]/30 bg-white/[0.03] p-8 md:grid-cols-[1fr_auto] md:items-end">
               <div>
-                <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{t("yourLook")}</p>
+                <p className="text-[11px] tracking-[0.22em] text-[#C6A15B] uppercase">{t("yourLook")}</p>
                 <p className="mt-4 font-display text-3xl leading-tight italic">{look.words.join(" · ")}</p>
                 <div className="mt-6 flex gap-2">
                   {look.palette.map((c, i) => <span key={c} className="h-10 w-10 animate-[hov-pop_0.5s_both] rounded-full ring-1 ring-white/20" style={{ background: c, animationDelay: `${i * 80}ms` }} />)}

@@ -61,7 +61,7 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
           <h2 className="mt-2 font-display text-[clamp(2rem,4.4vw,3rem)] leading-none">{t("threadsTitle", { n: threads.length })}</h2>
         </div>
         {!(cat.locked && !staff) && (
-          <a href="#write" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[10px] tracking-[0.22em] text-bg uppercase transition-colors hover:bg-plum">
+          <a href="#write" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[11px] tracking-[0.18em] text-bg uppercase transition-colors hover:bg-plum">
             <Icon name="plus" className="h-3.5 w-3.5" /> {t("write")}
           </a>
         )}
@@ -88,9 +88,9 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
           <span className="relative"><Avatar src={th.author?.avatar_url} name={th.author?.display_name ?? "?"} size={44} /></span>
           <span className="relative min-w-0 flex-1">
             <span className="flex flex-wrap items-center gap-2">
-              {th.pinned && <span className="rounded-full bg-gold px-2 py-0.5 text-[9px] tracking-[0.14em] text-black uppercase">{t("pinned")}</span>}
-              {th.locked && <span className="rounded-full border border-hairline px-2 py-0.5 text-[9px] tracking-[0.14em] uppercase">{t("locked")}</span>}
-              {th.hidden && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[9px] tracking-[0.14em] text-red-600 uppercase">{t("hidden")}</span>}
+              {th.pinned && <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] tracking-[0.08em] text-black uppercase">{t("pinned")}</span>}
+              {th.locked && <span className="rounded-full border border-hairline px-2 py-0.5 text-[11px] tracking-[0.08em] uppercase">{t("locked")}</span>}
+              {th.hidden && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[11px] tracking-[0.08em] text-red-600 uppercase">{t("hidden")}</span>}
             </span>
             <span className="mt-1 block font-display text-2xl leading-tight group-hover:text-gold">{th.title}</span>
             {excerpt(th) && <span className="mt-1 line-clamp-2 text-sm text-muted"><RichText text={excerpt(th)} /></span>}
@@ -98,7 +98,7 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
           </span>
           <span className="relative flex shrink-0 flex-col items-center justify-center rounded-xl border border-hairline bg-bg/80 px-3 backdrop-blur">
             <span className="font-display text-2xl leading-none">{th.reply_count}</span>
-            <span className="text-[9px] tracking-[0.14em] text-muted uppercase">{t("replies")}</span>
+            <span className="text-[11px] tracking-[0.08em] text-muted uppercase">{t("replies")}</span>
           </span>
         </Link>
             ))}

@@ -46,7 +46,7 @@ export default async function ReportsPage({ params }: { params: Promise<{ locale
           {why.map(([ic, a, b], i) => (
             <li key={a} className="flex gap-4 border border-hairline p-5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold text-gold"><Icon name={ic} className="h-5 w-5" /></span>
-              <div className="min-w-0"><p className="text-[10px] tracking-[0.24em] text-muted uppercase">{i + 1} · {t("why.t")}</p><p className="mt-1 font-display text-xl">{t(`why.${a}`)}</p><p className="mt-1 text-sm leading-relaxed text-muted">{t(`why.${b}`)}</p></div>
+              <div className="min-w-0"><p className="text-[11px] tracking-[0.19em] text-muted uppercase">{i + 1} · {t("why.t")}</p><p className="mt-1 font-display text-xl">{t(`why.${a}`)}</p><p className="mt-1 text-sm leading-relaxed text-muted">{t(`why.${b}`)}</p></div>
             </li>
           ))}
         </ul>

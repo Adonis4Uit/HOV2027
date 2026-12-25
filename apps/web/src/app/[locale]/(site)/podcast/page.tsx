@@ -39,7 +39,7 @@ export default async function PodcastPage({ params }: { params: Promise<{ locale
               {e.cover ? <img {...lightImg(e.cover, 192)} alt="" className="absolute inset-0 h-full w-full object-cover" /> : `${String(eps.length - i).padStart(2, "0")}`}
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase">{fmt.dateTime(new Date(`${e.date}T12:00:00`), { dateStyle: "long" })}</p>
+              <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">{fmt.dateTime(new Date(`${e.date}T12:00:00`), { dateStyle: "long" })}</p>
               <h2 className="mt-1 font-display text-2xl leading-tight">{pick3(e.title, locale)}</h2>
               {pick3(e.text, locale) && <p className="mt-2 text-sm leading-relaxed text-muted">{pick3(e.text, locale)}</p>}
               <audio controls preload="none" src={e.audio} className="mt-4 w-full" />

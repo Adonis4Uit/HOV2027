@@ -108,48 +108,48 @@
 - [x] N67. (fatto 25/12 sera: `/numerology/couture`, `/matrix/couture`, letture classiche intere, HOV APP, pannello «Letture» e «Testi delle letture») (25/12 ore 16:12) **Numerologia e Matrice del Destino: stessa divisione** classica / stile, ben organizzata, su computer, tablet, telefono e HOV APP.
 - [x] N68. (fatto 25/12, tarocchi; numeri e Matrice con N67) (25/12 ore 16:14) **Letture a livelli, con interazione a pagamento**: lettura completa gratis; approfondita, ancora più approfondita e «parla con le tue carte» (domande sulla stesa) a crediti, perché le API costano. Ogni livello si accende o si spegne dal pannello, con prezzo e limiti. Per ora crediti di prova; non toccare le letture a pagamento scritte da noi.
 - [x] N70. ✅ (25/12 sera) (25/12 ore 16:16) **«E per il tuo stile?»** sotto ogni lettura classica: la stessa stesa riletta per abbigliamento e stile (facoltativo, con interruttore); e al contrario da Tarot Couture alla lettura classica.
-- [ ] N71. (capitoli 1 tarocchi, 2 numerologia, 3 Matrice, 4 carta natale e 5 stile fatti; restano gli estratti per report e IA e la seconda parte dell'astrologia) (25/12 ore 16:18) **Il «cervello» (base di conoscenza)** per materia: tarocchi, numerologia, Matrice, astrologia, stile. Testi sul server (pochi MB), letture composte con incroci (carta × posizione × argomento × verso, coppie, semi, numeri, corti, sintesi, tempi), stessa base per report e IA (solo gli estratti che servono), ampliabile dal pannello. Riprendere anche i contenuti di NOVAdonis, riscritti in tre lingue.
+- [ ] N71. (tutti i capitoli fatti: tarocchi, numerologia, Matrice, carta natale, stile, tre voci e ore dei pianeti; restano gli estratti per report e IA) (25/12 ore 16:18) **Il «cervello» (base di conoscenza)** per materia: tarocchi, numerologia, Matrice, astrologia, stile. Testi sul server (pochi MB), letture composte con incroci (carta × posizione × argomento × verso, coppie, semi, numeri, corti, sintesi, tempi), stessa base per report e IA (solo gli estratti che servono), ampliabile dal pannello. Riprendere anche i contenuti di NOVAdonis, riscritti in tre lingue.
 - [ ] N72. (25/12 ore 16:24) **«Aggiorna il cervello»** = regola: ampliare la base di conoscenza (regola 20 di CLAUDE.md). Può crescere anche a 100–500 MB, «più informazione è, meglio è».
 - [ ] N73. (25/12 ore 16:28) **Le 40 idee D approvate**, una riga ciascuna:
-  - [ ] D3. **Avvisami se torna qualcosa di simile**: su un capo venduto lasci l'email e scatta quando arriva un gemello.
-  - [ ] D5. **Vetrina del giovedì**: i capi nuovi escono tutti insieme, a un'ora fissa, con conto alla rovescia. (spenta di partenza)
-  - [ ] D6. **Buono regalo con la carta**: scegli un arcano e la cifra, e arriva un biglietto illustrato.
-  - [ ] D7. **Cura inclusa**: per ogni tessuto, come lavarlo e stirarlo, salvato nel tuo armadio dopo l'acquisto.
-  - [ ] D8. **Confronta tre capi**: misure, tessuto, stato e prezzo su una sola tabella.
-  - [ ] D10. **Il profumo della tua Venere**: famiglie olfattive, note da cercare e quando metterle.
-  - [ ] D11. **Trucco e capelli per segno**: tre idee facili, giorno e sera.
-  - [ ] D12. **Gioielli e metalli**: oro, argento o rame, e quale pietra portare, per ogni Venere.
-  - [ ] D13. **Vestirsi con il meteo e con il cielo**: temperatura della tua città più Luna del giorno, e un consiglio solo.
-  - [ ] D14. **Il colore proibito**: la tinta che eviti da sempre e come provarla senza paura.
-  - [ ] D15. **Venere dopo i cinquanta**: una guida per età, senza regole tristi.
-  - [ ] D16. **Sposarsi con la propria Venere**: abito, fiori, data e palette per ogni segno.
+  - [ ] D3. (codice pronto, serve il database b39) **Avvisami se torna qualcosa di simile**: su un capo venduto lasci l'email e scatta quando arriva un gemello.
+  - [ ] D5. (codice pronto, serve il database b39) **Vetrina del giovedì**: i capi nuovi escono tutti insieme, a un'ora fissa, con conto alla rovescia. (spenta di partenza)
+  - [ ] D6. (codice pronto, serve il database b39) **Buono regalo con la carta**: scegli un arcano e la cifra, e arriva un biglietto illustrato.
+  - [ ] D7. (codice pronto, serve il database b39) **Cura inclusa**: per ogni tessuto, come lavarlo e stirarlo, salvato nel tuo armadio dopo l'acquisto.
+  - [x] D8. (fatta 25/12) **Confronta tre capi**: misure, tessuto, stato e prezzo su una sola tabella.
+  - [x] D10. (fatta 25/12) **Il profumo della tua Venere**: famiglie olfattive, note da cercare e quando metterle.
+  - [x] D11. (fatta 25/12) **Trucco e capelli per segno**: tre idee facili, giorno e sera.
+  - [x] D12. (fatta 25/12) **Gioielli e metalli**: oro, argento o rame, e quale pietra portare, per ogni Venere.
+  - [x] D13. (fatta 25/12) **Vestirsi con il meteo e con il cielo**: temperatura della tua città più Luna del giorno, e un consiglio solo.
+  - [x] D14. (fatta 25/12) **Il colore proibito**: la tinta che eviti da sempre e come provarla senza paura.
+  - [x] D15. (fatta 25/12) **Venere dopo i cinquanta**: una guida per età, senza regole tristi.
+  - [x] D16. (fatta 25/12) **Sposarsi con la propria Venere**: abito, fiori, data e palette per ogni segno.
   - [x] D17. (fatta 25/12, «La carta in una pagina») **Il tema in una pagina sola**: tutto il tuo cielo spiegato in dieci righe, prima dei dettagli.
-  - [ ] D18. **Gli ascendenti uno per uno**: dodici pagine su come ti vedono gli altri e che cosa indossi per primo.
-  - [ ] D19. **Tutte le combinazioni**: Sole, Luna e Ascendente insieme, un ritratto per ogni incrocio.
+  - [x] D18. (fatta 25/12) **Gli ascendenti uno per uno**: dodici pagine su come ti vedono gli altri e che cosa indossi per primo.
+  - [x] D19. (fatta 25/12) **Tutte le combinazioni**: Sole, Luna e Ascendente insieme, un ritratto per ogni incrocio.
   - [x] D21. (fatta 25/12, dentro la carta natale) **Pianeti retrogradi alla nascita**: che cosa vuol dire averli nel tema.
   - [x] D22. (fatta 25/12, dentro la carta natale) **Le stelle fisse**: Sirio, Regolo, Spica e le altre, e quali toccano il tuo tema.
-  - [ ] D23. **Ore planetarie**: quale pianeta governa quest'ora nella tua città, e per che cosa usarla.
-  - [ ] D25. **Il mio mazzo delle risposte**: tieni le letture importanti e il sito ti mostra le carte che tornano insieme.
-  - [ ] D28. **Stesa per immagini**: scegli le carte guardandole scoperte, quella che ti chiama.
-  - [ ] D29. **Il numero della tua casa**: civico e appartamento, che energia hanno e come arredarla.
-  - [ ] D31. **La matrice della famiglia**: fino a sei persone, chi dà e chi riceve. (anche per la matrice di se stessi)
+  - [x] D23. (fatta 25/12) **Ore planetarie**: quale pianeta governa quest'ora nella tua città, e per che cosa usarla.
+  - [x] D25. (fatta 25/12) **Il mio mazzo delle risposte**: tieni le letture importanti e il sito ti mostra le carte che tornano insieme.
+  - [x] D28. (fatta 25/12) **Stesa per immagini**: scegli le carte guardandole scoperte, quella che ti chiama.
+  - [x] D29. (fatta 25/12) **Il numero della tua casa**: civico e appartamento, che energia hanno e come arredarla.
+  - [x] D31. (fatta 25/12) **La matrice della famiglia**: fino a sei persone, chi dà e chi riceve. (anche per la matrice di se stessi)
   - [ ] D34. **Armadio con fotocamera**: fotografi i tuoi capi e l'app li ordina per tipo e colore.
   - [ ] D35. **Riquadri per la schermata del telefono**: carta e Luna del giorno (dove il telefono lo permette).
   - [ ] D36. **Modalità viaggio**: letture, valigia e guide disponibili senza rete.
-  - [ ] D38. **Tocca e tieni**: su qualsiasi carta, capo o segno un menu rapido (salva, manda, spiegami).
-  - [ ] D40. **Tre livelli di spiegazione**: «dimmi in breve», «normale», «voglio tutto», validi in tutto il sito.
+  - [x] D38. (fatta 25/12) **Tocca e tieni**: su qualsiasi carta, capo o segno un menu rapido (salva, manda, spiegami).
+  - [x] D40. (fatta 25/12) **Tre livelli di spiegazione**: «dimmi in breve», «normale», «voglio tutto», validi in tutto il sito.
   - [ ] D42. **Il mio centro privacy**: che cosa sappiamo di te, scarica o cancella pezzo per pezzo.
-  - [ ] D43. **Note private ovunque**: una nota tua su un capo, un segno, un articolo o una carta. (spiegata il 25/12 alle 16:30)
-  - [ ] D45. **Riprendi la lettura**: in cima, l'ultima cosa rimasta a metà. (spiegata il 25/12 alle 16:30)
-  - [ ] D46. **Lettura facile**: caratteri più grandi, frasi brevi e niente animazioni con un tocco solo.
+  - [x] D43. (fatta 25/12) **Note private ovunque**: una nota tua su un capo, un segno, un articolo o una carta. (spiegata il 25/12 alle 16:30)
+  - [x] D45. (fatta 25/12) **Riprendi la lettura**: in cima, l'ultima cosa rimasta a metà. (spiegata il 25/12 alle 16:30)
+  - [x] D46. (fatta 25/12) **Lettura facile**: caratteri più grandi, frasi brevi e niente animazioni con un tocco solo.
   - [ ] D47. **Il cervello della casa**: una pagina per vedere, correggere e ampliare tutte le schede (carte, numeri, segni) usate da letture, report e IA.
   - [ ] D48. **Prima pagina del mattino**: ordini, messaggi, errori e tre cose da fare, in una schermata.
   - [ ] D49. **Storico delle modifiche**: chi ha cambiato che cosa, con «torna a com'era ieri». (assolutamente, con più personalizzazioni)
-  - [ ] D50. **Costo di ogni lettura**: quanto spendono le IA per ogni tipo di lettura e quanto incassa.
+  - [x] D50. (fatta 25/12) **Costo di ogni lettura**: quanto spendono le IA per ogni tipo di lettura e quanto incassa.
   - [ ] D52. **Bozza dell'articolo dalle domande**: ciò che le clienti chiedono diventa una scaletta per il Journal.
   - [ ] D54. **Link rotti e pagine lente**: controllo settimanale con il pulsante «sistema».
-  - [ ] D57. **Il manifesto della casa**: perché vintage e Venere stanno insieme, in una pagina bella da mandare. (spiegata il 25/12 alle 16:30)
-  - [ ] D60. **Cerca con una frase**: «vestito verde per una cena, taglia 38» e trovi capi, guide e carte insieme.
+  - [x] D57. (fatta 25/12) **Il manifesto della casa**: perché vintage e Venere stanno insieme, in una pagina bella da mandare. (spiegata il 25/12 alle 16:30)
+  - [x] D60. (fatta 25/12) **Cerca con una frase**: «vestito verde per una cena, taglia 38» e trovi capi, guide e carte insieme.
 - [x] N74. ✅ (25/12 sera) (25/12 ore 16:28) **Glossario astrologico**: Ariete e Toro apparivano come emoji del telefono: mettere i nostri SVG dei segni; controllare tutto il sito, niente emoji dei segni da nessuna parte
 - [ ] N75. (25/12 ore 17:54) **Completare tutto quello che non è stato fatto e ricontrollare tutto il lavoro di prima**: «analizza tutto quello che hai fatto anche prima, se è tutto corretto». Giro di controllo di pagine, app, pannello, testi nelle tre lingue, link, interruttori, funzioni e database; gli errori trovati si correggono e si scrivono nell'HANDOFF.
 - [x] N76. (25/12 ore 18:19) **Le letture approfondite (tarocchi, numerologia, matrice) gestite come i report**: «stessa identica cosa». Nella parte admin dei tarocchi/numeri/matrice **e** nel gestore AI: scelta dei modelli (i 3 in ordine), terminale, tutte le letture fatte da vedere e analizzare, risultati, costi, **prompt di invio modificabili** (il «chi sei» generale e le regole). **Anche nei report**: il prompt predefinito deve potersi leggere e cambiare dal pannello. Registro spegnibile più avanti, perché non riempia tutto; intanto acceso per provare.
@@ -157,6 +157,9 @@
 - [x] **N78 (25/12, 19:09)** Testi in amministrazione: (1) aprendo un testo, i campi pl/en/it sono **già pieni con la parola di adesso, da correggere direttamente** (non più scritta in grigio sotto da riscrivere); «reset» riporta l'originale; (2) il riempimento automatico con l'IA ha un **suggerimento adatto al tipo di testo** (solo per la categoria Testi); (3) cercando una parola si deve capire **di dove è**: sotto il nome tecnico, tra parentesi, «fa parte di…» (titolo, pagina, parte del sito) e un pulsantino info.
 - [x] **N80 (25/12, 19:11)** Mai «la casa», «the house», «dom» per dire House of Venus: in polacco, inglese e italiano si scrive **«House of Venus» e basta**, in tutto il sito, HOV APP, e-mail, pannello. Dove «casa» è la casa astrologica, scriverlo in modo che non si possa confondere («casa astrologica»), per esempio nella pagina How Your Venus Dresses.
 - [x] **N79 (25/12, 18:56–18:57, URGENTE)** «Nella dashboard tutte le voci del menu sono incliccabili»: una scheda aperta in una lingua diversa da quella del profilo veniva rimandata alla Panoramica a ogni clic. Corretto e online alle 19:06 (commit 9dde522); anche il cambio lingua tiene la scheda interna aperta.
+- [x] **Rifiniture del 25/12 sera:** tutti i campi di testo del pannello si aprono con le parole già scritte dentro (`OwnInput`); le scritte piccole sono più grandi in tutto il sito; l'interruttore «per me / per un'altra persona» è più chiaro; i testi non presumono più il genere di chi legge.
+- [ ] **Da correggere quando vuoi:** le parole del Manifesto (Admin › Testi, cerca «Manifest»): sono una bozza.
+- [x] **Errore trovato e corretto:** l'email «è arrivato un capo simile», promessa a chi ha un account, non partiva mai (arrivava solo la notifica sul sito). Parte dopo la modifica del database b39 e la nuova pubblicazione della funzione delle email.
 - [ ] N69. (25/12 ore 16:15) **Grafica con Higgsfield**: banner, icone, animazioni dove mancano, risparmiando crediti (dirgli prima cosa e quanto). Adonis cambierà account Higgsfield: PRIMA del cambio controllare che sul sito ci sia una copia di tutto quello che si usa e dei riferimenti (medaglioni, carte, stile).
 - Nota (25/12 ore 16:12): partita IVA, IBAN, BLIK e telefono aspettano il lancio vero; per ora il negozio resta in prova. Stripe e Furgonetka: manda tutto lui quando ha gli account; poi pagamento di prova, email, stato dell'ordine e tracking da sito e pannello.
 

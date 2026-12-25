@@ -32,7 +32,7 @@ export function EclipseCalendar({ list, signs }: { list: Eclipse[]; signs: Recor
       <span aria-hidden className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,#C9A46A55,transparent_65%)]" />
       <div className="relative grid gap-10 p-7 md:p-12 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("kicker")}</p>
           <h2 className="mt-3 max-w-xl font-display text-[clamp(2rem,4vw,3.2rem)] leading-[0.95]">{t("title")}</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#EDE6DA]/70">{t("lead")}</p>
           <ul className="mt-8 space-y-1.5">
@@ -52,7 +52,7 @@ export function EclipseCalendar({ list, signs }: { list: Eclipse[]; signs: Recor
           <button type="button" onClick={() => ics(list, "house-of-venus-eclipses.ics")} className="mt-5 inline-flex h-11 items-center gap-2 border border-[#EDE6DA]/40 px-5 text-[11px] tracking-[0.2em] uppercase hover:border-[#C9A46A] hover:text-[#C9A46A]"><Icon name="plus" className="h-4 w-4" />{t("addAll")}</button>
         </div>
         <div key={e.at} className="animate-[hov-fade-in_.4s_both] self-start rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
-          <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{day(e)}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{day(e)}</p>
           <h3 className="mt-3 flex items-center gap-3 font-display text-3xl leading-tight"><Icon name={ZODIAC_ICONS[e.sign]} className="h-7 w-7 text-[#C9A46A]" />{name(e)}</h3>
           <p className="mt-1 text-sm text-[#EDE6DA]/55">~{e.degree}° {signs[e.sign]} · {t(`elName.${ELEMENT_OF[e.sign]}`)}</p>
           {on3d && <Eclipse3D className="mt-6 -mx-2 sm:mx-0" kind={e.kind} labels={Object.fromEntries(["play", "stop", "slider", "sun", "earth", "moon", "seen", "scale", "hint"].map((k) => [k, ts(k)])) as never} />}

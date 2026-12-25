@@ -37,7 +37,7 @@ function Swatch({ f, color, labels }: { f: { n: string; t: string; f: string; s:
           <span className="font-display text-xl">{f.n}</span>
           {[[labels.feel, f.f], [labels.season, f.s], [labels.keep, f.k]].map(([l, v]) => (
             <span key={l} className="block">
-              <span className="block text-[9px] tracking-[0.22em] text-muted uppercase">{l}</span>
+              <span className="block text-[11px] tracking-[0.12em] text-muted uppercase">{l}</span>
               <span className="block text-[13px] leading-snug">{v}</span>
             </span>
           ))}

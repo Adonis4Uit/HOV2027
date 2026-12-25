@@ -35,7 +35,7 @@ export function CoupleNumbers() {
     const m = meaning(n);
     return (
       <div className="animate-[hov-fade-in_.5s_both] rounded-2xl border border-hairline bg-bg p-5">
-        <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{label}</p>
+        <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{label}</p>
         <p className="mt-2 flex items-baseline gap-3"><span className="font-display text-5xl leading-none">{n}</span><span className="font-display text-xl">{m.title[lang]}</span></p>
         <p className="mt-3 text-[14px] leading-relaxed text-muted">{m.essence[lang]}</p>
         {note && <p className="mt-3 text-[13px] leading-relaxed">{note}</p>}
@@ -58,7 +58,7 @@ export function CoupleNumbers() {
       {tab === "date" ? (
         <div className="mt-8">
           <label className="block max-w-sm">
-            <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t("dateLabel")}</span>
+            <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t("dateLabel")}</span>
             <input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
           </label>
           {couple && year && (
@@ -73,7 +73,7 @@ export function CoupleNumbers() {
           <div className="grid gap-6 sm:grid-cols-2">
             {[[n1, setN1, t("name1")], [n2, setN2, t("name2")]].map(([v, set, label], i) => (
               <label key={i} className="block">
-                <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{label as string}</span>
+                <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{label as string}</span>
                 <input value={v as string} onChange={(e) => (set as (s: string) => void)(e.target.value)} placeholder={t("namePh")} className="h-12 w-full border-b border-ink bg-transparent text-lg placeholder:text-muted/60 focus:outline-none" />
               </label>
             ))}

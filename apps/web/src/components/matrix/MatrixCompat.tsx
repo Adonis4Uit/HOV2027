@@ -53,7 +53,7 @@ export function MatrixCompat() {
             [b, setB, t("them")],
           ].map(([v, set, label], i) => (
             <label key={i} className="block">
-              <span className="mb-1.5 block text-[10px] tracking-[0.24em] text-muted uppercase">{label as string}</span>
+              <span className="mb-1.5 block text-[11px] tracking-[0.19em] text-muted uppercase">{label as string}</span>
               <input type="date" value={v as string} onChange={(e) => (set as (s: string) => void)(e.target.value)} max="2030-12-31" min="1900-01-01" className="h-12 w-full border-b border-hairline bg-transparent text-lg focus:border-gold focus:outline-none" />
             </label>
           ))}
@@ -71,7 +71,7 @@ export function MatrixCompat() {
                 [res.mb.core, t("them")],
               ].map(([n, label], i) => (
                 <div key={i} className={i === 1 ? "relative z-10 -translate-y-4 scale-110" : "opacity-90"} style={{ animation: `hov-deal .8s ${i * 140}ms both` }}>
-                  <p className={`mb-2 text-center text-[10px] tracking-[0.24em] uppercase ${i === 1 ? "text-gold" : "text-muted"}`}>{label as string}</p>
+                  <p className={`mb-2 text-center text-[11px] tracking-[0.19em] uppercase ${i === 1 ? "text-gold" : "text-muted"}`}>{label as string}</p>
                   <ArcanumCard a={arcanum(n as number)} lang={lang} sizes="220px" />
                 </div>
               ))}
@@ -85,7 +85,7 @@ export function MatrixCompat() {
                 const c = arcanum(n as number);
                 return (
                   <div key={k as string} className="border-t border-hairline pt-4">
-                    <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t(`${k}Line` as "pairLine")} · {c.numeral}</p>
+                    <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`${k}Line` as "pairLine")} · {c.numeral}</p>
                     <p className="mt-1 font-display text-xl">{c.name[lang]} · <em>{c.title[lang]}</em></p>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{c.style[lang]}</p>
                   </div>

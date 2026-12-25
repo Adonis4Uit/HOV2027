@@ -59,7 +59,7 @@ export default async function ZineArchive({ params }: { params: Promise<{ locale
                     <Link key={i.id} href={`/zine/${i.slug}`} className="group">
                       <div className="relative aspect-[3/4] overflow-hidden rounded-md border border-hairline">
                         {i.cover && <Image src={i.cover} alt="" fill sizes="20vw" className="object-cover transition duration-700 group-hover:scale-105" />}
-                        <span className="absolute top-3 left-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[10px] tracking-[0.2em] text-white">N° {i.no}</span>
+                        <span className="absolute top-3 left-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] tracking-[0.16em] text-white">N° {i.no}</span>
                       </div>
                       <p className="mt-3 font-display text-lg leading-tight">{say(i.title, locale)}</p>
                       <p className="text-xs text-muted">{new Date(i.date).toLocaleDateString(locale, { month: "long", year: "numeric" })}</p>

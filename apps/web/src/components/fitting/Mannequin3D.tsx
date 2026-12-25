@@ -1080,10 +1080,10 @@ export function Mannequin3D({ gender, finish, pose, wear, sculpt = "couture", sc
           </div>
           <div className="absolute bottom-3 left-3 flex gap-1.5 text-[#EDE6DA]">
             {(["front", "side", "back"] as const).map((v) => (
-              <button key={v} type="button" onClick={() => api.current?.view(v)} className="rounded-full border border-white/20 bg-black/45 px-3 py-2 text-[9px] tracking-[0.16em] uppercase backdrop-blur transition-colors hover:border-[#C9A46A]">{labels[v]}</button>
+              <button key={v} type="button" onClick={() => api.current?.view(v)} className="rounded-full border border-white/20 bg-black/45 px-3 py-2 text-[11px] tracking-[0.09em] uppercase backdrop-blur transition-colors hover:border-[#C9A46A]">{labels[v]}</button>
             ))}
           </div>
-          <p className="pointer-events-none absolute inset-x-6 top-16 animate-[hov-hint_7s_ease_forwards] text-center text-[9px] leading-relaxed tracking-[0.2em] text-[#EDE6DA] uppercase">{labels.hint}</p>
+          <p className="pointer-events-none absolute inset-x-6 top-16 animate-[hov-hint_7s_ease_forwards] text-center text-[11px] leading-relaxed tracking-[0.11em] text-[#EDE6DA] uppercase">{labels.hint}</p>
         </>
       )}
     </div>

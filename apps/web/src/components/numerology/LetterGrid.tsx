@@ -25,9 +25,9 @@ export function LetterGrid({ labels }: { labels: { kicker: string; title: string
         <div className="mt-6 grid grid-cols-3 gap-3">
           {out.map(([k, v]) => (
             <div key={k} className="border border-hairline p-4 text-center">
-              <p className="text-[9px] tracking-[0.2em] text-muted uppercase">{k}</p>
+              <p className="text-[11px] tracking-[0.11em] text-muted uppercase">{k}</p>
               <p key={v} className="mt-2 animate-[hov-pop_.4s_both] font-display text-4xl">{v ? reduce(v) : "—"}</p>
-              {v > 9 && <p className="font-mono text-[10px] text-muted">{v}</p>}
+              {v > 9 && <p className="font-mono text-[11px] text-muted">{v}</p>}
             </div>
           ))}
         </div>

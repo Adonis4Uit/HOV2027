@@ -71,12 +71,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
             <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" data-stagger>
               {placements.map((x, i) => (
                 <li key={x.k} style={{ ["--i" as string]: i }} className={x.k === "venus" ? "rounded-xl border border-gold/60 bg-gold/[0.06] p-4" : "rounded-xl border border-hairline p-4"}>
-                  <p className="text-[9px] tracking-[0.24em] text-muted uppercase">{x.label}</p>
+                  <p className="text-[11px] tracking-[0.13em] text-muted uppercase">{x.label}</p>
                   <p className="mt-2 flex items-center gap-2 font-display text-xl leading-tight">
                     <SignGlyph sign={x.pos!.sign} className="h-5 w-5 text-gold" />
                     {signs[x.pos!.sign]}
                   </p>
-                  <p className="mt-1 font-mono text-[10px] text-muted">{Math.floor(x.pos!.degree)}°</p>
+                  <p className="mt-1 font-mono text-[11px] text-muted">{Math.floor(x.pos!.degree)}°</p>
                 </li>
               ))}
             </ul>
@@ -86,7 +86,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
       </Panel>
       {profile?.birth_date && (
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-[#0F0C16] p-6 text-[#F3ECE0] md:p-8">
-          <span><span className="block text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{tss("birthKicker")}</span><span className="mt-1 block font-display text-2xl">{tss("birthTitle")}</span></span>
+          <span><span className="block text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{tss("birthKicker")}</span><span className="mt-1 block font-display text-2xl">{tss("birthTitle")}</span></span>
           {plusOn.sky3d && <SkyStageButton label={tss("openBirth")} birth={profile.birth_date ? `${profile.birth_date}${profile.birth_time ? `T${String(profile.birth_time).slice(0, 5)}` : ""}` : null} signs={signs} place={skyPlace} className="inline-flex min-h-12 items-center rounded-full bg-[#C6A15B] px-6 text-[11px] tracking-[0.22em] text-[#0F0C16] uppercase" />}
         </div>
       )}
@@ -110,7 +110,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
             ["/numerology?d=" + profile.birth_date, "numerology"],
           ].map(([href, key]) => (
             <Link key={key} href={href!} className="group rounded-2xl border border-hairline p-6 transition-colors hover:border-gold">
-              <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t(`links.${key}.kicker`)}</p>
+              <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t(`links.${key}.kicker`)}</p>
               <p className="mt-3 font-display text-2xl leading-tight">{t(`links.${key}.title`)}</p>
               <p className="mt-6 text-[11px] tracking-[0.24em] uppercase transition-colors group-hover:text-gold">{t("open")} →</p>
             </Link>

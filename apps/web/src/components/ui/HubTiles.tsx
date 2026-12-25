@@ -20,7 +20,7 @@ type Tile = { k: string; href: string; img: string };
 const GROUPS: Record<Hub, TileKey[]> = {
   venus: ["passport", "signs", "venusChapter", "goddesses", "seasonChange", "feast", "venusMars", "uniform", "work", "mother", "cabin", "guest", "styles", "quiz", "wardrobe", "colours", "fitting", "birthday", "icons", "dateNight"],
   sky: ["astrology", "birthChart", "chartCouture", "together", "today", "tonight", "horoscope", "jupiter", "ruler", "sunRising", "emptyHouses", "transitDiary", "sidereal", "moonSign", "myMars", "myMercury", "lifeLine", "oneLine", "starMap", "returns", "lilith", "chinese", "flower", "pet", "planets", "houses", "calendar", "glossary"],
-  numbers: ["numerology", "numbersCouture", "matrix", "matrixCouture", "matrixFive", "energies", "tarot", "tarotCouture", "tarotLibrary", "season", "after", "court", "yearCards", "buyOrNot", "numbers", "numberDiary", "dayWhen", "calculators"],
+  numbers: ["numerology", "numbersCouture", "matrix", "matrixCouture", "matrixFive", "familyMatrix", "energies", "tarot", "tarotCouture", "tarotLibrary", "season", "answerDeck", "imageSpread", "after", "court", "yearCards", "buyOrNot", "numbers", "numberDiary", "dayWhen", "homeNumber", "calculators"],
   readings: ["reports", "readings", "scanner"],
 };
 
@@ -47,7 +47,7 @@ export async function HubTiles({ hub, here, sign, className }: { hub: Hub; /** T
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-8 bg-gold/60" />
               <h3 className="text-[11px] tracking-[0.28em] uppercase">{t(`group.${h}`)}</h3>
-              {gi === 0 && <span className="rounded-full border border-gold/40 px-2 py-0.5 text-[9px] tracking-[0.2em] text-gold uppercase">{t("here")}</span>}
+              {gi === 0 && <span className="rounded-full border border-gold/40 px-2 py-0.5 text-[11px] tracking-[0.11em] text-gold uppercase">{t("here")}</span>}
             </div>
             {/* The page's own group: a grid. The others: a sideways strip on phones, one row of six on computers. */}
             <ul className={cn(gi === 0 ? "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4" : "hov-bleed hov-x flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6")}>
@@ -63,7 +63,7 @@ export async function HubTiles({ hub, here, sign, className }: { hub: Hub; /** T
                       <span className={cn("relative p-4", big && "md:p-6")}>
                         <span className={cn("block font-display leading-tight", big ? "text-2xl md:text-3xl" : "text-lg")}>{t(`t.${x.k}.n`, { sign: signName })}</span>
                         <span className={cn("mt-1 block text-xs leading-snug text-white/75", !big && "line-clamp-2")}>{t(`t.${x.k}.d`, { sign: signName })}</span>
-                        <span className="mt-2 inline-block text-[10px] tracking-[0.22em] text-[#E3C27E] uppercase transition group-hover:translate-x-1">{t("go")} →</span>
+                        <span className="mt-2 inline-block text-[11px] tracking-[0.18em] text-[#E3C27E] uppercase transition group-hover:translate-x-1">{t("go")} →</span>
                       </span>
                     </Link>
                   </li>

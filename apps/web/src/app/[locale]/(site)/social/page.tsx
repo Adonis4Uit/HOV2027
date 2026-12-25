@@ -44,9 +44,9 @@ export default async function SocialPage({ params }: { params: Promise<{ locale:
                 <SocialIcon network={p.network} className="h-7 w-7" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[10px] tracking-[0.28em] text-muted uppercase">{SOCIAL_NAMES[p.network]}</span>
+                <span className="block text-[11px] tracking-[0.22em] text-muted uppercase">{SOCIAL_NAMES[p.network]}</span>
                 <span className="mt-1 block truncate font-display text-2xl">{p.handle}</span>
-                <span className="mt-2 inline-block text-[10px] tracking-[0.24em] uppercase group-hover:text-gold">{t("follow")} →</span>
+                <span className="mt-2 inline-block text-[11px] tracking-[0.19em] uppercase group-hover:text-gold">{t("follow")} →</span>
               </span>
             </a>
           ))}

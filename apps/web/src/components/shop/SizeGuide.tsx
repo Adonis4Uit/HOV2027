@@ -50,7 +50,7 @@ export function SizeGuide({ size, measurements }: { size?: string; measurements?
             <div className="mt-6 overflow-x-auto">
               <table className="w-full min-w-[520px] text-sm">
                 <thead>
-                  <tr className="text-left text-[10px] tracking-[0.2em] text-muted uppercase">
+                  <tr className="text-left text-[11px] tracking-[0.16em] text-muted uppercase">
                     {(t.raw("cols") as string[]).map((c) => <th key={c} className="border-b border-hairline py-2 pr-3 font-normal">{c}</th>)}
                   </tr>
                 </thead>

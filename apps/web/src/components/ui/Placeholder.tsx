@@ -23,7 +23,7 @@ export function Placeholder({
     <div className={cn("relative overflow-hidden bg-gradient-to-b", tones[tone], className)}>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(255,255,255,0.18),transparent_60%)]" />
       {label && (
-        <span className="absolute bottom-3 left-3 font-mono text-[10px] tracking-widest text-white/60 uppercase">
+        <span className="absolute bottom-3 left-3 font-mono text-[11px] tracking-widest text-white/60 uppercase">
           {label}
         </span>
       )}

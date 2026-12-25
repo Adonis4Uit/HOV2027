@@ -154,11 +154,11 @@ export function VenusStory({ signs }: { signs: Record<string, string> }) {
         {url && <img src={url} alt="My Venus DNA" className="h-full w-full object-cover" />}
       </div>
       <div>
-        <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("story.kicker")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("story.kicker")}</p>
         <h2 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.98]">{t("story.title")}</h2>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">{t("story.lead")}</p>
         <label className="mt-6 block max-w-sm">
-          <span className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("story.name")}</span>
+          <span className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("story.name")}</span>
           <input value={name} maxLength={28} onChange={(e) => setName(e.target.value)} onBlur={() => void draw()} className="mt-1 h-11 w-full border border-hairline bg-transparent px-3 text-sm" />
         </label>
         <div className="mt-5 flex flex-wrap gap-2">

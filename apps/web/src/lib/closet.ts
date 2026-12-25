@@ -1,4 +1,5 @@
 // The member's own wardrobe (ideas 37 and 41): colours, outfit of the day, when a piece needs care. Pure functions, no network.
+import { fabricOf } from "./fabrics";
 import type { Sign } from "@hov/astro/zodiac";
 import { SIGN_FABRICS } from "./venus-wear";
 
@@ -74,7 +75,9 @@ export function outfits(all: ClosetItem[], o: { feel: Feel; occasion: string; mi
 
 /** After how many wears a piece asks for care, by fabric. */
 const WEARS: Record<string, number> = { cotton: 2, linen: 2, wool: 8, knit: 5, silk: 2, velvet: 8, denim: 8, leather: 20, suede: 12, fur: 15, synthetic: 2, technical: 3, fauxleather: 15, straw: 15, metal: 30, sequin: 4, other: 4 };
-const family = (f: string | null) => (!f ? "other" : (CARE_AS[f] ?? (f in WEARS || KNOWN.has(f) ? f : "other")));
+/** «100% silk, silk lining»: a piece bought here, or a fabric written by hand. */
+const ownWords = (f: string) => { const k = fabricOf(f); return !k ? "other" : k === "beads" ? "sequin" : (CARE_AS[k] ?? k); };
+const family = (f: string | null) => (!f ? "other" : (CARE_AS[f] ?? (f in WEARS || KNOWN.has(f) ? f : ownWords(f))));
 export const careKey = (x: ClosetItem) => (x.kind === "shoes" ? "shoes" : family(x.fabric));
 export const wearsSince = (x: ClosetItem) => x.worn.filter((d) => !x.cared_at || d > x.cared_at).length;
 export const careLimit = (x: ClosetItem) => (x.kind === "shoes" ? 10 : x.kind === "bag" || x.kind === "accessory" ? 30 : x.kind === "under" || x.kind === "sport" ? 1 : x.kind === "outer" ? Math.max(12, WEARS[family(x.fabric)] ?? 4) : (WEARS[family(x.fabric)] ?? 4));

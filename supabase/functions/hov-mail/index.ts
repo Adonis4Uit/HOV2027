@@ -280,6 +280,25 @@ async function onEvent(event: string, ref: string) {
     });
   }
 
+  // D3: something like the sold piece she asked about. For a member the ref is «product:user», for who has no account «product:g<row>».
+  if (kind === "similar_confirm") {
+    const { data: g } = await db.from("similar_guests").select("email, locale, token, title, confirmed_at").eq("id", Number(ref)).maybeSingle();
+    if (!g || g.confirmed_at) throw new Error("nothing_to_confirm");
+    const locale = pickLocale(g.locale);
+    return send({ kind, to: g.email, locale, ref, vars: { about: g.title, url: `${SITE}/${locale}/alert/${g.token}` } });
+  }
+  if (kind === "similar_arrived") {
+    const [productId, who = ""] = ref.split(":"), guest = who.startsWith("g");
+    const { data: pr } = await db.from("products").select("*").eq("id", productId).maybeSingle();
+    if (!pr || pr.status !== "available") throw new Error("product_unavailable");
+    const { data: p } = guest ? await db.from("similar_guests").select("email, locale, token, title, confirmed_at").eq("id", Number(who.slice(1))).maybeSingle() : await db.from("profiles").select("email, locale, full_name, gender, blocked").eq("id", who).maybeSingle();
+    const x = p as { email?: string; locale?: string; token?: string; title?: string; confirmed_at?: string; full_name?: string; gender?: MailVars["gender"]; blocked?: boolean } | null;
+    if (!x?.email || x.blocked || (guest && !x.confirmed_at)) throw new Error("not_subscribed");
+    const locale = pickLocale(x.locale), href = `${SITE}/${locale}/shop/${pr.slug}`, unsub = guest ? `${SITE}/${locale}/alert/${x.token}?stop=1` : undefined;
+    const pieces = [{ title: said(pr, "title", locale), meta: [pr.year, said(pr, "origin", locale), money(priceNow(pr), "PLN", locale)].filter(Boolean).join(" · "), image: abs((pr.images as string[] | null)?.[0] ?? `/media/products/${pr.slug}.jpg`) ?? "", href }];
+    return send({ kind, to: x.email, locale, ref, vars: { name: x.full_name, gender: x.gender, about: x.title, unsub, url: href, newsletter: { kicker: "", title: "", italic: "", text: "", button: "", href, pieces } } });
+  }
+
   // One letter for a bag left alone (bag_tick decides who and when); here only what is still true at this minute counts.
   if (kind === "bag_reminder") {
     const [{ data: b }, { data: p }] = await Promise.all([

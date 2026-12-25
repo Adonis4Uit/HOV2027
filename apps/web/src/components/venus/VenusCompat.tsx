@@ -26,7 +26,7 @@ export function VenusCompat({ signs, cover, extra }: { signs: Record<string, str
   const h = harmony(a, b);
   const pick = (v: Sign, set: (s: Sign) => void, label: string) => (
     <div>
-      <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{label}</p>
+      <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{label}</p>
       <div className="mt-3 grid grid-cols-6 gap-1.5">
         {SIGNS.map((s) => (
           <button key={s} type="button" title={signs[s]} aria-pressed={v === s} onClick={() => set(s)} className={cn("flex aspect-square items-center justify-center rounded-full border transition-all duration-300", v === s ? "scale-110 border-gold bg-ink text-gold" : "border-hairline text-muted hover:border-ink hover:text-ink")}>
@@ -59,7 +59,7 @@ export function VenusCompat({ signs, cover, extra }: { signs: Record<string, str
               <span className="absolute inset-0 flex items-center justify-center font-display text-4xl">{h.score}<span className="text-lg text-gold">%</span></span>
             </div>
             <div>
-              <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t(`kind.${h.kind}.label` as "kind.twin.label")}</p>
+              <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`kind.${h.kind}.label` as "kind.twin.label")}</p>
               <p className="mt-2 text-[15px] leading-relaxed">{t(`kind.${h.kind}.text` as "kind.twin.text")}</p>
             </div>
           </div>

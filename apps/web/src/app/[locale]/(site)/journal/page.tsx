@@ -103,9 +103,9 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
                       {coverOf(a) && <Image src={coverOf(a)!} alt="" fill sizes="88px" placeholder={typeof coverOf(a) === "string" ? "empty" : "blur"} className="object-cover transition-transform duration-700 group-hover:scale-110" />}
                     </div>
                     <div>
-                      <p className="flex items-center gap-2 text-[10px] tracking-[0.24em] text-muted uppercase"><span className="font-mono text-gold">0{i + 2}</span>{tag(a.category)}</p>
+                      <p className="flex items-center gap-2 text-[11px] tracking-[0.19em] text-muted uppercase"><span className="font-mono text-gold">0{i + 2}</span>{tag(a.category)}</p>
                       <p className="mt-2 font-display text-xl leading-snug decoration-1 underline-offset-4 group-hover:underline">{tr(a.title, locale)}</p>
-                      <p className="mt-1 font-mono text-[10px] text-muted">{t("minutes", { n: minutesOf(a, locale) })}</p>
+                      <p className="mt-1 font-mono text-[11px] text-muted">{t("minutes", { n: minutesOf(a, locale) })}</p>
                     </div>
                   </Link>
                 </li>
@@ -153,7 +153,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
                   </div>
                   <p className="font-display text-3xl leading-tight">♀ → {ts(x.sign)}</p>
                   <p className="text-sm text-[#EDE6DA]/60">{tStyle(`${x.sign}.archetype`)}</p>
-                  <p className="mt-auto border-t border-[#EDE6DA]/10 pt-4 text-sm"><span className="mr-2 text-[10px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("wear")}</span>{tStyle(`${x.sign}.signature`)}</p>
+                  <p className="mt-auto border-t border-[#EDE6DA]/10 pt-4 text-sm"><span className="mr-2 text-[11px] tracking-[0.19em] text-[#C9A46A] uppercase">{t("wear")}</span>{tStyle(`${x.sign}.signature`)}</p>
                 </Link>
               </li>
             ))}
@@ -177,7 +177,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
               <p className="mt-4 text-sm text-muted">{t("sizeLead")}</p>
               <div className="hov-noscrollbar mt-6 overflow-x-auto border border-hairline">
                 <table className="w-full min-w-[520px] text-sm">
-                  <thead className="bg-surface text-[10px] tracking-[0.2em] text-muted uppercase">
+                  <thead className="bg-surface text-[11px] tracking-[0.16em] text-muted uppercase">
                     <tr>{["INT", "EU", "IT", "UK", "US", t("bust"), t("waist"), t("hips")].map((h) => <th key={h} className="px-3 py-3 text-left font-medium">{h}</th>)}</tr>
                   </thead>
                   <tbody className="divide-y divide-hairline font-mono">
@@ -207,7 +207,7 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
                 <Link key={k} href={`/${k}`} className="group flex flex-col gap-4 border border-hairline p-5 transition-colors hover:border-gold">
                   <Icon name={k} className="h-6 w-6 text-gold transition-transform duration-500 group-hover:rotate-12" />
                   <span className="font-display text-xl leading-tight">{tn(k)}</span>
-                  <span className="text-[10px] tracking-[0.24em] text-muted uppercase group-hover:text-gold">{t("guideLinks")} →</span>
+                  <span className="text-[11px] tracking-[0.19em] text-muted uppercase group-hover:text-gold">{t("guideLinks")} →</span>
                 </Link>
               ))}
             </div>

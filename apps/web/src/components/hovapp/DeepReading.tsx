@@ -87,14 +87,14 @@ export function DeepReading({ kind, subject, data, className }: { kind: DeepKind
   if (!aiOn) return null;
   return (
     <section className={cn("rounded-3xl border border-[color:var(--app-gold)]/45 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.4),rgb(var(--app-deep)/.75))] p-5 sm:p-6", className)} data-deep={kind}>
-      <p className="text-[10px] tracking-[0.28em] text-[color:var(--app-gold)] uppercase">{t("kicker")} · {kicker}</p>
+      <p className="text-[11px] tracking-[0.22em] text-[color:var(--app-gold)] uppercase">{t("kicker")} · {kicker}</p>
       {out ? (
         <>
           <h2 className="mt-2 font-display text-3xl leading-tight">{out.title}</h2>
           <div className="mt-4"><Body text={out.body} /></div>
           <div className="mt-5 flex flex-wrap gap-2">
-            <button type="button" onClick={() => printDeep(out.title, out.body, kicker)} className="min-h-11 rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase">{t("pdf")}</button>
-            <Link href="/hovapp/me#deep" className="inline-flex min-h-11 items-center rounded-full px-4 text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/70 uppercase">{t("saved")}</Link>
+            <button type="button" onClick={() => printDeep(out.title, out.body, kicker)} className="min-h-11 rounded-full border border-white/20 px-5 text-[11px] tracking-[0.16em] uppercase">{t("pdf")}</button>
+            <Link href="/hovapp/me#deep" className="inline-flex min-h-11 items-center rounded-full px-4 text-[11px] tracking-[0.16em] text-[color:var(--app-ink)]/70 uppercase">{t("saved")}</Link>
           </div>
         </>
       ) : (
@@ -103,13 +103,13 @@ export function DeepReading({ kind, subject, data, className }: { kind: DeepKind
           <p className="mt-2 text-sm leading-relaxed text-[color:var(--app-ink)]/70">{t(`lead.${kind}`)}</p>
           <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap">
             {!account ? (
-              <Link href={appSignIn(path, "register")} className="flex min-h-12 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-[10px] tracking-[0.18em] text-[#1A0410] uppercase">{t("join")}</Link>
+              <Link href={appSignIn(path, "register")} className="flex min-h-12 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-[11px] tracking-[0.14em] text-[#1A0410] uppercase">{t("join")}</Link>
             ) : (
-              <button type="button" disabled={busy || (g.mode === "premium" && !free)} onClick={() => void go()} className="flex min-h-12 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-[10px] tracking-[0.18em] text-[#1A0410] uppercase disabled:opacity-50">
+              <button type="button" disabled={busy || (g.mode === "premium" && !free)} onClick={() => void go()} className="flex min-h-12 items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-[11px] tracking-[0.14em] text-[#1A0410] uppercase disabled:opacity-50">
                 {busy ? t("writing") : free ? t("goFree") : t("go", { cost: g.cost })}
               </button>
             )}
-            {account && !free && g.mode !== "credits" && <Link href="/hovapp/me#premium" className="flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-5 text-[10px] tracking-[0.18em] uppercase">{t("premium")}</Link>}
+            {account && !free && g.mode !== "credits" && <Link href="/hovapp/me#premium" className="flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-5 text-[11px] tracking-[0.14em] uppercase">{t("premium")}</Link>}
           </div>
           {busy && <div className="mt-4 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full w-1/3 animate-[hov-deep_1.6s_ease-in-out_infinite] rounded-full bg-[color:var(--app-gold)]" /></div>}
           {busy && <p className="mt-2 text-xs text-[color:var(--app-ink)]/60">{t("wait")}</p>}
@@ -143,7 +143,7 @@ export function DeepShelf() {
           <li key={x.id} className="rounded-2xl border border-white/10 bg-white/[0.03]">
             <button type="button" onClick={() => setOpen(open === x.id ? null : x.id)} className="flex w-full items-center justify-between gap-3 p-4 text-left">
               <span className="min-w-0">
-                <span className="block text-[10px] tracking-[0.22em] text-[color:var(--app-gold)] uppercase">{t(`kind.${x.kind}`)} · {new Date(x.created_at).toLocaleDateString(locale)}</span>
+                <span className="block text-[11px] tracking-[0.18em] text-[color:var(--app-gold)] uppercase">{t(`kind.${x.kind}`)} · {new Date(x.created_at).toLocaleDateString(locale)}</span>
                 <span className="mt-1 block truncate font-display text-lg">{x.title || x.subject}</span>
               </span>
               <span aria-hidden className="text-[color:var(--app-ink)]/50">{open === x.id ? "−" : "+"}</span>
@@ -152,8 +152,8 @@ export function DeepShelf() {
               <div className="border-t border-white/10 p-4">
                 <Body text={x.body} />
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <button type="button" onClick={() => printDeep(x.title || x.subject, x.body, t(`kind.${x.kind}`))} className="min-h-10 rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase">{t("pdf")}</button>
-                  <button type="button" onClick={async () => { if (!window.confirm(t("delQ"))) return; await supabaseBrowser().from("app_deep_readings").delete().eq("id", x.id); setList((l) => (l ?? []).filter((y) => y.id !== x.id)); }} className="min-h-10 rounded-full px-4 text-[10px] tracking-[0.2em] text-red-300 uppercase">{t("del")}</button>
+                  <button type="button" onClick={() => printDeep(x.title || x.subject, x.body, t(`kind.${x.kind}`))} className="min-h-10 rounded-full border border-white/20 px-4 text-[11px] tracking-[0.16em] uppercase">{t("pdf")}</button>
+                  <button type="button" onClick={async () => { if (!window.confirm(t("delQ"))) return; await supabaseBrowser().from("app_deep_readings").delete().eq("id", x.id); setList((l) => (l ?? []).filter((y) => y.id !== x.id)); }} className="min-h-10 rounded-full px-4 text-[11px] tracking-[0.16em] text-red-300 uppercase">{t("del")}</button>
                 </div>
               </div>
             )}

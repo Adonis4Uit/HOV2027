@@ -124,9 +124,9 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
         <>
           {today[sel] && isToday && <p className="mt-2 text-white/80">{labels.now} <b className="font-medium text-[#E6CB91]">{today[sel]!.sign}</b></p>}
           {sel !== "sun" && today[sel] && isToday && (
-            <span className={cn("mt-2 inline-block rounded-full px-2.5 py-1 text-[9px] tracking-[0.18em] uppercase", today[sel]!.retro ? "bg-[#B4442F] text-white" : "bg-white/10 text-white/70")}>{today[sel]!.retro ? labels.retro : labels.direct}</span>
+            <span className={cn("mt-2 inline-block rounded-full px-2.5 py-1 text-[11px] tracking-[0.10em] uppercase", today[sel]!.retro ? "bg-[#B4442F] text-white" : "bg-white/10 text-white/70")}>{today[sel]!.retro ? labels.retro : labels.direct}</span>
           )}
-          <Link href={`/astrology/planets/${sel}`} className="mt-3 flex min-h-10 items-center justify-center rounded-full border border-[#C6A15B]/60 text-[10px] tracking-[0.22em] text-[#E6CB91] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{labels.open} →</Link>
+          <Link href={`/astrology/planets/${sel}`} className="mt-3 flex min-h-10 items-center justify-center rounded-full border border-[#C6A15B]/60 text-[11px] tracking-[0.18em] text-[#E6CB91] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{labels.open} →</Link>
         </>
       )}
     </div>
@@ -136,7 +136,7 @@ export function VenusSystem({ today, labels, className }: { today: Today; labels
     <section className={cn("relative overflow-hidden rounded-[28px] bg-[#07060A] text-[#F3ECE0]", className)} aria-label={labels.title}>
       <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 px-5 pt-6 sm:px-8 sm:pt-8">
         <div className="min-w-0">
-          <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{labels.title}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{labels.title}</p>
           <p className="mt-2 max-w-md font-display text-xl leading-snug text-white/85 sm:text-2xl">{labels.lead}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

@@ -64,13 +64,13 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
             <div aria-hidden className="absolute inset-0 opacity-50" style={{ background: `radial-gradient(70% 90% at 85% 15%, ${PALETTES[moon][1]}, transparent 65%)` }} />
             {ui[`moon.${sky.moon.step}`] && <Image src={ui[`moon.${sky.moon.step}`]!} alt="" width={220} height={220} className="absolute -top-6 -right-6 h-44 w-44 animate-[spin_120s_linear_infinite] rounded-full object-cover opacity-80 md:h-56 md:w-56" />}
             <div className="relative max-w-xl">
-              <p className="flex items-center gap-2 text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase"><Icon name="moon" className="h-4 w-4" /> {t("moonIn")} · {t(`phase.${sky.moon.step}`)} · {Math.round(sky.moon.illumination * 100)}%</p>
+              <p className="flex items-center gap-2 text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase"><Icon name="moon" className="h-4 w-4" /> {t("moonIn")} · {t(`phase.${sky.moon.step}`)} · {Math.round(sky.moon.illumination * 100)}%</p>
               <h2 className="mt-4 flex items-center gap-3 font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[0.95]"><Icon name={ZODIAC_ICONS[moon]} className="h-10 w-10 text-[#C6A15B]" /> {signs[moon]}</h2>
               <p className="mt-5 text-[15px] leading-relaxed text-white/80">{t(`moon.${el}`)}</p>
               <dl className="mt-7 grid gap-5 sm:grid-cols-2">
-                <div><dt className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("fabrics")}</dt><dd className="mt-1.5 text-sm">{ts(`${moon}.fabrics`)}</dd></div>
-                <div><dt className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("colours")}</dt><dd className="mt-2 flex gap-2">{COLOURS[moon].map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/15" style={{ background: c }} />)}</dd></div>
-                <div className="sm:col-span-2"><dt className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("piece")}</dt><dd className="mt-1.5 font-display text-2xl leading-tight">{ts(`${moon}.signature`)}</dd></div>
+                <div><dt className="text-[11px] tracking-[0.18em] text-white/50 uppercase">{t("fabrics")}</dt><dd className="mt-1.5 text-sm">{ts(`${moon}.fabrics`)}</dd></div>
+                <div><dt className="text-[11px] tracking-[0.18em] text-white/50 uppercase">{t("colours")}</dt><dd className="mt-2 flex gap-2">{COLOURS[moon].map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/15" style={{ background: c }} />)}</dd></div>
+                <div className="sm:col-span-2"><dt className="text-[11px] tracking-[0.18em] text-white/50 uppercase">{t("piece")}</dt><dd className="mt-1.5 font-display text-2xl leading-tight">{ts(`${moon}.signature`)}</dd></div>
               </dl>
               <p className="mt-6 text-xs leading-relaxed text-white/55">{t(`phaseText.${sky.moon.step < 4 ? "waxing" : sky.moon.step === 4 ? "full" : "waning"}`)}</p>
             </div>
@@ -80,7 +80,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
             <div className="flex gap-5 rounded-3xl border border-hairline p-5">
               <div className="relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-xl bg-[#0C0B0D]"><DeckFace n={card.n} sizes="112px" /></div>
               <div className="min-w-0">
-                <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{t("cardKicker")} · {card.numeral}</p>
+                <p className="text-[11px] tracking-[0.21em] text-gold uppercase">{t("cardKicker")} · {card.numeral}</p>
                 <p className="mt-2 font-display text-2xl leading-tight"><DeckText n={card.n} field="title" /></p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{card.style[lang]}</p>
                 <p className="mt-2 text-xs text-muted">{card.keywords[lang].join(" · ")}</p>
@@ -89,7 +89,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
             </div>
             {cardPieces.length > 0 && (
               <div className="rounded-3xl border border-hairline p-5">
-                <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{t("cardPieces")}</p>
+                <p className="text-[11px] tracking-[0.21em] text-gold uppercase">{t("cardPieces")}</p>
                 <ul className="mt-3 grid grid-cols-3 gap-3">
                   {cardPieces.map((p) => (
                     <li key={p.slug}>
@@ -107,7 +107,7 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
         </section>
         {pieces.length > 0 && (
           <section>
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("railKicker")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("railKicker")}</p>
             <h2 className="mt-3 mb-8 font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[0.98]">{t("railTitle", { sign: signs[moon]! })}</h2>
             <PiecesRail pieces={pieces} prices={prices} was={was} signsIn={signsIn} labels={labels} extras={[]} hint={t("railHint")} forYou={t("forYou")} />
           </section>

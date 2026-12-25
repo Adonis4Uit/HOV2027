@@ -25,7 +25,7 @@ export function VelvetCode() {
       }}
     >
       <label className="flex-1 text-left">
-        <span className="text-[10px] tracking-[0.28em] text-[#EDE6DA]/50 uppercase">{t("code")}</span>
+        <span className="text-[11px] tracking-[0.22em] text-[#EDE6DA]/50 uppercase">{t("code")}</span>
         <input name="code" autoComplete="off" maxLength={40} className="mt-2 w-full bg-transparent font-mono text-lg tracking-[0.3em] text-[#F3E3BC] uppercase outline-none placeholder:text-[#EDE6DA]/25" placeholder="••••••" />
       </label>
       <button type="submit" disabled={pending} className="text-[11px] tracking-[0.28em] text-[#C9A46A] uppercase">{pending ? "…" : t("open")}</button>

@@ -98,7 +98,7 @@ function Wheel({ sign, harmony, complement, opposite, names, labels }: { sign: S
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img {...lightImg(emblems?.[s] || emblemSrc(s), 128)} alt="" className="aspect-square w-full object-contain" />
             {armed === s && s !== sign && (
-              <span aria-hidden className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 animate-[hov-fade-in_.3s_both] rounded-full bg-ink px-2.5 py-1 text-[9px] tracking-[0.16em] whitespace-nowrap text-bg uppercase shadow-lg">{labels.again ?? "Tap again"} ↻</span>
+              <span aria-hidden className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 animate-[hov-fade-in_.3s_both] rounded-full bg-ink px-2.5 py-1 text-[11px] tracking-[0.09em] whitespace-nowrap text-bg uppercase shadow-lg">{labels.again ?? "Tap again"} ↻</span>
             )}
           </button>
         );
@@ -106,13 +106,13 @@ function Wheel({ sign, harmony, complement, opposite, names, labels }: { sign: S
     </div>
     {armed && armed !== sign && (
       <div className="mt-4 flex justify-center">
-        <button type="button" onClick={() => go(armed)} className="inline-flex h-10 animate-[hov-fade_.4s_both] items-center gap-2 rounded-full bg-ink px-5 text-[10px] tracking-[0.22em] text-bg uppercase">
+        <button type="button" onClick={() => go(armed)} className="inline-flex h-10 animate-[hov-fade_.4s_both] items-center gap-2 rounded-full bg-ink px-5 text-[11px] tracking-[0.18em] text-bg uppercase">
           {leaving && <span className="h-3 w-3 animate-spin rounded-full border border-bg border-t-transparent" />}
           {labels.open ?? "Open"} · {names[armed]} →
         </button>
       </div>
     )}
-    <p className="mt-4 text-center text-[10px] tracking-[0.24em] text-muted uppercase">{touch && labels.hintTouch ? labels.hintTouch : labels.hint}</p>
+    <p className="mt-4 text-center text-[11px] tracking-[0.19em] text-muted uppercase">{touch && labels.hintTouch ? labels.hintTouch : labels.hint}</p>
     </>
   );
 }

@@ -71,11 +71,11 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
           {FABRICS.map((f) => (
             <article id={f} key={f} className="scroll-mt-28 rounded-3xl border border-hairline p-6" data-reveal="rise">
               <h2 className="font-display text-3xl">{t(`f.${f}.name`)}</h2>
-              <p className="mt-2 text-sm text-muted">{t(`f.${f}.lead`)}</p>
+              <p className="mt-2 text-[15px] text-muted">{t(`f.${f}.lead`)}</p>
               <dl className="mt-5 space-y-3">
                 {ROWS.map((r) => (
-                  <div key={r} className="grid grid-cols-[6.5rem_1fr] gap-3 text-sm sm:grid-cols-[8.5rem_1fr]">
-                    <dt className="text-[10px] tracking-[0.2em] text-gold uppercase">{t(`row.${r}`)}</dt>
+                  <div key={r} className="grid grid-cols-[7rem_1fr] gap-3 text-[15px] sm:grid-cols-[8.5rem_1fr]">
+                    <dt className="pt-px text-gold">{t(`row.${r}`)}</dt>
                     <dd className="leading-relaxed">{t(`f.${f}.${r}`)}</dd>
                   </div>
                 ))}

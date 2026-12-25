@@ -35,8 +35,8 @@ export function DigitsFall({ date, result, title, replay, className }: { date: s
   return (
     <section ref={box} className={cn("relative overflow-hidden rounded-[24px] bg-[#0C0B0D] px-5 py-8 text-[#EDE6DA] sm:px-10", className)} aria-label={title}>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{title}</p>
-        {replay && <button type="button" onClick={() => setRun((r) => r + 1)} className="h-9 shrink-0 rounded-full border border-white/20 px-4 text-[10px] tracking-[0.18em] uppercase hover:border-[#C6A15B] motion-reduce:hidden">↻ {replay}</button>}
+        <p className="text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{title}</p>
+        {replay && <button type="button" onClick={() => setRun((r) => r + 1)} className="h-9 shrink-0 rounded-full border border-white/20 px-4 text-[11px] tracking-[0.14em] uppercase hover:border-[#C6A15B] motion-reduce:hidden">↻ {replay}</button>}
       </div>
       <div key={run} className={cn("mt-6 space-y-5 [perspective:700px]", !run && "motion-safe:invisible")}>
         {steps.map((s, si) => (

@@ -45,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const f = settings.features;
     for (const [k, p] of [["marsAnger", "mars"], ["mercuryWrites", "mercury"]] as const) if (f[k] !== false) paths.push(...SIGNS.map((s) => ({ p: `/astrology/${p}/${s}`, prio: 0.6, freq: "monthly" as const })));
     if (f.moonSign !== false) paths.push({ p: "/astrology/moon", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/astrology/moon/${s}`, prio: 0.6, freq: "monthly" as const })));
-    for (const [k, p] of [["planetReturns", "returns"], ["tonightSky", "tonight"], ["jupiterYear", "jupiter"], ["birthChart", "chart"], ["chartCouture", "chart/couture"], ["chartRuler", "ruler"], ["emptyHouses", "empty-houses"], ["siderealVenus", "sidereal"], ["lilithChiron", "lilith"], ["chineseVenus", "chinese"], ["petChart", "pet"], ["starMap", "star-map"], ["birthFlower", "flower"]] as const) if (f[k] !== false) paths.push({ p: `/astrology/${p}`, prio: 0.6, freq: "monthly" });
+    for (const [k, p] of [["planetReturns", "returns"], ["tonightSky", "tonight"], ["jupiterYear", "jupiter"], ["birthChart", "chart"], ["chartCouture", "chart/couture"], ["chartRuler", "ruler"], ["planetHours", "hours"], ["emptyHouses", "empty-houses"], ["siderealVenus", "sidereal"], ["lilithChiron", "lilith"], ["chineseVenus", "chinese"], ["petChart", "pet"], ["starMap", "star-map"], ["birthFlower", "flower"]] as const) if (f[k] !== false) paths.push({ p: `/astrology/${p}`, prio: 0.6, freq: "monthly" });
   }
   paths.push({ p: "/astrology/calendar", prio: 0.5, freq: "weekly" });
   paths.push({ p: "/astrology/icons", prio: 0.4, freq: "monthly" });
@@ -71,6 +71,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("matrix") && settings.features.matrixCouture !== false) paths.push({ p: "/matrix/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
   if (on("numerology") && settings.features.dayWhen !== false) paths.push({ p: "/numerology/day-when", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.answerDeck !== false) paths.push({ p: "/tarot/answers", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.imageSpread !== false) paths.push({ p: "/tarot/images", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.familyMatrix !== false) paths.push({ p: "/matrix/family", prio: 0.7, freq: "monthly" });
+  if (on("numerology") && settings.features.homeNumber !== false) paths.push({ p: "/numerology/home", prio: 0.7, freq: "monthly" });
+  if (settings.shopEnabled && settings.features.cardVoucher !== false) paths.push({ p: "/gifts/voucher", prio: 0.6, freq: "monthly" });
+  if (settings.features.manifestoPage !== false) paths.push({ p: "/about/manifesto", prio: 0.7, freq: "yearly" });
   if (on("tarot")) for (const [k, p] of [["tarotCouture", "couture"], ["tarotLibrary", "library"]] as const) if (settings.features[k] !== false) paths.push({ p: `/tarot/${p}`, prio: 0.8, freq: "weekly" });
   if (on("tarot") && settings.features.courtPeople !== false) paths.push({ p: "/tarot/court", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.yearCards !== false) paths.push({ p: "/tarot/year", prio: 0.7, freq: "monthly" });

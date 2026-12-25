@@ -43,7 +43,7 @@ export default async function WardrobePage({ params }: { params: Promise<{ local
       <nav aria-label={t("heroKicker")} className="sticky top-[var(--hov-header-h)] z-20 border-b border-hairline bg-bg/85 backdrop-blur">
         <ul className="mx-auto flex max-w-[1440px] gap-1 overflow-x-auto hov-x py-2" data-lenis-prevent>
           {keys.map((k) => (
-            <li key={k}><a href={`#${k}`} className="inline-flex h-10 items-center rounded-full px-4 text-[10px] tracking-[0.2em] whitespace-nowrap uppercase transition hover:bg-ink hover:text-bg">{t(`index.${k}`)}</a></li>
+            <li key={k}><a href={`#${k}`} className="inline-flex h-10 items-center rounded-full px-4 text-[11px] tracking-[0.16em] whitespace-nowrap uppercase transition hover:bg-ink hover:text-bg">{t(`index.${k}`)}</a></li>
           ))}
         </ul>
       </nav>

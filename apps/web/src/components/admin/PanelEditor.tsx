@@ -9,6 +9,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { ADMIN_ICONS } from "./AdminShell";
 import { IconPicker } from "./IconPicker";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, labelClass } from "./ui";
 
 type Loc = "pl" | "en" | "it";
@@ -162,7 +163,7 @@ export function PanelEditor({ lang, sections, nav, shared, mine }: { lang: strin
                         <div className="mt-2 space-y-3 rounded-lg bg-black/[0.03] p-3 dark:bg-white/[0.05]">
                           <p className="text-xs text-black/50 dark:text-white/50">{t.original}: {nav[s] ?? s}</p>
                           <div className="grid gap-2 sm:grid-cols-3">
-                            {LOCS.map((l) => <label key={l} className="block"><span className={labelClass}>{t.name} · {l}</span><input className={inputClass} maxLength={40} value={v.labels[s]?.[l] ?? ""} placeholder={l === L ? nav[s] : ""} onChange={(e) => up({ labels: { ...v.labels, [s]: { ...v.labels[s], [l]: e.target.value } } })} /></label>)}
+                            {LOCS.map((l) => <label key={l} className="block"><span className={labelClass}>{t.name} · {l}</span><OwnInput maxLength={40} value={v.labels[s]?.[l]} base={l === L ? nav[s] : ""} onChange={(x) => up({ labels: { ...v.labels, [s]: { ...v.labels[s], [l]: x } } })} /></label>)}
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
                             <IconPicker value={icon} onChange={(x) => up({ icons: { ...v.icons, [s]: x } })} label="" />

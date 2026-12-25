@@ -24,7 +24,7 @@ export function MessagesBell() {
   return (
     <Link href="/account/messages" aria-label={`${n}`} className="relative flex h-9 w-8 items-center justify-center rounded-full transition-colors hover:text-gold sm:w-9">
       <Icon name="mail" className="h-[18px] w-[18px]" />
-      <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 animate-[hov-pop_.5s_ease-out] items-center justify-center rounded-full bg-plum px-1 font-mono text-[9px] text-white">{n}</span>
+      <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 animate-[hov-pop_.5s_ease-out] items-center justify-center rounded-full bg-plum px-1 font-mono text-[10px] text-white">{n}</span>
     </Link>
   );
 }

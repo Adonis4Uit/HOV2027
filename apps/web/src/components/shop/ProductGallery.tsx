@@ -63,7 +63,7 @@ function Gallery({ images, alt, badge, zoomLabel, of = "of", sold }: { images: S
               </button>
             ))}
           </div>
-          <span key={counter} className="pointer-events-none absolute top-4 left-4 flex animate-[hov-swap-in_0.4s_both] items-center gap-1.5 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink tabular-nums uppercase">
+          <span key={counter} className="pointer-events-none absolute top-4 left-4 flex animate-[hov-swap-in_0.4s_both] items-center gap-1.5 bg-bg/90 px-3 py-1.5 font-mono text-[11px] tracking-[0.19em] text-ink tabular-nums uppercase">
             <span aria-hidden className="text-gold">✦</span>{counter}
           </span>
           {images.length > 1 && (
@@ -136,8 +136,8 @@ function Gallery({ images, alt, badge, zoomLabel, of = "of", sold }: { images: S
             style={lens ? { transformOrigin: `${lens.x}% ${lens.y}%` } : undefined}
             className={cn("hov-photo-in object-cover transition-transform duration-500 ease-out", lens ? "scale-[2.1]" : "scale-100")}
           />
-          <span key={counter} className="absolute top-4 left-4 flex animate-[hov-swap-in_0.4s_both] items-center gap-1.5 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink tabular-nums uppercase"><span aria-hidden className="text-gold">✦</span>{counter}</span>
-          <span className="absolute right-4 bottom-4 flex items-center gap-2 bg-black/45 px-3 py-2 font-mono text-[10px] tracking-[0.2em] text-white uppercase opacity-0 backdrop-blur transition group-hover:opacity-100">
+          <span key={counter} className="absolute top-4 left-4 flex animate-[hov-swap-in_0.4s_both] items-center gap-1.5 bg-bg/90 px-3 py-1.5 font-mono text-[11px] tracking-[0.19em] text-ink tabular-nums uppercase"><span aria-hidden className="text-gold">✦</span>{counter}</span>
+          <span className="absolute right-4 bottom-4 flex items-center gap-2 bg-black/45 px-3 py-2 font-mono text-[11px] tracking-[0.16em] text-white uppercase opacity-0 backdrop-blur transition group-hover:opacity-100">
             <Icon name="search" className="h-3.5 w-3.5" /> {zoomLabel}
           </span>
         </div>

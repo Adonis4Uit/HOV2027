@@ -318,7 +318,7 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
               >
                 {busy ? t("form.computing") : t("form.submit")}
               </button>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#EDE6DA]/40 uppercase">{fw.signedIn ? t("form.privacyIn") : t("form.privacy")}</p>
+              <p className="font-mono text-[11px] tracking-[0.16em] text-[#EDE6DA]/40 uppercase">{fw.signedIn ? t("form.privacyIn") : t("form.privacy")}</p>
             </div>
           </form>
         </div>
@@ -437,12 +437,12 @@ export function CalculatorExperience({ initial, initialCity, portraits: VENUS_PO
                     )}
                     style={{ animationDelay: `${200 + i * 90}ms` }}
                   >
-                    <dt className="font-mono text-[10px] tracking-[0.28em] text-[#EDE6DA]/50 uppercase">{t(`result.${key}`)}</dt>
+                    <dt className="font-mono text-[11px] tracking-[0.22em] text-[#EDE6DA]/50 uppercase">{t(`result.${key}`)}</dt>
                     <dd>
                       <p className="mt-1 text-xs text-[#EDE6DA]/45">{role}</p>
                       {p ? (
                         <>
-                          <p className={cn("mt-4 font-display text-4xl md:text-5xl", key === "venus" && "text-[#C9A46A] italic")}>{signs[p.sign]}</p>
+                          <p className={cn("mt-4 font-display text-[clamp(1.7rem,8.4vw,2.25rem)] md:text-[clamp(1.9rem,3.6vw,3rem)]", key === "venus" && "text-[#C9A46A] italic")}>{signs[p.sign]}</p>
                           <p className="mt-2 font-mono text-sm text-[#EDE6DA]/70">
                             {formatDegree(p.degree)}
                             <span className="block md:inline"><span className="hidden md:inline"> · </span>{t("result.decan", { n: p.decan })}</span>

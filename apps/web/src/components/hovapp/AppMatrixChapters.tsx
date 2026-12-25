@@ -90,14 +90,14 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
       <div key={k} className="grid grid-cols-[5.2rem_1fr] gap-4 border-t border-white/10 pt-5 first:border-0 first:pt-0">
         <ArcanumCard a={a} lang={lang} className="w-[5.2rem]" sizes="90px" />
         <div className="min-w-0">
-          <p className="text-[9px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{title}</p>
+          <p className="text-[11px] tracking-[0.13em] text-[color:var(--app-gold)] uppercase">{title}</p>
           <p className="mt-1 font-display text-2xl leading-none">{a.numeral} · {a.title[lang]}</p>
           <p className="mt-2 text-[13px] leading-relaxed text-[color:var(--app-ink)]/70">{text}</p>
           <p className="mt-3 font-display text-lg leading-snug">{a.style[lang]}</p>
           <p className="mt-2 text-xs text-[color:var(--app-ink)]/60"><span className="tracking-[0.2em] uppercase">{tm("shadow")}</span> · {a.shadow[lang]}</p>
           <p className="mt-3 flex flex-wrap items-center gap-1.5">
             {a.palette.map((c) => <span key={c} className="h-5 w-5 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}
-            {a.keywords[lang].slice(0, 3).map((w) => <span key={w} className="rounded-full border border-white/15 px-2 py-0.5 text-[9px] tracking-[0.14em] uppercase">{w}</span>)}
+            {a.keywords[lang].slice(0, 3).map((w) => <span key={w} className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] tracking-[0.08em] uppercase">{w}</span>)}
           </p>
         </div>
       </div>
@@ -108,18 +108,18 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
     <div className="space-y-5 text-[color:var(--app-ink)]">
       <form className="flex items-end gap-3" onSubmit={(e) => { e.preventDefault(); if (/^\d{4}-\d{2}-\d{2}$/.test(date)) { setShown(date); setOpen("self"); } }}>
         <label className="block flex-1">
-          <span className="block text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{tm("date")}</span>
+          <span className="block text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/55 uppercase">{tm("date")}</span>
           <input type="date" required min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} className="mt-1 h-12 w-full rounded-xl border border-white/15 bg-black/25 px-3 text-base outline-none focus:border-[color:var(--app-gold)]" />
         </label>
-        <button type="submit" className="h-12 rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase">{tm("calculate")}</button>
+        <button type="submit" className="h-12 rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-[11px] font-medium tracking-[0.16em] text-[#1A0410] uppercase">{tm("calculate")}</button>
       </form>
 
       {m && (
         <>
           <div key={shown} className="animate-[hov-app-in_.6s_backwards] rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.65))] p-5">
             <div className="flex items-center justify-between">
-              <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("mapKicker")}</p>
-              <p className="text-[10px] tracking-[0.16em] text-[color:var(--app-ink)]/55 uppercase">{t("openCount", { n: all ? CHAPTERS.length : CHAPTERS.filter((c) => c.free).length, total: CHAPTERS.length })}</p>
+              <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("mapKicker")}</p>
+              <p className="text-[11px] tracking-[0.13em] text-[color:var(--app-ink)]/55 uppercase">{t("openCount", { n: all ? CHAPTERS.length : CHAPTERS.filter((c) => c.free).length, total: CHAPTERS.length })}</p>
             </div>
             <div className="-mx-3 mt-3 text-[color:var(--app-ink)]"><MatrixMap date={shown} m={m} selected={sel} onSelect={jump} locked={new Set(DIAGRAM.filter((k) => locked.has(k)))} /></div>
             <p className="mt-1 text-center text-[11px] text-[color:var(--app-ink)]/50">{t("mapHint")}</p>
@@ -136,7 +136,7 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
                       <Icon name={isLocked ? "lock" : c.icon} className="h-5 w-5" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[9px] tracking-[0.24em] text-[color:var(--app-ink)]/50 uppercase">{t("chapter", { n: i + 1 })}{c.free ? ` · ${t("free")}` : ""}</span>
+                      <span className="block text-[11px] tracking-[0.13em] text-[color:var(--app-ink)]/50 uppercase">{t("chapter", { n: i + 1 })}{c.free ? ` · ${t("free")}` : ""}</span>
                       <span className="block font-display text-xl leading-tight">{t(`ch.${c.key}.title`)}</span>
                       <span className="block truncate text-[11px] text-[color:var(--app-ink)]/55">{t(`ch.${c.key}.lead`)}</span>
                     </span>
@@ -152,11 +152,11 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
                           <p className="mt-2 text-sm leading-relaxed text-[color:var(--app-ink)]/70">{t("lockedText")}</p>
                           <div className="mt-4 flex flex-wrap gap-2">
                             {user ? (
-                              <button type="button" disabled={busy} onClick={() => void pay()} className="h-11 rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-6 text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : t("openAll", { cost })}</button>
+                              <button type="button" disabled={busy} onClick={() => void pay()} className="h-11 rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-6 text-[11px] font-medium tracking-[0.16em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : t("openAll", { cost })}</button>
                             ) : (
-                              <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/oracle")}`} className="inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-6 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+                              <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/oracle")}`} className="inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-6 text-[11px] tracking-[0.16em] text-[#0C0B0D] uppercase">{t("join")}</Link>
                             )}
-                            <Link href="/hovapp/me#premium" className="inline-flex h-11 items-center rounded-full border border-white/20 px-6 text-[10px] tracking-[0.2em] uppercase">Premium ✦</Link>
+                            <Link href="/hovapp/me#premium" className="inline-flex h-11 items-center rounded-full border border-white/20 px-6 text-[11px] tracking-[0.16em] uppercase">Premium ✦</Link>
                           </div>
                           {msg && <p className="mt-3 text-sm text-[color:var(--app-glow)]">{msg}</p>}
                           {account && <p className="mt-3 text-[11px] text-[color:var(--app-ink)]/50">{t("balance", { n: account.credits })}</p>}
@@ -168,10 +168,10 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
                             <div key={y} className="grid grid-cols-[5.2rem_1fr] gap-4 border-t border-white/10 pt-5 first:border-0 first:pt-0">
                               <ArcanumCard a={a} lang={lang} className="w-[5.2rem]" sizes="90px" />
                               <div>
-                                <p className="text-[9px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{y}</p>
+                                <p className="text-[11px] tracking-[0.13em] text-[color:var(--app-gold)] uppercase">{y}</p>
                                 <p className="mt-1 font-display text-2xl leading-none">{a.numeral} · {a.title[lang]}</p>
                                 <p className="mt-3 font-display text-lg leading-snug">{a.style[lang]}</p>
-                                <p className="mt-2 flex flex-wrap gap-1.5">{a.keywords[lang].slice(0, 4).map((w) => <span key={w} className="rounded-full border border-white/15 px-2 py-0.5 text-[9px] tracking-[0.14em] uppercase">{w}</span>)}</p>
+                                <p className="mt-2 flex flex-wrap gap-1.5">{a.keywords[lang].slice(0, 4).map((w) => <span key={w} className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] tracking-[0.08em] uppercase">{w}</span>)}</p>
                               </div>
                             </div>
                           );
@@ -179,8 +179,8 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
                       ) : (
                         c.points.map(point)
                       )}
-                      {!isLocked && c.key === "love" && <Link href="/hovapp/venus#compat" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase">{t("toCompat")} →</Link>}
-                      {!isLocked && c.key === "purpose" && <SiteLink href="/readings/matrix" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.2em] uppercase">{t("toReading")} →</SiteLink>}
+                      {!isLocked && c.key === "love" && <Link href="/hovapp/venus#compat" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[11px] tracking-[0.16em] uppercase">{t("toCompat")} →</Link>}
+                      {!isLocked && c.key === "purpose" && <SiteLink href="/readings/matrix" className="inline-flex h-10 items-center rounded-full border border-white/20 px-4 text-[11px] tracking-[0.16em] uppercase">{t("toReading")} →</SiteLink>}
                     </div>
                   )}
                 </li>

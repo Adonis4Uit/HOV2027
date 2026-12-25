@@ -45,7 +45,7 @@ export function ReviewForm({ productId, photos = false }: { productId?: string |
         setState(error ? "error" : "done");
       }}
     >
-      <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("rating")}</p>
+      <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("rating")}</p>
       <div className="flex gap-1" onMouseLeave={() => setHover(0)}>
         {[1, 2, 3, 4, 5].map((i) => (
           <button key={i} type="button" onMouseEnter={() => setHover(i)} onClick={() => setRating(i)} aria-label={`${i}`} className={cn("text-3xl leading-none transition-transform duration-200 active:scale-90", (hover || rating) >= i ? "scale-110 text-gold" : "text-hairline")}>

@@ -60,7 +60,7 @@ export function Composer({ kind, target, userId, placeholder, withTitle, rows = 
       {withTitle && <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={140} placeholder={t("titlePh")} className="h-12 w-full border-b border-hairline bg-transparent font-display text-xl focus:border-gold focus:outline-none" />}
       <textarea ref={area} value={body} onChange={(e) => { setBody(emojifyTyping(e.target.value)); setErr(""); }} rows={rows} placeholder={placeholder ?? t("bodyPh")} className="w-full resize-y border border-hairline bg-transparent p-3 text-[15px] leading-relaxed focus:border-gold focus:outline-none" />
       {hasCode && (
-        <p className="rounded-xl bg-surface/60 px-3 py-2 text-[14px] leading-relaxed"><span className="mr-2 text-[10px] tracking-[0.2em] text-muted uppercase">{t("preview")}</span><RichText text={body} /></p>
+        <p className="rounded-xl bg-surface/60 px-3 py-2 text-[14px] leading-relaxed"><span className="mr-2 text-[11px] tracking-[0.16em] text-muted uppercase">{t("preview")}</span><RichText text={body} /></p>
       )}
       <div className="flex flex-wrap items-center gap-3">
         <EmojiPicker onPick={pick} />

@@ -78,8 +78,8 @@ export default async function Salon({ params, searchParams }: { params: Promise<
               <span className="font-display text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">{tx(welcome.name, locale)}</span>
               <span className="max-w-md text-[15px] leading-relaxed text-muted">{t("helloLead")}</span>
               <span className="flex flex-wrap items-center gap-4">
-                <span className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[10px] tracking-[0.24em] text-bg uppercase transition-colors group-hover:bg-plum">{t("sayHello")} →</span>
-                <span className="text-[10px] tracking-[0.24em] text-muted uppercase">{counts.get(welcome.id) ?? 0} {t("threads")}</span>
+                <span className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[11px] tracking-[0.19em] text-bg uppercase transition-colors group-hover:bg-plum">{t("sayHello")} →</span>
+                <span className="text-[11px] tracking-[0.19em] text-muted uppercase">{counts.get(welcome.id) ?? 0} {t("threads")}</span>
               </span>
             </span>
           </Link>
@@ -99,8 +99,8 @@ export default async function Salon({ params, searchParams }: { params: Promise<
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-bg/80 text-gold backdrop-blur transition-transform duration-700 group-hover:rotate-12"><Icon name={(c.icon ?? "star") as IconName} className="h-5 w-5" /></span>
                   <span className="mt-5 max-w-[70%] font-display text-3xl leading-tight">{tx(c.name, locale)}</span>
                   <span className="mt-2 max-w-[62%] text-sm leading-relaxed text-muted">{tx(c.description, locale)}</span>
-                  {last && <span className="mt-4 max-w-[62%] truncate text-[12px]"><span className="text-[9px] tracking-[0.2em] text-gold uppercase">{t("lastIn")} · </span>{last.title}</span>}
-                  <span className="mt-auto flex items-center justify-between pt-6 text-[10px] tracking-[0.24em] text-muted uppercase">
+                  {last && <span className="mt-4 max-w-[62%] truncate text-[12px]"><span className="text-[11px] tracking-[0.11em] text-gold uppercase">{t("lastIn")} · </span>{last.title}</span>}
+                  <span className="mt-auto flex items-center justify-between pt-6 text-[11px] tracking-[0.19em] text-muted uppercase">
                     <span>{counts.get(c.id) ?? 0} {t("threads")}{c.locked ? ` · ${t("locked")}` : ""}</span>
                     <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-bg/85 px-4 text-ink backdrop-blur transition-all duration-500 group-hover:bg-ink group-hover:text-bg">{t("open")} →</span>
                   </span>

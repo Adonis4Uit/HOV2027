@@ -34,7 +34,7 @@ export function DiaryBook({ pages, labels: t }: { pages: DiaryPage[]; labels: { 
                     <div className="min-w-0"><p className="font-mono text-[11px] text-[#9A6B2E]">{p.numeral}</p><p className="font-display text-xl leading-tight">{p.title}</p>{p.mood && <p className="mt-1 text-2xl">{p.mood}</p>}</div>
                   </div>
                   <p className="mt-4 min-h-0 flex-1 overflow-y-auto font-display text-[17px] leading-[1.75rem] whitespace-pre-line italic [background:repeating-linear-gradient(transparent_0_1.7rem,rgba(120,80,40,.22)_1.7rem_1.75rem)]">{p.note || <span className="opacity-40">{t.empty}</span>}</p>
-                  <p className="mt-2 text-right text-[10px] text-[#7A5A33]">{t.page.replace("{a}", String(i + 1)).replace("{b}", String(n))}</p>
+                  <p className="mt-2 text-right text-[11px] text-[#7A5A33]">{t.page.replace("{a}", String(i + 1)).replace("{b}", String(n))}</p>
                 </div>
               </article>
             );

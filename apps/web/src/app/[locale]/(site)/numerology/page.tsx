@@ -133,12 +133,12 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
           {[1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33].map((n, i) => {
             const m = meaning(n);
             return (
-              <div key={n} className={`group relative bg-bg p-6 transition-colors hover:bg-surface ${n > 9 ? "bg-gradient-to-br from-gold/[0.08] to-transparent" : ""}`} style={{ ["--i" as string]: i }}>
+              <div key={n} className={`group relative min-w-0 bg-bg p-4 sm:p-6 transition-colors hover:bg-surface ${n > 9 ? "bg-gradient-to-br from-gold/[0.08] to-transparent" : ""}`} style={{ ["--i" as string]: i }}>
                 <span className="relative block h-20 w-20 transition-transform duration-700 group-hover:rotate-[10deg] group-hover:scale-110">
                   {ui[`number.${n}`] && <Image src={ui[`number.${n}`]!} alt={String(n)} fill sizes="80px" className="object-contain" />}
                 </span>
-                <p className="mt-4 text-[10px] tracking-[0.24em] text-gold uppercase">{n > 9 ? tx("master") : tx("digit")} · {tx(`planet.${NUMBER_PLANET[n] ?? "venus"}` as "planet.venus")}</p>
-                <p className="mt-1 font-display text-2xl">{m.title[lang].replace(/\s*\([^)]*\)$/, "")}</p>
+                <p className="mt-4 text-[11px] tracking-[0.19em] text-gold uppercase">{n > 9 ? tx("master") : tx("digit")} · {tx(`planet.${NUMBER_PLANET[n] ?? "venus"}` as "planet.venus")}</p>
+                <p className="mt-1 font-display text-[1.35rem] leading-tight break-words hyphens-auto sm:text-2xl">{m.title[lang].replace(/\s*\([^)]*\)$/, "")}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{m.essence[lang]}</p>
               </div>
             );

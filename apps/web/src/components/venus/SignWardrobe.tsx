@@ -53,9 +53,9 @@ export function SignWardrobe({ pieces, labels, className }: { pieces: Piece[]; l
                     <div inert={turned !== p.slug} className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg border border-[#C6A15B]/50 bg-[#141015] p-3 text-center text-[#EDE6DA] [backface-visibility:hidden] [transform:rotateY(180deg)]">
                       <button type="button" onClick={() => setTurned(null)} aria-label={`${labels.turn}: ${p.title}`} className="absolute inset-0 rounded-lg" />
                       <span className="pointer-events-none relative line-clamp-3 font-display text-base leading-tight">{p.title}</span>
-                      {p.fabric && <span className="pointer-events-none relative line-clamp-2 text-[10px] tracking-[0.12em] text-white/60 uppercase">{p.fabric}</span>}
+                      {p.fabric && <span className="pointer-events-none relative line-clamp-2 text-[11px] tracking-[0.10em] text-white/60 uppercase">{p.fabric}</span>}
                       <span className="pointer-events-none relative text-sm text-[#E6CB91]">{p.price}</span>
-                      <Link href={`/shop/${p.slug}`} className="relative mt-1 inline-flex min-h-9 items-center rounded-full border border-[#C6A15B]/60 px-4 text-[10px] tracking-[0.18em] text-[#E6CB91] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{labels.view} →</Link>
+                      <Link href={`/shop/${p.slug}`} className="relative mt-1 inline-flex min-h-9 items-center rounded-full border border-[#C6A15B]/60 px-4 text-[11px] tracking-[0.14em] text-[#E6CB91] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{labels.view} →</Link>
                     </div>
                   </div>
                 </div>
@@ -73,10 +73,10 @@ export function SignWardrobe({ pieces, labels, className }: { pieces: Piece[]; l
             <span className="absolute top-1/2 left-3 h-16 w-1.5 -translate-y-1/2 rounded-full bg-[#C6A15B]" />
             <span className="absolute inset-5 rounded-tr-[30px] border border-[#C6A15B]/25" />
           </div>
-          {!open && <button type="button" onClick={() => setOpen(true)} className="pointer-events-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#C6A15B] bg-black/50 px-5 py-2.5 text-[10px] tracking-[0.24em] text-[#E6CB91] uppercase backdrop-blur">{labels.open}</button>}
+          {!open && <button type="button" onClick={() => setOpen(true)} className="pointer-events-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#C6A15B] bg-black/50 px-5 py-2.5 text-[11px] tracking-[0.19em] text-[#E6CB91] uppercase backdrop-blur">{labels.open}</button>}
         </div>
       </div>
-      {open && <button type="button" onClick={() => { setOpen(false); setTurned(null); }} className="mx-auto mt-4 block text-[10px] tracking-[0.22em] text-muted uppercase hover:text-gold">{labels.close}</button>}
+      {open && <button type="button" onClick={() => { setOpen(false); setTurned(null); }} className="mx-auto mt-4 block text-[11px] tracking-[0.18em] text-muted uppercase hover:text-gold">{labels.close}</button>}
     </section>
   );
 }

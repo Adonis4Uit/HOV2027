@@ -68,7 +68,7 @@ export function VenusQuiz({ cover, emblems }: { cover?: string; emblems: Record<
         )}
         {step >= 0 && !done && (
           <div key={step} className="w-full animate-[hov-fade-in_.4s_both]">
-            <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("step", { n: step + 1, total: all.length })}</p>
+            <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("step", { n: step + 1, total: all.length })}</p>
             <div className="mx-auto mt-3 h-1 w-40 overflow-hidden rounded-full bg-white/10"><span className="block h-full bg-[#C9A46A] transition-all duration-500" style={{ width: `${(step / all.length) * 100}%` }} /></div>
             <h3 className="mt-6 font-display text-[clamp(1.6rem,4vw,2.4rem)] leading-tight text-balance">{all[step]!.q}</h3>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">

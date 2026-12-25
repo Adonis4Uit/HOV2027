@@ -14,7 +14,7 @@ export function VenusQuizTeaser({ className }: { className?: string }) {
       <span aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_15%_50%,rgba(122,46,82,.55),transparent_60%)]" />
       <span className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#C9A46A]/60 font-display text-3xl text-[#C9A46A] transition-transform duration-500 group-hover:rotate-12">?</span>
       <span className="relative min-w-0 flex-1">
-        <span className="block text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</span>
+        <span className="block text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("kicker")}</span>
         <span className="mt-1 block font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-tight">{t("title")}</span>
       </span>
       <span aria-hidden className="relative shrink-0 text-2xl transition-transform group-hover:translate-x-1">→</span>

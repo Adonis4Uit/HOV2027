@@ -47,26 +47,26 @@ export function CertificateCard({ c, url, signs, bg }: { c: CertData; url: strin
           <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-black/40">{c.image && <Image src={c.image} alt={c.title} fill sizes="220px" className="object-cover" />}</div>
           <div className="mt-5 flex items-center gap-4">
             <QrCode value={url} size={92} />
-            <p className="text-[10px] leading-relaxed tracking-[0.16em] text-white/55 uppercase">{t("qr")}</p>
+            <p className="text-[11px] leading-relaxed tracking-[0.13em] text-white/55 uppercase">{t("qr")}</p>
           </div>
         </div>
         <div>
-          <p className="text-[10px] tracking-[0.34em] text-[#C6A15B] uppercase">{t("kicker")}</p>
+          <p className="text-[11px] tracking-[0.27em] text-[#C6A15B] uppercase">{t("kicker")}</p>
           <h1 className="mt-3 font-display text-[clamp(2rem,5vw,3.2rem)] leading-[0.98]">{c.title}</h1>
           <p className="mt-2 text-xs tracking-[0.18em] text-white/55 uppercase">1 of 1{c.order ? ` · HOV-${c.order}` : ""}{c.date ? ` · ${new Intl.DateTimeFormat(loc, { month: "long", year: "numeric" }).format(new Date(c.date))}` : ""}</p>
           <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 text-sm">
             {rows.filter(([, v]) => v).map(([k, v]) => (
-              <div key={k} className="contents"><dt className="text-[10px] tracking-[0.2em] text-white/50 uppercase">{k}</dt><dd>{v}</dd></div>
+              <div key={k} className="contents"><dt className="text-[11px] tracking-[0.16em] text-white/50 uppercase">{k}</dt><dd>{v}</dd></div>
             ))}
           </dl>
           {c.note && <p className="mt-5 border-l border-[#C6A15B]/60 pl-4 text-sm leading-relaxed text-white/80 italic">{c.note}</p>}
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-white/10 p-4">
-              <p className="text-[10px] tracking-[0.22em] text-[#C6A15B] uppercase">{t("care")}</p>
+              <p className="text-[11px] tracking-[0.18em] text-[#C6A15B] uppercase">{t("care")}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/80">{t(`careText.${care}`)}</p>
             </div>
             <div className="rounded-2xl border border-white/10 p-4">
-              <p className="text-[10px] tracking-[0.22em] text-[#C6A15B] uppercase">{t("signature")}</p>
+              <p className="text-[11px] tracking-[0.18em] text-[#C6A15B] uppercase">{t("signature")}</p>
               {venus.length ? (
                 <ul className="mt-2 space-y-1.5 text-sm">
                   {venus.slice(0, 3).map((s) => (
@@ -77,7 +77,7 @@ export function CertificateCard({ c, url, signs, bg }: { c: CertData; url: strin
               {note && <p className="mt-2 text-xs text-white/60">{tn("scent.onPiece", { note: tn(`notes.${note.note}`) })}</p>}
             </div>
           </div>
-          <p className="mt-6 text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">House of Venus · Warszawa</p>
+          <p className="mt-6 text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">House of Venus · Warszawa</p>
         </div>
       </div>
     </article>

@@ -66,7 +66,7 @@ export function AreaGate({ children }: { children: React.ReactNode }) {
   const closed = r.mode === "soon" || r.mode === "hidden";
   const text = say(r.text, locale) || t(`text.${r.mode}`, { cost: r.cost, name });
   const gold = "bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[#1A0410]";
-  const btn = "flex min-h-12 w-full items-center justify-center rounded-xl px-4 text-center text-[10px] leading-tight tracking-[0.18em] uppercase";
+  const btn = "flex min-h-12 w-full items-center justify-center rounded-xl px-4 text-center text-[11px] leading-tight tracking-[0.14em] uppercase";
   const card = (
     <div className="relative overflow-hidden rounded-2xl border border-[color:var(--app-gold)]/40 bg-black/45 p-5 text-[color:var(--app-ink)] backdrop-blur-md" data-area={area.key}>
       <span aria-hidden className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgb(var(--app-halo)/.35),transparent_70%)]" />
@@ -74,7 +74,7 @@ export function AreaGate({ children }: { children: React.ReactNode }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img {...lightImg(r.image, 390)} alt="" className="-mx-5 -mt-5 mb-4 h-40 w-[calc(100%+2.5rem)] max-w-none object-cover" />
       )}
-      <p className="flex items-center gap-2 text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">
+      <p className="flex items-center gap-2 text-[11px] tracking-[0.21em] text-[color:var(--app-gold)] uppercase">
         <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4"><path fill="none" stroke="currentColor" strokeWidth="1.6" d={closed ? "M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" : "M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13v10h-13z"} /></svg>
         {t(`mode.${r.mode}`)}
       </p>

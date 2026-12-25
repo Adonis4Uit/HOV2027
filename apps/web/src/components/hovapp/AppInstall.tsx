@@ -101,12 +101,12 @@ export function AppInstall({ variant = "card" }: { variant?: "card" | "sheet" })
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={icon} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-[1.1rem] shadow-[0_8px_24px_-8px_rgb(var(--app-halo)/.8)] ring-1 ring-white/15" />
         <div className="min-w-0">
-          <p className="text-[10px] tracking-[0.28em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+          <p className="text-[11px] tracking-[0.22em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
           <p className="mt-1 font-display text-xl leading-tight">{name}</p>
           <p className="mt-1 text-xs leading-relaxed text-[color:var(--app-ink)]/65">{t("lead")}</p>
         </div>
       </div>
-      <button type="button" onClick={() => void press()} className="mt-4 flex h-11 w-full items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-center text-[10px] leading-tight font-medium tracking-[0.2em] text-[#1A0410] uppercase">{t("cta")}</button>
+      <button type="button" onClick={() => void press()} className="mt-4 flex h-11 w-full items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-center text-[11px] leading-tight font-medium tracking-[0.16em] text-[#1A0410] uppercase">{t("cta")}</button>
       {hint && <p className="mt-3 rounded-xl bg-black/25 px-4 py-3 text-xs leading-relaxed text-[color:var(--app-ink)]/80">{t("ios")}</p>}
     </>
   );

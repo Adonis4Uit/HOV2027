@@ -33,9 +33,9 @@ function Detail({ a, onClose }: { a: Arcanum; onClose: () => void }) {
           <p className="font-mono text-[11px] tracking-[0.3em] text-gold">{a.mark ?? a.numeral}{a.title[lang] !== a.name[lang] ? ` · ${a.name[lang]}` : ""}</p>
           <h2 className="mt-3 font-display text-5xl leading-none">{a.title[lang]}</h2>
           <p className="mt-6 font-display text-2xl leading-snug">{a.style[lang]}</p>
-          <p className="mt-5 text-sm text-muted"><span className="text-[10px] tracking-[0.24em] uppercase">{t("shadow")}</span> · {a.shadow[lang]}</p>
-          <p className="mt-6 flex flex-wrap gap-2">{a.keywords[lang].map((k) => <span key={k} className="border border-hairline px-3 py-1 text-[10px] tracking-[0.2em] uppercase">{k}</span>)}</p>
-          <p className="mt-6 text-[10px] tracking-[0.24em] text-muted uppercase">{t("palette")}</p>
+          <p className="mt-5 text-sm text-muted"><span className="text-[11px] tracking-[0.19em] uppercase">{t("shadow")}</span> · {a.shadow[lang]}</p>
+          <p className="mt-6 flex flex-wrap gap-2">{a.keywords[lang].map((k) => <span key={k} className="border border-hairline px-3 py-1 text-[11px] tracking-[0.16em] uppercase">{k}</span>)}</p>
+          <p className="mt-6 text-[11px] tracking-[0.19em] text-muted uppercase">{t("palette")}</p>
           <p className="mt-2 flex gap-2">{a.palette.map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-hairline" style={{ background: c }} />)}</p>
         </div>
       </div>
@@ -68,9 +68,9 @@ export function TarotDeck({ signs, before, chooser = true }: { signs: Record<str
           <p className="mt-4 font-mono text-[11px] tracking-[0.3em] text-muted">{daily.mark ?? daily.numeral}{daily.title[lang] !== daily.name[lang] ? ` · ${daily.name[lang]}` : ""}</p>
           <h2 className="mt-2 font-display text-[clamp(2.4rem,5vw,4rem)] leading-none">{daily.title[lang]}</h2>
           <p className="mt-6 max-w-xl font-display text-2xl leading-snug italic">{daily.style[lang]}</p>
-          <p className="mt-6 flex flex-wrap gap-2">{daily.keywords[lang].map((k) => <span key={k} className="border border-hairline px-3 py-1 text-[10px] tracking-[0.2em] uppercase">{k}</span>)}</p>
+          <p className="mt-6 flex flex-wrap gap-2">{daily.keywords[lang].map((k) => <span key={k} className="border border-hairline px-3 py-1 text-[11px] tracking-[0.16em] uppercase">{k}</span>)}</p>
           {sky?.sign && <Link href={`/shop?venus=${sky.sign}`} className="mt-8 inline-block border-b border-gold pb-1 text-[11px] tracking-[0.24em] uppercase">{t("shopSign", { sign: signs[sky.sign] ?? sky.sign })} →</Link>}
-          {deck && <p className="mt-6 text-[10px] tracking-[0.2em] text-muted uppercase">{deck.name[lang] || deck.name.en}</p>}
+          {deck && <p className="mt-6 text-[11px] tracking-[0.16em] text-muted uppercase">{deck.name[lang] || deck.name.en}</p>}
         </div>
       </section>
 

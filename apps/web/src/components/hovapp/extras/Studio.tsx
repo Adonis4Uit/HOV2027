@@ -187,8 +187,8 @@ export function Studio({ at, ...made }: Day & { at?: string }) {
         {url ? <img src={url} alt={tab === "wall" ? t("tabWall") : t(`tpl.${tpl}`)} className={cn("block w-full transition-opacity", busy && "opacity-60")} /> : <div className="aspect-[9/16] animate-pulse bg-white/10" />}
       </div>
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" disabled={!url} onClick={() => void share()} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[color:var(--app-gold)] px-4 text-center text-[10px] leading-snug tracking-[0.16em] text-[color:var(--app-bg)] uppercase disabled:opacity-50">{t("share")}</button>
-        <button type="button" disabled={!url} onClick={save} className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 text-center text-[10px] leading-snug tracking-[0.16em] uppercase disabled:opacity-50">{t("download")}</button>
+        <button type="button" disabled={!url} onClick={() => void share()} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[color:var(--app-gold)] px-4 text-center text-[11px] leading-snug tracking-[0.13em] text-[color:var(--app-bg)] uppercase disabled:opacity-50">{t("share")}</button>
+        <button type="button" disabled={!url} onClick={save} className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-4 text-center text-[11px] leading-snug tracking-[0.13em] uppercase disabled:opacity-50">{t("download")}</button>
       </div>
       {tab === "wall" && <p className="text-center text-xs leading-relaxed opacity-60">{t("wallNote")}</p>}
     </div>

@@ -11,6 +11,7 @@ import { usageName } from "@/lib/usage-names";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { FeaturesEditor } from "./FeaturesEditor";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
 
 type L = "pl" | "en" | "it";
@@ -458,7 +459,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
               <div key={m} className="grid gap-2 sm:grid-cols-[4rem_1fr_1fr_1fr_auto] sm:items-start">
                 <span className="pt-2 text-xs font-medium">{new Intl.DateTimeFormat(loc, { month: "short" }).format(new Date(`2026-${m}-15`))}</span>
                 {(["pl", "en", "it"] as const).map((k) => (
-                  <textarea key={k} rows={2} aria-label={`${m} ${k}`} className={textareaClass} placeholder={CHALLENGES_DEFAULT[m]![k]} value={s.challenges[m]?.[k] ?? ""} onChange={(e) => { const c = { ...s.challenges, [m]: { pl: "", en: "", it: "", ...s.challenges[m], [k]: e.target.value } }; setS({ ...s, challenges: c }); }} />
+                  <OwnInput key={k} long rows={2} label={`${m} ${k}`} base={CHALLENGES_DEFAULT[m]![k]} value={s.challenges[m]?.[k]} onChange={(x) => { const c = { ...s.challenges, [m]: { pl: "", en: "", it: "", ...s.challenges[m], [k]: x } }; setS({ ...s, challenges: c }); }} />
                 ))}
                 <button type="button" className={cn(btnGhost, "px-3 text-xs")} disabled={!s.challenges[m]} onClick={() => { const c = { ...s.challenges }; delete c[m]; setS({ ...s, challenges: c }); }}>{tr(T.reset, l)}</button>
               </div>

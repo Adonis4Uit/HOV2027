@@ -72,9 +72,9 @@ export function SignChapterNav({ items }: { items: { id: string; label: string }
                 e.preventDefault();
                 document.getElementById(it.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className={cn("flex items-center gap-2 rounded-full min-h-10 px-3.5 py-2 text-[10px] tracking-[0.22em] uppercase transition-colors duration-300", active === it.id ? "bg-ink text-bg" : "text-muted hover:text-ink")}
+              className={cn("flex items-center gap-2 rounded-full min-h-10 px-3.5 py-2 text-[11px] tracking-[0.18em] uppercase transition-colors duration-300", active === it.id ? "bg-ink text-bg" : "text-muted hover:text-ink")}
             >
-              <span className="font-mono text-[9px] opacity-60">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-mono text-[11px] opacity-60">{String(i + 1).padStart(2, "0")}</span>
               {it.label}
             </a>
           </li>

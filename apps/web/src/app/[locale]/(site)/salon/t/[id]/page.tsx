@@ -25,7 +25,7 @@ function Byline({ a, date, fmt }: { a: Thread["author"]; date: string; fmt: Awai
           {a ? <Link href={`/u/${a.handle}`} className="hover:text-gold">{a.display_name}</Link> : "—"}
           {a?.venus_sign && <SignGlyph sign={a.venus_sign as Sign} className="h-4 w-4 text-gold" />}
         </p>
-        <p className="font-mono text-[10px] text-muted">{fmt.dateTime(new Date(date), { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
+        <p className="font-mono text-[11px] text-muted">{fmt.dateTime(new Date(date), { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
       </div>
     </div>
   );
@@ -56,14 +56,14 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
         <BackLink href={c ? `/salon/${c.slug}` : "/salon"}>{c ? tx(c.name, locale) : t("back")}</BackLink>
         <h1 className="mt-6 font-display hov-h1">{th.title}</h1>
         <div className="mt-6 flex flex-wrap gap-2">
-          {th.pinned && <span className="rounded-full bg-gold px-2 py-0.5 text-[9px] tracking-[0.14em] text-black uppercase">{t("pinned")}</span>}
-          {th.locked && <span className="rounded-full border border-hairline px-2 py-0.5 text-[9px] tracking-[0.14em] uppercase">{t("locked")}</span>}
-          {th.hidden && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[9px] tracking-[0.14em] text-red-600 uppercase">{t("hidden")}</span>}
+          {th.pinned && <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] tracking-[0.08em] text-black uppercase">{t("pinned")}</span>}
+          {th.locked && <span className="rounded-full border border-hairline px-2 py-0.5 text-[11px] tracking-[0.08em] uppercase">{t("locked")}</span>}
+          {th.hidden && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[11px] tracking-[0.08em] text-red-600 uppercase">{t("hidden")}</span>}
         </div>
         <div className="mt-8 border-t border-hairline pt-6">
           <Byline a={th.author} date={th.created_at} fmt={fmt} />
           <div className="mt-5 text-[16px] leading-relaxed whitespace-pre-line"><RichText text={th.body} /></div>
-          {th.edited_at && <p className="mt-2 text-[10px] text-muted italic">{t("edited")}</p>}
+          {th.edited_at && <p className="mt-2 text-[11px] text-muted italic">{t("edited")}</p>}
           <div className="mt-4"><Like type="thread" id={th.id} {...likeOf(th.id)} userId={member ? user!.id : null} /></div>
           <Actions table="forum_threads" id={th.id} body={th.body} mine={!!user && user.id === th.author_id} mod={staff} state={{ hidden: th.hidden, pinned: th.pinned, locked: th.locked }} after={c ? `/salon/${c.slug}` : "/salon"} />
         </div>
@@ -72,7 +72,7 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
             <li key={p.id} className={`relative border-l-2 pl-5 ${p.hidden ? "border-red-400 opacity-50" : "border-hairline"}`} style={{ animation: `hov-fade .5s ${Math.min(i, 8) * 40}ms both` }}>
               <Byline a={p.author} date={p.created_at} fmt={fmt} />
               <div className="mt-3 text-[15px] leading-relaxed whitespace-pre-line"><RichText text={p.body} /></div>
-              {p.edited_at && <p className="mt-1 text-[10px] text-muted italic">{t("edited")}</p>}
+              {p.edited_at && <p className="mt-1 text-[11px] text-muted italic">{t("edited")}</p>}
               <div className="mt-3"><Like type="post" id={p.id} {...likeOf(p.id)} userId={member ? user!.id : null} /></div>
               <Actions table="forum_posts" id={p.id} body={p.body} mine={!!user && user.id === p.author_id} mod={staff} state={{ hidden: p.hidden }} />
             </li>
@@ -95,14 +95,14 @@ export default async function ThreadPage({ params }: { params: Promise<{ locale:
           <Link href={`/shop?venus=${th.author.venus_sign}`} className="group block overflow-hidden border border-hairline p-6 transition-colors hover:border-gold">
             <SignGlyph sign={th.author.venus_sign as Sign} large className="h-16 w-16 text-gold transition-transform duration-700 group-hover:rotate-12" />
             <p className="mt-4 font-display text-xl">{t("venusIn", { sign: tin(th.author.venus_sign as Sign) })}</p>
-            <p className="mt-1 text-[10px] tracking-[0.24em] text-muted uppercase group-hover:text-gold">Shop →</p>
+            <p className="mt-1 text-[11px] tracking-[0.19em] text-muted uppercase group-hover:text-gold">Shop →</p>
           </Link>
         )}
         <Link href={oracleRoom ? "/readings?kind=complete#reading-complete" : "/readings"} className="group relative block overflow-hidden bg-[#0C0B0D] p-6 text-[#EDE6DA]">
           <span aria-hidden className="absolute -right-12 -bottom-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(201,164,106,.35),transparent_65%)] transition-transform duration-700 group-hover:scale-125" />
-          <p className="relative text-[10px] tracking-[0.28em] text-[#C9A46A] uppercase">{tr("kicker")}</p>
+          <p className="relative text-[11px] tracking-[0.22em] text-[#C9A46A] uppercase">{tr("kicker")}</p>
           <p className="relative mt-3 font-display text-2xl leading-tight">{tr("title1")} <em className="text-[#C9A46A]">{tr("title2")}</em></p>
-          <p className="relative mt-4 text-[10px] tracking-[0.24em] uppercase">→</p>
+          <p className="relative mt-4 text-[11px] tracking-[0.19em] uppercase">→</p>
         </Link>
         <p className="text-[11px] leading-relaxed text-muted">{t("rules")}</p>
       </aside>

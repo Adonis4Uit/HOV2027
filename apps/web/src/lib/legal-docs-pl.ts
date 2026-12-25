@@ -61,6 +61,7 @@ Niektórzy dostawcy mają siedzibę lub serwery poza EOG (np. w USA). Wtedy dane
 - zamówienia i faktury: 5 lat od końca roku, w którym powstał obowiązek podatkowy;
 - reklamacje i odstąpienia: do upływu terminów przedawnienia roszczeń;
 - odczyty i raporty: dopóki masz konto lub do czasu, gdy je usuniesz;
+- pogłębione odczyty z pytaniami: kopia odczytu i pytań jest dostępna dla naszego zespołu przez najwyżej 60 dni, do kontroli jakości i błędów, potem usuwa się sama;
 - newsletter i inne zgody: do wycofania zgody;
 - powiadomienia na telefonie: do ich wyłączenia lub gdy przeglądarka przestanie odpowiadać;
 - dowód Twojej decyzji o cookies: do 3 lat;

@@ -183,9 +183,9 @@ export function SelfScanner({ cost }: { cost: number }) {
           <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden bg-black">
             <video ref={video} playsInline muted className="h-full w-full -scale-x-100 object-cover" />
             <span aria-hidden className="pointer-events-none absolute top-[9%] left-1/2 h-[68%] w-[58%] -translate-x-1/2 rounded-[50%] border-2 border-dashed border-[color:var(--app-glow)]/80 shadow-[0_0_0_100vmax_rgba(0,0,0,.45)]" />
-            <p className="absolute inset-x-4 top-3 text-center text-[10px] tracking-[0.2em] text-white uppercase drop-shadow">{t("camGuide")}</p>
+            <p className="absolute inset-x-4 top-3 text-center text-[11px] tracking-[0.16em] text-white uppercase drop-shadow">{t("camGuide")}</p>
             <div className="absolute inset-x-0 bottom-4 flex items-center justify-center gap-3">
-              <button type="button" onClick={() => { stopCam(); setCam("off"); }} className="h-11 rounded-full bg-black/60 px-5 text-[10px] tracking-[0.2em] text-white uppercase backdrop-blur">{t("camClose")}</button>
+              <button type="button" onClick={() => { stopCam(); setCam("off"); }} className="h-11 rounded-full bg-black/60 px-5 text-[11px] tracking-[0.16em] text-white uppercase backdrop-blur">{t("camClose")}</button>
               <button type="button" onClick={shoot} aria-label={t("camShoot")} className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-white bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] shadow-[0_0_30px_rgb(var(--app-halo)/.7)]"><span className="h-6 w-6 rounded-full bg-white/90" /></button>
             </div>
           </div>
@@ -197,7 +197,7 @@ export function SelfScanner({ cost }: { cost: number }) {
               <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(var(--app-halo)/.16)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--app-halo)/.16)_1px,transparent_1px)] bg-[size:28px_28px]" />
               <span aria-hidden className="pointer-events-none absolute inset-x-0 h-24 animate-[hov-scanline_1.8s_ease-in-out_infinite] bg-[linear-gradient(180deg,transparent,rgb(var(--app-halo)/.55)_85%,var(--app-glow))]" />
               <span aria-hidden className="pointer-events-none absolute top-[9%] left-1/2 h-[68%] w-[58%] -translate-x-1/2 animate-pulse rounded-[50%] border border-[color:var(--app-glow)]/80" />
-              <ol className="absolute inset-x-3 bottom-3 grid grid-cols-3 gap-1.5 text-center text-[9px] tracking-[0.16em] uppercase">
+              <ol className="absolute inset-x-3 bottom-3 grid grid-cols-3 gap-1.5 text-center text-[11px] tracking-[0.09em] uppercase">
                 {STEPS.map((k, i) => (
                   <li key={k} className={cn("rounded-full px-2 py-2 backdrop-blur transition-colors duration-300", scan > i + 1 ? "bg-[color:var(--app-gold)] text-[#1A0410]" : scan === i + 1 ? "animate-pulse bg-white/85 text-black" : "bg-black/60 text-white/60")}>{t(`reading.${k}`)}</li>
                 ))}
@@ -205,7 +205,7 @@ export function SelfScanner({ cost }: { cost: number }) {
             </>
           )}
           {picks.map((p, i) => (
-            <span key={i} className="pointer-events-none absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 animate-[hov-fade-in_.4s_both] items-center justify-center rounded-full border-2 border-white text-[10px] font-medium text-white shadow-[0_0_0_2px_rgba(0,0,0,.4)]" style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%`, background: `rgb(${p.rgb.join(",")})` }}>{i + 1}</span>
+            <span key={i} className="pointer-events-none absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 animate-[hov-fade-in_.4s_both] items-center justify-center rounded-full border-2 border-white text-[11px] font-medium text-white shadow-[0_0_0_2px_rgba(0,0,0,.4)]" style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%`, background: `rgb(${p.rgb.join(",")})` }}>{i + 1}</span>
           ))}
           {manual && picks.length < 3 && <p className="absolute inset-x-3 bottom-3 rounded-full bg-black/70 px-4 py-2.5 text-center text-[11px] tracking-[0.16em] text-white uppercase backdrop-blur">{picks.length + 1}/3 · {t(`tap.${STEPS[picks.length]!}`)}</p>}
         </div>
@@ -214,16 +214,16 @@ export function SelfScanner({ cost }: { cost: number }) {
           {cam === "denied" && <p className="mx-auto mt-3 max-w-sm rounded-xl bg-black/30 px-4 py-3 text-xs leading-relaxed text-[color:var(--app-glow)]">{t("camDenied")}</p>}
           {cam !== "on" && (
             <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <button type="button" onClick={() => void startCam()} className="inline-flex h-12 items-center rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-6 text-[10px] font-medium tracking-[0.22em] text-[#1A0410] uppercase">{has ? t("camAgain") : t("camOpen")}</button>
-              <label className="inline-flex h-12 cursor-pointer items-center rounded-full border border-white/20 px-6 text-[10px] tracking-[0.22em] uppercase pointer-fine:hidden">
+              <button type="button" onClick={() => void startCam()} className="inline-flex h-12 items-center rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-6 text-[11px] font-medium tracking-[0.18em] text-[#1A0410] uppercase">{has ? t("camAgain") : t("camOpen")}</button>
+              <label className="inline-flex h-12 cursor-pointer items-center rounded-full border border-white/20 px-6 text-[11px] tracking-[0.18em] uppercase pointer-fine:hidden">
                 {t("selfie")}
                 <input type="file" accept="image/*" capture="user" className="sr-only" onChange={(e) => load(e.target.files?.[0])} />
               </label>
-              <label className="inline-flex h-12 cursor-pointer items-center rounded-full border border-white/20 px-6 text-[10px] tracking-[0.22em] uppercase">
+              <label className="inline-flex h-12 cursor-pointer items-center rounded-full border border-white/20 px-6 text-[11px] tracking-[0.18em] uppercase">
                 {t("gallery")}
                 <input type="file" accept="image/*" className="sr-only" onChange={(e) => load(e.target.files?.[0])} />
               </label>
-              {has && scan === 0 && <button type="button" onClick={adjust} className="h-12 rounded-full border border-white/10 px-5 text-[10px] tracking-[0.22em] text-[color:var(--app-ink)]/60 uppercase">{t("adjust")}</button>}
+              {has && scan === 0 && <button type="button" onClick={adjust} className="h-12 rounded-full border border-white/10 px-5 text-[11px] tracking-[0.18em] text-[color:var(--app-ink)]/60 uppercase">{t("adjust")}</button>}
             </div>
           )}
           <p className="mt-4 text-[11px] text-[color:var(--app-ink)]/45">{t("private")}</p>
@@ -232,40 +232,40 @@ export function SelfScanner({ cost }: { cost: number }) {
 
       {res && pal && (
         <section className="animate-[hov-rise_.5s_ease_backwards] rounded-[2rem] border border-[color:var(--app-gold)]/40 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.45),rgb(var(--app-deep)/.75))] p-6">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("resultKicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("resultKicker")}</p>
           <h2 className="mt-2 font-display text-4xl leading-none">{t(`season.${res.season}.name`)}</h2>
           <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/80">{t(`season.${res.season}.text`)}</p>
-          <div className="mt-4 flex flex-wrap gap-2 text-[10px] tracking-[0.16em] uppercase">
+          <div className="mt-4 flex flex-wrap gap-2 text-[11px] tracking-[0.13em] uppercase">
             <span className="rounded-full border border-white/15 px-3 py-1.5">{t(`undertone.${res.undertone}`)}</span>
             <span className="rounded-full border border-white/15 px-3 py-1.5">{t(`contrast.${res.contrast}`)}</span>
             <span className="flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5">{[res.skin, res.hair, res.eyes].map((c) => <span key={c} className="h-3.5 w-3.5 rounded-full border border-white/30" style={{ background: c }} />)}</span>
           </div>
-          <p className="mt-6 text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{t("best")}</p>
+          <p className="mt-6 text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/55 uppercase">{t("best")}</p>
           <div className="mt-3 flex flex-wrap gap-2.5">{pal.colors.slice(0, full ? 12 : 4).map((c) => swatch(c, true))}</div>
 
           {full ? (
             <>
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{t("metal")}</p>
+                  <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/55 uppercase">{t("metal")}</p>
                   <p className="mt-2 font-display text-2xl">{t(`metals.${pal.metal}`)}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{t("avoid")}</p>
+                  <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/55 uppercase">{t("avoid")}</p>
                   <div className="mt-2 flex gap-2">{pal.avoid.map((c) => swatch(c))}</div>
                 </div>
               </div>
               {venus && (
                 <div className="mt-6 rounded-2xl bg-black/25 p-4">
-                  <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("venusKicker", { sign: ts(venus) })}</p>
+                  <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-gold)] uppercase">{t("venusKicker", { sign: ts(venus) })}</p>
                   {mine.length ? <div className="mt-3 flex gap-2.5">{mine.map((c) => swatch(c, true))}</div> : null}
                   <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{t(mine.length ? "venusText" : "venusNone", { sign: ts(venus) })}</p>
                 </div>
               )}
               <div className="mt-6 flex flex-wrap gap-2">
-                <Link href="/hovapp/fitting" className="inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("toFitting")}</Link>
-                {venus && <SiteLink href={`/shop?venus=${venus}`} className="inline-flex h-11 items-center rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase">{t("toShop")}</SiteLink>}
-                {user && <button type="button" disabled={saved} onClick={() => void save()} className="h-11 rounded-full border border-white/20 px-5 text-[10px] tracking-[0.2em] uppercase disabled:opacity-50">{saved ? t("savedOk") : t("save")}</button>}
+                <Link href="/hovapp/fitting" className="inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-5 text-[11px] tracking-[0.16em] text-[#0C0B0D] uppercase">{t("toFitting")}</Link>
+                {venus && <SiteLink href={`/shop?venus=${venus}`} className="inline-flex h-11 items-center rounded-full border border-white/20 px-5 text-[11px] tracking-[0.16em] uppercase">{t("toShop")}</SiteLink>}
+                {user && <button type="button" disabled={saved} onClick={() => void save()} className="h-11 rounded-full border border-white/20 px-5 text-[11px] tracking-[0.16em] uppercase disabled:opacity-50">{saved ? t("savedOk") : t("save")}</button>}
               </div>
             </>
           ) : (
@@ -273,9 +273,9 @@ export function SelfScanner({ cost }: { cost: number }) {
               <p className="font-display text-2xl leading-tight">{t("lockedTitle")}</p>
               <p className="mt-2 text-sm leading-relaxed text-[color:var(--app-ink)]/70">{t("lockedText")}</p>
               {user ? (
-                <button type="button" disabled={busy} onClick={() => void open()} className="mt-4 h-12 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : t("unlock", { cost })}</button>
+                <button type="button" disabled={busy} onClick={() => void open()} className="mt-4 h-12 w-full rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[11px] font-medium tracking-[0.16em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : t("unlock", { cost })}</button>
               ) : (
-                <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/self")}`} className="mt-4 flex h-12 items-center justify-center rounded-xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+                <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent("/hovapp/self")}`} className="mt-4 flex h-12 items-center justify-center rounded-xl bg-[color:var(--app-ink)] text-[11px] tracking-[0.16em] text-[#0C0B0D] uppercase">{t("join")}</Link>
               )}
               {msg && <p className="mt-3 text-sm text-[color:var(--app-glow)]">{msg} <Link href="/hovapp/me#premium" className="underline">{t("getCredits")}</Link></p>}
               {account && <p className="mt-3 text-center text-[11px] text-[color:var(--app-ink)]/50">{t("balance", { n: account.credits })}</p>}

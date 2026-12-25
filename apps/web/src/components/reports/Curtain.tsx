@@ -40,10 +40,10 @@ export function Curtain({ id, on = true, title, kicker, locale = "en", force = f
       <span className={`hov-sipario-top ${open}`} />
       <span className={`absolute inset-x-6 top-1/2 -translate-y-1/2 text-center text-[#F3E2B8] transition-opacity duration-700 ${phase === "open" ? "opacity-0" : "animate-[hov-fade_.9s_both]"}`}>
         <span className="block font-display text-5xl text-[#C6A15B]">♀</span>
-        {kicker && <span className="mt-4 block text-[10px] tracking-[0.32em] uppercase">{kicker}</span>}
+        {kicker && <span className="mt-4 block text-[11px] tracking-[0.26em] uppercase">{kicker}</span>}
         {title && <span className="mx-auto mt-3 block max-w-xl font-display text-[clamp(1.8rem,6vw,3.2rem)] leading-tight [text-shadow:0_2px_18px_rgba(0,0,0,.7)]">{title}</span>}
       </span>
-      <span className={`absolute inset-x-0 bottom-8 text-center text-[10px] tracking-[0.2em] text-[#F3E2B8]/70 uppercase transition-opacity ${phase === "open" ? "opacity-0" : ""}`}>{SKIP[locale as "pl"] ?? SKIP.en}</span>
+      <span className={`absolute inset-x-0 bottom-8 text-center text-[11px] tracking-[0.16em] text-[#F3E2B8]/70 uppercase transition-opacity ${phase === "open" ? "opacity-0" : ""}`}>{SKIP[locale as "pl"] ?? SKIP.en}</span>
     </button>,
     document.body,
   );

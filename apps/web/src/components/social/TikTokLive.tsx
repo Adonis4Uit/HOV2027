@@ -74,7 +74,7 @@ export function TikTokLive({ handle, url, labels }: { handle: string; url: strin
               <span className="relative h-[3px] w-64 max-w-[70vw] overflow-hidden rounded-full bg-hairline">
                 <span className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-plum via-gold to-[#F3E3BC] shadow-[0_0_14px_rgba(201,164,106,.8)] transition-[width] duration-200" style={{ width: `${pct}%` }} />
               </span>
-              <span className="text-[10px] tracking-[0.3em] text-muted uppercase">{handle}</span>
+              <span className="text-[11px] tracking-[0.24em] text-muted uppercase">{handle}</span>
             </div>
           )}
           <blockquote className="tiktok-embed" cite={url} data-unique-id={user} data-embed-type="creator" style={{ maxWidth: 780, minWidth: 288 }}>

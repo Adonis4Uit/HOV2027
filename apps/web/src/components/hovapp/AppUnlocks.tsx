@@ -25,12 +25,12 @@ function PayBar({ title, text, cost, next, onPay, onCancel }: { title: string; t
       <p className="mt-2 text-sm leading-relaxed text-[color:var(--app-ink)]/70">{text}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {user ? (
-          <button type="button" disabled={busy} onClick={async () => { setBusy(true); setMsg(""); const e = await onPay(); setBusy(false); if (e) setMsg(e); }} className="h-11 rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-6 text-[10px] font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : t("open", { cost })}</button>
+          <button type="button" disabled={busy} onClick={async () => { setBusy(true); setMsg(""); const e = await onPay(); setBusy(false); if (e) setMsg(e); }} className="h-11 rounded-full bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-6 text-[11px] font-medium tracking-[0.16em] text-[#1A0410] uppercase disabled:opacity-50">{busy ? "…" : t("open", { cost })}</button>
         ) : (
-          <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent(next)}`} className="inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-6 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("join")}</Link>
+          <Link href={`/hovapp/login?mode=register&next=${encodeURIComponent(next)}`} className="inline-flex h-11 items-center rounded-full bg-[color:var(--app-ink)] px-6 text-[11px] tracking-[0.16em] text-[#0C0B0D] uppercase">{t("join")}</Link>
         )}
-        <Link href="/hovapp/me#premium" className="inline-flex h-11 items-center rounded-full border border-white/20 px-6 text-[10px] tracking-[0.2em] uppercase">Premium ✦</Link>
-        {onCancel && <button type="button" onClick={onCancel} className="h-11 rounded-full px-4 text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/60 uppercase">{t("cancel")}</button>}
+        <Link href="/hovapp/me#premium" className="inline-flex h-11 items-center rounded-full border border-white/20 px-6 text-[11px] tracking-[0.16em] uppercase">Premium ✦</Link>
+        {onCancel && <button type="button" onClick={onCancel} className="h-11 rounded-full px-4 text-[11px] tracking-[0.16em] text-[color:var(--app-ink)]/60 uppercase">{t("cancel")}</button>}
       </div>
       {msg && <p className="mt-3 text-sm text-[color:var(--app-glow)]">{msg} <Link href="/hovapp/me#premium" className="underline">{t("getCredits")}</Link></p>}
       {account && <p className="mt-3 text-[11px] text-[color:var(--app-ink)]/50">{t("balance", { n: account.credits })}</p>}

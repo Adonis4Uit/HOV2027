@@ -31,7 +31,7 @@ export function YearArcanum({ cover }: { cover?: string }) {
           <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95]">{t("title")}</h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{t("lead")}</p>
           <label className="mt-8 block max-w-xs">
-            <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t("date")}</span>
+            <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t("date")}</span>
             <input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} onBlur={(e) => offerBirth(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
           </label>
         </div>

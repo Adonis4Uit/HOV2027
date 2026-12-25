@@ -11,6 +11,7 @@ import type { Lang } from "@/lib/tarot";
 import { ownSpread, patched, ROOMS_DEFAULT, SHAPES, type OwnSpread, type RoomCfg, type Shape, type SpreadPatch, type T as Txt, type TarotRooms } from "@/lib/tarot-rooms";
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
 
 /** Admin › Tarot › Reading rooms (N66): the options of the two rooms, the 23 spreads and the ones invented by the owner. */
@@ -25,8 +26,8 @@ const X = {
   spreads: l("Rozkłady", "Spreads", "Stese"), own: l("Twoje rozkłady", "Your own spreads", "Le tue stese"), ownLead: l("Wymyśl rozkład: nazwa, miejsca kart i ich pytania. Pojawia się w pokoju obok innych, a karty czytają się same.", "Invent a spread: name, places of the cards and their questions. It shows in the room next to the others, and the cards read themselves.", "Inventa una stesa: nome, posti delle carte e le loro domande. Appare nella sala accanto alle altre, e le carte si leggono da sole."),
   cards: l("kart", "cards", "carte"), card1: l("karta", "card", "carta"), cards2: l("karty", "cards", "carte"), edit: l("Teksty", "Texts", "Testi"), close: l("Zamknij", "Close", "Chiudi"), add: l("Nowy rozkład", "New spread", "Nuova stesa"), addPos: l("Dodaj kartę", "Add a card", "Aggiungi una carta"), del: l("Usuń", "Delete", "Elimina"), delPos: l("Usuń kartę", "Remove the card", "Togli la carta"),
   name: l("Nazwa", "Name", "Nome"), when: l("Kiedy się go kładzie", "When to lay it", "Quando si usa"), place: l("Miejsce", "Place", "Posto"), hint: l("Pytanie tego miejsca", "Question of this place", "Domanda di questo posto"), group: l("Grupa", "Group", "Gruppo"), shape: l("Kształt", "Shape", "Forma"),
-  back: l("Teksty House of Venus", "House texts", "Testi di House of Venus"), save: l("Zapisz", "Save", "Salva"), undo: l("Cofnij zmiany", "Undo the changes", "Annulla le modifiche"), reset: l("Domyślne opcje pokoju", "Default options of the room", "Opzioni predefinite della sala"), saved: l("Pokoje tarota zapisane", "Tarot rooms saved", "Sale dei tarocchi salvate"), changed: l("Zmiany niezapisane", "Changes not saved", "Modifiche non salvate"),
-  empty: l("Puste pole = tekst House of Venus.", "Empty field = house text.", "Campo vuoto = testo di House of Venus."), need: l("Podaj nazwę choć w jednym języku.", "Give the name in at least one language.", "Scrivi il nome almeno in una lingua."), upload: l("Wgraj", "Upload", "Carica"), uploading: l("Wgrywam…", "Uploading…", "Carico…"),
+  back: l("Teksty House of Venus", "House of Venus texts", "Testi di House of Venus"), save: l("Zapisz", "Save", "Salva"), undo: l("Cofnij zmiany", "Undo the changes", "Annulla le modifiche"), reset: l("Domyślne opcje pokoju", "Default options of the room", "Opzioni predefinite della sala"), saved: l("Pokoje tarota zapisane", "Tarot rooms saved", "Sale dei tarocchi salvate"), changed: l("Zmiany niezapisane", "Changes not saved", "Modifiche non salvate"),
+  empty: l("Tekst jest już w polu: popraw go i zapisz. Puste pole przywraca oryginał.", "The text is already in the field: correct it and save. An empty field brings the original back.", "Il testo è già nel campo: correggilo e salva. Un campo vuoto rimette l'originale."), need: l("Podaj nazwę choć w jednym języku.", "Give the name in at least one language.", "Scrivi il nome almeno in una lingua."), upload: l("Wgraj", "Upload", "Carica"), uploading: l("Wgrywam…", "Uploading…", "Carico…"),
 };
 const OPT: [Exclude<keyof RoomCfg, "reversed" | "image">, L3, L3][] = [
   ["on", l("Pokój otwarty", "Room open", "Sala aperta"), l("Wyłączony: na stronie zostają karta dnia i małe narzędzia.", "Off: the page keeps the card of the day and the small tools.", "Spenta: sulla pagina restano la carta del giorno e gli strumenti piccoli.")],
@@ -62,7 +63,7 @@ function Three({ label, value, base, set, area }: { label: string; value?: Txt; 
   return (
     <fieldset className="min-w-0">
       <legend className="mb-1.5 text-[13px] font-medium text-black/65 dark:text-white/65">{label}</legend>
-      <div className="space-y-1.5">{LANGS.map((k) => <label key={k} className="flex items-center gap-2"><span className="w-6 shrink-0 text-[12px] text-black/50 uppercase dark:text-white/50">{k}</span><input value={value?.[k] ?? ""} placeholder={base?.[k]} maxLength={area ? 300 : 120} aria-label={`${label} ${k}`} onChange={(e) => set({ ...value, [k]: e.target.value })} className={cn(inputClass, "min-w-0 flex-1")} /></label>)}</div>
+      <div className="space-y-1.5">{LANGS.map((k) => <label key={k} className="flex items-center gap-2"><span className="w-6 shrink-0 text-[12px] text-black/50 uppercase dark:text-white/50">{k}</span><OwnInput value={value?.[k]} base={base?.[k]} maxLength={area ? 300 : 120} label={`${label} ${k}`} onChange={(x) => set({ ...value, [k]: x })} className="min-w-0 flex-1" /></label>)}</div>
     </fieldset>
   );
 }

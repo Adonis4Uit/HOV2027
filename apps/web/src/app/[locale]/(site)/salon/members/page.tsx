@@ -48,9 +48,9 @@ export default async function Members({ params, searchParams }: { params: Promis
       </section>
       <section className="mx-auto max-w-[1440px] hov-x pt-10">
         <div className="hov-noscrollbar hov-bleed hov-x flex gap-2 overflow-x-auto pb-2">
-          <Link href="/salon/members" aria-current={!sign ? "true" : undefined} className={cn("shrink-0 rounded-full border px-4 py-2 text-[10px] tracking-[0.16em] uppercase", !sign ? "border-gold bg-ink text-bg" : "border-hairline text-muted hover:border-ink")}>{t("all")}</Link>
+          <Link href="/salon/members" aria-current={!sign ? "true" : undefined} className={cn("shrink-0 rounded-full border px-4 py-2 text-[11px] tracking-[0.13em] uppercase", !sign ? "border-gold bg-ink text-bg" : "border-hairline text-muted hover:border-ink")}>{t("all")}</Link>
           {SIGNS.map((s) => (
-            <Link key={s} href={`/salon/members?venus=${s}`} aria-current={sign === s ? "true" : undefined} className={cn("flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-[10px] tracking-[0.16em] uppercase", sign === s ? "border-gold bg-ink text-bg" : "border-hairline text-muted hover:border-ink")}>
+            <Link key={s} href={`/salon/members?venus=${s}`} aria-current={sign === s ? "true" : undefined} className={cn("flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-[11px] tracking-[0.13em] uppercase", sign === s ? "border-gold bg-ink text-bg" : "border-hairline text-muted hover:border-ink")}>
               <Icon name={ZODIAC_ICONS[s]} className="h-3.5 w-3.5 text-gold" /> {signs[s]}
             </Link>
           ))}
@@ -65,9 +65,9 @@ export default async function Members({ params, searchParams }: { params: Promis
                     {m.venus_sign && <span className="absolute -right-1 -bottom-1 flex h-7 w-7 items-center justify-center rounded-full bg-bg ring-1 ring-hairline"><SignGlyph sign={m.venus_sign as Sign} className="h-4 w-4 text-gold" /></span>}
                   </span>
                   <span className="mt-3 w-full truncate font-display text-lg">{m.display_name}</span>
-                  <span className="font-mono text-[10px] text-muted">@{m.handle}</span>
+                  <span className="font-mono text-[11px] text-muted">@{m.handle}</span>
                   {m.bio && <span className="mt-2 line-clamp-2 text-xs text-muted">{m.bio}</span>}
-                  <span className="mt-auto pt-3 text-[10px] tracking-[0.16em] text-muted uppercase">{t("since", { date: fmt.dateTime(new Date(m.created_at), { month: "short", year: "numeric" }) })}</span>
+                  <span className="mt-auto pt-3 text-[11px] tracking-[0.13em] text-muted uppercase">{t("since", { date: fmt.dateTime(new Date(m.created_at), { month: "short", year: "numeric" }) })}</span>
                 </Link>
               </li>
             ))}

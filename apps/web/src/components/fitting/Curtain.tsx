@@ -41,7 +41,7 @@ export function Curtain({ tone = "plum", every = false, title, kicker, storageKe
       <span className="absolute inset-x-0 top-0 h-3 animate-[hov-curtain-sign_2.4s_ease_both] bg-[linear-gradient(180deg,#F3D58C,#9A7430_60%,#5E4417)] shadow-[0_4px_14px_rgba(0,0,0,.6)]" />
       <div className="absolute inset-0 flex animate-[hov-curtain-sign_2.2s_ease_both] flex-col items-center justify-center px-8 text-center">
         <span className={cn("rounded-full border px-8 py-6 backdrop-blur-sm", dark ? "border-[#E8C97A]/70 bg-black/35 text-[#FFE9B8]" : "border-[#6B4A16]/60 bg-white/45 text-[#3A2608]")}>
-          {kicker && <span className="block text-[10px] tracking-[0.34em] uppercase opacity-80">{kicker}</span>}
+          {kicker && <span className="block text-[11px] tracking-[0.27em] uppercase opacity-80">{kicker}</span>}
           <span className="mt-1 block font-display text-3xl leading-tight sm:text-5xl">{title}</span>
         </span>
       </div>

@@ -61,7 +61,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
   const pieces = [...products].sort((x, y) => score(x.venus) - score(y.venus)).slice(0, 4);
   const field = (label: string, text: string) => (
     <div className="border-t border-hairline pt-4">
-      <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{label}</p>
+      <p className="text-[11px] tracking-[0.21em] text-gold uppercase">{label}</p>
       <p className="mt-2 text-[15px] leading-relaxed">{text}</p>
     </div>
   );
@@ -131,7 +131,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
           <Link href="/tarot" className="inline-flex min-h-12 shrink-0 items-center gap-2 bg-ink px-6 text-[11px] tracking-[0.22em] text-bg uppercase hover:bg-plum"><Icon name="tarot" className="h-4 w-4" /> {t("ctaBtn")}</Link>
         </section>
         <section>
-          <h2 className="text-[10px] tracking-[0.3em] text-muted uppercase">{t("all")}</h2>
+          <h2 className="text-[11px] tracking-[0.24em] text-muted uppercase">{t("all")}</h2>
           <ul className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-11">
             {Array.from({ length: 22 }, (_, i) => i + 1).map((x) => (
               <li key={x}>

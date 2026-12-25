@@ -181,7 +181,7 @@ export function CityField({
                   {[c.region, regionName(c.country)].filter(Boolean).join(", ")}
                 </span>
               </span>
-              <span className="shrink-0 font-mono text-[10px] text-[#EDE6DA]/40">{c.country}</span>
+              <span className="shrink-0 font-mono text-[11px] text-[#EDE6DA]/40">{c.country}</span>
             </li>
           ))}
         </ul>

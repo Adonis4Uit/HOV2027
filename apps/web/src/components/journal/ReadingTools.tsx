@@ -33,7 +33,7 @@ export function ShareBar({ title, labels }: { title: string; labels: { share: st
   ];
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-2 text-[10px] tracking-[0.28em] text-muted uppercase">{labels.share}</span>
+      <span className="mr-2 text-[11px] tracking-[0.22em] text-muted uppercase">{labels.share}</span>
       <button
         type="button"
         onClick={async () => {
@@ -42,12 +42,12 @@ export function ShareBar({ title, labels }: { title: string; labels: { share: st
           }
           try { await navigator.clipboard.writeText(url); setDone(true); setTimeout(() => setDone(false), 1800); } catch { /* blocked */ }
         }}
-        className="h-9 border border-hairline px-4 text-[10px] tracking-[0.2em] uppercase transition hover:border-ink"
+        className="h-9 border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase transition hover:border-ink"
       >
         {done ? labels.copied : labels.copy}
       </button>
       {links.map(([n, href]) => (
-        <a key={n} href={href} target="_blank" rel="noopener noreferrer" className="h-9 border border-hairline px-4 py-2.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-gold hover:text-gold">{n}</a>
+        <a key={n} href={href} target="_blank" rel="noopener noreferrer" className="h-9 border border-hairline px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase transition hover:border-gold hover:text-gold">{n}</a>
       ))}
     </div>
   );

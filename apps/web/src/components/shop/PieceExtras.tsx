@@ -2,12 +2,11 @@
 import { NumInput } from "@/components/ui/NumInput";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useBag } from "@/components/bag/BagProvider";
 import { Icon } from "@/components/icons/Icon";
 import { useFeature } from "@/components/ui/SiteUi";
-import { useRouter } from "@/i18n/navigation";
 import type { PieceStory } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { viewerId } from "@/lib/extras";
@@ -80,42 +79,47 @@ export function PiecePulse({ productId, from = 1 }: { productId: string; from?: 
   return null;
 }
 
-/** On a sold piece: "tell me when something similar arrives" (same category, same size). */
+/** On a sold piece: "tell me when something similar arrives" (same category, same size). Who has no account leaves an e-mail and confirms it (D3). */
 export function SimilarAlert({ productId, category, size }: { productId: string; category: string; size: string }) {
-  const on = useFeature("similarAlert");
-  const t = useTranslations("Extras.similar");
-  const { user } = useAuth();
-  const router = useRouter();
-  const [set, setSet] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const on = useFeature("similarAlert"), t = useTranslations("Extras.similar"), locale = useLocale(), { user, loading } = useAuth(), id = useId();
+  const [set, setSet] = useState(false), [busy, setBusy] = useState(false), [mail, setMail] = useState(""), [said, setSaid] = useState<"" | "mailed" | "bad" | "busy">("");
   useEffect(() => {
     if (!user || !on) return;
     supabaseBrowser().from("similar_alerts").select("id").eq("product_id", productId).is("notified_at", null).maybeSingle().then(({ data }) => setSet(!!data));
   }, [user, on, productId]);
-  if (!on) return null;
+  if (!on || loading) return null;
+  const toggle = async () => {
+    setBusy(true);
+    const sb = supabaseBrowser();
+    if (set) await sb.from("similar_alerts").delete().eq("product_id", productId).eq("user_id", user!.id);
+    else {
+      await sb.from("similar_alerts").upsert({ user_id: user!.id, product_id: productId, category, size: size || null, notified_at: null }, { onConflict: "user_id,product_id" });
+      track("similarAlert");
+    }
+    setSet(!set);
+    setBusy(false);
+  };
+  const ask = async (e: React.FormEvent) => {
+    e.preventDefault(); setBusy(true); setSaid("");
+    const { data, error } = await supabaseBrowser().rpc("similar_guest_ask" as never, { p_email: mail, p_locale: locale, p_product: productId } as never);
+    setBusy(false); const r = error ? "busy" : String(data); setSaid(r === "ok" ? "mailed" : r === "bad" ? "bad" : "busy"); if (r === "ok") track("similarAlert");
+  };
+  const btn = "inline-flex min-h-12 max-w-full items-center justify-center gap-2.5 rounded-full px-6 text-center text-[16px] leading-snug transition-colors disabled:opacity-60";
   return (
-    <div className="mt-6 rounded-2xl border border-gold/50 bg-gold/[0.06] p-5">
-      <p className="flex items-center gap-2 text-[11px] tracking-[0.24em] text-gold uppercase"><Icon name="star" className="h-4 w-4" /> {t("kicker")}</p>
-      <p className="mt-2 text-sm leading-relaxed">{set ? t("on") : t("text")}</p>
-      <button
-        type="button"
-        disabled={busy}
-        onClick={async () => {
-          if (!user) return router.push(`/login?next=${encodeURIComponent(location.pathname)}`);
-          setBusy(true);
-          const sb = supabaseBrowser();
-          if (set) await sb.from("similar_alerts").delete().eq("product_id", productId).eq("user_id", user.id);
-          else {
-            await sb.from("similar_alerts").upsert({ user_id: user.id, product_id: productId, category, size: size || null, notified_at: null }, { onConflict: "user_id,product_id" });
-            track("similarAlert");
-          }
-          setSet(!set);
-          setBusy(false);
-        }}
-        className={cn("mt-4 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-center text-[10px] leading-snug tracking-[0.2em] uppercase transition-colors", set ? "border border-hairline hover:border-ink" : "bg-ink text-bg hover:bg-plum")}
-      >
-        <Icon name={set ? "check" : "mail"} className="h-4 w-4 shrink-0" /> {set ? t("off") : t("button")}
-      </button>
+    <div className="mt-6 rounded-[20px] border border-gold/50 bg-gold/[0.06] p-6">
+      <p className="font-display text-2xl leading-tight">{t("kicker")}</p>
+      <p className="mt-2.5 text-[16px] leading-relaxed">{user ? (set ? t("on") : t("text")) : said === "mailed" ? t("mailed") : t("guest")}</p>
+      {user ? (
+        <button type="button" disabled={busy} onClick={() => void toggle()} className={cn(btn, "mt-5", set ? "border border-hairline hover:border-ink" : "bg-ink text-bg hover:bg-plum")}>
+          <Icon name={set ? "check" : "mail"} className="h-4 w-4 shrink-0" /> {set ? t("off") : t("button")}
+        </button>
+      ) : said !== "mailed" && (
+        <form onSubmit={(e) => void ask(e)} noValidate className="mt-5">
+          <label htmlFor={id} className="sr-only">{t("email")}</label>
+          <div className="flex flex-wrap gap-3"><input id={id} type="email" inputMode="email" autoComplete="email" required maxLength={160} value={mail} onChange={(e) => setMail(e.target.value)} placeholder={t("email")} aria-invalid={said === "bad"} className="h-12 min-w-0 flex-1 basis-52 rounded-full border border-hairline bg-bg px-5 text-[16px] outline-none focus:border-gold" /><button type="submit" disabled={busy || !mail.trim()} className={cn(btn, "bg-ink text-bg hover:bg-plum")}>{t("ask")}</button></div>
+          {said && <p role="alert" className="mt-3 text-[15.5px]">{t(said)}</p>}
+        </form>
+      )}
     </div>
   );
 }
@@ -142,8 +146,8 @@ function BeforeAfter({ before, after, labels }: { before: string; after: string;
       <div className="absolute inset-y-0 w-px bg-white shadow-[0_0_12px_rgba(0,0,0,.5)]" style={{ left: `${x}%` }}>
         <span className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0C0B0D] shadow-lg">⇆</span>
       </div>
-      <span className="absolute top-3 left-3 bg-black/60 px-2 py-1 text-[10px] tracking-[0.2em] text-white uppercase">{labels[0]}</span>
-      <span className="absolute top-3 right-3 bg-black/60 px-2 py-1 text-[10px] tracking-[0.2em] text-white uppercase">{labels[1]}</span>
+      <span className="absolute top-3 left-3 bg-black/60 px-2 py-1 text-[11px] tracking-[0.16em] text-white uppercase">{labels[0]}</span>
+      <span className="absolute top-3 right-3 bg-black/60 px-2 py-1 text-[11px] tracking-[0.16em] text-white uppercase">{labels[1]}</span>
       <NumInput type="range" min={0} max={100} value={Math.round(x)} onChange={(e) => setX(Number(e.target.value))} aria-label={`${labels[0]} / ${labels[1]}`} className="absolute inset-x-0 bottom-0 h-1 w-full opacity-0" />
     </div>
   );

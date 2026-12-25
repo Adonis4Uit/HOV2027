@@ -37,7 +37,7 @@ export default async function BestDaysPage({ params, searchParams }: { params: P
   const now = new Date();
   const today = now.getUTCFullYear() === year && now.getUTCMonth() === month ? now.getUTCDate() : null;
   const prev = shiftMonth(year, month, -1), next = shiftMonth(year, month, 1);
-  const pill = "inline-flex min-h-10 items-center rounded-full border border-hairline px-4 text-[10px] tracking-[0.2em] uppercase hover:border-ink";
+  const pill = "inline-flex min-h-10 items-center rounded-full border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase hover:border-ink";
   const acts = Object.fromEntries(ACTS.map((a) => [a, t(`acts.${a}` as "acts.shop")])) as Record<Act, string>;
   const why = Object.fromEntries(ACTS.map((a) => [a, t(`why.${a}` as "why.shop")])) as Record<Act, string>;
   return (

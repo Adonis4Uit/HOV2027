@@ -14,6 +14,7 @@ import { LEGAL_SLUGS, type LegalSlug } from "@/lib/legal-docs";
 import { downloadPdf, downloadText } from "@/lib/pdf/download";
 import { ReturnCard, type ReturnOrder } from "./ReturnCard";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
 
 type Lang = "pl" | "en" | "it";
@@ -163,7 +164,7 @@ export function LegalManager({ initial, docs, missing, withdrawals, consent, isA
                   return (
                     <label key={k} className={cn("block", long && "md:col-span-2")}>
                       <span className={labelClass}>{(BANNER_NAMES[adminLang(loc)] as Record<string, string>)[k] ?? k}</span>
-                      {long ? <textarea rows={3} value={v} placeholder={BANNER_TEXT_DEFAULT[k as BannerTextKey][lang]} onChange={(e) => set(e.target.value)} className={textareaClass} /> : <input value={v} placeholder={BANNER_TEXT_DEFAULT[k as BannerTextKey][lang]} onChange={(e) => set(e.target.value)} className={inputClass} />}
+                      <OwnInput long={long} value={v} base={BANNER_TEXT_DEFAULT[k as BannerTextKey][lang]} onChange={set} />
                     </label>
                   );
                 })}
@@ -176,8 +177,8 @@ export function LegalManager({ initial, docs, missing, withdrawals, consent, isA
                   const set = (f: "name" | "desc", x: string) => setCk({ catTexts: { ...ck.catTexts, [c]: { ...own, [f]: { ...(own[f] ?? emptyL3()), [lang]: x } } } });
                   return (
                     <div key={c} className="grid gap-2 md:grid-cols-[220px_1fr]">
-                      <input value={own.name?.[lang] ?? ""} placeholder={CAT_DEFAULT[c].name[lang]} onChange={(e) => set("name", e.target.value)} className={inputClass} />
-                      <input value={own.desc?.[lang] ?? ""} placeholder={CAT_DEFAULT[c].desc[lang]} onChange={(e) => set("desc", e.target.value)} className={inputClass} />
+                      <OwnInput value={own.name?.[lang]} base={CAT_DEFAULT[c].name[lang]} onChange={(x) => set("name", x)} />
+                      <OwnInput value={own.desc?.[lang]} base={CAT_DEFAULT[c].desc[lang]} onChange={(x) => set("desc", x)} />
                     </div>
                   );
                 })}
@@ -340,9 +341,9 @@ function DocsTab({ t, docs, missing, lang, setLang }: { t: TT; docs: LegalDocRow
           </ul>
         </Card>
         <Card title={cur.title[lang] || doc.tpl.title[lang]} action={<LangTabs lang={lang} set={setLang} />}>
-          <label className="block"><span className={labelClass}>{t.dc.title}</span><input value={cur.title[lang]} placeholder={doc.tpl.title[lang]} onChange={(e) => set("title", e.target.value)} className={inputClass} /></label>
+          <label className="block"><span className={labelClass}>{t.dc.title}</span><OwnInput key={slug + lang} value={cur.title[lang]} base={doc.tpl.title[lang]} onChange={(x) => set("title", x)} /></label>
           <label className="mt-4 block"><span className={labelClass}>{t.dc.body}</span>
-            <textarea rows={22} value={cur.body[lang]} placeholder={doc.tpl.body[lang].slice(0, 1200) + "…"} onChange={(e) => set("body", e.target.value)} className={cn(textareaClass, "font-mono text-[12.5px]")} />
+            <OwnInput key={slug + lang} long rows={22} value={cur.body[lang]} base={doc.tpl.body[lang]} onChange={(x) => set("body", x)} className="font-mono text-[13px]" />
           </label>
           <p className="mt-2 text-[11px] text-black/50 dark:text-white/50">{t.dc.help}</p>
           <div className="mt-4 flex flex-wrap gap-2">

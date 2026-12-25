@@ -20,6 +20,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
   const [tf, set] = await Promise.all([getTranslations("Face"), getSettings()]);
   const salon = !!user && !!set.sections.community && !!(await sb.from("community_profiles").select("id").eq("id", user.id).maybeSingle()).data;
   const [tj, tv, tl, t, tm, td] = await Promise.all([getTranslations("JoinAccounts"), getTranslations("Voice"), getTranslations("MyLook"), getTranslations("Account.settings"), getTranslations("MyData"), getTranslations("DeckChoice")]);
+  const tpv = await getTranslations("Privacy");
   const [tpm, tho] = await Promise.all([getTranslations("PauseMe"), getTranslations("HandOff")]);
   return (
     <>
@@ -64,6 +65,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
       <PauseMe />
     </Panel></div>}
     <Panel title={tm("title")} className="mt-6">
+      {set.features.privacyCentre !== false && <p className="mb-6 text-[16.5px] leading-relaxed"><Link href="/account/privacy" className="inline-flex min-h-12 items-center underline underline-offset-[6px]">{tpv("link")}</Link></p>}
       <MyData />
     </Panel>
     </>

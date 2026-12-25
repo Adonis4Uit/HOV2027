@@ -48,7 +48,7 @@ export default async function HoroscopePage({ params }: { params: Promise<{ loca
       <div className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
         <HoroThree signs={signs} className="mb-16 md:mb-24" />
         <div className="max-w-2xl">
-          <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{monthName}</p>
+          <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{monthName}</p>
           <h2 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[0.98]">{t("pick")}</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">{t("hint")}</p>
         </div>
@@ -61,12 +61,12 @@ export default async function HoroscopePage({ params }: { params: Promise<{ loca
                 <Link href={`/horoscope/${s}`} className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-[#0F0C16] text-[#F3ECE0] transition duration-500 hover:-translate-y-1 hover:border-gold ${mine === s ? "border-gold" : "border-hairline"}`}>
                   <span className="relative block aspect-square overflow-hidden">
                     {em ? <Image src={em} alt="" fill sizes="(min-width:1280px) 16vw, (min-width:640px) 33vw, 50vw" className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105" /> : <Icon name={ZODIAC_ICONS[s]} className="absolute inset-0 m-auto h-12 w-12 text-gold" />}
-                    {mine === s && <span className="absolute top-2 left-2 rounded-full bg-gold px-2.5 py-1 text-[9px] tracking-[0.2em] text-[#0C0B0D] uppercase">{t("mine")}</span>}
+                    {mine === s && <span className="absolute top-2 left-2 rounded-full bg-gold px-2.5 py-1 text-[11px] tracking-[0.11em] text-[#0C0B0D] uppercase">{t("mine")}</span>}
                   </span>
                   <span className="flex flex-1 flex-col p-4">
                     <span className="flex items-center gap-2 font-display text-xl leading-tight"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4 shrink-0 text-gold" /> <span className="min-w-0 truncate">{signs[s]}</span></span>
                     <span className="mt-2 line-clamp-3 text-[12px] leading-snug text-white/65">{t("house", { n, theme: t(`houses.${n}` as "houses.1") })}</span>
-                    <span className="mt-auto pt-3 text-[10px] tracking-[0.22em] text-gold uppercase">{t("cardLead")} →</span>
+                    <span className="mt-auto pt-3 text-[11px] tracking-[0.18em] text-gold uppercase">{t("cardLead")} →</span>
                   </span>
                 </Link>
               </li>

@@ -14,6 +14,7 @@ import { Moon3D } from "@/components/sky/Moon3D";
 import { VenusAtlas } from "@/components/sky/VenusAtlas";
 import { LabStrip } from "@/components/lab/LabStrip";
 import { PlanetaryHour } from "@/components/astrology/PlanetaryHour";
+import { hourLore } from "@/lib/brain/three-read";
 import { HubTiles } from "@/components/ui/HubTiles";
 import { SeasonWheel } from "@/components/astrology/SeasonWheel";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
@@ -174,7 +175,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                 <MoonDisc angle={sky.moon.angle} />
               )}
               <div>
-                <p className="text-[10px] tracking-[0.28em] text-muted uppercase">{t("moonTitle")}</p>
+                <p className="text-[11px] tracking-[0.22em] text-muted uppercase">{t("moonTitle")}</p>
                 <p className="mt-2 font-display text-3xl leading-tight">{phases[sky.moon.step]}</p>
                 <p className="mt-1 font-mono text-xs text-muted">{t("moonLit", { n: Math.round(sky.moon.illumination * 100) })}</p>
               </div>
@@ -196,13 +197,13 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                     <SignGlyph sign={p.sign} large className="h-8 w-8 text-gold" />
                   </Link>
                 </div>
-                <p className="mt-4 text-[10px] tracking-[0.28em] text-muted uppercase sm:mt-6">{t(`bodies.${p.body}`)}</p>
+                <p className="mt-4 text-[11px] tracking-[0.22em] text-muted uppercase sm:mt-6">{t(`bodies.${p.body}`)}</p>
                 <p className="mt-1 font-display text-2xl leading-tight">
                   {signs[p.sign]} <span className="font-mono text-sm text-muted">{p.degree}°{String(p.minutes).padStart(2, "0")}′</span>
                 </p>
-                {p.retro && <p className="mt-2 inline-block border border-plum/40 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-plum uppercase dark:border-gold/40 dark:text-gold">℞ {t("retro")}</p>}
+                {p.retro && <p className="mt-2 inline-block border border-plum/40 px-2 py-0.5 font-mono text-[11px] tracking-[0.13em] text-plum uppercase dark:border-gold/40 dark:text-gold">℞ {t("retro")}</p>}
                 <p className="mt-2 text-sm leading-relaxed text-muted sm:mt-4">{t(`rules.${p.body}`)}</p>
-                <Link href={`/astrology/planets/${p.body.toLowerCase()}`} className="mt-4 inline-flex min-h-9 items-center gap-1 text-[10px] tracking-[0.22em] uppercase underline-offset-4 hover:text-gold hover:underline">{tpl("open")} →</Link>
+                <Link href={`/astrology/planets/${p.body.toLowerCase()}`} className="mt-4 inline-flex min-h-9 items-center gap-1 text-[11px] tracking-[0.18em] uppercase underline-offset-4 hover:text-gold hover:underline">{tpl("open")} →</Link>
               </li>
             ))}
             <li className="flex flex-col bg-[#0C0B0D] p-6 text-[#EDE6DA] col-span-full">
@@ -210,7 +211,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                 <Orbits className="opacity-90" aspect="aspect-square" interactive names={bodyNames} labels={{ open: t("sky3d.open"), close: t("sky3d.close"), hint: t("sky3d.hint"), speed: t("sky3d.speed") }} />
                 {/* Under / beside the 3D sky: what the sky is doing now, so the tile is never an empty black box. */}
                 <div className="space-y-4 text-sm leading-relaxed">
-                  <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{t("sky3d.nowTitle")}</p>
+                  <p className="text-[11px] tracking-[0.22em] text-[#C6A15B] uppercase">{t("sky3d.nowTitle")}</p>
                   {(() => {
                     const retro = sky.planets.filter((p) => p.retro).map((p) => t(`bodies.${p.body}`));
                     const venus = sky.planets.find((p) => p.body === "Venus");
@@ -225,7 +226,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                       </>
                     );
                   })()}
-                  <Link href="/astrology/planets" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#C6A15B]/50 px-5 text-[10px] tracking-[0.22em] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{t("sky3d.all")} →</Link>
+                  <Link href="/astrology/planets" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#C6A15B]/50 px-5 text-[11px] tracking-[0.18em] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{t("sky3d.all")} →</Link>
                 </div>
               </div>
             </li>
@@ -266,7 +267,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
       {/* ——— Planetary hour ——— */}
       {settings.plus.tools.hour && (
         <section id="hour" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28">
-          <PlanetaryHour />
+          <PlanetaryHour lore={await hourLore(locale)} page={settings.features.planetHours !== false} />
         </section>
       )}
 
@@ -321,7 +322,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
         <div className="min-w-0"><IngressTimeline list={nextSigns} signs={signs} /></div>
         {f.armillary !== false && <div className="mx-auto w-full max-w-[420px] overflow-hidden rounded-[2rem] p-4">
           <Armillary venusLon={venusLon} sunLon={Math.round(eclipticLongitude("Sun", now))} moonLon={Math.round(eclipticLongitude("Moon", now))} />
-          <p className="mt-2 text-center text-[10px] tracking-[0.24em] text-muted uppercase">{tm("sphere")}</p>
+          <p className="mt-2 text-center text-[11px] tracking-[0.19em] text-muted uppercase">{tm("sphere")}</p>
         </div>}
       </section>
 
@@ -352,7 +353,7 @@ export default async function AstrologyPage({ params }: { params: Promise<{ loca
                   <div className="relative aspect-[4/5]" data-reveal="curtain" style={{ ["--rd" as string]: `${(i % 3) * 90}ms` }}>
                     {src && <Image src={src} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" placeholder={ph(src)} className="object-cover opacity-80 transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-[1.06]" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/40 to-transparent" />
-                    <span className="absolute top-5 left-5 font-mono text-[10px] tracking-[0.24em] text-[#EDE6DA]/60">0{i + 1}</span>
+                    <span className="absolute top-5 left-5 font-mono text-[11px] tracking-[0.19em] text-[#EDE6DA]/60">0{i + 1}</span>
                     <span className="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border border-[#EDE6DA]/25 backdrop-blur transition-colors group-hover:border-[#C9A46A] group-hover:text-[#C9A46A]">
                       <Icon name={x.icon} className="h-5 w-5" />
                     </span>

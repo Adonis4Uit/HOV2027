@@ -966,7 +966,8 @@
       "devices": "Moje urządzenia",
       "trash": "Kosz",
       "style": "Mój styl",
-      "colours": "Moje kolory"
+      "colours": "Moje kolory",
+      "privacy": "Moja prywatność"
     },
     "planets": {
       "sun": "Słońce",
@@ -1025,7 +1026,7 @@
         "shipped": "Paczka jest w drodze. Numer przesyłki i link do śledzenia znajdziesz poniżej i w e-mailu.",
         "delivered": "Paczka dotarła. Jeśli coś jest nie tak, napisz do nas: masz 14 dni na zwrot.",
         "cancelled": "Zamówienie anulowane: nic nie zostało pobrane albo pieniądze wróciły do Ciebie.",
-        "refunded": "Zwrot gotowy: pieniądze wracają tą samą drogą, którą zapłaciłaś."
+        "refunded": "Zwrot gotowy: pieniądze wracają tą samą drogą co płatność."
       },
       "pdf": "Podsumowanie PDF",
       "pdfTitle": "Zamówienie",
@@ -2977,7 +2978,7 @@
           },
           {
             "t": "Liczba dnia urodzin",
-            "d": "Dar, z którym się urodziłaś."
+            "d": "Dar, który masz od urodzenia."
           },
           {
             "t": "Trzy lata osobiste",
@@ -3014,7 +3015,7 @@
     ],
     "phaseTips": [
       "Zacznij cicho: jedna nowa rzecz, noszona solo.",
-      "Spróbuj koloru, którego się bałaś.",
+      "Spróbuj koloru, który budził obawy.",
       "Zdecyduj: ostry żakiet, czysta linia.",
       "Dopracuj detale: rąbek, guzik, wyprasowany kołnierz.",
       "Włóż suknię, którą chowasz na wieczory.",
@@ -3606,7 +3607,7 @@
     },
     "setup": {
       "kicker": "Pierwszy krok",
-      "title": "Kiedy się urodziłaś?",
+      "title": "Kiedy masz urodziny?",
       "lead": "Data urodzenia wystarczy, by znaleźć Twoją Wenus i Twoje liczby. Godzinę i miasto dodasz później w profilu, dla Księżyca i ascendentu.",
       "cta": "Odczytaj moje niebo",
       "savedProfile": "Zapisane w Twoim profilu astralnym.",
@@ -3851,7 +3852,7 @@
         "trial": "Dzień próbny",
         "birthday": "Prezent urodzinowy",
         "invited": "Prezent za zaproszenie",
-        "invite": "Zaprosiłaś koleżankę",
+        "invite": "Zaproszenie dla koleżanki",
         "report": "Raport"
       },
       "buy": "Kupujesz",
@@ -5468,7 +5469,7 @@
       "piece": "Rzecz dnia",
       "phaseText": {
         "waxing": "Księżyc rośnie: dodaj — warstwę, biżuterię, kolor.",
-        "full": "Pełnia: wszystko widać. Załóż rzecz, którą trzymałaś na okazję.",
+        "full": "Pełnia: wszystko widać. Załóż rzecz, odłożoną na okazję.",
         "waning": "Księżyc ubywa: zdejmij jedną rzecz przed wyjściem."
       },
       "cardKicker": "Karta couture dnia",
@@ -5762,7 +5763,7 @@
     "errors": {
       "held": "Ktoś właśnie ją zatrzymał.",
       "hold_limit": "Już trzymasz jedną rzecz: zwolnij ją, aby zatrzymać tę.",
-      "hold_again_later": "Trzymałaś lub trzymałeś tę rzecz w ostatnich dniach: teraz kolej innych.",
+      "hold_again_later": "Ta rzecz była już dla Ciebie odłożona w ostatnich dniach: teraz kolej innych.",
       "hold_off": "Zatrzymywanie jest teraz wstrzymane.",
       "unavailable": "Ta rzecz nie jest już dostępna.",
       "already_held": "Już ją trzymasz.",
@@ -6283,7 +6284,13 @@
       "text": "Ta rzecz już znalazła dom. Napiszemy, gdy przyjdzie coś podobnego (ta sama kategoria i rozmiar).",
       "button": "Powiadom mnie",
       "on": "Napiszemy do Ciebie, gdy przyjdzie podobna rzecz.",
-      "off": "Nie powiadamiaj"
+      "off": "Nie powiadamiaj",
+      "guest": "Zostaw adres, a napiszemy raz, gdy przyjdzie coś podobnego. Bez konta i bez newslettera.",
+      "email": "Adres e-mail",
+      "ask": "Dajcie mi znać",
+      "mailed": "Sprawdź skrzynkę: trzeba potwierdzić adres jednym kliknięciem.",
+      "bad": "Ten adres wygląda na niepełny.",
+      "busy": "Na dziś wystarczy próśb z tego miejsca. Spróbuj jutro."
     },
     "story": {
       "kicker": "Historia rzeczy",
@@ -6838,7 +6845,7 @@
         },
         "chapter": {
           "t": "Osiem rozdziałów Wenus",
-          "s": "Urodziłaś się o świcie czy wieczorem?"
+          "s": "Twoje narodziny: o jej świcie czy wieczorem?"
         },
         "goddesses": {
           "t": "Wenus świata",
@@ -6862,7 +6869,7 @@
         },
         "mother": {
           "t": "Wenus Twojej mamy",
-          "s": "Co wzięłaś z jej gustu, a co odrzuciłaś."
+          "s": "Co masz z jej gustu, a czego nie chcesz."
         },
         "work": {
           "t": "Wenus w pracy",
@@ -6971,6 +6978,26 @@
         "secrets": {
           "t": "Sekrety Wenus",
           "s": "Zapach, biżuteria, pogoda, ślub."
+        },
+        "hours": {
+          "t": "Godziny planet",
+          "s": "Do czego nadaje się ta godzina"
+        },
+        "homeNumber": {
+          "t": "Liczba Twojego domu",
+          "s": "Budynek i mieszkanie: jaki klimat i jak je urządzić."
+        },
+        "family": {
+          "t": "Matryca rodziny",
+          "s": "Do sześciu osób: kto daje, a kto dostaje."
+        },
+        "images": {
+          "t": "Wybierz oczami",
+          "s": "Odkryte karty bez nazw: wybierz trzy obrazy."
+        },
+        "answers": {
+          "t": "Moja talia odpowiedzi",
+          "s": "Karty piszesz Ty, a potem je wyciągasz."
         }
       }
     },
@@ -6993,17 +7020,17 @@
         "0": "Zapisz jedną intencję stylu na ten miesiąc",
         "1": "Przejrzyj jedną półkę i zrób miejsce",
         "2": "Wybierz kolor, który chcesz nosić częściej",
-        "3": "Połóż na wierzchu jedną rzecz, której dawno nie nosiłaś/nosiłeś",
+        "3": "Połóż na wierzchu jedną rzecz, która dawno nie wychodziła z domu",
         "4": "Dodaj jedną rzecz do listy życzeń zamiast kupować od razu",
         "5": "Zapal świecę i ubierz się dla siebie, nie dla innych"
       },
       "fullItems": {
-        "0": "Wyjmij trzy rzeczy, których nie nosiłaś/nosiłeś od roku",
+        "0": "Wyjmij trzy rzeczy, które od roku wiszą bez ruchu",
         "1": "Zdecyduj: oddać, sprzedać (wymiana w House of Venus) czy naprawić",
         "2": "Wypierz lub przewietrz to, co zostaje",
         "3": "Zrób zdjęcie ulubionej stylizacji tego miesiąca",
         "4": "Podziękuj jednej rzeczy, która z Tobą odchodzi",
-        "5": "Zapisz, czego się nauczyłaś/nauczyłeś o swoim stylu"
+        "5": "Zapisz, co już wiesz o swoim stylu"
       }
     },
     "diary": {
@@ -7554,7 +7581,7 @@
       "9": {
         "light": "Głębia, mądrość, samotność, która uczy.",
         "shadow": "Izolacja i chłód.",
-        "advice": "Znajdź czas dla siebie, potem dziel się tym, co odkryłaś."
+        "advice": "Znajdź czas dla siebie, potem dziel się swoim odkryciem."
       },
       "10": {
         "light": "Szczęście, przepływ, zmiana.",
@@ -7986,7 +8013,7 @@
     "isDateText": "Z tej daty można obliczyć całą matrycę przeznaczenia.",
     "matrix": "Matryca tej daty",
     "cardOf": "Karta liczby {n}",
-    "cardWhy": "Każda liczba sprowadza się do jednej energii od 1 do 22, czyli jednej karty Tarota Wenus. To nie jest Twoja osobista karta: to karta liczby, którą wpisałaś.",
+    "cardWhy": "Każda liczba sprowadza się do jednej energii od 1 do 22, czyli jednej karty Tarota Wenus. To nie jest Twoja osobista karta: to karta wpisanej liczby.",
     "emptyTitle": "Wpisz liczbę, która za Tobą chodzi",
     "emptyText": "Godzina, data, numer domu, cena: zobaczysz jej kartę (energię 1–22), liczbę korzenia i znaczenie każdej cyfry.",
     "yourCard": "Twoja osobista karta jest w Matrycy Przeznaczenia"
@@ -9005,25 +9032,54 @@
     }
   },
   "PlanetHour": {
-    "kicker": "Godzina planetarna",
-    "dayOf": "dzień: {planet}",
-    "hourOf": "Godzina: {planet}",
+    "hourOf": {
+      "Sun": "Godzina Słońca",
+      "Moon": "Godzina Księżyca",
+      "Mercury": "Godzina Merkurego",
+      "Venus": "Godzina Wenus",
+      "Mars": "Godzina Marsa",
+      "Jupiter": "Godzina Jowisza",
+      "Saturn": "Godzina Saturna"
+    },
     "left": "jeszcze {n} min",
     "useMine": "Użyj mojej lokalizacji",
-    "here": "Twoje miejsce",
+    "here": "Policzone dla miejsca, w którym jesteś.",
     "warsaw": "Liczone dla Warszawy.",
     "shopNow": "Godzina Wenus: do sklepu",
     "today": "24 godziny planetarne dnia",
     "venusHours": "Godziny Wenus jeszcze dziś",
     "note": "Dzień od wschodu do zachodu Słońca i noc do następnego wschodu dzielą się na 12 nierównych godzin; każdą rządzi inna planeta w porządku chaldejskim.",
-    "tip": {
-      "Sun": "Dobra na to, by się pokazać: rozmowa o pracę, zdjęcie, rzecz, która przyciąga światło.",
-      "Moon": "Dobra na dom, odpoczynek i rzeczy miękkie; słuchaj intuicji.",
-      "Mercury": "Dobra na wiadomości, umowy, listy i drobne zakupy z głową.",
-      "Venus": "Godzina Wenus: piękno, miłość i zakupy. To najlepsza chwila, by wybrać coś dla siebie.",
-      "Mars": "Dobra na sport, odwagę i szybkie decyzje; uważaj na kłótnie.",
-      "Jupiter": "Dobra na prośby, naukę, podróże i duże plany.",
-      "Saturn": "Dobra na porządki, pracę w skupieniu i rzeczy na lata."
+    "metaTitle": "Godziny planetarne: co robić właśnie teraz",
+    "metaDescription": "Która planeta rządzi tą godziną, do czego się nadaje i kiedy przyjdzie następna godzina Wenus. Liczone od dzisiejszego wschodu i zachodu Słońca.",
+    "title": "Godziny planet",
+    "good": "Do czego się nadaje",
+    "style": "Co założyć",
+    "leave": "Co zostawić na później",
+    "noPlace": "Nie wiemy, gdzie jesteś, więc zostajemy przy Warszawie.",
+    "pole": "Słońce dziś tu nie wschodzi albo nie zachodzi, dlatego godzin planet nie da się policzyć.",
+    "rightNow": "teraz",
+    "wantT": "Co chcesz zrobić?",
+    "then": "Potem:",
+    "day": "Od wschodu Słońca",
+    "night": "Od zachodu Słońca",
+    "openPage": "Do czego nadaje się każda godzina",
+    "dayIs": {
+      "Sun": "Dziś jest dzień Słońca.",
+      "Moon": "Dziś jest dzień Księżyca.",
+      "Mercury": "Dziś jest dzień Merkurego.",
+      "Venus": "Dziś jest dzień Wenus.",
+      "Mars": "Dziś jest dzień Marsa.",
+      "Jupiter": "Dziś jest dzień Jowisza.",
+      "Saturn": "Dziś jest dzień Saturna."
+    },
+    "want": {
+      "Venus": "Wybrać coś pięknego, pogodzić się",
+      "Sun": "Pokazać się, poprosić o pracę",
+      "Moon": "Odpocząć, zostać w domu",
+      "Mercury": "Napisać, podpisać, uczyć się",
+      "Mars": "Ruszyć się, wykonać trudny telefon",
+      "Jupiter": "Poprosić o przysługę, wyjechać",
+      "Saturn": "Zrobić porządek, naprawić"
     }
   },
   "BestDays": {
@@ -9062,8 +9118,8 @@
     "note": "Tradycyjne zasady kalendarza księżycowego, liczone na prawdziwym niebie (południe UTC). Dla rozrywki."
   },
   "Compare": {
-    "title": "Porównaj dwie rzeczy",
-    "lead": "Wybierz dwie rzeczy i zobacz je obok siebie: cena, wymiary, tkanina, stan i znaki Wenus.",
+    "title": "Porównaj dwie lub trzy rzeczy",
+    "lead": "Wybierz rzeczy i zobacz je obok siebie: cena, wymiary, tkanina, stan i znaki Wenus.",
     "choose": "Wybierz rzecz…",
     "go": "Porównaj",
     "empty": "Wybierz rzecz z listy powyżej.",
@@ -9073,7 +9129,14 @@
     "size": "Rozmiar",
     "venus": "Znaki Wenus",
     "compareWith": "Porównaj z inną rzeczą",
-    "back": "Sklep"
+    "back": "Sklep",
+    "third": "Trzecia, jeśli chcesz…",
+    "pickN": "Rzecz {n}",
+    "flaws": "Zaznaczone ślady",
+    "flaws0": "Brak",
+    "flawsN": "{n, plural, one {# zaznaczony na zdjęciu} few {# zaznaczone na zdjęciach} other {# zaznaczonych na zdjęciach}}",
+    "differ": "Tu się różnią",
+    "legend": "Złota kropka oznacza wiersze, w których rzeczy się różnią."
   },
   "Seasons": {
     "kicker": "Pory astrologiczne",
@@ -9737,7 +9800,7 @@
       },
       "venusChapter": {
         "n": "Osiem rozdziałów Wenus",
-        "d": "Urodziłaś się o świcie czy wieczorem?"
+        "d": "Twoje narodziny: o jej świcie czy wieczorem?"
       },
       "goddesses": {
         "n": "Wenus świata",
@@ -9761,7 +9824,7 @@
       },
       "mother": {
         "n": "Wenus Twojej mamy",
-        "d": "Co wzięłaś z jej gustu, a co odrzuciłaś."
+        "d": "Co masz z jej gustu, a czego nie chcesz."
       },
       "work": {
         "n": "Wenus w pracy",
@@ -9858,6 +9921,26 @@
       "secrets": {
         "n": "Sekrety Wenus",
         "d": "Zapach, biżuteria, pogoda, ślub i zakazany kolor."
+      },
+      "hours": {
+        "n": "Godziny planet",
+        "d": "Do czego nadaje się ta godzina"
+      },
+      "homeNumber": {
+        "n": "Liczba Twojego domu",
+        "d": "Budynek i mieszkanie: jaki klimat i jak je urządzić."
+      },
+      "familyMatrix": {
+        "n": "Matryca rodziny",
+        "d": "Do sześciu osób: kto daje, a kto dostaje."
+      },
+      "imageSpread": {
+        "n": "Wybierz oczami",
+        "d": "Odkryte karty bez nazw: wybierz trzy obrazy."
+      },
+      "answerDeck": {
+        "n": "Moja talia odpowiedzi",
+        "d": "Karty piszesz Ty, a potem je wyciągasz."
       }
     },
     "next": "Co dalej"
@@ -11480,7 +11563,7 @@
       "5": "Wiatr się zmienia i ty razem z nim. Podróże, przeprowadzki, spotkania: uczysz się, ruszając z miejsca.",
       "6": "Szczyt Wenus. Miłość, rodzina, piękno: dbasz o innych, a dom staje się twoim najlepszym dziełem.",
       "7": "Cichsza ścieżka. Uczysz się, szukasz, wybierasz samotność, która nie jest pustką. Tu rodzi się twoja mądrość.",
-      "8": "Widok z góry. Praca, pieniądze, odpowiedzialność: zbierasz to, co zbudowałaś, i uczysz się tym kierować.",
+      "8": "Widok z góry. Praca, pieniądze, odpowiedzialność: zbierasz owoce swojej pracy, i uczysz się tym kierować.",
       "9": "Szczyt, z którego się dzieli. Coś się domyka, serce się otwiera, a to, co wiesz, przechodzi na innych."
     },
     "trial": {
@@ -11933,7 +12016,7 @@
       },
       "8": {
         "t": "Zbiory",
-        "d": "Praca i pieniądze oddają to, co włożyłaś. Ubierz się na stanowisko, które chcesz."
+        "d": "Praca i pieniądze oddają włożony wysiłek. Ubierz się na stanowisko, które chcesz."
       },
       "9": {
         "t": "Zamknięcie",
@@ -12611,7 +12694,7 @@
       "Ciepło na szaro na dworze. Dobrze wygląda przy twarzy.",
       "Spokój z charakterem. Z czernią i złotem na wieczór, z ecru w dzień.",
       "Kiedy masz ważną rozmowę. Budzi zaufanie i nie krzyczy.",
-      "Kolor wyobraźni. Dziś możesz połączyć dwie rzeczy, których nigdy nie łączyłaś.",
+      "Kolor wyobraźni. Dziś możesz połączyć dwie rzeczy, które nigdy się nie spotkały.",
       "Czysta kartka. Niech dziś mówi tkanina, nie kolor.",
       "Linia zamiast koloru. Zadbaj o krój i jeden błysk metalu."
     ]
@@ -13449,7 +13532,7 @@
   },
   "Closet": {
     "title": "Moja szafa",
-    "lead": "Twoje ubrania w jednym miejscu: co założyć dziś, kiedy je nosiłaś i jak o nie dbać. Widzisz je tylko Ty.",
+    "lead": "Twoje ubrania w jednym miejscu: co założyć dziś, kiedy były noszone i jak o nie dbać. Widzisz je tylko Ty.",
     "tabs": {
       "today": "Dziś",
       "all": "Szafa",
@@ -14179,7 +14262,8 @@
       "earth": "Uspokaja się. Widać, że można na Tobie polegać.",
       "air": "Zaczyna mówić. Przy Tobie rozmowa rusza sama.",
       "water": "Czuje Cię. Ludzie wiedzą, jak się masz, zanim to powiesz."
-    }
+    },
+    "wearFirst": "Co zakładasz najpierw"
   },
   "Rising": {
     "aries": {
@@ -14189,7 +14273,8 @@
       "hair": "Krótkie albo odgarnięte z twarzy: czoło to Twój atut.",
       "face": "Mocne brwi i czerwone usta. Pięć minut, nie więcej.",
       "entry": "Idź odrobinę wolniej, niż masz ochotę: resztę zrobi marynarka.",
-      "trap": "Za dużo warstw: gubią linię i spowalniają."
+      "trap": "Za dużo warstw: gubią linię i spowalniają.",
+      "first": "Marynarkę. Kiedy ją wybierzesz, reszta ustawi się sama; buty na końcu, już przy drzwiach."
     },
     "taurus": {
       "seen": "Robisz wrażenie osoby spokojnej, solidnej, która się nie spieszy. Chce się usiąść obok.",
@@ -14198,7 +14283,8 @@
       "hair": "Gęste, lśniące, z naturalną falą; na tyle długie, by dotykały ramion.",
       "face": "Zadbana skóra i ciepłe policzki. Szyję też widać: krem i odrobina blasku.",
       "entry": "Pozwól czegoś dotknąć: piękna tkanina zaprasza, żeby podejść bliżej.",
-      "trap": "Materiały, które gryzą albo cisną: od razu widać, że Ci niewygodnie."
+      "trap": "Materiały, które gryzą albo cisną: od razu widać, że Ci niewygodnie.",
+      "first": "To, co dotyka skóry. Jeśli sweter jest miękki, dzień zaczyna się dobrze, a płaszcz może poczekać."
     },
     "gemini": {
       "seen": "Młodo w każdym wieku: bystre oczy i dłonie, które opowiadają.",
@@ -14207,7 +14293,8 @@
       "hair": "Cięcie, które się rusza: bob, grzywka, dwie fryzury jednego dnia.",
       "face": "Najpierw oczy: cienka kreska, rzęsy, lekki błyszczyk.",
       "entry": "Włóż jeden szczegół, o który ktoś zapyta: broszkę, skarpetkę, dziwny pierścionek.",
-      "trap": "Strój cały taki sam: gasi Cię, zanim coś powiesz."
+      "trap": "Strój cały taki sam: gasi Cię, zanim coś powiesz.",
+      "first": "Buty. Dzięki nim wiesz, ile będziesz chodzić i kogo spotkasz; górę i tak zmienisz dwa razy."
     },
     "cancer": {
       "seen": "Przy Tobie ludzie się rozluźniają. Twarz zmienia się z nastrojem i to widać.",
@@ -14216,7 +14303,8 @@
       "hair": "Miękkie, długie, upięte luźno, z kilkoma wolnymi pasmami.",
       "face": "Skóra jak masa perłowa, jasny cień, naturalnie różowe usta.",
       "entry": "Wejdź i najpierw przywitaj jedną osobę: reszta sali pójdzie za Tobą.",
-      "trap": "Ubieranie się tak, żeby zniknąć, gdy jest gorzej: wystarczy jasny kolor przy twarzy."
+      "trap": "Ubieranie się tak, żeby zniknąć, gdy jest gorzej: wystarczy jasny kolor przy twarzy.",
+      "first": "Rodzinną biżuterię. Jest mała, ale z nią zabierasz ze sobą kawałek domu."
     },
     "leo": {
       "seen": "Widać Cię nawet w kącie. Postawa wchodzi pierwsza.",
@@ -14225,7 +14313,8 @@
       "hair": "Twoja korona: objętość, blask, uniesione u nasady. Nigdy płaskie.",
       "face": "Światło na kościach policzkowych, brąz, czyste spojrzenie.",
       "entry": "Zatrzymaj się na sekundę w drzwiach. To nie próżność: inni mają czas spojrzeć.",
-      "trap": "Trzy mocne rzeczy naraz: jedna króluje, reszta to dwór."
+      "trap": "Trzy mocne rzeczy naraz: jedna króluje, reszta to dwór.",
+      "first": "Kolczyki, jeszcze przed sukienką. Lustro odpowiada i cała reszta się dostosowuje."
     },
     "virgo": {
       "seen": "Porządnie nawet po podróży. Ludzie ufają Ci po minucie.",
@@ -14234,7 +14323,8 @@
       "hair": "Czyste i zadbane: równy przedziałek, niski kok, często odświeżane cięcie.",
       "face": "Prawdziwa skóra, ułożone brwi, różowy beż na ustach.",
       "entry": "Szczegóły mówią: wypastowane buty, zadbane paznokcie, ani jednego kłaczka.",
-      "trap": "Czekanie z wyjściem, aż będzie idealnie. Zostaw jedną rzecz nie na miejscu."
+      "trap": "Czekanie z wyjściem, aż będzie idealnie. Zostaw jedną rzecz nie na miejscu.",
+      "first": "Koszulę, wyprasowaną wieczorem. Porządny kołnierzyk jest wart więcej niż trzy dodatki."
     },
     "libra": {
       "seen": "Życzliwie i elegancko, jakby bez wysiłku. Ludzie sami Ci się zwierzają.",
@@ -14243,7 +14333,8 @@
       "hair": "Łagodna fala, taka sama po obu stronach, albo niski lśniący węzeł.",
       "face": "Zaróżowione policzki, usta jak płatek, wszystko w równowadze.",
       "entry": "Uśmiechnij się, zanim coś powiesz, i miej wolne ręce: to Twoje zaproszenie.",
-      "trap": "Pytanie wszystkich, czy jest dobrze. Wybierz w dziesięć minut i wychodź."
+      "trap": "Pytanie wszystkich, czy jest dobrze. Wybierz w dziesięć minut i wychodź.",
+      "first": "Kolor. Wybierz ten przy twarzy i poszukaj drugiego, który mu odpowie; krój przyjdzie później."
     },
     "scorpio": {
       "seen": "Mówisz mało, a pamięta się Ciebie długo. Spojrzenie robi połowę pracy.",
@@ -14252,7 +14343,8 @@
       "hair": "Gładkie, o ciemnym połysku, albo przedziałek z boku, który ledwie zasłania oko.",
       "face": "Przydymione oczy albo śliwkowe usta: jedno z dwojga.",
       "entry": "Zostań w płaszczu jeszcze minutę: tajemnica Ci służy.",
-      "trap": "Zakrywanie wszystkiego: nadgarstek albo obojczyk wystarczy, by strój oddychał."
+      "trap": "Zakrywanie wszystkiego: nadgarstek albo obojczyk wystarczy, by strój oddychał.",
+      "first": "Bieliznę, nawet jeśli nikt jej nie zobaczy. Ty wiesz, i widać to po tym, jak wchodzisz."
     },
     "sagittarius": {
       "seen": "Jak po powrocie z pięknego miejsca. Wnosisz dobry humor i trochę wiatru.",
@@ -14261,7 +14353,8 @@
       "hair": "Długie i falujące albo w sekundę związane wysoko. Lekki nieład jest w porządku.",
       "face": "Skóra muśnięta słońcem, wysoko nałożony róż, nawilżone usta i już.",
       "entry": "Opowiedz, skąd masz jedną z rzeczy na sobie: to Twoja wizytówka.",
-      "trap": "Wszystkie podróże naraz: jedna pamiątka wystarczy."
+      "trap": "Wszystkie podróże naraz: jedna pamiątka wystarczy.",
+      "first": "Kozaki. Najpierw decydujesz, czy dziś idziesz daleko, potem myślisz, co do nich."
     },
     "capricorn": {
       "seen": "Poważnie i kompetentnie, a z latami coraz młodziej.",
@@ -14270,7 +14363,8 @@
       "hair": "Ostre cięcie, niski węzeł, siwizna noszona z dumą.",
       "face": "Czysty kontur, zarysowany policzek, matowa szminka w kolorze cegły.",
       "entry": "Jeden piękny płaszcz jest wart więcej niż dziesięć sukienek: widać go najpierw.",
-      "trap": "Szarość jak zbroja: jedna ciepła nuta i ludzie się uśmiechają."
+      "trap": "Szarość jak zbroja: jedna ciepła nuta i ludzie się uśmiechają.",
+      "first": "Spodnie, które dobrze leżą. Uniosą wszystko: wystarczy prosty sweter, a zegarek domyka całość."
     },
     "aquarius": {
       "seen": "Inaczej niż wszyscy i bez cienia zmartwienia z tego powodu.",
@@ -14279,7 +14373,8 @@
       "hair": "Kolor albo cięcie nie z tej bajki; krótko z jednej strony, prosto z drugiej.",
       "face": "Naga skóra i jeden niespodziewany akcent: błękit, srebro, jasne rzęsy.",
       "entry": "Noś dziwną rzecz tak, jakby była zwyczajna: na tym polega sekret.",
-      "trap": "Dziwność dla zasady: jeśli naprawdę Ci się nie podoba, to widać."
+      "trap": "Dziwność dla zasady: jeśli naprawdę Ci się nie podoba, to widać.",
+      "first": "Dziwny przedmiot. Zacznij od niego i ubierz całą resztę prosto: wtedy to wybór, a nie przebranie."
     },
     "pisces": {
       "seen": "Jak ze snu: łagodnie, trochę gdzie indziej, trudno to opisać.",
@@ -14288,7 +14383,8 @@
       "hair": "Morskie fale, długie, jakby wilgotne, z ukrytym warkoczykiem.",
       "face": "Lśniące powieki, odcienie fioletu i morskiej zieleni, miękkie krawędzie.",
       "entry": "Zapach wchodzi przed Tobą: wybierz go uważnie i użyj odrobinę.",
-      "trap": "Gubienie się w zbyt dużych rozmiarach: pasek przywraca Cię tutaj."
+      "trap": "Gubienie się w zbyt dużych rozmiarach: pasek przywraca Cię tutaj.",
+      "first": "Zapach. Jedna mgiełka, przed ubraniem: potem wybierasz tkaninę, która jest do niego podobna."
     }
   },
   "MidSky": {
@@ -16133,7 +16229,7 @@
       },
       "talent": {
         "a": "Co przychodzi Ci tak łatwo, że nie nazywasz tego talentem?",
-        "b": "Co robiłaś w wieku dziesięciu lat, a dziś już nie robisz?"
+        "b": "Co sprawiało Ci radość w wieku dziesięciu lat, a dziś już tego nie robisz?"
       },
       "material": {
         "a": "Który zakup cieszył Cię długo? A który tylko jeden dzień?",
@@ -16275,7 +16371,7 @@
   },
   "MoonIn": {
     "metaTitle": "Twój Księżyc: ukojenie, dom i ubrania, które uspokajają",
-    "metaDescription": "W jakim znaku był Księżyc, kiedy przyszłaś na świat, i co naprawdę cię uspokaja: dom, tkaniny, wieczór, trudne dni. Dwanaście stron, po jednej dla każdego Księżyca.",
+    "metaDescription": "W jakim znaku był Księżyc, w chwili Twoich narodzin, i co naprawdę cię uspokaja: dom, tkaniny, wieczór, trudne dni. Dwanaście stron, po jednej dla każdego Księżyca.",
     "title": "Twój Księżyc",
     "lead": "Wenus mówi, co ci się podoba. Księżyc mówi, co cię uspokaja: dom, tkanina na skórze, wieczór po trudnym dniu.",
     "go": "Znajdź mój Księżyc",
@@ -16352,9 +16448,9 @@
       "virgo": {
         "calm": "Porządek. Ułożona szuflada, skończona lista, ręce zajęte czymś pożytecznym.",
         "home": "Wolne blaty, podpisane słoiki, biała pościel. W prostym domu śpisz lepiej niż w bogatym.",
-        "wear": "Czysta bawełna, wyprasowana koszula, buty, o które sama zadbałaś. Uspokaja cię, że wszystko jest na miejscu, nawet podwinięcie.",
+        "wear": "Czysta bawełna, wyprasowana koszula, buty, świeżo wyczyszczone. Uspokaja cię, że wszystko jest na miejscu, nawet podwinięcie.",
         "night": "Przygotuj ubranie na jutro: głowa przestaje robić listy.",
-        "storm": "Robisz się krytyczna, najpierw wobec siebie. Zapytaj, co powiedziałabyś przyjaciółce.",
+        "storm": "Robisz się krytyczna, najpierw wobec siebie. Zapytaj, co usłyszałaby od Ciebie przyjaciółka.",
         "gift": "Praktyczna pomoc, dana bez proszenia."
       },
       "libra": {
@@ -16447,7 +16543,7 @@
     "stage": {
       "1": "Czego naprawdę chcę, teraz, gdy wybieram sama? Pożyczona praca, dom i miłości zaczynają uwierać.",
       "2": "Co zostawiam, a co puszczam? Znów robi się lżej: mniej obowiązków, więcej własnego czasu.",
-      "3": "Co opowiem? To, co zbudowałaś, staje się darem dla tych, którzy przyjdą później."
+      "3": "Co opowiem? Twoje dzieło staje się darem dla tych, którzy przyjdą później."
     },
     "state": {
       "past": "Już za tobą",
@@ -16466,7 +16562,7 @@
       "gemini": "Rok zestawień: warstwy, drobne wzory, dwa style jednego dnia. Pożyczaj i wymieniaj.",
       "cancer": "Rok wspomnień: rodzinne ubrania, dzianiny, wszystko, co ma już historię.",
       "leo": "Rok głównej roli: jedna rzecz, którą widać, złoto, ciepły kolor przy twarzy.",
-      "virgo": "Rok precyzji: porządkujesz szafę, oddajesz do poprawki, wreszcie nosisz to, co już miałaś.",
+      "virgo": "Rok precyzji: porządkujesz szafę, oddajesz do poprawki, wreszcie nosisz to, co już masz.",
       "libra": "Rok równowagi: proporcje, odcienie, które się zgadzają, dobre ubieranie się we dwoje.",
       "scorpio": "Rok głębi: mniej rzeczy, ale mocniejszych, czerń, bordo, zapach, który zostaje.",
       "sagittarius": "Rok podróży: tkaniny z daleka, wygodne kozaki, kapelusz, którego byś nie założyła.",
@@ -16594,7 +16690,7 @@
       "libra": "Ubierz się dla siebie w dzień, w którym nikogo nie widzisz.",
       "scorpio": "Powiedz jedną prawdziwą rzecz jednej osobie.",
       "sagittarius": "Pojedź gdzieś blisko, nie wiedząc dokładnie po co.",
-      "capricorn": "Zapisz to, co już zrobiłaś. Przeczytaj pod koniec miesiąca.",
+      "capricorn": "Zapisz to, co masz już za sobą. Przeczytaj pod koniec miesiąca.",
       "aquarius": "Przynieś dziwny pomysł. Zwykle właśnie na niego grupa czekała.",
       "pisces": "Zanim pomożesz, zapytaj, jak ty się czujesz. Potem pomagaj."
     }
@@ -16770,7 +16866,7 @@
       "gemini": "Rozumie więcej słów, niż pokazuje. Nudzi się przy jednej zabawce, więc trzymaj trzy.",
       "cancer": "Chodzi za Tobą do łazienki i nie widzi w tym nic dziwnego. Dom to Ty.",
       "leo": "Wie, z której strony wygląda lepiej. Lubi, gdy mówi się o nim przy gościach.",
-      "virgo": "Myje się o stałej porze i zauważy, że zmieniłaś karmę. Zmiany wprowadzaj powoli.",
+      "virgo": "Myje się o stałej porze i zauważy zmianę karmy. Zmiany wprowadzaj powoli.",
       "libra": "Nie znosi kłótni w domu: staje pośrodku. Uwielbia towarzystwo i ładne poduszki.",
       "scorpio": "Patrzy tak, jakby znał sekret. Kocha jedną osobę naprawdę, resztę toleruje.",
       "sagittarius": "Każde otwarte drzwi to zaproszenie. Potrzebuje nowych tras i zapachów.",
@@ -17244,7 +17340,7 @@
       "backTxt": {
         "soft": "Planeta wraca o krok i Ty też możesz. Poprawianie to także droga naprzód.",
         "direct": "Wróć do tego, co zostało niedokończone. Nowe rzeczy poczekają.",
-        "wry": "Planeta zapomniała czegoś i wraca. Sprawdź przy okazji, czego Ty zapomniałaś."
+        "wry": "Planeta zapomniała czegoś i wraca. Sprawdź przy okazji, co Tobie umknęło."
       },
       "retroTxt": {
         "soft": "Możesz zwolnić bez poczucia winy. Przeczytaj jeszcze raz, odpocznij, napraw jedną rzecz.",
@@ -17444,11 +17540,11 @@
       },
       "20": {
         "soft": "Coś w Tobie budzi się na nowo. Przywitaj to spokojnie.",
-        "direct": "Wróć do sprawy, którą odłożyłaś. Teraz jest gotowa.",
+        "direct": "Wróć do sprawy, która czeka na półce. Teraz jest gotowa.",
         "wry": "Płaszcz babci ma więcej stylu niż cała galeria handlowa. I kieszenie."
       },
       "21": {
-        "soft": "Popatrz, ile już zrobiłaś. Dziś możesz być z tego dumna.",
+        "soft": "Popatrz, ile już za Tobą. Dziś masz prawo do dumy.",
         "direct": "Zamknij jeden temat do końca. Potem świętuj.",
         "wry": "Szafa pełna i wreszcie jest co założyć. Zapisz tę datę."
       },
@@ -17581,14 +17677,16 @@
       "piece": "Rzeczy",
       "article": "Artykuły",
       "card": "Karty i odczyty",
-      "look": "Stylizacje"
+      "look": "Stylizacje",
+      "note": "Notatki"
     },
     "one": {
       "piece": "Rzecz",
       "article": "Artykuł",
       "card": "Karta",
       "reading": "Odczyt",
-      "look": "Stylizacja"
+      "look": "Stylizacja",
+      "note": "Notatka"
     },
     "all": "Wszystko",
     "search": "Szukaj w zapisanych",
@@ -17761,7 +17859,7 @@
       "hand": "Wypierz całość ręcznie w zimnej wodzie, w płynie do jedwabiu i wełny. Bez wykręcania. Tak nie zostanie zaciek.",
       "soak": "Namocz całość w zimnej wodzie z płynem do jedwabiu i wełny, najwyżej godzinę. Wymień wodę, gdy zżółknie.",
       "check": "Wysusz na powietrzu i obejrzyj w dziennym świetle. Jeśli coś jeszcze widać, zacznij od nowa przed żelazkiem i suszarką.",
-      "pro": "Zanieś do pralni w ciągu dwóch dni. Pokaż miejsce i powiedz, co to za plama i czego już próbowałaś.",
+      "pro": "Zanieś do pralni w ciągu dwóch dni. Pokaż miejsce i powiedz, co to za plama i co już było robione.",
       "damp": "Przetrzyj ledwo wilgotną ściereczką i od razu wytrzyj do sucha.",
       "cream": "Gdy skóra wyschnie, wetrzyj cienką warstwę kremu do skóry. Zamszu nie kremuj, tylko wyszczotkuj.",
       "proLeather": "Jeśli ślad został, idź do pracowni, która czyści skóry. Domowe odplamiacze zabierają kolor.",
@@ -17823,18 +17921,18 @@
     "ring": "Koło dwunastu domów"
   },
   "Chapter": {
-    "metaTitle": "Osiem rozdziałów Wenus: w którym się urodziłaś",
+    "metaTitle": "Osiem rozdziałów Wenus: który jest Twój",
     "metaDescription": "Wenus krąży dziewiętnaście miesięcy: znika, wraca jako gwiazda poranna, znika i wraca wieczorem. Sprawdź rozdział swoich urodzin i ten dzisiejszy.",
-    "title": "W którym rozdziale Wenus się urodziłaś",
+    "title": "Twój rozdział Wenus",
     "lead": "Obieg Wenus trwa dziewiętnaście miesięcy: znika, wraca o świcie, znowu znika i wraca wieczorem. To osiem rozdziałów, a jeden z nich jest Twój.",
     "go": "Znajdź mój rozdział",
-    "yours": "Urodziłaś się w rozdziale {n}",
+    "yours": "Twój rozdział to {n}",
     "todayT": "Dzisiaj",
     "today": "Wenus jest w rozdziale {n}, do {date}.",
     "same": "Wenus jest w Twoim rozdziale właśnie teraz, do {date}. Te tygodnie znasz od urodzenia.",
     "back": "Twój rozdział wraca od {from} do {to}.",
     "skyT": "Co widać na niebie",
-    "bornT": "Jeśli się w nim urodziłaś",
+    "bornT": "Jeśli jest Twój",
     "styleT": "Jak się ubiera",
     "nowT": "Kiedy trwa, dla wszystkich",
     "orbit": "Obieg Wenus wokół Słońca widziany z Ziemi. Dotknij rozdziału.",
@@ -17879,7 +17977,7 @@
         "sky": "Co rano trochę niżej, aż zniknie w blasku Słońca.",
         "born": "Jesteś wierna i cierpliwa. Pytasz, co ma sens, i zostajesz przy tym, co je ma.",
         "style": "Rzeczy, które znasz od lat: dobry płaszcz, miękka torba, sweter naprawiony dwa razy.",
-        "now": "Wybieraj mniej i lepiej. Kończ to, co zaczęłaś o świcie."
+        "now": "Wybieraj mniej i lepiej. Kończ to, co zaczęło się o świcie."
       },
       "5": {
         "name": "Za Słońcem",
@@ -17893,7 +17991,7 @@
         "sky": "Pojawia się po zachodzie, nisko na zachodzie, na kilka minut. Potem coraz dłużej.",
         "born": "Lubisz poznawać ludzi powoli. Miłość zaczyna się u Ciebie od rozmowy i od stołu.",
         "style": "Zmierzch: śliwka, granat, kolczyki, które łapią światło świec.",
-        "now": "Dzwoń do ludzi, zapraszaj, wracaj do miejsc, które lubiłaś."
+        "now": "Dzwoń do ludzi, zapraszaj, wracaj do miejsc, które lubisz."
       },
       "7": {
         "name": "Gwiazda wieczorna",
@@ -17906,7 +18004,7 @@
         "name": "Zejście",
         "sky": "Jest najjaśniejsza, potem szybko opada i zawraca. Wkrótce zniknie.",
         "born": "Umiesz odchodzić z klasą i widzisz, co ludzie ukrywają. Nic płytkiego Cię nie trzyma.",
-        "style": "Zdejmij jedną ozdobę przed wyjściem. Czerń, skóra, rzecz po kimś, kogo kochałaś.",
+        "style": "Zdejmij jedną ozdobę przed wyjściem. Czerń, skóra, rzecz po kimś, kogo kochasz.",
         "now": "Oddaj, sprzedaj, wybacz. Lekka szafa, lekka głowa."
       }
     }
@@ -17933,7 +18031,7 @@
       "Moon": "Lekko w domu i w sercu. Dobry dzień dla bliskich.",
       "Mercury": "Dobre wiadomości, podpisy, egzaminy.",
       "Venus": "Miłość, spotkania, piękne znaleziska.",
-      "Mars": "Masz siłę. Zacznij to, czego się bałaś."
+      "Mars": "Masz siłę. Zacznij to, co budziło lęk."
     },
     "much": "Dużo naraz: uważaj na wydatki i obietnice.",
     "retT": "Powrót Jowisza",
@@ -17962,7 +18060,7 @@
       "7": "Powiedz głośno, czego chcesz od drugiej osoby.",
       "8": "Uporządkuj wspólne pieniądze i dokumenty.",
       "9": "Kup bilet albo złóż papiery. Najpierw data, potem reszta.",
-      "10": "Poproś o to, na co zapracowałaś, na piśmie.",
+      "10": "Poproś o to, co Ci się należy, na piśmie.",
       "11": "Zbierz trzy osoby wokół jednego pomysłu.",
       "12": "Raz w tygodniu wieczór bez telefonu."
     }
@@ -17996,7 +18094,7 @@
       "6": "Rutyna Cię nie męczy i nie pochłania. Robisz swoje i idziesz dalej.",
       "7": "Możesz być z kimś i możesz być sama. Związek nie jest Twoim egzaminem.",
       "8": "Nie szukasz dramatów. Zaufanie przychodzi powoli i zostaje.",
-      "9": "Świat Cię ciekawi, ale nie musisz go gonić. Wierzysz w to, co sprawdziłaś.",
+      "9": "Świat Cię ciekawi, ale nie musisz go gonić. Wierzysz w to, co sprawdzone.",
       "10": "Kariera jest środkiem do życia, nie życiem. Tytuły na drzwiach Cię nie ruszają.",
       "11": "Masz kilka osób, nie tłum. Plany robisz z tymi, którzy zostają.",
       "12": "Śpisz i zapominasz. Dawne sprawy rzadko pukają nocą."
@@ -18020,7 +18118,7 @@
     "metaTitle": "Twoja planeta przewodnia: kto prowadzi Twój horoskop",
     "metaDescription": "Planeta, która rządzi Twoim Ascendentem: jaka jest, w którym domu mieszka i jak Cię ubiera.",
     "title": "Twoja planeta przewodnia",
-    "lead": "Znakiem, który wschodził, gdy się urodziłaś, rządzi jedna planeta. To ona Cię prowadzi. Zobacz, jaka jest, gdzie mieszka i jak Cię ubiera.",
+    "lead": "Znakiem, który wschodził w chwili Twoich narodzin, rządzi jedna planeta. To ona Cię prowadzi. Zobacz, jaka jest, gdzie mieszka i jak Cię ubiera.",
     "go": "Kto mnie prowadzi?",
     "byAsc": "Twój Ascendent jest w znaku {sign}. Prowadzi Cię:",
     "bySun": "Twoje Słońce jest w znaku {sign}. Prowadzi Cię:",
@@ -18505,7 +18603,7 @@
     "name": "Jak ją poznasz?",
     "namePh": "np. zielony płaszcz babci",
     "q": {
-      "worn": "Miałaś ją na sobie w ostatnim roku?",
+      "worn": "Czy w ostatnim roku była na Tobie choć raz?",
       "good": "Jest w dobrym stanie?",
       "love": "Jest jeszcze o Tobie?"
     },
@@ -18539,14 +18637,14 @@
     },
     "rail": "Twoja szafa tego sezonu",
     "railX": "{n, plural, one {# rzecz} few {# rzeczy} other {# rzeczy}}",
-    "empty": "Drążek jest pusty. Zacznij od rzeczy, której nie jesteś pewna.",
+    "empty": "Drążek jest pusty. Zacznij od rzeczy, co do której masz wątpliwości.",
     "next": "Następna rzecz",
     "remove": "Usuń",
     "toHouse": "Zaproponuj je House of Venus",
     "toMend": "Jak naprawiamy i dbamy",
     "toStain": "Pierwsza pomoc na plamy",
     "beforeT": "Poprzednim razem",
-    "before": "Na przód powiesiłaś: {list}. Założyłaś je? Jeśli nie, dziś pożegnaj się bez żalu.",
+    "before": "Na przodzie wisi: {list}. Czy wyszły z domu? Jeśli nie, dziś pożegnaj się bez żalu.",
     "whenT": "Dobre dni na porządki",
     "when": "Od {from} do {to} Księżyc ubywa: to, co wtedy oddajesz, łatwiej puścić.",
     "whenNow": "Księżyc ubywa do {to}: dobry czas, by zacząć od razu.",
@@ -18662,7 +18760,8 @@
       "season": "Rozkład pory roku",
       "number": "Dziennik liczb",
       "transit": "Dziennik tranzytów",
-      "changeover": "Zmiana szafy"
+      "changeover": "Zmiana szafy",
+      "note": "Prywatna notatka"
     },
     "back": "Przywróć",
     "forever": "Usuń na zawsze",
@@ -19087,7 +19186,7 @@
         "arrive": "Cicho, z całusem dla każdego i pytaniem o mamę.",
         "gift": "Coś domowej roboty w słoiku z etykietą.",
         "table": "Zauważasz, kto nic nie mówi, i siadasz obok.",
-        "thanks": "Piszesz, co zapamiętałaś: jedno zdanie, jedno danie."
+        "thanks": "Piszesz, co zostało w pamięci: jedno zdanie, jedno danie."
       },
       "leo": {
         "arrive": "Na końcu, ale wszyscy na Ciebie czekali.",
@@ -19102,7 +19201,7 @@
         "thanks": "Oddajesz umyte pudełko, a w nim ciastka."
       },
       "libra": {
-        "arrive": "W stroju, który pasuje do obrusa, choć go nie widziałaś.",
+        "arrive": "W stroju, który pasuje do obrusa, choć widzisz go pierwszy raz.",
         "gift": "Kwiaty w dwóch kolorach, przewiązane wstążką.",
         "table": "Pilnujesz, żeby nikt się nie pokłócił i każdy zabłysnął.",
         "thanks": "Kartkę pisaną ręcznie, w kopercie."
@@ -19114,7 +19213,7 @@
         "thanks": "Zdradzasz mały sekret: to u Ciebie znak zaufania."
       },
       "sagittarius": {
-        "arrive": "Z walizką albo z kimś, kogo poznałaś po drodze.",
+        "arrive": "Z walizką albo z kimś poznanym po drodze.",
         "gift": "Przyprawę, herbatę albo słodycz z ostatniej podróży.",
         "table": "Opowiadasz tak, że kolacja stygnie.",
         "thanks": "Wysyłasz pocztówkę, nawet z tego samego miasta."
@@ -19140,10 +19239,10 @@
     }
   },
   "MotherVenus": {
-    "metaTitle": "Wenus Twojej mamy: co wzięłaś z jej gustu, a co odrzuciłaś",
+    "metaTitle": "Wenus Twojej mamy: co masz z jej gustu, a czego nie chcesz",
     "metaDescription": "Dwie daty urodzenia, dwie Wenus: wspólne kolory, różne tkaniny i pytanie, które warto jej zadać.",
     "title": "Wenus Twojej mamy",
-    "lead": "Pierwszą szafą, jaką widziałaś, była jej. Sprawdź, co z niej nosisz do dziś, a co zostawiłaś na wieszaku.",
+    "lead": "Pierwsza szafa w Twoim życiu należała do niej. Sprawdź, co z niej nosisz do dziś, a co zostało na wieszaku.",
     "herDate": "Data urodzenia mamy",
     "meDate": "Twoja data urodzenia",
     "bad": "Wpisz obie daty, od 1920 roku.",
@@ -19156,15 +19255,15 @@
       "0": "Ta sama Wenus. Macie jeden gust i dwa życia, dlatego czasem kupujecie to samo, nie mówiąc sobie ani słowa.",
       "1": "Sąsiadki na niebie. To, co dla niej oczywiste, dla Ciebie jest o krok dalej albo o krok wcześniej.",
       "2": "Lubicie się pożyczać. Jej apaszka na Twojej szyi wygląda jak nowa.",
-      "3": "Tu iskrzy. Najwięcej nauczyłaś się od niej wtedy, gdy się nie zgadzałaś.",
+      "3": "Tu iskrzy. Najwięcej uczyły Was te chwile, gdy każde miało swoje zdanie.",
       "4": "Rozumiecie się bez tłumaczenia. Mogłaby wybrać Ci sukienkę przez telefon.",
       "5": "Dwa języki. Każda patrzy na szafę drugiej jak na zagraniczne czasopismo: z ciekawością i bez słownika.",
       "6": "Naprzeciwko siebie, jak przed lustrem. Ma to, czego Ci brakuje, i odwrotnie."
     },
-    "tookT": "Co mogłaś po niej wziąć",
+    "tookT": "Co możesz mieć po niej",
     "took": "Jej Wenus przekazuje {text}.",
-    "leftT": "Co odłożyłaś na bok",
-    "left": "Pewnie broniłaś się przed jednym: {text}.",
+    "leftT": "Co leży z boku",
+    "left": "Pewnie jedno budziło Twój opór: {text}.",
     "yoursT": "Co jest tylko Twoje",
     "yours": "Do rodzinnej szafy dokładasz {text}.",
     "yoursSame": "Dostałaś to samo co ona: {text}. Różni Was to, w jakich czasach tego używacie.",
@@ -19304,7 +19403,7 @@
       },
       "sagittarius": {
         "case": "Połowa walizki pusta: przecież coś przywieziesz.",
-        "extra": "Składana torba na to, czego nie planowałaś."
+        "extra": "Składana torba na to, czego nie było w planie."
       },
       "capricorn": {
         "case": "Rzeczy, które się nie gniotą i wchodzą na kolację bez żelazka.",
@@ -19527,7 +19626,7 @@
         "line": "Wielka scena, wielkie serce",
         "anger": "Gdy ktoś nie docenił. Podnosisz głowę, głos i wychodzisz na środek.",
         "energy": "Z oklasków, nawet od jednej osoby.",
-        "cool": "Słońce na twarzy i szczere „miałaś rację w tym jednym”.",
+        "cool": "Słońce na twarzy i szczere „racja, w tym jednym”.",
         "near": "Nigdy nie wyśmiewaj. Pochwal to, co było dobre, dopiero potem mów.",
         "shoes": "Kozaki na płaskim obcasie: krok słychać, a stopa nie cierpi."
       },
@@ -19648,7 +19747,7 @@
       "leo": {
         "talk": "Z gestem i z puentą. Opowiadasz tak, że sąsiedni stolik słucha.",
         "reply": "Głosówką. Trzy minuty, z efektami.",
-        "slip": "Pytanie do drugiej osoby. Zapomniałaś je zadać.",
+        "slip": "Pytanie do drugiej osoby. Zostało niezadane.",
         "to": "Najpierw pochwal, szczerze i konkretnie.",
         "msg": "Piątek. Ty, ja, mój najlepszy stół. Ubierz się pięknie, będą świece."
       },
@@ -19676,7 +19775,7 @@
       "sagittarius": {
         "talk": "Głośno, szczerze, z anegdotą z podróży.",
         "reply": "Z drogi, ze zdjęciem zamiast odpowiedzi.",
-        "slip": "Szczegóły. Godzina, adres i to, że miałaś kupić chleb.",
+        "slip": "Szczegóły. Godzina, adres i chleb, który był na liście.",
         "to": "Nie zadręczaj regułami. Opowiedz, po co to wszystko.",
         "msg": "Odkryłam knajpę na końcu tramwaju. Piątek. Nie wiem, co tam dają, i to jest najlepsze."
       },
@@ -19690,7 +19789,7 @@
       "aquarius": {
         "talk": "Oryginalnie i z góry. Zaczynasz od środka myśli.",
         "reply": "O trzeciej w nocy, linkiem.",
-        "slip": "Początek historii. Myślałaś, że już go opowiedziałaś.",
+        "slip": "Początek historii. W Twojej głowie był już opowiedziany.",
         "to": "Zaciekaw ją. „Musimy” nie działa, „a gdyby” działa zawsze.",
         "msg": "Eksperyment na piątek: kolacja, w której zaczynamy od deseru."
       },
@@ -19780,7 +19879,7 @@
       },
       "p38": {
         "n": "Wielkie sprzątanie",
-        "d": "To, co trzymałaś ze strachu, robi się ciężkie. Oddajesz bez żalu i nagle jest miejsce."
+        "d": "To, co trzymał przy Tobie strach, robi się ciężkie. Oddajesz bez żalu i nagle jest miejsce."
       },
       "ne41": {
         "n": "Mgła, w której widać marzenia",
@@ -19800,7 +19899,7 @@
       },
       "c50": {
         "n": "Stara rana staje się radą",
-        "d": "To, czego się wstydziłaś, jest teraz tym, w czym umiesz pomóc innym."
+        "d": "To, co budziło wstyd, jest teraz tym, w czym umiesz pomóc innym."
       },
       "n56": {
         "n": "Trzeci raz ta sama droga",
@@ -19808,7 +19907,7 @@
       },
       "s59": {
         "n": "Mistrzyni",
-        "d": "Saturn wraca drugi raz i już nie pyta: liczy to, co zrobiłaś. Wybierasz, komu to oddasz."
+        "d": "Saturn wraca drugi raz i już nie pyta: liczy to, co masz za sobą. Wybierasz, komu to oddasz."
       },
       "j60": {
         "n": "Święto",
@@ -19887,7 +19986,7 @@
       "5": {
         "n": "Umowa do dogadania",
         "d": "Ona chce jednego, on załatwia coś zupełnie innego. Zadziwiająco często wychodzi z tego coś lepszego.",
-        "t": "Raz w tygodniu zrób przegląd: ile z tego, co zrobiłaś, naprawdę Ci się podobało?"
+        "t": "Raz w tygodniu zrób przegląd: ile z tego, co było, naprawdę Ci się podobało?"
       },
       "6": {
         "n": "Lustro",
@@ -19906,7 +20005,7 @@
       },
       "gemini": {
         "v": "Dowcip, inteligentna odpowiedź, rzecz, o której można opowiadać.",
-        "m": "Zagadujesz. O pogodę, o drogę, o cokolwiek, i po kwadransie masz, czego chciałaś."
+        "m": "Zagadujesz. O pogodę, o drogę, o cokolwiek, i po kwadransie masz to, o co chodziło."
       },
       "cancer": {
         "v": "Czułość i rzeczy z przeszłością: czyjś sweter, stara fotografia.",
@@ -20174,8 +20273,8 @@
       "pisces": "Pomyśl życzenie po cichu. Morze zna się na tym."
     },
     "full": {
-      "aries": "Widać wszystko, także to, że miałaś rację.",
-      "taurus": "Dziś zbierasz to, co podlewałaś w ciszy.",
+      "aries": "Widać wszystko, także to, że racja była po Twojej stronie.",
+      "taurus": "Dziś zbierasz to, co rosło w ciszy.",
       "gemini": "Wszyscy mówią naraz. Najciekawsze szepnie ktoś z kąta.",
       "cancer": "Dom jest pełny, choćby samego światła.",
       "leo": "Światła na Ciebie. Suknia już wie.",
@@ -20282,7 +20381,7 @@
         "f": "Będzie czekać na okazję, a okazje bywają nieśmiałe."
       },
       "3": {
-        "d": "Dotknęłaś jej i już po sprawie.",
+        "d": "Jeden dotyk i już po sprawie.",
         "n": "Brakuje Ci właśnie tej miękkości.",
         "f": "Rok później nadal ładna, tylko bardziej Twoja."
       },
@@ -20299,7 +20398,7 @@
       "6": {
         "d": "To prawdziwe zauroczenie. Bywają gorsze powody.",
         "n": "Potrzebujesz wybrać, nie mieć obu.",
-        "f": "Za rok pamiętasz dokładnie dzień, w którym ją znalazłaś."
+        "f": "Za rok pamiętasz dokładnie dzień, w którym wpadła Ci w oko."
       },
       "7": {
         "d": "Chcesz ruszyć i ona ma w tym pomóc.",
@@ -20314,7 +20413,7 @@
       "9": {
         "d": "To ciche pragnienie, a ciche są zwykle prawdziwe.",
         "n": "Zapytaj szafę przy zapalonym świetle.",
-        "f": "Za rok myślisz raczej o tym, czego nie kupiłaś. I z ulgą."
+        "f": "Za rok myślisz raczej o tym, co zostało w sklepie. I z ulgą."
       },
       "10": {
         "d": "Dziś chcesz tego, w piątek czegoś innego.",
@@ -20362,7 +20461,7 @@
         "f": "Za rok wygląda inaczej, niż pamiętasz."
       },
       "19": {
-        "d": "Uśmiechnęłaś się na jej widok. To się liczy.",
+        "d": "Na jej widok był uśmiech. To się liczy.",
         "n": "Rozjaśni to, co już masz.",
         "f": "Same dobre zdjęcia, wszystkie z nią."
       },
@@ -20372,7 +20471,7 @@
         "f": "Za rok wciąż budzi Cię rano do życia."
       },
       "21": {
-        "d": "Szukałaś jej od dawna. Oto ona.",
+        "d": "Szukasz jej od dawna. Oto ona.",
         "n": "Zamyka szafę: niczego więcej w tym rodzaju nie trzeba.",
         "f": "Zostaje z Tobą na długie lata."
       },
@@ -20609,7 +20708,7 @@
       "move": "Ściany pamiętają pierwszy dzień. Pomaluj jedną.",
       "job": "Tak wyglądał Twój pierwszy krok, nie cała droga.",
       "met": "Opowiedzcie sobie ten dzień jeszcze raz. Wersje będą dwie.",
-      "baby": "To także dzień, w którym Ty zostałaś kimś nowym.",
+      "baby": "To także dzień, od którego i Ty jesteś kimś nowym.",
       "left": "Liczba mówi o tym, co zostało, nie o tym, kto miał rację.",
       "trip": "Coś z tej drogi nosisz do dziś, może nawet na sobie.",
       "shop": "Zapisz tę datę na ścianie. Za dziesięć lat się przyda."
@@ -20628,7 +20727,7 @@
       "3": {
         "n": "Radość",
         "l": "Zdjęcia, na których wszyscy mówią naraz.",
-        "c": "Skończ to, co wtedy zaczęłaś."
+        "c": "Skończ to, co się wtedy zaczęło."
       },
       "4": {
         "n": "Fundament",
@@ -20658,7 +20757,7 @@
       "9": {
         "n": "Zamknięcie",
         "l": "Miejsce po czymś, co było duże.",
-        "c": "Oddaj komuś to, czego się nauczyłaś."
+        "c": "Oddaj komuś to, co już umiesz."
       },
       "11": {
         "n": "Znak",
@@ -20886,7 +20985,7 @@
   },
   "HandOff": {
     "title": "Kontynuuj na komputerze",
-    "lead": "Zaczęłaś na telefonie, a chcesz zobaczyć większe? Strona przejdzie za Tobą, bez logowania.",
+    "lead": "Czytasz na telefonie, a chcesz zobaczyć większe? Strona przejdzie za Tobą, bez logowania.",
     "open": "Otwórz stronę z kodem",
     "toPc": "Z telefonu na komputer",
     "steps": {
@@ -20903,7 +21002,7 @@
     "toPhoneX": "Wybierz jedną z ostatnich stron i sfotografuj kod: otworzy się na telefonie.",
     "pick": "Która strona",
     "chooseT": "Co wysłać na komputer?",
-    "chooseX": "To strony, które oglądałaś ostatnio. Dotknij jednej.",
+    "chooseX": "To strony, które były otwarte ostatnio. Dotknij jednej.",
     "sentT": "Zobacz na komputerze",
     "sentX": "Strona otwiera się na dużym ekranie.",
     "send": "Wyślij",
@@ -20954,7 +21053,7 @@
     "noName": "Mój styl",
     "venusIn": "Wenus w znaku {sign}",
     "sizes": "Rozmiary",
-    "noSizes": "Jeszcze nic nie wpisałaś.",
+    "noSizes": "Jeszcze nic tu nie ma.",
     "size": "Ubrania",
     "sizePh": "38, M",
     "shoe": "Buty",
@@ -21896,6 +21995,20 @@
       "Mars": "Mars",
       "Jupiter": "Jowisz",
       "Saturn": "Saturn"
+    },
+    "three": {
+      "t": "Trzeci głos: Księżyc",
+      "x": "Słońce chce, Ascendent się przedstawia, Księżyc czuje. Wybierz Księżyc i przeczytaj trzy głosy razem: to 1728 portretów.",
+      "pick": "Wybierz Księżyc",
+      "of": "Księżyc w znaku {moon}",
+      "yours": "To Twój",
+      "night": "Co Cię uspokaja",
+      "hidden": "Co jest pod spodem",
+      "sun": "Słońce ({sun}) i Księżyc ({moon})",
+      "asc": "Ascendent ({asc}) i Księżyc ({moon})",
+      "odd": "Kto gra inaczej",
+      "mode": "Rytm",
+      "wear": "Jak ubrać trzy głosy"
     }
   },
   "Crumbs": {
@@ -22805,6 +22918,17 @@
         "mars": "Kiedy bierze Cię złość: {x}",
         "moon": "Kiedy masz burzę w środku: {x}",
         "door": "Kiedy wchodzisz: {x}"
+      },
+      "three": {
+        "t": "Trzy głosy razem",
+        "x": "Słońce, Księżyc i Ascendent przeczytane naraz.",
+        "mix": "Razem",
+        "sun": "Słońce i Księżyc",
+        "asc": "Księżyc i Ascendent",
+        "odd": "Kto gra inaczej",
+        "mode": "Rytm",
+        "style": "Przy skórze",
+        "wear": "Na wierzchu i pod spodem"
       }
     }
   },
@@ -23042,6 +23166,801 @@
         "head": "Głowa i detal",
         "guest": "Kiedy idziesz jako gość",
         "after": "Dzień po"
+      }
+    }
+  },
+  "HomeNumber": {
+    "metaTitle": "Liczba Twojego domu: numer budynku, mieszkania i jak je urządzić",
+    "metaDescription": "Wpisz numer budynku i mieszkania: jaką energię ma dom, komu w nim dobrze, jak go urządzić i co postawić przy wejściu.",
+    "title": "Liczba Twojego domu",
+    "lead": "Numer budynku mówi, jak wracasz, numer mieszkania, jak żyjesz. Wpisz je i zobacz, o co proszą pokoje.",
+    "b": "Numer budynku",
+    "bPh": "np. 14 lub 12A",
+    "f": "Mieszkanie, jeśli jest",
+    "fPh": "np. 7",
+    "go": "Przeczytaj dom",
+    "bad": "Wpisz przynajmniej jeden numer: litery też mogą być, na przykład 12A.",
+    "whichB": "Budynek",
+    "whichF": "Mieszkanie",
+    "whichOne": "Dom",
+    "how": "{sum}. Litery liczą się według alfabetu: A to 1, B to 2.",
+    "tab": "Co chcesz przeczytać",
+    "mood": "Jaki tu panuje klimat",
+    "good": "Komu tu dobrze",
+    "hard": "Gdzie się potyka",
+    "room": "Jak go urządzić",
+    "door": "Przy wejściu",
+    "closet": "Szafa w tym domu",
+    "colours": "Jego kolory",
+    "master": "Przed skróceniem to {n}, liczba podwójna: wszystko, co tu czytasz, działa głośniej.",
+    "two": "Na zewnątrz i w środku",
+    "twoSame": "Budynek i mieszkanie mają tę samą liczbę. Co zaczyna się na ulicy, trwa w salonie: wygodnie, ale jeden pokój powinien być inny niż reszta.",
+    "twoCrew": "Zgadzają się. Przekręcasz klucz i bez wysiłku zmieniasz rytm.",
+    "twoFar": "Zewnątrz i środek chcą czegoś innego. Zrób prawdziwe wejście, z własnym światłem: tam zmieniasz krok.",
+    "you": "Ty i ten dom",
+    "youN": "Twoja liczba drogi życia to {n}.",
+    "youSame": "Taka sama jak domu: jest do Ciebie podobny we wszystkim, w wadach też. Dodaj coś z liczby przeciwnej, kolor albo zwyczaj.",
+    "youCrew": "Z tej samej rodziny: szybko tu odpoczywasz, a innym łatwiej z Tobą.",
+    "youFar": "Z innej rodziny: dom uczy Cię rzeczy, po które zwykle się nie sięga. Zachowaj kąt tylko dla siebie.",
+    "youAsk": "Dodaj datę urodzenia i zobacz, jak Wam razem.",
+    "youGo": "Dodaj datę",
+    "fix": "A jeśli ta liczba Ci się nie podoba?",
+    "fixX": "Stary zwyczaj: napisz małą cyfrę po wewnętrznej stronie drzwi. Dodaje się do tej, która już jest, i dom zmienia ton tylko dla domowników.",
+    "fixT": "Chcę mieć dom liczby",
+    "fixR": "Napisz {n} za drzwiami: {a} + {n} daje {z}.",
+    "fixNo": "Już tak jest: nic nie trzeba pisać.",
+    "share": "Wyślij ten dom",
+    "note": "To zabawa liczbami, a nie ekspertyza: pęknięcia, wilgoć i umowę sprawdź z kimś, kto się na tym zna.",
+    "n": {
+      "1": {
+        "n": "Dom pierwszego kroku",
+        "m": "Tu decyduje się szybko i często zaczyna od nowa. To dom, który wypycha na zewnątrz, do pracy i planów.",
+        "g": "Kto mieszka w pojedynkę, otwiera firmę albo zaczyna po jakimś końcu.",
+        "h": "We dwoje łatwo ciągnąć kołdrę w swoją stronę: każdy potrzebuje kąta z drzwiami.",
+        "r": "Mało mebli i jeden ważny. Jeden dobrze ustawiony fotel jest wart więcej niż cały komplet.",
+        "d": "Przy wejściu lustro na całą postać: wychodzisz i wiesz, kim dziś jesteś.",
+        "c": "Na przodzie wieszaka powieś rzecz na ważne poranki."
+      },
+      "2": {
+        "n": "Dom we dwoje",
+        "m": "Miękki, cichy, uważny. Rzeczy mówi się tu półgłosem i zwykle udaje się je rozwiązać.",
+        "g": "Pary, przyjaciółki dzielące czynsz, osoby pracujące z ludźmi, które wieczorem chcą spokoju.",
+        "h": "Tu wszystko się niesie: zły humor zostaje w pokojach na kilka dni. Otwórz okna i porozmawiaj wcześnie.",
+        "r": "Rzeczy w parach: dwie lampy, dwa krzesła, dwa takie same kubki. Lekkie zasłony, żadnych ostrych kantów.",
+        "d": "Przy wejściu miejsce na buty kogoś, kto przychodzi w gości.",
+        "c": "Zostaw połowę drążka pustą, nawet jeśli dziś nikt jej nie potrzebuje."
+      },
+      "3": {
+        "n": "Dom głosów",
+        "m": "Tu się śmieje, gotuje dla zbyt wielu i rozmawia między pokojami. Telefon dzwoni zawsze przy kolacji.",
+        "g": "Kto tworzy, uczy, lubi mieć ludzi w domu. Dzieciom jest tu świetnie.",
+        "h": "Bałagan rośnie sam, wydatki też. Jeden duży kosz na pokój ratuje tydzień.",
+        "r": "Rozkładany stół, kolor na jednej ścianie, zdjęcia powieszone bez wielkiej symetrii.",
+        "d": "Przy wejściu coś, co rozśmiesza: rysunek, dziwny kapelusz, krzywa roślinka.",
+        "c": "Trzymaj kolory razem: szafa ułożona odcieniami jest tu częściej używana."
+      },
+      "4": {
+        "n": "Dom, który trzyma",
+        "m": "Solidny, punktualny, trochę surowy. Nawyki zapuszczają tu korzenie, a rachunki się zgadzają.",
+        "g": "Kto chce kupić mieszkanie, kto się uczy, rodziny i osoby, które porządkują życie po trudnym czasie.",
+        "h": "Łatwo pracować bez przerwy. Wybierz pokój, do którego komputer nie wchodzi.",
+        "r": "Prawdziwe drewno, półki na wymiar, ciężki stół. Lepiej naprawić niż wymienić.",
+        "d": "Przy wejściu haczyk na każdą rzecz: klucze, torbę, płaszcz. I używaj ich.",
+        "c": "Cztery kategorie, cztery miejsca. Co się nie mieści, jest nadmiarem."
+      },
+      "5": {
+        "n": "Dom z walizką",
+        "m": "Powietrze, ruch, nowości. Raz w miesiącu przestawia się tu mebel i nikt nie je o tej samej porze.",
+        "g": "Kto podróżuje, zmienia pracę, pisze, przyjmuje przyjaciół z daleka.",
+        "h": "Trudno tu odpocząć. Sypialnię trzymaj ciemną, pustą i bez telefonu.",
+        "r": "Lekkie meble, najlepiej na kółkach. Mapa, dywan przywieziony z daleka, książki w stosach.",
+        "d": "Przy wejściu spakowana torba: połowa dobrych dni zaczyna się właśnie tak.",
+        "c": "Zostaw jeden rząd na sezon, resztę schowaj: szybko się nudzisz."
+      },
+      "6": {
+        "n": "Dom, który otula",
+        "m": "To liczba Wenus: dobrze się tu mieszka, dobrze je, a ktoś zawsze pyta, czy Ci nie zimno.",
+        "g": "Rodziny, osoby, które opiekują się innymi, miłośnicy urządzania. To jeden z domów, w których najłatwiej zostać.",
+        "h": "Kończy się na dbaniu o wszystkich. Wybierz jeden wieczór w tygodniu, kiedy kuchnia jest zamknięta.",
+        "r": "Żywe kwiaty, tkaniny do dotykania, niskie światło w każdym kącie. Jedna piękna i niepotrzebna rzecz na każdej półce.",
+        "d": "Przy wejściu zawsze ten sam zapach: za dziesięć lat będzie wspomnieniem tego miejsca.",
+        "c": "Wyłożona szuflada na jedwab i kaszmir: zasługują na to, a Ty chętnie ją otwierasz."
+      },
+      "7": {
+        "n": "Dom ciszy",
+        "m": "Miejsce do myślenia. Hałas zostaje za drzwiami, a goście po chwili sami mówią ciszej.",
+        "g": "Kto się uczy, pisze, leczy, kto miał życie pełne ludzi i teraz ma dość.",
+        "h": "Łatwo się odciąć i tego nie zauważyć. Zaproś kogoś raz w tygodniu, choćby na herbatę.",
+        "r": "Biblioteczka, krzesło przy oknie, ciemne drewno albo kamień. Mniej przedmiotów, wybieranych powoli.",
+        "d": "Przy wejściu taca, na której zostaje telefon.",
+        "c": "Mało rzeczy, za to świetnych. Pełna szafa przeszkadza tu spać."
+      },
+      "8": {
+        "n": "Dom, który się liczy",
+        "m": "Pieniądze tu wchodzą, wychodzą i mówi się o nich głośno. To dom, który pyta, na czym stoisz.",
+        "g": "Kto kieruje, negocjuje, remontuje na sprzedaż, chce rosnąć i się tego nie wstydzi.",
+        "h": "Ciągle mówi się o pracy. Jedna zasada: po kolacji żadnych rachunków.",
+        "r": "Jeden prawdziwy antyk, metal, ciemny aksamit, drzwi, które dobrze się zamykają. Drobiazgi tu giną.",
+        "d": "Przy wejściu mocne światło i zdrowa roślina: każdy od progu wie, gdzie trafił.",
+        "c": "Najlepszy płaszcz na widoku. Zainwestuj w wieszaki, to widać."
+      },
+      "9": {
+        "n": "Dom dla wszystkich",
+        "m": "Drzwi otwarte, klucze u sąsiadki, ktoś śpi na kanapie. Historie tędy przechodzą i idą dalej.",
+        "g": "Kto podróżuje głową, pomaga, żyje między językami, kto dobrze zamyka rozdział.",
+        "h": "Gromadzą się cudze rzeczy. Dwa razy w roku jeden dzień na zwroty i prezenty.",
+        "r": "Przedmioty po kimś: krzesło babci, obraz od przyjaciela, tkaniny z innych krajów.",
+        "d": "Przy wejściu miska z rzeczami do oddania: opróżnia się sama.",
+        "c": "Na każdą rzecz, która wchodzi, jedna wychodzi. Tu to naprawdę działa i cieszy kogoś jeszcze."
+      }
+    }
+  },
+  "FamilyMatrix": {
+    "metaTitle": "Matryca rodziny: kto daje, a kto dostaje, do sześciu osób",
+    "metaDescription": "Połącz do sześciu dat urodzenia: Matryca przeznaczenia pokaże, kto daje, kto dostaje, czego szukacie wszyscy i jaka jest karta Waszej rodziny.",
+    "title": "Kto daje, a kto dostaje",
+    "lead": "Do sześciu osób przy jednym stole. Każdy ma energie w nadmiarze i takie, których brakuje: tu widać, od kogo płyną.",
+    "you": "Ty",
+    "name": "Imię",
+    "namePh": "np. Ciocia Ada",
+    "date": "Data urodzenia",
+    "add": "Dodaj",
+    "full": "Przy stole jest już sześć osób.",
+    "bad": "Potrzebna jest data urodzenia.",
+    "remove": "Usuń: {name}",
+    "here": "Imiona i daty zostają na tym telefonie: nikomu ich nie wysyłamy.",
+    "clear": "Opróżnij stół",
+    "clearSure": "Dotknij jeszcze raz, żeby opróżnić",
+    "start": "Wpisz pierwszą datę, żeby zacząć. Jedna osoba też ma tu co czytać.",
+    "wheel": "Wasz stół",
+    "wheelHint": "Dotknij osoby, żeby zobaczyć jej nitki.",
+    "gives": "{name}: co daje",
+    "gets": "{name}: co dostaje",
+    "to": "dla: {name}",
+    "via": "od: {name}",
+    "nobody": "Z tej strony nie ma nitek: energie są tu podobne.",
+    "self": "{name}, osobno",
+    "selfPlenty": "Starczy dla dwojga",
+    "selfMiss": "Prosi o to innych",
+    "selfPlentyX": "Te energie wracają w matrycy kilka razy: to właśnie daje się innym, nawet o tym nie wiedząc.",
+    "selfMissX": "Tych nie ma w żadnym punkcie: rozpoznaje się je w innych, często w tych, z którymi się żyje, albo w tych, których trudno znieść.",
+    "sides": "Z której gałęzi to przychodzi",
+    "father": "Z gałęzi ojca",
+    "mother": "Z gałęzi matki",
+    "sideF": "Gałąź ojca wraca częściej w reszcie matrycy: {n} do {m}.",
+    "sideM": "Gałąź matki wraca częściej w reszcie matrycy: {n} do {m}.",
+    "sideE": "Obie gałęzie ważą tyle samo: po {n}.",
+    "all": "Wszyscy razem",
+    "houseCard": "Karta Waszej rodziny",
+    "same": "W tym jesteście podobni",
+    "sameNo": "Nie ma energii, którą macie wszyscy: przy stole się dyskutuje i nikt się nie nudzi.",
+    "none": "Tego nie ma nikt z Was",
+    "noneX": "Tego rodzina szuka na zewnątrz: w przyjaźni, w pracy, w nowej teściowej.",
+    "noneNo": "Macie między sobą wszystko. Rzadkość.",
+    "most": "Najwięcej daje: {name}",
+    "least": "Najwięcej dostaje: {name}",
+    "even": "Rachunek jest równy: co wychodzi, to wraca.",
+    "how": "Jak to czytać",
+    "howX": "Liczymy 18 punktów matrycy każdej osoby. Jeśli energia wraca przynajmniej dwa razy, ta osoba ma ją do oddania; jeśli nie ma jej wcale, dostaje ją od tych, którzy ją mają. Nitka jest grubsza, kiedy płynie więcej energii.",
+    "share": "Wyślij stronę",
+    "matrix": "Otwórz całą matrycę",
+    "card": "Karta {n}: {name}",
+    "e": {
+      "1": {
+        "b": "Rusza sprawy z miejsca: jeden telefon i już się dzieje.",
+        "s": "Szuka kogoś, kto zrobi pierwszy ruch."
+      },
+      "2": {
+        "b": "Słucha i trzyma sekrety całej rodziny.",
+        "s": "Szuka kogoś, komu można powiedzieć coś szeptem."
+      },
+      "3": {
+        "b": "Karmi: stół, rośliny, ludzi.",
+        "s": "Szuka czułości i ciepłego talerza, który już czeka."
+      },
+      "4": {
+        "b": "Daje zasady, dach i termin rachunków.",
+        "s": "Szuka kogoś, kto choć raz zdecyduje."
+      },
+      "5": {
+        "b": "Opowiada, skąd jesteście i dlaczego tak się robi.",
+        "s": "Szuka rady, która już coś przeżyła."
+      },
+      "6": {
+        "b": "Wnosi piękno i godzi tych, którzy się pokłócili.",
+        "s": "Szuka pewności, że jest wyborem, a nie przyzwyczajeniem."
+      },
+      "7": {
+        "b": "Popycha: jedziemy, próbujemy, wygrywamy.",
+        "s": "Szuka celu i kogoś, kto dotrzyma kroku."
+      },
+      "8": {
+        "b": "Mówi prawdę i dzieli ciasto po równo.",
+        "s": "Szuka sprawiedliwości: żeby ktoś zobaczył, jak było."
+      },
+      "9": {
+        "b": "Daje ciszę i dobrą odpowiedź trzy dni później.",
+        "s": "Szuka pokoju, do którego nikt nie puka."
+      },
+      "10": {
+        "b": "Przynosi szczęście, zaproszenia i zmiany planów.",
+        "s": "Szuka okazji i odwagi, żeby z niej skorzystać."
+      },
+      "11": {
+        "b": "Trzyma, kiedy inni puszczają, i nie podnosi głosu.",
+        "s": "Szuka szerokiego ramienia."
+      },
+      "12": {
+        "b": "Widzi sprawę z drugiej strony i szybko przebacza.",
+        "s": "Szuka kogoś, kto rozumie bez tłumaczenia."
+      },
+      "13": {
+        "b": "Zamyka skończone historie i opróżnia piwnicę.",
+        "s": "Szuka pozwolenia na zmianę."
+      },
+      "14": {
+        "b": "Wnosi spokój i dolewa wody do wina.",
+        "s": "Szuka rytmu, który nie zmienia się codziennie."
+      },
+      "15": {
+        "b": "Wnosi apetyt, pieniądze i bezczelny śmiech.",
+        "s": "Szuka pragnienia i kogoś, kto się nie zgorszy."
+      },
+      "16": {
+        "b": "Mówi to, o czym wszyscy milczą, i potem lżej się oddycha.",
+        "s": "Szuka wstrząsu, który wszystko ruszy."
+      },
+      "17": {
+        "b": "Daje nadzieję i widzi talent wcześniej niż inni.",
+        "s": "Szuka kogoś, kto uwierzy w te marzenia."
+      },
+      "18": {
+        "b": "Wnosi wyobraźnię, bajki na dobranoc i nosa.",
+        "s": "Szuka kogoś, kto zapali światło, kiedy jest strach."
+      },
+      "19": {
+        "b": "Ogrzewa pokój od samego progu.",
+        "s": "Szuka oklasków i miejsca na słońcu."
+      },
+      "20": {
+        "b": "Trzyma rodzinę razem, bliskich i dalekich.",
+        "s": "Szuka korzeni i telefonu w niedzielę."
+      },
+      "21": {
+        "b": "Otwiera drzwi na świat: języki, podróże, nowi przyjaciele.",
+        "s": "Szuka szerokiego powietrza, dalej niż własna dzielnica."
+      },
+      "22": {
+        "b": "Wnosi lekkość i drogę, której nikt nie zauważył.",
+        "s": "Szuka wolności, o którą nie trzeba prosić."
+      }
+    },
+    "side0": "Obie gałęzie ważą tyle samo: żadna z tych energii nie wraca nigdzie indziej w matrycy."
+  },
+  "ImageSpread": {
+    "metaTitle": "Rozkład z obrazów: wybierz karty oczami",
+    "metaDescription": "Dwanaście odkrytych kart bez nazw. Wybierz tę, do której chce się wejść, tę, która drażni, i tę, którą można powiesić w domu.",
+    "title": "Wybierz oczami",
+    "lead": "Karty są już odkryte i nie mówią, jak się nazywają. Popatrz, wybierz trzy, a dopiero potem czytaj.",
+    "q": "O czym myślisz, jeśli chcesz to napisać",
+    "qPh": "np. nowa praca",
+    "start": "Odkryj karty",
+    "s1": "Do którego obrazu chcesz wejść?",
+    "s2": "Który Cię drażni?",
+    "s3": "Który powiesisz w domu?",
+    "step": "{n} z 3",
+    "other": "Inne dwanaście",
+    "undo": "Cofnij",
+    "pick": "Obraz {n}",
+    "r": "Co masz przed sobą",
+    "r1": "Gdzie chcesz być",
+    "r2": "Co omijasz",
+    "r3": "Czego chcesz",
+    "look": "Na co poszło pierwsze spojrzenie?",
+    "l": {
+      "who": "Na osobę",
+      "thing": "Na przedmiot",
+      "colour": "Na kolor",
+      "back": "Na tło"
+    },
+    "lx": {
+      "who": "Ta sprawa ma imię i nazwisko. Zanim zdecydujesz, porozmawiaj.",
+      "thing": "Szukasz czegoś praktycznego: dokumentu, kwoty, adresu. Zacznij od tego.",
+      "colour": "Decyduje brzuch i tym razem można mu zaufać. Załóż jutro ten kolor.",
+      "back": "Patrzysz na okoliczności, moment, innych. Może kłopot nie jest w Tobie, tylko w miejscu."
+    },
+    "thread": "Nitka między trzema",
+    "threadLow": "Wszystkie są z pierwszej połowy talii: mówią o rzeczach do zbudowania, nie do zrozumienia.",
+    "threadHigh": "Wszystkie są z drugiej połowy: sprawa trwa od dawna, teraz chodzi o to, żeby dobrze ją skończyć.",
+    "threadMix": "Te karty leżą daleko od siebie: trzymasz razem dwie historie. Spróbuj zająć się nimi po kolei.",
+    "again": "Jeszcze raz, z innymi obrazami",
+    "note": "Nie ma dobrego wyboru: obraz jest dla wszystkich ten sam, ale każdy widzi w nim coś innego.",
+    "open": "Otwórz kartę",
+    "c": {
+      "1": {
+        "w": "Chcesz zrobić coś własnymi rękami, najlepiej dziś.",
+        "n": "Drażni Cię ktoś, kto dużo mówi i mało kończy. Albo Twoja obietnica, która stoi w miejscu.",
+        "h": "Chcesz poczuć sprawczość: zacznij od małej rzeczy, skończonej do wieczora."
+      },
+      "2": {
+        "w": "Potrzebujesz ciszy i kogoś, kto nie zadaje pytań.",
+        "n": "Jest coś, co już wiesz, i udajesz, że nie wiesz.",
+        "h": "Chcesz ufać instynktowi bez pytania wszystkich o zdanie."
+      },
+      "3": {
+        "w": "Potrzebujesz dobrych rzeczy: czasu, jedzenia, koca.",
+        "n": "Dajesz dużo, a mało wraca: ten obraz o tym przypomina.",
+        "h": "Chcesz patrzeć, jak spokojnie rośnie coś Twojego."
+      },
+      "4": {
+        "w": "Szukasz ściany, o którą można się oprzeć, albo kogoś, kto zdecyduje.",
+        "n": "Szef, ojciec, zasada: czyjaś władza Cię uwiera.",
+        "h": "Chcesz porządku i domu, który wytrzyma także złe miesiące."
+      },
+      "5": {
+        "w": "Przydałaby Ci się rada od kogoś, kto już to przeszedł.",
+        "n": "Ciąży Ci «zawsze tak się robiło».",
+        "h": "Chcesz w coś wierzyć i mieć gest, który powtarza się co tydzień."
+      },
+      "6": {
+        "w": "Masz ochotę na bliskość albo na wybór powiedziany głośno.",
+        "n": "Odkładasz decyzję, bo coś zabiera.",
+        "h": "Chcesz miłości, którą widać w codziennych drobiazgach."
+      },
+      "7": {
+        "w": "Musisz ruszyć w drogę, choćby pociągiem na jeden dzień.",
+        "n": "Biegniesz za celem kogoś innego.",
+        "h": "Chcesz raz wygrać i chcesz, żeby było o tym głośno."
+      },
+      "8": {
+        "w": "Szukasz jasnej odpowiedzi: tak albo nie.",
+        "n": "Jest krzywda, której nikt nie nazwał, Twoja albo czyjaś.",
+        "h": "Chcesz wyrównanych rachunków, z pieniędzmi i z ludźmi."
+      },
+      "9": {
+        "w": "Potrzebujesz pobyć osobno i nie tłumaczyć dlaczego.",
+        "n": "Samotność Cię przeraża, własna albo kogoś bliskiego.",
+        "h": "Chcesz mniej głosów i jednej myśli doprowadzonej do końca."
+      },
+      "10": {
+        "w": "Czekasz na obrót szczęścia i jesteś już blisko.",
+        "n": "Męczy Cię, że nie wiadomo, jak będzie.",
+        "h": "Chcesz niespodzianki, która nie zależy od Ciebie."
+      },
+      "11": {
+        "w": "Potrzebujesz siły, która nie podnosi głosu.",
+        "n": "Trzymasz na wodzy coś, co gryzie.",
+        "h": "Chcesz być osobą łagodną, której nikt nie wchodzi na głowę."
+      },
+      "12": {
+        "w": "Potrzebujesz prawdziwej przerwy, bez wyników.",
+        "n": "Czas stoi i to Cię denerwuje.",
+        "h": "Chcesz spojrzeć na sprawę z miejsca, którego nikt nie próbował."
+      },
+      "13": {
+        "w": "Jesteś o krok od zamknięcia tego i wiesz o tym.",
+        "n": "Boisz się stracić coś, co już odeszło.",
+        "h": "Chcesz miejsca: w szafie, w kalendarzu, w sercu."
+      },
+      "14": {
+        "w": "Szukasz środka i odrobiny snu.",
+        "n": "Drażni Cię ktoś, kto nigdy nie zajmuje stanowiska. Może ostatnio to Ty.",
+        "h": "Chcesz dni, które są do siebie podobne i które lubisz."
+      },
+      "15": {
+        "w": "Masz ochotę na coś, o czym nie mówi się przy obiedzie.",
+        "n": "Jest nawyk, który rządzi bardziej niż Ty.",
+        "h": "Chcesz pragnąć i nie przepraszać."
+      },
+      "16": {
+        "w": "Wolisz, żeby runęło, przynajmniej będzie po wszystkim.",
+        "n": "Czujesz, że idzie wiadomość, i wolisz nie patrzeć.",
+        "h": "Chcesz prawdziwej rzeczy, nawet niewygodnej, zamiast ładnej i sztucznej."
+      },
+      "17": {
+        "w": "Potrzebujesz dobrego powodu do nadziei.",
+        "n": "Marzenie leży schowane i boli, kiedy je widać.",
+        "h": "Chcesz, żeby ktoś zauważył, co potrafisz."
+      },
+      "18": {
+        "w": "Potrzebujesz spać, śnić, nie rozumieć od razu.",
+        "n": "Coś się nie zgadza, a nikt o tym nie mówi.",
+        "h": "Chcesz więcej tajemnicy i mniej wyjaśnień."
+      },
+      "19": {
+        "w": "Masz ochotę na światło, przyjaciół i dzień bez planu.",
+        "n": "Cudza wesołość dziś Ci ciąży.",
+        "h": "Chcesz zwykłego szczęścia i tyle."
+      },
+      "20": {
+        "w": "Czekasz na telefon albo to Ty masz zadzwonić.",
+        "n": "Czyjaś ocena została na Tobie, może rodzinna.",
+        "h": "Chcesz zacząć od nowa i nie wymazywać siebie."
+      },
+      "21": {
+        "w": "Potrzebujesz horyzontu: nowego miasta, innego języka.",
+        "n": "Coś się skończyło, a święta jeszcze nie było.",
+        "h": "Chcesz czuć się na swoim miejscu, gdziekolwiek jesteś."
+      },
+      "22": {
+        "w": "Masz ochotę iść i nie wiedzieć dokładnie dokąd.",
+        "n": "Boisz się wyjść na osobę naiwną.",
+        "h": "Chcesz lekkości i pustych kieszeni."
+      }
+    }
+  },
+  "AnswerDeck": {
+    "metaTitle": "Moja talia odpowiedzi: karty piszesz Ty",
+    "metaDescription": "Napisz swoje odpowiedzi, potasuj i wyciągnij jedną. Własna talia na wątpliwości, ubrania i krzywe dni.",
+    "title": "Moja talia odpowiedzi",
+    "lead": "Odpowiedzi piszesz Ty, w dobry dzień. A potem wyciągasz je, kiedy są potrzebne.",
+    "ask": "Twoje pytanie, jeśli chcesz",
+    "askPh": "np. iść czy zostać w domu?",
+    "draw": "Potasuj i wyciągnij",
+    "again": "Wyciągnij jeszcze raz",
+    "need": "Do tasowania potrzebne są przynajmniej trzy karty.",
+    "youAsked": "Twoje pytanie",
+    "write": "Napisz kartę",
+    "writePh": "np. Zadzwoń do siostry.",
+    "add": "Włóż do talii",
+    "left": "{n} znaków",
+    "dup": "Ta odpowiedź już jest.",
+    "sets": "Albo zacznij od dwunastu gotowych",
+    "setAdd": "Dodaj",
+    "setIn": "W talii",
+    "mine": "Twoje karty",
+    "count": "{n, plural, one {# karta} few {# karty} many {# kart} other {# karty}}",
+    "edit": "Zmień",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "remove": "Usuń",
+    "empty": "Talia jest pusta. Napisz pierwszą kartę albo weź jeden z trzech zestawów.",
+    "back": "Rewers",
+    "backs": {
+      "plum": "Śliwka",
+      "night": "Noc",
+      "gold": "Złoto",
+      "rose": "Róż"
+    },
+    "full": "Talia ma już 120 kart: usuń jedną, żeby dodać następną.",
+    "tip": "Sztuczka: poproś trzy bliskie osoby o jedno zdanie i włóż je do talii bez podpisu.",
+    "set": {
+      "wear": {
+        "n": "Co mam na siebie włożyć",
+        "1": "To, co czeka na specjalną okazję.",
+        "2": "Wygodne buty. Reszta się dopasuje.",
+        "3": "Kolor, który zwykle zostawiasz innym.",
+        "4": "Wszystko czarne i jedna ozdoba.",
+        "5": "Dobry płaszcz, nawet po chleb.",
+        "6": "Coś, co ma już swoją historię.",
+        "7": "To, o co zawsze pytają, skąd jest.",
+        "8": "O jedną rzecz mniej, niż masz na sobie.",
+        "9": "Wyprasowaną koszulę. Zmienia dzień.",
+        "10": "To, co wybiera się, kiedy nikt nie patrzy.",
+        "11": "Rzecz, która w tym roku jeszcze nie wyszła z szafy.",
+        "12": "Zostań tak, jak jest."
+      },
+      "doubt": {
+        "n": "Kiedy mam wątpliwość",
+        "1": "Prześpij się z tym. Jutro jest bliżej, niż się wydaje.",
+        "2": "Tak, ale najpierw zapytaj o cenę.",
+        "3": "Nie, i nie trzeba tłumaczyć.",
+        "4": "Zadzwoń, nie pisz.",
+        "5": "Poczekaj trzy dni.",
+        "6": "Jeśli doradzasz to komuś bliskiemu, zrób to.",
+        "7": "Zacznij od nudnej części.",
+        "8": "Decyzja już jest. Trzeba ją tylko powiedzieć.",
+        "9": "Zapytaj kogoś, kto nic na tym nie zyska.",
+        "10": "Zabierz jedną rzecz i spójrz jeszcze raz.",
+        "11": "Dziś nie.",
+        "12": "Zrób to prosto."
+      },
+      "brave": {
+        "n": "Trochę odwagi",
+        "1": "Bywało gorzej, a jesteś tutaj.",
+        "2": "Pierwsze zdanie jest najtrudniejsze.",
+        "3": "Nikt nie patrzy na Ciebie tak bardzo, jak myślisz.",
+        "4": "Idź, nawet jeśli drżą ręce.",
+        "5": "Kto Cię kocha, zostanie.",
+        "6": "Zrób brzydką próbę, potem ładną.",
+        "7": "Większe rzeczy udawały się z mniejszym zapasem.",
+        "8": "Poproś o więcej.",
+        "9": "Można zmienić zdanie.",
+        "10": "Oddech, a potem drzwi.",
+        "11": "Jeden dzień naraz wystarczy.",
+        "12": "Warto, nawet jeśli się nie uda."
+      }
+    }
+  },
+  "ReadLevel": {
+    "label": "Ile chcesz czytać",
+    "short": "Krótko",
+    "mid": "Normalnie",
+    "full": "Wszystko",
+    "shortX": "Długie teksty kończą się po trzech wierszach. Dotknij, żeby je otworzyć.",
+    "midX": "Strony takie, jakie są, z szufladami do otwarcia.",
+    "fullX": "Każda szuflada już otwarta: dla tych, którzy chcą przeczytać albo wydrukować całość.",
+    "easy": "Łatwe czytanie",
+    "easyOff": "Łatwe czytanie włączone: dotknij, żeby wrócić",
+    "easyX": "Duże litery, krótkie teksty, bez ruchu.",
+    "more": "Dotknij, żeby przeczytać całość"
+  },
+  "Sentence": {
+    "label": "Czego szukasz? Napisz tak, jak się to mówi",
+    "ph": "zielona sukienka na kolację, rozmiar 38",
+    "clear": "Wyczyść",
+    "got": "Co rozumiemy",
+    "drop": "Usuń: {v}",
+    "size": "Rozmiar {v}",
+    "max": "Do {v}",
+    "min": "Od {v}",
+    "sale": "W promocji",
+    "fresh": "Nowości",
+    "near": "Żadna rzecz nie ma wszystkiego. Te są najbliżej.",
+    "nothing": "Na razie nie ma nic podobnego. Usuń jedno słowo albo wróć za kilka dni: każda rzecz trafia tu tylko raz.",
+    "inShop": "Szukaj w sklepie: «{q}»",
+    "try": {
+      "a": "wełniany płaszcz do 900 zł",
+      "b": "coś czarnego na imprezę",
+      "c": "jedwab rozmiar S"
+    },
+    "occ": {
+      "office": "Biuro",
+      "dinner": "Kolacja",
+      "wedding": "Wesele",
+      "party": "Przyjęcie",
+      "travel": "Podróż",
+      "weekend": "Weekend",
+      "home": "Dom"
+    },
+    "kind": {
+      "dresses": "Sukienki",
+      "coats": "Płaszcze",
+      "tailoring": "Marynarki",
+      "tops": "Topy i koszule",
+      "knitwear": "Swetry",
+      "skirts": "Spódnice",
+      "trousers": "Spodnie",
+      "shoes": "Buty",
+      "bags": "Torebki",
+      "jewellery": "Biżuteria",
+      "accessories": "Dodatki"
+    },
+    "fabric": {
+      "silk": "Jedwab",
+      "wool": "Wełna",
+      "cashmere": "Kaszmir",
+      "linen": "Len",
+      "cotton": "Bawełna",
+      "velvet": "Aksamit",
+      "leather": "Skóra",
+      "lace": "Koronka",
+      "denim": "Dżins"
+    }
+  },
+  "Manifest": {
+    "metaTitle": "Manifest",
+    "metaDescription": "Dlaczego ubrania z historią i Wenus idą razem: siedem zdań od House of Venus z Warszawy.",
+    "title": "Piękne ubrania mają więcej niż jedno życie.",
+    "lead": "A gust zostaje ten sam: Twój. Stąd wzięło się House of Venus.",
+    "a": {
+      "t": "Ubranie nie kończy się na pierwszej osobie, która je kupiła.",
+      "x": "Dobrze uszyta marynarka potrafi żyć trzydzieści lat. Ktoś, kto ją wybrał, często nosi ją przez dwie zimy. Nas interesuje cały pozostały czas."
+    },
+    "b": {
+      "t": "Wenus już wie, co Ci się podoba.",
+      "x": "Na Twoim niebie urodzenia stoi w jednym znaku i tam zostaje. Mówi o tkaninach, kolorach, liniach: o tym, po co ręka sięga szybciej niż myśl. Moda zmienia się co pół roku. Ona nie."
+    },
+    "c": {
+      "t": "Kto zna swój gust, kupuje mniej.",
+      "x": "I wybiera lepiej. Rzecz vintage pyta o to na serio: jest jedna, nie ma jej w dziesięciu rozmiarach, nie wróci w przyszłym tygodniu. Albo to ona, albo zostaje dla kogoś innego."
+    },
+    "d": {
+      "t": "Gwiazdy podpowiadają. Decyzja jest Twoja.",
+      "x": "Jeśli Wenus w Byku mówi «aksamit», a Ty kochasz len, rację ma len. Astrologia otwiera drzwi, a pokój urządzasz po swojemu."
+    },
+    "e": {
+      "t": "O wadach mówi się od razu.",
+      "x": "Zaciągnięta nitka, wymieniony guzik, ślad na podszewce: robimy zdjęcie i opisujemy. Ubranie, które żyło, ma swoją historię, a historię opowiada się w całości."
+    },
+    "f": {
+      "t": "Każda rzecz przechodzi tędy tylko raz.",
+      "x": "Kiedy odjeżdża, zostaje w Archiwum, z nazwą i zdjęciami. Lubimy myśleć, że ktoś kiedyś przyjdzie sprawdzić, dokąd trafiła."
+    },
+    "g": {
+      "t": "Szafa oddycha, kiedy coś z niej wychodzi.",
+      "x": "Na każdą rzecz, która wchodzi, wypuść jedną, której już nie nosisz: do przyjaciółki, do kogoś w potrzebie albo do nas. Ona też ma przed sobą kolejne życie."
+    },
+    "end": "A jeśli za dziesięć lat oddasz ją komuś dalej, to znaczy, że zrobiliśmy to dobrze.",
+    "sign": "House of Venus, Warszawa",
+    "shop": "Zobacz rzeczy",
+    "venus": "Znajdź swoją Wenus",
+    "print": "Drukuj",
+    "link": "Przeczytaj manifest"
+  },
+  "PageNote": {
+    "title": "Twoja notatka",
+    "label": "Prywatna notatka",
+    "write": "Napisz notatkę dla siebie",
+    "only": "Czytasz ją tylko Ty i znajdziesz ją tu za każdym razem.",
+    "ph": "Co chcesz zapamiętać?",
+    "save": "Zachowaj notatkę",
+    "cancel": "Anuluj",
+    "edit": "Zmień",
+    "remove": "Usuń",
+    "all": "Wszystkie notatki",
+    "bad": "Nie udało się jej zapisać. Spróbuj za chwilę."
+  },
+  "HoldMenu": {
+    "thing": "Ta strona",
+    "open": "Otwórz",
+    "save": "Zapisz",
+    "saved": "Zapisane: dotknij, żeby usunąć",
+    "send": "Wyślij komuś",
+    "copied": "Link skopiowany",
+    "note": "Napisz notatkę dla siebie",
+    "noteEdit": "Twoja notatka",
+    "close": "Zamknij"
+  },
+  "SimilarPage": {
+    "pageTitle": "Damy znać",
+    "pageLead": "Jeszcze to jedno kliknięcie.",
+    "confirm": "Potwierdzam",
+    "confirmed": "Gotowe. Napiszemy raz, gdy przyjdzie coś podobnego: {title}.",
+    "stopTitle": "Usunąć adres?",
+    "stopLead": "Nie napiszemy już w tej sprawie, a adres zniknie z naszej listy.",
+    "stop": "Usuń mój adres",
+    "stopped": "Usunięte. Nie napiszemy.",
+    "gone": "Ten link już nie działa: prośba wygasła albo adres jest usunięty.",
+    "change": "Nie chcę już tego listu",
+    "shop": "Zobacz sklep"
+  },
+  "CareSheet": {
+    "title": "Pielęgnacja w komplecie",
+    "open": "Jak o to dbać",
+    "keep": "Po dostawie rzecz trafi do Twojej szafy na koncie razem z tymi wskazówkami.",
+    "all": "Wszystkie tkaniny",
+    "stains": "Plama? Pierwsza pomoc"
+  },
+  "Voucher": {
+    "metaTitle": "Bon podarunkowy z kartą tarota",
+    "title": "Bon z kartą dla kogoś",
+    "lead": "Wybierz kartę, która do tej osoby pasuje, i kwotę. Dostanie bilet z kartą, jej zdaniem i twoimi słowami.",
+    "chooseCard": "Która karta?",
+    "chooseAmount": "Na jaką kwotę?",
+    "other": "Inna kwota",
+    "amount": "Kwota w złotych (od 50)",
+    "to": "Dla kogo",
+    "from": "Od kogo",
+    "message": "Twoje słowa",
+    "messagePh": "Na przykład: Wszystkiego dobrego, wybierz coś, co cię ucieszy.",
+    "ask": "Poproś o bon",
+    "signIn": "Zaloguj się i poproś o bon",
+    "how": "Wyślesz prośbę, nie płacisz teraz. House of Venus odpisze tutaj, jak zapłacić, a potem dostaniesz gotowy bilet z kodem.",
+    "sent": "Wysłane. Odpowiedź pojawi się tutaj, damy też znać w powiadomieniach.",
+    "mine": "Twoje bony",
+    "preview": "Tak będzie wyglądać bilet. Kod pojawi się, gdy bon będzie gotowy.",
+    "cards": "Poznaj karty",
+    "link": "Zrób bon z kartą tarota",
+    "linkLead": "Karta, kwota, twoje słowa: bilet do wydrukowania albo do wysłania.",
+    "c1": "Masz wszystko, czego trzeba. Zacznij.",
+    "c2": "Wybierz to, co podpowiada ci cisza.",
+    "c3": "Dla kogoś, przy kim wszystko rozkwita.",
+    "c4": "Coś solidnego, na lata.",
+    "c5": "Mała tradycja, która zaczyna się dziś.",
+    "c6": "Wybierz sercem, nie z listy.",
+    "c7": "Bierz i jedź przed siebie.",
+    "c8": "Dla łagodnej siły, którą masz w sobie.",
+    "c9": "Czas tylko dla ciebie.",
+    "c10": "Niech los się dziś uśmiechnie.",
+    "c11": "Należy ci się. Po prostu.",
+    "c12": "Zatrzymaj się i popatrz inaczej.",
+    "c13": "Stare odchodzi, w szafie robi się miejsce.",
+    "c14": "Odrobina tego, odrobina tamtego, w sam raz.",
+    "c15": "Pokusa, na którą wolno się zgodzić.",
+    "c16": "Czas na coś zupełnie innego.",
+    "c17": "Dla kogoś, kto daje nadzieję.",
+    "c18": "Idź za tym, co ci się śni.",
+    "c19": "Dzień pełen światła, do noszenia.",
+    "c20": "Usłysz, co cię woła.",
+    "c21": "Cały świat, w jednym prezencie.",
+    "c22": "Na nowy początek, bez planu."
+  },
+  "Showcase": {
+    "title": "Witryna otwiera się niedługo",
+    "lead": "{n, plural, one {# nowa rzecz wychodzi} few {# nowe rzeczy wychodzą} other {# nowych rzeczy wychodzi}} w jednej chwili: {when}. Każda jest jedna.",
+    "now": "Witryna jest otwarta",
+    "nowLead": "Nowe rzeczy są już poniżej. Każda jest jedna."
+  },
+  "Privacy": {
+    "title": "Moja prywatność",
+    "lead": "Wszystko, co House of Venus o Tobie przechowuje, grupa po grupie. Możesz to pobrać, a tam, gdzie się da, usunąć.",
+    "link": "Zobacz, co o Tobie wiemy, grupa po grupie",
+    "policy": "Polityka prywatności",
+    "count": "{n, plural, one {# element} few {# elementy} many {# elementów} other {# elementu}}",
+    "none": "nic",
+    "get": "Pobierz",
+    "open": "Otwórz",
+    "erase": "Usuń",
+    "wait": "Chwileczkę…",
+    "yes": "Tak, usuń",
+    "no": "Anuluj",
+    "sure": "Usunąć na zawsze? Liczba elementów: {n}.",
+    "sureBin": "Usunąć? Liczba elementów: {n}. Przez trzydzieści dni zostaną w koszu, potem znikną.",
+    "saved": "Plik jest w folderze pobranych.",
+    "gone": "Usunięto.",
+    "goneBin": "Usunięto. Przez trzydzieści dni znajdziesz to w koszu.",
+    "bad": "Części nie udało się usunąć. Spróbuj ponownie za chwilę.",
+    "g": {
+      "profile": {
+        "n": "Profil",
+        "d": "Imię, e-mail, telefon, adres, język, dane urodzenia, jeśli je zapisano, profil w Salonie.",
+        "w": "Potrzebny do konta i do wysyłki zamówień. Zmienisz go w ustawieniach; usuwa się razem z kontem."
+      },
+      "charts": {
+        "n": "Zapisane horoskopy",
+        "d": "Horoskopy Twoje i osób, które dodano.",
+        "w": "Dzięki nim nie trzeba za każdym razem wpisywać daty, godziny i miasta."
+      },
+      "readings": {
+        "n": "Odczyty i notatki",
+        "d": "Zapisane odczyty, dziennik kart, notatki o Matrycy i stronach, zakładki z aplikacji.",
+        "w": "Czytasz je tylko Ty, z wyjątkiem pogłębionych odczytów: osoby pracujące w House of Venus mogą je widzieć przez czas podany w polityce prywatności."
+      },
+      "closet": {
+        "n": "Szafa",
+        "d": "Dodane rzeczy ze zdjęciem, kolorami i użyciem.",
+        "w": "Potrzebna do podpowiedzi, co założyć."
+      },
+      "looks": {
+        "n": "Stylizacje i tablice",
+        "d": "Stylizacje ułożone lub ocenione oraz Twoje tablice.",
+        "w": "Opublikowane stylizacje znikną też ze strony."
+      },
+      "wishes": {
+        "n": "Życzenia",
+        "d": "Ulubione rzeczy, udostępnione listy, powiadomienia o podobnych rzeczach, zapisane torby.",
+        "w": "Po usunięciu linki do udostępnionych list przestaną działać."
+      },
+      "salon": {
+        "n": "Salon",
+        "d": "Dyskusje, odpowiedzi, wpisy, opinie i polubienia.",
+        "w": "Usunięcie dyskusji usuwa też odpowiedzi innych osób."
+      },
+      "talk": {
+        "n": "Wiadomości i pytania",
+        "d": "Wysłane wiadomości, pytania o rzeczy, listy czytelniczek.",
+        "w": "Wiadomości znikną również u osób, które je dostały."
+      },
+      "notices": {
+        "n": "Powiadomienia i przypomnienia",
+        "d": "Powiadomienia, telefony i komputery, które je odbierają, przypomnienia.",
+        "w": "Po usunięciu powiadomienia trzeba włączyć od nowa."
+      },
+      "bin": {
+        "n": "Kosz",
+        "d": "To, co usunięto w ostatnich trzydziestu dniach.",
+        "w": "Opróżnia się sam."
+      },
+      "reports": {
+        "n": "Raporty i zamówione odczyty",
+        "d": "Odczyty na zamówienie, raporty, pytania i odpowiedzi, karta dnia, kursy.",
+        "w": "To część tego, co otrzymano: raporty usuwa się pojedynczo na ich stronie, resztę na prośbę."
+      },
+      "orders": {
+        "n": "Zamówienia, punkty i bony",
+        "d": "Zamówienia, płatności w aplikacji, Venus Pointy, wykorzystane zniżki, zwroty, prezenty, odłożone rzeczy, aukcje.",
+        "w": "Dokumenty zakupów trzeba przechowywać zgodnie z prawem. Resztę usuwamy na prośbę."
+      },
+      "asked": {
+        "n": "Prośby i zgody",
+        "d": "Prośby do sklepu, wiadomości z formularza, prośby dotyczące danych, wybory dotyczące plików cookie.",
+        "w": "Są dowodem tego, o co proszono lub co wybrano."
+      },
+      "device": {
+        "n": "Na tym urządzeniu",
+        "d": "Preferencje, dane urodzenia, oglądane rzeczy i wygląd strony zapamiętane przez tę przeglądarkę.",
+        "w": "Nie opuszczają urządzenia. Po usunięciu strona zacznie się jak przy pierwszej wizycie."
       }
     }
   }

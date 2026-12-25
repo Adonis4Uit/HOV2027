@@ -145,6 +145,7 @@ coupleNumbers|tool|type|numbers|numerology#couple
 shopWindow|3d|auto drag|shop|shop
 wishBalance|3d|tap|shop|piece
 pricePerWear|tool|drag|shop|piece
+sentenceSearch|tool|type|shop|shop
 goldThread|3d!|scroll|shop|piece
 giftBox|3d|tap|shop|birthday#capsule
 neonSign|motion|live|shop|auctions
@@ -154,12 +155,17 @@ loom|3d|choose|shop|care#loom
 fabricGlobe|3d!|drag|shop|care#globe app-play#globe
 trueFalse|game|choose|shop|care#quiz app-play#fabrics
 waxSeal|3d|type save|shop|gifts#seal app-play#seal
+cardVoucher|tool|choose|shop|gifts/voucher
 scanLive|tool|camera|shop|app-scan
 scanCouple|tool|camera|shop|app-scan
 closet|tool|login choose|account|acc-closet app-closet
 myStylePage|tool|login choose type save|account|acc-style app-my-style
 colourDrawer|tool|tap choose save|account|acc-colours app-colours
 handOff|tool|tap choose|account|continue app-continue
+readLevel|tool|choose|account|app-more
+easyReading|tool|tap|account|app-more
+holdMenu|tool|tap|shop|*
+privateNotes|tool|type save|account|*
 pauseMe|tool|login choose|account|acc-settings
 mondayLetter|tool|login choose|account|acc-settings
 aura|motion|auto login|account|account-area app-me
@@ -192,6 +198,7 @@ jupiterYear|tool|birth live|sky|jupiter app-jupiter
 birthChart|tool|birth choose|sky|astrology-chart app-chart
 chartCouture|tool|birth choose|sky|astrology-chart-couture app-chart-couture
 chartRuler|tool|birth|sky|ruler app-ruler
+planetHours|tool|live choose|sky|hours app-hours
 emptyHouses|tool|birth tap|sky|empty-houses app-empty
 siderealVenus|tool|birth|sky|sidereal app-sidereal
 transitDiary|tool|birth tap type save|sky|transit-diary app-transits
@@ -203,6 +210,10 @@ numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
 dayWhen|tool|choose type|numbers|numerology-day-when app-day
+answerDeck|tool|type choose save|tarot|tarot-answers app-answers
+imageSpread|tool|choose|tarot|tarot-images app-images
+familyMatrix|tool|type choose|matrix|matrix-family app-family
+homeNumber|tool|type live|numbers|numerology-home app-homeNumber
 tarotCouture|3d tool|tap type drag sound|tarot|tarot-couture app-couture
 tarotLibrary|tool|choose tap|tarot|tarot-library app-library
 courtPeople|tool|choose tap type|tarot|tarot-court app-court

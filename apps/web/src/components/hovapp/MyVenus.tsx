@@ -25,7 +25,7 @@ export function MyVenus({ emblems }: { emblems: Record<string, StaticImageData |
           <Image src={emblems[s]!} alt="" fill sizes="96px" className="object-cover" />
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("yours")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("yours")}</p>
           <p className="mt-1 font-display text-3xl leading-tight">{t("venusIn", { sign: tin(s) })}</p>
           <p className="mt-1 font-display text-[color:var(--app-ink)]/70 italic">{tst(`${s}.archetype`)}</p>
         </div>
@@ -33,7 +33,7 @@ export function MyVenus({ emblems }: { emblems: Record<string, StaticImageData |
       <p className="mt-4 text-sm leading-relaxed text-[color:var(--app-ink)]/75">“{tst(`${s}.essence`)}”</p>
       <div className="mt-4 flex items-center justify-between">
         <span className="flex gap-2">{COLOURS[s].map((c) => <span key={c} className="h-7 w-7 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}</span>
-        <span className="text-[10px] tracking-[0.22em] text-[color:var(--app-glow)] uppercase">{t("open")} →</span>
+        <span className="text-[11px] tracking-[0.18em] text-[color:var(--app-glow)] uppercase">{t("open")} →</span>
       </div>
     </Link>
   );

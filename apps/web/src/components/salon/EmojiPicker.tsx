@@ -34,7 +34,7 @@ export function EmojiPicker({ onPick }: { onPick: (s: string) => void }) {
               </button>
             ))}
           </div>
-          <p className="px-4 pt-3 text-[10px] tracking-[0.22em] text-muted uppercase">{t(`emojiTab.${tab}` as "emojiTab.house")}</p>
+          <p className="px-4 pt-3 text-[11px] tracking-[0.18em] text-muted uppercase">{t(`emojiTab.${tab}` as "emojiTab.house")}</p>
           <div className="grid max-h-56 grid-cols-7 gap-1 overflow-y-auto p-3">
             {tab === "house"
               ? HOUSE_EMOJI.map((e) => (

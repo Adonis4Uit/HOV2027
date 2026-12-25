@@ -27,6 +27,7 @@ export const ACCOUNT_TABS: { href: string; key: string; icon: IconName; group: A
   { href: "/account/addresses", key: "addresses", icon: "truck", group: "me" },
   { href: "/account/devices", key: "devices", icon: "lock", group: "me" },
   { href: "/account/reminders", key: "reminders", icon: "moon", group: "me" },
+  { href: "/account/privacy", key: "privacy", icon: "shield", group: "me" },
   { href: "/account/trash", key: "trash", icon: "trash", group: "me" },
   { href: "/account/settings", key: "settings", icon: "settings", group: "me" },
 ];

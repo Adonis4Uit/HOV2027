@@ -41,7 +41,7 @@ export function AccountHeader({ kicker, hello, name, venus, venusIn, overview, h
       {!own && head && (
         <div className="mt-6 flex items-end justify-between gap-6">
           <div className="min-w-0">
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{groups[tab.group]}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{groups[tab.group]}</p>
             <h1 className="mt-3 font-display hov-h1 text-balance">{head.title}</h1>
             {head.lead && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{head.lead}</p>}
           </div>

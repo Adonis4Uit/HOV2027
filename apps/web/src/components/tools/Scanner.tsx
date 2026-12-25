@@ -140,7 +140,7 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
             <button type="button" onClick={() => file.current?.click()} className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-[#EDE6DA]">
               <span className="flex h-20 w-20 items-center justify-center rounded-full border border-[#C9A46A]/60"><Icon name="search" className="h-8 w-8 text-[#C9A46A]" /></span>
               <span className="font-display text-2xl italic">{t("drop")}</span>
-              <span className="text-[10px] tracking-[0.24em] text-[#EDE6DA]/50 uppercase">{t("privacy")}</span>
+              <span className="text-[11px] tracking-[0.19em] text-[#EDE6DA]/50 uppercase">{t("privacy")}</span>
             </button>
           )}
           {phase === "scanning" && (
@@ -148,7 +148,7 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
               <span className="absolute inset-0 bg-[linear-gradient(transparent_0,rgba(201,164,106,0.12)_50%,transparent_100%)]" />
               <span className="hov-scanline absolute inset-x-0 h-24 bg-gradient-to-b from-transparent via-[#E7C98E]/50 to-transparent" />
               <span className="absolute inset-0 [background-image:linear-gradient(rgba(231,201,142,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(231,201,142,0.15)_1px,transparent_1px)] [background-size:28px_28px]" />
-              <span className="absolute bottom-4 left-4 font-mono text-[10px] tracking-[0.24em] text-[#F3E3BC] uppercase">{t("scanning")}</span>
+              <span className="absolute bottom-4 left-4 font-mono text-[11px] tracking-[0.19em] text-[#F3E3BC] uppercase">{t("scanning")}</span>
               <span className="absolute inset-0 flex items-center justify-center bg-black/35 backdrop-blur-[2px]"><ScanRing key={run.current} done={aiDone} kind="garment" tone="dark" size={148} /></span>
             </>
           )}
@@ -180,44 +180,44 @@ export function Scanner({ data, names, archetypes }: { data: ToolProducts; names
               {notGarment && <p className="border border-hairline px-4 py-3 text-sm text-muted">{t("notGarment")}</p>}
               {ai && (
                 <div className="border border-hairline p-5">
-                  <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("aiTitle")}</p>
+                  <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t("aiTitle")}</p>
                   {ai.data.type && <p className="mt-2 font-display text-2xl leading-tight">{ai.data.type}</p>}
                   {ai.data.summary && <p className="mt-2 text-[14px] leading-relaxed text-muted">{ai.data.summary}</p>}
                   {!!ai.data.colors?.length && <p className="mt-3 text-[13px]">{ai.data.colors.map((c) => c.name).filter(Boolean).join(" · ")}</p>}
                   <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-[13px]">
                     {(["material", "pattern", "style", "era", "fit"] as const).filter((k) => ai.data[k]).map((k) => (
-                      <div key={k} className="min-w-0"><dt className="text-[10px] tracking-[0.2em] text-muted uppercase">{t(`f.${k}`)}</dt><dd className="break-words">{ai.data[k]}</dd></div>
+                      <div key={k} className="min-w-0"><dt className="text-[11px] tracking-[0.16em] text-muted uppercase">{t(`f.${k}`)}</dt><dd className="break-words">{ai.data[k]}</dd></div>
                     ))}
                   </dl>
                   {!!ai.data.details?.length && <p className="mt-4 text-[13px] text-muted">{ai.data.details.join(" · ")}</p>}
                   {!!ai.data.pairs_with?.length && (
-                    <div className="mt-4"><p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("pairs")}</p><ul className="mt-1 list-disc space-y-0.5 ps-5 text-[13px]">{ai.data.pairs_with.map((x) => <li key={x}>{x}</li>)}</ul></div>
+                    <div className="mt-4"><p className="text-[11px] tracking-[0.16em] text-muted uppercase">{t("pairs")}</p><ul className="mt-1 list-disc space-y-0.5 ps-5 text-[13px]">{ai.data.pairs_with.map((x) => <li key={x}>{x}</li>)}</ul></div>
                   )}
                   {ai.data.care && <p className="mt-3 text-[13px] text-muted">{t("care")}: {ai.data.care}</p>}
                 </div>
               )}
               <div>
-                <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("palette")} · {mood}</p>
+                <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("palette")} · {mood}</p>
                 <div className="mt-3 flex gap-2">
                   {res.colors.map((c, i) => (
                     <span key={i} className="flex flex-col items-center gap-1">
                       <span className="h-12 w-12 rounded-full ring-1 ring-hairline" style={{ background: hex(c) }} />
-                      <span className="font-mono text-[9px] text-muted">{Math.round(res.share[i]! * 100)}%</span>
+                      <span className="font-mono text-[11px] text-muted">{Math.round(res.share[i]! * 100)}%</span>
                     </span>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("speaks")}</p>
+                <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("speaks")}</p>
                 <ol className="mt-3 space-y-2">
                   {res.signs.map((s, i) => (
                     <li key={s}>
                       <Link href={`/venus/${s}`} className="group flex items-center gap-4 border border-hairline px-4 py-3 transition-colors hover:border-gold">
-                        <span className="font-mono text-[10px] text-muted">0{i + 1}</span>
+                        <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
                         <SignGlyph sign={s} variant="emblem" className="h-10 w-10" />
                         <span className="flex-1">
                           <span className="block font-display text-xl leading-tight">{names[s]}</span>
-                          <span className="block text-[10px] tracking-[0.2em] text-muted uppercase">{archetypes[s]} · {t(`el.${ELEMENT_OF[s]}`)}</span>
+                          <span className="block text-[11px] tracking-[0.16em] text-muted uppercase">{archetypes[s]} · {t(`el.${ELEMENT_OF[s]}`)}</span>
                         </span>
                         <span className="flex">{COLOURS[s].map((h) => <span key={h} className="-ml-1 h-5 w-5 rounded-full ring-2 ring-bg" style={{ background: h }} />)}</span>
                       </Link>

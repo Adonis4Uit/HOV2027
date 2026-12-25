@@ -55,7 +55,7 @@ function Spot({ x, i }: { x: ShownItem; i: number }) {
           <Icon name={x.icon} className="h-[18px] w-[18px]" />
         </span>
         <span>
-          {x.badge && <span className="mb-1.5 inline-block rounded-full border border-[color:var(--app-gold)]/50 bg-black/35 px-2 py-0.5 text-[8px] tracking-[0.18em] text-[color:var(--app-glow)] uppercase">{x.badge}</span>}
+          {x.badge && <span className="mb-1.5 inline-block rounded-full border border-[color:var(--app-gold)]/50 bg-black/35 px-2 py-0.5 text-[10px] tracking-[0.10em] text-[color:var(--app-glow)] uppercase">{x.badge}</span>}
           <span className="block font-display text-xl leading-[1.08] text-balance">{x.title}</span>
           <span className="mt-1 block line-clamp-2 text-[11.5px] leading-snug text-[color:var(--app-ink)]/72">{x.text}</span>
         </span>
@@ -83,11 +83,11 @@ export function AppExploreBlock() {
     <section className="space-y-4">
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
           <h2 className="mt-1 font-display text-[1.7rem] leading-none">{t("homeTitle")}</h2>
           <p className="mt-1.5 text-xs text-[color:var(--app-ink)]/60">{t("homeLead")}</p>
         </div>
-        <Link href="/hovapp/more" className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/15 px-3.5 text-[10px] tracking-[0.18em] whitespace-nowrap uppercase hover:border-[color:var(--app-gold)]">
+        <Link href="/hovapp/more" className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/15 px-3.5 text-[11px] tracking-[0.14em] whitespace-nowrap uppercase hover:border-[color:var(--app-gold)]">
           {t("all")} <Icon name="arrow" className="h-3 w-3" />
         </Link>
       </div>
@@ -107,7 +107,7 @@ export function AppExploreBlock() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="line-clamp-2 font-display text-[1.02rem] leading-tight">{t(`cats.${c.key}.t`)}</span>
-                  <span className="block font-mono text-[10px] text-[color:var(--app-ink)]/55">{n}</span>
+                  <span className="block font-mono text-[11px] text-[color:var(--app-ink)]/55">{n}</span>
                 </span>
               </span>
             </Link>
@@ -116,7 +116,7 @@ export function AppExploreBlock() {
       </div>
       {stars.length > 0 && (
         <>
-          <p className="pt-1 text-[10px] tracking-[0.3em] text-[color:var(--app-ink)]/55 uppercase">{t("featured")}</p>
+          <p className="pt-1 text-[11px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{t("featured")}</p>
           <Rail label={t("featured")}>{stars.map((x, i) => <Spot key={x.key} x={x} i={i} />)}</Rail>
         </>
       )}
@@ -137,7 +137,7 @@ export function AppHubView() {
   return (
     <div className="space-y-7">
       <header className="text-center">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.4rem)] leading-[0.95]">{t("title")}</h1>
         <p className="mt-2 text-sm text-[color:var(--app-ink)]/60">{t("lead")}</p>
       </header>
@@ -155,7 +155,7 @@ export function AppHubView() {
         <>
           {stars.length > 0 && (
             <section className="space-y-3">
-              <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("featured")}</p>
+              <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("featured")}</p>
               <Rail label={t("featured")}>{stars.map((x, i) => <Spot key={x.key} x={x} i={i} />)}</Rail>
             </section>
           )}
@@ -209,13 +209,13 @@ export function AppRelated({ cats, here }: { cats: AppCat[]; here: string }) {
   return (
     <section className="space-y-4 pt-4">
       <div>
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h2 className="mt-1 font-display text-[1.6rem] leading-none">{t("relTitle")}</h2>
       </div>
       {first.length > 0 && <Rail label={t("relTitle")}>{first.map((x, i) => <Spot key={x.key} x={x} i={i} />)}</Rail>}
       {rest.length > 0 && (
         <>
-          <p className="pt-1 text-[10px] tracking-[0.3em] text-[color:var(--app-ink)]/55 uppercase">{t("relMore")}</p>
+          <p className="pt-1 text-[11px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{t("relMore")}</p>
           <Rail label={t("relMore")}>{rest.map((x, i) => <Spot key={x.key} x={x} i={i} />)}</Rail>
         </>
       )}

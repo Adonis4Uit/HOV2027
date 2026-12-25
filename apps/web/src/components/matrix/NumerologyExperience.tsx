@@ -67,7 +67,7 @@ export function NumerologyExperience({ signNames, sheet }: { signNames: Record<s
     const m = meaning(value);
     return (
       <div className={cn("relative border border-hairline p-6", value === 6 || value === 33 ? "border-gold" : "")} data-reveal="rise">
-        <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t(`numbers.${k}.title`)}</p>
+        <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t(`numbers.${k}.title`)}</p>
         {media?.[`number.${value}`] ? (
           <span className="relative mt-4 block h-24 w-24 animate-[hov-float_7s_ease-in-out_infinite] drop-shadow-[0_10px_24px_rgba(201,164,106,.35)]">
             <Image src={media[`number.${value}`]!} alt={String(value)} fill sizes="96px" className="object-contain" />
@@ -84,7 +84,7 @@ export function NumerologyExperience({ signNames, sheet }: { signNames: Record<s
             <p className="mt-3 text-[15px] leading-relaxed">{m.style[lang]}</p>
           </>
         )}
-        <p className="mt-4 text-[10px] tracking-[0.2em] text-muted uppercase">{t(`numbers.${k}.hint`)}</p>
+        <p className="mt-4 text-[11px] tracking-[0.16em] text-muted uppercase">{t(`numbers.${k}.hint`)}</p>
       </div>
     );
   };
@@ -104,11 +104,11 @@ export function NumerologyExperience({ signNames, sheet }: { signNames: Record<s
         }}
       >
         <label className="block">
-          <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t("date")}</span>
+          <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t("date")}</span>
           <input type="date" required min="1900-01-01" max={new Date().toISOString().slice(0, 10)} value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
         </label>
         <label className="block">
-          <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t("name")}</span>
+          <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t("name")}</span>
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder={t("namePlaceholder")} className="h-12 w-full border-b border-ink bg-transparent text-lg placeholder:text-muted/60 focus:outline-none" />
         </label>
         <button type="submit" className="inline-flex h-12 items-center justify-center gap-3 bg-ink px-8 text-[11px] tracking-[0.28em] text-bg uppercase hover:bg-plum">
@@ -134,7 +134,7 @@ export function NumerologyExperience({ signNames, sheet }: { signNames: Record<s
           )}
           <div className="grid grid-cols-1 items-center gap-8 bg-ink p-8 text-bg md:grid-cols-[1fr_auto] md:p-12">
             <div>
-              <p className="text-[10px] tracking-[0.28em] text-bg/60 uppercase">{t("venusKicker")}</p>
+              <p className="text-[11px] tracking-[0.22em] text-bg/60 uppercase">{t("venusKicker")}</p>
               <p className="mt-3 font-display text-3xl leading-snug">{t(`resonance.${n.venusResonance}`)}</p>
               <p className="mt-3 max-w-xl text-sm text-bg/70">{t("venusText")}</p>
             </div>
@@ -165,9 +165,9 @@ export function NumerologyExperience({ signNames, sheet }: { signNames: Record<s
                   <span className="font-display text-5xl leading-none">{num}</span>
                 </div>
                 <p className="mt-6 font-display text-xl">{signNames[s]}</p>
-                <p className="mt-1 text-[10px] tracking-[0.22em] text-muted uppercase">{t(`planets.${NUMBER_PLANET[num]}`)} · {meaning(num).title[lang]}</p>
-                {mine && <p className="mt-3 text-[10px] tracking-[0.22em] text-gold uppercase">{t("yourVenus")}</p>}
-                {num === 6 && <p className="mt-3 text-[10px] tracking-[0.22em] text-gold uppercase">♀ {t("venusRuled")}</p>}
+                <p className="mt-1 text-[11px] tracking-[0.18em] text-muted uppercase">{t(`planets.${NUMBER_PLANET[num]}`)} · {meaning(num).title[lang]}</p>
+                {mine && <p className="mt-3 text-[11px] tracking-[0.18em] text-gold uppercase">{t("yourVenus")}</p>}
+                {num === 6 && <p className="mt-3 text-[11px] tracking-[0.18em] text-gold uppercase">♀ {t("venusRuled")}</p>}
               </Link>
             );
           })}

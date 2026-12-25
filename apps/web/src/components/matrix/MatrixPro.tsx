@@ -76,7 +76,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
   const pair = shown?.mode === "pair";
   const today = new Date().toISOString().slice(0, 10);
   const field = "h-12 w-full border-b border-ink bg-transparent text-base focus:outline-none";
-  const label = "block text-[10px] tracking-[0.24em] text-muted uppercase";
+  const label = "block text-[11px] tracking-[0.19em] text-muted uppercase";
 
   return (
     <div>
@@ -124,7 +124,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
           {pair && <p className="mx-auto mb-6 max-w-2xl text-center text-sm leading-relaxed text-muted">{t("pairLead")}</p>}
           <nav className="hov-bleed hov-x mb-8 flex justify-start gap-2 overflow-x-auto [scrollbar-width:none] sm:justify-center">
             {(["map", "chakra", ...(pair ? [] : ["age"]), "code", "purpose"] as Tab[]).map((k) => (
-              <button key={k} type="button" onClick={() => setTab(k)} className={cn("shrink-0 border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", tab === k ? "border-gold bg-gold/10" : "border-hairline text-muted hover:text-ink")}>
+              <button key={k} type="button" onClick={() => setTab(k)} className={cn("shrink-0 border px-4 py-2 text-[11px] tracking-[0.16em] uppercase transition", tab === k ? "border-gold bg-gold/10" : "border-hairline text-muted hover:text-ink")}>
                 {t(`tab${k[0]!.toUpperCase()}${k.slice(1)}` as "tabMap")}
               </button>
             ))}
@@ -153,7 +153,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
               {PURPOSES.map((k) => (
                 <button key={k} type="button" onClick={() => { setSel(k); setTab("map"); }} className="border border-hairline p-5 text-left transition hover:border-gold">
                   <p className="flex items-baseline justify-between gap-3">
-                    <span className="text-[10px] tracking-[0.24em] text-gold uppercase">{t(`roles.${ROLE[k]}.title`)}</span>
+                    <span className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`roles.${ROLE[k]}.title`)}</span>
                     <span className="font-display text-3xl">{m[k]}</span>
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{t(`roles.${ROLE[k]}.text`)}</p>
@@ -166,14 +166,14 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
           <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {!pair && (
               <div className="border border-hairline p-5">
-                <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("year", { year: new Date().getFullYear() })}</p>
+                <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t("year", { year: new Date().getFullYear() })}</p>
                 <p className="mt-2 font-display text-3xl">{yearOf(shown.a, new Date().getFullYear())} · {arcanum(yearOf(shown.a, new Date().getFullYear())).name[lang]}</p>
                 <p className="mt-2 text-sm text-muted">{t(`energy.${yearOf(shown.a, new Date().getFullYear())}.advice`)}</p>
               </div>
             )}
             {pair && shown.rel && (
               <div className="border border-hairline p-5">
-                <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("relation")}</p>
+                <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t("relation")}</p>
                 <p className="mt-2 font-display text-3xl">{relationArcanum(shown.rel)} · {arcanum(relationArcanum(shown.rel)).name[lang]}</p>
                 <p className="mt-2 text-sm text-muted">{t("relationText")}</p>
               </div>
@@ -230,17 +230,17 @@ function PointPanel({ m, k, onSel, lang, card }: { m: ProMatrix; k: ProKey; onSe
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-[170px_1fr] lg:sticky lg:top-[calc(var(--hov-header-h)+2rem)]" key={k}>
       <ArcanumCard a={card} lang={lang} className="hov-rise mx-auto w-[170px] sm:mx-0" sizes="170px" />
       <div className="hov-rise min-w-0">
-        <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{k.length <= 2 ? `${k} · ` : ""}{t(`roles.${role}.title`)}</p>
+        <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{k.length <= 2 ? `${k} · ` : ""}{t(`roles.${role}.title`)}</p>
         <h3 className="mt-2 font-display text-3xl leading-tight">{card.numeral} · {card.name[lang]}</h3>
         <p className="mt-3 text-sm leading-relaxed text-muted">{t(`roles.${role}.text`)}</p>
         <dl className="mt-5 space-y-3 text-[15px] leading-relaxed">
           {(["light", "shadow", "advice"] as const).map((f) => (
-            <div key={f}><dt className="text-[10px] tracking-[0.24em] text-muted uppercase">{t(f)}</dt><dd className="mt-0.5">{t(`energy.${n}.${f}`)}</dd></div>
+            <div key={f}><dt className="text-[11px] tracking-[0.19em] text-muted uppercase">{t(f)}</dt><dd className="mt-0.5">{t(`energy.${n}.${f}`)}</dd></div>
           ))}
         </dl>
         {line && line.length > 1 && (
           <div className="mt-5">
-            <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("line")}</p>
+            <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("line")}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {line.map((x) => (
                 <button key={x} type="button" onClick={() => onSel(x)} className={cn("border px-3 py-1.5 font-mono text-xs transition", x === k ? "border-gold bg-gold/10" : "border-hairline text-muted hover:text-ink")}>{x.length <= 2 ? x : t(`roles.${ROLE[x]}.title`)} · {m[x]}</button>
@@ -263,7 +263,7 @@ function ChakraTable({ m }: { m: ProMatrix }) {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[420px] border-collapse text-sm">
           <thead>
-            <tr className="border-b border-hairline text-[10px] tracking-[0.2em] text-muted uppercase">
+            <tr className="border-b border-hairline text-[11px] tracking-[0.16em] text-muted uppercase">
               <th className="px-3 py-2 text-left font-normal" />
               <th className="px-3 py-2 font-normal">{t("chakraBody")}</th><th className="px-3 py-2 font-normal">{t("chakraEnergy")}</th><th className="px-3 py-2 font-normal">{t("chakraEmotion")}</th>
             </tr>
@@ -275,7 +275,7 @@ function ChakraTable({ m }: { m: ProMatrix }) {
                 <td className={cell}>{r.body}</td><td className={cell}>{r.energy}</td><td className={cn(cell, "text-gold")}>{r.emotion}</td>
               </tr>
             ))}
-            <tr className="text-[10px] tracking-[0.2em] uppercase"><td className="px-3 py-3 text-muted">{t("chakraTotal")}</td><td className={cell}>{total.body}</td><td className={cell}>{total.energy}</td><td className={cn(cell, "text-gold")}>{total.emotion}</td></tr>
+            <tr className="text-[11px] tracking-[0.16em] uppercase"><td className="px-3 py-3 text-muted">{t("chakraTotal")}</td><td className={cell}>{total.body}</td><td className={cell}>{total.energy}</td><td className={cn(cell, "text-gold")}>{total.emotion}</td></tr>
           </tbody>
         </table>
       </div>
@@ -298,8 +298,8 @@ function AgeLine({ m, date, onPick }: { m: ProMatrix; date: string; onPick: (n: 
     <div>
       <p className="mb-5 text-center text-sm leading-relaxed text-muted">{t("ageLead")}</p>
       <div className="mx-auto mb-6 grid max-w-2xl grid-cols-2 gap-3 text-center">
-        <div className="border border-gold/60 bg-gold/5 p-4"><p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("ageNow", { age })}</p><p className="mt-1 font-display text-3xl">{now.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${now.n}.light`)}</p></div>
-        <div className="border border-hairline p-4"><p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("ageNext", { age: Math.ceil(next.age) })}</p><p className="mt-1 font-display text-3xl">{next.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${next.n}.light`)}</p></div>
+        <div className="border border-gold/60 bg-gold/5 p-4"><p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t("ageNow", { age })}</p><p className="mt-1 font-display text-3xl">{now.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${now.n}.light`)}</p></div>
+        <div className="border border-hairline p-4"><p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("ageNext", { age: Math.ceil(next.age) })}</p><p className="mt-1 font-display text-3xl">{next.n}</p><p className="mt-1 text-xs text-muted">{t(`energy.${next.n}.light`)}</p></div>
       </div>
       <div ref={box} className="relative hov-bleed hov-x overflow-x-auto pb-3">
         <ol className="flex w-max gap-1.5">
@@ -309,7 +309,7 @@ function AgeLine({ m, date, onPick }: { m: ProMatrix; date: string; onPick: (n: 
               <li key={p.age}>
                 <button type="button" data-now={cur || undefined} onClick={() => onPick(p.n)} title={`${p.age} ${t("years")}`} className={cn("flex w-11 flex-col items-center border py-2 transition", cur ? "border-gold bg-gold/15" : p.key ? "border-ink/40" : "border-hairline", "hover:border-gold")}>
                   <span className="font-mono text-sm">{p.n}</span>
-                  <span className="mt-1 text-[9px] text-muted">{Number.isInteger(p.age) ? p.age : p.age.toFixed(1).replace(".0", "")}</span>
+                  <span className="mt-1 text-[11px] text-muted">{Number.isInteger(p.age) ? p.age : p.age.toFixed(1).replace(".0", "")}</span>
                 </button>
               </li>
             );
@@ -326,7 +326,7 @@ function CodeView({ m }: { m: ProMatrix }) {
   return (
     <div className="mx-auto max-w-3xl">
       <p className="mb-6 text-center text-sm leading-relaxed text-muted">{t("codeLead")}</p>
-      <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t("repeated")}</p>
+      <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t("repeated")}</p>
       {repeated.length ? (
         <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {repeated.map((r) => (
@@ -340,7 +340,7 @@ function CodeView({ m }: { m: ProMatrix }) {
       ) : <p className="mt-3 text-sm text-muted">{t("none")}</p>}
       {missing.length > 0 && (
         <>
-          <p className="mt-8 text-[10px] tracking-[0.24em] text-muted uppercase">{t("missing")}</p>
+          <p className="mt-8 text-[11px] tracking-[0.19em] text-muted uppercase">{t("missing")}</p>
           <p className="mt-3 flex flex-wrap gap-2">{missing.map((n) => <span key={n} title={t(`energy.${n}.light`)} className="border border-hairline px-3 py-1 font-mono text-xs text-muted">{n}</span>)}</p>
         </>
       )}

@@ -275,7 +275,7 @@ export function Orbits({ className, label = false, aspect = "aspect-[2/1]", inte
     <>
       <button type="button" onClick={() => setOpen(true)} className={cn("group relative block w-full cursor-zoom-in", className)} aria-label={labels?.open ?? "Open"}>
         <SolarCanvas label={label} aspect={aspect} names={names} />
-        <span className="pointer-events-none absolute top-3 right-3 flex sm:top-auto sm:bottom-3 items-center gap-2 rounded-full border border-[#C9A46A]/40 bg-black/40 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[#EDE6DA] uppercase opacity-70 backdrop-blur transition group-hover:opacity-100">
+        <span className="pointer-events-none absolute top-3 right-3 flex sm:top-auto sm:bottom-3 items-center gap-2 rounded-full border border-[#C9A46A]/40 bg-black/40 px-3 py-1.5 font-mono text-[11px] tracking-[0.16em] text-[#EDE6DA] uppercase opacity-70 backdrop-blur transition group-hover:opacity-100">
           <Icon name="search" className="h-3.5 w-3.5 text-[#C9A46A]" /> {labels?.open ?? "Open"}
         </span>
       </button>
@@ -337,19 +337,19 @@ function FullSky({ names, labels, onClose }: { names?: Record<string, string>; l
         </div>
       )}
       <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-5">
-        <p className="font-mono text-[10px] tracking-[0.24em] text-[#EDE6DA]/60 uppercase">{labels?.hint}</p>
+        <p className="font-mono text-[11px] tracking-[0.19em] text-[#EDE6DA]/60 uppercase">{labels?.hint}</p>
         <button type="button" onClick={onClose} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 hover:border-[#C9A46A] hover:text-[#C9A46A]" aria-label={labels?.close ?? "Close"}>
           <Icon name="close" className="h-5 w-5" />
         </button>
       </div>
       <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-2 p-6">
-        <span className="mr-2 font-mono text-[10px] tracking-[0.24em] text-[#EDE6DA]/60 uppercase">{labels?.speed}</span>
+        <span className="mr-2 font-mono text-[11px] tracking-[0.19em] text-[#EDE6DA]/60 uppercase">{labels?.speed}</span>
         {SPEEDS.map((x) => (
           <button key={x} type="button" onClick={() => { view.current.speed = x; setSpeed(x); }} className={cn("h-9 min-w-12 rounded-full border px-3 font-mono text-xs transition", speed === x ? "border-[#C9A46A] bg-[#C9A46A] text-black" : "border-white/20 hover:border-[#C9A46A]")}>
             ×{x}
           </button>
         ))}
-        <button type="button" onClick={() => { view.current.yaw = 0; view.current.pitch = 0; view.current.zoom = 1; }} className="h-9 rounded-full border border-white/20 px-4 font-mono text-[10px] tracking-[0.2em] uppercase hover:border-[#C9A46A]">↺</button>
+        <button type="button" onClick={() => { view.current.yaw = 0; view.current.pitch = 0; view.current.zoom = 1; }} className="h-9 rounded-full border border-white/20 px-4 font-mono text-[11px] tracking-[0.16em] uppercase hover:border-[#C9A46A]">↺</button>
       </div>
     </div>,
     document.body,

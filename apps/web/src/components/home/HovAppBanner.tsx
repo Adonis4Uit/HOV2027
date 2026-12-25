@@ -16,7 +16,7 @@ export async function HovAppBanner({ image }: { image?: string }) {
         <div aria-hidden className="absolute -top-16 -right-10 font-display text-[19rem] leading-none text-[#C6A15B]/15 select-none">♀</div>
         <div className="relative flex flex-col gap-8 px-7 py-12 sm:px-14 sm:py-16 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <p className="text-[10px] tracking-[0.34em] text-[#C6A15B] uppercase">{t("bannerEyebrow")}</p>
+            <p className="text-[11px] tracking-[0.27em] text-[#C6A15B] uppercase">{t("bannerEyebrow")}</p>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl">{t("bannerTitle")}</h2>
             <p className="mt-5 text-[15px] leading-relaxed text-[#F3ECE0]/75">{t("bannerText")}</p>
           </div>

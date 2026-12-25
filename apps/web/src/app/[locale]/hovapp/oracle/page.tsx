@@ -61,11 +61,11 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
     <div className="space-y-12 [&>section+section]:relative [&>section+section]:border-t [&>section+section]:border-white/10 [&>section+section]:pt-12 [&>section+section]:before:absolute [&>section+section]:before:-top-[5px] [&>section+section]:before:left-1/2 [&>section+section]:before:h-2.5 [&>section+section]:before:w-2.5 [&>section+section]:before:-translate-x-1/2 [&>section+section]:before:rotate-45 [&>section+section]:before:border [&>section+section]:before:border-[color:var(--app-gold)]/60 [&>section+section]:before:bg-[color:var(--app-bg)] [&>section+section]:before:content-['']">
       <HashMove to={{ ...(couture ? { themes: "/hovapp/couture#themes", two: "/hovapp/couture#two" } : {}), ...(library ? { dome: "/hovapp/library#dome", minor: "/hovapp/library#minor" } : {}) }} />
       <header className="text-center">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
       </header>
       <nav className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-30 -mx-5 flex gap-2 overflow-x-auto bg-[color:var(--app-bg)]/80 px-5 py-3 backdrop-blur [scrollbar-width:none]">
-        {parts.map((k) => <a key={k} href={`#${k}`} className="shrink-0 rounded-full border border-white/15 px-4 py-2 text-[10px] tracking-[0.2em] uppercase hover:border-[color:var(--app-gold)]">{t(`nav.${k}`)}</a>)}
+        {parts.map((k) => <a key={k} href={`#${k}`} className="shrink-0 rounded-full border border-white/15 px-4 py-2 text-[11px] tracking-[0.16em] uppercase hover:border-[color:var(--app-gold)]">{t(`nav.${k}`)}</a>)}
       </nav>
       {question && <section id="question" className="scroll-mt-32"><RightQuestion app to="#tarot" /></section>}
       <section id="tarot" className="scroll-mt-32">

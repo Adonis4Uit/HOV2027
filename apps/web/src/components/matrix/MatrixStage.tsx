@@ -170,9 +170,9 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
       {/* The stage */}
       <div className="relative min-h-0 flex-1">
         <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 p-3 sm:p-5">
-          <p className="min-w-0 truncate text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{t("kicker")}</p>
+          <p className="min-w-0 truncate text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{t("kicker")}</p>
           <div className="flex shrink-0 gap-1.5">
-            <button type="button" onClick={() => setSpin((s) => !s)} aria-pressed={spin} className={cn("h-10 rounded-full border px-3 text-[10px] tracking-[0.18em] uppercase", spin ? "border-[#C6A15B] text-[#C6A15B]" : "border-white/20")}>{t("stageSpin")}</button>
+            <button type="button" onClick={() => setSpin((s) => !s)} aria-pressed={spin} className={cn("h-10 rounded-full border px-3 text-[11px] tracking-[0.14em] uppercase", spin ? "border-[#C6A15B] text-[#C6A15B]" : "border-white/20")}>{t("stageSpin")}</button>
             <button type="button" onClick={() => setZoom((z) => Math.max(0.6, +(z - 0.2).toFixed(2)))} aria-label={t("stageZoomOut")} className="h-10 w-10 rounded-full border border-white/20 text-lg">−</button>
             <button type="button" onClick={() => setZoom((z) => Math.min(2.6, +(z + 0.2).toFixed(2)))} aria-label={t("stageZoomIn")} className="h-10 w-10 rounded-full border border-white/20 text-lg">+</button>
             <button type="button" onClick={() => { setView({ yaw: -18, pitch: 22 }); setZoom(1); setPath(null); }} aria-label={t("stageReset")} className="h-10 w-10 rounded-full border border-white/20"><span aria-hidden className="text-base">↺</span></button>
@@ -249,7 +249,7 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
 
         {/* Paths */}
         <div className="absolute inset-x-0 bottom-0 z-10 p-3 sm:p-5">
-          <p className="mb-2 text-[10px] tracking-[0.24em] text-white/50 uppercase">{t("stagePaths")}</p>
+          <p className="mb-2 text-[11px] tracking-[0.19em] text-white/50 uppercase">{t("stagePaths")}</p>
           <div className="hov-noscrollbar -mx-3 flex gap-1.5 overflow-x-auto px-3 sm:-mx-5 sm:px-5">
             {Object.keys(LINES).map((n) => (
               <button key={n} type="button" onClick={() => { setPath((x) => (x === n ? null : n)); onSel(LINES[n]![0]!); }} aria-pressed={path === n} className={cn("flex h-9 shrink-0 items-center gap-2 rounded-full border px-3 text-[11px] whitespace-nowrap transition", path === n ? "border-transparent text-[#07060A]" : "border-white/20 text-white/80")} style={path === n ? { background: LINE_COLOUR[n] } : undefined}>
@@ -266,7 +266,7 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
         <div key={sel} className="hov-rise mt-2 grid grid-cols-[96px_1fr] gap-4 lg:grid-cols-1">
           <ArcanumCard a={card} lang={lang} className="w-24 lg:mx-auto lg:w-44" sizes="176px" />
           <div className="min-w-0">
-            <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase">{sel.length <= 2 ? `${sel} · ` : ""}{t(`roles.${role}.title`)}</p>
+            <p className="text-[11px] tracking-[0.22em] text-[#C6A15B] uppercase">{sel.length <= 2 ? `${sel} · ` : ""}{t(`roles.${role}.title`)}</p>
             <h3 className="mt-1 font-display text-2xl leading-tight">{card.numeral} · {card.name[lang]}</h3>
             <p className="mt-1 text-[12px] text-white/55">{card.keywords[lang].join(" · ")}</p>
             <div className="mt-2 flex gap-1.5">{card.palette.map((c) => <span key={c} className="h-4 w-4 rounded-full ring-1 ring-white/15" style={{ background: c }} />)}</div>
@@ -275,13 +275,13 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
         <p className="mt-4 text-sm leading-relaxed text-white/70">{t(`roles.${role}.text`)}</p>
         <dl className="mt-4 space-y-3 text-[14px] leading-relaxed">
           {(["light", "shadow", "advice"] as const).map((f) => (
-            <div key={f}><dt className="text-[10px] tracking-[0.24em] text-white/45 uppercase">{t(f)}</dt><dd className="mt-0.5">{t(`energy.${m[sel]}.${f}`)}</dd></div>
+            <div key={f}><dt className="text-[11px] tracking-[0.19em] text-white/45 uppercase">{t(f)}</dt><dd className="mt-0.5">{t(`energy.${m[sel]}.${f}`)}</dd></div>
           ))}
-          <div><dt className="text-[10px] tracking-[0.24em] text-white/45 uppercase">{t("stageStyle")}</dt><dd className="mt-0.5">{card.style[lang]}</dd></div>
+          <div><dt className="text-[11px] tracking-[0.19em] text-white/45 uppercase">{t("stageStyle")}</dt><dd className="mt-0.5">{card.style[lang]}</dd></div>
         </dl>
         {now && (
           <p className="mt-5 rounded-2xl border border-[#C6A15B]/40 bg-[#C6A15B]/10 p-3 text-[13px] leading-snug">
-            <span className="block text-[10px] tracking-[0.24em] text-[#C6A15B] uppercase">{t("ageNow", { age: age! })}</span>
+            <span className="block text-[11px] tracking-[0.19em] text-[#C6A15B] uppercase">{t("ageNow", { age: age! })}</span>
             {now.n} · {arcanum(now.n).name[lang]} — {t(`energy.${now.n}.light`)}
           </p>
         )}

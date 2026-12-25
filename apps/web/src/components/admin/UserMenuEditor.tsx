@@ -9,6 +9,7 @@ import { USER_MENU_DEFAULT, UM_STYLES, type UL, type UMItem, type UMStyle, type 
 import { IconPicker } from "./IconPicker";
 import { IconUpload } from "./IconUpload";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { btnPrimary, Card } from "./ui";
 
 const T = {
@@ -20,7 +21,7 @@ const T = {
     staff: "Solo staff", mobile: "Anche nel menu del telefono", newTab: "Nuova scheda", icon: "Icona",
     head: "Intestazione", showHead: "Nome e avatar in alto", showRole: "Ruolo", showSign: "Segno di Venere", width: "Larghezza (px)", size: "Testo (px)",
     adminBar: "Barra Admin dashboard (solo staff)", adminShow: "Mostra", adminMobile: "Anche nel menu del telefono", style: "Stile",
-    logout: "Esci", logoutShow: "Mostra «Esci»", labels: "Testo (vuoto = testo del sito)",
+    logout: "Esci", logoutShow: "Mostra «Esci»", labels: "Testo",
     preview: "Anteprima", previewStaff: "Vista come staff", previewMember: "Vista come utente", phone: "Menu del telefono (parte account)",
     sample: "Antonio Gagliardi", role: "Amministratore", hovNote: "Compare solo se l'HOV APP è collegata dal menu account (Admin › HOV APP).",
   },
@@ -32,7 +33,7 @@ const T = {
     staff: "Staff only", mobile: "Also in the phone menu", newTab: "New tab", icon: "Icon",
     head: "Header", showHead: "Name and avatar at the top", showRole: "Role", showSign: "Venus sign", width: "Width (px)", size: "Text (px)",
     adminBar: "Admin dashboard bar (staff only)", adminShow: "Show", adminMobile: "Also in the phone menu", style: "Style",
-    logout: "Sign out", logoutShow: "Show “Sign out”", labels: "Text (empty = site text)",
+    logout: "Sign out", logoutShow: "Show “Sign out”", labels: "Text",
     preview: "Preview", previewStaff: "Seen as staff", previewMember: "Seen as a member", phone: "Phone menu (account part)",
     sample: "Antonio Gagliardi", role: "Administrator", hovNote: "Shows only when the HOV APP is linked from the account menu (Admin › HOV APP).",
   },
@@ -44,7 +45,7 @@ const T = {
     staff: "Tylko zespół", mobile: "Też w menu telefonu", newTab: "Nowa karta", icon: "Ikona",
     head: "Nagłówek", showHead: "Imię i awatar u góry", showRole: "Rola", showSign: "Znak Wenus", width: "Szerokość (px)", size: "Tekst (px)",
     adminBar: "Pasek Panel admina (tylko zespół)", adminShow: "Pokaż", adminMobile: "Też w menu telefonu", style: "Styl",
-    logout: "Wyloguj", logoutShow: "Pokaż „Wyloguj”", labels: "Tekst (puste = tekst strony)",
+    logout: "Wyloguj", logoutShow: "Pokaż „Wyloguj”", labels: "Tekst",
     preview: "Podgląd", previewStaff: "Widok zespołu", previewMember: "Widok użytkownika", phone: "Menu telefonu (część konta)",
     sample: "Antonio Gagliardi", role: "Administrator", hovNote: "Widoczne tylko, gdy HOV APP jest podlinkowana z menu konta (Admin › HOV APP).",
   },
@@ -66,15 +67,15 @@ function Labels({ value, onChange, ph }: { value?: Partial<Record<UL, string>>; 
       {(["pl", "en", "it"] as UL[]).map((l) => (
         <label key={l} className="flex items-center gap-1.5">
           <span className="w-5 font-mono text-[10px] uppercase text-black/45 dark:text-white/45">{l}</span>
-          <input
-            value={value?.[l] ?? ""}
-            placeholder={ph[l] ?? ""}
-            onChange={(e) => {
-              const n = { ...(value ?? {}), [l]: e.target.value };
-              if (!e.target.value) delete n[l];
+          <OwnInput
+            value={value?.[l]}
+            base={ph[l]}
+            onChange={(x) => {
+              const n = { ...(value ?? {}), [l]: x };
+              if (!x) delete n[l];
               onChange(Object.keys(n).length ? n : undefined);
             }}
-            className={inp}
+            className="h-10 min-w-0 flex-1"
           />
         </label>
       ))}

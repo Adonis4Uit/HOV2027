@@ -57,7 +57,7 @@ export function NavMotion({ fx = "orb", enter = "rise", look }: { fx?: NavFx; en
       const { fx: f } = cfg.current;
       if (again || SEE_THROUGH.has(f) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const l = pageLink(e);
-      if (!l || (e.target as Element).closest("button")) return;
+      if (!l || (e.target as Element).closest("button") || document.documentElement.hasAttribute("data-held")) return;
       e.preventDefault(); e.stopPropagation();
       clear(); calmGuard(); target.current = null;
       setLine("on"); setCover("in");
@@ -70,7 +70,7 @@ export function NavMotion({ fx = "orb", enter = "rise", look }: { fx?: NavFx; en
     };
     const onClick = (e: MouseEvent) => {
       const l = pageLink(e);
-      if (!l) return;
+      if (!l || document.documentElement.hasAttribute("data-held")) return;
       // Last of all, after every handler of the page. next/link stops the browser's own loading for every page it opens, so a
       // prevented click is still a page change; the few links that open something else say so with data-nopage, or stop the click.
       const { a, url } = l;

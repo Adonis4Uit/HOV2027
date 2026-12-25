@@ -44,7 +44,7 @@ export function ArticleTools({ slug }: { slug: string }) {
     sy.speak(u);
     setSpeaking("on");
   };
-  const btn = "inline-flex h-10 items-center gap-2 border px-4 text-[10px] tracking-[0.2em] uppercase transition-colors";
+  const btn = "inline-flex h-10 items-center gap-2 border px-4 text-[11px] tracking-[0.16em] uppercase transition-colors";
   return (
     <div className="flex flex-wrap items-center justify-start gap-2 md:justify-center">
       <button type="button" onClick={() => void kept.toggle(slug, {})} aria-pressed={saved} className={cn(btn, saved ? "border-gold bg-gold/15" : "border-hairline hover:border-gold")}>

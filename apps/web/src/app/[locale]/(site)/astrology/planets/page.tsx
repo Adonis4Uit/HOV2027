@@ -53,7 +53,7 @@ export default async function PlanetsPage({ params }: { params: Promise<{ locale
                   <span className="font-display text-4xl leading-none text-[#C6A15B]">{GLYPH[p]}</span>
                   <span className="mt-3 font-display text-3xl leading-tight">{ta(`bodies.${BODY[p]}` as "bodies.Sun")}</span>
                   <span className="mt-1 max-w-[70%] text-sm leading-snug text-white/70">{t(`${BODY[p]}.tag` as "Sun.tag")}</span>
-                  <span className="mt-auto max-w-[calc(100%-6.5rem)] pt-5 text-[10px] leading-relaxed tracking-[0.12em] text-balance text-white/60 uppercase">{t("now")} · {signs[now.sign]}{"\u00a0"}{now.degree}°{now.retro ? ` · ${t("retro")}` : ""}</span>
+                  <span className="mt-auto max-w-[calc(100%-6.5rem)] pt-5 text-[11px] leading-relaxed tracking-[0.10em] text-balance text-white/60 uppercase">{t("now")} · {signs[now.sign]}{"\u00a0"}{now.degree}°{now.retro ? ` · ${t("retro")}` : ""}</span>
                 </span>
               </Link>
             </li>

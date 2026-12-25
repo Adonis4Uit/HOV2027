@@ -53,7 +53,7 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_10%,#5b1f47_0%,transparent_55%),radial-gradient(90%_80%_at_5%_100%,#6E1F2B_0%,transparent_60%)]" />
         <div aria-hidden className="absolute -right-6 -bottom-24 font-display text-[22rem] leading-none text-[#C6A15B]/10 select-none">+</div>
         <div className="relative max-w-2xl">
-          <p className="text-[10px] tracking-[0.34em] text-[#C6A15B] uppercase">{t("kicker")}</p>
+          <p className="text-[11px] tracking-[0.27em] text-[#C6A15B] uppercase">{t("kicker")}</p>
           <h1 className="mt-4 font-display hov-h1">{t("title")}</h1>
           <p className="mt-5 text-[15px] leading-relaxed text-[#F3ECE0]/75">{t("lead")}</p>
         </div>
@@ -73,10 +73,10 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
               )}
               <span className="relative flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 bg-surface/60 text-gold backdrop-blur-sm transition-transform duration-500 group-hover:scale-110"><Icon name={c.icon} className="h-5 w-5" /></span>
               <span className="relative" style={pics ? { maxWidth: `calc(${s.extras.picStart}% + 1rem)` } : undefined}>
-                <span className="block text-[10px] tracking-[0.28em] text-gold uppercase">{t(`${c.key}.kicker`)}</span>
+                <span className="block text-[11px] tracking-[0.22em] text-gold uppercase">{t(`${c.key}.kicker`)}</span>
                 <span className="mt-2 block font-display text-2xl leading-tight sm:text-3xl">{t(`${c.key}.title`)}</span>
                 <span className="mt-2 block text-sm leading-relaxed text-muted">{t(`${c.key}.text`)}</span>
-                <span className="mt-4 inline-flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase">{t("open")} <Icon name="arrow" className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" /></span>
+                <span className="mt-4 inline-flex items-center gap-2 text-[11px] tracking-[0.19em] uppercase">{t("open")} <Icon name="arrow" className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" /></span>
               </span>
             </Link>
           </li>

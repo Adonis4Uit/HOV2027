@@ -68,7 +68,7 @@ export async function PageHero({
         </div>
         {aside && <div className="hov-rise hidden [animation-delay:500ms] lg:block">{aside}</div>}
       </div>
-      <div aria-hidden className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[9px] tracking-[0.3em] text-[#EDE6DA]/45 uppercase md:flex">
+      <div aria-hidden className="pointer-events-none absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] tracking-[0.17em] text-[#EDE6DA]/45 uppercase md:flex">
         <span className="h-10 w-px animate-[hov-scrollcue_2.4s_ease-in-out_infinite] bg-gradient-to-b from-transparent via-[#C9A46A] to-transparent" />
       </div>
     </header>

@@ -27,14 +27,14 @@ export function JournalBrowser({ items, labels }: { items: JournalItem[]; labels
     <div>
       <div className="flex flex-col gap-4 border-y border-hairline py-4 md:flex-row md:items-center md:justify-between">
         <div className="hov-noscrollbar flex gap-2 overflow-x-auto">
-          <button type="button" onClick={() => setCat(null)} className={cn("shrink-0 rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", !cat ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>{labels.all} <span className="opacity-60">{items.length}</span></button>
+          <button type="button" onClick={() => setCat(null)} className={cn("shrink-0 rounded-full border px-4 py-2 text-[11px] tracking-[0.16em] uppercase transition", !cat ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>{labels.all} <span className="opacity-60">{items.length}</span></button>
           {saved.length > 0 && labels.saved && (
-            <button type="button" onClick={() => setCat(cat === "__saved" ? null : "__saved")} className={cn("flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", cat === "__saved" ? "border-gold bg-gold/20" : "border-gold/50 text-ink hover:border-gold")}>
+            <button type="button" onClick={() => setCat(cat === "__saved" ? null : "__saved")} className={cn("flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[11px] tracking-[0.16em] uppercase transition", cat === "__saved" ? "border-gold bg-gold/20" : "border-gold/50 text-ink hover:border-gold")}>
               <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden><path d="M6 3h12v18l-6-4-6 4z" /></svg> {labels.saved} <span className="opacity-60">{saved.length}</span>
             </button>
           )}
           {cats.map(([c, v]) => (
-            <button key={c} type="button" onClick={() => setCat(cat === c ? null : c)} className={cn("shrink-0 rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition", cat === c ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>
+            <button key={c} type="button" onClick={() => setCat(cat === c ? null : c)} className={cn("shrink-0 rounded-full border px-4 py-2 text-[11px] tracking-[0.16em] uppercase transition", cat === c ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>
               {v.label} <span className="opacity-60">{v.n}</span>
             </button>
           ))}
@@ -52,10 +52,10 @@ export function JournalBrowser({ items, labels }: { items: JournalItem[]; labels
             <Link href={`/journal/${a.slug}`} key={a.slug} className={cn("group block animate-[hov-card_0.8s_both]", i % 3 === 1 && "lg:translate-y-16")} style={{ animationDelay: `${Math.min(i, 8) * 70}ms` }}>
               <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0B0D]">
                 {a.cover && <Image src={a.cover} alt="" fill placeholder={typeof a.cover === "string" ? "empty" : "blur"} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-[1.05]" />}
-                <span className="absolute top-3 left-3 bg-bg/90 px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] uppercase">{labels.minutes.replace("{n}", String(a.minutes))}</span>
+                <span className="absolute top-3 left-3 bg-bg/90 px-2.5 py-1 font-mono text-[11px] tracking-[0.11em] uppercase">{labels.minutes.replace("{n}", String(a.minutes))}</span>
                 <span className="absolute inset-x-0 bottom-0 translate-y-full bg-bg/92 p-4 text-sm leading-snug text-muted backdrop-blur-sm transition-transform duration-700 ease-[var(--hov-ease)] group-hover:translate-y-0">{a.excerpt}</span>
               </div>
-              <p className="mt-5 flex items-center justify-between text-[11px] tracking-[0.28em] text-muted uppercase"><span>{a.catLabel}</span><span className="font-mono text-[10px] tracking-normal normal-case">{a.date}</span></p>
+              <p className="mt-5 flex items-center justify-between text-[11px] tracking-[0.28em] text-muted uppercase"><span>{a.catLabel}</span><span className="font-mono text-[11px] tracking-normal normal-case">{a.date}</span></p>
               <h3 className="mt-2 font-display text-2xl leading-snug decoration-1 underline-offset-4 group-hover:underline">{a.title}</h3>
             </Link>
           ))}

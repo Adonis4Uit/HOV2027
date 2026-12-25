@@ -46,7 +46,7 @@ export async function OracleNav({ current, className, dark = false }: { current:
   return (
     <nav aria-label={t("oracleTools")} className={cn("border-b", dark ? "border-white/10 bg-[#0C0B0D] text-[#EDE6DA]" : "border-hairline bg-bg", className)}>
       <div data-hscroll className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-2 overflow-x-auto hov-x py-3">
-        <span className={cn("flex shrink-0 items-center pr-2 font-mono text-[10px] tracking-[0.22em] uppercase", dark ? "text-[#EDE6DA]/55" : "text-muted")}>{t("oracleTools")}</span>
+        <span className={cn("flex shrink-0 items-center pr-2 font-mono text-[11px] tracking-[0.18em] uppercase", dark ? "text-[#EDE6DA]/55" : "text-muted")}>{t("oracleTools")}</span>
         {tools.map((x) => {
           const on = x.href === current;
           return (

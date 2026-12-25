@@ -38,7 +38,7 @@ export default async function MyReports({ params }: { params: Promise<{ locale: 
                   <img {...lightImg(p.icon, 64)} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
                 ) : <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold text-gold"><Icon name="journal" className="h-6 w-6" /></span>}
                 <div className="min-w-0">
-                  <p className="text-[10px] tracking-[0.24em] text-muted uppercase">#{r.number} · {fmt.dateTime(new Date(r.created_at), { dateStyle: "medium" })}</p>
+                  <p className="text-[11px] tracking-[0.19em] text-muted uppercase">#{r.number} · {fmt.dateTime(new Date(r.created_at), { dateStyle: "medium" })}</p>
                   <p className="mt-1 font-display text-xl leading-tight text-balance">{r.title || gl(p?.title, locale) || r.product}</p>
                   <p className={`mt-1.5 text-xs ${r.status === "ready" ? "text-gold" : "text-muted"}`}>{t(`st.${r.status}` as "st.ready")}</p>
                 </div>

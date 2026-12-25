@@ -84,9 +84,9 @@ export function EmblemWheel({ names, archetypes, center, hint, hintTouch, openLa
                 <Image src={em(active)} alt="" fill sizes="120px" className="object-contain drop-shadow-[0_0_20px_rgba(232,196,120,0.6)]" />
               </span>
               <span key={`${active}-n`} className="hov-swap mt-2 font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-none italic text-[#E7C98E]">{names[active]}</span>
-              <span key={`${active}-a`} className="hov-swap mt-2 max-w-[80%] text-[10px] tracking-[0.24em] text-[#EDE6DA]/70 uppercase [animation-delay:120ms]">{archetypes[active]}</span>
+              <span key={`${active}-a`} className="hov-swap mt-2 max-w-[80%] text-[11px] tracking-[0.19em] text-[#EDE6DA]/70 uppercase [animation-delay:120ms]">{archetypes[active]}</span>
               {touch && (
-                <button type="button" onClick={() => go(active)} className="pointer-events-auto mt-3 inline-flex h-8 items-center gap-2 rounded-full bg-[#C9A46A] px-4 text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">
+                <button type="button" onClick={() => go(active)} className="pointer-events-auto mt-3 inline-flex h-8 items-center gap-2 rounded-full bg-[#C9A46A] px-4 text-[11px] tracking-[0.18em] text-[#0C0B0D] uppercase">
                   {leaving ? <span className="h-3 w-3 animate-spin rounded-full border border-[#0C0B0D] border-t-transparent" /> : null}
                   {openLabel ?? "Open"} →
                 </button>
@@ -95,7 +95,7 @@ export function EmblemWheel({ names, archetypes, center, hint, hintTouch, openLa
           )}
         </div>
       </div>
-      <p className={cn("pointer-events-none absolute inset-x-0 -bottom-8 text-center font-mono text-[10px] tracking-[0.24em] text-[#EDE6DA]/40 uppercase transition-opacity", active && "opacity-0")}>{touch && hintTouch ? hintTouch : hint}</p>
+      <p className={cn("pointer-events-none absolute inset-x-0 -bottom-8 text-center font-mono text-[11px] tracking-[0.19em] text-[#EDE6DA]/40 uppercase transition-opacity", active && "opacity-0")}>{touch && hintTouch ? hintTouch : hint}</p>
     </div>
   );
 }

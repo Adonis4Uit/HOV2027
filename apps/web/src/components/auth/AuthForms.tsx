@@ -57,7 +57,7 @@ function OAuthButtons({ next }: { next: string }) {
   };
   return (
     <div className="space-y-3">
-      <p className="flex items-center gap-4 text-[10px] tracking-[0.24em] text-muted uppercase before:h-px before:flex-1 before:bg-hairline after:h-px after:flex-1 after:bg-hairline">{t("or")}</p>
+      <p className="flex items-center gap-4 text-[11px] tracking-[0.19em] text-muted uppercase before:h-px before:flex-1 before:bg-hairline after:h-px after:flex-1 after:bg-hairline">{t("or")}</p>
       {on.map((k) => (
         <button key={k} type="button" disabled={!!busy} onClick={() => void go(k)} className="flex h-12 w-full items-center justify-center gap-3 border border-hairline text-[11px] tracking-[0.22em] uppercase transition-colors hover:border-ink disabled:opacity-50">
           {busy === k ? t("wait") : t("continueWith", { provider: k[0]!.toUpperCase() + k.slice(1) })}
@@ -104,7 +104,7 @@ export function LoginForm({ defaultNext }: { defaultNext?: string } = {}) {
       <label className="block">
         <span className="flex items-center justify-between">
           <span className={labelClass}>{t("password")}</span>
-          <Link href="/forgot-password" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("forgotLink")}</Link>
+          <Link href="/forgot-password" className="text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">{t("forgotLink")}</Link>
         </span>
         <input name="password" type="password" autoComplete="current-password" required className={fieldClass} />
       </label>

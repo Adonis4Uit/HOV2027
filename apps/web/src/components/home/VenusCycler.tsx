@@ -43,7 +43,7 @@ export function VenusCycler({ looks, names, archetypes, prefix, cta }: { looks: 
         <Link href={`/venus/${s}`} className="group mt-3 block">
           <span key={s} className="hov-swap block font-display text-[clamp(2.6rem,5vw,4.6rem)] leading-none italic text-plum dark:text-gold">{names[s]}</span>
           <span key={`${s}-a`} className="hov-swap mt-3 block text-[11px] tracking-[0.28em] text-ink/70 uppercase [animation-delay:120ms]">{archetypes[s]}</span>
-          <span className="mt-5 inline-flex items-center gap-2 border-b border-gold pb-1 text-[10px] tracking-[0.28em] uppercase transition-[gap] group-hover:gap-4">{cta} →</span>
+          <span className="mt-5 inline-flex items-center gap-2 border-b border-gold pb-1 text-[11px] tracking-[0.22em] uppercase transition-[gap] group-hover:gap-4">{cta} →</span>
         </Link>
       </div>
 

@@ -79,13 +79,14 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 6. Ogni aggiunta ha la sua riga nell'elenco qui sotto.
 
 ## Aggiunte
-
 * 25/12/2026: capitolo 1, i tarocchi (maggiori, minori per seme/numero/corte, coppie, posti, compositore).
 * 25/12/2026: capitolo 2, la numerologia, e capitolo 3, la Matrice del destino (testi, compositori, armadi).
 * 25/12/2026: incroci dei tarocchi completi: tutte le 231 coppie dei 22 Arcani Maggiori (166 nuove).
 * 25/12/2026: capitolo 4, la carta natale (case, segni, retrogradi, elementi, stelle fisse, generazioni; classica e Couture).
 * 25/12/2026: capitolo 5, lo stile: profumo, gioielli, meteo e Luna, colore proibito, trucco e capelli, dopo i cinquanta, matrimonio (D10–D16).
+* 25/12/2026: le tre voci insieme (Sole × Luna × Ascendente: 1728 incroci composti da `three.ts` e `three-read.ts`, testi in `sky-lore.json`) e le ore dei pianeti (D19, D23).
+* 25/12/2026: che cosa indossa per primo ogni ascendente (D18), i numeri della casa (D29), le energie della famiglia nella Matrice (D31), la stesa per immagini (D28), le carte che tornano (D25).
 
 ## Prossimi capitoli
 
-Astrologia, seconda parte (Sole × Luna × Ascendente, ore dei pianeti).
+Estratti del cervello per i report e per le domande alle IA.

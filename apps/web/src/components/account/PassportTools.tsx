@@ -68,12 +68,12 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
       {/* Compare two passports */}
       {withVenus.length > 1 && (
         <section className="overflow-hidden rounded-2xl border border-hairline bg-[linear-gradient(150deg,#141018,#0C0B0D_65%)] p-5 text-[#EDE6DA] sm:p-8">
-          <p className="text-[10px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("compareKicker")}</p>
+          <p className="text-[11px] tracking-[0.26em] text-[#C9A46A] uppercase">{t("compareKicker")}</p>
           <h3 className="mt-2 font-display text-[clamp(1.8rem,3.6vw,2.6rem)] leading-[1.05]">{t("compareTitle")}</h3>
           <div className="mt-6 grid items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
             {([[a, setA], [b, setB]] as const).map(([v, set], i) => (
               <label key={i} className="block">
-                <span className="text-[10px] tracking-[0.24em] text-[#EDE6DA]/50 uppercase">{i ? t("second") : t("first")}</span>
+                <span className="text-[11px] tracking-[0.19em] text-[#EDE6DA]/50 uppercase">{i ? t("second") : t("first")}</span>
                 <select value={v} onChange={(e) => set(e.target.value)} className="mt-2 h-12 w-full rounded-xl border border-[#EDE6DA]/20 bg-[#0C0B0D] px-3 text-sm text-[#EDE6DA] outline-none focus:border-[#C9A46A]">
                   {withVenus.map((c) => <option key={c.id} value={c.id}>{c.name} · {signs[c.venus!] ?? c.venus}</option>)}
                 </select>
@@ -91,7 +91,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
                   </svg>
                   <span className="absolute inset-0 flex flex-col items-center justify-center">
                     <span className="font-display text-3xl leading-none">{h.score}%</span>
-                    <span className="mt-1 text-[8px] tracking-[0.2em] text-[#EDE6DA]/55 uppercase">{t("harmony")}</span>
+                    <span className="mt-1 text-[10px] tracking-[0.11em] text-[#EDE6DA]/55 uppercase">{t("harmony")}</span>
                   </span>
                 </div>
                 <SignBadge sign={vb} src={emblems[vb]} />
@@ -109,7 +109,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
           )}
           {h && (
             <div className="mt-8 border-t border-[#EDE6DA]/10 pt-6">
-              <p className="text-[10px] tracking-[0.28em] text-[#C9A46A] uppercase">{t("forBoth")}</p>
+              <p className="text-[11px] tracking-[0.22em] text-[#C9A46A] uppercase">{t("forBoth")}</p>
               {pieces === null ? (
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{Array.from({ length: 6 }, (_, i) => <div key={i} className="aspect-[3/4] animate-pulse rounded-xl bg-white/5" />)}</div>
               ) : pieces.length === 0 ? (
@@ -123,7 +123,7 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
                         <Link href={`/shop/${p.slug}`} className="group block">
                           <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-white/5">
                             {p.images?.[0] && <img {...lightImg(p.images[0], 256)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
-                            {both && <span className="absolute top-2 left-2 rounded-full bg-[#C9A46A] px-2 py-0.5 text-[8px] tracking-[0.16em] text-[#0C0B0D] uppercase">{t("both")}</span>}
+                            {both && <span className="absolute top-2 left-2 rounded-full bg-[#C9A46A] px-2 py-0.5 text-[10px] tracking-[0.09em] text-[#0C0B0D] uppercase">{t("both")}</span>}
                           </span>
                           <span className="mt-2 block truncate text-[13px]">{names?.[p.slug]?.[0] ?? p.title}</span>
                           <span className="block font-mono text-[11px] text-[#EDE6DA]/55">{Math.round(p.price)} zł</span>
@@ -162,10 +162,10 @@ export function PassportTools({ cards, signs, signsIn, emblems, moonSign, locale
                   <p className="mt-3 text-[13px] font-medium">{ty(`aspect.${asp}.title` as "aspect.same.title")}</p>
                   <p className="mt-1 text-[13px] leading-relaxed text-muted">{ty(`aspect.${asp}.text` as "aspect.same.text")}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <button type="button" onClick={() => setGift(c)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-hairline px-3.5 text-[10px] tracking-[0.18em] uppercase transition hover:border-gold hover:text-gold">
+                    <button type="button" onClick={() => setGift(c)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-hairline px-3.5 text-[11px] tracking-[0.14em] uppercase transition hover:border-gold hover:text-gold">
                       <Icon name="gift" className="h-3.5 w-3.5" /> {t("sendGift")}
                     </button>
-                    <Link href="/gifts" className="inline-flex min-h-9 items-center rounded-full border border-hairline px-3.5 text-[10px] tracking-[0.18em] uppercase transition hover:border-gold hover:text-gold">{t("giftIdeas")}</Link>
+                    <Link href="/gifts" className="inline-flex min-h-9 items-center rounded-full border border-hairline px-3.5 text-[11px] tracking-[0.14em] uppercase transition hover:border-gold hover:text-gold">{t("giftIdeas")}</Link>
                     <BirthdayVideoButton card={c} signsIn={signsIn} archetype={v && isSign(v) ? ts(`${v}.archetype` as "aries.archetype") : ""} />
                   </div>
                 </li>
@@ -339,7 +339,7 @@ function GiftPostcard({ card, signsIn, emblem, archetype, locale, onClose }: { c
       <div className="max-h-[94svh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-hairline bg-bg p-5 text-ink shadow-2xl sm:p-7" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("giftKicker")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("giftKicker")}</p>
             <h3 className="mt-1 font-display text-2xl">{t("giftFor", { name: card.name })}</h3>
           </div>
           <button type="button" onClick={onClose} aria-label="×" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline"><Icon name="close" className="h-4 w-4" /></button>
@@ -348,11 +348,11 @@ function GiftPostcard({ card, signsIn, emblem, archetype, locale, onClose }: { c
           <TiltCard className="self-start"><div className="overflow-hidden rounded-xl border border-hairline bg-black/20">{url ? <img src={url} alt="" className="w-full" /> : <div className="aspect-[4/5] animate-pulse bg-white/5" />}</div></TiltCard>
           <div className="flex flex-col gap-4">
             <label className="block">
-              <span className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("message")}</span>
+              <span className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("message")}</span>
               <textarea value={msg} maxLength={180} onChange={(e) => setMsg(e.target.value)} rows={4} className="mt-2 w-full rounded-xl border border-hairline bg-transparent p-3 text-sm outline-none focus:border-gold" />
             </label>
             <div>
-              <span className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("tone")}</span>
+              <span className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("tone")}</span>
               <div className="mt-2 flex gap-2">
                 {TONES.map((x, i) => (
                   <button key={x.k} type="button" aria-pressed={tone === i} onClick={() => setTone(i)} className={cn("h-10 w-10 rounded-full border-2", tone === i ? "border-gold" : "border-hairline")} style={{ background: `radial-gradient(circle at 50% 35%, ${x.glow}, ${x.bg} 70%)` }} />

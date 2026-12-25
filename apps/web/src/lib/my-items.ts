@@ -60,4 +60,6 @@ export function useItems<T extends object>(kind: string) {
 }
 export const newRef = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
 /** Forget what was read of a kind: the next page that shows it asks again (something came back from the basket). */
+/** Everything is read again (after a group was deleted in the privacy centre). */
+export const rereadAllItems = () => { stores.clear(); };
 export const rereadItems = (kind: string) => { stores.delete(kind); };

@@ -40,7 +40,7 @@ export default async function PointPage({ params }: P) {
   const [tp, titles] = await Promise.all([getTranslations("SunRising"), pairTitles(locale)]);
   const i = SIGNS.indexOf(s), prev = SIGNS[(i + 11) % 12]!, next = SIGNS[(i + 1) % 12]!, cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1), base = `/portrait/${point}`;
   const rows: [IconName, string, string][] = rising
-    ? [["ascendant", t("rows.line"), cap(tr(`${s}.cut`))], ["shop", t("day"), cap(tr(`${s}.day`))], ["moon", t("rows.hair"), tr(`${s}.hair`)], ["eye", t("rows.face"), tr(`${s}.face`)], ["star", t("entry"), tr(`${s}.entry`)], ["shield", t("trap"), tr(`${s}.trap`)]]
+    ? [["shop", t("wearFirst"), tr(`${s}.first`)], ["ascendant", t("rows.line"), cap(tr(`${s}.cut`))], ["shop", t("day"), cap(tr(`${s}.day`))], ["moon", t("rows.hair"), tr(`${s}.hair`)], ["eye", t("rows.face"), tr(`${s}.face`)], ["star", t("entry"), tr(`${s}.entry`)], ["shield", t("trap"), tr(`${s}.trap`)]]
     : [["shop", t("uniform"), cap(tm(`${s}.work`))], ["users", t("talk"), tm(`${s}.talk`)], ["eye", t("call"), tm(`${s}.call`)], ["shield", t("pubTrap"), tm(`${s}.trap`)]];
   const cols = coloursFor(d.traits[s], rising ? "rising" : "mc");
   return (

@@ -291,7 +291,7 @@ export function SkyStage({ onClose, birth, signs, place }: { onClose: () => void
       <canvas ref={cv} className="absolute inset-0 h-full w-full touch-none" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={(e) => { fingers.current.delete(e.pointerId); pinchAt.current = null; view.current.drag = null; }} onWheel={(e) => { view.current.zoom = Math.max(0.5, Math.min(3.5, view.current.zoom * (e.deltaY < 0 ? 1.08 : 0.93))); }} />
       <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-start justify-between gap-2 p-3 sm:p-5">
         <div className="pointer-events-auto">
-          <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{mode === "birth" ? t("birthKicker") : t("liveKicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{mode === "birth" ? t("birthKicker") : t("liveKicker")}</p>
           <p className="mt-1 font-display text-2xl">{new Intl.DateTimeFormat(loc, { dateStyle: "long", timeStyle: "short" }).format(mode === "birth" && birth && !speed ? birthDate(birth) : when)}</p>
           {mode === "birth" && place && (
             <p className="mt-1 text-xs text-white/70">{place.name}{axes ? ` · ${t("asc")} ${signs[SIGNS[Math.floor(axes.asc / 30) % 12]!] ?? ""} ${Math.floor(axes.asc % 30)}°` : place.timeKnown ? "" : ` · ${t("noTime")}`}</p>
@@ -313,12 +313,12 @@ export function SkyStage({ onClose, birth, signs, place }: { onClose: () => void
         </div>
         {sel && (
           <div className="w-full rounded-2xl border border-white/15 bg-black/50 p-4 backdrop-blur lg:w-80">
-            <p className="text-[10px] tracking-[0.24em] uppercase" style={{ color: COLOUR[sel.b] }}>{GLYPH[sel.b]} {tb(sel.b)}{sel.retro ? ` · ℞ ${t("retro")}` : ""}</p>
+            <p className="text-[11px] tracking-[0.19em] uppercase" style={{ color: COLOUR[sel.b] }}>{GLYPH[sel.b]} {tb(sel.b)}{sel.retro ? ` · ℞ ${t("retro")}` : ""}</p>
             <p className="mt-1 font-display text-2xl">{signs[sel.sign]} {sel.deg}°</p>
             <p className="mt-1 text-[11px] tracking-[0.16em] text-white/55 uppercase">{tp(`${sel.b}.words` as "Venus.words")}</p>
             <p className="mt-2 line-clamp-4 text-[13px] leading-relaxed text-white/75">{tp(`${sel.b}.meaning` as "Venus.meaning")}</p>
             {sel.retro && <p className="mt-2 text-[12px] leading-relaxed text-[#F0A8BC]">{tp(`${sel.b}.retro` as "Venus.retro")}</p>}
-            <div className="mt-3 flex flex-wrap gap-2 text-[10px] tracking-[0.18em] uppercase">
+            <div className="mt-3 flex flex-wrap gap-2 text-[11px] tracking-[0.14em] uppercase">
               <Link href={`/astrology/planets/${sel.b.toLowerCase()}`} className="rounded-full border border-white/20 px-3 py-1.5 hover:border-[#C6A15B]">{t("planetPage")} →</Link>
               <Link href={`/horoscope/${sel.sign}`} className="rounded-full border border-white/20 px-3 py-1.5 hover:border-[#C6A15B]">{signs[sel.sign]} →</Link>
             </div>

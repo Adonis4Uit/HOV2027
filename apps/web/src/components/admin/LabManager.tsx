@@ -4,13 +4,16 @@ import { useLocale } from "next-intl";
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { setSetting } from "@/lib/save-setting";
+import { createGift } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
+import { arcanum } from "@/lib/tarot";
+import { ShowcaseCard } from "./ShowcaseCard";
 import { LAB_KEYS, type LabKey, type LabSettings } from "@/lib/lab";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from "./ui";
 
-export type LabRequest = { id: string; user_id: string; kind: "hunt" | "tradein" | "offer" | "live" | "print"; title: string; details: Record<string, string>; status: string; reply: string | null; admin_note: string | null; created_at: string; email?: string | null; name?: string | null };
+export type LabRequest = { id: string; user_id: string; kind: "hunt" | "tradein" | "offer" | "live" | "print" | "voucher"; title: string; details: Record<string, string>; status: string; reply: string | null; admin_note: string | null; created_at: string; email?: string | null; name?: string | null };
 type L3 = Record<"pl" | "en" | "it", string>;
 const STATUSES = ["open", "found", "offered", "accepted", "declined", "closed"] as const;
 export const WHERE: Record<LabKey, string> = { birthdayCapsule: "/birthday#capsule", wheel: "/wardrobe#wheel", tension: "/wardrobe#tension", decans: "/wardrobe#decans", scent: "/wardrobe#scent", palette: "/wardrobe#palette", sound: "/wardrobe#sound", light: "/wardrobe#light", story: "/wardrobe#story", today: "/today", datenight: "/date-night", certificate: "/account/certificates", measures: "/shop/…", hunt: "/hunt", tradein: "/trade-in", club: "/account/club", birthday: "/wardrobe#birthday", horoscope: "/horoscope", look: "/shop/…" };
@@ -45,6 +48,7 @@ const T = {
   requests: { pl: "Prośby do House of Venus", en: "Requests to House of Venus", it: "Richieste a House of Venus" },
   all: { pl: "Wszystkie", en: "All", it: "Tutte" },
   hunt: { pl: "Poszukiwania", en: "Treasure hunt", it: "Caccia al tesoro" },
+  voucher: { pl: "Bony", en: "Vouchers", it: "Buoni" }, makeVoucher: { pl: "Utwórz bon i odpowiedz", en: "Create the voucher and answer", it: "Crea il buono e rispondi" }, voucherAsk: { pl: "Najpierw zapłata? Utworzyć teraz bon z kodem i wysłać go klientce?", en: "Has it been paid? Create the voucher with its code now and send it to the client?", it: "È già stato pagato? Creo adesso il buono con il codice e lo mando alla cliente?" },
   live: { pl: "Na żywo", en: "Live reading", it: "Dal vivo" }, print: { pl: "Wydruk raportu", en: "Printed report", it: "Report stampato" },
   tradein: { pl: "Wymiany", en: "Trade-in", it: "Permute" },
   offer: { pl: "Oferty", en: "Offers", it: "Offerte" },
@@ -82,11 +86,23 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
     toast(error ? error.message : t("saved"), error ? "error" : "ok");
     router.refresh();
   };
+  /** D6: the voucher is made from what the client asked, and the answer carries the link of its ticket, in her language. */
+  const makeVoucher = (r: LabRequest) => {
+    if (!confirm(t("voucherAsk"))) return;
+    const d = r.details, l = (["pl", "en", "it"].includes(d.lang ?? "") ? d.lang : "pl") as keyof L3;
+    start(async () => {
+      const g = await createGift({ value: Number(d.amount) || 0, from: d.from ?? "", to: d.to ?? "", sign: "", card: d.card, message: d.message ?? "", ends_at: null, note: r.email ?? "" });
+      if (!g.ok || !g.code) return void toast(g.ok ? "error" : g.error, "error");
+      const url = `https://houseofvenus.pl/${l}/gift/${g.code}`;
+      await patch(r.id, { status: "accepted", reply: { pl: `Bon jest gotowy. Kod: ${g.code}. Bilet do wydrukowania albo wysłania: ${url}`, en: `The voucher is ready. Code: ${g.code}. The ticket to print or send: ${url}`, it: `Il buono è pronto. Codice: ${g.code}. Il biglietto da stampare o da mandare: ${url}` }[l] });
+    });
+  };
   const list = requests.filter((r) => kind === "all" || r.kind === kind);
   const fmt = new Intl.DateTimeFormat(loc, { dateStyle: "medium" });
   return (
     <div className="space-y-6">
       <PieceDayCard lang={lang} />
+      <ShowcaseCard lang={lang} />
       <CapsuleCard lang={lang} />
       <Card title={`${t("switches")} · ${LAB_KEYS.filter((k) => lab[k]).length}/${LAB_KEYS.length} ${t("on")}`}>
         <p className="mb-5 text-sm leading-relaxed text-black/60 dark:text-white/60">{t("switchesLead")}</p>
@@ -119,7 +135,7 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
 
       <Card title={`${t("requests")} · ${requests.filter((r) => r.status === "open").length}`} action={
         <div className="flex flex-wrap gap-1 rounded-2xl bg-black/5 p-0.5 text-xs dark:bg-white/10">
-          {(["all", "hunt", "tradein", "offer", "live", "print"] as const).map((k) => <button key={k} type="button" onClick={() => setKind(k)} className={cn("rounded-full px-3 py-1.5", kind === k && "bg-white shadow-sm dark:bg-[#2A272E]")}>{t(k)}</button>)}
+          {(["all", "hunt", "tradein", "offer", "live", "print", "voucher"] as const).map((k) => <button key={k} type="button" onClick={() => setKind(k)} className={cn("rounded-full px-3 py-1.5", kind === k && "bg-white shadow-sm dark:bg-[#2A272E]")}>{t(k)}</button>)}
         </div>
       }>
         {!list.length ? <p className="text-sm text-black/55 dark:text-white/55">{t("none")}</p> : (
@@ -130,13 +146,14 @@ export function LabManager({ initial, requests }: { initial: LabSettings; reques
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium"><span className="mr-2 rounded-full bg-black/5 px-2 py-0.5 text-[10px] tracking-[0.08em] uppercase dark:bg-white/10">{t(r.kind)}</span>{r.title}</p>
                     <p className="mt-1 text-xs text-black/55 dark:text-white/55">{r.name || "—"} · {r.email || r.user_id.slice(0, 8)} · {fmt.format(new Date(r.created_at))}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-black/65 dark:text-white/65">{Object.entries(r.details).filter(([k]) => k !== "order").map(([k, v]) => `${k}: ${v}`).join(" · ")}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-black/65 dark:text-white/65">{Object.entries(r.details).filter(([k]) => k !== "order").map(([k, v]) => `${k}: ${r.kind === "voucher" && k === "card" ? arcanum(Number(v)).title[lang] : v}`).join(" · ")}</p>
                   </div>
                   <select defaultValue={r.status} onChange={(e) => void patch(r.id, { status: e.target.value })} className={cn(inputClass, "w-auto")}>
                     {STATUSES.map((s) => <option key={s} value={s}>{ST[s][lang]}</option>)}
                   </select>
                   <button type="button" className={btnDanger} onClick={async () => { if (!confirm(t("sure"))) return; await supabaseBrowser().from("house_requests" as never).delete().eq("id", r.id); router.refresh(); }}>{t("del")}</button>
                 </div>
+                {r.kind === "voucher" && !["accepted", "closed", "declined"].includes(r.status) && <button type="button" disabled={busy} onClick={() => makeVoucher(r)} className={cn(btnPrimary, "mt-3")}>{t("makeVoucher")}</button>}
                 <form className="mt-3 grid gap-2 md:grid-cols-[1fr_1fr_auto]" onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); void patch(r.id, { reply: String(f.get("reply") ?? "").trim() || null, admin_note: String(f.get("note") ?? "").trim() || null }); }}>
                   <textarea name="reply" rows={2} defaultValue={r.reply ?? ""} placeholder={t("reply")} className={textareaClass} />
                   <textarea name="note" rows={2} defaultValue={r.admin_note ?? ""} placeholder={t("note")} className={textareaClass} />

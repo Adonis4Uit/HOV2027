@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import { HandChoice } from "./HandMode";
+import { LevelChoice } from "./ReadLevel";
 
 export type Comfort = { size: 0 | 1 | 2 | 3; contrast: boolean; motion: boolean; readable: boolean; links: boolean; spacing: boolean };
 const DEF: Comfort = { size: 0, contrast: false, motion: false, readable: false, links: false, spacing: false };
@@ -50,7 +51,7 @@ export function ComfortButton({ labels, className }: { labels: Labels; className
   }, [open]);
   const active = ready && (c.size > 0 || c.contrast || c.motion || c.readable || c.links || c.spacing);
   const Row = ({ k, label }: { k: "contrast" | "motion" | "readable" | "links" | "spacing"; label: string }) => (
-    <label className="flex cursor-pointer items-center justify-between gap-4 border-b border-current/10 py-3.5 text-sm">
+    <label className="flex cursor-pointer items-center justify-between gap-4 border-b border-current/10 py-3.5 text-[16px]">
       <span>{label}</span>
       <input type="checkbox" className="sr-only" checked={c[k]} onChange={(e) => update({ ...c, [k]: e.target.checked })} />
       <span aria-hidden className={cn("relative h-6 w-11 shrink-0 rounded-full transition", c[k] ? "bg-[#7A1E4E]" : "bg-current/20")}>
@@ -60,7 +61,7 @@ export function ComfortButton({ labels, className }: { labels: Labels; className
   );
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={cn("inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 text-[10px] tracking-[0.16em] text-muted uppercase transition-colors hover:border-gold hover:text-ink", active && "border-gold text-ink", className)}>
+      <button type="button" onClick={() => setOpen(true)} className={cn("inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 text-[11px] tracking-[0.13em] text-muted uppercase transition-colors hover:border-gold hover:text-ink", active && "border-gold text-ink", className)}>
         <Icon name="eye" className="h-4 w-4" /> {labels.open}
       </button>
       {open &&
@@ -70,11 +71,12 @@ export function ComfortButton({ labels, className }: { labels: Labels; className
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="font-display text-3xl">{labels.title}</p>
-                  <p className="mt-1 text-sm text-muted">{labels.lead}</p>
+                  <p className="mt-1 text-[15.5px] text-muted">{labels.lead}</p>
                 </div>
                 <button type="button" onClick={() => setOpen(false)} aria-label={labels.close} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-current/15"><Icon name="close" className="h-4 w-4" /></button>
               </div>
-              <p className="mt-6 text-[11px] tracking-[0.2em] text-muted uppercase">{labels.size}</p>
+              <div className="mt-6"><LevelChoice /></div>
+              <p className="mt-7 text-[16px]">{labels.size}</p>
               <div className="mt-2 grid grid-cols-4 gap-2">
                 {labels.sizes.map((s, i) => (
                   <button key={s} type="button" onClick={() => update({ ...c, size: i as Comfort["size"] })} className={cn("h-12 rounded-xl border font-display", c.size === i ? "border-transparent bg-[#7A1E4E] text-white" : "border-current/15")} style={{ fontSize: `${14 + i * 3}px` }}>
@@ -90,8 +92,8 @@ export function ComfortButton({ labels, className }: { labels: Labels; className
                 <Row k="spacing" label={labels.spacing} />
                 <HandChoice />
               </div>
-              <p className="mt-4 text-xs text-muted">{labels.note}</p>
-              <button type="button" onClick={() => update(DEF)} className="mt-5 h-11 w-full rounded-full border border-current/20 text-xs tracking-[0.14em] uppercase">{labels.reset}</button>
+              <p className="mt-4 text-[14.5px] text-muted">{labels.note}</p>
+              <button type="button" onClick={() => update(DEF)} className="mt-5 h-11 w-full rounded-full border border-current/20 text-[16px]">{labels.reset}</button>
             </div>
           </div>,
           document.body,

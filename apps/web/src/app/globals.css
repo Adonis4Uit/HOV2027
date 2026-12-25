@@ -42,6 +42,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .font-display { font-optical-sizing: auto; }
 
 /* Motion: entrance on load, reveal on scroll where supported, all off for reduced motion. */
+@keyframes hov-voucher { from { opacity: 0; transform: rotateY(-70deg) scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes hov-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes hov-deep { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
 @keyframes hov-flag { from { transform: rotate(-3.5deg) skewX(2deg); } to { transform: rotate(3.5deg) skewX(-3deg); } }
@@ -328,6 +329,10 @@ html:not(.js) .hov-draw { stroke-dashoffset: 0; }
 
 /* Tarot table: fade, the fan being dealt, the riffle while shuffling (use the separate translate
    property so they compose with each card's own rotate transform). */
+/* Shuffling a small deck: a card goes out to the side and back under. */
+/* D38 (components/layout/HoldMenu.tsx): the long press on a link opens our menu, not the browser's preview; the picture shrinks a little while the finger is down. */
+@media (pointer: coarse) { html[data-hold] a[href] { -webkit-touch-callout: none; } html[data-hold] a[href]:active :is(img) { user-select: none; } }
+@keyframes hov-cut { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 58% -3%; rotate: 7deg; } }
 @keyframes hov-fade { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
 @keyframes hov-deal { from { opacity: 0; translate: 0 120px; } to { opacity: 1; translate: 0 0; } }
 @keyframes hov-riffle { 0%, 100% { translate: 0 0; } 35% { translate: var(--dx, 60px) -10px; } 65% { translate: calc(var(--dx, 60px) * -0.3) 4px; } }
@@ -715,6 +720,9 @@ main .lg\:mb-40{margin-bottom:7rem}
 html[data-text="1"] { font-size: 112.5%; }
 html[data-text="2"] { font-size: 125%; }
 html[data-text="3"] { font-size: 140%; }
+/* D40 «in short» (components/layout/ReadLevel.tsx): long paragraphs close at three lines, a tap opens them. */
+html[data-level="short"] p[data-long]:not([data-open]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; cursor: pointer; }
+html[data-level="short"] p[data-long]:not([data-open]):hover { text-decoration: underline dotted currentColor 1px; text-underline-offset: 5px; }
 html[data-contrast] { --hov-muted: var(--hov-ink); --hov-hairline: color-mix(in srgb, var(--hov-ink) 45%, transparent); }
 html[data-contrast] .text-muted, html[data-contrast] [class*="text-black/"], html[data-contrast] [class*="text-white/"] { opacity: 1; }
 html[data-contrast] img { filter: contrast(1.05); }

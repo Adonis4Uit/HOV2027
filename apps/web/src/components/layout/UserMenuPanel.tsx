@@ -59,7 +59,7 @@ export function UserMenuPanel({
           <div className="min-w-0">
             <p className="truncate font-display text-lg leading-tight">{name}</p>
             {(menu.role || (menu.sign && venus)) && (
-              <p className="mt-0.5 flex items-center gap-1.5 text-[10px] tracking-[0.2em] text-muted uppercase">
+              <p className="mt-0.5 flex items-center gap-1.5 text-[11px] tracking-[0.16em] text-muted uppercase">
                 {menu.sign && venus && <Icon name={ZODIAC_ICONS[venus]} className="h-3 w-3 text-gold" />}
                 {menu.role && roleLabel}
               </p>

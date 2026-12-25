@@ -31,7 +31,7 @@ export default async function CertificatePage({ params }: { params: Promise<{ lo
     <div className="mx-auto max-w-[1440px] hov-x pt-10 pb-24 md:pt-16">
       <CertificateCard c={c} url={`${SITE_URL}/${locale}/certificate/${id}`} signs={signs} bg={ui["lab.certificate"]} />
       <p className="mx-auto mt-8 max-w-xl text-center text-sm leading-relaxed text-muted">{t("about")}</p>
-      <p className="mt-4 text-center"><Link href="/account/certificates" className="border-b border-current text-[10px] tracking-[0.22em] uppercase hover:text-gold">{t("all")}</Link></p>
+      <p className="mt-4 text-center"><Link href="/account/certificates" className="border-b border-current text-[11px] tracking-[0.18em] uppercase hover:text-gold">{t("all")}</Link></p>
     </div>
   );
 }

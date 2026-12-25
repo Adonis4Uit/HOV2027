@@ -43,7 +43,7 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
     return (
       <div className="pb-24">
         {head}
-        <p className="mx-auto max-w-[1200px] hov-x"><Link href="/login?next=/birthday" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[10px] tracking-[0.2em] text-bg uppercase"><Icon name="lock" className="h-4 w-4" /> {t("signIn")}</Link></p>
+        <p className="mx-auto max-w-[1200px] hov-x"><Link href="/login?next=/birthday" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[11px] tracking-[0.16em] text-bg uppercase"><Icon name="lock" className="h-4 w-4" /> {t("signIn")}</Link></p>
       </div>
     );
   const birth = (profile?.birth_date as string | null) ?? null;
@@ -100,8 +100,8 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
             <p className="mt-3 text-sm text-[#EDE6DA]/70">{t("returnMissing")}</p>
           )}
           <div className="mt-6 grid grid-cols-2 gap-3 text-center">
-            <div className="rounded-2xl border border-white/10 p-4"><p className="font-display text-4xl text-[#C9A46A]">{pYear}</p><p className="mt-1 text-[10px] tracking-[0.2em] uppercase">{t("personalYear")}</p></div>
-            <div className="rounded-2xl border border-white/10 p-4"><p className="font-display text-4xl text-[#C9A46A]">{card.numeral}</p><p className="mt-1 text-[10px] tracking-[0.2em] uppercase">{t("cardYear")}</p></div>
+            <div className="rounded-2xl border border-white/10 p-4"><p className="font-display text-4xl text-[#C9A46A]">{pYear}</p><p className="mt-1 text-[11px] tracking-[0.16em] uppercase">{t("personalYear")}</p></div>
+            <div className="rounded-2xl border border-white/10 p-4"><p className="font-display text-4xl text-[#C9A46A]">{card.numeral}</p><p className="mt-1 text-[11px] tracking-[0.16em] uppercase">{t("cardYear")}</p></div>
           </div>
         </div>
         <div className="grid grid-cols-[110px_1fr] gap-5 rounded-3xl border border-hairline p-6 md:grid-cols-[150px_1fr] md:p-8">
@@ -122,15 +122,15 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
             <div className="mt-4 flex flex-wrap items-center gap-4">
               <CopyCode code={gift.code} />
               <p className="text-sm leading-relaxed">{t("giftText", { percent: gift.percent, date: fmt(new Date(gift.ends_at)) })}</p>
-              <Link href="/shop" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[10px] tracking-[0.2em] text-bg uppercase">{t("shop")} <Icon name="arrow" className="h-4 w-4" /></Link>
+              <Link href="/shop" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-[11px] tracking-[0.16em] text-bg uppercase">{t("shop")} <Icon name="arrow" className="h-4 w-4" /></Link>
             </div>
           ) : (
             <p className="mt-3 text-sm leading-relaxed text-muted">{inMonth ? t("giftOff") : t("giftLater", { date: fmt(nextBirthday) })}</p>
           )}
         </div>
         <div className="flex flex-wrap gap-3 md:col-span-2">
-          <Link href="/readings#order" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline px-5 py-2 text-center text-[10px] leading-snug tracking-[0.2em] uppercase hover:border-ink"><Icon name="reading" className="h-4 w-4 shrink-0" /> {t("reading")}</Link>
-          <Link href={`/matrix?d=${birth}&me=1`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline px-5 py-2 text-center text-[10px] leading-snug tracking-[0.2em] uppercase hover:border-ink"><Icon name="matrix" className="h-4 w-4 shrink-0" /> {t("matrix")}</Link>
+          <Link href="/readings#order" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline px-5 py-2 text-center text-[11px] leading-snug tracking-[0.16em] uppercase hover:border-ink"><Icon name="reading" className="h-4 w-4 shrink-0" /> {t("reading")}</Link>
+          <Link href={`/matrix?d=${birth}&me=1`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline px-5 py-2 text-center text-[11px] leading-snug tracking-[0.16em] uppercase hover:border-ink"><Icon name="matrix" className="h-4 w-4 shrink-0" /> {t("matrix")}</Link>
         </div>
       </section>
       {cap && (
@@ -140,17 +140,17 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{t("capLead", { venus: cap.names[cap.vr] ?? cap.vr, moon: cap.names[cap.mr] ?? cap.mr })}</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-hairline p-4">
-                <p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("capVenus")}</p>
+                <p className="text-[11px] tracking-[0.16em] text-muted uppercase">{t("capVenus")}</p>
                 <p className="mt-1 font-display text-2xl">{cap.names[cap.vr] ?? cap.vr}</p>
                 <p className="mt-1 text-xs text-muted">{t("capVenusH")}</p>
               </div>
               <div className="rounded-2xl border border-hairline p-4">
-                <p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("capMoon")}</p>
+                <p className="text-[11px] tracking-[0.16em] text-muted uppercase">{t("capMoon")}</p>
                 <p className="mt-1 font-display text-2xl">{cap.names[cap.mr] ?? cap.mr}</p>
                 <p className="mt-1 text-xs text-muted">{t("capMoonH")}</p>
               </div>
               <div className="rounded-2xl border border-hairline p-4">
-                <p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("capPalette")}</p>
+                <p className="text-[11px] tracking-[0.16em] text-muted uppercase">{t("capPalette")}</p>
                 <div className="mt-2 flex gap-2">
                   {COLOURS[cap.vr].map((c) => <span key={c} className="h-9 flex-1 rounded-lg border border-black/10" style={{ background: c }} title={c} />)}
                 </div>
@@ -168,7 +168,7 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
                     <Link key={p.slug} href={`/shop/${p.slug}`} className="group block min-w-0">
                       <span className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-ink/5">
                         {img && <Image src={img} alt={p.title} fill sizes="(min-width: 768px) 30vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
-                        <span className="absolute top-2 left-2 rounded-full bg-black/55 px-2 py-0.5 text-[9px] tracking-[0.14em] text-white uppercase backdrop-blur-sm">{sc >= 3 ? t("capBoth") : sc === 2 ? t("capReturn") : t("capNatal")}</span>
+                        <span className="absolute top-2 left-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] tracking-[0.08em] text-white uppercase backdrop-blur-sm">{sc >= 3 ? t("capBoth") : sc === 2 ? t("capReturn") : t("capNatal")}</span>
                       </span>
                       <span className="mt-2 block truncate text-sm">{p.title}</span>
                       <span className="block truncate text-xs text-muted">{p.maker} · {p.era}</span>
@@ -179,7 +179,7 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
             ) : (
               <p className="mt-4 text-sm text-muted">{t("capEmpty")}</p>
             )}
-            <Link href={`/shop?venus=${cap.vr}`} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[10px] tracking-[0.2em] uppercase">{t("capShop", { sign: cap.names[cap.vr] ?? cap.vr })} <Icon name="arrow" className="h-4 w-4" /></Link>
+            <Link href={`/shop?venus=${cap.vr}`} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[11px] tracking-[0.16em] uppercase">{t("capShop", { sign: cap.names[cap.vr] ?? cap.vr })} <Icon name="arrow" className="h-4 w-4" /></Link>
           </div>
         </section>
       )}

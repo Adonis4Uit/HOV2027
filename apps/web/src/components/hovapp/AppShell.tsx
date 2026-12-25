@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { PageNote } from "@/components/mine/PageNote";
 import { MyFace } from "@/components/ui/Face";
 import { useLocale, useTranslations } from "next-intl";
 import { AppInstall } from "./AppInstall";
@@ -64,7 +65,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
   const isAdmin = profile?.role === "admin", desk = useFeature("appDesk");
   const center = look.header === "center";
   const premium = brand.premium && (
-    <Link href="/hovapp/me#premium" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[color:var(--app-gold)]/50 bg-[color:var(--app-gold)]/10 px-3.5 text-[10px] tracking-[0.18em] max-[429px]:gap-1 max-[429px]:px-2.5 max-[429px]:tracking-[0.08em] whitespace-nowrap text-[color:var(--app-glow)] uppercase">
+    <Link href="/hovapp/me#premium" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[color:var(--app-gold)]/50 bg-[color:var(--app-gold)]/10 px-3.5 text-[11px] tracking-[0.14em] max-[429px]:gap-1 max-[429px]:px-2.5 max-[429px]:tracking-[0.08em] whitespace-nowrap text-[color:var(--app-glow)] uppercase">
       ✦ <span className="max-[399px]:sr-only">{t("premium")}</span>
     </Link>
   );
@@ -133,7 +134,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       <Suspense fallback={null}><PromoRunner /></Suspense>
 
       <main key={path} data-enter={brand.fx.enter} data-scrollfx={brand.fx.scroll} className={cn("hov-page mx-auto px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl", desk && (["/hovapp", "/hovapp/more"].includes(path) ? "lg:max-w-[1160px] lg:px-8" : "lg:max-w-[960px] lg:px-8"), desk && "lg:pb-20")}>
-        <AreaGate>{children}</AreaGate>
+        <AreaGate>{children}<PageNote app /></AreaGate>
       </main>
 
       <div className={desk ? "lg:hidden" : undefined}><Dock tabs={tabs} dock={look.dock} labels={look.labels} iconSet={look.icons} active={active} label={label} name={t("name")} /></div>
@@ -173,7 +174,7 @@ function Dock({ tabs, dock, labels, iconSet, active, label, name }: { tabs: AppT
               <li key={x.key}>
                 <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} aria-label={label(x)} className={cn("flex h-12 items-center justify-center gap-2 rounded-full transition-all duration-300", on ? "bg-[color:var(--app-gold)] px-4 text-[color:var(--app-bg)]" : "w-12 text-[color:var(--app-ink)]/65 hover:text-[color:var(--app-ink)]")}>
                   <TabGlyph tab={x} set={iconSet} className="h-5 w-5 shrink-0" />
-                  {on && <span className="max-w-[7rem] truncate text-[10px] font-medium tracking-[0.12em] uppercase">{label(x)}</span>}
+                  {on && <span className="max-w-[7rem] truncate text-[11px] font-medium tracking-[0.10em] uppercase">{label(x)}</span>}
                 </Link>
               </li>
             );
@@ -190,7 +191,7 @@ function Dock({ tabs, dock, labels, iconSet, active, label, name }: { tabs: AppT
             const on = active(APP_TAB_HREF[x.key]);
             return (
               <li key={x.key} className="min-w-0 flex-1">
-                <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} className={cn("flex flex-col items-center gap-1 text-center text-[8px] tracking-[0.1em] uppercase transition-all duration-300", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55")}>
+                <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} className={cn("flex flex-col items-center gap-1 text-center text-[10px] tracking-[0.06em] uppercase transition-all duration-300", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55")}>
                   <span className={cn("flex items-center justify-center rounded-full transition-all duration-500", on ? "-mt-6 h-14 w-14 bg-[radial-gradient(circle_at_30%_25%,var(--app-orb1),var(--app-orb2)_60%,var(--app-orb3))] text-[color:var(--app-bg)] shadow-[0_0_28px_rgb(var(--app-halo)/.7)] ring-4 ring-[color:var(--app-bg)]" : "h-10 w-10")}>
                     <TabGlyph tab={x} set={iconSet} className={on ? "h-6 w-6" : "h-5 w-5"} />
                   </span>
@@ -211,7 +212,7 @@ function Dock({ tabs, dock, labels, iconSet, active, label, name }: { tabs: AppT
           const on = active(APP_TAB_HREF[x.key]);
           return (
             <li key={x.key} className="min-w-0 flex-1">
-              <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} className={cn("relative flex h-14 flex-col items-center justify-center gap-1 rounded-[1.2rem] text-center text-[8px] tracking-[0.1em] uppercase transition-colors duration-300", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55 hover:text-[color:var(--app-ink)]")}>
+              <Link href={APP_TAB_HREF[x.key]} aria-current={on ? "page" : undefined} className={cn("relative flex h-14 flex-col items-center justify-center gap-1 rounded-[1.2rem] text-center text-[10px] tracking-[0.06em] uppercase transition-colors duration-300", on ? "text-[color:var(--app-glow)]" : "text-[color:var(--app-ink)]/55 hover:text-[color:var(--app-ink)]")}>
                 {on && <span aria-hidden className={cn("absolute inset-0 -z-10 animate-[hov-fade-in_.35s_both] rounded-[1.2rem]", glass ? "bg-[color:var(--app-gold)]/15 ring-1 ring-[color:var(--app-gold)]/50" : "bg-[radial-gradient(circle_at_50%_0%,rgb(var(--app-halo)/.45),rgb(var(--app-tint)/.25)_60%,transparent)] ring-1 ring-[color:var(--app-rose)]/20")} />}
                 <TabGlyph tab={x} set={iconSet} className={cn("h-5 w-5 transition-transform duration-300", on && "-translate-y-0.5 scale-110")} />
                 {labels && <span className={cn("block", tabWord(label(x)))}>{label(x)}</span>}

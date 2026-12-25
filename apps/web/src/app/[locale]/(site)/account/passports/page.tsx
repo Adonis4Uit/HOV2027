@@ -100,9 +100,9 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
                   <span aria-hidden className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-[#C9A46A]/10 blur-3xl transition-opacity duration-700 group-hover:opacity-100" />
                   <div className="relative flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{c.me ? t("you") : ts(`relations.${c.relation}` as "relations.other")}</p>
+                      <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{c.me ? t("you") : ts(`relations.${c.relation}` as "relations.other")}</p>
                       <h3 className="mt-1 truncate font-display text-[1.7rem] leading-[1.05]">{c.name}</h3>
-                      <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#EDE6DA]/50 uppercase">{fmt.format(new Date(`${c.date}T12:00:00`))}</p>
+                      <p className="mt-1 font-mono text-[11px] tracking-[0.11em] text-[#EDE6DA]/50 uppercase">{fmt.format(new Date(`${c.date}T12:00:00`))}</p>
                     </div>
                     <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#C9A46A]/50 bg-[#0C0B0D]">
                       {em ? <Image src={em} alt="" fill sizes="64px" className="object-cover transition-transform duration-700 group-hover:scale-110" /> : v ? <SignGlyph sign={v} large className="h-8 w-8 text-[#C9A46A]" /> : null}
@@ -112,20 +112,20 @@ export default async function PassportsPage({ params }: { params: Promise<{ loca
                   <dl className="relative mt-3 grid grid-cols-3 gap-x-2 gap-y-3 border-t border-[#EDE6DA]/10 pt-3 text-center">
                     {([["sun", c.sun], ["moon", c.moon], ["asc", c.asc], ["mercury", inner(c.date, c.time)?.mercury ?? null], ["mars", inner(c.date, c.time)?.mars ?? null]] as const).map(([k, s]) => (
                       <div key={k}>
-                        <dt className="text-[9px] tracking-[0.24em] text-[#EDE6DA]/45 uppercase">{t(k)}</dt>
+                        <dt className="text-[11px] tracking-[0.13em] text-[#EDE6DA]/45 uppercase">{t(k)}</dt>
                         <dd className="mt-1 truncate text-[12px]">{s ? signs[s as Sign] ?? s : "—"}</dd>
                       </div>
                     ))}
                   </dl>
                   <div className="relative mt-auto flex flex-wrap gap-2 pt-5">
-                    <OpenPassport href={`/${locale}/calculator?${qs(c)}`} card={c} signsIn={signsIn} emblem={em ? (typeof em === "string" ? em : em.src) : undefined} archetype={v ? tst(`${v}.archetype` as "aries.archetype") : undefined} essence={v ? tst(`${v}.essence` as "aries.essence") : undefined} className="inline-flex h-9 items-center gap-2 rounded-full bg-[#EDE6DA] px-4 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase transition-colors hover:bg-[#C9A46A]">
+                    <OpenPassport href={`/${locale}/calculator?${qs(c)}`} card={c} signsIn={signsIn} emblem={em ? (typeof em === "string" ? em : em.src) : undefined} archetype={v ? tst(`${v}.archetype` as "aries.archetype") : undefined} essence={v ? tst(`${v}.essence` as "aries.essence") : undefined} className="inline-flex h-9 items-center gap-2 rounded-full bg-[#EDE6DA] px-4 text-[11px] tracking-[0.16em] text-[#0C0B0D] uppercase transition-colors hover:bg-[#C9A46A]">
                       {t("open")} <span aria-hidden>→</span>
                     </OpenPassport>
                     <PrintPassport card={c} signs={signs} full={full(c)} signsIn={signsIn} emblem={em ? (typeof em === "string" ? em : em.src) : undefined} archetype={v ? tst(`${v}.archetype` as "aries.archetype") : undefined} essence={v ? tst(`${v}.essence` as "aries.essence") : undefined} className="border-[#EDE6DA]/20 hover:border-[#C9A46A] hover:text-[#C9A46A]" />
-                    <Link href={`/matrix?${qs(c)}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("matrix")}</Link>
-                    <Link href={`/numerology?${qs(c)}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("numerology")}</Link>
-                    {!c.me && <Link href={`/readings?${qs(c)}#order`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("readingFor")}</Link>}
-                    {v && <Link href={`/venus/${v}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[10px] tracking-[0.2em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("wardrobe")}</Link>}
+                    <Link href={`/matrix?${qs(c)}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[11px] tracking-[0.16em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("matrix")}</Link>
+                    <Link href={`/numerology?${qs(c)}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[11px] tracking-[0.16em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{ts("numerology")}</Link>
+                    {!c.me && <Link href={`/readings?${qs(c)}#order`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[11px] tracking-[0.16em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("readingFor")}</Link>}
+                    {v && <Link href={`/venus/${v}`} className="inline-flex h-9 items-center rounded-full border border-[#EDE6DA]/20 px-3.5 text-[11px] tracking-[0.16em] uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("wardrobe")}</Link>}
                   </div>
                 </article>
               </li>

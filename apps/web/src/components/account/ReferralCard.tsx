@@ -33,7 +33,7 @@ export function ReferralCard() {
       <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#EDE6DA]/70">{t("lead", { friend: r.friend_percent ?? 10, owner: r.owner_percent ?? 10 })}</p>
       <div className="relative mt-6 flex flex-wrap gap-3">
         <button type="button" onClick={() => copy(r.code!)} className="flex h-12 items-center gap-3 border border-[#C9A46A] px-5 font-mono text-lg tracking-[0.12em] transition-colors hover:bg-[#C9A46A] hover:text-[#0C0B0D]">
-          {r.code} <span className="text-[10px] tracking-[0.2em] uppercase opacity-70">{copied === r.code ? t("copied") : t("copy")}</span>
+          {r.code} <span className="text-[11px] tracking-[0.16em] uppercase opacity-70">{copied === r.code ? t("copied") : t("copy")}</span>
         </button>
         <button type="button" onClick={() => copy(link)} className="flex h-12 items-center gap-2 bg-[#EDE6DA] px-5 text-[11px] tracking-[0.22em] text-[#0C0B0D] uppercase hover:bg-[#C9A46A]">
           <Icon name="external" className="h-4 w-4" /> {copied === link ? t("copied") : t("copyLink")}
@@ -42,7 +42,7 @@ export function ReferralCard() {
       <p className="mt-5 font-mono text-xs text-[#EDE6DA]/55">{t("friends", { n: r.friends ?? 0 })}</p>
       {!!r.rewards?.length && (
         <div className="mt-5 border-t border-white/10 pt-5">
-          <p className="text-[10px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("rewards")}</p>
+          <p className="text-[11px] tracking-[0.19em] text-[#C9A46A] uppercase">{t("rewards")}</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {r.rewards.map((x) => (
               <li key={x.code}>

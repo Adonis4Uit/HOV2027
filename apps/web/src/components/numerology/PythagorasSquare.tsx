@@ -47,14 +47,14 @@ export function PythagorasSquare() {
         <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,4rem)] leading-[0.95]">{t("title")}</h2>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">{t("lead")}</p>
         <form onSubmit={(e) => { e.preventDefault(); if (ok(date)) { setShown(date); setLine(null); } }} className="mt-6 flex flex-wrap items-end gap-3">
-          <label className="min-w-0 flex-1"><span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t("date")}</span><input type="date" required min="1900-01-01" max={today} value={date} onChange={(e) => setDate(e.target.value)} onBlur={(e) => offerBirth(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-base focus:outline-none" /></label>
+          <label className="min-w-0 flex-1"><span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t("date")}</span><input type="date" required min="1900-01-01" max={today} value={date} onChange={(e) => setDate(e.target.value)} onBlur={(e) => offerBirth(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-base focus:outline-none" /></label>
           <button type="submit" className="h-12 shrink-0 bg-ink px-6 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("show")}</button>
         </form>
         {r && (
           <>
-            <p className="mt-6 text-[10px] tracking-[0.24em] text-muted uppercase">{t("work")}</p>
+            <p className="mt-6 text-[11px] tracking-[0.19em] text-muted uppercase">{t("work")}</p>
             <p className="mt-2 flex flex-wrap gap-2">{r.work.map((n, i) => <span key={i} className="rounded-full border border-hairline px-3 py-1 font-mono text-sm">{n}</span>)}</p>
-            <p className="mt-6 text-[10px] tracking-[0.24em] text-muted uppercase">{t("linesTitle")}</p>
+            <p className="mt-6 text-[11px] tracking-[0.19em] text-muted uppercase">{t("linesTitle")}</p>
             <p className="mt-1 flex items-center gap-2 text-xs text-gold"><span aria-hidden className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />{t("linesHint")}</p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {(Object.keys(LINES) as LineKey[]).map((k) => (
@@ -73,9 +73,9 @@ export function PythagorasSquare() {
               const n = r.count[d]!;
               return (
                 <button key={d} type="button" onClick={() => { setCell(d); setLine(null); }} aria-pressed={!line && cell === d} className={cn("relative flex aspect-square flex-col items-center justify-center rounded-2xl border transition duration-300", hot.has(d) ? "border-gold bg-gold/15 shadow-[0_0_30px_-10px_rgba(198,161,91,.8)]" : n ? "border-hairline bg-surface/60 hover:border-ink" : "border-dashed border-hairline text-muted hover:border-ink")}>
-                  <span className="absolute top-2 left-2.5 font-mono text-[10px] text-muted">{d}</span>
+                  <span className="absolute top-2 left-2.5 font-mono text-[11px] text-muted">{d}</span>
                   <span className={cn("block w-full px-2 text-center font-display leading-none tabular-nums break-all", n > 3 ? "text-lg sm:text-xl" : n > 2 ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl")}>{n ? String(d).repeat(n) : "—"}</span>
-                  <span className="mt-1.5 line-clamp-1 w-full px-1 text-center text-[9px] tracking-[0.14em] text-muted uppercase">{t(`cells.${d}.name`)}</span>
+                  <span className="mt-1.5 line-clamp-1 w-full px-1 text-center text-[11px] tracking-[0.08em] text-muted uppercase">{t(`cells.${d}.name`)}</span>
                 </button>
               );
             })}
@@ -84,14 +84,14 @@ export function PythagorasSquare() {
           <div key={line ?? cell} className="hov-rise mx-auto mt-6 max-w-[420px] rounded-2xl border border-hairline p-5">
             {line ? (
               <>
-                <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{t("strength", { n: strength(line) })}</p>
+                <p className="text-[11px] tracking-[0.21em] text-gold uppercase">{t("strength", { n: strength(line) })}</p>
                 <h3 className="mt-1 font-display text-2xl leading-tight">{t(`lines.${line}.name`)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t(`lines.${line}.what`)}</p>
                 <p className="mt-3 text-sm leading-relaxed">{t(strength(line) <= 2 ? "lineLow" : strength(line) <= 4 ? "lineMid" : "lineHigh")}</p>
               </>
             ) : (
               <>
-                <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{cell} · {r.count[cell] ? String(cell).repeat(r.count[cell]!) : "—"}</p>
+                <p className="text-[11px] tracking-[0.21em] text-gold uppercase">{cell} · {r.count[cell] ? String(cell).repeat(r.count[cell]!) : "—"}</p>
                 <h3 className="mt-1 font-display text-2xl leading-tight">{t(`cells.${cell}.name`)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t(`cells.${cell}.what`)}</p>
                 <p className="mt-3 text-[15px] leading-relaxed">{t(`cells.${cell}.${level(r.count[cell]!)}`)}</p>

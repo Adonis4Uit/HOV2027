@@ -91,7 +91,7 @@ export function CardDiary() {
     return (
       <div className="rounded-3xl border border-white/10 p-6 text-center">
         <p className="text-sm opacity-80">{t("signIn")}</p>
-        <Link href={appSignIn("/hovapp/diary", "login")} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("signInBtn")}</Link>
+        <Link href={appSignIn("/hovapp/diary", "login")} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase">{t("signInBtn")}</Link>
       </div>
     );
   const a = drawn ? arcanum(drawn) : null, ret = backOn && stats.back ? arcanum(stats.back[0]) : null;
@@ -106,7 +106,7 @@ export function CardDiary() {
         </section>
       )}
       <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("today")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("today")}</p>
         <div className="mt-4 grid grid-cols-[120px_1fr] items-start gap-5 sm:grid-cols-[150px_1fr]">
           <Flip3D a={a ?? arcanum(1 + (new Date().getDate() % 22))} lang={lang} open={!!a} label={t("draw")} onTurn={() => void save({ card: 1 + Math.floor(Math.random() * 22) })} />
           <div className="min-w-0">
@@ -130,18 +130,18 @@ export function CardDiary() {
               ))}
             </div>
             <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} rows={3} placeholder={t("notePh")} className="w-full rounded-2xl border border-white/15 bg-transparent p-4 text-sm focus:border-[color:var(--app-gold)] focus:outline-none" />
-            <button type="button" disabled={busy} onClick={() => void save({ note })} className="flex min-h-11 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase disabled:opacity-60">{busy ? "…" : t("save")}</button>
+            <button type="button" disabled={busy} onClick={() => void save({ note })} className="flex min-h-11 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase disabled:opacity-60">{busy ? "…" : t("save")}</button>
           </div>
         )}
       </section>
 
       <section>
-        <h2 className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("stats")}</h2>
+        <h2 className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("stats")}</h2>
         <Gated kind="cardStats" className="mt-3">
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-2xl border border-white/10 p-3"><p className="font-display text-3xl">{stats.total}</p><p className="text-[9px] tracking-[0.16em] uppercase opacity-70">{t("total")}</p></div>
-            <div className="rounded-2xl border border-white/10 p-3"><p className="font-display text-3xl">{stats.streak}</p><p className="text-[9px] tracking-[0.16em] uppercase opacity-70">{t("streak")}</p></div>
-            <div className="rounded-2xl border border-white/10 p-3"><p className="font-display text-3xl">{stats.avg ? MOODS[Math.round(stats.avg) - 1] : "–"}</p><p className="text-[9px] tracking-[0.16em] uppercase opacity-70">{t("avgMood")}</p></div>
+            <div className="rounded-2xl border border-white/10 p-3"><p className="font-display text-3xl">{stats.total}</p><p className="text-[11px] tracking-[0.09em] uppercase opacity-70">{t("total")}</p></div>
+            <div className="rounded-2xl border border-white/10 p-3"><p className="font-display text-3xl">{stats.streak}</p><p className="text-[11px] tracking-[0.09em] uppercase opacity-70">{t("streak")}</p></div>
+            <div className="rounded-2xl border border-white/10 p-3"><p className="font-display text-3xl">{stats.avg ? MOODS[Math.round(stats.avg) - 1] : "–"}</p><p className="text-[11px] tracking-[0.09em] uppercase opacity-70">{t("avgMood")}</p></div>
           </div>
           {stats.top.length > 0 && (
             <ul className="mt-4 space-y-2">
@@ -170,7 +170,7 @@ export function CardDiary() {
 
       {rows && rows.length > 0 && (
         <section>
-          <h2 className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("history")}</h2>
+          <h2 className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("history")}</h2>
           <ul className="mt-3 divide-y divide-white/10">
             {rows.slice(0, 40).map((r) => (
               <li key={r.day} className="flex items-start gap-3 py-3 text-sm">

@@ -1,6 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { LevelChoice } from "@/components/layout/ReadLevel";
 import { useFeature } from "@/components/ui/SiteUi";
 import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -72,10 +73,10 @@ export function AppSystem() {
   if (online) return <PackKeeper />;
   return big || needs ? (
     <div className="pointer-events-none fixed inset-x-0 bottom-[calc(5.6rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4" role="status">
-      <span className="rounded-full border border-[color:var(--app-gold)]/50 bg-[color:var(--app-panel)] px-4 py-2 text-center text-[10px] leading-snug tracking-[0.14em] text-[color:var(--app-glow)] uppercase shadow-lg">{needs ? t("offlinePart") : t("offline")}</span>
+      <span className="rounded-full border border-[color:var(--app-gold)]/50 bg-[color:var(--app-panel)] px-4 py-2 text-center text-[11px] leading-snug tracking-[0.11em] text-[color:var(--app-glow)] uppercase shadow-lg">{needs ? t("offlinePart") : t("offline")}</span>
     </div>
   ) : (
-    <span role="status" className="pointer-events-none fixed top-[calc(4.35rem+env(safe-area-inset-top))] right-3 z-50 rounded-full border border-[color:var(--app-gold)]/40 bg-[color:var(--app-panel)]/90 px-2.5 py-0.5 text-[8px] tracking-[0.14em] text-[color:var(--app-glow)] uppercase">{t("offlineChip")}</span>
+    <span role="status" className="pointer-events-none fixed top-[calc(4.35rem+env(safe-area-inset-top))] right-3 z-50 rounded-full border border-[color:var(--app-gold)]/40 bg-[color:var(--app-panel)]/90 px-2.5 py-0.5 text-[10px] tracking-[0.08em] text-[color:var(--app-glow)] uppercase">{t("offlineChip")}</span>
   );
 }
 
@@ -90,13 +91,14 @@ export function AppReadingOptions() {
     try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* storage blocked */ }
     window.dispatchEvent(new Event("hov:a11y"));
   };
-  if (!a11yOn) return null;
-  const chip = (on: boolean) => cn("min-h-10 rounded-full border px-4 py-2 text-center text-[10px] leading-snug tracking-[0.16em] uppercase transition-colors", on ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/15 hover:border-[color:var(--app-gold)]");
+  if (!a11yOn) return <section id="reading" className="scroll-mt-24"><LevelChoice app /></section>;
+  const chip = (on: boolean) => cn("min-h-10 rounded-full border px-4 py-2 text-center text-[11px] leading-snug tracking-[0.13em] uppercase transition-colors", on ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/15 hover:border-[color:var(--app-gold)]");
   return (
     <section id="reading" className="scroll-mt-24 rounded-3xl border border-white/10 bg-white/[0.03] p-5">
-      <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("optsKicker")}</p>
+      <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("optsKicker")}</p>
       {a11yOn && (
-        <div className="mt-4 space-y-4">
+        <div className="mt-4 space-y-6">
+          <LevelChoice app />
           <div>
             <p className="text-sm">{t("textSize")}</p>
             <div className="mt-2 flex flex-wrap gap-2">

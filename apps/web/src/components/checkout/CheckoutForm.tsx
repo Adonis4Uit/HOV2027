@@ -103,7 +103,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
           <Link href="/account/orders" className="mt-8 inline-flex h-12 items-center gap-3 bg-ink px-8 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("seeOrder")} <Icon name="arrow" className="h-4 w-4" /></Link>
         </div>
         <div className="space-y-2 border-l-2 border-gold bg-gold/5 p-6 text-sm">
-          <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("pay.title")}</p>
+          <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("pay.title")}</p>
           <p>{t("pay.amount")}: <span className="font-mono">{money(done.total)}</span></p>
           <p>{t("pay.reference")}: <span className="font-mono">HOV-{done.number}</span></p>
           {payment.iban ? <p>{t("pay.transfer")}: <span className="font-mono">{payment.iban}</span> · {payment.holder}</p> : <p className="text-muted">{t("pay.soon")}</p>}
@@ -221,7 +221,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
               <div className="relative aspect-[3/4] w-14 shrink-0 overflow-hidden bg-[#0C0B0D]">{i.image && <Image src={i.image} alt="" fill sizes="56px" className="object-cover" />}</div>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-display">{i.title}</p>
-                <button type="button" onClick={() => remove(i.id)} className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("remove")}</button>
+                <button type="button" onClick={() => remove(i.id)} className="text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">{t("remove")}</button>
               </div>
               <p className="font-mono text-sm">{money(itemPrice(i))}</p>
             </li>
@@ -231,7 +231,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
           <span className={labelClass}>{t("code.label")}</span>
           <div className="mt-2 flex gap-2">
             <input value={code} onChange={(e) => { setCode(e.target.value.toUpperCase()); setApplied(null); setCodeMsg(""); }} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); apply(); } }} placeholder="VENUS-10" className="h-11 min-w-0 flex-1 border border-hairline bg-transparent px-3 font-mono text-sm tracking-wider uppercase focus:border-gold focus:outline-none" />
-            <button type="button" onClick={apply} disabled={checking || !code.trim()} className="h-11 shrink-0 border border-ink px-4 text-[10px] tracking-[0.2em] uppercase transition-colors hover:bg-ink hover:text-bg disabled:opacity-40">{checking ? "…" : t("code.apply")}</button>
+            <button type="button" onClick={apply} disabled={checking || !code.trim()} className="h-11 shrink-0 border border-ink px-4 text-[11px] tracking-[0.16em] uppercase transition-colors hover:bg-ink hover:text-bg disabled:opacity-40">{checking ? "…" : t("code.apply")}</button>
           </div>
           {codeMsg && <p className={cn("mt-2 text-xs", applied ? "text-gold" : "text-red-700 dark:text-red-300")}>{codeMsg}</p>}
         </div>

@@ -28,7 +28,7 @@ export function SocialFeed({ posts, labels }: { posts: SocialPost[]; labels: Fee
             <button key={n} type="button" onClick={() => setNet(n)} aria-pressed={net === n} className={cn("inline-flex h-10 items-center gap-2 rounded-full border px-5 text-[11px] tracking-[0.2em] uppercase transition-colors", net === n ? "border-ink bg-ink text-bg" : "border-hairline hover:border-ink")}>
               {n !== "all" && <NetworkMark network={n as "house"} className="h-3.5 w-3.5" />}
               {n === "all" ? labels.all : n === "house" ? labels.house : networkName(n as "instagram")}
-              <span className="font-mono text-[10px] opacity-60">{n === "all" ? posts.length : posts.filter((p) => p.network === n).length}</span>
+              <span className="font-mono text-[11px] opacity-60">{n === "all" ? posts.length : posts.filter((p) => p.network === n).length}</span>
             </button>
           ))}
         </div>
@@ -41,22 +41,22 @@ export function SocialFeed({ posts, labels }: { posts: SocialPost[]; labels: Fee
                 {!p.image && igEmbed(p) && (
                   <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_30%_110%,#FFD776,#F56040_30%,#C13584_60%,#5851DB)] text-white">
                     <NetworkMark network="instagram" className="h-10 w-10" />
-                    <span className="rounded-full bg-black/30 px-4 py-1.5 text-[10px] tracking-[0.2em] uppercase backdrop-blur">{labels.openLink}</span>
+                    <span className="rounded-full bg-black/30 px-4 py-1.5 text-[11px] tracking-[0.16em] uppercase backdrop-blur">{labels.openLink}</span>
                   </span>
                 )}
                 {p.image && <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" loading={i < 4 ? "eager" : "lazy"} unoptimized={p.image.endsWith(".gif")} className="object-cover transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-105" />}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
                 <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur"><NetworkMark network={p.network} className="h-4 w-4" /></span>
                 <span className="absolute top-3 right-3 flex gap-1.5">
-                  {p.pinned && <span className="rounded-full bg-[#C9A46A] px-2.5 py-1 text-[9px] tracking-[0.16em] text-black uppercase">{labels.pinned}</span>}
-                  {(p.media?.length ?? 0) > 1 && <span className="rounded-full bg-white/90 px-2.5 py-1 text-[9px] tracking-[0.16em] text-black uppercase">{labels.carousel} · {p.media!.length}</span>}
+                  {p.pinned && <span className="rounded-full bg-[#C9A46A] px-2.5 py-1 text-[11px] tracking-[0.09em] text-black uppercase">{labels.pinned}</span>}
+                  {(p.media?.length ?? 0) > 1 && <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] tracking-[0.09em] text-black uppercase">{labels.carousel} · {p.media!.length}</span>}
                 </span>
                 {isMotion(p) && <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur transition-transform duration-500 group-hover:scale-110">▶</span>}
                 {p.title && <p className="absolute inset-x-0 bottom-0 p-4 font-display text-xl leading-tight text-white">{p.title}</p>}
               </div>
               {(p.caption || p.posted_at) && (
                 <div className="p-4">
-                  <p className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">{fmt.dateTime(new Date(p.posted_at), { day: "numeric", month: "short", year: "numeric" })}</p>
+                  <p className="font-mono text-[11px] tracking-[0.13em] text-muted uppercase">{fmt.dateTime(new Date(p.posted_at), { day: "numeric", month: "short", year: "numeric" })}</p>
                   {p.caption && <p className="mt-2 line-clamp-4 text-[13px] leading-relaxed">{shortCaption(p.caption, 180)}</p>}
                 </div>
               )}
@@ -130,7 +130,7 @@ export function Viewer({ posts, index, onIndex, labels, play }: { posts: SocialP
         <button type="button" aria-label="›" onClick={() => (m < media.length - 1 ? setM(m + 1) : index < posts.length - 1 && onIndex(index + 1))} className="absolute top-1/2 right-2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl hover:bg-white/20 md:right-6">›</button>
       </div>
       <aside className="max-h-[38svh] shrink-0 overflow-y-auto border-t border-white/10 p-6 md:max-h-none md:w-[380px] md:border-t-0 md:border-l md:p-8">
-        <p className="flex items-center gap-2 text-[10px] tracking-[0.28em] text-[#C9A46A] uppercase"><NetworkMark network={p.network} className="h-4 w-4" /> {p.network === "house" ? labels.house : networkName(p.network)} · {fmt.dateTime(new Date(p.posted_at), { day: "numeric", month: "long", year: "numeric" })}</p>
+        <p className="flex items-center gap-2 text-[11px] tracking-[0.22em] text-[#C9A46A] uppercase"><NetworkMark network={p.network} className="h-4 w-4" /> {p.network === "house" ? labels.house : networkName(p.network)} · {fmt.dateTime(new Date(p.posted_at), { day: "numeric", month: "long", year: "numeric" })}</p>
         {p.title && <h3 className="mt-4 font-display text-3xl leading-tight">{p.title}</h3>}
         {p.caption && <p className="mt-4 text-[15px] leading-relaxed whitespace-pre-line text-[#EDE6DA]/80">{p.caption}</p>}
         {href && (

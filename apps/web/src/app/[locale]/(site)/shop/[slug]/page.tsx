@@ -11,6 +11,7 @@ import { BuyAsk } from "@/components/oracle/BuyOrNot";
 import { MakeOffer } from "@/components/shop/MakeOffer";
 import { PricePerWear } from "@/components/shop/PricePerWear";
 import { FabricPicker } from "@/components/shop/FabricStage";
+import { CareSheet } from "@/components/care/CareSheet";
 import { fabricOf } from "@/lib/fabrics";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -114,7 +115,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const promises: [IconName, string, string][] = [
     ["shield", t("product.authenticity"), t("product.authenticityText")],
     ["truck", t("product.shipping"), t("product.shippingText")],
-    ["star", t("product.care"), t("product.careText")],
+    // The page of the piece says how to look after its own cloth further down: the general words only when it does not.
+    ...(cloth && siteSettings.features.careIncluded !== false ? [] : [["star", t("product.care"), t("product.careText")] as [IconName, string, string]]),
   ];
 
   const seo = await getSeo();
@@ -153,16 +155,16 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 text-white/85">
                   <Icon name={ZODIAC_ICONS[sign]} className="h-16 w-16 opacity-70" />
                   <p className="font-display text-4xl italic">{p.title}</p>
-                  <p className="font-mono text-[10px] tracking-[0.3em] uppercase opacity-60">{t("product.photosSoon")}</p>
+                  <p className="font-mono text-[11px] tracking-[0.24em] uppercase opacity-60">{t("product.photosSoon")}</p>
                 </div>
               </Placeholder>
-              <span className="absolute top-4 left-4 bg-bg/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-ink uppercase">
+              <span className="absolute top-4 left-4 bg-bg/90 px-3 py-1.5 font-mono text-[11px] tracking-[0.19em] text-ink uppercase">
                 {p.sold ? t("sold") : t("oneOfOne")}
               </span>
             </div>
           )}
           {image && credit && (
-            <p className="mt-3 font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
+            <p className="mt-3 font-mono text-[11px] tracking-[0.13em] text-muted uppercase">
               {t.rich("product.photoCredit", {
                 name: credit.name,
                 who: (chunks) => <a href={unsplashProfileUrl(credit)} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-ink hover:underline">{chunks}</a>,
@@ -238,7 +240,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               </div>
               {p.id && <WishlistButton productId={p.id} />}
             </div>
-            {siteSettings.plus.tools.compare && <Link href={`/shop/compare?a=${p.slug}`} className="mt-4 inline-flex min-h-10 items-center gap-2 text-[10px] tracking-[0.22em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline">⇄ {tc("compareWith")}</Link>}
+            {siteSettings.plus.tools.compare && <Link href={`/shop/compare?a=${p.slug}`} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[15px] text-muted underline underline-offset-4 hover:text-ink">⇄ {tc("compareWith")}</Link>}
             {p.id && !p.sold && !p.reserved && siteSettings.hold.enabled && siteSettings.shopEnabled && <HoldButton productId={p.id} hours={siteSettings.hold.hours} />}
             {!p.sold && <p className="mt-3 text-xs leading-relaxed text-muted">{t("product.reserveNote")}</p>}
             {p.id && !p.sold && siteSettings.shopEnabled && <PiecePulse productId={p.id} from={siteSettings.extras.watchersFrom} />}
@@ -310,6 +312,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
 
       {siteSettings.features.goldThread !== false && siteSettings.features.pieceStory !== false && (p.story?.timeline ?? []).filter((x) => x.text?.trim()).length > 1 && <section className="mx-auto max-w-[1440px] hov-x pt-20 md:pt-28"><GoldThread stops={p.story!.timeline!} /></section>}
       {hasStory(p.story) && <PieceStoryBlock story={p.story} title={p.title} />}
+
+      {cloth && <CareSheet fabric={cloth} className="mx-auto max-w-[1440px] hov-x pt-20 md:pt-28" />}
 
       {/* The sign behind the piece. */}
       <section className="mt-28 bg-[#0C0B0D] text-[#EDE6DA]">

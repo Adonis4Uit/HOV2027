@@ -208,7 +208,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
             ).map(([k, v, ico], n) => (
               <div key={k} className="group border border-hairline p-5 transition-colors duration-500 hover:border-gold" style={{ ["--i" as string]: n }}>
                 <Icon name={ico} className="h-5 w-5 text-gold transition-transform duration-500 group-hover:-rotate-12" />
-                <dt className="mt-4 text-[10px] tracking-[0.28em] text-muted uppercase">{k}</dt>
+                <dt className="mt-4 text-[11px] tracking-[0.22em] text-muted uppercase">{k}</dt>
                 <dd className="mt-2 font-display text-xl leading-snug">{v}</dd>
               </div>
             ))}
@@ -227,7 +227,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
               <Image src={EMBLEMS[sign]!} alt="" fill sizes="20vw" className="object-contain drop-shadow-[0_14px_30px_rgba(201,164,106,0.45)]" />
             </div>
             <p className="relative mt-4 font-display text-2xl text-[#F3E3BC] italic">{signs[sign]}</p>
-            <p className="relative mt-1 text-[9px] tracking-[0.3em] text-[#C9A46A] uppercase">{NUMERALS[i]} · {tc(`elements.${element}`)}</p>
+            <p className="relative mt-1 text-[11px] tracking-[0.17em] text-[#C9A46A] uppercase">{NUMERALS[i]} · {tc(`elements.${element}`)}</p>
           </div>
           <div className="col-span-6 flex h-3 overflow-hidden">
             {PALETTES[sign].map((hex, n) => <span key={hex} style={{ background: hex, flexGrow: [6, 3, 1][n] }} />)}
@@ -263,7 +263,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
               <div key={r.k} className="group relative overflow-hidden bg-bg p-7 md:p-9" style={{ ["--i" as string]: n }}>
                 <span aria-hidden className="absolute -top-6 -right-4 font-display text-[7rem] leading-none text-gold/[0.07] transition-transform duration-700 group-hover:-translate-y-2">0{n + 1}</span>
                 <Icon name={r.icon} className="relative h-6 w-6 text-gold transition-transform duration-700 group-hover:scale-125" />
-                <p className="relative mt-6 text-[10px] tracking-[0.28em] text-muted uppercase">{r.title}</p>
+                <p className="relative mt-6 text-[11px] tracking-[0.22em] text-muted uppercase">{r.title}</p>
                 <p className={`relative mt-3 leading-snug ${r.k === "scent" || r.k === "stone" ? "font-display text-2xl italic" : "font-display text-xl"}`}>{r.text}</p>
               </div>
             ))}
@@ -365,7 +365,7 @@ export default async function SignPage({ params }: { params: Promise<{ locale: s
             <span aria-hidden className={`absolute top-1/2 h-40 w-40 -translate-y-1/2 opacity-10 transition-all duration-700 group-hover:scale-110 group-hover:opacity-30 ${s === prev ? "-right-8" : "-left-8"}`}>
               <Image src={EMBLEMS[s as Sign]!} alt="" fill sizes="160px" className="object-contain" />
             </span>
-            <span className="font-mono text-[10px] tracking-[0.28em] text-muted uppercase">{label}</span>
+            <span className="font-mono text-[11px] tracking-[0.22em] text-muted uppercase">{label}</span>
             <span className="relative flex items-center gap-3 font-display text-[clamp(1.8rem,4vw,3.6rem)] leading-none transition-[font-style] group-hover:italic">
               <SignGlyph sign={s as Sign} className="h-6 w-6 text-gold" />
               {signs[s as Sign]}

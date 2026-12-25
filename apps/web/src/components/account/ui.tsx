@@ -17,7 +17,7 @@ const TONES: Record<string, string> = {
 /** Small status pill shared by the account and the dashboard. */
 export function StatusBadge({ status, label }: { status: string; label: string }) {
   return (
-    <span className={cn("inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-medium tracking-[0.14em] uppercase", TONES[status] ?? TONES.draft)}>
+    <span className={cn("inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-[0.11em] uppercase", TONES[status] ?? TONES.draft)}>
       {label}
     </span>
   );

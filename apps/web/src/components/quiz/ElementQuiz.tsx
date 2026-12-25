@@ -42,7 +42,7 @@ export function ElementQuiz({ cover, compact }: { cover?: string; compact?: bool
       <div className="relative p-7 md:p-12">
         {step < 0 ? (
           <div className="max-w-xl">
-            <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("kicker")}</p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]">{t("title")}</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-[#EDE6DA]/75">{t("lead", { n: qs.length })}</p>
             <button type="button" onClick={() => setStep(0)} className="mt-8 inline-flex h-12 items-center gap-3 bg-[#EDE6DA] px-8 text-[11px] tracking-[0.24em] text-[#0C0B0D] uppercase transition-transform hover:scale-[1.03]">{t("start")} →</button>
@@ -68,7 +68,7 @@ export function ElementQuiz({ cover, compact }: { cover?: string; compact?: bool
               {media?.[`element.${win}`] ? <Image src={media[`element.${win}`]!} alt="" fill sizes="220px" className="object-contain drop-shadow-[0_20px_40px_rgba(201,164,106,.4)]" /> : <Icon name={win} className="h-full w-full text-[#C9A46A]" />}
             </span>
             <div>
-              <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("result")}</p>
+              <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("result")}</p>
               <p className="mt-3 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.95]">{t(`el.${win}.title` as "el.fire.title")}</p>
               <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#EDE6DA]/80">{t(`el.${win}.text` as "el.fire.text")}</p>
               <div className="mt-6 grid max-w-md gap-2">

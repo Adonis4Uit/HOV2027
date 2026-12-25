@@ -7,6 +7,7 @@ import { aiErrText, askAi, jsonOf } from "@/lib/ai-client";
 import { cn } from "@/lib/cn";
 import { LANGS3, type L3p, type Lang3 } from "@/lib/l3";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { inputClass, textareaClass } from "./ui";
 
 const NAME = { pl: "Polish", en: "English", it: "Italian" } as const, TAB = { pl: "Polski", en: "English", it: "Italiano" } as const;
@@ -29,7 +30,7 @@ export async function fillL3(v: L3p, about: string): Promise<L3p> {
   return out;
 }
 
-export function L3Field({ label, value, onChange, about, rows = 1, max = 300, placeholder, help, ai = true }: { label: string; value: L3p; onChange: (v: L3p) => void; /** What the text is, for the translation. */ about: string; rows?: number; max?: number; placeholder?: L3p; help?: string; ai?: boolean }) {
+export function L3Field({ label, value, onChange, about, rows = 1, max = 300, placeholder, base, help, ai = true }: { label: string; value: L3p; onChange: (v: L3p) => void; /** What the text is, for the translation. */ about: string; rows?: number; max?: number; placeholder?: L3p; /** The original words: already in the field, ready to be corrected. */ base?: L3p; help?: string; ai?: boolean }) {
   const L = adminLang(useLocale()), t = T[L], toast = useToast(), [tab, setTab] = useState<Lang3>(L), [busy, setBusy] = useState(false);
   const some = LANGS3.some((l) => value[l]?.trim()), miss = some && LANGS3.some((l) => !value[l]?.trim());
   const fill = async () => { setBusy(true); try { onChange(await fillL3(value, about)); toast(t.read); } catch (e) { const m = (e as Error).message; toast(m === "json" ? t.bad : m, "error"); } setBusy(false); };
@@ -40,7 +41,7 @@ export function L3Field({ label, value, onChange, about, rows = 1, max = 300, pl
         <span className="text-[13px] font-medium">{label}</span>
         <span className="flex gap-1">{LANGS3.map((l) => <button key={l} type="button" aria-pressed={tab === l} aria-label={`${TAB[l]}${some && !value[l]?.trim() ? `, ${t.miss}` : ""}`} onClick={() => setTab(l)} className={cn("relative min-h-9 rounded-md px-3 text-[13px] uppercase", tab === l ? "bg-black/8 font-medium dark:bg-white/14" : "text-black/60 hover:bg-black/4 dark:text-white/60 dark:hover:bg-white/8")}>{l}{some && !value[l]?.trim() && <i aria-hidden className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-amber-500" />}</button>)}</span>
       </div>
-      {rows > 1 ? <textarea {...p} rows={rows} className={textareaClass} /> : <input {...p} className={inputClass} />}
+      {base?.[tab] ? <OwnInput key={tab} long={rows > 1} rows={rows} value={value[tab]} base={base[tab]} maxLength={max} label={p["aria-label"]} onChange={(x) => onChange({ ...value, [tab]: x })} /> : rows > 1 ? <textarea {...p} rows={rows} className={textareaClass} /> : <input {...p} className={inputClass} />}
       {(help || (miss && ai)) && <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[13px] text-black/60 dark:text-white/60"><span>{help}</span>{miss && ai && <button type="button" disabled={busy} onClick={() => void fill()} className="min-h-9 underline underline-offset-4 disabled:opacity-50">{busy ? t.busy : t.go}</button>}</div>}
     </div>
   );

@@ -27,10 +27,10 @@ export function ReportHero({ banner, kicker, facts, cards, app = false }: { bann
           {banner && <img {...lightImg(banner, 828)} alt="" className="absolute inset-0 h-full w-full object-cover" />}
           <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/10 to-black/45" />
           <div className="relative flex min-h-[150px] flex-col items-center justify-center px-6 py-8 text-center sm:min-h-[190px]">
-            <p className="text-[10px] tracking-[0.5em] text-[#F3E9DC]/85 uppercase">House of</p>
+            <p className="text-[11px] tracking-[0.40em] text-[#F3E9DC]/85 uppercase">House of</p>
             <p className="font-display text-[clamp(2.6rem,8vw,4.2rem)] leading-none tracking-[0.04em]">VENUS</p>
             <span aria-hidden className="mt-3 flex items-center gap-2 text-[#C9A45C]"><span className="h-px w-10 bg-current" />✦<span className="h-px w-10 bg-current" /></span>
-            <p className="mt-3 text-[10px] tracking-[0.3em] text-[#e6c98c] uppercase">{kicker}</p>
+            <p className="mt-3 text-[11px] tracking-[0.24em] text-[#e6c98c] uppercase">{kicker}</p>
           </div>
         </div>
       )}
@@ -82,7 +82,7 @@ export function ReportClosing({ banner }: { banner: string | null }) {
         <div className="relative flex min-h-[110px] flex-col items-center justify-center px-6 py-6 text-center">
           <p className="font-display text-2xl tracking-[0.06em]">House of Venus</p>
           <span aria-hidden className="mt-2 flex items-center gap-2 text-[#C9A45C]"><span className="h-px w-8 bg-current" />✦<span className="h-px w-8 bg-current" /></span>
-          <p className="mt-2 text-[10px] tracking-[0.3em] text-[#e6c98c] uppercase">houseofvenus.pl</p>
+          <p className="mt-2 text-[11px] tracking-[0.24em] text-[#e6c98c] uppercase">houseofvenus.pl</p>
         </div>
       </div>
     </div>

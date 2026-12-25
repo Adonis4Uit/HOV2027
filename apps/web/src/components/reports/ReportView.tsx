@@ -217,7 +217,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
           className={cn(pic && look?.plate !== false && "rounded-xl px-5 py-4 shadow-[0_10px_30px_-18px_rgba(0,0,0,.5)] backdrop-blur-[2px]", pic && "w-fit max-w-full", pic && look?.textAlign === "center" && "mx-auto text-center", pic && look?.textAlign === "right" && "ml-auto text-right")}
           style={pic && look?.plate !== false ? { background: plateBg } : undefined}
         >
-        <p className="text-[10px] tracking-[0.28em] text-[#C6A15B] uppercase" style={pic && look?.kickerColor ? { color: look.kickerColor } : undefined}>{kicker} · #{o.number}{o.is_test ? ` · ${t("test")}` : ""}</p>
+        <p className="text-[11px] tracking-[0.22em] text-[#C6A15B] uppercase" style={pic && look?.kickerColor ? { color: look.kickerColor } : undefined}>{kicker} · #{o.number}{o.is_test ? ` · ${t("test")}` : ""}</p>
         {(() => { const tt = splitTitle(o.title || kicker); return (
           <h1 className={cn("mt-2", ink)} style={pic && look?.titleColor ? { color: look.titleColor } : undefined}>
             <span className="block font-display text-[clamp(1.8rem,4.5vw,2.8rem)] leading-[1.05]">{tt.title}</span>
@@ -286,7 +286,7 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
               {v.banner && <ReportClosing banner={banner ?? null} />}
               {o.method === "free" && !app && (
                 <div className="mt-8 rounded-2xl border border-gold/40 p-6 text-center">
-                  <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("leadKicker")}</p>
+                  <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("leadKicker")}</p>
                   <p className="mt-2 font-display text-2xl">{t("leadTitle")}</p>
                   <p className="mx-auto mt-2 max-w-md text-sm text-muted">{t("leadText")}</p>
                   <div className="mx-auto mt-4 max-w-md"><NewsletterForm /></div>

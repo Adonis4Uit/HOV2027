@@ -24,12 +24,12 @@ export function MyVenusMatch({ venus, signsIn }: { venus: string[]; signsIn: Rec
       <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full animate-[hov-shine_3.5s_ease-in-out_1s_infinite] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
       <SignGlyph sign={mine} className="h-9 w-9 shrink-0 text-gold" />
       <p className="relative text-sm leading-snug">
-        <span className="block text-[10px] tracking-[0.24em] text-gold uppercase">✦ {t("forYou")}</span>
+        <span className="block text-[11px] tracking-[0.19em] text-gold uppercase">✦ {t("forYou")}</span>
         {t(rank === 1 ? "matchMain" : rank === 2 ? "matchAlso" : "matchElement", { sign: signsIn[mine] ?? mine })}
         <span className="mt-2 flex items-center gap-1.5" title={t("matchPalette")}>
           <span className="sr-only">{t("matchPalette")}</span>
           {COLOURS[mine].map((c) => <span key={c} aria-hidden className="h-4 w-4 rounded-full ring-1 ring-black/10 dark:ring-white/15" style={{ background: c }} />)}
-          <span className="ml-1 text-[10px] tracking-[0.16em] text-muted uppercase">{t("matchPalette")}</span>
+          <span className="ml-1 text-[11px] tracking-[0.13em] text-muted uppercase">{t("matchPalette")}</span>
         </span>
       </p>
     </div>

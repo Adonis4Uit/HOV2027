@@ -26,10 +26,10 @@ export function PassportsBlock({ moonSign, compact = false }: { moonSign: Sign; 
   if (!user) {
     return compact ? null : (
       <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <p className="mt-2 font-display text-2xl leading-tight">{t("guestTitle")}</p>
         <p className="mt-1 text-sm text-[color:var(--app-ink)]/65">{t("guestText")}</p>
-        <Link href="/hovapp/login?mode=login&next=%2Fhovapp" className="mt-4 inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-[10px] tracking-[0.18em] uppercase">{t("signIn")} →</Link>
+        <Link href="/hovapp/login?mode=login&next=%2Fhovapp" className="mt-4 inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-[11px] tracking-[0.14em] uppercase">{t("signIn")} →</Link>
       </section>
     );
   }
@@ -44,10 +44,10 @@ export function PassportsBlock({ moonSign, compact = false }: { moonSign: Sign; 
     <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
           <p className="mt-1 font-display text-2xl leading-tight">{t("title", { n: cards.length })}</p>
         </div>
-        <SiteLink href="/account/passports" className="shrink-0 text-[10px] tracking-[0.18em] text-[color:var(--app-glow)] uppercase">{t("all")} →</SiteLink>
+        <SiteLink href="/account/passports" className="shrink-0 text-[11px] tracking-[0.14em] text-[color:var(--app-glow)] uppercase">{t("all")} →</SiteLink>
       </div>
       {cards.length === 0 ? (
         <p className="mt-3 text-sm text-[color:var(--app-ink)]/65">{t("empty")}</p>
@@ -60,13 +60,13 @@ export function PassportsBlock({ moonSign, compact = false }: { moonSign: Sign; 
                 <SiteLink keep href={`/calculator?${passportQs(c)}`} className="block h-full rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.7))] p-3 transition-colors hover:border-[color:var(--app-gold)]/60">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--app-gold)]/50 text-[color:var(--app-glow)]">{v ? <Icon name={ZODIAC_ICONS[v]} className="h-5 w-5" /> : "♀"}</span>
                   <span className="mt-2 block truncate font-display text-lg leading-tight">{c.name}</span>
-                  <span className="block truncate text-[10px] text-[color:var(--app-ink)]/55">{v ? tin(v) : "—"}</span>
+                  <span className="block truncate text-[11px] text-[color:var(--app-ink)]/55">{v ? tin(v) : "—"}</span>
                 </SiteLink>
               </li>
             );
           })}
           <li className="w-[8.5rem] shrink-0 snap-start">
-            <SiteLink href="/calculator?for=other" className="flex h-full min-h-[7.5rem] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/20 p-3 text-center text-[10px] tracking-[0.16em] text-[color:var(--app-ink)]/70 uppercase">
+            <SiteLink href="/calculator?for=other" className="flex h-full min-h-[7.5rem] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/20 p-3 text-center text-[11px] tracking-[0.13em] text-[color:var(--app-ink)]/70 uppercase">
               <Icon name="plus" className="h-5 w-5" /> {t("new")}
             </SiteLink>
           </li>
@@ -87,7 +87,7 @@ export function PassportsBlock({ moonSign, compact = false }: { moonSign: Sign; 
               </li>
             );
           })}
-          <li><SiteLink href="/account/passports" className="text-[10px] tracking-[0.18em] text-[color:var(--app-glow)] uppercase">{t("gift")} →</SiteLink></li>
+          <li><SiteLink href="/account/passports" className="text-[11px] tracking-[0.14em] text-[color:var(--app-glow)] uppercase">{t("gift")} →</SiteLink></li>
         </ul>
       )}
     </section>

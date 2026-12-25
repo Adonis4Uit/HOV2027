@@ -134,7 +134,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
 
       {r.astrologer_note && (
         <section className="mx-auto mt-14 max-w-2xl border-l-2 border-gold pl-6">
-          <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{t("note")}</p>
+          <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{t("note")}</p>
           <p className="mt-4 font-display text-xl leading-relaxed whitespace-pre-line italic">{r.astrologer_note}</p>
         </section>
       )}
@@ -161,7 +161,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                   <div key={k} className="grid grid-cols-[48px_1fr] gap-4">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold text-gold"><Icon name={ZODIAC_ICONS[s]} className="h-6 w-6" /></span>
                     <div>
-                      <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{tp(k)} · {ts(s)}</p>
+                      <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{tp(k)} · {ts(s)}</p>
                       <p className="mt-1 font-display text-2xl">{tst(`${s}.archetype`)}</p>
                       <p className="mt-2 text-[15px] leading-relaxed">{tst(`${s}.essence`)}</p>
                       <p className="mt-2 text-sm text-muted">{tst(`${s}.fabrics`)} · {tst(`${s}.signature`)}</p>
@@ -186,7 +186,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                 <div key={k} className="grid grid-cols-[90px_1fr] gap-6 break-inside-avoid md:grid-cols-[120px_1fr]">
                   <div className="relative aspect-[2/3] overflow-hidden rounded-md"><DeckFace n={a.n} sizes="120px" /></div>
                   <div>
-                    <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{tm(`${k}.title`)} · {a.numeral}</p>
+                    <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{tm(`${k}.title`)} · {a.numeral}</p>
                     <p className="mt-1 font-display text-2xl">{a.title[lang]} <span className="text-base text-muted italic">({a.name[lang]})</span></p>
                     <p className="mt-2 text-sm text-muted">{tm(`${k}.text`)}</p>
                     <p className="mt-3 text-[15px] leading-relaxed">{a.style[lang]}</p>
@@ -206,7 +206,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                     <Image src={purposeImgs[k as keyof typeof purposeImgs]} alt="" fill sizes="104px" className="object-cover" />
                   </div>
                   <div>
-                    <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t(`purposes.${k}.title`)} · {a.numeral} {a.title[lang]}</p>
+                    <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`purposes.${k}.title`)} · {a.numeral} {a.title[lang]}</p>
                     <p className="mt-2 text-sm text-muted">{t(`purposes.${k}.text`)}</p>
                     <p className="mt-2 text-[15px] leading-relaxed">{a.style[lang]}</p>
                   </div>
@@ -229,7 +229,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                 <div key={k} className="grid grid-cols-[72px_1fr] gap-4 border-t border-hairline pt-5 break-inside-avoid">
                   <p className="font-display text-6xl leading-none">{v}</p>
                   <div>
-                    <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{tn(`${k}.title`)}</p>
+                    <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{tn(`${k}.title`)}</p>
                     <p className="mt-1 font-display text-xl">{mm2.title[lang]}</p>
                     <p className="mt-2 text-sm text-muted">{mm2.essence[lang]}</p>
                     <p className="mt-2 text-[15px] leading-relaxed">{mm2.style[lang]}</p>

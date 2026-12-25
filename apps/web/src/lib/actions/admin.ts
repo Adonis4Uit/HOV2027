@@ -634,7 +634,7 @@ export async function saveSignFeast(on: boolean, percent: number): Promise<Resul
   return r.ok ? { ok: true, until: cfg.until } : r;
 }
 
-export type GiftInput = { value: number; from: string; to: string; sign: string; message: string; ends_at: string | null; note: string };
+export type GiftInput = { value: number; from: string; to: string; sign: string; /** D6: a card of the tarot, 1–22; empty = the theme of the sign. */ card?: string; message: string; ends_at: string | null; note: string };
 
 /** Gift voucher: a single-use fixed code (source «gift») with its card fields; the card is at /gift/<code>. */
 export async function createGift(d: GiftInput): Promise<Result & { code?: string }> {
@@ -649,7 +649,7 @@ export async function createGift(d: GiftInput): Promise<Result & { code?: string
   const { error } = await g.supabase.from("discount_codes").insert({
     code, kind: "fixed", value, min_subtotal: 0, ends_at: ends, max_uses: 1, per_user: 1, first_order_only: false, active: true, source: "gift",
     note: str(d.note, 300) || null,
-    gift: { from: str(d.from, 80), to: str(d.to, 80), sign, message: str(d.message, 600) },
+    gift: { from: str(d.from, 80), to: str(d.to, 80), sign, ...(Number(d.card) >= 1 && Number(d.card) <= 22 ? { card: String(Math.round(Number(d.card))) } : {}), message: str(d.message, 600) },
   } as never);
   if (error) return { ok: false, error: error.message };
   return { ok: true, code };

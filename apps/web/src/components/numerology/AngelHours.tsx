@@ -77,9 +77,9 @@ export function AngelHours() {
         ) : (
           <p className="mt-3 text-sm text-muted">{t("composed")}</p>
         )}
-        <p className="mt-4 text-[10px] tracking-[0.24em] text-muted uppercase">{t("arcanum")} {ar} · {card.name[lang]}</p>
+        <p className="mt-4 text-[11px] tracking-[0.19em] text-muted uppercase">{t("arcanum")} {ar} · {card.name[lang]}</p>
         <p className="mt-1 text-sm">{tm(`energy.${ar}.light`)} {tm(`energy.${ar}.advice`)}</p>
-        <p className="mt-4 text-[10px] tracking-[0.24em] text-muted uppercase">{t("digits")}</p>
+        <p className="mt-4 text-[11px] tracking-[0.19em] text-muted uppercase">{t("digits")}</p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {[...new Set(digits.split(""))].map((d) => <li key={d} className="border border-hairline px-3 py-1.5 text-xs"><b className="font-mono">{d}</b> · {t(`digit.${d}`)}</li>)}
         </ul>
@@ -106,7 +106,7 @@ export function AngelHours() {
           {now && <p className={cn("mb-4 text-center text-sm", isMirror ? "text-gold" : "text-muted")}>{isMirror ? t("now") : t("nextMirror", { time: next })}</p>}
           {([["double", DOUBLES], ["reversed", REVERSED]] as const).map(([k, list]) => (
             <div key={k} className="mb-6">
-              <p className="mb-2 text-[10px] tracking-[0.24em] text-muted uppercase">{t(k)}</p>
+              <p className="mb-2 text-[11px] tracking-[0.19em] text-muted uppercase">{t(k)}</p>
               <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
                 {list.map((h) => (
                   <li key={h}><button type="button" onClick={() => setShown(h)} className={cn("h-11 w-full border font-mono text-sm transition", shown === h ? "border-gold bg-gold/10" : h === hm ? "border-gold" : "border-hairline hover:border-gold")}>{h}</button></li>

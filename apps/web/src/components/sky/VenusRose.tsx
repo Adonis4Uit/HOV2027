@@ -175,11 +175,11 @@ export function VenusRose({ labels, className, locale }: { labels: Labels; class
 
   const date = (t: number) => new Date(t).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
   const short = (t: number) => new Date(t).toLocaleDateString(locale, { month: "short", year: "numeric" });
-  const pill = "h-10 rounded-full border px-4 text-[10px] tracking-[0.18em] uppercase transition-colors";
+  const pill = "h-10 rounded-full border px-4 text-[11px] tracking-[0.14em] uppercase transition-colors";
 
   return (
     <section className={cn("relative overflow-hidden rounded-[28px] bg-[#07060A] p-5 text-[#F3ECE0] sm:p-8", className)} aria-label={labels.title}>
-      <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{labels.title}</p>
+      <p className="text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{labels.title}</p>
       <p className="mt-2 max-w-lg font-display text-xl leading-snug text-white/85 sm:text-2xl">{labels.lead}</p>
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {([[false, labels.flat], [true, labels.tower]] as const).map(([k, l]) => (

@@ -81,7 +81,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       <section className="mx-auto mt-28 grid max-w-[1440px] grid-cols-1 gap-6 hov-x md:grid-cols-3">
         {(["how", "cards", "deep"] as const).map((k, i) => (
           <div key={k} className="border-t border-hairline pt-6" data-reveal="rise" style={{ ["--rd" as string]: `${i * 100}ms` }}>
-            <p className="font-mono text-[10px] tracking-[0.3em] text-gold">0{i + 1}</p>
+            <p className="font-mono text-[11px] tracking-[0.24em] text-gold">0{i + 1}</p>
             <h2 className="mt-4 font-display text-2xl">{t(`about.${k}.title`)}</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">{t(`about.${k}.text`)}</p>
           </div>
@@ -136,7 +136,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
                   <Image src={imgs.purposes[k]} alt="" fill sizes="(min-width: 768px) 25vw, 72vw" className="object-cover opacity-80 transition-transform duration-[1400ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                    <p className="font-mono text-[10px] tracking-[0.3em] text-[#C9A46A]">0{i + 1}</p>
+                    <p className="font-mono text-[11px] tracking-[0.24em] text-[#C9A46A]">0{i + 1}</p>
                     <h3 className={`mt-2 font-display leading-tight ${i === 0 ? "text-3xl md:text-4xl" : "text-xl"}`}>{tr(`purposes.${k}.title`)}</h3>
                     <p className="mt-2 text-[13px] leading-relaxed text-[#EDE6DA]/70">{tr(`purposes.${k}.text`)}</p>
                   </div>

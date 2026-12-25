@@ -68,9 +68,9 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
             <p className="mt-4 text-[11px] tracking-[0.2em] text-white/55 uppercase">{k("words")}</p>
             <div className="mt-7 inline-flex flex-wrap items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-3 backdrop-blur">
               <span className="flex h-2.5 w-2.5 rounded-full bg-[#C6A15B]"><span className="h-2.5 w-2.5 animate-ping rounded-full bg-[#C6A15B]" /></span>
-              <span className="text-[10px] tracking-[0.24em] text-white/60 uppercase">{t("now")}</span>
+              <span className="text-[11px] tracking-[0.19em] text-white/60 uppercase">{t("now")}</span>
               <span className="flex items-center gap-2 font-display text-xl"><Icon name={ZODIAC_ICONS[now.sign]} className="h-5 w-5 text-[#C6A15B]" /> {signs[now.sign]} {now.degree}°{String(now.minutes).padStart(2, "0")}′</span>
-              <span className={`rounded-full px-2.5 py-1 text-[9px] tracking-[0.18em] uppercase ${now.retro ? "bg-[#B4442F] text-white" : "bg-white/10 text-white/70"}`}>{now.retro ? t("retro") : t("direct")}</span>
+              <span className={`rounded-full px-2.5 py-1 text-[11px] tracking-[0.10em] uppercase ${now.retro ? "bg-[#B4442F] text-white" : "bg-white/10 text-white/70"}`}>{now.retro ? t("retro") : t("direct")}</span>
             </div>
           </div>
           {feat.planet3d !== false ? (
@@ -107,27 +107,27 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
         )}
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <section className={box}>
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("meaning")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("meaning")}</p>
             <p className="mt-4 text-[16px] leading-relaxed">{k("meaning")}</p>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-hairline pt-5 sm:grid-cols-3">
-              <div><dt className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("day")}</dt><dd className="mt-1">{k("day")}</dd></div>
-              <div><dt className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("metal")}</dt><dd className="mt-1">{k("metal")}</dd></div>
-              <div className="col-span-2 sm:col-span-1"><dt className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("rules")}</dt><dd className="mt-1 flex flex-wrap gap-1.5">{RULES[planet].map((s) => <Link key={s} href={`/horoscope/${s}`} className="inline-flex items-center gap-1.5 rounded-full border border-hairline px-2.5 py-1 text-xs hover:border-gold"><Icon name={ZODIAC_ICONS[s]} className="h-3.5 w-3.5 text-gold" /> {signs[s]}</Link>)}</dd></div>
+              <div><dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("day")}</dt><dd className="mt-1">{k("day")}</dd></div>
+              <div><dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("metal")}</dt><dd className="mt-1">{k("metal")}</dd></div>
+              <div className="col-span-2 sm:col-span-1"><dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("rules")}</dt><dd className="mt-1 flex flex-wrap gap-1.5">{RULES[planet].map((s) => <Link key={s} href={`/horoscope/${s}`} className="inline-flex items-center gap-1.5 rounded-full border border-hairline px-2.5 py-1 text-xs hover:border-gold"><Icon name={ZODIAC_ICONS[s]} className="h-3.5 w-3.5 text-gold" /> {signs[s]}</Link>)}</dd></div>
             </dl>
           </section>
           <section className="rounded-[24px] bg-[#0F0C16] p-6 text-[#F3ECE0] md:p-8">
-            <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{t("style")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{t("style")}</p>
             <p className="mt-4 font-display text-2xl leading-snug">{k("style")}</p>
-            <p className="mt-5 text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("fabrics")}</p>
+            <p className="mt-5 text-[11px] tracking-[0.18em] text-white/50 uppercase">{t("fabrics")}</p>
             <p className="mt-1 text-sm text-white/80">{k("fabrics")}</p>
-            <p className="mt-5 text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("colours")}</p>
+            <p className="mt-5 text-[11px] tracking-[0.18em] text-white/50 uppercase">{t("colours")}</p>
             <div className="mt-2 flex gap-2">{col.map((c) => <span key={c} className="h-10 w-10 rounded-full ring-1 ring-white/15" style={{ background: c }} title={c} />)}</div>
           </section>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <section className={box}>
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("path")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("path")}</p>
             {path.length ? (
               <ol className="mt-5 space-y-2">
                 {path.map((x) => (
@@ -140,7 +140,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
             ) : <p className="mt-4 text-sm text-muted">{k("retro")}</p>}
           </section>
           <section className={box}>
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("retroTitle")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("retroTitle")}</p>
             <p className="mt-4 text-[15px] leading-relaxed">{k("retro")}</p>
             {st && (
               <p className="mt-4 rounded-xl bg-gold/10 px-4 py-3 text-sm">
@@ -181,7 +181,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
         )}
 
         <section className="pt-8">
-          <p className="text-[10px] tracking-[0.3em] text-muted uppercase">{t("others")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-muted uppercase">{t("others")}</p>
           <ul className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {PLANETS.filter((x) => x !== planet).map((x) => (
               <li key={x}>

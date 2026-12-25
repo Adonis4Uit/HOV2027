@@ -22,7 +22,7 @@ export function AppTile({ href, icon, title, text, external, style, className, b
           <Icon name={external ? "external" : "arrow"} className="h-3.5 w-3.5" />
         </span>
       </span>
-      {badge && <span className="absolute top-3 right-10 rounded-full border border-[color:var(--app-gold)]/45 bg-black/40 px-2 py-0.5 text-[9px] tracking-[0.14em] text-[color:var(--app-glow)] uppercase">{badge}</span>}
+      {badge && <span className="absolute top-3 right-10 rounded-full border border-[color:var(--app-gold)]/45 bg-black/40 px-2 py-0.5 text-[11px] tracking-[0.08em] text-[color:var(--app-glow)] uppercase">{badge}</span>}
       <span className="mt-3 line-clamp-2 min-h-[2.3em] font-display text-[clamp(0.9rem,3.7vw,1.08rem)] leading-[1.15] break-words text-balance">{title}</span>
       <span className="mt-1.5 line-clamp-2 min-h-[2.7em] text-[11.5px] leading-[1.35] text-[color:var(--app-ink)]/58 sm:text-xs">{text}</span>
     </Link>

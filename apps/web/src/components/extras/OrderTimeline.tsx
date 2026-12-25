@@ -21,7 +21,7 @@ export function OrderTimeline({ status, labels, deliverOn }: { status: string; l
         {STEPS.map(([st], i) => (
           <li key={st} className="min-w-0">
             <span className={cn("block h-1 rounded-full", at >= i ? "bg-gold" : "bg-ink/10")} />
-            <span className={cn("mt-2 block truncate text-[10px] tracking-[0.14em] uppercase", at >= i ? "text-ink" : "text-muted")}>{labels[st]}</span>
+            <span className={cn("mt-2 block truncate text-[11px] tracking-[0.11em] uppercase", at >= i ? "text-ink" : "text-muted")}>{labels[st]}</span>
           </li>
         ))}
       </ol>
@@ -41,7 +41,7 @@ export function OrderTimeline({ status, labels, deliverOn }: { status: string; l
       </div>
       <ol className="mt-1 grid grid-cols-4 gap-1 text-center">
         {STEPS.map(([st], i) => (
-          <li key={st} className={cn("min-w-0 truncate px-0.5 text-[10px] tracking-[0.12em] uppercase", at >= i ? "text-ink" : "text-muted")}>{labels[st]}</li>
+          <li key={st} className={cn("min-w-0 truncate px-0.5 text-[11px] tracking-[0.10em] uppercase", at >= i ? "text-ink" : "text-muted")}>{labels[st]}</li>
         ))}
       </ol>
       <p className="mt-3 text-center text-xs text-muted">{t(`now.${STEPS[at]![0]}`)}{deliverOn ? ` · ${t("gift", { date: new Date(`${deliverOn}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long" }) })}` : ""}</p>

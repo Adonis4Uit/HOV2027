@@ -59,7 +59,7 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
             const list = ACCOUNT_TABS.filter((x) => x.group === g && !hide.includes(x.key));
             return !list.length ? null : (
               <div key={g}>
-                <p className="mb-2 text-[10px] tracking-[0.24em] text-muted uppercase">{tg(g)}</p>
+                <p className="mb-2 text-[11px] tracking-[0.19em] text-muted uppercase">{tg(g)}</p>
                 <ul className="grid grid-cols-2 gap-2">
                   {list.map((x) => (
                     <li key={x.href}>

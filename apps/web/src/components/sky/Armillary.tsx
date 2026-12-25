@@ -433,7 +433,7 @@ export function Armillary({ className, venusLon = 0, sunLon, moonLon, signBase =
         <button type="button" aria-label={tz("zoomOut")} title={tz("zoomOut")} onClick={() => zoomCtl.current.by(1 / 1.3)} className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-[#0C0B0D]/80 text-lg leading-none text-gold backdrop-blur transition hover:border-gold">−</button>
         {zoomed && <button type="button" aria-label={tz("zoomReset")} title={tz("zoomReset")} onClick={() => zoomCtl.current.reset()} className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 bg-[#0C0B0D]/80 text-gold backdrop-blur transition hover:border-gold"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><circle cx="12" cy="12" r="7" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg></button>}
       </div>
-      <p data-nozoom className="pointer-events-none absolute bottom-2 left-2 z-[6] max-w-[70%] animate-[hov-fade-in_.6s_both,hov-hint-out_.8s_7s_forwards] rounded-full bg-[#0C0B0D]/70 px-3 py-1 text-[10px] leading-snug tracking-[0.06em] text-gold/90 backdrop-blur">{tz("zoomHint")}</p>
+      <p data-nozoom className="pointer-events-none absolute bottom-2 left-2 z-[6] max-w-[70%] animate-[hov-fade-in_.6s_both,hov-hint-out_.8s_7s_forwards] rounded-full bg-[#0C0B0D]/70 px-3 py-1 text-[11px] leading-snug tracking-[0.06em] text-gold/90 backdrop-blur">{tz("zoomHint")}</p>
     </div>
   );
 }
@@ -470,7 +470,7 @@ function SignSheet({ i, base, venusHere, onClose, onMove }: { i: number; base: s
           <span className="flex h-20 w-20 animate-[hov-pop_.6s_ease-out] items-center justify-center rounded-full border border-[#FFE2A8]/70 bg-[radial-gradient(circle_at_35%_30%,#B04A8E,#3A0A22)] text-[#FFE2A8] shadow-[0_0_40px_rgba(214,110,180,.6)]">
             <Icon name={ZODIAC_ICONS[sign]} className="h-9 w-9" />
           </span>
-          <p className="mt-4 text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{ts(sign)} · {te(ELEMENT_OF[sign])}{venusHere ? ` · ${t("here")}` : ""}</p>
+          <p className="mt-4 text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{ts(sign)} · {te(ELEMENT_OF[sign])}{venusHere ? ` · ${t("here")}` : ""}</p>
           <h3 className="mt-2 font-display text-4xl leading-none">{t("venusIn", { sign: tin(sign) })}</h3>
           <p className="mt-2 font-display text-lg text-[#EDE6DA]/70 italic">{tst(`${sign}.archetype`)}</p>
           <p className="mt-4 text-[15px] leading-relaxed text-[#EDE6DA]/80">“{tst(`${sign}.essence`)}”</p>
@@ -478,10 +478,10 @@ function SignSheet({ i, base, venusHere, onClose, onMove }: { i: number; base: s
             {COLOURS[sign].map((c) => <span key={c} className="h-8 w-8 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}
           </p>
           <div className="mt-7 grid w-full grid-cols-2 gap-2">
-            <Link href={`${base}/${sign}`} className="inline-flex h-12 items-center justify-center bg-[#EDE6DA] px-4 text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase hover:bg-[#C9A46A]">{t("chapter")}</Link>
-            <Link href={`/shop?venus=${sign}`} className="inline-flex h-12 items-center justify-center border border-white/25 px-4 text-[10px] tracking-[0.22em] uppercase hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("pieces")}</Link>
+            <Link href={`${base}/${sign}`} className="inline-flex h-12 items-center justify-center bg-[#EDE6DA] px-4 text-[11px] tracking-[0.18em] text-[#0C0B0D] uppercase hover:bg-[#C9A46A]">{t("chapter")}</Link>
+            <Link href={`/shop?venus=${sign}`} className="inline-flex h-12 items-center justify-center border border-white/25 px-4 text-[11px] tracking-[0.18em] uppercase hover:border-[#C9A46A] hover:text-[#C9A46A]">{t("pieces")}</Link>
           </div>
-          <div className="mt-5 flex w-full items-center justify-between text-[10px] tracking-[0.22em] text-[#EDE6DA]/60 uppercase">
+          <div className="mt-5 flex w-full items-center justify-between text-[11px] tracking-[0.18em] text-[#EDE6DA]/60 uppercase">
             <button type="button" onClick={() => onMove(-1)} className="flex h-10 items-center gap-2 hover:text-[#C9A46A]">← {ts(SIGNS[(i + 11) % 12] as Sign)}</button>
             <button type="button" onClick={() => onMove(1)} className="flex h-10 items-center gap-2 hover:text-[#C9A46A]">{ts(SIGNS[(i + 1) % 12] as Sign)} →</button>
           </div>

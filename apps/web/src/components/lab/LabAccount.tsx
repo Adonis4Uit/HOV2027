@@ -65,7 +65,7 @@ export function MeasureMatch({ measurements }: { measurements: string | null | u
   const verdict: "twin" | "tailor" | "no" | null = !have.length ? null : words.includes("tight") ? "no" : words.every((w) => w === "easy" || w === "close") ? "twin" : "tailor";
   return (
     <section className="rounded-3xl border border-hairline p-5">
-      <p className="flex items-center justify-between gap-3 text-[10px] tracking-[0.24em] text-gold uppercase"><span>{t("kicker")}</span>{verdict && <span className={cn("rounded-full border px-2.5 py-1", verdict === "twin" ? "border-emerald-500/50 text-emerald-700 dark:text-emerald-300" : verdict === "no" ? "border-red-500/50 text-red-700 dark:text-red-300" : "border-amber-500/50 text-amber-700 dark:text-amber-300")}>{t(`verdict.${verdict}`)}</span>}</p>
+      <p className="flex items-center justify-between gap-3 text-[11px] tracking-[0.19em] text-gold uppercase"><span>{t("kicker")}</span>{verdict && <span className={cn("rounded-full border px-2.5 py-1", verdict === "twin" ? "border-emerald-500/50 text-emerald-700 dark:text-emerald-300" : verdict === "no" ? "border-red-500/50 text-red-700 dark:text-red-300" : "border-amber-500/50 text-amber-700 dark:text-amber-300")}>{t(`verdict.${verdict}`)}</span>}</p>
       <ul className="mt-4 space-y-3">
         {keys.map((k) => {
           const mine = m[k];
@@ -90,7 +90,7 @@ export function MeasureMatch({ measurements }: { measurements: string | null | u
       {(edit || !have.length) ? (
         <form className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4" onSubmit={(e) => { e.preventDefault(); save({ ...m, ...Object.fromEntries(Object.entries(draft).map(([k, v]) => [k, Number(v.replace(",", "."))])) }); setEdit(false); }}>
           {keys.map((k) => (
-            <label key={k} className="text-[10px] tracking-[0.16em] text-muted uppercase">{t(`line.${k}`)}
+            <label key={k} className="text-[11px] tracking-[0.13em] text-muted uppercase">{t(`line.${k}`)}
               <input inputMode="decimal" defaultValue={m[k] ?? ""} onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))} placeholder="cm" className={cn(input, "mt-1")} />
             </label>
           ))}
@@ -98,7 +98,7 @@ export function MeasureMatch({ measurements }: { measurements: string | null | u
           <p className="col-span-2 text-xs leading-relaxed text-muted sm:col-span-4">{t("privacy")}</p>
         </form>
       ) : (
-        <button type="button" onClick={() => setEdit(true)} className="mt-4 border-b border-current text-[10px] tracking-[0.2em] text-muted uppercase hover:text-gold">{t("edit")}</button>
+        <button type="button" onClick={() => setEdit(true)} className="mt-4 border-b border-current text-[11px] tracking-[0.16em] text-muted uppercase hover:text-gold">{t("edit")}</button>
       )}
     </section>
   );
@@ -119,7 +119,7 @@ export function SolarReturn({ signs, shop }: { signs: Record<string, string>; sh
   }, [user, month, now]);
   if (!user) return (
     <section className="rounded-[28px] border border-hairline p-7 md:p-10">
-      <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("kicker")}</p>
+      <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("kicker")}</p>
       <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] leading-[0.98]">{t("guestTitle")}</h2>
       <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">{t("guestText")}</p>
       <Link href="/register?next=/wardrobe" className={cn(btn, "mt-5")}>{t("join")}</Link>
@@ -131,12 +131,12 @@ export function SolarReturn({ signs, shop }: { signs: Record<string, string>; sh
   return (
     <section className="relative overflow-hidden rounded-[28px] bg-[#170b16] p-7 text-[#F3ECE0] md:p-10">
       <div aria-hidden className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#C6A15B]/25 blur-3xl" />
-      <p className="relative text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{t("kicker")}</p>
+      <p className="relative text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{t("kicker")}</p>
       {code ? (
         <div className="relative">
           <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,3rem)] leading-[0.98]">{t("title")}</h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75">{t("text", { percent: code.percent, date: new Intl.DateTimeFormat(loc, { dateStyle: "long" }).format(new Date(new Date(code.ends_at).getTime() - 864e5)) })}</p>
-          <button type="button" onClick={() => { void navigator.clipboard?.writeText(code.code); setCopied(true); setTimeout(() => setCopied(false), 1800); }} className="mt-5 inline-flex items-center gap-4 rounded-2xl border border-dashed border-[#C6A15B] px-6 py-4 font-mono text-2xl tracking-[0.3em] text-[#C6A15B]">{code.code}<span className="font-sans text-[10px] tracking-[0.2em] text-white/60 uppercase">{copied ? t("copied") : t("copy")}</span></button>
+          <button type="button" onClick={() => { void navigator.clipboard?.writeText(code.code); setCopied(true); setTimeout(() => setCopied(false), 1800); }} className="mt-5 inline-flex items-center gap-4 rounded-2xl border border-dashed border-[#C6A15B] px-6 py-4 font-mono text-2xl tracking-[0.3em] text-[#C6A15B]">{code.code}<span className="font-sans text-[11px] tracking-[0.16em] text-white/60 uppercase">{copied ? t("copied") : t("copy")}</span></button>
           {shop && (
             <div className="mt-5 flex flex-wrap gap-2">
               {sun && <Link href={`/shop?venus=${sun}`} className="inline-flex h-11 items-center gap-2 bg-[#C6A15B] px-5 text-[11px] tracking-[0.2em] text-[#17151A] uppercase">{t("forSun", { sign: signs[sun]! })}</Link>}
@@ -198,11 +198,11 @@ export function Requests({ kind }: { kind: "hunt" | "tradein" }) {
         <p className="mt-2 text-sm leading-relaxed text-muted">{t("formLead")}</p>
         {user ? (
           <form onSubmit={submit} className="mt-6 grid gap-3 sm:grid-cols-2">
-            <label className="text-[10px] tracking-[0.18em] text-muted uppercase sm:col-span-2">{t("what")}<input name="title" required minLength={2} maxLength={160} placeholder={t("whatHint")} className={cn(input, "mt-1")} /></label>
+            <label className="text-[11px] tracking-[0.14em] text-muted uppercase sm:col-span-2">{t("what")}<input name="title" required minLength={2} maxLength={160} placeholder={t("whatHint")} className={cn(input, "mt-1")} /></label>
             {fields.map((k) => (
-              <label key={k} className="text-[10px] tracking-[0.18em] text-muted uppercase">{tc(`field.${k}`)}<input name={k} maxLength={200} className={cn(input, "mt-1")} /></label>
+              <label key={k} className="text-[11px] tracking-[0.14em] text-muted uppercase">{tc(`field.${k}`)}<input name={k} maxLength={200} className={cn(input, "mt-1")} /></label>
             ))}
-            <label className="text-[10px] tracking-[0.18em] text-muted uppercase sm:col-span-2">{tc("field.note")}<textarea name="note" rows={3} maxLength={500} className={cn(input, "mt-1 h-auto py-2")} /></label>
+            <label className="text-[11px] tracking-[0.14em] text-muted uppercase sm:col-span-2">{tc("field.note")}<textarea name="note" rows={3} maxLength={500} className={cn(input, "mt-1 h-auto py-2")} /></label>
             <button type="submit" disabled={busy} className={cn(btn, "sm:col-span-2")}>{busy ? "…" : t("send")}</button>
             {msg && <p className="text-sm text-gold sm:col-span-2">{msg}</p>}
           </form>
@@ -218,12 +218,12 @@ export function Requests({ kind }: { kind: "hunt" | "tradein" }) {
               <li key={r.id} className={cn("rounded-3xl border p-5", r.status === "found" || r.status === "offered" ? "border-gold" : "border-hairline")}>
                 <div className="flex items-start justify-between gap-3">
                   <p className="font-display text-xl leading-tight">{r.title}</p>
-                  <span className="shrink-0 rounded-full border border-current px-2.5 py-1 text-[9px] tracking-[0.18em] uppercase">{tc(`status.${r.status}`)}</span>
+                  <span className="shrink-0 rounded-full border border-current px-2.5 py-1 text-[11px] tracking-[0.10em] uppercase">{tc(`status.${r.status}`)}</span>
                 </div>
                 <p className="mt-1 text-xs text-muted">{new Intl.DateTimeFormat(loc, { dateStyle: "medium" }).format(new Date(r.created_at))}{Object.entries(r.details).filter(([k]) => k !== "note").map(([, v]) => ` · ${v}`).join("")}</p>
                 {r.reply && <p className="mt-3 border-l border-gold pl-3 text-sm leading-relaxed">{r.reply}</p>}
                 {(r.status === "found" || r.status === "offered") && <p className="mt-2 text-xs text-gold">{t("priority")}</p>}
-                {r.status === "open" && <button type="button" onClick={() => void remove(r.id)} className="mt-3 text-[10px] tracking-[0.18em] text-muted uppercase hover:text-ink">{tc("withdraw")}</button>}
+                {r.status === "open" && <button type="button" onClick={() => void remove(r.id)} className="mt-3 text-[11px] tracking-[0.14em] text-muted uppercase hover:text-ink">{tc("withdraw")}</button>}
               </li>
             ))}
           </ul>
@@ -278,11 +278,11 @@ export function ElementClub({ gifts: promise }: { /** Admin › Venus Lab › Lo
             <circle cx="100" cy="100" r="88" fill="none" stroke="#C6A15B" strokeOpacity=".4" strokeDasharray="2 6" />
           </svg>
           <div>
-            <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{t("kicker")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{t("kicker")}</p>
             <h2 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[0.98]">{t(`tier.${club.tier}.name`)}</h2>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75">{t(`tier.${club.tier}.perk`)}</p>
             <p className="mt-4 text-xs tracking-[0.16em] text-white/55 uppercase">{t("pieces", { n: club.pieces })} · {t("touched", { n: club.touched })}{next ? ` · ${t("next", { n: next - club.pieces })}` : ""}</p>
-            {club.balanced && <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#C6A15B] px-4 py-1.5 text-[10px] tracking-[0.2em] text-[#C6A15B] uppercase"><Icon name="star" className="h-3.5 w-3.5" /> {t("balanced")}</p>}
+            {club.balanced && <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#C6A15B] px-4 py-1.5 text-[11px] tracking-[0.16em] text-[#C6A15B] uppercase"><Icon name="star" className="h-3.5 w-3.5" /> {t("balanced")}</p>}
           </div>
         </div>
       </section>
@@ -290,17 +290,17 @@ export function ElementClub({ gifts: promise }: { /** Admin › Venus Lab › Lo
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {EL.map((e) => (
           <li key={e} className="rounded-3xl border border-hairline p-5">
-            <p className="flex items-center gap-2 text-[10px] tracking-[0.22em] uppercase" style={{ color: EL_COLOUR[e] }}><Icon name={e} className="h-4 w-4" /> {t(`el.${e}`)}</p>
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase" style={{ color: EL_COLOUR[e] }}><Icon name={e} className="h-4 w-4" /> {t(`el.${e}`)}</p>
             <p className="mt-2 font-display text-4xl leading-none">{Math.round(club.score[e] * 10) / 10}</p>
             <p className="mt-2 text-xs leading-relaxed text-muted">{t(`elText.${e}`)}</p>
-            <Link href={`/shop?el=${e}`} className="mt-3 inline-flex items-center gap-2 border-b border-current text-[10px] tracking-[0.2em] uppercase hover:text-gold">{t("feed")} <Icon name="arrow" className="h-3 w-3" /></Link>
+            <Link href={`/shop?el=${e}`} className="mt-3 inline-flex items-center gap-2 border-b border-current text-[11px] tracking-[0.16em] uppercase hover:text-gold">{t("feed")} <Icon name="arrow" className="h-3 w-3" /></Link>
           </li>
         ))}
       </ul>
       <ol className="grid gap-3 md:grid-cols-5">
         {CLUB_TIERS.map((min, i) => (
           <li key={min} className={cn("rounded-3xl border p-4", i === club.tier ? "border-gold bg-gold/5" : i < club.tier ? "border-hairline opacity-60" : "border-hairline")}>
-            <p className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("from", { n: min })}</p>
+            <p className="text-[11px] tracking-[0.16em] text-muted uppercase">{t("from", { n: min })}</p>
             <p className="mt-1 font-display text-xl leading-tight">{t(`tier.${i}.name`)}</p>
             <p className="mt-1 text-xs leading-relaxed text-muted">{t(`tier.${i}.perk`)}</p>
             {gifts && promise && i > 0 && !gifts.some((g) => g.tier === i) && (promise.percent[i - 1]! > 0 || promise.points[i - 1]! > 0) && <p className="mt-3 flex items-start gap-2 text-[14px] leading-snug text-gold"><Icon name="gift" className="mt-0.5 h-4 w-4 shrink-0" />{t(promise.percent[i - 1]! > 0 && promise.points[i - 1]! > 0 ? "gifts.coming" : promise.percent[i - 1]! > 0 ? "gifts.comingP" : "gifts.comingN", { p: promise.percent[i - 1]!, n: promise.points[i - 1]! })}</p>}
@@ -323,7 +323,7 @@ export function MyCertificates({ empty, open }: { empty: string; open: string })
       {bought.map((b) => (
         <li key={b.id}>
           <Link href={`/certificate/${b.id}`} className="group block overflow-hidden rounded-3xl border border-hairline transition hover:-translate-y-1 hover:border-gold">
-            <div className="relative aspect-[4/5] bg-[#0C0B0D]">{b.image && <Image src={b.image} alt={b.title} fill sizes="320px" className="object-cover transition duration-700 group-hover:scale-105" />}<span className="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[9px] tracking-[0.2em] text-[#C6A15B] uppercase backdrop-blur">1 of 1</span></div>
+            <div className="relative aspect-[4/5] bg-[#0C0B0D]">{b.image && <Image src={b.image} alt={b.title} fill sizes="320px" className="object-cover transition duration-700 group-hover:scale-105" />}<span className="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[11px] tracking-[0.11em] text-[#C6A15B] uppercase backdrop-blur">1 of 1</span></div>
             <div className="p-4">
               <p className="font-display text-xl leading-tight">{b.title}</p>
               <p className="mt-1 flex items-center justify-between text-xs text-muted"><span>{new Intl.DateTimeFormat(loc, { month: "long", year: "numeric" }).format(new Date(b.date))}</span><span className="text-gold">{open} →</span></p>
@@ -358,11 +358,11 @@ export function MyMeasures({ labels }: { labels: { title: string; lead: string; 
   const size = sizeOf(m);
   return (
     <section className="border border-hairline p-6 md:p-8">
-      <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{labels.title}</p>
+      <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{labels.title}</p>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{labels.lead}</p>
       <form className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4" onSubmit={(e) => { e.preventDefault(); save({ ...m, ...Object.fromEntries(Object.entries(draft).filter(([, v]) => v.trim()).map(([k, v]) => [k, Number(v.replace(",", "."))])) }); setOk(true); setTimeout(() => setOk(false), 2500); }}>
         {MEASURE_KEYS.map((k) => (
-          <label key={k} className="text-[10px] tracking-[0.16em] text-muted uppercase">{labels.m[k] ?? k}
+          <label key={k} className="text-[11px] tracking-[0.13em] text-muted uppercase">{labels.m[k] ?? k}
             <input inputMode="decimal" defaultValue={m[k] ?? ""} key={`${k}${m[k] ?? ""}`} onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))} placeholder="cm" className={cn(input, "mt-1")} />
           </label>
         ))}
@@ -376,7 +376,7 @@ export function MyMeasures({ labels }: { labels: { title: string; lead: string; 
       {size && (
         <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-hairline pt-5">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-ink font-display text-2xl text-bg">{size.letter}</span>
-          <span><span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{labels.size}</span><span className="block font-display text-2xl">{size.letter} · EU {size.eu}</span></span>
+          <span><span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{labels.size}</span><span className="block font-display text-2xl">{size.letter} · EU {size.eu}</span></span>
           <Link href={`/shop?size=${encodeURIComponent(size.letter)}`} className={cn(ghost, "ml-auto")}>{labels.shop} →</Link>
         </div>
       )}

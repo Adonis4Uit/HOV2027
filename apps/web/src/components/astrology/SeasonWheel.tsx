@@ -58,7 +58,7 @@ export async function SeasonWheel() {
               <li key={s}>
                 <Link href={`/horoscope/${s}`} className={`flex min-h-12 items-center gap-2 rounded-xl border px-3 py-2 text-[12px] transition hover:border-gold ${s === cur ? "border-gold bg-gold/10" : "border-hairline"}`}>
                   <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: PALETTES[s][1] }} />
-                  <span className="min-w-0"><span className="block truncate">{signs[s]}</span>{st && <span className="block font-mono text-[10px] text-muted">{day(st.date)}</span>}</span>
+                  <span className="min-w-0"><span className="block truncate">{signs[s]}</span>{st && <span className="block font-mono text-[11px] text-muted">{day(st.date)}</span>}</span>
                 </Link>
               </li>
             );

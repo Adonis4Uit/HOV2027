@@ -44,7 +44,7 @@ export default async function AuctionsPage({ params }: { params: Promise<{ local
     <Link key={r.id} href={`/auctions/${r.id}`} className="group block">
       <div className="relative aspect-[4/5] overflow-hidden bg-ink/5">
         {r.image ? <Image src={r.image} alt={r.title} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-105" /> : <div className="flex h-full items-center justify-center"><Icon name="star" className="h-10 w-10 text-gold" /></div>}
-        <span className={`absolute top-3 left-3 px-3 py-1 text-[10px] tracking-[0.22em] uppercase ${on ? "bg-plum text-white" : "bg-bg/90 text-ink"}`}>{on ? (new Date(r.starts_at).getTime() > now ? t("soon") : t("live")) : t("closed")}</span>
+        <span className={`absolute top-3 left-3 px-3 py-1 text-[11px] tracking-[0.18em] uppercase ${on ? "bg-plum text-white" : "bg-bg/90 text-ink"}`}>{on ? (new Date(r.starts_at).getTime() > now ? t("soon") : t("live")) : t("closed")}</span>
       </div>
       <h2 className="mt-4 font-display text-2xl leading-tight">{r.title}</h2>
       {note(r) && <p className="mt-1 line-clamp-2 text-sm text-muted">{note(r)}</p>}

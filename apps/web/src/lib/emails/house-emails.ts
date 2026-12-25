@@ -30,6 +30,8 @@ export const KINDS = [
   "venus_match",
   // One letter for a bag left alone (only after the member's yes)
   "bag_reminder",
+  // D3: something like the sold piece she asked about has arrived; who has no account confirms the address first
+  "similar_confirm", "similar_arrived",
   // Monday morning: the sky of the week, a card and a piece (only for those who asked)
   "monday_letter",
   // Withdrawal from the contract received (the «Withdraw here» button): receipt on a durable medium
@@ -43,7 +45,7 @@ export type Kind = (typeof KINDS)[number];
 
 export const GROUPS: { id: "account" | "house" | "campaign"; kinds: Kind[] }[] = [
   { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice", "account_join_code", "account_joined"] },
-  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "bag_reminder", "monday_letter", "withdrawal_received"] },
+  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "bag_reminder", "similar_confirm", "similar_arrived", "monday_letter", "withdrawal_received"] },
   { id: "campaign", kinds: ["house_letter", "newsletter"] },
 ];
 
@@ -82,6 +84,8 @@ export type MailVars = {
   letter?: { title: string; text: string; button?: string; image?: string | null };
   /** The Monday letter: one sentence a day, and the card of the week. Written by the site (/api/monday). */
   monday?: { days: { d: string; say: string }[]; card?: { name: string; image: string; text: string } | null };
+  /** D3: the sold piece the request was about. */
+  about?: string;
   newsletter?: { kicker: string; title: string; italic: string; text: string; button: string; href: string; pieces?: { title: string; meta: string; image: string; href: string }[] };
 };
 
@@ -190,7 +194,7 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
   signup: {
     pl: (v) => ({ subject: "Potwierdź swój e-mail · House of Venus", pre: "Jedno kliknięcie i twoja Wenus czeka.", kicker: "Witamy w House of Venus", title: "Twoja Wenus", italic: "czeka.", text: `${cap(hi(v, "pl"))}dziękujemy, że dołączasz do House of Venus. Potwierdź e-mail, aby otworzyć konto: profil astralny, zapisane rzeczy, czytania i Matryca Przeznaczenia będą na ciebie czekać.`, button: "Potwierdzam e-mail", small: `${g(v, "Nie zakładałaś konta?", "Nie zakładałeś konta?", "To nie ty zakładasz konto?")} Zignoruj tę wiadomość.` }),
     en: (v) => ({ subject: "Confirm your e-mail · House of Venus", pre: "One click and your Venus is waiting.", kicker: "Welcome to House of Venus", title: "Your Venus", italic: "is waiting.", text: `${cap(hi(v, "en"))}thank you for joining House of Venus. Confirm your e-mail to open your account: your astral profile, saved pieces, readings and the Destiny Matrix will be ready for you.`, button: "Confirm my e-mail", small: "Didn't create an account? You can ignore this e-mail." }),
-    it: (v) => ({ subject: "Conferma la tua email · House of Venus", pre: "Un clic e la tua Venere ti aspetta.", kicker: g(v, "Benvenuta in casa", "Benvenuto in casa", "Benvenuti in casa"), title: "La tua Venere", italic: "ti aspetta.", text: `${cap(hi(v, "it"))}grazie di far parte di House of Venus. Conferma l'email per aprire il tuo account: profilo astrale, capi salvati, letture e Matrice del Destino saranno pronti per te.`, button: "Confermo l'email", small: "Non hai creato un account? Ignora questa email." }),
+    it: (v) => ({ subject: "Conferma la tua email · House of Venus", pre: "Un clic e la tua Venere ti aspetta.", kicker: g(v, "Benvenuta in House of Venus", "Benvenuto in House of Venus", "Ti diamo il benvenuto"), title: "La tua Venere", italic: "ti aspetta.", text: `${cap(hi(v, "it"))}grazie di far parte di House of Venus. Conferma l'email per aprire il tuo account: profilo astrale, capi salvati, letture e Matrice del Destino saranno pronti per te.`, button: "Confermo l'email", small: "Non hai creato un account? Ignora questa email." }),
   },
   invite: {
     pl: (v) => ({ subject: "Zaproszenie · House of Venus", pre: "House of Venus otwiera się dla ciebie.", kicker: "Zaproszenie", title: "House of Venus", italic: "otwiera się dla ciebie.", text: "Zaproszono cię do House of Venus. Przyjmij zaproszenie, ustaw hasło i wejdź.", button: "Przyjmuję zaproszenie", small: `${g(v, "Nie spodziewałaś się tego?", "Nie spodziewałeś się tego?", "To pomyłka?")} Zignoruj tę wiadomość.` }),
@@ -200,7 +204,7 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
   magiclink: {
     pl: (v) => ({ subject: "Twój link logowania · House of Venus", pre: "Wejdź jednym kliknięciem.", kicker: "Logowanie", title: "Wejdź", italic: "do House of Venus.", text: "Kliknij, aby zalogować się bez hasła. Link jest jednorazowy i działa przez godzinę.", button: "Zaloguj się", small: `${g(v, "Nie prosiłaś o link?", "Nie prosiłeś o link?", "To nie ty prosisz o link?")} Zignoruj tę wiadomość.` }),
     en: () => ({ subject: "Your sign-in link · House of Venus", pre: "Step inside with one click.", kicker: "Sign in", title: "Step", italic: "inside.", text: "Click to sign in without a password. The link works once, for one hour.", button: "Sign in", small: "Didn't ask for it? Ignore this e-mail." }),
-    it: () => ({ subject: "Il tuo link di accesso · House of Venus", pre: "Entra con un clic.", kicker: "Accesso", title: "Entra", italic: "in casa.", text: "Clicca per accedere senza password. Il link vale una sola volta, per un'ora.", button: "Accedi", small: "Non l'hai chiesto? Ignora questa email." }),
+    it: () => ({ subject: "Il tuo link di accesso · House of Venus", pre: "Entra con un clic.", kicker: "Accesso", title: "Entra", italic: "in House of Venus.", text: "Clicca per accedere senza password. Il link vale una sola volta, per un'ora.", button: "Accedi", small: "Non l'hai chiesto? Ignora questa email." }),
   },
   recovery: {
     pl: (v) => ({ subject: "Nowe hasło · House of Venus", pre: "Ustaw nowe hasło do konta.", kicker: "Twoje konto", title: "Nowe", italic: "hasło.", text: `${cap(hi(v, "pl"))}poproszono o zmianę hasła do twojego konta House of Venus. Kliknij poniżej, aby ustawić nowe. Link działa przez godzinę i tylko raz.`, button: "Ustaw nowe hasło", small: "Jeśli to nie ty, zignoruj tę wiadomość: hasło się nie zmieni." }),
@@ -295,12 +299,22 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
   venus_match: {
     pl: (v) => ({ subject: `Nowa rzecz dla twojej Wenus: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "Jedna rzecz, jeden egzemplarz. Właśnie przyszła.", kicker: "Venus match", title: "Mówi do", italic: "twojej Wenus.", text: `${cap(hi(v, "pl"))}w House of Venus pojawiła się rzecz 1 of 1, która rezonuje z twoją Wenus. Jest tylko jedna: jeśli ci się podoba, możesz ją zatrzymać na kilka godzin przyciskiem „Zatrzymaj dla mnie”.`, button: "Zobacz rzecz", small: `Te powiadomienia włączyłaś lub włączyłeś w ustawieniach konta. <a href="${esc(`${SITE}/pl/account/settings`)}">Wyłącz je</a>.` }),
     en: (v) => ({ subject: `A new piece for your Venus: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "One piece, one of one. It has just arrived.", kicker: "Venus match", title: "It speaks to", italic: "your Venus.", text: `${cap(hi(v, "en"))}a 1 of 1 piece that resonates with your Venus has just come into House of Venus. There is only one: if you love it, you can keep it aside for a few hours with "Hold it for me".`, button: "See the piece", small: `You turned these alerts on in your account settings. <a href="${esc(`${SITE}/en/account/settings`)}">Turn them off</a>.` }),
-    it: (v) => ({ subject: `Un nuovo capo per la tua Venere: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "Un capo, uno solo. È appena arrivato.", kicker: "Venus match", title: "Parla alla", italic: "tua Venere.", text: `${cap(hi(v, "it"))}è appena entrato in casa un capo 1 of 1 in sintonia con la tua Venere. Ce n'è uno solo: se ti piace, puoi tenerlo da parte per qualche ora con "Tienilo per me".`, button: "Guarda il capo", small: `Hai attivato questi avvisi nelle impostazioni dell'account. <a href="${esc(`${SITE}/it/account/settings`)}">Disattivali</a>.` }),
+    it: (v) => ({ subject: `Un nuovo capo per la tua Venere: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "Un capo, uno solo. È appena arrivato.", kicker: "Venus match", title: "Parla alla", italic: "tua Venere.", text: `${cap(hi(v, "it"))}è appena arrivato un capo 1 of 1 in sintonia con la tua Venere. Ce n'è uno solo: se ti piace, puoi tenerlo da parte per qualche ora con "Tienilo per me".`, button: "Guarda il capo", small: `Hai attivato questi avvisi nelle impostazioni dell'account. <a href="${esc(`${SITE}/it/account/settings`)}">Disattivali</a>.` }),
   },
   bag_reminder: {
     pl: (v) => ({ subject: `Czeka w torbie: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "Jedna krótka wiadomość, o którą nas prosisz.", kicker: "Twoja torba", title: "Coś", italic: "na ciebie czeka.", text: `${cap(hi(v, "pl"))}w torbie ${(v.newsletter?.pieces?.length ?? 1) > 1 ? "zostały rzeczy" : "została rzecz"} 1 of 1. Nie trzymamy ich dla nikogo na stałe, więc jeśli coś jest dla ciebie, warto wrócić. Jeśli nie, nic się nie dzieje: to jedyny list w tej sprawie.`, button: "Wróć do torby", small: `Piszemy, bo w torbie jest zaznaczone przypomnienie. <a href="${esc(`${SITE}/pl/account/settings#bag`)}">Wyłącz je</a>, a usuniemy zapisaną torbę.` }),
     en: (v) => ({ subject: `Waiting in your bag: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "The one short note you asked us for.", kicker: "Your bag", title: "Something", italic: "is waiting for you.", text: `${cap(hi(v, "en"))}you left ${(v.newsletter?.pieces?.length ?? 1) > 1 ? "some 1 of 1 pieces" : "a 1 of 1 piece"} in your bag. We do not keep them aside for good, so if one of them is yours, come back to it. If not, all is well: this is the only letter about it.`, button: "Back to my bag", small: `We write because the reminder is ticked in your bag. <a href="${esc(`${SITE}/en/account/settings#bag`)}">Turn it off</a> and we delete the saved bag.` }),
     it: (v) => ({ subject: `Ti aspetta nella borsa: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "L'unica email breve che ci hai chiesto.", kicker: "La tua borsa", title: "Qualcosa", italic: "ti aspetta.", text: `${cap(hi(v, "it"))}nella tua borsa ${(v.newsletter?.pieces?.length ?? 1) > 1 ? "sono rimasti dei capi" : "è rimasto un capo"} 1 of 1. Non li teniamo da parte per sempre, quindi se uno è il tuo conviene tornare. Se no, va bene così: è l'unica email che ti mandiamo su questa borsa.`, button: "Torna alla borsa", small: `Ti scriviamo perché nella borsa è attivo il promemoria. <a href="${esc(`${SITE}/it/account/settings#bag`)}">Spegnilo</a> e cancelliamo la borsa salvata.` }),
+  },
+  similar_confirm: {
+    pl: (v) => ({ subject: `Potwierdź: damy znać, gdy przyjdzie coś podobnego`, pre: "Jedno kliknięcie i już.", kicker: "Podobna rzecz", title: "Damy", italic: "znać.", text: `Ktoś, pewnie Ty, zostawił ten adres przy rzeczy, która już ma nową szafę: <strong>${esc(v.about ?? "")}</strong>. Potwierdź, a napiszemy raz, gdy przyjdzie coś podobnego: ta sama kategoria i ten sam rozmiar.`, button: "Potwierdzam", small: "Bez kliknięcia nic nie wyślemy, a adres zniknie po siedmiu dniach. To nie jest zapis na newsletter." }),
+    en: (v) => ({ subject: `Please confirm: we'll tell you when something similar arrives`, pre: "One click and that's it.", kicker: "A similar piece", title: "We'll", italic: "tell you.", text: `Someone, probably you, left this address on a piece that has already found its owner: <strong>${esc(v.about ?? "")}</strong>. Confirm, and we write once, when something similar arrives: same category, same size.`, button: "Yes, tell me", small: "Without the click we send nothing, and the address is deleted after seven days. This is not a newsletter sign-up." }),
+    it: (v) => ({ subject: `Conferma: ti avvisiamo se arriva qualcosa di simile`, pre: "Un clic e basta.", kicker: "Un capo simile", title: "Ti", italic: "avvisiamo.", text: `Qualcuno, probabilmente tu, ha lasciato questo indirizzo su un capo che ha già trovato chi lo indossa: <strong>${esc(v.about ?? "")}</strong>. Conferma e ti scriviamo una volta sola, quando arriva qualcosa di simile: stessa categoria e stessa taglia.`, button: "Sì, avvisami", small: "Senza il clic non mandiamo niente e l'indirizzo sparisce dopo sette giorni. Non è un'iscrizione alla newsletter." }),
+  },
+  similar_arrived: {
+    pl: (v) => ({ subject: `Przyszło coś podobnego: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "Rzecz, którą lubisz, ma siostrę.", kicker: "Podobna rzecz", title: "Przyszło", italic: "coś podobnego.", text: `${cap(hi(v, "pl"))}${v.about ? `<strong>${esc(v.about)}</strong> wisi już w innej szafie. ` : ""}Dziś w sklepie pojawiła się rzecz z tej samej kategorii i w tym samym rozmiarze. Jest jedna.`, button: "Zobacz tę rzecz", small: v.unsub ? `To jedyny list w tej sprawie, zgodnie z prośbą. <a href="${esc(v.unsub)}">Usuń mój adres</a>.` : "To jedyny list w tej sprawie, zgodnie z prośbą." }),
+    en: (v) => ({ subject: `Something similar has arrived: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "The piece you liked has a sister.", kicker: "A similar piece", title: "Something similar", italic: "is here.", text: `${cap(hi(v, "en"))}${v.about ? `<strong>${esc(v.about)}</strong> has gone to someone else. ` : ""}Today a piece of the same category and size has arrived in the shop. There is one.`, button: "See the piece", small: v.unsub ? `This is the only letter about it, as you asked. <a href="${esc(v.unsub)}">Delete my address</a>.` : "This is the only letter about it, as you asked." }),
+    it: (v) => ({ subject: `È arrivato qualcosa di simile: ${v.newsletter?.pieces?.[0]?.title ?? ""}`, pre: "Il capo che ti piaceva ha un gemello.", kicker: "Un capo simile", title: "È arrivato", italic: "qualcosa di simile.", text: `${cap(hi(v, "it"))}${v.about ? `<strong>${esc(v.about)}</strong> è andato a qualcun altro. ` : ""}Oggi nel negozio è arrivato un capo della stessa categoria e della stessa taglia. Ce n'è uno.`, button: "Guarda il capo", small: v.unsub ? `È l'unica email che ti mandiamo su questo, come hai chiesto. <a href="${esc(v.unsub)}">Cancella il mio indirizzo</a>.` : "È l'unica email che ti mandiamo su questo, come hai chiesto." }),
   },
   monday_letter: {
     pl: (v) => ({ subject: `Twój tydzień na niebie: ${v.monday?.days?.[0]?.say ?? ""}`, pre: "Siedem zdań o niebie, jedna karta, jedna rzecz.", kicker: "Poniedziałek", title: "Dobrego", italic: "tygodnia.", text: `${cap(hi(v, "pl"))}oto siedem dni, zdanie po zdaniu. Czyta się w minutę.`, button: "Zobacz niebo dzisiaj", small: `Ten list przychodzi w poniedziałek rano, bo włączono go w ustawieniach konta. <a href="${esc(`${SITE}/pl/account/settings#monday`)}">Wyłącz go</a>.` }),
@@ -369,7 +383,7 @@ function defaultHref(kind: Kind, l: Locale, site: string): string {
   const m: Partial<Record<Kind, string>> = {
     welcome: "/calculator", newsletter_welcome: "/shop", order_delivered: "/shop", order_cancelled: "/shop",
     order_reserved: "/account/orders", order_paid: "/account/orders", order_shipped: "/account/orders",
-    reading_received: "/account/readings", reading_ready: "/account/readings", app_order_paid: "/hovapp/me", venus_match: "/shop", monday_letter: "/astrology/one-line", withdrawal_received: "/account/orders", password_changed: "/account", security_notice: "/account",
+    reading_received: "/account/readings", reading_ready: "/account/readings", app_order_paid: "/hovapp/me", venus_match: "/shop", similar_arrived: "/shop", monday_letter: "/astrology/one-line", withdrawal_received: "/account/orders", password_changed: "/account", security_notice: "/account",
   };
   return `${site}/${l}${m[kind] ?? "/account"}`;
 }
@@ -558,7 +572,7 @@ export function renderEmail(kind: Kind, locale: Locale, design: Design, vars: Ma
     extra += `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 0;">${line(lb[0]!, w.number)}${w.ref ? line(lb[1]!, w.ref) : ""}${w.items ? line(lb[2]!, w.items) : ""}${line(lb[3]!, w.date)}</table>`;
   }
   if (kind === "monday_letter") extra += mondayBlock(p, vars, locale);
-  if (kind === "newsletter" || kind === "venus_match" || kind === "bag_reminder" || ((kind === "house_letter" || kind === "monday_letter") && vars.newsletter?.pieces?.length)) extra += piecesGrid(p, vars);
+  if (kind === "newsletter" || kind === "venus_match" || kind === "similar_arrived" || kind === "bag_reminder" || ((kind === "house_letter" || kind === "monday_letter") && vars.newsletter?.pieces?.length)) extra += piecesGrid(p, vars);
   const auth = ["signup", "invite", "magiclink", "recovery", "email_change_new", "email_change_current"].includes(kind);
 
   const kicker = `<div style="font:500 10px/1 ${SANS};letter-spacing:4px;text-transform:uppercase;color:${p.gold};">${esc(c.kicker)}</div>`;
@@ -599,7 +613,9 @@ export function sampleVars(kind: Kind, l: Locale, site = SITE, gender: MailVars[
       bank: { holder: "House of Venus", iban: "PL00 0000 0000 0000 0000 0000 0000", note: "" },
     };
   if (kind.startsWith("reading_")) base.reading = { number: 207, kind: "complete", price: 299, currency: "PLN" };
-  if (kind === "venus_match" || kind === "bag_reminder" || kind === "monday_letter") base.newsletter = { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces: [{ title: "Silk Corset Gown", meta: "1987 · Paris · 4 200 zł", image: `${site}/media/products/1987-silk-corset-gown.jpg`, href: `${site}/${l}/shop/1987-silk-corset-gown` }] };
+  if (kind === "similar_confirm" || kind === "similar_arrived") base.about = "Satin Slip Dress";
+  if (kind === "similar_confirm") base.url = `${site}/${l}/alert/sample`;
+  if (kind === "venus_match" || kind === "similar_arrived" || kind === "bag_reminder" || kind === "monday_letter") base.newsletter = { kicker: "", title: "", italic: "", text: "", button: "", href: "", pieces: [{ title: "Silk Corset Gown", meta: "1987 · Paris · 4 200 zł", image: `${site}/media/products/1987-silk-corset-gown.jpg`, href: `${site}/${l}/shop/1987-silk-corset-gown` }] };
   if (kind === "monday_letter") {
     base.monday = {
       days: ({ pl: [["poniedziałek", "Dobry dzień na jedno trudne zdanie."], ["wtorek", "Zjedz coś ciepłego i nie spiesz się."], ["środa", "Kolor przy twarzy robi dziś więcej niż makijaż."]], en: [["Monday", "A good day for one difficult sentence."], ["Tuesday", "Eat something warm and take your time."], ["Wednesday", "A colour near the face does more than make-up today."]], it: [["lunedì", "Buon giorno per una frase difficile."], ["martedì", "Mangia qualcosa di caldo e non correre."], ["mercoledì", "Oggi un colore vicino al viso fa più del trucco."]] }[l] as [string, string][]).map(([d, say]) => ({ d, say })),
@@ -643,6 +659,8 @@ export const KIND_NAMES: Record<Kind, Record<Locale, string>> = {
   reading_ready: { pl: "Czytanie gotowe", en: "Reading ready", it: "Lettura pronta" },
   venus_match: { pl: "Venus match: nowa rzecz dla twojej Wenus", en: "Venus match: a new piece for your Venus", it: "Venus match: un nuovo capo per la tua Venere" },
   bag_reminder: { pl: "Torba, która czeka (za zgodą)", en: "The bag that waits (with consent)", it: "La borsa che aspetta (con consenso)" },
+  similar_confirm: { pl: "Podobna rzecz: potwierdzenie adresu", en: "A similar piece: confirm the address", it: "Un capo simile: conferma dell'indirizzo" },
+  similar_arrived: { pl: "Przyszła podobna rzecz (na prośbę)", en: "A similar piece has arrived (on request)", it: "È arrivato un capo simile (su richiesta)" },
   monday_letter: { pl: "List poniedziałkowy (za zgodą)", en: "The Monday letter (with consent)", it: "La lettera del lunedì (con consenso)" },
   withdrawal_received: { pl: "Odstąpienie od umowy otrzymane", en: "Withdrawal from the contract received", it: "Recesso dal contratto ricevuto" },
   app_order_paid: { pl: "HOV APP: kredyty lub Premium aktywne", en: "HOV APP: credits or Premium active", it: "HOV APP: crediti o Premium attivi" },

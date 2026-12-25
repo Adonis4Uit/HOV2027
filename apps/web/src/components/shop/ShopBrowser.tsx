@@ -16,7 +16,11 @@ import { DrawerFilter } from "@/components/mine/DrawerFilter";
 import { isNear } from "@/lib/my-colours";
 import { cn } from "@/lib/cn";
 import { finder } from "@/lib/find";
+import { fabricOf } from "@/lib/fabrics";
 import { pieceKeys } from "@/lib/piece-words";
+import { isSentence, type Part, readSentence, sizeSame } from "@/lib/sentence";
+import { useFeature } from "@/components/ui/SiteUi";
+import { SentenceBar } from "./SentenceBar";
 
 export type Filters = { occ?: Occasion | null; cat: string | null; era: string | null; venus: Sign | null; size: string | null; sort: "new" | "asc" | "desc" | "old" | "young" | "mine"; q: string; min: number | null; max: number | null; isNew: boolean; sale?: boolean; element?: Element | null; signed?: boolean; /** Colours of her drawer (C34), without the hash. */ cols?: string[] };
 export const EMPTY_FILTERS: Filters = { cat: null, era: null, venus: null, size: null, sort: "new", q: "", min: null, max: null, isNew: false, sale: false, occ: null, cols: [] };
@@ -65,7 +69,7 @@ export function ShopBrowser({
   /** Venus Plus › «Signed pieces only». */
   signedChip?: boolean;
 }) {
-  const t = useTranslations("Shop"), td = useTranslations("ColourDrawer"), { currency, priceOf } = useBag();
+  const t = useTranslations("Shop"), td = useTranslations("ColourDrawer"), { currency, priceOf, eurRate } = useBag(), talk = useFeature("sentenceSearch");
   const { profile } = useAuth();
   const myVenus = (profile?.venus_sign ?? null) as Sign | null;
   const [f, setF] = useState<Filters>(initial);
@@ -83,7 +87,7 @@ export function ShopBrowser({
       venus: (SIGNS as readonly string[]).includes(get("venus") ?? "") ? (get("venus") as Sign) : cur.venus,
       size: products.some((p) => p.size === get("size")) ? get("size")! : cur.size,
       sort: (["asc", "desc", "old", "young", "mine"] as const).find((x) => x === get("sort")) ?? cur.sort,
-      q: (get("q") ?? cur.q).slice(0, 60),
+      q: (get("q") ?? cur.q).slice(0, 120),
       min: num(q.get("min")) ?? cur.min,
       max: num(q.get("max")) ?? cur.max,
       cols: (q.get("col") ?? "").split(",").filter((c) => /^[0-9a-f]{6}$/i.test(c)).slice(0, 12),
@@ -118,9 +122,11 @@ export function ShopBrowser({
     history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}`);
   }, [f, ready]);
 
-  const list = useMemo(() => {
-    const hit = finder(f.q);
-    const r = products.filter(
+  /** What was understood of a sentence (nothing for a single word: that stays a normal search). */
+  const said = useMemo(() => { const x = readSentence(f.q); return talk && isSentence(f.q, x.parts) ? x : null; }, [f.q, talk]);
+  const { list, near } = useMemo(() => {
+    const hit = said ? null : finder(f.q);
+    const all = products.filter(
       (p) =>
         (!f.cat || p.category === f.cat) &&
         (!f.era || p.era === f.era) &&
@@ -136,6 +142,19 @@ export function ShopBrowser({
         (f.max == null || p.price <= f.max) &&
         (!hit || hit(pieceKeys(p, categories.find((c) => c.slug === p.category)?.label, signs))),
     );
+    // A sentence: first the pieces that have everything; if there are none, those that have most of it.
+    let r = all, near = false;
+    if (said) {
+      const money = (x: Part) => (x.money === "EUR" || (!x.money && currency === "EUR") ? Number(x.v) * eurRate : Number(x.v)), more = finder(said.rest), words = (p: Product) => pieceKeys(p, categories.find((c) => c.slug === p.category)?.label, signs);
+      const has = (p: Product, x: Part) => { switch (x.k) {
+        case "kind": return p.category === x.v; case "colour": return isNear(x.v, p.color); case "fabric": return fabricOf(p.fabric) === x.v; case "occ": return !!p.occasions?.includes(x.v as Occasion);
+        case "size": return sizeSame(p.size, x.v); case "max": return p.price <= money(x) * 1.005; case "min": return p.price >= money(x) * 0.995; case "sale": return !!p.onSale; case "fresh": return !!p.isNew; } };
+      const score = all.map((p) => ({ p, s: said.parts.filter((x) => has(p, x)).length, w: !more || more(words(p)) }));
+      const full = score.filter((x) => x.s === said.parts.length), exact = full.filter((x) => x.w);
+      if (exact.length) r = exact.map((x) => x.p);
+      else { near = true; const best = Math.max(0, ...score.map((x) => x.s)), min = Math.max(1, Math.ceil(said.parts.length / 2)); r = best < min ? [] : score.filter((x) => x.s >= min).sort((a, b) => b.s - a.s || Number(b.w) - Number(a.w)).slice(0, 12).map((x) => x.p); }
+    }
+    if (near) return { list: r, near };
     if (f.sort === "asc") r.sort((a, b) => a.price - b.price);
     else if (f.sort === "desc") r.sort((a, b) => b.price - a.price);
     else if (f.sort === "old") r.sort((a, b) => (a.year || 9999) - (b.year || 9999));
@@ -145,8 +164,8 @@ export function ShopBrowser({
       r.sort((a, b) => rank(a) - rank(b) || Number(!!b.isNew) - Number(!!a.isNew));
     }
     else r.sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew));
-    return r;
-  }, [products, f, myVenus, categories, signs]);
+    return { list: r, near };
+  }, [products, f, myVenus, categories, signs, said, currency, eurRate]);
 
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setF((prev) => ({ ...prev, [k]: prev[k] === v ? (k === "sort" ? "new" : null) : v }));
   const active = [f.era, f.venus, f.size, f.q, f.isNew, f.occ, f.cols?.length].filter(Boolean).length + (f.sort !== "new" ? 1 : 0) + (f.min != null || f.max != null ? 1 : 0);
@@ -170,7 +189,7 @@ export function ShopBrowser({
             )}
             {products.some((p) => p.onSale) && (
               <button type="button" onClick={() => setF((p) => ({ ...p, sale: !p.sale }))} aria-pressed={!!f.sale} className={cn("hov-sale-chip relative flex h-10 shrink-0 items-center gap-2 overflow-hidden px-4 text-[11px] font-semibold tracking-[0.2em] uppercase transition-colors", f.sale ? "bg-plum text-white" : "bg-plum/10 text-plum dark:bg-gold/15 dark:text-gold")}>
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" /> {t("sale")} <span className="font-mono text-[9px] opacity-60">{products.filter((p) => p.onSale).length}</span>
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" /> {t("sale")} <span className="font-mono text-[11px] opacity-60">{products.filter((p) => p.onSale).length}</span>
               </button>
             )}
             {/* Occasions: only those that some piece really has. */}
@@ -180,7 +199,7 @@ export function ShopBrowser({
             )}
             {categories.map((c) => (
               <Chip key={c.slug} active={f.cat === c.slug} onClick={() => set("cat", c.slug)}>
-                {c.label} <span className="font-mono text-[9px] opacity-50">{c.count}</span>
+                {c.label} <span className="font-mono text-[11px] opacity-50">{c.count}</span>
               </Chip>
             ))}
           </ArrowStrip>
@@ -254,7 +273,7 @@ export function ShopBrowser({
                       )}
                     >
                       <Icon name={ZODIAC_ICONS[s]} className="h-6 w-6" />
-                      <span className="text-[10px] tracking-[0.12em] uppercase">{signs[s]}</span>
+                      <span className="text-[11px] tracking-[0.10em] uppercase">{signs[s]}</span>
                     </button>
                   ))}
                 </div>
@@ -305,16 +324,17 @@ export function ShopBrowser({
       <ZodiacStrip value={f.venus} onPick={(v) => setF((p) => ({ ...p, venus: v }))} names={signs} allLabel={t("all")} label={t("venus")} />
       {/* Phones: the label above, the four elements on one row of their own, smaller than the signs. */}
       <div className="mx-auto mt-3 flex max-w-[1440px] flex-wrap items-center gap-x-2 gap-y-2 hov-x">
-        <span className="mr-1 basis-full text-[10px] tracking-[0.28em] text-muted uppercase sm:basis-auto">{t("elements")}</span>
+        <span className="mr-1 basis-full text-[11px] tracking-[0.22em] text-muted uppercase sm:basis-auto">{t("elements")}</span>
         <div className="grid w-full grid-cols-4 gap-1.5 sm:flex sm:w-auto sm:gap-2">
           {(["fire", "earth", "air", "water"] as const).map((e) => (
-            <button key={e} type="button" aria-pressed={f.element === e} onClick={() => setF((p) => ({ ...p, element: p.element === e ? null : e }))} className={cn("inline-flex h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl border px-1 text-[9px] tracking-[0.08em] whitespace-nowrap uppercase transition-all sm:h-8 sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-3 sm:text-[10px] sm:tracking-[0.16em]", f.element === e ? "border-gold bg-gold/15 text-ink" : "border-hairline text-muted hover:border-ink hover:text-ink")}>
+            <button key={e} type="button" aria-pressed={f.element === e} onClick={() => setF((p) => ({ ...p, element: p.element === e ? null : e }))} className={cn("inline-flex h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl border px-1 text-[10px] tracking-[0.08em] whitespace-nowrap uppercase transition-all sm:h-8 sm:flex-row sm:gap-1.5 sm:rounded-full sm:px-3 sm:text-[11px] sm:tracking-[0.16em]", f.element === e ? "border-gold bg-gold/15 text-ink" : "border-hairline text-muted hover:border-ink hover:text-ink")}>
               <Icon name={e} className="h-3 w-3 shrink-0 text-gold sm:h-3.5 sm:w-3.5" /> <span className="max-w-full min-w-0 truncate">{t(`element.${e}` as "element.fire")}</span>
             </button>
           ))}
         </div>
       </div>
       <div className="mx-auto max-w-[1440px] hov-x pt-10">
+        {talk && <div className="-mt-8 mb-9"><SentenceBar q={f.q} setQ={(q) => setF((p) => ({ ...p, q }))} parts={said?.parts ?? []} near={near} n={list.length} /></div>}
         <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase" aria-live="polite">
           {t("results", { n: list.length })}
           {f.venus && <span className="text-gold"> · {labels.forVenus.replace("{sign}", signsIn[f.venus])}</span>}
@@ -341,7 +361,7 @@ export function ShopBrowser({
             <button type="button" onClick={clear} className="inline-flex min-h-12 items-center bg-ink px-7 text-[11px] tracking-[0.22em] text-bg uppercase transition-colors hover:bg-plum">{t("clear")}</button>
           </EmptyBox>
         ) : (
-          <div key={JSON.stringify(f)} className="mt-8 grid grid-flow-dense grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
+          <div key={JSON.stringify(said ? { ...f, q: said.parts.map((x) => x.v).join() } : f)} className="mt-8 grid grid-flow-dense grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
             {list.map((p, i) => (
               <div key={p.slug} className={cn("contents")}>
                 <ProductCard product={p} price={prices[p.slug] ?? ""} was={was[p.slug]} signsIn={signsIn} labels={labels} priority={i < 4} className="hov-rise" mine={myVenus && p.venus.includes(myVenus) && !p.sold ? { label: t("forYou"), rank: p.venus[0] === myVenus ? 1 : 2 } : null} />
@@ -386,7 +406,7 @@ function ZodiacStrip({ value, onPick, names, allLabel, label }: { value: Sign | 
   const by = (dir: 1 | -1) => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.6, behavior: "smooth" });
   return (
     <div className="mx-auto mt-5 max-w-[1440px] hov-x">
-      <p className="mb-2 flex items-center gap-2 text-[10px] tracking-[0.28em] text-muted uppercase"><Icon name="venus" className="h-3.5 w-3.5 text-gold" /> {label}</p>
+      <p className="mb-2 flex items-center gap-2 text-[11px] tracking-[0.22em] text-muted uppercase"><Icon name="venus" className="h-3.5 w-3.5 text-gold" /> {label}</p>
       <div className="relative">
       {(["prev", "next"] as const).map((k) => (
         <button
@@ -413,7 +433,7 @@ function ZodiacStrip({ value, onPick, names, allLabel, label }: { value: Sign | 
               type="button"
               onClick={() => onPick(s)}
               aria-pressed={on}
-              className={cn("group flex shrink-0 items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 text-[10px] tracking-[0.16em] uppercase transition-all duration-300", on ? "border-gold bg-ink text-bg shadow-[0_8px_20px_-10px_rgba(201,164,106,.8)]" : "border-hairline text-muted hover:border-ink hover:text-ink")}
+              className={cn("group flex shrink-0 items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 text-[11px] tracking-[0.13em] uppercase transition-all duration-300", on ? "border-gold bg-ink text-bg shadow-[0_8px_20px_-10px_rgba(201,164,106,.8)]" : "border-hairline text-muted hover:border-ink hover:text-ink")}
             >
               <span className={cn("flex h-7 w-7 items-center justify-center rounded-full transition-colors", on ? "bg-gold text-[#0C0B0D]" : "bg-surface text-gold group-hover:bg-gold/15")}>
                 {s ? <Icon name={ZODIAC_ICONS[s]} className="h-4 w-4" /> : <span className="font-display text-sm leading-none">✦</span>}

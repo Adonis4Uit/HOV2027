@@ -79,16 +79,16 @@ export function WardrobeWheel({ signs, cats, shop, show }: { signs: Record<strin
             </div>
           </div>
           <div key={`${sel}-${s}`} className="animate-[hov-fade-in_.5s_both]">
-            <p className="flex items-center gap-2 text-[10px] tracking-[0.3em] text-gold uppercase"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4" /> {t(`points.${sel}.name`)} · {signs[s]}</p>
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.24em] text-gold uppercase"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4" /> {t(`points.${sel}.name`)} · {signs[s]}</p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.98]">{t(`points.${sel}.title`)}</h2>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">{t(`points.${sel}.text`)}</p>
             <dl className="mt-7 grid gap-5 sm:grid-cols-2">
               <div>
-                <dt className="text-[10px] tracking-[0.22em] text-muted uppercase">{t(`points.${sel}.you`, { sign: signs[s]! })}</dt>
+                <dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t(`points.${sel}.you`, { sign: signs[s]! })}</dt>
                 <dd className="mt-2 text-[15px] leading-relaxed">{sel === "venus" ? ts(`${s}.essence`) : sel === "moon" ? ts(`${s}.fabrics`) : sel === "mars" ? ts(`${s}.signature`) : t(`line.${ELEMENT_OF[s]}`)}</dd>
               </div>
               <div>
-                <dt className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("wheel.palette")}</dt>
+                <dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("wheel.palette")}</dt>
                 <dd className="mt-2 flex gap-2">{COLOURS[s].map((c) => <span key={c} className="h-10 w-10 rounded-full ring-1 ring-hairline" style={{ background: c }} title={c} />)}</dd>
               </div>
             </dl>
@@ -108,7 +108,7 @@ export function WardrobeWheel({ signs, cats, shop, show }: { signs: Record<strin
           <div aria-hidden className="absolute inset-y-0 left-0 w-1/2 opacity-25" style={{ background: `linear-gradient(90deg, ${PALETTES[pts.venus][1]}, transparent)` }} />
           <div aria-hidden className="absolute inset-y-0 right-0 w-1/2 opacity-25" style={{ background: `linear-gradient(270deg, ${PALETTES[asc][1]}, transparent)` }} />
           <div className="relative">
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("tension.kicker")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("tension.kicker")}</p>
             <h2 className="mt-3 max-w-2xl font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.98]">{t("tension.title", { a: signs[pts.venus]!, b: signs[asc]! })}</h2>
             {!pts.ascendant && <p className="mt-3 text-xs text-muted">{t("tension.noAsc")}</p>}
             <div className="mt-8 flex items-center gap-4">
@@ -118,12 +118,12 @@ export function WardrobeWheel({ signs, cats, shop, show }: { signs: Record<strin
               </span>
               <span className="flex items-center gap-2 text-sm">{signs[asc]} <Icon name="ascendant" className="h-5 w-5 text-gold" /></span>
             </div>
-            <p className="mt-2 text-center text-[10px] tracking-[0.22em] text-muted uppercase">{t(`tension.kind.${kind}.label`)} · {score}%</p>
+            <p className="mt-2 text-center text-[11px] tracking-[0.18em] text-muted uppercase">{t(`tension.kind.${kind}.label`)} · {score}%</p>
             <p className="mx-auto mt-5 max-w-2xl text-center text-[15px] leading-relaxed">{t(`tension.kind.${kind}.text`)}</p>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {([["fabric", ts(`${pts.venus}.fabrics`)], ["line", t(`line.${ELEMENT_OF[asc]}`)], ["bridge", t(`tension.kind.${kind}.bridge`)]] as const).map(([k, v]) => (
                 <div key={k} className="rounded-3xl border border-hairline bg-bg/70 p-5 backdrop-blur">
-                  <p className="text-[10px] tracking-[0.22em] text-gold uppercase">{t(`tension.${k}`)}</p>
+                  <p className="text-[11px] tracking-[0.18em] text-gold uppercase">{t(`tension.${k}`)}</p>
                   <p className="mt-2 text-sm leading-relaxed">{v}</p>
                 </div>
               ))}
@@ -134,7 +134,7 @@ export function WardrobeWheel({ signs, cats, shop, show }: { signs: Record<strin
 
       {show.decans && (
         <section id="decans">
-          <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("decans.kicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("decans.kicker")}</p>
           <h2 className="mt-3 max-w-2xl font-display text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.98]">{t("decans.title", { sign: signs[pts.venus]! })}</h2>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{decan === null ? t("decans.noDegree") : t("decans.yours", { n: decan + 1, deg: Math.floor(pts.degree ?? 0) })}</p>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -144,7 +144,7 @@ export function WardrobeWheel({ signs, cats, shop, show }: { signs: Record<strin
               return (
                 <li key={d} className={cn("relative overflow-hidden rounded-3xl border p-6 transition duration-500", on ? "border-gold shadow-[0_30px_70px_-40px_rgba(198,161,91,.8)]" : "border-hairline")}>
                   <span aria-hidden className="absolute -top-8 -right-8 h-28 w-28 rounded-full opacity-40 blur-2xl" style={{ background: PALETTES[tone][1] }} />
-                  <p className="relative flex items-center justify-between text-[10px] tracking-[0.24em] text-muted uppercase"><span>{t("decans.n", { n: d + 1 })} · {d * 10}°–{d * 10 + 10}°</span>{on && <span className="rounded-full bg-gold px-2 py-0.5 text-[9px] text-[#17151A]">{t("decans.you")}</span>}</p>
+                  <p className="relative flex items-center justify-between text-[11px] tracking-[0.19em] text-muted uppercase"><span>{t("decans.n", { n: d + 1 })} · {d * 10}°–{d * 10 + 10}°</span>{on && <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] text-[#17151A]">{t("decans.you")}</span>}</p>
                   <h3 className="relative mt-3 flex items-center gap-2 font-display text-2xl leading-tight"><Icon name={ZODIAC_ICONS[tone]} className="h-5 w-5 text-gold" /> {d === 0 ? t("decans.pure", { sign: signs[pts.venus]! }) : t("decans.tone", { sign: signs[tone]! })}</h3>
                   <p className="relative mt-3 text-sm leading-relaxed text-muted">{t(`decans.d${d}`)}</p>
                   <p className="relative mt-3 text-sm leading-relaxed"><span className="text-gold">+</span> {ts(`${tone}.signature`)}</p>

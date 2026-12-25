@@ -18,7 +18,7 @@ export function BestDaysCalendar({ days, first, acts, labels, signs, today }: { 
           <button type="button" onClick={() => setAct(null)} className={cn("h-10 shrink-0 rounded-full border px-4 text-[12px]", !act ? "border-ink bg-ink text-bg" : "border-hairline")}>{labels.all}</button>
           {acts.map((a) => <button key={a} type="button" onClick={() => setAct(a === act ? null : a)} className={cn("flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[12px] whitespace-nowrap", act === a ? "border-gold bg-gold/15" : "border-hairline")}><span className="text-gold">{ICON[a]}</span> {labels.acts[a]}</button>)}
         </div>
-        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[10px] tracking-[0.14em] text-muted uppercase">{labels.week.map((w) => <span key={w}>{w}</span>)}</div>
+        <div className="mt-4 grid grid-cols-7 gap-1 text-center text-[11px] tracking-[0.11em] text-muted uppercase">{labels.week.map((w) => <span key={w}>{w}</span>)}</div>
         <ol className="mt-1 grid grid-cols-7 gap-1">
           {Array.from({ length: first }, (_, i) => <li key={`e${i}`} />)}
           {days.map((x) => {

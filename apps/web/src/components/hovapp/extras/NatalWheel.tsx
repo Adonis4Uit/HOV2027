@@ -56,7 +56,7 @@ export function NatalWheel() {
     return (
       <div className="rounded-3xl border border-white/10 p-6 text-center">
         <p className="text-sm opacity-80">{t("noBirth")}</p>
-        <Link href="/hovapp/me" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("addBirth")}</Link>
+        <Link href="/hovapp/me" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase">{t("addBirth")}</Link>
       </div>
     );
   const R = 170, C = 180;
@@ -111,12 +111,12 @@ export function NatalWheel() {
         </svg>
         <div className="flex flex-wrap justify-center gap-2">
           {data.ps.map((p) => (
-            <button key={p.k} type="button" onClick={() => setSel(sel === p.k ? null : p.k)} className={cn("min-h-9 rounded-full border px-3 text-[10px] tracking-[0.14em] uppercase", sel === p.k ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/15")}>{PG[p.k]} {t(`p.${p.k}`)}</button>
+            <button key={p.k} type="button" onClick={() => setSel(sel === p.k ? null : p.k)} className={cn("min-h-9 rounded-full border px-3 text-[11px] tracking-[0.11em] uppercase", sel === p.k ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/15")}>{PG[p.k]} {t(`p.${p.k}`)}</button>
           ))}
         </div>
         {cur && z ? (
           <section className="rounded-3xl border border-[color:var(--app-gold)]/40 bg-white/[0.03] p-5">
-            <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t(`p.${cur.k}`)} · {tSign(z.sign)} {Math.floor(z.degree)}°</p>
+            <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t(`p.${cur.k}`)} · {tSign(z.sign)} {Math.floor(z.degree)}°</p>
             <p className="mt-2 font-display text-2xl leading-tight">{t(`m.${cur.k}.t`)}</p>
             {data.asc !== null && (() => { const h = ((Math.floor(cur.lon / 30) - Math.floor(data.asc! / 30) + 12) % 12) + 1; return <p className="mt-2 text-sm"><b className="font-medium">{t("house", { n: h })}</b> · {t(`h.${h}`)}</p>; })()}
             <p className="mt-2 text-sm leading-relaxed opacity-80">{t(`m.${cur.k}.s`)}</p>

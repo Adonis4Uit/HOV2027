@@ -83,7 +83,7 @@ export function Inbox({ me, initialTo }: { me: string; initialTo: AuthorCard | n
                 <div key={m.id} className={cn("flex", m.sender_id === me ? "justify-end" : "justify-start")}>
                   <p className={cn("max-w-[80%] animate-[hov-fade_.3s_both] rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed whitespace-pre-line", m.sender_id === me ? "rounded-br-sm bg-ink text-bg" : "rounded-bl-sm bg-surface")}>
                     <RichText text={m.body} />
-                    <span className="mt-1 block text-right font-mono text-[9px] opacity-60">{fmt.dateTime(new Date(m.created_at), { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })}{m.sender_id === me && m.read_at ? " ✓✓" : ""}</span>
+                    <span className="mt-1 block text-right font-mono text-[11px] opacity-60">{fmt.dateTime(new Date(m.created_at), { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })}{m.sender_id === me && m.read_at ? " ✓✓" : ""}</span>
                   </p>
                 </div>
               ))}

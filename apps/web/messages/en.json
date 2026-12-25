@@ -966,7 +966,8 @@
       "devices": "My devices",
       "trash": "The basket",
       "style": "My style",
-      "colours": "My colours"
+      "colours": "My colours",
+      "privacy": "My privacy"
     },
     "planets": {
       "sun": "Sun",
@@ -4740,7 +4741,7 @@
     },
     "promo": {
       "title": "Invite a friend",
-      "lead": "Share your code: when a friend joins and enters it, you get {me} Venus Point and she gets {friend}.",
+      "lead": "Share your code: when a friend joins and enters it, you get {me} Venus Point and they get {friend}.",
       "share": "Share the invite",
       "copied": "Invite copied: paste it in a message.",
       "shareText": "Join me in the HOV Venus App: with my code you get {n} Venus Point.",
@@ -6283,7 +6284,13 @@
       "text": "This piece has found a home. We'll write when something similar arrives (same category and size).",
       "button": "Tell me",
       "on": "We'll write to you when a similar piece arrives.",
-      "off": "Stop telling me"
+      "off": "Stop telling me",
+      "guest": "Leave your address and we write once, when something similar arrives. No account, no newsletter.",
+      "email": "E-mail address",
+      "ask": "Tell me",
+      "mailed": "Look in your inbox: the address needs one click to confirm.",
+      "bad": "That address looks incomplete.",
+      "busy": "That is enough requests from here for today. Try again tomorrow."
     },
     "story": {
       "kicker": "Story of the piece",
@@ -6971,6 +6978,26 @@
         "secrets": {
           "t": "The secrets of Venus",
           "s": "Scent, jewels, weather, wedding."
+        },
+        "hours": {
+          "t": "The hours of the planets",
+          "s": "What this hour is good for"
+        },
+        "homeNumber": {
+          "t": "The number of your home",
+          "s": "Building and flat: what the air is like and how to furnish it."
+        },
+        "family": {
+          "t": "The family matrix",
+          "s": "Up to six people: who gives and who receives."
+        },
+        "images": {
+          "t": "Choose with your eyes",
+          "s": "Cards face up, without names: choose three pictures."
+        },
+        "answers": {
+          "t": "My deck of answers",
+          "s": "You write the cards, then draw them."
         }
       }
     },
@@ -9005,25 +9032,54 @@
     }
   },
   "PlanetHour": {
-    "kicker": "Planetary hour",
-    "dayOf": "day of {planet}",
-    "hourOf": "Hour of {planet}",
+    "hourOf": {
+      "Sun": "Hour of the Sun",
+      "Moon": "Hour of the Moon",
+      "Mercury": "Hour of Mercury",
+      "Venus": "Hour of Venus",
+      "Mars": "Hour of Mars",
+      "Jupiter": "Hour of Jupiter",
+      "Saturn": "Hour of Saturn"
+    },
     "left": "{n} min left",
     "useMine": "Use my location",
-    "here": "Your place",
+    "here": "Worked out for the place where you are.",
     "warsaw": "Computed for Warsaw.",
     "shopNow": "Venus hour: to the shop",
     "today": "The 24 planetary hours of the day",
     "venusHours": "Venus hours still today",
     "note": "The day from sunrise to sunset and the night to the next sunrise are each split into 12 unequal hours; each one is ruled by a planet in the Chaldean order.",
-    "tip": {
-      "Sun": "Good for being seen: a job talk, a photo, the piece that catches the light.",
-      "Moon": "Good for home, rest and soft things; listen to your intuition.",
-      "Mercury": "Good for messages, contracts, lists and smart small purchases.",
-      "Venus": "Venus hour: beauty, love and shopping. The best moment to choose something for yourself.",
-      "Mars": "Good for sport, courage and quick decisions; mind the quarrels.",
-      "Jupiter": "Good for requests, study, travel and big plans.",
-      "Saturn": "Good for tidying, focused work and pieces for years."
+    "metaTitle": "Planetary hours: what to do right now",
+    "metaDescription": "Which planet rules this hour, what it is good for and when the next hour of Venus comes. Worked out from today's sunrise and sunset.",
+    "title": "The hours of the planets",
+    "good": "What it is good for",
+    "style": "What to wear",
+    "leave": "What to leave for later",
+    "noPlace": "We do not know where you are, so the hours stay those of Warsaw.",
+    "pole": "Here the Sun does not rise or set today, so the hours of the planets cannot be counted.",
+    "rightNow": "now",
+    "wantT": "What do you want to do?",
+    "then": "Then:",
+    "day": "From sunrise",
+    "night": "From sunset",
+    "openPage": "What each hour is good for",
+    "dayIs": {
+      "Sun": "Today is the day of the Sun.",
+      "Moon": "Today is the day of the Moon.",
+      "Mercury": "Today is the day of Mercury.",
+      "Venus": "Today is the day of Venus.",
+      "Mars": "Today is the day of Mars.",
+      "Jupiter": "Today is the day of Jupiter.",
+      "Saturn": "Today is the day of Saturn."
+    },
+    "want": {
+      "Venus": "Choose something beautiful, make peace",
+      "Sun": "Be seen, ask for a job",
+      "Moon": "Rest, stay at home",
+      "Mercury": "Write, sign, study",
+      "Mars": "Move, make the hard call",
+      "Jupiter": "Ask a favour, set off",
+      "Saturn": "Tidy up, repair"
     }
   },
   "BestDays": {
@@ -9062,8 +9118,8 @@
     "note": "Traditional lunar-calendar rules, computed on the real sky (noon UTC). For entertainment."
   },
   "Compare": {
-    "title": "Compare two pieces",
-    "lead": "Choose two pieces and see them side by side: price, measurements, fabric, condition and Venus signs.",
+    "title": "Compare two or three pieces",
+    "lead": "Choose the pieces and see them side by side: price, measurements, fabric, condition and Venus signs.",
     "choose": "Choose a piece…",
     "go": "Compare",
     "empty": "Choose a piece from the list above.",
@@ -9073,7 +9129,14 @@
     "size": "Size",
     "venus": "Venus signs",
     "compareWith": "Compare with another piece",
-    "back": "Shop"
+    "back": "Shop",
+    "third": "A third one, if you like…",
+    "pickN": "Piece {n}",
+    "flaws": "Marks we point out",
+    "flaws0": "None",
+    "flawsN": "{n, plural, one {# marked on the photo} other {# marked on the photos}}",
+    "differ": "Different here",
+    "legend": "The gold dot marks the rows where the pieces differ."
   },
   "Seasons": {
     "kicker": "Astrological seasons",
@@ -9858,6 +9921,26 @@
       "secrets": {
         "n": "The secrets of Venus",
         "d": "Scent, jewels, weather, wedding and the forbidden colour."
+      },
+      "hours": {
+        "n": "The hours of the planets",
+        "d": "What this hour is good for"
+      },
+      "homeNumber": {
+        "n": "The number of your home",
+        "d": "Building and flat: what the air is like and how to furnish it."
+      },
+      "familyMatrix": {
+        "n": "The family matrix",
+        "d": "Up to six people: who gives and who receives."
+      },
+      "imageSpread": {
+        "n": "Choose with your eyes",
+        "d": "Cards face up, without names: choose three pictures."
+      },
+      "answerDeck": {
+        "n": "My deck of answers",
+        "d": "You write the cards, then draw them."
       }
     },
     "next": "Go on from here"
@@ -14179,7 +14262,8 @@
       "earth": "It calms down. You look like someone to count on.",
       "air": "It starts talking. With you, conversation begins by itself.",
       "water": "It feels you. People know how you are before you say so."
-    }
+    },
+    "wearFirst": "What you put on first"
   },
   "Rising": {
     "aries": {
@@ -14189,7 +14273,8 @@
       "hair": "Short, or pulled off the face: the forehead is your strong point.",
       "face": "Strong brows and red lips. Five minutes, no more.",
       "entry": "Walk a little slower than you would like: the jacket does the rest.",
-      "trap": "Too many layers: they hide the line and slow you down."
+      "trap": "Too many layers: they hide the line and slow you down.",
+      "first": "The jacket. Decide on that and the rest falls into line; shoes last, already at the door."
     },
     "taurus": {
       "seen": "You look calm, solid, in no hurry. People want to sit next to you.",
@@ -14198,7 +14283,8 @@
       "hair": "Full, shiny, with a natural wave; long enough to touch the shoulder.",
       "face": "Cared-for skin and warm cheeks. The neck shows: cream and a little light there too.",
       "entry": "Let people touch something: a beautiful cloth invites them closer.",
-      "trap": "Fabrics that itch or squeeze: everyone sees you are uncomfortable."
+      "trap": "Fabrics that itch or squeeze: everyone sees you are uncomfortable.",
+      "first": "Whatever touches your skin. If the knit is soft the day starts well, and the coat can wait."
     },
     "gemini": {
       "seen": "You look young at every age, with quick eyes and hands that tell stories.",
@@ -14207,7 +14293,8 @@
       "hair": "A cut that moves: a bob, a fringe, two hairstyles in one day.",
       "face": "Eyes first: thin eyeliner, lashes, a light gloss.",
       "entry": "Wear one detail that starts a conversation: a brooch, a sock, an odd ring.",
-      "trap": "A look that is all the same: it switches you off before you speak."
+      "trap": "A look that is all the same: it switches you off before you speak.",
+      "first": "The shoes. They tell you how far you'll walk and who you'll see; you'll change the top twice anyway."
     },
     "cancer": {
       "seen": "You put people at ease. Your face changes with your mood, and whoever looks can tell.",
@@ -14216,7 +14303,8 @@
       "hair": "Soft, long, tied without pulling, a few strands loose.",
       "face": "Skin glowing like mother-of-pearl, pale eyeshadow, natural pink lips.",
       "entry": "Go in and greet one person first: the room will follow.",
-      "trap": "Dressing to disappear when you are low: one light colour near the face is enough to change it."
+      "trap": "Dressing to disappear when you are low: one light colour near the face is enough to change it.",
+      "first": "The family jewel. It is small, but with it on you take a piece of home along."
     },
     "leo": {
       "seen": "You are noticed, even standing in a corner. Your posture arrives before you.",
@@ -14225,7 +14313,8 @@
       "hair": "Your crown: volume, shine, lifted roots. Never flat.",
       "face": "Light on the cheekbones, bronze, a clean gaze.",
       "entry": "Stop for a second at the door. It is not vanity: it gives others time to look.",
-      "trap": "Three strong pieces together: one reigns, the others are the court."
+      "trap": "Three strong pieces together: one reigns, the others are the court.",
+      "first": "The earrings, even before the dress. The mirror answers and everything else adapts."
     },
     "virgo": {
       "seen": "You look tidy even after a journey. People trust you within a minute.",
@@ -14234,7 +14323,8 @@
       "hair": "Clean and cared for: a sharp parting, a low bun, a cut redone often.",
       "face": "Real skin, tidy brows, a rosy beige on the lips.",
       "entry": "Details speak: polished shoes, neat nails, no lint.",
-      "trap": "Waiting until it is perfect before you go out. Leave one single thing out of place."
+      "trap": "Waiting until it is perfect before you go out. Leave one single thing out of place.",
+      "first": "The shirt, ironed the night before. A neat collar is worth more than three accessories."
     },
     "libra": {
       "seen": "You look kind and well dressed without effort. People tell you things.",
@@ -14243,7 +14333,8 @@
       "hair": "A gentle wave, the same on both sides, or a low, shiny knot.",
       "face": "Rosy cheeks, petal lips, everything in balance.",
       "entry": "Smile before you speak and keep your hands free: that is your invitation.",
-      "trap": "Asking everyone if it is all right. Choose in ten minutes, then go out."
+      "trap": "Asking everyone if it is all right. Choose in ten minutes, then go out.",
+      "first": "The colour. Pick the one next to your face and find the second that answers it; the shape comes later."
     },
     "scorpio": {
       "seen": "You say little and are remembered. Your gaze does half the work.",
@@ -14252,7 +14343,8 @@
       "hair": "Smooth and dark in effect, or a side parting that just covers one eye.",
       "face": "Smoky eyes or plum lips: one of the two.",
       "entry": "Keep your coat on one minute longer: mystery suits you.",
-      "trap": "Covering everything: a wrist or a collarbone is enough to let the look breathe."
+      "trap": "Covering everything: a wrist or a collarbone is enough to let the look breathe.",
+      "first": "The underwear, even if nobody sees it. You know, and it shows in how you walk in."
     },
     "sagittarius": {
       "seen": "You look as if you had just come back from somewhere lovely. You bring good humour and a little wind.",
@@ -14261,7 +14353,8 @@
       "hair": "Long and wavy, or tied up high in a second. A little messy is fine.",
       "face": "Sun-kissed skin, blush worn high, moisturised lips and that is all.",
       "entry": "Tell people where one of your pieces comes from: that is your introduction.",
-      "trap": "Wearing all your journeys together: one souvenir at a time."
+      "trap": "Wearing all your journeys together: one souvenir at a time.",
+      "first": "The boots. First you decide if today goes far, then you think about what goes with them."
     },
     "capricorn": {
       "seen": "You look serious and capable, and you grow younger with the years.",
@@ -14270,7 +14363,8 @@
       "hair": "A sharp cut, a low knot, grey hair worn with pride.",
       "face": "A clean outline, a drawn cheekbone, matte brick lipstick.",
       "entry": "One beautiful coat is worth more than ten dresses: it is the first thing people see.",
-      "trap": "Grey as armour: a single warm note and people smile back."
+      "trap": "Grey as armour: a single warm note and people smile back.",
+      "first": "The trousers that fall well. They carry everything: a plain knit is enough, and the watch closes the account."
     },
     "aquarius": {
       "seen": "You look different from the others and not at all worried about it.",
@@ -14279,7 +14373,8 @@
       "hair": "A colour or a cut that stands apart; short on one side, straight on the other.",
       "face": "Bare skin and one unexpected touch: blue, silver, pale lashes.",
       "entry": "Wear the strange piece as if it were normal: that is the secret.",
-      "trap": "Strange on principle: if you do not truly like it, it shows."
+      "trap": "Strange on principle: if you do not truly like it, it shows.",
+      "first": "The odd object. Start there and keep everything around it plain: it reads as a choice, not a costume."
     },
     "pisces": {
       "seen": "You seem to come from a dream: gentle, a little elsewhere, hard to describe.",
@@ -14288,7 +14383,8 @@
       "hair": "Sea waves, long, wet in effect, a small hidden plait or two.",
       "face": "Glossy lids, shades of violet and sea green, soft edges.",
       "entry": "Your scent arrives before you: choose it with care and wear little of it.",
-      "trap": "Getting lost in sizes too large: a belt brings you back."
+      "trap": "Getting lost in sizes too large: a belt brings you back.",
+      "first": "The scent. One veil, before the clothes: then you choose the fabric that resembles it."
     }
   },
   "MidSky": {
@@ -17581,14 +17677,16 @@
       "piece": "Pieces",
       "article": "Articles",
       "card": "Cards and readings",
-      "look": "Looks"
+      "look": "Looks",
+      "note": "Notes"
     },
     "one": {
       "piece": "Piece",
       "article": "Article",
       "card": "Card",
       "reading": "Reading",
-      "look": "Look"
+      "look": "Look",
+      "note": "Note"
     },
     "all": "Everything",
     "search": "Search what you saved",
@@ -18662,7 +18760,8 @@
       "season": "Spread of the season",
       "number": "Number diary",
       "transit": "Diary of transits",
-      "changeover": "Change of season"
+      "changeover": "Change of season",
+      "note": "Private note"
     },
     "back": "Put it back",
     "forever": "Delete for good",
@@ -18676,13 +18775,13 @@
   },
   "PointGift": {
     "title": "Give Venus Points",
-    "lead": "You get a private link. Your friend opens it and the points are hers, on the site and in the HOV APP.",
+    "lead": "You get a private link. Your friend opens it and the points are theirs, on the site and in the HOV APP.",
     "free": "{n, plural, one {You can give # point} other {You can give # points}}",
     "freeX": "Points you bought or got from the club count. The welcome ones stay with you.",
     "none": "You have no points to give yet.",
     "get": "See the Venus Points",
     "n": "How many points",
-    "note": "Two words for her",
+    "note": "Two words for them",
     "notePh": "e.g. For a good start to the year",
     "make": "Prepare the present",
     "ready": "{n, plural, one {The present is ready: # point} other {The present is ready: # points}}",
@@ -19496,7 +19595,7 @@
         "anger": "At once, aloud, in front of everyone. A quarter of an hour later you can't remember what it was about.",
         "energy": "From the first step. What you begin right away goes best.",
         "cool": "Movement: stairs, a fast walk, beating a carpet. Then an apology, a short one.",
-        "near": "Don't answer in the middle of it. Let her leave the room and come back.",
+        "near": "Don't answer in the middle of it. Let them leave the room and come back.",
         "shoes": "Trainers you can run for the bus in, and catch it."
       },
       "taurus": {
@@ -19512,7 +19611,7 @@
         "anger": "With words. You have an argument, a counter-argument and a quote from last summer.",
         "energy": "From talk and change. Two things at once tire you less than one.",
         "cool": "Write the message and don't send it. Then ring somebody funny.",
-        "near": "Stick to one subject. If she laughs, the storm is over.",
+        "near": "Stick to one subject. If they laugh, the storm is over.",
         "shoes": "Light canvas shoes: three addresses today, perhaps four."
       },
       "cancer": {
@@ -19520,7 +19619,7 @@
         "anger": "Sideways. You say “it's nothing” and wash the pans a little too loudly.",
         "energy": "From caring: not always for yourself, always for your own people.",
         "cool": "Your own blanket, your own mug and an hour with no questions.",
-        "near": "Ask a second time, more gently. The second time she tells the truth.",
+        "near": "Ask a second time, more gently. The second time you hear the truth.",
         "shoes": "Flats with a soft sole, so you needn't change at home."
       },
       "leo": {
@@ -19544,7 +19643,7 @@
         "anger": "Very politely. The more beautifully you speak, the worse the sign.",
         "energy": "From company: in two you do three times as much.",
         "cool": "Music, a pretty street and someone who hears both sides.",
-        "near": "Ask straight out what she wants. She'll say “I don't mind”, and it isn't true.",
+        "near": "Ask straight out what they want. They'll say “I don't mind”, and it isn't true.",
         "shoes": "Pumps on a low block heel, the colour of your tights."
       },
       "scorpio": {
@@ -19552,7 +19651,7 @@
         "anger": "Inwards. A calm face, and in your head a plan with dates.",
         "energy": "From a goal. When you truly want something you don't feel tired.",
         "cool": "Water: a long shower, a pool, rain. Then tell one person.",
-        "near": "Don't pretend not to notice. The truth, even an ugly one, calms her at once.",
+        "near": "Don't pretend not to notice. The truth, even an ugly one, calms them at once.",
         "shoes": "Black ankle boots that cross the whole city without a sound."
       },
       "sagittarius": {
@@ -19568,7 +19667,7 @@
         "anger": "In cold blood. You don't shout: you change the terms.",
         "energy": "From a five-year plan and a day ticked off.",
         "cool": "Finish one thing, then truly switch off the phone.",
-        "near": "Be on time and keep your word. That's her kind of apology.",
+        "near": "Be on time and keep your word. That's their kind of apology.",
         "shoes": "Sturdy lace-ups, resoled twice already."
       },
       "aquarius": {
@@ -19584,7 +19683,7 @@
         "anger": "Seldom openly. You vanish, you sleep, you forget to call back.",
         "energy": "From music and from a dream that already has a title.",
         "cool": "Crying, a bath, a song. In that order.",
-        "near": "Sit beside her with no advice. Being there works better than solutions.",
+        "near": "Sit beside them with no advice. Being there works better than solutions.",
         "shoes": "Sandals or soft flats: the foot must feel the floor."
       }
     }
@@ -19677,21 +19776,21 @@
         "talk": "Loudly, honestly, with a story from a trip.",
         "reply": "On the road, with a photo instead of an answer.",
         "slip": "The details. The time, the address and the bread you were to buy.",
-        "to": "Don't torment her with rules. Tell her what it's all for.",
+        "to": "Don't torment them with rules. Tell them what it's all for.",
         "msg": "I found a place at the end of the tram line. Friday. No idea what they serve, that's the best part."
       },
       "capricorn": {
         "talk": "Matter-of-fact. There is a joke, with a stone face.",
         "reply": "In working hours, a full sentence, with a full stop.",
         "slip": "The warmth. That full stop sounds like a closed door.",
-        "to": "Respect her time: one message instead of seven.",
+        "to": "Respect their time: one message instead of seven.",
         "msg": "Dinner on Friday at 8:00 pm. Table booked. Confirm by Wednesday."
       },
       "aquarius": {
         "talk": "Originally and from above. You start in the middle of the thought.",
         "reply": "At three in the morning, with a link.",
         "slip": "The start of the story. You thought you had told it already.",
-        "to": "Make her curious. “We must” doesn't work, “what if” always does.",
+        "to": "Make them curious. “We must” doesn't work, “what if” always does.",
         "msg": "Friday experiment: a dinner that starts with dessert."
       },
       "pisces": {
@@ -21896,6 +21995,20 @@
       "Mars": "Mars",
       "Jupiter": "Jupiter",
       "Saturn": "Saturn"
+    },
+    "three": {
+      "t": "The third voice: the Moon",
+      "x": "The Sun wants, the Ascendant introduces itself, the Moon feels. Choose the Moon and read the three voices together: there are 1728 portraits.",
+      "pick": "Choose the Moon",
+      "of": "With the Moon in {moon}",
+      "yours": "This one is yours",
+      "night": "What calms you",
+      "hidden": "What lies underneath",
+      "sun": "Sun ({sun}) and Moon ({moon})",
+      "asc": "Ascendant ({asc}) and Moon ({moon})",
+      "odd": "Who plays differently",
+      "mode": "The rhythm",
+      "wear": "How to dress the three voices"
     }
   },
   "Crumbs": {
@@ -22805,6 +22918,17 @@
         "mars": "When anger comes: {x}",
         "moon": "When there is a storm inside: {x}",
         "door": "When you walk in: {x}"
+      },
+      "three": {
+        "t": "Three voices together",
+        "x": "Sun, Moon and Ascendant read at once.",
+        "mix": "Together",
+        "sun": "Sun and Moon",
+        "asc": "Moon and Ascendant",
+        "odd": "Who plays differently",
+        "mode": "The rhythm",
+        "style": "Against the skin",
+        "wear": "On top and underneath"
       }
     }
   },
@@ -23042,6 +23166,801 @@
         "head": "Head and detail",
         "guest": "When you are a guest",
         "after": "The day after"
+      }
+    }
+  },
+  "HomeNumber": {
+    "metaTitle": "The number of your home: building, flat and how to furnish it",
+    "metaDescription": "Write the building and flat number: the energy of your home, who feels well there, how to furnish it and what to put by the entrance.",
+    "title": "The number of your home",
+    "lead": "The building says how you arrive, the flat says how you live. Write them and see what the rooms are asking for.",
+    "b": "Building number",
+    "bPh": "e.g. 14 or 12A",
+    "f": "Flat, if there is one",
+    "fPh": "e.g. 7",
+    "go": "Read the home",
+    "bad": "Write at least one number: letters are fine too, like 12A.",
+    "whichB": "The building",
+    "whichF": "Your flat",
+    "whichOne": "The home",
+    "how": "{sum}. Letters count by the alphabet: A is 1, B is 2.",
+    "tab": "What do you want to read",
+    "mood": "What the air is like",
+    "good": "Who feels well here",
+    "hard": "Where it stumbles",
+    "room": "How to furnish it",
+    "door": "By the entrance",
+    "closet": "The wardrobe of this home",
+    "colours": "Its colours",
+    "master": "Before it is reduced it is {n}, a double number: everything you read here plays at a higher volume.",
+    "two": "Outside and inside",
+    "twoSame": "The building and your flat have the same number. What starts in the street goes on in the living room: handy, but one room should be different from the rest.",
+    "twoCrew": "They get along. You turn the key and change rhythm without effort.",
+    "twoFar": "Outside and inside want different things. Make a real entrance, with its own light: that is where you change step.",
+    "you": "You and this home",
+    "youN": "Your life path number is {n}.",
+    "youSame": "It is the same as the home: it resembles you in everything, faults included. Add something of the opposite number, a colour or a habit.",
+    "youCrew": "It is of the same family: you rest quickly here and others find you easier.",
+    "youFar": "It is of another family: the home teaches you what you wouldn't look for by yourself. Keep a corner that is only yours.",
+    "youAsk": "Add your date of birth and see how you get on together.",
+    "youGo": "Add the date",
+    "fix": "What if you don't like the number?",
+    "fixX": "An old habit: write a small number on the inside of the door. It adds to the one already there, and the home changes tone only for those who live in it.",
+    "fixT": "I'd like the home of number",
+    "fixR": "Write a {n} behind the door: {a} + {n} becomes {z}.",
+    "fixNo": "It already is: nothing to write.",
+    "share": "Send this home",
+    "note": "This is a game with numbers, not a survey: have cracks, damp and the contract checked by someone who knows.",
+    "n": {
+      "1": {
+        "n": "The house of the first step",
+        "m": "Here people decide fast and begin often. It is a home that pushes you out, towards work and plans.",
+        "g": "Anyone living alone, opening a business, or starting again after an ending.",
+        "h": "Two people may pull the blanket: each needs a corner with a door that shuts.",
+        "r": "Few pieces and one that matters. A single well-placed armchair beats a full lounge.",
+        "d": "By the entrance, a full-length mirror: you leave knowing who you are today.",
+        "c": "Hang at the front the piece you start important days with."
+      },
+      "2": {
+        "n": "The house for two",
+        "m": "Soft, quiet, attentive. Things are said in a low voice here and usually get solved.",
+        "g": "Couples, friends sharing the rent, people who work with people and want peace at night.",
+        "h": "Everything carries: a bad mood stays in the rooms for days. Open the windows and talk early.",
+        "r": "Things in pairs: two lamps, two chairs, two matching mugs. Light curtains, no sharp corners.",
+        "d": "By the entrance, a place for the shoes of whoever comes to see you.",
+        "c": "Leave half the rail empty, even if nobody needs it now."
+      },
+      "3": {
+        "n": "The house of voices",
+        "m": "People laugh here, cook for too many and talk from one room to the next. The phone always rings at dinner.",
+        "g": "Those who create, teach, love company. Children are very happy here.",
+        "h": "Mess grows by itself and so do expenses. One big basket per room saves the week.",
+        "r": "A table that extends, colour on one wall, photos hung without much symmetry.",
+        "d": "By the entrance, something that makes you smile: a drawing, an odd hat, a crooked plant.",
+        "c": "Keep colours together: here a wardrobe sorted by shade gets used more."
+      },
+      "4": {
+        "n": "The house that holds",
+        "m": "Solid, on time, a little strict. Habits take root here and the sums add up.",
+        "g": "Those who want to buy, who study, families, anyone putting life in order after a rough patch.",
+        "h": "It gets easy to work all the time. Pick one room the computer never enters.",
+        "r": "Real wood, made-to-measure shelves, a heavy table. Better to mend than to replace.",
+        "d": "By the entrance, a hook for each thing: keys, bag, coat. And use them.",
+        "c": "Four categories, four spaces. What doesn't fit is too much."
+      },
+      "5": {
+        "n": "The house with a suitcase",
+        "m": "Air, passage, novelty. A piece of furniture moves every month and nobody eats at the same time.",
+        "g": "Those who travel, change jobs, write, host friends from far away.",
+        "h": "Resting is hard. Keep the bedroom dark, empty and phone-free.",
+        "r": "Light furniture, on wheels if you can. A map, a rug from far away, books in piles.",
+        "d": "By the entrance, a bag already packed: half of the good days start like that.",
+        "c": "Keep one row for the season and put the rest away: you get bored fast."
+      },
+      "6": {
+        "n": "The house that welcomes",
+        "m": "Six is the number of Venus: people feel well here, eat well, and someone always asks if you are cold.",
+        "g": "Families, those who care for others, anyone who loves decorating. One of the easiest homes to stay in.",
+        "h": "You end up looking after everybody. Choose one evening a week when the kitchen is closed.",
+        "r": "Real flowers, fabrics to touch, a low light in every corner. One beautiful useless thing on each shelf.",
+        "d": "By the entrance, always the same scent: in ten years it will be your memory of this place.",
+        "c": "A lined drawer for silk and cashmere: they deserve it, and you'll enjoy opening it."
+      },
+      "7": {
+        "n": "The house of silence",
+        "m": "A place to think. Noise stays outside the door and after a while even guests speak softly.",
+        "g": "Those who study, write, heal, anyone who had a crowded life and has had enough.",
+        "h": "You can cut yourself off without noticing. Invite someone once a week, even just for tea.",
+        "r": "A bookcase, a chair by the window, dark wood or stone. Fewer objects, chosen slowly.",
+        "d": "By the entrance, a tray where the phone stays.",
+        "c": "Few pieces and excellent ones. Here a full wardrobe disturbs your sleep."
+      },
+      "8": {
+        "n": "The house that counts",
+        "m": "Money comes in, goes out and is spoken of aloud. It is a home that asks how far you've got.",
+        "g": "Those who lead, negotiate, renovate to sell, or want to grow without being ashamed of it.",
+        "h": "Work is always the subject. One rule: no accounts after dinner.",
+        "r": "One real antique, metal, dark velvet, a door that shuts well. Small things disappear here.",
+        "d": "By the entrance, a strong light and a healthy plant: whoever comes in understands at once.",
+        "c": "The best coat in sight. Invest in hangers, it shows."
+      },
+      "9": {
+        "n": "The house for everyone",
+        "m": "Door open, keys with the neighbour, someone asleep on the sofa. Stories pass through here and go on.",
+        "g": "Those who travel in their mind, who help, who live between languages, who close a chapter and do it well.",
+        "h": "Other people's things pile up. Twice a year, one day to return and give away.",
+        "r": "Objects that come from someone: a grandmother's chair, a friend's painting, cloth from other countries.",
+        "d": "By the entrance, a bowl with things to give away: it empties by itself.",
+        "c": "For every piece that comes in, one goes out. Here it really works, and makes someone else happy."
+      }
+    }
+  },
+  "FamilyMatrix": {
+    "metaTitle": "The family matrix: who gives and who receives, up to six people",
+    "metaDescription": "Put up to six dates of birth together: the Destiny Matrix shows who gives, who receives, what you are all looking for and the card of your family.",
+    "title": "Who gives and who receives",
+    "lead": "Up to six people around the same table. Everyone has energies to spare and others that are missing: here you see who they come from.",
+    "you": "You",
+    "name": "Name",
+    "namePh": "e.g. Aunt Ada",
+    "date": "Date of birth",
+    "add": "Add",
+    "full": "There are already six of you at the table.",
+    "bad": "A date of birth is needed.",
+    "remove": "Remove {name}",
+    "here": "Names and dates stay on this phone: we don't send them to anyone.",
+    "clear": "Clear the table",
+    "clearSure": "Touch again to clear",
+    "start": "Put in the first date to begin. Even one person has a lot to read here.",
+    "wheel": "Your table",
+    "wheelHint": "Touch a person to follow their threads.",
+    "gives": "What {name} gives",
+    "gets": "What {name} receives",
+    "to": "to {name}",
+    "via": "from {name}",
+    "nobody": "No threads on this side: the energies here are alike.",
+    "self": "{name}, alone",
+    "selfPlenty": "Enough for two",
+    "selfMiss": "Asked of others",
+    "selfPlentyX": "These energies come back several times in the matrix: this is what gets given away without noticing.",
+    "selfMissX": "These appear at no point: they are recognised in others, often in the person one marries or the one hard to stand.",
+    "sides": "Which branch it comes from",
+    "father": "From the father's branch",
+    "mother": "From the mother's branch",
+    "sideF": "The father's branch comes back more in the rest of the matrix: {n} times against {m}.",
+    "sideM": "The mother's branch comes back more in the rest of the matrix: {n} times against {m}.",
+    "sideE": "The two branches weigh the same: {n} times each.",
+    "all": "All together",
+    "houseCard": "The card of your family",
+    "same": "You are alike in this",
+    "sameNo": "There is no energy you all have: the table argues, and nobody gets bored.",
+    "none": "None of you has it",
+    "noneX": "This is what the family looks for outside: a friend, a job, a new mother-in-law.",
+    "noneNo": "Between you there is everything. Rare.",
+    "most": "Who gives most: {name}",
+    "least": "Who receives most: {name}",
+    "even": "The sum is even: what goes out comes back.",
+    "how": "How to read it",
+    "howX": "We count the 18 points of each person's matrix. If an energy comes back at least twice, that person has it to give; if it is missing altogether, it comes from whoever has it. The thread is thicker when more energies pass through.",
+    "share": "Send this page",
+    "matrix": "Open the full matrix",
+    "card": "Card {n}: {name}",
+    "e": {
+      "1": {
+        "b": "Gets things going: one phone call and it starts.",
+        "s": "Looks for someone to make the first move."
+      },
+      "2": {
+        "b": "Listens and keeps everyone's secrets.",
+        "s": "Looks for someone to tell things quietly."
+      },
+      "3": {
+        "b": "Feeds: the table, the plants, the people.",
+        "s": "Looks for tenderness and a warm plate already waiting."
+      },
+      "4": {
+        "b": "Gives rules, a roof and the date the bills are due.",
+        "s": "Looks for someone who will decide, for once."
+      },
+      "5": {
+        "b": "Tells where you come from and why it is done this way.",
+        "s": "Looks for advice that has already lived."
+      },
+      "6": {
+        "b": "Brings beauty and makes peace between those who argued.",
+        "s": "Looks to be a choice, not a habit."
+      },
+      "7": {
+        "b": "Pushes: let's leave, try, win.",
+        "s": "Looks for a goal, and someone who keeps up."
+      },
+      "8": {
+        "b": "Tells the truth and cuts the cake in equal parts.",
+        "s": "Looks for fairness: that someone sees how it went."
+      },
+      "9": {
+        "b": "Gives silence, and the right answer three days later.",
+        "s": "Looks for a room where nobody knocks."
+      },
+      "10": {
+        "b": "Brings luck, invitations and changes of plan.",
+        "s": "Looks for a chance, and the nerve to take it."
+      },
+      "11": {
+        "b": "Holds when others give way, without raising the voice.",
+        "s": "Looks for a broad shoulder."
+      },
+      "12": {
+        "b": "Sees it from the other side and forgives first.",
+        "s": "Looks for someone who understands without explanations."
+      },
+      "13": {
+        "b": "Closes finished stories and clears the cellar.",
+        "s": "Looks for permission to change."
+      },
+      "14": {
+        "b": "Brings calm and a little water in the wine.",
+        "s": "Looks for a rhythm that doesn't change every day."
+      },
+      "15": {
+        "b": "Brings appetite, money and a cheeky laugh.",
+        "s": "Looks for desire, and nobody who is shocked."
+      },
+      "16": {
+        "b": "Says what nobody says, and then everyone breathes.",
+        "s": "Looks for a jolt that sets everything moving."
+      },
+      "17": {
+        "b": "Gives hope and sees talent before the others.",
+        "s": "Looks for someone who believes in those dreams."
+      },
+      "18": {
+        "b": "Brings imagination, bedtime stories and a good nose.",
+        "s": "Looks for someone to turn a light on when it is scary."
+      },
+      "19": {
+        "b": "Warms the room just by coming in.",
+        "s": "Looks for applause, and a place in the sun."
+      },
+      "20": {
+        "b": "Keeps the family together, near and far.",
+        "s": "Looks for roots, and a phone call on Sunday."
+      },
+      "21": {
+        "b": "Opens the door to the world: languages, trips, new friends.",
+        "s": "Looks for wide air, beyond the neighbourhood."
+      },
+      "22": {
+        "b": "Brings lightness and a road nobody had seen.",
+        "s": "Looks for freedom without having to ask."
+      }
+    },
+    "side0": "The two branches weigh the same: none of these energies comes back anywhere else in the matrix."
+  },
+  "ImageSpread": {
+    "metaTitle": "A spread by pictures: choose the cards with your eyes",
+    "metaDescription": "Twelve cards face up, without names. Choose the one you'd walk into, the one that bothers you and the one you'd hang at home.",
+    "title": "Choose with your eyes",
+    "lead": "The cards are already face up and won't tell you their names. Look, choose three, and only then read.",
+    "q": "What is on your mind, if you feel like writing it",
+    "qPh": "e.g. the new job",
+    "start": "Turn the cards",
+    "s1": "Which picture would you walk into?",
+    "s2": "Which one bothers you?",
+    "s3": "Which one would you hang at home?",
+    "step": "{n} of 3",
+    "other": "Twelve others",
+    "undo": "Go back",
+    "pick": "Picture {n}",
+    "r": "What you chose",
+    "r1": "Where you'd like to be",
+    "r2": "What you avoid",
+    "r3": "What you want",
+    "look": "What did you look at first?",
+    "l": {
+      "who": "A person",
+      "thing": "An object",
+      "colour": "The colour",
+      "back": "The background"
+    },
+    "lx": {
+      "who": "This matter has a name and a surname. Talk to them before deciding.",
+      "thing": "You are looking for something practical: a document, a sum, an address. Start there.",
+      "colour": "You are deciding with your gut, and this time you can trust it. Wear that colour tomorrow.",
+      "back": "You look at the context, the moment, other people. Maybe the problem isn't you: it's the place."
+    },
+    "thread": "A thread between the three",
+    "threadLow": "They are all from the first half of the deck: they speak of things to build, not to understand.",
+    "threadHigh": "They are all from the second half: the matter began long ago, now it's about ending it well.",
+    "threadMix": "The cards you took are far apart: you are holding two stories together. Try taking them one at a time.",
+    "again": "Again, with other pictures",
+    "note": "There is no right choice: the picture is the same for everyone, what you see in it isn't.",
+    "open": "Open the card",
+    "c": {
+      "1": {
+        "w": "You want to do something with your hands, today.",
+        "n": "Someone who talks well and finishes little annoys you. Or a promise of yours that has been standing still.",
+        "h": "You want to feel able: start with one small thing, done by tonight."
+      },
+      "2": {
+        "w": "You need silence, and someone who asks no questions.",
+        "n": "There is something you already know and pretend not to.",
+        "h": "You want to trust your instinct without asking everyone's opinion."
+      },
+      "3": {
+        "w": "You need good things: time, food, a blanket.",
+        "n": "You give a lot and little comes back: the picture reminds you.",
+        "h": "You want to watch something of yours grow, slowly."
+      },
+      "4": {
+        "w": "You are looking for a wall to lean on, or someone to decide.",
+        "n": "A boss, a father, a rule: some command is too tight on you.",
+        "h": "You want order, and a home that holds in the bad months too."
+      },
+      "5": {
+        "w": "Advice from someone who has been through it would do you good.",
+        "n": "A «we've always done it this way» weighs on you.",
+        "h": "You want something to believe in, and a gesture to repeat every week."
+      },
+      "6": {
+        "w": "You want closeness, or a choice said aloud.",
+        "n": "There is a decision you put off because it takes something away.",
+        "h": "You want love that shows in everyday things."
+      },
+      "7": {
+        "w": "You need to leave, even just to take a train.",
+        "n": "You are running after someone else's goal.",
+        "h": "You want to win once, and you want people to know."
+      },
+      "8": {
+        "w": "You are looking for a clear answer, yes or no.",
+        "n": "A wrong has not been recognised, yours or towards you.",
+        "h": "You want even accounts, with money and with people."
+      },
+      "9": {
+        "w": "You need to be on your own without explaining.",
+        "n": "Loneliness frightens you, or that of someone you care about.",
+        "h": "You want fewer voices and one thought taken to the end."
+      },
+      "10": {
+        "w": "You are waiting for a turn of luck, and you are nearly there.",
+        "n": "Not knowing how it will go is tiring you.",
+        "h": "You want a surprise that doesn't depend on you."
+      },
+      "11": {
+        "w": "You need the strength that doesn't raise its voice.",
+        "n": "You are holding back something that bites.",
+        "h": "You want to stay kind without being walked over."
+      },
+      "12": {
+        "w": "You need a real pause, with no results.",
+        "n": "Time feels stuck, and it gets on your nerves.",
+        "h": "You want to look at the matter from a place nobody has tried."
+      },
+      "13": {
+        "w": "You are one step from closing it, and you know.",
+        "n": "You fear losing something that has already gone.",
+        "h": "You want space: wardrobes, diary, heart."
+      },
+      "14": {
+        "w": "You are looking for a middle way, and some sleep.",
+        "n": "People who never take sides irritate you. Lately, maybe, that is you.",
+        "h": "You want days that look alike, and that you like."
+      },
+      "15": {
+        "w": "You want something you wouldn't mention at lunch.",
+        "n": "There is a habit that is more in charge than you are.",
+        "h": "You want to desire without saying sorry."
+      },
+      "16": {
+        "w": "You'd rather it fell, so at least it's over.",
+        "n": "You feel some news coming and prefer not to look.",
+        "h": "You want something true, even awkward, in place of something pretty and fake."
+      },
+      "17": {
+        "w": "You need a good reason to hope.",
+        "n": "You put a dream away and it hurts to see it.",
+        "h": "You want someone to notice what you can do."
+      },
+      "18": {
+        "w": "You need to sleep, dream, not understand at once.",
+        "n": "Something doesn't add up, and nobody mentions it.",
+        "h": "You want more mystery and fewer explanations."
+      },
+      "19": {
+        "w": "You want light, friends, a day without plans.",
+        "n": "Other people's cheerfulness is heavy today.",
+        "h": "You want to be happy in a simple way, that's all."
+      },
+      "20": {
+        "w": "You are waiting for a call, or it's you who has to make it.",
+        "n": "A judgement has stuck to you, perhaps from family.",
+        "h": "You want to start again without erasing who you are."
+      },
+      "21": {
+        "w": "You need a horizon: a new city, another language.",
+        "n": "Something is finished and you haven't celebrated it yet.",
+        "h": "You want to feel in your place, whatever the place."
+      },
+      "22": {
+        "w": "You want to go without quite knowing where.",
+        "n": "You are afraid of looking naive.",
+        "h": "You want lightness, and empty pockets."
+      }
+    }
+  },
+  "AnswerDeck": {
+    "metaTitle": "My deck of answers: you write the cards",
+    "metaDescription": "Write your own answers, shuffle and draw. A deck of your own for doubts, clothes and crooked days.",
+    "title": "My deck of answers",
+    "lead": "You write the answers, on a good day. Then you draw them when you need one.",
+    "ask": "Your question, if you like",
+    "askPh": "e.g. do I go or stay home?",
+    "draw": "Shuffle and draw",
+    "again": "Draw again",
+    "need": "At least three cards are needed to shuffle.",
+    "youAsked": "You asked",
+    "write": "Write a card",
+    "writePh": "e.g. Call your sister.",
+    "add": "Put in the deck",
+    "left": "{n} characters",
+    "dup": "This answer is already there.",
+    "sets": "Or start with twelve already written",
+    "setAdd": "Add",
+    "setIn": "In the deck",
+    "mine": "Your cards",
+    "count": "{n, plural, one {# card} other {# cards}}",
+    "edit": "Change",
+    "save": "Save",
+    "cancel": "Cancel",
+    "remove": "Remove",
+    "empty": "The deck is empty. Write the first card, or take one of the three collections.",
+    "back": "The back",
+    "backs": {
+      "plum": "Plum",
+      "night": "Night",
+      "gold": "Gold",
+      "rose": "Rose"
+    },
+    "full": "The deck already has 120 cards: remove one to add another.",
+    "tip": "A trick: ask three people you love for one sentence each and put them in unsigned.",
+    "set": {
+      "wear": {
+        "n": "What do I put on",
+        "1": "What you've been saving for an occasion.",
+        "2": "Comfortable shoes. The rest will adapt.",
+        "3": "A colour you usually leave to others.",
+        "4": "All black and one jewel only.",
+        "5": "The good coat, even to buy bread.",
+        "6": "Something that already has a story.",
+        "7": "The thing people always ask you about.",
+        "8": "One thing fewer than you have on.",
+        "9": "The ironed shirt. It changes the day.",
+        "10": "What you'd wear if nobody was looking.",
+        "11": "The piece you haven't worn yet this year.",
+        "12": "Stay as you are."
+      },
+      "doubt": {
+        "n": "When I'm in doubt",
+        "1": "Sleep on it. Tomorrow is closer than it looks.",
+        "2": "Yes, but ask the price first.",
+        "3": "No, and no need to explain.",
+        "4": "Call, don't write.",
+        "5": "Wait three days.",
+        "6": "If you'd advise it to someone you love, do it.",
+        "7": "Start with the boring part.",
+        "8": "You've already decided. You only need to say it.",
+        "9": "Ask someone with nothing to gain.",
+        "10": "Take one thing away, then look again.",
+        "11": "Not today.",
+        "12": "Keep it simple."
+      },
+      "brave": {
+        "n": "A little courage",
+        "1": "Worse has already happened, and here you are.",
+        "2": "The first sentence is the hardest.",
+        "3": "Nobody is watching you as much as you think.",
+        "4": "Go, even with shaking hands.",
+        "5": "Those who love you stay.",
+        "6": "Do the ugly draft, then the good one.",
+        "7": "You've done bigger things with less.",
+        "8": "Ask for more.",
+        "9": "You can change your mind.",
+        "10": "Breathe, then open the door.",
+        "11": "One day at a time is enough.",
+        "12": "It's worth it even if it doesn't work."
+      }
+    }
+  },
+  "ReadLevel": {
+    "label": "How much do you want to read",
+    "short": "In short",
+    "mid": "Normal",
+    "full": "Everything",
+    "shortX": "Long texts stop at three lines. Touch them to open.",
+    "midX": "The pages as they are, with drawers to open.",
+    "fullX": "Every drawer already open: for reading it all, or printing.",
+    "easy": "Easy reading",
+    "easyOff": "Easy reading is on: touch to go back",
+    "easyX": "Large letters, short texts, no movement.",
+    "more": "Touch to read it all"
+  },
+  "Sentence": {
+    "label": "What are you looking for? Write it the way you'd say it",
+    "ph": "green dress for a dinner, size 38",
+    "clear": "Clear",
+    "got": "What we understood",
+    "drop": "Remove: {v}",
+    "size": "Size {v}",
+    "max": "Up to {v}",
+    "min": "From {v}",
+    "sale": "On sale",
+    "fresh": "Just in",
+    "near": "No piece has all of it. These come closest.",
+    "nothing": "There is nothing like it for now. Take away a word, or come back in a few days: every piece arrives only once.",
+    "inShop": "Search the shop: «{q}»",
+    "try": {
+      "a": "wool coat under 900 zł",
+      "b": "something black for a party",
+      "c": "silk size S"
+    },
+    "occ": {
+      "office": "Office",
+      "dinner": "Dinner",
+      "wedding": "Wedding",
+      "party": "Party",
+      "travel": "Travel",
+      "weekend": "Weekend",
+      "home": "Home"
+    },
+    "kind": {
+      "dresses": "Dresses",
+      "coats": "Coats",
+      "tailoring": "Jackets",
+      "tops": "Tops and shirts",
+      "knitwear": "Knitwear",
+      "skirts": "Skirts",
+      "trousers": "Trousers",
+      "shoes": "Shoes",
+      "bags": "Bags",
+      "jewellery": "Jewellery",
+      "accessories": "Accessories"
+    },
+    "fabric": {
+      "silk": "Silk",
+      "wool": "Wool",
+      "cashmere": "Cashmere",
+      "linen": "Linen",
+      "cotton": "Cotton",
+      "velvet": "Velvet",
+      "leather": "Leather",
+      "lace": "Lace",
+      "denim": "Denim"
+    }
+  },
+  "Manifest": {
+    "metaTitle": "The manifesto",
+    "metaDescription": "Why clothes with a past and Venus go together: seven sentences from House of Venus, Warsaw.",
+    "title": "Beautiful clothes have more than one life.",
+    "lead": "Taste stays the same: yours. That is where House of Venus comes from.",
+    "a": {
+      "t": "A garment doesn't end with the first person who bought it.",
+      "x": "A well-sewn jacket can last thirty years. Whoever chose it often wears it for two winters. We care about all the time that is left."
+    },
+    "b": {
+      "t": "Venus already knows what you like.",
+      "x": "In the sky of your birth she stands in one sign, and there she stays. She speaks of fabrics, colours, lines: of what your hand reaches for before you think. Fashion changes every six months. She doesn't."
+    },
+    "c": {
+      "t": "People who know their taste buy less.",
+      "x": "And choose better. A vintage piece asks you in earnest: there is only one, it doesn't come in ten sizes, it won't be back next week. Either it's the one, or you leave it for somebody else."
+    },
+    "d": {
+      "t": "The stars suggest. You decide.",
+      "x": "If Venus in Taurus says velvet and you love linen, linen is right. Astrology opens a door; you furnish the room as you please."
+    },
+    "e": {
+      "t": "Flaws are told first.",
+      "x": "A pulled thread, a replaced button, a mark on the lining: we photograph them and write them down. A dress that has lived has a story, and a story is told whole."
+    },
+    "f": {
+      "t": "Every piece passes through here only once.",
+      "x": "When it leaves, it stays in the Archive with its name and its pictures. We like to think that one day somebody will come looking for where it went."
+    },
+    "g": {
+      "t": "A wardrobe breathes when something goes out.",
+      "x": "For each piece that comes in, let go of one you no longer wear: to a friend, to someone who needs it, or to us. That one has another life ahead too."
+    },
+    "end": "And if in ten years you pass it on to someone else, we will have done our job well.",
+    "sign": "House of Venus, Warsaw",
+    "shop": "See the pieces",
+    "venus": "Find your Venus",
+    "print": "Print",
+    "link": "Read the manifesto"
+  },
+  "PageNote": {
+    "title": "Your note",
+    "label": "Private note",
+    "write": "Write a note for yourself",
+    "only": "Only you can read it, and it is here every time you come back.",
+    "ph": "What do you want to remember?",
+    "save": "Keep the note",
+    "cancel": "Cancel",
+    "edit": "Change",
+    "remove": "Delete",
+    "all": "All your notes",
+    "bad": "We could not save it. Try again in a moment."
+  },
+  "HoldMenu": {
+    "thing": "This page",
+    "open": "Open",
+    "save": "Save",
+    "saved": "Saved: touch to remove",
+    "send": "Send it to someone",
+    "copied": "Link copied",
+    "note": "Write a note for yourself",
+    "noteEdit": "Your note",
+    "close": "Close"
+  },
+  "SimilarPage": {
+    "pageTitle": "We'll tell you",
+    "pageLead": "Just this one click.",
+    "confirm": "Yes, tell me",
+    "confirmed": "Done. We write once, when something similar arrives: {title}.",
+    "stopTitle": "Delete your address?",
+    "stopLead": "We will not write about this again, and the address leaves our list.",
+    "stop": "Delete my address",
+    "stopped": "Deleted. We will not write.",
+    "gone": "This link no longer works: the request has expired or the address is already deleted.",
+    "change": "I don't want this letter any more",
+    "shop": "See the shop"
+  },
+  "CareSheet": {
+    "title": "Care included",
+    "open": "How to look after it",
+    "keep": "After delivery the piece goes into your wardrobe in the account, with these notes.",
+    "all": "All the fabrics",
+    "stains": "A stain? First aid"
+  },
+  "Voucher": {
+    "metaTitle": "A gift voucher with a tarot card",
+    "title": "A voucher with a card for someone",
+    "lead": "Choose the card that suits them, and the amount. They receive a ticket with the card, its sentence and your words.",
+    "chooseCard": "Which card?",
+    "chooseAmount": "How much?",
+    "other": "Another amount",
+    "amount": "Amount in złoty (from 50)",
+    "to": "For whom",
+    "from": "From whom",
+    "message": "Your words",
+    "messagePh": "For example: All my best, choose something that makes you happy.",
+    "ask": "Ask for the voucher",
+    "signIn": "Sign in and ask for the voucher",
+    "how": "You send a request, you do not pay now. House of Venus answers here with how to pay, then you receive the finished ticket with its code.",
+    "sent": "Sent. The answer will appear here, and in your notifications.",
+    "mine": "Your vouchers",
+    "preview": "This is how the ticket will look. The code appears when the voucher is ready.",
+    "cards": "Meet the cards",
+    "link": "Make a voucher with a tarot card",
+    "linkLead": "A card, an amount, your words: a ticket to print or to send.",
+    "c1": "You have all you need. Begin.",
+    "c2": "Choose what the quiet tells you.",
+    "c3": "For someone who makes everything bloom.",
+    "c4": "Something solid, made to last.",
+    "c5": "A small tradition that starts today.",
+    "c6": "Choose with your heart, not from a list.",
+    "c7": "Take it and go where you like.",
+    "c8": "For the gentle strength you carry.",
+    "c9": "Time that is only yours.",
+    "c10": "May luck smile on you today.",
+    "c11": "You deserve it. Simply.",
+    "c12": "Stop, and look at it another way.",
+    "c13": "The old goes, the wardrobe makes room.",
+    "c14": "A little of this, a little of that, just right.",
+    "c15": "A temptation you may say yes to.",
+    "c16": "Time for something completely different.",
+    "c17": "For someone who gives hope.",
+    "c18": "Follow what you dream of.",
+    "c19": "A day full of light, to wear.",
+    "c20": "Listen to what is calling you.",
+    "c21": "The whole world, in one present.",
+    "c22": "To a new beginning, with no plan."
+  },
+  "Showcase": {
+    "title": "The showcase opens soon",
+    "lead": "{n, plural, one {# new piece comes} other {# new pieces come}} out at the same moment: {when}. There is one of each.",
+    "now": "The showcase is open",
+    "nowLead": "The new pieces are below. There is one of each."
+  },
+  "Privacy": {
+    "title": "My privacy",
+    "lead": "Everything House of Venus keeps about you, one group at a time. You can download it and, where possible, delete it.",
+    "link": "See what we know about you, one group at a time",
+    "policy": "Privacy policy",
+    "count": "{n, plural, one {# item} other {# items}}",
+    "none": "nothing",
+    "get": "Download",
+    "open": "Open",
+    "erase": "Delete",
+    "wait": "One moment…",
+    "yes": "Yes, delete",
+    "no": "Cancel",
+    "sure": "Delete {n} items for good?",
+    "sureBin": "Delete {n} items? They stay in the basket for thirty days, then they are gone.",
+    "saved": "The file is in your downloads folder.",
+    "gone": "Deleted.",
+    "goneBin": "Deleted. For thirty days you will find it in the basket.",
+    "bad": "Part of it could not be deleted. Try again in a while.",
+    "g": {
+      "profile": {
+        "n": "Profile",
+        "d": "Name, e-mail, phone, address, language, birth data if you saved them, Salon profile.",
+        "w": "Needed for the account and to ship orders. You change it in the settings; it is deleted together with the account."
+      },
+      "charts": {
+        "n": "Saved birth charts",
+        "d": "Your charts and those of the people you added.",
+        "w": "They only save you from writing date, time and city every time."
+      },
+      "readings": {
+        "n": "Readings and notes",
+        "d": "Saved readings, card diary, notes on the Matrix and on pages, bookmarks of the app.",
+        "w": "Only you read them, except the in-depth readings: people working at House of Venus can see them for the time written in the policy."
+      },
+      "closet": {
+        "n": "Wardrobe",
+        "d": "The pieces you added, with photo, colours and use.",
+        "w": "Needed for the advice on what to wear."
+      },
+      "looks": {
+        "n": "Looks and boards",
+        "d": "The looks you put together or voted for, and your boards.",
+        "w": "Published looks disappear from the site too."
+      },
+      "wishes": {
+        "n": "Wishes",
+        "d": "Favourite pieces, shared lists, alerts for similar pieces, saved bags.",
+        "w": "After deleting, the links of the shared lists stop working."
+      },
+      "salon": {
+        "n": "Salon",
+        "d": "Discussions, replies, posts, reviews and likes.",
+        "w": "Deleting a discussion also removes the replies of others."
+      },
+      "talk": {
+        "n": "Messages and questions",
+        "d": "Messages you wrote, questions about pieces, readers' letters.",
+        "w": "The messages also disappear for the people who received them."
+      },
+      "notices": {
+        "n": "Notices and reminders",
+        "d": "Notifications, the phones and computers that receive them, reminders.",
+        "w": "After deleting, notifications have to be switched on again."
+      },
+      "bin": {
+        "n": "The basket",
+        "d": "What you deleted in the last thirty days.",
+        "w": "It empties by itself."
+      },
+      "reports": {
+        "n": "Reports and ordered readings",
+        "d": "Readings on request, reports, questions and answers, card of the day, courses.",
+        "w": "They are part of what you received: reports are deleted one by one on their page, the rest on request."
+      },
+      "orders": {
+        "n": "Orders, points and vouchers",
+        "d": "Orders, payments in the app, Venus Points, discounts used, returns, gifts, pieces set aside, auctions.",
+        "w": "The law requires purchase documents to be kept. The rest is deleted on request."
+      },
+      "asked": {
+        "n": "Requests and consents",
+        "d": "Requests to the shop, contact form messages, requests about your data, cookie choices.",
+        "w": "They prove what you asked for or chose."
+      },
+      "device": {
+        "n": "On this device",
+        "d": "Preferences, birth data, viewed pieces and look of the site remembered by this browser.",
+        "w": "They never leave the device. If you delete them, the site starts as on your first visit."
       }
     }
   }

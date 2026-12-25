@@ -30,19 +30,19 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
   return (
     <div className="space-y-8">
       <header className="text-center">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,8vw,3.6rem)] leading-[0.95]">{t("title")}</h1>
       </header>
       {f.armillary !== false && <div className="mx-auto max-w-[420px]">
         <AppSphere {...lonsNow(now)} at={now.toISOString()} />
-        <p className="mt-1 text-center text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/50 uppercase">{t("sphereHint")}</p>
+        <p className="mt-1 text-center text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/50 uppercase">{t("sphereHint")}</p>
       </div>}
       {settings.features.moon3d !== false && <Moon3D labels={scenes.raw("moon") as never} phases={tas.raw("phases") as string[]} signs={signs} />}
       <MyVenus emblems={imgs.emblems} />
       {pageOn("/hovapp/portrait", f) && <Pillars app cta className="pt-4" />}
       {more && f.popUpBook !== false && <PopUpBook />}
       <section>
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("twelve")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("twelve")}</p>
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
           {SIGNS.map((s, i) => (
             <li key={s} style={{ animation: `hov-app-in .6s ${i * 40}ms backwards` }}>
@@ -51,8 +51,8 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
                   <Image src={imgs.emblems[s]!} alt="" fill sizes="120px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                 </span>
                 <span className="mt-2 block font-display text-base leading-tight">{signs[s]}</span>
-                <span className="block text-[9px] tracking-[0.16em] text-[color:var(--app-ink)]/50 uppercase">{te(ELEMENT_OF[s])}</span>
-                <span className="mt-1 line-clamp-1 text-[10px] text-[color:var(--app-ink)]/60 italic">{tst(`${s}.archetype`)}</span>
+                <span className="block text-[11px] tracking-[0.09em] text-[color:var(--app-ink)]/50 uppercase">{te(ELEMENT_OF[s])}</span>
+                <span className="mt-1 line-clamp-1 text-[11px] text-[color:var(--app-ink)]/60 italic">{tst(`${s}.archetype`)}</span>
               </Link>
             </li>
           ))}

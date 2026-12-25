@@ -109,7 +109,7 @@ export function InstallPrompt() {
             </li>
           </ol>
         )}
-        <button type="button" onClick={() => dismiss(3650)} className="relative mt-4 w-full text-center text-[10px] tracking-[0.2em] text-[#EDE6DA]/40 uppercase underline-offset-4 hover:text-[#EDE6DA]/80 hover:underline">{t("never")}</button>
+        <button type="button" onClick={() => dismiss(3650)} className="relative mt-4 w-full text-center text-[11px] tracking-[0.16em] text-[#EDE6DA]/40 uppercase underline-offset-4 hover:text-[#EDE6DA]/80 hover:underline">{t("never")}</button>
       </div>
     </div>
   );

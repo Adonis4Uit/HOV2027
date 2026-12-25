@@ -38,7 +38,7 @@ export async function SkyToday() {
               <span className="relative h-32 w-32 animate-[hov-float_7s_ease-in-out_infinite] transition-transform duration-700 group-hover:scale-110" style={{ animationDelay: `${i * 0.8}s` }}>
                 {c.img && <Image src={c.img} alt="" fill sizes="128px" className="object-contain drop-shadow-[0_10px_26px_rgba(201,164,106,.35)]" />}
               </span>
-              <p className="mt-6 text-[10px] tracking-[0.28em] text-gold uppercase">{c.kicker}</p>
+              <p className="mt-6 text-[11px] tracking-[0.22em] text-gold uppercase">{c.kicker}</p>
               <p className="mt-2 font-display text-2xl leading-tight">{c.title}</p>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{c.text}</p>
             </Link>

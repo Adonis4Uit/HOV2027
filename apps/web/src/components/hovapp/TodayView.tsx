@@ -80,13 +80,13 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
         <p className="text-[11px] tracking-[0.3em] text-[color:var(--app-ink)]/60 uppercase">{t(`greet.${greet}`)}{name ? `, ${name}` : ""}</p>
         <p className="mt-1 font-display text-3xl">{fmt.dateTime(now, { weekday: "long", day: "numeric", month: "long" })}</p>
         <VenusOrb className="mx-auto my-10 w-36 sm:w-44" />
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("venusNow")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("venusNow")}</p>
         <p className="mt-2 font-display text-4xl leading-none">{ts(sky.venus.sign)} <span className="text-2xl text-[color:var(--app-ink)]/60">{sky.venus.degree}°</span></p>
         {sky.venus.retro && <p className="mt-2 text-xs text-[color:var(--app-rose)]">℞ {t("retro")}</p>}
         {sky.venus.next && days !== null && (
           <p className="mt-3 text-sm text-[color:var(--app-ink)]/70">{t("nextSign", { sign: tin(sky.venus.next.sign), n: days })}</p>
         )}
-        <Link href="/hovapp/venus" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-[10px] tracking-[0.22em] uppercase hover:border-[color:var(--app-gold)]">{t("openVenus")} →</Link>
+        <Link href="/hovapp/venus" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-[11px] tracking-[0.18em] uppercase hover:border-[color:var(--app-gold)]">{t("openVenus")} →</Link>
       </section>
 </>
     ),
@@ -104,7 +104,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
               <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(var(--app-deep)/.15)_0%,rgb(var(--app-deep)/.55)_45%,rgb(var(--app-deep)/.96)_100%)]" />
               {scan && <span aria-hidden className="pointer-events-none absolute inset-x-0 h-16 animate-[hov-scanline_3.2s_ease-in-out_infinite] bg-[linear-gradient(180deg,transparent,rgb(var(--app-halo)/.35)_85%,var(--app-glow))] mix-blend-screen" />}
               <span className="relative flex h-full min-h-[11.5rem] flex-col justify-end p-4">
-                <span className="self-start rounded-full border border-[color:var(--app-gold)]/60 bg-black/30 px-2 py-0.5 text-[8px] tracking-[0.2em] text-[color:var(--app-glow)] uppercase backdrop-blur">{t(`banner.${k}.badge`)}</span>
+                <span className="self-start rounded-full border border-[color:var(--app-gold)]/60 bg-black/30 px-2 py-0.5 text-[10px] tracking-[0.11em] text-[color:var(--app-glow)] uppercase backdrop-blur">{t(`banner.${k}.badge`)}</span>
                 <span className="mt-2 block font-display text-xl leading-[1.05]">{t(`banner.${k}.title`)}</span>
                 <span className="mt-1 block text-[11px] leading-snug text-[color:var(--app-ink)]/70">{t(`banner.${k}.text`)}</span>
               </span>
@@ -121,14 +121,14 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
         <BirthSetup />
       ) : (
         <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("yourSky")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("yourSky")}</p>
           {chart ? (
             <>
               <div className="mt-4 grid grid-cols-3 gap-2">
                 {([["venus", chart.venus], ["sun", chart.sun], ["moon", chart.moon]] as const).map(([k, p]) => (
                   <div key={k} className="rounded-2xl border border-white/10 bg-black/20 p-3 text-center">
                     <Icon name={ZODIAC_ICONS[p.sign]} className="mx-auto h-6 w-6 text-[color:var(--app-glow)]" />
-                    <p className="mt-2 text-[9px] tracking-[0.2em] text-[color:var(--app-ink)]/50 uppercase">{t(`pos.${k}`)}</p>
+                    <p className="mt-2 text-[11px] tracking-[0.11em] text-[color:var(--app-ink)]/50 uppercase">{t(`pos.${k}`)}</p>
                     <p className="truncate font-display text-base leading-tight">{ts(p.sign)}</p>
                   </div>
                 ))}
@@ -136,7 +136,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
               <div className="mt-5 flex items-start gap-4 border-t border-white/10 pt-5">
                 <MoonGlyph angle={sky.moon.angle} className="h-12 w-12 shrink-0" />
                 <div>
-                  <p className="text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/50 uppercase">{ty("moonIn", { sign: tin(sky.moon.sign) })} · {phases[sky.moon.step]}</p>
+                  <p className="text-[11px] tracking-[0.16em] text-[color:var(--app-ink)]/50 uppercase">{ty("moonIn", { sign: tin(sky.moon.sign) })} · {phases[sky.moon.step]}</p>
                   <p className="mt-1 font-display text-xl">{ty(`aspect.${aspect}.title`)}</p>
                   <p className="mt-1 text-sm leading-relaxed text-[color:var(--app-ink)]/70"><Say k={`day.${aspect}`}>{ty(`aspect.${aspect}.text`)}</Say></p>
                 </div>
@@ -149,7 +149,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
             <div className="mt-5 flex items-center gap-4 border-t border-white/10 pt-5">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[color:var(--app-gold)]/60 font-display text-2xl text-[color:var(--app-glow)]">{day}</span>
               <div>
-                <p className="text-[10px] tracking-[0.2em] text-[color:var(--app-ink)]/50 uppercase">{ty("personalDay")}</p>
+                <p className="text-[11px] tracking-[0.16em] text-[color:var(--app-ink)]/50 uppercase">{ty("personalDay")}</p>
                 <p className="font-display text-xl">{ty(`day.${day}`)}</p>
               </div>
             </div>
@@ -163,7 +163,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
       <>
 {/* What to wear */}
       <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("wear")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("wear")}</p>
         <p className="mt-2 font-display text-2xl leading-snug">{tips[sky.moon.step]}</p>
         <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("wearLead", { element: te(ELEMENT_OF[sky.moon.sign]).toLowerCase(), sign: tin(sky.moon.sign) })}</p>
         {myVenus && (
@@ -182,7 +182,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
 {/* Next in the sky */}
       {sky.events.length > 0 && (
         <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("next")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("next")}</p>
           <ul className="mt-4 space-y-3">
             {sky.events.slice(0, 4).map((e) => (
               <li key={`${e.kind}-${e.date}`} className="flex items-center gap-4">
@@ -191,7 +191,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm">{e.kind === "ingress" ? tw("ingress", { body: tb(e.body as "Venus"), sign: tin(e.sign!) }) : `${tw(e.kind as "new")} · ${tw("inSign", { sign: tin(e.sign!) })}`}</span>
-                  <span className="block font-mono text-[10px] text-[color:var(--app-ink)]/50">{fmt.dateTime(new Date(e.date), { weekday: "short", day: "numeric", month: "short" })}</span>
+                  <span className="block font-mono text-[11px] text-[color:var(--app-ink)]/50">{fmt.dateTime(new Date(e.date), { weekday: "short", day: "numeric", month: "short" })}</span>
                 </span>
               </li>
             ))}

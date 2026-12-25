@@ -93,7 +93,7 @@ export function StyleCourse() {
     return (
       <div className="rounded-3xl border border-white/10 p-6 text-center">
         <p className="text-sm opacity-80">{t("signIn")}</p>
-        <Link href={appSignIn("/hovapp/course", "register")} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("signInBtn")}</Link>
+        <Link href={appSignIn("/hovapp/course", "register")} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase">{t("signInBtn")}</Link>
       </div>
     );
   const allRead = lessons.every(([id]) => p.lessons.includes(id));
@@ -103,7 +103,7 @@ export function StyleCourse() {
         <div className="h-2 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-[color:var(--app-gold)] transition-[width] duration-700" style={{ width: `${((p.lessons.length + (p.finished_at ? 1 : 0)) / (lessons.length + 1)) * 100}%` }} /></div>
         <div className="flex justify-center gap-2">
           {(["lessons", "quiz", "cert"] as const).map((m) => (
-            <button key={m} type="button" disabled={(m === "quiz" && !allRead) || (m === "cert" && !p.finished_at)} onClick={() => setMode(m)} className={cn("min-h-10 rounded-full border px-4 text-[10px] tracking-[0.18em] uppercase disabled:opacity-35", mode === m ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/15")}>{t(`tab.${m}`)}</button>
+            <button key={m} type="button" disabled={(m === "quiz" && !allRead) || (m === "cert" && !p.finished_at)} onClick={() => setMode(m)} className={cn("min-h-10 rounded-full border px-4 text-[11px] tracking-[0.14em] uppercase disabled:opacity-35", mode === m ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/15")}>{t(`tab.${m}`)}</button>
           ))}
         </div>
         {mode === "lessons" && (
@@ -118,12 +118,12 @@ export function StyleCourse() {
                   <div className="space-y-3 border-t border-white/10 p-4 text-sm leading-relaxed">
                     {Object.values(l.p).map((x, k) => <p key={k} className="opacity-85">{x}</p>)}
                     <p className="rounded-xl bg-[color:var(--app-gold)]/12 p-3"><b className="font-medium">{t("try")}</b> {l.task}</p>
-                    {!p.lessons.includes(id) && <button type="button" onClick={() => { done(id); setOpen(lessons[i + 1]?.[0] ?? null); }} className="flex min-h-11 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("done")}</button>}
+                    {!p.lessons.includes(id) && <button type="button" onClick={() => { done(id); setOpen(lessons[i + 1]?.[0] ?? null); }} className="flex min-h-11 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase">{t("done")}</button>}
                   </div>
                 )}
               </li>
             ))}
-            {allRead && <li><button type="button" onClick={() => setMode("quiz")} className="flex min-h-12 w-full items-center justify-center rounded-2xl border border-[color:var(--app-gold)] px-5 text-[10px] tracking-[0.2em] uppercase">{t("toQuiz")}</button></li>}
+            {allRead && <li><button type="button" onClick={() => setMode("quiz")} className="flex min-h-12 w-full items-center justify-center rounded-2xl border border-[color:var(--app-gold)] px-5 text-[11px] tracking-[0.16em] uppercase">{t("toQuiz")}</button></li>}
           </ol>
         )}
         {mode === "quiz" && (
@@ -139,20 +139,20 @@ export function StyleCourse() {
               </fieldset>
             ))}
             {p.quiz !== null && !p.finished_at && <p className="text-center text-sm opacity-80">{t("retry", { score: p.quiz, total: quiz.length, pass })}</p>}
-            <button type="button" disabled={answers.filter((x) => x !== undefined).length < quiz.length} onClick={submit} className="flex min-h-12 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase disabled:opacity-40">{t("check")}</button>
+            <button type="button" disabled={answers.filter((x) => x !== undefined).length < quiz.length} onClick={submit} className="flex min-h-12 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase disabled:opacity-40">{t("check")}</button>
           </div>
         )}
         {mode === "cert" && p.finished_at && (
           <div className="space-y-4">
             <div className="relative overflow-hidden rounded-3xl border-2 border-[color:var(--app-gold)] bg-[linear-gradient(135deg,#160910,#2A0B1D)] p-8 text-center text-[#F3ECE0]">
-              <p className="text-[10px] tracking-[0.34em] text-[#C9A46A] uppercase">House of Venus</p>
+              <p className="text-[11px] tracking-[0.27em] text-[#C9A46A] uppercase">House of Venus</p>
               <p className="mt-3 font-display text-5xl text-[#C9A46A]">♀</p>
               <p className="mt-3 font-display text-xl italic">{t("certTitle")}</p>
               <p className="mt-4 font-display text-4xl leading-tight">{name}</p>
               <p className="mt-3 text-sm opacity-80">{t("certText")}</p>
               <p className="mt-5 text-xs text-[#C9A46A]">{new Date(p.finished_at).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })} · {t("certScore")} {p.quiz}/{quiz.length}</p>
             </div>
-            <button type="button" onClick={download} className="flex min-h-12 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("download")}</button>
+            <button type="button" onClick={download} className="flex min-h-12 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase">{t("download")}</button>
           </div>
         )}
       </div>

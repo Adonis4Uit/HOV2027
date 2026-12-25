@@ -30,10 +30,10 @@ export async function LabStrip({ className, more = true }: { className?: string;
     <section className={cn("relative", className)}>
       <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-6 hov-x">
         <div>
-          <p className="text-[10px] tracking-[0.34em] text-gold uppercase">{tl("kicker")}</p>
+          <p className="text-[11px] tracking-[0.27em] text-gold uppercase">{tl("kicker")}</p>
           <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.4rem)] leading-[0.98]">{tl("title")}</h2>
         </div>
-        {more && <Link href="/extra" className="hidden shrink-0 items-center gap-2 border-b border-current pb-1 text-[10px] tracking-[0.24em] uppercase hover:text-gold sm:inline-flex">{tl("open")} <Icon name="arrow" className="h-3.5 w-3.5" /></Link>}
+        {more && <Link href="/extra" className="hidden shrink-0 items-center gap-2 border-b border-current pb-1 text-[11px] tracking-[0.19em] uppercase hover:text-gold sm:inline-flex">{tl("open")} <Icon name="arrow" className="h-3.5 w-3.5" /></Link>}
       </div>
       <ul className="hov-noscrollbar mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 hov-x pb-4 sm:gap-4 xl:mx-auto xl:max-w-[1440px]" data-lenis-prevent>
         {tiles.map((c, i) => (
@@ -43,7 +43,7 @@ export async function LabStrip({ className, more = true }: { className?: string;
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0c0910] via-[#0c0910]/45 to-[#0c0910]/10" />
               <span aria-hidden className="absolute inset-0 rounded-[22px] ring-1 ring-inset ring-[#C6A15B]/0 transition duration-500 group-hover:ring-[#C6A15B]/60" />
               <span className="relative flex items-center justify-between">
-                <span className="font-mono text-[10px] tracking-[0.2em] text-[#C6A15B]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-[11px] tracking-[0.16em] text-[#C6A15B]">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 backdrop-blur-sm transition-colors duration-500 group-hover:border-[#C6A15B] group-hover:bg-[#C6A15B] group-hover:text-[#120d16]">
                   <Icon name="arrow" className="h-3.5 w-3.5 -rotate-45 transition-transform duration-500 group-hover:rotate-0" />
                 </span>

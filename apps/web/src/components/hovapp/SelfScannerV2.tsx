@@ -534,7 +534,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
   const go = (d: number) => setStep((s) => Math.max(0, Math.min(SCREENS.length - 1, s + d)));
 
   const swatch = (c: string, big = false) => <span key={c} title={c} className={cn("block shrink-0 rounded-full border border-white/20", big ? "h-12 w-12" : "h-9 w-9")} style={{ background: c }} />;
-  const btn = "inline-flex h-11 items-center justify-center rounded-full px-5 text-center text-[10px] leading-tight tracking-[0.18em] uppercase";
+  const btn = "inline-flex h-11 items-center justify-center rounded-full px-5 text-center text-[11px] leading-tight tracking-[0.14em] uppercase";
   const gold = "bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] font-medium text-[#1A0410]";
   const ghost = "border border-white/20";
 
@@ -545,7 +545,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
         <section className="flex flex-wrap items-center gap-4 rounded-[1.5rem] border border-[color:var(--app-gold)]/35 bg-[color:var(--app-gold)]/[0.07] p-4">
           <span aria-hidden className="flex shrink-0 gap-1">{(SEASON_PALETTE[last.reading.season]?.colors ?? []).slice(0, 3).map((c) => <span key={c} className="h-9 w-4 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}</span>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">{t("last.kicker")}{last.at ? ` · ${new Date(last.at).toLocaleDateString(locale, { day: "numeric", month: "short" })}` : ""}</p>
+            <p className="text-[11px] tracking-[0.21em] text-[color:var(--app-gold)] uppercase">{t("last.kicker")}{last.at ? ` · ${new Date(last.at).toLocaleDateString(locale, { day: "numeric", month: "short" })}` : ""}</p>
             <p className="mt-1 truncate font-display text-lg leading-tight">{t(`nuance.${last.reading.season}.${last.nuance}.name`)}</p>
             <p className="mt-0.5 text-xs text-[color:var(--app-ink)]/60">{last.step ? t("last.leftAt", { n: last.step + 1, all: SCREENS.length }) : t("last.done")}</p>
           </div>
@@ -565,7 +565,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
               <span key={i} className="absolute h-1.5 w-1.5 animate-pulse rounded-full bg-[color:var(--app-glow)]" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.2}s` }} />
             ))}
           </div>
-          <p className="mt-4 text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("intro.kicker")}</p>
+          <p className="mt-4 text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("intro.kicker")}</p>
           <h2 className="mt-2 font-display text-3xl leading-tight">{t("intro.title")}</h2>
           <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[color:var(--app-ink)]/75">{t("intro.text")}</p>
           <ul className="mx-auto mt-4 grid max-w-sm gap-2 text-left text-[13px] text-[color:var(--app-ink)]/80">
@@ -603,7 +603,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
             </div>
             {count > 0 && status === "hold" && <span className="absolute inset-0 flex items-center justify-center font-display text-8xl text-white drop-shadow-[0_0_24px_rgba(0,0,0,.6)]">{count}</span>}
             <div className="absolute inset-x-0 bottom-4 flex items-center justify-center gap-3">
-              <button type="button" onClick={() => { stopCam(); setStage("intro"); }} className="h-11 rounded-full bg-black/60 px-5 text-[10px] tracking-[0.2em] text-white uppercase backdrop-blur">{tl("camClose")}</button>
+              <button type="button" onClick={() => { stopCam(); setStage("intro"); }} className="h-11 rounded-full bg-black/60 px-5 text-[11px] tracking-[0.16em] text-white uppercase backdrop-blur">{tl("camClose")}</button>
               <button type="button" onClick={shoot} aria-label={tl("camShoot")} className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-white bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] shadow-[0_0_30px_rgb(var(--app-halo)/.7)]"><span className="h-6 w-6 rounded-full bg-white/90" /></button>
             </div>
           </div>
@@ -648,8 +648,8 @@ export function SelfScannerV2(_props: { cost?: number }) {
           onPointerUp={(e) => { if (swipe.current !== null) { const dx = e.clientX - swipe.current; if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); } swipe.current = null; }}
         >
           <div className="flex items-center justify-between gap-3 px-5 pt-5">
-            <p className="min-w-0 truncate text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">{t(`screen.${SCREENS[step]}`)}</p>
-            <p className="shrink-0 text-[10px] tracking-[0.18em] text-[color:var(--app-ink)]/50 uppercase">{t("stepOf", { n: step + 1, total: SCREENS.length })}</p>
+            <p className="min-w-0 truncate text-[11px] tracking-[0.21em] text-[color:var(--app-gold)] uppercase">{t(`screen.${SCREENS[step]}`)}</p>
+            <p className="shrink-0 text-[11px] tracking-[0.14em] text-[color:var(--app-ink)]/50 uppercase">{t("stepOf", { n: step + 1, total: SCREENS.length })}</p>
           </div>
           {aiState === "busy" && (
             <div className="mx-5 mt-3 rounded-xl border border-[color:var(--app-gold)]/30 px-3 py-2.5">
@@ -678,7 +678,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
                 <h2 className="font-display text-[clamp(2.2rem,9vw,3.2rem)] leading-[0.95]">{nName}</h2>
                 <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/85">{t(`nuance.${res.reading.season}.${res.nuance}.text`)}</p>
                 <p className="mt-2 text-sm leading-relaxed text-[color:var(--app-ink)]/65">{tl(`season.${res.reading.season}.text`)}</p>
-                <div className="mt-4 flex flex-wrap gap-2 text-[10px] tracking-[0.14em] uppercase">
+                <div className="mt-4 flex flex-wrap gap-2 text-[11px] tracking-[0.11em] uppercase">
                   <span className="rounded-full border border-white/15 px-3 py-1.5">{tl(`undertone.${res.reading.undertone}`)}</span>
                   <span className="rounded-full border border-white/15 px-3 py-1.5">{tl(`contrast.${res.reading.contrast}`)}</span>
                   <span className="rounded-full border border-white/15 px-3 py-1.5">{res.mode === "mesh" ? t("points", { n: res.points }) : t("quick")}</span>
@@ -687,7 +687,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
                   {(["skin", "hair", "eyes"] as const).map((k) => (
                     <div key={k} className="rounded-2xl bg-black/25 p-3 text-center">
                       <span className="mx-auto block h-12 w-12 rounded-full border-2 border-white/30" style={{ background: res.reading[k] }} />
-                      <p className="mt-2 text-[9px] tracking-[0.18em] text-[color:var(--app-ink)]/55 uppercase">{t(`label.${k}`)}</p>
+                      <p className="mt-2 text-[11px] tracking-[0.10em] text-[color:var(--app-ink)]/55 uppercase">{t(`label.${k}`)}</p>
                       <p className="mt-0.5 text-[12px] leading-tight">{t(`names.${k}.${res.names[k]}`)}</p>
                     </div>
                   ))}
@@ -715,7 +715,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
                       <div className="relative mt-3 h-2.5 rounded-full bg-[linear-gradient(90deg,var(--app-btn2),var(--app-glow))] opacity-90">
                         <span className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 animate-[hov-fade-in_.6s_both] rounded-full border-2 border-white bg-[color:var(--app-ink)] shadow" style={{ left: `${v}%`, animationDelay: `${i * 0.12}s` }} />
                       </div>
-                      <div className="mt-1.5 flex justify-between text-[9px] tracking-[0.16em] text-[color:var(--app-ink)]/50 uppercase"><span>{t(`gauge.${k}.lo`)}</span><span>{t(`gauge.${k}.hi`)}</span></div>
+                      <div className="mt-1.5 flex justify-between text-[11px] tracking-[0.09em] text-[color:var(--app-ink)]/50 uppercase"><span>{t(`gauge.${k}.lo`)}</span><span>{t(`gauge.${k}.hi`)}</span></div>
                       <p className="mt-2 text-[13px] leading-relaxed text-[color:var(--app-ink)]/75">{t(`gauge.${k}.t.${band}`)}</p>
                     </div>
                   );
@@ -728,16 +728,16 @@ export function SelfScannerV2(_props: { cost?: number }) {
 
             {SCREENS[step] === "palette" && (
               <div>
-                <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{tl("best")}</p>
+                <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/55 uppercase">{tl("best")}</p>
                 <div className="mt-3 flex flex-wrap gap-2.5">{pal.colors.slice(0, full || freeScreens.includes("palette") ? 12 : 4).map((c) => swatch(c, true))}</div>
                 {full || freeScreens.includes("palette") ? (
                   <div className="mt-6 grid gap-5 sm:grid-cols-2">
                     <div>
-                      <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{tl("metal")}</p>
+                      <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/55 uppercase">{tl("metal")}</p>
                       <p className="mt-2 font-display text-2xl">{tl(`metals.${pal.metal}`)}</p>
                     </div>
                     <div>
-                      <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/55 uppercase">{tl("avoid")}</p>
+                      <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/55 uppercase">{tl("avoid")}</p>
                       <div className="mt-2 flex gap-2">{pal.avoid.map((c) => swatch(c))}</div>
                     </div>
                   </div>
@@ -768,7 +768,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
                     {([["length", res.ratios.length.toFixed(2)], ["jaw", res.ratios.jaw.toFixed(2)], ["forehead", res.ratios.forehead.toFixed(2)], ["symmetry", `${res.symmetry}%`]] as const).map(([k, v]) => (
                       <div key={k} className="rounded-xl bg-black/25 px-2 py-2.5">
                         <p className="font-display text-xl leading-none">{v}</p>
-                        <p className="mt-1 text-[9px] leading-tight tracking-[0.14em] text-[color:var(--app-ink)]/55 uppercase">{t(`ratio.${k}`)}</p>
+                        <p className="mt-1 text-[11px] leading-tight tracking-[0.08em] text-[color:var(--app-ink)]/55 uppercase">{t(`ratio.${k}`)}</p>
                       </div>
                     ))}
                   </div>
@@ -776,7 +776,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
                   {(["neck", "ear", "glass", "hair"] as const).map((k) => (
                     <div key={k} className="rounded-2xl bg-black/25 p-3.5">
-                      <p className="text-[10px] tracking-[0.2em] text-[color:var(--app-gold)] uppercase">{t(`advice.${k}`)}</p>
+                      <p className="text-[11px] tracking-[0.16em] text-[color:var(--app-gold)] uppercase">{t(`advice.${k}`)}</p>
                       <p className="mt-1.5 text-[13px] leading-relaxed text-[color:var(--app-ink)]/80">{t(`shape.${res.shape}.${k}`)}</p>
                     </div>
                   ))}
@@ -789,7 +789,7 @@ export function SelfScannerV2(_props: { cost?: number }) {
               <div>
                 {venus ? (
                   <>
-                    <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{tl("venusKicker", { sign: ts(venus) })}</p>
+                    <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-gold)] uppercase">{tl("venusKicker", { sign: ts(venus) })}</p>
                     {mine.length ? <div className="mt-3 flex flex-wrap gap-2.5">{mine.map((c) => swatch(c, true))}</div> : null}
                     <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/80">{tl(mine.length ? "venusText" : "venusNone", { sign: ts(venus) })}</p>
                   </>

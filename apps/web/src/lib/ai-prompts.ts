@@ -85,7 +85,7 @@ export function normalizeDeep(v: unknown): DeepSettings {
     const d = DEEP_DEFAULT.kinds[k], x = ks[k] ?? {};
     return [k, { on: x.on !== false, brief: str(x.brief, 3000).trim() || d.brief, words: pair(x.words, d.words, 6000), sections: pair(x.sections, d.sections, 20), models: list(x.models), temperature: int(x.temperature, d.temperature, 0, 1.5), maxTokens: int(x.maxTokens, d.maxTokens, 300, 16000), minChars: int(x.minChars, d.minChars, 20, 12000) } satisfies DeepKindCfg];
   })) as Record<DeepKind, DeepKindCfg>;
-  return { log: s.log !== false, keep: int(s.keep, DEEP_DEFAULT.keep, 1, 365), perDay: int(s.perDay, DEEP_DEFAULT.perDay, 1, 100), talkDay: int(s.talkDay, DEEP_DEFAULT.talkDay, 1, 500), models: list(s.models), system: str(s.system), ask: str(s.ask), talk: str(s.talk), couture: str(s.couture, 3000), kinds };
+  return { log: s.log !== false, keep: int(s.keep, DEEP_DEFAULT.keep, 1, 60), perDay: int(s.perDay, DEEP_DEFAULT.perDay, 1, 100), talkDay: int(s.talkDay, DEEP_DEFAULT.talkDay, 1, 500), models: list(s.models), system: str(s.system), ask: str(s.ask), talk: str(s.talk), couture: str(s.couture, 3000), kinds };
 }
 export type DeepIn = { kind: DeepKind; language: string; style: boolean; about: string; subject: string; member: string; data: string; question?: string; past?: string };
 /** The two messages of a deep reading, exactly as they are sent (the house knowledge and the writing rules are added after the first). */

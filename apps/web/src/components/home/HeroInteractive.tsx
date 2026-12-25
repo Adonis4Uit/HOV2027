@@ -141,7 +141,7 @@ export function HeroInteractive({
             className="absolute top-1/2 left-1/2 w-[120%] max-w-none -translate-x-1/2 -translate-y-1/2 text-[#EDE6DA]/30 md:mix-blend-screen md:w-[95%] md:text-[#EDE6DA]/55"
           />
         </div>
-        <p className="absolute right-6 bottom-6 hidden font-mono text-[10px] tracking-widest text-[#EDE6DA]/50 uppercase md:block">
+        <p className="absolute right-6 bottom-6 hidden font-mono text-[11px] tracking-widest text-[#EDE6DA]/50 uppercase md:block">
           {fill(t.skyNow, now.sign)} {now.degree}°{String(now.minutes).padStart(2, "0")}′
         </p>
       </div>

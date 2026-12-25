@@ -117,7 +117,7 @@ export function CookieBanner({ cfg, locale }: { cfg: LegalSettings; locale: stri
         )}
         <div className={`hov-ck-stagger relative ${c.layout === "bar" && !panel ? "md:flex md:items-center md:gap-8" : ""}`}>
           <div className="min-w-0 flex-1 pr-8">
-            <p className="flex items-center gap-2 text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase"><span className="hov-test-dot" />{T("kicker")}</p>
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase"><span className="hov-test-dot" />{T("kicker")}</p>
             <p id="hov-ck-t" className="mt-1.5 font-display text-2xl leading-tight">{T("title")}</p>
             <p id="hov-ck-b" className="mt-2 text-[13px] leading-relaxed text-[#EDE6DA]/75">{T("body")}</p>
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
@@ -140,7 +140,7 @@ export function CookieBanner({ cfg, locale }: { cfg: LegalSettings; locale: stri
                         <p className="mt-0.5 text-[12px] leading-relaxed text-[#EDE6DA]/65">{catDesc(cfg, k, locale)}</p>
                       </div>
                       {k === "necessary" ? (
-                        <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-[10px] tracking-[0.12em] text-[#EDE6DA]/70 uppercase">{T("alwaysOn")}</span>
+                        <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-[11px] tracking-[0.10em] text-[#EDE6DA]/70 uppercase">{T("alwaysOn")}</span>
                       ) : (
                         <button
                           type="button"

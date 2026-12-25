@@ -40,8 +40,8 @@ export function LinksCard({ initial, on, ai }: { initial: LinksPage; on: boolean
         {on && <Link href="/links" className={btnGhost}>{t.see}</Link>}
       </div>
       <div className="mt-6 grid gap-5 lg:grid-cols-2">
-        <L3Field label={t.head} value={v.title} onChange={(title) => setV({ ...v, title })} about="the title of the page with the links of an Instagram profile" max={80} placeholder={{ [loc]: house("title") }} ai={ai} />
-        <L3Field label={t.note} value={v.note} onChange={(note) => setV({ ...v, note })} about="a sentence under the title of the page with the links of an Instagram profile" max={240} placeholder={{ [loc]: house("note") }} ai={ai} />
+        <L3Field label={t.head} value={v.title} onChange={(title) => setV({ ...v, title })} about="the title of the page with the links of an Instagram profile" max={80} base={{ [loc]: house("title") }} ai={ai} />
+        <L3Field label={t.note} value={v.note} onChange={(note) => setV({ ...v, note })} about="a sentence under the title of the page with the links of an Instagram profile" max={240} base={{ [loc]: house("note") }} ai={ai} />
       </div>
       <ul className="mt-6 space-y-2">
         {items.map((x, i) => (
@@ -58,7 +58,7 @@ export function LinksCard({ initial, on, ai }: { initial: LinksPage; on: boolean
             </div>
             {open === x.id && (
               <div className="space-y-4 border-t border-black/10 p-4 dark:border-white/12">
-                <L3Field label={t.label} value={x.label} onChange={(label) => edit(x.id, { label })} about="the words on a button of the page with the links of an Instagram profile" max={80} placeholder={x.text ? { [loc]: say({ ...x, label: {} }) } : undefined} ai={ai} />
+                <L3Field label={t.label} value={x.label} onChange={(label) => edit(x.id, { label })} about="the words on a button of the page with the links of an Instagram profile" max={80} base={x.text ? { [loc]: say({ ...x, label: {} }) } : undefined} ai={ai} />
                 {x.kind === "link" && (
                   <>
                     <label className="block text-[13px] font-medium">{t.href}<input value={x.href ?? ""} onChange={(e) => edit(x.id, { href: e.target.value })} maxLength={400} className={`${inputClass} mt-1.5`} /></label>

@@ -53,13 +53,13 @@ export function NotificationsBell() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" className={`h-[18px] w-[18px] ${unread ? "origin-top animate-[hov-bell_2.4s_ease-in-out_infinite]" : ""}`} aria-hidden>
           <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Z" /><path d="M10 20a2 2 0 0 0 4 0" />
         </svg>
-        {unread > 0 && <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 animate-[hov-pop_.5s_ease-out] items-center justify-center rounded-full bg-gold px-1 font-mono text-[9px] text-[#0C0B0D]">{unread}</span>}
+        {unread > 0 && <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 animate-[hov-pop_.5s_ease-out] items-center justify-center rounded-full bg-gold px-1 font-mono text-[10px] text-[#0C0B0D]">{unread}</span>}
       </button>
       {open && (
         <div className="hov-rise fixed inset-x-3 top-[calc(var(--hov-header-h,64px)+8px)] z-[60] overflow-hidden rounded-2xl border border-hairline bg-bg text-ink shadow-2xl sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-3 sm:w-[380px]">
           <div className="flex items-center justify-between border-b border-hairline px-5 py-3">
-            <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("title")}</p>
-            {list.length > 0 && <button type="button" onClick={() => void clear()} className="text-[10px] tracking-[0.18em] text-muted uppercase hover:text-ink">{t("clear")}</button>}
+            <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("title")}</p>
+            {list.length > 0 && <button type="button" onClick={() => void clear()} className="text-[11px] tracking-[0.14em] text-muted uppercase hover:text-ink">{t("clear")}</button>}
           </div>
           <ul className="max-h-[60vh] overflow-y-auto" data-lenis-prevent>
             {list.length === 0 && <li className="px-5 py-10 text-center text-sm text-muted">{t("empty")}</li>}
@@ -69,7 +69,7 @@ export function NotificationsBell() {
                   <span className="flex items-start gap-3">
                     <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.read_at ? "bg-hairline" : "bg-gold"}`} />
                     <span className="min-w-0">
-                      <span className="block text-[9px] tracking-[0.22em] text-muted uppercase">{t(`kinds.${["order", "reading", "reply", "message", "wall", "like", "venus", "house", "reminder", "report", "club", "price_drop", "request", "staff"].includes(n.kind) ? n.kind : "house"}`)}</span>
+                      <span className="block text-[11px] tracking-[0.12em] text-muted uppercase">{t(`kinds.${["order", "reading", "reply", "message", "wall", "like", "venus", "house", "reminder", "report", "club", "price_drop", "request", "staff"].includes(n.kind) ? n.kind : "house"}`)}</span>
                       <span className="block font-medium">{tx(n.title, locale)}</span>
                       {tx(n.body, locale) && <span className="mt-0.5 block text-[13px] text-muted">{tx(n.body, locale)}</span>}
                       <span className="mt-1 block text-[11px] text-muted">{new Date(n.created_at).toLocaleString(locale)}</span>

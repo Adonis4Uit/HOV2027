@@ -30,7 +30,7 @@ export function ZinePageView({ page, issue, locale, index, total }: { page: Zine
   const tone = TONE[page.tone];
   const style = page.tone === "accent" ? { background: issue.accent } : undefined;
   const folio = (
-    <div className="pointer-events-none absolute inset-x-5 bottom-3 flex items-center justify-between text-[9px] tracking-[0.3em] uppercase opacity-55">
+    <div className="pointer-events-none absolute inset-x-5 bottom-3 flex items-center justify-between text-[11px] tracking-[0.17em] uppercase opacity-55">
       <span>House of Venus · N° {issue.no}</span>
       <span>{index + 1} / {total}</span>
     </div>
@@ -51,7 +51,7 @@ export function ZinePageView({ page, issue, locale, index, total }: { page: Zine
           <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/5 to-black/70" />
           <div className="relative flex h-full flex-col p-6 text-white md:p-8">
             <p className="text-center font-display text-[clamp(28px,7vw,60px)] leading-none tracking-[0.06em]">HOUSE OF VENUS</p>
-            <p className="mt-2 text-center text-[10px] tracking-[0.4em] uppercase opacity-85">{note || `Zine · N° ${issue.no}`}</p>
+            <p className="mt-2 text-center text-[11px] tracking-[0.32em] uppercase opacity-85">{note || `Zine · N° ${issue.no}`}</p>
             <div className="mt-auto">
               <p className="font-display text-[clamp(30px,6vw,52px)] leading-[1.02] italic">{title || say(issue.title, locale)}</p>
               {items.length > 0 && (
@@ -95,11 +95,11 @@ export function ZinePageView({ page, issue, locale, index, total }: { page: Zine
           {page.image && (
             <div className={cn("relative w-full shrink-0 overflow-hidden", page.kind === "look" ? "h-[62%]" : "h-[46%]")}>
               <Image src={page.image} alt="" fill sizes="(min-width:1024px) 40vw, 92vw" className="object-cover" />
-              {page.kind === "look" && <span className="absolute top-4 left-4 rounded-full bg-black/55 px-3 py-1 text-[10px] tracking-[0.24em] text-white uppercase backdrop-blur">{note || "Look"}</span>}
+              {page.kind === "look" && <span className="absolute top-4 left-4 rounded-full bg-black/55 px-3 py-1 text-[11px] tracking-[0.19em] text-white uppercase backdrop-blur">{note || "Look"}</span>}
             </div>
           )}
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden p-6 pb-10 md:p-8 md:pb-10">
-            {page.kind !== "look" && note && <p className="text-[10px] tracking-[0.3em] uppercase opacity-60">{note}</p>}
+            {page.kind !== "look" && note && <p className="text-[11px] tracking-[0.24em] uppercase opacity-60">{note}</p>}
             <h3 className="mt-1 font-display text-[clamp(22px,2.8vw,32px)] leading-tight">{title}</h3>
             <div className="mt-3 min-h-0 overflow-y-auto text-[14px] opacity-85">{body(text)}</div>
             {cta}
@@ -110,7 +110,7 @@ export function ZinePageView({ page, issue, locale, index, total }: { page: Zine
     case "list":
       inner = (
         <div className="flex h-full flex-col overflow-hidden p-6 pb-10 md:p-9">
-          {note && <p className="text-[10px] tracking-[0.3em] uppercase opacity-60">{note}</p>}
+          {note && <p className="text-[11px] tracking-[0.24em] uppercase opacity-60">{note}</p>}
           <h3 className="mt-1 font-display text-[clamp(24px,3vw,34px)] leading-tight">{title}</h3>
           {page.image && <div className="relative mt-4 h-28 w-full shrink-0 overflow-hidden rounded-xl"><Image src={page.image} alt="" fill sizes="40vw" className="object-cover" /></div>}
           <ol className="mt-5 min-h-0 space-y-3 overflow-y-auto">
@@ -131,7 +131,7 @@ export function ZinePageView({ page, issue, locale, index, total }: { page: Zine
     case "signs":
       inner = (
         <div className="flex h-full flex-col overflow-hidden p-6 pb-10 md:p-8">
-          {note && <p className="text-[10px] tracking-[0.3em] uppercase opacity-60">{note}</p>}
+          {note && <p className="text-[11px] tracking-[0.24em] uppercase opacity-60">{note}</p>}
           <h3 className="mt-1 font-display text-[clamp(22px,2.8vw,32px)] leading-tight">{title}</h3>
           <ul className="mt-4 grid min-h-0 flex-1 grid-cols-1 gap-x-5 gap-y-2 overflow-y-auto sm:grid-cols-2">
             {items.slice(0, 12).map((x, i) => {
@@ -151,7 +151,7 @@ export function ZinePageView({ page, issue, locale, index, total }: { page: Zine
     case "letter":
       inner = (
         <div className="flex h-full flex-col overflow-hidden p-7 pb-10 md:p-10">
-          {note && <p className="text-[10px] tracking-[0.3em] uppercase opacity-60">{note}</p>}
+          {note && <p className="text-[11px] tracking-[0.24em] uppercase opacity-60">{note}</p>}
           <h3 className="mt-1 font-display text-[clamp(26px,3.2vw,38px)] leading-tight italic">{title}</h3>
           <div className="mt-5 min-h-0 overflow-y-auto font-display text-[16px] leading-relaxed first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.8]">{body(text)}</div>
           {items[0] && <p className="mt-auto pt-6 text-right font-display text-xl italic opacity-80">— {items[0]}</p>}

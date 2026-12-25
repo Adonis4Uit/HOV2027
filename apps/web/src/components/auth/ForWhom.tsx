@@ -220,7 +220,7 @@ export function ForWhomBar({ fw, tone = "light", className, direct }: { fw: Retu
   const [label, setLabel] = useState("");
   const pill = (on: boolean) =>
     cn(
-      "relative z-10 flex h-9 flex-1 items-center justify-center gap-2 rounded-full px-1.5 text-[10px] tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-500 @md:px-4 @md:tracking-[0.2em]",
+      "relative z-10 flex h-11 flex-1 items-center justify-center gap-2 rounded-full px-2 text-[14px] whitespace-nowrap transition-colors duration-500 @md:px-6 @md:text-[15px]",
       on ? (D ? "text-[#0C0B0D]" : "text-bg") : D ? "text-[#EDE6DA]/70 hover:text-[#EDE6DA]" : "text-muted hover:text-ink",
     );
   if (!fw.signedIn)
@@ -242,7 +242,7 @@ export function ForWhomBar({ fw, tone = "light", className, direct }: { fw: Retu
             <Icon name="users" className="hidden h-3.5 w-3.5 @md:block" /> {t("other")}
           </button>
         </div>
-        <button type="button" onClick={fw.reset} className={cn("inline-flex items-center gap-1.5 text-[10px] tracking-[0.2em] uppercase transition-colors", D ? "text-[#EDE6DA]/55 hover:text-[#C9A46A]" : "text-muted hover:text-ink")}>
+        <button type="button" onClick={fw.reset} className={cn("inline-flex items-center gap-1.5 text-[11px] tracking-[0.16em] uppercase transition-colors", D ? "text-[#EDE6DA]/55 hover:text-[#C9A46A]" : "text-muted hover:text-ink")}>
           ↺ {t("reset")}
         </button>
       </div>
@@ -269,15 +269,15 @@ export function ForWhomBar({ fw, tone = "light", className, direct }: { fw: Retu
           <Icon name="users" className="h-4 w-4 shrink-0 text-[#C9A46A]" />
           <span className="min-w-0 flex-1">{t("forSubject", { name: fw.subject.name || t("someone") })}</span>
           {fw.subject.pid && <Link href="/account/passports" className="shrink-0 text-[#C9A46A] underline-offset-4 hover:underline">{t("allPassports")}</Link>}
-          <button type="button" onClick={fw.backToMe} className={cn("shrink-0 text-[10px] tracking-[0.2em] uppercase", D ? "text-[#EDE6DA]/60 hover:text-[#C9A46A]" : "text-muted hover:text-ink")}>{t("backToMe")}</button>
+          <button type="button" onClick={fw.backToMe} className={cn("shrink-0 text-[11px] tracking-[0.16em] uppercase", D ? "text-[#EDE6DA]/60 hover:text-[#C9A46A]" : "text-muted hover:text-ink")}>{t("backToMe")}</button>
         </p>
       )}
       {fw.status === "ask" && (
         <div role="alertdialog" className={cn("animate-[hov-pop_.45s_ease-out] rounded-2xl border p-4", D ? "border-[#C9A46A]/50 bg-[#C9A46A]/[0.08] text-[#EDE6DA]" : "border-gold bg-gold/[0.07]")}>
           <p className="text-[13px] leading-relaxed">{t("askText")}</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" onClick={() => void fw.confirmMine()} className={cn("inline-flex min-h-10 items-center justify-center rounded-full px-4 py-2 text-center text-[10px] leading-snug tracking-[0.16em] uppercase", D ? "bg-[#C9A46A] text-[#0C0B0D]" : "bg-ink text-bg")}>{t("askYes")}</button>
-            <button type="button" onClick={fw.notMine} className={cn("inline-flex min-h-10 items-center justify-center rounded-full border px-4 py-2 text-center text-[10px] leading-snug tracking-[0.16em] uppercase", D ? "border-[#EDE6DA]/30" : "border-hairline")}>{t("askNo")}</button>
+            <button type="button" onClick={() => void fw.confirmMine()} className={cn("inline-flex min-h-10 items-center justify-center rounded-full px-4 py-2 text-center text-[11px] leading-snug tracking-[0.13em] uppercase", D ? "bg-[#C9A46A] text-[#0C0B0D]" : "bg-ink text-bg")}>{t("askYes")}</button>
+            <button type="button" onClick={fw.notMine} className={cn("inline-flex min-h-10 items-center justify-center rounded-full border px-4 py-2 text-center text-[11px] leading-snug tracking-[0.13em] uppercase", D ? "border-[#EDE6DA]/30" : "border-hairline")}>{t("askNo")}</button>
           </div>
         </div>
       )}
@@ -297,10 +297,10 @@ export function ForWhomBar({ fw, tone = "light", className, direct }: { fw: Retu
           }}
         >
           <label className="flex-1">
-            <span className={cn("block text-[10px] tracking-[0.2em] uppercase", D ? "text-[#EDE6DA]/55" : "text-muted")}>{t("keepLabel")}</span>
+            <span className={cn("block text-[11px] tracking-[0.16em] uppercase", D ? "text-[#EDE6DA]/55" : "text-muted")}>{t("keepLabel")}</span>
             <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={fw.last.name || t("keepPh")} maxLength={60} className={cn("h-10 w-full border-b bg-transparent text-sm focus:outline-none", D ? "border-[#EDE6DA]/30 text-[#EDE6DA] focus:border-[#C9A46A]" : "border-hairline focus:border-gold")} />
           </label>
-          <button type="submit" className={cn("h-10 shrink-0 rounded-full px-4 text-[10px] tracking-[0.2em] uppercase", D ? "bg-[#C9A46A] text-[#0C0B0D]" : "bg-ink text-bg")}>{t("keep")}</button>
+          <button type="submit" className={cn("h-10 shrink-0 rounded-full px-4 text-[11px] tracking-[0.16em] uppercase", D ? "bg-[#C9A46A] text-[#0C0B0D]" : "bg-ink text-bg")}>{t("keep")}</button>
         </form>
       )}
       {fw.status === "kept" && (
@@ -320,7 +320,7 @@ export function KeepPassport({ fw, className }: { fw: ReturnType<typeof useForWh
   // "For me": what happened to your own passport, right under the result (the bar above may be out of sight).
   if (fw.mode === "me") {
     const box = cn("animate-[hov-pop_.45s_ease-out] rounded-2xl border border-[#C9A46A]/40 bg-[#C9A46A]/[0.07] p-4 text-[13px] leading-relaxed text-[#EDE6DA]", className);
-    const btn = "inline-flex min-h-10 items-center justify-center rounded-full px-4 py-2 text-center text-[10px] leading-snug tracking-[0.16em] uppercase";
+    const btn = "inline-flex min-h-10 items-center justify-center rounded-full px-4 py-2 text-center text-[11px] leading-snug tracking-[0.13em] uppercase";
     if (fw.status === "ask")
       return (
         <div role="alertdialog" className={box}>
@@ -366,10 +366,10 @@ export function KeepPassport({ fw, className }: { fw: ReturnType<typeof useForWh
     >
       {fw.status === "undone" && <p className="w-full text-[13px] leading-relaxed text-[#EDE6DA]/80">{t("undone")}</p>}
       <label className="min-w-[160px] flex-1">
-        <span className="block text-[10px] tracking-[0.2em] text-[#C9A46A] uppercase">{t("keepPassport")}</span>
+        <span className="block text-[11px] tracking-[0.16em] text-[#C9A46A] uppercase">{t("keepPassport")}</span>
         <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder={fw.last.name || t("keepPh")} maxLength={60} className="h-10 w-full border-b border-[#EDE6DA]/30 bg-transparent text-sm text-[#EDE6DA] focus:border-[#C9A46A] focus:outline-none" />
       </label>
-      <button type="submit" disabled={fw.status === "saving"} className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-[#C9A46A] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase disabled:opacity-60">
+      <button type="submit" disabled={fw.status === "saving"} className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-[#C9A46A] px-5 text-[11px] tracking-[0.16em] text-[#0C0B0D] uppercase disabled:opacity-60">
         <Icon name="plus" className="h-3.5 w-3.5" /> {fw.status === "saving" ? "…" : t("keep")}
       </button>
       {fw.status === "error" && <p role="alert" className="w-full text-[12px] text-[#E08A7A]">{fw.error ? t(`err.${fw.error}`) : t("error")}</p>}

@@ -59,7 +59,7 @@ export default async function HousePage({ params, searchParams }: { params: Prom
             />
             <p className="mt-3 font-display text-2xl text-white/85 italic">{h("tag")}</p>
             <p className="mt-3 text-[11px] tracking-[0.2em] text-white/55 uppercase">{h("words")}</p>
-            <p className="mt-7 mb-3 text-[10px] tracking-[0.24em] text-white/50 uppercase">{t("forSign")}</p>
+            <p className="mt-7 mb-3 text-[11px] tracking-[0.19em] text-white/50 uppercase">{t("forSign")}</p>
             <SignPicker base={`/astrology/houses/${k}`} sign={sign} signs={signs} dark />
           </div>
           {wheel && <div className="flex flex-col items-center"><HouseWheel sign={sign} active={k} label={(x) => t("house", { n: x })} q={qs} /></div>}
@@ -69,15 +69,15 @@ export default async function HousePage({ params, searchParams }: { params: Prom
       <div className="mx-auto max-w-[1440px] space-y-6 hov-x pt-12">
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <section className="rounded-[24px] border border-hairline p-6 md:p-8">
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("meaning")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("meaning")}</p>
             <p className="mt-4 text-[16px] leading-relaxed">{h("meaning")}</p>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-hairline pt-5">
-              <div><dt className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("natural")}</dt><dd className="mt-1"><Link href={`/horoscope/${ns}`} className="inline-flex items-center gap-1.5 hover:text-gold"><Icon name={ZODIAC_ICONS[ns]} className="h-4 w-4 text-gold" /> {signs[ns]}</Link></dd></div>
-              <div><dt className="text-[10px] tracking-[0.22em] text-muted uppercase">{t("ruler")}</dt><dd className="mt-1"><Link href={`/astrology/planets/${nr}`} className="inline-flex items-center gap-1.5 hover:text-gold"><span className="font-display text-lg text-gold">{GLYPH[nr]}</span> {ta(`bodies.${BODY[nr]}` as "bodies.Sun")}</Link></dd></div>
+              <div><dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("natural")}</dt><dd className="mt-1"><Link href={`/horoscope/${ns}`} className="inline-flex items-center gap-1.5 hover:text-gold"><Icon name={ZODIAC_ICONS[ns]} className="h-4 w-4 text-gold" /> {signs[ns]}</Link></dd></div>
+              <div><dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("ruler")}</dt><dd className="mt-1"><Link href={`/astrology/planets/${nr}`} className="inline-flex items-center gap-1.5 hover:text-gold"><span className="font-display text-lg text-gold">{GLYPH[nr]}</span> {ta(`bodies.${BODY[nr]}` as "bodies.Sun")}</Link></dd></div>
             </dl>
           </section>
           <section className="rounded-[24px] bg-[#0F0C16] p-6 text-[#F3ECE0] md:p-8">
-            <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{t("style")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{t("style")}</p>
             <p className="mt-4 font-display text-2xl leading-snug">{h("style")}</p>
           </section>
         </div>
@@ -86,7 +86,7 @@ export default async function HousePage({ params, searchParams }: { params: Prom
           {here ? (
             <>
               <p className="flex items-center gap-2 font-display text-2xl"><Icon name={ZODIAC_ICONS[here]} className="h-5 w-5 text-gold" /> {t("yourHouse", { n: k, sign: signsIn[here] })}</p>
-              <p className="mt-5 text-[10px] tracking-[0.3em] text-gold uppercase">{t("visitors")}</p>
+              <p className="mt-5 text-[11px] tracking-[0.24em] text-gold uppercase">{t("visitors")}</p>
               {v.length ? (
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {v.map((x) => (

@@ -36,19 +36,19 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
   const [{ features, venusTraits }, scenes, tr] = await Promise.all([getSettings("app-sign"), getTranslations("Scenes"), getTranslations("SignRitual")]);
   return (
     <div className="space-y-8">
-      <Link href="/hovapp/venus" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-[10px] tracking-[0.2em] uppercase">← {t("back")}</Link>
+      <Link href="/hovapp/venus" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 px-4 text-[11px] tracking-[0.16em] uppercase">← {t("back")}</Link>
       <header className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.45),rgb(var(--app-deep)/.75))] p-6 text-center">
         <span className="relative mx-auto block h-40 w-40 overflow-hidden rounded-full shadow-[0_0_60px_rgb(var(--app-halo)/.45)] ring-1 ring-[color:var(--app-gold)]/60">
           <Image src={imgs.emblems[s]!} alt="" fill preload sizes="160px" className="object-cover" />
         </span>
-        <p className="mt-6 flex items-center justify-center gap-2 text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4" /> {signs[s]} · {te(ELEMENT_OF[s])}</p>
+        <p className="mt-6 flex items-center justify-center gap-2 text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase"><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4" /> {signs[s]} · {te(ELEMENT_OF[s])}</p>
         <h1 className="mt-2 font-display text-[clamp(2.4rem,9vw,3.8rem)] leading-[0.95]">{t("venusIn", { sign: signsIn[s] ?? s })}</h1>
         <p className="mt-2 font-display text-xl text-[color:var(--app-ink)]/75 italic">{tst(`${s}.archetype`)}</p>
         <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-[color:var(--app-ink)]/80">“{tst(`${s}.essence`)}”</p>
         <p className="mt-6 flex flex-wrap justify-center gap-2.5">{COLOURS[s].map((c) => <span key={c} className="h-11 w-11 rounded-full ring-1 ring-white/20 shadow-[0_8px_24px_-8px_rgba(0,0,0,.8)]" style={{ background: c }} />)}</p>
       </header>
       <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("signature")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("signature")}</p>
         <p className="mt-2 text-[15px] leading-relaxed text-[color:var(--app-ink)]/85">{tst(`${s}.signature`)}</p>
       </div>
       <VenusTraits app from={signs[s]} traits={localTraits(venusTraits, s, locale)} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5" />
@@ -57,10 +57,10 @@ export default async function AppSign({ params }: { params: Promise<{ locale: st
       <VenusVisit sign={s} signIn={signsIn[s] ?? s} />
       <Decans sign={s} />
       <div className="grid grid-cols-2 gap-3">
-        <SiteLink href={`/venus/${s}`} className="flex h-12 items-center justify-center rounded-2xl bg-[color:var(--app-ink)] text-[10px] tracking-[0.22em] text-[#0C0B0D] uppercase">{t("chapter")}</SiteLink>
-        <SiteLink href={`/shop?venus=${s}`} className="flex h-12 items-center justify-center rounded-2xl border border-white/20 text-[10px] tracking-[0.22em] uppercase">{t("pieces")}</SiteLink>
+        <SiteLink href={`/venus/${s}`} className="flex h-12 items-center justify-center rounded-2xl bg-[color:var(--app-ink)] text-[11px] tracking-[0.18em] text-[#0C0B0D] uppercase">{t("chapter")}</SiteLink>
+        <SiteLink href={`/shop?venus=${s}`} className="flex h-12 items-center justify-center rounded-2xl border border-white/20 text-[11px] tracking-[0.18em] uppercase">{t("pieces")}</SiteLink>
       </div>
-      <nav className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase">
+      <nav className="flex items-center justify-between text-[11px] tracking-[0.18em] uppercase">
         <Link href={`/hovapp/venus/${prev}`} className="flex h-11 items-center gap-2 rounded-full border border-white/15 px-4">← {signs[prev]}</Link>
         <Link href={`/hovapp/venus/${next}`} className="flex h-11 items-center gap-2 rounded-full border border-white/15 px-4">{signs[next]} →</Link>
       </nav>

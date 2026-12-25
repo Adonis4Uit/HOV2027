@@ -56,7 +56,7 @@ export function YesNo({ cover }: { cover?: string }) {
       {lantern && <OracleLantern lit={!!draw || q.trim().length > 0} smoke={!!draw && flip} key={draw ? `s${hist[0]?.at}` : "l"} className="absolute top-0 right-5 z-10 w-16 sm:w-20 lg:right-[min(300px,26%)] lg:w-24" />}
       <div className="relative grid items-center gap-10 p-7 md:p-12 lg:grid-cols-[1fr_auto]">
         <div>
-          <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("kicker")}</p>
           <h2 className="mt-3 pr-20 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95]">{t("title")}</h2>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#EDE6DA]/75">{t("lead")}</p>
           <form onSubmit={(e) => { e.preventDefault(); go(); }} className="mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
@@ -72,7 +72,7 @@ export function YesNo({ cover }: { cover?: string }) {
           )}
           {hist.length > 1 && (
             <div className="mt-10">
-              <p className="text-[10px] tracking-[0.24em] text-[#EDE6DA]/50 uppercase">{t("history")}</p>
+              <p className="text-[11px] tracking-[0.19em] text-[#EDE6DA]/50 uppercase">{t("history")}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {hist.slice(1).map((h) => (
                   <li key={h.at} className="rounded-full border border-white/15 px-3 py-1 text-[11px] text-[#EDE6DA]/70">{ARCANA[h.n - 1]?.numeral} · {arcanum(h.n).title[lang]}{h.q ? ` — ${h.q.slice(0, 24)}` : ""}</li>
@@ -156,7 +156,7 @@ export function CardOfWeek({ signs }: { signs: Record<string, string> }) {
         <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] leading-[0.95]">{t("title")}</h2>
         <div className="-mx-1 mt-6 flex gap-2 hov-noscrollbar overflow-x-auto px-1 pb-2">
           {SIGNS.map((s) => (
-            <button key={s} type="button" onClick={() => setSign(s)} aria-pressed={sign === s} className={cn("flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] tracking-[0.14em] uppercase transition-colors", sign === s ? "border-gold bg-ink text-bg" : "border-hairline text-muted hover:border-ink")}>
+            <button key={s} type="button" onClick={() => setSign(s)} aria-pressed={sign === s} className={cn("flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] tracking-[0.11em] uppercase transition-colors", sign === s ? "border-gold bg-ink text-bg" : "border-hairline text-muted hover:border-ink")}>
               <Icon name={ZODIAC_ICONS[s]} className="h-3.5 w-3.5" /> {signs[s]}
             </button>
           ))}

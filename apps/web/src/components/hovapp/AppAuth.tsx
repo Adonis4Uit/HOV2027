@@ -44,7 +44,7 @@ export function AppAuth() {
   const appName = say3(brand.name, locale) || "HOV APP";
 
   const field = "mt-1.5 h-12 w-full rounded-xl border border-white/15 bg-black/30 px-4 text-[15px] text-[color:var(--app-ink)] outline-none transition placeholder:text-[color:var(--app-ink)]/35 focus:border-[color:var(--app-gold)] focus:ring-2 focus:ring-[color:var(--app-gold)]/30";
-  const label = "text-[10px] tracking-[0.22em] text-[color:var(--app-ink)]/60 uppercase";
+  const label = "text-[11px] tracking-[0.18em] text-[color:var(--app-ink)]/60 uppercase";
   const gold = "flex min-h-12 w-full items-center justify-center rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-4 text-center text-[11px] leading-tight font-medium tracking-[0.2em] text-[#1A0410] uppercase disabled:opacity-50";
   const providers = (["google", "facebook", "apple"] as const).filter((k) => oauth?.[k]);
 
@@ -95,7 +95,7 @@ export function AppAuth() {
 
   const tab = (m: Mode) => (
     <button type="button" role="tab" aria-selected={mode === m} onClick={() => { setMode(m); setError(""); setSent(""); }}
-      className={cn("h-11 flex-1 rounded-full px-3 text-center text-[10px] leading-tight tracking-[0.18em] uppercase transition", mode === m ? "bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "text-[color:var(--app-ink)]/65")}>
+      className={cn("h-11 flex-1 rounded-full px-3 text-center text-[11px] leading-tight tracking-[0.14em] uppercase transition", mode === m ? "bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "text-[color:var(--app-ink)]/65")}>
       {t(`tab.${m}`)}
     </button>
   );
@@ -104,7 +104,7 @@ export function AppAuth() {
     <section className="mx-auto w-full max-w-md px-5 pt-6 pb-16">
       <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-black/40 p-6 shadow-[0_30px_80px_-30px_rgb(var(--app-halo)/.55)]">
         <span aria-hidden className="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 animate-[hov-breathe_7s_ease-in-out_infinite] rounded-full bg-[radial-gradient(circle,rgb(var(--app-halo)/.45),transparent_70%)]" />
-        <p className="relative text-center text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{appName}</p>
+        <p className="relative text-center text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{appName}</p>
         <h1 className="relative mt-3 text-center font-display text-3xl leading-tight">{t(`title.${mode}`)}</h1>
         <p className="relative mx-auto mt-2 max-w-xs text-center text-sm leading-relaxed text-[color:var(--app-ink)]/65">{t("one")}</p>
 
@@ -124,11 +124,11 @@ export function AppAuth() {
               <label className="block">
                 <span className="flex items-center justify-between gap-3">
                   <span className={label}>{ta("password")}</span>
-                  {mode === "login" && <button type="button" onClick={() => { setMode("forgot"); setError(""); }} className="text-[10px] tracking-[0.18em] text-[color:var(--app-ink)]/55 uppercase">{ta("forgotLink")}</button>}
+                  {mode === "login" && <button type="button" onClick={() => { setMode("forgot"); setError(""); }} className="text-[11px] tracking-[0.14em] text-[color:var(--app-ink)]/55 uppercase">{ta("forgotLink")}</button>}
                 </span>
                 <span className="relative block">
                   <input name="password" type={show ? "text" : "password"} autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={mode === "register" ? 8 : undefined} className={cn(field, "pr-20")} />
-                  <button type="button" onClick={() => setShow((v) => !v)} className="absolute top-1/2 right-2 mt-0.5 h-9 -translate-y-1/2 rounded-lg px-3 text-[9px] tracking-[0.16em] text-[color:var(--app-ink)]/60 uppercase">{t(show ? "hide" : "show")}</button>
+                  <button type="button" onClick={() => setShow((v) => !v)} className="absolute top-1/2 right-2 mt-0.5 h-9 -translate-y-1/2 rounded-lg px-3 text-[11px] tracking-[0.09em] text-[color:var(--app-ink)]/60 uppercase">{t(show ? "hide" : "show")}</button>
                 </span>
                 {mode === "register" && <span className="mt-1.5 block text-xs text-[color:var(--app-ink)]/50">{ta("passwordHint")}</span>}
               </label>
@@ -153,15 +153,15 @@ export function AppAuth() {
             )}
             {error && <p role="alert" className="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-100">{error}</p>}
             <button type="submit" disabled={!!busy} className={gold}>{busy === "form" ? ta("wait") : t(`go.${mode}`)}</button>
-            {mode === "forgot" && <button type="button" onClick={() => setMode("login")} className="block w-full text-center text-[10px] tracking-[0.18em] text-[color:var(--app-ink)]/60 uppercase">← {ta("backToLogin")}</button>}
+            {mode === "forgot" && <button type="button" onClick={() => setMode("login")} className="block w-full text-center text-[11px] tracking-[0.14em] text-[color:var(--app-ink)]/60 uppercase">← {ta("backToLogin")}</button>}
           </form>
         )}
 
         {mode !== "forgot" && !sent && providers.length > 0 && (
           <div className="relative mt-5 space-y-2">
-            <p className="flex items-center gap-3 text-[10px] tracking-[0.24em] text-[color:var(--app-ink)]/45 uppercase before:h-px before:flex-1 before:bg-white/10 after:h-px after:flex-1 after:bg-white/10">{ta("or")}</p>
+            <p className="flex items-center gap-3 text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/45 uppercase before:h-px before:flex-1 before:bg-white/10 after:h-px after:flex-1 after:bg-white/10">{ta("or")}</p>
             {providers.map((p) => (
-              <button key={p} type="button" disabled={!!busy} onClick={() => void oauthGo(p)} className="flex min-h-12 w-full items-center justify-center rounded-xl border border-white/15 px-4 text-center text-[10px] leading-tight tracking-[0.18em] uppercase disabled:opacity-50">
+              <button key={p} type="button" disabled={!!busy} onClick={() => void oauthGo(p)} className="flex min-h-12 w-full items-center justify-center rounded-xl border border-white/15 px-4 text-center text-[11px] leading-tight tracking-[0.14em] uppercase disabled:opacity-50">
                 {busy === p ? ta("wait") : ta("continueWith", { provider: p[0]!.toUpperCase() + p.slice(1) })}
               </button>
             ))}

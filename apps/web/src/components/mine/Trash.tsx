@@ -10,14 +10,14 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Row = { id: number; tbl: string; data: Record<string, unknown>; deleted_at: string };
 const DAYS = 30, sb = () => supabaseBrowser(), table = () => sb().from("member_trash" as never) as unknown as ReturnType<ReturnType<typeof supabaseBrowser>["from"]>;
-const ITEMS = ["reading", "season", "number", "transit", "changeover"] as const, TABLES = ["card_diary", "matrix_notes", "saved_charts", "app_saves", "closet_items", "app_deep_readings"] as const;
+const ITEMS = ["reading", "season", "number", "transit", "changeover", "note"] as const, TABLES = ["card_diary", "matrix_notes", "saved_charts", "app_saves", "closet_items", "app_deep_readings"] as const;
 type Kind = (typeof ITEMS)[number] | (typeof TABLES)[number];
 const kindOf = (r: Row): Kind | null => (r.tbl === "member_items" ? ITEMS.find((k) => k === r.data.kind) ?? null : TABLES.find((k) => k === r.tbl) ?? null);
 const text = (v: unknown) => (typeof v === "string" ? v.replace(/[#*_>]+/g, " ").replace(/\s+/g, " ").trim() : "");
 /** The words that make her recognise the thing. */
 function words(r: Row): string {
   const d = r.data, x = (d.data && typeof d.data === "object" ? d.data : {}) as Record<string, unknown>;
-  return [d.title, d.label, d.name, d.note, d.answer, d.question, x.q, x.question, x.note, x.n, x.name, x.text, x.title].map(text).find((w) => w.length > 1) ?? "";
+  return [d.title, d.label, d.name, d.note, d.answer, d.question, x.q, x.question, x.note, x.n, x.name, x.text, x.x, x.title].map(text).find((w) => w.length > 1) ?? "";
 }
 
 export function Trash() {

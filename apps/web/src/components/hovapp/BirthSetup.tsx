@@ -23,7 +23,7 @@ export function BirthSetup() {
   };
   return (
     <div className="rounded-3xl border border-[color:var(--app-gold)]/30 bg-white/[0.04] p-6 backdrop-blur">
-      <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+      <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
       <p className="mt-2 font-display text-2xl leading-snug">{t("title")}</p>
       <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("lead")}</p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">

@@ -19,7 +19,7 @@ export function AddToCalendar({ title, start, minutes = 60, description, classNa
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   };
   return (
-    <button type="button" onClick={make} className={cn("inline-flex h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[10px] tracking-[0.2em] uppercase transition-colors hover:border-gold hover:text-gold", className)}>
+    <button type="button" onClick={make} className={cn("inline-flex h-11 items-center gap-2 rounded-full border border-hairline px-5 text-[11px] tracking-[0.16em] uppercase transition-colors hover:border-gold hover:text-gold", className)}>
       <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" /></svg>
       {t("calendar")}
     </button>

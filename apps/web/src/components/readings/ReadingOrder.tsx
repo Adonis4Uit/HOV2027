@@ -212,7 +212,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
         <span className={cn("block text-[11px] tracking-[0.24em] uppercase", n === step ? "text-ink" : "text-muted")}>{label}</span>
         {summary && n < step && <span className="block truncate text-sm text-muted">{summary}</span>}
       </span>
-      {n < step && <span className="text-[10px] tracking-[0.2em] text-gold uppercase">{to("edit")}</span>}
+      {n < step && <span className="text-[11px] tracking-[0.16em] text-gold uppercase">{to("edit")}</span>}
     </button>
   );
 
@@ -297,7 +297,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
                   <div className="flex justify-between gap-4 pt-2"><dt className="font-display text-lg">{to("total")}</dt><dd className="font-mono text-lg">{price(kind)}</dd></div>
                 </dl>
                 <div className="text-xs leading-relaxed text-muted">
-                  <p className="text-[10px] tracking-[0.22em] text-ink uppercase">{to("payHow")}</p>
+                  <p className="text-[11px] tracking-[0.18em] text-ink uppercase">{to("payHow")}</p>
                   <p className="mt-2">{to("payText")}</p>
                   <p className="mt-2 flex flex-wrap gap-2">
                     <span className="rounded-full border border-hairline px-2.5 py-1">{tp("transfer")}</span>
@@ -336,7 +336,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setKind(k))}
             className={cn("group relative flex scroll-mt-28 cursor-pointer flex-col border p-6 text-left transition-all duration-500", kind === k ? "border-gold bg-gold/5" : "border-hairline hover:-translate-y-0.5 hover:border-ink", k === "complete" && "sm:col-span-2")}
           >
-            {k === "complete" && <span className="absolute -top-3 left-6 z-10 bg-gold px-3 py-1 text-[9px] font-semibold tracking-[0.24em] text-ink uppercase">{t("best")}</span>}
+            {k === "complete" && <span className="absolute -top-3 left-6 z-10 bg-gold px-3 py-1 text-[11px] font-semibold tracking-[0.13em] text-ink uppercase">{t("best")}</span>}
             {media?.[`kind.${k}`] && (
               <span className={cn("relative -mx-6 -mt-6 mb-5 block overflow-hidden bg-[#0C0B0D]", k === "complete" ? "aspect-[16/7]" : "aspect-[16/9]")}>
                 <Image src={media[`kind.${k}`]!} alt="" fill sizes="(min-width: 640px) 40vw, 100vw" className={cn("object-cover transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:scale-105", kind === k ? "opacity-100" : "opacity-80")} />
@@ -344,7 +344,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
                 <Link
                   href={`/readings/${k}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="hov-shine absolute top-4 right-4 inline-flex items-center gap-2 overflow-hidden rounded-full border border-white/40 bg-black/35 px-4 py-2 text-[10px] tracking-[0.22em] text-white uppercase backdrop-blur-md transition-all duration-500 hover:bg-white hover:text-ink"
+                  className="hov-shine absolute top-4 right-4 inline-flex items-center gap-2 overflow-hidden rounded-full border border-white/40 bg-black/35 px-4 py-2 text-[11px] tracking-[0.18em] text-white uppercase backdrop-blur-md transition-all duration-500 hover:bg-white hover:text-ink"
                 >
                   <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-gold opacity-75" /><span className="relative h-2 w-2 rounded-full bg-gold" /></span>
                   {to("discover")} →
@@ -362,7 +362,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
                 <li key={x} className="flex gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{x}</li>
               ))}
             </ul>
-            <span className="mt-5 flex items-center justify-between border-t border-hairline pt-4 text-[10px] tracking-[0.22em] uppercase">
+            <span className="mt-5 flex items-center justify-between border-t border-hairline pt-4 text-[11px] tracking-[0.18em] uppercase">
               <span className={kind === k ? "text-gold" : "text-muted"}>{kind === k ? to("chosen") : to("choose")}</span>
               <Link href={`/readings/${k}`} onClick={(e) => e.stopPropagation()} className="text-ink underline-offset-4 hover:underline">{to("details")}</Link>
             </span>

@@ -109,7 +109,7 @@ export default async function AccountOverview({ params, searchParams }: { params
               <Link href={x.href} className="group flex items-center gap-4 py-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline text-gold group-hover:border-gold"><Icon name={x.icon} className="h-4 w-4" /></span>
                 <span className="min-w-0 flex-1 text-[15px] leading-snug">{x.text}</span>
-                <span className={`shrink-0 px-4 py-2.5 text-[10px] tracking-[0.2em] uppercase ${x.strong ? "bg-ink text-bg group-hover:bg-plum" : "border border-hairline group-hover:border-gold"}`}>{x.cta}</span>
+                <span className={`shrink-0 px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase ${x.strong ? "bg-ink text-bg group-hover:bg-plum" : "border border-hairline group-hover:border-gold"}`}>{x.cta}</span>
               </Link>
             </li>
           ))}
@@ -118,7 +118,7 @@ export default async function AccountOverview({ params, searchParams }: { params
     ),
     day: birth && venus && <div className="xl:col-span-2"><YourDay venus={venus} birthDate={birth} /></div>,
     reports: (gens.length > 0 || (set.gen.on && set.sections.reports)) && (
-      <Panel title={t("overview.lastReports")} action={<Link href={gens.length ? "/account/reports" : "/reports"} className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{gens.length ? t("seeAll") : tg("discover")}</Link>}>
+      <Panel title={t("overview.lastReports")} action={<Link href={gens.length ? "/account/reports" : "/reports"} className="text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">{gens.length ? t("seeAll") : tg("discover")}</Link>}>
         {gens.length ? (
           <ul className="divide-y divide-hairline">
             {gens.slice(0, 3).map((g) => (
@@ -141,7 +141,7 @@ export default async function AccountOverview({ params, searchParams }: { params
       </Panel>
     ),
     orders: (orders.length > 0 || set.shopEnabled) && (
-      <Panel title={t("overview.lastOrders")} action={<Link href="/account/orders" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("seeAll")}</Link>}>
+      <Panel title={t("overview.lastOrders")} action={<Link href="/account/orders" className="text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">{t("seeAll")}</Link>}>
         {orders.length ? (
           <ul className="divide-y divide-hairline">
             {orders.slice(0, 3).map((o) => (
@@ -161,7 +161,7 @@ export default async function AccountOverview({ params, searchParams }: { params
       </Panel>
     ),
     astro: (
-      <Panel title={t("overview.astro")} className="xl:col-span-2" action={<span className="flex items-center gap-4">{profilePdf && <MarkdownPdfButton label="PDF" title={profile?.full_name || t("overview.astro")} kicker={`House of Venus · ${t("overview.astro")}`} subtitle={fmt.dateTime(new Date(`${birth}T12:00:00Z`), { dateStyle: "long" })} body={profilePdf} lang={locale} file="house-of-venus-profile" />}<Link href="/account/profile" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link></span>}>
+      <Panel title={t("overview.astro")} className="xl:col-span-2" action={<span className="flex items-center gap-4">{profilePdf && <MarkdownPdfButton label="PDF" title={profile?.full_name || t("overview.astro")} kicker={`House of Venus · ${t("overview.astro")}`} subtitle={fmt.dateTime(new Date(`${birth}T12:00:00Z`), { dateStyle: "long" })} body={profilePdf} lang={locale} file="house-of-venus-profile" />}<Link href="/account/profile" className="text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">{birth ? t("edit") : t("overview.setUp")}</Link></span>}>
         {birth && venus ? (
           <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-[180px_1fr_160px] md:items-center md:gap-8">
             <Link href={pageOn("/account/venus", set.features, set.placeOff) ? "/account/venus" : `/venus/${venus}`} aria-label={t("nav.venus")} className="group relative block aspect-[3/4] overflow-hidden bg-[#0C0B0D]">
@@ -173,7 +173,7 @@ export default async function AccountOverview({ params, searchParams }: { params
                 const s = profile?.[`${k}_sign`] as Sign | null;
                 return (
                   <div key={k}>
-                    <dt className="text-[10px] tracking-[0.24em] text-muted uppercase">{t(`planets.${k}`)}</dt>
+                    <dt className="text-[11px] tracking-[0.19em] text-muted uppercase">{t(`planets.${k}`)}</dt>
                     <dd className="mt-1 flex items-center gap-2 font-display text-xl">
                       {s ? <><Icon name={ZODIAC_ICONS[s]} className="h-4 w-4 text-gold" />{ts(s)}</> : <span className="text-sm text-muted">{t("overview.needTime")}</span>}
                     </dd>
@@ -181,11 +181,11 @@ export default async function AccountOverview({ params, searchParams }: { params
                 );
               })}
               <div>
-                <dt className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.lifePath")}</dt>
+                <dt className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("overview.lifePath")}</dt>
                 <dd className="mt-1 font-display text-3xl">{nums?.lifePath}</dd>
               </div>
               <div>
-                <dt className="text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.personalYear")}</dt>
+                <dt className="text-[11px] tracking-[0.19em] text-muted uppercase">{t("overview.personalYear")}</dt>
                 <dd className="mt-1 font-display text-3xl">{nums?.personalYear}</dd>
               </div>
             </dl>
@@ -194,7 +194,7 @@ export default async function AccountOverview({ params, searchParams }: { params
                 <div className="relative mx-auto aspect-[2/3] w-full max-w-[160px] overflow-hidden rounded-[6px] shadow-xl transition-transform duration-700 group-hover:-translate-y-1">
                   <DeckFace n={core.n} sizes="160px" />
                 </div>
-                <p className="mt-3 text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.core")}</p>
+                <p className="mt-3 text-[11px] tracking-[0.19em] text-muted uppercase">{t("overview.core")}</p>
                 <p className="font-display text-lg italic">{core.numeral} · <DeckText n={core.n} field="title" /></p>
               </Link>
             )}
@@ -210,12 +210,12 @@ export default async function AccountOverview({ params, searchParams }: { params
       </Panel>
     ),
     transits: transits.length > 0 && (
-        <Panel title={tt("title")} className="xl:col-span-2" action={<Link href="/horoscope" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{tt("more")}</Link>}>
+        <Panel title={tt("title")} className="xl:col-span-2" action={<Link href="/horoscope" className="text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">{tt("more")}</Link>}>
           <p className="mb-4 text-sm text-muted">{tt("lead")}</p>
           <ul className="grid gap-2 md:grid-cols-2">
             {transits.map((x) => (
               <li key={`${x.body}${x.point}${x.aspect}${x.at}`} className={`rounded-2xl border p-4 ${x.now ? "border-gold bg-gold/10" : "border-hairline"}`}>
-                <p className="flex items-center justify-between gap-3 text-[10px] tracking-[0.22em] uppercase"><span className="text-gold">{x.now ? tt("now") : fmt.dateTime(new Date(x.at), { day: "numeric", month: "long" })}</span><span className="font-mono text-muted">{tt(`sym.${x.aspect}` as "sym.0")}</span></p>
+                <p className="flex items-center justify-between gap-3 text-[11px] tracking-[0.18em] uppercase"><span className="text-gold">{x.now ? tt("now") : fmt.dateTime(new Date(x.at), { day: "numeric", month: "long" })}</span><span className="font-mono text-muted">{tt(`sym.${x.aspect}` as "sym.0")}</span></p>
                 <p className="mt-1 font-display text-xl leading-tight">{tt("line", { planet: tbo(x.body), aspect: tt(`asp.${x.aspect}` as "asp.0"), point: tt(`point.${x.point}` as "point.venus") })}</p>
                 <p className="mt-1 text-sm text-muted">{tt(`mean.${x.aspect}` as "mean.0")}</p>
               </li>
@@ -234,13 +234,13 @@ export default async function AccountOverview({ params, searchParams }: { params
           <Link key={href} href={href} className="group rounded-2xl border border-hairline p-5 transition-colors hover:border-gold md:p-7">
             <Icon name={icon} className="h-6 w-6 text-gold" />
             <p className="mt-5 font-display text-3xl whitespace-nowrap md:text-4xl">{big}</p>
-            <p className="mt-1 text-[10px] leading-relaxed tracking-[0.2em] text-muted uppercase">{name}</p>
+            <p className="mt-1 text-[11px] leading-relaxed tracking-[0.16em] text-muted uppercase">{name}</p>
           </Link>
         ))}
         {set.sections.readings && (
           <Link href="/readings" className="col-span-2 flex items-center justify-between gap-4 rounded-2xl bg-ink p-6 text-bg transition-colors hover:bg-plum md:p-8 lg:col-span-4">
             <span>
-              <span className="block text-[10px] tracking-[0.24em] text-bg/60 uppercase">{t("overview.deepKicker")}</span>
+              <span className="block text-[11px] tracking-[0.19em] text-bg/60 uppercase">{t("overview.deepKicker")}</span>
               <span className="mt-2 block font-display text-2xl italic">{t("overview.deepTitle")}</span>
             </span>
             <Icon name="arrow" className="h-5 w-5 shrink-0" />
@@ -249,13 +249,13 @@ export default async function AccountOverview({ params, searchParams }: { params
       </div>
     ),
     points: (
-      <Panel title={t("overview.vp")} className="xl:col-span-2" action={<Link href="/hovapp" className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("overview.vpMore")}</Link>}>
+      <Panel title={t("overview.vp")} className="xl:col-span-2" action={<Link href="/hovapp" className="text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">{t("overview.vpMore")}</Link>}>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <div className="flex shrink-0 items-center gap-4">
             <span className="flex h-16 w-16 items-center justify-center rounded-full border border-gold bg-gold/10 font-display text-2xl text-gold">♀</span>
             <span>
               <span className="block font-display text-4xl leading-none">{vpRows[0]?.balance ?? 0}</span>
-              <span className="mt-1 block text-[10px] tracking-[0.24em] text-muted uppercase">{t("overview.vpBalance")}</span>
+              <span className="mt-1 block text-[11px] tracking-[0.19em] text-muted uppercase">{t("overview.vpBalance")}</span>
             </span>
           </div>
           {vpRows.length ? (

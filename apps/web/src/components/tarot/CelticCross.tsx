@@ -118,7 +118,7 @@ export function CelticCross() {
                   className={cn("relative self-center justify-self-center transition-all duration-500", i < shown ? "opacity-100" : "translate-y-3 opacity-0", i === 1 ? "z-10 w-[62%] rotate-90" : "w-full", sel === i && "drop-shadow-[0_0_14px_rgba(201,164,106,0.55)]")}
                   style={{ gridColumn: s.col, gridRow: s.row }}>
                   <span className={cn("block", x.rev && "[&>div]:rotate-180")}><ArcanumCard a={ar} lang={lang} sizes="140px" contain={old(x.n)} /></span>
-                  <span className={cn("absolute -top-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[10px]", sel === i ? "bg-gold text-[#17151A]" : "bg-ink text-bg")}>{i + 1}</span>
+                  <span className={cn("absolute -top-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full font-mono text-[11px]", sel === i ? "bg-gold text-[#17151A]" : "bg-ink text-bg")}>{i + 1}</span>
                 </button>
               );
             })}
@@ -127,7 +127,7 @@ export function CelticCross() {
             {cur.q && <p className="mb-4 font-display text-xl italic">“{cur.q}”</p>}
             {a && c && (
               <div key={sel} className="animate-[hov-fade-in_.4s_both] border border-hairline p-6">
-                <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{sel + 1} · {pos[sel]?.name}</p>
+                <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{sel + 1} · {pos[sel]?.name}</p>
                 <p className="mt-1 text-sm text-muted">{pos[sel]?.hint}</p>
                 <h3 className="mt-4 font-display text-3xl">{label(a)}{c.rev && <span className="ml-2 text-base text-muted italic">({t("reversed")})</span>}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed">{text(c)}</p>

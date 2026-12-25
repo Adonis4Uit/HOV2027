@@ -38,11 +38,11 @@ export function SalonJoin({ compact, onDone }: { compact?: boolean; onDone?: () 
       }}
     >
       <label className="block">
-        <span className="mb-1 block text-[10px] tracking-[0.24em] uppercase opacity-60">{tc("display")}</span>
+        <span className="mb-1 block text-[11px] tracking-[0.19em] uppercase opacity-60">{tc("display")}</span>
         <input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className="h-11 w-full border-b border-current/30 bg-transparent focus:border-[#C9A46A] focus:outline-none" />
       </label>
       <label className="block">
-        <span className="mb-1 block text-[10px] tracking-[0.24em] uppercase opacity-60">{tc("handle")}</span>
+        <span className="mb-1 block text-[11px] tracking-[0.19em] uppercase opacity-60">{tc("handle")}</span>
         <span className="flex items-center border-b border-current/30 focus-within:border-[#C9A46A]">
           <span className="font-mono text-sm opacity-50">/u/</span>
           <input value={handle} onChange={(e) => setHandle(slugHandle(e.target.value))} className="h-11 w-full bg-transparent font-mono focus:outline-none" />

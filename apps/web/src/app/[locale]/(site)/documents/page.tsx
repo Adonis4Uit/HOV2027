@@ -41,7 +41,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
             {d.settings.legal.pdfButtons && (
               <div className="mt-5 flex flex-wrap gap-2 pl-[60px]">
                 {(["pl", "en", "it"] as const).map((l) => (
-                  <a key={l} href={`/api/legal-pdf/${d.slug}?lang=${l}&dl=1`} className="inline-flex min-h-9 items-center rounded-full border border-hairline px-3.5 text-[10px] tracking-[0.16em] text-muted uppercase hover:border-gold hover:text-ink">PDF · {l}</a>
+                  <a key={l} href={`/api/legal-pdf/${d.slug}?lang=${l}&dl=1`} className="inline-flex min-h-9 items-center rounded-full border border-hairline px-3.5 text-[11px] tracking-[0.13em] text-muted uppercase hover:border-gold hover:text-ink">PDF · {l}</a>
                 ))}
               </div>
             )}

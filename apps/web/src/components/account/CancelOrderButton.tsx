@@ -13,7 +13,7 @@ export function CancelOrderButton({ id }: { id: string }) {
       onClick={() => {
         if (confirm(t("cancelConfirm"))) start(async () => void (await cancelMyOrder(id)));
       }}
-      className="text-[10px] tracking-[0.2em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline disabled:opacity-50"
+      className="text-[11px] tracking-[0.16em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline disabled:opacity-50"
     >
       {t("cancel")}
     </button>

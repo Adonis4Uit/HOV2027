@@ -27,7 +27,7 @@ export async function OracleTrio() {
             <circle cx="100" cy="100" r="14" fill="currentColor" />
           </svg>
           <div className="mt-auto">
-            <p className="flex items-center gap-2 text-[10px] tracking-[0.28em] text-bg/60 uppercase"><Icon name="matrix" className="h-4 w-4 text-[#C6A15B]" /> {t("matrix.tag")}</p>
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.22em] text-bg/60 uppercase"><Icon name="matrix" className="h-4 w-4 text-[#C6A15B]" /> {t("matrix.tag")}</p>
             <h3 className="mt-3 font-display text-4xl leading-none">{t("matrix.title")}</h3>
             <p className="mt-3 text-sm leading-relaxed text-bg/70">{t("matrix.text")}</p>
             <p className="mt-6 text-[11px] tracking-[0.24em] uppercase transition-colors group-hover:text-[#C6A15B]">{t("matrix.cta")} →</p>
@@ -49,7 +49,7 @@ export async function OracleTrio() {
             ))}
           </div>
           <div className="mt-auto">
-            <p className="flex items-center gap-2 text-[10px] tracking-[0.28em] text-muted uppercase"><Icon name="tarot" className="h-4 w-4 text-gold" /> {t("tarot.tag")}</p>
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.22em] text-muted uppercase"><Icon name="tarot" className="h-4 w-4 text-gold" /> {t("tarot.tag")}</p>
             <h3 className="mt-3 font-display text-4xl leading-none">{t("tarot.title")}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">{t("tarot.text")}</p>
             <p className="mt-6 text-[11px] tracking-[0.24em] uppercase transition-colors group-hover:text-gold">{t("tarot.cta")} →</p>
@@ -59,7 +59,7 @@ export async function OracleTrio() {
         <Link href="/numerology" className="group relative flex min-h-[460px] flex-col overflow-hidden bg-[#EDE4D6] p-8 text-ink dark:bg-[#1E1A22] dark:text-bg" data-cursor="view">
           <p aria-hidden className="absolute -top-10 right-4 font-display text-[18rem] leading-none text-gold/30 transition-transform duration-[1400ms] ease-[var(--hov-ease)] group-hover:-translate-y-3 group-hover:text-gold/50">6</p>
           <div className="mt-auto">
-            <p className="flex items-center gap-2 text-[10px] tracking-[0.28em] text-muted uppercase"><Icon name="numerology" className="h-4 w-4 text-gold" /> 1 · 9 · 11 · 22 · 33</p>
+            <p className="flex items-center gap-2 text-[11px] tracking-[0.22em] text-muted uppercase"><Icon name="numerology" className="h-4 w-4 text-gold" /> 1 · 9 · 11 · 22 · 33</p>
             <h3 className="mt-3 font-display text-4xl leading-none">{t("numerology.title")}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">{t("numerology.text")}</p>
             <p className="mt-6 text-[11px] tracking-[0.24em] uppercase transition-colors group-hover:text-gold">{t("numerology.cta")} →</p>

@@ -131,14 +131,14 @@ export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; l
               </>
             )}
           </svg>
-          <figcaption className="mt-1 text-[9px] leading-tight text-white/70">{t.seen}</figcaption>
+          <figcaption className="mt-1 text-[11px] leading-tight text-white/70">{t.seen}</figcaption>
         </figure>
       </div>
       <div className="flex items-center gap-3 px-4 pt-2">
         <button type="button" onClick={() => { if (!play && p >= 1) { st.current.p = 0; setP(0); } setPlay((v) => !v); }} aria-label={play ? t.stop : t.play} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 hover:border-[#C9A46A]"><PlayMark on={play} /></button>
         <input type="range" min={0} max={1000} value={Math.round(p * 1000)} aria-label={t.slider} onChange={(e) => { setPlay(false); setP(Number(e.target.value) / 1000); }} className="h-9 min-w-0 flex-1 accent-[#C6A15B]" />
       </div>
-      <p className="px-4 pt-1 pb-3 text-[10px] leading-snug text-white/45">{t.hint} · {t.scale}</p>
+      <p className="px-4 pt-1 pb-3 text-[11px] leading-snug text-white/45">{t.hint} · {t.scale}</p>
     </div>
   );
 }

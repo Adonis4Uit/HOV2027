@@ -107,20 +107,20 @@ export function LooksRoom({ week, prev, month, challenge }: { week: string; prev
             </div>
             <div className="flex flex-col justify-center gap-3">
               {!user ? (
-                <Link href="/login?next=/looks" className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#C9A46A] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase"><Icon name="lock" className="h-4 w-4" /> {t("signIn")}</Link>
+                <Link href="/login?next=/looks" className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#C9A46A] px-5 text-[11px] tracking-[0.16em] text-[#0C0B0D] uppercase"><Icon name="lock" className="h-4 w-4" /> {t("signIn")}</Link>
               ) : doneNow ? (
                 <p className="flex items-center gap-2 rounded-2xl border border-[#C9A46A]/50 p-4 text-sm"><Icon name="check" className="h-5 w-5 text-[#C9A46A]" /> {t("chDone")}</p>
               ) : (
                 <>
                   <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder={t("chNote")} className="h-11 rounded-full border border-white/15 bg-transparent px-5 text-sm placeholder:text-white/40 focus:border-[#C9A46A] focus:outline-none" />
-                  <button type="button" disabled={busy === "ch"} onClick={() => void finish()} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#C9A46A] px-5 text-[10px] tracking-[0.2em] text-[#0C0B0D] uppercase disabled:opacity-60"><Icon name="star" className="h-4 w-4" /> {t("chDo")}</button>
+                  <button type="button" disabled={busy === "ch"} onClick={() => void finish()} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#C9A46A] px-5 text-[11px] tracking-[0.16em] text-[#0C0B0D] uppercase disabled:opacity-60"><Icon name="star" className="h-4 w-4" /> {t("chDo")}</button>
                 </>
               )}
             </div>
           </div>
           {user && (
             <div className="flex flex-wrap items-center gap-3 border-t border-white/10 px-6 py-4 md:px-8">
-              <span className="text-[10px] tracking-[0.24em] text-[#EDE6DA]/60 uppercase">{t("badges")}</span>
+              <span className="text-[11px] tracking-[0.19em] text-[#EDE6DA]/60 uppercase">{t("badges")}</span>
               {BADGES.map((b) => (
                 <span key={b} title={t(`badge.${b}`)} className={cn("inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[11px]", done.length >= b ? "bg-[#C9A46A] text-[#0C0B0D]" : "border border-white/15 text-white/40")}>
                   <Icon name="star" className="h-3.5 w-3.5" /> {t(`badge.${b}`)}
@@ -181,7 +181,7 @@ export function LooksRoom({ week, prev, month, challenge }: { week: string; prev
                 {mine.map((m) => (
                   <li key={m.id} className="w-32 shrink-0">
                     <div className="relative aspect-[3/4] overflow-hidden rounded-xl"><Image src={m.image} alt="" fill sizes="128px" className="object-cover" /></div>
-                    <p className="mt-1 truncate text-[10px] tracking-[0.14em] uppercase">{t(`status.${m.status}`)} · {m.week}</p>
+                    <p className="mt-1 truncate text-[11px] tracking-[0.11em] uppercase">{t(`status.${m.status}`)} · {m.week}</p>
                     <button type="button" onClick={() => void remove(m.id)} className="text-[11px] text-muted underline underline-offset-2 hover:text-ink">{t("remove")}</button>
                   </li>
                 ))}

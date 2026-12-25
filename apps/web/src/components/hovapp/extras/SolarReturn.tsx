@@ -64,7 +64,7 @@ export function SolarReturn() {
     return (
       <div className="rounded-3xl border border-white/10 p-6 text-center">
         <p className="text-sm opacity-80">{t("noBirth")}</p>
-        <Link href="/hovapp/me" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("addBirth")}</Link>
+        <Link href="/hovapp/me" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase">{t("addBirth")}</Link>
       </div>
     );
   const a = arcanum(info.card);
@@ -74,32 +74,32 @@ export function SolarReturn() {
       <div className="space-y-5" onClick={() => track("solarReturn")}>
         <div className="flex justify-center gap-2">
           {([0, 1] as const).map((w) => (
-            <button key={w} type="button" onClick={() => setWhich(w)} className={cn("min-h-10 rounded-full border px-5 text-[10px] tracking-[0.2em] uppercase", which === w ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/15")}>{w === 0 ? t("thisYear") : t("nextYear")}</button>
+            <button key={w} type="button" onClick={() => setWhich(w)} className={cn("min-h-10 rounded-full border px-5 text-[11px] tracking-[0.16em] uppercase", which === w ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/15")}>{w === 0 ? t("thisYear") : t("nextYear")}</button>
           ))}
         </div>
         <section className="overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(110%_90%_at_50%_0%,rgba(242,210,139,.22),transparent_60%)] p-6 text-center">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("moment", { year: info.year })}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("moment", { year: info.year })}</p>
           <p className="mt-3 font-display text-3xl leading-tight">{info.ret.toLocaleString(locale, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: tz })}</p>
           <p className="mt-2 text-xs opacity-70">{birth.city ? t("where", { city: birth.city.name }) : t("noCity")}</p>
         </section>
         <div className="grid gap-3 sm:grid-cols-3">
           {rc?.ascendant && (
             <section className="rounded-2xl border border-white/10 p-4">
-              <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("ascTitle")}</p>
+              <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-gold)] uppercase">{t("ascTitle")}</p>
               <p className="mt-1 font-display text-2xl">{tSign(rc.ascendant.sign)}</p>
               <p className="mt-2 text-sm leading-relaxed opacity-80">{t(`asc.${rc.ascendant.sign}`)}</p>
             </section>
           )}
           {rc && (
             <section className="rounded-2xl border border-white/10 p-4">
-              <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("moonTitle")}</p>
+              <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-gold)] uppercase">{t("moonTitle")}</p>
               <p className="mt-1 font-display text-2xl">{tSign(rc.moon.sign)}</p>
               <p className="mt-2 text-sm leading-relaxed opacity-80">{t(`moon.${ELEMENT_OF[rc.moon.sign]}`)}</p>
             </section>
           )}
           {rc && (
             <section className="rounded-2xl border border-white/10 p-4">
-              <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("venusTitle")}</p>
+              <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-gold)] uppercase">{t("venusTitle")}</p>
               <p className="mt-1 font-display text-2xl">{tSign(rc.venus.sign)}</p>
               <p className="mt-2 text-sm leading-relaxed opacity-80">{t(`venus.${ELEMENT_OF[rc.venus.sign]}`)}</p>
             </section>
@@ -109,7 +109,7 @@ export function SolarReturn() {
         <section className="grid grid-cols-[110px_1fr] gap-4 rounded-3xl border border-white/10 p-5">
           <ArcanumCard a={a} lang={lang} sizes="110px" />
           <div className="min-w-0">
-            <p className="text-[10px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("cardTitle")} · {t("py", { n: info.py })}</p>
+            <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-gold)] uppercase">{t("cardTitle")} · {t("py", { n: info.py })}</p>
             <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
             <p className="mt-2 text-sm leading-relaxed opacity-80">{a.style[lang]}</p>
             <p className="mt-2 text-sm leading-relaxed opacity-80">{t(`pyText.${info.py > 9 ? 9 : info.py}`)}</p>

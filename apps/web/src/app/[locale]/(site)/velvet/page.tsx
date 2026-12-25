@@ -66,7 +66,7 @@ export default async function VelvetPage({ params }: { params: Promise<{ locale:
                 <article key={p.slug} className="hov-rise" style={{ animationDelay: `${i * 90}ms` }}>
                   <div className="relative aspect-[3/4] overflow-hidden bg-[#0C0B0D]">
                     {img && <Image src={img} alt={p.title} fill sizes="(min-width: 1024px) 33vw, 100vw" placeholder={typeof img === "string" ? "empty" : "blur"} className="object-cover transition-transform duration-[1.6s] ease-[var(--hov-ease)] hover:scale-105" />}
-                    <span className="absolute top-4 left-4 bg-[#0C0B0D]/80 px-3 py-1.5 font-mono text-[10px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("badge")}</span>
+                    <span className="absolute top-4 left-4 bg-[#0C0B0D]/80 px-3 py-1.5 font-mono text-[11px] tracking-[0.19em] text-[#C9A46A] uppercase">{t("badge")}</span>
                   </div>
                   <p className="mt-5 text-[11px] tracking-[0.24em] text-muted uppercase">{p.era} · {p.origin} · {p.size}</p>
                   <h2 className="mt-2 font-display text-3xl">{p.title}</h2>

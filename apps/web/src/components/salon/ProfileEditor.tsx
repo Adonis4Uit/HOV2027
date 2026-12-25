@@ -54,17 +54,17 @@ export function ProfileEditor({ m }: { m: Member }) {
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1 block text-[10px] tracking-[0.24em] text-muted uppercase">{t("display")}</span>
+          <span className="mb-1 block text-[11px] tracking-[0.19em] text-muted uppercase">{t("display")}</span>
           <input value={f.display_name} onChange={(e) => setF({ ...f, display_name: e.target.value })} maxLength={60} className="h-11 w-full border-b border-hairline bg-transparent focus:border-gold focus:outline-none" />
         </label>
         <label className="block">
-          <span className="mb-1 block text-[10px] tracking-[0.24em] text-muted uppercase">{t("handle")}</span>
+          <span className="mb-1 block text-[11px] tracking-[0.19em] text-muted uppercase">{t("handle")}</span>
           <span className="flex items-center border-b border-hairline focus-within:border-gold"><span className="font-mono text-sm text-muted">/u/</span><input value={f.handle} onChange={(e) => setF({ ...f, handle: slugHandle(e.target.value) })} className="h-11 w-full bg-transparent font-mono focus:outline-none" /></span>
           <span className="mt-1 block text-[11px] text-muted">{t("handleHint")}</span>
         </label>
       </div>
       <label className="block">
-        <span className="mb-1 block text-[10px] tracking-[0.24em] text-muted uppercase">{t("bio")}</span>
+        <span className="mb-1 block text-[11px] tracking-[0.19em] text-muted uppercase">{t("bio")}</span>
         <textarea value={f.bio} onChange={(e) => setF({ ...f, bio: e.target.value })} maxLength={600} rows={4} className="w-full border border-hairline bg-transparent p-3 focus:border-gold focus:outline-none" />
       </label>
       <div className="space-y-3 text-sm">

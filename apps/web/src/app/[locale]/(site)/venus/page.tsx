@@ -119,7 +119,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 transition duration-500 group-hover:scale-110 group-hover:border-[#C9A46A]/60 group-hover:bg-[#C9A46A]/10">
                   <SignGlyph sign={s} large className="h-7 w-7 text-[#C9A46A]" />
                 </span>
-                <span className="max-w-full truncate font-mono text-[9px] tracking-[0.16em] uppercase">{signs[s]}</span>
+                <span className="max-w-full truncate font-mono text-[11px] tracking-[0.09em] uppercase">{signs[s]}</span>
               </Link>
             ))}
           </div>
@@ -151,11 +151,11 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0B0D]" data-reveal="curtain" style={{ ["--rd" as string]: `${(i % 4) * 80}ms` }}>
                   <Image src={GUIDE_LOOKS[s]!} alt="" fill placeholder={ph(GUIDE_LOOKS[s]!)} sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-[1600ms] ease-[var(--hov-ease)] group-hover:scale-[1.06]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.2em] text-white/70">{NUMERALS[i]}</span>
+                  <span className="absolute top-3 left-3 font-mono text-[11px] tracking-[0.16em] text-white/70">{NUMERALS[i]}</span>
                   <SignGlyph sign={s} large className="absolute top-3 right-3 h-9 w-9 text-[#C9A46A]" />
                   <div className="absolute inset-x-4 bottom-4 text-white">
                     <p className="font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-none transition-[font-style] group-hover:italic">{signs[s]}</p>
-                    <p className="mt-2 text-[10px] tracking-[0.24em] text-white/70 uppercase">
+                    <p className="mt-2 text-[11px] tracking-[0.19em] text-white/70 uppercase">
                       {tStyle(`${s}.archetype`)} · {tc(`elements.${ELEMENT_OF[s]}`)}
                     </p>
                   </div>

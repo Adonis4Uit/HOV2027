@@ -20,7 +20,7 @@ export default async function AccountLayout({ children, params }: { children: Re
   const set = await getSettings();
   const lab = set.lab;
   // A section switched off in the dashboard has no page: its entry goes away too.
-  const hide = [set.features.myStylePage === false && "style", set.features.colourDrawer === false && "colours", set.features.addressBook === false && "addresses", set.features.myDevices === false && "devices", set.features.memberTrash === false && "trash", set.features.savedAll === false && "saved", set.features.myYear === false && "year", !pageOn("/account/venus", set.features, set.placeOff) && "venus", !pageOn("/account/closet", set.features, set.placeOff) && "closet", set.features.reminders === false && "reminders", set.features.skyLine === false && "sky", (!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
+  const hide = [set.features.myStylePage === false && "style", set.features.colourDrawer === false && "colours", set.features.addressBook === false && "addresses", set.features.myDevices === false && "devices", set.features.memberTrash === false && "trash", set.features.privacyCentre === false && "privacy", set.features.savedAll === false && "saved", set.features.myYear === false && "year", !pageOn("/account/venus", set.features, set.placeOff) && "venus", !pageOn("/account/closet", set.features, set.placeOff) && "closet", set.features.reminders === false && "reminders", set.features.skyLine === false && "sky", (!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
   const ts = await getTranslations("SignsIn");
   const first = (profile?.full_name ?? user.email ?? "").split(" ")[0];
   const venus = profile?.venus_sign as Sign | null;
@@ -29,7 +29,9 @@ export default async function AccountLayout({ children, params }: { children: Re
   const [tsky, tcl, trm] = await Promise.all([getTranslations("SkyLine"), getTranslations("Closet"), getTranslations("Remind")]);
   const [tad, tdv, tbs] = await Promise.all([getTranslations("Addresses"), getTranslations("Devices"), getTranslations("Trash")]);
   const [tms, tcd] = await Promise.all([getTranslations("MyStyle"), getTranslations("ColourDrawer")]);
+  const tpv = await getTranslations("Privacy");
   const heads = {
+    privacy: { title: tpv("title"), lead: tpv("lead") },
     style: { title: tms("title"), lead: tms("lead") },
     colours: { title: tcd("title"), lead: tcd("lead") },
     orders: { title: t("nav.orders"), lead: t("leads.orders") },

@@ -43,15 +43,15 @@ export function WishlistShare() {
       </div>
       {row?.active ? (
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => void share()} className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[10px] tracking-[0.2em] text-bg uppercase">
+          <button type="button" onClick={() => void share()} className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[11px] tracking-[0.16em] text-bg uppercase">
             <Icon name={copied ? "check" : "external"} className="h-4 w-4" /> {copied ? t("copied") : t("share")}
           </button>
-          <button type="button" onClick={async () => { await supabaseBrowser().from("wishlist_shares").update({ active: false }).eq("user_id", user.id); setRow({ ...row, active: false }); }} className="inline-flex h-10 items-center rounded-full border border-hairline px-4 text-[10px] tracking-[0.2em] uppercase hover:border-ink">
+          <button type="button" onClick={async () => { await supabaseBrowser().from("wishlist_shares").update({ active: false }).eq("user_id", user.id); setRow({ ...row, active: false }); }} className="inline-flex h-10 items-center rounded-full border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase hover:border-ink">
             {t("stop")}
           </button>
         </div>
       ) : (
-        <button type="button" onClick={() => void make()} className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[10px] tracking-[0.2em] text-bg uppercase">
+        <button type="button" onClick={() => void make()} className="inline-flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-[11px] tracking-[0.16em] text-bg uppercase">
           <Icon name="plus" className="h-4 w-4" /> {t("create")}
         </button>
       )}

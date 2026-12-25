@@ -94,10 +94,10 @@ export function VenusIndex({
               <span className="absolute top-3 left-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/50 text-white">
                 <Icon name={ZODIAC_ICONS[it.sign]} className={`h-5 w-5 ${active === i ? "animate-[spin_12s_linear_infinite]" : ""}`} />
               </span>
-              <span className="absolute top-4 right-4 font-mono text-[10px] text-white/70">{NUMERALS[i]}</span>
+              <span className="absolute top-4 right-4 font-mono text-[11px] text-white/70">{NUMERALS[i]}</span>
               <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                 <p className="font-display text-3xl leading-none italic">{it.name}</p>
-                {it.archetype && <p className="mt-1 text-[10px] tracking-[0.24em] text-white/70 uppercase">{it.archetype}</p>}
+                {it.archetype && <p className="mt-1 text-[11px] tracking-[0.19em] text-white/70 uppercase">{it.archetype}</p>}
                 <p className="mt-3 flex gap-1.5">
                   {COLOURS[it.sign].map((c) => <span key={c} className="h-4 w-4 rounded-full ring-1 ring-white/40" style={{ background: c }} />)}
                 </p>

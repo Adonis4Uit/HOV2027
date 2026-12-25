@@ -21,6 +21,7 @@ import { FxEditor } from "./FxEditor";
 import { APP_FX_DEFAULT, type AppFx } from "@/lib/page-fx";
 import { APP_OPENING_DEFAULT } from "@/lib/opening";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass } from "./ui";
 
 type Loc = "pl" | "en" | "it";
@@ -378,7 +379,7 @@ function TabRow({ x, i, n, t, L, up, look, onChange, onMove }: { x: AppTab; i: n
       </div>
       <div className="mt-3 grid gap-2 sm:grid-cols-3">
         {LANGS.map((l) => (
-          <input key={l} value={x.label[l]} maxLength={18} placeholder={`${l.toUpperCase()} · ${tabKeyLabel[x.key]![l]}`} onChange={(e) => onChange({ label: { ...x.label, [l]: e.target.value } })} className={inputClass} />
+          <OwnInput key={l} value={x.label[l]} maxLength={18} base={tabKeyLabel[x.key]![l]} label={`${tabKeyLabel[x.key]![l]} · ${l.toUpperCase()}`} onChange={(y) => onChange({ label: { ...x.label, [l]: y } })} />
         ))}
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,14rem)_1fr] sm:items-start">

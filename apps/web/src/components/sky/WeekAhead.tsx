@@ -38,7 +38,7 @@ export async function WeekAhead({ events, image, signs, ring }: { events: SkyEve
       {image && <Image src={image} alt="" fill sizes="100vw" className="object-cover opacity-40" />}
       <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0C0B0D]/60 via-[#0C0B0D]/80 to-[#0C0B0D]" />
       <div className="relative mx-auto max-w-[1440px] hov-x py-20 md:py-28">
-        <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t("kicker")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("kicker")}</p>
         <h2 className="mt-3 max-w-2xl font-display text-[clamp(2.2rem,5vw,4rem)] leading-[0.95]" data-reveal="mask">{t("title")}</h2>
         {ring && <WeekRing days={days} labels={{ prev: tr("prev"), next: tr("next"), label: tr("label") }} />}
         <ol className={`${ring ? "mt-14" : "mt-12"} grid gap-3 md:grid-cols-2 lg:grid-cols-3`} data-stagger>
@@ -50,7 +50,7 @@ export async function WeekAhead({ events, image, signs, ring }: { events: SkyEve
                 <MoonGlyph angle={ANGLE[e.kind]} className="h-14 w-14 shrink-0 text-white" />
               )}
               <span className="min-w-0">
-                <span className="block font-mono text-[10px] tracking-[0.18em] text-[#EDE6DA]/50 uppercase">{fmt.dateTime(new Date(e.date), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
+                <span className="block font-mono text-[11px] tracking-[0.14em] text-[#EDE6DA]/50 uppercase">{fmt.dateTime(new Date(e.date), { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</span>
                 <span className="mt-1 block font-display text-xl leading-tight">{e.kind === "ingress" ? t("ingress", { body: tb(e.body!), sign: e.sign ? tin(e.sign) : "" }) : t(e.kind)}</span>
                 {e.sign && (
                   <span className="mt-1 flex items-center gap-1.5 text-xs text-[#EDE6DA]/60">

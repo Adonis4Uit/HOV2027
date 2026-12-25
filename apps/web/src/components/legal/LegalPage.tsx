@@ -35,7 +35,7 @@ export async function LegalPage({ slug, locale }: { slug: LegalSlug; locale: str
     )}
     <article className={`${s.legal.pdfColor === "bw" ? "hov-print-bw " : ""}mx-auto max-w-[820px] hov-x pb-24 ${banner ? "-mt-10 pt-0 md:-mt-16" : "pt-6 md:pt-8"} relative`}>
       <PageTitle up={["help", { href: "/documents", label: t("hub") }]} title={doc.title} />
-      <p className="mt-5 font-mono text-[10px] tracking-[0.24em] text-muted uppercase">{t("updated")}: {fmt.dateTime(new Date(doc.updated), { dateStyle: "long" })}</p>
+      <p className="mt-5 font-mono text-[11px] tracking-[0.19em] text-muted uppercase">{t("updated")}: {fmt.dateTime(new Date(doc.updated), { dateStyle: "long" })}</p>
 
       {s.legal.pdfButtons && (
         <div className="hov-rise mt-7 flex flex-wrap items-center gap-2 [animation-delay:120ms]" data-noprint>

@@ -72,11 +72,11 @@ export default async function ReadingDetail({ params }: { params: Promise<{ loca
           </div>
           <aside className="h-fit space-y-8 border-l-2 border-gold bg-gold/5 p-7" data-reveal="rise">
             <div>
-              <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{d("forWho")}</p>
+              <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{d("forWho")}</p>
               <p className="mt-3 font-display text-xl leading-snug italic">{d(`k.${kind}.forWho`)}</p>
             </div>
             <div>
-              <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{d("needs")}</p>
+              <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{d("needs")}</p>
               <ul className="mt-3 space-y-2 text-sm">
                 {needs.map((n) => <li key={n} className="flex gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />{n}</li>)}
               </ul>

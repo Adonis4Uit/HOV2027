@@ -5,17 +5,18 @@ import { cn } from "@/lib/cn";
 import { REMINDER_KEYS, REMINDER_TEXTS, reminderText, type ReminderKey, type ReminderTexts } from "@/lib/reminder-texts";
 import { setSetting } from "@/lib/save-setting";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
 
 export type PushStats = { devices: number; members: number; everything: number; failing: number; cards: number };
 const LANGS = ["pl", "en", "it"] as const;
 type L = (typeof LANGS)[number];
 const T = {
-  it: { title: "Promemoria e notifiche sul telefono", lead: "Le parole che arrivano nella campanella e sul telefono. Un campo vuoto usa il testo di House of Venus (quello in grigio).", stats: (s: PushStats) => `${s.members} clienti con le notifiche accese, su ${s.devices} dispositivi. ${s.everything} ricevono anche ordini e messaggi. Carta del giorno al mattino: ${s.cards}.`, none: "Nessuno le ha ancora accese.", missing: "I numeri compaiono dopo l'aggiornamento del database.", card: "{card} = il nome della carta", preview: "Sul telefono", save: "Salva", saved: "Salvato", reset: "Torna ai testi predefiniti", sample: "La Stella",
+  it: { title: "Promemoria e notifiche sul telefono", lead: "Le parole che arrivano nella campanella e sul telefono. Il testo è già nel campo: correggilo e salva. Un campo vuoto rimette l'originale.", stats: (s: PushStats) => `${s.members} clienti con le notifiche accese, su ${s.devices} dispositivi. ${s.everything} ricevono anche ordini e messaggi. Carta del giorno al mattino: ${s.cards}.`, none: "Nessuno le ha ancora accese.", missing: "I numeri compaiono dopo l'aggiornamento del database.", card: "{card} = il nome della carta", preview: "Sul telefono", save: "Salva", saved: "Salvato", reset: "Torna ai testi predefiniti", sample: "La Stella",
     k: { show: "Carta del giorno già scoperta", card: "Carta del giorno a sorpresa", outfit: "Outfit del giorno", venus: "Dov'è Venere", diary: "Diario", care: "Cura dei vestiti" } },
-  en: { title: "Reminders and phone notifications", lead: "The words that arrive in the bell and on the phone. An empty field uses the text of House of Venus (the grey one).", stats: (s: PushStats) => `${s.members} clients with notifications on, on ${s.devices} devices. ${s.everything} also receive orders and messages. Card of the day in the morning: ${s.cards}.`, none: "Nobody has switched them on yet.", missing: "The numbers appear after the update of the database.", card: "{card} = the name of the card", preview: "On the phone", save: "Save", saved: "Saved", reset: "Back to the default texts", sample: "The Star",
+  en: { title: "Reminders and phone notifications", lead: "The words that arrive in the bell and on the phone. The text is already in the field: correct it and save. An empty field brings the original back.", stats: (s: PushStats) => `${s.members} clients with notifications on, on ${s.devices} devices. ${s.everything} also receive orders and messages. Card of the day in the morning: ${s.cards}.`, none: "Nobody has switched them on yet.", missing: "The numbers appear after the update of the database.", card: "{card} = the name of the card", preview: "On the phone", save: "Save", saved: "Saved", reset: "Back to the default texts", sample: "The Star",
     k: { show: "Card of the day, already turned", card: "Card of the day, as a surprise", outfit: "Outfit of the day", venus: "Where Venus is", diary: "Diary", care: "Care of the clothes" } },
-  pl: { title: "Przypomnienia i powiadomienia na telefonie", lead: "Słowa, które przychodzą do dzwonka i na telefon. Puste pole oznacza tekst House of Venus (ten szary).", stats: (s: PushStats) => `Klientki z włączonymi powiadomieniami: ${s.members}, urządzenia: ${s.devices}. Także zamówienia i wiadomości: ${s.everything}. Karta dnia rano: ${s.cards}.`, none: "Nikt ich jeszcze nie włączył.", missing: "Liczby pojawią się po aktualizacji bazy danych.", card: "{card} = nazwa karty", preview: "Na telefonie", save: "Zapisz", saved: "Zapisano", reset: "Przywróć teksty domyślne", sample: "Gwiazda",
+  pl: { title: "Przypomnienia i powiadomienia na telefonie", lead: "Słowa, które przychodzą do dzwonka i na telefon. Tekst jest już w polu: popraw go i zapisz. Puste pole przywraca oryginał.", stats: (s: PushStats) => `Klientki z włączonymi powiadomieniami: ${s.members}, urządzenia: ${s.devices}. Także zamówienia i wiadomości: ${s.everything}. Karta dnia rano: ${s.cards}.`, none: "Nikt ich jeszcze nie włączył.", missing: "Liczby pojawią się po aktualizacji bazy danych.", card: "{card} = nazwa karty", preview: "Na telefonie", save: "Zapisz", saved: "Zapisano", reset: "Przywróć teksty domyślne", sample: "Gwiazda",
     k: { show: "Karta dnia, od razu odkryta", card: "Karta dnia jako niespodzianka", outfit: "Strój dnia", venus: "Gdzie jest Wenus", diary: "Dziennik", care: "Pielęgnacja ubrań" } },
 };
 
@@ -32,7 +33,7 @@ export function ReminderTextsCard({ texts, stats }: { texts: ReminderTexts; stat
       <div className="space-y-4">
         {REMINDER_KEYS.map((k) => (
           <Field key={k} label={`${t.k[k]} · ${lang.toUpperCase()}`}>
-            <input value={v[k]?.[lang] ?? ""} maxLength={120} placeholder={REMINDER_TEXTS[k][lang]} onFocus={() => setKey(k)} onChange={(e) => setV({ ...v, [k]: { ...v[k], [lang]: e.target.value } })} className={inputClass} />
+            <OwnInput value={v[k]?.[lang]} base={REMINDER_TEXTS[k][lang]} maxLength={120} onFocus={() => setKey(k)} onChange={(x) => setV({ ...v, [k]: { ...v[k], [lang]: x } })} />
             {k === "show" && <span className="mt-1 block text-xs text-black/50 dark:text-white/50">{t.card}</span>}
           </Field>
         ))}

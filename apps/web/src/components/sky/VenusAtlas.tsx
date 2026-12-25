@@ -130,7 +130,7 @@ export function VenusAtlas({ locale, labels: t, place, className }: { locale: st
       <div className="relative grid gap-6 p-6 md:p-10 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-10">
         <div className="order-2 self-center lg:order-1 lg:row-span-2">
           {webgl && <div ref={host} className="mx-auto aspect-square w-full max-w-[560px]" role="img" aria-label={t.title} />}
-          <p className="mt-1 text-center text-[10px] tracking-[0.12em] text-white/45">{t.hint} · <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">{t.credit}</a></p>
+          <p className="mt-1 text-center text-[11px] tracking-[0.10em] text-white/45">{t.hint} · <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">{t.credit}</a></p>
         </div>
         <div className="order-1 min-w-0 self-end lg:order-2">
           <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] leading-[0.98]">{t.title}</h2>

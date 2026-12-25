@@ -48,7 +48,7 @@ export function SavedCharts({ charts, signNames, cityOf }: { charts: SavedChart[
           ) : (
             <li key={c.id} className="group relative overflow-hidden rounded-2xl border border-hairline p-5 transition-colors hover:border-gold">
               {c.venus_sign && <SignGlyph sign={c.venus_sign as Sign} variant="emblem" className="pointer-events-none absolute -top-4 -right-4 h-28 w-28 opacity-25 transition duration-700 group-hover:rotate-12 group-hover:opacity-50" />}
-              <p className="text-[10px] tracking-[0.24em] text-muted uppercase">{t(`relations.${(RELATIONS as readonly string[]).includes(c.relation) ? c.relation : "other"}`)}</p>
+              <p className="text-[11px] tracking-[0.19em] text-muted uppercase">{t(`relations.${(RELATIONS as readonly string[]).includes(c.relation) ? c.relation : "other"}`)}</p>
               <p className="mt-2 font-display text-2xl leading-tight">{c.label}</p>
               <p className="mt-1 font-mono text-xs text-muted">
                 {c.birth_date}
@@ -58,7 +58,7 @@ export function SavedCharts({ charts, signNames, cityOf }: { charts: SavedChart[
               <dl className="mt-4 grid grid-cols-4 gap-2 text-center">
                 {(["sun_sign", "venus_sign", "moon_sign", "ascendant_sign"] as const).map((k) => (
                   <div key={k} className="border border-hairline px-1 py-2">
-                    <dt className="text-[9px] tracking-[0.2em] text-muted uppercase">{t(`points.${k}`)}</dt>
+                    <dt className="text-[11px] tracking-[0.11em] text-muted uppercase">{t(`points.${k}`)}</dt>
                     <dd className="mt-1 flex flex-col items-center gap-1 text-[11px]">
                       {c[k] ? (
                         <>
@@ -72,7 +72,7 @@ export function SavedCharts({ charts, signNames, cityOf }: { charts: SavedChart[
                   </div>
                 ))}
               </dl>
-              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[10px] tracking-[0.2em] uppercase">
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[11px] tracking-[0.16em] uppercase">
                 <Link href={`/calculator?${pqs(c)}`} className="hover:text-gold">{t("passport")} →</Link>
                 <Link href={`/matrix?${pqs(c)}`} className="hover:text-gold">{t("matrix")} →</Link>
                 <Link href={`/numerology?${pqs(c)}`} className="hover:text-gold">{t("numerology")} →</Link>

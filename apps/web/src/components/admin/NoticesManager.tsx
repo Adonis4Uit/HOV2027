@@ -7,6 +7,7 @@ import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { NOTICES, noticeText, type Lang, type NoticeConfig, type NoticeDef } from "@/lib/notices";
 import { useToast } from "./Toaster";
+import { OwnInput } from "./OwnInput";
 import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
 
 const T = {
@@ -69,7 +70,7 @@ export function NoticesManager({ initial }: { initial: NoticeConfig }) {
                   </span>
                 </div>
                 <div className="mt-2 flex gap-2">
-                  <input value={own?.text?.[lang] ?? ""} placeholder={def.text[lang]} onChange={(e) => setItem(k, { text: { [lang]: e.target.value } })} className={inputClass} />
+                  <OwnInput value={own?.text?.[lang]} base={def.text[lang]} onChange={(x) => setItem(k, { text: { [lang]: x } })} />
                   {own?.text?.[lang] && <button type="button" onClick={() => setItem(k, { text: { [lang]: "" } })} className="shrink-0 text-xs text-black/50 hover:underline dark:text-white/50">{t.reset}</button>}
                 </div>
               </li>

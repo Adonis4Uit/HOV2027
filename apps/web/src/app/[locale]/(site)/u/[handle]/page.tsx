@@ -70,11 +70,11 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
           </div>
           <div className="flex gap-2 pb-2">
             {isMe ? (
-              <Link href="/account/community" className="inline-flex h-11 items-center border border-ink px-5 text-[10px] tracking-[0.22em] uppercase hover:bg-ink hover:text-bg">{t("edit_page")}</Link>
+              <Link href="/account/community" className="inline-flex h-11 items-center border border-ink px-5 text-[11px] tracking-[0.18em] uppercase hover:bg-ink hover:text-bg">{t("edit_page")}</Link>
             ) : user && mine ? (
-              <Link href={`/account/messages?to=${m.handle}`} className="inline-flex h-11 items-center gap-2 bg-ink px-5 text-[10px] tracking-[0.22em] text-bg uppercase hover:bg-plum">✉ {t("message")}</Link>
+              <Link href={`/account/messages?to=${m.handle}`} className="inline-flex h-11 items-center gap-2 bg-ink px-5 text-[11px] tracking-[0.18em] text-bg uppercase hover:bg-plum">✉ {t("message")}</Link>
             ) : null}
-            {sign && <Link href={`/venus/${sign}`} className="inline-flex h-11 items-center border border-hairline px-4 text-[10px] tracking-[0.22em] uppercase hover:border-gold">♀ {tin(sign)}</Link>}
+            {sign && <Link href={`/venus/${sign}`} className="inline-flex h-11 items-center border border-hairline px-4 text-[11px] tracking-[0.18em] uppercase hover:border-gold">♀ {tin(sign)}</Link>}
           </div>
         </div>
         {sg ? <div className="mt-8 flex justify-center md:justify-start"><SkyRow signs={sg as Signs} /></div> : null}
@@ -82,7 +82,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
 
         <nav className="hov-noscrollbar sticky top-[var(--hov-header-h)] z-20 hov-bleed hov-x mt-10 flex gap-2 overflow-x-auto border-y border-hairline bg-bg/95 py-3 backdrop-blur">
           {tabs.map(([k, label, n]) => (
-            <a key={k} href={`#${k}`} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-hairline px-4 py-2 text-[10px] tracking-[0.2em] uppercase hover:border-gold">{label}<span className="font-mono text-muted">{n}</span></a>
+            <a key={k} href={`#${k}`} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-hairline px-4 py-2 text-[11px] tracking-[0.16em] uppercase hover:border-gold">{label}<span className="font-mono text-muted">{n}</span></a>
           ))}
         </nav>
 
@@ -95,7 +95,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
               <li key={w.id} className={`flex gap-4 rounded-2xl border border-hairline p-5 ${w.hidden ? "opacity-50" : ""}`}>
                 {w.author ? <Link href={`/u/${w.author.handle}`}><Avatar src={w.author.avatar_url} name={w.author.display_name} size={40} /></Link> : <Avatar name="?" size={40} />}
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm"><Link href={`/u/${w.author?.handle ?? ""}`} className="hover:text-gold">{w.author?.display_name}</Link> <span className="font-mono text-[10px] text-muted">· {fmt.relativeTime(new Date(w.created_at))}</span></p>
+                  <p className="text-sm"><Link href={`/u/${w.author?.handle ?? ""}`} className="hover:text-gold">{w.author?.display_name}</Link> <span className="font-mono text-[11px] text-muted">· {fmt.relativeTime(new Date(w.created_at))}</span></p>
                   <p className="mt-1 text-[15px] leading-relaxed whitespace-pre-line"><RichText text={w.body} /></p>
                   <Actions table="wall_posts" id={w.id} mine={user?.id === w.author_id || isMe} mod={staff} state={{ hidden: w.hidden }} />
                 </div>
@@ -120,7 +120,7 @@ export default async function MemberPage({ params }: { params: Promise<{ locale:
               const p = (prods ?? []).find((x) => x.id === r.product_id);
               return (
                 <li key={r.id} className="border border-hairline p-5">
-                  <div className="flex items-center justify-between"><Stars n={r.rating} />{r.verified && <span className="text-[9px] tracking-[0.14em] text-gold uppercase">✓ {tr("verified")}</span>}</div>
+                  <div className="flex items-center justify-between"><Stars n={r.rating} />{r.verified && <span className="text-[11px] tracking-[0.08em] text-gold uppercase">✓ {tr("verified")}</span>}</div>
                   {p && <Link href={`/shop/${p.slug}`} className="mt-2 block text-[11px] tracking-[0.16em] text-muted uppercase hover:text-gold">{names.of(p.slug, p.title)} →</Link>}
                   {r.title && <p className="mt-2 font-display text-xl">{r.title}</p>}
                   {r.body && <p className="mt-1 text-sm text-muted">{r.body}</p>}

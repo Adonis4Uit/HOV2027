@@ -48,7 +48,7 @@ export function ZodiacRing({ items, labels, className }: { items: RingSign[]; la
     <section className={cn("relative overflow-hidden rounded-[28px] bg-[#0C0B0D] px-4 py-10 text-[#EDE6DA] sm:px-8", className)} aria-label={labels.title}>
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60" style={{ background: `radial-gradient(60% 50% at 50% 35%, ${cur.palette[0]}33, transparent 70%)` }} />
       <div className="relative text-center">
-        <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{labels.title}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{labels.title}</p>
         <p className="mx-auto mt-2 max-w-xl font-display text-xl leading-snug text-white/85 sm:text-2xl">{labels.lead}</p>
       </div>
       <div
@@ -89,7 +89,7 @@ export function ZodiacRing({ items, labels, className }: { items: RingSign[]; la
               <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,.18),transparent_40%,transparent_70%,rgba(198,161,91,.18))]" />
               {it.emblem ? <span className="relative h-20 w-20 overflow-hidden rounded-full ring-1 ring-[#C6A15B]/50 sm:h-24 sm:w-24"><Image src={it.emblem} alt="" fill sizes="96px" className="object-cover" /></span> : <span className="h-20 w-20 rounded-full" style={{ background: `radial-gradient(circle at 35% 35%, ${it.palette[1]}, ${it.palette[0]})` }} />}
               <span className="relative font-display text-lg leading-tight">{it.name}</span>
-              <span className="relative text-[9px] tracking-[0.2em] text-[#E6CB91] uppercase">{it.archetype}</span>
+              <span className="relative text-[11px] tracking-[0.11em] text-[#E6CB91] uppercase">{it.archetype}</span>
             </button>
           ))}
         </div>
@@ -97,7 +97,7 @@ export function ZodiacRing({ items, labels, className }: { items: RingSign[]; la
       <div aria-hidden className="pointer-events-none mx-auto -mt-2 h-6 w-[70%] max-w-xl rounded-[50%] blur-xl transition-colors duration-700" style={{ background: `${cur.palette[0]}66` }} />
       <div className="relative mt-4 flex items-center justify-center gap-3">
         <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className="grid h-10 w-10 place-items-center rounded-full border border-white/20 hover:border-[#C6A15B]">‹</button>
-        <p className="text-[10px] tracking-[0.2em] text-white/45 uppercase">{labels.hint}</p>
+        <p className="text-[11px] tracking-[0.16em] text-white/45 uppercase">{labels.hint}</p>
         <button type="button" onClick={() => go(1)} aria-label={labels.next} className="grid h-10 w-10 place-items-center rounded-full border border-white/20 hover:border-[#C6A15B]">›</button>
       </div>
       {/* The sign in front */}
@@ -105,16 +105,16 @@ export function ZodiacRing({ items, labels, className }: { items: RingSign[]; la
         <div className="min-w-0 space-y-4">
           <p className="font-display text-3xl leading-none">{cur.name}</p>
           <div>
-            <p className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{labels.colours}</p>
+            <p className="text-[11px] tracking-[0.18em] text-white/50 uppercase">{labels.colours}</p>
             <div className="mt-2 flex gap-2">{cur.palette.map((c) => <span key={c} className="h-8 w-8 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}</div>
           </div>
-          <div><p className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{labels.fabrics}</p><p className="mt-1 text-sm text-white/85">{cur.fabrics}</p></div>
-          <div><p className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{labels.signature}</p><p className="mt-1 text-sm text-white/85">{cur.signature}</p></div>
-          <Link href={`/venus/${cur.sign}`} className="inline-flex min-h-10 items-center rounded-full border border-[#C6A15B]/60 px-5 text-[10px] tracking-[0.22em] text-[#E6CB91] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{labels.open} →</Link>
+          <div><p className="text-[11px] tracking-[0.18em] text-white/50 uppercase">{labels.fabrics}</p><p className="mt-1 text-sm text-white/85">{cur.fabrics}</p></div>
+          <div><p className="text-[11px] tracking-[0.18em] text-white/50 uppercase">{labels.signature}</p><p className="mt-1 text-sm text-white/85">{cur.signature}</p></div>
+          <Link href={`/venus/${cur.sign}`} className="inline-flex min-h-10 items-center rounded-full border border-[#C6A15B]/60 px-5 text-[11px] tracking-[0.18em] text-[#E6CB91] uppercase hover:bg-[#C6A15B] hover:text-[#0C0B0D]">{labels.open} →</Link>
         </div>
         {cur.pieces.length > 0 && (
           <div className="min-w-0">
-            <p className="text-[10px] tracking-[0.22em] text-white/50 uppercase">{labels.pieces}</p>
+            <p className="text-[11px] tracking-[0.18em] text-white/50 uppercase">{labels.pieces}</p>
             <div className="mt-3 grid grid-cols-3 gap-3">
               {cur.pieces.map((p) => (
                 <Link key={p.slug} href={`/shop/${p.slug}`} className="group block min-w-0">

@@ -54,7 +54,7 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
             )}
             <span className="flex items-center justify-between gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold/10 text-gold transition group-hover:bg-gold group-hover:text-bg"><Icon name={ic} className="h-6 w-6" /></span>
-              <span className="rounded-full border border-hairline px-3 py-1 text-[10px] tracking-[0.18em] text-muted uppercase">{paid ? t("paid") : t("free")}</span>
+              <span className="rounded-full border border-hairline px-3 py-1 text-[11px] tracking-[0.14em] text-muted uppercase">{paid ? t("paid") : t("free")}</span>
             </span>
             <span className="mt-5 font-display text-2xl leading-tight">{t(`items.${k}.t`)}</span>
             <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{t(`items.${k}.s`)}</span>

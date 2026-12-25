@@ -53,7 +53,7 @@ export function AffinityRank({ cards, signsIn }: { cards: PassportCard[]; signsI
           </li>
         ))}
       </ol>
-      {pairs.length > 6 && <button type="button" onClick={() => setAll(!all)} className="mt-4 inline-flex min-h-10 items-center rounded-full border border-hairline px-4 text-[10px] tracking-[0.2em] uppercase transition hover:border-gold">{all ? t("rank.less") : t("rank.all")}</button>}
+      {pairs.length > 6 && <button type="button" onClick={() => setAll(!all)} className="mt-4 inline-flex min-h-10 items-center rounded-full border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase transition hover:border-gold">{all ? t("rank.less") : t("rank.all")}</button>}
     </section>
   );
 }
@@ -87,7 +87,7 @@ export function PrintPassport({ card, signs, signsIn, emblem, archetype, essence
   };
   return (
     <>
-      <button type="button" onClick={go} className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[10px] tracking-[0.2em] uppercase transition", className)}>
+      <button type="button" onClick={go} className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[11px] tracking-[0.16em] uppercase transition", className)}>
         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" /></svg>
         {t("print.button")}
       </button>
@@ -196,7 +196,7 @@ export function BirthdayVideoButton({ card, signsIn, archetype }: { card: Passpo
   if (!on || !card.date) return null;
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-hairline px-3.5 text-[10px] tracking-[0.18em] uppercase transition hover:border-gold hover:text-gold">
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-hairline px-3.5 text-[11px] tracking-[0.14em] uppercase transition hover:border-gold hover:text-gold">
         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><rect x="3" y="6" width="13" height="12" rx="2" /><path d="M16 10l5-3v10l-5-3" /></svg>
         {t("video.button")}
       </button>
@@ -299,7 +299,7 @@ function BirthdayVideo({ card, signsIn, archetype, onClose }: { card: PassportCa
     <div role="dialog" aria-modal className="fixed inset-0 z-[90] flex items-end justify-center bg-black/75 p-3 backdrop-blur-sm sm:items-center" onClick={onClose}>
       <div className="max-h-[94svh] w-full max-w-md overflow-y-auto rounded-2xl border border-hairline bg-bg p-5 text-ink shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0"><p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("video.kicker")}</p><h3 className="mt-1 truncate font-display text-2xl">{card.name}</h3></div>
+          <div className="min-w-0"><p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("video.kicker")}</p><h3 className="mt-1 truncate font-display text-2xl">{card.name}</h3></div>
           <button type="button" onClick={onClose} aria-label="×" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-hairline"><Icon name="close" className="h-4 w-4" /></button>
         </div>
         <div className="mx-auto mt-4 aspect-[9/16] w-full max-w-[280px] overflow-hidden rounded-xl border border-hairline bg-black">

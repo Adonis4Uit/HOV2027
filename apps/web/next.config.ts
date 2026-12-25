@@ -12,7 +12,7 @@ const config: NextConfig = {
   transpilePackages: ["@hov/ui", "@hov/api-client"],
   // Shared hosts (Hostinger) block loopback TCP between Turbopack and its PostCSS workers.
   // On the hosting the build shares the machine room with the live site: 47 helpers at once left the visitors with a «503» for minutes. Six are enough.
-  experimental: { turbopackPluginRuntimeStrategy: "workerThreads", ...(process.cwd().includes("/hbuilds/") ? { cpus: 6 } : {}), ...(process.env.HOV_NO_DEV_CACHE ? { turbopackFileSystemCacheForDev: false } : {}) },
+  experimental: { turbopackPluginRuntimeStrategy: process.env.HOV_LOCAL_BUILD ? "childProcesses" : "workerThreads", ...(process.cwd().includes("/hbuilds/") ? { cpus: 6 } : {}), ...(process.env.HOV_NO_DEV_CACHE ? { turbopackFileSystemCacheForDev: false } : {}) },
   // Browsers that once saw the site always go straight to https (no http step that some show as «not secure»).
   async headers() {
     return [

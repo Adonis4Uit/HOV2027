@@ -9,7 +9,9 @@ import { signNames } from "@/lib/i18n-helpers";
 import { lightImg } from "@/lib/light-img";
 import { apart, decanSign, pairSlug, sunHouse } from "@/lib/sun-rising";
 import { sheetData } from "@/lib/venus-sheet";
+import { threeMoons } from "@/lib/brain/three-read";
 import { AllPairs, FindPair, YourSky } from "./Mine";
+import { ThreeVoices } from "./ThreeVoices";
 
 type Loose = ((k: string, v?: Record<string, string | number>) => string) & { raw: (k: string) => unknown };
 const book = async (locale: string) => (await getTranslations({ locale, namespace: "SunRisingBook" })) as unknown as Loose;
@@ -33,7 +35,7 @@ export async function SunRisingHome({ locale, app }: { locale: string; app?: boo
 
 /** One of the 144 pairs. */
 export async function SunRisingPair({ locale, sun, rising, app, venus = true }: { locale: string; sun: Sign; rising: Sign; app?: boolean; venus?: boolean }) {
-  const [b, t, tr, { signs, signsIn }, d, titles] = await Promise.all([book(locale), getTranslations("SunRising"), getTranslations("Rising"), signNames(), sheetData(locale), pairTitles(locale)]);
+  const [b, t, tr, { signs, signsIn }, d, titles, moons] = await Promise.all([book(locale), getTranslations("SunRising"), getTranslations("Rising"), signNames(), sheetData(locale), pairTitles(locale), threeMoons(sun, rising, locale)]);
   const base = app ? "/hovapp/sun-rising" : "/astrology/sun-rising", line = app ? "border-white/15" : "border-hairline", k = pairSlug(sun, rising), n = apart(sun, rising), house = sunHouse(sun, rising), low = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
   const two: [IconName, string, string, string][] = [["heart", t("heart"), b(`sun.${sun}.heart`), b(`rise.${rising}.heart`)], ["venus", t("love"), b(`sun.${sun}.love`), b(`rise.${rising}.love`)]];
   const one: [IconName, string, string][] = [["star", t("gift"), b(`sun.${sun}.gift`)], ["shield", t("shadow"), b(`sun.${sun}.shadow`)], ["sun", t("houseT", { n: house }), b(`house.${house}`)], ["ascendant", t("age"), b(`rise.${rising}.age`)]];
@@ -60,6 +62,7 @@ export async function SunRisingPair({ locale, sun, rising, app, venus = true }: 
         {two.map(([ic, h, x, y]) => <div key={h} className={cn("grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3.5 border-t py-6", line)}><Icon name={ic} className="mt-1 h-5 w-5 text-gold" /><div className="min-w-0"><dt className="font-display text-2xl leading-tight">{h}</dt><dd className="mt-3 space-y-4 text-[17px] leading-relaxed"><p><span className={tag}>{t("inside")}</span>{x}</p><p><span className={tag}>{t("outside")}</span>{y}</p></dd></div></div>)}
         {one.map(([ic, h, x]) => <div key={h} className={cn("grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3.5 border-t py-6", line)}><Icon name={ic} className="mt-1 h-5 w-5 text-gold" /><div className="min-w-0"><dt className="font-display text-2xl leading-tight">{h}</dt><dd className="mt-3 text-[17px] leading-relaxed">{x}</dd></div></div>)}
       </dl>
+      <ThreeVoices sun={sun} rising={rising} signs={signs} signsIn={signsIn} moons={moons} app={app} />
       <YourSky sun={sun} rising={rising} signs={signs} signsIn={signsIn} app={app} />
       <section>
         <h2 className={H2}>{t("decT", { sign: signs[sun] })}</h2><p className="mt-4 max-w-2xl text-[17px] leading-relaxed opacity-80">{t("decX")}</p>

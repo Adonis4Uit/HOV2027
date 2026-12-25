@@ -14,6 +14,7 @@ import { useLightbox } from "./Lightbox";
 import { useToast } from "./Toaster";
 import { useLocale } from "next-intl";
 import { CardBack } from "@/components/matrix/CardBack";
+import { OwnInput } from "./OwnInput";
 import { btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
 import { SourceBadge } from "./SourceBadge";
 
@@ -167,7 +168,7 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
 
 const NAMES_T = {
   title: { pl: "Nazwy kart tej talii", en: "Names of this deck's cards", it: "Nomi delle carte di questo mazzo" },
-  lead: { pl: "Puste pole = nazwa klasyczna (widoczna na szaro). Zmiany działają na całej stronie po zapisaniu.", en: "Empty field = the classic name (shown in grey). Changes apply to the whole site once saved.", it: "Campo vuoto = nome classico (quello in grigio). Le modifiche valgono in tutto il sito dopo «Salva»." },
+  lead: { pl: "Nazwa klasyczna jest już w polu: popraw ją albo wyczyść pole, żeby do niej wrócić. Zmiany działają na całej stronie po zapisaniu.", en: "The classic name is already in the field: correct it, or clear the field to go back to it. Changes apply to the whole site once saved.", it: "Il nome classico è già nel campo: correggilo, oppure svuota il campo per rimetterlo. Le modifiche valgono in tutto il sito dopo «Salva»." },
   reset: { pl: "Wróć do nazw klasycznych", en: "Back to the classic names", it: "Torna ai nomi classici" },
   changed: { pl: "zmienione", en: "changed", it: "modificati" },
   house: { pl: "Nazwy kart talii Wenus zmieniasz w zakładce z kartami, obok ich znaczeń.", en: "The names of the Venus deck are edited in the tab with the cards, next to their meanings.", it: "I nomi delle carte del mazzo di Venere si cambiano nella scheda delle carte, accanto ai significati." },
@@ -193,7 +194,7 @@ function CardNames({ value, onChange, lng }: { value: NonNullable<Deck["titles"]
           return (
             <label key={a.n} className="flex items-center gap-2">
               <span className="w-9 shrink-0 text-right font-mono text-[11px] text-black/45 dark:text-white/45">{a.numeral}</span>
-              <input value={value[k]?.[l] ?? ""} maxLength={60} placeholder={a.name[l]} aria-label={`${a.numeral} · ${a.name[l]} · ${l.toUpperCase()}`} onChange={(e) => onChange({ ...value, [k]: { ...value[k], [l]: e.target.value } })} className={inputClass} />
+              <OwnInput value={value[k]?.[l]} base={a.name[l]} maxLength={60} label={`${a.numeral} · ${a.name[l]} · ${l.toUpperCase()}`} onChange={(x) => onChange({ ...value, [k]: { ...value[k], [l]: x } })} />
             </label>
           );
         })}

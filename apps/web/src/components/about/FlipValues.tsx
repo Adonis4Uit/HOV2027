@@ -30,10 +30,10 @@ export function FlipValues({ values, icons, images, hint }: { values: { title: s
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-transparent" />
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-bg/70 text-gold"><Icon name={icons[i % icons.length]!} className="h-5 w-5" /></span>
                 <span className="relative block">
-                  <span className="block font-mono text-[10px] tracking-[0.24em] text-muted">0{i + 1}</span>
+                  <span className="block font-mono text-[11px] tracking-[0.19em] text-muted">0{i + 1}</span>
                   <span className="mt-2 block font-display text-3xl leading-tight">{v.title}</span>
                 </span>
-                <span className="absolute right-4 bottom-4 flex items-center gap-1.5 rounded-full border border-gold/40 bg-bg/85 px-3 py-1.5 text-[9px] tracking-[0.2em] text-gold uppercase backdrop-blur">
+                <span className="absolute right-4 bottom-4 flex items-center gap-1.5 rounded-full border border-gold/40 bg-bg/85 px-3 py-1.5 text-[11px] tracking-[0.11em] text-gold uppercase backdrop-blur">
                   <span className="inline-block animate-[hov-spin_4s_linear_infinite]">↻</span> {hint}
                 </span>
               </span>

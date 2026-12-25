@@ -5,6 +5,7 @@ import { Arrivals } from "@/components/home/Arrivals";
 import { AtelierBand } from "@/components/home/AtelierBand";
 import { HomeOracle } from "@/components/home/HomeOracle";
 import { CalculatorBand } from "@/components/home/CalculatorBand";
+import { ShowcaseStrip } from "@/components/shop/ShowcaseStrip";
 import { DropFeature } from "@/components/home/DropFeature";
 import { Hero } from "@/components/home/Hero";
 import { HovAppBanner } from "@/components/home/HovAppBanner";
@@ -92,7 +93,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     install: <InstallStrip />,
     marquee: <Marquee words={ribbon} />,
     manifesto: <Manifesto />,
-    arrivals: <Arrivals locale={locale} />,
+    arrivals: <><ShowcaseStrip className="mx-auto mt-14 max-w-[1440px] hov-x" /><Arrivals locale={locale} /></>,
     drop: <DropFeature />,
     signs: <VenusSigns />,
     oracleTrio: <OracleTrio />,

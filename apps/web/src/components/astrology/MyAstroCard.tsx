@@ -50,7 +50,7 @@ export function MyAstroCard() {
           <Link key={k} href={`/venus/${s}`} className="group flex items-center gap-5 border border-hairline p-5 text-left transition-colors hover:border-gold">
             <SignGlyph sign={s as Sign} variant="emblem" className="h-16 w-16 transition-transform duration-700 group-hover:rotate-12 group-hover:scale-110" />
             <span>
-              <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t(`bodies.${k === "venus" ? "Venus" : "Sun"}`)}</span>
+              <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t(`bodies.${k === "venus" ? "Venus" : "Sun"}`)}</span>
               <span className="block font-display text-3xl leading-tight">{ts(s as Sign)}</span>
             </span>
           </Link>

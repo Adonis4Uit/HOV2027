@@ -34,7 +34,7 @@ export function VenusTwin() {
     return (
       <div className="rounded-3xl border border-white/10 p-6 text-center">
         <p className="text-sm opacity-80">{t("signIn")}</p>
-        <Link href={appSignIn("/hovapp/twin", "register")} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("signInBtn")}</Link>
+        <Link href={appSignIn("/hovapp/twin", "register")} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase">{t("signInBtn")}</Link>
       </div>
     );
   const venus = profile?.venus_sign as string | null;
@@ -49,10 +49,10 @@ export function VenusTwin() {
   return (
     <div className="space-y-5">
       <section className="rounded-3xl border border-white/10 bg-[radial-gradient(100%_100%_at_50%_0%,rgba(242,210,139,.18),transparent_60%)] p-6 text-center">
-        <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("yourVenus")}</p>
+        <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("yourVenus")}</p>
         <p className="mt-2 font-display text-4xl">♀ {tSign(venus)}</p>
         <p className="mt-3 text-sm opacity-80">{t("count", { n: count })}</p>
-        <button type="button" onClick={() => void toggle()} disabled={me === null} className={cn("mt-5 inline-flex min-h-12 items-center justify-center rounded-full px-6 text-center text-[10px] leading-snug tracking-[0.18em] uppercase", me ? "border border-white/20" : "bg-[color:var(--app-gold)] text-[color:var(--app-bg)]")}>{me ? t("hide") : t("show")}</button>
+        <button type="button" onClick={() => void toggle()} disabled={me === null} className={cn("mt-5 inline-flex min-h-12 items-center justify-center rounded-full px-6 text-center text-[11px] leading-snug tracking-[0.14em] uppercase", me ? "border border-white/20" : "bg-[color:var(--app-gold)] text-[color:var(--app-bg)]")}>{me ? t("hide") : t("show")}</button>
         <p className="mt-3 text-xs leading-relaxed opacity-60">{t("privacy")}</p>
       </section>
       <Gated kind="venusTwin" teaser={<ul className="space-y-2">{["A", "B", "C"].map((x) => <li key={x} className="h-14 rounded-2xl bg-white/10" />)}</ul>}>

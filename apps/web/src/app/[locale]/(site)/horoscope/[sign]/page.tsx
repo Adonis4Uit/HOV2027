@@ -74,7 +74,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
   const pieces = products.filter((p) => p.venus.includes(sign) || p.venus.includes(sky.venus)).slice(0, 10);
   const prices = Object.fromEntries(pieces.map((p) => [p.slug, price.format(p.price)]));
   const was = Object.fromEntries(pieces.filter((p) => p.onSale && p.was).map((p) => [p.slug, price.format(p.was!)]));
-  const pill = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border px-4 text-[10px] tracking-[0.2em] uppercase transition-colors";
+  const pill = "inline-flex min-h-10 items-center justify-center gap-2 rounded-full border px-4 text-[11px] tracking-[0.16em] uppercase transition-colors";
 
   return (
     <div>
@@ -111,7 +111,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
           <ul className="mt-6 grid gap-3 md:grid-cols-3">
             {([["Sun", sunSign, t("gift.Sun"), "horo.gift.Sun"], ["Venus", sky.venus, t("gift.Venus"), "horo.gift.Venus"], ["Mars", sky.mars, t("marsTxt"), "horo.marsTxt"]] as const).map(([b, s, txt, say]) => (
               <li key={b} className="rounded-2xl border border-hairline p-5">
-                <p className="text-[10px] tracking-[0.26em] text-gold uppercase">{planet(b)} · {signs[s]}</p>
+                <p className="text-[11px] tracking-[0.21em] text-gold uppercase">{planet(b)} · {signs[s]}</p>
                 <p className="mt-2 font-display text-xl leading-tight">{houseChip(s)}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted"><Say k={say}>{txt}</Say></p>
               </li>
@@ -128,7 +128,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
               {events.map((e) => (
                 <li key={e.key} className="relative rounded-2xl border border-hairline p-4 sm:p-5">
                   <span aria-hidden className="absolute top-6 -left-[27px] h-3 w-3 rounded-full border-2 border-bg bg-gold" />
-                  <p className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">{day(e.at)}</p>
+                  <p className="font-mono text-[11px] tracking-[0.13em] text-muted uppercase">{day(e.at)}</p>
                   <p className="mt-1 flex items-start gap-2 font-display text-[1.35rem] leading-tight"><Icon name={e.icon === "planet" ? "star" : e.icon} className="mt-1 h-4 w-4 shrink-0 text-gold" /> <span className="min-w-0">{e.title}</span></p>
                   <p className="mt-2 inline-flex max-w-full rounded-full bg-gold/10 px-3 py-1 text-[11px] leading-snug text-[#6E5420] dark:text-[#E3C98F]">{houseChip(e.sign)}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted"><Say k={e.say}>{e.text}</Say></p>
@@ -146,7 +146,7 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
             <ul className="mt-6 grid gap-3 md:grid-cols-2">
               {sky.retro.map((r) => (
                 <li key={r.body + r.start} className="rounded-2xl border border-hairline p-5">
-                  <p className="font-mono text-[10px] tracking-[0.16em] text-muted uppercase">{day(r.start)} – {day(r.end)}</p>
+                  <p className="font-mono text-[11px] tracking-[0.13em] text-muted uppercase">{day(r.start)} – {day(r.end)}</p>
                   <p className="mt-1 font-display text-[1.35rem] leading-tight">{t("retroT", { planet: planet(r.body), sign: signsIn[r.sign] })}</p>
                   <p className="mt-2 inline-flex max-w-full rounded-full bg-gold/10 px-3 py-1 text-[11px] leading-snug text-[#6E5420] dark:text-[#E3C98F]">{houseChip(r.sign)}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted"><Say k="horo.retroTxt">{t("retroTxt")}</Say></p>
@@ -158,21 +158,21 @@ export default async function HoroscopeSign({ params, searchParams }: { params: 
 
         <section className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-[28px] bg-[#0F0C16] p-6 text-[#F3ECE0] md:p-10">
-            <p className="text-[10px] tracking-[0.3em] text-[#C6A15B] uppercase">{t("secStyle")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-[#C6A15B] uppercase">{t("secStyle")}</p>
             <h2 className="mt-3 font-display text-[clamp(1.8rem,4vw,2.6rem)] leading-tight">{t("venus", { sign: signsIn[sky.venus] })}</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/80">{tst(`${sky.venus}.essence` as "aries.essence")}</p>
             <p className="mt-4 font-display text-xl leading-tight text-[#C6A15B]">{tst(`${sky.venus}.signature` as "aries.signature")}</p>
-            <p className="mt-6 text-[10px] tracking-[0.22em] text-white/50 uppercase">{t("palette")}</p>
+            <p className="mt-6 text-[11px] tracking-[0.18em] text-white/50 uppercase">{t("palette")}</p>
             <div className="mt-2 flex gap-2">{COLOURS[sky.venus].map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/15" style={{ background: c }} />)}</div>
           </div>
           <div className="rounded-[28px] border border-hairline p-6 md:p-10">
-            <p className="text-[10px] tracking-[0.3em] text-gold uppercase">{t("secDays")}</p>
+            <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("secDays")}</p>
             <p className="mt-3 text-sm leading-relaxed text-muted"><Say k="horo.daysLead">{t("daysLead")}</Say></p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {bright.map((b) => (
                 <li key={b.day} className={`flex min-w-16 flex-col items-center rounded-2xl border px-3 py-2 ${b.own ? "border-gold bg-gold/10" : "border-hairline"}`}>
                   <span className="font-display text-2xl leading-none">{b.day}</span>
-                  <span className="mt-1 text-[9px] tracking-[0.14em] text-muted uppercase">{signs[sky.moonDays[b.day - 1]!]}</span>
+                  <span className="mt-1 text-[11px] tracking-[0.08em] text-muted uppercase">{signs[sky.moonDays[b.day - 1]!]}</span>
                 </li>
               ))}
             </ul>

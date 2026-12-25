@@ -74,7 +74,7 @@ function Ribbon({ posts, openLabel }: { posts: SocialPost[]; openLabel: (n: stri
                       <Image src={p.image!} alt="" fill sizes="220px" loading="lazy" unoptimized={p.image!.endsWith(".gif")} className="object-cover transition-transform duration-[1200ms] group-hover:scale-105" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
                       <span className="absolute top-3 left-3 flex h-7 w-7 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur"><NetworkMark network={p.network} className="h-3.5 w-3.5" /></span>
-                      {(p.kind === "reel" || p.kind === "video" || p.kind === "gif") && <span className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[10px] text-black">▶</span>}
+                      {(p.kind === "reel" || p.kind === "video" || p.kind === "gif") && <span className="absolute top-3 right-3 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[11px] text-black">▶</span>}
                       {p.caption && <p className="absolute inset-x-0 bottom-0 line-clamp-3 translate-y-2 p-3 text-[12px] leading-snug text-white/90 opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100">{shortCaption(p.caption, 110)}</p>}
                       <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-[1100ms] group-hover:translate-x-full" />
                     </div>

@@ -51,13 +51,13 @@ export function Rituals({ events: all, signs }: { events: MoonEvent[]; signs: Re
           {events.map((x, i) => (
             <button key={x.at} type="button" onClick={() => setPick(i)} className={cn("shrink-0 rounded-2xl border px-4 py-3 text-left transition-colors", i === pick ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/12" : "border-white/12")}>
               <MoonGlyph angle={x.kind === "new" ? 0 : 180} className="block h-7 w-7" />
-              <span className="mt-1 block text-[10px] tracking-[0.18em] uppercase">{t(x.kind)}</span>
+              <span className="mt-1 block text-[11px] tracking-[0.14em] uppercase">{t(x.kind)}</span>
               <span className="block text-xs opacity-70">{new Date(x.at).toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "Europe/Warsaw" })}</span>
             </button>
           ))}
         </div>
         <section className="overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(120%_90%_at_80%_0%,rgb(var(--app-tint)/.5),transparent_60%)] p-6">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t(e.kind)} · {signs[e.sign] ?? e.sign}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t(e.kind)} · {signs[e.sign] ?? e.sign}</p>
           <p className="mt-2 font-display text-3xl leading-tight">{t(`${e.kind}Title`)}</p>
           <p className="mt-2 text-sm opacity-75">{when.toLocaleString(locale, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Warsaw" })}{days > 0 ? ` · ${t("inDays", { n: days })}` : days === 0 ? ` · ${t("today")}` : ""}</p>
           <p className="mt-3 text-sm leading-relaxed opacity-85">{t(`${e.kind}Lead`)}</p>
@@ -78,7 +78,7 @@ export function Rituals({ events: all, signs }: { events: MoonEvent[]; signs: Re
           <button
             type="button"
             onClick={async () => { const v = !remind; setRemind(v); await supabaseBrowser().from("profiles").update({ ritual_reminders: v }).eq("id", user.id); }}
-            className={cn("flex min-h-12 w-full items-center justify-center rounded-2xl border px-4 py-2 text-center text-[10px] leading-snug tracking-[0.18em] uppercase", remind ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/20")}
+            className={cn("flex min-h-12 w-full items-center justify-center rounded-2xl border px-4 py-2 text-center text-[11px] leading-snug tracking-[0.14em] uppercase", remind ? "border-[color:var(--app-gold)] bg-[color:var(--app-gold)] text-[color:var(--app-bg)]" : "border-white/20")}
           >
             {remind ? t("remindOn") : t("remind")}
           </button>

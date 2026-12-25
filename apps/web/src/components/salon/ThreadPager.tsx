@@ -39,7 +39,7 @@ export function ThreadPager({ items, per = 5, labels }: { items: React.ReactNode
       {pages > 1 && (
         <nav aria-label={labels.page.replace("{n}", String(page)).replace("{total}", String(pages))} className="mt-10 flex flex-col items-center gap-4">
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => go(page - 1)} disabled={page === 1} aria-label={labels.prev} className="group flex h-11 items-center gap-2 rounded-full border border-hairline px-4 text-[10px] tracking-[0.2em] uppercase transition-all hover:border-gold disabled:pointer-events-none disabled:opacity-30">
+            <button type="button" onClick={() => go(page - 1)} disabled={page === 1} aria-label={labels.prev} className="group flex h-11 items-center gap-2 rounded-full border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase transition-all hover:border-gold disabled:pointer-events-none disabled:opacity-30">
               <span className="transition-transform group-hover:-translate-x-1">←</span><span className="hidden sm:inline">{labels.prev}</span>
             </button>
             {nums.map((n, i) => (
@@ -56,11 +56,11 @@ export function ThreadPager({ items, per = 5, labels }: { items: React.ReactNode
                 </button>
               </span>
             ))}
-            <button type="button" onClick={() => go(page + 1)} disabled={page === pages} aria-label={labels.next} className="group flex h-11 items-center gap-2 rounded-full border border-hairline px-4 text-[10px] tracking-[0.2em] uppercase transition-all hover:border-gold disabled:pointer-events-none disabled:opacity-30">
+            <button type="button" onClick={() => go(page + 1)} disabled={page === pages} aria-label={labels.next} className="group flex h-11 items-center gap-2 rounded-full border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase transition-all hover:border-gold disabled:pointer-events-none disabled:opacity-30">
               <span className="hidden sm:inline">{labels.next}</span><span className="transition-transform group-hover:translate-x-1">→</span>
             </button>
           </div>
-          <p className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase">{labels.page.replace("{n}", String(page)).replace("{total}", String(pages))}</p>
+          <p className="font-mono text-[11px] tracking-[0.16em] text-muted uppercase">{labels.page.replace("{n}", String(page)).replace("{total}", String(pages))}</p>
           <span aria-hidden className="h-px w-40 overflow-hidden bg-hairline"><span className="block h-full bg-gold transition-all duration-500" style={{ width: `${(page / pages) * 100}%` }} /></span>
         </nav>
       )}

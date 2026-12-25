@@ -57,10 +57,10 @@ export function Badges() {
     <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] tracking-[0.3em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("kicker")}</p>
           <h2 className="mt-1 font-display text-2xl leading-tight">{t("title", { n, total: BADGES.length })}</h2>
         </div>
-        <p className="shrink-0 text-right text-[10px] tracking-[0.16em] text-[color:var(--app-ink)]/60 uppercase">{t("streak", { n: days })}</p>
+        <p className="shrink-0 text-right text-[11px] tracking-[0.13em] text-[color:var(--app-ink)]/60 uppercase">{t("streak", { n: days })}</p>
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-[color:var(--app-gold)] transition-all duration-700" style={{ width: `${(n / BADGES.length) * 100}%` }} /></div>
       <ul className="mt-5 grid grid-cols-4 gap-3 sm:grid-cols-6">
@@ -73,7 +73,7 @@ export function Badges() {
                   <Icon name={b.icon as IconName} className="h-6 w-6" />
                   {!ok && <span className="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/70"><Icon name="lock" className="h-3 w-3" /></span>}
                 </span>
-                <span className={cn("line-clamp-2 text-[9px] leading-tight tracking-[0.06em] uppercase", ok ? "text-[color:var(--app-ink)]" : "text-[color:var(--app-ink)]/45")}>{t(`b.${b.key}.name`)}</span>
+                <span className={cn("line-clamp-2 text-[11px] leading-tight tracking-[0.06em] uppercase", ok ? "text-[color:var(--app-ink)]" : "text-[color:var(--app-ink)]/45")}>{t(`b.${b.key}.name`)}</span>
               </button>
             </li>
           );

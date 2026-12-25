@@ -41,7 +41,7 @@ export function RecentlyViewed({ exclude, className }: { exclude?: string; class
     <section className={className}>
       <div className="flex items-end justify-between gap-4">
         <h2 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] leading-none">{t("title")}</h2>
-        <button type="button" onClick={() => { try { localStorage.removeItem(KEY); } catch { /* */ } setList([]); }} className="text-[10px] tracking-[0.22em] text-muted uppercase hover:text-ink">{t("clear")}</button>
+        <button type="button" onClick={() => { try { localStorage.removeItem(KEY); } catch { /* */ } setList([]); }} className="text-[11px] tracking-[0.18em] text-muted uppercase hover:text-ink">{t("clear")}</button>
       </div>
       <ul className="hov-noscrollbar hov-bleed hov-x mt-8 flex snap-x scroll-px-6 gap-4 overflow-x-auto pb-2">
         {list.map((p) => (
@@ -72,7 +72,7 @@ export function RecentMini({ max = 4, className }: { max?: number; className?: s
   if (!list.length) return null;
   return (
     <div className={className}>
-      <p className="text-[10px] tracking-[0.28em] text-muted uppercase">{t("title")}</p>
+      <p className="text-[11px] tracking-[0.22em] text-muted uppercase">{t("title")}</p>
       <ul className="mt-4 grid grid-cols-4 gap-2">
         {list.map((p) => (
           <li key={p.slug}>
@@ -80,7 +80,7 @@ export function RecentMini({ max = 4, className }: { max?: number; className?: s
               <span className="relative block aspect-[3/4] overflow-hidden rounded-md bg-surface">
                 {p.image && <Image src={p.image} alt={p.title} fill sizes="96px" className="object-cover transition-transform duration-700 group-hover:scale-105" />}
               </span>
-              <span className="mt-1 block truncate font-mono text-[10px] text-muted">{p.pln && p.eur ? <Price pln={p.pln} eur={p.eur} /> : p.price}</span>
+              <span className="mt-1 block truncate font-mono text-[11px] text-muted">{p.pln && p.eur ? <Price pln={p.pln} eur={p.eur} /> : p.price}</span>
             </Link>
           </li>
         ))}

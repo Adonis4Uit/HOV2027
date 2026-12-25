@@ -19,7 +19,7 @@ import { YearLater } from "./YearLater";
 type Item = [string, GenProduct];
 const SITE = {
   card: "group flex flex-col overflow-hidden border border-hairline bg-bg transition-colors hover:border-gold",
-  kick: "text-[10px] tracking-[0.28em] text-gold uppercase",
+  kick: "text-[11px] tracking-[0.22em] text-gold uppercase",
   ink: "text-ink",
   mute: "text-muted",
   btn: "inline-flex min-h-12 items-center justify-center gap-2 bg-ink px-5 text-center text-[11px] leading-tight tracking-[0.2em] text-bg uppercase transition-colors hover:bg-plum disabled:opacity-50",
@@ -31,7 +31,7 @@ const SITE = {
 };
 const APP = {
   card: "group flex flex-col overflow-hidden rounded-3xl border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.8))]",
-  kick: "text-[10px] tracking-[0.28em] text-[color:var(--app-gold)] uppercase",
+  kick: "text-[11px] tracking-[0.22em] text-[color:var(--app-gold)] uppercase",
   ink: "text-[color:var(--app-ink)]",
   mute: "text-[color:var(--app-ink)]/60",
   btn: "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-center text-[11px] leading-tight tracking-[0.18em] text-[#1A0410] uppercase disabled:opacity-50",
@@ -78,7 +78,7 @@ export function ReportShop({ items, currency = "PLN", app = false, launch = true
                   // eslint-disable-next-line @next/next/no-img-element
                   <img {...lightImg(p.image || p.icon, 390)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
                 )}
-                {gl(p.badge, locale) && <span className="absolute top-3 left-3 rounded-full bg-[#C6A15B] px-3 py-1 text-[10px] tracking-[0.18em] text-[#1c1424] uppercase">{gl(p.badge, locale)}</span>}
+                {gl(p.badge, locale) && <span className="absolute top-3 left-3 rounded-full bg-[#C6A15B] px-3 py-1 text-[11px] tracking-[0.14em] text-[#1c1424] uppercase">{gl(p.badge, locale)}</span>}
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className={cn("font-display text-2xl leading-tight", K.ink)}>{gl(p.title, locale)}</h3>

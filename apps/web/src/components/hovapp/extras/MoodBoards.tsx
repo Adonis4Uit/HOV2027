@@ -79,7 +79,7 @@ export function MoodBoards() {
     return (
       <div className="rounded-3xl border border-white/10 p-6 text-center">
         <p className="text-sm opacity-80">{t("signIn")}</p>
-        <Link href={appSignIn("/hovapp/boards", "register")} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[10px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">{t("signInBtn")}</Link>
+        <Link href={appSignIn("/hovapp/boards", "register")} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[color:var(--app-gold)] px-6 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase">{t("signInBtn")}</Link>
       </div>
     );
 
@@ -191,7 +191,7 @@ export function MoodBoards() {
         <div className="space-y-5">
           <form onSubmit={(e) => { e.preventDefault(); void createBoard(); }} className="flex gap-2">
             <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={t("newPh")} aria-label={t("new")} className="min-h-11 min-w-0 flex-1 rounded-full border border-white/15 bg-transparent px-4 text-sm outline-none focus:border-[color:var(--app-gold)]" />
-            <button type="submit" disabled={boards.length >= MAX_BOARDS} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-[color:var(--app-gold)] px-5 text-[10px] tracking-[0.18em] text-[color:var(--app-bg)] uppercase disabled:opacity-50"><Icon name="plus" className="h-4 w-4" />{t("new")}</button>
+            <button type="submit" disabled={boards.length >= MAX_BOARDS} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-[color:var(--app-gold)] px-5 text-[11px] tracking-[0.14em] text-[color:var(--app-bg)] uppercase disabled:opacity-50"><Icon name="plus" className="h-4 w-4" />{t("new")}</button>
           </form>
           {boards.length >= MAX_BOARDS && <p className="text-center text-xs opacity-70">{t("max", { n: MAX_BOARDS })}</p>}
           {boards.length === 0 ? <p className="text-center text-sm opacity-70">{t("empty")}</p> : (
@@ -225,20 +225,20 @@ export function MoodBoards() {
           {add === "color" && (
             <div className={cn(tile, "space-y-3 p-4")}>
               <div className="grid grid-cols-8 gap-2">{SWATCHES.map((c) => <button key={c} type="button" aria-label={c} onClick={() => setColor(c)} className={cn("aspect-square rounded-full border-2", color === c ? "border-white" : "border-transparent")} style={{ background: c }} />)}</div>
-              <div className="flex items-center gap-2"><input type="color" value={color} onChange={(e) => setColor(e.target.value)} aria-label={t("pick")} className="h-11 w-14 shrink-0 rounded-lg bg-transparent" /><input value={text} onChange={(e) => setText(e.target.value)} maxLength={60} placeholder={t("colorName")} className="min-h-11 min-w-0 flex-1 rounded-full border border-white/15 bg-transparent px-4 text-sm outline-none" /><button type="button" onClick={() => void addItem("color", color, text.trim() || undefined)} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[color:var(--app-gold)] px-5 text-[10px] tracking-[0.18em] text-[color:var(--app-bg)] uppercase">{t("add")}</button></div>
+              <div className="flex items-center gap-2"><input type="color" value={color} onChange={(e) => setColor(e.target.value)} aria-label={t("pick")} className="h-11 w-14 shrink-0 rounded-lg bg-transparent" /><input value={text} onChange={(e) => setText(e.target.value)} maxLength={60} placeholder={t("colorName")} className="min-h-11 min-w-0 flex-1 rounded-full border border-white/15 bg-transparent px-4 text-sm outline-none" /><button type="button" onClick={() => void addItem("color", color, text.trim() || undefined)} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-[color:var(--app-gold)] px-5 text-[11px] tracking-[0.14em] text-[color:var(--app-bg)] uppercase">{t("add")}</button></div>
             </div>
           )}
           {add === "card" && (
             <ul className={cn(tile, "grid grid-cols-4 gap-2 p-3")}>
               {arcana.map((a) => (
-                <li key={a.n}><button type="button" onClick={() => void addItem("card", String(a.n))} className="block w-full text-center"><img src={imgSrc(a.image)} alt="" className="aspect-[2/3] w-full rounded-lg object-cover" /><span className="mt-1 block truncate text-[10px]">{a.name[lang]}</span></button></li>
+                <li key={a.n}><button type="button" onClick={() => void addItem("card", String(a.n))} className="block w-full text-center"><img src={imgSrc(a.image)} alt="" className="aspect-[2/3] w-full rounded-lg object-cover" /><span className="mt-1 block truncate text-[11px]">{a.name[lang]}</span></button></li>
               ))}
             </ul>
           )}
           {add === "quote" && (
             <div className={cn(tile, "space-y-2 p-4")}>
               <textarea value={text} onChange={(e) => setText(e.target.value)} maxLength={400} rows={3} placeholder={t("quotePh")} className="w-full rounded-xl border border-white/15 bg-transparent p-3 text-sm outline-none" />
-              <button type="button" disabled={!text.trim()} onClick={() => void addItem("quote", text.trim())} className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[10px] tracking-[0.18em] text-[color:var(--app-bg)] uppercase disabled:opacity-50">{t("add")}</button>
+              <button type="button" disabled={!text.trim()} onClick={() => void addItem("quote", text.trim())} className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[11px] tracking-[0.14em] text-[color:var(--app-bg)] uppercase disabled:opacity-50">{t("add")}</button>
             </div>
           )}
           {add === "image" && (
@@ -257,7 +257,7 @@ export function MoodBoards() {
                     {it.kind === "piece" && p && <SiteLink keep href={`/shop/${p.slug}`} className="block"><img src={pImg(p)} alt="" className="aspect-[4/5] w-full object-cover" /><span className="block p-2 text-[11px] leading-snug">{nameOf(p)}</span></SiteLink>}
                     {it.kind === "card" && a && <div><img src={imgSrc(a.image)} alt="" className="aspect-[2/3] w-full object-cover" /><span className="block p-2 text-center text-[11px]">{a.numeral} · {a.name[lang]}</span></div>}
                     {it.kind === "image" && <img src={it.ref} alt="" className="w-full object-cover" />}
-                    {it.kind === "color" && <div className="flex aspect-square items-end p-3" style={{ background: it.ref }}><span className="rounded-full bg-black/40 px-2 py-0.5 text-[10px] text-white">{it.note || it.ref}</span></div>}
+                    {it.kind === "color" && <div className="flex aspect-square items-end p-3" style={{ background: it.ref }}><span className="rounded-full bg-black/40 px-2 py-0.5 text-[11px] text-white">{it.note || it.ref}</span></div>}
                     {(it.kind === "quote" || it.kind === "note") && <p className="p-4 font-display text-lg leading-snug italic">“{it.ref}”</p>}
                     <div className="flex items-center justify-between border-t border-white/10 px-2 py-1">
                       <span className="flex gap-1">
@@ -272,8 +272,8 @@ export function MoodBoards() {
             </ul>
           )}
           <div className="grid gap-2 sm:grid-cols-2">
-            <button type="button" disabled={!items.length || busy === "png"} onClick={() => void collage()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[color:var(--app-gold)] px-5 text-center text-[10px] leading-snug tracking-[0.18em] text-[color:var(--app-bg)] uppercase disabled:opacity-50"><Icon name="upload" className="h-4 w-4" />{busy === "png" ? t("making") : t("collage")}</button>
-            <button type="button" onClick={() => void removeBoard(board)} className="inline-flex min-h-11 items-center justify-center rounded-full border border-red-300/40 px-5 text-center text-[10px] leading-snug tracking-[0.18em] text-red-200 uppercase">{sure === board.id ? t("sure") : t("delete")}</button>
+            <button type="button" disabled={!items.length || busy === "png"} onClick={() => void collage()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[color:var(--app-gold)] px-5 text-center text-[11px] leading-snug tracking-[0.14em] text-[color:var(--app-bg)] uppercase disabled:opacity-50"><Icon name="upload" className="h-4 w-4" />{busy === "png" ? t("making") : t("collage")}</button>
+            <button type="button" onClick={() => void removeBoard(board)} className="inline-flex min-h-11 items-center justify-center rounded-full border border-red-300/40 px-5 text-center text-[11px] leading-snug tracking-[0.14em] text-red-200 uppercase">{sure === board.id ? t("sure") : t("delete")}</button>
           </div>
         </div>
       )}

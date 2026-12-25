@@ -181,7 +181,7 @@ export function Portrait({ data, app }: { data: PortraitData; app?: boolean }) {
       </section>
 
       {(a || mc) && <section className={cn("grid gap-12", a && mc && "md:grid-cols-2 md:gap-14")}>
-        {a && <div><h2 className={h2}>{t("firstT")}</h2><p className="mt-4 font-display text-[clamp(1.35rem,3.6vw,1.7rem)] leading-snug">{tr(`${a}.seen`)}</p><Facts rows={[[t("entry"), tr(`${a}.entry`)], [t("trap"), tr(`${a}.trap`)]]} /></div>}
+        {a && <div><h2 className={h2}>{t("firstT")}</h2><p className="mt-4 font-display text-[clamp(1.35rem,3.6vw,1.7rem)] leading-snug">{tr(`${a}.seen`)}</p><Facts rows={[[t("wearFirst"), tr(`${a}.first`)], [t("entry"), tr(`${a}.entry`)], [t("trap"), tr(`${a}.trap`)]]} /></div>}
         {mc && <div><h2 className={h2}>{t("pubT")}</h2><p className="mt-4 font-display text-[clamp(1.35rem,3.6vw,1.7rem)] leading-snug">{tm(`${mc}.known`)}</p><Facts rows={[[t("talk"), tm(`${mc}.talk`)], [t("call"), tm(`${mc}.call`)], [t("pubTrap"), tm(`${mc}.trap`)]]} /></div>}
       </section>}
 

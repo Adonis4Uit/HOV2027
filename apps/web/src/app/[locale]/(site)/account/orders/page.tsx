@@ -55,7 +55,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
     {form && !steps && (
       <Link href="/withdrawal" className="flex items-center justify-between gap-3 rounded-2xl border border-hairline px-5 py-4 text-sm transition-colors hover:border-gold">
         <span className="flex items-center gap-3"><Icon name="arrow" className="h-4 w-4 rotate-180 text-gold" />{tl("w.open")}</span>
-        <span className="text-[10px] tracking-[0.2em] text-muted uppercase">{t("orders.days14")}</span>
+        <span className="text-[11px] tracking-[0.16em] text-muted uppercase">{t("orders.days14")}</span>
       </Link>
     )}
     {/* What each state means (also in the e-mails sent at every change). */}

@@ -161,7 +161,7 @@ export function MobileMenu({
                     <NavIcon name={it.icon} url={it.iconUrl} className="h-[22px] w-[22px]" />
                   </span>
                   <span className="font-display text-[34px] leading-none group-active:italic">{it.label}</span>
-                  <span className="ml-auto self-center font-mono text-[10px] tracking-[0.2em] text-muted">{NUMERALS[i]}</span>
+                  <span className="ml-auto self-center font-mono text-[11px] tracking-[0.16em] text-muted">{NUMERALS[i]}</span>
                 </Link>
               ))}
             </nav>
@@ -200,7 +200,7 @@ export function MobileMenu({
                     <details key={g} open={isOpen(g)} onToggle={(e) => toggleGroup(g, (e.currentTarget as HTMLDetailsElement).open)} className="group/g border-t border-hairline pt-2">
                       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-xl [&::-webkit-details-marker]:hidden">
                         {groupNames?.[g] ?? g}
-                        <span className="flex items-center gap-2 font-mono text-[10px] text-muted">{xs.length}<svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform group-open/g:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg></span>
+                        <span className="flex items-center gap-2 font-mono text-[11px] text-muted">{xs.length}<svg aria-hidden viewBox="0 0 10 6" className="h-1.5 w-2.5 transition-transform group-open/g:rotate-180"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg></span>
                       </summary>
                       <div className="grid grid-cols-2 gap-x-4 pb-3">{xs.map(row)}</div>
                     </details>
@@ -210,7 +210,7 @@ export function MobileMenu({
     navChoice: <NavChoice />,
     install: <InstallApp />,
     footnote: (
-      <p className="mt-auto border-t border-hairline px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
+      <p className="mt-auto border-t border-hairline px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
               {footnote}
             </p>
     ),
@@ -276,7 +276,7 @@ export function MobileMenu({
               type="button"
               tabIndex={open && more ? 0 : -1}
               onClick={() => panel.current?.scrollBy({ top: panel.current.clientHeight * 0.7, behavior: "smooth" })}
-              className={cn("absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-gold/50 bg-bg/90 px-4 py-2 text-[10px] tracking-[0.22em] whitespace-nowrap text-ink uppercase shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-sm", open && more && "pointer-events-auto")}
+              className={cn("absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-gold/50 bg-bg/90 px-4 py-2 text-[11px] tracking-[0.18em] whitespace-nowrap text-ink uppercase shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-sm", open && more && "pointer-events-auto")}
             >
               <span className="hov-mm-dots flex gap-1" aria-hidden><i /><i /><i /></span>
               {tn("moreBelow")}
@@ -298,7 +298,7 @@ function NavChoice() {
   if (mobileNav !== "choice") return null;
   return (
     <div>
-      <span className="mb-1.5 block text-[9px] tracking-[0.22em] text-muted uppercase">{t("navChoice")}</span>
+      <span className="mb-1.5 block text-[11px] tracking-[0.12em] text-muted uppercase">{t("navChoice")}</span>
       <div className="grid grid-cols-2 divide-x divide-hairline border border-hairline">
         {(["bar", "menu"] as const).map((m) => (
           <button

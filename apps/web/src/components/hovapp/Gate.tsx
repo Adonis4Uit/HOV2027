@@ -55,11 +55,11 @@ export function LockCard({ kind, gate, title, text, className, compact }: { kind
   const path = usePathname() ?? "/hovapp";
   const { gate: g, need, busy, err, credits } = gate;
   const gold = "bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] text-[#1A0410]";
-  const btn = "flex min-h-12 w-full items-center justify-center rounded-xl px-4 text-center text-[10px] leading-tight tracking-[0.18em] uppercase";
+  const btn = "flex min-h-12 w-full items-center justify-center rounded-xl px-4 text-center text-[11px] leading-tight tracking-[0.14em] uppercase";
   return (
     <div className={cn("relative overflow-hidden rounded-2xl border border-[color:var(--app-gold)]/40 bg-black/35 text-[color:var(--app-ink)]", compact ? "p-4" : "p-5", className)} data-gate={kind}>
       <span aria-hidden className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgb(var(--app-halo)/.35),transparent_70%)]" />
-      <p className="flex items-center gap-2 text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">
+      <p className="flex items-center gap-2 text-[11px] tracking-[0.21em] text-[color:var(--app-gold)] uppercase">
         <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4"><path fill="none" stroke="currentColor" strokeWidth="1.6" d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13v10h-13z" /></svg>
         {t(`mode.${g.mode === "free" ? "either" : g.mode}`)}
       </p>

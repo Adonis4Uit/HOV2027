@@ -13,7 +13,7 @@ export default async function NotFound() {
   const img = (await getSiteImages()).pages.mirror;
   const sign = SIGNS[new Date().getDate() % 12]!;
   return (
-    <section className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
+    <section data-lost className="relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
       <div aria-hidden className="absolute inset-0 -z-10">
         <Image src={img} alt="" fill preload sizes="100vw" className="hov-kenburns object-cover opacity-60" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(12,11,13,.35),rgba(12,11,13,.92)_75%)]" />
@@ -34,7 +34,7 @@ export default async function NotFound() {
         <Link href={`/venus/${sign}`} className="hov-rise group mt-14 flex items-center gap-4 border-t border-[#EDE6DA]/15 pt-6 text-left [animation-delay:560ms]">
           <SignGlyph sign={sign} className="h-12 w-12 text-[#C9A46A] transition-transform duration-500 group-hover:rotate-12" />
           <span>
-            <span className="block text-[10px] tracking-[0.3em] text-[#EDE6DA]/50 uppercase">{t("detour")}</span>
+            <span className="block text-[11px] tracking-[0.24em] text-[#EDE6DA]/50 uppercase">{t("detour")}</span>
             <span className="font-display text-2xl">{t("detourSign", { sign: ts(sign) })} →</span>
           </span>
         </Link>

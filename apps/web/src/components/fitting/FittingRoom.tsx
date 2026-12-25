@@ -227,7 +227,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
 
   const drag = useRef<number | null>(null);
   const turn = (d: number) => setView((x) => (x + d + Math.max(1, pics.length)) % Math.max(1, pics.length));
-  const chip = "rounded-full border px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition-colors";
+  const chip = "rounded-full border px-4 py-2 text-[11px] tracking-[0.16em] uppercase transition-colors";
   const round = "flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/45 backdrop-blur transition-colors hover:border-[#C9A46A]";
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12">
@@ -292,12 +292,12 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
                   <button key={g} type="button" aria-label={l} title={l} onPointerDown={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()} onClick={fn} className="flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-lg text-white backdrop-blur disabled:opacity-40" disabled={g !== "+" && pz.z === 1}>{g}</button>
                 ))}
               </div>
-              {pz.z > 1 && <span className="absolute top-16 right-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] text-white backdrop-blur">{Math.round(pz.z * 100)}%</span>}
+              {pz.z > 1 && <span className="absolute top-16 right-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur">{Math.round(pz.z * 100)}%</span>}
               {!editorial && !stills && (wear.length === 0
                 ? <Image src={photos[gender]} alt={t("studioPhoto")} fill sizes="(min-width: 1024px) 50vw, 100vw" priority className="object-contain" />
-                : <span className="absolute inset-0 flex items-center justify-center text-[10px] tracking-[0.24em] text-[#141113]/60 uppercase">{t("studioWait")}</span>)}
+                : <span className="absolute inset-0 flex items-center justify-center text-[11px] tracking-[0.19em] text-[#141113]/60 uppercase">{t("studioWait")}</span>)}
               {hasEditorial && (
-                <div className="absolute top-16 left-3 inline-flex rounded-full bg-black/45 p-1 text-[9px] tracking-[0.16em] uppercase backdrop-blur" role="group">
+                <div className="absolute top-16 left-3 inline-flex rounded-full bg-black/45 p-1 text-[11px] tracking-[0.09em] uppercase backdrop-blur" role="group">
                   {(["studio", "editorial"] as const).map((k) => (
                     <button key={k} type="button" onPointerDown={(e) => e.stopPropagation()} onClick={() => { setPhotoKind(k); setView(0); }} aria-pressed={photoKind === k} className={cn("rounded-full px-3 py-1.5 transition-colors", photoKind === k ? "bg-[#EDE6DA] text-[#141113]" : "text-white/85")}>{t(`photoKinds.${k}`)}</button>
                   ))}
@@ -309,17 +309,17 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
                   <button type="button" onClick={() => turn(1)} aria-label={t("nextView")} className="absolute top-1/2 right-3 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur">→</button>
                   <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2">
                     {pics.map(([k], i) => (
-                      <button key={k} type="button" onClick={() => setView(i)} className={cn("rounded-full px-3 py-1.5 text-[9px] tracking-[0.18em] uppercase backdrop-blur transition-colors", i === view ? "bg-[#141113] text-[#EDE6DA]" : "bg-black/15 text-[#141113]")}>{t(`views.${k}`)}</button>
+                      <button key={k} type="button" onClick={() => setView(i)} className={cn("rounded-full px-3 py-1.5 text-[11px] tracking-[0.10em] uppercase backdrop-blur transition-colors", i === view ? "bg-[#141113] text-[#EDE6DA]" : "bg-black/15 text-[#141113]")}>{t(`views.${k}`)}</button>
                     ))}
                   </div>
                 </>
               )}
-              <span className="absolute bottom-14 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-[9px] tracking-[0.18em] whitespace-nowrap text-white uppercase backdrop-blur">{t(editorial ? "aiPhoto" : "studioPhoto")}</span>
+              <span className="absolute bottom-14 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-[11px] tracking-[0.10em] whitespace-nowrap text-white uppercase backdrop-blur">{t(editorial ? "aiPhoto" : "studioPhoto")}</span>
             </div>
           )}
           {/* top bar: 3D / photo, picture, save, full screen */}
           <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-            <div className="inline-flex rounded-full bg-black/45 p-1 text-[10px] tracking-[0.18em] uppercase backdrop-blur" role="group">
+            <div className="inline-flex rounded-full bg-black/45 p-1 text-[11px] tracking-[0.14em] uppercase backdrop-blur" role="group">
               <button type="button" onClick={() => setMode("3d")} aria-pressed={mode === "3d"} className={cn("rounded-full px-3.5 py-2 transition-colors", mode === "3d" ? "bg-[#EDE6DA] text-[#141113]" : "text-white/80")}>3D</button>
               <button type="button" onClick={() => canPhoto && setMode("photo")} disabled={!canPhoto} aria-pressed={mode === "photo"} title={canPhoto ? undefined : t("noPhoto")} className={cn("rounded-full px-3.5 py-2 transition-colors disabled:opacity-35", mode === "photo" ? "bg-[#EDE6DA] text-[#141113]" : "text-white/80")}>{t("photo")}</button>
             </div>
@@ -333,7 +333,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
               </button>
             </div>
           </div>
-          {note && <p className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 animate-[hov-pop_.4s_ease-out] rounded-full bg-[#EDE6DA] px-4 py-2 text-[10px] tracking-[0.2em] whitespace-nowrap text-[#141113] uppercase">{note}</p>}
+          {note && <p className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 animate-[hov-pop_.4s_ease-out] rounded-full bg-[#EDE6DA] px-4 py-2 text-[11px] tracking-[0.16em] whitespace-nowrap text-[#141113] uppercase">{note}</p>}
           {/* Full screen: a strip to keep trying pieces without leaving. */}
           {full && (
             <ul className="hov-noscrollbar absolute inset-x-0 bottom-0 flex h-24 items-center gap-2 overflow-x-auto bg-black/40 px-3 backdrop-blur" data-no-hint>
@@ -368,13 +368,13 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
         {top && (
           <section key={`${top}-${wear.length}`} className="relative animate-[hov-fade-in_.6s_both] overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-br from-gold/10 via-transparent to-plum/10 p-6">
             <span aria-hidden className="absolute -top-8 -right-4 text-gold/15"><Icon name={ZODIAC_ICONS[top]} className="h-32 w-32" /></span>
-            <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{t("readKicker")}</p>
+            <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{t("readKicker")}</p>
             <p className="mt-2 font-display text-[clamp(1.6rem,3.4vw,2.2rem)] leading-tight">{t("speaks", { sign: tin(top) })}</p>
             <p className="mt-1 font-display text-lg text-muted italic">{tst(`${top}.archetype`)}{styleNames.length ? ` · ${styleNames.slice(0, 2).join(" · ")}` : ""}</p>
             <p className="mt-3 text-sm leading-relaxed text-muted">“{tst(`${top}.essence`)}”</p>
             <div className="mt-4 flex flex-wrap items-center gap-2">
               {look.signs.slice(0, 3).map((s, i) => (
-                <Link key={s} href={`/venus/${s}`} className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase", i === 0 ? "border-gold bg-gold/15" : "border-hairline text-muted")}>
+                <Link key={s} href={`/venus/${s}`} className={cn("inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] tracking-[0.13em] uppercase", i === 0 ? "border-gold bg-gold/15" : "border-hairline text-muted")}>
                   <Icon name={ZODIAC_ICONS[s]} className="h-3.5 w-3.5 text-gold" /> {ts(s)}
                 </Link>
               ))}
@@ -403,7 +403,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
         )}
         {looks.length > 0 && (
           <section>
-            <p className="text-[10px] tracking-[0.28em] text-muted uppercase">{t("savedLooks")}</p>
+            <p className="text-[11px] tracking-[0.22em] text-muted uppercase">{t("savedLooks")}</p>
             <ul className="hov-noscrollbar mt-3 flex gap-2 overflow-x-auto">
               {looks.map((l) => (
                 <li key={l.id} className="inline-flex shrink-0 items-center rounded-full border border-hairline text-xs">
@@ -415,34 +415,34 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
           </section>
         )}
         <section>
-          <p className="text-[10px] tracking-[0.28em] text-muted uppercase">{t("mannequin")}</p>
+          <p className="text-[11px] tracking-[0.22em] text-muted uppercase">{t("mannequin")}</p>
           <div className="mt-3 inline-flex rounded-full border border-hairline p-1">
             {(["female", "male"] as const).map((g) => (
-              <button key={g} type="button" onClick={() => { if (g !== gender) { setGender(g); setFocus(null); } }} aria-pressed={gender === g} className={cn("rounded-full px-5 py-2.5 text-[10px] tracking-[0.2em] uppercase transition-colors", gender === g ? "bg-ink text-bg" : "text-muted hover:text-ink")}>{t(`gender.${g}`)}</button>
+              <button key={g} type="button" onClick={() => { if (g !== gender) { setGender(g); setFocus(null); } }} aria-pressed={gender === g} className={cn("rounded-full px-5 py-2.5 text-[11px] tracking-[0.16em] uppercase transition-colors", gender === g ? "bg-ink text-bg" : "text-muted hover:text-ink")}>{t(`gender.${g}`)}</button>
             ))}
           </div>
           <div className="mt-3 ml-0 inline-flex rounded-full border border-hairline p-1 sm:ml-3">
             {MANNEQUIN_STYLES.filter((m) => m !== "scan" || cfg.scans).map((m) => (
-              <button key={m} type="button" onClick={() => { setSculpt(m); setMode("3d"); }} aria-pressed={sculpt === m} className={cn("rounded-full px-5 py-2.5 text-[10px] tracking-[0.2em] uppercase transition-colors", sculpt === m ? "bg-ink text-bg" : "text-muted hover:text-ink")}>{t(`sculpt.${m}`)}</button>
+              <button key={m} type="button" onClick={() => { setSculpt(m); setMode("3d"); }} aria-pressed={sculpt === m} className={cn("rounded-full px-5 py-2.5 text-[11px] tracking-[0.16em] uppercase transition-colors", sculpt === m ? "bg-ink text-bg" : "text-muted hover:text-ink")}>{t(`sculpt.${m}`)}</button>
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-2.5">
             {(Object.keys(FINISHES) as MannequinFinish[]).map((f) => (
               <button key={f} type="button" onClick={() => setFinish(f)} aria-pressed={finish === f} title={t(`finish.${f}`)} className="group flex flex-col items-center gap-1.5">
                 <span className={cn("h-10 w-10 rounded-full ring-1 ring-black/15 transition-all", finish === f ? "scale-110 shadow-[0_0_0_3px_var(--color-bg),0_0_0_5px_var(--color-gold)]" : "group-hover:scale-105")} style={{ background: f === "gold" ? "linear-gradient(135deg,#F3DFA6,#B98A3E)" : FINISHES[f].color }} />
-                <span className={cn("text-[9px] tracking-[0.12em] uppercase", finish === f ? "text-ink" : "text-muted")}>{t(`finish.${f}`)}</span>
+                <span className={cn("text-[11px] tracking-[0.07em] uppercase", finish === f ? "text-ink" : "text-muted")}>{t(`finish.${f}`)}</span>
               </button>
             ))}
           </div>
         </section>
         <section>
-          <p className="text-[10px] tracking-[0.28em] text-muted uppercase">{t("pose")}</p>
+          <p className="text-[11px] tracking-[0.22em] text-muted uppercase">{t("pose")}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {POSES.map((p) => (
               <button key={p} type="button" onClick={() => { setPose(p); setMode("3d"); }} aria-pressed={pose === p} className={cn(chip, pose === p ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>{t(`poses.${p}`)}</button>
             ))}
           </div>
-          <p className="mt-5 text-[10px] tracking-[0.28em] text-muted uppercase">{t("focus")}</p>
+          <p className="mt-5 text-[11px] tracking-[0.22em] text-muted uppercase">{t("focus")}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {FOCUSES.map((f) => (
               <button key={f} type="button" onClick={() => { setMode("3d"); mq.current?.focus(f); }} className={cn(chip, "border-hairline text-muted hover:text-ink")}>{t(`focuses.${f}`)}</button>
@@ -450,7 +450,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
           </div>
           {sculpt === "scan" && (
             <>
-              <p className="mt-5 text-[10px] tracking-[0.28em] text-muted uppercase">{t("motion")}</p>
+              <p className="mt-5 text-[11px] tracking-[0.22em] text-muted uppercase">{t("motion")}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {FIT_MOTIONS.map((m) => (
                   <button key={m} type="button" onClick={() => { setMotion(m); setMode("3d"); }} aria-pressed={motion === m} className={cn(chip, motion === m ? "border-ink bg-ink text-bg" : "border-hairline text-muted hover:text-ink")}>{t(`motions.${m}`)}</button>
@@ -461,12 +461,12 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
         </section>
         <section>
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <p className="text-[10px] tracking-[0.28em] text-muted uppercase">{t("pieces")}</p>
-            {worn.length > 0 && <button type="button" onClick={() => { setWorn([]); setFocus(null); setMode("3d"); }} className="text-[10px] tracking-[0.2em] text-muted uppercase hover:text-ink">{t("undress")}</button>}
+            <p className="text-[11px] tracking-[0.22em] text-muted uppercase">{t("pieces")}</p>
+            {worn.length > 0 && <button type="button" onClick={() => { setWorn([]); setFocus(null); setMode("3d"); }} className="text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">{t("undress")}</button>}
           </div>
           <div className="hov-noscrollbar mt-3 flex gap-2 overflow-x-auto">
             {(["all", "clothes", "extras", "mine"] as const).map((f) => (
-              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-[10px] tracking-[0.18em] uppercase", filter === f ? "border-gold bg-gold/15" : "border-hairline text-muted")}>{t(`filter.${f}`)}{f === "mine" && mine.length ? ` · ${mine.length}` : ""}</button>
+              <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={cn("shrink-0 rounded-full border px-3.5 py-1.5 text-[11px] tracking-[0.14em] uppercase", filter === f ? "border-gold bg-gold/15" : "border-hairline text-muted")}>{t(`filter.${f}`)}{f === "mine" && mine.length ? ` · ${mine.length}` : ""}</button>
             ))}
           </div>
           <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -489,11 +489,11 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
                     <span className="relative block aspect-[4/5] bg-[#EFE9DF]">
                       {g.packshot ? <Image src={g.packshot} alt="" fill sizes="(min-width: 640px) 200px, 45vw" unoptimized={g.packshot.startsWith("data:")} className="object-cover transition-transform duration-700 group-hover:scale-105" /> : <span className="absolute inset-6 rounded-xl" style={{ background: g.color }} />}
                       {on && <span className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-gold text-sm text-black">✓</span>}
-                      {(g.is_sample || own) && <span className="absolute top-2 left-2 rounded-full bg-black/55 px-2 py-0.5 text-[8px] tracking-[0.16em] text-white uppercase">{t(own ? "yoursTag" : "sample")}</span>}
-                      {g.renders?.[gender]?.front && <span className="absolute bottom-2 left-2 rounded-full bg-white/85 px-2 py-0.5 text-[8px] tracking-[0.16em] text-black uppercase">{t("photo")}</span>}
+                      {(g.is_sample || own) && <span className="absolute top-2 left-2 rounded-full bg-black/55 px-2 py-0.5 text-[10px] tracking-[0.09em] text-white uppercase">{t(own ? "yoursTag" : "sample")}</span>}
+                      {g.renders?.[gender]?.front && <span className="absolute bottom-2 left-2 rounded-full bg-white/85 px-2 py-0.5 text-[10px] tracking-[0.09em] text-black uppercase">{t("photo")}</span>}
                     </span>
                     <span className="block p-3">
-                      <span className="block text-[9px] tracking-[0.2em] text-muted uppercase">{t(`cat.${g.category}`)}</span>
+                      <span className="block text-[11px] tracking-[0.11em] text-muted uppercase">{t(`cat.${g.category}`)}</span>
                       <span className="mt-0.5 block font-display text-base leading-tight">{gname(g, locale)}</span>
                     </span>
                   </button>
@@ -511,7 +511,7 @@ export function FittingRoom({ garments, photos = MANNEQUIN_PHOTO, config }: { ga
         </section>
         {focused && (
           <section className="rounded-2xl border border-hairline p-5">
-            <p className="text-[10px] tracking-[0.28em] text-gold uppercase">{t(`cat.${focused.category}`)}{focused.style?.[locale] || focused.style?.en ? ` · ${focused.style?.[locale] || focused.style?.en}` : ""}</p>
+            <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{t(`cat.${focused.category}`)}{focused.style?.[locale] || focused.style?.en ? ` · ${focused.style?.[locale] || focused.style?.en}` : ""}</p>
             <p className="mt-1 font-display text-2xl leading-tight">{gname(focused, locale)}</p>
             {(focused.note?.[locale] || focused.note?.en) && <p className="mt-2 text-sm leading-relaxed text-muted">{focused.note?.[locale] || focused.note?.en}</p>}
             <div className="mt-4 flex flex-wrap gap-2">

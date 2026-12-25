@@ -36,7 +36,7 @@ export default async function SharedWishlist({ params }: { params: Promise<{ loc
           <Link key={p.slug} href={`/shop/${p.slug}`} className="group block">
             <div className="relative aspect-[3/4] overflow-hidden bg-ink/5">
               {p.image && <Image src={p.image} alt={p.title} fill sizes="(min-width:1024px) 33vw, 50vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-105" />}
-              {p.status !== "available" && <span className="absolute top-3 left-3 bg-bg/90 px-3 py-1 text-[10px] tracking-[0.2em] uppercase">{t(p.status === "sold" ? "sold" : "reserved")}</span>}
+              {p.status !== "available" && <span className="absolute top-3 left-3 bg-bg/90 px-3 py-1 text-[11px] tracking-[0.16em] uppercase">{t(p.status === "sold" ? "sold" : "reserved")}</span>}
             </div>
             <h2 className="mt-3 font-display text-xl leading-tight">{p.title}</h2>
             <p className="mt-1 font-mono text-sm">{fmt.format(Number(p.price))}{p.year ? <span className="text-muted"> · {p.year}</span> : null}</p>

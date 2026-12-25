@@ -81,9 +81,9 @@ function Mine({ t, chart, signs, signsIn, elements, elementOf, emblems }: {
           )}
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t.kicker}</p>
+          <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t.kicker}</p>
           <p className="mt-1 font-display text-[clamp(1.5rem,4.6vw,2rem)] leading-[1.02]">{fill(t.title, { sign: signsIn[s] ?? signs[s] ?? s })}</p>
-          <p className="mt-1.5 font-mono text-[10px] tracking-[0.14em] text-[#EDE6DA]/60 uppercase">
+          <p className="mt-1.5 font-mono text-[11px] tracking-[0.11em] text-[#EDE6DA]/60 uppercase">
             {fill(t.meta, { deg: Math.floor(chart.venus.degree), element: elements[elementOf[s] ?? ""] ?? "" })}
             {" · "}
             {fill(t.sunMoon, { sun: signs[chart.sun.sign] ?? chart.sun.sign, moon: signs[chart.moon.sign] ?? chart.moon.sign })}
@@ -91,10 +91,10 @@ function Mine({ t, chart, signs, signsIn, elements, elementOf, emblems }: {
         </div>
       </div>
       <div className="relative mt-4 flex flex-wrap items-center gap-2">
-        <Link href={`/venus/${s}`} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#EDE6DA] px-5 text-[10px] font-medium tracking-[0.24em] text-[#0C0B0D] uppercase transition-colors duration-500 hover:bg-[#C9A46A]">
+        <Link href={`/venus/${s}`} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#EDE6DA] px-5 text-[11px] font-medium tracking-[0.19em] text-[#0C0B0D] uppercase transition-colors duration-500 hover:bg-[#C9A46A]">
           {t.wardrobe} <span aria-hidden>→</span>
         </Link>
-        <Link href="/calculator" className="inline-flex h-10 items-center gap-2 rounded-full border border-[#EDE6DA]/25 px-4 text-[10px] tracking-[0.24em] text-[#EDE6DA]/85 uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">
+        <Link href="/calculator" className="inline-flex h-10 items-center gap-2 rounded-full border border-[#EDE6DA]/25 px-4 text-[11px] tracking-[0.19em] text-[#EDE6DA]/85 uppercase transition hover:border-[#C9A46A] hover:text-[#C9A46A]">
           <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M20 11a8 8 0 1 0-2.3 5.7" />
             <path d="M20 4v7h-7" />
@@ -115,7 +115,7 @@ function MiniFinder({ t }: { t: VenusSelfText }) {
   const [city, setCity] = useState<CityOption | null>(null);
   const [err, setErr] = useState(false);
   const field = "h-11 w-full rounded-xl border border-[#EDE6DA]/15 bg-[#0C0B0D]/60 px-3 text-sm text-[#EDE6DA] outline-none transition focus:border-[#C9A46A] [color-scheme:dark]";
-  const lab = "mb-1.5 block text-[10px] tracking-[0.24em] text-[#EDE6DA]/55 uppercase";
+  const lab = "mb-1.5 block text-[11px] tracking-[0.19em] text-[#EDE6DA]/55 uppercase";
   return (
     <form
       noValidate
@@ -129,7 +129,7 @@ function MiniFinder({ t }: { t: VenusSelfText }) {
       }}
       className="hov-rise relative w-full max-w-md rounded-2xl border border-[#EDE6DA]/12 bg-[#0C0B0D]/60 p-4 backdrop-blur-sm [animation-delay:400ms] sm:p-5"
     >
-      <p className="text-[10px] tracking-[0.3em] text-[#C9A46A] uppercase">{t.formKicker}</p>
+      <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t.formKicker}</p>
       <p className="mt-1 text-[13px] leading-snug text-[#EDE6DA]/65">{t.formLead}</p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div>
@@ -145,7 +145,7 @@ function MiniFinder({ t }: { t: VenusSelfText }) {
         <CityField label={<>{t.city} <span className="normal-case tracking-normal text-[#EDE6DA]/35">· {t.optional}</span></>} hint={t.cityHint} placeholder={t.cityPlaceholder} emptyText={t.cityNone} value={city} onChange={setCity} />
       </div>
       {err && <p role="alert" className="mt-3 text-xs text-[#E08A7A]">{t.needDate}</p>}
-      <button type="submit" className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#EDE6DA] text-[10px] font-medium tracking-[0.3em] text-[#0C0B0D] uppercase transition-colors duration-500 hover:bg-[#C9A46A]">
+      <button type="submit" className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#EDE6DA] text-[11px] font-medium tracking-[0.24em] text-[#0C0B0D] uppercase transition-colors duration-500 hover:bg-[#C9A46A]">
         <span aria-hidden>✦</span> {t.reveal}
       </button>
     </form>

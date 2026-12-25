@@ -32,7 +32,7 @@ export function Cycles() {
         <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95]">{t("title")}</h2>
         <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{t("lead")}</p>
         <label className="mt-6 block max-w-xs">
-          <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{t("date")}</span>
+          <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t("date")}</span>
           <input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} onBlur={(e) => offerBirth(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
         </label>
         {c && (
@@ -53,7 +53,7 @@ export function Cycles() {
           <>
             <p className="font-display text-2xl capitalize">{fmt.dateTime(now!, { month: "long", year: "numeric" })}</p>
             <div className="mt-4 grid grid-cols-7 gap-1 text-center">
-              {(t.raw("weekdays") as string[]).map((w) => <span key={w} className="py-1 text-[10px] tracking-[0.16em] text-muted uppercase">{w}</span>)}
+              {(t.raw("weekdays") as string[]).map((w) => <span key={w} className="py-1 text-[11px] tracking-[0.13em] text-muted uppercase">{w}</span>)}
               {Array.from({ length: first }, (_, i) => <span key={`e${i}`} />)}
               {Array.from({ length: days }, (_, i) => {
                 const d = new Date(now!.getFullYear(), now!.getMonth(), i + 1);
@@ -63,7 +63,7 @@ export function Cycles() {
                 return (
                   <span key={i} className={cn("relative flex aspect-square flex-col items-center justify-center rounded-xl border text-[12px]", lucky === "lp" ? "border-gold bg-gold/15" : lucky === "venus" ? "border-plum/40 bg-plum/10" : "border-transparent", today && "ring-1 ring-ink")}>
                     <span className="font-mono">{i + 1}</span>
-                    <span className="text-[9px] text-muted">{pd}</span>
+                    <span className="text-[11px] text-muted">{pd}</span>
                   </span>
                 );
               })}
@@ -104,7 +104,7 @@ export function NumberCompat() {
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         {[[a, setA, t("you")], [b, setB, t("them")]].map(([v, set, label], i) => (
           <label key={i} className="block">
-            <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{label as string}</span>
+            <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{label as string}</span>
             <input type="date" min="1900-01-01" value={v as string} onChange={(e) => (set as (s: string) => void)(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
           </label>
         ))}
@@ -115,7 +115,7 @@ export function NumberCompat() {
             <span>{la}</span><span className="text-3xl text-gold">♀</span><span>{lb}</span>
           </div>
           <div>
-            <p className="text-[10px] tracking-[0.24em] text-gold uppercase">{t(`bond.${bond}.label` as "bond.same.label")}</p>
+            <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`bond.${bond}.label` as "bond.same.label")}</p>
             <p className="mt-2 text-[15px] leading-relaxed">{t(`bond.${bond}.text` as "bond.same.text")}</p>
             <p className="mt-3 text-sm text-muted">{t("shared", { n: shared!, title: meaning(shared!).title[lang] })}</p>
           </div>

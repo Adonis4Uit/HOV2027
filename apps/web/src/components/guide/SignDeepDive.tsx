@@ -76,7 +76,7 @@ export async function SignDeepDive({ sign, signIn, locale }: { sign: Sign; signI
           ].map(([k, v, ico], i) => (
             <div key={i} className="flex flex-col gap-3 bg-bg p-5" style={{ ["--i" as string]: i }}>
               {ico}
-              <dt className="text-[10px] tracking-[0.24em] text-muted uppercase">{k}</dt>
+              <dt className="text-[11px] tracking-[0.19em] text-muted uppercase">{k}</dt>
               <dd className="text-sm leading-snug">{v}</dd>
             </div>
           ))}
@@ -122,7 +122,7 @@ export async function SignDeepDive({ sign, signIn, locale }: { sign: Sign; signI
               <p className="mt-3 font-mono text-[11px] tracking-[0.24em] text-gold">{arcanum.numeral} · {arcanum.name[lang]}</p>
               <p className="mt-2 font-display text-3xl leading-tight">{arcanum.title[lang]}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">{arcanum.style[lang]}</p>
-              <p className="mt-5 text-[10px] tracking-[0.24em] uppercase group-hover:text-gold">{t("tarotOpen")} →</p>
+              <p className="mt-5 text-[11px] tracking-[0.19em] uppercase group-hover:text-gold">{t("tarotOpen")} →</p>
             </div>
           </Link>
         )}
@@ -141,7 +141,7 @@ export async function SignDeepDive({ sign, signIn, locale }: { sign: Sign; signI
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0B0D]">
                     {cover && <Image src={cover} alt="" fill sizes="(min-width:768px) 25vw, 100vw" className="object-cover transition-transform duration-[1400ms] group-hover:scale-105" />}
                   </div>
-                  <p className="mt-3 text-[10px] tracking-[0.24em] text-muted uppercase">{t("journalKicker")}</p>
+                  <p className="mt-3 text-[11px] tracking-[0.19em] text-muted uppercase">{t("journalKicker")}</p>
                   <p className="mt-1 font-display text-xl leading-snug">{tr(a.title, locale)}</p>
                 </Link>
               );
@@ -154,7 +154,7 @@ export async function SignDeepDive({ sign, signIn, locale }: { sign: Sign; signI
                 <div className="max-w-md">
                   <p className="font-display text-3xl leading-tight">{t("readingsTitle")}</p>
                   <p className="mt-3 text-sm text-white/75">{t("readingsText")}</p>
-                  <p className="mt-6 text-[10px] tracking-[0.28em] uppercase">{t("readingsCta")} →</p>
+                  <p className="mt-6 text-[11px] tracking-[0.22em] uppercase">{t("readingsCta")} →</p>
                 </div>
               </Link>
             )}

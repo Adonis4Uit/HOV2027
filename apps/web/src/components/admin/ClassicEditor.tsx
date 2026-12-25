@@ -21,8 +21,8 @@ const F: [string, L3][] = [
   ["self", l("Ja: co mówi o mnie", "Myself: what it says about me", "Io: che cosa dice di me")], ["tip", l("Rada karty", "Advice of the card", "Consiglio della carta")],
 ];
 const T = {
-  lead: l("Tak karty mówią w klasycznym tarocie: w pokoju, w karcie dnia i w bibliotece. Styl i ubrania to osobne teksty (zakładki Arkana Wielkie i Mniejsze). Puste pole = tekst House of Venus.", "This is how the cards speak in the classic tarot: in the room, in the card of the day and in the library. Style and clothes have their own texts (tabs Major and Minor Arcana). Empty field = house text.", "Così parlano le carte nei tarocchi classici: nella sala, nella carta del giorno e nella biblioteca. Stile e abbigliamento hanno i loro testi (schede Arcani Maggiori e Minori). Campo vuoto = testo di House of Venus."),
-  card: l("Karta", "Card", "Carta"), major: l("Arkana Wielkie", "Major Arcana", "Arcani Maggiori"), save: l("Zapisz", "Save", "Salva"), saved: l("Teksty karty zapisane", "Texts of the card saved", "Testi della carta salvati"), back: l("Teksty House of Venus", "House texts", "Testi di House of Venus"), wait: l("Chwila…", "One moment…", "Un momento…"), fail: l("Nie udało się wczytać tekstów.", "The texts could not be loaded.", "Non sono riuscito a caricare i testi."), prev: l("Poprzednia", "Previous", "Precedente"), next: l("Następna", "Next", "Successiva"),
+  lead: l("Tak karty mówią w klasycznym tarocie: w pokoju, w karcie dnia i w bibliotece. Styl i ubrania to osobne teksty (zakładki Arkana Wielkie i Mniejsze). Tekst jest już w polu: popraw go i zapisz. Puste pole przywraca oryginał.", "This is how the cards speak in the classic tarot: in the room, in the card of the day and in the library. Style and clothes have their own texts (tabs Major and Minor Arcana). The text is already in the field: correct it and save. An empty field brings the original back.", "Così parlano le carte nei tarocchi classici: nella sala, nella carta del giorno e nella biblioteca. Stile e abbigliamento hanno i loro testi (schede Arcani Maggiori e Minori). Il testo è già nel campo: correggilo e salva. Un campo vuoto rimette l'originale."),
+  one: l("Wróć do oryginału", "Back to the original", "Torna all'originale"), card: l("Karta", "Card", "Carta"), major: l("Arkana Wielkie", "Major Arcana", "Arcani Maggiori"), save: l("Zapisz", "Save", "Salva"), saved: l("Teksty karty zapisane", "Texts of the card saved", "Testi della carta salvati"), back: l("Teksty House of Venus", "House of Venus texts", "Testi di House of Venus"), wait: l("Chwila…", "One moment…", "Un momento…"), fail: l("Nie udało się wczytać tekstów.", "The texts could not be loaded.", "Non sono riuscito a caricare i testi."), prev: l("Poprzednia", "Previous", "Precedente"), next: l("Następna", "Next", "Successiva"),
 };
 type Patch = Record<string, Partial<L3> | undefined>;
 export function ClassicEditor({ patches }: { patches: Record<string, Record<string, unknown>> }) {
@@ -32,11 +32,13 @@ export function ClassicEditor({ patches }: { patches: Record<string, Record<stri
   useEffect(() => { if (base[n]) return; let on = true; classicTexts(n).then((r) => { if (!on) return; if (r.ok) { setBad(false); setBase((b) => ({ ...b, [n]: r.base })); } else setBad(true); }, () => on && setBad(true)); return () => { on = false; }; }, [n, base]);
   const saved = (patches[`classic.${n}`] ?? {}) as Patch, v = edits[n] ?? saved, b = base[n]?.[lang];
   const save = (value: Patch | null) => start(async () => {
-    const clean = value && Object.fromEntries(Object.entries(value).flatMap(([k, x]) => { const y = Object.fromEntries(LANGS.flatMap((g) => (x?.[g]?.trim() ? [[g, x[g]!.trim().slice(0, 900)]] : []))); return Object.keys(y).length ? [[k, y]] : []; }));
+    const clean = value && Object.fromEntries(Object.entries(value).flatMap(([k, x]) => { const y = Object.fromEntries(LANGS.flatMap((g) => (x?.[g]?.trim() && x[g]!.trim() !== base[n]?.[g]?.[k] ? [[g, x[g]!.trim().slice(0, 900)]] : []))); return Object.keys(y).length ? [[k, y]] : []; }));
     const r = await saveContent(`classic.${n}`, clean && Object.keys(clean).length ? clean : null);
     toast(r.ok ? t("saved") : `✗ ${r.error}`, r.ok ? "ok" : "error");
     if (r.ok) { setEdits((e) => ({ ...e, [n]: (clean ?? {}) as Patch })); router.refresh(); }
   });
+  const changed = (k: string) => v[k]?.[lang] !== undefined && v[k]![lang] !== b?.[k];
+  const put = (k: string, x: string | undefined) => setEdits((e) => ({ ...e, [n]: { ...v, [k]: { ...v[k], [lang]: x } } }));
   const go = (d: number) => setN((x) => ((x - 1 + d + 78) % 78) + 1);
   return (
     <Card>
@@ -53,8 +55,8 @@ export function ClassicEditor({ patches }: { patches: Record<string, Record<stri
       {bad && !b && <p role="alert" className="mt-6 text-[15px]">{t("fail")}</p>}
       {!bad && !b && <p aria-live="polite" className="mt-6 text-[15px] text-black/60 dark:text-white/60">{t("wait")}</p>}
       {b && <div className="mt-6 grid gap-5 md:grid-cols-2">{F.filter(([k]) => n <= 22 || !["loveRev", "workRev", "moneyRev", "self"].includes(k)).map(([k, label]) => (
-        <label key={k} className="block"><span className="mb-1.5 flex items-center gap-2 text-[14px] font-medium">{label[L]}{v[k]?.[lang] && <span className="h-2 w-2 rounded-full bg-[#C6A15B]" />}</span>
-          <textarea rows={3} value={v[k]?.[lang] ?? ""} placeholder={b[k]} onChange={(e) => setEdits((x) => ({ ...x, [n]: { ...v, [k]: { ...v[k], [lang]: e.target.value } } }))} className={cn(textareaClass, "w-full text-[15px] leading-relaxed")} /></label>
+        <div key={k}><span className="mb-1.5 flex min-h-8 items-center gap-2 text-[15px] font-medium"><label htmlFor={`classic-${n}-${k}`}>{label[L]}</label>{changed(k) && <button type="button" onClick={() => put(k, undefined)} className="ml-auto min-h-8 text-[14px] text-[#8A6A3A] underline underline-offset-4 dark:text-[#D9BC8A]">{t("one")}</button>}</span>
+          <textarea id={`classic-${n}-${k}`} rows={3} value={v[k]?.[lang] ?? b[k]} onChange={(e) => put(k, e.target.value)} onBlur={(e) => { if (!e.target.value.trim()) put(k, undefined); }} className={cn(textareaClass, "w-full text-[16px] leading-relaxed [field-sizing:content]", changed(k) && "!border-[#C6A15B]")} /></div>
       ))}</div>}
       <div className="mt-6 flex flex-wrap gap-2"><button type="button" disabled={pending || !edits[n]} onClick={() => save(v)} className={btnPrimary}><Icon name="check" className="h-4 w-4" /> {t("save")}</button><button type="button" disabled={pending || !patches[`classic.${n}`]} onClick={() => save(null)} className={btnGhost}>↺ {t("back")}</button></div>
     </Card>

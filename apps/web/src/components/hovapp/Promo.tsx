@@ -78,15 +78,15 @@ export function InviteCard() {
   };
   return (
     <section className="rounded-2xl border border-[color:var(--app-gold)]/30 bg-white/[0.03] p-5">
-      <p className="text-[10px] tracking-[0.26em] text-[color:var(--app-gold)] uppercase">{t("title")}</p>
+      <p className="text-[11px] tracking-[0.21em] text-[color:var(--app-gold)] uppercase">{t("title")}</p>
       <p className="mt-2 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{t("lead", { me: promo.inviteVp, friend: promo.friendVp })}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <span className="rounded-xl border border-white/15 bg-black/30 px-4 py-2.5 font-mono text-base tracking-[0.2em]">{mine}</span>
-        <button type="button" onClick={() => void share()} className="min-h-11 rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-4 text-[10px] tracking-[0.18em] text-[#1A0410] uppercase">{t("share")}</button>
+        <button type="button" onClick={() => void share()} className="min-h-11 rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-4 text-[11px] tracking-[0.14em] text-[#1A0410] uppercase">{t("share")}</button>
       </div>
       <form onSubmit={(e) => { e.preventDefault(); void redeem(); }} className="mt-4 flex flex-wrap items-center gap-2">
         <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 10))} placeholder={t("enter")} className="h-11 min-w-0 flex-1 basis-40 rounded-xl border border-white/15 bg-transparent px-3 font-mono text-sm tracking-[0.15em]" />
-        <button type="submit" disabled={busy || code.length !== 10} className="min-h-11 rounded-xl border border-white/20 px-4 text-[10px] tracking-[0.18em] uppercase disabled:opacity-40">{busy ? "…" : t("redeem")}</button>
+        <button type="submit" disabled={busy || code.length !== 10} className="min-h-11 rounded-xl border border-white/20 px-4 text-[11px] tracking-[0.14em] uppercase disabled:opacity-40">{busy ? "…" : t("redeem")}</button>
       </form>
       {msg && <p className="mt-2 text-xs break-all text-[color:var(--app-glow)]" aria-live="polite">{msg}</p>}
     </section>

@@ -55,7 +55,7 @@ export function PrefsPanel({ className }: { className?: string }) {
   useEffect(() => setMounted(true), []);
   const dark = mounted && resolvedTheme === "dark";
   const seg = (on: boolean) => cn("flex h-9 items-center justify-center font-mono text-[11px] uppercase transition-colors", on ? "bg-ink text-bg" : "text-muted active:bg-ink/5");
-  const label = "mb-1.5 block h-3 text-[9px] leading-3 tracking-[0.22em] text-muted uppercase";
+  const label = "mb-1.5 block h-3 text-[11px] leading-3 tracking-[0.12em] text-muted uppercase";
   return (
     <div className={cn("grid grid-cols-[3fr_2fr_2fr] items-end gap-2", className)}>
       <div>
@@ -116,7 +116,7 @@ export function PrefsMenu({ className }: { className?: string }) {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={`${t("language")} · ${t("currency")}`}
-        className="flex h-8 items-center gap-1 rounded-full border border-hairline px-2 font-mono text-[10px] uppercase transition-colors hover:border-ink"
+        className="flex h-8 items-center gap-1 rounded-full border border-hairline px-2 font-mono text-[11px] uppercase transition-colors hover:border-ink"
       >
         {locale}
         <span className="text-muted">·</span>
@@ -130,15 +130,15 @@ export function PrefsMenu({ className }: { className?: string }) {
           open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0",
         )}
       >
-        <p className="px-2 pt-1 pb-2 text-[10px] tracking-[0.24em] text-muted uppercase">{t("language")}</p>
+        <p className="px-2 pt-1 pb-2 text-[11px] tracking-[0.19em] text-muted uppercase">{t("language")}</p>
         {routing.locales.map((l) => (
           <button key={l} type="button" role="menuitemradio" aria-checked={l === locale} onClick={() => { setOpen(false); switchTo(l); }} className={cn("flex w-full items-center justify-between px-2 py-2.5 text-left text-sm transition-colors hover:bg-ink/5", l === locale && "text-gold")}>
             <span>{LANG_NAMES[l]}</span>
-            <span className="font-mono text-[10px] uppercase">{l === locale ? "✓" : l}</span>
+            <span className="font-mono text-[11px] uppercase">{l === locale ? "✓" : l}</span>
           </button>
         ))}
         <div className="my-2 h-px bg-hairline" />
-        <p className="px-2 pb-2 text-[10px] tracking-[0.24em] text-muted uppercase">{t("currency")}</p>
+        <p className="px-2 pb-2 text-[11px] tracking-[0.19em] text-muted uppercase">{t("currency")}</p>
         <div className="grid grid-cols-2 gap-1 px-1 pb-1">
           {CUR.map(({ c, sym: s }) => (
             <button key={c} type="button" role="menuitemradio" aria-checked={currency === c} onClick={() => { setCurrency(c); setOpen(false); }} className={cn("h-10 border font-mono text-[11px] transition-colors", currency === c ? "border-gold bg-gold/10 text-ink" : "border-hairline text-muted hover:border-ink")}>

@@ -1,3 +1,5 @@
+import { HoldMenu } from "@/components/layout/HoldMenu";
+import { PageNote } from "@/components/mine/PageNote";
 import { UsefulBox } from "@/components/layout/UsefulBox";
 import { HandMode } from "@/components/layout/HandMode";
 import { WelcomeVenus } from "@/components/venus/WelcomeVenus";
@@ -33,6 +35,7 @@ import { getEmblemOverrides, getSiteImages, getUiMedia } from "@/lib/site-media"
 import { getOracle } from "@/lib/oracle";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
 import { tintsOf } from "@/lib/venus-traits-server";
+import { LevelKeeper } from "@/components/layout/ReadLevel";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { SearchPalette } from "@/components/search/SearchPalette";
 import { PushKeeper } from "@/components/notifications/PushKeeper";
@@ -124,6 +127,8 @@ export default async function SiteLayout({ children, params }: { children: React
       <TapMark kind={fx.tap} />
       <ScrollHints />
       <HandMode />
+      <LevelKeeper />
+      <HoldMenu />
       <MyLook allowed={settings.memberLook} />
       {settings.features.phonePush !== false && <PushKeeper />}
       {settings.features.welcomeVenus !== false && settings.sections.venus && <WelcomeVenus />}
@@ -136,6 +141,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <SiteHeader shopEnabled={settings.shopEnabled} items={settings.nav} extra={settings.navExtra} locale={locale} sections={settings.sections} look={settings.headerStyle} />
       <TestNotices cfg={settings.legal} locale={locale} closeLabel={td("close")} />
       <main data-shop={settings.shopEnabled ? "on" : "off"} data-enter={fx.enter} data-scrollfx={fx.scroll}>{children}</main>
+      <PageNote />
       {settings.features.usefulBox !== false && <UsefulBox />}
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} legal={settings.legal} />
       <BagDrawer />

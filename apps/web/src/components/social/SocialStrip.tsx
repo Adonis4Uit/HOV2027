@@ -22,7 +22,7 @@ export function SocialStrip({ network, posts, handle, url, labels, feed }: { net
           <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] leading-none">{labels.title}</h2>
           <p className="mt-3 max-w-lg text-[15px] text-muted">{labels.lead}</p>
         </div>
-        <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[10px] tracking-[0.24em] text-bg uppercase transition-colors hover:bg-plum">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[11px] tracking-[0.19em] text-bg uppercase transition-colors hover:bg-plum">
           <SocialIcon network={network} className="h-4 w-4" /> {labels.open} ↗
         </a>
       </div>

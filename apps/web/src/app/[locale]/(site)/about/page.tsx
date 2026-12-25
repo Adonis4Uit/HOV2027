@@ -29,7 +29,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const settings = await getSettings("about"), cards = settings.features.valueCards !== false;
   if (!settings.sections.about) notFound();
-  const t = await getTranslations("About"), tpr = await getTranslations("Press");
+  const t = await getTranslations("About"), tm = await getTranslations("Manifest"), tpr = await getTranslations("Press");
   const img = await getSiteImages();
   const [uiA, tl, tf] = await Promise.all([getUiMedia(), getTranslations("AboutTimeline"), getTranslations("AboutFaq")]);
   const chapters = t.raw("chapters") as { k: string; title: string; text: string }[];
@@ -201,6 +201,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ))}
         </dl>
       </section>
+      {settings.features.manifestoPage !== false && <p className="mx-auto max-w-[1440px] hov-x pt-14 font-display text-[clamp(1.6rem,4vw,2.4rem)] leading-tight"><Link href="/about/manifesto" className="group inline-flex min-h-12 items-baseline gap-4 hover:text-gold">{tm("link")} <span aria-hidden className="transition-transform group-hover:translate-x-1.5">→</span></Link></p>}
       {settings.features.pressPage !== false && <p className="mx-auto max-w-[1440px] hov-x pt-10 text-[15px]"><Link href="/press" className="inline-flex min-h-12 items-center gap-2 border-b border-gold">{tpr("title")} <span aria-hidden>→</span></Link></p>}
       {settings.features.secondLife !== false && <SecondLife className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-24 md:pt-32" />}
       <NextPages page="about" here="/about" />

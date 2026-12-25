@@ -87,7 +87,7 @@ export function Moon3D({ labels: t, phases, signs, className }: { labels: Labels
       <div className="relative grid items-center gap-6 p-6 md:p-10 lg:grid-cols-2">
         <div className="mx-auto w-full max-w-[460px]">
           {webgl ? <div ref={host} role="img" aria-label={sky ? `${phases[Math.round(sky.angle / 45) % 8]} · ${sky.lit}%` : t.title} className="aspect-square w-full" /> : <div className="mx-auto aspect-square w-3/4 rounded-full bg-[radial-gradient(circle_at_40%_35%,#D9D6DC,#6E6B73)]" />}
-          <p className="text-center text-[10px] text-white/45">{t.hint} · <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer" className="hover:underline">{t.credit}</a></p>
+          <p className="text-center text-[11px] text-white/45">{t.hint} · <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer" className="hover:underline">{t.credit}</a></p>
         </div>
         <div className="min-w-0">
           <h3 className="font-display text-[clamp(1.9rem,3.6vw,3rem)] leading-[1]">{t.title}</h3>

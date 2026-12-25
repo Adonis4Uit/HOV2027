@@ -21,7 +21,7 @@ export function SkyRow({ signs, tone = "light", calcHref }: { signs: Signs; tone
   ] as const).filter(([, s]) => !!s);
   if (!items.length)
     return calcHref ? (
-      <Link href={calcHref} className={cn("inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[10px] tracking-[0.22em] uppercase", tone === "dark" ? "border-[#EDE6DA]/30 hover:border-[#C9A46A] hover:text-[#C9A46A]" : "border-hairline hover:border-gold")}>✦ {t("calc")}</Link>
+      <Link href={calcHref} className={cn("inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[11px] tracking-[0.18em] uppercase", tone === "dark" ? "border-[#EDE6DA]/30 hover:border-[#C9A46A] hover:text-[#C9A46A]" : "border-hairline hover:border-gold")}>✦ {t("calc")}</Link>
     ) : null;
   return (
     <ul className="flex flex-wrap gap-2.5">
@@ -31,7 +31,7 @@ export function SkyRow({ signs, tone = "light", calcHref }: { signs: Signs; tone
             {media?.[planet] ? <Image src={media[planet]!} alt="" fill sizes="36px" className="object-contain transition-transform duration-700 group-hover:rotate-12" /> : null}
           </span>
           <span className="leading-tight">
-            <span className={cn("block text-[9px] tracking-[0.22em] uppercase", tone === "dark" ? "text-[#C9A46A]" : "text-gold")}>{t(k)}</span>
+            <span className={cn("block text-[11px] tracking-[0.12em] uppercase", tone === "dark" ? "text-[#C9A46A]" : "text-gold")}>{t(k)}</span>
             <span className="flex items-center gap-1.5 font-display text-lg">
               <SignGlyph sign={s as Sign} className="h-4 w-4 opacity-80" />
               {ts(s as Sign)}

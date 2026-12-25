@@ -61,6 +61,7 @@ Alcuni fornitori hanno sede o server fuori dal SEE (per esempio negli USA). I da
 - ordini e fatture: 5 anni dalla fine dell'anno in cui è sorto l'obbligo fiscale;
 - reclami e recessi: fino alla prescrizione dei diritti;
 - letture e report: finché hai l'account o finché non li elimini;
+- letture approfondite con domande: una copia della lettura e delle domande resta visibile al nostro team per 60 giorni al massimo, per controllare qualità ed errori, poi si cancella da sola;
 - newsletter e altri consensi: fino alla revoca;
 - notifiche sul telefono: finché non le spegni, o quando il browser non risponde più;
 - prova della tua scelta sui cookie: fino a 3 anni;
