@@ -62,8 +62,8 @@ export default async function AccountLayout({ children, params }: { children: Re
         groups={{ home: t("groups.home"), sky: t("groups.sky"), texts: t("groups.texts"), shop: t("groups.shop"), people: t("groups.people"), me: t("groups.me") }}
       />
       <PauseNote href={`/${locale}/account/settings#pause`} className="mt-6" />
-      <div className="mt-7 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-[240px_1fr] lg:gap-16">
-        <aside className="lg:sticky lg:top-[calc(var(--hov-header-h)+2rem)] lg:max-h-[calc(100vh-var(--hov-header-h)-3rem)] lg:self-start lg:overflow-y-auto lg:[scrollbar-width:thin]">
+      <div className="mt-7 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-[272px_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[288px_minmax(0,1fr)] xl:gap-14">
+        <aside className="hov-noscrollbar min-w-0 lg:sticky lg:top-[calc(var(--hov-header-h)+1.25rem)] lg:max-h-[calc(100dvh-var(--hov-header-h)-2.5rem)] lg:self-start lg:overflow-y-auto lg:rounded-2xl">
           <AccountNav hide={hide} />
         </aside>
         <div className="min-w-0 pb-10">{children}</div>
