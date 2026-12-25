@@ -49,7 +49,7 @@ export function ProductCard({
   const off = p.onSale && p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
   return (
     <Link href={`/shop/${p.slug}`} className={cn("group block", className)} data-cursor="view">
-      <div className={cn("relative overflow-hidden", mine && "ring-1 ring-gold/70 ring-offset-2 ring-offset-bg")} data-reveal="curtain">
+      <div className={cn("@container relative overflow-hidden", mine && "ring-1 ring-gold/70 ring-offset-2 ring-offset-bg")} data-reveal="curtain">
         {mine && (
           <span className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] flex items-center justify-center gap-1.5 bg-gradient-to-t from-black/70 to-transparent pt-8 pb-2.5 text-[9px] tracking-[0.24em] text-[#F3E3BC] uppercase transition-opacity duration-500 group-hover:opacity-0">
             <span className="animate-[hov-twinkle_2.4s_ease-in-out_infinite] text-[#C9A46A]">✦</span> {mine.label}
@@ -82,8 +82,8 @@ export function ProductCard({
         )}
         <span className="absolute top-3 left-3 flex items-center gap-1.5 bg-bg/90 px-2 py-1 font-mono text-[10px] tracking-wider text-ink">
           <Icon name={ZODIAC_ICONS[sign]} className="h-3.5 w-3.5 text-gold" />
-          {/* Narrow cards on phones keep only the glyph, so the badge never runs into the 1 of 1 label. */}
-          <span className="sr-only sm:not-sr-only">{labels.forVenus.replace("{sign}", signsIn[sign] ?? sign)}</span>
+          {/* Narrow cards (phone, tablet, small laptop) keep only the glyph, so the badge never runs into the 1 of 1 label. */}
+          <span className="sr-only @[18rem]:not-sr-only">{labels.forVenus.replace("{sign}", signsIn[sign] ?? sign)}</span>
         </span>
         {off > 0 && !p.sold ? (
           <span className="hov-sale-tag absolute top-3 right-3 flex flex-col items-end overflow-hidden bg-plum px-2.5 py-1 text-white shadow-lg">
@@ -107,14 +107,13 @@ export function ProductCard({
           <p className="font-display text-[15px] leading-snug text-ink italic">{p.note}</p>
         </div>
       </div>
-      <div className="mt-4 flex items-start justify-between gap-4 border-t border-hairline pt-3">
-        <div className="min-w-0">
-          <p className="truncate text-[11px] tracking-[0.2em] text-muted uppercase">
-            {p.era} · {p.origin} · {p.size}
-          </p>
-          <h3 className="mt-1 font-display text-lg leading-snug"><TrialTitle slug={p.slug} title={p.title} count /></h3>
-        </div>
-        <p className={cn("flex flex-col items-end font-mono text-xs whitespace-nowrap", p.sold && "text-muted line-through")}>
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 border-t border-hairline pt-3 lg:gap-x-4">
+        {/* Phone: the line of facts takes the whole width, the price stands beside the title. */}
+        <p className="col-span-2 truncate text-[11px] tracking-[0.08em] text-muted uppercase lg:col-span-1 lg:tracking-[0.2em]">
+          {p.era} · {p.origin} · {p.size}
+        </p>
+        <h3 className="col-start-1 mt-1 min-w-0 font-display text-lg leading-snug"><TrialTitle slug={p.slug} title={p.title} count /></h3>
+        <p className={cn("col-start-2 mt-2 flex flex-col items-end lg:row-span-2 lg:row-start-1 lg:mt-0 font-mono text-xs whitespace-nowrap", p.sold && "text-muted line-through")}>
           <span className={cn(off > 0 && !p.sold && "font-semibold text-plum dark:text-gold")}>{p.priceEur ? <Price pln={p.price} eur={p.priceEur} /> : price}</span>
           {off > 0 && !p.sold && was && <span className="text-[10px] text-muted line-through">{p.was && p.wasEur ? <Price pln={p.was} eur={p.wasEur} /> : was}</span>}
         </p>

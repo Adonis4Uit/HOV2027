@@ -1,5 +1,6 @@
 "use client";
 import { RichText } from "./RichText";
+import { Icon } from "@/components/icons/Icon";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -93,7 +94,10 @@ export function Inbox({ me, initialTo }: { me: string; initialTo: AuthorCard | n
             </div>
           </>
         ) : (
-          <div className="flex flex-1 items-center justify-center p-10 text-center font-display text-2xl text-muted italic">✉</div>
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 p-10 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-hairline text-gold"><Icon name="mail" className="h-5 w-5" /></span>
+            <p className="max-w-xs font-display text-xl leading-snug text-muted">{t(convos.length ? "pickTalk" : "noTalk")}</p>
+          </div>
         )}
       </div>
     </div>

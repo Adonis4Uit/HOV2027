@@ -341,7 +341,7 @@ export function ShopBrowser({
             <button type="button" onClick={clear} className="inline-flex min-h-12 items-center bg-ink px-7 text-[11px] tracking-[0.22em] text-bg uppercase transition-colors hover:bg-plum">{t("clear")}</button>
           </EmptyBox>
         ) : (
-          <div key={JSON.stringify(f)} className="mt-8 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
+          <div key={JSON.stringify(f)} className="mt-8 grid grid-flow-dense grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
             {list.map((p, i) => (
               <div key={p.slug} className={cn("contents")}>
                 <ProductCard product={p} price={prices[p.slug] ?? ""} was={was[p.slug]} signsIn={signsIn} labels={labels} priority={i < 4} className="hov-rise" mine={myVenus && p.venus.includes(myVenus) && !p.sold ? { label: t("forYou"), rank: p.venus[0] === myVenus ? 1 : 2 } : null} />

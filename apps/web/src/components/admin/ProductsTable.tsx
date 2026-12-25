@@ -52,8 +52,14 @@ const X = {
 type Quick = "none" | "sale" | "photos" | "nosign" | "new" | "langs";
 
 /** All pieces: insight tiles, quick filters, multi-select with bulk status / new / sale, CSV. */
+const HEADS = {
+  all: { pl: "Zaznacz wszystkie", en: "Select all", it: "Seleziona tutti" }, piece: { pl: "Rzecz", en: "Piece", it: "Capo" }, venus: { pl: "Wenus", en: "Venus", it: "Venere" },
+  status: { pl: "Status", en: "Status", it: "Stato" }, price: { pl: "Cena", en: "Price", it: "Prezzo" },
+} as const;
+
 export function ProductsTable({ rows: initial, d, ai = false }: { /** The role may use the AI (translations). */ ai?: boolean; rows: Row[]; d: { search: string; all: string; none: string; status: Record<string, string>; categories: Record<string, string> } }) {
   const loc = useLocale();
+  const hl = adminLang(loc);
   const x = X[(loc in X ? loc : "en") as keyof typeof X];
   const toast = useToast();
   const [rows, setRows] = useState(initial);
@@ -244,15 +250,17 @@ export function ProductsTable({ rows: initial, d, ai = false }: { /** The role m
               <thead>
                 <tr>
                   <th className="w-10 py-2 pl-4 text-left"><input type="checkbox" aria-label="all" checked={allOn} onChange={() => setSel(allOn ? new Set() : new Set(list.map((r) => r.id)))} className="h-4 w-4 accent-[#B08D57]" /></th>
-                  <th colSpan={6} />
+                  <th className="py-2 text-left text-xs font-normal text-black/45 md:hidden dark:text-white/45" colSpan={6}>{HEADS.all[hl]}</th>
+                  {(["piece", "venus", "status", "price"] as const).map((k) => <th key={k} scope="col" colSpan={k === "piece" ? 2 : 1} className={cn("hidden py-2 text-[11px] font-medium tracking-[0.08em] text-black/45 uppercase md:table-cell dark:text-white/45", k === "price" ? "text-right" : "text-left")}>{HEADS[k][hl]}</th>)}
+                  <th className="hidden md:table-cell" />
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/5 dark:divide-white/10">
                 {list.map((r) => {
                   const sale = onSale(r);
                   return (
-                    <tr key={r.id} className={cn("group transition hover:bg-black/[0.02] dark:hover:bg-white/[0.03]", sel.has(r.id) && "bg-[#B08D57]/[0.06]")}>
-                      <td className="pl-4"><input type="checkbox" aria-label={r.title} checked={sel.has(r.id)} onChange={() => toggle(r.id)} className="h-4 w-4 accent-[#B08D57]" /></td>
+                    <tr key={r.id} className={cn("group relative transition hover:bg-black/[0.02] dark:hover:bg-white/[0.03]", sel.has(r.id) && "bg-[#B08D57]/[0.06]")}>
+                      <td className="pl-4"><input type="checkbox" aria-label={r.title} checked={sel.has(r.id)} onChange={() => toggle(r.id)} className="relative z-10 h-4 w-4 accent-[#B08D57]" /></td>
                       <td className="w-16 py-3">
                         <div className="relative h-14 w-11 overflow-hidden rounded bg-[#0C0B0D]">
                           {r.images[0] && <Image src={r.images[0]} alt="" fill sizes="44px" className="object-cover" />}
@@ -260,7 +268,7 @@ export function ProductsTable({ rows: initial, d, ai = false }: { /** The role m
                         </div>
                       </td>
                       <td className="min-w-0 py-3 pl-3 md:pl-0">
-                        <Link href={`/admin/products/${r.id}`} className="font-medium hover:text-[#B08D57]">{r.title}</Link>
+                        <Link href={`/admin/products/${r.id}`} className="font-medium after:absolute after:inset-0 hover:text-[#B08D57]">{r.title}</Link>
                         <p className="text-xs text-black/45 dark:text-white/45">{[r.era, d.categories[r.category] ?? r.category, r.size].filter(Boolean).join(" · ")}{r.missing?.length ? <span className="ml-2 font-mono text-[11px] text-red-600 uppercase dark:text-red-300" title={x.langs}>− {r.missing.join(" ")}</span> : r.check ? <span className="ml-2 text-[11px] text-amber-700 dark:text-amber-300">{x.toRead}</span> : null}</p>
                         <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 md:hidden">
                           <StatusBadge status={r.status} label={d.status[r.status] ?? r.status} />

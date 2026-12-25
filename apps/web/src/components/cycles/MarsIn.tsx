@@ -18,7 +18,7 @@ const PARTS = ["anger", "energy", "cool", "near"] as const;
 export function MarsIn({ signs, signsIn, app, fixed, pair }: InSignData & { /** The page «Venus and Mars together» is on. */ pair?: boolean }) {
   const t = useTranslations("MarsIn"), tp = useTranslations("Planets.globe"), { b, mine, pick, sign: s } = useInSign("Mars", "aries", fixed), now = useSkyNow("Mars"), n = useNames(), line = lineOf(app), shoe = MARS_SHOES[s];
   useEffect(() => { if (fixed) return; const q = new URLSearchParams(location.search).get("sign"); if (q && q in signs) pick(q as Sign); }, [fixed, pick, signs]);
-  const globe = <PlanetGlobe planet="mars" colours={COLOURS_OF.Mars} phase={24} east className={cn("mx-auto", app ? "h-60 w-60" : "h-64 w-64 md:h-[24rem] md:w-[24rem]")} labels={{ zoomIn: tp("zoomIn"), zoomOut: tp("zoomOut"), hint: tp("hint") }} />;
+  const globe = <PlanetGlobe planet="mars" colours={COLOURS_OF.Mars} phase={24} east className={cn("mx-auto", app ? "h-60 w-60" : "h-64 w-64 lg:h-[24rem] lg:w-[24rem]")} labels={{ zoomIn: tp("zoomIn"), zoomOut: tp("zoomOut"), hint: tp("hint") }} />;
   const head = <><p className="font-display text-[clamp(2.7rem,8.5vw,4.8rem)] leading-[0.95] text-balance">{t("of", { sign: signsIn[s] })}</p><p className="mt-5 max-w-xl text-[clamp(1.25rem,3.4vw,1.6rem)] leading-snug text-[#F3C9A8]">{t(`s.${s}.line`)}</p></>;
   return (
     <div className="space-y-14 md:space-y-20">

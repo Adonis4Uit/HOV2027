@@ -46,7 +46,7 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
   const loc = useLocale();
   const lang = (loc in LEGAL ? loc : "en") as keyof typeof LEGAL;
   return (
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+    <div className="-mb-4 gap-4 xl:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid">
       <Card title={t.shop}>
         <ShopSwitch initial={s.shopEnabled} labels={{ on: d.overview.shopOn, off: d.overview.shopOff, action: t.shopToggle }} />
         <p className="mt-3 text-xs leading-relaxed text-black/50 dark:text-white/50">{t.shopHelp}</p>

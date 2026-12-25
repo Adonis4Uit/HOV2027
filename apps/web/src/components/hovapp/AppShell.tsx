@@ -64,8 +64,8 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
   const isAdmin = profile?.role === "admin", desk = useFeature("appDesk");
   const center = look.header === "center";
   const premium = brand.premium && (
-    <Link href="/hovapp/me#premium" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[color:var(--app-gold)]/50 bg-[color:var(--app-gold)]/10 px-3.5 text-[10px] tracking-[0.18em] max-[374px]:gap-1 max-[374px]:px-2.5 max-[374px]:tracking-[0.1em] whitespace-nowrap text-[color:var(--app-glow)] uppercase">
-      ✦ {t("premium")}
+    <Link href="/hovapp/me#premium" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[color:var(--app-gold)]/50 bg-[color:var(--app-gold)]/10 px-3.5 text-[10px] tracking-[0.18em] max-[429px]:gap-1 max-[429px]:px-2.5 max-[429px]:tracking-[0.08em] whitespace-nowrap text-[color:var(--app-glow)] uppercase">
+      ✦ <span className="max-[399px]:sr-only">{t("premium")}</span>
     </Link>
   );
   const me = (

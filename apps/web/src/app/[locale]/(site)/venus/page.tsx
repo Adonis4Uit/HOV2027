@@ -86,14 +86,14 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
         </div>
         <CosmicBackdrop wheel="right" />
         <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 gap-6 hov-x pt-16 pb-14 md:pt-24 md:pb-20">
-          <div className="col-span-12 md:col-span-8">
+          <div className="col-span-12 lg:col-span-8">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
             <h1 className="mt-6 font-display hov-h1-cover">
               <span className="hov-mask"><span>{t("title1")}</span></span>{" "}
               <span className="hov-mask [--d:160ms]"><em className="font-normal text-[#C9A46A]">{t("title2")}</em></span>
             </h1>
           </div>
-          <div className="col-span-12 flex flex-col justify-end gap-8 md:col-span-4">
+          <div className="col-span-12 flex flex-col justify-end gap-8 md:max-lg:max-w-xl lg:col-span-4">
             <p className="hov-rise text-[15px] leading-relaxed text-[#EDE6DA]/70 [animation-delay:300ms]">{t("lead")}</p>
             <VenusSelf
               t={{

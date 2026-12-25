@@ -2743,7 +2743,9 @@
     "writeMsg": "Scrivi un messaggio…",
     "pick": "Scegli",
     "needPage": "Crea prima la tua pagina nel Salotto.",
-    "showSigns": "Mostra i miei segni (Sole, Luna, Venere, Ascendente)"
+    "showSigns": "Mostra i miei segni (Sole, Luna, Venere, Ascendente)",
+    "pickTalk": "Scegli una conversazione dall'elenco.",
+    "noTalk": "Qui compariranno le tue conversazioni. Comincia dalla pagina di una persona nel Salotto."
   },
   "Reviews": {
     "kicker": "Recensioni",

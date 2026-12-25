@@ -30,8 +30,8 @@ export function AppLogo({ size = "md", className, compact }: { size?: "md" | "lg
         )}
       </span>
       <span className="min-w-0 leading-none">
-        <span className={cn("block truncate font-display tracking-[0.06em]", big ? "text-4xl" : compact ? "text-[15px]" : "text-[19px]")}>{top}</span>
-        {sub && <span className={cn("block truncate tracking-[0.34em] text-[color:var(--app-gold)] uppercase", big ? "mt-2 text-[11px]" : compact ? "mt-1 text-[7px]" : "mt-1 text-[8px]")}>{sub}</span>}
+        <span className={cn("block truncate font-display tracking-[0.06em]", big ? "text-4xl" : compact ? "text-[15px]" : "text-[19px] max-[429px]:text-[17px] max-[429px]:tracking-[0.02em]")}>{top}</span>
+        {sub && <span className={cn("block truncate tracking-[0.34em] text-[color:var(--app-gold)] uppercase", big ? "mt-2 text-[11px]" : compact ? "mt-1 text-[7px]" : "mt-1 text-[8px] max-[429px]:tracking-[0.12em]")}>{sub}</span>}
       </span>
     </span>
   );

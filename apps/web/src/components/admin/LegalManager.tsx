@@ -120,7 +120,7 @@ export function LegalManager({ initial, docs, missing, withdrawals, consent, isA
     <div className="space-y-6">
       <nav className="hov-tabs -mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2" aria-label="Legal">
         {tabs.map((k) => (
-          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex min-h-10 shrink-0 snap-start items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap", tab === k ? "border-[#C6A15B] bg-[#C6A15B]/12 text-[#7A5A22] dark:text-[#E3C98F]" : "border-black/10 text-black/65 dark:border-white/15 dark:text-white/65")}>
+          <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex min-h-10 shrink-0 snap-start items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap", tab === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/10 text-black/65 dark:border-white/15 dark:text-white/65")}>
             <Icon name={TAB_ICON[k]} className="h-4 w-4" />{t.tabs[k]}
             {k === "withdrawals" && withdrawals.some((w) => w.status === "new") && <span className="rounded-full bg-[#6E2340] px-1.5 text-[10px] text-white">{withdrawals.filter((w) => w.status === "new").length}</span>}
           </button>

@@ -44,17 +44,18 @@ export function MatrixChapters({ date, m, unlockAll, onSelect }: { date: string;
           const nums = c.year ? [yearArcanum(date, year), yearArcanum(date, year + 1)] : c.points.map((k) => m[k]);
           return (
             <li key={c.key} className={cn("overflow-hidden rounded-3xl border transition-colors duration-300", isOpen ? "border-gold/70 lg:col-span-2" : "border-hairline")} data-reveal="rise" style={{ ["--rd" as string]: `${i * 50}ms` }}>
-              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : c.key)} className="flex w-full items-center gap-4 p-5 text-left">
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : c.key)} className="flex w-full flex-wrap items-center gap-x-3 gap-y-3 p-5 text-left sm:flex-nowrap sm:gap-4">
                 <span className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-full border", isLocked ? "border-hairline text-muted" : "border-gold text-gold")}><Icon name={isLocked ? "lock" : c.icon} className="h-5 w-5" /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[10px] tracking-[0.24em] text-muted uppercase">{tc("chapter", { n: i + 1 })}{c.free ? ` · ${tc("free")}` : ""}</span>
+                  <span className="block text-[10px] tracking-[0.12em] text-muted uppercase sm:tracking-[0.24em]">{tc("chapter", { n: i + 1 })}{c.free ? ` · ${tc("free")}` : ""}</span>
                   <span className="block font-display text-2xl leading-tight">{tc(`ch.${c.key}.title`)}</span>
-                  <span className="block truncate text-xs text-muted">{tc(`ch.${c.key}.lead`)}</span>
+                  <span className="mt-0.5 hidden text-xs leading-snug text-muted sm:block">{tc(`ch.${c.key}.lead`)}</span>
                 </span>
                 <span className="flex shrink-0 -space-x-1.5">
                   {nums.slice(0, 3).map((n, j) => <span key={j} className={cn("flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-bg font-mono text-xs", isLocked && "blur-[5px] select-none")}>{n}</span>)}
                 </span>
                 <Icon name="arrow" className={cn("h-4 w-4 shrink-0 transition-transform duration-300", isOpen ? "-rotate-90" : "rotate-90")} />
+                <span className="w-full text-xs leading-snug text-muted sm:hidden">{tc(`ch.${c.key}.lead`)}</span>
               </button>
               {isOpen && (
                 <div className="animate-[hov-fade-in_.4s_both] px-5 pb-6">

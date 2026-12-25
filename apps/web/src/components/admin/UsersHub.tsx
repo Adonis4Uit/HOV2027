@@ -142,7 +142,7 @@ export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
       <div role="tablist" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         {tabs.map(([k, lab]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => go(k)}
-            className={cn("min-h-10 rounded-full border px-4 text-center text-xs leading-snug", tab === k ? "border-[#B08D57] bg-[#B08D57]/15 font-medium" : "border-black/10 dark:border-white/15")}>
+            className={cn("min-h-11 rounded-full border px-5 text-center text-sm leading-snug", tab === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/10 dark:border-white/15")}>
             {lab}
           </button>
         ))}

@@ -2743,7 +2743,9 @@
     "writeMsg": "Napisz wiadomość…",
     "pick": "Wybierz",
     "needPage": "Najpierw utwórz swoją stronę w Salonie.",
-    "showSigns": "Pokaż moje znaki (Słońce, Księżyc, Wenus, Ascendent)"
+    "showSigns": "Pokaż moje znaki (Słońce, Księżyc, Wenus, Ascendent)",
+    "pickTalk": "Wybierz rozmowę z listy.",
+    "noTalk": "Tu pojawią się Twoje rozmowy. Zacznij od strony osoby w Salonie."
   },
   "Reviews": {
     "kicker": "Opinie",

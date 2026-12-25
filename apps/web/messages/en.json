@@ -2743,7 +2743,9 @@
     "writeMsg": "Write a message…",
     "pick": "Choose",
     "needPage": "Create your Salon page first.",
-    "showSigns": "Show my signs (Sun, Moon, Venus, Ascendant)"
+    "showSigns": "Show my signs (Sun, Moon, Venus, Ascendant)",
+    "pickTalk": "Choose a conversation from the list.",
+    "noTalk": "Your conversations will show here. Start from someone's page in the Salon."
   },
   "Reviews": {
     "kicker": "Reviews",

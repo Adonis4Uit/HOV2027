@@ -23,7 +23,7 @@ export default async function AdminNewsletter({ params }: { params: Promise<{ lo
   return (
     <>
       <PageHead title={d.newsletter.title} lead={`${d.newsletter.lead} · ${rows.length}`} action={rows.length ? <CsvButton rows={rows} filename="houseofvenus-newsletter.csv" label={d.common.export} /> : undefined} />
-      {allowed("letters") && (await getSettings()).features.clientGroups !== false && <p className="-mt-3 mb-6"><Link href="/admin/letters" className="inline-flex min-h-11 items-center text-[15px] underline decoration-[#B08D57] underline-offset-4">{GO[locale] ?? GO.en}</Link></p>}
+      {allowed("letters") && (await getSettings()).features.clientGroups !== false && <p className="-mt-3 mb-6"><Link href="/admin/letters" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-black/10 bg-white px-4 text-[15px] transition-colors hover:border-[#B08D57] dark:border-white/15 dark:bg-white/[0.04]">{GO[locale] ?? GO.en}<span aria-hidden>→</span></Link></p>}
       {!rows.length ? (
         <Empty>{d.common.none}</Empty>
       ) : (
