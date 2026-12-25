@@ -13,7 +13,7 @@ export default function SiteError({ error, reset }: { error: Error & { digest?: 
   const [auto, setAuto] = useState(false);
   useEffect(() => {
     const msg = `${error?.name ?? ""} ${error?.message ?? ""}`;
-    const stale = /ChunkLoadError|UnrecognizedActionError|failed-to-find-server-action|Server Action ".*" was not found|Loading chunk|Failed to fetch dynamically imported module|Importing a module script failed|Failed to load chunk|React error #130|Element type is invalid/i.test(msg); // #130: old page code meeting a new deploy
+    const stale = /ChunkLoadError|UnrecognizedActionError|failed-to-find-server-action|Server Action ".*" was not found|Loading chunk|Failed to fetch dynamically imported module|Importing a module script failed|Failed to load chunk|React error #130|Element type is invalid|\(0\s*,\s*[\w$]+\.[\w$]+\) is not a function/i.test(msg); // #130: old page code meeting a new deploy
     try {
       const last = Number(sessionStorage.getItem(KEY) ?? 0);
       if (stale && Date.now() - last > 30_000) {

@@ -49,7 +49,7 @@ export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, rooms, 
   const [en, setEn] = useState(1);
   return (
     <div className="space-y-4">
-      <div className="hov-scroll-x flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit dark:bg-white/10">
+      <div className="hov-scroll-x flex gap-1 rounded-full bg-black/5 p-1 text-sm sm:w-fit sm:flex-wrap sm:rounded-3xl dark:bg-white/10">
         {tabs.map((k) => (
           <button key={k} type="button" onClick={() => setTab(k)} className={cn("flex-1 shrink-0 rounded-full px-3 py-1.5 whitespace-nowrap transition sm:flex-none sm:px-4", tab === k ? "bg-white shadow-sm dark:bg-[#2A272E]" : "text-black/55 dark:text-white/55")}>{k === "rooms" || k === "classic" || k === "sheets" || k === "lore" ? NEW_TABS[k][L] : t[k]}</button>
         ))}

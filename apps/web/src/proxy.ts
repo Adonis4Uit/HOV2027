@@ -1,5 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { CONSENT_COOKIE, parseConsent } from "./lib/legal";
@@ -10,6 +10,9 @@ const intl = createMiddleware(routing);
 
 /** Locale routing, then a session refresh for visitors who are signed in. */
 export default async function proxy(request: NextRequest) {
+  // One address only: with «www» the visitor would have a second bag, a second sign-in and second settings.
+  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "").split(",")[0]!.trim().toLowerCase();
+  if (request.method === "GET" && host === `www.${new URL(SITE_URL).host}`) return NextResponse.redirect(`${SITE_URL}${request.nextUrl.pathname}${request.nextUrl.search}`, 308);
   // First visit: Polish, whatever the browser says. Afterwards the NEXT_LOCALE cookie remembers the choice.
   let req = request;
   if (!request.cookies.has("NEXT_LOCALE")) {
