@@ -1,11 +1,14 @@
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { TextsEditor, type TextEntry } from "@/components/admin/TextsEditor";
+import { StaleTexts } from "@/components/admin/StaleTexts";
 import { TextSearch } from "@/components/admin/TextSearch";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
+import { getSettings } from "@/lib/settings";
+import { STALE_LEAD, staleItems, type StaleRow } from "@/lib/stale-texts";
 import en from "../../../../../messages/en.json";
 import it from "../../../../../messages/it.json";
 import pl from "../../../../../messages/pl.json";
@@ -24,14 +27,17 @@ export default async function AdminContent({ params, searchParams }: { params: P
   const { supabase, d, allowed } = await getAdmin();
   if (!allowed("content")) return <NoAccess text={d.common.noAccess} />;
   const { ns, tab, q } = await searchParams;
-  const tabs = ({ it: ["Tutti i testi", "Cerca ovunque"], en: ["All the texts", "Search everywhere"], pl: ["Wszystkie teksty", "Szukaj wszędzie"] } as Record<string, string[]>)[locale] ?? ["All the texts", "Search everywhere"];
+  const names = ({ it: ["Tutti i testi", "Cerca ovunque", "Da rivedere"], en: ["All the texts", "Search everywhere", "To review"], pl: ["Wszystkie teksty", "Szukaj wszędzie", "Do sprawdzenia"] } as Record<string, string[]>)[locale] ?? ["All the texts", "Search everywhere", "To review"];
+  const review = (await getSettings()).features.staleTexts !== false, now = tab === "search" ? 1 : tab === "stale" && review ? 2 : 0;
+  const { data: left } = review ? await supabase.rpc("stale_texts" as never) : { data: null }, rows = (left ?? []) as unknown as StaleRow[];
   const bar = (
     <nav className="mb-6 flex gap-1 overflow-x-auto">
-      {tabs.map((n, i) => <Link key={n} href={i ? "/admin/content?tab=search" : "/admin/content"} aria-current={(tab === "search") === !!i ? "page" : undefined} className={cn("shrink-0 rounded-full px-4 py-2 text-sm transition", (tab === "search") === !!i ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>{n}</Link>)}
+      {names.slice(0, review ? 3 : 2).map((n, i) => <Link key={n} href={["/admin/content", "/admin/content?tab=search", "/admin/content?tab=stale"][i]!} aria-current={now === i ? "page" : undefined} className={cn("inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm transition", now === i ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "text-black/60 hover:bg-black/5 dark:text-white/60")}>{n}{i === 2 && rows.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#B08D57] px-1.5 font-mono text-[11px] text-white">{rows.length}</span>}</Link>)}
     </nav>
   );
-  if (tab === "search") return <><PageHead title={tabs[1]!} />{bar}<TextSearch lang={locale} start={q ?? ""} /></>;
+  if (now === 1) return <><PageHead title={names[1]!} />{bar}<TextSearch lang={locale} start={q ?? ""} /></>;
   const base = { pl: flat(pl as unknown as Tree), en: flat(en as unknown as Tree), it: flat(it as unknown as Tree) };
+  if (now === 2) return <><PageHead title={names[2]!} lead={STALE_LEAD[locale as "it"] ?? STALE_LEAD.en} />{bar}<StaleTexts items={await staleItems(supabase, rows.map((r) => ({ ...r, lang: String(r.lang).trim() as "it", newer: String(r.newer).trim() as "it" })), base)} /></>;
   const { data } = await supabase.from("site_messages").select("locale, key, value");
   const edits: Record<string, Record<string, string>> = {};
   for (const r of data ?? []) (edits[r.key] ??= {})[r.locale] = r.value;

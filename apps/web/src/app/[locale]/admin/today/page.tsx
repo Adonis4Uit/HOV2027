@@ -24,6 +24,7 @@ type Health = {
 };
 type Light = "ok" | "look" | "bad";
 const STILL = { pl: "rzeczy, których nikt nie ogląda", en: "pieces nobody looks at", it: "capi che nessuno guarda" };
+const STALE = { pl: "tłumaczenia do sprawdzenia", en: "translations to review", it: "traduzioni da rivedere" };
 const GB = 1024 ** 3, FREE_FILES = GB, FREE_DB = 500 * 1024 ** 2;
 
 /** Admin › Today: what waits for the team, the log of the changes with «undo», the health of the site. */
@@ -56,6 +57,7 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
     ]);
     const looks = allowed("products") && settings.features.stillPieces !== false ? await supabase.rpc("piece_interest" as never, { p_days: 30 } as never) : null;
     const still = looks?.data ? stillPieces((prod ?? []) as StillRow[], looks.data as unknown as Interest[], () => false).filter((x) => x.still) : [];
+    const late = allowed("content") && settings.features.staleTexts !== false ? (((await supabase.rpc("stale_texts" as never)).data ?? []) as unknown[]).length : 0;
     const n = (td ?? {}) as Record<string, number>;
     const WHERE: [string, keyof typeof ACCESS, string, IconName][] = [["orders", "orders", "/admin/orders?status=pending", "orders"], ["readings", "readings", "/admin/readings", "reading"], ["app_orders", "hovapp", "/admin/hovapp", "star"], ["requests", "lab", "/admin/lab", "eye"], ["privacy", "users", "/admin/users", "shield"], ["reviews", "community", "/admin/community", "star"], ["reports", "community", "/admin/community", "shield"], ["holds", "products", "/admin/products", "bag"]];
     const wait = WHERE.filter(([k, s]) => (n[k] ?? 0) > 0 && allowed(s)).map(([k, , href, icon]) => ({ href, icon, n: n[k]!, text: t.wait[k as keyof typeof t.wait] }));
@@ -65,6 +67,7 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
       noPic.length ? { href: "/admin/products", icon: "shop" as IconName, n: noPic.length, text: t.care.noPic, more: noPic.slice(0, 3).map((x) => x.title).join(", ") } : null,
       noSize.length ? { href: "/admin/products", icon: "shop" as IconName, n: noSize.length, text: t.care.noSize, more: noSize.slice(0, 3).map((x) => x.title).join(", ") } : null,
       still.length ? { href: "/admin/products/still", icon: "eye" as IconName, n: still.length, text: STILL[locale as "it"] ?? STILL.en, more: still.slice(0, 3).map((x) => x.title).join(", ") } : null,
+      late ? { href: "/admin/content?tab=stale", icon: "globe" as IconName, n: late, text: STALE[locale as "it"] ?? STALE.en, more: "" } : null,
       drafts ? { href: "/admin/journal", icon: "journal" as IconName, n: drafts, text: t.care.drafts, more: "" } : null,
       ...(auc ?? []).slice(0, 3).map((a) => ({ href: "/admin/extras?tab=auctions", icon: "star" as IconName, n: 0, text: t.care.auction.replace("{title}", a.title as string).replace("{when}", fmt.dateTime(new Date(a.ends_at as string), { weekday: "long", hour: "2-digit", minute: "2-digit" })), more: "" })),
     ].filter((x) => x !== null);

@@ -10,13 +10,13 @@ type Ev = { id: number; kind: string; label: string; href: string | null; create
 const L = {
   it: { title: "Notifiche", todo: "Da fare", feed: "Attività", none: "Tutto in ordine.", noFeed: "Nessuna attività recente.", seen: "Segna come viste", all: "Apri il centro avvisi",
     todoL: { orders: "ordini da confermare", readings: "letture da confermare", app_orders: "ordini HOV APP in attesa", requests: "richieste (caccia / permuta) aperte", privacy: "richieste sui dati (GDPR)", reviews: "recensioni da approvare", reports: "segnalazioni aperte", holds: "capi tenuti da parte ora" },
-    kinds: { order: "Ordine", reading: "Lettura", app_order: "HOV APP", request: "Richiesta", question: "Domanda", review: "Recensione", report: "Segnalazione", member: "Nuovo membro", subscriber: "Newsletter" } },
+    kinds: { order: "Ordine", reading: "Lettura", app_order: "HOV APP", request: "Richiesta", question: "Domanda", review: "Recensione", report: "Segnalazione", member: "Nuovo membro", subscriber: "Newsletter", privacy: "Dati personali", withdrawal: "Recesso", plan: "Programma" } },
   en: { title: "Notifications", todo: "To do", feed: "Activity", none: "All in order.", noFeed: "No recent activity.", seen: "Mark as seen", all: "Open the notice centre",
     todoL: { orders: "orders to confirm", readings: "readings to confirm", app_orders: "HOV APP orders waiting", requests: "open requests (hunt / trade-in)", privacy: "data requests (GDPR)", reviews: "reviews to approve", reports: "open reports", holds: "pieces held right now" },
-    kinds: { order: "Order", reading: "Reading", app_order: "HOV APP", request: "Request", question: "Question", review: "Review", report: "Report", member: "New member", subscriber: "Newsletter" } },
+    kinds: { order: "Order", reading: "Reading", app_order: "HOV APP", request: "Request", question: "Question", review: "Review", report: "Report", member: "New member", subscriber: "Newsletter", privacy: "Personal data", withdrawal: "Withdrawal", plan: "Plan" } },
   pl: { title: "Powiadomienia", todo: "Do zrobienia", feed: "Aktywność", none: "Wszystko w porządku.", noFeed: "Brak ostatniej aktywności.", seen: "Oznacz jako widziane", all: "Otwórz centrum powiadomień",
     todoL: { orders: "zamówienia do potwierdzenia", readings: "odczyty do potwierdzenia", app_orders: "zamówienia HOV APP czekają", requests: "otwarte prośby (poszukiwania / wymiana)", privacy: "prośby o dane (RODO)", reviews: "opinie do zatwierdzenia", reports: "otwarte zgłoszenia", holds: "rzeczy teraz zatrzymane" },
-    kinds: { order: "Zamówienie", reading: "Odczyt", app_order: "HOV APP", request: "Prośba", question: "Pytanie", review: "Opinia", report: "Zgłoszenie", member: "Nowy członek", subscriber: "Newsletter" } },
+    kinds: { order: "Zamówienie", reading: "Odczyt", app_order: "HOV APP", request: "Prośba", question: "Pytanie", review: "Opinia", report: "Zgłoszenie", member: "Nowy członek", subscriber: "Newsletter", privacy: "Dane osobowe", withdrawal: "Odstąpienie", plan: "Plan" } },
 };
 const TODO_HREF: Record<string, string> = { orders: "/admin/orders", readings: "/admin/readings", app_orders: "/admin/hovapp", requests: "/admin/lab", privacy: "/admin/users", reviews: "/admin/community", reports: "/admin/community", holds: "/admin/products" };
 

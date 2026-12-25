@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { AiStrip } from "@/components/admin/AiStrip";
+import { PocketPanel } from "@/components/admin/PocketPanel";
 import { MiniChart } from "@/components/admin/MiniChart";
 import { ShopSwitch } from "@/components/admin/ShopSwitch";
 import { Card, PageHead } from "@/components/admin/ui";
@@ -62,6 +63,7 @@ export default async function AdminOverview({ params, searchParams }: { params: 
   return (
     <>
       <PageHead title={`${o.title}, ${(profile?.full_name ?? "").split(" ")[0] || ""}`.replace(/, $/, "")} lead={o.lead} />
+      {settings.features.pocketPanel !== false && <PocketPanel locale={locale} />}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
         {!kpis.some((k) => k.icon === "eye") && strip}
         {kpis.map((k, i) => {

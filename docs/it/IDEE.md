@@ -61,17 +61,17 @@ Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Rispo
 **Pannello**
 - B38. ⭐ **Capo nuovo dal telefono**: sei foto guidate (davanti, dietro, etichetta, difetti) e la bozza è pronta.
 - B39. ⭐ **Dove sta il capo**: scaffale o scatola, e un inventario con il QR che ti dice che cosa manca.
-- 🟢 B40. ⭐ **Pannello in tasca**: sul telefono quattro azioni grandi: spedisci, rispondi, fotografa, guarda le vendite.
+- ✅ B40. ⭐ **Pannello in tasca**: sul telefono quattro azioni grandi: spedisci, rispondi, fotografa, guarda le vendite.
 - 🟢 B41. **Gruppi di clienti automatici**: nuove, fedeli, ferme da novanta giorni, per segno, con una Lettera per ognuno.
 - 🟢 B42. **Programma tutto**: saldi, capi e banner partono e finiscono da soli a data e ora.
 - 🟢 B43. ⭐ **Dal cielo ai contenuti**: per ogni luna, eclissi e ingresso trovi pronte le bozze di post, Lettera e banner.
 - ✅ B44. **Resi passo passo**: richiesta, arrivo, controllo e rimborso, con le scadenze di legge.
-- 🟢 B45. **Controllo delle foto**: scure, sfocate, piccole o doppie, con il rimedio.
-- 🟢 B46. **Traduzioni invecchiate**: se cambi un testo in una lingua, le altre due vengono segnate da rivedere.
+- ✅ B45. **Controllo delle foto**: scure, sfocate, piccole o doppie, con il rimedio.
+- ✅ B46. **Traduzioni invecchiate**: se cambi un testo in una lingua, le altre due vengono segnate da rivedere.
 - B47. **La giornata in numeri**: ogni sera una notifica con visite, vendite e messaggi.
 - B48. **Anteprima da condividere**: un link segreto per far vedere a qualcuno un capo o un articolo ancora in bozza.
 - B49. **Compiti per il team**: a chi, che cosa ed entro quando.
-- 🟢 B50. **Prezzo consigliato**: la media dei capi simili venduti e quanto sono rimasti in vetrina.
+- ✅ B50. **Prezzo consigliato**: la media dei capi simili venduti e quanto sono rimasti in vetrina.
 
 ## 50 idee del 24/12 sera (chieste alle 20:06, senza 3D e senza giochi): **28 approvate alle 20:32**, 22 indecise
 Numeri di QUESTA lista. 🟢 = sì di Adonis il 24/12 alle 20:32 (lavori N48 in `LISTA-LAVORI.md`) · ❔ = indecisa: «probabile da fare oppure si elimineranno». Non iniziare le ❔.

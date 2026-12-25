@@ -13,6 +13,8 @@ import { ERAS, OCCASIONS, OCCASION_NAMES, SIZES } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { ImageUploader } from "./ImageUploader";
 import { PhotoFill } from "./PhotoFill";
+import { PhotoVerdict } from "./PhotoCheck";
+import { PriceHint } from "./PriceHint";
 import { PieceStoryCard } from "./PieceStoryCard";
 import { PieceTextsCard } from "./PieceTextsCard";
 import { CONDITIONS, mainLang, pieceStale } from "@/lib/piece-i18n";
@@ -106,6 +108,7 @@ export function ProductEditor({
       <div className="min-w-0 space-y-4">
         <Card title={f.images}>
           <ImageUploader value={p.images} onChange={(v) => set("images", v)} folder="products" labels={{ upload: d.common.upload, uploading: d.common.uploading, help: t.imagesHelp, setCover: t.setCover, dropHere: t.dropHere }} />
+          <PhotoVerdict images={p.images} onChange={(v) => set("images", v)} />
         </Card>
 
         {!narrow && <PhotoFill p={p} onApply={(x) => { setMsg(""); setP((s) => ({ ...s, ...x })); }} categories={categories} signNames={signNames} />}
@@ -195,6 +198,7 @@ export function ProductEditor({
                 <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-black/45 dark:text-white/45">zł</span>
               </div>
             </Field>
+            <PriceHint p={p} onUse={(n) => set("price", n)} />
 
             <div>
               <div className="mb-1.5 flex items-center justify-between">
