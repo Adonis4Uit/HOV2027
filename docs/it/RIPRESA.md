@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 24/12/2026 ore 23:24 (sessione ancora aperta).
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 25/12/2026, notte.
 > Il sito online è l'ultimo commit di `main`: tutto pubblicato, niente lasciato a metà.
 
 ```
@@ -23,7 +23,8 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   (in fondo), scorri la 40.
 - docs/it/LISTA-LAVORI.md (la parte «ADESSO» in cima e l'elenco numerato), docs/it/IDEE.md, questo docs/it/RIPRESA.md.
 - Guide (inglese in docs/, italiano in docs/it/), indice docs/README.md. Le più utili ora: GUIDA-VENERE / VENUS-GUIDE,
-  CARATTERISTICHE-VENERI, HOV-APP, REPORT, NEGOZIO-E-CLUB / SHOP-CLUB, NOTIFICHE / NOTIFICATIONS, VENDERE / SELLING, EFFETTI, IA, FILE, LEGALE, APP-NATIVE, PAGAMENTI-E-SPEDIZIONI, STRIPE, SPEDIZIONI / SHIPPING, DEPLOY.
+  CARATTERISTICHE-VENERI, HOV-APP, REPORT, NEGOZIO-E-CLUB / SHOP-CLUB, NOTIFICHE / NOTIFICATIONS, VENDERE / SELLING, EFFETTI, IA, FILE, LEGALE, APP-NATIVE,
+  PROGRAMMA-E-LETTERE / PLAN-AND-LETTERS, PAGAMENTI-E-SPEDIZIONI, STRIPE, SPEDIZIONI / SHIPPING, DEPLOY.
 
 3) COME SI LAVORA
 - Prima di pubblicare: `pnpm build` in apps/web deve passare. In un clone nuovo, prima `pnpm build` in packages/astro
@@ -36,7 +37,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   incollare a mano è solo l'ultima possibilità.
 - Funzioni edge: si pubblicano come «stub» che importa il file da raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit
   completo>/supabase/functions/<nome>/index.ts, dopo il push. Oggi: hov-gen v20, hov-ask v2 (commit 904c128),
-  hov-ai v23, hov-vision v15, hov-deep v11, hov-import v13, hov-mail v19 (commit 00c38cc),
+  hov-ai v23, hov-vision v15, hov-deep v11, hov-import v13, hov-mail v20 (commit aa969e4),
   hov-push v2 (commit cd6758c; hov-mail e hov-push senza verify_jwt).
 - Immagini: mai l'indirizzo di Supabase nel codice, sempre /gen/… (piano gratuito: 5 GB di traffico al mese).
 - Prezzi: sempre <Price pln eur />, che segue la moneta scelta da chi visita.
@@ -54,42 +55,40 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 
-4) A CHE PUNTO SIAMO (24/12 ore 23:24, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
-Fatto stasera (28 idee su 50, le mie scelte delle 20:32), sito e HOV APP, ognuna con il suo interruttore:
-- Astrologia: la tua Luna, ritorno di Saturno e di Venere, Lilith e Chirone, Luna vuota, oroscopo a tua scelta, oroscopo a due,
-  fiore del mese, zodiaco cinese e Venere, poster delle stelle, tema del tuo animale.
-- Tarocchi e numeri: «com'è andata?», la domanda giusta, stesa della stagione, numeri che ti seguono, matrice dei 12 mesi.
-- Account: il tuo anno con Venere in immagini e in PDF, con che voce ti parliamo, tutti i salvati a cartelle.
-- Salotto e Journal: domanda della settimana, vintage vicino a te, percorsi di lettura; macchie sui tessuti.
-- Pannello: notifiche vere per il team, capi fermi, mercatino con QR, elenchi per Google e Pinterest (guida VENDERE).
-Prima, sempre oggi: testi dei capi in tre lingue, carta del giorno con notifica, «cosa è cambiato», ricerche migliori.
-Fatto e online nella sessione 41 (tutte le idee a cui ho detto sì):
-- Lookbook di Venere con 36 foto di stock (Pexels); slot dell'outfit (/venus/machine).
-- Negozio: vetrina «Di nuovo in vetrina», look completo −8% con 3 capi di tipi diversi, promemoria della borsa per email
-  (solo se la cliente lo spunta); i prezzi seguono la moneta scelta in tutto il sito.
-- Numeri: mini corso in sette lezioni, nome di nascita e nome di oggi, domande guidate della matrice nel diario.
-- Account: regali del club (codice 5, 7, 10, 15% e Venus Point 20, 40, 80, 150 a 1, 3, 6, 10 capi), emblema del segno come
-  foto, tema e carattere personali.
-- Report: rifarlo dopo un anno con il 20% di sconto, statistiche per chi scrive, punteggio di qualità.
-- Supabase oltre il limite gratuito: causa corretta (le immagini si copiano una volta sul server del sito). Il mese riparte
-  il 15 gennaio, la tolleranza finisce il 22 gennaio 2027: dopo il 15 guarda l'uso, non serve pagare.
-- Medaglioni dei set 1 e 3 senza l'anello grigio.
-NON provato (serve il mio accesso o il mio telefono): la lista «Da provare» in cima a docs/it/LISTA-LAVORI.md (club, tema
-personale, promemoria della borsa, diario della matrice, report dopo un anno, La mia Venere, ruoli ristretti, voce del
-report, «una mano», manichino 3D sul telefono).
+4) A CHE PUNTO SIAMO (25/12, notte, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
+Fatto stanotte: le 21 idee della seconda lista a cui ho detto sì (N50), sito e HOV APP, tre lingue, ognuna con il suo
+interruttore:
+- Venere: le Veneri del mondo, in che capitolo di Venere sei nata, il cambio di stagione.
+- Astrologia: il tuo Giove quest'anno, case vuote, pianeta guida, che cosa vedo stasera, diario dei transiti, Venere siderale.
+- Account: indirizzi, dispositivi, cestino (30 giorni), regalo di Venus Points, resi passo passo.
+- Pannello: pannello in tasca (telefono), prezzo consigliato, controllo delle foto, traduzioni rimaste indietro,
+  Gruppi e Lettere (Admin › Newsletter), Programma (Admin › Programma) con «Dal cielo» (guida PROGRAMMA-E-LETTERE).
+Poi: testata del computer sistemata tra 1280 e 1440 px, parole intere sotto le icone in basso sul telefono.
+Studiati spedizioni e pagamenti (N53), senza scrivere codice: guide STRIPE, SPEDIZIONI, PAGAMENTI-E-SPEDIZIONI. In breve:
+Stripe in modalità prova per primo (funzione `hov-pay`), poi Furgonetka con l'integrazione «Własne» (funzione `hov-ship`:
+Furgonetka legge i nostri ordini e ci rimanda il numero del pacco; 1–2 sessioni, non dieci giorni). Apaczka come seconda
+strada, serve il NIP.
+Prima, nella stessa sessione: 28 idee della prima lista, lookbook, slot dell'outfit, negozio e club, testi dei capi in tre
+lingue, carta del giorno con notifica, ricerche migliori, traffico di Supabase corretto (dettagli in HANDOFF, «Session 41»).
+NON provato (serve il mio accesso o il mio telefono): la lista «Da provare» in cima a docs/it/LISTA-LAVORI.md. Le pagine
+del pannello sono state guardate con dati finti: una Lettera vera e un programma vero non sono ancora partiti.
 
 5) COSA FARE (in ordine) — sempre sito e HOV APP insieme
 a. Correggi quello che non va nelle mie prove (punto 4).
-b. Dopo il 15 gennaio controlla l'uso di Supabase.
-c. IDEE in docs/it/IDEE.md: 22 della prima lista sono «indecise», e le 50 nuove (B1–B50) aspettano i miei numeri.
-   Fai SOLO quelle a cui dico sì: non cominciarle da solo.
-In pausa o incerte: vedi IDEE.md, «Da approvare, incerte e in pausa». ADOStudio AI è in pausa.
+b. Stripe in modalità prova e poi Furgonetka (N54): SOLO dopo il mio sì.
+c. B36 «Unisci due account» (N51): spiegato, SOLO dopo il mio ok.
+d. Dopo il 15 gennaio controlla l'uso di Supabase (tolleranza fino al 22 gennaio 2027).
+e. IDEE in docs/it/IDEE.md: 22 della prima lista sono «indecise», 28 della seconda (B) non le ho scelte. Non iniziarle.
+In pausa o incerte: vedi IDEE.md. ADOStudio AI, manichino e camerino 3D sono in pausa.
 
 6) COSE CHE DEVO FARE IO (ricordamele)
-Partita IVA (NIP / REGON) e telefono nelle Impostazioni, poi Stripe e Furgonetka; copiare il vault sul server; decidere se
-rendere privato il repository (ATTENZIONE: le funzioni edge leggono il codice da raw.githubusercontent.com, con il repo
-privato smetterebbero di funzionare: prima vanno ripubblicate intere); scegliere il tipo di Gemini in Costi; provare le app
-native (1.0.3); togliere i 15 capi di prova prima di collegare Google; collegare Google Merchant Center e Pinterest (guida VENDERE); nuovo abbonamento Higgsfield quando i crediti stanno per finire.
+- SUBITO: Impostazioni › Pagamento: conto (IBAN) e telefono per BLIK sono vuoti, chi ordina non sa dove pagare.
+- Partita IVA (NIP / REGON) e telefono nelle Impostazioni, poi Stripe e Furgonetka per il vero (per le prove non servono).
+- Togliere i 15 capi di prova e spegnere l'avviso «negozio in prova» PRIMA di collegare Google Merchant Center e Pinterest.
+- Copiare il vault sul server; scegliere il tipo di Gemini in Costi; provare le app native (1.0.3); rileggere i testi
+  polacchi e italiani dei capi; nuovo abbonamento Higgsfield quando i crediti stanno per finire (174 il 24/12).
+- Decidere se rendere privato il repository (ATTENZIONE: le funzioni edge leggono il codice da raw.githubusercontent.com, con
+  il repo privato smetterebbero di funzionare: prima vanno ripubblicate intere).
 
 7) DURANTE E A FINE SESSIONE (regole 1, 15, 16, 17)
 Apri subito la tua sezione in docs/HANDOFF.md («Session 42»), scrivi ogni mia richiesta appena arriva (anche dagli

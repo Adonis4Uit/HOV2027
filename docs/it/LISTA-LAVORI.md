@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 24/12/2026 ore 23:24, sessione 41 aperta.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 25/12/2026, notte, sessione 41.
 
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
@@ -59,7 +59,7 @@
   - [x] 49. Modalità mercatino (pannello)
   - [x] 50. Vetrina su Google e Pinterest
 - [x] N49. (richiesta di Adonis 24/12 ore 20:32) Altre 50 idee su Venere, astrologia, area utente e pannello: in `docs/it/IDEE.md`, numeri B1–B50, **aspettano i suoi sì**. Le 22 non scelte della prima lista sono «indecise».
-- [ ] N50. (sì di Adonis 24/12 ore 23:57) **21 idee della seconda lista (B)**, sito e HOV APP, tre lingue, ognuna con il suo interruttore:
+- [x] N50. (sì di Adonis 24/12 ore 23:57) **21 idee della seconda lista (B)**, sito e HOV APP, tre lingue, ognuna con il suo interruttore:
   - [x] B6. Le Veneri del mondo
   - [x] B9. In che capitolo di Venere sei nata
   - [x] B12. Il cambio di stagione con Venere
@@ -82,13 +82,17 @@
   - [x] B46. Traduzioni invecchiate
   - [x] B50. Prezzo consigliato
 - [ ] N51. (24/12 ore 23:57) B36 **Unisci due account**: vuole prima la spiegazione (chi può, come). Mandata alle 23:59: **non iniziare senza il suo ok**.
-- [ ] N52. (24/12 ore 23:57) «Vedi tu se c'è qualcos'altro da finire o da completare»: giro delle cose rimaste indietro (avvisi del pannello senza i tipi privacy e recesso, pagine mai guardate, ricontrolli).
+- [x] N52. (fatto il 25/12, notte: testata del computer con le parole polacche intere, parole intere sotto le icone in basso, guida nuova «Programma e Lettere», pagine nuove guardate anche sul sito vero) (24/12 ore 23:57) «Vedi tu se c'è qualcos'altro da finire o da completare»: giro delle cose rimaste indietro (avvisi del pannello senza i tipi privacy e recesso, pagine mai guardate, ricontrolli).
 - [x] N53. (25/12 ore 00:52) **Spedizioni vere e Stripe**: studiare a fondo come funzionano davvero le spedizioni che si possono usare da Varsavia (Furgonetka è un'opzione, lui la vuole confrontata con le altre), dirgli che cosa conviene; su spirit-candle.com aveva già collegato l'API di Furgonetka al pannello (dieci giorni di lavoro, in modalità di prova) e Stripe in modalità test. Poi **guide profonde e dettagliate** (come avere le chiavi API, impostazioni, prova, passaggio al vero) per Stripe, Furgonetka e le alternative, in italiano e inglese. Decide lui dopo la nostra proposta. **Fatto alle 02:00**: guide `docs/it/STRIPE.md`, `docs/it/SPEDIZIONI.md` (e in inglese), quadro in `PAGAMENTI-E-SPEDIZIONI.md`. Proposta: Stripe per i pagamenti, Furgonetka con l'integrazione semplice «Własne» per i pacchi, Apaczka più avanti.
 - [ ] N54. **Collegare Stripe e Furgonetka** (segue N53): **non iniziare senza il suo sì**. Prima Stripe (`hov-pay`), poi Furgonetka (`hov-ship`). Da lui servono: conto o BLIK nelle Impostazioni, NIP e telefono per il vero; per le prove bastano la sandbox di Stripe e la parola segreta.
 
 **Non scelte, restano in attesa** (chieste di nuovo il 24/12 sera: giochi 2, 14, 15, 29 senza risposta; 22, 23, 32, 39 non scelte)
 
-**Da provare (Adonis, con il suo accesso o il telefono)** — guide: `docs/it/VENDERE.md`, `docs/it/NEGOZIO-E-CLUB.md`
+**Da provare (Adonis, con il suo accesso o il telefono)** — guide: `docs/it/VENDERE.md`, `docs/it/NEGOZIO-E-CLUB.md`, `docs/it/PROGRAMMA-E-LETTERE.md`
+- [ ] Admin › Newsletter › Gruppi e Lettere: scrivi una Lettera e premi «Mandami una prova»
+- [ ] Admin › Programma: programma una cosa piccola (per esempio un avviso) tra cinque minuti, poi guarda «Dal cielo»
+- [ ] Dal telefono: Panoramica (pannello in tasca), foto di un capo con «Scatta», controllo delle foto e prezzo consigliato
+- [ ] Account: indirizzi, dispositivi, cestino, regalo di Venus Points, un reso passo passo
 - [ ] Admin › Notifiche: attiva il telefono, «Prova adesso», poi un ordine di prova deve suonare
 - [ ] Admin › Capi › Mercatino: inquadra un'etichetta stampata, segna un capo come venduto e poi annulla
 - [ ] Admin › Capi › Fermi in vetrina: i consigli hanno senso?
@@ -263,7 +267,7 @@ Segni: ✅ fatta e online · ⏸ in pausa · ❓ aspetta la sua risposta (anche 
 
 La 18 (occasioni sui capi) ha avuto il suo sì il 23/12 alle 18:40: fatta.
 
-## ADESSO: cosa resta davvero
+## Archivio del 22 e 23/12: cosa restava allora
 
 Tutto quello approvato il 22/12 alle 01:59 (e le richieste delle 02:29 e 03:05–03:23) è fatto e online. Niente a metà.
 

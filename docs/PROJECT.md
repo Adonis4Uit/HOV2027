@@ -341,3 +341,15 @@ New 3D / interactive thing: switch in `features.ts`, subject in `option-topics.t
 - **Feeds**: `app/feeds/[file]/route.ts` + `lib/product-feed.ts`, always from `listProducts()` (so never drafts or Velvet Rope pieces). When the pieces come from the offline fallback (no `id`) the answer is 503, because an empty or invented list would make Google drop or show wrong products. `?currency=PLN|EUR` on a link sets the currency of the first visit (`startCurrency`).
 - **Team alerts**: `admin_prefs.push text[]` → trigger `staff_push` on `admin_events` → notification kind `staff` → `hov-push` rings on every device of that person (list `ALWAYS`).
 - **Interest in a piece**: rpc `piece_interest(days)`; advice in `lib/still-pieces.ts` (compared with the other pieces, so it holds for a quiet site too).
+
+## The 21 ideas of the second list (N50, 25/12/2026, session 41)
+- Guides for the owner: [PLAN-AND-LETTERS.md](PLAN-AND-LETTERS.md) (groups, Letters, Plan, From the sky). SQL: `supabase/sql/2026-12-25_n50_ideas.sql`. Files and switches of each idea: HANDOFF, «Session 41».
+- **Sky module** `@hov/astro/skies` (`packages/astro/src/skies.ts`): chapters of the Venus cycle, stays in a sign, retrogrades, Lahiri shift and lunar mansions, planets seen from a city, touches of a day on a chart. Loaded in the browser only when a page needs it (`import("@hov/astro/skies")`).
+- **Planned changes**: table `planned_changes` (what, data, at, back_at, status) → cron `hov-plan` every 2 minutes → `plan_tick()` does it and, with `back_at`, undoes it. What can be planned: `lib/plan.ts`. A failed change stays in the list with its reason and rings on the phone of the team (kind `plan`).
+- **Groups and Letters**: groups are counted by the database (`group_counts`, `group_list`), never stored. A Letter goes only to people with the consent for the newsletter: `letter_start` fills `house_letter_queue`, cron `hov-letters` (10 minutes) → `letter_tick()` → `mail_event('house_letter', queue id)` → hov-mail. Daily limit `site_settings.house_letters.day` (80, Resend free plan = 100 a day with the other e-mails).
+- **E-mail kinds** live in `lib/emails/house-emails.ts`; the function uses a copy: after a change run `node scripts/sync-mail-function.mjs`, push, then deploy the stub again.
+- **Account**: `member_trash` (30 days, emptied by cron `hov-keep`), `my_sessions` (devices), `point_gifts` (Venus Points given with a link `/present/[code]`), steps of a return on `withdrawals`. `lib/returns.ts` holds the steps.
+- **Old translations**: triggers `text_touch` write when a text changes; `lib/stale-texts.ts` compares the three languages.
+- **Photo check and price hint** work in the browser and on our own data (`lib/photo-check.ts`, `lib/price-hint.ts`): nothing goes to outside services.
+- **Words under the phone tabs**: `tabWord()` in `lib/cn.ts` closes the letters of a long word instead of cutting it with dots.
+- **Computer header** between 1280 and 1440 px: the gaps shrink little by little (`lib/header-style.ts`); classes on `SiteHeader` do not win over that CSS.

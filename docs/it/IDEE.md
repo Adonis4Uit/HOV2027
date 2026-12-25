@@ -4,7 +4,8 @@
 > **fatte** restano qui per memoria. Aggiornato alla fine di ogni sessione.
 
 ## Approvate il 24/12 (sessione 41)
-- **Testi dei capi in tre lingue** (N39): sì di Adonis il 24/12 alle 18:58. Codice online; manca solo il file SQL da lanciare.
+- ✅ **Testi dei capi in tre lingue** (N39): sì di Adonis il 24/12 alle 18:58, fatto e online.
+- **Collegare Stripe e poi Furgonetka** (N54): studiato e spiegato il 25/12 (guide STRIPE e SPEDIZIONI), aspetta il suo sì.
 
 ## In attesa di una risposta (numeri della lista del 23/12)
 2 carillon del segno con la melodia · 14 soffia sulla candela (costruita, spenta) · 15 bussola dell'outfit (costruita, spenta) ·
@@ -12,8 +13,8 @@
 32 pagina eventi e dirette con iscrizione · 39 accesso con impronta o viso.
 Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16 «cosa è cambiato»** (N46).
 
-## 50 idee nuove, seconda lista del 24/12 (chieste alle 20:32): Venere, astrologia, area utente, pannello. Aspettano la sua risposta
-Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Risposta il 24/12 alle 23:57:** 🟢 = sì (lavori N50), 💬 B36 = spiegata, aspetta l'ok. Le altre non vanno iniziate senza il suo sì.
+## 50 idee nuove, seconda lista del 24/12 (chieste alle 20:32): Venere, astrologia, area utente, pannello. 21 fatte il 25/12
+Numeri di QUESTA lista, preceduti da **B**. ⭐ = consigliate da Claude. **Risposta il 24/12 alle 23:57:** ✅ = sì, fatte e online il 25/12 (N50) · 💬 B36 = spiegata, aspetta l'ok. Le altre non vanno iniziate senza il suo sì.
 
 **Venere**
 - B1. ⭐ **Il termometro di Venere**: da 0 a 100, quanto il cielo di oggi aiuta la tua Venere, con la linea del mese e i tre giorni migliori.
