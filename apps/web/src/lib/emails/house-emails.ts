@@ -187,6 +187,7 @@ const READING_KINDS: Record<string, Record<Locale, string>> = {
   matrix: { pl: "Matryca Przeznaczenia", en: "Destiny Matrix reading", it: "Lettura della Matrice" },
   numerology: { pl: "Numerologia", en: "Numerology reading", it: "Lettura numerologica" },
   complete: { pl: "Pełny portret", en: "The complete portrait", it: "Il ritratto completo" },
+  tarot: { pl: "Czytanie tarota", en: "Tarot reading", it: "Lettura dei tarocchi" },
 };
 export const readingLabel = (k: string, l: Locale) => READING_KINDS[k]?.[l] ?? k;
 
@@ -327,9 +328,9 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     it: (v) => ({ subject: `HOV APP · ${appWhat(v, "it")} ${v.app?.kind === "credits" ? "attivi" : "attivo"}`, pre: "Il pagamento è arrivato: è tutto sul tuo account.", kicker: `HOV APP · ordine A-${v.app?.number}`, title: v.app?.kind === "credits" ? "Attivi" : "Attivo", italic: "sul tuo account.", text: `${cap(hi(v, "it"))}il pagamento è arrivato. <b>${appWhat(v, "it")}</b> ${v.app?.kind === "credits" ? "sono" : "è"} sul tuo account.${appExtra(v, "it")}`, button: "Apri la HOV APP", small: `Importo: ${money(v.app?.amount ?? 0, "PLN", "it")}. I crediti aprono la Matrice, le stese grandi e lo styling di coppia; con Premium è tutto aperto.` }),
   },
   reading_ready: {
-    pl: (v) => ({ subject: "Twoje czytanie jest gotowe · House of Venus", pre: "Otwórz je w profilu.", kicker: `Czytanie R-${v.reading?.number}`, title: "Gotowe", italic: "do czytania.", text: `${cap(hi(v, "pl"))}${readingLabel(v.reading?.kind ?? "", "pl")} czeka w twoim profilu. Czytaj powoli, wracaj do niego przy każdym nowym księżycu.`, button: "Otwórz czytanie" }),
-    en: (v) => ({ subject: "Your reading is ready · House of Venus", pre: "Open it in your profile.", kicker: `Reading R-${v.reading?.number}`, title: "Ready", italic: "to be read.", text: `${cap(hi(v, "en"))}your ${readingLabel(v.reading?.kind ?? "", "en").toLowerCase()} is waiting in your profile. Read it slowly, come back to it at every new moon.`, button: "Open my reading" }),
-    it: (v) => ({ subject: "La tua lettura è pronta · House of Venus", pre: "Aprila nel tuo profilo.", kicker: `Lettura R-${v.reading?.number}`, title: "Pronta", italic: "da leggere.", text: `${cap(hi(v, "it"))}la tua ${readingLabel(v.reading?.kind ?? "", "it").toLowerCase()} ti aspetta nel profilo. Leggila piano, tornaci a ogni luna nuova.`, button: "Apri la lettura" }),
+    pl: (v) => ({ subject: "Twoje czytanie jest gotowe · House of Venus", pre: "Otwórz je w profilu.", kicker: `Czytanie R-${v.reading?.number}`, title: "Gotowe", italic: "do czytania.", text: `${cap(hi(v, "pl"))}${readingLabel(v.reading?.kind ?? "", "pl")} czeka w twoim profilu.${v.reading?.price === 0 ? " To prezent od House of Venus." : ""} Czytaj powoli, wracaj do niego przy każdym nowym księżycu.`, button: "Otwórz czytanie" }),
+    en: (v) => ({ subject: "Your reading is ready · House of Venus", pre: "Open it in your profile.", kicker: `Reading R-${v.reading?.number}`, title: "Ready", italic: "to be read.", text: `${cap(hi(v, "en"))}your ${readingLabel(v.reading?.kind ?? "", "en").toLowerCase()} is waiting in your profile.${v.reading?.price === 0 ? " It is a gift from House of Venus." : ""} Read it slowly, come back to it at every new moon.`, button: "Open my reading" }),
+    it: (v) => ({ subject: "La tua lettura è pronta · House of Venus", pre: "Aprila nel tuo profilo.", kicker: `Lettura R-${v.reading?.number}`, title: "Pronta", italic: "da leggere.", text: `${cap(hi(v, "it"))}la tua ${readingLabel(v.reading?.kind ?? "", "it").toLowerCase()} ti aspetta nel profilo.${v.reading?.price === 0 ? " È un regalo di House of Venus." : ""} Leggila piano, tornaci a ogni luna nuova.`, button: "Apri la lettura" }),
   },
   house_letter: {
     pl: (v) => hl(v, "pl"), en: (v) => hl(v, "en"), it: (v) => hl(v, "it"),
