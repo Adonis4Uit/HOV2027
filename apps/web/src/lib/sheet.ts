@@ -14,9 +14,9 @@ export type SheetSection = { k: string; title: string; lead?: string; kind: "pai
 export type Sheet = { about: SheetAbout; couture: boolean; subject: string; open: string; master: string | null; main: SheetMain[]; sections: SheetSection[]; most: string; steps: string[]; venus?: { n: number; text: string } };
 
 /** Options of each room (site_settings `reading_rooms`, Admin › Numerology and Matrix › Rooms). */
-export type SheetCfg = { on: boolean; pairs: boolean; name: boolean; line: boolean; months: boolean; steps: boolean; bridge: boolean; deep: boolean; deeper: boolean; talk: boolean };
+export type SheetCfg = { on: boolean; /** The button of this side and what it says where the numbers are touched (N92). */ points: boolean; pairs: boolean; name: boolean; line: boolean; months: boolean; steps: boolean; bridge: boolean; deep: boolean; deeper: boolean; talk: boolean };
 export type SheetRooms = Record<SheetAbout, { classic: SheetCfg; couture: SheetCfg }>;
-const BASE: SheetCfg = { on: true, pairs: true, name: true, line: true, months: true, steps: true, bridge: true, deep: true, deeper: true, talk: true };
+const BASE: SheetCfg = { on: true, points: true, pairs: true, name: true, line: true, months: true, steps: true, bridge: true, deep: true, deeper: true, talk: true };
 export const SHEET_KEYS = Object.keys(BASE) as (keyof SheetCfg)[];
 export const SHEET_DEFAULT: SheetRooms = { number: { classic: BASE, couture: BASE }, matrix: { classic: BASE, couture: BASE }, sky: { classic: BASE, couture: BASE } };
 export function normalizeSheets(v: unknown): SheetRooms {

@@ -4,6 +4,8 @@ import { computeChart } from "@hov/astro";
 import type { Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { pointTexts } from "@/lib/brain/matrix-points";
+import { saysOf } from "@/lib/matrix-side";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { PaymentInstructions } from "@/components/account/PaymentInstructions";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -44,7 +46,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
   const ts = await getTranslations("Signs");
   const tp = await getTranslations("Account.planets");
   const fmt = await getFormatter();
-  const lang = pickLang(locale);
+  const lang = pickLang(locale), tsd = await getTranslations("Side"), arcTexts = await pointTexts(lang);
   const subject = (r.subject ?? {}) as Record<string, string>;
   const date = /^\d{4}-\d{2}-\d{2}$/.test(subject.date ?? "") ? subject.date! : null;
 
@@ -98,13 +100,13 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
   }
   if (m && show("matrix")) {
     out.push(`## ${t("sections.matrix")}`);
-    for (const k of POINTS) { const a = arcanum(m[k]); card({ img: a.image, k: `${tm(`${k}.title`)} · ${a.numeral}`, t: a.title[lang] === a.name[lang] ? a.title[lang] : `${a.title[lang]} (${a.name[lang]})`, text: a.style[lang], m: [tm(`${k}.text`), `${t("shadow")}: ${a.shadow[lang]} · ${a.keywords[lang].join(" · ")}`] }); }
+    for (const k of POINTS) { const a = arcanum(m[k]); card({ img: a.image, k: `${tm(`${k}.title`)} · ${a.numeral}`, t: a.title[lang] === a.name[lang] ? a.title[lang] : `${a.name[lang]} (${a.title[lang]})`, text: arcTexts[a.n]?.[saysOf("classic", k)[0]] ?? "", m: [tm(`${k}.text`), `${tsd("couture")}: ${a.style[lang]} ${a.shadow[lang]}`, a.keywords[lang].join(" · ")] }); }
     out.push(`## ${t("sections.purposes")}`);
-    for (const k of PURPOSES) { const a = arcanum(m[k]); card({ img: purposeImgs[k as keyof typeof purposeImgs], k: `${t(`purposes.${k}.title`)} · ${a.numeral}`, t: a.title[lang], text: a.style[lang], m: [t(`purposes.${k}.text`)] }); }
+    for (const k of PURPOSES) { const a = arcanum(m[k]); card({ img: purposeImgs[k as keyof typeof purposeImgs], k: `${t(`purposes.${k}.title`)} · ${a.numeral}`, t: a.name[lang], text: arcTexts[a.n]?.purpose ?? "", m: [t(`purposes.${k}.text`), `${tsd("couture")}: ${a.style[lang]}`] }); }
   }
   if (nums && show("numerology")) {
     out.push(`## ${t("sections.numerology")}`);
-    for (const k of ["lifePath", "expression", "soulUrge", "personality", "birthday", "personalYear"] as const) { const v = nums[k]; if (v == null) continue; const x = meaning(v); card({ n: v, k: tn(`${k}.title`), t: x.title[lang], text: x.style[lang], m: [x.essence[lang]] }); }
+    for (const k of ["lifePath", "expression", "soulUrge", "personality", "birthday", "personalYear"] as const) { const v = nums[k]; if (v == null) continue; const x = meaning(v); card({ n: v, k: tn(`${k}.title`), t: x.title[lang], text: x.essence[lang], m: [`${tsd("couture")}: ${x.style[lang]}`] }); }
     out.push(`## ${t("sections.years")}`);
     for (const yy of [year, year + 1, year + 2]) { const py = reduce(reduce(dd) + reduce(mm) + reduce(yy), false); card({ n: py, k: String(yy), t: meaning(py).title[lang], text: t(`years.${py}`) }); }
   }
@@ -194,10 +196,11 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                   <div className="relative aspect-[2/3] overflow-hidden rounded-md"><DeckFace n={a.n} sizes="120px" /></div>
                   <div>
                     <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{tm(`${k}.title`)} · {a.numeral}</p>
-                    <p className="mt-1 font-display text-2xl">{a.title[lang]} <span className="text-base text-muted italic">({a.name[lang]})</span></p>
+                    <p className="mt-1 font-display text-2xl">{a.name[lang]} <span className="text-base text-muted italic">({a.title[lang]})</span></p>
                     <p className="mt-2 text-sm text-muted">{tm(`${k}.text`)}</p>
-                    <p className="mt-3 text-[15px] leading-relaxed">{a.style[lang]}</p>
-                    <p className="mt-2 text-sm text-muted"><b className="font-medium text-ink">{t("shadow")}:</b> {a.shadow[lang]} · {a.keywords[lang].join(" · ")}</p>
+                    <p className="mt-3 text-[16px] leading-relaxed">{arcTexts[a.n]?.[saysOf("classic", k)[0]]}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted"><b className="font-medium text-ink">{t("shadow")}:</b> {arcTexts[a.n]?.minus}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted"><b className="font-medium text-ink">{tsd("couture")}:</b> {a.style[lang]}</p>
                   </div>
                 </div>
               );
@@ -213,9 +216,10 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                     <Image src={purposeImgs[k as keyof typeof purposeImgs]} alt="" fill sizes="104px" className="object-cover" />
                   </div>
                   <div>
-                    <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`purposes.${k}.title`)} · {a.numeral} {a.title[lang]}</p>
+                    <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`purposes.${k}.title`)} · {a.numeral} {a.name[lang]}</p>
                     <p className="mt-2 text-sm text-muted">{t(`purposes.${k}.text`)}</p>
-                    <p className="mt-2 text-[15px] leading-relaxed">{a.style[lang]}</p>
+                    <p className="mt-2 text-[16px] leading-relaxed">{arcTexts[a.n]?.purpose}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted"><b className="font-medium text-ink">{tsd("couture")}:</b> {a.style[lang]}</p>
                   </div>
                 </div>
               );
@@ -238,8 +242,8 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                   <div>
                     <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{tn(`${k}.title`)}</p>
                     <p className="mt-1 font-display text-xl">{mm2.title[lang]}</p>
-                    <p className="mt-2 text-sm text-muted">{mm2.essence[lang]}</p>
-                    <p className="mt-2 text-[15px] leading-relaxed">{mm2.style[lang]}</p>
+                    <p className="mt-2 text-[16px] leading-relaxed">{mm2.essence[lang]}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted"><b className="font-medium text-ink">{tsd("couture")}:</b> {mm2.style[lang]}</p>
                   </div>
                 </div>
               );

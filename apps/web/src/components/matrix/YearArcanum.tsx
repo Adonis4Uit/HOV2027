@@ -7,11 +7,12 @@ import { yearArcanum } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
 import { ArcanumCard } from "./ArcanumCard";
 import { useOracle } from "./OracleProvider";
+import { PointText, useArcName } from "./Side";
 
 /** The arcanum of this year and the next for a birth date: what the year asks of you and of your wardrobe. */
 export function YearArcanum({ cover }: { cover?: string }) {
   const t = useTranslations("YearArcanum");
-  const { arcanum } = useOracle();
+  const name = useArcName(), { arcanum } = useOracle();
   const lang = pickLang(useLocale());
   const birth = useBirth();
   const [date, setDate] = useState("");
@@ -43,8 +44,8 @@ export function YearArcanum({ cover }: { cover?: string }) {
                 <div key={y} className="animate-[hov-fade-in_.6s_both]" style={{ animationDelay: `${i * 120}ms` }}>
                   <p className="mb-3 font-mono text-[11px] tracking-[0.2em] text-gold">{y}</p>
                   <ArcanumCard a={a} lang={lang} sizes="240px" />
-                  <p className="mt-4 font-display text-xl">{a.title[lang]}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{a.style[lang]}</p>
+                  <p className="mt-4 font-display text-xl">{name(a.n)}</p>
+                  <PointText n={a.n} k="year" short className="mt-2" />
                 </div>
               );
             })}

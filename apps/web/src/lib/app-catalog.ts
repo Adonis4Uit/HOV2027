@@ -25,6 +25,7 @@ export const APP_ITEMS: AppItem[] = [
   { key: "matcouture", cat: "oracle", href: "/hovapp/matrix-couture", icon: "matrix", t: "more.matcouture", feature: "matrixCouture", img: "decor.coupes", star: true },
   { key: "numcourse", cat: "oracle", href: "/hovapp/course/numbers", icon: "journal", t: "more.numcourse", feature: "numbersCourse", img: "kind.numerology", star: true },
   { key: "my-tarot", cat: "oracle", href: "/hovapp/tarot", icon: "tarot", t: "more.my-tarot", feature: "tarotLog", img: "decor.letters", star: true },
+  { key: "my-matrix", cat: "oracle", href: "/hovapp/my-matrix", icon: "matrix", t: "more.my-matrix", feature: "mySides", img: "number.6", star: true },
   { key: "after", cat: "oracle", href: "/hovapp/after", icon: "tarot", t: "more.after", feature: "cameTrue", img: "decor.letters", star: true },
   { key: "season", cat: "oracle", href: "/hovapp/season", icon: "tarot", t: "more.season", feature: "seasonSpread", img: "open.season", star: true },
   { key: "court", cat: "oracle", href: "/hovapp/court", icon: "users", t: "more.court", feature: "courtPeople", img: "decor.letters", star: true },

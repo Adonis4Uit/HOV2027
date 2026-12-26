@@ -983,7 +983,8 @@
       "style": "Mój styl",
       "colours": "Moje kolory",
       "privacy": "Moja prywatność",
-      "tarot": "Czytania tarota"
+      "tarot": "Czytania tarota",
+      "matrix": "Matryca i liczby"
     },
     "planets": {
       "sun": "Słońce",
@@ -1403,7 +1404,7 @@
       },
       "personal": {
         "title": "Cel osobisty (20–40)",
-        "text": "Odnaleźć siebie: styl, który naprawdę jest twój."
+        "text": "Znaleźć własną drogę, naprawdę własną."
       },
       "male": {
         "title": "Linia męska",
@@ -1461,7 +1462,7 @@
     "kicker": "Wyrocznia · 22 arkana",
     "title1": "Twoja Matryca",
     "title2": "przeznaczenia",
-    "lead": "Twoja data urodzenia odczytana jako 22 arkana na ośmiokącie. Każdy punkt to karta z naszego Tarota Wenus, a każda karta to sposób ubierania się.",
+    "lead": "Twoja data urodzenia odczytana jako 22 arkana na oktagramie: charakter, dary, miłość, pieniądze, rodzina. Jeśli chcesz, te same arkana mówią też o Twoim stylu.",
     "date": "Data urodzenia",
     "calculate": "Odczytaj matrycę",
     "shadow": "Cień",
@@ -1473,47 +1474,58 @@
     "points": {
       "core": {
         "title": "Centrum",
-        "text": "Środek matrycy: twoja strefa komfortu i naturalny podpis stylu, energia, do której wracasz, gdy ubierasz się tylko dla siebie."
+        "text": "Serce Matrycy: co zostaje, kiedy nikt niczego od Ciebie nie oczekuje, i energia, do której wracasz, żeby złapać oddech.",
+        "wear": "Środek matrycy: twoja strefa komfortu i naturalny podpis stylu, energia, do której wracasz, gdy ubierasz się tylko dla siebie."
       },
       "personality": {
         "title": "Osobowość",
-        "text": "Dzień urodzenia: jak się przedstawiasz, pierwsze wrażenie, które dają twoje ubrania, zanim się odezwiesz."
+        "text": "Dzień urodzenia: jak widzą Cię inni przy pierwszym spotkaniu i jak działasz na co dzień.",
+        "wear": "Dzień urodzenia: jak się przedstawiasz, pierwsze wrażenie, które dają twoje ubrania, zanim się odezwiesz."
       },
       "talent": {
         "title": "Talent",
-        "text": "Miesiąc: twój dar, twórczy instynkt widoczny w tym, jak składasz look."
+        "text": "Miesiąc urodzenia: to, co przychodzi Ci łatwo, nawet kiedy tego nie zauważasz.",
+        "wear": "Miesiąc: twój dar, twórczy instynkt widoczny w tym, jak składasz look."
       },
       "material": {
         "title": "Materia",
-        "text": "Rok: twoja relacja z pieniędzmi, jakością i rzeczami, w które inwestujesz."
+        "text": "Rok urodzenia: Twój stosunek do spraw konkretnych, pracy, bezpieczeństwa i tego, co budujesz.",
+        "wear": "Rok: twoja relacja z pieniędzmi, jakością i rzeczami, w które inwestujesz."
       },
       "karmic": {
         "title": "Ogon karmiczny",
-        "text": "Lekcja, którą niesiesz: nawyki ubierania odziedziczone z przeszłości, które proszą o uwolnienie lub przemianę."
+        "text": "Lekcja, która wraca w życiu, dopóki jej nie rozpoznasz.",
+        "wear": "Lekcja, którą niesiesz: nawyki ubierania odziedziczone z przeszłości, które proszą o uwolnienie lub przemianę."
       },
       "love": {
         "title": "Linia miłości",
-        "text": "Jak przyciągasz i jak kochasz; kody uwodzenia w twojej garderobie."
+        "text": "Jak kochasz, czego szukasz w drugiej osobie i co sprawia, że się zamykasz.",
+        "wear": "Jak przyciągasz i jak kochasz; kody uwodzenia w twojej garderobie."
       },
       "money": {
         "title": "Linia pieniędzy",
-        "text": "Gdzie płynie obfitość: praca, styl i wybory, które przynoszą ci dobrobyt."
+        "text": "Skąd przychodzą do Ciebie pieniądze i dokąd uciekają.",
+        "wear": "Gdzie płynie obfitość: praca, styl i wybory, które przynoszą ci dobrobyt."
       },
       "fatherAncestry": {
         "title": "Linia ojca",
-        "text": "Siły i wzorce odziedziczone po stronie ojca."
+        "text": "Siły i schematy odziedziczone po stronie ojca.",
+        "wear": "To, co przychodzi ze strony ojca: tkaniny, kroje i nawyki widziane w dzieciństwie."
       },
       "motherAncestry": {
         "title": "Linia matki",
-        "text": "Siły i wzorce odziedziczone po stronie matki: często twoje pierwsze lekcje piękna."
+        "text": "Siły i schematy odziedziczone po stronie matki.",
+        "wear": "Siły i wzorce odziedziczone po stronie matki: często twoje pierwsze lekcje piękna."
       },
       "fatherKarma": {
         "title": "Karma ojca",
-        "text": "Co linia ojca prosi, byś dokończyła."
+        "text": "To, o domknięcie czego prosi Cię linia ojca.",
+        "wear": "Sposób ubierania się z linii ojca, który można odpuścić."
       },
       "motherKarma": {
         "title": "Karma matki",
-        "text": "Co linia matki prosi, byś uzdrowiła."
+        "text": "To, o uzdrowienie czego prosi Cię linia matki.",
+        "wear": "Sposób ubierania się z linii matki, który można zmienić w coś własnego."
       }
     },
     "about": {
@@ -1523,7 +1535,7 @@
       },
       "cards": {
         "title": "Nasz Tarot Wenus",
-        "text": "22 Wielkie Arkana narysowane przez House of Venus jak ryciny modowe. Każda karta ma styl, cień i paletę, więc każdy punkt matrycy staje się sposobem ubierania."
+        "text": "22 Wielkie Arkana narysowane na nowo przez House of Venus. Każdy arkan ma dwa czytania: o życiu i o modzie. Wybierasz, które otworzyć; oba obliczają się zawsze."
       },
       "deep": {
         "title": "Pełny odczyt",
@@ -1531,11 +1543,11 @@
       }
     },
     "linesKicker": "Siedem linii",
-    "linesTitle": "Siedem linii przeznaczenia, jedna garderoba",
-    "linesLead": "Matryca czyta datę urodzenia jako siedem linii: czego masz się nauczyć, co opanować, co dać innym. Każda ma swój klucz stylu.",
+    "linesTitle": "Siedem linii przeznaczenia",
+    "linesLead": "Matryca czyta datę urodzenia jako siedem linii: czego masz się nauczyć, co opanować, co podarować.",
     "linesCta": "Zamów pełny odczyt matrycy",
     "linesNote": "Twoje osobiste arkana dla każdej linii, napisane przez House of Venus i dostarczone na Twoje konto.",
-    "pairCta": "Dwie daty, jedna garderoba",
+    "pairCta": "Matryca dla dwojga",
     "ribbon": {
       "open": "Otwórz",
       "prev": "Poprzednia karta",
@@ -1555,7 +1567,7 @@
       "title": "Twoja Matryca w ośmiu rozdziałach",
       "lead": "Diagram to mapa; to są strony. Kim jesteś, Twoje talenty i Twój rok są otwarte dla wszystkich. Miłość, pieniądze, ogon karmiczny, linie rodu i siedem przeznaczeń należą do pisemnego odczytu.",
       "lockedTitle": "Ten rozdział jest częścią pisemnego odczytu",
-      "lockedText": "House of Venus czyta zamknięte rozdziały dla Ciebie: każdy punkt z arkanem, jego cieniem i tym, co każe Ci nosić. Możesz je też otworzyć w HOV APP za Venus Point lub w Premium.",
+      "lockedText": "House of Venus czyta dla Ciebie zamknięte rozdziały: każdy punkt z jego arkanem, cieniem i tym, o co prosi. Możesz je też otworzyć w HOV APP za Venus Point albo w Premium.",
       "reading": "Zamów odczyt",
       "app": "Otwórz w HOV APP"
     },
@@ -1625,7 +1637,7 @@
     "kicker": "Wyrocznia · Liczby",
     "title1": "Liczby",
     "title2": "Wenus",
-    "lead": "Twoja data urodzenia i imię sprowadzone do liczb, które kształtują to, jak kochasz, wybierasz i się ubierasz. Szóstka należy do Wenus: sprawdzamy, jak blisko niej stoisz.",
+    "lead": "Twoja data urodzenia i imię, sprowadzone do liczb, które kształtują to, jak kochasz, wybierasz i pracujesz. Szóstka należy do Wenus: czytamy, jak jest Ci bliska.",
     "date": "Data urodzenia",
     "name": "Pełne imię i nazwisko z urodzenia",
     "namePlaceholder": "Opcjonalnie, dla liczb imienia",
@@ -1660,10 +1672,10 @@
     "venusKicker": "Twoja odległość od szóstki Wenus",
     "venusText": "W klasycznej numerologii szóstką rządzi Wenus: miłość, piękno, harmonia. Im bliżej szóstki na kole dziewiątki jest twoja droga życia, tym naturalniej Wenus mówi przez twoje wybory.",
     "resonance": {
-      "1": "Wenus to głos, którego uczysz się słuchać: twój styl rośnie z kontrastu.",
+      "1": "Wenus to głos, którego uczysz się słuchać: uczą Cię kontrasty.",
       "2": "Wenus pojawia się, gdy ją wybierasz: piękno jako decyzja.",
       "3": "Wenus idzie obok ciebie: równowaga instynktu i gustu.",
-      "4": "Wenus jest blisko: harmonia przychodzi twojej garderobie łatwo.",
+      "4": "Wenus jest blisko: harmonia przychodzi Ci łatwo, z ludźmi i z rzeczami.",
       "5": "Wenus jest w domu: rządzi tobą jej liczba."
     },
     "deepTitle": "Odczyt numerologiczny interpretuje wszystkie twoje liczby, liczby imienia i nadchodzące lata, w zestawieniu z twoją Wenus.",
@@ -1702,7 +1714,8 @@
     "salon": "Salon · społeczność",
     "passports": "Paszporty Wenus",
     "reports": "Moje raporty",
-    "tarot": "Moje czytania tarota"
+    "tarot": "Moje czytania tarota",
+    "myMatrix": "Moja Matryca i moje liczby"
   },
   "Roles": {
     "customer": "Venus User",
@@ -2579,8 +2592,8 @@
   },
   "MatrixCompat": {
     "kicker": "Matryca dla dwojga",
-    "title": "Dwie daty, jedna garderoba",
-    "lead": "Wpisz dwie daty urodzenia: arkan centralny każdej osoby i ten wspólny. Karta pary mówi, co budujecie razem — w miłości, w pieniądzach, w stylu.",
+    "title": "Dwie daty, jedna Matryca",
+    "lead": "Wpisz dwie daty urodzenia: arkan centralny każdej osoby i ten, który macie wspólny. Karta pary mówi, co budujecie razem, w miłości i w pieniądzach.",
     "you": "Ty",
     "them": "Druga osoba",
     "pair": "Razem",
@@ -2588,7 +2601,9 @@
     "pairLine": "Para",
     "loveLine": "Miłość",
     "moneyLine": "Pieniądze",
-    "more": "Pełny odczyt dla dwojga"
+    "more": "Pełny odczyt dla dwojga",
+    "titleWear": "Dwie daty, jedna garderoba",
+    "leadWear": "Wpisz dwie daty urodzenia: arkan centralny każdej osoby i ten wspólny. Karta pary mówi, co budujecie razem — w miłości, w pieniądzach, w stylu."
   },
   "NumerologyMore": {
     "dayKicker": "Liczba dnia",
@@ -3214,7 +3229,7 @@
   "YearArcanum": {
     "kicker": "Prognoza z matrycy",
     "title": "Karta Twojego roku",
-    "lead": "Dzień i miesiąc urodzenia plus rok: arkan, który barwi każdy rok od urodzin do urodzin, i czego wymaga od garderoby.",
+    "lead": "Dzień i miesiąc urodzenia plus rok: arkan, który barwi każdy rok, od urodzin do urodzin, i to, o co prosi.",
     "date": "Data urodzenia",
     "empty": "Wpisz datę urodzenia, by zobaczyć ten i przyszły rok."
   },
@@ -7090,6 +7105,10 @@
         "my-tarot": {
           "t": "Moje czytania tarota",
           "s": "Twoje rozkłady, do ponownej lektury i druku"
+        },
+        "my-matrix": {
+          "t": "Moja Matryca i moje liczby",
+          "s": "O życiu i o modzie, z Twojej daty"
         }
       }
     },
@@ -14127,8 +14146,8 @@
     "err": "Nie udało się wysłać. Spróbuj ponownie."
   },
   "MatrixFull": {
-    "full": "Pełna",
-    "classic": "Klasyczna",
+    "full": "Dysk",
+    "classic": "Linie",
     "look": "Wygląd matrycy",
     "health": "Karta zdrowia",
     "hint": "Dotknij koła, aby poznać jego znaczenie, albo liczby na brzegu, aby zobaczyć wiek.",
@@ -16250,7 +16269,6 @@
     "none": "Obie wersje mają te same cyfry.",
     "empty": "Wpisz obie wersje, a szale się poruszą.",
     "root": "Liczby z metryki zostają na całe życie: to fundament. Liczby używanego imienia to ubranie, które nosisz na wierzchu.",
-    "wear": "Dziś Twoje imię prosi o ten styl:",
     "fit": {
       "same": "Oba imiona ważą tyle samo.",
       "friends": "Nowe imię pomaga staremu.",
@@ -25023,5 +25041,61 @@
     "emptyText": "Po skończonym czytaniu w pokoju tarota rozkład zapisze się tu sam, z kartami i tekstami.",
     "auto": "Zapisuj nowe czytania automatycznie",
     "autoText": "Po wyłączeniu pod każdym czytaniem jest przycisk, którym zachowasz tylko wybrane."
+  },
+  "Side": {
+    "matrix": {
+      "classicBtn": "Oblicz Matrycę klasyczną",
+      "coutureBtn": "Oblicz Matrycę dla mody"
+    },
+    "number": {
+      "classicBtn": "Oblicz numerologię klasyczną",
+      "coutureBtn": "Oblicz numerologię dla mody"
+    },
+    "classic": "O życiu",
+    "couture": "O modzie",
+    "which": "Które czytanie widzisz",
+    "both": "Obliczają się razem: przechodzisz z jednego do drugiego, kiedy chcesz.",
+    "bothKept": "Obliczają się razem i oba zostają w Twoim profilu astralnym.",
+    "part": {
+      "plus": "Światło",
+      "minus": "Cień",
+      "aff": "Zdanie dla Ciebie",
+      "wa": "Czego szuka",
+      "fe": "Czego się boi",
+      "ro": "W pracy",
+      "pa": "Twoje tempo",
+      "kn": "Węzeł",
+      "un": "Jak się rozwiązuje",
+      "li": "Kogo szukasz",
+      "lo": "Co Cię zamyka",
+      "ld": "Gest",
+      "mi": "Jak przychodzą",
+      "mo": "Dokąd uciekają",
+      "md": "Krok",
+      "pd": "Krok",
+      "q": "Pytanie",
+      "is": "Kim jest",
+      "gift": "Dar",
+      "lesson": "Lekcja",
+      "purpose": "Cel",
+      "year": "Kiedy to jego rok",
+      "cut": "Krój",
+      "detail": "Detal",
+      "letgo": "Do odpuszczenia",
+      "crystal": "Kamień",
+      "shade": "Pułapka",
+      "style": "Styl"
+    },
+    "wait": "Czytam arkan…",
+    "mine": {
+      "title": "Moja Matryca i moje liczby",
+      "lead": "Oba czytania, o życiu i o modzie, obliczone z daty w Twoim profilu astralnym.",
+      "matrix": "Matryca przeznaczenia",
+      "number": "Numerologia",
+      "none": "Brakuje daty urodzenia",
+      "noneText": "Dodaj ją do profilu astralnego: Matryca i liczby obliczą się od razu, o życiu i o modzie.",
+      "noneBtn": "Wpisz datę urodzenia",
+      "full": "Otwórz całą stronę"
+    }
   }
 }

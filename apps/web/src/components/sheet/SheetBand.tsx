@@ -24,8 +24,17 @@ export const SHEET_PATH = { site: { number: ["/numerology", "/numerology/couture
 const tone = (about: SheetAbout, couture: boolean) => (couture ? "bg-[#4a1735]" : about === "number" ? "bg-[#14212b]" : about === "sky" ? "bg-[#12172e]" : "bg-[#21101c]");
 const Swatches = ({ list, big }: { list: string[]; big?: boolean }) => <span aria-hidden className="flex flex-wrap gap-2">{list.map((c) => <span key={c} className={cn("rounded-full ring-1 ring-white/30", big ? "h-9 w-9" : "h-6 w-6")} style={{ background: c }} />)}</span>;
 
+/** Readings already asked for: going from life to clothes and back is immediate. */
+const ready = new Map<string, Promise<Sheet>>();
+function ask(about: SheetAbout, room: "classic" | "couture", lang: string, facts: unknown) {
+  const id = JSON.stringify([about, room, lang, facts]);
+  let p = ready.get(id);
+  if (!p) { p = fetch("/api/sheet", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ about, room, lang, facts }) }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Sheet>; }); ready.set(id, p); p.catch(() => ready.delete(id)); }
+  return p;
+}
+
 /** A finished reading of numbers, Matrix (N67) or birth chart (N71), classic or Couture. The texts arrive already composed and translated from /api/sheet. */
-export function SheetBand({ about, couture = false, who, cfg, other, gates, app, fold, below, className }: { about: SheetAbout; couture?: boolean; who: SheetWho; cfg: SheetCfg; /** The other room is open. */ other: boolean; gates?: Record<string, Gate>; app?: boolean; /** Opens with the first two; the rest after a tap (a page that holds other things too). */ fold?: boolean; /** The page shows the whole year further down, at this #anchor: here only the month of now and the next one. */ below?: string; className?: string }) {
+export function SheetBand({ about, couture = false, who, cfg, other, gates, app, fold, below, onFlip, className }: { /** Changes side here, without another page (N92). */ onFlip?: () => void; about: SheetAbout; couture?: boolean; who: SheetWho; cfg: SheetCfg; /** The other room is open. */ other: boolean; gates?: Record<string, Gate>; app?: boolean; /** Opens with the first two; the rest after a tap (a page that holds other things too). */ fold?: boolean; /** The page shows the whole year further down, at this #anchor: here only the month of now and the next one. */ below?: string; className?: string }) {
   const t = useTranslations("SheetRoom"), locale = useLocale(), { media, emblems } = useSiteUi(), [s, setS] = useState<Sheet | null>(null), [bad, setBad] = useState(false), [again, setAgain] = useState(0), [at, setAt] = useState(0), [busy, setBusy] = useState(false), [shut, setShut] = useState(!!fold), refs = useRef<(HTMLElement | null)[]>([]);
   const sky = about === "sky", [chart, setChart] = useState<SkyChart | null>(null);
   // The sky needs the ephemeris: worked out here in the browser, a moment later than numbers and arcana.
@@ -35,14 +44,13 @@ export function SheetBand({ about, couture = false, who, cfg, other, gates, app,
     void import("@/lib/sky-facts").then(({ skyChart }) => skyChart({ date: who.date, time: who.time ?? "", city: who.city ?? null })).then((c) => { if (!off) setChart(c); }, () => { if (!off) setBad(true); });
     return () => { off = true; };
   }, [sky, who, again]);
-  const facts = useMemo(() => (sky ? (chart?.facts ?? null) : about === "number" ? numberFacts(who.date, who.name) : matrixFacts(who.date)), [sky, chart, about, who.date, who.name]), side = couture ? "couture" : "classic", k = `${about}.${side}` as const;
+  const flips = !!onFlip, facts = useMemo(() => (sky ? (chart?.facts ?? null) : about === "number" ? numberFacts(who.date, who.name) : matrixFacts(who.date)), [sky, chart, about, who.date, who.name]), side = couture ? "couture" : "classic", k = `${about}.${side}` as const;
   useEffect(() => {
     setS(null); if (!facts) return;
-    const c = new AbortController(); setBad(false); keepWho(who);
-    fetch("/api/sheet", { method: "POST", signal: c.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ about, room: side, lang: locale, facts }) })
-      .then(async (r) => { if (!r.ok) throw new Error(String(r.status)); setS((await r.json()) as Sheet); track(`sheet.${about}`); }).catch((e: Error) => { if (e.name !== "AbortError") setBad(true); });
-    return () => c.abort();
-  }, [about, side, locale, facts, who, again]);
+    let off = false; setBad(false); keepWho(who);
+    ask(about, side, locale, facts).then((x) => { if (off) return; setS(x); track(`sheet.${about}`); if (flips) void ask(about, side === "classic" ? "couture" : "classic", locale, facts).catch(() => {}); }, () => { if (!off) setBad(true); });
+    return () => { off = true; };
+  }, [about, side, locale, facts, who, again, flips]);
   useEffect(() => {
     if (!s) return;
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }, { rootMargin: "-35% 0px -55% 0px" });
@@ -111,7 +119,7 @@ export function SheetBand({ about, couture = false, who, cfg, other, gates, app,
         <section className="mt-20 rounded-[26px] border border-[#C9A46A]/45 bg-[linear-gradient(140deg,rgba(201,164,106,.16),rgba(0,0,0,.2))] p-6 sm:p-10">
           <h2 className={H}>{t(couture ? "toLife" : "toStyle")}</h2>
           <p className={cn(P, "mt-4 max-w-2xl")}>{t(sky ? (couture ? "toLifeSky" : "toStyleSky") : about === "matrix" ? (couture ? "toLifeArc" : "toStyleArc") : couture ? "toLifeText" : "toStyleText")}</p>
-          <Link href={`${there[couture ? 0 : 1]}${hash}`} className={cn(ROOM_BTN, "mt-7")}>{t(couture ? "toLifeBtn" : "toStyleBtn")}</Link>
+          {onFlip ? <button type="button" onClick={onFlip} className={cn(ROOM_BTN, "mt-7")}>{t(couture ? "toLifeBtn" : "toStyleBtn")}</button> : <Link href={`${there[couture ? 0 : 1]}${hash}`} className={cn(ROOM_BTN, "mt-7")}>{t(couture ? "toLifeBtn" : "toStyleBtn")}</Link>}
         </section>
       )}
       {about !== "sky" && <Levels about={about} couture={couture} subject={s.subject} data={{ numbers: Object.fromEntries(s.main.map((m) => [m.label, `${m.n} ${m.title}`])), facts }} show={cfg} gates={gates} app={app} path={`${there[couture ? 1 : 0]}${couture ? "#sheet" : classicAt}`} />}

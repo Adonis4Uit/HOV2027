@@ -53,7 +53,7 @@ export function NameChange() {
               <p className="mt-2 text-center font-display text-[clamp(1.4rem,4.4vw,1.8rem)] leading-snug">{t(`fit.${numberBond(rows[0]!.a, rows[0]!.b)}`)}</p>
               <dl className="mt-6">{rows.map((r) => <div key={r.k} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-t border-white/14 py-3.5"><dt><span className="block text-[17px]">{t(`rows.${r.k}.0` as "rows.soul.0")}</span><span className="block text-[15px] text-white/65">{t(`rows.${r.k}.1` as "rows.soul.1")}</span></dt><dd className="flex items-center gap-2.5 font-display text-3xl leading-none tabular-nums"><span className="text-white/60"><span className="sr-only">{t("was")} </span>{r.a || "–"}</span><span aria-hidden className="text-xl text-[#E8CB8F]">→</span><span className={cn("min-w-9 text-right", r.a !== r.b && "text-[#FFD98A]")}><span className="sr-only">{t("is")} </span>{r.b || "–"}</span></dd></div>)}</dl>
               <div className="border-t border-white/14 pt-4 text-[17px] leading-relaxed">{rows.every((r) => r.a === r.b) ? <p>{t("same")}</p> : gain.length || lose.length ? <>{gain.length > 0 && <p>{t("gain", { list: gain.join(", ") })}</p>}{lose.length > 0 && <p>{t("lose", { list: lose.join(", ") })}</p>}</> : <p>{t("none")}</p>}</div>
-              <p className="mt-5 border-t border-[#E8CB8F]/50 pt-4 text-[17px] leading-relaxed"><span className="text-[#E8CB8F]">{t("wear")}</span> {meaning(rows[0]!.b).style[lang]}</p>
+              <p className="mt-5 border-t border-[#E8CB8F]/50 pt-4 text-[17px] leading-relaxed"><span className="text-[#E8CB8F]">{rows[0]!.b}</span> · {meaning(rows[0]!.b).essence[lang]}</p>
             </>
           )}
         </div>

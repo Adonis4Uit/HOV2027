@@ -193,6 +193,7 @@ houseStories|tool|tap audio|journal|journal fashion-houses app-houses
 readerLetters|tool|type|journal|journal reader-letters app-letters
 rereadLater|tool|type|tarot|reading-after#again app-after#again
 cameTrue|tool|choose type|tarot|reading-after app-after tarot-couture#table app-couture#table
+mySides|tool|tap choose|account|acc-matrix app-my-matrix
 tarotLog|tool|tap type save|tarot|acc-tarot app-tarot
 rightQuestion|tool|type live|tarot|tarot#question app-oracle#question
 seasonSpread|3d tool|tap type|tarot|season-spread app-season

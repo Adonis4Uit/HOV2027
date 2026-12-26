@@ -11,6 +11,8 @@ import { ReferralCard } from "@/components/account/ReferralCard";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getSiteImages, ph } from "@/lib/site-media";
+import { pointTexts } from "@/lib/brain/matrix-points";
+import { saysOf } from "@/lib/matrix-side";
 import { destinyMatrix, numerology } from "@/lib/numerology";
 import type { AccountBlockKey } from "@/lib/account-page";
 import { gl } from "@/lib/gen";
@@ -74,7 +76,7 @@ export default async function AccountOverview({ params, searchParams }: { params
   const staff = isTeam(profile);
   // «My profile as PDF»: the sky, the numbers and the matrix in one document (idea 50).
   const tst = await getTranslations("Style");
-  const tm = await getTranslations("Matrix.points");
+  const tm = await getTranslations("Matrix.points"), tsd = await getTranslations("Side"), arcTexts = matrix ? await pointTexts(lang) : {};
   const profilePdf = birth && venus ? [
     `## ${t("overview.astro")}`,
     (["sun", "moon", "venus", "ascendant"] as const).map((k) => { const s = profile?.[`${k}_sign`] as Sign | null; return s ? `- **${t(`planets.${k}`)}: ${ts(s)}** — ${tst(`${s}.archetype`)}. ${tst(`${s}.essence`)}` : ""; }).filter(Boolean).join("\n"),
@@ -83,7 +85,7 @@ export default async function AccountOverview({ params, searchParams }: { params
     nums ? `## ${({ pl: "Liczby", en: "Numbers", it: "Numeri" } as Record<string, string>)[locale] ?? "Numbers"}` : "",
     nums ? [[t("overview.lifePath"), nums.lifePath] as const, [t("overview.personalYear"), nums.personalYear] as const].map(([l, n]) => { const m = meaning(n); return `- **${l}: ${n} · ${m.title[lang]}** — ${m.essence[lang]} ${m.style[lang]}`; }).join("\n") : "",
     matrix ? `## ${({ pl: "Matryca przeznaczenia", en: "Destiny matrix", it: "Matrice del destino" } as Record<string, string>)[locale] ?? "Matrix"}` : "",
-    matrix ? (["core", "personality", "talent", "love", "money", "karmic"] as const).map((k) => { const a = arcanum(matrix[k]); return `### ${tm(`${k}.title`)} · ${a.numeral} ${a.title[lang]}\n\n${a.style[lang]}\n\n${a.keywords[lang].join(" · ")}`; }).join("\n\n") : "",
+    matrix ? (["core", "personality", "talent", "love", "money", "karmic"] as const).map((k) => { const a = arcanum(matrix[k]); const say = (f: string) => (f === "style" ? a.style[lang] : f === "shade" ? a.shadow[lang] : (arcTexts[a.n]?.[f] ?? "")); return `### ${tm(`${k}.title`)} · ${a.numeral} ${a.name[lang]}\n\n**${tsd("classic")}.** ${say(saysOf("classic", k)[0])}${set.readingRooms.matrix.couture.points ? `\n\n**${tsd("couture")}.** ${say(saysOf("couture", k)[0])}` : ""}\n\n${a.keywords[lang].join(" · ")}`; }).join("\n\n") : "",
   ].filter(Boolean).join("\n\n") : "";
   // «To do now»: only what waits for the member, most urgent first.
   const label = (r: { title: string | null; product: string; number: number }) => r.title || gl(set.gen.products[r.product]?.title, locale) || `#${r.number}`;
@@ -190,7 +192,7 @@ export default async function AccountOverview({ params, searchParams }: { params
               </div>
             </dl>
             {core && (
-              <Link href="/matrix" className="group block text-center">
+              <Link href={pageOn("/account/matrix", set.features, set.placeOff) ? "/account/matrix" : "/matrix"} className="group block text-center">
                 <div className="relative mx-auto aspect-[2/3] w-full max-w-[160px] overflow-hidden rounded-[6px] shadow-xl transition-transform duration-700 group-hover:-translate-y-1">
                   <DeckFace n={core.n} sizes="160px" />
                 </div>

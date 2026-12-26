@@ -10,13 +10,14 @@ import { arcana } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
 import { ArcanumCard } from "./ArcanumCard";
 import { useOracle } from "./OracleProvider";
+import { PointText, useArcName } from "./Side";
 
 const sum = (n: number) => String(n).split("").reduce((s, x) => s + Number(x), 0);
 
 /** The year of love: the matrix's love point meets the number of the year, then of each month. */
 export function LoveYear() {
   const t = useTranslations("LoveYear");
-  const { arcanum } = useOracle();
+  const name = useArcName(), { arcanum } = useOracle();
   const locale = useLocale();
   const lang = pickLang(locale);
   const birth = useBirth();
@@ -56,8 +57,8 @@ export function LoveYear() {
             <div className="mx-auto w-full max-w-[210px]"><ArcanumCard a={a} lang={lang} sizes="210px" /></div>
             <div>
               <p className="text-[13px] text-gold">{t("yearCard", { year })}</p>
-              <p className="mt-1 font-display text-3xl leading-tight">{a.title[lang]}</p>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">{a.style[lang]}</p>
+              <p className="mt-1 font-display text-3xl leading-tight">{name(a.n)}</p>
+              <PointText n={a.n} k="loveYear" short className="mt-3" />
               <Link href={`/matrix/energy/${card}`} className="mt-3 inline-flex min-h-11 items-center text-[14px] underline underline-offset-4 hover:text-gold">{t("open", { n: card })}</Link>
             </div>
           </div>
@@ -75,8 +76,8 @@ export function LoveYear() {
             ))}
           </div>
           <div aria-live="polite" className="mt-5 max-w-2xl">
-            <p className="font-display text-xl"><span className="capitalize">{mName(month, "long")}</span>: {b.title[lang]}</p>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted">{b.style[lang]}</p>
+            <p className="font-display text-xl"><span className="capitalize">{mName(month, "long")}</span>: {name(b.n)}</p>
+            <PointText n={b.n} k="loveMonth" short className="mt-2" />
           </div>
           {together && <Link href="/astrology/together" className="mt-6 inline-flex min-h-12 items-center rounded-full border border-hairline px-6 text-[14px] hover:border-gold">{t("together")} →</Link>}
         </div>

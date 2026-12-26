@@ -9,6 +9,7 @@ import { arcana, destinyMatrix } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
 import { ArcanumCard } from "./ArcanumCard";
 import { useOracle } from "./OracleProvider";
+import { PointText, useArcName, useSide } from "./Side";
 
 /**
  * Two birth dates, one shared wardrobe: each person's core arcanum and the arcanum of the pair
@@ -16,7 +17,7 @@ import { useOracle } from "./OracleProvider";
  */
 export function MatrixCompat() {
   const t = useTranslations("MatrixCompat");
-  const { arcanum } = useOracle();
+  const name = useArcName(), { side } = useSide(), { arcanum } = useOracle();
   const lang = pickLang(useLocale());
   const birth = useBirth();
   const [a, setA] = useState("");
@@ -46,8 +47,8 @@ export function MatrixCompat() {
           }}
         >
           <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
-          <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.95]">{t("title")}</h2>
-          <p className="text-[15px] leading-relaxed text-muted">{t("lead")}</p>
+          <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.95]">{t(side === "couture" ? "titleWear" : "title")}</h2>
+          <p className="text-[15px] leading-relaxed text-muted">{t(side === "couture" ? "leadWear" : "lead")}</p>
           {[
             [a, setA, t("you")],
             [b, setB, t("them")],
@@ -86,8 +87,8 @@ export function MatrixCompat() {
                 return (
                   <div key={k as string} className="border-t border-hairline pt-4">
                     <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`${k}Line` as "pairLine")} · {c.numeral}</p>
-                    <p className="mt-1 font-display text-xl">{c.name[lang]} · <em>{c.title[lang]}</em></p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{c.style[lang]}</p>
+                    <p className="mt-1 font-display text-xl">{name(c.n)}</p>
+                    <PointText n={c.n} k={k === "pair" ? "pair" : (k as "love" | "money")} short className="mt-2" />
                   </div>
                 );
               })}

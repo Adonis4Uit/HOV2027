@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SignChapterNav } from "@/components/guide/SignChapterNav";
 import { MatrixCompat } from "@/components/matrix/MatrixCompat";
+import { SideProvider } from "@/components/matrix/Side";
 import { OracleNav } from "@/components/oracle/OracleNav";
 import { SheetLinks, type SheetLink } from "@/components/sheet/SheetLinks";
 import { SheetRoom } from "@/components/sheet/SheetRoom";
@@ -37,7 +38,7 @@ export default async function MatrixCouturePage({ params }: { params: Promise<{ 
       <OracleNav current="/matrix/couture" />
       {f.pageNav !== false && <SignChapterNav items={items.map((id) => ({ id, label: tn(id as "sheet") }))} />}
       {s.readingRooms.matrix.couture.on && <div className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24"><SheetRoom about="matrix" couture rooms={s.readingRooms} other={s.readingRooms.matrix.classic.on} gates={s.appPlans.gates} /></div>}
-      <section id="pair" className={box}><MatrixCompat /></section>
+      <section id="pair" className={box}><SideProvider initial="couture" wear={false}><MatrixCompat /></SideProvider></section>
       <section id="wardrobe" className={box}>
         <h2 className="max-w-3xl font-display text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.02] text-balance">{tw("t")}</h2><p className="mt-5 mb-12 max-w-2xl text-[18px] leading-relaxed text-muted">{tw("d")}</p>
         <SheetWall items={wall} first={9} />

@@ -33,7 +33,7 @@
   },
   "aff": {
    "en": "I begin, and I finish what I begin.",
-   "pl": "Zaczynam i kończę to, co zaczęłam.",
+   "pl": "Zaczynam i doprowadzam rzeczy do końca.",
    "it": "Comincio, e finisco ciò che comincio."
   }
  },
@@ -90,7 +90,7 @@
   "minus": {
    "en": "Control over others' lives, over-mothering, spending to feel loved; neglecting oneself.",
    "pl": "Kontrola nad życiem innych, nadopiekuńczość, wydawanie, by poczuć się kochaną; zaniedbywanie siebie.",
-   "it": "Controllo sulla vita degli altri, iperprotezione, spendere per sentirsi amata; trascurare sé stessa."
+   "it": "Controllo sulla vita degli altri, iperprotezione, spendere per avere affetto; trascurarsi."
   },
   "love": {
    "en": "Warm and generous; love blossoms when one is cherished, not only when one cares for others.",
@@ -219,12 +219,12 @@
   "body": {
    "en": "Heart and kidneys: tenderness towards yourself, less sugar, more joy.",
    "pl": "Serce i nerki: czułość wobec siebie, mniej cukru, więcej radości.",
-   "it": "Cuore e reni: tenerezza verso te stessa, meno zucchero, più gioia."
+   "it": "Cuore e reni: tenerezza verso di te, meno zucchero, più gioia."
   },
   "aff": {
    "en": "I choose love, and I choose myself.",
    "pl": "Wybieram miłość i wybieram siebie.",
-   "it": "Scelgo l'amore, e scelgo me stessa."
+   "it": "Scelgo l'amore, e scelgo anche me."
   }
  },
  "7": {
@@ -793,7 +793,7 @@
   },
   "aff": {
    "en": "The world is my home and I am at peace in it.",
-   "pl": "Świat jest moim domem i jestem w nim spokojna.",
+   "pl": "Świat jest moim domem i mam w nim spokój.",
    "it": "Il mondo è la mia casa e vi sono in pace."
   }
  },
@@ -831,8 +831,8 @@
   },
   "aff": {
    "en": "I am free and I trust the next step.",
-   "pl": "Jestem wolna i ufam następnemu krokowi.",
-   "it": "Sono libera e mi fido del prossimo passo."
+   "pl": "Mam wolność i ufam następnemu krokowi.",
+   "it": "Vivo in libertà e mi fido del prossimo passo."
   }
  }
 }

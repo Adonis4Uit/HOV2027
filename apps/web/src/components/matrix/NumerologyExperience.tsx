@@ -18,15 +18,16 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { pickLang } from "@/lib/tarot";
 import { useOracle } from "./OracleProvider";
 import { SheetBand } from "@/components/sheet/SheetBand";
+import { SideButtons, sideOf, SideSwitch, useSide } from "./Side";
 import type { Gate } from "@/lib/app-access";
 import { sheetWho, type SheetCfg } from "@/lib/sheet";
 
 /** What the pages pass when the classic reading of the numbers or of the Matrix is on (N67): it takes the place of the locked cards. */
-export type SheetSlot = { cfg: SheetCfg; other: boolean; gates?: Record<string, Gate>; app?: boolean; /** Anchor of the twelve months further down the page. */ below?: string };
+export type SheetSlot = { cfg: SheetCfg; /** The same for clothes, when its reading is on. */ wear?: SheetCfg; other: boolean; gates?: Record<string, Gate>; app?: boolean; /** Anchor of the twelve months further down the page. */ below?: string };
 
 export function NumerologyExperience({ signNames, sheet }: { signNames: Record<string, string>; sheet?: SheetSlot }) {
   const t = useTranslations("Numerology");
-  const { meaning } = useOracle();
+  const { meaning } = useOracle(), { side, set } = useSide(), couture = side === "couture";
   const lang = pickLang(useLocale());
   const params = useSearchParams();
   const { user, profile } = useAuth();
@@ -61,6 +62,7 @@ export function NumerologyExperience({ signNames, sheet }: { signNames: Record<s
   const n = useMemo(() => (shown ? numerology(shown.date, shown.name) : null), [shown]);
   const venus = profile?.venus_sign as Sign | null;
 
+  const { wear: wearCfg, cfg, ...rest } = sheet ?? ({ other: false } as SheetSlot), cur = couture ? wearCfg : cfg, { wear } = useSide();
   const { media } = useSiteUi(), fall = useFeature("digitsFall");
   const NumberCard = ({ k, value, locked }: { k: string; value: number | null; locked?: boolean }) => {
     if (value == null) return null;
@@ -80,8 +82,7 @@ export function NumerologyExperience({ signNames, sheet }: { signNames: Record<s
           <p className="mt-4 flex items-start gap-2 text-sm text-muted"><Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {t("locked")}</p>
         ) : (
           <>
-            <p className="mt-4 text-sm leading-relaxed text-muted">{m.essence[lang]}</p>
-            <p className="mt-3 text-[15px] leading-relaxed">{m.style[lang]}</p>
+            <p className="mt-4 text-[16px] leading-relaxed">{couture ? m.style[lang] : m.essence[lang]}</p>
           </>
         )}
         <p className="mt-4 text-[11px] tracking-[0.16em] text-muted uppercase">{t(`numbers.${k}.hint`)}</p>
@@ -93,33 +94,32 @@ export function NumerologyExperience({ signNames, sheet }: { signNames: Record<s
     <div>
       <ForWhomBar fw={fw} className="mx-auto mb-6 max-w-3xl" />
       <form
-        className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+        className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2 sm:items-end"
         onSubmit={(e) => {
           e.preventDefault();
           if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-            setShown({ date, name });
+            setShown({ date, name }); set(sideOf(e));
             void fw.after({ date, time: "", city: null, name }, { dateOnly: true });
             scrollToResult();
           }
         }}
       >
         <label className="block">
-          <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t("date")}</span>
+          <span className="block text-[16px] text-muted">{t("date")}</span>
           <input type="date" required min="1900-01-01" max={new Date().toISOString().slice(0, 10)} value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-full border-b border-ink bg-transparent text-lg focus:outline-none" />
         </label>
         <label className="block">
-          <span className="block text-[11px] tracking-[0.19em] text-muted uppercase">{t("name")}</span>
+          <span className="block text-[16px] text-muted">{t("name")}</span>
           <input value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder={t("namePlaceholder")} className="h-12 w-full border-b border-ink bg-transparent text-lg placeholder:text-muted/60 focus:outline-none" />
         </label>
-        <button type="submit" className="inline-flex h-12 items-center justify-center gap-3 bg-ink px-8 text-[11px] tracking-[0.28em] text-bg uppercase hover:bg-plum">
-          <Icon name="numerology" className="h-4 w-4" /> {t("calculate")}
-        </button>
+        <SideButtons about="number" app={sheet?.app} className="sm:col-span-2" />
       </form>
 
       {n && (
         <div ref={resultRef} key={`${shown?.date}${shown?.name}`} className="mt-16 scroll-mt-[var(--hov-header-h)] space-y-6">
           {shown && fall && <DigitsFall date={shown.date} result={n.lifePath} title={t("fall")} replay={t("fallAgain")} />}
-          {sheet && shown ? <SheetBand about="number" who={shown} {...sheet} fold={sheet.app} className="-mx-2 sm:mx-0" /> : <>
+          <SideSwitch app={sheet?.app} />
+          {cur && shown ? <SheetBand key={side} about="number" couture={couture} who={shown} {...rest} cfg={cur} below={couture ? undefined : rest.below} onFlip={wear && wearCfg ? () => { set(couture ? "classic" : "couture"); scrollToResult(); } : undefined} fold={sheet!.app} className="-mx-2 sm:mx-0" /> : <>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <NumberCard k="lifePath" value={n.lifePath} />
             <NumberCard k="birthday" value={n.birthday} />

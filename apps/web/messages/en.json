@@ -983,7 +983,8 @@
       "style": "My style",
       "colours": "My colours",
       "privacy": "My privacy",
-      "tarot": "Tarot readings"
+      "tarot": "Tarot readings",
+      "matrix": "Matrix and numbers"
     },
     "planets": {
       "sun": "Sun",
@@ -1403,7 +1404,7 @@
       },
       "personal": {
         "title": "Personal purpose (20–40)",
-        "text": "Finding yourself: the style that is truly yours."
+        "text": "Finding your own road, the one that is truly yours."
       },
       "male": {
         "title": "Masculine line",
@@ -1461,7 +1462,7 @@
     "kicker": "The Oracle · 22 arcana",
     "title1": "Your Destiny",
     "title2": "Matrix",
-    "lead": "Your birth date, read as 22 arcana on an octagram. Each point is a card from our Venus Tarot, and each card is a way of dressing.",
+    "lead": "Your date of birth read as 22 arcana on an octagram: character, gifts, love, money, family. If you like, the same arcana also speak of your style.",
     "date": "Date of birth",
     "calculate": "Read my matrix",
     "shadow": "Shadow",
@@ -1473,47 +1474,58 @@
     "points": {
       "core": {
         "title": "Core",
-        "text": "The centre of the matrix: your comfort zone and natural style signature, the energy you return to when you dress only for yourself."
+        "text": "The heart of the Matrix: who you are when nobody asks anything of you, and the energy you return to for breath.",
+        "wear": "The centre of the matrix: your comfort zone and natural style signature, the energy you return to when you dress only for yourself."
       },
       "personality": {
         "title": "Personality",
-        "text": "The day you were born: how you present yourself, the first impression your clothes give before you speak."
+        "text": "The day of birth: how others see you when you first meet, and how you act day by day.",
+        "wear": "The day you were born: how you present yourself, the first impression your clothes give before you speak."
       },
       "talent": {
         "title": "Talent",
-        "text": "The month: your gift, the creative instinct that shows in the way you put a look together."
+        "text": "The month of birth: what comes easily to you, even when you do not notice it.",
+        "wear": "The month: your gift, the creative instinct that shows in the way you put a look together."
       },
       "material": {
         "title": "Material",
-        "text": "The year: your relationship with money, quality and the pieces you invest in."
+        "text": "The year of birth: your relation with solid things, work, security, what you build.",
+        "wear": "The year: your relationship with money, quality and the pieces you invest in."
       },
       "karmic": {
         "title": "Karmic tail",
-        "text": "The lesson you carry: habits of dress inherited from the past that are asking to be released or transformed."
+        "text": "The lesson that keeps returning in life until you recognise it.",
+        "wear": "The lesson you carry: habits of dress inherited from the past that are asking to be released or transformed."
       },
       "love": {
         "title": "Love line",
-        "text": "How you attract and how you love; the codes of seduction in your wardrobe."
+        "text": "How you love, what you look for in the other person and what makes you close up.",
+        "wear": "How you attract and how you love; the codes of seduction in your wardrobe."
       },
       "money": {
         "title": "Money line",
-        "text": "Where abundance flows: the work, style and choices that bring you prosperity."
+        "text": "Where money reaches you from, and where it goes.",
+        "wear": "Where abundance flows: the work, style and choices that bring you prosperity."
       },
       "fatherAncestry": {
         "title": "Father's line",
-        "text": "Strengths and patterns inherited from your father's side."
+        "text": "Strengths and patterns inherited from your father's side.",
+        "wear": "What comes from your father's side: fabrics, cuts and habits seen in childhood."
       },
       "motherAncestry": {
         "title": "Mother's line",
-        "text": "Strengths and patterns inherited from your mother's side: often your first lessons in beauty."
+        "text": "Strengths and patterns inherited from your mother's side.",
+        "wear": "Strengths and patterns inherited from your mother's side: often your first lessons in beauty."
       },
       "fatherKarma": {
         "title": "Father's karma",
-        "text": "What the paternal line asks you to complete."
+        "text": "What your father's line asks you to complete.",
+        "wear": "A way of dressing from your father's line that you may let go."
       },
       "motherKarma": {
         "title": "Mother's karma",
-        "text": "What the maternal line asks you to heal."
+        "text": "What your mother's line asks you to heal.",
+        "wear": "A way of dressing from your mother's line that you can turn into something of your own."
       }
     },
     "about": {
@@ -1523,7 +1535,7 @@
       },
       "cards": {
         "title": "Our Venus Tarot",
-        "text": "The 22 Major Arcana redrawn by House of Venus as fashion plates. Each card carries a style, a shadow and a palette, so every point of your matrix becomes a way to dress."
+        "text": "The 22 Major Arcana redrawn by House of Venus. Every arcanum has two readings: one for life and one for fashion. You choose which to open; both are always worked out."
       },
       "deep": {
         "title": "The deep reading",
@@ -1531,11 +1543,11 @@
       }
     },
     "linesKicker": "The seven lines",
-    "linesTitle": "Seven lines of purpose, one wardrobe",
-    "linesLead": "The matrix reads your date of birth as seven lines: what you came to learn, to master, to give. Each one has its own style key.",
+    "linesTitle": "The seven lines of destiny",
+    "linesLead": "The Matrix reads the date of birth as seven lines: what you are here to learn, to master, to give.",
     "linesCta": "Order the full matrix reading",
     "linesNote": "Your personal arcana for every line, written by House of Venus and delivered to your account.",
-    "pairCta": "Two dates, one wardrobe",
+    "pairCta": "The Matrix for two",
     "ribbon": {
       "open": "Open",
       "prev": "Previous card",
@@ -1555,7 +1567,7 @@
       "title": "Your Matrix in eight chapters",
       "lead": "The diagram is the map; these are the pages. Who you are, your talents and your year are open to everyone. Love, money, the karmic tail, the family lines and the seven purposes belong to the written reading.",
       "lockedTitle": "This chapter is part of the written reading",
-      "lockedText": "House of Venus reads the closed chapters for you: every point with its arcanum, its shadow and what it asks you to wear. You can also open them in the HOV APP with Venus Points or Premium.",
+      "lockedText": "House of Venus reads the closed chapters for you: every point with its arcanum, its shadow and what it asks of you. You can also open them in the HOV APP with Venus Point or with Premium.",
       "reading": "Order the reading",
       "app": "Open in the HOV APP"
     },
@@ -1625,7 +1637,7 @@
     "kicker": "The Oracle · Numbers",
     "title1": "The numbers",
     "title2": "of Venus",
-    "lead": "Your birth date and your name, reduced to the numbers that shape how you love, choose and dress. Six belongs to Venus: we read how close you stand to it.",
+    "lead": "Your date of birth and your name, reduced to the numbers that shape how you love, choose and work. Six belongs to Venus: we read how close you are to her.",
     "date": "Date of birth",
     "name": "Full birth name",
     "namePlaceholder": "Optional, for the name numbers",
@@ -1660,10 +1672,10 @@
     "venusKicker": "Your distance from Venus's number six",
     "venusText": "In classical numerology six is ruled by Venus: love, beauty, harmony. The closer your life path is to six on the circle of nine, the more naturally Venus speaks through your choices.",
     "resonance": {
-      "1": "Venus is a voice you learn to hear: your style grows from contrast.",
+      "1": "Venus is a voice you learn to hear: contrasts are your teachers.",
       "2": "Venus appears when you choose her: beauty as a decision.",
       "3": "Venus walks beside you: balance between instinct and taste.",
-      "4": "Venus is close: harmony comes easily to your wardrobe.",
+      "4": "Venus is close: harmony comes easily to you, with people and with things.",
       "5": "Venus is home: you are ruled by her number."
     },
     "deepTitle": "The numerology reading interprets all your numbers, the name numbers and your coming years, crossed with your Venus sign.",
@@ -1702,7 +1714,8 @@
     "salon": "Salon · community",
     "passports": "Venus Passports",
     "reports": "My reports",
-    "tarot": "My tarot readings"
+    "tarot": "My tarot readings",
+    "myMatrix": "My Matrix and my numbers"
   },
   "Roles": {
     "customer": "Venus User",
@@ -2579,8 +2592,8 @@
   },
   "MatrixCompat": {
     "kicker": "Matrix for two",
-    "title": "Two dates, one wardrobe",
-    "lead": "Enter two birth dates: each core arcanum, and the one you share. The pair's card tells what you build together, in love, in money, in style.",
+    "title": "Two dates, one Matrix",
+    "lead": "Enter two dates of birth: the central arcanum of each person and the one you share. The card of the couple says what you build together, in love and in money.",
     "you": "You",
     "them": "The other person",
     "pair": "Together",
@@ -2588,7 +2601,9 @@
     "pairLine": "The pair",
     "loveLine": "Love",
     "moneyLine": "Money",
-    "more": "The full reading for two"
+    "more": "The full reading for two",
+    "titleWear": "Two dates, one wardrobe",
+    "leadWear": "Enter two birth dates: each core arcanum, and the one you share. The pair's card tells what you build together, in love, in money, in style."
   },
   "NumerologyMore": {
     "dayKicker": "Number of the day",
@@ -3214,7 +3229,7 @@
   "YearArcanum": {
     "kicker": "Matrix forecast",
     "title": "The card of your year",
-    "lead": "Day and month of birth plus the year: the arcanum that colours each year from birthday to birthday, and what it asks of your wardrobe.",
+    "lead": "Day and month of birth plus the year: the arcanum that colours each year, from birthday to birthday, and what it asks of you.",
     "date": "Date of birth",
     "empty": "Enter a date of birth to see this year and the next."
   },
@@ -7090,6 +7105,10 @@
         "my-tarot": {
           "t": "My tarot readings",
           "s": "The spreads you laid, to read again and print"
+        },
+        "my-matrix": {
+          "t": "My Matrix and my numbers",
+          "s": "For life and for fashion, from your date"
         }
       }
     },
@@ -14127,8 +14146,8 @@
     "err": "It could not be sent. Try again."
   },
   "MatrixFull": {
-    "full": "Complete",
-    "classic": "Classic",
+    "full": "Disc",
+    "classic": "Lines",
     "look": "Look of the matrix",
     "health": "Health card",
     "hint": "Tap a circle for its meaning, or a number on the rim for the age it rules.",
@@ -16250,7 +16269,6 @@
     "none": "Both versions have the same digits.",
     "empty": "Type both versions and the scales will move.",
     "root": "The numbers of the birth name stay for life: they are the foundation. Those of the name you use are the clothes you wear on top.",
-    "wear": "Today your name asks for this style:",
     "fit": {
       "same": "Both names weigh the same.",
       "friends": "The new name helps the old one.",
@@ -25023,5 +25041,61 @@
     "emptyText": "When you finish a reading in the tarot room, the spread is kept here by itself with its cards and texts.",
     "auto": "Keep new readings by themselves",
     "autoText": "If you turn it off, a button under each reading lets you keep only the ones you want."
+  },
+  "Side": {
+    "matrix": {
+      "classicBtn": "Work out the classic Matrix",
+      "coutureBtn": "Work out the Matrix for fashion"
+    },
+    "number": {
+      "classicBtn": "Work out the classic numerology",
+      "coutureBtn": "Work out the numerology for fashion"
+    },
+    "classic": "For life",
+    "couture": "For fashion",
+    "which": "Which reading you see",
+    "both": "They are worked out together: go from one to the other whenever you like.",
+    "bothKept": "They are worked out together and both stay in your astral profile.",
+    "part": {
+      "plus": "Light",
+      "minus": "Shadow",
+      "aff": "A sentence for you",
+      "wa": "What it looks for",
+      "fe": "What it fears",
+      "ro": "At work",
+      "pa": "Your pace",
+      "kn": "The knot",
+      "un": "How it comes undone",
+      "li": "Whom you look for",
+      "lo": "What closes you",
+      "ld": "A gesture",
+      "mi": "How it comes",
+      "mo": "Where it goes",
+      "md": "A step",
+      "pd": "A step",
+      "q": "A question",
+      "is": "Who it is",
+      "gift": "The gift",
+      "lesson": "The lesson",
+      "purpose": "The purpose",
+      "year": "When it rules the year",
+      "cut": "The cut",
+      "detail": "The detail",
+      "letgo": "To let go",
+      "crystal": "The stone",
+      "shade": "The trap",
+      "style": "The style"
+    },
+    "wait": "Reading the arcanum…",
+    "mine": {
+      "title": "My Matrix and my numbers",
+      "lead": "Both readings, for life and for fashion, worked out from the date in your astral profile.",
+      "matrix": "Destiny Matrix",
+      "number": "Numerology",
+      "none": "The date of birth is missing",
+      "noneText": "Add it to your astral profile: the Matrix and the numbers are worked out from it at once, for life and for fashion.",
+      "noneBtn": "Write the date of birth",
+      "full": "Open the whole page"
+    }
   }
 }

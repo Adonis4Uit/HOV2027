@@ -18,6 +18,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { MatrixExperience } from "@/components/matrix/MatrixExperience";
+import { SideProvider } from "@/components/matrix/Side";
 import { Link } from "@/i18n/navigation";
 import { ArcanaRibbon } from "@/components/matrix/ArcanaRibbon";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
@@ -49,11 +50,11 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const pro = await sectionOn("matrixPro");
   const tn = await getTranslations("PageNav");
   const f = (await getSettings("matrix")).features;
-  const uiNum = await getUiMedia(), set = await getSettings("matrix"), room = set.readingRooms.matrix, coutureOn = pageOn("/matrix/couture", f, set.placeOff), classic = room.classic.on ? { cfg: room.classic, other: coutureOn && room.couture.on, gates: set.appPlans.gates, below: f.twelveMonths !== false ? "#months" : undefined } : undefined;
+  const uiNum = await getUiMedia(), set = await getSettings("matrix"), room = set.readingRooms.matrix, coutureOn = pageOn("/matrix/couture", f, set.placeOff), classic = room.classic.on ? { cfg: room.classic, wear: room.couture.on ? room.couture : undefined, other: coutureOn && room.couture.on, gates: set.appPlans.gates, below: f.twelveMonths !== false ? "#months" : undefined } : undefined;
   const questions = f.matrixDiary !== false;
   const chapters = ([["calc", true], ["pro", pro], ["lesson", f.matrixLesson !== false], ["questions", questions], ["year", true], ["months", f.twelveMonths !== false], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["tree", f.matrixTree !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
-    <>
+    <SideProvider wear={room.couture.points}>
       <PageHero page="matrix" image={heroImg.matrix} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")}>
         <a href="#calc" className={heroBtn}>{t("calculate")}</a>
         <a href="#pair" className={heroBtnGhost}>{t("pairCta")}</a>
@@ -92,7 +93,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
           <LoveYear />
         </section>
       )}
-      {/* Two dates, one wardrobe */}
+      {/* Two dates, one Matrix */}
       <section id="pair" className="mx-auto mt-28 max-w-[1440px] scroll-mt-32 hov-x">
         <MatrixCompat />
       </section>
@@ -156,6 +157,6 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       </div>
       <section className="mx-auto max-w-[1440px] hov-x pt-20"><SheetLinks list={[...(coutureOn ? ["matC" as const] : []), "num"]} img={{ matC: arcanumFace(3), num: uiNum["number.7"] }} /></section>
       <HubTiles hub="numbers" here={"/matrix"} />
-    </>
+    </SideProvider>
   );
 }

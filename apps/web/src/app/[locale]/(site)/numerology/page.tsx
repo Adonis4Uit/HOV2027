@@ -12,6 +12,8 @@ import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { NumerologyExperience } from "@/components/matrix/NumerologyExperience";
+import { SideProvider } from "@/components/matrix/Side";
+import { numDeepIn } from "@/lib/brain/number-deep";
 import { AngelHours } from "@/components/numerology/AngelHours";
 import { PageHero, heroBtn, heroBtnGhost } from "@/components/ui/PageHero";
 import { getSiteImages, getUiMedia } from "@/lib/site-media";
@@ -55,9 +57,9 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
   const today = dayNumber();
   const tn = await getTranslations("PageNav");
   const f = (await getSettings("numerology")).features;
-  const set = await getSettings("numerology"), room = set.readingRooms.number, coutureOn = pageOn("/numerology/couture", f, set.placeOff), classic = room.classic.on ? { cfg: room.classic, other: coutureOn && room.couture.on, gates: set.appPlans.gates } : undefined;
+  const set = await getSettings("numerology"), room = set.readingRooms.number, coutureOn = pageOn("/numerology/couture", f, set.placeOff), classic = room.classic.on ? { cfg: room.classic, wear: room.couture.on ? room.couture : undefined, other: coutureOn && room.couture.on, gates: set.appPlans.gates } : undefined;
   const chapters = ([["numbers", true], ["angel", await sectionOn("angelHours")], ["name", f.nameNumber !== false], ["change", f.nameChange !== false], ["missing", f.missingNumbers !== false], ["around", f.aroundNumbers !== false], ["peaks", f.lifePeaks !== false], ["steps", f.nineSteps !== false], ["dates", f.goodDates !== false], ["couple", true], ["square", true], ["stars", f.nameStars !== false], ["sigil", f.sigilMaker !== false]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
-  const todayMeaning = meaning(today);
+  const todayMeaning = meaning(today), todayStep = (await numDeepIn(lang, [], ["step"])).n[today]?.step ?? "";
   return (
     <>
       <PageHero page="numerology" image={heroImg.numerology} align="center" kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} className="mb-14" />
@@ -65,7 +67,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
       {f.pageNav !== false && <SignChapterNav items={chapters} />}
       <section id="numbers" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-10">
         <Suspense>
-          <NumerologyExperience signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} sheet={classic} />
+          <SideProvider wear={room.couture.points}><NumerologyExperience signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} sheet={classic} /></SideProvider>
         </Suspense>
       </section>
 
@@ -85,7 +87,7 @@ export default async function NumerologyPage({ params }: { params: Promise<{ loc
             <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{tx("dayKicker")} · {fmt.dateTime(new Date(), { day: "numeric", month: "long" })}</p>
             <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,4.2rem)] leading-[0.95]">{tx("dayTitle", { n: today })} · <em className="text-[#C9A46A]">{todayMeaning.title[lang]}</em></h2>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[#EDE6DA]/70">{todayMeaning.essence[lang]}</p>
-            <p className="mt-3 max-w-xl font-display text-xl italic">{todayMeaning.style[lang]}</p>
+            <p className="mt-3 max-w-xl font-display text-xl italic">{todayStep}</p>
           </div>
         </div>
       </section>

@@ -17,6 +17,7 @@ import { SheetBand } from "@/components/sheet/SheetBand";
 import type { SheetSlot } from "@/components/matrix/NumerologyExperience";
 import { sheetWho } from "@/lib/sheet";
 import { SiteLink } from "@/components/hovapp/SiteLink";
+import { PointText, SideButtons, sideOf, SideSwitch, useArcName, useSide } from "@/components/matrix/Side";
 
 type Chapter = { key: string; icon: IconName; points: MatrixPointKey[]; free?: boolean; year?: boolean };
 /** The Matrix read as a book: who you are first (free), then love, money, the karmic tail, the family lines and the purposes. */
@@ -42,7 +43,7 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
   const tm = useTranslations("Matrix");
   const tr = useTranslations("Readings");
   const lang = pickLang(useLocale());
-  const { arcanum } = useOracle();
+  const { arcanum } = useOracle(), name = useArcName(), { side, set, wear } = useSide(), couture = side === "couture", { wear: wearCfg, cfg, ...rest } = sheet ?? ({ other: false } as SheetSlot), cur = couture ? wearCfg : cfg;
   const { user } = useAuth();
   const { birth } = useMyChart();
   const { account, premium, unlock, unlocked } = useAppAccount();
@@ -85,37 +86,33 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
   const point = (k: MatrixPointKey) => {
     const a = arcanum(m![k]);
     const title = PURPOSE.has(k) ? tr(`purposes.${k}.title`) : tm(`points.${k}.title`);
-    const text = PURPOSE.has(k) ? tr(`purposes.${k}.text`) : tm(`points.${k}.text`);
+    const text = PURPOSE.has(k) ? tr(`purposes.${k}.text`) : tm(couture ? `points.${k}.wear` : `points.${k}.text`);
     return (
       <div key={k} className="grid grid-cols-[5.2rem_1fr] gap-4 border-t border-white/10 pt-5 first:border-0 first:pt-0">
         <ArcanumCard a={a} lang={lang} className="w-[5.2rem]" sizes="90px" />
         <div className="min-w-0">
           <p className="text-[11px] tracking-[0.13em] text-[color:var(--app-gold)] uppercase">{title}</p>
-          <p className="mt-1 font-display text-2xl leading-none">{a.numeral} · {a.title[lang]}</p>
+          <p className="mt-1 font-display text-2xl leading-none">{a.numeral} · {name(a.n)}</p>
           <p className="mt-2 text-[13px] leading-relaxed text-[color:var(--app-ink)]/70">{text}</p>
-          <p className="mt-3 font-display text-lg leading-snug">{a.style[lang]}</p>
-          <p className="mt-2 text-xs text-[color:var(--app-ink)]/60"><span className="tracking-[0.2em] uppercase">{tm("shadow")}</span> · {a.shadow[lang]}</p>
-          <p className="mt-3 flex flex-wrap items-center gap-1.5">
-            {a.palette.map((c) => <span key={c} className="h-5 w-5 rounded-full ring-1 ring-white/20" style={{ background: c }} />)}
-            {a.keywords[lang].slice(0, 3).map((w) => <span key={w} className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] tracking-[0.08em] uppercase">{w}</span>)}
-          </p>
         </div>
+        <PointText n={a.n} k={k} app className="col-span-2" />
       </div>
     );
   };
 
   return (
     <div className="space-y-5 text-[color:var(--app-ink)]">
-      <form className="flex items-end gap-3" onSubmit={(e) => { e.preventDefault(); if (/^\d{4}-\d{2}-\d{2}$/.test(date)) { setShown(date); setOpen("self"); } }}>
-        <label className="block flex-1">
-          <span className="block text-[11px] tracking-[0.19em] text-[color:var(--app-ink)]/55 uppercase">{tm("date")}</span>
+      <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); if (/^\d{4}-\d{2}-\d{2}$/.test(date)) { setShown(date); set(sideOf(e)); setOpen("self"); } }}>
+        <label className="block">
+          <span className="block text-[16px] text-[color:var(--app-ink)]/75">{tm("date")}</span>
           <input type="date" required min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} className="mt-1 h-12 w-full rounded-xl border border-white/15 bg-black/25 px-3 text-base outline-none focus:border-[color:var(--app-gold)]" />
         </label>
-        <button type="submit" className="h-12 rounded-xl bg-[linear-gradient(135deg,var(--app-btn1),var(--app-btn2))] px-5 text-[11px] font-medium tracking-[0.16em] text-[#1A0410] uppercase">{tm("calculate")}</button>
+        <SideButtons about="matrix" app />
       </form>
 
       {m && (
         <>
+          <SideSwitch app className="py-2" />
           <div key={shown} className="animate-[hov-app-in_.6s_backwards] rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.65))] p-5">
             <div className="flex items-center justify-between">
               <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("mapKicker")}</p>
@@ -169,10 +166,9 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
                               <ArcanumCard a={a} lang={lang} className="w-[5.2rem]" sizes="90px" />
                               <div>
                                 <p className="text-[11px] tracking-[0.13em] text-[color:var(--app-gold)] uppercase">{y}</p>
-                                <p className="mt-1 font-display text-2xl leading-none">{a.numeral} · {a.title[lang]}</p>
-                                <p className="mt-3 font-display text-lg leading-snug">{a.style[lang]}</p>
-                                <p className="mt-2 flex flex-wrap gap-1.5">{a.keywords[lang].slice(0, 4).map((w) => <span key={w} className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] tracking-[0.08em] uppercase">{w}</span>)}</p>
+                                <p className="mt-1 font-display text-2xl leading-none">{a.numeral} · {name(a.n)}</p>
                               </div>
+                              <PointText n={a.n} k="year" app className="col-span-2" />
                             </div>
                           );
                         })
@@ -187,7 +183,7 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
               );
             })}
           </ol>
-          {sheet && <SheetBand about="matrix" who={who} {...sheet} fold className="mt-8" />}
+          {cur && <SheetBand key={side} about="matrix" couture={couture} who={who} {...rest} cfg={cur} below={couture ? undefined : rest.below} onFlip={wear && wearCfg ? () => set(couture ? "classic" : "couture") : undefined} fold className="mt-8" />}
           {all && !sheet && (
             <DeepReading
               key={shown}

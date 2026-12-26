@@ -983,7 +983,8 @@
       "style": "Il mio stile",
       "colours": "I miei colori",
       "privacy": "La mia privacy",
-      "tarot": "Letture dei tarocchi"
+      "tarot": "Letture dei tarocchi",
+      "matrix": "Matrice e numeri"
     },
     "planets": {
       "sun": "Sole",
@@ -1403,7 +1404,7 @@
       },
       "personal": {
         "title": "Scopo personale (20–40)",
-        "text": "Trovare il tuo stile, quello davvero tuo."
+        "text": "Trovare la tua strada, quella davvero tua."
       },
       "male": {
         "title": "Linea maschile",
@@ -1461,7 +1462,7 @@
     "kicker": "L'Oracolo · 22 arcani",
     "title1": "La tua Matrice",
     "title2": "del destino",
-    "lead": "La tua data di nascita letta come 22 arcani su un ottagramma. Ogni punto è una carta dei nostri Tarocchi di Venere, e ogni carta è un modo di vestire.",
+    "lead": "La tua data di nascita letta come 22 arcani su un ottagramma: carattere, doni, amore, soldi, famiglia. Se vuoi, gli stessi arcani parlano anche del tuo stile.",
     "date": "Data di nascita",
     "calculate": "Leggi la mia matrice",
     "shadow": "Ombra",
@@ -1473,47 +1474,58 @@
     "points": {
       "core": {
         "title": "Centro",
-        "text": "Il cuore della matrice: la tua zona di comfort e la tua firma di stile naturale, l'energia a cui torni quando ti vesti solo per te."
+        "text": "Il cuore della Matrice: chi sei quando nessuno ti chiede niente, e l'energia a cui torni per riprendere fiato.",
+        "wear": "Il cuore della matrice: la tua zona di comfort e la tua firma di stile naturale, l'energia a cui torni quando ti vesti solo per te."
       },
       "personality": {
         "title": "Personalità",
-        "text": "Il giorno di nascita: come ti presenti, la prima impressione che danno i tuoi abiti prima che tu parli."
+        "text": "Il giorno di nascita: come ti vedono gli altri al primo incontro e come agisci ogni giorno.",
+        "wear": "Il giorno di nascita: come ti presenti, la prima impressione che danno i tuoi abiti prima che tu parli."
       },
       "talent": {
         "title": "Talento",
-        "text": "Il mese: il tuo dono, l'istinto creativo che si vede nel modo in cui componi un look."
+        "text": "Il mese di nascita: quello che ti riesce facile, anche quando non te ne accorgi.",
+        "wear": "Il mese: il tuo dono, l'istinto creativo che si vede nel modo in cui componi un look."
       },
       "material": {
         "title": "Materia",
-        "text": "L'anno: il tuo rapporto con il denaro, la qualità e i capi in cui investi."
+        "text": "L'anno di nascita: il tuo rapporto con le cose concrete, il lavoro, la sicurezza, quello che costruisci.",
+        "wear": "L'anno: il tuo rapporto con il denaro, la qualità e i capi in cui investi."
       },
       "karmic": {
         "title": "Coda karmica",
-        "text": "La lezione che porti: abitudini nel vestire ereditate dal passato che chiedono di essere lasciate o trasformate."
+        "text": "La lezione che torna nella vita finché non la riconosci.",
+        "wear": "La lezione che porti: abitudini nel vestire ereditate dal passato che chiedono di essere lasciate o trasformate."
       },
       "love": {
         "title": "Linea dell'amore",
-        "text": "Come attrai e come ami; i codici della seduzione nel tuo guardaroba."
+        "text": "Come ami, che cosa cerchi nell'altra persona e che cosa ti fa chiudere.",
+        "wear": "Come attrai e come ami; i codici della seduzione nel tuo guardaroba."
       },
       "money": {
         "title": "Linea del denaro",
-        "text": "Dove scorre l'abbondanza: il lavoro, lo stile e le scelte che ti portano prosperità."
+        "text": "Da dove ti arrivano i soldi e dove se ne vanno.",
+        "wear": "Dove scorre l'abbondanza: il lavoro, lo stile e le scelte che ti portano prosperità."
       },
       "fatherAncestry": {
         "title": "Linea paterna",
-        "text": "Forze e schemi ereditati dal lato di tuo padre."
+        "text": "Forze e schemi ereditati dal lato di tuo padre.",
+        "wear": "Quello che arriva dal lato di tuo padre: tessuti, tagli e abitudini visti da piccoli."
       },
       "motherAncestry": {
         "title": "Linea materna",
-        "text": "Forze e schemi ereditati dal lato di tua madre: spesso le tue prime lezioni di bellezza."
+        "text": "Forze e schemi ereditati dal lato di tua madre.",
+        "wear": "Forze e schemi ereditati dal lato di tua madre: spesso le tue prime lezioni di bellezza."
       },
       "fatherKarma": {
         "title": "Karma paterno",
-        "text": "Ciò che la linea paterna ti chiede di completare."
+        "text": "Ciò che la linea paterna ti chiede di completare.",
+        "wear": "Un modo di vestirsi della linea paterna che puoi lasciare andare."
       },
       "motherKarma": {
         "title": "Karma materno",
-        "text": "Ciò che la linea materna ti chiede di guarire."
+        "text": "Ciò che la linea materna ti chiede di guarire.",
+        "wear": "Un modo di vestirsi della linea materna che puoi trasformare in qualcosa di tuo."
       }
     },
     "about": {
@@ -1523,7 +1535,7 @@
       },
       "cards": {
         "title": "I nostri Tarocchi di Venere",
-        "text": "I 22 Arcani Maggiori ridisegnati da House of Venus come figurini di moda. Ogni carta ha uno stile, un'ombra e una palette, così ogni punto della matrice diventa un modo di vestire."
+        "text": "I 22 Arcani Maggiori ridisegnati da House of Venus. Ogni arcano ha due letture: una per la vita e una per la moda. Scegli tu quale aprire, si calcolano sempre tutte e due."
       },
       "deep": {
         "title": "La lettura approfondita",
@@ -1531,11 +1543,11 @@
       }
     },
     "linesKicker": "Le sette linee",
-    "linesTitle": "Sette linee del destino, un solo guardaroba",
-    "linesLead": "La matrice legge la data di nascita come sette linee: cosa sei qui per imparare, padroneggiare, donare. Ognuna ha la sua chiave di stile.",
+    "linesTitle": "Le sette linee del destino",
+    "linesLead": "La Matrice legge la data di nascita come sette linee: che cosa sei qui per imparare, padroneggiare, donare.",
     "linesCta": "Ordina la lettura completa della matrice",
     "linesNote": "I tuoi arcani personali per ogni linea, scritti da House of Venus e consegnati nel tuo account.",
-    "pairCta": "Due date, un guardaroba",
+    "pairCta": "La Matrice per due",
     "ribbon": {
       "open": "Apri",
       "prev": "Carta precedente",
@@ -1555,7 +1567,7 @@
       "title": "La tua Matrice in otto capitoli",
       "lead": "Il diagramma è la mappa; queste sono le pagine. Chi sei, i tuoi talenti e il tuo anno sono aperti a tutti. Amore, denaro, la coda karmica, le linee di famiglia e i sette scopi appartengono alla lettura scritta.",
       "lockedTitle": "Questo capitolo fa parte della lettura scritta",
-      "lockedText": "House of Venus legge per te i capitoli chiusi: ogni punto con il suo arcano, la sua ombra e ciò che ti chiede di indossare. Puoi aprirli anche nella HOV APP con i Venus Point o con Premium.",
+      "lockedText": "House of Venus legge per te i capitoli chiusi: ogni punto con il suo arcano, la sua ombra e ciò che ti chiede. Puoi aprirli anche nella HOV APP con i Venus Point o con Premium.",
       "reading": "Ordina la lettura",
       "app": "Apri nella HOV APP"
     },
@@ -1625,7 +1637,7 @@
     "kicker": "L'Oracolo · Numeri",
     "title1": "I numeri",
     "title2": "di Venere",
-    "lead": "La tua data di nascita e il tuo nome, ridotti ai numeri che danno forma a come ami, scegli e ti vesti. Il sei appartiene a Venere: leggiamo quanto le sei vicina.",
+    "lead": "La tua data di nascita e il tuo nome, ridotti ai numeri che danno forma a come ami, scegli e lavori. Il sei appartiene a Venere: leggiamo quanto le sei vicina.",
     "date": "Data di nascita",
     "name": "Nome completo di nascita",
     "namePlaceholder": "Facoltativo, per i numeri del nome",
@@ -1660,10 +1672,10 @@
     "venusKicker": "La tua distanza dal sei di Venere",
     "venusText": "Nella numerologia classica il sei è governato da Venere: amore, bellezza, armonia. Più il tuo numero del destino è vicino al sei sul cerchio dei nove, più Venere parla in modo naturale attraverso le tue scelte.",
     "resonance": {
-      "1": "Venere è una voce che impari ad ascoltare: il tuo stile nasce dal contrasto.",
+      "1": "Venere è una voce che impari ad ascoltare: a insegnartela sono i contrasti.",
       "2": "Venere appare quando la scegli: la bellezza come decisione.",
       "3": "Venere cammina accanto a te: equilibrio tra istinto e gusto.",
-      "4": "Venere è vicina: l'armonia arriva facile nel tuo guardaroba.",
+      "4": "Venere è vicina: l'armonia ti riesce facile, nelle persone e nelle cose.",
       "5": "Venere è a casa: ti governa il suo numero."
     },
     "deepTitle": "La lettura numerologica interpreta tutti i tuoi numeri, quelli del nome e i tuoi prossimi anni, incrociati con la tua Venere.",
@@ -1702,7 +1714,8 @@
     "salon": "Salon · community",
     "passports": "Passaporti di Venere",
     "reports": "I miei report",
-    "tarot": "Le mie letture dei tarocchi"
+    "tarot": "Le mie letture dei tarocchi",
+    "myMatrix": "La mia Matrice e i miei numeri"
   },
   "Roles": {
     "customer": "Venus User",
@@ -2579,8 +2592,8 @@
   },
   "MatrixCompat": {
     "kicker": "Matrice per due",
-    "title": "Due date, un solo guardaroba",
-    "lead": "Inserisci due date di nascita: l'arcano centrale di ciascuna persona e quello che condividete. La carta della coppia dice cosa costruite insieme, in amore, nel denaro, nello stile.",
+    "title": "Due date, una Matrice",
+    "lead": "Inserisci due date di nascita: l'arcano centrale di ciascuna persona e quello che condividete. La carta della coppia dice che cosa costruite insieme, in amore e nel denaro.",
     "you": "Tu",
     "them": "L'altra persona",
     "pair": "Insieme",
@@ -2588,7 +2601,9 @@
     "pairLine": "La coppia",
     "loveLine": "Amore",
     "moneyLine": "Denaro",
-    "more": "La lettura completa per due"
+    "more": "La lettura completa per due",
+    "titleWear": "Due date, un solo guardaroba",
+    "leadWear": "Inserisci due date di nascita: l'arcano centrale di ciascuna persona e quello che condividete. La carta della coppia dice cosa costruite insieme, in amore, nel denaro, nello stile."
   },
   "NumerologyMore": {
     "dayKicker": "Numero del giorno",
@@ -3214,7 +3229,7 @@
   "YearArcanum": {
     "kicker": "Previsione della Matrice",
     "title": "La carta del tuo anno",
-    "lead": "Giorno e mese di nascita più l'anno: l'arcano che colora ogni anno da compleanno a compleanno, e cosa chiede al guardaroba.",
+    "lead": "Giorno e mese di nascita più l'anno: l'arcano che colora ogni anno, da compleanno a compleanno, e che cosa ti chiede.",
     "date": "Data di nascita",
     "empty": "Inserisci una data di nascita per vedere quest'anno e il prossimo."
   },
@@ -7090,6 +7105,10 @@
         "my-tarot": {
           "t": "Le mie letture dei tarocchi",
           "s": "Le stese fatte, da rileggere e stampare"
+        },
+        "my-matrix": {
+          "t": "La mia Matrice e i miei numeri",
+          "s": "Per la vita e per la moda, dalla tua data"
         }
       }
     },
@@ -14127,8 +14146,8 @@
     "err": "Invio non riuscito. Riprova."
   },
   "MatrixFull": {
-    "full": "Completa",
-    "classic": "Classica",
+    "full": "Disco",
+    "classic": "Linee",
     "look": "Aspetto della matrice",
     "health": "Carta della salute",
     "hint": "Tocca un cerchio per il suo significato, o un numero sul bordo per vedere a che età corrisponde.",
@@ -16250,7 +16269,6 @@
     "none": "Le due versioni hanno le stesse cifre.",
     "empty": "Scrivi le due versioni e la bilancia si muove.",
     "root": "I numeri del nome di nascita restano per tutta la vita: sono le fondamenta. Quelli del nome che usi sono il vestito che porti sopra.",
-    "wear": "Oggi il tuo nome chiede questo stile:",
     "fit": {
       "same": "I due nomi pesano uguale.",
       "friends": "Il nome nuovo aiuta quello vecchio.",
@@ -25023,5 +25041,61 @@
     "emptyText": "Quando finisci una lettura nella sala dei tarocchi, la stesa si salva qui da sola con le carte e i testi.",
     "auto": "Salva da sole le nuove letture",
     "autoText": "Se lo spegni, sotto ogni lettura trovi il pulsante per tenere solo quelle che vuoi."
+  },
+  "Side": {
+    "matrix": {
+      "classicBtn": "Calcola la Matrice classica",
+      "coutureBtn": "Calcola la Matrice per la moda"
+    },
+    "number": {
+      "classicBtn": "Calcola la numerologia classica",
+      "coutureBtn": "Calcola la numerologia per la moda"
+    },
+    "classic": "Per la vita",
+    "couture": "Per la moda",
+    "which": "Quale lettura vedi",
+    "both": "Si calcolano insieme: passi dall'una all'altra quando vuoi.",
+    "bothKept": "Si calcolano insieme e restano tutte e due nel tuo profilo astrale.",
+    "part": {
+      "plus": "Luce",
+      "minus": "Ombra",
+      "aff": "Una frase per te",
+      "wa": "Che cosa cerca",
+      "fe": "Che cosa teme",
+      "ro": "Al lavoro",
+      "pa": "Il tuo passo",
+      "kn": "Il nodo",
+      "un": "Come si scioglie",
+      "li": "Chi cerchi",
+      "lo": "Che cosa ti chiude",
+      "ld": "Un gesto",
+      "mi": "Come arrivano",
+      "mo": "Dove se ne vanno",
+      "md": "Un passo",
+      "pd": "Un passo",
+      "q": "Una domanda",
+      "is": "Chi è",
+      "gift": "Il dono",
+      "lesson": "La lezione",
+      "purpose": "Lo scopo",
+      "year": "Quando è il suo anno",
+      "cut": "Il taglio",
+      "detail": "Il dettaglio",
+      "letgo": "Da lasciare andare",
+      "crystal": "La pietra",
+      "shade": "La trappola",
+      "style": "Lo stile"
+    },
+    "wait": "Leggo l'arcano…",
+    "mine": {
+      "title": "La mia Matrice e i miei numeri",
+      "lead": "Tutte e due le letture, per la vita e per la moda, calcolate dalla data del tuo profilo astrale.",
+      "matrix": "Matrice del destino",
+      "number": "Numerologia",
+      "none": "Manca la data di nascita",
+      "noneText": "Aggiungila al profilo astrale: da lì si calcolano subito la Matrice e i numeri, per la vita e per la moda.",
+      "noneBtn": "Scrivi la data di nascita",
+      "full": "Apri la pagina intera"
+    }
   }
 }

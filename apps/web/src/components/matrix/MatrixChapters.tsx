@@ -8,6 +8,7 @@ import { yearArcanum, type Matrix, type MatrixPointKey } from "@/lib/numerology"
 import { pickLang } from "@/lib/tarot";
 import { ArcanumCard } from "./ArcanumCard";
 import { useOracle } from "./OracleProvider";
+import { PointText, useArcName, useSide } from "./Side";
 
 type Chapter = { key: string; icon: IconName; points: MatrixPointKey[]; free?: boolean; year?: boolean };
 /** The same book as in the HOV app: three chapters open to everyone, the rest belongs to the written reading. */
@@ -29,7 +30,7 @@ export function MatrixChapters({ date, m, unlockAll, onSelect }: { date: string;
   const tc = useTranslations("HovApp.matrix");
   const tr = useTranslations("Readings");
   const lang = pickLang(useLocale());
-  const { arcanum } = useOracle();
+  const { arcanum } = useOracle(), name = useArcName(), { side } = useSide();
   const [open, setOpen] = useState<string | null>("self");
   const [year, setYear] = useState(2026);
   useEffect(() => setYear(new Date().getFullYear()), []);
@@ -71,7 +72,7 @@ export function MatrixChapters({ date, m, unlockAll, onSelect }: { date: string;
                   ) : (
                     <ul className="grid gap-6 md:grid-cols-2">
                       {(c.year ? [year, year + 1].map((y) => ({ id: String(y), label: String(y), text: "", n: yearArcanum(date, y), k: null as MatrixPointKey | null }))
-                        : c.points.map((k) => ({ id: k, label: PURPOSE.has(k) ? tr(`purposes.${k}.title`) : t(`points.${k}.title`), text: PURPOSE.has(k) ? tr(`purposes.${k}.text`) : t(`points.${k}.text`), n: m[k], k: PURPOSE.has(k) ? null : k }))
+                        : c.points.map((k) => ({ id: k, label: PURPOSE.has(k) ? tr(`purposes.${k}.title`) : t(`points.${k}.title`), text: PURPOSE.has(k) ? tr(`purposes.${k}.text`) : t(side === "couture" ? `points.${k}.wear` : `points.${k}.text`), n: m[k], k: PURPOSE.has(k) ? null : k }))
                       ).map((p) => {
                         const a = arcanum(p.n);
                         return (
@@ -79,15 +80,10 @@ export function MatrixChapters({ date, m, unlockAll, onSelect }: { date: string;
                             <button type="button" disabled={!p.k || !onSelect} onClick={() => p.k && onSelect?.(p.k)} className="self-start text-left disabled:cursor-default" aria-label={p.label}><ArcanumCard a={a} lang={lang} className="w-24" sizes="100px" /></button>
                             <div className="min-w-0">
                               <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{p.label}</p>
-                              <p className="mt-1 font-display text-2xl leading-none">{a.numeral} · {a.title[lang]}</p>
+                              <p className="mt-1 font-display text-2xl leading-none">{a.numeral} · {name(p.n)}</p>
                               {p.text && <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>}
-                              <p className="mt-3 font-display text-lg leading-snug">{a.style[lang]}</p>
-                              <p className="mt-2 text-xs text-muted"><span className="tracking-[0.2em] uppercase">{t("shadow")}</span> · {a.shadow[lang]}</p>
-                              <p className="mt-3 flex flex-wrap items-center gap-1.5">
-                                {a.palette.map((col) => <span key={col} className="h-5 w-5 rounded-full ring-1 ring-hairline" style={{ background: col }} />)}
-                                {a.keywords[lang].slice(0, 3).map((w) => <span key={w} className="border border-hairline px-2 py-0.5 text-[11px] tracking-[0.08em] uppercase">{w}</span>)}
-                              </p>
                             </div>
+                            <PointText n={p.n} k={c.year ? "year" : (p.id as MatrixPointKey)} className="col-span-2" />
                           </li>
                         );
                       })}
