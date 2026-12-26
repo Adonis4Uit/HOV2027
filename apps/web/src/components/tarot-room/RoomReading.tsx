@@ -19,31 +19,25 @@ import { GrowNext, MoonNote } from "./RoomExtras";
 import { CardOpen } from "@/components/tarot/CardSigns";
 import { Board } from "./RoomTable";
 import { TarotPdfButton } from "./TarotPdfButton";
+import { DatedSteps } from "./DatedSteps";
+import { type Layer, LayerBar, LayerNext, SymbolsLayer, useLayers } from "./Layers";
 
 const H = "font-display text-[clamp(1.8rem,4.4vw,2.7rem)] leading-[1.05] text-balance";
 const P = "text-[17.5px] leading-[1.7] text-[#F3E9DD]/90";
 
 /** The finished reading: the table stays beside the text, and the card being read lights up. */
-export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below, outs, deck, at: made, note, home, canClear, onClear, under, onUnder, asks, onAsk }: { /** One more card (N88): explain the i-th, turn the last of the deck, open a new place. */ canClear: (i: number) => boolean; onClear: (i: number) => void; under: boolean; onUnder: () => void; asks?: string[]; onAsk: (k: string) => void; room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode; /** The paid readings already written for these cards: they go into the PDF. */ outs?: DeepOuts; deck?: string; /** A reading opened from the account: when it was made, what she wrote under it. */ at?: string; note?: string; /** «Kept in your account». */ home?: React.ReactNode }) {
-  const dl = useDelicate(q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", rank = useFeature("cardRanking"), count = (k: "saved" | "piece") => { if (rank) cardHits(k, room, drawn.map((c) => c.n)); }, refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(false), n = r.cards.length;
+export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below, outs, deck, deckSlug, at: made, note, home, canClear, onClear, under, onUnder, asks, onAsk }: { /** One more card (N88): explain the i-th, turn the last of the deck, open a new place. */ canClear: (i: number) => boolean; onClear: (i: number) => void; under: boolean; onUnder: () => void; asks?: string[]; onAsk: (k: string) => void; room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode; /** The paid readings already written for these cards: they go into the PDF. */ outs?: DeepOuts; deck?: string; /** Whose signs are read in the last layer. */ deckSlug?: string; /** A reading opened from the account: when it was made, what she wrote under it. */ at?: string; note?: string; /** «Kept in your account». */ home?: React.ReactNode }) {
+  const dl = useDelicate(q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", rank = useFeature("cardRanking"), count = (k: "saved" | "piece") => { if (rank) cardHits(k, room, drawn.map((c) => c.n)); }, refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(r.wearFirst), signsOn = useFeature("cardSymbols"), [lay, setLay] = useLayers(cfg.layers, !!made), n = r.cards.length;
   useEffect(() => {
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }, { rootMargin: "-35% 0px -50% 0px" });
     refs.current.forEach((e) => e && io.observe(e));
     return () => io.disconnect();
-  }, [r]);
+  }, [r, lay]);
   const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
   const jump = r.extra.find((e) => e.kind === "jump"), deep = r.extra.find((e) => e.kind === "under"), clearOf = (i: number) => r.extra.filter((e) => e.kind === "clear" && e.of === i), pic = (c: { img: string; rev?: boolean }, w: string, sizes: string) => <span className={cn("relative block shrink-0 self-start overflow-hidden rounded-[8px] bg-[#F3EEE6] shadow-[0_16px_34px_-18px_rgba(0,0,0,.85)]", w, c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt="" sizes={sizes} fit={contain ? "contain" : "cover"} /></span>;
   const swatches = (p: string[], big?: boolean) => <span className="flex flex-wrap gap-2">{p.map((c) => <span key={c} className={cn("rounded-full ring-1 ring-white/25", big ? "h-11 w-11" : "h-7 w-7")} style={{ background: c }} />)}</span>;
-  return (
-    <div className="mx-auto w-full max-w-[1280px] px-5 pt-8 pb-28 sm:px-8 lg:pt-14">
-      <header className="max-w-3xl">
-        <p className="text-[16px] text-[#E3C98F]">{r.spread.name}{!couture && r.topic !== "general" ? ` · ${t(`topics.${r.topic}`)}` : ""}</p>
-        <h2 className="mt-2 font-display text-[clamp(2.2rem,6vw,3.9rem)] leading-[1.02] text-balance">{q || t(`${room}.done`)}</h2>
-        {dl.kind && <DelicateNote kind={dl.kind} dark className="mt-6" />}
-        <p className="mt-5 text-[19px] leading-relaxed text-white/90">{r.open}</p>
-        {r.answer && <p className="mt-6 border-l-2 border-[#C9A46A] pl-5 font-display text-[clamp(1.4rem,3.6vw,1.9rem)] leading-snug">{r.answer.text}</p>}
-        {r.whole.length > 0 && n > 1 && <button type="button" onClick={() => document.getElementById("whole")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="mt-6 inline-flex min-h-12 items-center gap-2.5 text-[17px] underline decoration-[#C9A46A] underline-offset-[7px] hover:text-[#F0D9A4]">{t("whole.go")}<Icon name="arrow" className="h-4 w-4 rotate-90" /></button>}
-      </header>
+  const story = r.whole.length > 0 || r.crossings.length > 0 || r.pairs.length > 0 || !!r.synthesis, has: Layer[] = [1, ...(story ? [2 as const] : []), 3, ...(signsOn ? [4 as const] : [])], see = (k: Layer) => lay === 0 || lay >= k;
+  const cards = <>
       {(jump || r.me) && (
         <div className={cn("mt-10 grid gap-8 border-y border-white/15 py-8 lg:gap-14", jump && r.me && "lg:grid-cols-2")}>
           {jump && <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-5 sm:grid-cols-[116px_minmax(0,1fr)] sm:gap-7">{pic(jump, "w-full", "116px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{jump.pos}</p><h3 className="mt-1 font-display text-[1.7rem] leading-tight">{jump.name}{jump.rev && <>{" "}<span className="inline-block text-[0.62em] text-white/70">{t("reversed")}</span></>}</h3><p className="mt-3 text-[17px] leading-relaxed text-white/90">{jump.say}</p><p className="mt-2 text-[16.5px] leading-relaxed text-white/80 lg:max-w-3xl">{couture ? jump.style : jump.text}</p></div></div>}
@@ -96,7 +90,8 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
         <section className="mt-16 flex flex-wrap items-center gap-7 rounded-[24px] border border-white/20 p-6 sm:flex-nowrap sm:p-9"><button type="button" onClick={onUnder} aria-label={t("x.underTurn")} className="relative block w-[84px] shrink-0 transition-transform hover:-translate-y-1" style={{ aspectRatio: ratio }}>{[3, 2, 1, 0].map((k) => <span key={k} className="absolute inset-0" style={{ transform: `translate(${k * 1.6}px, ${k * 2.2}px)` }}><CardBack src={back} /></span>)}</button><div className="min-w-0 basis-60 grow"><h3 className="font-display text-[clamp(1.6rem,4vw,2.3rem)] leading-tight">{t("x.under")}</h3><p className="mt-1.5 max-w-xl text-[17px] leading-relaxed text-white/80">{t("x.underText")}</p></div><button type="button" onClick={onUnder} className={cn(ROOM_BTN, "w-full sm:w-auto sm:shrink-0")}>{t("x.underTurn")}</button></section>
       ) : null}
       {spread.letgo && r.cards[2] && <MoonNote card={r.cards[2]} ratio={ratio} contain={contain} />}
-
+  </>;
+  const together = <>
       {((cfg.cross && r.crossings.length > 0) || (cfg.pairs && r.pairs.length > 0) || (cfg.synthesis && r.synthesis)) && (
         <section className="mt-20 grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-16">
           <div className="min-w-0">
@@ -117,17 +112,72 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
           )}
         </section>
       )}
+  </>;
+  const whole = <>
+      {r.whole.length > 0 && (
+        <section id="whole" className="mt-16 scroll-mt-6 rounded-[28px] bg-[#FBF5EA] px-5 py-10 text-[#2A1A20] [color-scheme:light] sm:px-10 sm:py-14 lg:px-14">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <div className="max-w-2xl"><h2 className="font-display text-[clamp(2.1rem,5.4vw,3.4rem)] leading-[1.02] text-balance">{t("whole.title")}</h2><p className="mt-4 text-[17.5px] leading-relaxed text-[#2A1A20]/80">{t(lay ? "layers.tale" : "whole.lead")}</p></div>
+            <span aria-hidden className="flex">{r.cards.slice(0, 7).map((c, i) => <span key={i} className={cn("relative block w-12 overflow-hidden rounded-[5px] shadow-[0_8px_18px_-8px_rgba(0,0,0,.6)] sm:w-14", i > 0 && "-ml-4", c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt="" sizes="56px" fit={contain ? "contain" : "cover"} /></span>)}</span>
+          </div>
+          <div className="mt-10">{r.whole.map((c) => (
+            <div key={c.k} className="grid gap-x-12 gap-y-3 border-t border-[#2A1A20]/15 py-7 lg:grid-cols-[minmax(0,3fr)_minmax(0,8fr)]">
+              <h3 className="font-display text-[clamp(1.5rem,3.8vw,1.95rem)] leading-tight text-balance text-[#7A2A48]">{c.title}</h3>
+              <div className="space-y-3.5">{c.text.map((x, i) => <p key={i} className="text-[17.5px] leading-[1.72]">{x}</p>)}</div>
+            </div>
+          ))}</div>
+        </section>
+      )}
+  </>;
+  const style = <>
+      {cfg.bridge && (
+        <section className="mt-20 rounded-[26px] border border-[#C9A46A]/45 bg-[linear-gradient(140deg,rgba(201,164,106,.16),rgba(0,0,0,.2))] p-6 sm:p-10">
+          <h2 className={H}>{t(r.wearFirst ? "wear.title" : couture ? "toLife" : "toStyle")}</h2>
+          <p className={cn(P, "mt-4 max-w-2xl")}>{t(r.wearFirst ? "wear.text" : couture ? "toLifeText" : "toStyleText")}</p>
+          {!bridge ? <button type="button" onClick={() => setBridge(true)} className={cn(ROOM_BTN, "mt-7")}>{t(couture ? "toLifeBtn" : "toStyleBtn")}</button> : (
+            <div className="hov-rise mt-8">
+              {!couture && <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-4">{swatches(r.look.palette, true)}<span className="text-[17px] text-white/85">{r.look.fabrics.join("; ")}</span></div>}
+              <ul className="divide-y divide-white/15 border-y border-white/15">{r.cards.map((c, i) => <li key={i} className="grid gap-1.5 py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8"><p className="text-[16px] text-[#E3C98F]">{c.pos}<span className="block font-display text-[1.3rem] leading-tight text-[#F3E9DD]">{c.name}</span></p><p className={P}>{couture ? c.text : c.style}</p></li>)}</ul>
+              {!couture && <><p className={cn(P, "mt-6")}><span className="text-[#E3C98F]">{t("shadow")}:</span> {r.look.avoid}</p><Shop sign={r.look.sign} signs={signs} app={app} hit={() => count("piece")} /></>}
+            </div>
+          )}
+        </section>
+      )}
 
+  </>;
+  return (
+    <div className="mx-auto w-full max-w-[1280px] px-5 pt-8 pb-28 sm:px-8 lg:pt-14">
+      <header className="max-w-3xl">
+        <p className="text-[16px] text-[#E3C98F]">{r.spread.name}{!couture && r.topic !== "general" ? ` · ${t(`topics.${r.topic}`)}` : ""}</p>
+        <h2 className="mt-2 font-display text-[clamp(2.2rem,6vw,3.9rem)] leading-[1.02] text-balance">{q || t(`${room}.done`)}</h2>
+        {dl.kind && <DelicateNote kind={dl.kind} dark className="mt-6" />}
+        <p className="mt-5 text-[19px] leading-relaxed text-white/90">{lay ? r.spread.name && t("layers.lead") : r.open}</p>
+        {r.answer && <p className="mt-6 border-l-2 border-[#C9A46A] pl-5 font-display text-[clamp(1.4rem,3.6vw,1.9rem)] leading-snug">{r.answer.text}</p>}
+        {lay === 0 && r.whole.length > 0 && n > 1 && <button type="button" onClick={() => document.getElementById("whole")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="mt-6 inline-flex min-h-12 items-center gap-2.5 text-[17px] underline decoration-[#C9A46A] underline-offset-[7px] hover:text-[#F0D9A4]">{t("whole.go")}<Icon name="arrow" className="h-4 w-4 rotate-90" /></button>}
+      </header>
+      {cfg.layers && <LayerBar at={lay} set={setLay} has={has} />}
+      {lay > 0 && r.short && (
+        <section id="layer-1" className={cn("mt-10 grid scroll-mt-6 grid-cols-[104px_minmax(0,1fr)] items-center gap-6 border-white/15 pt-9 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-12", lay === 1 && !r.wearFirst ? "border-t" : "border-y pb-9")}>
+          <span className={cn("relative block w-full overflow-hidden rounded-[10px] bg-[#F3EEE6] shadow-[0_24px_50px_-22px_rgba(0,0,0,.9)]", r.cards[r.short.i]?.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={r.cards[r.short.i]!.img} alt="" sizes="(min-width: 640px) 170px, 104px" fit={contain ? "contain" : "cover"} /></span>
+          <p className="max-w-3xl font-display text-[clamp(1.5rem,4.4vw,2.7rem)] leading-[1.18] text-balance">{r.short.text}</p>
+        </section>
+      )}
+      {r.wearFirst && style}
+      {lay === 0 ? <>{cards}{together}</> : <>{lay >= 2 && story && <div id="layer-2" className="scroll-mt-6">{whole}{together}</div>}{lay >= 3 && <div id="layer-3" className="scroll-mt-6">{cards}</div>}</>}
+      {see(3) && <>
       {r.more && (
         <section className="mt-20 max-w-3xl">
           <h2 className={H}>{r.more.title}</h2>
           <div className="mt-6 space-y-7">{r.more.rows.map((m) => <div key={m.title + m.text}>{m.title && <h3 className="font-display text-[1.5rem] leading-tight text-[#E3C98F]">{m.title}</h3>}<p className={cn(P, "mt-2")}>{m.text}</p></div>)}</div>
         </section>
       )}
+      </>}
+      {cfg.layers && signsOn && see(4) && <SymbolsLayer drawn={drawn} r={r} deck={deckSlug} ratio={ratio} contain={contain} />}
+      <LayerNext at={lay} set={setLay} has={has} />
       {cfg.steps && !couture && r.steps.length > 0 && (
-        <section className="mt-20 max-w-3xl">
+        <section className={cn("mt-20", !cfg.dates && "max-w-3xl")}>
           <h2 className={H}>{t("steps")}</h2>
-          <ul className="mt-6 space-y-4">{r.steps.map((s) => <li key={s} className={cn(P, "flex gap-4")}><Icon name="check" className="mt-1.5 h-4.5 w-4.5 shrink-0 text-[#C9A46A]" />{s}</li>)}</ul>
+          {cfg.dates ? <DatedSteps steps={r.steps} title={q || r.spread.name} app={app} /> : <ul className="mt-6 space-y-4">{r.steps.map((s) => <li key={s} className={cn(P, "flex gap-4")}><Icon name="check" className="mt-1.5 h-4.5 w-4.5 shrink-0 text-[#C9A46A]" />{s}</li>)}</ul>}
         </section>
       )}
       {couture && (
@@ -140,36 +190,9 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
         </section>
       )}
 
-      {r.whole.length > 0 && (
-        <section id="whole" className="mt-20 scroll-mt-6 rounded-[28px] bg-[#FBF5EA] px-5 py-10 text-[#2A1A20] [color-scheme:light] sm:px-10 sm:py-14 lg:px-14">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <div className="max-w-2xl"><h2 className="font-display text-[clamp(2.1rem,5.4vw,3.4rem)] leading-[1.02] text-balance">{t("whole.title")}</h2><p className="mt-4 text-[17.5px] leading-relaxed text-[#2A1A20]/80">{t("whole.lead")}</p></div>
-            <span aria-hidden className="flex">{r.cards.slice(0, 7).map((c, i) => <span key={i} className={cn("relative block w-12 overflow-hidden rounded-[5px] shadow-[0_8px_18px_-8px_rgba(0,0,0,.6)] sm:w-14", i > 0 && "-ml-4", c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt="" sizes="56px" fit={contain ? "contain" : "cover"} /></span>)}</span>
-          </div>
-          <div className="mt-10">{r.whole.map((c) => (
-            <div key={c.k} className="grid gap-x-12 gap-y-3 border-t border-[#2A1A20]/15 py-7 lg:grid-cols-[minmax(0,3fr)_minmax(0,8fr)]">
-              <h3 className="font-display text-[clamp(1.5rem,3.8vw,1.95rem)] leading-tight text-balance text-[#7A2A48]">{c.title}</h3>
-              <div className="space-y-3.5">{c.text.map((x, i) => <p key={i} className="text-[17.5px] leading-[1.72]">{x}</p>)}</div>
-            </div>
-          ))}</div>
-        </section>
-      )}
-
-      {cfg.bridge && (
-        <section className="mt-20 rounded-[26px] border border-[#C9A46A]/45 bg-[linear-gradient(140deg,rgba(201,164,106,.16),rgba(0,0,0,.2))] p-6 sm:p-10">
-          <h2 className={H}>{t(couture ? "toLife" : "toStyle")}</h2>
-          <p className={cn(P, "mt-4 max-w-2xl")}>{t(couture ? "toLifeText" : "toStyleText")}</p>
-          {!bridge ? <button type="button" onClick={() => setBridge(true)} className={cn(ROOM_BTN, "mt-7")}>{t(couture ? "toLifeBtn" : "toStyleBtn")}</button> : (
-            <div className="hov-rise mt-8">
-              {!couture && <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-4">{swatches(r.look.palette, true)}<span className="text-[17px] text-white/85">{r.look.fabrics.join("; ")}</span></div>}
-              <ul className="divide-y divide-white/15 border-y border-white/15">{r.cards.map((c, i) => <li key={i} className="grid gap-1.5 py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8"><p className="text-[16px] text-[#E3C98F]">{c.pos}<span className="block font-display text-[1.3rem] leading-tight text-[#F3E9DD]">{c.name}</span></p><p className={P}>{couture ? c.text : c.style}</p></li>)}</ul>
-              {!couture && <><p className={cn(P, "mt-6")}><span className="text-[#E3C98F]">{t("shadow")}:</span> {r.look.avoid}</p><Shop sign={r.look.sign} signs={signs} app={app} hit={() => count("piece")} /></>}
-            </div>
-          )}
-        </section>
-      )}
-
-      {below}
+      {lay === 0 && whole}
+      {see(3) && !r.wearFirst && style}
+      {see(2) && below}
       {home}
       <KeepReading onKept={() => count("saved")} dark kind={`room.${spread.id}`} question={q || undefined} cards={drawn.map((c) => (c.rev ? { n: c.n, rev: true } : { n: c.n }))} pos={r.cards.map((c) => c.pos)} className="mt-14" />
       <div className="mt-12 flex flex-wrap gap-3">

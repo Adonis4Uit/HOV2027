@@ -31,3 +31,9 @@ export function downloadText(text: string, file: string, type: "txt" | "md" = "t
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
+
+/** Any small file made in the browser (a calendar, a picture). */
+export function saveBlob(blob: Blob, file: string) {
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}

@@ -6,7 +6,7 @@ import { CardImage } from "@/components/matrix/CardImage";
 import { cn } from "@/lib/cn";
 import type { Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
-import { chance, type Drawn, type Face, layout, type Reading, ROOM_BTN, ROOM_GHOST, rustle, shuffle, type Step } from "./kit";
+import { chance, type Drawn, type Face, layout, type Reading, ROOM_BTN, ROOM_GHOST, rustle, shuffle, type Step, packOf } from "./kit";
 
 const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -141,14 +141,14 @@ export function RoomTable({ step, setStep, spread, size, reversed, back, ratio, 
   step: Step; setStep: (s: Step) => void; spread: Spread; size: 22 | 78; reversed: number; back?: string | null; ratio: number; contain: boolean; sound: boolean; cut: boolean;
   drawn: Drawn[]; setDrawn: (d: Drawn[]) => void; reading: Reading | null; failed: boolean; retry: () => void; onRead: () => void;
 }) {
-  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), [order, setOrder] = useState<number[]>(() => { if (step !== "draw" || !drawn.length) return []; const was = new Set([...drawn.map((c) => c.n), ...taken]); return shuffle(Array.from({ length: size }, (_, i) => i + 1).filter((n) => !was.has(n))); }), [gone, setGone] = useState<number[]>([]), [from, setFrom] = useState<({ x: number; y: number } | null)[]>([]), [open, setOpen] = useState<boolean[]>([]), need = spread.pos.length, next = spread.pos[drawn.length];
+  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), [order, setOrder] = useState<number[]>(() => { if (step !== "draw" || !drawn.length) return []; const was = new Set([...drawn.map((c) => c.n), ...taken]); return shuffle(packOf(size, spread.minors).filter((n) => !was.has(n))); }), [gone, setGone] = useState<number[]>([]), [from, setFrom] = useState<({ x: number; y: number } | null)[]>([]), [open, setOpen] = useState<boolean[]>([]), need = spread.pos.length, next = spread.pos[drawn.length];
   const deal = useCallback((pile: number | null) => {
-    const a = Array.from({ length: size }, (_, i) => i + 1).filter((n) => !taken.includes(n));
+    const a = packOf(size, spread.minors).filter((n) => !taken.includes(n));
     for (let k = 0; k < 7; k++) for (let i = a.length - 1; i > 0; i--) { const j = chance(i + 1); [a[i], a[j]] = [a[j]!, a[i]!]; }
     const third = Math.floor(a.length / 3); setOrder(pile === null ? a : [...a.slice(pile * third), ...a.slice(0, pile * third)]);
     setGone([]); setFrom([]); setOpen([]); setDrawn([]); onUnder(null); setStep("draw");
-  }, [size, taken, setDrawn, setStep, onUnder]);
-  const [jumps] = useState(() => chance(100) < jump), leap = () => { const left = Array.from({ length: size }, (_, i) => i + 1).filter((n) => !taken.includes(n)); rustle(sound, 0.2, 0.08); onJump({ n: left[chance(left.length)]!, rev: chance(100) < reversed }); };
+  }, [size, spread.minors, taken, setDrawn, setStep, onUnder]);
+  const [jumps] = useState(() => chance(100) < jump), leap = () => { const left = packOf(size, spread.minors).filter((n) => !taken.includes(n)); rustle(sound, 0.2, 0.08); onJump({ n: left[chance(left.length)]!, rev: chance(100) < reversed }); };
   const take = (i: number, el: HTMLElement) => {
     if (gone.includes(i) || drawn.length >= need) return;
     const b = el.getBoundingClientRect(); rustle(sound, 0.12);

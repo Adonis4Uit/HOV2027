@@ -19,6 +19,9 @@ export const ROOM_GHOST = "inline-flex min-h-12 items-center justify-center gap-
 export const chance = (max: number) => { const lim = Math.floor(4294967296 / max) * max, b = new Uint32Array(1); do crypto.getRandomValues(b); while (b[0]! >= lim); return b[0]! % max; };
 export function shuffle(a: number[]) { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = chance(i + 1); [o[i], o[j]] = [o[j]!, o[i]!]; } return o; }
 
+/** The cards in the deck: 22, 78, or the 56 minor ones (23–78). */
+export const packOf = (size: number, minors?: boolean) => Array.from({ length: minors ? 56 : size }, (_, i) => i + (minors ? 23 : 1));
+
 /** The reading under way, kept only in this tab (sessionStorage, gone when it closes): leave the room or go to sign in, and take it up where it was (D45). */
 export type Kept = { spread: string; topic: Topic; size: 22 | 78; rev: boolean; q: string; drawn: Drawn[]; back?: boolean; way?: Way; me?: number; names?: [string, string]; own?: boolean; clean?: boolean; asks?: string[]; extra?: Extra[]; under?: Drawn | null; /** N91: the deck it was read with, its place in «My tarot readings», the paid texts it has. */ deck?: string; log?: string; deep?: Partial<Record<"deep" | "deeper" | "talk", string>> };
 const KEY = (r: Room) => `hov.room.${r}`;

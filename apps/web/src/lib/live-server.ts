@@ -12,7 +12,7 @@ import { openSpreads } from "./tarot-rooms";
 export async function liveKit(locale: string) {
   const [{ decks }, { tarotRooms }] = await Promise.all([getOracle(), getSettings()]), L = pickLang(locale);
   return {
-    spreads: openSpreads(tarotRooms, "classic").filter((s) => !s.grow && !s.duo && s.pos.length <= 10),
+    spreads: openSpreads(tarotRooms, "classic").filter((s) => !s.grow && !s.minors && !s.duo && s.pos.length <= 10),
     decks: decks.map((d): LiveDeck => ({ slug: d.slug, name: d.name[L] ?? d.slug, back: d.back ?? null, ratio: deckRatio(d), contain: isClassic(d) || isPrinted(d), full: isFull(d) })),
   };
 }

@@ -22683,7 +22683,8 @@
       "deep": "Per andare a fondo",
       "look": "Il tuo stile",
       "occasion": "Per un'occasione",
-      "wardrobe": "Tutto l'armadio"
+      "wardrobe": "Tutto l'armadio",
+      "minor": "Tutti i giorni, solo Arcani Minori"
     },
     "n": "{n, plural, one {# carta} other {# carte}}",
     "start": "Al tavolo",
@@ -22966,6 +22967,57 @@
       "talk": "La conversazione con le carte",
       "note": "La mia nota",
       "day": "Data"
+    },
+    "ask": {
+      "open": "Aiutami a fare la domanda",
+      "title": "Che cosa hai in testa?",
+      "ph": "Scrivi come parleresti a un'amica: il lavoro mi stanca e non so se cercarne un altro.",
+      "note": "Ricevi tre domande, ognuna con la sua stesa. Il testo non viene salvato da nessuna parte.",
+      "noteAi": "Ricevi tre domande, ognuna con la sua stesa. Il testo non viene salvato da nessuna parte. Se chiedi le domande su misura, lo legge un sistema automatico (IA).",
+      "go": "Mostrami le domande",
+      "wait": "Un momento…",
+      "close": "Chiudi",
+      "three": "Scegli quella che suona come te.",
+      "ai": "Scrivimele su misura",
+      "mine": "Tieni le mie parole",
+      "many": "Per oggi le domande su misura sono finite. Le tre qui sopra funzionano sempre.",
+      "bad": "Non ha funzionato. Riprova fra un momento."
+    },
+    "layers": {
+      "label": "Strati della lettura",
+      "n1": "Una frase",
+      "n2": "Il racconto",
+      "n3": "Carta per carta",
+      "n4": "I simboli",
+      "all": "Tutto insieme",
+      "step": "Leggi a strati",
+      "lead": "Prima la cosa più importante. Il resto lo apri quando vuoi.",
+      "go2": "Raccontami di più",
+      "go3": "Vedi carta per carta",
+      "go4": "Guarda nei simboli",
+      "stop": "Puoi anche fermarti qui: la cosa più importante la sai già.",
+      "wait": "Cerco i simboli sulle tue carte…",
+      "none": "I simboli di questo mazzo non sono ancora descritti.",
+      "tale": "Le carte raccontate come una storia sola, sull'argomento che ti interessa."
+    },
+    "dates": {
+      "new": "con la Luna nuova",
+      "full": "con la Luna piena",
+      "day": "Giorno di questo passo",
+      "remind": "Ricordamelo",
+      "set": "Te lo ricordo alle {at}",
+      "ics": "Metti i tre passi nel mio calendario",
+      "hint": "Il promemoria arriva alle 9:00, nelle notifiche del sito e sul telefono, se le hai attive.",
+      "hintApp": "Il promemoria arriva alle 9:00 come notifica.",
+      "guest": "Con un account puoi anche chiedere un promemoria.",
+      "max": "Hai già 12 promemoria: togline uno in Account, Promemoria.",
+      "bad": "Il promemoria non si è salvato. Riprova."
+    },
+    "minorsOnly": "In questa stesa ci sono solo i 56 Arcani Minori.",
+    "minorsNeed": "Le stese di tutti i giorni usano gli Arcani Minori: compaiono con un mazzo completo.",
+    "wear": {
+      "title": "Che cosa mettere oggi",
+      "text": "Le tre carte lette per l'armadio: colori, tessuti e una cosa da ogni carta."
     }
   },
   "Levels": {

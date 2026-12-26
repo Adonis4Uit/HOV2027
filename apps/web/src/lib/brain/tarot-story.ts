@@ -9,7 +9,7 @@ export type Chapter = { k: string; title: string; text: string[] };
 type C = { n: number; rev: boolean; name: string; tone: number; element: string; at: string };
 const fill = (t: string, v: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 
-export function tellWhole(o: { cards: C[]; topic: WholeTopic; lang: Lang; ally: number | null; obstacle: number | null; asked: string | null; time: string; sum: number }): Chapter[] {
+export function tellWhole(o: { cards: C[]; topic: WholeTopic; lang: Lang; ally: number | null; obstacle: number | null; asked: string | null; time: string; sum: number; /** Only the Minor Arcana were in the deck: their number says nothing. */ daily?: boolean }): Chapter[] {
   const { cards: cs, topic, lang: l } = o, n = cs.length, told = new Set<number>(), out: Chapter[] = [];
   const seed = cs.reduce((a, c, i) => a + c.n * (i + 1), 0), core = (c: C) => (CORE[String(c.n)]?.[c.rev ? 1 : 0] ?? CORE["1"]![0])[l];
   const mood = (v: number) => (v > 0.3 ? "high" : v < -0.12 ? "low" : "mid"), tone = cs.reduce((a, c) => a + c.tone, 0) / n, m = mood(tone);
@@ -23,7 +23,7 @@ export function tellWhole(o: { cards: C[]; topic: WholeTopic; lang: Lang; ally: 
   if (n === 1) add("heart", [say("one", cs[0]), W.mood[topic][m][l]]);
   else {
     const rest = cs.map((c, i) => ({ c, i })).filter(({ c, i }) => i !== block && i !== ally && i !== lead && i !== n - 1 && c.at !== "other"), heavy = (rest.some(({ c }) => c.n <= 22) ? rest.filter(({ c }) => c.n <= 22) : rest).sort((a, b) => Math.abs(b.c.tone) - Math.abs(a.c.tone))[0]?.c;
-    add("heart", [W.mood[topic][m][l], n > 3 && heavy && say("weight", heavy), n > 3 && (majors / n >= 0.5 ? say("major") : majors <= 1 ? say("minor") : "")]);
+    add("heart", [W.mood[topic][m][l], n > 3 && heavy && say("weight", heavy), n > 3 && (majors / n >= 0.5 ? say("major") : majors <= 1 && !o.daily ? say("minor") : "")]);
   }
   if (n > 1) {
     const all = (at: string) => cs.filter((c) => c.at === at), past = free("past", [block, ally, lead]), now = free("now", [block, ally, lead]), me = free("self", [block, ally, lead]), d = all("past").length && all("now").length ? all("now")[0]!.tone - all("past")[0]!.tone : null;

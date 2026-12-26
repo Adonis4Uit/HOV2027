@@ -45,18 +45,18 @@ Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Rispo
 - ✅ F17. **Che cosa non apre nessuno**: le pagine e le funzioni meno usate, con «mettila più in vista» o «spegnila».
 
 ### Tarocchi
-- 🟡 F18. ⭐ **Aiutami a fare la domanda**: scrivi quello che ti gira in testa e ricevi tre domande adatte alle carte, con la stesa giusta per ognuna. **Adonis:** senza IA; l'IA si può accendere come opzione.
-- 🟡 F19. ⭐ **Una lettura a strati**: prima una frase, poi il racconto, poi carta per carta, infine i simboli. Ognuno si ferma dove vuole. **Adonis:** sempre accendibile e spegnibile.
+- ✅ F18. ⭐ **Aiutami a fare la domanda**: scrivi quello che ti gira in testa e ricevi tre domande adatte alle carte, con la stesa giusta per ognuna. **Adonis:** senza IA; l'IA si può accendere come opzione.
+- ✅ F19. ⭐ **Una lettura a strati**: prima una frase, poi il racconto, poi carta per carta, infine i simboli. Ognuno si ferma dove vuole. **Adonis:** sempre accendibile e spegnibile.
 - ❔ F20. ⭐ **Il filo tra le letture**: le ultime letture messe in fila: temi che tornano, semi che crescono, che cosa è cambiato in tre mesi.
 - ❔ F21. **Dove guarda la figura**: ogni personaggio guarda verso una carta vicina, e la lettura spiega che cosa vuol dire.
 - ❔ F22. **La carta che manca**: quale seme o numero non è uscito e che cosa significa quell'assenza.
-- 🟡 F23. **Tre passi pratici**: a fine stesa tre cose da fare con una data, e il promemoria se lo vuoi.
+- ✅ F23. **Tre passi pratici**: a fine stesa tre cose da fare con una data, e il promemoria se lo vuoi.
 - ✅ F24. **Stesa a quattro mani**: due persone, due telefoni, la stessa stesa: ognuna gira le sue carte e poi si legge insieme. Costruita con la stessa base del tavolo dal vivo.
 - ❔ F25. **Il tempo nelle carte**: quando potrebbe muoversi qualcosa, dal seme e dal numero, spiegato come usanza e non come promessa.
 - ❔ F26. **Una carta per l'altra persona**: come ti vede, che cosa non ti dice, che cosa puoi chiedere, con parole prudenti.
 - ❔ F27. **Lettura da ascoltare con le mani occupate**: le carte si girano da sole mentre la voce legge, una dopo l'altra.
 - ❔ F28. **Quando le carte non sono d'accordo**: due carte opposte nella stessa stesa, lette insieme e non una contro l'altra.
-- 🟡 F29. **Il mazzo dei soli Minori**: stese per la vita di tutti i giorni, senza Arcani Maggiori: lavoro, soldi, vestiti, umore.
+- ✅ F29. **Il mazzo dei soli Minori**: stese per la vita di tutti i giorni, senza Arcani Maggiori: lavoro, soldi, vestiti, umore.
 
 ### Matrice del Destino
 - ❔ F30. ⭐ **La Matrice in tre livelli**: «è la prima volta», «la conosco», «la studio»: la stessa pagina cambia parole e quantità.

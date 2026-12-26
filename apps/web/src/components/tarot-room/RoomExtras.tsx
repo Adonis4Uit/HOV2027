@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { finder } from "@/lib/find";
 import { GROW, GROW_MAX, type Room, type Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
-import { chance, type Drawn, type Face, ROOM_BTN, ROOM_GHOST, rustle, shuffle } from "./kit";
+import { chance, type Drawn, type Face, ROOM_BTN, ROOM_GHOST, rustle, shuffle, packOf } from "./kit";
 import { PhotoSpread } from "./PhotoSpread";
 import { Board } from "./RoomTable";
 
@@ -80,8 +80,8 @@ export function OwnCards({ photo, room, spread, faces, drawn, taken, setDrawn, r
 }
 
 /** One more card: from the fan, or from the visitor's own deck. It covers the reading and closes by itself. */
-export function PickOne({ title, text, own, faces, size, used, reversed, ratio, contain, back, sound, onPick, onClose }: { title: string; text?: string; own: boolean; faces: Face[]; size: 22 | 78; used: number[]; reversed: number; ratio: number; contain: boolean; back?: string | null; sound: boolean; onPick: (c: Drawn) => void; onClose: () => void }) {
-  const t = useTranslations("TarotRoom"), [order] = useState(() => shuffle(Array.from({ length: size }, (_, i) => i + 1).filter((n) => !used.includes(n)))), [got, setGot] = useState<number | null>(null), fan = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null), [fw, setFw] = useState(0);
+export function PickOne({ title, text, own, faces: allFaces, size, minors, used, reversed, ratio, contain, back, sound, onPick, onClose }: { title: string; text?: string; own: boolean; faces: Face[]; size: 22 | 78; minors?: boolean; used: number[]; reversed: number; ratio: number; contain: boolean; back?: string | null; sound: boolean; onPick: (c: Drawn) => void; onClose: () => void }) {
+  const faces = minors ? allFaces.filter((f) => f.n > 22) : allFaces, t = useTranslations("TarotRoom"), [order] = useState(() => shuffle(packOf(size, minors).filter((n) => !used.includes(n)))), [got, setGot] = useState<number | null>(null), fan = useRef<HTMLDivElement>(null), box = useRef<HTMLDivElement>(null), [fw, setFw] = useState(0);
   useEffect(() => { box.current?.focus(); const el = fan.current; if (!el) return; const f = () => setFw(el.clientWidth); f(); const ro = new ResizeObserver(f); ro.observe(el); const id = requestAnimationFrame(() => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; }); return () => { ro.disconnect(); cancelAnimationFrame(id); }; }, []);
   const cw = Math.min(118, Math.max(72, fw * 0.18)), step = Math.max(fw < 760 ? 27 : 12, order.length > 1 ? (Math.min(fw, 1240) - cw - 48) / (order.length - 1) : 0), W = step * (order.length - 1) + cw + 48;
   const take = (i: number) => { if (got !== null) return; rustle(sound, 0.14); setGot(i); setTimeout(() => onPick({ n: order[i]!, rev: chance(100) < reversed }), calm() ? 60 : 520); };

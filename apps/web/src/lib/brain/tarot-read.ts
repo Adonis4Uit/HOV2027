@@ -17,9 +17,10 @@ import BASE from "./tarot-classic.json";
 import X from "./tarot-cross.json";
 import { PLACE, placeOf } from "./tarot-place";
 import { type Chapter, tellWhole } from "./tarot-story";
+import { CORE } from "./tarot-whole";
 import REV from "./tarot-rev.json";
 import { brainFix } from "./fix";
-import { CLEAR, DUO, EXTRA, type ExtraKind, ME, neighbours, SAY, TIE, type Tie, tieOf } from "./tarot-ties";
+import { CLEAR, DUO, EXTRA, type ExtraKind, ME, neighbours, SAY, TIE, type Tie, tieOf, SHORT } from "./tarot-ties";
 
 type T = Record<Lang, string>;
 const cross = X as unknown as { pairs: Record<string, T>; element: Record<string, { name: T; dom: T; miss: T; time: T }>; mix: Record<string, T>; rank: Record<string, T>; court: Record<string, T>; courtMany: T; major: Record<string, T>; rev: Record<string, T>; tone: Record<string, T>; yes: Record<string, T>; fabric: Record<string, T> };
@@ -77,6 +78,7 @@ const WORDS: [Topic, RegExp][] = [
   ["money", /sold|denar|debit|affitt|mutu|guadagn|risparm|stipend|compr[ao]|money|debt|rent|salary|loan|savings|invest|pieni|dług|dlug|kredyt|zarob|oszczęd|oszczed|czynsz|pensj/i],
   ["self", /me stess|crescit|paur|ansia|felic|chi sono|myself|growth|fear|anxi|happy|who am i|siebie|sob[ąa]|strach|lęk|lek\b|szczęś|szczes|kim jestem/i],
 ];
+const pickOf = (a: T[], seed: number[]) => a[seed.reduce((x, y) => x + y, 0) % a.length]!;
 export type Asked = "yesno" | "when" | "who" | "how" | "why" | "what";
 export function askedOf(q: string): Asked | null {
   const s = q.trim().toLowerCase();
@@ -98,7 +100,7 @@ export type ReadCard = {
 /** A card beyond the spread. `of` = the place of the card it explains. */
 export type ExtraCard = ReadCard & { kind: ExtraKind; of: number | null; say: string };
 export type Reading = {
-  room: Room; spread: { id: string; name: string }; topic: Topic; cards: ReadCard[]; open: string; answer: { kind: Asked; text: string } | null;
+  room: Room; spread: { id: string; name: string }; /** F19: one sentence, and which card says it. */ short: { i: number; text: string }; minors: boolean; wearFirst: boolean; topic: Topic; cards: ReadCard[]; open: string; answer: { kind: Asked; text: string } | null;
   crossings: { k: string; text: string }[]; pairs: { a: string; b: string; text: string }[]; synthesis: { n: number; name: string; img: string; text: string; page: string } | null;
   ally: number | null; obstacle: number | null; time: string; steps: string[]; tone: number;
   /** Sheets added by hand in the library about these cards. */ more?: { title: string; rows: { title: string; text: string }[] };
@@ -178,7 +180,7 @@ export async function readTarot(o: { room: Room; spread: string; topic: Topic; d
     else add("mix", cross.mix[[top[0], second[0]].sort().join("-")]);
     if (n >= 5) { const miss = ["fire", "water", "air", "earth"].filter((e) => !count[e]); if (miss.length === 1 || miss.length === 2) add("missing", cross.element[miss[0]!]!.miss); }
     const maj = cards.filter((c) => c.n <= 22).length;
-    if (maj < n) add("major", cross.major[maj / n >= 0.5 ? "many" : maj ? "some" : "none"]);
+    if (maj < n && !plan.minors) add("major", cross.major[maj / n >= 0.5 ? "many" : maj ? "some" : "none"]);
     const rev = cards.filter((c) => c.rev).length;
     add("reversed", cross.rev[rev / n > 0.5 ? "many" : rev ? "some" : "none"]);
     const ranks: Record<number, number> = {}; for (const c of cards) { const m = minorOf(c.n); if (m && m.rank <= 10) ranks[m.rank] = (ranks[m.rank] ?? 0) + 1; }
@@ -190,7 +192,7 @@ export async function readTarot(o: { room: Room; spread: string; topic: Topic; d
   for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const [a, b] = [cards[i]!, cards[j]!], t = cross.pairs[[a.n, b.n].sort((x, y) => x - y).join("-")]; if (t && a.n <= 22 && b.n <= 22) pairs.push({ a: a.name, b: b.name, text: t[l] }); }
   // The card of synthesis: the numbers of the cards added and brought back within 22 (22 = the Fool).
   let sum = cards.reduce((s, c) => s + (minorOf(c.n)?.rank ?? c.n), 0); while (sum > 22) sum = String(sum).split("").reduce((s, d) => s + Number(d), 0);
-  const sf = face(sum), synthesis = n >= 3 ? { n: sum, name: sf.name, img: sf.img, page: sf.page, text: couture ? sf.style : classicWith(sum, l, cp[String(sum)]).up } : null;
+  const sf = face(sum), synthesis = n >= 3 && !plan.minors ? { n: sum, name: sf.name, img: sf.img, page: sf.page, text: couture ? sf.style : classicWith(sum, l, cp[String(sum)]).up } : null;
   const byTone = cards.map((c, i) => [c.tone, i] as const).sort((a, b) => b[0] - a[0]), ally = n >= 3 && byTone[0]![0] > 0.2 ? byTone[0]![1] : null, low = byTone[n - 1]!, obstacle = n >= 3 && low[0] < 0 ? low[1] : null;
   const time = cross.element[top[0]]!.time[l], key = plan.pos.findIndex((x) => /advice|step/i.test(x.name.en)), lead = cards[key >= 0 ? key : ally ?? n - 1]!;
   const kind: Asked | null = plan.yesno ? "yesno" : askedOf(q);
@@ -199,10 +201,12 @@ export async function readTarot(o: { room: Room; spread: string; topic: Topic; d
     time, y: cross.yes[yes > 0.22 ? "yes" : yes < -0.1 ? "no" : "maybe"]![l], c: (kind === "who" ? court ?? lead : kind === "why" ? first : kind === "what" ? cards[byTone[0]![1]]! : lead).name,
     t: kind === "who" ? (court ? cross.court[String(minorOf(court.n)!.rank)]![l] : lead.text) : kind === "how" ? lead.tip : kind === "why" ? first.text : kind === "what" ? cards[byTone[0]![1]]!.text : last.tip,
   }) };
+  // F19: the whole reading in one sentence: the card that leads it and its heart.
+  const heart = CORE[String(lead.n)]![lead.rev && way === "contrary" ? 1 : 0][l], short = { i: cards.indexOf(lead), text: fill(pickOf(SHORT[lead.tone < -0.1 ? (mood === "high" ? "but" : "knot") : mood], cards.map((c) => c.n))[l], { c: lead.name, h: heart }) };
   const sky = cards.map((c) => (c.n <= 22 ? ARCANUM_SKY[c.n]?.sign : SUIT[minorOf(c.n)!.suit].signs[0])).find(Boolean) ?? null;
-  const whole = tarotRooms[o.room].whole ? tellWhole({ cards: cards.map((c, i) => ({ n: c.n, rev: c.rev, name: c.name, tone: c.tone, element: c.element, at: placeOf(plan.pos[i]!.name.en, plan.pos[i]!.hint.en) })), topic: couture ? "style" : topic, lang: l, ally, obstacle, asked: kind, time, sum }) : [];
+  const whole = tarotRooms[o.room].whole ? tellWhole({ cards: cards.map((c, i) => ({ n: c.n, rev: c.rev, name: c.name, tone: c.tone, element: c.element, at: placeOf(plan.pos[i]!.name.en, plan.pos[i]!.hint.en) })), topic: couture ? "style" : topic, lang: l, ally, obstacle, asked: kind, time, sum, daily: plan.minors }) : [];
   return {
-    whole,
+    whole, short, minors: !!plan.minors, wearFirst: !!plan.wear,
     room: o.room, spread: { id: plan.id, name: plan.name[l] }, topic, cards, tone, ties: tarotRooms[o.room].dignity ? ties : [], tiesText, extra, me, duo, way,
     open: `${n > 1 ? fill(SAY.open.many[l], { a: first.name, b: last.name }) : fill(SAY.open.one[l], { a: first.name })} ${couture ? "" : cross.tone[mood]![l]}`.trim(),
     answer, crossings: couture ? crossings.filter((c) => c.k === "element" || c.k === "mix") : crossings, pairs: couture ? [] : pairs, synthesis, ally, obstacle, time,

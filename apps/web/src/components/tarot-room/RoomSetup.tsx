@@ -13,6 +13,7 @@ import { useMyChart } from "@/components/hovapp/useMyChart";
 import { type RoomCfg, type Way, WAYS } from "@/lib/tarot-rooms";
 import { ROOM_BTN, SpreadMap } from "./kit";
 import { useFaces } from "./RoomExtras";
+import { AskHelp } from "./AskHelp";
 
 export type Setup = { spread: string; topic: Topic; q: string; size: 22 | 78; rev: boolean; way: Way; /** My significator, 23–78. */ me?: number; names?: [string, string]; own?: boolean; clean?: boolean };
 
@@ -20,8 +21,8 @@ export type Setup = { spread: string; topic: Topic; q: string; size: 22 | 78; re
 const COURT: Record<string, number> = Object.fromEntries((["aries:w:q", "taurus:p:k", "gemini:s:n", "cancer:c:q", "leo:w:k", "virgo:p:n", "libra:s:q", "scorpio:c:k", "sagittarius:w:n", "capricorn:p:q", "aquarius:s:k", "pisces:c:n"]).map((x) => { const [s, e, r] = x.split(":") as [string, "c" | "w" | "p" | "s", "n" | "q" | "k"]; return [s, { c: 23, w: 37, p: 51, s: 65 }[e] + { n: 11, q: 12, k: 13 }[r]]; }));
 
 /** Before the cards: the question, the spread, the deck. */
-export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22, cfg, onGo }: { cfg: RoomCfg } & { room: Room; spreads: Spread[]; decks: Deck[]; deck?: Deck; setDeck: (s: string) => void; v: Setup; set: (p: Partial<Setup>) => void; only22: boolean; onGo: () => void }) {
-  const dl = useDelicate(v.q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), cur = spreads.find((s) => s.id === v.spread) ?? spreads[0]!, big = !!deck && isFull(deck), full = big && v.size === 78, { chart } = useMyChart(), sky = chart ? COURT[chart.sun.sign] : undefined, [hand, setHand] = useState(false), faces = useFaces(room, deck?.slug, cfg.signif && full && (hand || !!v.me || !!sky)), nameOf = (n?: number) => faces.find((f) => f.n === n)?.name ?? "";
+export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22, hasMinors, cfg, onGo }: { /** Spreads of the Minor Arcana exist, but this deck has only the 22 major ones. */ hasMinors?: boolean; cfg: RoomCfg } & { room: Room; spreads: Spread[]; decks: Deck[]; deck?: Deck; setDeck: (s: string) => void; v: Setup; set: (p: Partial<Setup>) => void; only22: boolean; onGo: () => void }) {
+  const dl = useDelicate(v.q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), cur = spreads.find((s) => s.id === v.spread) ?? spreads[0]!, big = !!deck && isFull(deck), full = big && (v.size === 78 || !!cur.minors), { chart } = useMyChart(), sky = chart ? COURT[chart.sun.sign] : undefined, [hand, setHand] = useState(false), faces = useFaces(room, deck?.slug, cfg.signif && full && (hand || !!v.me || !!sky)), nameOf = (n?: number) => faces.find((f) => f.n === n)?.name ?? "";
   const chip = (on: boolean) => cn("min-h-11 rounded-full border px-4.5 text-[16px] transition-colors", on ? "border-[#C9A46A] bg-[#C9A46A] text-[#1A0A14]" : "border-white/25 hover:border-[#C9A46A]");
   return (
     <div className="mx-auto w-full max-w-[1280px] px-5 pt-6 pb-40 sm:px-8 lg:pt-10">
@@ -35,6 +36,7 @@ export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22,
             <textarea id="room-q" rows={3} maxLength={240} value={v.q} placeholder={t(`${room}.ph`)} onChange={(e) => set({ q: e.target.value.replace(/\n/g, " ") })} className="mt-3 block w-full resize-none rounded-[18px] border border-white/25 bg-black/25 p-4 text-[18px] leading-relaxed outline-none placeholder:text-white/45 focus:border-[#C9A46A]" />
             {dl.kind && <DelicateNote kind={dl.kind} dark other={dl.stop} className="mt-4" />}
             <p className="mt-2 text-[15px] text-white/65">{t("qNote")}</p>
+            {cfg.helpQ && !dl.stop && <AskHelp room={room} spreads={spreads} full={big} ai={cfg.helpAi} onPick={(r) => set({ q: r.q, ...(r.spread ? { spread: r.spread } : {}) })} />}
           </div>
           {room === "classic" && !cur.topic && (
             <fieldset>
@@ -56,8 +58,9 @@ export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22,
             </fieldset>
           )}
           <div className="space-y-3 text-[16.5px]">
-            {only22 && big && <label className="flex min-h-11 cursor-pointer items-center gap-3.5"><input type="checkbox" checked={v.size === 22} onChange={(e) => set({ size: e.target.checked ? 22 : 78 })} className="h-5 w-5 accent-[#C9A46A]" />{t("majorsOnly")}</label>}
-            {!big && <p className="text-[15.5px] text-white/70">{t("majorsDeck")}</p>}
+            {cur.minors && <p className="text-[16px] leading-relaxed text-[#E3C98F]">{t("minorsOnly")}</p>}
+            {only22 && big && !cur.minors && <label className="flex min-h-11 cursor-pointer items-center gap-3.5"><input type="checkbox" checked={v.size === 22} onChange={(e) => set({ size: e.target.checked ? 22 : 78 })} className="h-5 w-5 accent-[#C9A46A]" />{t("majorsOnly")}</label>}
+            {!big && <p className="text-[15.5px] text-white/70">{t("majorsDeck")}{hasMinors ? ` ${t("minorsNeed")}` : ""}</p>}
             <label className="flex min-h-11 cursor-pointer items-center gap-3.5"><input type="checkbox" checked={v.rev} onChange={(e) => set({ rev: e.target.checked })} className="h-5 w-5 accent-[#C9A46A]" />{t("withReversed")}</label>
             {v.rev && cfg.ways && (
               <fieldset className="border-l border-[#C9A46A]/60 pt-1 pl-5">

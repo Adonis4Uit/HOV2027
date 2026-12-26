@@ -22683,7 +22683,8 @@
       "deep": "Dla głębokiego czytania",
       "look": "Twój styl",
       "occasion": "Na okazję",
-      "wardrobe": "Cała szafa"
+      "wardrobe": "Cała szafa",
+      "minor": "Na co dzień, same Arkana Małe"
     },
     "n": "{n, plural, one {# karta} few {# karty} many {# kart} other {# karty}}",
     "start": "Do stołu",
@@ -22966,6 +22967,57 @@
       "talk": "Rozmowa z kartami",
       "note": "Moja notatka",
       "day": "Data"
+    },
+    "ask": {
+      "open": "Pomóż mi zadać pytanie",
+      "title": "Co chodzi Ci po głowie?",
+      "ph": "Napisz zwyczajnie, jak do przyjaciółki: praca mnie męczy i nie wiem, czy szukać innej.",
+      "note": "Dostaniesz trzy pytania i rozkład do każdego. Tekst nie jest nigdzie zapisywany.",
+      "noteAi": "Dostaniesz trzy pytania i rozkład do każdego. Tekst nie jest nigdzie zapisywany. Jeśli poprosisz o pytania pisane na miarę, przeczyta go system automatyczny (AI).",
+      "go": "Pokaż pytania",
+      "wait": "Chwila…",
+      "close": "Zamknij",
+      "three": "Wybierz to, które brzmi jak Twoje.",
+      "ai": "Napisz mi je na miarę",
+      "mine": "Zostaw moje słowa",
+      "many": "Na dziś wystarczy pytań na miarę. Trzy pytania powyżej działają zawsze.",
+      "bad": "Nie udało się. Spróbuj jeszcze raz za chwilę."
+    },
+    "layers": {
+      "label": "Warstwy czytania",
+      "n1": "Jedno zdanie",
+      "n2": "Opowieść",
+      "n3": "Karta po karcie",
+      "n4": "Symbole",
+      "all": "Wszystko naraz",
+      "step": "Czytaj warstwami",
+      "lead": "Najpierw to, co najważniejsze. Resztę otwierasz, kiedy chcesz.",
+      "go2": "Opowiedz mi więcej",
+      "go3": "Zobacz karta po karcie",
+      "go4": "Zajrzyj w symbole",
+      "stop": "Możesz też zatrzymać się tutaj: najważniejsze już wiesz.",
+      "wait": "Szukam symboli na Twoich kartach…",
+      "none": "Dla tej talii nie ma jeszcze opisanych symboli.",
+      "tale": "Karty opowiedziane jako jedna historia, na temat, który Cię interesuje."
+    },
+    "dates": {
+      "new": "w Nów",
+      "full": "w Pełnię",
+      "day": "Dzień tego kroku",
+      "remind": "Przypomnij mi",
+      "set": "Przypomnę o {at}",
+      "ics": "Zapisz trzy kroki w moim kalendarzu",
+      "hint": "Przypomnienie przyjdzie o 9:00, w powiadomieniach na stronie i w telefonie, jeśli je masz.",
+      "hintApp": "Przypomnienie przyjdzie o 9:00 jako powiadomienie.",
+      "guest": "Po zalogowaniu można też poprosić o przypomnienie.",
+      "max": "Masz już 12 przypomnień: usuń jedno w Konto, Przypomnienia.",
+      "bad": "Nie udało się zapisać przypomnienia. Spróbuj jeszcze raz."
+    },
+    "minorsOnly": "W tym rozkładzie leży tylko 56 Arkanów Małych.",
+    "minorsNeed": "Rozkłady na co dzień używają Arkanów Małych: pojawią się przy pełnej talii.",
+    "wear": {
+      "title": "Co dziś założyć",
+      "text": "Trzy karty przeczytane dla szafy: kolory, tkaniny i po jednej rzeczy z każdej karty."
     }
   },
   "Levels": {

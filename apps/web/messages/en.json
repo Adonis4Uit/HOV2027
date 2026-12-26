@@ -22683,7 +22683,8 @@
       "deep": "To go deep",
       "look": "Your style",
       "occasion": "For an occasion",
-      "wardrobe": "The whole wardrobe"
+      "wardrobe": "The whole wardrobe",
+      "minor": "Everyday, Minor Arcana only"
     },
     "n": "{n, plural, one {# card} other {# cards}}",
     "start": "To the table",
@@ -22966,6 +22967,57 @@
       "talk": "The talk with the cards",
       "note": "My note",
       "day": "Date"
+    },
+    "ask": {
+      "open": "Help me ask the question",
+      "title": "What is on your mind?",
+      "ph": "Write plainly, as you would to a friend: my job wears me out and I don't know whether to look for another.",
+      "note": "You get three questions, each with its spread. Your text is not kept anywhere.",
+      "noteAi": "You get three questions, each with its spread. Your text is not kept anywhere. If you ask for questions written to measure, an automatic system (AI) reads it.",
+      "go": "Show me the questions",
+      "wait": "One moment…",
+      "close": "Close",
+      "three": "Choose the one that sounds like you.",
+      "ai": "Write them to measure",
+      "mine": "Keep my own words",
+      "many": "That is enough questions to measure for today. The three above always work.",
+      "bad": "It did not work. Try again in a moment."
+    },
+    "layers": {
+      "label": "Layers of the reading",
+      "n1": "One sentence",
+      "n2": "The story",
+      "n3": "Card by card",
+      "n4": "Symbols",
+      "all": "All together",
+      "step": "Read in layers",
+      "lead": "The most important thing first. Open the rest when you like.",
+      "go2": "Tell me more",
+      "go3": "See it card by card",
+      "go4": "Look into the symbols",
+      "stop": "You can also stop here: you already have what matters most.",
+      "wait": "Looking for the symbols on your cards…",
+      "none": "The symbols of this deck are not described yet.",
+      "tale": "The cards told as one story, about what matters to you."
+    },
+    "dates": {
+      "new": "at the New Moon",
+      "full": "at the Full Moon",
+      "day": "Day of this step",
+      "remind": "Remind me",
+      "set": "I will remind you at {at}",
+      "ics": "Save the three steps in my calendar",
+      "hint": "The reminder comes at 9:00, in the notifications of the site and on your phone if you have them there.",
+      "hintApp": "The reminder comes at 9:00 as a notification.",
+      "guest": "Sign in and you can also ask for a reminder.",
+      "max": "You already have 12 reminders: delete one in Account, Reminders.",
+      "bad": "The reminder could not be saved. Try again."
+    },
+    "minorsOnly": "Only the 56 Minor Arcana are used in this spread.",
+    "minorsNeed": "The everyday spreads use the Minor Arcana: they appear with a complete deck.",
+    "wear": {
+      "title": "What to wear today",
+      "text": "The three cards read for the wardrobe: colours, fabrics, and one thing from each card."
     }
   },
   "Levels": {

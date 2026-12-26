@@ -98,6 +98,8 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 * 26/12/2026: i numeri fino in fondo. `number-deep.json`: maturità, i compiti 13, 14, 16, 19, i numeri maestri, 26 prime lettere e la prima vocale, il nome per chi nasce, i numeri che una famiglia ha e quelli che le mancano, i numeri nei sogni, lavoro e denaro, le somme caldee 10–52, i dodici temi comuni a numeri, Matrice e Arcani.
 * 26/12/2026: tutta la stesa letta insieme (N91). `tarot-whole.ts` (tono ed elemento per argomento, direzione, che cosa aiuta, che cosa frena, che cosa fare, secondo la domanda; il cuore di tutte le 78 carte, dritte e rovesciate; una frase da portare con sé per i 22 Maggiori) e `tarot-story.ts`, che li unisce in capitoli brevi senza IA. Si corregge nello Studio delle letture, schede «Tutta la stesa».
 
+* 26/12/2026: le domande e la prima frase (N90). `ask-help.ts`: 18 temi (scelte, ex, coppia, lavoro nuovo, soldi, famiglia, umore, trasloco, studio, vestiti…) con le parole per riconoscerli in tre lingue e tre domande aperte ciascuno, con la stesa adatta; `SHORT` in `tarot-ties.ts`: la lettura in una frase. Si correggono in Biblioteca delle letture › Tavolo.
+
 ## Prossimi capitoli
 
 Da scegliere insieme.

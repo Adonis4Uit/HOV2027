@@ -12,7 +12,8 @@ import { PLACE } from "./tarot-place";
 import { SCHOOLS } from "./tarot-schools";
 import { SIGNS } from "./tarot-signs";
 import { SITUATIONS } from "./tarot-situations";
-import { CLEAR, DUO, EXTRA, ME, SAY, TIE } from "./tarot-ties";
+import { ASK_THEMES } from "./ask-help";
+import { CLEAR, DUO, EXTRA, ME, SAY, SHORT, TIE } from "./tarot-ties";
 import { CORE, KEEP, WHOLE } from "./tarot-whole";
 import { FOLLOW, FOLLOW_SUIT, HOME, TWO } from "./tarot-you";
 
@@ -66,6 +67,9 @@ export function brainSheets(): BrainSheet[] {
   add("ranks", "table", t("Liczby i dwór", "Numbers and court", "Numeri e corte"), [...walk(C.rank, ["rank"]), ...walk(C.court, ["court"]), ...walk(C.courtMany, ["court", "many"])]);
   add("mood", "table", t("Ton czytania", "The tone of the reading", "Il tono della lettura"), [...walk(C.tone, ["tone"]), ...walk(C.yes, ["yes"]), ...walk(C.major, ["major"]), ...walk(C.rev, ["reversed"])]);
   add("frame", "table", t("Początek i odpowiedź", "Opening and answer", "Apertura e risposta"), walk(SAY, []));
+  // N90 (F18, F19): the questions proposed at the table, and the first layer of the reading.
+  add("ask", "table", t("Pytania, które podpowiadamy", "The questions we suggest", "Le domande che proponiamo"), walk(ASK_THEMES.map((x) => x.ask.map((y) => y[1])), []), ([a, b]) => { const x = ASK_THEMES[Number(a) - 1]!; return words(`${x.id.replace("c-", "Couture: ")}, ${b}`); });
+  add("short", "table", t("Czytanie w jednym zdaniu", "The reading in one sentence", "La lettura in una frase"), walk(SHORT, []), ([a, b]) => { const x: Record<string, T> = { high: t("jasny rozkład", "bright spread", "stesa luminosa"), mid: t("rozkład pośredni", "spread in between", "stesa intermedia"), low: t("trudny rozkład", "hard spread", "stesa difficile"), but: t("jasny rozkład, trudna karta", "bright spread, hard card", "stesa luminosa, carta difficile"), knot: t("trudna karta prowadzi", "a hard card leads", "guida una carta difficile") }; const y = x[a!]!; return t(`${y.pl}, ${b}`, `${y.en}, ${b}`, `${y.it}, ${b}`); });
   add("ties", "table", t("Karty, które sobie pomagają", "Cards that help each other", "Carte che si aiutano"), walk(TIE, []));
   add("extra", "table", t("Karty poza rozkładem", "Cards beyond the spread", "Carte oltre la stesa"), [...walk(EXTRA, []), ...walk(CLEAR, ["clear"]), ...walk(ME, ["me"])]);
   add("duo", "table", t("Dwie drogi w czasie", "Two paths in time", "Due strade nel tempo"), walk(DUO, []));

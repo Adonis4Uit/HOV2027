@@ -91,3 +91,13 @@ export const SAY = {
     yesno: { pl: "{y} {t}", en: "{y} {t}", it: "{y} {t}" },
   },
 };
+
+/** F19 (26/12): the whole reading in one sentence. {c} = the card that leads it, {h} = its heart. */
+export const SHORT: Record<"high" | "mid" | "low" | "but" | "knot", Record<Lang, string>[]> = {
+  // The card that leads is itself hard: under good cards it is the one thing to mind, under the others the knot.
+  but: [{ pl: "Prawie wszystko Ci sprzyja. Jedna karta prosi o uwagę, «{c}»: {h}.", en: "Almost everything is with you. One card asks for care, «{c}»: {h}.", it: "Quasi tutto è dalla tua parte. Una carta sola chiede attenzione, «{c}»: {h}." }],
+  knot: [{ pl: "Węzeł do rozwiązania to «{c}»: {h}.", en: "The knot to untie is «{c}»: {h}.", it: "Il nodo da sciogliere è «{c}»: {h}." }, { pl: "Zacznij od tego, co pokazuje «{c}»: {h}.", en: "Begin with what «{c}» shows: {h}.", it: "Comincia da quello che mostra «{c}»: {h}." }],
+  high: [{ pl: "Droga jest otwarta, a prowadzi ją karta «{c}»: {h}.", en: "The way is open, and «{c}» leads it: {h}.", it: "La strada è aperta, e la guida «{c}»: {h}." }, { pl: "Karty są po Twojej stronie. Najmocniej mówi «{c}»: {h}.", en: "The cards are on your side. «{c}» speaks loudest: {h}.", it: "Le carte sono dalla tua parte. Parla più forte «{c}»: {h}." }],
+  mid: [{ pl: "Jeszcze nic nie jest przesądzone. Trzymaj się karty «{c}»: {h}.", en: "Nothing is settled yet. Hold on to «{c}»: {h}.", it: "Non c'è ancora niente di deciso. Tieniti a «{c}»: {h}." }, { pl: "Trochę światła, trochę cienia. Klucz ma «{c}»: {h}.", en: "Some light, some shade. «{c}» holds the key: {h}.", it: "Un po' di luce, un po' d'ombra. La chiave ce l'ha «{c}»: {h}." }],
+  low: [{ pl: "Teraz jest pod górę. «{c}» pokazuje, od czego zacząć: {h}.", en: "It is uphill just now. «{c}» shows where to begin: {h}.", it: "Adesso è in salita. «{c}» mostra da dove cominciare: {h}." }, { pl: "To czas, żeby zwolnić. Posłuchaj karty «{c}»: {h}.", en: "It is a time to slow down. Listen to «{c}»: {h}.", it: "È il momento di rallentare. Ascolta «{c}»: {h}." }],
+};

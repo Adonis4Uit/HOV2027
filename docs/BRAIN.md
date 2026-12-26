@@ -98,6 +98,8 @@ with keys `tarot_rooms` and `reading_rooms`.
 * 26/12/2026: the numbers in depth. `number-deep.json`: maturity, the tasks 13, 14, 16, 19, master numbers, 26 first letters and the first vowel, a name for a baby, the numbers a family has and lacks, numbers in dreams, work and money, the Chaldean sums 10–52, the twelve themes shared by numbers, Matrix and Arcana.
 * 26/12/2026: the whole spread read as one (N91). `tarot-whole.ts` (mood and element by subject, direction, what helps, what holds back, what to do, by kind of question; the core of all 78 cards upright and reversed; a sentence to keep for the 22 Majors) and `tarot-story.ts`, which puts them together in short chapters without AI. Corrected in the Studio of the readings, sheets «The whole spread».
 
+* 26/12/2026: the questions and the first sentence (N90). `ask-help.ts`: 18 themes with the words that recognise them in three languages and three open questions each, with the fitting spread; `SHORT` in `tarot-ties.ts`: the reading in one sentence. Both can be corrected in the Library of the readings.
+
 ## Next chapters
 
 To be chosen together.
