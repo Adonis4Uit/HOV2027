@@ -1,10 +1,11 @@
+import Image from "next/image";
 import { Fragment } from "react";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { AiStrip } from "@/components/admin/AiStrip";
 import { PocketPanel } from "@/components/admin/PocketPanel";
 import { MiniChart } from "@/components/admin/MiniChart";
 import { ShopSwitch } from "@/components/admin/ShopSwitch";
-import { Card, PageHead } from "@/components/admin/ui";
+import { Card } from "@/components/admin/ui";
 import { StatusBadge } from "@/components/account/ui";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link, redirect } from "@/i18n/navigation";
@@ -12,6 +13,7 @@ import { getAdminNav } from "@/lib/admin-nav-server";
 import { getAdmin } from "@/lib/admin";
 import { gl } from "@/lib/gen";
 import { getSettings } from "@/lib/settings";
+import { getUiMedia } from "@/lib/site-media";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 
 type Stats = {
@@ -50,7 +52,7 @@ export default async function AdminOverview({ params, searchParams }: { params: 
   const cnt = (kind: string, today?: boolean) => hv.filter((h) => h.kind === kind && (!today || h.day === todayKey)).reduce((a, h) => a + h.n, 0);
   const VIS = { pl: ["Odwiedziny dziś", "wyświetleń", "w 7 dni"], en: ["Visitors today", "page views", "in 7 days"], it: ["Visitatori oggi", "visualizzazioni", "in 7 giorni"] }[locale as "pl"] ?? ["Visitors today", "page views", "in 7 days"];
   const pln = (n: number) => fmt.number(Number(n ?? 0), { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
-  const o = d.overview;
+  const o = d.overview, cover = (await getUiMedia())["desk.admin"]!;
   const venusMax = Math.max(1, ...Object.values(st.venus ?? {}));
   const kpis: { label: string; value: string; sub?: string; href?: string; icon: Parameters<typeof Icon>[0]["name"]; alert?: boolean }[] = [
     { label: o.revenue30, value: pln(st.revenue_30), sub: `${o.revenueAll}: ${pln(st.revenue_all)}`, icon: "chart" },
@@ -64,7 +66,14 @@ export default async function AdminOverview({ params, searchParams }: { params: 
   const strip = allowed("reports") ? <AiStrip locale={locale} titles={Object.fromEntries(Object.entries(settings.gen.products).map(([k, p]) => [k, gl(p.title, locale) || k]))} /> : null;
   return (
     <>
-      <PageHead title={`${o.title}, ${(profile?.full_name ?? "").split(" ")[0] || ""}`.replace(/, $/, "")} lead={o.lead} />
+      {/* The cover of the administration (Admin › Images › Covers of the panels). */}
+      <header className="relative isolate mb-8 overflow-hidden rounded-[24px] bg-[#17151A] text-[#FBF3E8]">
+        <div aria-hidden className="hov-desk-pic relative h-36 sm:h-44 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%]"><Image src={cover} alt="" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="hov-desk-zoom object-cover object-[80%_60%]" /></div>
+        <div className="relative -mt-10 px-6 pb-7 sm:px-9 lg:mt-0 lg:flex lg:min-h-[14rem] lg:max-w-[58%] lg:flex-col lg:justify-end lg:p-10">
+          <h1 className="hov-two-in font-display text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.02] text-balance">{`${o.title}, ${(profile?.full_name ?? "").split(" ")[0] || ""}`.replace(/, $/, "")}</h1>
+          <p className="hov-two-in mt-3 max-w-xl text-[16px] leading-relaxed text-[#FBF3E8]/85" style={{ animationDelay: "90ms" }}>{o.lead}</p>
+        </div>
+      </header>
       {settings.features.pocketPanel !== false && <PocketPanel locale={locale} />}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:flex xl:flex-wrap xl:[&>*]:min-w-0 xl:[&>*]:shrink-0 xl:[&>*]:grow xl:[&>*]:basis-[23%]">
         {!kpis.some((k) => k.icon === "eye") && strip}

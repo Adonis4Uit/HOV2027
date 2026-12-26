@@ -25737,7 +25737,37 @@
     "bookTitle": "Księga",
     "born": "Urodziny",
     "place": "Miejsce",
-    "toc": "Spis treści"
+    "toc": "Spis treści",
+    "buy": {
+      "net": "Cena się nie wczytuje. Sprawdź internet.",
+      "again": "Spróbuj ponownie",
+      "yours": "Ta książka jest Twoja: możesz ją pobierać, ile razy chcesz.",
+      "paid": "Płatność dotarła. Wybierz rozdziały, dopisz dedykację, jeśli chcesz, i pobierz książkę.",
+      "fix": "{n, plural, one {Dane różnią się od tych z Twojej książki. Możesz je poprawić jeszcze # raz: przy pobraniu książka przyjmie nowe dane.} other {Dane różnią się od tych z Twojej książki. Możesz je poprawić jeszcze # razy: przy pobraniu książka przyjmie nowe dane.}}",
+      "waitT": "Czekamy na płatność",
+      "wait": "Zamówienie jest zapisane. Gdy płatność dotrze, pojawi się tu przycisk do pobrania książki i wyślemy Ci powiadomienie.",
+      "before": "Wcześniej",
+      "until": "do {day}",
+      "what": "{n, plural, =0 {Książka dla jednej osoby, do pobrania, ile razy chcesz.} one {Książka dla jednej osoby, do pobrania, ile razy chcesz. Błąd w danych urodzenia możesz poprawić # raz.} other {Książka dla jednej osoby, do pobrania, ile razy chcesz. Błąd w danych urodzenia możesz poprawić # razy.}}",
+      "signIn": "Zaloguj się, żeby kupić",
+      "how": "Jak płacisz",
+      "consent": "Zgadzam się na natychmiastowe dostarczenie treści cyfrowej i rozumiem, że po jej dostarczeniu tracę prawo do odstąpienia od umowy.",
+      "buy": "Kup książkę",
+      "buyGift": "Kup książkę na prezent",
+      "buying": "Przygotowuję zamówienie",
+      "e": {
+        "consent": "Zaznacz zgodę, żeby przejść dalej.",
+        "many": "Za dużo zamówień dzisiaj. Spróbuj jutro.",
+        "err": "Zamówienie nie zostało wysłane. Spróbuj za chwilę."
+      },
+      "shelf": "Twoje książki",
+      "shelfT": "Żeby pobrać książkę ponownie, wpisz te same dane urodzenia: rozpoznamy ją i nic już nie zapłacisz.",
+      "madeOn": "Pobrana {day}",
+      "toMake": "Opłacona, do złożenia",
+      "toPay": "Do zapłaty",
+      "refunded": "Zwrócona",
+      "seal": "Z kupionej książki zostaje u nas tylko dwuznakowy kod, który pozwala ją rozpoznać: nie da się z niego odczytać danych."
+    }
   },
   "FoundAll": {
     "title": "Wszystkie moje odkrycia",

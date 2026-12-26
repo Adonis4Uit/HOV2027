@@ -25737,7 +25737,37 @@
     "bookTitle": "Il libro",
     "born": "Nascita",
     "place": "Luogo",
-    "toc": "Indice"
+    "toc": "Indice",
+    "buy": {
+      "net": "Il prezzo non si carica. Controlla internet.",
+      "again": "Riprova",
+      "yours": "Questo libro è tuo: puoi scaricarlo tutte le volte che vuoi.",
+      "paid": "Pagamento ricevuto. Scegli i capitoli, scrivi la dedica se ti va e scarica il tuo libro.",
+      "fix": "{n, plural, one {I dati sono diversi da quelli del libro che hai già. Puoi correggerli ancora # volta: scaricandolo, il libro prende i dati nuovi.} other {I dati sono diversi da quelli del libro che hai già. Puoi correggerli ancora # volte: scaricandolo, il libro prende i dati nuovi.}}",
+      "waitT": "Manca il pagamento",
+      "wait": "L'ordine è salvato. Appena il pagamento arriva, qui compare il pulsante per scaricare il libro e ti mandiamo una notifica.",
+      "before": "Prima",
+      "until": "fino al {day}",
+      "what": "{n, plural, =0 {Un libro per una persona, da scaricare tutte le volte che vuoi.} one {Un libro per una persona, da scaricare tutte le volte che vuoi. Se sbagli un dato di nascita, puoi correggerlo # volta.} other {Un libro per una persona, da scaricare tutte le volte che vuoi. Se sbagli un dato di nascita, puoi correggerlo # volte.}}",
+      "signIn": "Accedi per comprarlo",
+      "how": "Come paghi",
+      "consent": "Accetto la consegna immediata del contenuto digitale e capisco che, una volta consegnato, perdo il diritto di recesso.",
+      "buy": "Compra il libro",
+      "buyGift": "Compra il libro da regalare",
+      "buying": "Preparo l'ordine",
+      "e": {
+        "consent": "Spunta il consenso per continuare.",
+        "many": "Troppi ordini oggi. Riprova domani.",
+        "err": "L'ordine non è partito. Riprova tra un momento."
+      },
+      "shelf": "I tuoi libri",
+      "shelfT": "Per scaricarne uno di nuovo inserisci gli stessi dati di nascita: lo riconosciamo e non si paga più.",
+      "madeOn": "Scaricato il {day}",
+      "toMake": "Pagato, da comporre",
+      "toPay": "Da pagare",
+      "refunded": "Rimborsato",
+      "seal": "Del libro comprato conserviamo solo un codice di due caratteri, che serve a riconoscerlo: da lì non si risale ai dati."
+    }
   },
   "FoundAll": {
     "title": "Tutto quello che ho scoperto",

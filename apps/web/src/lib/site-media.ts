@@ -32,6 +32,8 @@ export const PURPOSE_KEYS = ["sky", "earth", "personal", "male", "female", "soci
 export const EXTRA_KEYS = ["fitting", "wardrobe", "self", "app", "calculator", "numerology", "tarot", "salon", "zine", "help", "auctions", "looks", "care", "birthday"] as const;
 export const GUIDE_KEYS = ["glossary", "sizes", "care"] as const;
 /** The openings of the pages that until 25/12/2026 had none (N69, docs/media/generated.md). */
+/** The covers of the panels of the team, of the administration and of the live table (N93, 27/12/2026). */
+export const DESK_KEYS = ["reader", "moderator", "shop", "content", "admin", "table", "room"] as const;
 export const OPEN_KEYS = ["images", "buy", "season", "travel", "day", "year", "change", "family", "home"] as const;
 export type PageHeroKey = (typeof PAGE_HERO_KEYS)[number];
 export type PlanetKey = (typeof PLANET_KEYS)[number];
@@ -79,6 +81,7 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...DECOR_KEYS.map((k) => ({ group: "decor", key: `decor.${k}`, label: k, original: decorSrc(k) })),
   ...APP_KEYS.map((k) => ({ group: "app", key: `app.${k}`, label: k, original: gen("app", k) })),
   ...OPEN_KEYS.map((k) => ({ group: "openings", key: `open.${k}`, label: `open-${k}`, original: `${GEN}/openings/${k}.jpg` as unknown as Img })),
+  ...DESK_KEYS.map((k) => ({ group: "desks", key: `desk.${k}`, label: `desk-${k}`, original: `${GEN}/desk/${k}.jpg` as unknown as Img })),
   ...LAB_KEYS.map((k) => ({ group: "lab", key: `lab.${k}`, label: k, original: gen("lab", k) })),
 ] as { group: string; key: string; label: string; original: Img; modern?: string; d3?: string }[]).map((s) => ({ ...s, ...(MODERN_PATHS[s.key] ? { modern: `${GEN}/${MODERN_PATHS[s.key]}` } : {}), ...(SET_PATHS.d3[s.key] ? { d3: `${GEN}/${SET_PATHS.d3[s.key]}` } : {}) }));
 
@@ -96,6 +99,7 @@ export async function getUiMedia(): Promise<Record<string, string>> {
   put("app", APP_KEYS, "app");
   put("lab", LAB_KEYS, "lab");
   OPEN_KEYS.forEach((k) => (out[`open.${k}`] = o[`open.${k}`] || `${GEN}/openings/${k}.jpg`));
+  DESK_KEYS.forEach((k) => (out[`desk.${k}`] = o[`desk.${k}`] || `${GEN}/desk/${k}.jpg`));
   DECOR_KEYS.forEach((k) => (out[`decor.${k}`] = o[`decor.${k}`] || decorSrc(k)));
   EXTRA_KEYS.forEach((k) => (out[`extra.${k}`] = o[`extra.${k}`] || `${GEN}/extra/${k}.jpg`));
   ELEMENT_KEYS.forEach((k) => (out[`passport.${k}`] = o[`passport.${k}`] || ELEMENT_ART[k].src));

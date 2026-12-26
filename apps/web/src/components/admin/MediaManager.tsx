@@ -10,6 +10,7 @@ import { setsOf, type MediaDefaults, type MediaPick, type MediaSet } from "@/lib
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
 import { ZoomButton } from "./Lightbox";
 import { SlotInfo } from "./SlotInfo";
@@ -42,7 +43,7 @@ export function MediaManager({ slots, overrides, signNames, d, defaults, plain }
   };
   const x = X[useLocale() as keyof typeof X] ?? X.en;
   const groups = [...new Set(slots.map((s) => s.group))];
-  const [g, setG] = useState(groups[0]!);
+  const asked = useSearchParams().get("g") ?? "", [g, setG] = useState(groups.includes(asked) ? asked : groups[0]!);
   return (
     <div className="space-y-4">
       {!plain && <section className="rounded-xl border border-black/[0.06] bg-white p-4 dark:border-white/10 dark:bg-white/[0.03]">

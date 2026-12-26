@@ -7,6 +7,7 @@ import { CHAT_DEFAULT, normalizeChatHelp, type ChatHelp } from "./chat-help";
 import { LINKS_DEFAULT, normalizeLinks, type LinksPage } from "./links-page";
 import { normalizeSkyLines, SKY_LINES, type SkyLines } from "./sky-sentence";
 import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
+import { BOOK_DEFAULT, type BookCfg, normalizeBook } from "./book-cfg";
 import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
 import { DELICATE_DEFAULT, normalizeDelicate, type DelicateCfg } from "./delicate";
 import { AWAY_DEFAULT, dayAfter, normalizeAway, type AwayCfg } from "./away";
@@ -192,6 +193,8 @@ export type SiteSettings = {
   clubGifts: ClubGiftsCfg;
   pointGifts: PointGiftsCfg;
   accountJoin: AccountJoinCfg;
+  /** «My book»: paid or free, price, offer with dates (lib/book). */
+  book: BookCfg;
   signFeast: SignFeastCfg;
   /** C16: the owner's own sentences of the day. */ skyLines: SkyLines;
   /** Skins and typefaces a member may choose for herself (lib/my-look.ts). */
@@ -289,6 +292,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   clubGifts: CLUB_GIFTS,
   pointGifts: POINT_GIFTS,
   accountJoin: ACCOUNT_JOIN,
+  book: BOOK_DEFAULT,
   signFeast: SIGN_FEAST,
   skyLines: SKY_LINES,
   memberLook: MEMBER_LOOK,
@@ -405,6 +409,7 @@ async function readSettings(): Promise<SiteSettings> {
       clubGifts: normalizeClubGifts(m.club_gifts),
       pointGifts: normalizePointGifts(m.point_gifts),
       accountJoin: normalizeAccountJoin(m.account_join),
+      book: normalizeBook(m.book),
       signFeast: normalizeSignFeast(m.sign_feast),
       skyLines: normalizeSkyLines(m.sky_lines),
       memberLook: normalizeMemberLook(m.member_look),

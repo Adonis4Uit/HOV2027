@@ -25737,7 +25737,37 @@
     "bookTitle": "The book",
     "born": "Born",
     "place": "Place",
-    "toc": "Contents"
+    "toc": "Contents",
+    "buy": {
+      "net": "The price does not load. Check your connection.",
+      "again": "Try again",
+      "yours": "This book is yours: download it as many times as you like.",
+      "paid": "Payment received. Choose the chapters, write a dedication if you like and download your book.",
+      "fix": "{n, plural, one {The details are different from those of the book you have. You can correct them # more time: when you download it, the book takes the new details.} other {The details are different from those of the book you have. You can correct them # more times: when you download it, the book takes the new details.}}",
+      "waitT": "Waiting for the payment",
+      "wait": "The order is saved. As soon as the payment arrives, the button to download the book appears here and we send you a notification.",
+      "before": "Before",
+      "until": "until {day}",
+      "what": "{n, plural, =0 {A book for one person, to download as many times as you like.} one {A book for one person, to download as many times as you like. If a birth detail is wrong, you can correct it # time.} other {A book for one person, to download as many times as you like. If a birth detail is wrong, you can correct it # times.}}",
+      "signIn": "Sign in to buy it",
+      "how": "How you pay",
+      "consent": "I agree to the immediate delivery of digital content and understand that I lose the right of withdrawal once it is delivered.",
+      "buy": "Buy the book",
+      "buyGift": "Buy the book as a present",
+      "buying": "Preparing the order",
+      "e": {
+        "consent": "Tick the consent to go on.",
+        "many": "Too many orders today. Try again tomorrow.",
+        "err": "The order did not go through. Try again in a moment."
+      },
+      "shelf": "Your books",
+      "shelfT": "To download one again, enter the same birth details: we recognise it and there is nothing more to pay.",
+      "madeOn": "Downloaded on {day}",
+      "toMake": "Paid, to be put together",
+      "toPay": "To be paid",
+      "refunded": "Refunded",
+      "seal": "Of a bought book we keep only a two-character code, used to recognise it: the details cannot be worked out from it."
+    }
   },
   "FoundAll": {
     "title": "Everything I found out",

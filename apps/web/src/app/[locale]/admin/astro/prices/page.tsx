@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
+import { BookAdmin } from "@/components/admin/BookAdmin";
 import { PriceBook } from "@/components/admin/PriceBook";
 import { btnGhost, PageHead } from "@/components/admin/ui";
 import { Icon } from "@/components/icons/Icon";
@@ -24,6 +25,7 @@ export default async function AdminReadingPrices({ params }: { params: Promise<{
     <>
       <PageHead title={t.title} lead={t.lead} action={<Link href="/admin/astro" className={btnGhost}><Icon name="arrow" className="h-4 w-4 rotate-180" /> {t.back}</Link>} />
       <PriceBook plans={s.appPlans} hand={s.readingPrices} gen={s.gen} rate={s.fx.eur_pln} names={d.readings.kinds} />
+      <div className="mt-6"><BookAdmin cfg={s.book} rate={s.fx.eur_pln} /></div>
     </>
   );
 }

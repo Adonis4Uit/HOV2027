@@ -23,7 +23,7 @@ export const DATA_GROUPS: G[] = [
   { key: "talk", icon: "mail", href: "/account/messages", tables: [["direct_messages", "sender_id", true], ["piece_questions", "user_id", true], ["reader_letters", "user_id", true]] },
   { key: "notices", icon: "moon", href: "/account/reminders", tables: [["notifications", "user_id", true], ["push_devices", "user_id", true], ["member_reminders", "user_id", true]] },
   { key: "bin", icon: "trash", href: "/account/trash", tables: [["member_trash", "user_id", true]] },
-  { key: "reports", icon: "journal", href: "/account/reports", tables: [["readings", "user_id"], ["gen_orders", "user_id"], ["gen_questions", "user_id"], ["app_daily_cards", "user_id"], ["course_progress", "user_id"]] },
+  { key: "reports", icon: "journal", href: "/account/reports", tables: [["readings", "user_id"], ["gen_orders", "user_id"], ["book_orders", "user_id"], ["gen_questions", "user_id"], ["app_daily_cards", "user_id"], ["course_progress", "user_id"]] },
   { key: "orders", icon: "bag", href: "/account/orders", tables: [["orders", "user_id"], ["app_orders", "user_id"], ["app_ledger", "user_id"], ["discount_redemptions", "user_id"], ["withdrawals", "user_id"], ["point_gifts", "from_user"], ["birthday_gifts", "user_id"], ["club_gifts", "user_id"], ["piece_holds", "user_id"], ["piece_hold_log", "user_id"], ["auction_bids", "user_id"], ["challenge_entries", "user_id"]] },
   { key: "asked", icon: "shield", tables: [["house_requests", "user_id"], ["contact_messages", "user_id"], ["privacy_requests", "user_id"], ["consent_log", "user_id"], ["page_feedback", "user_id"], ["gen_reviews", "user_id"]] },
 ];

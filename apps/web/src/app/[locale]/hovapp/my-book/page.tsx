@@ -11,5 +11,5 @@ export default async function AppMyBook({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const s = await getSettings("app-my-book");
   if (!pageOn("/hovapp/my-book", s.features, s.placeOff)) notFound();
-  return <SiteDeck><MyBook app /></SiteDeck>;
+  return <SiteDeck><MyBook app payment={s.payment} changes={s.book.changes} /></SiteDeck>;
 }

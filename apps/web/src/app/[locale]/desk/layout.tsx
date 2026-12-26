@@ -7,6 +7,7 @@ import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { redirect } from "@/i18n/navigation";
 import { getDesks } from "@/lib/desk-server";
 import { getSettings } from "@/lib/settings";
+import { getUiMedia } from "@/lib/site-media";
 import { tintsOf } from "@/lib/venus-traits-server";
 
 export const dynamic = "force-dynamic";
@@ -19,9 +20,9 @@ export default async function DeskLayout({ children, params }: { children: React
   const { supabase, user, profile, role, lang, mine } = await getDesks();
   if (!user) return redirect({ href: "/login?next=/desk", locale });
   if (!mine.length) return redirect({ href: "/account", locale });
-  const [st, { data: prefs }] = await Promise.all([getSettings(), supabase.from("admin_prefs").select("phrases").eq("user_id", user.id).maybeSingle()]);
+  const [st, media, { data: prefs }] = await Promise.all([getSettings(), getUiMedia(), supabase.from("admin_prefs").select("phrases").eq("user_id", user.id).maybeSingle()]);
   return (
-    <SiteUiProvider value={{ tints: tintsOf(st.venusTraits), zodiacStyle: st.zodiacStyle, sections: st.sections, mobileNav: st.mobileNav, features: st.features, delicate: st.delicate }}>
+    <SiteUiProvider value={{ media, tints: tintsOf(st.venusTraits), zodiacStyle: st.zodiacStyle, sections: st.sections, mobileNav: st.mobileNav, features: st.features, delicate: st.delicate }}>
       <DeskShell desks={mine} admin={role === "admin"} lang={lang} user={(profile as { full_name?: string | null } | null)?.full_name || user.email || ""} notices={st.notices}>
         {children}
         <ScrollHintsCore peek={false} />

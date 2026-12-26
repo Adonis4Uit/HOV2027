@@ -1,15 +1,17 @@
 "use client";
 // F48 (switch «myBook»): cards, Matrix, numbers and sky of a person in one PDF, for oneself or as a present. The readings come from /api/sheet (only numbers
-// travel), the book is bound in the browser. With «myBookAccount» it asks to sign in first.
+// travel), the book is bound in the browser. Paid by default (setting «book», BookGate); when it is free, «myBookAccount» can ask to sign in first.
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { BookGate, BookShelf, useBooks } from "@/components/book/BookGate";
 import { BornForm, useBorn } from "@/components/cycles/kit";
 import { arcTexts } from "@/components/matrix/Side";
 import { GOLD_BTN, H2, INPUT, lineOf, Opening, useCardName } from "@/components/mine/kit";
 import { useFeature } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { appSignIn } from "@/components/hovapp/Gate";
+import { BOOK_DEFAULT, type BookOrder, openBook, sealOf } from "@/lib/book";
 import { type Born, okBirth } from "@/lib/born";
 import { cn } from "@/lib/cn";
 import { lifeAndSoul } from "@/lib/life-soul";
@@ -19,6 +21,7 @@ import { numberFacts } from "@/lib/number-facts";
 import { yearArcanum } from "@/lib/numerology";
 import { downloadPdf } from "@/lib/pdf/download";
 import { jpegBytes } from "@/lib/report-visuals";
+import type { Payment } from "@/lib/settings";
 import type { Sheet } from "@/lib/sheet";
 import { askSheet } from "@/lib/sheet-ask";
 import { track } from "@/lib/track";
@@ -34,20 +37,23 @@ function useOther() {
   return { f, set: (p: Partial<Born>) => { setBad(""); setF((x) => ({ ...x, ...p })); }, born, bad, go, edit, setEdit, ready: true };
 }
 
-export function MyBook({ app }: { app?: boolean }) {
+export function MyBook({ app, payment = { iban: "", holder: "", blik_phone: "", note: "" }, changes = BOOK_DEFAULT.changes }: { app?: boolean; payment?: Payment; /** How many times the details of a bought book can be corrected. */ changes?: number }) {
   const t = useTranslations("MyBook"), ts = useTranslations("SheetRoom"), tp = useTranslations("Side.part"), ty = useTranslations("TwelveMonths"), fmt = useFormatter(), locale = useLocale(), id = useId(), { user, profile, loading } = useAuth(), members = useFeature("myBookAccount"), { arcanum, lang } = useCardName(), line = lineOf(app);
-  const mine = useBorn(), other = useOther(), [who, setWho] = useState<"me" | "gift">("me"), [names, setNames] = useState({ me: "", gift: "" }), [off, setOff] = useState<Set<string>>(new Set(["couture"])), [words, setWords] = useState(""), [busy, setBusy] = useState(false), [msg, setMsg] = useState<"" | "bad" | "done">("");
+  const mine = useBorn(), other = useOther(), [who, setWho] = useState<"me" | "gift">("me"), [names, setNames] = useState({ me: "", gift: "" }), [off, setOff] = useState<Set<string>>(new Set(["couture"])), [words, setWords] = useState(""), [busy, setBusy] = useState(false), [msg, setMsg] = useState<"" | "bad" | "done">(""), books = useBooks(user?.id), [seal, setSeal] = useState(""), paid = !!books.price && !books.price.free;
   const b = who === "me" ? mine : other, born = b.born, name = names[who].trim(), here = app ? "/hovapp/my-book" : "/my-book", shut = members && !loading && !user;
   useEffect(() => { const n = ((profile?.full_name as string | null) ?? "").trim(); if (n) setNames((x) => (x.me ? x : { ...x, me: n })); }, [profile]);
   useEffect(() => setMsg(""), [born, who, off, words, names]);
+  useEffect(() => { if (born) void sealOf(born).then(setSeal, () => setSeal("00")); }, [born]);
   const parts = PARTS.filter((p) => !off.has(p)), sides = SIDES.filter((p) => !off.has(p)), flip = (k: string) => setOff((s) => { const n = new Set(s); if (!n.delete(k)) n.add(k); return n; });
   const two = born ? lifeAndSoul(born.date) : null, front = srcOf(arcanum(two?.life ?? 17).image);
 
   /** The tarot name; the one of our figure only in a book about clothes alone. */
   const called = (n: number) => arcanum(n)[sides.includes("classic") ? "name" : "title"][lang];
-  const make = async () => {
+  const make = async (order?: BookOrder) => {
     if (!born || !two || busy || !parts.length || !sides.length) return;
-    setBusy(true); setMsg(""); track(who === "me" ? "book.mine" : "book.gift");
+    setBusy(true); setMsg("");
+    if (order && !(await openBook(order.id, seal))?.ok) { setBusy(false); setMsg("bad"); void books.load(); return; }
+    track(who === "me" ? "book.mine" : "book.gift");
     try {
       const want = new Map<string, string>(), pic = (src: string) => { if (!src) return ""; want.set(src, lightUrl(src, 384)); return `@img ${src}\n`; }, body: string[] = [], y = new Date().getFullYear();
       if (words.trim()) body.push(`*${plain(words)}*`, "---");
@@ -62,7 +68,7 @@ export function MyBook({ app }: { app?: boolean }) {
       const cards = (await Promise.all([...new Set([two.life, two.soul, yearArcanum(born.date, y)])].map(async (n) => { const g = srcOf(arcanum(n).image), by = g ? await jpegBytes(lightUrl(g, 640), 640) : null; return by ? { img: by, label: called(n) } : null; }))).filter((x) => !!x);
       const facts: [string, string][] = [[t("born"), `${fmt.dateTime(new Date(`${born.date}T12:00:00`), { day: "numeric", month: "long", year: "numeric" })}${born.time ? `, ${born.time}` : ""}`], ...(born.city ? [[t("place"), born.city.name] as [string, string]] : [])];
       await downloadPdf({ title: t("bookTitle"), titleName: name || undefined, kicker: parts.map((p) => t(`part.${p}`)).join(" · "), subtitle: "", body: body.join("\n\n"), lang: locale, footer: "House of Venus · houseofvenus.pl", file: "house-of-venus-book", toc: t("toc"), hero: { facts, cards }, images, layout: { flow: "smart" } });
-      setMsg("done");
+      setMsg("done"); if (order) void books.load();
     } catch { setMsg("bad"); } finally { setBusy(false); }
   };
   const tick = (k: string, label: string) => { const yes = !off.has(k); return <label key={k} className={cn("flex min-h-13 cursor-pointer items-center gap-3 rounded-2xl border px-5 py-2 text-[16.5px] leading-snug transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold", yes ? "border-gold bg-gold/12" : cn(line, "opacity-75"))}><input type="checkbox" checked={yes} onChange={() => flip(k)} className="h-5 w-5 shrink-0 accent-[#C9A46A]" />{label}</label>; };
@@ -85,12 +91,14 @@ export function MyBook({ app }: { app?: boolean }) {
           <fieldset className="mt-7"><legend className="text-[17px]">{t("sides")}</legend><div className="mt-3 grid gap-2.5 sm:grid-cols-2">{SIDES.map((p) => tick(p, t(`side.${p}`)))}</div></fieldset>
           <label htmlFor={`${id}w`} className="mt-7 block text-[17px]">{t("words")}</label>
           <textarea id={`${id}w`} rows={3} maxLength={400} value={words} onChange={(e) => setWords(e.target.value)} placeholder={t(who === "me" ? "wordsMe" : "wordsGift")} className={cn("mt-3 block w-full rounded-2xl border bg-transparent px-5 py-4 text-[17px] leading-relaxed outline-none focus:border-gold", line)} />
-          {shut ? <p className="mt-7 text-[17px] leading-relaxed">{t("members")} <Link href={app ? appSignIn(here, "login") : `/login?next=${encodeURIComponent(here)}`} className="underline underline-offset-[6px] hover:text-gold">{t("signIn")}</Link></p>
+          {paid || !books.ready || books.bad ? <BookGate books={books} kind={who} seal={seal} max={changes} payment={payment} app={app} uid={user?.id} here={here} line={line} busy={busy} can={!!parts.length && !!sides.length} onMake={(o) => void make(o)} />
+            : shut ? <p className="mt-7 text-[17px] leading-relaxed">{t("members")} <Link href={app ? appSignIn(here, "login") : `/login?next=${encodeURIComponent(here)}`} className="underline underline-offset-[6px] hover:text-gold">{t("signIn")}</Link></p>
             : <button type="button" disabled={busy || !parts.length || !sides.length} onClick={() => void make()} className={cn(GOLD_BTN, "mt-7")}>{t(busy ? "busy" : "make")}</button>}
           <p role={msg === "bad" ? "alert" : "status"} className={cn("text-[16.5px] leading-relaxed", msg && "mt-4")}>{msg && t(msg)}</p>
-          <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed opacity-70">{t("private")}</p>
+          <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed opacity-70">{t("private")}{paid && ` ${t("buy.seal")}`}</p>
         </div>
       </section>}
+      {books.ready && <BookShelf books={books} line={line} />}
     </div>
   );
 }

@@ -74,3 +74,7 @@ keys: `sets-2026-12-20-sheets.json`; crops: `sets-2026-12-20-crops.json`. Cut an
 | change | Change of season | 50b141a5-e808-4c65-b1fa-0ff542d9a076 |
 | family | Family matrix | 37ce9b06-f54d-4e5b-bda3-ec0a9ab48e45 |
 | home | Number of the home | f0878ac9-0e11-4e63-b559-a2ba4cc4f12d |
+
+## Panels of the team and live table (N93, 27/12/2026)
+Covers `gen/desk/<name>.jpg` (replaceable: Admin › Images › Covers of the panels and of the live table): reader 388d7768-b1f5-46d6-8c2d-977ffa2a42e2, moderator e5fd8f11-76f3-4526-a7a8-96018ec41642, shop a898c27b-8ec6-4c09-a798-0d9e471768f2, content 37b902ce-5a0f-4950-b209-b6ec6a2245fb, admin f7d32c5c-0b1d-44b2-b155-de1b1b24a9f6, table 8d7b521b-c2fc-4d89-98b1-333e4fef1bac, room e63d7d5d-4c4f-4ade-8f94-bb0337d735fa (Nano Banana Pro, unlimited).
+Backgrounds of the live table `gen/live/{candles,incense,moon}.{jpg,mp4}` (stills 72b67c1b, d8e85962, 7e73346e; loops kling3_0 58c9b7ef, 685749bc, ad656cf5).

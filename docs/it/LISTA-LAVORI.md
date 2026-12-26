@@ -6,9 +6,9 @@
 
 
 ## N93 · 27/12/2026 (richieste 00:20, 00:21, 00:22, 00:31)
-- [ ] «Il mio libro» a pagamento (predefinito), gratis come seconda opzione o in offerta con date; prova con i soldi finti
+- [x] ✅ 27/12 · «Il mio libro» a pagamento (predefinito, 59 PLN), gratis come seconda opzione o in offerta con date; prova con i soldi finti
 - [ ] Controllo di tutto quello che era stato chiesto e non fatto (indecisi e in pausa restano così)
-- [ ] Copertine e ingressi belli per i pannelli
+- [x] ✅ 27/12 · Copertine e ingressi belli per i pannelli e l'amministrazione
 - [ ] Tavolo dal vivo più completo per chi legge e per chi chiede; impostazioni in Admin; sfondi soffusi e un po' animati
 - [ ] Migliorie in tutto il sito, HOV APP, admin (niente giochi e quiz); transizioni ed effetti misurati
 

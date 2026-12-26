@@ -1307,3 +1307,10 @@ html[data-knows] [data-sign-wait] { border-radius: 22px; background: color-mix(i
 html[data-knows] [data-sign-wait] > * { visibility: hidden; }
 @keyframes hov-wait { to { background: color-mix(in srgb, currentColor 9%, transparent); } }
 @media (prefers-reduced-motion: reduce) { html[data-knows] [data-sign-wait] { animation: none; } }
+
+/* N93: the cover of a panel melts into its colour; the picture settles slowly when one comes in. */
+.hov-desk-pic { -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+@media (min-width: 1024px) { .hov-desk-pic { -webkit-mask-image: linear-gradient(90deg, transparent, #000 52%); mask-image: linear-gradient(90deg, transparent, #000 52%); } }
+@keyframes hov-desk-zoom { from { transform: scale(1.06); } to { transform: none; } }
+.hov-desk-zoom { animation: hov-desk-zoom 2.4s var(--hov-ease, ease) both; }
+@media (prefers-reduced-motion: reduce) { .hov-desk-zoom { animation: none; } }

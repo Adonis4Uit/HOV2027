@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { DeskSky } from "@/components/desk/DeskSky";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import type { MyDesk } from "@/lib/desk-server";
@@ -27,12 +29,19 @@ const T = {
   it: { hi: "Ciao", calm: "Niente in attesa", calmT: "Tutto fatto. Comincia da quello che preferisci.", todo: "Ti aspetta", start: "Apri", note: "Un messaggio da House of Venus" },
 };
 
-export function DeskHome({ desk, todo, lang, name }: { desk: MyDesk; todo: Record<string, number>; lang: keyof L3; name: string }) {
+export function DeskHome({ desk, todo, lang, name, cover }: { cover?: string; desk: MyDesk; todo: Record<string, number>; lang: keyof L3; name: string }) {
   const t = T[lang], has = new Set(desk.items.map((i) => i.id)), lines = LINES[desk.id].filter((x) => has.has(x.need) && (todo[x.k] ?? 0) > 0);
   return (
     <div>
-      <h1 className="font-display text-[clamp(2.4rem,7vw,4.2rem)] leading-[0.98] text-balance">{t.hi}{name ? `, ${name}` : ""}</h1>
-      <p className="mt-4 max-w-xl text-[17px] leading-relaxed opacity-75">{desk.lead}</p>
+      <header className="relative isolate overflow-hidden rounded-[28px] bg-[var(--desk)] text-[#FBF3E8]">
+        {cover && <div aria-hidden className="hov-desk-pic relative h-44 sm:h-56 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[68%]"><Image src={cover} alt="" fill priority sizes="(min-width: 1024px) 62vw, 100vw" className="hov-desk-zoom object-cover object-[80%_50%]" /></div>}
+        <div className="relative -mt-14 px-6 pt-0 pb-8 sm:px-10 lg:mt-0 lg:flex lg:min-h-[24rem] lg:max-w-[60%] lg:flex-col lg:justify-end lg:p-12">
+          <h1 className="hov-two-in font-display text-[clamp(2.6rem,7vw,4.4rem)] leading-[0.98] text-balance">{t.hi}{name ? `, ${name}` : ""}</h1>
+          <p className="hov-two-in mt-4 max-w-xl text-[17px] leading-relaxed text-[#FBF3E8]/90" style={{ animationDelay: "90ms" }}>{desk.lead}</p>
+          {desk.id === "reader" && <DeskSky lang={lang} />}
+          {lines[0] && <p className="hov-two-in mt-6" style={{ animationDelay: "180ms" }}><Link href={`/desk/${desk.id}/${lines[0].to}`} className="group inline-flex min-h-13 items-center gap-3 rounded-full bg-[#E8C27A] px-6 text-[16.5px] font-medium text-[#1A0A14] transition-[filter] hover:brightness-110"><span>{lines[0].name[lang]}: {todo[lines[0].k]}</span><Icon name="arrow" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" /></Link></p>}
+        </div>
+      </header>
       {desk.note && <div className="mt-8 max-w-2xl rounded-[22px] bg-[var(--desk)] px-6 py-5 text-[#FBF3E8]"><p className="text-[15px] text-[#E8C27A]">{t.note}</p><p className="mt-1.5 text-[17px] leading-relaxed whitespace-pre-line">{desk.note}</p></div>}
       <h2 className="mt-12 font-display text-[1.9rem] leading-tight">{lines.length ? t.todo : t.calm}</h2>
       {lines.length ? (
@@ -41,7 +50,7 @@ export function DeskHome({ desk, todo, lang, name }: { desk: MyDesk; todo: Recor
         </ul>
       ) : <p className="mt-2 text-[17px] opacity-75">{t.calmT}</p>}
       <ul className="mt-12 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {desk.items.map((i) => <li key={i.id}><Link href={`/desk/${desk.id}/${i.admin ?? i.id}`} className="flex min-h-[4.5rem] items-center gap-4 rounded-[20px] border border-black/10 px-5 transition-colors hover:border-[var(--desk)] dark:border-white/12 dark:hover:border-[#E8C27A]"><Icon name={i.icon as IconName} className="h-6 w-6 shrink-0 text-[var(--desk)] dark:text-[#E8C27A]" /><span className="text-[17px] leading-tight">{i.name}</span></Link></li>)}
+        {desk.items.map((i) => <li key={i.id}><Link href={`/desk/${desk.id}/${i.admin ?? i.id}`} className="group flex min-h-[4.5rem] items-center gap-4 rounded-[20px] border border-black/10 px-5 transition-colors hover:border-[var(--desk)] dark:border-white/12 dark:hover:border-[#E8C27A]"><Icon name={i.icon as IconName} className="h-6 w-6 shrink-0 text-[var(--desk)] dark:text-[#E8C27A]" /><span className="min-w-0 flex-1 text-[17px] leading-tight">{i.name}</span><Icon name="arrow" className="h-4 w-4 shrink-0 opacity-40 transition-transform group-hover:translate-x-1 group-hover:opacity-100" /></Link></li>)}
       </ul>
     </div>
   );

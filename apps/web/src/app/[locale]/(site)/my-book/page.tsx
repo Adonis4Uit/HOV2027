@@ -21,7 +21,7 @@ export default async function MyBookPage({ params }: { params: Promise<{ locale:
   return (
     <>
       <div className="mx-auto max-w-[1200px] hov-x pt-6 md:pt-10">
-        <SiteDeck><MyBook /></SiteDeck>
+        <SiteDeck><MyBook payment={s.payment} changes={s.book.changes} /></SiteDeck>
       </div>
       <NextPages page="quiz" here="/my-book" />
     </>

@@ -10,9 +10,9 @@ import { btnGhost, inputClass } from "./ui";
 import { cn } from "@/lib/cn";
 
 const L = {
-  pl: { title: "Plik dla księgowości", get: "Pobierz CSV", none: "Brak płatności w tym miesiącu.", all: "Cały rok", month: "Miesiąc", kinds: { order: "Zamówienie", reading: "Czytanie", report: "Raport", app: "Aplikacja HOV" }, cols: ["Data", "Rodzaj", "Numer", "Klient", "E-mail", "Kraj", "Opis", "Status", "Płatność", "Waluta", "Kwota", "Kurs", "Kwota PLN"] },
-  en: { title: "File for the accountant", get: "Download CSV", none: "No payments in this month.", all: "Whole year", month: "Month", kinds: { order: "Order", reading: "Reading", report: "Report", app: "HOV APP" }, cols: ["Date", "Kind", "Number", "Client", "E-mail", "Country", "Description", "Status", "Payment", "Currency", "Amount", "Rate", "Amount PLN"] },
-  it: { title: "File per la contabilità", get: "Scarica CSV", none: "Nessun pagamento in questo mese.", all: "Tutto l'anno", month: "Mese", kinds: { order: "Ordine", reading: "Lettura", report: "Report", app: "HOV APP" }, cols: ["Data", "Tipo", "Numero", "Cliente", "E-mail", "Paese", "Descrizione", "Stato", "Pagamento", "Valuta", "Importo", "Cambio", "Importo PLN"] },
+  pl: { title: "Plik dla księgowości", get: "Pobierz CSV", none: "Brak płatności w tym miesiącu.", all: "Cały rok", month: "Miesiąc", kinds: { order: "Zamówienie", reading: "Czytanie", report: "Raport", app: "Aplikacja HOV", book: "Moja książka" }, cols: ["Data", "Rodzaj", "Numer", "Klient", "E-mail", "Kraj", "Opis", "Status", "Płatność", "Waluta", "Kwota", "Kurs", "Kwota PLN"] },
+  en: { title: "File for the accountant", get: "Download CSV", none: "No payments in this month.", all: "Whole year", month: "Month", kinds: { order: "Order", reading: "Reading", report: "Report", app: "HOV APP", book: "My book" }, cols: ["Date", "Kind", "Number", "Client", "E-mail", "Country", "Description", "Status", "Payment", "Currency", "Amount", "Rate", "Amount PLN"] },
+  it: { title: "File per la contabilità", get: "Scarica CSV", none: "Nessun pagamento in questo mese.", all: "Tutto l'anno", month: "Mese", kinds: { order: "Ordine", reading: "Lettura", report: "Report", app: "HOV APP", book: "Il mio libro" }, cols: ["Data", "Tipo", "Numero", "Cliente", "E-mail", "Paese", "Descrizione", "Stato", "Pagamento", "Valuta", "Importo", "Cambio", "Importo PLN"] },
 } as const;
 type Row = { at: string; kind: keyof (typeof L)["it"]["kinds"]; number: string; name: string; email: string; country: string; text: string; status: string; method: string; cur: string; amount: number; rate: number; /** The PLN amount already saved with the payment. */ pln?: number };
 
@@ -33,20 +33,23 @@ export function AccountingCsv({ eurRate }: { eurRate: number }) {
     const from = new Date(y, m ? m - 1 : 0, 1).toISOString(), to = new Date(m ? y : y + 1, m ? m : 0, 1).toISOString();
     setBusy(true);
     const db = supabaseBrowser(), done = ["paid", "shipped", "delivered", "refunded"];
-    const [o, r, g, a] = await Promise.all([
+    const [o, r, g, a, k] = await Promise.all([
       db.from("orders").select("number, email, status, currency, total, fx_rate, created_at, shipping_address, is_test, order_items(title)").in("status", done).gte("created_at", from).lt("created_at", to).limit(5000),
       db.from("readings").select("number, contact_email, kind, status, currency, price, fx_rate, created_at, is_test").in("status", done).gte("created_at", from).lt("created_at", to).limit(5000),
       db.from("gen_orders").select("number, email, product, title, status, method, currency, price, paid_at, is_test, invoice").in("method", ["transfer", "blik"]).not("paid_at", "is", null).gte("paid_at", from).lt("paid_at", to).limit(5000),
       db.from("app_orders").select("id, email, kind, credits, status, method, currency, amount, amount_pln, fx_rate, paid_at, is_test").eq("status", "paid").gte("paid_at", from).lt("paid_at", to).limit(5000),
+      // The books sold («My book»); a book given as a present costs nothing and stays out.
+      db.from("book_orders" as "gen_orders").select("number, email, status, method, currency, price, paid_at, is_test").in("method", ["transfer", "blik"]).not("paid_at", "is", null).gte("paid_at", from).lt("paid_at", to).limit(5000),
     ]);
     setBusy(false);
-    const bad = [o, r, g, a].find((x) => x.error);
+    const bad = [o, r, g, a, k].find((x) => x.error);
     if (bad) return toast(bad.error!.message, "error");
     const rows: Row[] = [
       ...(o.data ?? []).filter((x) => !x.is_test).map((x): Row => { const ad = (x.shipping_address ?? {}) as Record<string, string>; return { at: x.created_at, kind: "order", number: String(x.number), name: ad.name ?? "", email: x.email ?? "", country: ad.country ?? "", text: ((x.order_items ?? []) as { title: string }[]).map((i) => i.title).join(", "), status: x.status, method: "", cur: x.currency, amount: Number(x.total), rate: Number(x.fx_rate) || 0 }; }),
       ...(r.data ?? []).filter((x) => !x.is_test).map((x): Row => ({ at: x.created_at, kind: "reading", number: String(x.number), name: "", email: x.contact_email ?? "", country: "", text: x.kind, status: x.status, method: "", cur: x.currency, amount: Number(x.price), rate: Number(x.fx_rate) || 0 })),
       ...(g.data ?? []).filter((x) => !x.is_test).map((x): Row => { const iv = (x.invoice ?? {}) as Record<string, string>; return { at: x.paid_at as string, kind: "report", number: String(x.number), name: iv.name ?? "", email: x.email ?? "", country: "", text: [x.title || x.product, iv.tax].filter(Boolean).join(" · "), status: x.status === "refunded" ? "refunded" : "paid", method: x.method ?? "", cur: x.currency, amount: Number(x.price), rate: 0 }; }),
       ...(a.data ?? []).filter((x) => !x.is_test).map((x): Row => ({ at: x.paid_at as string, kind: "app", number: String(x.id), name: "", email: x.email ?? "", country: "", text: x.kind === "credits" ? `${x.credits} Venus Point` : x.kind, status: x.status, method: x.method ?? "", cur: x.currency ?? "PLN", amount: Number(x.amount ?? x.amount_pln), rate: Number(x.fx_rate) || 0, pln: Number(x.amount_pln) || undefined })),
+      ...(k.data ?? []).filter((x) => !x.is_test && Number(x.price) > 0).map((x): Row => ({ at: x.paid_at as string, kind: "book", number: String(x.number), name: "", email: x.email ?? "", country: "", text: t.kinds.book, status: x.status === "refunded" ? "refunded" : "paid", method: x.method ?? "", cur: x.currency, amount: Number(x.price), rate: 0 })),
     ].sort((p, q) => p.at.localeCompare(q.at));
     if (!rows.length) return toast(t.none, "error");
     const n = (v: number, k = 2) => v.toFixed(k).replace(".", ",");

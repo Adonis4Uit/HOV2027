@@ -1,9 +1,11 @@
 "use client";
 /** N91b: the ways in for whoever works with us: the administration (only administrators) and one door for every panel the person has. Same names and colours as in Admin, Panels of the team. */
 import { useLocale } from "next-intl";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon } from "@/components/icons/Icon";
+import { useUiMedia } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { DESKS, type DesksCfg, type L3, normalizeDesks } from "@/lib/desks";
@@ -36,8 +38,20 @@ export function DoorTiles({ title, accent, onNavigate }: { title: string; accent
   const { doors } = useDoors(), L = useLocale() as keyof L3, list = doors.filter((d) => d.key !== "admin"); if (!list.length) return null;
   return <div className="px-1 pb-4"><p className="px-2 pb-2 text-[14px]" style={{ color: accent }}>{title}</p><ul className="grid gap-1.5">{list.map((d) => <li key={d.key}><Link href={d.href} onClick={onNavigate} title={d.name} className="flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-[14px] leading-tight text-[#FBF3E8] ring-1 ring-white/20 hover:brightness-125" style={{ background: d.color }}><Icon name={d.icon} className="h-4 w-4 shrink-0 text-[#E8C27A]" /><span className="min-w-0 flex-1">{SHORT[d.key]?.[L] ?? d.name}</span><Icon name="arrow" className="h-3.5 w-3.5 shrink-0" /></Link></li>)}</ul></div>;
 }
-/** The big doors of the first page of the account. */
+/** The big doors of the first page of the account: the cover of each panel (Admin, Images, Covers of the panels) over its colour. */
 export function DoorCards({ className }: { className?: string }) {
   const { doors, title } = useDoors(); if (!doors.length) return null;
-  return <section aria-label={title} className={className}><h2 className="font-display text-3xl leading-tight">{title}</h2><ul className={cn("mt-4 grid gap-3", doors.length > 1 && "sm:grid-cols-2", doors.length > 2 && "xl:grid-cols-3")}>{doors.map((d) => <li key={d.key}><Link href={d.href} className="group flex h-full min-h-28 items-start gap-4 rounded-2xl p-5 text-[#FBF3E8] transition-[filter] hover:brightness-125 md:p-6" style={{ background: d.color }}><Icon name={d.icon} className="mt-1 h-6 w-6 shrink-0 text-[#E8C27A]" /><span className="min-w-0 flex-1"><span className="block font-display text-[1.55rem] leading-[1.1]">{d.name}</span><span className="mt-1.5 block text-[15.5px] leading-snug text-[#FBF3E8]/85">{d.text}</span></span><Icon name="arrow" className="mt-2 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" /></Link></li>)}</ul></section>;
+  return <section aria-label={title} className={className}><h2 className="font-display text-3xl leading-tight">{title}</h2><ul className={cn("mt-4 grid gap-3", doors.length > 1 && "sm:grid-cols-2", doors.length > 2 && "xl:grid-cols-3")}>{doors.map((d, i) => <DoorCard key={d.key} d={d} i={i} />)}</ul></section>;
+}
+function DoorCard({ d, i }: { d: Door; i: number }) {
+  const pic = useUiMedia(`desk.${d.key}`);
+  return (
+    <li className="hov-two-in" style={{ animationDelay: `${i * 70}ms` }}>
+      <Link href={d.href} className="group relative flex h-full min-h-52 flex-col justify-end overflow-hidden rounded-[22px] text-[#FBF3E8] md:min-h-60" style={{ background: d.color }}>
+        {pic && <Image src={pic} alt="" fill sizes="(min-width: 1280px) 420px, (min-width: 640px) 50vw, 100vw" className="object-cover object-[78%_50%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />}
+        <span aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(to top, ${d.color} 8%, ${d.color}D9 42%, ${d.color}26 82%)` }} />
+        <span className="relative flex items-end gap-4 p-5 md:p-6"><span className="min-w-0 flex-1"><span className="block font-display text-[1.65rem] leading-[1.08] text-balance">{d.name}</span><span className="mt-1.5 block text-[15.5px] leading-snug text-[#FBF3E8]/90">{d.text}</span></span><Icon name="arrow" className="mb-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" /></span>
+      </Link>
+    </li>
+  );
 }
