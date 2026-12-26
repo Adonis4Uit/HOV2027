@@ -18,6 +18,18 @@ export const GUIDES: Guide[] = [
     },
   },
   {
+    slug: "control",
+    icon: "shield",
+    href: "/admin/control",
+    title: { pl: "Kontrola: przed otwarciem i w razie kłopotów", en: "Control: before opening and when something goes wrong", it: "Controllo: prima di aprire e quando qualcosa non va" },
+    intro: { pl: "Lista braków, klientka na niby, kopie, sprzątanie prób, wyłącznik awaryjny i limit AI.", en: "The list of what is missing, the pretend client, copies, the cleaning of the trials, the emergency switch and the AI ceiling.", it: "La lista di quello che manca, la cliente finta, le copie, la pulizia delle prove, l'interruttore d'emergenza e il tetto dell'IA." },
+    steps: {
+      pl: ["Gotowe do otwarcia: idź od góry i naciskaj „Popraw”. To, czego strona nie umie sprawdzić sama (kurier, Stripe), zaznaczasz ręcznie.", "Klientka na niby: puść ją po każdej większej zmianie. Czerwony krok mówi, co przestało działać.", "Punkty przywracania: zrób punkt przed dużą zmianą. Aby wrócić, otwórz „Co się zmieniło”, zaznacz części i potwierdź.", "Sprzątanie prób: najpierw zapisz archiwum, potem przez godzinę możesz usuwać.", "Wyłącznik awaryjny: zamknij tylko to, co się psuje. Na górze panelu zostaje czerwony pasek, żeby nie zapomnieć otworzyć.", "Limit AI: ustaw najpierw „Wszystko razem”, potem pojedyncze funkcje. Przy 80% pojawia się żółty pasek."],
+      en: ["Ready to open: go from the top and press «Put it right». What the site cannot check by itself (courier, Stripe) you tick by hand.", "The pretend client: send her after every bigger change. A red step says what stopped working.", "Restore points: make a point before a big change. To go back, open «What changed», tick the parts and confirm.", "Clean up the trials: save the archive first, then you have an hour to remove.", "Emergency switch: close only what is going wrong. A red line stays on top of the dashboard, so nobody forgets to open again.", "AI ceiling: set «Everything together» first, then the single functions. At 80% a yellow line appears."],
+      it: ["Pronti per aprire: parti dall'alto e premi «Sistema». Quello che il sito non può controllare da solo (corriere, Stripe) lo spunti tu.", "La cliente finta: falla partire dopo ogni modifica importante. Un passo rosso dice che cosa ha smesso di funzionare.", "Punti di ripristino: fai un punto prima di una modifica grande. Per tornare indietro apri «Che cosa è cambiato», spunta le parti e conferma.", "Pulisci le prove: prima salva l'archivio, poi hai un'ora per togliere.", "Interruttore d'emergenza: chiudi solo quello che non va. In cima al pannello resta una riga rossa, così non ci si dimentica di riaprire.", "Tetto dell'IA: imposta prima «Tutto insieme», poi le singole funzioni. All'80% compare una riga gialla."],
+    },
+  },
+  {
     slug: "pieces",
     icon: "shop",
     href: "/admin/products",

@@ -22,11 +22,11 @@ Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Rispo
 - ✅ **F-PANNELLI. Pannelli separati (Adonis, 26/12 14:15):** Amministrazione, Astrologa, Moderatrice, Negozio, Contenuti e social. Ognuno ha indirizzo, menu e aspetto suoi; chi ha un solo ruolo trova solo il suo pannello, chi ne ha di più passa dall'uno all'altro con un tasto in alto.
 
 ### Pannello: prima di aprire davvero
-- 🟡 F1. ⭐ **Pronti per aprire**: una pagina con tutto quello che manca al lancio (capi di prova, avviso «negozio in prova», IBAN, telefono, orari, pagamenti, spedizioni, testi legali, cookie), in verde o rosso, con il link per sistemare ogni riga.
-- 🟡 F2. ⭐ **Fai la cliente finta**: un pulsante percorre da solo registrazione, borsa, ordine, email e lettura con un account di prova, e dice dove si è fermato.
-- 🟡 F3. ⭐ **Punto di ripristino**: una copia di testi, menu, colori, impostazioni e cervello con un clic, da rimettere tutta o solo in parte. **Adonis:** strutturalo bene.
-- 🟡 F4. **Pulisci le prove**: elenca ordini, letture, account e messaggi nati dalle prove e, dopo la tua conferma, li toglie tutti insieme, numeri delle statistiche compresi. **Adonis:** le prove si possono anche salvare in un archivio delle prove, che resta.
-- 🟡 F5. **Interruttore d'emergenza**: chiude in un tocco le funzioni a pagamento, l'IA o le registrazioni, con un messaggio gentile per chi è sul sito. **Adonis:** strutturalo bene.
+- ✅ F1. ⭐ **Pronti per aprire**: una pagina con tutto quello che manca al lancio (capi di prova, avviso «negozio in prova», IBAN, telefono, orari, pagamenti, spedizioni, testi legali, cookie), in verde o rosso, con il link per sistemare ogni riga.
+- ✅ F2. ⭐ **Fai la cliente finta**: un pulsante percorre da solo registrazione, borsa, ordine, email e lettura con un account di prova, e dice dove si è fermato.
+- ✅ F3. ⭐ **Punto di ripristino**: una copia di testi, menu, colori, impostazioni e cervello con un clic, da rimettere tutta o solo in parte. **Adonis:** strutturalo bene.
+- ✅ F4. **Pulisci le prove**: elenca ordini, letture, account e messaggi nati dalle prove e, dopo la tua conferma, li toglie tutti insieme, numeri delle statistiche compresi. **Adonis:** le prove si possono anche salvare in un archivio delle prove, che resta.
+- ✅ F5. **Interruttore d'emergenza**: chiude in un tocco le funzioni a pagamento, l'IA o le registrazioni, con un messaggio gentile per chi è sul sito. **Adonis:** strutturalo bene.
 
 ### Pannello: ogni giorno
 - ✅ F6. ⭐ **Coda delle letture**: tutte le letture da consegnare in un tavolo solo, con scadenza, tempo stimato e avviso quando una è in ritardo.
@@ -39,7 +39,7 @@ Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Rispo
 ### Pannello: testi, IA e qualità
 - 🟡 F12. ⭐ **Correggi dalla pagina**: guardi il sito da amministratore, tocchi una frase e la correggi lì, nelle tre lingue. **Adonis:** anche immagini, spegnere i pezzi della pagina (strumenti, 3D, sezioni) e link al punto esatto del pannello.
 - 🟡 F13. ⭐ **Lista del traduttore**: tutti i testi mai riletti da una persona, in ordine di quanto sono visti, con «riletto» da spuntare.
-- 🟡 F14. **Tetto di spesa dell'IA**: un massimo al giorno e al mese per ogni funzione; all'80% avvisa, al 100% passa alla lettura senza IA. **Adonis:** per qualsiasi cosa che usa le IA.
+- ✅ F14. **Tetto di spesa dell'IA**: un massimo al giorno e al mese per ogni funzione; all'80% avvisa, al 100% passa alla lettura senza IA. **Adonis:** per qualsiasi cosa che usa le IA.
 - 🟡 F15. **Pagella delle risposte IA**: una volta alla settimana un controllo delle letture scritte dall'IA: lingua, promesse da evitare, frasi ripetute, lunghezza.
 - ❔ F16. **Che cosa cercano e non trovano**: parole cercate senza risultato, nel negozio, nella biblioteca e nelle guide, con «crea la risposta».
 - 🟡 F17. **Che cosa non apre nessuno**: le pagine e le funzioni meno usate, con «mettila più in vista» o «spegnila».

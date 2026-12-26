@@ -25,6 +25,7 @@ export const ADMIN_ICONS: Record<string, IconName> = {
   labtest: "matrix",
   paneleditor: "edit",
   desks: "users",
+  control: "shield",
   venustraits: "venus",
   aieasy: "star",
   categories: "filter",
@@ -202,6 +203,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
             {!wide && <p className="text-[10px] tracking-[0.2em] text-white/40 uppercase">{d.roles[user.role]}</p>}
           </div>
         </Link>
+        {!wide && <Link href="/desk" className="mb-3 flex min-h-10 items-center gap-2 text-[15px] text-white/75 hover:text-white"><Icon name="users" className="h-4 w-4" />{{ pl: "Panele zespołu", en: "Panels of the team", it: "Pannelli del team" }[lang as "it"] ?? "Panels of the team"}</Link>}
         {!wide && <Link href="/" className="flex items-center gap-2 text-[11px] tracking-[0.2em] text-white/50 uppercase hover:text-white">
           <Icon name="external" className="h-4 w-4" /> {d.backToSite}
         </Link>}
