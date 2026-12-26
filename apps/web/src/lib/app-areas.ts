@@ -72,6 +72,8 @@ export const AREA_DEFS = [
   { key: "colours", path: "/hovapp/colours", label: { pl: "Moje kolory", en: "My colours", it: "I miei colori" } },
   { key: "continue", path: "/hovapp/continue", label: { pl: "Kontynuuj na komputerze", en: "Continue on the computer", it: "Continua sul computer" } },
   { key: "five", path: "/hovapp/five", label: { pl: "Matryca w pięciu zdaniach", en: "The matrix in five sentences", it: "La matrice in cinque frasi" } },
+  { key: "mwear", path: "/hovapp/matrix-wear", label: { pl: "Matryca na wieszaku", en: "The Matrix on a hanger", it: "La Matrice sulla gruccia" } },
+  { key: "mproject", path: "/hovapp/matrix-project", label: { pl: "Matryca projektu", en: "The Matrix of a project", it: "La Matrice di un progetto" } },
   { key: "mthree", path: "/hovapp/matrix-three", label: { pl: "Trzy języki jednej osoby", en: "Three languages of one person", it: "Tre lingue della stessa persona" } },
   { key: "ndream", path: "/hovapp/number-dreams", label: { pl: "Liczba ze snu", en: "A number from a dream", it: "Un numero visto in sogno" } },
   { key: "nfam", path: "/hovapp/number-family", label: { pl: "Liczby rodziny", en: "The numbers of a family", it: "I numeri della famiglia" } },

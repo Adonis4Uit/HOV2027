@@ -70,6 +70,7 @@ export function matrixPro(date: string): ProMatrix {
  * the same in both. Chosen in Admin › HOV APP › Features (matrixFamily); set by getSettings on the server and SiteUiProvider.
  */
 let SCHOOL: "centre" | "family" = "family";
+export const matrixSchool = () => SCHOOL;
 export const setMatrixSchool = (family: boolean | undefined) => { SCHOOL = family === false ? "centre" : "family"; };
 
 /** The whole matrix from its five pillars (also used by the couple matrix, where the pillars are sums). */

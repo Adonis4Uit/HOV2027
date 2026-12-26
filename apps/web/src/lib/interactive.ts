@@ -218,6 +218,11 @@ sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
+matrixRobe|tool|choose|matrix|matrix-deep app-matrix-deep
+matrixTwoRoads|tool|type choose|matrix|matrix-deep app-matrix-deep
+matrixFrom|tool|tap|matrix|matrix app-oracle
+matrixWear|tool|choose type|matrix|matrix-wear app-matrix-wear
+matrixProject|tool|type save|matrix|matrix-project app-matrix-project
 threeTongues|tool|birth tap|matrix|matrix-three app-matrix-three
 numberDreams|tool|type choose tap save|numbers|numerology-dreams app-number-dreams
 numberFamily|tool|type choose tap|numbers|numerology-family app-number-family

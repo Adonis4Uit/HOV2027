@@ -4,11 +4,15 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { DeckFace } from "@/components/matrix/DeckBits";
 import { useOracle } from "@/components/matrix/OracleProvider";
+import { Icon } from "@/components/icons/Icon";
+import { useFeature } from "@/components/ui/SiteUi";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { destinyMatrix } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
 
-export function KindMatrix() {
+export function KindMatrix({ app }: { app?: boolean }) {
+  const project = useFeature("matrixProject");
   const t = useTranslations("KindMatrix");
   const { arcanum } = useOracle();
   const lang = pickLang(useLocale());
@@ -38,6 +42,7 @@ export function KindMatrix() {
           ))}
         </ol>
       ) : <div className="mt-8 rounded-[20px] border border-dashed border-hairline p-10 text-center text-sm text-muted">{t(`${kind}.empty`)}</div>}
+      {kind === "brand" && project && <Link href={app ? "/hovapp/matrix-project" : "/matrix/project"} className="mt-6 inline-flex min-h-12 items-center gap-3 text-[17px] underline decoration-gold underline-offset-[7px]">{t("more")}<Icon name="arrow" className="h-4 w-4" /></Link>}
       <p className="mt-4 text-[13px] text-muted">{t("note")}</p>
     </div>
   );

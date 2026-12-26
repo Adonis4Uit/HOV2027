@@ -4,7 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
-import { MatrixMap } from "@/components/matrix/MatrixFull";
+import { BASIC, MatrixMap } from "@/components/matrix/MatrixFull";
+import { WhereFrom } from "@/components/matrix/WhereFrom";
+import { matrixPro, type ProKey } from "@/lib/matrix-pro";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -66,7 +68,7 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
   // Coming from Matrix Couture: the same date, already read.
   useEffect(() => { if (!sheet) return; const w = sheetWho(); if (w) { setDate(w.date); setShown(w.date); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const who = useMemo(() => ({ date: shown, name: "" }), [shown]);
-  const m = useMemo(() => (shown ? destinyMatrix(shown) : null), [shown]);
+  const m = useMemo(() => (shown ? destinyMatrix(shown) : null), [shown]), pro = useMemo(() => (shown ? matrixPro(shown) : null), [shown]), [lit, setLit] = useState<ProKey[]>([]), at = (Object.keys(BASIC) as ProKey[]).find((k) => BASIC[k] === sel);
   const locked = useMemo(() => new Set<MatrixPointKey>(all ? [] : CHAPTERS.filter((c) => !c.free).flatMap((c) => c.points)), [all]);
   const pay = async () => {
     setBusy(true);
@@ -118,7 +120,7 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
               <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("mapKicker")}</p>
               <p className="text-[11px] tracking-[0.13em] text-[color:var(--app-ink)]/55 uppercase">{t("openCount", { n: all ? CHAPTERS.length : CHAPTERS.filter((c) => c.free).length, total: CHAPTERS.length })}</p>
             </div>
-            <div className="-mx-3 mt-3 text-[color:var(--app-ink)]"><MatrixMap date={shown} m={m} selected={sel} onSelect={jump} locked={new Set(DIAGRAM.filter((k) => locked.has(k)))} /></div>
+            <div className="-mx-3 mt-3 text-[color:var(--app-ink)]"><MatrixMap date={shown} m={m} selected={sel} onSelect={jump} locked={new Set(DIAGRAM.filter((k) => locked.has(k)))} lit={lit} />{at && !locked.has(sel) && <div className="px-3"><WhereFrom m={pro!} k={at} date={shown} app onLight={setLit} className="mt-3" /></div>}</div>
             <p className="mt-1 text-center text-[11px] text-[color:var(--app-ink)]/50">{t("mapHint")}</p>
           </div>
 

@@ -7114,6 +7114,14 @@
         "live": {
           "t": "Stół na żywo",
           "s": "Karty na dwóch telefonach, z kimś z nas albo z bliską osobą"
+        },
+        "mproject": {
+          "t": "Matryca projektu",
+          "s": "Data otwarcia firmy, bloga lub nowej pracy, czytana jak człowiek."
+        },
+        "mwear": {
+          "t": "Matryca na wieszaku",
+          "s": "Arkanum dnia jako kolor, krój i rzecz ze sklepu."
         }
       }
     },
@@ -10105,6 +10113,14 @@
       "live": {
         "n": "Stół na żywo",
         "d": "Karty na dwóch telefonach naraz."
+      },
+      "matrixProject": {
+        "n": "Matryca projektu",
+        "d": "Data otwarcia firmy, bloga lub nowej pracy, czytana jak człowiek."
+      },
+      "matrixWear": {
+        "n": "Matryca na wieszaku",
+        "d": "Arkanum dnia jako kolor, krój i rzecz ze sklepu."
       }
     },
     "next": "Co dalej"
@@ -12012,7 +12028,8 @@
       "20": "Powołanie: przywraca do życia to, co zapomniane.",
       "21": "Horyzont: dobrze czuje się także za granicą.",
       "22": "Wolność: nikt nie wie, co zrobi jutro, i to przyciąga."
-    }
+    },
+    "more": "Cała Matryca projektu: pieniądze, ryzyko, następny rok"
   },
   "HomeHello": {
     "label": "Dziś w House of Venus",
@@ -17527,7 +17544,9 @@
     "ics": "Do kalendarza",
     "pdf": "PDF",
     "icsTitle": "{card}: energia miesiąca",
-    "next": "Kolejne miesiące"
+    "next": "Kolejne miesiące",
+    "fav": "Sprzyja:",
+    "wait": "Może poczekać:"
   },
   "Voice": {
     "horo": {
@@ -24666,9 +24685,9 @@
   },
   "MatrixDeep": {
     "metaTitle": "Matryca do głębi: historia, praca, miłość, pytania",
-    "metaDescription": "Twoja Matryca Przeznaczenia opowiedziana w dziesięciu rozdziałach, od pierwszej karty po kartkę do kolorowania.",
+    "metaDescription": "Twoja Matryca Przeznaczenia opowiedziana w dwunastu rozdziałach, od pierwszej karty po kartkę do kolorowania.",
     "title": "Matryca do głębi",
-    "lead": "Jedna data i dziesięć rozdziałów: Twoja historia, to, co dzieje się teraz, pieniądze, miłość, praca, węzeł, który wraca, i odpowiedzi na Twoje pytania.",
+    "lead": "Jedna data i dwanaście rozdziałów: Twoja historia, to, co dzieje się teraz, pieniądze, miłość, praca, węzeł, który wraca, i odpowiedzi na Twoje pytania.",
     "go": "Otwórz moją Matrycę",
     "threeX": "Karta, którą widać, karta w środku i karta zadania. Od nich zaczyna się wszystko, co niżej.",
     "chapters": "Rozdziały",
@@ -24682,7 +24701,9 @@
       "light": "Światło czy cień",
       "ask": "Zapytaj Matrycę",
       "couple": "Wy dwoje przez lata",
-      "sheet": "Do kolorowania"
+      "sheet": "Do kolorowania",
+      "two": "Dwie drogi",
+      "robe": "Jedna karta, dziewięć miejsc"
     },
     "storyT": "Historia Twojej Matrycy",
     "storyX": "Osiem kart w jednej opowieści. Czyta się ją w pięć minut.",
@@ -25268,5 +25289,134 @@
     },
     "hello": "Ktoś czeka na Ciebie przy kartach",
     "helloT": "Usiądź: każde z Was wybierze swoje karty na swoim telefonie."
+  },
+  "MatrixFrom": {
+    "open": "Skąd się bierze ta liczba?",
+    "day": "dzień",
+    "month": "miesiąc",
+    "year": "cyfry roku",
+    "step": "{name}, krok {n} do środka",
+    "at": {
+      "A": "Dzień",
+      "B": "Miesiąc",
+      "C": "Rok",
+      "D": "Ogon karmiczny",
+      "E": "Środek",
+      "F": "Ojciec, u góry",
+      "G": "Matka, u góry",
+      "H": "Ojciec, u dołu",
+      "I": "Matka, u dołu"
+    },
+    "over": "Gdy suma przekracza 22, dodaje się jej cyfry, bo arkanów jest dwadzieścia dwa. Punkty, z których powstaje liczba, świecą teraz na rysunku.",
+    "why": "Punkty, z których powstaje liczba, świecą teraz na rysunku. Dotknij jednej z liczb, żeby do niej przejść.",
+    "date": "Ta liczba pochodzi prosto z daty urodzenia."
+  },
+  "MatrixTwo": {
+    "title": "Dwie drogi",
+    "lead": "Masz wybór i nie wiesz, w którą stronę. Nazwij obie drogi, zaznacz, co każda daje, i zobacz, która część Ciebie idzie za którą.",
+    "first": "Pierwsza droga",
+    "second": "Druga droga",
+    "ph1": "Zostaję w tej pracy",
+    "ph2": "Zakładam własną",
+    "brings": "Co daje ta droga? Do trzech rzeczy",
+    "b": {
+      "safe": "bezpieczeństwo",
+      "free": "wolność",
+      "money": "pieniądze",
+      "people": "ludzie",
+      "make": "tworzenie",
+      "learn": "nauka",
+      "home": "dom i bliscy",
+      "rest": "spokój",
+      "seen": "uznanie"
+    },
+    "go": "Zapytaj Matrycę",
+    "need": "Zaznacz przy każdej drodze przynajmniej jedną rzecz.",
+    "win": "Większa część Ciebie idzie za tym: {name}",
+    "even": "Matryca dzieli się po połowie. To znaczy, że obie drogi są Twoje",
+    "likes": "Ciągnie tę kartę: {x}.",
+    "hates": "Na drugiej drodze męczy ją: {x}.",
+    "none": "Żadna z głównych kart nie staje po tej stronie.",
+    "silent": "Nie wybierają: {list}. Te części Ciebie odnajdą się na obu drogach.",
+    "mind": "Po drugiej stronie najgłośniejszy jest punkt: {point}. Czego potrzebuje, jakkolwiek zdecydujesz: {wants}.",
+    "note": "Matryca nie decyduje za Ciebie. Pokazuje, co w Tobie mówi «tak», a co prosi o uwagę. Nazwy dróg zostają na Twoim urządzeniu."
+  },
+  "MatrixRobe": {
+    "title": "Arkanum zmienia strój",
+    "lead": "Ta sama karta mówi co innego zależnie od miejsca, w którym stoi. Wybierz liczbę i zobacz ją w dziewięciu miejscach.",
+    "pick": "Wybierz arkanum",
+    "mine": "{n, plural, =0 {Nie ma jej w głównych miejscach Twojej Matrycy} one {W Twojej Matrycy stoi w jednym z tych miejsc} few {W Twojej Matrycy stoi w # z tych miejsc} other {W Twojej Matrycy stoi w # z tych miejsc}}",
+    "here": "U Ciebie stoi tutaj",
+    "p": {
+      "centre": "W środku",
+      "face": "Na zewnątrz",
+      "gift": "W talencie",
+      "money": "W pieniądzach",
+      "love": "W miłości",
+      "work": "W pracy",
+      "tail": "W ogonie",
+      "family": "W rodzinie",
+      "aim": "W celu"
+    },
+    "w": {
+      "centre": "Tu jest charakterem. Działa także wtedy, gdy nikt nie patrzy.",
+      "face": "Tu jest tym, co inni widzą najpierw.",
+      "gift": "Tu jest tym, co przychodzi bez wysiłku.",
+      "money": "Tu mówi, którędy przychodzą pieniądze.",
+      "love": "Tu mówi, kogo się szuka.",
+      "work": "Tu jest rolą, w której dobrze się pracuje.",
+      "tail": "Tu jest lekcją, która wraca, aż się jej nauczysz.",
+      "family": "Tu jest tym, co przyszło po rodzicach i dziadkach.",
+      "aim": "Tu jest kierunkiem, a nie cechą."
+    }
+  },
+  "MatrixProject": {
+    "metaTitle": "Matryca projektu: data otwarcia czytana jak człowiek",
+    "metaDescription": "Dzień, w którym powstała firma, blog albo nowa praca, ma swoją Matrycę: charakter, pieniądze, ryzyko i jeden ruch na teraz.",
+    "title": "Matryca projektu",
+    "lead": "Sklep, blog, nowa praca: wszystko ma swój dzień narodzin. Wpisz datę otwarcia i poznaj charakter tego, co tworzysz.",
+    "name": "Nazwa (jeśli chcesz)",
+    "ph": "Moja pracownia",
+    "date": "Data otwarcia",
+    "go": "Poznajmy się",
+    "again": "Pokaż jeszcze raz",
+    "it": "Ten projekt",
+    "heart": "Serce projektu",
+    "isA": "{name}: w środku «{card}»",
+    "r": {
+      "face": "Jak wygląda z zewnątrz",
+      "win": "Na czym zarabia",
+      "risk": "Co go męczy",
+      "move": "Jeden ruch na teraz"
+    },
+    "yearsT": "{n, plural, one {Ma już rok} few {Ma już # lata} many {Ma już # lat} other {Ma już # lat}}: ten rok i następny",
+    "yearsNew": "Pierwszy rok i następny",
+    "fav": "Sprzyja:",
+    "wait": "Może poczekać:",
+    "youT": "Ty i ten projekt",
+    "youX": "{n, plural, one {Macie jedną wspólną kartę} few {Macie # wspólne karty} other {Macie # wspólnych kart}}. Tam praca przychodzi łatwiej.",
+    "youNone": "Nie macie wspólnych głównych kart. Projekt daje Ci to, czego sama data urodzenia nie dała: potraktuj go jak wspólnika, nie jak lustro.",
+    "both": "{card}: u Ciebie w punkcie «{a}», w projekcie w punkcie «{b}».",
+    "pdf": "Zapisz w PDF",
+    "making": "Chwila…",
+    "note": "Dla zabawy i inspiracji: nie zastępuje biznesplanu ani księgowej. Data i nazwa zostają na Twoim urządzeniu."
+  },
+  "MatrixWear": {
+    "metaTitle": "Ubierz się ze swoją Matrycą, dzień po dniu",
+    "metaDescription": "Arkanum dnia zamienia się w kolor, krój, detal i rzecz ze sklepu. Siedem dni naprzód.",
+    "title": "Matryca na wieszaku",
+    "lead": "Każdy dzień ma swoje arkanum, liczone z Twojej daty. Tu zamienia się ono w kolor, krój i jeden detal.",
+    "go": "Pokaż mój tydzień",
+    "today": "Dziś",
+    "week": "Siedem dni",
+    "cut": "Krój",
+    "detail": "Detal",
+    "letgo": "Zostaw na wieszaku",
+    "pieces": "Rzeczy w kolorach tego dnia",
+    "piecesX": "Z tych, które są teraz w sklepie: najbliższe jednemu z trzech kolorów karty.",
+    "noPieces": "Tego dnia kolory są tylko w Twojej szafie",
+    "noPiecesX": "Nic w sklepie nie ma teraz tych kolorów. Poszukaj ich u siebie: szal, sweter albo szminka w zupełności wystarczą.",
+    "all": "Szukaj w sklepie według tych kolorów",
+    "note": "Arkanum dnia: arkanum miesiąca z Twojej Matrycy i numer dnia, dodane i sprowadzone do 22. Data zostaje na Twoim urządzeniu."
   }
 }

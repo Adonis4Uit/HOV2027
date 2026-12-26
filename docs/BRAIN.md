@@ -100,6 +100,8 @@ with keys `tarot_rooms` and `reading_rooms`.
 
 * 26/12/2026: the questions and the first sentence (N90). `ask-help.ts`: 18 themes with the words that recognise them in three languages and three open questions each, with the fitting spread; `SHORT` in `tarot-ties.ts`: the reading in one sentence. Both can be corrected in the Library of the readings.
 
+* 26/12/2026: the Matrix, 330 more texts (N90). `matrix-more.json`: for each arcanum what a month favours and what can wait, how a project earns, what wears it out, one move. `lib/matrix-two.ts`: what every arcanum loves and cannot bear.
+
 ## Next chapters
 
 To be chosen together.

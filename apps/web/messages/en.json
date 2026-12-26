@@ -7114,6 +7114,14 @@
         "live": {
           "t": "The live table",
           "s": "The cards on two phones, with one of us or with somebody close"
+        },
+        "mproject": {
+          "t": "The Matrix of a project",
+          "s": "The opening day of a business, a blog or a new job, read like a person."
+        },
+        "mwear": {
+          "t": "The Matrix on a hanger",
+          "s": "The arcanum of the day as a colour, a cut and a piece of the shop."
         }
       }
     },
@@ -10105,6 +10113,14 @@
       "live": {
         "n": "The live table",
         "d": "The cards on two phones at once."
+      },
+      "matrixProject": {
+        "n": "The Matrix of a project",
+        "d": "The opening day of a business, a blog or a new job, read like a person."
+      },
+      "matrixWear": {
+        "n": "The Matrix on a hanger",
+        "d": "The arcanum of the day as a colour, a cut and a piece of the shop."
       }
     },
     "next": "Go on from here"
@@ -12012,7 +12028,8 @@
       "20": "A calling: it brings back what was forgotten.",
       "21": "Horizon: at home abroad as well.",
       "22": "Freedom: nobody knows what it does next, and that attracts."
-    }
+    },
+    "more": "The whole Matrix of a project: money, risk, the next year"
   },
   "HomeHello": {
     "label": "Today at House of Venus",
@@ -17527,7 +17544,9 @@
     "ics": "Add to calendar",
     "pdf": "PDF",
     "icsTitle": "{card}: the energy of the month",
-    "next": "The months after"
+    "next": "The months after",
+    "fav": "Good for:",
+    "wait": "It can wait:"
   },
   "Voice": {
     "horo": {
@@ -24666,9 +24685,9 @@
   },
   "MatrixDeep": {
     "metaTitle": "The Matrix in depth: story, work, love, questions",
-    "metaDescription": "Your Destiny Matrix told in ten chapters, from the first card to a sheet to colour.",
+    "metaDescription": "Your Destiny Matrix told in twelve chapters, from the first card to a sheet to colour.",
     "title": "The Matrix in depth",
-    "lead": "One date and ten chapters: your story, what is happening now, money, love, work, the knot that returns, and answers to your questions.",
+    "lead": "One date and twelve chapters: your story, what is happening now, money, love, work, the knot that returns, and answers to your questions.",
     "go": "Open my Matrix",
     "threeX": "The card that is seen, the card at the centre and the card of the task. Everything below begins with them.",
     "chapters": "Chapters",
@@ -24682,7 +24701,9 @@
       "light": "Light or shadow",
       "ask": "Ask the Matrix",
       "couple": "The two of you, year by year",
-      "sheet": "To colour"
+      "sheet": "To colour",
+      "two": "Two roads",
+      "robe": "One card, nine places"
     },
     "storyT": "The story of your Matrix",
     "storyX": "Eight cards in one tale. It takes five minutes to read.",
@@ -25268,5 +25289,134 @@
     },
     "hello": "Somebody is waiting for you at the cards",
     "helloT": "Sit down: each of you chooses her own cards on her own phone."
+  },
+  "MatrixFrom": {
+    "open": "Where does this number come from?",
+    "day": "day",
+    "month": "month",
+    "year": "digits of the year",
+    "step": "{name}, step {n} towards the centre",
+    "at": {
+      "A": "Day",
+      "B": "Month",
+      "C": "Year",
+      "D": "Karmic tail",
+      "E": "Centre",
+      "F": "Father, above",
+      "G": "Mother, above",
+      "H": "Father, below",
+      "I": "Mother, below"
+    },
+    "over": "When a sum goes over 22 its digits are added, because there are twenty-two arcana. The points this number is made of are now lit on the drawing.",
+    "why": "The points this number is made of are now lit on the drawing. Touch one of the numbers to go to it.",
+    "date": "This number comes straight from the date of birth."
+  },
+  "MatrixTwo": {
+    "title": "Two roads",
+    "lead": "There is a choice and you don't know which way. Name both roads, mark what each one brings, and see which part of you follows which.",
+    "first": "The first road",
+    "second": "The second road",
+    "ph1": "I stay in this job",
+    "ph2": "I start my own",
+    "brings": "What does this road bring? Up to three things",
+    "b": {
+      "safe": "security",
+      "free": "freedom",
+      "money": "money",
+      "people": "people",
+      "make": "making things",
+      "learn": "learning",
+      "home": "home and loved ones",
+      "rest": "peace",
+      "seen": "recognition"
+    },
+    "go": "Ask the Matrix",
+    "need": "Mark at least one thing for each road.",
+    "win": "The larger part of you goes with this: {name}",
+    "even": "The Matrix is split in half. It means both roads are yours",
+    "likes": "It is drawn to: {x}.",
+    "hates": "On the other road it wearies of: {x}.",
+    "none": "None of the main cards stands on this side.",
+    "silent": "They do not choose: {list}. These parts of you will feel at home on either road.",
+    "mind": "On the other side the loudest point is: {point}. What it needs, whatever you decide: {wants}.",
+    "note": "The Matrix does not decide for you. It shows what in you says «yes» and what asks for care. The names of the roads stay on your device."
+  },
+  "MatrixRobe": {
+    "title": "The arcanum changes its dress",
+    "lead": "The same card says something else depending on where it stands. Choose a number and see it in nine places.",
+    "pick": "Choose an arcanum",
+    "mine": "{n, plural, =0 {It is not in the main places of your Matrix} one {In your Matrix it stands in one of these places} other {In your Matrix it stands in # of these places}}",
+    "here": "In yours it stands here",
+    "p": {
+      "centre": "At the centre",
+      "face": "On the outside",
+      "gift": "In talent",
+      "money": "In money",
+      "love": "In love",
+      "work": "In work",
+      "tail": "In the tail",
+      "family": "In the family",
+      "aim": "In the purpose"
+    },
+    "w": {
+      "centre": "Here it is character. It works also when nobody is looking.",
+      "face": "Here it is what others see first.",
+      "gift": "Here it is what comes without effort.",
+      "money": "Here it tells by which way money comes.",
+      "love": "Here it tells who one looks for.",
+      "work": "Here it is the role one works well in.",
+      "tail": "Here it is a lesson that returns until it is learnt.",
+      "family": "Here it is what came from parents and grandparents.",
+      "aim": "Here it is a direction, not a trait."
+    }
+  },
+  "MatrixProject": {
+    "metaTitle": "The Matrix of a project: the opening day read like a person",
+    "metaDescription": "The day a business, a blog or a new job began has its own Matrix: character, money, risk and one move for now.",
+    "title": "The Matrix of a project",
+    "lead": "A shop, a blog, a new job: everything has its birthday. Write the opening date and get to know the character of what you are making.",
+    "name": "Name (if you like)",
+    "ph": "My studio",
+    "date": "Opening date",
+    "go": "Let's get to know it",
+    "again": "Show it again",
+    "it": "This project",
+    "heart": "The heart of the project",
+    "isA": "{name}: at the centre «{card}»",
+    "r": {
+      "face": "How it looks from outside",
+      "win": "How it earns",
+      "risk": "What wears it out",
+      "move": "One move for now"
+    },
+    "yearsT": "{n, plural, one {It is one year old} other {It is # years old}}: this year and the next",
+    "yearsNew": "The first year and the next",
+    "fav": "Good for:",
+    "wait": "It can wait:",
+    "youT": "You and this project",
+    "youX": "{n, plural, one {You share one card} other {You share # cards}}. There the work comes more easily.",
+    "youNone": "You share no main cards. The project gives you what your date of birth did not: treat it as a partner, not as a mirror.",
+    "both": "{card}: in you at the point «{a}», in the project at the point «{b}».",
+    "pdf": "Save as PDF",
+    "making": "One moment…",
+    "note": "For play and inspiration: it does not replace a business plan or an accountant. The date and the name stay on your device."
+  },
+  "MatrixWear": {
+    "metaTitle": "Dress with your Matrix, day by day",
+    "metaDescription": "The arcanum of the day becomes a colour, a cut, a detail and a piece of the shop. Seven days ahead.",
+    "title": "The Matrix on a hanger",
+    "lead": "Every day has its arcanum, worked out from your date. Here it becomes a colour, a cut and one detail.",
+    "go": "Show me my week",
+    "today": "Today",
+    "week": "Seven days",
+    "cut": "The cut",
+    "detail": "The detail",
+    "letgo": "Leave on the hanger",
+    "pieces": "Pieces in the colours of this day",
+    "piecesX": "From what is in the shop now: the closest to one of the three colours of the card.",
+    "noPieces": "On this day the colours are only in your wardrobe",
+    "noPiecesX": "Nothing in the shop has these colours just now. Look for them at home: a scarf, a jumper or a lipstick is quite enough.",
+    "all": "Search the shop by these colours",
+    "note": "The arcanum of the day: the arcanum of the month from your Matrix and the number of the day, added and brought back to 22. The date stays on your device."
   }
 }

@@ -60,14 +60,14 @@ Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Rispo
 
 ### Matrice del Destino
 - ❔ F30. ⭐ **La Matrice in tre livelli**: «è la prima volta», «la conosco», «la studio»: la stessa pagina cambia parole e quantità.
-- 🟡 F31. ⭐ **Da dove viene questo numero**: tocchi un punto e vedi il calcolo e i punti che lo formano accendersi sul disegno.
-- 🟡 F32. ⭐ **I prossimi dodici mesi**: ogni mese il suo arcano, che cosa favorisce, che cosa rimandare, da stampare o mettere nel calendario.
+- ✅ F31. ⭐ **Da dove viene questo numero**: tocchi un punto e vedi il calcolo e i punti che lo formano accendersi sul disegno.
+- ✅ F32. ⭐ **I prossimi dodici mesi**: ogni mese il suo arcano, che cosa favorisce, che cosa rimandare, da stampare o mettere nel calendario.
 - ❔ F33. **Le età che contano**: le tappe della tua linea della vita con il passaggio da un arcano all'altro, prima e dopo.
-- 🟡 F34. **Due strade nella Matrice**: scrivi due scelte e vedi quale parte di te sostiene l'una e quale l'altra.
-- 🟡 F35. **L'arcano che cambia veste**: lo stesso arcano spiegato a seconda di dove sta: al centro, nei soldi, nell'amore, nella coda.
+- ✅ F34. **Due strade nella Matrice**: scrivi due scelte e vedi quale parte di te sostiene l'una e quale l'altra.
+- ✅ F35. **L'arcano che cambia veste**: lo stesso arcano spiegato a seconda di dove sta: al centro, nei soldi, nell'amore, nella coda.
 - ❔ F36. **Sfida della settimana**: un compito piccolo preso dal tuo punto debole, con il conto delle settimane riuscite.
-- 🟡 F37. **La Matrice di un progetto**: la data in cui hai aperto un'attività, un blog o un lavoro nuovo, letta come una persona.
-- 🟡 F38. **Vestirsi con la propria Matrice, giorno per giorno**: l'arcano del giorno diventa colore, taglio e un capo del negozio.
+- ✅ F37. **La Matrice di un progetto**: la data in cui hai aperto un'attività, un blog o un lavoro nuovo, letta come una persona.
+- ✅ F38. **Vestirsi con la propria Matrice, giorno per giorno**: l'arcano del giorno diventa colore, taglio e un capo del negozio.
 
 ### Numerologia
 - 🟡 F39. ⭐ **La settimana in numeri**: sette giorni in una riga, il migliore per chiedere, firmare, riposare, uscire.

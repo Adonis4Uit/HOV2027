@@ -100,6 +100,8 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 
 * 26/12/2026: le domande e la prima frase (N90). `ask-help.ts`: 18 temi (scelte, ex, coppia, lavoro nuovo, soldi, famiglia, umore, trasloco, studio, vestiti…) con le parole per riconoscerli in tre lingue e tre domande aperte ciascuno, con la stesa adatta; `SHORT` in `tarot-ties.ts`: la lettura in una frase. Si correggono in Biblioteca delle letture › Tavolo.
 
+* 26/12/2026: la Matrice, altri 330 testi (N90). `matrix-more.json`: per ogni arcano che cosa favorisce un mese e che cosa può aspettare, come guadagna un progetto, che cosa lo consuma, una mossa. `lib/matrix-two.ts`: che cosa ama e che cosa non sopporta ogni arcano (sicurezza, libertà, soldi, persone, creare, imparare, casa, calma, riconoscimento).
+
 ## Prossimi capitoli
 
 Da scegliere insieme.

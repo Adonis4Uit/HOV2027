@@ -11,6 +11,7 @@ import { pickLang } from "@/lib/tarot";
 import { useScrollToResult } from "@/lib/useScrollToResult";
 import { ArcanumCard } from "./ArcanumCard";
 import { useOracle } from "./OracleProvider";
+import { WhereFrom } from "./WhereFrom";
 import { MatrixFull, MatrixHealth, MatrixLookSwitch } from "./MatrixFull";
 import { MatrixStage } from "./MatrixStage";
 import { useMatrixLook } from "@/lib/matrix-look";
@@ -61,7 +62,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
   const [name, setName] = useState("");
   const [shown, setShown] = useState<{ a: string; b: string; rel: string; mode: "solo" | "pair" } | null>(null);
   const [sel, setSel] = useState<ProKey>("E");
-  const [tab, setTab] = useState<Tab>("map");
+  const [tab, setTab] = useState<Tab>("map"), [lit, setLit] = useState<ProKey[]>([]);
   const [stage, setStage] = useState(false), in3d = useFeature("matrix3d");
   const { look } = useMatrixLook();
   const [ref, scroll] = useScrollToResult<HTMLDivElement>();
@@ -134,13 +135,13 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
             <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
               <div className="flex flex-col items-center">
                 <MatrixLookSwitch className="mb-5" />
-                {look === "full" ? <MatrixFull m={m} date={pair ? undefined : shown.a} sel={sel} onSel={setSel} /> : <><Octagram m={m} sel={sel} onSel={setSel} /><p className="mt-3 text-xs text-muted">{t("tapHint")}</p></>}
+                {look === "full" ? <MatrixFull m={m} date={pair ? undefined : shown.a} sel={sel} onSel={setSel} lit={lit} /> : <><Octagram m={m} sel={sel} onSel={setSel} /><p className="mt-3 text-xs text-muted">{t("tapHint")}</p></>}
                 {in3d && <button type="button" onClick={() => setStage(true)} className="group mt-5 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#0F0C16] px-6 text-[11px] tracking-[0.22em] text-[#F3ECE0] uppercase shadow-[0_18px_40px_-20px_rgba(155,107,255,.8)] transition hover:bg-plum">
                   <span aria-hidden className="relative flex h-5 w-5 items-center justify-center"><span className="absolute inset-0 animate-ping rounded-full bg-[#9B6BFF]/40" /><Icon name="matrix" className="relative h-4 w-4 text-[#C6A15B]" /></span>
                   {t("stageOpen")}
                 </button>}
               </div>
-              <PointPanel m={m} k={sel} onSel={setSel} lang={lang} card={arcanum(m[sel])} />
+              <PointPanel m={m} k={sel} onSel={setSel} lang={lang} card={arcanum(m[sel])} date={pair ? undefined : shown.a} onLight={setLit} />
             </div>
           )}
 
@@ -221,7 +222,7 @@ function Octagram({ m, sel, onSel }: { m: ProMatrix; sel: ProKey; onSel: (k: Pro
   );
 }
 
-function PointPanel({ m, k, onSel, lang, card }: { m: ProMatrix; k: ProKey; onSel: (k: ProKey) => void; lang: "pl" | "en" | "it"; card: ReturnType<ReturnType<typeof useOracle>["arcanum"]> }) {
+function PointPanel({ m, k, onSel, lang, card, date, onLight }: { date?: string; onLight: (ks: ProKey[]) => void; m: ProMatrix; k: ProKey; onSel: (k: ProKey) => void; lang: "pl" | "en" | "it"; card: ReturnType<ReturnType<typeof useOracle>["arcanum"]> }) {
   const t = useTranslations("MatrixPro");
   const role = ROLE[k];
   const n = m[k];
@@ -233,6 +234,7 @@ function PointPanel({ m, k, onSel, lang, card }: { m: ProMatrix; k: ProKey; onSe
         <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{k.length <= 2 ? `${k} · ` : ""}{t(`roles.${role}.title`)}</p>
         <h3 className="mt-2 font-display text-3xl leading-tight">{card.numeral} · {card.name[lang]}</h3>
         <p className="mt-3 text-sm leading-relaxed text-muted">{t(`roles.${role}.text`)}</p>
+        <WhereFrom m={m} k={k} date={date} onLight={onLight} onSel={onSel} className="mt-3" />
         <dl className="mt-5 space-y-3 text-[15px] leading-relaxed">
           {(["light", "shadow", "advice"] as const).map((f) => (
             <div key={f}><dt className="text-[11px] tracking-[0.19em] text-muted uppercase">{t(f)}</dt><dd className="mt-0.5">{t(`energy.${n}.${f}`)}</dd></div>

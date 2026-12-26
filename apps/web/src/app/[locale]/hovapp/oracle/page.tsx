@@ -91,7 +91,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       {pro && <section id="pro" className="scroll-mt-32"><MatrixPro reportHref="/hovapp/oracle#matrix" /></section>}
       {lesson && <section id="lesson" className="scroll-mt-32"><MatrixLesson app /></section>}
       {questions && <section id="questions" className="scroll-mt-32"><MatrixDiary app /></section>}
-      {kind && <section id="kind" className="scroll-mt-32"><KindMatrix /></section>}
+      {kind && <section id="kind" className="scroll-mt-32"><KindMatrix app /></section>}
       {poster && <section id="poster" className="scroll-mt-32"><MatrixPoster /></section>}
       <section id="numbers" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.numbers")}</h2>

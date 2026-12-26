@@ -4,6 +4,7 @@ import { ARCANA, type Lang } from "../tarot";
 import { minorName, SUITS } from "./minor-kit";
 import LORE from "./number-lore.json";
 import { matrixDeep } from "./matrix-deep";
+import { matrixMore } from "./matrix-points";
 import { numberDeep } from "./number-deep";
 import X from "./tarot-cross.json";
 import { HISTORY, SYMBOLS, WORDS } from "./tarot-lore";
@@ -96,6 +97,8 @@ export function brainSheets(): BrainSheet[] {
   add("follow", "book", t("Karta, która wraca", "The card that keeps coming back", "La carta che ti insegue"), [...walk(FOLLOW, ["card"]), ...walk(FOLLOW_SUIT, ["suit"])], ([a, b, c]) => with3(a === "card" ? arc(b) : words(b!), c === "1" ? t("dlaczego", "why", "perché") : t("co zrobić", "what to do", "che cosa fare")));
   // N89 (E59–E100): the Matrix and the numbers to the bottom.
   for (let n = 1; n <= 22; n++) add(`deep-${n}`, "matrix", nm(n), walk(matrixDeep.arc[n], []), ([a, b]) => (b ? with3(DEEP_NAME[a!] ?? words(a!), words(b)) : (DEEP_NAME[a!] ?? words(a!))));
+  const MORE_NAME: Record<string, T> = { fav: t("Miesiąc: czemu sprzyja", "Month: what it favours", "Mese: che cosa favorisce"), wait: t("Miesiąc: co może poczekać", "Month: what can wait", "Mese: che cosa rimandare"), win: t("Projekt: na czym zarabia", "Project: how it earns", "Progetto: come guadagna"), risk: t("Projekt: co go męczy", "Project: what wears it out", "Progetto: che cosa lo consuma"), move: t("Projekt: jeden ruch", "Project: one move", "Progetto: una mossa") };
+  for (const [k, name] of Object.entries(MORE_NAME)) add(`more-${k}`, "matrix", name, Object.entries(matrixMore).map(([n, v]) => [[n], v[k]!]), ([n]) => nm(Number(n)));
   add("deep-say", "matrix", t("Zdania, które łączą", "The sentences that join", "Le frasi che uniscono"), walk(matrixDeep.say, []));
   add("deep-days", "matrix", t("Dwadzieścia dwa dni", "Twenty-two days", "Ventidue giorni"), walk(matrixDeep.days, []), ([a, b]) => with3(t(`Dzień ${a}`, `Day ${a}`, `Giorno ${a}`), b === "t" ? t("tytuł", "title", "titolo") : t("zadanie", "task", "compito")));
   for (const [k, name] of Object.entries(NUM_NAME)) add(`num-${k}`, "number", name, walk(numberDeep[k], []));

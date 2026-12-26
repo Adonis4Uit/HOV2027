@@ -37,11 +37,11 @@ const POS = (() => {
 })();
 const PATHS = ["personality", "talent", "money", "love", "karma", "father", "mother"] as const;
 const PATH_TONE: Record<(typeof PATHS)[number], string> = { personality: "#B58BDD", talent: "#8EA3F0", money: "#6CC48D", love: "#F07BA8", karma: "#E8705E", father: "#6FB4E8", mother: "#F2A6B8" };
-const BASIC: Partial<Record<ProKey, MatrixPointKey>> = { E: "core", A: "personality", B: "talent", C: "material", D: "karmic", F: "fatherAncestry", G: "motherAncestry", H: "fatherKarma", I: "motherKarma", love: "love", money: "money" };
+export const BASIC: Partial<Record<ProKey, MatrixPointKey>> = { E: "core", A: "personality", B: "talent", C: "material", D: "karmic", F: "fatherAncestry", G: "motherAncestry", H: "fatherKarma", I: "motherKarma", love: "love", money: "money" };
 const on = (r: number, age: number): [number, number] => { const a = Math.PI + (age / 80) * Math.PI * 2; return [C + Math.cos(a) * r, C + Math.sin(a) * r]; };
 const years = (n: number) => `${Math.floor(n) || (n % 1 ? "" : 0)}${["", "¼", "½", "¾"][Math.round((n % 1) * 4)]}`;
 
-export function MatrixFull({ m, date, sel, onSel, basic, locked, className }: {
+export function MatrixFull({ m, date, sel, onSel, basic, locked, lit: from, className }: { /** Points to light: the ones the chosen number is made of (F31). */ lit?: ProKey[];
   m: ProMatrix; /** Birth date: the ages with today marked (without it, a couple, the rim has the numbers only). */ date?: string;
   sel: ProKey; onSel: (k: ProKey) => void;
   /** The short matrix: the eleven main points only. */ basic?: boolean; locked?: (k: ProKey) => boolean; className?: string;
@@ -52,8 +52,8 @@ export function MatrixFull({ m, date, sel, onSel, basic, locked, className }: {
   const [pick, setPick] = useState<AgePoint | null>(null);
   const rim = useMemo(() => ageLine(m), [m]);
   const age = date ? ageOn(date) : null, now = age != null ? ageAt(rim, age).now : null;
-  const shown = pick ?? now, keys = (Object.keys(POS) as ProKey[]).filter((k) => !basic || BASIC[k]);
-  const hot = new Set<ProKey>(path ? LINES[path] : []);
+  const shown = pick ?? now, keys = (Object.keys(POS) as ProKey[]).filter((k) => !basic || BASIC[k] || from?.includes(k));
+  const hot = new Set<ProKey>(path ? LINES[path] : []), fed = new Set<ProKey>(from ?? []);
   const ln = (a: ProKey, b: ProKey, o: number, tone = "#D9B46C", w = 1) => <line key={a + b} x1={POS[a]![0]} y1={POS[a]![1]} x2={POS[b]![0]} y2={POS[b]![1]} stroke={tone} strokeOpacity={o} strokeWidth={w} />;
   const arc = (to: number) => { const [x0, y0] = on(RIM - 21, 0), [x1, y1] = on(RIM - 21, to); return `M${x0} ${y0}A${RIM - 21} ${RIM - 21} 0 ${to > 40 ? 1 : 0} 1 ${x1} ${y1}`; };
   const press = (f: () => void) => ({ role: "button" as const, tabIndex: 0, onClick: f, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } } });
@@ -106,11 +106,13 @@ export function MatrixFull({ m, date, sel, onSel, basic, locked, className }: {
         </g>
         {!basic && (<g aria-hidden><text x={C + 39} y={C + 38} textAnchor="middle" fontSize={21} fontWeight={600} fill={PATH_TONE.money}>$</text><path transform={`translate(${C + 19} ${C + 47}) scale(.8)`} d="M12 21C5 15 2 11.5 2 7.8 2 4.7 4.4 2.5 7.2 2.5c1.9 0 3.7 1 4.8 2.7 1.1-1.700 2.9-2.7 4.8-2.7 2.8 0 5.2 2.2 5.2 5.3C22 11.5 19 15 12 21Z" fill={PATH_TONE.love} /></g>)}
 
+        {[...fed].map((k) => (POS[k] && POS[sel] ? <line key={`from-${k}`} x1={POS[k]![0]} y1={POS[k]![1]} x2={POS[sel]![0]} y2={POS[sel]![1]} stroke="#F3DDA4" strokeWidth={3} strokeDasharray="2 9" strokeLinecap="round" className="hov-from" /> : null))}
         {keys.map((k) => {
           const [x, y, r] = POS[k]!, tone = TONE[k], mine = sel === k, lit = hot.has(k);
           return (
             <g key={k} {...press(() => { setPick(null); onSel(k); })} aria-pressed={mine} aria-label={`${k} ${m[k]}`} data-k={k} className="cursor-pointer outline-none [&:focus-visible_circle]:stroke-white">
               <circle cx={x} cy={y} r={Math.max(r + 5, 20)} fill="transparent" />
+              {fed.has(k) && <circle cx={x} cy={y} r={r + 8} fill="#F3DDA4" fillOpacity={0.28} stroke="#F3DDA4" strokeWidth={3} />}
               {(mine || lit) && <circle cx={x} cy={y} r={r + 5} fill="none" stroke={path && lit ? PATH_TONE[path] : "#F3DDA4"} strokeWidth={2.5} />}
               <circle cx={x} cy={y} r={r} fill={tone ?? "#F6EFE3"} stroke={tone ? "#F3ECE0" : "#B98B45"} strokeOpacity={tone ? 0.55 : 1} strokeWidth={1.4} />
               {tone && <circle cx={x} cy={y} r={r} fill="url(#hov-mf-shine)" />}
@@ -180,14 +182,14 @@ export function MatrixLookSwitch({ className }: { className?: string }) {
 }
 
 /** The short matrix (site and HOV APP) in the look in use; same props as MatrixDiagram plus the date. */
-export function MatrixMap({ date, m, selected, onSelect, locked }: { date: string; m: Matrix; selected: MatrixPointKey; onSelect: (k: MatrixPointKey) => void; locked: Set<MatrixPointKey> }) {
+export function MatrixMap({ date, m, selected, onSelect, locked, lit }: { lit?: ProKey[]; date: string; m: Matrix; selected: MatrixPointKey; onSelect: (k: MatrixPointKey) => void; locked: Set<MatrixPointKey> }) {
   const { look } = useMatrixLook();
   const full = useMemo(() => matrixPro(date), [date]);
   const sel = (Object.keys(BASIC) as ProKey[]).find((k) => BASIC[k] === selected) ?? "E";
   return (
     <div className="w-full">
       <MatrixLookSwitch className="mb-5" />
-      {look === "full" ? <MatrixFull m={full} date={date} basic sel={sel} onSel={(k) => BASIC[k] && onSelect(BASIC[k]!)} locked={(k) => !!BASIC[k] && locked.has(BASIC[k]!)} /> : <div className="flex justify-center"><MatrixDiagram m={m} selected={selected} onSelect={onSelect} locked={locked} /></div>}
+      {look === "full" ? <MatrixFull m={full} date={date} basic sel={sel} onSel={(k) => BASIC[k] && onSelect(BASIC[k]!)} locked={(k) => !!BASIC[k] && locked.has(BASIC[k]!)} lit={lit} /> : <div className="flex justify-center"><MatrixDiagram m={m} selected={selected} onSelect={onSelect} locked={locked} lit={lit?.map((k) => BASIC[k]).filter((k): k is MatrixPointKey => !!k)} /></div>}
     </div>
   );
 }

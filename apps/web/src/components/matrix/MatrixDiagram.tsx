@@ -21,7 +21,7 @@ export const POS: Partial<Record<MatrixPointKey, [number, number]>> = {
   money: [C + 85, C + 45],
 };
 
-export function MatrixDiagram({ m, selected, onSelect, locked }: { m: Matrix; selected: MatrixPointKey; onSelect: (k: MatrixPointKey) => void; locked: Set<MatrixPointKey> }) {
+export function MatrixDiagram({ m, selected, onSelect, locked, lit }: { lit?: MatrixPointKey[]; m: Matrix; selected: MatrixPointKey; onSelect: (k: MatrixPointKey) => void; locked: Set<MatrixPointKey> }) {
   const t = useTranslations("Matrix");
   const p = (k: MatrixPointKey) => POS[k]!;
   const line = (a: MatrixPointKey, b: MatrixPointKey, cls = "") => <line x1={p(a)[0]} y1={p(a)[1]} x2={p(b)[0]} y2={p(b)[1]} className={cls} />;
@@ -52,7 +52,7 @@ export function MatrixDiagram({ m, selected, onSelect, locked }: { m: Matrix; se
             className="cursor-pointer outline-none [&:focus-visible_circle]:stroke-ink"
             style={{ animation: `hov-pop 700ms ${200 + i * 60}ms both cubic-bezier(.2,.8,.2,1)`, transformOrigin: `${x}px ${y}px` }}
           >
-            <circle cx={x} cy={y} r={r + 6} className={cn("fill-transparent transition-all", active && "fill-gold/15")} />
+            <circle cx={x} cy={y} r={r + 6} className={cn("fill-transparent transition-all", active && "fill-gold/15", lit?.includes(k) && "fill-gold/30 stroke-gold")} strokeWidth={2} />
             <circle cx={x} cy={y} r={r} strokeWidth={active ? 1.8 : 1} className={cn("transition-colors", big ? "fill-ink stroke-gold" : active ? "fill-gold stroke-gold" : "fill-bg stroke-gold")} />
             <text x={x} y={y} dy="0.36em" textAnchor="middle" className={cn("font-display select-none", big ? "fill-bg text-[22px]" : corner ? "text-[17px]" : "text-[13px]", active && !big ? "fill-bg" : !big && "fill-ink")}>
               {m[k]}

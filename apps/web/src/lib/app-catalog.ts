@@ -44,6 +44,8 @@ export const APP_ITEMS: AppItem[] = [
   { key: "homeNumber", cat: "oracle", href: "/hovapp/home-number", icon: "numerology", t: "more.homeNumber", feature: "homeNumber", img: "open.home", star: true },
   { key: "months", cat: "oracle", href: "/hovapp/months", icon: "matrix", t: "more.months", feature: "twelveMonths", img: "kind.matrix", star: true },
   { key: "five", cat: "oracle", href: "/hovapp/five", icon: "matrix", t: "more.five", feature: "matrixFive", img: "kind.matrix", star: true },
+  { key: "mwear", cat: "oracle", href: "/hovapp/matrix-wear", icon: "matrix", t: "more.mwear", feature: "matrixWear", img: "decor.letters", star: true },
+  { key: "mproject", cat: "oracle", href: "/hovapp/matrix-project", icon: "matrix", t: "more.mproject", feature: "matrixProject", img: "decor.letters", star: true },
   { key: "mthree", cat: "oracle", href: "/hovapp/matrix-three", icon: "matrix", t: "more.mthree", feature: "threeTongues", img: "kind.complete", star: true },
   { key: "ndream", cat: "oracle", href: "/hovapp/number-dreams", icon: "numerology", t: "more.ndream", feature: "numberDreams", img: "decor.letters", star: true },
   { key: "nfam", cat: "oracle", href: "/hovapp/number-family", icon: "numerology", t: "more.nfam", feature: "numberFamily", img: "decor.letters", star: true },

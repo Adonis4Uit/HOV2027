@@ -1,0 +1,596 @@
+{
+ "1": {
+  "fav": {
+   "pl": "pierwszy krok, rozmowa o pracę, prezentacja, nowe narzędzie",
+   "en": "a first move, a job interview, a presentation, a new tool",
+   "it": "una prima mossa, un colloquio, una presentazione, uno strumento nuovo"
+  },
+  "wait": {
+   "pl": "zadania, które ktoś inny ma za Ciebie skończyć",
+   "en": "anything somebody else must finish for you",
+   "it": "le cose che dovrebbe finire qualcun altro al posto tuo"
+  },
+  "win": {
+   "pl": "Zarabia na tym, co umiesz zrobić przy kliencie. Pokaz działa lepiej niż reklama.",
+   "en": "It earns from what you can do in front of a client. A demonstration works better than an advert.",
+   "it": "Guadagna da quello che sai fare davanti a chi compra. Una dimostrazione rende più di una pubblicità."
+  },
+  "risk": {
+   "pl": "Wszystko wisi na jednej osobie. Gdy ona choruje, firma też.",
+   "en": "Everything hangs on one person. When that person is ill, so is the business.",
+   "it": "Tutto è appeso a una persona sola. Se si ammala lei, si ammala l'attività."
+  },
+  "move": {
+   "pl": "Zapisz krok po kroku jedną rzecz, którą robisz tylko Ty, i naucz jej kogoś.",
+   "en": "Write down, step by step, one thing only you can do, and teach it to someone.",
+   "it": "Scrivi passo per passo una cosa che sai fare solo tu, e insegnala a qualcuno."
+  }
+ },
+ "2": {
+  "fav": {
+   "pl": "nauka, badania, sekret powierzony właściwej osobie, notatki",
+   "en": "study, tests and check-ups, a secret trusted to the right person, notes",
+   "it": "studio, controlli, un segreto affidato alla persona giusta, appunti"
+  },
+  "wait": {
+   "pl": "podpis pod umową, której nie rozumiesz do końca",
+   "en": "a signature on a contract you don't fully understand",
+   "it": "la firma su un contratto che non capisci fino in fondo"
+  },
+  "win": {
+   "pl": "Przychodzą z polecenia i zostają na lata. Zarabia zaufaniem i wiedzą, nie krzykiem.",
+   "en": "People come by word of mouth and stay for years. It earns by trust and knowledge, not by shouting.",
+   "it": "Arrivano per passaparola e restano anni. Guadagna con la fiducia e il sapere, non gridando."
+  },
+  "risk": {
+   "pl": "Nikt nie wie, że istniejesz. Milczenie wygląda jak brak oferty.",
+   "en": "Nobody knows you are there. Silence looks like having nothing to offer.",
+   "it": "Nessuno sa che ci sei. Il silenzio sembra mancanza di offerta."
+  },
+  "move": {
+   "pl": "Raz w tygodniu opowiedz jedną rzecz zza kulis.",
+   "en": "Once a week tell one thing from behind the scenes.",
+   "it": "Una volta alla settimana racconta una cosa dietro le quinte."
+  }
+ },
+ "3": {
+  "fav": {
+   "pl": "urządzanie domu, prezenty, ogród, projekt, który chcesz pokazać",
+   "en": "making a home lovely, gifts, the garden, a project you want to show",
+   "it": "sistemare la casa, regali, il giardino, un progetto da mostrare"
+  },
+  "wait": {
+   "pl": "surowe oszczędzanie i diety cud",
+   "en": "harsh savings and miracle diets",
+   "it": "risparmi feroci e diete miracolose"
+  },
+  "win": {
+   "pl": "Zarabia tam, gdzie jest ładnie i miło. Ludzie płacą za opiekę i za dodatki.",
+   "en": "It earns where things are lovely and warm. People pay for care, and for the extras.",
+   "it": "Guadagna dove si sta bene. Le persone pagano per la cura e per i dettagli in più."
+  },
+  "risk": {
+   "pl": "Za dużo wszystkiego naraz: towaru, pomysłów, gratisów.",
+   "en": "Too much of everything at once: stock, ideas, giveaways.",
+   "it": "Troppo di tutto insieme: merce, idee, omaggi."
+  },
+  "move": {
+   "pl": "Wybierz trzy rzeczy, które sprzedają się same, i daj im najlepsze miejsce.",
+   "en": "Pick the three things that sell themselves and give them the best place.",
+   "it": "Scegli le tre cose che si vendono da sole e dai loro il posto migliore."
+  }
+ },
+ "4": {
+  "fav": {
+   "pl": "budżet, umowa najmu, remont, rozmowa z szefem",
+   "en": "a budget, a lease, repairs, a talk with the boss",
+   "it": "un bilancio, un contratto d'affitto, lavori in casa, un colloquio col capo"
+  },
+  "wait": {
+   "pl": "wyjazd bez planu i pożyczki «na słowo»",
+   "en": "a trip without a plan and loans on a handshake",
+   "it": "un viaggio senza piano e i prestiti «sulla parola»"
+  },
+  "win": {
+   "pl": "Zarabia powtarzalnością: stali klienci, umowy, terminy dotrzymane co do dnia.",
+   "en": "It earns by being steady: regular clients, contracts, deadlines kept to the day.",
+   "it": "Guadagna con la costanza: clienti fissi, contratti, scadenze rispettate al giorno."
+  },
+  "risk": {
+   "pl": "Zasady, których nikt już nie pamięta po co są.",
+   "en": "Rules whose purpose nobody remembers.",
+   "it": "Regole di cui nessuno ricorda più il perché."
+  },
+  "move": {
+   "pl": "Usuń jeden zbędny krok między klientem a zakupem.",
+   "en": "Remove one needless step between the client and the purchase.",
+   "it": "Togli un passaggio inutile fra chi compra e l'acquisto."
+  }
+ },
+ "5": {
+  "fav": {
+   "pl": "kurs, egzamin, rada kogoś starszego, uroczystość",
+   "en": "a course, an exam, advice from someone older, a ceremony",
+   "it": "un corso, un esame, il consiglio di chi ha più anni, una cerimonia"
+  },
+  "wait": {
+   "pl": "bunt dla samego buntu",
+   "en": "rebelling for its own sake",
+   "it": "la ribellione fine a se stessa"
+  },
+  "win": {
+   "pl": "Zarabia, ucząc: kurs, poradnik, warsztat obok głównej oferty.",
+   "en": "It earns by teaching: a course, a guide, a workshop beside the main offer.",
+   "it": "Guadagna insegnando: un corso, una guida, un laboratorio accanto all'offerta principale."
+  },
+  "risk": {
+   "pl": "Ton nauczyciela, który zniechęca początkujących.",
+   "en": "A schoolroom tone that puts beginners off.",
+   "it": "Il tono da insegnante che scoraggia chi comincia."
+  },
+  "move": {
+   "pl": "Odpowiedz publicznie na najprostsze pytanie, jakie Ci zadają.",
+   "en": "Answer in public the simplest question people ask you.",
+   "it": "Rispondi in pubblico alla domanda più semplice che ti fanno."
+  }
+ },
+ "6": {
+  "fav": {
+   "pl": "randka, zaręczyny, pojednanie, wybór między dwiema drogami",
+   "en": "a date, an engagement, making peace, a choice between two roads",
+   "it": "un appuntamento, un fidanzamento, una riconciliazione, una scelta fra due strade"
+  },
+  "wait": {
+   "pl": "odpowiedź «może», która trwa od miesięcy",
+   "en": "the «maybe» that has lasted for months",
+   "it": "il «forse» che dura da mesi"
+  },
+  "win": {
+   "pl": "Zarabia przez ludzi: partnerstwa, polecenia, wspólne akcje z kimś, kogo lubisz.",
+   "en": "It earns through people: partnerships, referrals, joint ventures with someone you like.",
+   "it": "Guadagna attraverso le persone: collaborazioni, consigli, iniziative con qualcuno che ti piace."
+  },
+  "risk": {
+   "pl": "Oferta dla wszystkich, czyli dla nikogo.",
+   "en": "An offer for everybody, which means for nobody.",
+   "it": "Un'offerta per tutti, cioè per nessuno."
+  },
+  "move": {
+   "pl": "Napisz jednym zdaniem, dla kogo to robisz, i przestań mówić do reszty.",
+   "en": "Write in one sentence whom you do this for, and stop talking to the rest.",
+   "it": "Scrivi in una frase per chi lo fai, e smetti di parlare agli altri."
+  }
+ },
+ "7": {
+  "fav": {
+   "pl": "przeprowadzka, podróż, samochód, sprawa, która stoi w miejscu",
+   "en": "moving house, a journey, a car, a matter that has been stuck",
+   "it": "un trasloco, un viaggio, l'auto, una pratica ferma"
+  },
+  "wait": {
+   "pl": "decyzje podjęte w złości",
+   "en": "decisions made in anger",
+   "it": "le decisioni prese con rabbia"
+  },
+  "win": {
+   "pl": "Zarabia szybkością: pierwsza odpowiedź, pierwsza dostawa, pierwsza nowość.",
+   "en": "It earns by speed: the first answer, the first delivery, the first novelty.",
+   "it": "Guadagna con la velocità: prima risposta, prima consegna, prima novità."
+  },
+  "risk": {
+   "pl": "Pęd bez kierunku i zmęczony zespół.",
+   "en": "Rushing without direction, and a tired team.",
+   "it": "Correre senza direzione, con una squadra stanca."
+  },
+  "move": {
+   "pl": "Wybierz jeden cel na trzy miesiące i odłóż resztę na listę.",
+   "en": "Choose one goal for three months and put the rest on a list.",
+   "it": "Scegli un solo obiettivo per tre mesi e metti il resto in lista."
+  }
+ },
+ "8": {
+  "fav": {
+   "pl": "urząd, podatki, umowa, prośba o to, co Ci się należy",
+   "en": "an office, taxes, a contract, asking for what you are owed",
+   "it": "un ufficio, le tasse, un contratto, chiedere ciò che ti spetta"
+  },
+  "wait": {
+   "pl": "przysługi, których nie da się oddać",
+   "en": "favours that can't be returned",
+   "it": "i favori che non si possono ricambiare"
+  },
+  "win": {
+   "pl": "Zarabia uczciwością: jasna cena, jasna umowa, zwrot bez dyskusji.",
+   "en": "It earns by fairness: a clear price, a clear contract, returns without argument.",
+   "it": "Guadagna con la correttezza: prezzo chiaro, contratto chiaro, reso senza discussioni."
+  },
+  "risk": {
+   "pl": "Chłód. Regulamin nie zastąpi dobrego słowa.",
+   "en": "Coldness. Terms and conditions are no substitute for a kind word.",
+   "it": "La freddezza. Un regolamento non sostituisce una parola gentile."
+  },
+  "move": {
+   "pl": "Przeczytaj swoje warunki na głos i popraw zdanie, przy którym się krzywisz.",
+   "en": "Read your terms aloud and correct the sentence that makes you wince.",
+   "it": "Leggi le tue condizioni ad alta voce e correggi la frase che ti fa storcere il naso."
+  }
+ },
+ "9": {
+  "fav": {
+   "pl": "czytanie, porządek w papierach, badania, dni bez telefonu",
+   "en": "reading, putting papers in order, check-ups, days without the phone",
+   "it": "leggere, riordinare le carte, controlli medici, giorni senza telefono"
+  },
+  "wait": {
+   "pl": "duże przyjęcia i nowe znajomości na siłę",
+   "en": "big parties and forcing new acquaintances",
+   "it": "le grandi feste e le conoscenze forzate"
+  },
+  "win": {
+   "pl": "Zarabia na niszy: mało rzeczy, wyższa cena, klient, który wie, czego szuka.",
+   "en": "It earns in a niche: few things, a higher price, a client who knows what they want.",
+   "it": "Guadagna in una nicchia: poche cose, prezzo più alto, clienti che sanno che cosa cercano."
+  },
+  "risk": {
+   "pl": "Perfekcja, przez którą nic nie wychodzi z pracowni.",
+   "en": "A perfection that lets nothing leave the workshop.",
+   "it": "Una perfezione per cui niente esce dal laboratorio."
+  },
+  "move": {
+   "pl": "Pokaż jedną niedokończoną rzecz trzem osobom.",
+   "en": "Show one unfinished thing to three people.",
+   "it": "Mostra una cosa non finita a tre persone."
+  }
+ },
+ "10": {
+  "fav": {
+   "pl": "zmiana pracy, konkurs, okazja, spotkanie z przypadku",
+   "en": "a change of job, a competition, a bargain, a chance meeting",
+   "it": "un cambio di lavoro, un concorso, un'occasione, un incontro per caso"
+  },
+  "wait": {
+   "pl": "plan ułożony co do godziny",
+   "en": "a plan fixed to the hour",
+   "it": "un programma fissato al minuto"
+  },
+  "win": {
+   "pl": "Zarabia na sezonach i okazjach. Umie zmienić ofertę w tydzień.",
+   "en": "It earns from seasons and opportunities. It can change its offer in a week.",
+   "it": "Guadagna con le stagioni e le occasioni. Sa cambiare offerta in una settimana."
+  },
+  "risk": {
+   "pl": "Rok tłusty, rok chudy, i żadnej poduszki.",
+   "en": "A fat year, a lean year, and no cushion.",
+   "it": "Un anno grasso, uno magro, e nessun cuscinetto."
+  },
+  "move": {
+   "pl": "Odłóż dziesiątą część najlepszego miesiąca na ten najgorszy.",
+   "en": "Put a tenth of the best month aside for the worst one.",
+   "it": "Metti da parte un decimo del mese migliore per quello peggiore."
+  }
+ },
+ "11": {
+  "fav": {
+   "pl": "ruch, praca wymagająca cierpliwości, trudna rozmowa prowadzona łagodnie",
+   "en": "exercise, work that needs patience, a hard talk held gently",
+   "it": "il movimento, un lavoro di pazienza, una conversazione difficile fatta con dolcezza"
+  },
+  "wait": {
+   "pl": "udowadnianie komuś, że masz rację",
+   "en": "proving to somebody that you are right",
+   "it": "dimostrare a qualcuno che hai ragione"
+  },
+  "win": {
+   "pl": "Zarabia wytrwałością. Inni odpadają, ona zostaje.",
+   "en": "It earns by staying power. Others drop out, this one remains.",
+   "it": "Guadagna con la tenuta. Gli altri mollano, lei resta."
+  },
+  "risk": {
+   "pl": "Branie wszystkiego na siebie aż do wyczerpania.",
+   "en": "Carrying everything alone until exhaustion.",
+   "it": "Prendersi tutto sulle spalle fino allo sfinimento."
+  },
+  "move": {
+   "pl": "Oddaj komuś jedno zadanie, które robisz z zaciśniętymi zębami.",
+   "en": "Hand over one task you do through clenched teeth.",
+   "it": "Affida a qualcuno un compito che fai a denti stretti."
+  }
+ },
+ "12": {
+  "fav": {
+   "pl": "odpoczynek, pomoc komuś, spojrzenie na sprawę z drugiej strony",
+   "en": "rest, helping someone, looking at a matter from the other side",
+   "it": "il riposo, aiutare qualcuno, guardare una faccenda dall'altro lato"
+  },
+  "wait": {
+   "pl": "termin, który i tak się przesunie",
+   "en": "a deadline that will move anyway",
+   "it": "una scadenza che slitterà comunque"
+  },
+  "win": {
+   "pl": "Zarabia na odmiennym spojrzeniu. Klient płaci za to, że nikt inny tak nie robi.",
+   "en": "It earns by seeing things differently. People pay because nobody else does it like this.",
+   "it": "Guadagna con uno sguardo diverso. Si paga perché nessun altro lo fa così."
+  },
+  "risk": {
+   "pl": "Wieczne «jeszcze nie teraz».",
+   "en": "A never-ending «not yet».",
+   "it": "Un eterno «non ancora»."
+  },
+  "move": {
+   "pl": "Ustal datę, po której pokazujesz to, co jest, takie jakie jest.",
+   "en": "Set a date after which you show what there is, as it is.",
+   "it": "Fissa una data dopo la quale mostri quello che c'è, così com'è."
+  }
+ },
+ "13": {
+  "fav": {
+   "pl": "zamknięcie konta, sprzedaż rzeczy, koniec nawyku, sprzątanie szafy",
+   "en": "closing an account, selling things, ending a habit, clearing the wardrobe",
+   "it": "chiudere un conto, vendere le cose, finire un'abitudine, svuotare l'armadio"
+  },
+  "wait": {
+   "pl": "ratowanie tego, co już się skończyło",
+   "en": "rescuing what is already over",
+   "it": "salvare ciò che è già finito"
+  },
+  "win": {
+   "pl": "Zarabia na odnowie: naprawa, przeróbka, druga ręka, zmiana wizerunku.",
+   "en": "It earns from renewal: repair, alteration, second-hand, a change of image.",
+   "it": "Guadagna con il rinnovo: riparazione, modifica, seconda mano, cambio d'immagine."
+  },
+  "risk": {
+   "pl": "Zmiany tak częste, że nikt nie zdąży się przyzwyczaić.",
+   "en": "Changes so frequent that nobody has time to get used to them.",
+   "it": "Cambi così frequenti che nessuno fa in tempo ad abituarsi."
+  },
+  "move": {
+   "pl": "Zamknij jedną rzecz, która od roku nie zarabia.",
+   "en": "Close one thing that has not earned for a year.",
+   "it": "Chiudi una cosa che da un anno non rende."
+  }
+ },
+ "14": {
+  "fav": {
+   "pl": "leczenie, mediacja, zmiana małymi dawkami, wspólne gotowanie",
+   "en": "healing, mediation, change in small doses, cooking together",
+   "it": "curarsi, fare da mediatore, cambiare a piccole dosi, cucinare insieme"
+  },
+  "wait": {
+   "pl": "skrajności: wszystko albo nic",
+   "en": "extremes: all or nothing",
+   "it": "gli estremi: tutto o niente"
+  },
+  "win": {
+   "pl": "Zarabia na łączeniu: dwie usługi w jednej, dwa style, dwa światy klientów.",
+   "en": "It earns by combining: two services in one, two styles, two worlds of clients.",
+   "it": "Guadagna unendo: due servizi in uno, due stili, due mondi di clienti."
+  },
+  "risk": {
+   "pl": "Oferta tak wyważona, że nie zapada w pamięć.",
+   "en": "An offer so balanced that nobody remembers it.",
+   "it": "Un'offerta così equilibrata che non resta in mente."
+  },
+  "move": {
+   "pl": "Dodaj jeden mocny akcent: kolor, zdanie, gwarancję.",
+   "en": "Add one strong accent: a colour, a sentence, a guarantee.",
+   "it": "Aggiungi un accento forte: un colore, una frase, una garanzia."
+  }
+ },
+ "15": {
+  "fav": {
+   "pl": "negocjacje, sprzedaż, wieczór we dwoje, inwestycja policzona dwa razy",
+   "en": "negotiating, selling, an evening for two, an investment counted twice",
+   "it": "trattare un prezzo, vendere, una serata a due, un investimento contato due volte"
+  },
+  "wait": {
+   "pl": "zakupy na kredyt i powrót do kogoś z samotności",
+   "en": "buying on credit and going back to someone out of loneliness",
+   "it": "gli acquisti a rate e il ritorno da qualcuno per solitudine"
+  },
+  "win": {
+   "pl": "Zarabia na pragnieniu: limitowana seria, kolejka, coś, o czym się marzy.",
+   "en": "It earns from desire: a limited run, a waiting list, something people dream of.",
+   "it": "Guadagna con il desiderio: serie limitate, liste d'attesa, qualcosa che si sogna."
+  },
+  "risk": {
+   "pl": "Dług zaciągnięty na wygląd i obietnice na wyrost.",
+   "en": "Debt taken on for appearances, and promises that go too far.",
+   "it": "Debiti fatti per l'apparenza e promesse troppo grandi."
+  },
+  "move": {
+   "pl": "Policz, ile naprawdę zostaje z jednej sprzedaży.",
+   "en": "Work out what is truly left from one sale.",
+   "it": "Calcola quanto resta davvero di una vendita."
+  }
+ },
+ "16": {
+  "fav": {
+   "pl": "remont, szczera rozmowa, zmiana czegoś, co od dawna trzeszczy",
+   "en": "building work, an honest talk, changing something that has creaked for long",
+   "it": "una ristrutturazione, un discorso sincero, cambiare ciò che scricchiola da tempo"
+  },
+  "wait": {
+   "pl": "nowe zobowiązania na lata",
+   "en": "new commitments that last for years",
+   "it": "i nuovi impegni che durano anni"
+  },
+  "win": {
+   "pl": "Zarabia wtedy, gdy łamie zwyczaj branży i mówi o tym głośno.",
+   "en": "It earns when it breaks a habit of the trade and says so aloud.",
+   "it": "Guadagna quando rompe un'abitudine del settore e lo dice forte."
+  },
+  "risk": {
+   "pl": "Fundamenty: papiery, zabezpieczenia, jeden dostawca.",
+   "en": "The foundations: paperwork, safeguards, a single supplier.",
+   "it": "Le fondamenta: documenti, sicurezze, un solo fornitore."
+  },
+  "move": {
+   "pl": "Znajdź drugiego dostawcę i zrób kopię tego, bez czego nie możesz działać.",
+   "en": "Find a second supplier and make a copy of what you can't work without.",
+   "it": "Trova un secondo fornitore e fai una copia di ciò senza cui non puoi lavorare."
+  }
+ },
+ "17": {
+  "fav": {
+   "pl": "zdjęcia, publikacja, pokazanie swojej pracy, marzenie wpisane do kalendarza",
+   "en": "photographs, publishing, showing your work, a dream written in the diary",
+   "it": "fotografie, una pubblicazione, mostrare il tuo lavoro, un sogno scritto in agenda"
+  },
+  "wait": {
+   "pl": "porównywanie się z innymi",
+   "en": "comparing yourself with others",
+   "it": "i confronti con gli altri"
+  },
+  "win": {
+   "pl": "Zarabia widocznością: zdjęcia, opowieść, ludzie, którzy chcą być częścią tego.",
+   "en": "It earns by being seen: pictures, a story, people who want to belong to it.",
+   "it": "Guadagna facendosi vedere: fotografie, una storia, persone che vogliono farne parte."
+  },
+  "risk": {
+   "pl": "Zachwyt bez ceny. Wszyscy lubią, nikt nie kupuje.",
+   "en": "Admiration without a price. Everyone likes it, nobody buys.",
+   "it": "Ammirazione senza prezzo. Piace a tutti, non compra nessuno."
+  },
+  "move": {
+   "pl": "Pod następnym zdjęciem napisz, ile to kosztuje i jak to kupić.",
+   "en": "Under the next picture write what it costs and how to buy it.",
+   "it": "Sotto la prossima foto scrivi quanto costa e come si compra."
+  }
+ },
+ "18": {
+  "fav": {
+   "pl": "sny, muzyka, terapia, pisanie, czas nad wodą",
+   "en": "dreams, music, therapy, writing, time by the water",
+   "it": "i sogni, la musica, la terapia, la scrittura, il tempo vicino all'acqua"
+  },
+  "wait": {
+   "pl": "wielkie decyzje i czytanie cudzych myśli",
+   "en": "big decisions and guessing what others think",
+   "it": "le grandi decisioni e indovinare i pensieri altrui"
+  },
+  "win": {
+   "pl": "Zarabia nastrojem: zapach, muzyka, opakowanie, wieczorne godziny.",
+   "en": "It earns by atmosphere: scent, music, wrapping, evening hours.",
+   "it": "Guadagna con l'atmosfera: profumo, musica, confezione, orari serali."
+  },
+  "risk": {
+   "pl": "Niejasność. Klient nie wie, co dokładnie dostanie.",
+   "en": "Vagueness. The client does not know what exactly they will get.",
+   "it": "La vaghezza. Chi compra non sa che cosa riceverà davvero."
+  },
+  "move": {
+   "pl": "Napisz trzy zdania: co to jest, dla kogo, ile trwa.",
+   "en": "Write three sentences: what it is, for whom, how long it takes.",
+   "it": "Scrivi tre frasi: che cos'è, per chi è, quanto dura."
+  }
+ },
+ "19": {
+  "fav": {
+   "pl": "urlop, uroczystość rodzinna, wystąpienie, dobra wiadomość do przekazania",
+   "en": "a holiday, a family feast, a public appearance, good news to share",
+   "it": "una vacanza, una festa di famiglia, una presentazione in pubblico, una buona notizia da dare"
+  },
+  "wait": {
+   "pl": "chowanie się i praca po nocach",
+   "en": "hiding away and working at night",
+   "it": "nascondersi e lavorare di notte"
+  },
+  "win": {
+   "pl": "Zarabia radością i twarzą. Ludzie kupują, bo Cię lubią.",
+   "en": "It earns by joy and by a face. People buy because they like you.",
+   "it": "Guadagna con la gioia e con una faccia. Si compra perché piaci."
+  },
+  "risk": {
+   "pl": "Światło skierowane tylko na jedną osobę.",
+   "en": "The light turned on one person only.",
+   "it": "La luce puntata su una persona sola."
+  },
+  "move": {
+   "pl": "Pokaż klientkę albo klienta (za zgodą) zamiast siebie.",
+   "en": "Show a client, with their consent, instead of yourself.",
+   "it": "Mostra una cliente o un cliente, con il suo consenso, al posto tuo."
+  }
+ },
+ "20": {
+  "fav": {
+   "pl": "telefon do kogoś sprzed lat, rodzinne papiery, powrót do nauki",
+   "en": "a call to someone from years ago, family papers, going back to study",
+   "it": "una telefonata a qualcuno di tanti anni fa, le carte di famiglia, tornare a studiare"
+  },
+  "wait": {
+   "pl": "stare pretensje",
+   "en": "old grievances",
+   "it": "i vecchi rancori"
+  },
+  "win": {
+   "pl": "Zarabia na powrotach: dawni klienci, archiwum, rzeczy przywrócone do życia.",
+   "en": "It earns from returns: former clients, the archive, things brought back to life.",
+   "it": "Guadagna con i ritorni: vecchi clienti, l'archivio, cose riportate in vita."
+  },
+  "risk": {
+   "pl": "Praca z misją, za którą nikt nie wystawia rachunku.",
+   "en": "A mission nobody sends an invoice for.",
+   "it": "Una missione per cui nessuno manda la fattura."
+  },
+  "move": {
+   "pl": "Napisz do pięciu osób, które kupiły rok temu.",
+   "en": "Write to five people who bought a year ago.",
+   "it": "Scrivi a cinque persone che hanno comprato un anno fa."
+  }
+ },
+ "21": {
+  "fav": {
+   "pl": "ostatni etap projektu, podróż za granicę, dyplom, świętowanie",
+   "en": "the last stage of a project, a journey abroad, a diploma, celebrating",
+   "it": "l'ultima tappa di un progetto, un viaggio all'estero, un diploma, festeggiare"
+  },
+  "wait": {
+   "pl": "zaczynanie czegoś nowego, zanim skończysz stare",
+   "en": "beginning something new before the old is finished",
+   "it": "cominciare una cosa nuova prima di finire la vecchia"
+  },
+  "win": {
+   "pl": "Zarabia szeroko: internet, zagranica, kilka języków.",
+   "en": "It earns widely: online, abroad, in several languages.",
+   "it": "Guadagna in largo: rete, estero, più lingue."
+  },
+  "risk": {
+   "pl": "Zbyt duża mapa. Wszędzie po trochu, nigdzie do końca.",
+   "en": "Too large a map. A little everywhere, nowhere to the end.",
+   "it": "Una mappa troppo grande. Un po' dappertutto, da nessuna parte fino in fondo."
+  },
+  "move": {
+   "pl": "Dokończ jeden rynek albo jeden produkt, zanim otworzysz następny.",
+   "en": "Finish one market or one product before opening the next.",
+   "it": "Completa un mercato o un prodotto prima di aprire il prossimo."
+  }
+ },
+ "22": {
+  "fav": {
+   "pl": "pierwszy raz: miejsce, smak, kurs, znajomość",
+   "en": "a first time: a place, a flavour, a course, an acquaintance",
+   "it": "una prima volta: un luogo, un sapore, un corso, una conoscenza"
+  },
+  "wait": {
+   "pl": "podpisy na lata i ciężkie zakupy",
+   "en": "signatures that bind for years and heavy purchases",
+   "it": "le firme che legano per anni e gli acquisti pesanti"
+  },
+  "win": {
+   "pl": "Zarabia nowością i lekkością. Przyciąga tych, którzy lubią odkrywać.",
+   "en": "It earns by novelty and lightness. It draws those who love to discover.",
+   "it": "Guadagna con la novità e la leggerezza. Attira chi ama scoprire."
+  },
+  "risk": {
+   "pl": "Brak planu na dzień, w którym znudzi się pierwszy pomysł.",
+   "en": "No plan for the day the first idea grows stale.",
+   "it": "Nessun piano per il giorno in cui la prima idea stanca."
+  },
+  "move": {
+   "pl": "Zapisz, co mierzysz co miesiąc: jedna liczba wystarczy.",
+   "en": "Write down what you measure each month: one number is enough.",
+   "it": "Scrivi che cosa misuri ogni mese: basta un numero."
+  }
+ }
+}

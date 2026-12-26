@@ -70,6 +70,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("numerology") && settings.features.numbersCouture !== false) paths.push({ p: "/numerology/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixCouture !== false) paths.push({ p: "/matrix/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.matrixWear !== false) paths.push({ p: "/matrix/wear", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.matrixProject !== false) paths.push({ p: "/matrix/project", prio: 0.7, freq: "monthly" });
   if (on("matrix") && settings.features.threeTongues !== false) paths.push({ p: "/matrix/three", prio: 0.7, freq: "monthly" });
   if (on("numerology") && settings.features.numberDreams !== false) paths.push({ p: "/numerology/dreams", prio: 0.7, freq: "monthly" });
   if (on("numerology") && settings.features.numberFamily !== false) paths.push({ p: "/numerology/family", prio: 0.7, freq: "monthly" });
