@@ -23,6 +23,7 @@ import { Aura } from "@/components/ui/Aura";
 import { useFeature } from "@/components/ui/SiteUi";
 import { PALETTES } from "@/lib/style";
 import { useMyChart } from "./useMyChart";
+import { DoorRows } from "@/components/team/Doors";
 import { MyAccount } from "./MyAccount";
 import { AppTodo } from "./AppTodo";
 import { PassportsBlock } from "./PassportsBlock";
@@ -110,6 +111,8 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, c
           <span aria-hidden>→</span>
         </Link>
       )}
+      {/* The panels of whoever works with us (nothing for a client). */}
+      <DoorRows admin={false} />
 
       <AppWallet plans={plans} pay={pay} />
       <MyAccount contact={contact} />
