@@ -22889,7 +22889,7 @@
       "slip": "What gets lost on the way",
       "calm": "What calms you",
       "energy": "Where your energy comes from",
-      "house": "In this house",
+      "house": "In this astrological house",
       "back": "Retrograde at birth",
       "maybe": "Note",
       "day": "By day",
@@ -24236,5 +24236,10 @@
       "soon": "We are away from {from} to {to}: personal readings ordered now will be written from {ship}.",
       "now": "Personal readings are written again from {ship}. The cards, the numbers and the Matrix on the site work as always."
     }
+  },
+  "Delicate": {
+    "title": "Before you go on",
+    "now": "You are not alone",
+    "other": "You can also write another question."
   }
 }

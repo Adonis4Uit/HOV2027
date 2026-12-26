@@ -31,7 +31,7 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 - 🟡 E11. **Classifica delle carte**: quali escono, quali vengono salvate e quali portano a un capo o a un report.
 - 🟡 E12. ⭐ **Due versioni dell'istruzione**: la stessa lettura IA con due istruzioni o due modelli, e scegli la migliore. — *Adonis: opzionale (interruttore).*
 - 🟡 E13. **Esempi buoni**: segni le letture IA riuscite e i modelli le usano come esempio di stile. — *Adonis: opzionale (interruttore).*
-- 🟡 E14. ⭐ **Domande delicate**: salute, lutto o paura ricevono una risposta gentile scritta da te, mai una previsione. — *Adonis: tre modelli già scritti da scegliere o un testo suo; se non c'è niente risponde l'IA con istruzioni delicate.*
+- ✅ E14. ⭐ **Domande delicate**: salute, lutto o paura ricevono una risposta gentile scritta da te, mai una previsione. — *Adonis: tre modelli già scritti da scegliere o un testo suo; se non c'è niente risponde l'IA con istruzioni delicate.*
 - ✅ E15. **Listino unico delle letture**: gratis, livelli, crediti e sconti di tarocchi, numeri e Matrice in una sola tabella.
 - 🟡 E16. **Regala una lettura**: scegli una cliente o un gruppo e la lettura arriva nel suo account.
 - ✅ E17. **Correggi il cervello in un foglio**: scarichi i testi per Excel, li correggi e prima di salvare vedi che cosa cambia. — *Adonis: non solo Excel: anche MD, TXT, Word, PDF e altri, tutti consultabili dal pannello, scaricabili, ripristinabili, esportabili, con copie di sicurezza.*
@@ -39,21 +39,21 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 
 **Pannello: il tavolo di chi legge**
 
-- 🟡 E19. ⭐ **Tavolo dell'astrologa**: carte, numeri, Matrice e cielo della cliente accanto al foglio bianco, mentre scrivi. — *Adonis: interattivo; la diretta si vede dopo.*
+- ✅ E19. ⭐ **Tavolo dell'astrologa**: carte, numeri, Matrice e cielo della cliente accanto al foglio bianco, mentre scrivi. — *Adonis: interattivo; la diretta si vede dopo.*
 - 🟡 E20. **Frasi pronte personali**: i tuoi pezzi preferiti, da inserire con due lettere, nelle tre lingue.
 - 🟡 E21. **Due minuti di voce**: registri un messaggio e lo alleghi alla lettura scritta. — *Adonis: registrare la voce sia da web sia da telefono.*
-- 🟡 E22. **Scheda prima della consulenza**: una pagina da stampare con l'essenziale della persona e le letture già fatte.
+- ✅ E22. **Scheda prima della consulenza**: una pagina da stampare con l'essenziale della persona e le letture già fatte.
 
 **Pannello: ogni giorno**
 
 - 🟡 E23. ⭐ **Bozza e pubblica**: cambi testi, colori e immagini, li guardi sul sito solo tu e poi li pubblichi tutti insieme.
-- 🟡 E24. ⭐ **Guardiano dell'aspetto**: ogni settimana fotografa le pagine su computer e telefono e segnala quello che si è spostato o schiacciato. — *Adonis: lo fa GitHub una volta a settimana.*
+- ✅ E24. ⭐ **Guardiano dell'aspetto**: ogni settimana fotografa le pagine su computer e telefono e segnala quello che si è spostato o schiacciato. — *Adonis: lo fa GitHub una volta a settimana.*
 - ❔ E25. **Ricette**: un pulsante fa più cose insieme, per esempio «Luna nuova» accende banner, stesa e Lettera.
 - ✅ E26. **Modalità vacanza**: un interruttore con le date cambia avviso, tempi di spedizione e risposte automatiche.
 - ✅ E27. **Parole vietate**: la tua lista per ogni lingua, controllata in tutti i testi e nelle risposte IA.
 - ✅ E28. **Testo troppo lungo**: mentre scrivi, avvisa se nel pulsante polacco, inglese o italiano non ci sta.
 - ✅ E29. **I miei preferiti in alto**: fissi le cinque pagine del pannello che usi di più.
-- 🟡 E30. **Rapporto del mese in PDF**: vendite, letture, costi e tre consigli, pronto il primo del mese.
+- ✅ E30. **Rapporto del mese in PDF**: vendite, letture, costi e tre consigli, pronto il primo del mese.
 - ✅ E31. **Che cosa sta per scadere**: sconti, crediti, regali, banner e capi riservati su una sola linea del tempo.
 - ❔ E32. **Obiettivo del mese**: scegli un numero (vendite, letture o iscritte) e vedi quanto manca.
 

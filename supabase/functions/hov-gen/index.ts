@@ -20,6 +20,7 @@ import { venusGuide, venusIn } from "../_shared/guide.ts";
 import { brainNotes } from "../_shared/brain.ts";
 import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { allowedInput, fixModel, modelChain, normalizePolicy, productPolicy, styleRules, type GenPolicy } from "../../../apps/web/src/lib/gen-policy.ts";
+import { normalizeRules, rulesLine } from "../../../apps/web/src/lib/brain-rules.ts";
 import { explainSystem, fillReport, normalizeReportPrompts } from "../../../apps/web/src/lib/ai-prompts.ts";
 import { cleanReport, fixElision, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 // The default products (the same file the site uses); what the house saved in `ai_gen` goes on top.
@@ -121,7 +122,9 @@ async function write(p: Product, key: string, o: Pick<Order, "lang" | "input" | 
   const guide = vs ? await venusGuide(vs) : "";
   // What the knowledge base says about these numbers, arcana and signs. Only the facts the rules let the AI see.
   const notes = pol.know.house ? await brainNotes(allowedInput(pol, o.input), o.lang, /style|wardrobe|venus/.test(key)) : "";
-  const { system, prompt } = prompts(p, o, know + guide + notes, pol, texts);
+  // The words the owner does not want (Admin › Astro › Studio of the readings › Check of the texts).
+  const { data: br } = await db.from("site_settings").select("value").eq("key", "brain_rules").maybeSingle(), ban = rulesLine(normalizeRules(br?.value), (["pl", "en", "it"].includes(o.lang) ? o.lang : "pl") as "pl" | "en" | "it");
+  const { system: sys0, prompt } = prompts(p, o, know + guide + notes, pol, texts), system = sys0 + ban;
   const off = Array.isArray(ai.off) ? ai.off.map(String) : [];
   const own = Array.isArray(p.models) ? p.models.filter(Boolean).map(fixModel) : [];
   const house = Array.isArray(ai.models?.write) ? ai.models!.write.map(fixModel) : [];

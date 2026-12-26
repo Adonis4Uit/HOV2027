@@ -1,4 +1,5 @@
 "use client";
+import { DelicateNote, useDelicate } from "@/components/ui/Delicate";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -20,7 +21,7 @@ const P = "text-[17.5px] leading-[1.7] text-[#F3E9DD]/90";
 
 /** The finished reading: the table stays beside the text, and the card being read lights up. */
 export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below, canClear, onClear, under, onUnder, asks, onAsk }: { /** One more card (N88): explain the i-th, turn the last of the deck, open a new place. */ canClear: (i: number) => boolean; onClear: (i: number) => void; under: boolean; onUnder: () => void; asks?: string[]; onAsk: (k: string) => void; room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode }) {
-  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(false), [busy, setBusy] = useState(false), n = r.cards.length;
+  const dl = useDelicate(q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(false), [busy, setBusy] = useState(false), n = r.cards.length;
   useEffect(() => {
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }, { rootMargin: "-35% 0px -50% 0px" });
     refs.current.forEach((e) => e && io.observe(e));
@@ -49,6 +50,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
       <header className="max-w-3xl">
         <p className="text-[16px] text-[#E3C98F]">{r.spread.name}{!couture && r.topic !== "general" ? ` · ${t(`topics.${r.topic}`)}` : ""}</p>
         <h2 className="mt-2 font-display text-[clamp(2.2rem,6vw,3.9rem)] leading-[1.02] text-balance">{q || t(`${room}.done`)}</h2>
+        {dl.kind && <DelicateNote kind={dl.kind} dark className="mt-6" />}
         <p className="mt-5 text-[19px] leading-relaxed text-white/90">{r.open}</p>
         {r.answer && <p className="mt-6 border-l-2 border-[#C9A46A] pl-5 font-display text-[clamp(1.4rem,3.6vw,1.9rem)] leading-snug">{r.answer.text}</p>}
       </header>

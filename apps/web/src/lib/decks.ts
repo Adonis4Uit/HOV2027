@@ -71,8 +71,8 @@ export function withDeck(arcana: Arcanum[], deck: Deck | undefined): Arcanum[] {
  */
 export const ARCANUM_SKY: Record<number, { sign?: string; planet?: string; element?: string }> = {
   1: { planet: "mercury" }, 2: { planet: "moon" }, 3: { planet: "venus" }, 4: { sign: "aries" }, 5: { sign: "taurus" },
-  6: { sign: "gemini" }, 7: { sign: "cancer" }, 8: { sign: "leo" }, 9: { sign: "virgo" }, 10: { planet: "jupiter" },
-  11: { sign: "libra" }, 12: { element: "water" }, 13: { sign: "scorpio" }, 14: { sign: "sagittarius" }, 15: { sign: "capricorn" },
+  6: { sign: "gemini" }, 7: { sign: "cancer" }, 8: { sign: "libra" }, 9: { sign: "virgo" }, 10: { planet: "jupiter" },
+  11: { sign: "leo" }, 12: { element: "water" }, 13: { sign: "scorpio" }, 14: { sign: "sagittarius" }, 15: { sign: "capricorn" },
   16: { planet: "mars" }, 17: { sign: "aquarius" }, 18: { sign: "pisces" }, 19: { planet: "sun" }, 20: { element: "fire" },
   21: { planet: "saturn" }, 22: { element: "air" },
 };

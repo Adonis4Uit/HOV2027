@@ -1,10 +1,12 @@
 import { setRequestLocale } from "next-intl/server";
 import { MiniChart } from "@/components/admin/MiniChart";
 import { SaleSources } from "@/components/admin/SaleSources";
+import { MonthReport } from "@/components/admin/MonthReport";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { StatsSwitch } from "@/components/admin/StatsSwitch";
 import { Card, PageHead } from "@/components/admin/ui";
 import { getAdmin } from "@/lib/admin";
+import { gl } from "@/lib/gen";
 import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +21,7 @@ export default async function AdminStats({ params, searchParams }: { params: Pro
   const { locale } = await params;
   setRequestLocale(locale);
   const t = L[locale as keyof typeof L] ?? L.en;
-  const { d, allowed, supabase } = await getAdmin();
+  const { d, allowed, role, supabase } = await getAdmin();
   if (!allowed("stats")) return <NoAccess text={d.common.noAccess} />;
   const days = Math.min(365, Math.max(1, Number((await searchParams).d) || 30));
   const since = new Date(Date.now() - (days - 1) * 864e5).toISOString().slice(0, 10);
@@ -65,6 +67,8 @@ export default async function AdminStats({ params, searchParams }: { params: Pro
       </Card>
     );
   };
+  // The dollar of the National Bank of Poland, for the costs of the AI in the report of the month.
+  const usd = await fetch("https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json", { next: { revalidate: 43200 }, signal: AbortSignal.timeout(3000) }).then((r) => r.json()).then((x: { rates?: { mid?: number }[] }) => Number(x.rates?.[0]?.mid) || 0).catch(() => 0) || set.fx.eur_pln * 0.86;
   const enabled = (setting?.value as { enabled?: boolean } | null)?.enabled !== false;
   return (
     <>
@@ -77,6 +81,7 @@ export default async function AdminStats({ params, searchParams }: { params: Pro
         {allowed("settings") && <span className="ml-auto"><StatsSwitch initial={enabled} label={t.on} saved={t.saved} /></span>}
       </div>
       <Card><MiniChart data={series} labels={{ orders: t.views, users: t.visits }} /></Card>
+      {role === "admin" && set.features.monthReport !== false && <MonthReport eur={set.fx.eur_pln} usd={usd} subs={set.ai.subs.filter((x) => x.on && x.usd > 0 && (x.mode ?? "sub") === "sub").map((x) => ({ name: x.plan || x.p, usd: x.usd }))} reports={Object.fromEntries(Object.entries(set.gen.products).map(([k, p]) => [k, gl(p.title, locale)]))} readings={d.readings.kinds} />}
       {src && <div className="mt-6"><SaleSources locale={locale} all={sales.length} orders={sales.flatMap((o) => { const x = Array.isArray(o.order_sources) ? o.order_sources[0] : o.order_sources; return x ? [{ data: x.data, total: Number(o.total) * (o.currency === "EUR" ? set.fx.eur_pln : 1) }] : []; })} /></div>}
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <List items={[...pages].sort((a, b) => b[1] - a[1])} label={t.pages} />

@@ -21,6 +21,9 @@ import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.
 import { fixModel, modelChain, normalizePolicy, styleRules } from "../../../apps/web/src/lib/gen-policy.ts";
 import { deepPrompts, normalizeDeep, DEEP_ABOUT, DEEP_KINDS, type DeepKind } from "../../../apps/web/src/lib/ai-prompts.ts";
 import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
+import { delicateOf, delicateRule, normalizeDelicate } from "../../../apps/web/src/lib/delicate.ts";
+import { delicateText } from "../../../apps/web/src/lib/delicate-texts.ts";
+import { normalizeRules, rulesLine } from "../../../apps/web/src/lib/brain-rules.ts";
 
 const URL = Deno.env.get("SUPABASE_URL")!;
 const db = createClient(URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -75,6 +78,15 @@ Deno.serve(async (req) => {
   if (talk && question.length < 3 && !body.chain) return json({ ok: false, error: "question" }, 400);
   if (cfg.on === false || (!test && !k.on)) return json({ ok: false, error: "off" });
 
+  // A delicate question (health, grief, fear, violence, self-harm; Admin › Astro › Studio of the readings › Delicate questions):
+  // with ready words chosen, and always for self-harm, no AI is asked and nothing is paid.
+  const { data: extra } = await db.from("site_settings").select("key, value").in("key", ["delicate", "brain_rules"]), own2 = (n: string) => extra?.find((r) => r.key === n)?.value;
+  const gentle = normalizeDelicate(own2("delicate")), touchy = delicateOf(talk ? question : `${String((body.data as { question?: unknown } | null)?.question ?? "")} ${subject}`, gentle);
+  if (touchy && !test && (touchy === "harm" || gentle.mode !== "ai")) {
+    const w = delicateText(touchy, gentle, lang as GenLang), text = [w.text, w.lines.map((x) => `${x.label}: ${x.tel}`).join("\n")].filter(Boolean).join("\n\n");
+    return json(talk ? { ok: true, id: conv, answer: text, credits: null, cost: 0 } : { ok: true, id: null, title: subject, body: text, credits: null, cost: 0 });
+  }
+
   const key = crypto.randomUUID();
   let charged = 0, credits: number | null = null;
   if (!test) {
@@ -117,7 +129,7 @@ Deno.serve(async (req) => {
   // The models chosen for the readings come first, exactly in that order; then the ones of the house, as a reserve.
   const mine = own.filter((m) => !off.includes(m.slice(0, m.indexOf(":"))));
   const chain = test && body.model ? [fixModel(String(body.model))] : [...new Set([...mine, ...(mine.length && !pol.fallback ? [] : rest)])];
-  const sys2 = system + know + guide + notes + "\n" + styleRules(pol, LANG[lang] ?? "English");
+  const sys2 = system + know + guide + notes + "\n" + styleRules(pol, LANG[lang] ?? "English") + rulesLine(normalizeRules(own2("brain_rules")), lang as GenLang) + (touchy ? delicateRule(touchy) : "");
   if (body.show) return json({ ok: true, system: sys2, prompt });
   if (body.chain) return json({ ok: true, chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })) });
 

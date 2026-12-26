@@ -4,6 +4,7 @@ import { ChangesLog, type LogLine } from "@/components/admin/ChangesLog";
 import { Reminders } from "@/components/admin/Reminders";
 import { FrontPage } from "@/components/admin/FrontPage";
 import { LinksCheck, type LinkRun } from "@/components/admin/LinksCheck";
+import { LookGuard } from "@/components/admin/LookGuard";
 import { type CheckRow, MorningCheck } from "@/components/admin/MorningCheck";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { Card, PageHead } from "@/components/admin/ui";
@@ -15,6 +16,7 @@ import type { ACCESS } from "@/lib/admin-i18n";
 import { MORE_TEXT } from "@/lib/admin-more-text";
 import { TODAY_TEXT } from "@/lib/admin-today-text";
 import { cn } from "@/lib/cn";
+import { lookReport } from "@/lib/look-guard";
 import { getSettings } from "@/lib/settings";
 import { weekAhead } from "@/lib/sky";
 import { type Interest, stillPieces, type StillRow } from "@/lib/still-pieces";
@@ -30,6 +32,7 @@ const STILL = { pl: "rzeczy, których nikt nie ogląda", en: "pieces nobody look
 const STALE = { pl: "tłumaczenia do sprawdzenia", en: "translations to review", it: "traduzioni da rivedere" };
 const MORNING = { pl: ["Poranna kontrola", "Co noc strona sama sprawdza, czy wszystko działa."], en: ["Morning check", "Every night the site tries by itself whether everything works."], it: ["Controllo del mattino", "Ogni notte il sito prova da solo se funziona tutto."] };
 const LINKS = { pl: ["Linki i szybkość", "Raz w tygodniu strona przechodzi po sobie jak klientka: zerwane linki, wolne i zbyt ciężkie strony."], en: ["Links and speed", "Once a week the site walks through itself like a visitor: broken links, slow and heavy pages."], it: ["Link e velocità", "Una volta a settimana il sito si percorre da solo come farebbe una cliente: link rotti, pagine lente e troppo pesanti."] };
+const LOOK = { pl: ["Wygląd strony", "Raz w tygodniu prawdziwa przeglądarka ogląda stronę na telefonie i na komputerze."], en: ["The look", "Once a week a real browser looks at the site on a phone and on a computer."], it: ["L'aspetto del sito", "Una volta a settimana un browser vero guarda il sito su telefono e su computer."] };
 /** Parts of the dashboard that entered the history on 25/12 (D49). */
 const TBL: Record<string, Record<string, string>> = { discount_codes: { pl: "Kod rabatowy", en: "Discount code", it: "Codice sconto" }, house_letters: { pl: "List", en: "Letter", it: "Lettera" }, editorial_items: { pl: "Kalendarz redakcji", en: "Editorial calendar", it: "Calendario editoriale" }, suppliers: { pl: "Dostawca", en: "Supplier", it: "Fornitore" } };
 const FRONT = { pl: "Pierwsza strona", en: "Front page", it: "Prima pagina" };
@@ -41,17 +44,17 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
   setRequestLocale(locale);
   const { supabase, role, d, allowed } = await getAdmin();
   if (!allowed("today")) return <NoAccess text={d.common.noAccess} />;
-  const t = TODAY_TEXT[locale as "it"] ?? TODAY_TEXT.en, boss = role === "admin", more = MORE_TEXT[locale] ?? MORE_TEXT.en!, morn = MORNING[locale as "it"] ?? MORNING.en, link = LINKS[locale as "it"] ?? LINKS.en;
-  const sp = await searchParams, q = sp.tab, news = (await getSettings()).features.frontPage !== false, tab = boss && (q === "log" || q === "links" || q === "health" || q === "content" || q === "morning") ? q : news && q !== "todo" ? "front" : "todo";
+  const t = TODAY_TEXT[locale as "it"] ?? TODAY_TEXT.en, boss = role === "admin", more = MORE_TEXT[locale] ?? MORE_TEXT.en!, morn = MORNING[locale as "it"] ?? MORNING.en, link = LINKS[locale as "it"] ?? LINKS.en, look = LOOK[locale as "it"] ?? LOOK.en;
+  const sp = await searchParams, q = sp.tab, news = (await getSettings()).features.frontPage !== false, tab = boss && (q === "log" || q === "links" || q === "look" || q === "health" || q === "content" || q === "morning") ? q : news && q !== "todo" ? "front" : "todo";
   return (
     <>
-      <PageHead title={t.title} lead={tab === "front" ? "" : tab === "content" ? more.lead : tab === "morning" ? morn[1] : tab === "links" ? link[1] : t.lead[tab]} />
+      <PageHead title={t.title} lead={tab === "front" ? "" : tab === "content" ? more.lead : tab === "morning" ? morn[1] : tab === "links" ? link[1] : tab === "look" ? look[1] : t.lead[tab]} />
       {(boss || news) && (
         <nav aria-label={t.title} className="mb-6 flex flex-wrap gap-2">
-          {(["front", "todo", "morning", "links", "content", "log", "health"] as const).filter((k) => (k === "front" ? news : boss || k === "todo")).map((k) => <Link key={k} href={k === "front" || (k === "todo" && !news) ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{k === "front" ? (FRONT[locale as "it"] ?? FRONT.en) : k === "content" ? more.tab : k === "morning" ? morn[0] : k === "links" ? link[0] : t.tabs[k]}</Link>)}
+          {(["front", "todo", "morning", "links", "look", "content", "log", "health"] as const).filter((k) => (k === "front" ? news : boss || k === "todo")).map((k) => <Link key={k} href={k === "front" || (k === "todo" && !news) ? "/admin/today" : `/admin/today?tab=${k}`} aria-current={k === tab ? "page" : undefined} className={cn("inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition", k === tab ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/10 hover:border-[#B08D57] dark:border-white/15")}>{k === "front" ? (FRONT[locale as "it"] ?? FRONT.en) : k === "content" ? more.tab : k === "morning" ? morn[0] : k === "links" ? link[0] : k === "look" ? look[0] : t.tabs[k]}</Link>)}
         </nav>
       )}
-      {tab === "front" ? <FrontPage locale={locale} /> : tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : tab === "content" ? <Content /> : tab === "morning" ? <Morning /> : tab === "links" ? <Links /> : <State />}
+      {tab === "front" ? <FrontPage locale={locale} /> : tab === "todo" ? <Todo /> : tab === "log" ? <Log /> : tab === "content" ? <Content /> : tab === "morning" ? <Morning /> : tab === "links" ? <Links /> : tab === "look" ? <Look /> : <State />}
     </>
   );
 
@@ -63,6 +66,11 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
   async function Links() {
     const [{ data, error }, s] = await Promise.all([supabase.from("site_links" as never).select("id, started_at, done_at, pages, total, dead, slow, results").order("id", { ascending: false }).limit(6), getSettings()]);
     return <LinksCheck rows={(data ?? []) as unknown as LinkRun[]} on={s.features.linkCheck !== false} missing={!!error} />;
+  }
+
+  async function Look() {
+    const [rep, s] = await Promise.all([lookReport(), getSettings()]);
+    return <LookGuard report={rep} on={s.features.lookGuard !== false} />;
   }
 
   async function Todo() {

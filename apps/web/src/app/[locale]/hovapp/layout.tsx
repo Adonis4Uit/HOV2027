@@ -64,7 +64,7 @@ export default async function HovAppLayout({ children, params }: { children: Rea
     <ServiceWorker />
     <NativeBridge />
     <script dangerouslySetInnerHTML={{ __html: `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__hovBip=e})` }} />
-    <SiteUiProvider value={{ tints: tintsOf(settings.venusTraits), oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features, placeOff: settings.placeOff }}>
+    <SiteUiProvider value={{ tints: tintsOf(settings.venusTraits), oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features, placeOff: settings.placeOff, delicate: settings.delicate }}>
       <OracleProvider patches={oracle.patches} decks={oracle.decks} old={settings.features.deckOldSystem === true}>
         <NoticeProvider config={settings.notices}>
         <MyLook allowed={settings.memberLook} />

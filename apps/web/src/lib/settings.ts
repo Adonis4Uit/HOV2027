@@ -6,6 +6,7 @@ import { LINKS_DEFAULT, normalizeLinks, type LinksPage } from "./links-page";
 import { normalizeSkyLines, SKY_LINES, type SkyLines } from "./sky-sentence";
 import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
 import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
+import { DELICATE_DEFAULT, normalizeDelicate, type DelicateCfg } from "./delicate";
 import { AWAY_DEFAULT, dayAfter, normalizeAway, type AwayCfg } from "./away";
 import { normalizeCampaigns, type Campaign } from "./campaigns";
 import { normalizeWeekQuestions, type WeekQuestions } from "./week-question";
@@ -216,7 +217,7 @@ export type SiteSettings = {
   clientNews: ClientNews;
   campaigns: Campaign[];
   /** The questions of the week the house wrote itself (Admin › Salon). */ weekQuestions: WeekQuestions;
-  /** Help on WhatsApp and Messenger, with its hours. */ chatHelp: ChatHelp; /** Holiday mode. */ away: AwayCfg;
+  /** Help on WhatsApp and Messenger, with its hours. */ chatHelp: ChatHelp; /** Holiday mode. */ away: AwayCfg; /** Delicate questions. */ delicate: DelicateCfg;
   /** The entrance page for Instagram (/links). */ linksPage: LinksPage;
   /** Vintage near you: hidden, corrected and added places (Admin › Journal). */ vintagePlaces: VintagePlaces;
   /** The reading paths of the Journal; null = the ones of the house (Admin › Journal). */ readingPaths: ReadingPaths;
@@ -300,6 +301,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   campaigns: [],
   weekQuestions: { own: {} },
   away: AWAY_DEFAULT,
+  delicate: DELICATE_DEFAULT,
   chatHelp: CHAT_DEFAULT,
   linksPage: LINKS_DEFAULT,
   vintagePlaces: { off: [], own: [] },
@@ -334,6 +336,7 @@ async function readSettings(): Promise<SiteSettings> {
       fx: { ...DEFAULT_SETTINGS.fx, ...((m.fx as Fx) ?? {}), eur_pln: Number((m.fx as Fx)?.eur_pln) || DEFAULT_SETTINGS.fx.eur_pln },
       weekQuestions: normalizeWeekQuestions(m.week_questions),
       away: normalizeAway(m.away_mode),
+      delicate: normalizeDelicate(m.delicate),
       chatHelp: withAway(normalizeChatHelp(m.chat_help), normalizeAway(m.away_mode)),
       linksPage: normalizeLinks(m.links_page),
       vintagePlaces: normalizeVintage(m.vintage_places),

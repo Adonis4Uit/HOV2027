@@ -1,4 +1,5 @@
-import type { Lang } from "./tarot";
+/** No imports: the edge functions load this file too. */
+type Lang = "pl" | "en" | "it";
 
 /** E27: words the owner never wants to read, language by language (site_settings `brain_rules`). A star at the end takes every ending: «gratis», «magi*». */
 export type BrainRules = { on: boolean; /** Also asked of the AI and looked for in its answers. */ ai: boolean; words: Record<Lang, string[]> };

@@ -158,6 +158,9 @@ const LEVEL_RULE: Record<GenLevel, string> = {
 /** The brand is always written «House of Venus» (owner's rule, 25/12/2026): never «the house», «la casa», «la maison», «dom». */
 export const BRAND_RULE = "The brand is always written «House of Venus», in every language: never call it «the house», «our house», «la casa», «la maison», «dom» or «nasz dom». The word house (casa, dom) is only for a real home or for the twelve astrological houses of a chart, and there write «astrological house» («casa astrologica», «dom astrologiczny») the first time.";
 
+/** One line for every text written by the AI, whatever was asked. */
+export const DELICATE_ALWAYS = "Never predict illness, pregnancy, healing, death, accidents or danger, and never frighten: if the person writes about health, grief, fear or violence, answer with warmth, send them to a doctor, to someone close or to 112, and use the reading only for care of oneself.";
+
 /** The style lines added to the system prompt. */
 export function styleRules(p: GenPolicy, langName: string): string {
   const avoid = p.avoid.split("\n").map((x) => x.trim()).filter(Boolean);
@@ -167,6 +170,7 @@ export function styleRules(p: GenPolicy, langName: string): string {
     `Write EVERYTHING in ${langName}: every title and every sentence. Never mix languages, never leave words in another language (except proper names).`,
     "Formatting: each section starts with a line \"## Title\". No other markdown: no #, ###, **, lists with *, tables, code, emojis, HTML. Do not add notes about the text, word counts, greetings to the operator or questions at the end.",
     BRAND_RULE,
+    DELICATE_ALWAYS,
     avoid.length ? `Never mention or include: ${avoid.join("; ")}.` : "",
     p.extra.trim(),
   ].filter(Boolean).join("\n");

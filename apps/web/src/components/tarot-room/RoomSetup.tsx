@@ -1,4 +1,5 @@
 "use client";
+import { DelicateNote, useDelicate } from "@/components/ui/Delicate";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -20,7 +21,7 @@ const COURT: Record<string, number> = Object.fromEntries((["aries:w:q", "taurus:
 
 /** Before the cards: the question, the spread, the deck. */
 export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22, cfg, onGo }: { cfg: RoomCfg } & { room: Room; spreads: Spread[]; decks: Deck[]; deck?: Deck; setDeck: (s: string) => void; v: Setup; set: (p: Partial<Setup>) => void; only22: boolean; onGo: () => void }) {
-  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), cur = spreads.find((s) => s.id === v.spread) ?? spreads[0]!, big = !!deck && isFull(deck), full = big && v.size === 78, { chart } = useMyChart(), sky = chart ? COURT[chart.sun.sign] : undefined, [hand, setHand] = useState(false), faces = useFaces(room, deck?.slug, cfg.signif && full && (hand || !!v.me || !!sky)), nameOf = (n?: number) => faces.find((f) => f.n === n)?.name ?? "";
+  const dl = useDelicate(v.q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), cur = spreads.find((s) => s.id === v.spread) ?? spreads[0]!, big = !!deck && isFull(deck), full = big && v.size === 78, { chart } = useMyChart(), sky = chart ? COURT[chart.sun.sign] : undefined, [hand, setHand] = useState(false), faces = useFaces(room, deck?.slug, cfg.signif && full && (hand || !!v.me || !!sky)), nameOf = (n?: number) => faces.find((f) => f.n === n)?.name ?? "";
   const chip = (on: boolean) => cn("min-h-11 rounded-full border px-4.5 text-[16px] transition-colors", on ? "border-[#C9A46A] bg-[#C9A46A] text-[#1A0A14]" : "border-white/25 hover:border-[#C9A46A]");
   return (
     <div className="mx-auto w-full max-w-[1280px] px-5 pt-6 pb-40 sm:px-8 lg:pt-10">
@@ -32,6 +33,7 @@ export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22,
           <div>
             <label htmlFor="room-q" className="font-display text-[1.6rem] leading-tight">{t(`${room}.q`)}</label>
             <textarea id="room-q" rows={3} maxLength={240} value={v.q} placeholder={t(`${room}.ph`)} onChange={(e) => set({ q: e.target.value.replace(/\n/g, " ") })} className="mt-3 block w-full resize-none rounded-[18px] border border-white/25 bg-black/25 p-4 text-[18px] leading-relaxed outline-none placeholder:text-white/45 focus:border-[#C9A46A]" />
+            {dl.kind && <DelicateNote kind={dl.kind} dark other={dl.stop} className="mt-4" />}
             <p className="mt-2 text-[15px] text-white/65">{t("qNote")}</p>
           </div>
           {room === "classic" && !cur.topic && (
@@ -112,7 +114,8 @@ export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22,
         </fieldset>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-white/12 bg-[#140a12]/92 px-5 pt-3.5 pb-[calc(0.9rem+env(safe-area-inset-bottom))] backdrop-blur sm:px-8">
+      {/* With thoughts of self-harm no cards are laid: only the note with the numbers. */}
+      <div hidden={dl.stop} className="fixed inset-x-0 bottom-0 z-10 border-t border-white/12 bg-[#140a12]/92 px-5 pt-3.5 pb-[calc(0.9rem+env(safe-area-inset-bottom))] backdrop-blur sm:px-8">
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4">
           <p className="hidden min-w-0 text-[16px] sm:block"><span className="text-[#E3C98F]">{cur.name[lang]}</span> · {deck?.name[lang] || deck?.name.en}</p>
           <button type="button" onClick={onGo} className={cn(ROOM_BTN, "w-full sm:w-auto")}>{t("start")}<Icon name="arrow" className="h-4 w-4" /></button>

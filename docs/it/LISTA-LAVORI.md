@@ -159,6 +159,7 @@
 - [ ] **N88 (26/12, 02:33 e 03:01)** **100 idee nuove** (E1–E100). Alle 03:01 ne ha approvate **51**, con commenti scritti accanto a ognuna in `IDEE.md`. «Cerca di fare più possibile!»
   - Tarocchi, sala e stese: E33, E34, E35, E36, E37, E39, E40, E45, E46, E49, E56 · persone e percorsi: E38, E41, E42, E43, E47, E48, E57 · Biblioteca: E50, E51, E52, E53
   - Pannello, studio delle letture: E1–E9, E11–E18 · tavolo di chi legge: E19–E22 · ogni giorno: E23, E24, E26–E31
+  - ✅ 26/12: fatte anche E14, E19, E22, E24 ed E30
 - [x] **N89 (26/12, 02:33)** Finire quello che è rimasto in sospeso (escluse le cose in pausa e indecise): seconda metà del controllo delle pagine con l'accesso, Salone, prove non ancora fatte. *Fatto*: 112 pagine controllate a 390 px, plurali corretti nelle tre lingue, mesi della Matrice non più doppi, scheda dell'ordine riordinata, parole inglesi rimaste nel pannello, stampa del manifesto e di tutte le pagine. I nuovi capitoli del cervello sono tra le idee E e aspettano i suoi numeri.
 - [x] **N87 (25/12, 23:48)** Calcolatore da computer: il riquadro «Sole in Sagittario, Ascendente Cancro» sotto il passaporto era schiacciato a sinistra; ora occupa tutta la riga. Controllate allo stesso modo tutte le altre pagine: corretto anche il Journal («Continua da qui» compariva per sbaglio dentro ogni guida, ora una volta sola in fondo).
 - [x] **Tasto Indietro** (trovato da noi): riportava sempre in cima; ora torna al punto della pagina dov'eri.

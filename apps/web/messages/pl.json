@@ -22889,7 +22889,7 @@
       "slip": "Co ginie po drodze",
       "calm": "Co Cię uspokaja",
       "energy": "Skąd bierzesz energię",
-      "house": "W tym domu",
+      "house": "W tym domu astrologicznym",
       "back": "Retrogradacja przy narodzinach",
       "maybe": "Uwaga",
       "day": "Na dzień",
@@ -24236,5 +24236,10 @@
       "soon": "Od {from} do {to} odpoczywamy: odczyty osobiste zamówione teraz powstaną od {ship}.",
       "now": "Odczyty osobiste powstają znowu od {ship}. Karty, liczby i Matryca na stronie działają jak zawsze."
     }
+  },
+  "Delicate": {
+    "title": "Zanim pójdziesz dalej",
+    "now": "Jesteśmy z Tobą",
+    "other": "Możesz też wpisać inne pytanie."
   }
 }

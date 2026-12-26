@@ -36,11 +36,11 @@ const ASK: Record<string, string> = {
   it: "Translate everything into Italian.", en: "Translate everything into English.", pl: "Translate everything into Polish.",
 };
 
-export function ReportEditor({ value, onChange, lang = "it", rows = 22, folder = "reports" }: { value: string; onChange: (v: string) => void; lang?: string; rows?: number; folder?: string }) {
+export function ReportEditor({ value, onChange, lang = "it", rows = 22, folder = "reports", put: hand, narrow }: { /** Filled with a function that puts a piece of text where the cursor is. */ put?: { current: ((md: string) => void) | null }; /** Something stands beside the desk: text and preview one under the other. */ narrow?: boolean; value: string; onChange: (v: string) => void; lang?: string; rows?: number; folder?: string }) {
   const lc = useLocale();
   const L = (["pl", "en", "it"].includes(lc) ? lc : "en") as Lang;
   const t = TX[L];
-  const ta = useRef<HTMLTextAreaElement>(null);
+  const ta = useRef<HTMLTextAreaElement>(null), /** Where the cursor was when the sheet was left. */ spot = useRef<number | null>(null);
   const [view, setView] = useState<"write" | "preview" | "both">("both");
   const [aiOpen, setAiOpen] = useState(false);
   const [imgOpen, setImgOpen] = useState(false);
@@ -60,6 +60,8 @@ export function ReportEditor({ value, onChange, lang = "it", rows = 22, folder =
     put(value.slice(0, s) + block + value.slice(b), s + block.length);
   };
   const block = (txt: string) => { const { a } = sel(); const before = value.slice(0, a).replace(/\s*$/, ""); const after = value.slice(a).replace(/^\s*/, ""); const next = `${before}${before ? "\n\n" : ""}${txt}\n\n${after}`; put(next, before.length + txt.length + 4); };
+
+  if (hand) hand.current = (md) => { const e = ta.current, at = e && document.activeElement === e ? e.selectionStart : spot.current ?? value.length, before = value.slice(0, at).replace(/\s*$/, ""), after = value.slice(at).replace(/^\s*/, ""), next = `${before}${before ? "\n\n" : ""}${md}\n\n${after}`; spot.current = before.length + (before ? 2 : 0) + md.length + 2; onChange(next); };
 
   const runAi = async (k: string) => {
     const { a, b } = sel();
@@ -118,8 +120,8 @@ export function ReportEditor({ value, onChange, lang = "it", rows = 22, folder =
           </div>
         </div>
       )}
-      <div className={cn("grid", view === "both" && "lg:grid-cols-2")}>
-        {view !== "preview" && <textarea ref={ta} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} className="w-full resize-y bg-transparent p-4 font-mono text-[13px] leading-relaxed focus:outline-none" spellCheck />}
+      <div className={cn("grid", view === "both" && !narrow && "lg:grid-cols-2")}>
+        {view !== "preview" && <textarea ref={ta} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} onBlur={(e) => { spot.current = e.target.selectionStart; }} className="w-full resize-y bg-transparent p-4 font-mono text-[13px] leading-relaxed focus:outline-none" spellCheck />}
         {view !== "write" && <div className={cn("max-h-[70vh] overflow-auto p-4", view === "both" && "border-t border-black/10 lg:border-t-0 lg:border-l dark:border-white/10")}><ReportBody text={value} /></div>}
       </div>
       <p className="border-t border-black/10 px-3 py-1.5 text-[11px] text-black/50 dark:border-white/10 dark:text-white/50">{words.toLocaleString()} {t.words} · {value.length.toLocaleString()} {t.chars}</p>

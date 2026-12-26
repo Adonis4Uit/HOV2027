@@ -22889,7 +22889,7 @@
       "slip": "Che cosa si perde per strada",
       "calm": "Che cosa ti calma",
       "energy": "Da dove prendi energia",
-      "house": "In questa casa",
+      "house": "In questa casa astrologica",
       "back": "Retrogrado alla nascita",
       "maybe": "Nota",
       "day": "Di giorno",
@@ -24236,5 +24236,10 @@
       "soon": "Da {from} a {to} siamo in vacanza: le letture personali ordinate adesso saranno scritte da {ship}.",
       "now": "Le letture personali si scrivono di nuovo da {ship}. Carte, numeri e Matrice sul sito funzionano come sempre."
     }
+  },
+  "Delicate": {
+    "title": "Prima di andare avanti",
+    "now": "Ti siamo vicini",
+    "other": "Puoi anche scrivere un'altra domanda."
   }
 }

@@ -18,6 +18,7 @@ import { cleanReport } from "@/lib/gen-text";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import { track } from "@/lib/track";
+import { DelicateNote, useDelicate } from "@/components/ui/Delicate";
 
 export type About = "tarot" | "number" | "matrix";
 type Out = { title: string; body: string };
@@ -30,15 +31,17 @@ export function LongText({ text }: { text: string }) {
   return <div className="space-y-4 text-[17.5px] leading-[1.75]">{cleanReport(text).replace(/^(## .+)\n(?!\n)/gm, "$1\n\n").split(/\n{2,}|\n(?=## )/).map((p, i) => { const s = p.trim(); return !s ? null : s.startsWith("## ") ? <h4 key={i} className="pt-5 font-display text-[1.7rem] leading-tight text-balance">{s.slice(3)}</h4> : <p key={i} className="whitespace-pre-line">{s.replace(/\*\*/g, "")}</p>; })}</div>;
 }
 
-export function Levels({ about, couture = false, subject, data, show, gates, app, dark = true, path, onLeave, className }: {
-  about: About; /** Read for clothes and style. */ couture?: boolean; subject: string; /** What the free reading already knows: only this is sent. */ data: Record<string, unknown>;
+export function Levels({ about, couture = false, subject, asked = "", data, show, gates, app, dark = true, path, onLeave, className }: {
+  about: About; /** Read for clothes and style. */ couture?: boolean; subject: string; /** The question written by the member, if there is one. */ asked?: string; /** What the free reading already knows: only this is sent. */ data: Record<string, unknown>;
   show: { deep: boolean; deeper: boolean; talk: boolean }; gates?: Record<string, Gate>; app?: boolean; dark?: boolean; /** Where to come back after signing in. */ path: string; onLeave?: () => void; className?: string;
 }) {
   const t = useTranslations("Levels"), locale = useLocale(), on = useFeature("ai"), { account, premium, vip, tester, unlimited, loading, refresh } = useAppAccount(), id = useId();
   const [busy, setBusy] = useState<"" | "deep" | "deeper" | "talk">(""), [err, setErr] = useState(""), [out, setOut] = useState<Partial<Record<"deep" | "deeper", Out>>>({});
   const [ask, setAsk] = useState(""), [chat, setChat] = useState<{ q: string; a: string }[]>([]), conv = useRef<string | null>(null), box = useRef<HTMLDivElement>(null);
+  const dl = useDelicate(asked), dq = useDelicate(ask);
   const levels = (["deep", "deeper"] as const).filter((k) => show[k]);
-  if (!on || (!levels.length && !show.talk)) return null;
+  // A question that gets the ready words is not sent to the AI, and costs nothing.
+  if (!on || dl.ready || (!levels.length && !show.talk)) return null;
   const g = (k: string): Gate => gates?.[`deep.${k}`] ?? ACCESS_DEFAULT[`deep.${k}`] ?? { mode: "credits", cost: 10, per: "use" };
   const free = (x: Gate) => x.mode === "free" || vip || tester || unlimited || (premium && (x.mode === "premium" || x.mode === "either"));
   const kind = (k: "deep" | "deeper") => `${about}${k === "deeper" ? "plus" : ""}`;
@@ -58,7 +61,7 @@ export function Levels({ about, couture = false, subject, data, show, gates, app
     setBusy("");
   };
   const talk = async (text: string) => {
-    const q = text.trim(); if (q.length < 3 || busy) return;
+    const q = text.trim(); if (q.length < 3 || busy || dq.ready) return;
     setBusy("talk"); setErr(""); setAsk(q); track("level.talk");
     const j = await call({ kind: "talk", about, q, ...(conv.current ? { id: conv.current } : {}) });
     if (j.ok && j.answer) { conv.current = j.id ?? conv.current; setChat((c) => [...c, { q, a: j.answer! }]); setAsk(""); void refresh(); requestAnimationFrame(() => box.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })); } else fail(j, g("talk"));
@@ -102,8 +105,9 @@ export function Levels({ about, couture = false, subject, data, show, gates, app
             {!chat.length && <ul className="mt-6 flex flex-wrap gap-2.5">{([1, 2, 3] as const).map((i) => { const q = t(`talk.${about}Ask.${v}${i}`); return <li key={i}><button type="button" disabled={!!busy} onClick={() => setAsk(q)} className={cn("min-h-12 rounded-full border px-5 py-2 text-left text-[16px] leading-snug", line)}>{q}</button></li>; })}</ul>}
             <form onSubmit={(e) => { e.preventDefault(); void talk(ask); }} className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
               <label htmlFor={`${id}-q`} className="block"><span className="mb-2 block text-[16px] opacity-85">{t("talk.label")}</span><textarea id={`${id}-q`} value={ask} rows={2} maxLength={400} onChange={(e) => setAsk(e.target.value)} className={cn("block w-full resize-none rounded-[18px] border bg-transparent px-5 py-3.5 text-[17px] leading-relaxed", line)} /></label>
-              <button type="submit" disabled={!!busy || ask.trim().length < 3 || (tg.mode === "premium" && !free(tg))} className={BTN}>{busy === "talk" ? t("talk.busy") : `${t("talk.send")} · ${price(tg)}`}</button>
+              <button type="submit" disabled={!!busy || dq.ready || ask.trim().length < 3 || (tg.mode === "premium" && !free(tg))} className={BTN}>{busy === "talk" ? t("talk.busy") : `${t("talk.send")} · ${price(tg)}`}</button>
             </form>
+            {dq.kind && <DelicateNote kind={dq.kind} dark={dark} other={dq.ready} className="mt-5 max-w-3xl" />}
           </>}
         </article>
       )}

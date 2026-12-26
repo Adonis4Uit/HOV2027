@@ -1,0 +1,55 @@
+# The guardian of the look (idea E24): every Monday a real browser opens the live site on a phone and on a computer, looks for what is out
+# of place and compares each page with the week before. Results: branch «look-guard» (only the latest week), shown in Admin › Today › The look.
+# Switch: Admin › Options › «lookGuard» (by hand it always runs).
+name: Look of the site
+
+on:
+  schedule:
+    - cron: "20 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: look
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          package-manager-cache: false
+          node-version: 22
+      - name: Is it switched on?
+        id: on
+        run: |
+          C=apps/web/src/lib/supabase/config.ts
+          U=$(grep -oE 'https://[a-z0-9]+\.supabase\.co' $C | head -1); K=$(grep -oE 'sb_publishable_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9._-]+' $C | head -1)
+          OFF=$(curl -sS "$U/rest/v1/site_settings?key=eq.features&select=value" -H "apikey: $K" | jq -r '.[0].value.lookGuard == false' || echo false)
+          if [ "$OFF" = "true" ] && [ "${{ github.event_name }}" = "schedule" ]; then echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Browser
+        if: steps.on.outputs.go == 'yes'
+        working-directory: tools/look
+        run: npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1 sharp@0 && npx playwright install --with-deps chromium
+      - name: Pictures of the week before
+        if: steps.on.outputs.go == 'yes'
+        run: git clone --depth 1 --branch look-guard "https://github.com/${{ github.repository }}.git" /tmp/look 2>/dev/null || mkdir -p /tmp/look; rm -rf /tmp/look/.git
+      - name: Look at the site
+        if: steps.on.outputs.go == 'yes'
+        working-directory: tools/look
+        env:
+          OUT: /tmp/look
+        run: node look.mjs
+      - name: Keep the result
+        if: steps.on.outputs.go == 'yes'
+        env:
+          T: ${{ github.token }}
+        run: |
+          cd /tmp/look && git init -q -b look-guard && git add -A
+          git -c user.name="look-guard" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "The look of the site, $(date -u +%F)"
+          git push -qf "https://x-access-token:$T@github.com/${{ github.repository }}.git" look-guard

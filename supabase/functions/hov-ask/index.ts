@@ -4,6 +4,9 @@
 // Self-contained on purpose (a small copy of the chat client of _shared/providers.ts): only free or subscription services.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { answerSystem } from "../../../apps/web/src/lib/ai-prompts.ts";
+import { delicateOf, delicateRule, normalizeDelicate } from "../../../apps/web/src/lib/delicate.ts";
+import { delicateText } from "../../../apps/web/src/lib/delicate-texts.ts";
+import { normalizeRules, rulesLine } from "../../../apps/web/src/lib/brain-rules.ts";
 
 const env = (n: string) => Deno.env.get(n) ?? "";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
@@ -60,16 +63,26 @@ Deno.serve(async (req) => {
   const { data: mine } = await db.from("gen_questions").update({ status: "writing", updated_at: now }).eq("id", id).or(`status.eq.paid,and(status.eq.writing,updated_at.lt.${new Date(Date.now() - 180_000).toISOString()})`).select("id");
   if (!mine?.length) return json({ ok: true, wait: true });
 
-  const [{ data: o }, { data: set }, { data: keys }, { data: past }, { data: gs }] = await Promise.all([
+  const [{ data: o }, { data: set }, { data: keys }, { data: past }, { data: gs }, { data: extra }] = await Promise.all([
     db.from("gen_orders").select("lang, title, product, body").eq("id", q.order_id).maybeSingle(),
     db.from("site_settings").select("value").eq("key", "ai").maybeSingle(),
     db.rpc("ai_keys_for_functions"),
     db.from("gen_questions").select("question, answer").eq("order_id", q.order_id).eq("kind", "ask").eq("status", "ready").order("created_at", { ascending: false }).limit(3),
     db.from("site_settings").select("value").eq("key", "ai_gen").maybeSingle(),
+    db.from("site_settings").select("key, value").in("key", ["delicate", "brain_rules"]),
   ]);
+  // A delicate question: ready words when they are chosen (always for self-harm), no AI, and the Venus Point goes back.
+  const own = (n: string) => extra?.find((r) => r.key === n)?.value, g3 = (["pl", "en", "it"].includes(o?.lang ?? "") ? o!.lang : "pl") as "pl" | "en" | "it";
+  const gentle = normalizeDelicate(own("delicate")), touchy = delicateOf(String(q.question ?? ""), gentle);
+  if (touchy && (touchy === "harm" || gentle.mode !== "ai")) {
+    const w = delicateText(touchy, gentle, g3), text = [w.text, w.lines.map((x) => `${x.label}: ${x.tel}`).join("\n")].filter(Boolean).join("\n\n");
+    if (q.credits > 0) await db.rpc("app_deep_refund", { p_user: uid, p_n: q.credits, p_ref: `askback:${id}` });
+    await db.from("gen_questions").update({ status: "ready", answer: text, updated_at: new Date().toISOString() }).eq("id", id);
+    return json({ ok: true, answer: text });
+  }
   const ai = (set?.value ?? {}) as { on?: boolean; off?: string[]; keysrc?: Record<string, string>; models?: { write?: string[] }; subs?: { p: string; on: boolean; mode?: string }[] };
   const lang = LANG[o?.lang ?? ""] ?? "Polish", off = (ai.off ?? []).map(String);
-  const sys = answerSystem((gs?.value as { prompts?: unknown } | null)?.prompts, lang);
+  const sys = answerSystem((gs?.value as { prompts?: unknown } | null)?.prompts, lang) + rulesLine(normalizeRules(own("brain_rules")), g3) + (touchy ? delicateRule(touchy) : "");
   const user = `REPORT «${o?.title ?? ""}» (extract)\n${String(o?.body ?? "").slice(0, 9000)}\n\nPART SHE OR HE IS ASKING ABOUT\n${q.quote}\n${(past ?? []).length ? `\nEARLIER QUESTIONS\n${past!.map((x) => `Q: ${x.question}\nA: ${String(x.answer).slice(0, 500)}`).join("\n")}\n` : ""}\nQUESTION\n${q.question}`;
   const until = Date.now() + 100_000;
   // The same diary as the reports (gen_events): what was asked, what was answered, with which model, how long, what went wrong.
