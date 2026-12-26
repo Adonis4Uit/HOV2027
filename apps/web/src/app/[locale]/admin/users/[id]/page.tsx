@@ -1,4 +1,4 @@
-import { roleOf } from "@/lib/team";
+import { desksOf, roleOf } from "@/lib/team";
 import type { Sign } from "@hov/astro/zodiac";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -122,7 +122,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
               </ul>
             ) : <p className="text-sm text-black/45">{t.none}</p>}
           </Card>}
-          {role === "admin" && <Card title={({ pl: "W zespole", it: "Nel team" } as Record<string, string>)[locale] ?? "In the team"}><details open={works} className="group"><summary className="flex min-h-11 cursor-pointer items-center text-[15.5px] underline underline-offset-4 group-open:mb-5">{({ pl: "Panele, tytuły i wizytówka na stronie", it: "Pannelli, titoli e scheda sul sito" } as Record<string, string>)[locale] ?? "Panels, titles and card on the site"}</summary><StaffEditor id={id} admin={p.role === "admin"} desks={desks} card={team} name={p.full_name ?? ""} /></details></Card>}
+          {role === "admin" && <Card title={({ pl: "W zespole", it: "Nel team" } as Record<string, string>)[locale] ?? "In the team"}><details open={works} className="group"><summary className="flex min-h-11 cursor-pointer items-center text-[15.5px] underline underline-offset-4 group-open:mb-5">{({ pl: "Panele, tytuły i wizytówka na stronie", it: "Pannelli, titoli e scheda sul sito" } as Record<string, string>)[locale] ?? "Panels, titles and card on the site"}</summary><StaffEditor id={id} admin={p.role === "admin"} sup={!!(p as { super?: boolean | null }).super} desks={p.role === "admin" ? desks : desksOf(p)} card={team} name={p.full_name ?? ""} /></details></Card>}
           <Card title={t.charts}>
             {charts?.length ? (
               <ul className="grid gap-2 sm:grid-cols-2">

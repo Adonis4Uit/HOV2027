@@ -15,18 +15,12 @@ import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import type { YouTexts } from "@/lib/brain/tarot-you";
 import { cn } from "@/lib/cn";
+import { lifeAndSoul } from "@/lib/life-soul";
 import { ARCANUM_SKY } from "@/lib/decks";
 import { minorSky, SUITS } from "@/lib/minor";
 import { useDrawn } from "@/lib/my-drawn";
 import { pickLang } from "@/lib/tarot";
 
-/** Day, month and year added together, then the digits, until the number fits the 22 cards; the soul goes on down to one digit. */
-export function lifeAndSoul(date: string): { sum: number; steps: number[]; life: number; soul: number } {
-  const [y, m, d] = date.split("-").map(Number) as [number, number, number], sum = y + m + d, add = (n: number) => String(n).split("").reduce((a, x) => a + Number(x), 0), steps: number[] = [];
-  let life = add(sum); steps.push(life); while (life > 22) { life = add(life); steps.push(life); }
-  let soul = life; while (soul > 9) soul = add(soul);
-  return { sum, steps, life, soul };
-}
 type Planet = Exclude<AnyBody, "NorthNode">;
 /** Where every planet of the cards is in its own sign, exalted, or least at ease (the seven of the old tradition). */
 const OWN: Record<string, Sign[]> = { sun: ["leo"], moon: ["cancer"], mercury: ["gemini", "virgo"], venus: ["taurus", "libra"], mars: ["aries", "scorpio"], jupiter: ["sagittarius", "pisces"], saturn: ["capricorn", "aquarius"] };

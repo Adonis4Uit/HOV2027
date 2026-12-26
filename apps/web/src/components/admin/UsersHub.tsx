@@ -7,22 +7,22 @@
    «Test» = test mode of the site and the test users (same tools as Settings). */
 import { useLocale } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
-import { ALL_ROLES } from "@/lib/admin-i18n";
-import { setUserRole } from "@/lib/actions/admin";
+import { setRoles } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
-import { isScopeRole } from "@/lib/team";
+import type { DeskId } from "@/lib/desks";
+import { RoleChips, RolePicker, type Roles } from "./RolePicker";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { Link } from "@/i18n/navigation";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass } from "./ui";
 
-type U = { id: string; email: string; full_name: string | null; role: string; locale?: string | null; super?: boolean | null; blocked?: boolean | null; created_at: string };
+type U = { id: string; email: string; full_name: string | null; role: string; desks: DeskId[]; locale?: string | null; super?: boolean | null; blocked?: boolean | null; created_at: string };
 type Tab = "list" | "team" | "new" | "test";
 
 const T = {
   pl: {
     list: "Użytkownicy", team: "Zespół i role", new: "Nowy użytkownik", test: "Testy",
-    teamLead: "Osoby z rolą w panelu. Wybierz konto, aby zmienić rolę (awans na moderatora, redaktorkę, admina…), imię, e-mail lub język.",
+    teamLead: "Osoby z rolą w panelu. Wybierz konto, aby zmienić role (może być kilka naraz), imię, e-mail lub język.",
     search: "Szukaj po imieniu lub e-mailu", pick: "Wybierz konto z listy", staff: "Zespół", customers: "Klienci",
     name: "Imię i nazwisko", email: "E-mail", lang: "Język", role: "Rola", save: "Zapisz", saved: "Zapisano",
     link: "Link «ustaw nowe hasło»", linkHelp: "Link jednorazowy: wyślij go tej osobie (e-mail, wiadomość). Otwiera stronę, na której sama ustawia hasło.",
@@ -36,7 +36,7 @@ const T = {
   },
   en: {
     list: "Users", team: "Team and roles", new: "New user", test: "Test",
-    teamLead: "People with a role in the dashboard. Choose an account to change its role (promote to moderator, editor, admin…), name, e-mail or language.",
+    teamLead: "People with a role in the dashboard. Choose an account to change its roles (more than one at a time), name, e-mail or language.",
     search: "Search by name or e-mail", pick: "Choose an account from the list", staff: "Team", customers: "Customers",
     name: "Full name", email: "E-mail", lang: "Language", role: "Role", save: "Save", saved: "Saved",
     link: "«Set a new password» link", linkHelp: "One-time link: send it to this person (e-mail, message). It opens a page where they set their own password.",
@@ -50,7 +50,7 @@ const T = {
   },
   it: {
     list: "Utenti", team: "Squadra e ruoli", new: "Nuovo utente", test: "Test",
-    teamLead: "Le persone con un ruolo nel pannello. Scegli un account per cambiare ruolo (promuovere a moderatore, redattrice, admin…), nome, e-mail o lingua.",
+    teamLead: "Le persone con un ruolo nel pannello. Scegli un account per cambiare i ruoli (anche più di uno insieme), nome, e-mail o lingua.",
     search: "Cerca per nome o e-mail", pick: "Scegli un account dall'elenco", staff: "Squadra", customers: "Clienti",
     name: "Nome e cognome", email: "E-mail", lang: "Lingua", role: "Ruolo", save: "Salva", saved: "Salvato",
     link: "Link «imposta una nuova password»", linkHelp: "Link da usare una volta: mandalo a questa persona (e-mail, messaggio). Apre una pagina dove sceglie da sola la password.",
@@ -65,8 +65,8 @@ const T = {
 };
 const LANGS: [string, string][] = [["pl", "Polski"], ["en", "English"], ["it", "Italiano"]];
 
-export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
-  users: U[]; me: string; meSuper: boolean; roles: Record<string, string>; roleHelp: Record<string, string>;
+export function UsersHub({ users, me, meSuper, list, test }: {
+  users: U[]; me: string; meSuper: boolean;
   list: React.ReactNode; test: React.ReactNode;
 }) {
   const loc = useLocale();
@@ -83,10 +83,10 @@ export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
   const [q, setQ] = useState("");
   const [sel, setSel] = useState<string>("");
   const cur = rows.find((u) => u.id === sel) ?? null;
-  const [f, setF] = useState({ name: "", email: "", locale: "pl", role: "customer" });
+  const [f, setF] = useState({ name: "", email: "", locale: "pl", roles: { admin: false, desks: [] } as Roles });
   const [busy, setBusy] = useState("");
   const [link, setLink] = useState<{ email: string; url: string } | null>(null);
-  useEffect(() => { if (cur) setF({ name: cur.full_name ?? "", email: cur.email, locale: cur.locale ?? "pl", role: cur.role }); setLink(null); }, [sel]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (cur) setF({ name: cur.full_name ?? "", email: cur.email, locale: cur.locale ?? "pl", roles: { admin: cur.role === "admin", desks: cur.desks } }); setLink(null); }, [sel]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sb = supabaseBrowser();
   const call = async (body: Record<string, unknown>) => {
@@ -104,8 +104,8 @@ export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
     const s = q.trim().toLowerCase();
     return rows.filter((u) => !s || u.email.toLowerCase().includes(s) || (u.full_name ?? "").toLowerCase().includes(s));
   }, [rows, q]);
-  const staff = shown.filter((u) => u.role !== "customer");
-  const customers = shown.filter((u) => u.role === "customer").slice(0, 60);
+  const staff = shown.filter((u) => u.role !== "customer" || u.desks.length > 0);
+  const customers = shown.filter((u) => u.role === "customer" && !u.desks.length).slice(0, 60);
   const locked = !!cur?.super && !meSuper;
 
   const tabs: [Tab, string][] = [["list", t.list], ["team", t.team], ["new", t.new], ["test", t.test]];
@@ -117,7 +117,7 @@ export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
         <span className="block truncate font-medium">{u.full_name || u.email}{u.id === me ? " ·  ★" : ""}</span>
         <span className="block truncate text-xs text-black/55 dark:text-white/55">{u.email}</span>
       </span>
-      <span className="shrink-0 rounded-full bg-black/5 px-2 py-0.5 text-[10px] tracking-[0.08em] uppercase dark:bg-white/10">{u.super ? roles.super ?? "super" : roles[u.role] ?? u.role}</span>
+      <span className="max-w-[55%] shrink-0"><RoleChips value={{ admin: u.role === "admin", desks: u.desks }} sup={!!u.super} /></span>
     </button>
   );
   const mailto = (email: string, url: string) => `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(t.mailSubj)}&body=${encodeURIComponent(`${t.mailBody}\n\n${url}\n`)}`;
@@ -134,7 +134,7 @@ export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
   );
 
   // New user form
-  const [n, setN] = useState({ name: "", email: "", locale: loc in T ? loc : "pl", role: "customer", password: "" });
+  const [n, setN] = useState({ name: "", email: "", locale: loc in T ? loc : "pl", roles: { admin: false, desks: [] } as Roles, password: "" });
   const [made, setMade] = useState<{ email: string; url: string | null; id: string } | null>(null);
 
   return (
@@ -171,25 +171,17 @@ export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
                     <select className={inputClass} value={f.locale} onChange={(e) => setF({ ...f, locale: e.target.value })}>{LANGS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
                   <div>
                     <span className={labelClass}>{t.role}</span>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {ALL_ROLES.map((r) => (
-                        <button key={r} type="button" onClick={() => setF({ ...f, role: r })} disabled={cur.id === me && r !== "admin"}
-                          className={cn("rounded-lg border px-3 py-2 text-left text-sm disabled:opacity-40", f.role === r ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/10")}>
-                          <span className="block font-medium">{roles[r] ?? r}</span>
-                          <span className="block text-xs text-black/55 dark:text-white/55">{roleHelp[r] ?? ""}</span>
-                        </button>
-                      ))}
-                    </div>
-                    {f.role === "admin" && cur.role !== "admin" && <p className="mt-2 text-xs text-amber-700 dark:text-amber-300">{t.roleWarn}</p>}
+                    <RolePicker value={f.roles} set={(roles) => setF({ ...f, roles })} self={cur.id === me} sup={!!cur.super} />
+                    {f.roles.admin && cur.role !== "admin" && <p className="mt-2 text-xs text-amber-700 dark:text-amber-300">{t.roleWarn}</p>}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <button type="button" className={btnPrimary} onClick={async () => {
                       setBusy("save");
                       const r = await call({ action: "realUpdate", user: cur.id, name: f.name, email: f.email, locale: f.locale });
-                      const rr = r?.ok && f.role !== cur.role ? await setUserRole(cur.id, f.role) : null;
+                      const rr = r?.ok && !cur.super && (f.roles.admin !== (cur.role === "admin") || f.roles.desks.join() !== cur.desks.join()) ? await setRoles(cur.id, f.roles) : null;
                       setBusy("");
                       if (rr && !rr.ok) { toast(rr.error === "self" ? t.self : rr.error, "error"); return; }
-                      if (r?.ok) { setRows(rows.map((u) => (u.id === cur.id ? { ...u, full_name: f.name || null, email: f.email.trim().toLowerCase(), locale: f.locale, role: f.role } : u))); toast(t.saved, "ok"); }
+                      if (r?.ok) { setRows(rows.map((u) => (u.id === cur.id ? { ...u, full_name: f.name || null, email: f.email.trim().toLowerCase(), locale: f.locale, role: f.roles.admin ? "admin" : "customer", desks: f.roles.desks } : u))); toast(t.saved, "ok"); }
                     }}>{t.save}</button>
                     <button type="button" className={btnGhost} onClick={async () => {
                       setBusy("link"); const r = await call({ action: "realLink", user: cur.id, locale: f.locale }); setBusy("");
@@ -216,27 +208,19 @@ export function UsersHub({ users, me, meSuper, roles, roleHelp, list, test }: {
             <label className="block"><span className={labelClass}>{t.pass}</span><input type="text" autoComplete="new-password" className={inputClass} value={n.password} onChange={(e) => setN({ ...n, password: e.target.value })} /><span className="mt-1 block text-xs text-black/50 dark:text-white/50">{t.passHelp}</span></label>
           </div>
           <span className={cn(labelClass, "mt-4")}>{t.role}</span>
-          <div className="grid gap-2 sm:grid-cols-3">
-            {ALL_ROLES.map((r) => (
-              <button key={r} type="button" onClick={() => setN({ ...n, role: r })}
-                className={cn("rounded-lg border px-3 py-2 text-left text-sm", n.role === r ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/10")}>
-                <span className="block font-medium">{roles[r] ?? r}</span>
-                <span className="block text-xs text-black/55 dark:text-white/55">{roleHelp[r] ?? ""}</span>
-              </button>
-            ))}
-          </div>
-          {n.role === "admin" && <p className="mt-2 text-xs text-amber-700 dark:text-amber-300">{t.roleWarn}</p>}
+          <RolePicker value={n.roles} set={(roles) => setN({ ...n, roles })} />
+          {n.roles.admin && <p className="mt-2 text-xs text-amber-700 dark:text-amber-300">{t.roleWarn}</p>}
           <div className="mt-5">
             <button type="button" className={btnPrimary} disabled={!!busy || !n.email.trim()} onClick={async () => {
               if (n.password && n.password.length < 8) { toast(t.shortPass, "error"); return; }
-              setBusy("new"); const r = await call({ action: "realCreate", ...n, role: isScopeRole(n.role) ? "customer" : n.role });
-              const rr = r?.ok && isScopeRole(n.role) ? await setUserRole(String(r.id), n.role) : null;
+              setBusy("new"); const r = await call({ action: "realCreate", name: n.name, email: n.email, locale: n.locale, password: n.password, role: "customer" });
+              const some = n.roles.admin || n.roles.desks.length > 0, rr = r?.ok && some ? await setRoles(String(r.id), n.roles) : null;
               setBusy("");
               if (rr && !rr.ok) toast(rr.error, "error");
               if (r?.ok) {
                 toast(t.created, "ok");
                 setMade({ email: String(r.email), url: r.url ? String(r.url) : null, id: String(r.id) });
-                setRows([{ id: String(r.id), email: String(r.email), full_name: n.name || null, role: rr && !rr.ok ? "customer" : n.role, locale: n.locale, created_at: new Date().toISOString() }, ...rows]);
+                setRows([{ id: String(r.id), email: String(r.email), full_name: n.name || null, role: n.roles.admin && rr?.ok ? "admin" : "customer", desks: rr?.ok ? n.roles.desks : [], locale: n.locale, created_at: new Date().toISOString() }, ...rows]);
                 setN({ ...n, name: "", email: "", password: "" });
               }
             }}>{t.create}</button>

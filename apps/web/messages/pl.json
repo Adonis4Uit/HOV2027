@@ -25229,7 +25229,9 @@
       "full": "Przy tym stole nie ma już miejsca",
       "fullT": "Siedzą przy nim właściwe osoby. Jeśli to Twój stół, otwórz go na urządzeniu, na którym powstał, albo zaloguj się.",
       "net": "Połączenie się nie udało",
-      "netT": "Sprawdź internet i spróbuj jeszcze raz: karty czekają na stole."
+      "netT": "Sprawdź internet i spróbuj jeszcze raz: karty czekają na stole.",
+      "desk": "To strona klientki",
+      "deskT": "Kto czyta karty, siada przy tym stole ze swojego panelu."
     },
     "ended": "Czytanie zakończone",
     "shut": "Stół zamknięty",
@@ -25316,7 +25318,18 @@
       "endT": "Karty zostają pod tym linkiem jeszcze przez siedem dni."
     },
     "hello": "Ktoś czeka na Ciebie przy kartach",
-    "helloT": "Usiądź: każde z Was wybierze swoje karty na swoim telefonie."
+    "helloT": "Usiądź: każde z Was wybierze swoje karty na swoim telefonie.",
+    "client": "Klientka",
+    "together": "Karty razem",
+    "final": "Ostateczna odpowiedź",
+    "readsIt": "{n}, czyta karty",
+    "meN": "{n} (Ty)",
+    "toDesk": "Otwórz w moim panelu",
+    "seat": {
+      "reader": "Czytasz karty jako {n}",
+      "host": "Siedzisz przy stole jako osoba, która pyta",
+      "own": "Ten stół otwarto z Twojego konta: to próba, więc obie strony to Ty."
+    }
   },
   "MatrixFrom": {
     "open": "Skąd się bierze ta liczba?",

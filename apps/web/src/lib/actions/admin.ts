@@ -363,6 +363,18 @@ export async function setUserRole(id: string, role: string): Promise<Result> {
   return { ok: true };
 }
 
+/** All the roles of a person together (N91b): the administration and any number of panels. The single roles of before become panels. */
+export async function setRoles(id: string, r: { admin: boolean; desks: string[] }): Promise<Result> {
+  const g = await guard("settings"); // admins only
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!/^[0-9a-f-]{36}$/.test(id)) return { ok: false, error: "id" };
+  if (id === g.user.id && !r.admin) return { ok: false, error: "self" };
+  const { error } = await g.supabase.from("profiles").update({ role: r.admin ? "admin" : "customer", team_scope: null, desks: DESK_IDS.filter((d) => r.desks.includes(d)) } as never).eq("id", id);
+  if (error) return { ok: false, error: /super only/.test(error.message) ? "Solo il super amministratore / Only the super administrator / Tylko super administratorka" : error.message };
+  revalidatePath("/[locale]/admin/users", "page"); revalidatePath("/[locale]/admin/desks", "page");
+  return { ok: true };
+}
+
 /** The panels of a person (N90): who may read, moderate, run the shop or write; and how she appears on the site. Only administrators. */
 export async function setDesks(id: string, desks: string[]): Promise<Result> {
   const g = await guard("desks");

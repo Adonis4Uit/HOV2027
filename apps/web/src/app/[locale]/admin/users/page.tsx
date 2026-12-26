@@ -5,7 +5,8 @@ import { PageHead } from "@/components/admin/ui";
 import { PrivacyRequests, type PrivacyRow } from "@/components/admin/PrivacyRequests";
 import { UsersTable } from "@/components/admin/UsersTable";
 import { getAdmin } from "@/lib/admin";
-import { roleOf } from "@/lib/team";
+import { desksOf, roleOf } from "@/lib/team";
+import type { DeskId } from "@/lib/desks";
 import { getSettings } from "@/lib/settings";
 import { TestLab } from "@/components/admin/TestLab";
 import { TestMode } from "@/components/admin/TestMode";
@@ -28,7 +29,7 @@ export default async function AdminUsers({ params }: { params: Promise<{ locale:
     : full.data) as unknown as Row[] | null;
   const counts = (orders ?? []).reduce<Record<string, number>>((m, o) => (o.user_id ? ((m[o.user_id] = (m[o.user_id] ?? 0) + 1), m) : m), {});
   const s = role === "admin" ? await getSettings() : null;
-  const rows = (data ?? []).map((u) => ({ ...u, role: roleOf({ ...u, blocked: false, desks: null }), email: u.email ?? "", orders: counts[u.id] ?? 0 }));
+  const rows = (data ?? []).map((u) => ({ ...u, role: u.role === "admin" ? "admin" : "customer", desks: u.role === "admin" ? ((u.desks ?? []) as DeskId[]) : desksOf({ ...u, blocked: false }), email: u.email ?? "", orders: counts[u.id] ?? 0 }));
   const list = (
     <>
       {role === "admin" && <PrivacyRequests initial={(privacy as PrivacyRow[] | null) ?? []} />}
@@ -52,11 +53,9 @@ export default async function AdminUsers({ params }: { params: Promise<{ locale:
     <>
       <PageHead title={d.users.title} lead={d.users.lead} />
       <UsersHub
-        users={rows.map((u) => ({ id: u.id, email: u.email, full_name: u.full_name, role: u.role, locale: (u as { locale?: string | null }).locale ?? null, super: (u as { super?: boolean | null }).super ?? false, blocked: (u as { blocked?: boolean | null }).blocked ?? null, created_at: u.created_at }))}
+        users={rows.map((u) => ({ id: u.id, email: u.email, full_name: u.full_name, role: u.role, desks: u.desks, locale: (u as { locale?: string | null }).locale ?? null, super: (u as { super?: boolean | null }).super ?? false, blocked: (u as { blocked?: boolean | null }).blocked ?? null, created_at: u.created_at }))}
         me={user!.id}
         meSuper={!!(profile as { super?: boolean } | null)?.super}
-        roles={d.roles as Record<string, string>}
-        roleHelp={d.roleHelp as Record<string, string>}
         list={list}
         test={test}
       />

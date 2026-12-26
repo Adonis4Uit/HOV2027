@@ -8,7 +8,7 @@ export const SCOPE_ROLES = { readings_only: "readings", shop_only: "shop", socia
 export type ScopeRole = keyof typeof SCOPE_ROLES;
 export const isScopeRole = (r: string | null | undefined): r is ScopeRole => !!r && Object.hasOwn(SCOPE_ROLES, r);
 
-type P = { role?: string | null; team_scope?: string | null; blocked?: boolean | null; desks?: string[] | null } | null | undefined;
+type P = { role?: string | null; team_scope?: string | null; blocked?: boolean | null; desks?: string[] | null; super?: boolean | null } | null | undefined;
 /** The role with which the tools of a panel check what may be done; the rules of the database say the same (has_role, has_scope). */
 const AS: Record<DeskId, string> = { reader: "readings_only", moderator: "moderator", shop: "shop_manager", content: "editor" };
 const OLD: Record<string, DeskId> = { moderator: "moderator", editor: "content", shop_manager: "shop", astrologer: "reader", readings_only: "reader", shop_only: "shop", social_only: "content" };
@@ -25,10 +25,10 @@ export function roleOf(p: unknown): string {
   if (one === "admin" || !x?.desks?.length || x.blocked) return one;
   return [...new Set([...(one === "customer" ? [] : [one]), ...ORDER.filter((d) => x.desks!.includes(d)).map((d) => AS[d])])].join("+");
 }
-/** The panels of a person; an administrator can open them all. */
+/** The panels of a person. The super administrator has every role; an administrator those ticked, or all when none is ticked (roles add up: N91b). */
 export function desksOf(p: unknown): DeskId[] {
   const x = p as P, one = single(x);
-  if (one === "admin") return ORDER;
+  if (one === "admin") { const own = ORDER.filter((d) => x?.desks?.includes(d)); return x?.super || !own.length ? ORDER : own; }
   return ORDER.filter((d) => OLD[one] === d || (!x?.blocked && !!x?.desks?.includes(d)));
 }
 /** Somebody who may open the administration or a panel. */

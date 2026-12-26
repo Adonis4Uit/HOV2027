@@ -65,7 +65,7 @@ export function AccountMenu() {
         role="menu"
         style={{ ["--um-w" as string]: `${menu.width}px` }}
         className={cn(
-          "absolute top-[calc(100%+14px)] right-0 z-[80] w-[min(var(--um-w),calc(100vw-2rem))] origin-top-right border border-hairline bg-bg shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)] transition-[opacity,transform] duration-300 ease-[var(--hov-ease)]",
+          "absolute top-[calc(100%+14px)] right-0 z-[80] w-[min(var(--um-w),calc(100vw-2rem))] max-h-[calc(100dvh-6rem)] origin-top-right overflow-y-auto overscroll-contain border border-hairline bg-bg shadow-[0_24px_60px_-20px_rgba(0,0,0,0.35)] transition-[opacity,transform] duration-300 ease-[var(--hov-ease)]",
           open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0",
         )}
       >

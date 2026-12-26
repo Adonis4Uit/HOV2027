@@ -1,4 +1,5 @@
 "use client";
+import { DoorTiles } from "@/components/team/Doors";
 import { AdminBell } from "./AdminBell";
 import { isInstalled, leaveAdmin } from "@/lib/admin-back";
 import { AdminCommand } from "./AdminCommand";
@@ -76,6 +77,7 @@ const DESK = {
 type ShellDict = { nav: Record<string, string>; roles: Record<string, string>; brand: string; backToSite: string };
 
 /** The Studio: dark rail, quiet canvas. Collapses to a drawer on phones. */
+const PANELS = { pl: "Panele zespołu", en: "Panels of the team", it: "Pannelli del team" };
 export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, user, children, notices, desk = true, hidden = [], blocked = [], favs: firstFavs = null, combos = null, help = true, shortcuts = true }: { /** My shortcuts, from admin_prefs. */ combos?: unknown; /** The «?» of every page (switch «pageHelp»). */ help?: boolean; /** Switch «adminCombos». */ shortcuts?: boolean; /** My favourites, from admin_prefs. */ favs?: unknown; /** On a computer: a bar at the top and the menu in groups (switch «adminDesk»). */ desk?: boolean; hidden?: string[]; blocked?: string[]; /** The menu made in Admin › Admin Panel Editor. */ cfg?: AdminNavCfg; sections: string[]; d: ShellDict; lang: string; user: { id?: string; name: string; role: string }; children: React.ReactNode; notices?: NoticeConfig }) {
   const L = (["pl", "en", "it"].includes(lang) ? lang : "en") as "pl" | "en" | "it";
   // Names and icons chosen in the editor over the original ones, also in the search.
@@ -149,6 +151,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
       )}
       <div className="relative min-h-0 flex-1">
       <nav onScroll={(e) => { const el = e.currentTarget; setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 8); }} ref={(el) => { if (el && big) list.current = el; if (el && more === null) setMore(el.scrollHeight > el.clientHeight + 8); }} className={cn("hov-admin-nav h-full space-y-1 overflow-y-auto overscroll-contain px-3", wide ? "py-4" : "py-6")}>
+        {!hit && <DoorTiles title={PANELS[L as "it"] ?? PANELS.en} accent={cfg.accent} onNavigate={() => setOpen(false)} />}
         {cfg.favs && !hit && <FavList favs={favs} save={saveFavs} lang={L} nav={d.nav} accent={cfg.accent} />}
         {shortcuts && !hit && <ComboList uid={user.id ?? ""} first={combos} accent={cfg.accent} />}
         {wide && !!hit && !shown[0]!.items.length && <p className="px-3 py-4 text-[13px] text-white/60">{t2.none}</p>}
@@ -208,7 +211,6 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
             {!wide && <p className="text-[10px] tracking-[0.2em] text-white/40 uppercase">{d.roles[user.role]}</p>}
           </div>
         </Link>
-        {!wide && <Link href="/desk" className="mb-3 flex min-h-10 items-center gap-2 text-[15px] text-white/75 hover:text-white"><Icon name="users" className="h-4 w-4" />{{ pl: "Panele zespołu", en: "Panels of the team", it: "Pannelli del team" }[lang as "it"] ?? "Panels of the team"}</Link>}
         {!wide && <Link href="/" className="flex items-center gap-2 text-[11px] tracking-[0.2em] text-white/50 uppercase hover:text-white">
           <Icon name="external" className="h-4 w-4" /> {d.backToSite}
         </Link>}

@@ -2,6 +2,7 @@
 import { MyFace } from "@/components/ui/Face";
 import { startEditing } from "@/components/admin/live/EditHere";
 import { useLocale } from "next-intl";
+import { DoorRows } from "@/components/team/Doors";
 import { TestReturn } from "@/components/admin/TestReturn";
 import type { Sign } from "@hov/astro/zodiac";
 import { Icon, type IconName, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -77,7 +78,8 @@ export function UserMenuPanel({
         </div>
       )}
       {!preview && <TestReturn variant="menu" onDone={onNavigate} />}
-      {staff && menu.admin.visible && (
+      {staff && menu.admin.visible && !preview && <DoorRows admin={!menu.admin.label || !Object.values(menu.admin.label).some(Boolean)} onNavigate={onNavigate} dense className="gap-1 border-b border-hairline p-3" />}
+      {staff && menu.admin.visible && (preview || (work === "/admin" && !!menu.admin.label && Object.values(menu.admin.label).some(Boolean))) && (
         <UMLink it={{ icon: "shield" }} style={menu.admin.style} label={umLabel({ key: "admin", label: menu.admin.label }, locale, t)} href={work} onClick={onNavigate} preview={preview} />
       )}
       {canEdit && !preview && <EditButton onClick={onNavigate} />}

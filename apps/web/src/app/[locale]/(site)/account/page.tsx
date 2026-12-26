@@ -1,5 +1,6 @@
 import { pointReason } from "@/lib/points-reason";
-import { isTeam, workHref } from "@/lib/team";
+import { DoorCards } from "@/components/team/Doors";
+import { isTeam } from "@/lib/team";
 import { lightImg } from "@/lib/light-img";
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import { getOracleHelpers } from "@/lib/oracle";
@@ -279,16 +280,7 @@ export default async function AccountOverview({ params, searchParams }: { params
     <div className="grid grid-cols-1 gap-6 xl:grid-flow-dense xl:grid-cols-2">
       {set.features.venusPortal !== false && <VenusPortal created={user.created_at ?? null} force={portal === "1"} labels={{ hello: firstName ? tpo("helloName", { name: firstName }) : tpo("hello"), text: tpo("text"), enter: tpo("enter"), skip: tpo("skip") }} />}
       {staff && (
-        <Link href={workHref(profile)} className="group flex flex-col gap-4 rounded-2xl bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
-          <span className="flex items-center gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#C6A15B] text-[#C6A15B]"><Icon name="shield" className="h-5 w-5" /></span>
-            <span>
-              <span className="block font-display text-2xl">{t("overview.adminTitle")}</span>
-              <span className="mt-1 block text-sm text-bg/65">{t("overview.adminText")}</span>
-            </span>
-          </span>
-          <span className="flex items-center gap-3 text-[11px] tracking-[0.24em] uppercase">{t("overview.adminCta")} <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
-        </Link>
+        <DoorCards className="xl:col-span-2" />
       )}
       {yearOn && (
         <Link href={`/account/year?y=${recapYear}`} className="group flex items-center justify-between gap-5 rounded-[18px] bg-[linear-gradient(120deg,#3b1d2c,#0C0B0D_70%)] p-6 text-[#F5EEE1] md:p-8 xl:col-span-2">

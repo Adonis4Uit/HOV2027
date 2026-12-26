@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { BornForm, useBorn } from "@/components/cycles/kit";
 import { GOLD_BTN, H2, lineOf } from "@/components/mine/kit";
-import { lifeAndSoul } from "@/components/tarot/YouCards";
+import { lifeAndSoul } from "@/lib/life-soul";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { Link } from "@/i18n/navigation";
 import type { DeepTexts } from "@/lib/brain/matrix-deep";

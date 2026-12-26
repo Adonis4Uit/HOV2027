@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
 import { matrixFacts } from "@/lib/matrix-facts";
 import { numberFacts } from "@/lib/number-facts";
 import { downloadPdf } from "@/lib/pdf/download";
+import { askSheet as ask } from "@/lib/sheet-ask";
 import { keepWho, type Sheet, type SheetAbout, type SheetCfg, type SheetMain, type SheetSection, type SheetWho } from "@/lib/sheet";
 import { track } from "@/lib/track";
 
@@ -23,15 +24,6 @@ const P = "text-[17.5px] leading-[1.7] text-[#F3E9DD]/90";
 export const SHEET_PATH = { site: { number: ["/numerology", "/numerology/couture"], matrix: ["/matrix", "/matrix/couture"], sky: ["/astrology/chart", "/astrology/chart/couture"] }, app: { number: ["/hovapp/oracle", "/hovapp/numbers-couture"], matrix: ["/hovapp/oracle", "/hovapp/matrix-couture"], sky: ["/hovapp/chart", "/hovapp/chart-couture"] } } as const;
 const tone = (about: SheetAbout, couture: boolean) => (couture ? "bg-[#4a1735]" : about === "number" ? "bg-[#14212b]" : about === "sky" ? "bg-[#12172e]" : "bg-[#21101c]");
 const Swatches = ({ list, big }: { list: string[]; big?: boolean }) => <span aria-hidden className="flex flex-wrap gap-2">{list.map((c) => <span key={c} className={cn("rounded-full ring-1 ring-white/30", big ? "h-9 w-9" : "h-6 w-6")} style={{ background: c }} />)}</span>;
-
-/** Readings already asked for: going from life to clothes and back is immediate. */
-const ready = new Map<string, Promise<Sheet>>();
-function ask(about: SheetAbout, room: "classic" | "couture", lang: string, facts: unknown) {
-  const id = JSON.stringify([about, room, lang, facts]);
-  let p = ready.get(id);
-  if (!p) { p = fetch("/api/sheet", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ about, room, lang, facts }) }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Sheet>; }); ready.set(id, p); p.catch(() => ready.delete(id)); }
-  return p;
-}
 
 /** A finished reading of numbers, Matrix (N67) or birth chart (N71), classic or Couture. The texts arrive already composed and translated from /api/sheet. */
 export function SheetBand({ about, couture = false, who, cfg, other, gates, app, fold, below, onFlip, className }: { /** Changes side here, without another page (N92). */ onFlip?: () => void; about: SheetAbout; couture?: boolean; who: SheetWho; cfg: SheetCfg; /** The other room is open. */ other: boolean; gates?: Record<string, Gate>; app?: boolean; /** Opens with the first two; the rest after a tap (a page that holds other things too). */ fold?: boolean; /** The page shows the whole year further down, at this #anchor: here only the month of now and the next one. */ below?: string; className?: string }) {

@@ -25229,7 +25229,9 @@
       "full": "There is no free seat at this table",
       "fullT": "The right people are already sitting there. If it is your table, open it on the device where you began, or sign in.",
       "net": "The connection failed",
-      "netT": "Check the internet and try again: the cards wait on the table."
+      "netT": "Check the internet and try again: the cards wait on the table.",
+      "desk": "This is the client's page",
+      "deskT": "Whoever reads the cards sits at this table from their own panel."
     },
     "ended": "The reading is over",
     "shut": "The table is closed",
@@ -25316,7 +25318,18 @@
       "endT": "The cards stay at this link for seven more days."
     },
     "hello": "Somebody is waiting for you at the cards",
-    "helloT": "Sit down: each of you chooses her own cards on her own phone."
+    "helloT": "Sit down: each of you chooses her own cards on her own phone.",
+    "client": "The client",
+    "together": "The cards together",
+    "final": "The final answer",
+    "readsIt": "{n}, who reads the cards",
+    "meN": "{n} (you)",
+    "toDesk": "Open it in my panel",
+    "seat": {
+      "reader": "You read the cards, as {n}",
+      "host": "You sit at the table as the person who asks",
+      "own": "This table was opened from your own account: it is a trial, so you are on both sides."
+    }
   },
   "MatrixFrom": {
     "open": "Where does this number come from?",

@@ -1,5 +1,6 @@
 "use client";
-import { isTeam, workHref } from "@/lib/team";
+import { DoorRows } from "@/components/team/Doors";
+import { isTeam } from "@/lib/team";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -48,6 +49,7 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
   return (
     <>
     <TestReturn variant="nav" />
+    {staff && <DoorRows className="mb-3 sm:grid-cols-2 lg:hidden" />}
     <div className="mb-3 lg:hidden">
       <button type="button" aria-expanded={open} aria-controls="account-sections" onClick={() => setOpen((v) => !v)} className="flex h-12 w-full items-center justify-between gap-3 border border-hairline px-4 text-[11px] tracking-[0.2em] uppercase">
         <span className="flex min-w-0 items-center gap-3"><Icon name="menu" className="h-4 w-4 shrink-0 text-gold" /><span className="truncate">{tg("all")}</span></span>
@@ -77,14 +79,6 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
     </div>
     <nav ref={nav} className="hov-bleed hov-x overflow-x-auto scroll-smooth [scrollbar-width:none] lg:hidden">
       <ul className="flex gap-2">
-        {staff && (
-          <li>
-            <Link href={workHref(profile)} className="flex items-center gap-3 bg-ink px-4 py-3 text-[11px] tracking-[0.2em] whitespace-nowrap text-bg uppercase transition-colors hover:bg-plum">
-              <Icon name="shield" className="h-4 w-4 text-[#C6A15B]" />
-              {t("admin")}
-            </Link>
-          </li>
-        )}
         {ACCOUNT_TABS.filter((x) => !hide.includes(x.key)).map(({ href, key, icon }) => {
           const active = key === cur.key;
           return (
@@ -117,10 +111,7 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
     </nav>
     <nav aria-label={tg("all")} className="hidden overflow-hidden rounded-2xl border border-hairline bg-surface/60 lg:block">
       {staff && (
-        <Link href={workHref(profile)} className="group/r m-2.5 flex min-h-12 [@media(max-height:830px)]:min-h-10 items-center gap-3 rounded-xl bg-ink px-4 text-[15px] text-bg transition-colors hover:bg-plum hover:text-white">
-          <Icon name="shield" className="h-[18px] w-[18px] shrink-0 text-[#C6A15B]" /><span className="min-w-0 flex-1 leading-tight">{t("admin")}</span>
-          <Icon name="arrow" className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/r:translate-x-1" />
-        </Link>
+<DoorRows className="p-2.5" />
       )}
       {ACCOUNT_GROUPS.map((g) => {
         const list = ACCOUNT_TABS.filter((x) => x.group === g && !hide.includes(x.key)), here = cur.group === g, show = !fold || group === g;

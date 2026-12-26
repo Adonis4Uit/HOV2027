@@ -15,7 +15,7 @@ export type DeskDef = { id: DeskId; name: L3; lead: L3; color: string; icon: Ico
 
 export const DESKS: Record<DeskId, DeskDef> = {
   reader: {
-    id: "reader", icon: "tarot", color: "#4A1733", name: l("Panel astrolożki", "Astrologer's panel", "Pannello Astrologa"),
+    id: "reader", icon: "tarot", color: "#4A1733", name: l("Panel astrologii", "Astrologer's panel", "Pannello Astrologia"),
     lead: l("Czytania do napisania, stół na żywo i osoby, dla których czytasz.", "The readings to write, the live table and the people you read for.", "Le letture da scrivere, il tavolo dal vivo e le persone per cui leggi."),
     items: [
       { id: "queue", icon: "reading", fixed: true, name: l("Do napisania", "To write", "Da scrivere"), todo: "write" },
@@ -29,7 +29,7 @@ export const DESKS: Record<DeskId, DeskDef> = {
     ],
   },
   moderator: {
-    id: "moderator", icon: "shield", color: "#1F4A42", name: l("Panel moderacji", "Moderator's panel", "Pannello Moderatrice"),
+    id: "moderator", icon: "shield", color: "#1F4A42", name: l("Panel moderacji", "Moderator's panel", "Pannello Moderazione"),
     lead: l("Opinie, pytania, wiadomości i zgłoszenia, wszystko, na co czeka odpowiedź.", "Reviews, questions, messages and reports: all that waits for an answer.", "Recensioni, domande, messaggi e segnalazioni: tutto quello che aspetta una risposta."),
     items: [
       { id: "community", icon: "users", admin: "community", name: l("Opinie i ściana", "Reviews and the wall", "Recensioni e muro"), todo: "reviews" },

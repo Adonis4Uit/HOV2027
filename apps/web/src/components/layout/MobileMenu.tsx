@@ -1,5 +1,5 @@
 "use client";
-import { isTeam, roleOf, workHref } from "@/lib/team";
+import { isTeam, roleOf } from "@/lib/team";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -12,6 +12,7 @@ import { PrefsPanel } from "./PrefsMenu";
 import { openSearch } from "@/components/search/SearchPalette";
 import { useLocale, useTranslations } from "next-intl";
 import { USER_MENU_DEFAULT } from "@/lib/user-menu";
+import { DoorRows } from "@/components/team/Doors";
 import { EditButton, UMLink, umLabel } from "./UserMenuPanel";
 import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { setMyMobileNav } from "@/lib/actions/account";
@@ -170,7 +171,7 @@ export function MobileMenu({
                 <div className="hov-um-m flex flex-col gap-2">
                   <TestReturn variant="menu" onDone={() => setOpen(false)} />
                   {staff && um.admin.visible && um.admin.mobile && (
-                    <UMLink it={{ icon: "shield" }} style={um.admin.style} label={umLabel({ key: "admin", label: um.admin.label }, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href={workHref(profile)} onClick={() => setOpen(false)} />
+                    <DoorRows onNavigate={() => setOpen(false)} />
                   )}
                   {edit && roleOf(profile) === "admin" && <EditButton onClick={() => setOpen(false)} />}
                   {um.items.filter((it) => it.visible && it.mobile && (!it.staff || staff) && (!it.hovapp || hovApp?.account)).map((it) => (
