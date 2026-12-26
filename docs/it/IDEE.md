@@ -14,7 +14,7 @@
 Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16 «cosa è cambiato»** (N46).
 
 ## 100 idee del 26/12 (chieste alle 02:33): pannello, tarocchi, Matrice del Destino, numerologia
-Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Risposta del 26/12 alle 03:01:** 🟡 = approvate (51), da fare · ✅ = fatte · ❔ = indecise, non scartate (E10, E25, E32, E44, E54, E55). Dalla E58 in poi risponde più avanti: non iniziarle.
+Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Risposta del 26/12 alle 03:01:** 🟡 = approvate (51), da fare · ✅ = fatte · ❔ = indecise, non scartate (E10, E25, E32, E44, E54, E55). **Risposta del 26/12 alle 11:34 per E58–E100:** 27 approvate, tutte fatte il 26/12 (✅); le altre 16 indecise (❔), messe da parte, non scartate: non iniziarle.
 
 **Pannello: lo studio delle letture**
 
@@ -84,55 +84,55 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 - ❔ E55. **Inventa la tua stesa**: scrivi i posti e le domande, la salvi e la ritrovi tra le tue.
 - ✅ E56. **Pulisci il mazzo**: un gesto di trenta secondi prima di leggere, con luce e suono spenti di partenza.
 - ✅ E57. **Il quaderno di chi studia**: i tuoi significati accanto ai nostri, per le 78 carte, da stampare.
-- E58. **Allenati a leggere**: tre carte e una domanda finta, scrivi tu la lettura e poi la confronti con la nostra.
+- ❔ E58. **Allenati a leggere**: tre carte e una domanda finta, scrivi tu la lettura e poi la confronti con la nostra.
 
 **Matrice del Destino**
 
-- E59. ⭐ **Il racconto della tua Matrice**: le otto parti in una storia sola, da leggere in cinque minuti dall'inizio alla fine.
-- E60. ⭐ **Il cursore della vita**: trascini l'età da zero a ottant'anni e nel disegno si accende l'energia di quel momento.
-- E61. ⭐ **La Matrice di adesso**: l'energia della tua età, del mese e del giorno, tutte e tre insieme.
-- E62. **Soldi, amore e scopo, fino in fondo**: tre capitoli guidati sui punti che oggi hanno solo una scheda breve.
-- E63. **La Matrice del lavoro**: ruolo, ritmo e tipo di capo adatti ai tuoi arcani.
-- E64. **Arcani che litigano**: due punti che si contraddicono e come farli andare d'accordo.
-- E65. **Il nodo karmico**: la terna che si ripete nella tua Matrice e come si scioglie.
-- E66. **Doni del padre e della madre**: che cosa hai preso da ogni ramo e che cosa puoi restituire.
-- E67. **I chakra su una figura**: la tabella di oggi diventa un disegno elegante da toccare, senza consigli medici.
-- E68. **Più o meno**: per ogni arcano dieci segnali per capire se lo vivi nella luce o nell'ombra.
-- E69. ⭐ **Un arcano da curare**: scegli quello che pesa e ricevi ventidue giorni di piccoli passi.
-- E70. **La Matrice di una relazione nel tempo**: l'energia di due persone anno per anno, dal giorno in cui si sono incontrate.
-- E71. **Matrice della madre e del figlio**: che cosa vi insegnate, con parole gentili.
-- E72. **Matrice delle amiche**: chi porta che cosa nel gruppo, da mandare con un link.
-- E73. ⭐ **Chiedi alla tua Matrice**: scrivi una domanda e rispondono i tre punti giusti, senza bisogno dell'IA.
-- E74. **Arcani assenti, persone giuste**: quello che ti manca e chi, fra le date salvate, te lo porta.
-- E75. **La Matrice di una data**: matrimonio, contratto o viaggio, che energia avrà quel giorno.
-- E76. **Le Matrici famose**: attrici, stiliste e artiste con date verificate, da confrontare con la tua.
-- E77. **La Matrice un anno dopo**: rileggi le risposte che avevi scritto e vedi che cosa è cambiato.
-- E78. **Domande a voce alta**: ventidue domande della tua Matrice, una al giorno, da registrare o scrivere.
-- E79. **Matrice da stampare e colorare**: il tuo disegno in linee sottili, con la leggenda degli arcani.
-- E80. **Quiz sulla tua Matrice**: dieci domande sui tuoi arcani, per impararla davvero.
+- ✅ E59. ⭐ **Il racconto della tua Matrice**: le otto parti in una storia sola, da leggere in cinque minuti dall'inizio alla fine.
+- ❔ E60. ⭐ **Il cursore della vita**: trascini l'età da zero a ottant'anni e nel disegno si accende l'energia di quel momento.
+- ✅ E61. ⭐ **La Matrice di adesso**: l'energia della tua età, del mese e del giorno, tutte e tre insieme.
+- ✅ E62. **Soldi, amore e scopo, fino in fondo**: tre capitoli guidati sui punti che oggi hanno solo una scheda breve.
+- ✅ E63. **La Matrice del lavoro**: ruolo, ritmo e tipo di capo adatti ai tuoi arcani.
+- ✅ E64. **Arcani che litigano**: due punti che si contraddicono e come farli andare d'accordo.
+- ✅ E65. **Il nodo karmico**: la terna che si ripete nella tua Matrice e come si scioglie.
+- ❔ E66. **Doni del padre e della madre**: che cosa hai preso da ogni ramo e che cosa puoi restituire.
+- ❔ E67. **I chakra su una figura**: la tabella di oggi diventa un disegno elegante da toccare, senza consigli medici.
+- ✅ E68. **Più o meno**: per ogni arcano dieci segnali per capire se lo vivi nella luce o nell'ombra.
+- ✅ E69. ⭐ **Un arcano da curare**: scegli quello che pesa e ricevi ventidue giorni di piccoli passi.
+- ✅ E70. **La Matrice di una relazione nel tempo**: l'energia di due persone anno per anno, dal giorno in cui si sono incontrate.
+- ❔ E71. **Matrice della madre e del figlio**: che cosa vi insegnate, con parole gentili.
+- ❔ E72. **Matrice delle amiche**: chi porta che cosa nel gruppo, da mandare con un link.
+- ✅ E73. ⭐ **Chiedi alla tua Matrice**: scrivi una domanda e rispondono i tre punti giusti, senza bisogno dell'IA.
+- ❔ E74. **Arcani assenti, persone giuste**: quello che ti manca e chi, fra le date salvate, te lo porta.
+- ❔ E75. **La Matrice di una data**: matrimonio, contratto o viaggio, che energia avrà quel giorno.
+- ❔ E76. **Le Matrici famose**: attrici, stiliste e artiste con date verificate, da confrontare con la tua.
+- ✅ E77. **La Matrice un anno dopo**: rileggi le risposte che avevi scritto e vedi che cosa è cambiato.
+- ✅ E78. **Domande a voce alta**: ventidue domande della tua Matrice, una al giorno, da registrare o scrivere.
+- ✅ E79. **Matrice da stampare e colorare**: il tuo disegno in linee sottili, con la leggenda degli arcani.
+- ❔ E80. **Quiz sulla tua Matrice**: dieci domande sui tuoi arcani, per impararla davvero.
 
 **Numerologia**
 
-- E81. ⭐ **La tua carta dei numeri in una pagina**: tutti i tuoi numeri in un disegno solo, da stampare.
-- E82. ⭐ **Che cosa si dicono i tuoi numeri**: dove vanno d'accordo, dove litigano e chi comanda.
-- E83. ⭐ **Calcolo passo dopo passo**: ogni numero mostra i suoi conti, con le lettere e le cifre che si sommano.
-- E84. **Numero della maturità**: la forza che arriva verso i quarant'anni.
-- E85. **Numeri del debito karmico**: 13, 14, 16 e 19, senza paure e con un compito preciso.
-- E86. **I numeri maestri 11, 22 e 33**: quando sono veri, quando no e come si vivono ogni giorno.
-- E87. **Il ponte tra i tuoi numeri**: come avvicinare quello che sei a quello che mostri.
-- E88. **Le lettere che passano**: quale lettera del tuo nome guida quest'anno e fino a quando.
-- E89. **La prima lettera e la prima vocale**: come cominci le cose e come reagisci d'istinto.
-- E90. **Il bilancio dei nove anni**: scrivi com'è andato ogni anno del ciclo e guardi il disegno intero.
-- E91. **I giorni nel tuo calendario**: l'energia di ogni giorno da stampare o da mettere nel telefono.
-- E92. ⭐ **Un nome per chi nasce**: cognome e data prevista, e fino a cinque nomi a confronto.
-- E93. **Tre giorni forti**: ogni lunedì i giorni migliori della settimana per i tuoi numeri, con il perché.
-- E94. **I numeri della famiglia**: chi porta lo stesso numero e quale manca a tutti.
-- E95. **Il numero del lavoro**: ruoli, ritmo e tipo di gruppo adatti ai tuoi numeri.
-- E96. **Numeri e soldi**: come spendi, risparmi e chiedi un aumento.
-- E97. **I numeri nei sogni**: ne scrivi uno e lo colleghi alla tua data.
-- E98. **Pitagora e Caldei**: lo stesso nome con i due sistemi, uno accanto all'altro.
-- E99. **Il numero di una frase**: scrivi un motto o un'intenzione e scopri che energia porta.
-- E100. ⭐ **Tre lingue della stessa persona**: numeri, Matrice e Arcani della tua data in un ritratto solo, con quello che dicono tutti e tre.
+- ✅ E81. ⭐ **La tua carta dei numeri in una pagina**: tutti i tuoi numeri in un disegno solo, da stampare.
+- ✅ E82. ⭐ **Che cosa si dicono i tuoi numeri**: dove vanno d'accordo, dove litigano e chi comanda.
+- ✅ E83. ⭐ **Calcolo passo dopo passo**: ogni numero mostra i suoi conti, con le lettere e le cifre che si sommano.
+- ✅ E84. **Numero della maturità**: la forza che arriva verso i quarant'anni.
+- ✅ E85. **Numeri del debito karmico**: 13, 14, 16 e 19, senza paure e con un compito preciso.
+- ✅ E86. **I numeri maestri 11, 22 e 33**: quando sono veri, quando no e come si vivono ogni giorno.
+- ❔ E87. **Il ponte tra i tuoi numeri**: come avvicinare quello che sei a quello che mostri.
+- ❔ E88. **Le lettere che passano**: quale lettera del tuo nome guida quest'anno e fino a quando.
+- ✅ E89. **La prima lettera e la prima vocale**: come cominci le cose e come reagisci d'istinto.
+- ❔ E90. **Il bilancio dei nove anni**: scrivi com'è andato ogni anno del ciclo e guardi il disegno intero.
+- ❔ E91. **I giorni nel tuo calendario**: l'energia di ogni giorno da stampare o da mettere nel telefono.
+- ✅ E92. ⭐ **Un nome per chi nasce**: cognome e data prevista, e fino a cinque nomi a confronto.
+- ❔ E93. **Tre giorni forti**: ogni lunedì i giorni migliori della settimana per i tuoi numeri, con il perché.
+- ✅ E94. **I numeri della famiglia**: chi porta lo stesso numero e quale manca a tutti.
+- ✅ E95. **Il numero del lavoro**: ruoli, ritmo e tipo di gruppo adatti ai tuoi numeri.
+- ✅ E96. **Numeri e soldi**: come spendi, risparmi e chiedi un aumento.
+- ✅ E97. **I numeri nei sogni**: ne scrivi uno e lo colleghi alla tua data.
+- ✅ E98. **Pitagora e Caldei**: lo stesso nome con i due sistemi, uno accanto all'altro.
+- ❔ E99. **Il numero di una frase**: scrivi un motto o un'intenzione e scopri che energia porta.
+- ✅ E100. ⭐ **Tre lingue della stessa persona**: numeri, Matrice e Arcani della tua data in un ritratto solo, con quello che dicono tutti e tre.
 
 ## 60 idee nuove del 25/12 (chieste alle 16:12): sito, HOV APP, opzioni, pannello, utente, generale
 Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Risposta di Adonis il 25/12 alle 16:28: 🟡 = approvata, da fare; ❔ = indecisa, non iniziarla.**

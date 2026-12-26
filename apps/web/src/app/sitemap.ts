@@ -70,6 +70,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("numerology") && settings.features.numbersCouture !== false) paths.push({ p: "/numerology/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixCouture !== false) paths.push({ p: "/matrix/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.threeTongues !== false) paths.push({ p: "/matrix/three", prio: 0.7, freq: "monthly" });
+  if (on("numerology") && settings.features.numberDreams !== false) paths.push({ p: "/numerology/dreams", prio: 0.7, freq: "monthly" });
+  if (on("numerology") && settings.features.numberFamily !== false) paths.push({ p: "/numerology/family", prio: 0.7, freq: "monthly" });
+  if (on("numerology") && settings.features.numberBaby !== false) paths.push({ p: "/numerology/baby", prio: 0.7, freq: "monthly" });
+  if (on("numerology") && settings.features.numberChart !== false) paths.push({ p: "/numerology/chart", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.matrixDays !== false) paths.push({ p: "/matrix/days", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.matrixDeep !== false) paths.push({ p: "/matrix/deep", prio: 0.7, freq: "monthly" });
   if (on("numerology") && settings.features.dayWhen !== false) paths.push({ p: "/numerology/day-when", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.tripMode !== false) paths.push({ p: "/venus/travel", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.answerDeck !== false) paths.push({ p: "/tarot/answers", prio: 0.7, freq: "monthly" });

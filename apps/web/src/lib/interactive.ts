@@ -214,6 +214,18 @@ sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
+threeTongues|tool|birth tap|matrix|matrix-three app-matrix-three
+numberDreams|tool|type choose tap save|numbers|numerology-dreams app-number-dreams
+numberFamily|tool|type choose tap|numbers|numerology-family app-number-family
+numberBaby|tool|type choose tap|numbers|numerology-baby app-number-baby
+numberChart|tool|birth type choose tap|numbers|numerology-chart app-number-chart
+matrixThen|tool|type save|matrix|matrix-days app-matrix-days
+matrixAloud|tool|live type save|matrix|matrix-days app-matrix-days
+matrixDays|tool|choose type tap save|matrix|matrix-days app-matrix-days
+matrixColour|tool|choose tap save|matrix|matrix-deep app-matrix-deep
+matrixCoupleYears|tool|type choose|matrix|matrix-deep app-matrix-deep
+matrixAsk|tool|type choose|matrix|matrix-deep app-matrix-deep
+matrixDeep|tool|birth choose tap save|matrix|matrix-deep app-matrix-deep
 dayWhen|tool|choose type|numbers|numerology-day-when app-day
 tripMode|tool|type choose tap save|venus|venus-travel app-travel
 answerDeck|tool|type choose save|tarot|tarot-answers app-answers

@@ -2,6 +2,8 @@ import "server-only";
 import { createPublicClient } from "../supabase/public";
 import { ARCANA, type Lang } from "../tarot";
 import LORE from "./number-lore.json";
+import { matrixDeep } from "./matrix-deep";
+import { numberDeep } from "./number-deep";
 import X from "./tarot-cross.json";
 import { HISTORY, SYMBOLS, WORDS } from "./tarot-lore";
 import { ROAD } from "./tarot-fool";
@@ -19,7 +21,7 @@ import { FOLLOW, FOLLOW_SUIT, HOME, TWO } from "./tarot-you";
  */
 type T = Record<Lang, string>;
 const L: Lang[] = ["pl", "en", "it"], t = (pl: string, en: string, it: string): T => ({ pl, en, it });
-export type BrainGroup = "table" | "pairs" | "number" | "book";
+export type BrainGroup = "table" | "pairs" | "number" | "book" | "matrix";
 type Cell = { k: string; label: T; ref: T; base: T };
 export type BrainSheet = { id: string; group: BrainGroup; name: T; cells: Cell[] };
 const is3 = (x: unknown): x is T => !!x && typeof x === "object" && typeof (x as T).pl === "string" && typeof (x as T).en === "string" && typeof (x as T).it === "string";
@@ -39,6 +41,19 @@ const PLACES: Record<string, T> = {
 };
 const N = LORE as unknown as { pairs: Record<string, T>; lack: Record<string, T> };
 const C = X as unknown as Record<string, unknown> & { pairs: Record<string, T> };
+
+const DEEP_NAME: Record<string, T> = {
+  mi: t("Pieniądze: jak przychodzą", "Money: how it comes", "Soldi: come arrivano"), mo: t("Pieniądze: gdzie uciekają", "Money: where it leaks", "Soldi: dove se ne vanno"), md: t("Pieniądze: krok", "Money: a step", "Soldi: un passo"),
+  li: t("Miłość: czego szukasz", "Love: what you look for", "Amore: che cosa cerchi"), lo: t("Miłość: co zamyka", "Love: what closes", "Amore: che cosa chiude"), ld: t("Miłość: gest", "Love: a gesture", "Amore: un gesto"), pd: t("Cel: krok", "Purpose: a step", "Scopo: un passo"),
+  ro: t("Praca: rola", "Work: the role", "Lavoro: il ruolo"), pa: t("Praca: rytm", "Work: the pace", "Lavoro: il ritmo"), bo: t("Praca: szef", "Work: the boss", "Lavoro: il capo"), wa: t("Czego chce", "What it wants", "Che cosa vuole"), fe: t("Czego się boi", "What it fears", "Che cosa teme"),
+  kn: t("Węzeł", "The knot", "Il nodo"), un: t("Jak się rozwiązuje", "How it comes undone", "Come si scioglie"), mn: t("Miesiąc", "The month", "Il mese"), dy: t("Dzień", "The day", "Il giorno"), cy: t("Rok pary", "The year of a couple", "L'anno della coppia"), q: t("Pytanie", "The question", "La domanda"), sl: t("Znak światła", "Sign of light", "Segno di luce"), ss: t("Znak cienia", "Sign of shadow", "Segno d'ombra"),
+};
+const NUM_NAME: Record<string, T> = {
+  mat: t("Liczba dojrzałości", "Maturity number", "Numero della maturità"), phase: t("Wiek i dojrzałość", "Age and maturity", "Età e maturità"), debt: t("Liczby-zadania 13, 14, 16, 19", "The task numbers 13, 14, 16, 19", "I numeri compito 13, 14, 16, 19"), master: t("Liczby mistrzowskie", "Master numbers", "Numeri maestri"),
+  first: t("Pierwsza litera imienia", "First letter of the name", "Prima lettera del nome"), vow: t("Pierwsza samogłoska", "First vowel", "Prima vocale"), work: t("Praca według liczby", "Work by number", "Lavoro secondo il numero"), cash: t("Pieniądze według liczby", "Money by number", "Soldi secondo il numero"), baby: t("Imię dla dziecka", "A name for a child", "Un nome per chi nasce"), fam: t("Liczby rodziny", "Numbers of the family", "Numeri della famiglia"),
+  dream: t("Liczby w snach", "Numbers in dreams", "Numeri nei sogni"), form: t("Gdzie widać liczbę we śnie", "Where the number is seen in a dream", "Dove si vede il numero nel sogno"), link: t("Sen i Twoja data", "The dream and your date", "Il sogno e la tua data"), talk: t("Jak liczby rozmawiają", "How the numbers talk", "Come si parlano i numeri"), chief: t("Kto rozkazuje", "Who is in command", "Chi comanda"),
+  sys: t("Pitagoras i Chaldejczycy", "Pythagoras and the Chaldeans", "Pitagora e Caldei"), cmp: t("Liczby złożone 10–52", "Compound numbers 10–52", "Numeri composti 10–52"), theme: t("Wspólne tematy trzech języków", "Themes shared by the three languages", "Temi comuni ai tre linguaggi"),
+};
 
 let all: BrainSheet[] | null = null;
 export function brainSheets(): BrainSheet[] {
@@ -66,6 +81,11 @@ export function brainSheets(): BrainSheet[] {
   add("fool", "book", t("Pytania Głupca", "Questions of the Fool", "Domande del Matto"), walk(ROAD, []), ([a, b]) => with3(arc(a), [t("scena", "scene", "scena"), t("pytanie", "question", "domanda"), t("podpowiedź", "hint", "spunto")][Number(b) - 1]!));
   add("you", "book", t("Twoje karty", "Your cards", "Le tue carte"), [...walk(TWO, ["two"]), ...walk(HOME, ["home"])]);
   add("follow", "book", t("Karta, która wraca", "The card that keeps coming back", "La carta che ti insegue"), [...walk(FOLLOW, ["card"]), ...walk(FOLLOW_SUIT, ["suit"])], ([a, b, c]) => with3(a === "card" ? arc(b) : words(b!), c === "1" ? t("dlaczego", "why", "perché") : t("co zrobić", "what to do", "che cosa fare")));
+  // N89 (E59–E100): the Matrix and the numbers to the bottom.
+  for (let n = 1; n <= 22; n++) add(`deep-${n}`, "matrix", nm(n), walk(matrixDeep.arc[n], []), ([a, b]) => (b ? with3(DEEP_NAME[a!] ?? words(a!), words(b)) : (DEEP_NAME[a!] ?? words(a!))));
+  add("deep-say", "matrix", t("Zdania, które łączą", "The sentences that join", "Le frasi che uniscono"), walk(matrixDeep.say, []));
+  add("deep-days", "matrix", t("Dwadzieścia dwa dni", "Twenty-two days", "Ventidue giorni"), walk(matrixDeep.days, []), ([a, b]) => with3(t(`Dzień ${a}`, `Day ${a}`, `Giorno ${a}`), b === "t" ? t("tytuł", "title", "titolo") : t("zadanie", "task", "compito")));
+  for (const [k, name] of Object.entries(NUM_NAME)) add(`num-${k}`, "number", name, walk(numberDeep[k], []));
   return (all = out);
 }
 

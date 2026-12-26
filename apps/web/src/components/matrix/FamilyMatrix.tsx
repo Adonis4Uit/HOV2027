@@ -10,17 +10,13 @@ import { GOLD_BTN, H2, INPUT, lineOf, MiniCard, Opening } from "@/components/min
 import { ShareButton } from "@/components/ui/ShareButton";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { FAMILY_MAX as MAX, FAMILY_TONES as TONES, loadFamily as load, okPersonDate as okDate, type Person as P, saveFamily as save } from "@/lib/family-people";
 import { arcana, destinyMatrix, type Matrix } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
 import { track } from "@/lib/track";
 import { useOracle } from "./OracleProvider";
 
-type P = { id: string; name: string; date: string };
-const KEY = "hov.family", MAX = 6, ALL = Array.from({ length: 22 }, (_, i) => i + 1);
-const okDate = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && Number(d.slice(0, 4)) >= 1850;
-const load = (): P[] => { try { const x: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]"); return Array.isArray(x) ? (x as P[]).filter((p) => p && typeof p.name === "string" && okDate(String(p.date))).slice(0, MAX) : []; } catch { return []; } };
-const save = (l: P[]) => { try { if (l.length) localStorage.setItem(KEY, JSON.stringify(l)); else localStorage.removeItem(KEY); } catch { /* private mode */ } };
-const TONES = ["#C9A46A", "#D98CA0", "#7FA8C9", "#8FB58A", "#B79AD1", "#E08A5B"];
+const ALL = Array.from({ length: 22 }, (_, i) => i + 1);
 
 /** How many times each energy is in the 18 points of a matrix. */
 const count = (m: Matrix) => { const c: number[] = Array(23).fill(0); for (const v of Object.values(m)) c[v]!++; return c; };

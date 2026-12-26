@@ -56,7 +56,7 @@ export function libSheets(L: Lang, signs: Record<string, string>): LibSheet[] {
     // Minor cards have one text for love, work and money: the reversed one is the same field.
     out.push({ id: `classic.${n}`, group: "tarot", name: m ? minorName(m.s, m.r)[L] : arc(n), fields: C.filter(([k]) => one.en[k] && (!m || !/(love|work|money)Rev/.test(k))).map(([k, x]) => ({ k, label: m && /Up$/.test(k) ? x[L].split(",")[0]! : x[L], base: { pl: one.pl[k]!, en: one.en[k]!, it: one.it[k]! } })) });
   }
-  const GR: Record<BrainGroup, LibGroup> = { table: "table", pairs: "pairs", number: "number", book: "book" };
+  const GR: Record<BrainGroup, LibGroup> = { table: "table", pairs: "pairs", number: "number", book: "book", matrix: "matrix" };
   for (const b of brainSheets()) out.push({ id: b.id, group: GR[b.group], name: b.name[L], fields: b.cells.map((c) => ({ k: c.k, label: c.label[L], base: c.base })) });
   for (const a of ARCANA) out.push({ id: `tarot.${a.n}`, group: "couture", name: arc(a.n), fields: (["title", "style", "shadow"] as const).map((k) => ({ k, label: Q[k]![L], base: a[k] })) });
   for (const { s, r } of minors) { const b = { pl: minorBase(s, r, "pl"), en: minorBase(s, r, "en"), it: minorBase(s, r, "it") }; out.push({ id: `tarot.${minorSlug(s, r)}`, group: "couture", name: minorName(s, r)[L], fields: (["meaning", "style", "shadow"] as const).map((k) => ({ k, label: Q[k]![L], base: { pl: b.pl[k], en: b.en[k], it: b.it[k] } })) }); }

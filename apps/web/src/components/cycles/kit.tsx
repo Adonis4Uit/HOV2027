@@ -34,12 +34,13 @@ export function useBorn() {
 }
 type Hook = ReturnType<typeof useBorn>;
 
-export function BornForm({ b, button, dateOnly }: { b: Hook; button: string; dateOnly?: boolean }) {
+export function BornForm({ b, button, dateOnly, extra }: { b: Hook; button: string; dateOnly?: boolean; /** One more field, after the date. */ extra?: React.ReactNode }) {
   const t = useTranslations("Born"), tc = useTranslations("Calculator.form"), id = useId(), lab = "block text-[15px] text-white/75";
   return (
     <form className="mt-8 max-w-2xl" onSubmit={(e) => { e.preventDefault(); b.go(); }}>
-      <div className={cn("grid gap-5", !dateOnly && "sm:grid-cols-2")}>
+      <div className={cn("grid gap-5", (!dateOnly || !!extra) && "sm:grid-cols-2")}>
         <div><label htmlFor={`${id}d`} className={lab}>{t("date")}</label><input id={`${id}d`} type="date" required min="1920-01-01" max={new Date().toISOString().slice(0, 10)} value={b.f.date} aria-invalid={b.bad === "bad"} onChange={(e) => b.set({ date: e.target.value })} className={INPUT} /></div>
+        {extra}
         {!dateOnly && <div><label htmlFor={`${id}t`} className={lab}>{t("time")}</label><input id={`${id}t`} type="time" value={b.f.time} onChange={(e) => b.set({ time: e.target.value })} className={INPUT} /></div>}
         {!dateOnly && <div className="sm:col-span-2"><CityField label={<span className="text-[15px] tracking-normal text-white/75 normal-case">{t("city")}</span>} hint="" placeholder={tc("cityPlaceholder")} emptyText={tc("cityNone")} value={b.f.city} onChange={(city) => b.set({ city })} invalid={b.bad === "badCity"} /></div>}
       </div>
@@ -51,8 +52,8 @@ export function BornForm({ b, button, dateOnly }: { b: Hook; button: string; dat
 }
 
 /** The dark opening: title and form, or the result with «change the details». */
-export function Night({ b, title, lead, button, dateOnly, art, children, glow = "#3a1230" }: { b: Hook; title: string; lead: string; button: string; dateOnly?: boolean; art?: React.ReactNode; glow?: string; /** The result: replaces title and form. */ children?: React.ReactNode }) {
-  const t = useTranslations("Born"), form = <BornForm b={b} button={button} dateOnly={dateOnly} />;
+export function Night({ b, title, lead, button, dateOnly, art, children, extra, glow = "#3a1230" }: { b: Hook; extra?: React.ReactNode; title: string; lead: string; button: string; dateOnly?: boolean; art?: React.ReactNode; glow?: string; /** The result: replaces title and form. */ children?: React.ReactNode }) {
+  const t = useTranslations("Born"), form = <BornForm b={b} button={button} dateOnly={dateOnly} extra={extra} />;
   return (
     <div className="relative overflow-hidden rounded-[26px] p-6 text-[#F3E9DD] sm:p-10 lg:p-14" style={{ background: `radial-gradient(120% 90% at 85% 0%, ${glow} 0%, #160d14 60%)` }}>
       <div className={cn("grid grid-cols-1 items-center gap-10", !!art && "lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]")}>

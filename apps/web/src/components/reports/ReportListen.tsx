@@ -19,7 +19,7 @@ function bits(blocks: string[]): Bit[] {
 }
 
 /** The report read aloud by the device's own voice (idea 45): play, pause, part by part, speed and voice. Nothing leaves the device. */
-export function ReportListen({ blocks, lang, app }: { blocks: string[]; lang: string; app?: boolean }) {
+export function ReportListen({ blocks, lang, app, title }: { blocks: string[]; lang: string; app?: boolean; title?: string }) {
   const t = useTranslations("Listen");
   const list = useMemo(() => bits(blocks), [blocks]), heads = useMemo(() => blocks.map((b, i) => (b.trim().startsWith("## ") ? i : -1)).filter((i) => i >= 0), [blocks]);
   const [can, setCan] = useState(false), [on, setOn] = useState<"" | "play" | "pause">(""), [at, setAt] = useState(0), [rate, setRate] = useState(1), [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]), [voice, setVoice] = useState("");
@@ -49,12 +49,12 @@ export function ReportListen({ blocks, lang, app }: { blocks: string[]; lang: st
   const jump = (d: number) => { const h = heads[Math.min(heads.length - 1, Math.max(0, part + d))]; if (h === undefined) return; const i = list.findIndex((b) => b.block >= h); if (i >= 0) { speak(i); document.getElementById(`sec-${h}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); } };
   const line = app ? "border-white/15" : "border-hairline", btn = cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-4 text-[15px] transition-colors disabled:opacity-35", line);
   return (
-    <section aria-label={t("title")} data-noprint className={cn("rounded-2xl border p-4 sm:p-5", line)}>
+    <section aria-label={title ?? t("title")} data-noprint className={cn("rounded-2xl border p-4 sm:p-5", line)}>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={() => { if (on === "play") { speechSynthesis.pause(); setOn("pause"); } else if (on === "pause") { speechSynthesis.resume(); setOn("play"); } else speak(0); }} className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#7A1E4E] px-6 text-[15px] text-white hover:bg-[#8f2a5e]">
           <svg viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor" aria-hidden>{on === "play" ? <path d="M3 2h4v12H3zM9 2h4v12H9z" /> : <path d="M3 1.5v13l11-6.5z" />}</svg>{on === "play" ? t("pause") : on === "pause" ? t("resume") : t("play")}
         </button>
-        <span className="min-w-0 flex-1"><span className="block font-display text-xl leading-tight">{t("title")}</span><span className="block text-[13px] leading-snug opacity-65">{on ? t("part", { n: part + 1, total }) : t("lead")}</span></span>
+        <span className="min-w-0 flex-1"><span className="block font-display text-xl leading-tight">{title ?? t("title")}</span><span className="block text-[13px] leading-snug opacity-65">{on ? t("part", { n: part + 1, total }) : t("lead")}</span></span>
       </div>
       {on && <>
         <span aria-hidden className={cn("mt-4 block h-1 overflow-hidden rounded-full", app ? "bg-white/15" : "bg-ink/10")}><span className="block h-full rounded-full bg-gold transition-[width] duration-500" style={{ width: `${((at + 1) / list.length) * 100}%` }} /></span>

@@ -7056,6 +7056,34 @@
         "notebook": {
           "t": "Zeszyt kart",
           "s": "Własne znaczenia obok naszych."
+        },
+        "mdeep": {
+          "t": "Matryca do głębi",
+          "s": "Historia, praca, miłość, węzeł i odpowiedzi."
+        },
+        "mdays": {
+          "t": "Dwadzieścia dwa dni z Matrycą",
+          "s": "Karta do zadbania, pytania na głos, rok później."
+        },
+        "nchart": {
+          "t": "Karta liczb",
+          "s": "Siedem liczb, rachunek i co mówią do siebie."
+        },
+        "nbaby": {
+          "t": "Imię dla dziecka",
+          "s": "Data porodu i do pięciu imion obok siebie."
+        },
+        "nfam": {
+          "t": "Liczby rodziny",
+          "s": "Kto ma tę samą liczbę, a której brakuje."
+        },
+        "ndream": {
+          "t": "Liczba ze snu",
+          "s": "Co mówi i co ma wspólnego z Tobą."
+        },
+        "mthree": {
+          "t": "Trzy języki jednej osoby",
+          "s": "Liczby, Matryca i Arkana w jednym portrecie."
         }
       }
     },
@@ -10015,6 +10043,34 @@
       "notebook": {
         "n": "Zeszyt kart",
         "d": "Własne znaczenia obok naszych."
+      },
+      "matrixDeep": {
+        "n": "Matryca do głębi",
+        "d": "Historia, praca, miłość, węzeł i odpowiedzi."
+      },
+      "matrixDays": {
+        "n": "Dwadzieścia dwa dni z Matrycą",
+        "d": "Karta do zadbania, pytania na głos, rok później."
+      },
+      "numberChart": {
+        "n": "Karta liczb",
+        "d": "Siedem liczb, rachunek i co mówią do siebie."
+      },
+      "numberBaby": {
+        "n": "Imię dla dziecka",
+        "d": "Data porodu i do pięciu imion obok siebie."
+      },
+      "numberFamily": {
+        "n": "Liczby rodziny",
+        "d": "Kto ma tę samą liczbę, a której brakuje."
+      },
+      "numberDreams": {
+        "n": "Liczba ze snu",
+        "d": "Co mówi i co ma wspólnego z Tobą."
+      },
+      "threeTongues": {
+        "n": "Trzy języki jednej osoby",
+        "d": "Liczby, Matryca i Arkana w jednym portrecie."
       }
     },
     "next": "Co dalej"
@@ -24468,5 +24524,402 @@
     "pdfOurs": "Dodaj też znaczenia House of Venus",
     "open": "Otwórz zeszyt",
     "onCard": "A co ta karta mówi do Ciebie? Notatka trafia do Twojego zeszytu."
+  },
+  "MatrixDeep": {
+    "metaTitle": "Matryca do głębi: historia, praca, miłość, pytania",
+    "metaDescription": "Twoja Matryca Przeznaczenia opowiedziana w dziesięciu rozdziałach, od pierwszej karty po kartkę do kolorowania.",
+    "title": "Matryca do głębi",
+    "lead": "Jedna data i dziesięć rozdziałów: Twoja historia, to, co dzieje się teraz, pieniądze, miłość, praca, węzeł, który wraca, i odpowiedzi na Twoje pytania.",
+    "go": "Otwórz moją Matrycę",
+    "threeX": "Karta, którą widać, karta w środku i karta zadania. Od nich zaczyna się wszystko, co niżej.",
+    "chapters": "Rozdziały",
+    "tab": {
+      "story": "Historia",
+      "now": "Teraz",
+      "roads": "Pieniądze, miłość, cel",
+      "work": "Praca",
+      "clash": "Karty w sporze",
+      "knot": "Węzeł",
+      "light": "Światło czy cień",
+      "ask": "Zapytaj Matrycę",
+      "couple": "Wy dwoje przez lata",
+      "sheet": "Do kolorowania"
+    },
+    "storyT": "Historia Twojej Matrycy",
+    "storyX": "Osiem kart w jednej opowieści. Czyta się ją w pięć minut.",
+    "pdf": "Pobierz historię w PDF",
+    "making": "Przygotowujemy…",
+    "nowT": "Co teraz gra",
+    "nowX": "Energia Twojego wieku, roku, miesiąca i dnia, jedna pod drugą.",
+    "age": "{n, plural, one {# rok} few {# lata} many {# lat} other {# roku}}",
+    "watch": "Na co uważać:",
+    "until": "Od: {a}. Do: {b}",
+    "then": "Potem przychodzi karta «{name}».",
+    "nowSame": "Ta sama karta wraca w dwóch miejscach naraz. To jej głos słychać teraz najwyraźniej.",
+    "nowAll": "{list}: tych głosów słuchaj w tym miesiącu, w tej kolejności.",
+    "roadsT": "Trzy drogi",
+    "roadsX": "Pieniądze i miłość mają w Matrycy swoje kanały, a cel dojrzewa w trzech etapach. Każda droga ma trzy przystanki.",
+    "road": {
+      "money": "Pieniądze",
+      "love": "Miłość",
+      "aim": "Cel"
+    },
+    "step": {
+      "in": "Jak przychodzą",
+      "out": "Gdzie uciekają",
+      "do": "Twój krok",
+      "seek": "Czego szukasz",
+      "shut": "Co Cię zamyka",
+      "p40": "Do czterdziestki: dla siebie",
+      "p60": "Do sześćdziesiątki: dla ludzi",
+      "p80": "Potem: całość"
+    },
+    "workT": "Twoje miejsce w pracy",
+    "workX": "Jaka rola Cię niesie, w jakim rytmie i przy jakich ludziach.",
+    "withGift": "Do tej roli wnosisz talent: {gift}.",
+    "boss": "Z kim nad sobą",
+    "clashT": "Karty, które się kłócą",
+    "clashX": "Kiedy sam środek decyzji boli, zwykle rozmawiają dwie karty, które chcą czego innego.",
+    "clashNone": "W Twoich głównych punktach stoi tylko jedna karta. Nie ma się z kim spierać.",
+    "clashPick": "Wybierz parę",
+    "wants": "Chce:",
+    "fears": "Boi się:",
+    "agree": "Jak je pogodzić",
+    "knotT": "Węzeł, który wraca",
+    "knot": {
+      "root": "Skąd",
+      "daily": "Na co dzień",
+      "out": "Którędy wyjść"
+    },
+    "lightT": "Bardziej światło czy cień?",
+    "lightX": "Każda karta ma dwie twarze. Dziesięć znaków podpowie, którą masz teraz.",
+    "lightPick": "Wybierz kartę",
+    "lightHow": "Zaznacz to, co wydarzyło się w ostatnim tygodniu.",
+    "moreLight": "Światło prowadzi: {a} do {b}. Tak wygląda ta karta, kiedy jej dobrze.",
+    "moreShadow": "Teraz głośniejszy jest cień: {b} do {a}. To wiadomość, nie wyrok. Tędy się wraca:",
+    "even": "Po równo: {a} do {b}. Jeden mały ruch przechyli szalę.",
+    "lightKeep": "Odpowiedzi nigdzie nie zapisujemy.",
+    "askT": "Zapytaj swoją Matrycę",
+    "askX": "Napisz pytanie. Odpowiedzą trzy punkty Twojej Matrycy, które znają się na tej sprawie.",
+    "ask": {
+      "label": "Twoje pytanie",
+      "ph": "Na przykład: czy to dobry moment na zmianę pracy?",
+      "go": "Zapytaj",
+      "about": "Pytanie dotyczy:",
+      "which": "O czym jest to pytanie? Wybierz jedno.",
+      "month": "Karta tego miesiąca",
+      "year": "Karta roku {y}",
+      "back": "I jedno pytanie z powrotem:",
+      "private": "Pytanie zostaje na Twoim ekranie. Nigdzie go nie wysyłamy."
+    },
+    "topic": {
+      "love": "Miłość",
+      "work": "Praca",
+      "money": "Pieniądze",
+      "family": "Rodzina",
+      "choice": "Wybór",
+      "self": "Ja",
+      "time": "Kiedy"
+    },
+    "coupleT": "Wy dwoje, rok po roku",
+    "coupleX": "Każdy wspólny rok ma swoją kartę. Zobacz, co Was łączyło na początku i co przyjdzie potem.",
+    "coupleB": "Data urodzenia drugiej osoby",
+    "coupleM": "Dzień, w którym się poznaliście",
+    "coupleGo": "Pokaż lata",
+    "coupleBad": "Sprawdź daty: dzień poznania musi być późniejszy niż obie daty urodzenia i nie może być w przyszłości.",
+    "coupleOwn": "{day}. Tego dnia zaczyna się karta «{name}».",
+    "coupleYear": "{y} · {n, plural, =0 {rok, w którym się poznaliście} one {# rok razem} few {# lata razem} many {# lat razem} other {# roku razem}}",
+    "coupleSum": "W tym roku jedna osoba niesie kartę «{a}», druga kartę «{b}».",
+    "coupleBack": "Ta sama karta wraca w latach: {list}.",
+    "coupleKeep": "Tych dat nie zapisujemy ani nie wysyłamy.",
+    "sheetT": "Matryca do kolorowania",
+    "sheetX": "Cienkie linie, Twoje liczby i miejsce na kolor. Pokoloruj ją tutaj albo wydrukuj na zwykłej kartce A4.",
+    "sheetName": "Moja Matryca · {day}",
+    "sheetFoot": "Pokoloruj kółka legendy tak samo jak koła na rysunku",
+    "inks": "Wybierz kolor i dotknij rysunku",
+    "ink": "Kolor {n}",
+    "numbers": "Pokaż liczby",
+    "noNumbers": "Ukryj liczby",
+    "wash": "Zmyj wszystkie kolory",
+    "printBlank": "Drukuj do kolorowania",
+    "printMine": "Drukuj z moimi kolorami",
+    "legend": "Karty w Twojej Matrycy",
+    "listen": "Posłuchaj historii"
+  },
+  "MatrixDays": {
+    "metaTitle": "Dwadzieścia dwa dni z Matrycą",
+    "metaDescription": "Jedna karta, o którą się dba, dwadzieścia dwa pytania i słowa, które wracają po roku.",
+    "title": "Matryca, po trochu każdego dnia",
+    "lead": "Karta, o którą się dba przez dwadzieścia dwa dni, pytania, na które można odpowiedzieć głosem, i Twoje słowa sprzed roku.",
+    "chapters": "Części",
+    "tab": {
+      "care": "Karta do zadbania",
+      "aloud": "Pytania na głos",
+      "year": "Rok później"
+    },
+    "careT": "Karta, o którą dbasz",
+    "careX": "Wybierz jedną. Przez dwadzieścia dwa dni dostajesz od niej jeden mały krok dziennie.",
+    "pickMine": "Karty z Twojej Matrycy:",
+    "pick": "Którą z nich chcesz poznać lepiej?",
+    "allCards": "Pokaż wszystkie dwadzieścia dwie",
+    "onlyMine": "Tylko moje",
+    "dayOf": "dzień {n} z 22",
+    "dayN": "Dzień {n}",
+    "rest": "Dzisiejszy krok jest już za Tobą. Ten czeka na jutro.",
+    "ahead": "Nie chcę czekać",
+    "note": "Kilka słów dla siebie (jeśli chcesz)",
+    "done": "Zrobione",
+    "last": "Zamknij dwadzieścia dwa dni",
+    "again": "Zapisz zmiany",
+    "back": "Wróć",
+    "whole": "Dwadzieścia dwa dni z kartą «{name}». Teraz znacie się z bliska.",
+    "stop": "Zostaw tę kartę",
+    "stopSure": "Notatki z tych dni znikną. Zostawić?",
+    "other": "Wybierz następną kartę",
+    "before": "Wcześniejsze karty",
+    "since": "Od {day} · {n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+    "aloudT": "Dwadzieścia dwa pytania na głos",
+    "aloudX": "Jedno dziennie. Odpowiedz głosem albo pismem, tak jak przychodzi. Najpierw pytają karty z Twojej Matrycy.",
+    "aloudRest": "Dzisiejsze pytanie ma już odpowiedź. Następne przyjdzie jutro.",
+    "aloudAll": "Wszystkie dwadzieścia dwa pytania mają odpowiedź. Wróć do nich za rok.",
+    "aloudKept": "{n, plural, one {# odpowiedź} few {# odpowiedzi} many {# odpowiedzi} other {# odpowiedzi}}",
+    "rec": "Nagraj odpowiedź",
+    "recAgain": "Nagraj od nowa",
+    "recStop": "Zakończ · {t}",
+    "orWrite": "Albo napisz…",
+    "write": "Napisz…",
+    "noMic": "Nie słyszymy mikrofonu. Sprawdź, czy przeglądarka może go używać, albo napisz odpowiedź.",
+    "noRoom": "Nagranie nie zmieściło się na tym urządzeniu. Spróbuj krótszego.",
+    "voiceHere": "Nagrania zostają tylko na tym urządzeniu, do dwóch minut każde. Nikt inny ich nie usłyszy.",
+    "voiceElse": "Nagranie jest na innym urządzeniu.",
+    "keep": "Zachowaj",
+    "edit": "Zmień",
+    "yearT": "Matryca rok później",
+    "yearX": "Twoje dawne odpowiedzi wracają. Przeczytaj je i dopisz, co jest teraz inaczej.",
+    "older": "Starsze niż",
+    "age": {
+      "365": "rok",
+      "182": "pół roku",
+      "30": "miesiąc"
+    },
+    "soon": "Pierwsze słowa wrócą {day}. Jeśli wolisz wcześniej, wybierz krótszy czas.",
+    "none": "Nie ma jeszcze czego czytać. Zacznij od jednego pytania, a za rok zobaczysz, jak daleko stąd jesteś.",
+    "toDiary": "Dziennik Matrycy",
+    "toAloud": "Pytania na głos",
+    "today": "Dzisiaj",
+    "changed": "Co jest teraz inaczej?",
+    "careDay": "Karta, o którą dbasz: dzień {n}"
+  },
+  "NumberChart": {
+    "metaTitle": "Karta liczb na jednej stronie",
+    "metaDescription": "Wszystkie Twoje liczby, obliczenie krok po kroku, co mówią do siebie nawzajem i liczba, która przychodzi z wiekiem.",
+    "title": "Karta liczb",
+    "lead": "Data i imię na jednej stronie: siedem liczb, ich rozmowy, praca, pieniądze i zadania.",
+    "nameField": "Imię i nazwisko",
+    "go": "Policz",
+    "yours": "Twoje liczby",
+    "addName": "Dodaj imię i nazwisko",
+    "needName": "Do tej części potrzebne jest imię. Nie zapisujemy go i nigdzie nie wysyłamy.",
+    "chapters": "Rozdziały",
+    "tab": {
+      "page": "Wszystko na jednej stronie",
+      "steps": "Krok po kroku",
+      "talk": "Co mówią do siebie",
+      "age": "Liczba dojrzałości",
+      "tasks": "Zadania i liczby mistrzowskie",
+      "name": "Pierwsza litera",
+      "schools": "Pitagoras i Chaldejczycy",
+      "work": "Praca i pieniądze"
+    },
+    "maturity": "Liczba dojrzałości",
+    "inName": "Liczby w Twoim imieniu",
+    "times": "{n, plural, =0 {brak} one {# raz} few {# razy} many {# razy} other {# razy}}",
+    "gone": "Czego w nim nie ma",
+    "hasTask": "W Twoich liczbach jest zadanie: {list}. Opis znajdziesz w rozdziale o zadaniach.",
+    "print": "Wydrukuj kartę",
+    "stepsT": "Rachunek przed oczami",
+    "stepsX": "Każdą liczbę można sprawdzić ołówkiem. Cyfry dodaje się do siebie, aż zostanie jedna.",
+    "how": {
+      "life": "Dzień, miesiąc i rok skracane osobno, potem dodane.",
+      "expression": "Wszystkie litery imienia i nazwiska.",
+      "soul": "Tylko samogłoski.",
+      "mask": "Tylko spółgłoski.",
+      "birthday": "Sam dzień urodzenia.",
+      "year": "Dzień i miesiąc urodzenia z obecnym rokiem.",
+      "maturity": "Droga życia dodana do ekspresji."
+    },
+    "of": {
+      "d0": "dzień",
+      "d1": "miesiąc",
+      "d2": "rok",
+      "m0": "droga życia",
+      "m1": "ekspresja"
+    },
+    "stops": "{n} to liczba mistrzowska, więc rachunek zatrzymuje się tutaj.",
+    "table": "Litery i ich liczby według Pitagorasa. Polskie znaki liczą się jak litera, od której pochodzą.",
+    "talkT": "Co mówią do siebie Twoje liczby",
+    "talkX": "Jedne pomagają sobie bez słowa, inne kłócą się o to samo krzesło.",
+    "bond": {
+      "friends": "lubią się",
+      "same": "jeden głos",
+      "challenge": "kłócą się",
+      "neutral": "żyją obok siebie"
+    },
+    "ageT": "Liczba, która przychodzi z wiekiem",
+    "ageX": "Odzywa się po trzydziestce i z każdym rokiem mówi wyraźniej.",
+    "ageHow": "Droga życia {a} i ekspresja {b} dają razem {s}. Stąd {n}.",
+    "debtT": "Cztery zadania: 13, 14, 16, 19",
+    "debtX": "Dawna numerologia nazywała je długami. My czytamy je jako konkretne zadanie do zrobienia, bez strachu.",
+    "foundIn": "Znalezione w: {where}",
+    "masterT": "Liczby mistrzowskie",
+    "masterX": "11, 22 i 33 nie skraca się dalej. Kiedy są prawdziwe, a kiedy działają jak zwykłe?",
+    "master": {
+      "true": "Kiedy jest prawdziwa",
+      "not": "Kiedy działa jak zwykła",
+      "day": "Na co dzień",
+      "sha": "Jej cień"
+    },
+    "nameT": "Pierwsza litera i pierwsza samogłoska",
+    "nameX": "Pierwsza litera imienia mówi, jak zaczynasz. Pierwsza samogłoska, co robisz odruchowo.",
+    "first": "Pierwsza litera",
+    "vow": "Pierwsza samogłoska",
+    "schoolsT": "To samo imię w dwóch szkołach",
+    "schoolsX": "Pitagoras liczył litery po kolei alfabetu, Chaldejczycy według ich brzmienia. Czasem się zgadzają.",
+    "school": {
+      "p": "Pitagoras",
+      "h": "Chaldejczycy"
+    },
+    "compound": "U Chaldejczyków liczy się też suma przed skróceniem. Twoja to {n}: {x}.",
+    "schoolsNote": "Dziewiątki nie ma w tablicy chaldejskiej: uważano ją za świętą i nie dawano jej żadnej literze. Pojawia się tylko jako wynik.",
+    "workT": "Liczba pracy",
+    "workX": "Role, rytm i ludzie, przy których pracuje Ci się najlepiej. Czytamy je z pozycji: {from}.",
+    "work": {
+      "role": "Role",
+      "pace": "Rytm",
+      "group": "Ludzie"
+    },
+    "cashT": "Liczby i pieniądze",
+    "cashX": "Trzy liczby na trzy chwile: gdy wydajesz, gdy odkładasz i gdy prosisz o więcej.",
+    "cash": {
+      "spend": "Kiedy wydajesz",
+      "save": "Kiedy odkładasz",
+      "raise": "Kiedy prosisz o podwyżkę"
+    },
+    "cashNote": "To lustro nawyków, nie porada finansowa."
+  },
+  "NumberBaby": {
+    "metaTitle": "Imię dla dziecka w liczbach",
+    "metaDescription": "Data porodu, nazwisko i do pięciu imion obok siebie, z liczbą każdego.",
+    "title": "Imię dla dziecka",
+    "lead": "Wpisz przewidywaną datę porodu, nazwisko i imiona, które Ci się podobają. Zobaczysz, jak brzmią w liczbach.",
+    "due": "Przewidywana data porodu",
+    "family": "Nazwisko",
+    "name": "Imię {n}",
+    "more": "Dodaj imię",
+    "go": "Porównaj imiona",
+    "bad": "Potrzebna jest data i co najmniej jedno imię.",
+    "dayT": "Dzień {day}",
+    "near": "Dzieci mają własny kalendarz. Wybierz inny dzień:",
+    "namesT": "Imiona obok siebie",
+    "bond": {
+      "same": "jeden głos",
+      "friends": "lubią się",
+      "challenge": "ciągną w dwie strony",
+      "neutral": "nie wchodzą sobie w drogę"
+    },
+    "whole": "Całe imię, {n}.",
+    "letter": "Pierwsza litera, {c}.",
+    "alone": "Samo imię, {n}.",
+    "print": "Wydrukuj porównanie",
+    "here": "Imion i daty nie zapisujemy i nigdzie nie wysyłamy."
+  },
+  "NumberFamily": {
+    "metaTitle": "Liczby rodziny",
+    "metaDescription": "Kto w domu ma tę samą liczbę, której nikt nie ma i jak dogadują się dwie osoby.",
+    "title": "Liczby rodziny",
+    "lead": "Do sześciu osób pod jednym dachem. Kto ma tę samą liczbę, a której w domu brakuje?",
+    "you": "Ty",
+    "name": "Imię",
+    "date": "Data urodzenia",
+    "add": "Dodaj osobę",
+    "remove": "Usuń: {name}",
+    "bad": "Sprawdź datę urodzenia.",
+    "full": "Sześć osób to komplet.",
+    "here": "Imiona i daty zostają w tej przeglądarce. To te same osoby co w Matrycy rodziny.",
+    "nineT": "Dziewięć okien domu",
+    "nineX": "Każda liczba to jedno okno. Dotknij tego, które Cię ciekawi, zwłaszcza zgaszonego.",
+    "have": "Mają ją: {who}",
+    "one": "Ma ją jedna osoba: {who}",
+    "softly": "Cicho, z dnia urodzenia: {who}",
+    "nobody": "Nie ma jej nikt w domu",
+    "dots": "Pełna kropka to droga życia, pusta to liczba dnia urodzenia. Liczby mistrzowskie stoją przy oknie, do którego się skracają.",
+    "pairsT": "Dwoje przy stole",
+    "bond": {
+      "same": "jeden głos",
+      "friends": "lubią się",
+      "challenge": "iskrzy między nimi",
+      "neutral": "nie wchodzą sobie w drogę"
+    },
+    "alone": "Dodaj jeszcze jedną osobę, a okna zaczną się zapalać."
+  },
+  "NumberDreams": {
+    "metaTitle": "Liczba ze snu",
+    "metaDescription": "Wpisz liczbę, którą widziało się we śnie. Co mówi i co ma wspólnego z Twoją datą.",
+    "title": "Liczba ze snu",
+    "lead": "Godzina na zegarze, numer drzwi, cena bez sensu. Wpisz ją, zanim zniknie.",
+    "field": "Jaka to była liczba?",
+    "whereT": "Gdzie była?",
+    "form": {
+      "clock": "na zegarze",
+      "door": "na drzwiach",
+      "phone": "w telefonie",
+      "money": "na cenie lub banknocie",
+      "date": "w dacie",
+      "many": "tyle było rzeczy",
+      "said": "ktoś ją powiedział"
+    },
+    "youT": "A Ty i ta liczba?",
+    "noDate": "Podaj datę urodzenia, a powiemy, czy to jedna z Twoich liczb.",
+    "again": "Ta liczba śni się już {n} raz. Pierwszy zapis: {day}.",
+    "noteT": "Zapamiętaj sen",
+    "notePh": "Kilka słów: miejsce, ludzie, uczucie po przebudzeniu…",
+    "keep": "Zachowaj",
+    "update": "Zapisz zmiany",
+    "kept": "Zachowane.",
+    "diaryT": "Twoje liczby ze snów"
+  },
+  "ThreeTongues": {
+    "metaTitle": "Trzy języki jednej osoby",
+    "metaDescription": "Liczby, Matryca Przeznaczenia i Arkana czytają tę samą datę. Zobacz, co mówią wszystkie trzy.",
+    "title": "Trzy języki jednej osoby",
+    "lead": "Liczby, Matryca i Arkana czytają tę samą datę, każde po swojemu. Najciekawsze jest to, w czym się zgadzają.",
+    "go": "Posłuchaj trzech",
+    "num": "Liczby",
+    "mat": "Matryca",
+    "arc": "Arkana",
+    "allT": "To mówią wszystkie trzy",
+    "noneT": "Trzy głosy, trzy tematy",
+    "noneX": "U Ciebie żaden temat nie powtarza się we wszystkich trzech. To też odpowiedź: masz kilka stron i żadna nie zagłusza reszty.",
+    "twoT": "W tym zgadzają się dwa",
+    "pair": {
+      "nm": "Liczby i Matryca",
+      "na": "Liczby i Arkana",
+      "ma": "Matryca i Arkana"
+    },
+    "ownT": "Każde swoimi słowami",
+    "numSub": "Droga życia {a}, dzień urodzenia {b}",
+    "matSub": "W centrum: {a}",
+    "arcSub": "Karta życia: {a}. Karta duszy: {b}",
+    "arcOne": "Karta życia i duszy: {a}",
+    "numGo": "Cała karta liczb",
+    "matGo": "Matryca do głębi",
+    "arcGo": "Twoje karty",
+    "mapT": "Kto o czym mówi",
+    "mapX": "Im większa kropka, tym głośniej dany język mówi o temacie. Trzy kropki w jednym wierszu to zgoda.",
+    "theme": "Temat",
+    "says": "mówi o tym",
+    "silent": "milczy",
+    "print": "Wydrukuj portret",
+    "here": "Wszystko liczymy w Twojej przeglądarce."
   }
 }

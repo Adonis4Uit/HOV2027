@@ -7056,6 +7056,34 @@
         "notebook": {
           "t": "Quaderno delle carte",
           "s": "I tuoi significati accanto ai nostri."
+        },
+        "mdeep": {
+          "t": "La Matrice fino in fondo",
+          "s": "La storia, il lavoro, l'amore, il nodo e le risposte."
+        },
+        "mdays": {
+          "t": "Ventidue giorni con la Matrice",
+          "s": "Una carta da curare, domande a voce, un anno dopo."
+        },
+        "nchart": {
+          "t": "La carta dei numeri",
+          "s": "Sette numeri, il conto e che cosa si dicono."
+        },
+        "nbaby": {
+          "t": "Un nome per chi nasce",
+          "s": "La data prevista e fino a cinque nomi a confronto."
+        },
+        "nfam": {
+          "t": "I numeri della famiglia",
+          "s": "Chi ha lo stesso numero e quale manca."
+        },
+        "ndream": {
+          "t": "Un numero visto in sogno",
+          "s": "Che cosa dice e che cosa c'entra con te."
+        },
+        "mthree": {
+          "t": "Tre lingue della stessa persona",
+          "s": "Numeri, Matrice e Arcani in un solo ritratto."
         }
       }
     },
@@ -10015,6 +10043,34 @@
       "notebook": {
         "n": "Quaderno delle carte",
         "d": "I tuoi significati accanto ai nostri."
+      },
+      "matrixDeep": {
+        "n": "La Matrice fino in fondo",
+        "d": "La storia, il lavoro, l'amore, il nodo e le risposte."
+      },
+      "matrixDays": {
+        "n": "Ventidue giorni con la Matrice",
+        "d": "Una carta da curare, domande a voce, un anno dopo."
+      },
+      "numberChart": {
+        "n": "La carta dei numeri",
+        "d": "Sette numeri, il conto e che cosa si dicono."
+      },
+      "numberBaby": {
+        "n": "Un nome per chi nasce",
+        "d": "La data prevista e fino a cinque nomi a confronto."
+      },
+      "numberFamily": {
+        "n": "I numeri della famiglia",
+        "d": "Chi ha lo stesso numero e quale manca."
+      },
+      "numberDreams": {
+        "n": "Un numero visto in sogno",
+        "d": "Che cosa dice e che cosa c'entra con te."
+      },
+      "threeTongues": {
+        "n": "Tre lingue della stessa persona",
+        "d": "Numeri, Matrice e Arcani in un solo ritratto."
       }
     },
     "next": "Continua da qui"
@@ -23564,12 +23620,12 @@
     "start": "Metti la prima data per cominciare. Anche da soli si legge molto.",
     "wheel": "Il vostro tavolo",
     "wheelHint": "Tocca una persona per seguire i suoi fili.",
-    "gives": "{name} dà",
-    "gets": "{name} riceve",
+    "gives": "{name}: che cosa dà",
+    "gets": "{name}: che cosa riceve",
     "to": "a {name}",
     "via": "da {name}",
     "nobody": "Nessun filo da questa parte: qui le energie si somigliano.",
-    "self": "{name} per conto suo",
+    "self": "{name}, da vicino",
     "selfPlenty": "Ne ha per due",
     "selfMiss": "Lo chiede agli altri",
     "selfPlentyX": "Queste energie tornano più volte nella matrice: è quello che dà senza accorgersene.",
@@ -24468,5 +24524,402 @@
     "pdfOurs": "Aggiungi anche i significati di House of Venus",
     "open": "Apri il quaderno",
     "onCard": "E a te, che cosa dice questa carta? L'appunto va nel tuo quaderno."
+  },
+  "MatrixDeep": {
+    "metaTitle": "La Matrice fino in fondo: storia, lavoro, amore, domande",
+    "metaDescription": "La tua Matrice del destino raccontata in dieci capitoli, dalla prima carta al foglio da colorare.",
+    "title": "La Matrice fino in fondo",
+    "lead": "Una data e dieci capitoli: la tua storia, quello che succede adesso, soldi, amore, lavoro, il nodo che torna e le risposte alle tue domande.",
+    "go": "Apri la mia Matrice",
+    "threeX": "La carta che si vede, quella al centro e quella del compito. Tutto quello che segue comincia da loro.",
+    "chapters": "Capitoli",
+    "tab": {
+      "story": "La storia",
+      "now": "Adesso",
+      "roads": "Soldi, amore, scopo",
+      "work": "Lavoro",
+      "clash": "Carte che litigano",
+      "knot": "Il nodo",
+      "light": "Luce o ombra",
+      "ask": "Chiedi alla Matrice",
+      "couple": "Voi due negli anni",
+      "sheet": "Da colorare"
+    },
+    "storyT": "La storia della tua Matrice",
+    "storyX": "Otto carte in un solo racconto. Si legge in cinque minuti.",
+    "pdf": "Scarica la storia in PDF",
+    "making": "Un momento…",
+    "nowT": "Che cosa suona adesso",
+    "nowX": "L'energia della tua età, dell'anno, del mese e del giorno, una sotto l'altra.",
+    "age": "{n, plural, one {# anno} other {# anni}}",
+    "watch": "A che cosa stare attenti:",
+    "until": "Da {a} a {b}",
+    "then": "Dopo arriva la carta «{name}».",
+    "nowSame": "La stessa carta torna in due punti insieme. Adesso è la sua voce quella che si sente meglio.",
+    "nowAll": "{list}: ascolta queste voci questo mese, in quest'ordine.",
+    "roadsT": "Tre strade",
+    "roadsX": "Nella Matrice i soldi e l'amore hanno i loro canali, e lo scopo matura in tre tappe. Ogni strada ha tre fermate.",
+    "road": {
+      "money": "Soldi",
+      "love": "Amore",
+      "aim": "Scopo"
+    },
+    "step": {
+      "in": "Come arrivano",
+      "out": "Dove se ne vanno",
+      "do": "Il tuo passo",
+      "seek": "Che cosa cerchi",
+      "shut": "Che cosa ti chiude",
+      "p40": "Fino ai quaranta: per te",
+      "p60": "Fino ai sessanta: per gli altri",
+      "p80": "Poi: l'insieme"
+    },
+    "workT": "Il tuo posto nel lavoro",
+    "workX": "Quale ruolo ti porta avanti, con che ritmo e accanto a chi.",
+    "withGift": "A questo ruolo porti un talento: {gift}.",
+    "boss": "Chi sopra di te",
+    "clashT": "Le carte che litigano",
+    "clashX": "Quando una decisione fa male proprio nel mezzo, di solito parlano due carte che vogliono cose diverse.",
+    "clashNone": "Nei tuoi punti principali c'è una sola carta. Non ha con chi litigare.",
+    "clashPick": "Scegli una coppia",
+    "wants": "Vuole:",
+    "fears": "Teme:",
+    "agree": "Come metterle d'accordo",
+    "knotT": "Il nodo che torna",
+    "knot": {
+      "root": "Da dove",
+      "daily": "Ogni giorno",
+      "out": "Da che parte si esce"
+    },
+    "lightT": "Più luce o più ombra?",
+    "lightX": "Ogni carta ha due facce. Dieci segnali dicono quale hai adesso.",
+    "lightPick": "Scegli una carta",
+    "lightHow": "Segna quello che è successo nell'ultima settimana.",
+    "moreLight": "Vince la luce, {a} a {b}. Così è questa carta quando sta bene.",
+    "moreShadow": "Adesso si sente di più l'ombra, {b} a {a}. È una notizia, non una condanna. Si torna da qui:",
+    "even": "Pari, {a} a {b}. Basta un piccolo gesto per spostare la bilancia.",
+    "lightKeep": "Le risposte non vengono salvate da nessuna parte.",
+    "askT": "Chiedi alla tua Matrice",
+    "askX": "Scrivi una domanda. Rispondono i tre punti della tua Matrice che se ne intendono.",
+    "ask": {
+      "label": "La tua domanda",
+      "ph": "Per esempio: è un buon momento per cambiare lavoro?",
+      "go": "Chiedi",
+      "about": "La domanda riguarda:",
+      "which": "Di che cosa parla la domanda? Scegline una.",
+      "month": "La carta di questo mese",
+      "year": "La carta del {y}",
+      "back": "E una domanda in cambio:",
+      "private": "La domanda resta sul tuo schermo. Non viene mandata da nessuna parte."
+    },
+    "topic": {
+      "love": "Amore",
+      "work": "Lavoro",
+      "money": "Soldi",
+      "family": "Famiglia",
+      "choice": "Una scelta",
+      "self": "Io",
+      "time": "Quando"
+    },
+    "coupleT": "Voi due, anno dopo anno",
+    "coupleX": "Ogni anno insieme ha la sua carta. Guarda che cosa vi univa all'inizio e che cosa arriva dopo.",
+    "coupleB": "Data di nascita dell'altra persona",
+    "coupleM": "Il giorno in cui vi siete conosciuti",
+    "coupleGo": "Mostra gli anni",
+    "coupleBad": "Controlla le date: il giorno in cui vi siete conosciuti viene dopo le due nascite e non può essere nel futuro.",
+    "coupleOwn": "{day}. Quel giorno comincia la carta «{name}».",
+    "coupleYear": "{y} · {n, plural, =0 {l'anno in cui vi siete conosciuti} one {# anno insieme} other {# anni insieme}}",
+    "coupleSum": "In quell'anno una persona porta la carta «{a}», l'altra la carta «{b}».",
+    "coupleBack": "La stessa carta torna nel {list}.",
+    "coupleKeep": "Queste date non vengono salvate né inviate.",
+    "sheetT": "La Matrice da colorare",
+    "sheetX": "Linee sottili, i tuoi numeri e spazio per il colore. Colorala qui o stampala su un normale foglio A4.",
+    "sheetName": "La mia Matrice · {day}",
+    "sheetFoot": "Colora i cerchietti della legenda come i cerchi del disegno",
+    "inks": "Scegli un colore e tocca il disegno",
+    "ink": "Colore {n}",
+    "numbers": "Mostra i numeri",
+    "noNumbers": "Nascondi i numeri",
+    "wash": "Togli tutti i colori",
+    "printBlank": "Stampa da colorare",
+    "printMine": "Stampa con i miei colori",
+    "legend": "Le carte della tua Matrice",
+    "listen": "Ascolta la storia"
+  },
+  "MatrixDays": {
+    "metaTitle": "Ventidue giorni con la Matrice",
+    "metaDescription": "Una carta di cui prendersi cura, ventidue domande e le parole che tornano dopo un anno.",
+    "title": "La Matrice, un po' ogni giorno",
+    "lead": "Una carta di cui prendersi cura per ventidue giorni, domande a cui rispondere a voce e le tue parole di un anno fa.",
+    "chapters": "Parti",
+    "tab": {
+      "care": "Una carta da curare",
+      "aloud": "Domande ad alta voce",
+      "year": "Un anno dopo"
+    },
+    "careT": "La carta di cui ti prendi cura",
+    "careX": "Scegline una. Per ventidue giorni ti dà un piccolo passo al giorno.",
+    "pickMine": "Le carte della tua Matrice:",
+    "pick": "Quale vuoi conoscere meglio?",
+    "allCards": "Mostra tutte e ventidue",
+    "onlyMine": "Solo le mie",
+    "dayOf": "giorno {n} di 22",
+    "dayN": "Giorno {n}",
+    "rest": "Il passo di oggi è fatto. Questo aspetta domani.",
+    "ahead": "Non voglio aspettare",
+    "note": "Due parole per te (se vuoi)",
+    "done": "Fatto",
+    "last": "Chiudi i ventidue giorni",
+    "again": "Salva le modifiche",
+    "back": "Torna indietro",
+    "whole": "Ventidue giorni con la carta «{name}». Adesso vi conoscete da vicino.",
+    "stop": "Lascia questa carta",
+    "stopSure": "Le note di questi giorni si perdono. La lasci?",
+    "other": "Scegli la prossima carta",
+    "before": "Le carte di prima",
+    "since": "Dal {day} · {n, plural, one {# giorno} other {# giorni}}",
+    "aloudT": "Ventidue domande ad alta voce",
+    "aloudX": "Una al giorno. Rispondi a voce o per iscritto, come viene. Le prime a chiedere sono le carte della tua Matrice.",
+    "aloudRest": "La domanda di oggi ha la sua risposta. La prossima arriva domani.",
+    "aloudAll": "Tutte e ventidue le domande hanno una risposta. Torna a rileggerle tra un anno.",
+    "aloudKept": "{n, plural, one {# risposta} other {# risposte}}",
+    "rec": "Registra la risposta",
+    "recAgain": "Registra di nuovo",
+    "recStop": "Ferma · {t}",
+    "orWrite": "Oppure scrivi…",
+    "write": "Scrivi…",
+    "noMic": "Non sentiamo il microfono. Controlla che il browser possa usarlo, oppure scrivi la risposta.",
+    "noRoom": "La registrazione non ci sta su questo dispositivo. Prova più breve.",
+    "voiceHere": "Le registrazioni restano solo su questo dispositivo, fino a due minuti ciascuna. Non le sente nessun altro.",
+    "voiceElse": "La registrazione è su un altro dispositivo.",
+    "keep": "Conserva",
+    "edit": "Modifica",
+    "yearT": "La Matrice un anno dopo",
+    "yearX": "Le tue vecchie risposte tornano. Rileggile e aggiungi che cosa è cambiato.",
+    "older": "Più vecchie di",
+    "age": {
+      "365": "un anno",
+      "182": "sei mesi",
+      "30": "un mese"
+    },
+    "soon": "Le prime parole tornano il {day}. Se le vuoi prima, scegli un tempo più breve.",
+    "none": "Non c'è ancora niente da rileggere. Comincia da una domanda, e tra un anno vedrai quanta strada hai fatto.",
+    "toDiary": "Il diario della Matrice",
+    "toAloud": "Domande ad alta voce",
+    "today": "Oggi",
+    "changed": "Che cosa è cambiato?",
+    "careDay": "La carta di cui ti prendevi cura: giorno {n}"
+  },
+  "NumberChart": {
+    "metaTitle": "La carta dei numeri in una pagina",
+    "metaDescription": "Tutti i tuoi numeri, il calcolo passo per passo, che cosa si dicono tra loro e il numero che arriva con gli anni.",
+    "title": "La carta dei numeri",
+    "lead": "Una data e un nome in una pagina: sette numeri, le loro conversazioni, il lavoro, i soldi e i compiti.",
+    "nameField": "Nome e cognome",
+    "go": "Calcola",
+    "yours": "I tuoi numeri",
+    "addName": "Aggiungi il nome",
+    "needName": "Per questa parte serve il nome. Non lo conserviamo e non lo inviamo.",
+    "chapters": "Capitoli",
+    "tab": {
+      "page": "Tutto in una pagina",
+      "steps": "Passo per passo",
+      "talk": "Che cosa si dicono",
+      "age": "Il numero della maturità",
+      "tasks": "Compiti e numeri maestri",
+      "name": "La prima lettera",
+      "schools": "Pitagora e i Caldei",
+      "work": "Lavoro e soldi"
+    },
+    "maturity": "Numero della maturità",
+    "inName": "I numeri nel tuo nome",
+    "times": "{n, plural, =0 {assente} one {# volta} other {# volte}}",
+    "gone": "Quelli che mancano",
+    "hasTask": "Nei tuoi numeri c'è un compito: {list}. Lo trovi nel capitolo dei compiti.",
+    "print": "Stampa la carta",
+    "stepsT": "Il conto davanti agli occhi",
+    "stepsX": "Ogni numero si può controllare con la matita. Le cifre si sommano finché ne resta una.",
+    "how": {
+      "life": "Giorno, mese e anno ridotti uno per uno, poi sommati.",
+      "expression": "Tutte le lettere del nome e del cognome.",
+      "soul": "Solo le vocali.",
+      "mask": "Solo le consonanti.",
+      "birthday": "Solo il giorno di nascita.",
+      "year": "Giorno e mese di nascita con l'anno in corso.",
+      "maturity": "Il numero del destino sommato all'espressione."
+    },
+    "of": {
+      "d0": "giorno",
+      "d1": "mese",
+      "d2": "anno",
+      "m0": "destino",
+      "m1": "espressione"
+    },
+    "stops": "{n} è un numero maestro, quindi il conto si ferma qui.",
+    "table": "Le lettere e i loro numeri secondo Pitagora. Le lettere accentate valgono come quelle semplici.",
+    "talkT": "Che cosa si dicono i tuoi numeri",
+    "talkX": "Alcuni si aiutano senza una parola, altri litigano per la stessa sedia.",
+    "bond": {
+      "friends": "vanno d'accordo",
+      "same": "una voce sola",
+      "challenge": "litigano",
+      "neutral": "fianco a fianco"
+    },
+    "ageT": "Il numero che arriva con gli anni",
+    "ageX": "Comincia a parlare dopo i trent'anni, e ogni anno si sente meglio.",
+    "ageHow": "Destino {a} ed espressione {b} insieme fanno {s}. Da qui il {n}.",
+    "debtT": "Quattro compiti: 13, 14, 16, 19",
+    "debtX": "La vecchia numerologia li chiamava debiti. Noi li leggiamo come un compito preciso, senza paura.",
+    "foundIn": "Si trova in: {where}",
+    "masterT": "Numeri maestri",
+    "masterX": "L'11, il 22 e il 33 non si riducono oltre. Quando sono veri e quando agiscono come numeri semplici?",
+    "master": {
+      "true": "Quando è vero",
+      "not": "Quando agisce come un numero semplice",
+      "day": "Ogni giorno",
+      "sha": "La sua ombra"
+    },
+    "nameT": "La prima lettera e la prima vocale",
+    "nameX": "La prima lettera del nome dice come cominci. La prima vocale, che cosa fai d'istinto.",
+    "first": "La prima lettera",
+    "vow": "La prima vocale",
+    "schoolsT": "Lo stesso nome in due scuole",
+    "schoolsX": "Pitagora contava le lettere in ordine alfabetico, i Caldei secondo il suono. A volte sono d'accordo.",
+    "school": {
+      "p": "Pitagora",
+      "h": "I Caldei"
+    },
+    "compound": "I Caldei leggono anche la somma prima della riduzione. La tua è {n}: {x}.",
+    "schoolsNote": "Nella tavola dei Caldei il nove non c'è: era considerato sacro e non spettava a nessuna lettera. Compare solo come risultato.",
+    "workT": "Il numero del lavoro",
+    "workX": "I ruoli, il ritmo e le persone con cui lavori meglio. Si legge da: {from}.",
+    "work": {
+      "role": "Ruoli",
+      "pace": "Ritmo",
+      "group": "Persone"
+    },
+    "cashT": "I numeri e i soldi",
+    "cashX": "Tre numeri per tre momenti: quando spendi, quando metti da parte e quando chiedi di più.",
+    "cash": {
+      "spend": "Quando spendi",
+      "save": "Quando metti da parte",
+      "raise": "Quando chiedi un aumento"
+    },
+    "cashNote": "È uno specchio delle abitudini, non un consiglio finanziario."
+  },
+  "NumberBaby": {
+    "metaTitle": "Un nome per chi sta per nascere, in numeri",
+    "metaDescription": "La data prevista, il cognome e fino a cinque nomi a confronto, ciascuno con il suo numero.",
+    "title": "Un nome per chi sta per nascere",
+    "lead": "Scrivi la data prevista, il cognome e i nomi che ti piacciono. Vedrai come suonano in numeri.",
+    "due": "Data prevista del parto",
+    "family": "Cognome",
+    "name": "Nome {n}",
+    "more": "Aggiungi un nome",
+    "go": "Confronta i nomi",
+    "bad": "Servono la data e almeno un nome.",
+    "dayT": "Il giorno {day}",
+    "near": "I bambini hanno un calendario tutto loro. Scegli un altro giorno:",
+    "namesT": "I nomi a confronto",
+    "bond": {
+      "same": "una voce sola",
+      "friends": "vanno d'accordo",
+      "challenge": "tirano in due direzioni",
+      "neutral": "non si ostacolano"
+    },
+    "whole": "Il nome intero, {n}.",
+    "letter": "La prima lettera, {c}.",
+    "alone": "Il nome da solo, {n}.",
+    "print": "Stampa il confronto",
+    "here": "I nomi e la data non li conserviamo e non li inviamo."
+  },
+  "NumberFamily": {
+    "metaTitle": "I numeri della famiglia",
+    "metaDescription": "Chi in famiglia ha lo stesso numero, quale manca a tutti e come vanno d'accordo a due a due.",
+    "title": "I numeri della famiglia",
+    "lead": "Fino a sei persone sotto lo stesso tetto. Chi ha lo stesso numero, e quale manca in casa?",
+    "you": "Tu",
+    "name": "Nome",
+    "date": "Data di nascita",
+    "add": "Aggiungi una persona",
+    "remove": "Togli: {name}",
+    "bad": "Controlla la data di nascita.",
+    "full": "Sei persone, il tavolo è al completo.",
+    "here": "Nomi e date restano in questo browser. Sono le stesse persone della Matrice della famiglia.",
+    "nineT": "Nove finestre di casa",
+    "nineX": "Ogni numero è una finestra. Tocca quella che ti incuriosisce, soprattutto se è spenta.",
+    "have": "Lo hanno in comune: {who}",
+    "one": "Ce l'ha una persona sola: {who}",
+    "softly": "In sottofondo, dal giorno di nascita: {who}",
+    "nobody": "In casa non ce l'ha nessuno",
+    "dots": "Il punto pieno è il numero del destino, quello vuoto il numero del giorno di nascita. I numeri maestri stanno alla finestra a cui si riducono.",
+    "pairsT": "In due a tavola",
+    "bond": {
+      "same": "una voce sola",
+      "friends": "vanno d'accordo",
+      "challenge": "tra loro volano scintille",
+      "neutral": "non si ostacolano"
+    },
+    "alone": "Aggiungi un'altra persona e le finestre cominceranno ad accendersi."
+  },
+  "NumberDreams": {
+    "metaTitle": "Un numero visto in sogno",
+    "metaDescription": "Scrivi il numero che hai visto in sogno. Che cosa dice e che cosa c'entra con la tua data.",
+    "title": "Un numero visto in sogno",
+    "lead": "L'ora su un orologio, il numero di una porta, un prezzo senza senso. Scrivilo prima che svanisca.",
+    "field": "Che numero era?",
+    "whereT": "Dov'era?",
+    "form": {
+      "clock": "su un orologio",
+      "door": "su una porta",
+      "phone": "su un telefono",
+      "money": "su un prezzo o una banconota",
+      "date": "in una data",
+      "many": "erano tante cose",
+      "said": "l'ha detto qualcuno"
+    },
+    "youT": "E tu, con questo numero?",
+    "noDate": "Scrivi la tua data di nascita e ti diciamo se è uno dei tuoi.",
+    "again": "È la {n}ª volta che sogni questo numero. La prima è del {day}.",
+    "noteT": "Conserva il sogno",
+    "notePh": "Due parole: il posto, le persone, la sensazione al risveglio…",
+    "keep": "Conserva",
+    "update": "Salva le modifiche",
+    "kept": "Conservato.",
+    "diaryT": "I tuoi numeri sognati"
+  },
+  "ThreeTongues": {
+    "metaTitle": "Tre lingue della stessa persona",
+    "metaDescription": "Numeri, Matrice del Destino e Arcani leggono la stessa data. Scopri che cosa dicono tutti e tre.",
+    "title": "Tre lingue della stessa persona",
+    "lead": "I numeri, la Matrice e gli Arcani leggono la stessa data, ognuno a modo suo. Il bello è dove vanno d'accordo.",
+    "go": "Ascolta tutti e tre",
+    "num": "Numeri",
+    "mat": "Matrice",
+    "arc": "Arcani",
+    "allT": "Lo dicono tutti e tre",
+    "noneT": "Tre voci, tre argomenti",
+    "noneX": "Nel tuo caso nessun tema torna in tutti e tre. Anche questa è una risposta: hai più lati e nessuno copre gli altri.",
+    "twoT": "Dove vanno d'accordo in due",
+    "pair": {
+      "nm": "Numeri e Matrice",
+      "na": "Numeri e Arcani",
+      "ma": "Matrice e Arcani"
+    },
+    "ownT": "Ognuno con le sue parole",
+    "numSub": "Numero del destino {a}, numero del giorno {b}",
+    "matSub": "Al centro: {a}",
+    "arcSub": "Carta della vita: {a}. Carta dell'anima: {b}",
+    "arcOne": "Carta della vita e dell'anima: {a}",
+    "numGo": "Tutta la carta dei numeri",
+    "matGo": "La Matrice fino in fondo",
+    "arcGo": "Le tue carte",
+    "mapT": "Chi parla di che cosa",
+    "mapX": "Più grande è il punto, più forte quella lingua parla del tema. Tre punti sulla stessa riga vogliono dire accordo.",
+    "theme": "Tema",
+    "says": "ne parla",
+    "silent": "tace",
+    "print": "Stampa il ritratto",
+    "here": "Calcoliamo tutto nel tuo browser."
   }
 }

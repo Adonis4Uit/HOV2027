@@ -6,6 +6,11 @@
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
 
+**26/12 ore 11:34 (Adonis):** «mandami la richiesta di Supabase… E poi facciamo queste qui».
+  - [x] N88 · database: richiesta accettata e applicata (`n88_reader_desk`).
+  - [x] N89 · 27 idee: E59, E61–E65, E68–E70, E73, E77–E79, E81–E86, E89, E92, E94–E98, E100. Sette pagine nuove, anche in HOV APP: Matrice fino in fondo, Matrice un po' ogni giorno, Tre lingue della stessa persona, Carta dei numeri, Un nome per chi nasce, I numeri della famiglia, Un numero visto in sogno.
+  - Da provare (Adonis): registrare una risposta con il microfono (Matrice un po' ogni giorno › Domande a voce); stampare la Matrice da colorare e la carta dei numeri; rileggere qualche testo in polacco (Admin › Studio delle letture).
+
 **Sì di Adonis (24/12 ore 16:40), in lavorazione, sito e HOV APP insieme**
 - [x] N31. V18, la slot dell'outfit: tre rulli che compongono un look per la tua Venere
 - [x] N32. Negozio: 17 vetrina «Ultima possibilità» · 34 email gentile per il carrello abbandonato · 35 look completo a prezzo pacchetto

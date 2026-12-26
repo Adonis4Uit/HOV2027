@@ -7056,6 +7056,34 @@
         "notebook": {
           "t": "Card notebook",
           "s": "Your own meanings beside ours."
+        },
+        "mdeep": {
+          "t": "The Matrix in depth",
+          "s": "The story, work, love, the knot and answers."
+        },
+        "mdays": {
+          "t": "Twenty-two days with the Matrix",
+          "s": "A card to care for, questions aloud, a year later."
+        },
+        "nchart": {
+          "t": "The number chart",
+          "s": "Seven numbers, the sum and what they tell each other."
+        },
+        "nbaby": {
+          "t": "A name for a baby",
+          "s": "A due date and up to five names side by side."
+        },
+        "nfam": {
+          "t": "The numbers of a family",
+          "s": "Who shares a number and which is missing."
+        },
+        "ndream": {
+          "t": "A number from a dream",
+          "s": "What it says and what it has to do with you."
+        },
+        "mthree": {
+          "t": "Three languages of one person",
+          "s": "Numbers, Matrix and Arcana in one portrait."
         }
       }
     },
@@ -10015,6 +10043,34 @@
       "notebook": {
         "n": "Card notebook",
         "d": "Your own meanings beside ours."
+      },
+      "matrixDeep": {
+        "n": "The Matrix in depth",
+        "d": "The story, work, love, the knot and answers."
+      },
+      "matrixDays": {
+        "n": "Twenty-two days with the Matrix",
+        "d": "A card to care for, questions aloud, a year later."
+      },
+      "numberChart": {
+        "n": "The number chart",
+        "d": "Seven numbers, the sum and what they tell each other."
+      },
+      "numberBaby": {
+        "n": "A name for a baby",
+        "d": "A due date and up to five names side by side."
+      },
+      "numberFamily": {
+        "n": "The numbers of a family",
+        "d": "Who shares a number and which is missing."
+      },
+      "numberDreams": {
+        "n": "A number from a dream",
+        "d": "What it says and what it has to do with you."
+      },
+      "threeTongues": {
+        "n": "Three languages of one person",
+        "d": "Numbers, Matrix and Arcana in one portrait."
       }
     },
     "next": "Go on from here"
@@ -23564,8 +23620,8 @@
     "start": "Put in the first date to begin. Even one person has a lot to read here.",
     "wheel": "Your table",
     "wheelHint": "Touch a person to follow their threads.",
-    "gives": "What {name} gives",
-    "gets": "What {name} receives",
+    "gives": "{name}: what goes out",
+    "gets": "{name}: what comes in",
     "to": "to {name}",
     "via": "from {name}",
     "nobody": "No threads on this side: the energies here are alike.",
@@ -24468,5 +24524,402 @@
     "pdfOurs": "Add the meanings of House of Venus too",
     "open": "Open the notebook",
     "onCard": "And what does this card say to you? The note goes into your notebook."
+  },
+  "MatrixDeep": {
+    "metaTitle": "The Matrix in depth: story, work, love, questions",
+    "metaDescription": "Your Destiny Matrix told in ten chapters, from the first card to a sheet to colour.",
+    "title": "The Matrix in depth",
+    "lead": "One date and ten chapters: your story, what is happening now, money, love, work, the knot that returns, and answers to your questions.",
+    "go": "Open my Matrix",
+    "threeX": "The card that is seen, the card at the centre and the card of the task. Everything below begins with them.",
+    "chapters": "Chapters",
+    "tab": {
+      "story": "The story",
+      "now": "Now",
+      "roads": "Money, love, purpose",
+      "work": "Work",
+      "clash": "Cards that quarrel",
+      "knot": "The knot",
+      "light": "Light or shadow",
+      "ask": "Ask the Matrix",
+      "couple": "The two of you, year by year",
+      "sheet": "To colour"
+    },
+    "storyT": "The story of your Matrix",
+    "storyX": "Eight cards in one tale. It takes five minutes to read.",
+    "pdf": "Download the story as a PDF",
+    "making": "Preparing…",
+    "nowT": "What is playing now",
+    "nowX": "The energy of your age, of the year, the month and the day, one under another.",
+    "age": "{n, plural, one {# year old} other {# years old}}",
+    "watch": "What to watch:",
+    "until": "From {a} to {b}",
+    "then": "After it comes the card «{name}».",
+    "nowSame": "The same card returns in two places at once. It is her voice that is heard most clearly now.",
+    "nowAll": "{list}: listen to these voices this month, in this order.",
+    "roadsT": "Three roads",
+    "roadsX": "Money and love have channels of their own in the Matrix, and purpose ripens in three stages. Each road has three stops.",
+    "road": {
+      "money": "Money",
+      "love": "Love",
+      "aim": "Purpose"
+    },
+    "step": {
+      "in": "How it comes",
+      "out": "Where it leaks away",
+      "do": "Your step",
+      "seek": "What you look for",
+      "shut": "What closes you",
+      "p40": "Until forty: for yourself",
+      "p60": "Until sixty: for people",
+      "p80": "Afterwards: the whole"
+    },
+    "workT": "Your place at work",
+    "workX": "Which role carries you, at what pace and beside what people.",
+    "withGift": "You bring a talent to this role: {gift}.",
+    "boss": "Who above you",
+    "clashT": "Cards that quarrel",
+    "clashX": "When a decision hurts in the middle, two cards that want different things are usually talking.",
+    "clashNone": "Only one card stands in your main points. It has nobody to argue with.",
+    "clashPick": "Choose a pair",
+    "wants": "Wants:",
+    "fears": "Fears:",
+    "agree": "How to make them agree",
+    "knotT": "The knot that returns",
+    "knot": {
+      "root": "Where from",
+      "daily": "Every day",
+      "out": "The way out"
+    },
+    "lightT": "More light or more shadow?",
+    "lightX": "Every card has two faces. Ten signs tell which one is yours now.",
+    "lightPick": "Choose a card",
+    "lightHow": "Mark what happened in the last week.",
+    "moreLight": "Light leads, {a} to {b}. This is how the card looks when all is well with it.",
+    "moreShadow": "Now the shadow is louder, {b} to {a}. It is news and not a sentence. This is the way back:",
+    "even": "Even, {a} to {b}. One small move will tip the scale.",
+    "lightKeep": "The answers are not kept anywhere.",
+    "askT": "Ask your Matrix",
+    "askX": "Write a question. Three points of your Matrix that know the matter will answer.",
+    "ask": {
+      "label": "Your question",
+      "ph": "For example: is it a good time to change jobs?",
+      "go": "Ask",
+      "about": "The question is about:",
+      "which": "What is the question about? Choose one.",
+      "month": "The card of this month",
+      "year": "The card of {y}",
+      "back": "And one question back:",
+      "private": "The question stays on your screen. It is not sent anywhere."
+    },
+    "topic": {
+      "love": "Love",
+      "work": "Work",
+      "money": "Money",
+      "family": "Family",
+      "choice": "A choice",
+      "self": "Myself",
+      "time": "When"
+    },
+    "coupleT": "The two of you, year by year",
+    "coupleX": "Every year together has its card. See what joined you at the beginning and what comes next.",
+    "coupleB": "The other person's date of birth",
+    "coupleM": "The day you met",
+    "coupleGo": "Show the years",
+    "coupleBad": "Check the dates: the day you met must come after both dates of birth and can't be in the future.",
+    "coupleOwn": "{day}. On that day begins the card «{name}».",
+    "coupleYear": "{y} · {n, plural, =0 {the year you met} one {# year together} other {# years together}}",
+    "coupleSum": "That year one of you carries the card «{a}», the other the card «{b}».",
+    "coupleBack": "The same card returns in {list}.",
+    "coupleKeep": "These dates are neither kept nor sent.",
+    "sheetT": "A Matrix to colour",
+    "sheetX": "Thin lines, your numbers and room for colour. Colour it here or print it on plain A4 paper.",
+    "sheetName": "My Matrix · {day}",
+    "sheetFoot": "Colour the circles of the legend like those of the drawing",
+    "inks": "Choose a colour and touch the drawing",
+    "ink": "Colour {n}",
+    "numbers": "Show the numbers",
+    "noNumbers": "Hide the numbers",
+    "wash": "Wash off all the colours",
+    "printBlank": "Print to colour",
+    "printMine": "Print with my colours",
+    "legend": "The cards in your Matrix",
+    "listen": "Listen to the story"
+  },
+  "MatrixDays": {
+    "metaTitle": "Twenty-two days with the Matrix",
+    "metaDescription": "One card to care for, twenty-two questions, and words that return after a year.",
+    "title": "The Matrix, a little every day",
+    "lead": "A card to care for over twenty-two days, questions you can answer aloud, and your own words from a year ago.",
+    "chapters": "Parts",
+    "tab": {
+      "care": "A card to care for",
+      "aloud": "Questions aloud",
+      "year": "A year later"
+    },
+    "careT": "The card you care for",
+    "careX": "Choose one. For twenty-two days it gives you one small step a day.",
+    "pickMine": "The cards of your Matrix:",
+    "pick": "Which one would you like to know better?",
+    "allCards": "Show all twenty-two",
+    "onlyMine": "Only mine",
+    "dayOf": "day {n} of 22",
+    "dayN": "Day {n}",
+    "rest": "Today's step is done. This one is waiting for tomorrow.",
+    "ahead": "I don't want to wait",
+    "note": "A few words for yourself (if you like)",
+    "done": "Done",
+    "last": "Close the twenty-two days",
+    "again": "Save the changes",
+    "back": "Back",
+    "whole": "Twenty-two days with the card «{name}». You know each other well now.",
+    "stop": "Leave this card",
+    "stopSure": "The notes of these days will be lost. Leave it?",
+    "other": "Choose the next card",
+    "before": "Earlier cards",
+    "since": "Since {day} · {n, plural, one {# day} other {# days}}",
+    "aloudT": "Twenty-two questions aloud",
+    "aloudX": "One a day. Answer with your voice or in writing, just as it comes. The cards of your Matrix ask first.",
+    "aloudRest": "Today's question has its answer. The next one comes tomorrow.",
+    "aloudAll": "All twenty-two questions are answered. Come back to them in a year.",
+    "aloudKept": "{n, plural, one {# answer} other {# answers}}",
+    "rec": "Record the answer",
+    "recAgain": "Record again",
+    "recStop": "Stop · {t}",
+    "orWrite": "Or write…",
+    "write": "Write…",
+    "noMic": "We can't hear the microphone. Check that the browser may use it, or write the answer.",
+    "noRoom": "The recording did not fit on this device. Try a shorter one.",
+    "voiceHere": "Recordings stay on this device only, up to two minutes each. Nobody else hears them.",
+    "voiceElse": "The recording is on another device.",
+    "keep": "Keep",
+    "edit": "Change",
+    "yearT": "The Matrix a year later",
+    "yearX": "Your old answers return. Read them and add what is different now.",
+    "older": "Older than",
+    "age": {
+      "365": "a year",
+      "182": "six months",
+      "30": "a month"
+    },
+    "soon": "The first words will return on {day}. If you'd like them sooner, choose a shorter time.",
+    "none": "There is nothing to read yet. Begin with one question, and in a year you will see how far you have come.",
+    "toDiary": "The Matrix diary",
+    "toAloud": "Questions aloud",
+    "today": "Today",
+    "changed": "What is different now?",
+    "careDay": "The card you cared for: day {n}"
+  },
+  "NumberChart": {
+    "metaTitle": "The number chart on one page",
+    "metaDescription": "All your numbers, the sum step by step, what they say to each other and the number that comes with age.",
+    "title": "The number chart",
+    "lead": "A date and a name on one page: seven numbers, their conversations, work, money and tasks.",
+    "nameField": "First name and surname",
+    "go": "Work them out",
+    "yours": "Your numbers",
+    "addName": "Add your name",
+    "needName": "This part needs a name. We don't keep it or send it anywhere.",
+    "chapters": "Chapters",
+    "tab": {
+      "page": "All on one page",
+      "steps": "Step by step",
+      "talk": "What they tell each other",
+      "age": "The maturity number",
+      "tasks": "Tasks and master numbers",
+      "name": "The first letter",
+      "schools": "Pythagoras and the Chaldeans",
+      "work": "Work and money"
+    },
+    "maturity": "Maturity number",
+    "inName": "The numbers in your name",
+    "times": "{n, plural, =0 {missing} one {# time} other {# times}}",
+    "gone": "What is missing from it",
+    "hasTask": "Your numbers hold a task: {list}. You will find it in the chapter on tasks.",
+    "print": "Print the chart",
+    "stepsT": "The sum in front of you",
+    "stepsX": "You can check every number with a pencil. Digits are added until one is left.",
+    "how": {
+      "life": "Day, month and year reduced one by one, then added.",
+      "expression": "Every letter of the name and surname.",
+      "soul": "The vowels only.",
+      "mask": "The consonants only.",
+      "birthday": "The day of birth alone.",
+      "year": "Day and month of birth with the current year.",
+      "maturity": "The life path added to the expression."
+    },
+    "of": {
+      "d0": "day",
+      "d1": "month",
+      "d2": "year",
+      "m0": "life path",
+      "m1": "expression"
+    },
+    "stops": "{n} is a master number, so the sum stops here.",
+    "table": "Letters and their numbers according to Pythagoras. Accented letters count as the plain ones.",
+    "talkT": "What your numbers tell each other",
+    "talkX": "Some help each other without a word, others quarrel over the same chair.",
+    "bond": {
+      "friends": "they get on",
+      "same": "one voice",
+      "challenge": "they quarrel",
+      "neutral": "side by side"
+    },
+    "ageT": "The number that comes with age",
+    "ageX": "It begins to speak after thirty, and every year more clearly.",
+    "ageHow": "Life path {a} and expression {b} make {s} together. Hence {n}.",
+    "debtT": "Four tasks: 13, 14, 16, 19",
+    "debtX": "Old numerology called them debts. We read them as a precise task, without fear.",
+    "foundIn": "Found in: {where}",
+    "masterT": "Master numbers",
+    "masterX": "11, 22 and 33 are not reduced further. When are they true, and when do they act like plain ones?",
+    "master": {
+      "true": "When it is true",
+      "not": "When it acts like a plain one",
+      "day": "Day by day",
+      "sha": "Its shadow"
+    },
+    "nameT": "The first letter and the first vowel",
+    "nameX": "The first letter of your name says how you begin. The first vowel, what you do by instinct.",
+    "first": "The first letter",
+    "vow": "The first vowel",
+    "schoolsT": "The same name in two schools",
+    "schoolsX": "Pythagoras counted letters in the order of the alphabet, the Chaldeans by their sound. Sometimes they agree.",
+    "school": {
+      "p": "Pythagoras",
+      "h": "The Chaldeans"
+    },
+    "compound": "The Chaldeans also read the sum before it is reduced. Yours is {n}: {x}.",
+    "schoolsNote": "There is no nine in the Chaldean table: it was held sacred and given to no letter. It appears only as a result.",
+    "workT": "The number of work",
+    "workX": "The roles, the rhythm and the people you work best with. Read from: {from}.",
+    "work": {
+      "role": "Roles",
+      "pace": "Rhythm",
+      "group": "People"
+    },
+    "cashT": "Numbers and money",
+    "cashX": "Three numbers for three moments: when you spend, when you save and when you ask for more.",
+    "cash": {
+      "spend": "When you spend",
+      "save": "When you save",
+      "raise": "When you ask for a raise"
+    },
+    "cashNote": "This is a mirror of habits, not financial advice."
+  },
+  "NumberBaby": {
+    "metaTitle": "A name for a baby, in numbers",
+    "metaDescription": "A due date, the surname and up to five names side by side, each with its number.",
+    "title": "A name for the one on the way",
+    "lead": "Write the due date, the surname and the names you like. You will see how they sound in numbers.",
+    "due": "Due date",
+    "family": "Surname",
+    "name": "Name {n}",
+    "more": "Add a name",
+    "go": "Compare the names",
+    "bad": "We need the date and at least one name.",
+    "dayT": "The day: {day}",
+    "near": "Babies keep their own calendar. Choose another day:",
+    "namesT": "The names side by side",
+    "bond": {
+      "same": "one voice",
+      "friends": "they get on",
+      "challenge": "they pull two ways",
+      "neutral": "they keep out of each other's way"
+    },
+    "whole": "The whole name, {n}.",
+    "letter": "The first letter, {c}.",
+    "alone": "The first name alone, {n}.",
+    "print": "Print the comparison",
+    "here": "We don't keep the names or the date, and we send them nowhere."
+  },
+  "NumberFamily": {
+    "metaTitle": "The numbers of a family",
+    "metaDescription": "Who in the home shares a number, which one nobody has, and how each two get on.",
+    "title": "The numbers of a family",
+    "lead": "Up to six people under one roof. Who shares a number, and which one is missing at home?",
+    "you": "You",
+    "name": "Name",
+    "date": "Date of birth",
+    "add": "Add a person",
+    "remove": "Remove: {name}",
+    "bad": "Check the date of birth.",
+    "full": "Six people is the full table.",
+    "here": "Names and dates stay in this browser. They are the same people as in the Matrix of the family.",
+    "nineT": "Nine windows of the home",
+    "nineX": "Every number is a window. Touch the one you are curious about, above all a dark one.",
+    "have": "They share it: {who}",
+    "one": "One person has it: {who}",
+    "softly": "Softly, from the birthday: {who}",
+    "nobody": "Nobody at home has it",
+    "dots": "A full dot is the life path, an empty one the number of the birthday. Master numbers stand at the window they reduce to.",
+    "pairsT": "Two at the table",
+    "bond": {
+      "same": "one voice",
+      "friends": "they get on",
+      "challenge": "sparks fly",
+      "neutral": "they keep out of each other's way"
+    },
+    "alone": "Add one more person and the windows begin to light up."
+  },
+  "NumberDreams": {
+    "metaTitle": "A number from a dream",
+    "metaDescription": "Write the number you saw in a dream. What it says and what it has to do with your date.",
+    "title": "A number from a dream",
+    "lead": "The time on a clock, the number of a door, a price that makes no sense. Write it before it fades.",
+    "field": "Which number was it?",
+    "whereT": "Where was it?",
+    "form": {
+      "clock": "on a clock",
+      "door": "on a door",
+      "phone": "on a phone",
+      "money": "on a price or a banknote",
+      "date": "in a date",
+      "many": "that many things",
+      "said": "somebody said it"
+    },
+    "youT": "And you and this number?",
+    "noDate": "Give your date of birth and we will say whether it is one of yours.",
+    "again": "This number comes for the {n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} time. The first was on {day}.",
+    "noteT": "Keep the dream",
+    "notePh": "A few words: the place, the people, the feeling on waking…",
+    "keep": "Keep",
+    "update": "Save the changes",
+    "kept": "Kept.",
+    "diaryT": "Your numbers from dreams"
+  },
+  "ThreeTongues": {
+    "metaTitle": "Three languages of one person",
+    "metaDescription": "Numbers, the Destiny Matrix and the Arcana read the same date. See what all three say.",
+    "title": "Three languages of one person",
+    "lead": "The numbers, the Matrix and the Arcana read the same date, each in its own way. The best part is where they agree.",
+    "go": "Hear all three",
+    "num": "Numbers",
+    "mat": "Matrix",
+    "arc": "Arcana",
+    "allT": "What all three say",
+    "noneT": "Three voices, three subjects",
+    "noneX": "In your case no theme returns in all three. That is an answer too: you have several sides and none drowns out the rest.",
+    "twoT": "Where two of them agree",
+    "pair": {
+      "nm": "Numbers and Matrix",
+      "na": "Numbers and Arcana",
+      "ma": "Matrix and Arcana"
+    },
+    "ownT": "Each in its own words",
+    "numSub": "Life path {a}, birthday {b}",
+    "matSub": "At the centre: {a}",
+    "arcSub": "Life card: {a}. Soul card: {b}",
+    "arcOne": "Life and soul card: {a}",
+    "numGo": "The whole number chart",
+    "matGo": "The Matrix in depth",
+    "arcGo": "Your cards",
+    "mapT": "Who speaks of what",
+    "mapX": "The bigger the dot, the louder that language speaks of the theme. Three dots in one row mean they agree.",
+    "theme": "Theme",
+    "says": "speaks of it",
+    "silent": "silent",
+    "print": "Print the portrait",
+    "here": "Everything is worked out in your browser."
   }
 }
