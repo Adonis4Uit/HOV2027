@@ -131,11 +131,11 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
           <Reminders customer={id} t={(MORE_TEXT[locale] ?? MORE_TEXT.en!).rem} />
           <Card title={t.astro}>
             <dl className="space-y-2 text-sm">
-              <div className="flex justify-between gap-3"><dt className="text-black/50">Venus</dt><dd>{sign(p.venus_sign)}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-black/50">Sun</dt><dd>{sign(p.sun_sign)}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-black/50">Moon</dt><dd>{sign(p.moon_sign)}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-black/50">Asc.</dt><dd>{sign(p.ascendant_sign)}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-black/50">✦</dt><dd className="font-mono text-xs">{p.birth_date ?? "—"} {p.birth_time ? String(p.birth_time).slice(0, 5) : ""} {p.birth_city_name ?? ""}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{({ pl: "Wenus", en: "Venus", it: "Venere" } as Record<string, string>)[locale]}</dt><dd>{sign(p.venus_sign)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{({ pl: "Słońce", en: "Sun", it: "Sole" } as Record<string, string>)[locale]}</dt><dd>{sign(p.sun_sign)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{({ pl: "Księżyc", en: "Moon", it: "Luna" } as Record<string, string>)[locale]}</dt><dd>{sign(p.moon_sign)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{({ pl: "Ascendent", en: "Ascendant", it: "Ascendente" } as Record<string, string>)[locale]}</dt><dd>{sign(p.ascendant_sign)}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-black/50">{({ pl: "Urodziny", en: "Born", it: "Nascita" } as Record<string, string>)[locale]}</dt><dd className="font-mono text-xs">{p.birth_date ?? "—"} {p.birth_time ? String(p.birth_time).slice(0, 5) : ""} {p.birth_city_name ?? ""}</dd></div>
             </dl>
           </Card>
           {learn && <Card title={({ pl: "Napisz w trzech słowach", it: "Scrivi con tre parole" } as Record<string, string>)[locale] ?? "Write with three words"}><LearnReply source={`client-${id.slice(0, 8)}`} email={p.email ?? ""} name={(p.full_name ?? "").trim().split(" ")[0] ?? ""} lang={p.locale ?? "pl"} /></Card>}

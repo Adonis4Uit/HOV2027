@@ -53,7 +53,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
               ))}
             </ul>
             <dl className="mt-4 space-y-1 border-t border-black/5 pt-4 text-sm dark:border-white/10">
-              <div className="flex justify-between"><dt className="text-black/50 dark:text-white/50">Subtotal</dt><dd className="font-mono">{money(o.subtotal)}</dd></div>
+              <div className="flex justify-between"><dt className="text-black/50 dark:text-white/50">{W({ pl: "Suma rzeczy", en: "Subtotal", it: "Subtotale" })}</dt><dd className="font-mono">{money(o.subtotal)}</dd></div>
               <div className="flex justify-between"><dt className="text-black/50 dark:text-white/50">{d.orders.method}: {d.orders.methods[o.shipping_method as keyof typeof d.orders.methods] ?? o.shipping_method}</dt><dd className="font-mono">{money(o.shipping)}</dd></div>
               <div className="flex justify-between text-base font-medium"><dt>{d.common.total}</dt><dd className="font-mono">{money(o.total)}</dd></div>
               <p className="pt-2 text-xs text-black/50 dark:text-white/50">{d.orders.reference}: <span className="font-mono">HOV-{o.number}</span></p>
@@ -82,18 +82,21 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
             </Card>
           )}
           {o.notes && <Card title={d.orders.notes}><p className="text-sm whitespace-pre-line">{o.notes}</p></Card>}
+          {/* The answers have the wide column; status, tracking and notes come first on the right. */}
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+            {set.features.replyMemory !== false && <Card title={W({ pl: "Odpowiedz w trzech słowach", en: "Answer with three words", it: "Rispondi con tre parole" })}><LearnReply source={`order-${o.number}`} question={o.notes ?? ""} email={o.email} name={(a.name ?? "").trim().split(" ")[0] ?? ""} lang={(who as { locale?: string } | null)?.locale ?? "pl"} subject={`House of Venus · #${o.number}`} /></Card>}
+            <ReplyBox initial={normalizeReplies(rt?.value)} email={o.email} lang={(who as { locale?: string } | null)?.locale ?? "pl"} canEdit={role === "admin"} vars={{ name: (a.name ?? "").trim().split(" ")[0] ?? "", number: `#${o.number}`, total: money(o.total), tracking: o.tracking ?? "" }} />
+          </div>
         </div>
         <div className="h-fit space-y-4 xl:sticky xl:top-[calc(var(--admin-top,0px)+1.5rem)]">
-        {set.features.replyMemory !== false && <Card title={W({ pl: "Odpowiedz w trzech słowach", en: "Answer with three words", it: "Rispondi con tre parole" })}><LearnReply source={`order-${o.number}`} question={o.notes ?? ""} email={o.email} name={(a.name ?? "").trim().split(" ")[0] ?? ""} lang={(who as { locale?: string } | null)?.locale ?? "pl"} subject={`House of Venus · #${o.number}`} /></Card>}
-        <ReplyBox initial={normalizeReplies(rt?.value)} email={o.email} lang={(who as { locale?: string } | null)?.locale ?? "pl"} canEdit={role === "admin"} vars={{ name: (a.name ?? "").trim().split(" ")[0] ?? "", number: `#${o.number}`, total: money(o.total), tracking: o.tracking ?? "" }} />
+        <Card>
+          <OrderControls id={o.id} status={o.status} tracking={o.tracking ?? ""} notes={o.admin_notes ?? ""} d={{ setStatus: d.orders.setStatus, tracking: d.orders.tracking, adminNotes: d.orders.adminNotes, help: d.orders.statusHelp, save: d.common.save, saved: d.common.saved, status: d.status }} />
+        </Card>
         <Card title="PDF">
           <div className="flex flex-wrap gap-2">
             <OrderPdfButton lang={locale} o={pdfO} L={pdfL} className={pdfBtn} />
             <OrderPdfButton lang={locale} o={pdfO} L={{ ...pdfL, pdf: W({ pl: "List przewozowy (do paczki)", en: "Packing slip", it: "Distinta per il pacco" }), title: W({ pl: "List przewozowy", en: "Packing slip", it: "Distinta" }) }} extra={slip} file="packing-slip" className={pdfBtn} />
           </div>
-        </Card>
-        <Card>
-          <OrderControls id={o.id} status={o.status} tracking={o.tracking ?? ""} notes={o.admin_notes ?? ""} d={{ setStatus: d.orders.setStatus, tracking: d.orders.tracking, adminNotes: d.orders.adminNotes, help: d.orders.statusHelp, save: d.common.save, saved: d.common.saved, status: d.status }} />
         </Card>
         </div>
       </div>

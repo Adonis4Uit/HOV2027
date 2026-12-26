@@ -101,7 +101,7 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
         <div className="overflow-x-auto hov-noscrollbar">
           <table className="block w-full text-sm md:table md:min-w-[860px]">
             <thead className="hidden text-left md:table-header-group text-[11px] tracking-[0.12em] text-black/45 uppercase dark:text-white/45">
-              <tr><th className="w-10 pl-4"><input type="checkbox" aria-label="all" checked={allOn} onChange={() => setSel(allOn ? new Set() : new Set(list.map((u) => u.id)))} className="h-4 w-4 accent-[#B08D57]" /></th><th className="px-4 py-3 font-medium">User</th><th className="py-3 font-medium">{d.venus}</th><th className="py-3 font-medium">{d.orders}</th><th className="py-3 font-medium">{x.status}</th><th className="py-3 font-medium">{d.joined}</th><th className="px-4 py-3 text-right font-medium">Role</th></tr>
+              <tr><th className="w-10 pl-4"><input type="checkbox" aria-label="all" checked={allOn} onChange={() => setSel(allOn ? new Set() : new Set(list.map((u) => u.id)))} className="h-4 w-4 accent-[#B08D57]" /></th><th className="px-4 py-3 font-medium">{loc === "it" ? "Persona" : loc === "en" ? "Person" : "Osoba"}</th><th className="py-3 font-medium">{d.venus}</th><th className="py-3 font-medium">{d.orders}</th><th className="py-3 font-medium">{x.status}</th><th className="py-3 font-medium">{d.joined}</th><th className="px-4 py-3 text-right font-medium">{loc === "it" ? "Ruolo" : loc === "en" ? "Role" : "Rola"}</th></tr>
             </thead>
             <tbody className="block divide-y divide-black/5 md:table-row-group dark:divide-white/10">
               {list.map((u) => (

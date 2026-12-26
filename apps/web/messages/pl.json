@@ -539,7 +539,7 @@
       "lookLead": "Rzeczy z innych kategorii, które pasują do tej: ten sam znak Wenus albo ten sam żywioł.",
       "lookAll": "Dodaj cały look · {total}",
       "lookIn": "Look jest w torbie",
-      "lookAdded": "{n} rzeczy (look)",
+      "lookAdded": "{n, plural, one {# rzecz} few {# rzeczy} many {# rzeczy} other {# rzeczy}} (look)",
       "video": "Zobacz na wideo",
       "videoSubject": "Wideorozmowa: {title}",
       "videoBody": "Dzień dobry, chcę zobaczyć tę rzecz na żywo podczas krótkiej wideorozmowy.\n\nRzecz: {title}\n{url}\n\nPasuje mi (dzień i godzina): \nCo chcę zobaczyć z bliska: ",
@@ -560,7 +560,7 @@
     "sale": "Wyprzedaż",
     "forYou": "Dla twojej Wenus",
     "sortMine": "Najpierw moja Wenus",
-    "mineBanner": "{n} rzeczy rezonuje z twoją Wenus w znaku {sign}.",
+    "mineBanner": "{n, plural, one {# rzecz rezonuje} few {# rzeczy rezonują} many {# rzeczy rezonuje} other {# rzeczy rezonuje}} z twoją Wenus w znaku {sign}.",
     "mineShow": "Pokaż je najpierw",
     "mineCta": "Poznaj swoją Wenus, a sklep pokaże twoje rzeczy na początku.",
     "mineCtaBtn": "Oblicz moją Wenus",
@@ -1288,7 +1288,7 @@
         "auth_required": "Zaloguj się, aby użyć kodu."
       }
     },
-    "capsule": "Kapsuła znaku · {n} rzeczy z Wenus w znaku {sign}"
+    "capsule": "Kapsuła znaku · {n, plural, one {# rzecz} few {# rzeczy} many {# rzeczy} other {# rzeczy}} z Wenus w znaku {sign}"
   },
   "Readings": {
     "kinds": {
@@ -2648,8 +2648,8 @@
     "joinLead": "Wybierz nazwę i zdjęcie: Twoja strona Wenus jest gotowa w minutę.",
     "login": "Zaloguj się, aby wziąć udział",
     "rooms": "Pokoje",
-    "threads": "wątków",
-    "replies": "odpowiedzi",
+    "threads": "{n, plural, one {# wątek} few {# wątki} many {# wątków} other {# wątku}}",
+    "replies": "{n, plural, one {odpowiedź} other {odpowiedzi}}",
     "latest": "Najnowsze wątki",
     "members": "Członkowie",
     "newThread": "Napisz nowy post",
@@ -2769,7 +2769,7 @@
     "verified": "Potwierdzony zakup",
     "sample": "Przykład · widzi go tylko zespół",
     "avg": "{n} na 5",
-    "count": "{n} opinii",
+    "count": "{n, plural, one {# opinia} few {# opinie} many {# opinii} other {# opinii}}",
     "reply": "Odpowiedź House of Venus",
     "none": "Brak opinii: bądź pierwszą osobą.",
     "login": "Zaloguj się, aby dodać opinię",
@@ -3049,14 +3049,14 @@
     "title": "Planety zmieniają znak",
     "enters": "{body} wchodzi w znak {sign}",
     "today": "Dziś",
-    "inDays": "za {n} dni"
+    "inDays": "za {n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}"
   },
   "VenusNow": {
     "kicker": "Wenus teraz",
     "title": "Wenus {sign}",
     "through": "{n}% drogi przez znak",
     "retro": "retrogradacja",
-    "next": "Wchodzi w znak {sign} {date}, za {n} dni.",
+    "next": "Wchodzi w znak {sign} {date}, za {n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
     "open": "Jej garderoba",
     "mood": {
       "aries": "Nastrój tych tygodni: odważna czerwień, ostre ramiona, pierwsza w drzwiach.",
@@ -3404,7 +3404,7 @@
     "back": "Salon",
     "kicker": "Salon",
     "title": "Członkinie i członkowie",
-    "lead": "{n} osób pokazuje swoją stronę. Znajdź tych, którzy mają Twoją Wenus.",
+    "lead": "{n, plural, one {# osoba pokazuje} few {# osoby pokazują} many {# osób pokazuje} other {# osoby pokazuje}} swoją stronę. Znajdź tych, którzy mają Twoją Wenus.",
     "all": "Wszyscy",
     "none": "Nikt jeszcze nie ma tej Wenus.",
     "since": "Od {date}"
@@ -4162,7 +4162,7 @@
       "new": "Nowy paszport",
       "empty": "Jeszcze nie ma zapisanych paszportów.",
       "today": "dziś kończy {n}",
-      "inDays": "za {d} dni kończy {n}",
+      "inDays": "za {d, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} kończy {n}",
       "gift": "Wyślij paszport w prezencie",
       "guestTitle": "Paszporty bliskich osób",
       "guestText": "Zaloguj się, aby zapisywać paszporty i pamiętać o urodzinach.",
@@ -5866,7 +5866,7 @@
     "title": "Twoje dane",
     "lead": "Pobierz wszystko, co House of Venus przechowuje o tobie (profil, zamówienia, odczyty, zapisane mapy, wpisy w Salonie, powiadomienia i dane z tego urządzenia) w jednym pliku JSON.",
     "download": "Pobierz moje dane",
-    "downloaded": "Plik gotowy: {n} grup danych.",
+    "downloaded": "Plik gotowy: {n, plural, one {# grupa} few {# grupy} many {# grup} other {# grupy}} danych.",
     "askTitle": "Prośba dotycząca danych",
     "kind": {
       "question": "Pytanie",
@@ -5968,7 +5968,7 @@
     "bdayLead": "Z niebem dla nich na dziś: Księżyc w znaku {sign} na ich Wenus.",
     "today": "Dziś kończy {n}!",
     "tomorrow": "Jutro kończy {n}",
-    "inDays": "Za {d} dni · kończy {n}",
+    "inDays": "Za {d, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} · kończy {n}",
     "sendGift": "Wyślij paszport",
     "giftIdeas": "Pomysły na prezent",
     "giftKicker": "Paszport w prezencie",
@@ -8328,7 +8328,7 @@
     "title": "Zaćmienia, które zmieniają szafę",
     "lead": "Zaćmienia przychodzą parami, co około pół roku. Słoneczne otwierają nowy rozdział, księżycowe zamykają stary. Dodaj je do kalendarza: przypomnimy dzień wcześniej.",
     "today": "dziś",
-    "in": "za {n} dni",
+    "in": "za {n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
     "add": "Dodaj do kalendarza",
     "addAll": "Dodaj wszystkie do kalendarza",
     "note": "Plik .ics działa w Google, Apple i Outlook; przypomnienie dzień wcześniej.",
@@ -12239,7 +12239,7 @@
   "LearnCard": {
     "title": "Jedna karta dziennie",
     "count": "Znasz {n} z 78 kart",
-    "streak": "{n} dni z rzędu",
+    "streak": "{n, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} z rzędu",
     "today": "Karta na dziś",
     "done": "Na dziś gotowe. Jutro następna.",
     "know": "Zapamiętana",
@@ -13647,21 +13647,21 @@
     "why": {
       "venus": "Kolory pasują do Twojej Wenus w znaku {sign}.",
       "sky": "Dziś Wenus jest w znaku {sign}: jeden kolor stroju jest jej ukłonem.",
-      "rest": "{name} czeka od {n} dni.",
+      "rest": "{name} czeka od {n, plural, one {# dnia} other {# dni}}.",
       "never": "{name} nie była jeszcze noszona.",
       "calm": "Kolory są spokojne i zgodne ze sobą."
     },
     "last": "Ostatnio: {date}",
     "neverWorn": "Jeszcze nienoszone",
-    "times": "Noszone {n} razy",
+    "times": "Noszone {n, plural, one {# raz} few {# razy} many {# razy} other {# razy}}",
     "today": "Noszę dziś",
     "onDay": "Dodaj dzień",
     "sleeping": "Śpi od dawna",
-    "stats": "{n} ubrań · {worn} noszonych w tym miesiącu",
+    "stats": "{n, plural, one {# ubranie} few {# ubrania} many {# ubrań} other {# ubrania}} · {worn} noszonych w tym miesiącu",
     "careLead": "Liczymy, ile razy rzecz była noszona od ostatniej pielęgnacji. Metka ma zawsze pierwszeństwo.",
     "due": "Teraz potrzebuje uwagi",
     "fine": "Wszystko w porządku",
-    "since": "{n} razy od ostatniej pielęgnacji",
+    "since": "{n, plural, one {# raz} few {# razy} many {# razy} other {# razy}} od ostatniej pielęgnacji",
     "cared": "Zadbane",
     "nothing": "Żadne ubranie nie potrzebuje dziś pielęgnacji.",
     "care": {
@@ -14043,7 +14043,7 @@
     "accent": "jako akcent",
     "mineT": "Z Twojej szafy",
     "mineX": "{n} z {all} rzeczy pasuje do Twojej Wenus. Najlepsze są na początku.",
-    "mineNone": "Żadna z {n} rzeczy nie trafia jeszcze w kolory ani tkaniny Twojej Wenus. Zacznij od jednej: szala, koszuli, torebki.",
+    "mineNone": "{n, plural, one {Twoja rzecz nie trafia jeszcze} other {Żadna z # rzeczy nie trafia jeszcze}} w kolory ani tkaniny Twojej Wenus. Zacznij od jednej: szala, koszuli, torebki.",
     "mineEmpty": "Dodaj swoje ubrania: pokażemy, które już mówią językiem Twojej Wenus.",
     "mineGuest": "Zaloguj się i dodaj swoje ubrania: pokażemy, które pasują do Twojej Wenus.",
     "why": {
@@ -23114,7 +23114,12 @@
       "t": "Poczytaj dalej",
       "d": "Każda część karty ma w House of Venus własną stronę."
     },
-    "hintSky": "Godzina i miasto dodają Ascendent, domy i Medium Coeli. Bez nich czytamy planety w znakach."
+    "hintSky": "Godzina i miasto dodają Ascendent, domy i Medium Coeli. Bez nich czytamy planety w znakach.",
+    "below": {
+      "t": "Twój miesiąc teraz i następny",
+      "d": "Dwa najbliższe miesiące. Niżej na tej stronie czeka cały rok, z kartami i kalendarzem.",
+      "go": "Zobacz dwanaście miesięcy"
+    }
   },
   "Secrets": {
     "title": "Sekrety Wenus",

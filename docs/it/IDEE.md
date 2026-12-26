@@ -13,6 +13,127 @@
 32 pagina eventi e dirette con iscrizione · 39 accesso con impronta o viso.
 Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16 «cosa è cambiato»** (N46).
 
+## 100 idee del 26/12 (chieste alle 02:33): pannello, tarocchi, Matrice del Destino, numerologia
+Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Risposta del 26/12 alle 03:01:** 🟡 = approvate (51), da fare · ✅ = fatte · ❔ = indecise, non scartate (E10, E25, E32, E44, E54, E55). Dalla E58 in poi risponde più avanti: non iniziarle.
+
+**Pannello: lo studio delle letture**
+
+- 🟡 E1. ⭐ **Cabina di prova**: scegli stesa, carte, persona e lingua e vedi la lettura come la vede la cliente, senza consumare crediti.
+- 🟡 E2. ⭐ **Da dove viene questa frase**: in una lettura tocchi una frase e si apre il testo che l'ha scritta, pronto da correggere.
+- 🟡 E3. ⭐ **Buchi del cervello**: l'elenco di carte, numeri e arcani con testi mancanti, troppo corti o uguali fra loro.
+- 🟡 E4. **Frasi che si ripetono**: trova le letture in cui la stessa cliente legge due volte le stesse parole.
+- 🟡 E5. **Tre lingue affiancate**: la stessa lettura in polacco, inglese e italiano, una accanto all'altra.
+- 🟡 E6. **Disegna la stesa col dito**: metti i posti delle carte trascinandoli sul tavolo, con l'anteprima per il telefono.
+- 🟡 E7. **Calendario delle stese**: scegli quale stesa mettere in evidenza a ogni Luna, festa o stagione.
+- 🟡 E8. **Controllo dei mazzi**: carte mancanti, sfocate, di misura o colore diverso, con il pulsante per sostituirle.
+- 🟡 E9. ⭐ **Mazzo nuovo da un file ZIP**: carichi le immagini tutte insieme e il pannello riconosce le carte dal nome.
+- ❔ E10. **Dove smettono di leggere**: a che punto le persone lasciano una lettura, stanza per stanza.
+- 🟡 E11. **Classifica delle carte**: quali escono, quali vengono salvate e quali portano a un capo o a un report.
+- 🟡 E12. ⭐ **Due versioni dell'istruzione**: la stessa lettura IA con due istruzioni o due modelli, e scegli la migliore. — *Adonis: opzionale (interruttore).*
+- 🟡 E13. **Esempi buoni**: segni le letture IA riuscite e i modelli le usano come esempio di stile. — *Adonis: opzionale (interruttore).*
+- 🟡 E14. ⭐ **Domande delicate**: salute, lutto o paura ricevono una risposta gentile scritta da te, mai una previsione. — *Adonis: tre modelli già scritti da scegliere o un testo suo; se non c'è niente risponde l'IA con istruzioni delicate.*
+- 🟡 E15. **Listino unico delle letture**: gratis, livelli, crediti e sconti di tarocchi, numeri e Matrice in una sola tabella.
+- 🟡 E16. **Regala una lettura**: scegli una cliente o un gruppo e la lettura arriva nel suo account.
+- 🟡 E17. **Correggi il cervello in un foglio**: scarichi i testi per Excel, li correggi e prima di salvare vedi che cosa cambia. — *Adonis: non solo Excel: anche MD, TXT, Word, PDF e altri, tutti consultabili dal pannello, scaricabili, ripristinabili, esportabili, con copie di sicurezza.*
+- 🟡 E18. **Cinque frasi da approvare**: ogni settimana l'IA propone testi per riempire i buchi; tu dici sì o no. — *Adonis: ogni quanto: preimpostati 1/5/7/10/15/20/30 giorni oppure un intervallo scritto a mano, da 1 giorno a un mese.*
+
+**Pannello: il tavolo di chi legge**
+
+- 🟡 E19. ⭐ **Tavolo dell'astrologa**: carte, numeri, Matrice e cielo della cliente accanto al foglio bianco, mentre scrivi. — *Adonis: interattivo; la diretta si vede dopo.*
+- 🟡 E20. **Frasi pronte personali**: i tuoi pezzi preferiti, da inserire con due lettere, nelle tre lingue.
+- 🟡 E21. **Due minuti di voce**: registri un messaggio e lo alleghi alla lettura scritta. — *Adonis: registrare la voce sia da web sia da telefono.*
+- 🟡 E22. **Scheda prima della consulenza**: una pagina da stampare con l'essenziale della persona e le letture già fatte.
+
+**Pannello: ogni giorno**
+
+- 🟡 E23. ⭐ **Bozza e pubblica**: cambi testi, colori e immagini, li guardi sul sito solo tu e poi li pubblichi tutti insieme.
+- 🟡 E24. ⭐ **Guardiano dell'aspetto**: ogni settimana fotografa le pagine su computer e telefono e segnala quello che si è spostato o schiacciato. — *Adonis: lo fa GitHub una volta a settimana.*
+- ❔ E25. **Ricette**: un pulsante fa più cose insieme, per esempio «Luna nuova» accende banner, stesa e Lettera.
+- 🟡 E26. **Modalità vacanza**: un interruttore con le date cambia avviso, tempi di spedizione e risposte automatiche.
+- 🟡 E27. **Parole vietate**: la tua lista per ogni lingua, controllata in tutti i testi e nelle risposte IA.
+- 🟡 E28. **Testo troppo lungo**: mentre scrivi, avvisa se nel pulsante polacco, inglese o italiano non ci sta.
+- 🟡 E29. **I miei preferiti in alto**: fissi le cinque pagine del pannello che usi di più.
+- 🟡 E30. **Rapporto del mese in PDF**: vendite, letture, costi e tre consigli, pronto il primo del mese.
+- 🟡 E31. **Che cosa sta per scadere**: sconti, crediti, regali, banner e capi riservati su una sola linea del tempo.
+- ❔ E32. **Obiettivo del mese**: scegli un numero (vendite, letture o iscritte) e vedi quanto manca.
+
+**Tarocchi**
+
+- 🟡 E33. ⭐ **La carta che salta fuori**: mentre mescoli, a volte una carta cade dal mazzo e dice la sua. — *Adonis: «assolutamente sì».*
+- 🟡 E34. ⭐ **Chiarisci questa carta**: su una carta che non capisci ne peschi un'altra, e la lettura si completa. — *Adonis: studiarla bene; disattivabile, con la frequenza nelle opzioni.*
+- 🟡 E35. **Carta in fondo al mazzo**: alla fine giri l'ultima, l'energia nascosta sotto tutta la stesa. — *Adonis: studiarla bene; disattivabile, con la frequenza nelle opzioni.*
+- 🟡 E36. ⭐ **Mescola il mio mazzo vero**: hai le carte in mano, scegli quelle uscite e il sito ti fa la lettura.
+- 🟡 E37. **Fotografa la tua stesa**: scatti le carte sul tavolo e il sito le riconosce. — *Adonis: usa l'IA: spenta di partenza.*
+- 🟡 E38. **La Carta della vita e dell'anima**: le due carte della tua data di nascita, con la loro storia insieme.
+- 🟡 E39. **Il mio significatore**: scegli la carta che ti rappresenta e la ritrovi al centro delle stese. — *Adonis: a scelta dell'utente.*
+- 🟡 E40. **Dignità degli elementi**: quali carte vicine si aiutano o si spengono, con linee di luce tra loro.
+- 🟡 E41. ⭐ **Ventuno domande del Matto**: un viaggio negli Arcani, una domanda per carta, con le tue risposte in un libretto. — *Adonis: «fallo figo e bene».*
+- 🟡 E42. **Le carte e i pianeti**: ogni Arcano con il suo pianeta o segno, e quali sono «di casa» nel tuo cielo.
+- 🟡 E43. **La stesa della Luna piena**: che cosa lasciare, con un biglietto da stampare e buttare.
+- ❔ E44. **La stesa del compleanno**: una carta per l'anno finito, una per quello nuovo e una per il regalo.
+- 🟡 E45. **La stesa delle due strade nel tempo**: come sta ogni scelta fra un mese, sei mesi e un anno.
+- 🟡 E46. ⭐ **La stesa che cresce**: ogni risposta apre un posto nuovo sul tavolo, finché la domanda è chiara.
+- 🟡 E47. **Rileggi a distanza**: la stesa di tre mesi fa letta con quello che sai adesso, una accanto all'altra.
+- 🟡 E48. **La carta che ti insegue**: quando un Arcano esce tre volte in un mese, una lettura dedicata.
+- 🟡 E49. **Tre modi di leggere le rovesciate**: contrario, energia bloccata o solo dritte; scegli tu e la lettura cambia. — *Adonis: importante, fatto molto bene.*
+- 🟡 E50. **Simboli da toccare**: sulla carta grande tocchi cane, torre o fiume e scopri perché è lì. — *Adonis: alla perfezione, per tutte le carte e tutti i mazzi.*
+- 🟡 E51. **Tre scuole a confronto**: la stessa carta nella tradizione di Marsiglia, inglese e di Venere.
+- 🟡 E52. **La storia dei tarocchi**: dalle corti italiane del Quattrocento a oggi, una linea da scorrere. — *Adonis: nella Biblioteca dei tarocchi.*
+- 🟡 E53. ⭐ **Il dizionario delle situazioni**: trasloco, esame, gelosia, silenzio: quali carte ne parlano e che cosa consigliano.
+- ❔ E54. **Una carta a testa**: fino a sei persone attorno al tavolo, e che aria tira nel gruppo.
+- ❔ E55. **Inventa la tua stesa**: scrivi i posti e le domande, la salvi e la ritrovi tra le tue.
+- 🟡 E56. **Pulisci il mazzo**: un gesto di trenta secondi prima di leggere, con luce e suono spenti di partenza.
+- 🟡 E57. **Il quaderno di chi studia**: i tuoi significati accanto ai nostri, per le 78 carte, da stampare.
+- E58. **Allenati a leggere**: tre carte e una domanda finta, scrivi tu la lettura e poi la confronti con la nostra.
+
+**Matrice del Destino**
+
+- E59. ⭐ **Il racconto della tua Matrice**: le otto parti in una storia sola, da leggere in cinque minuti dall'inizio alla fine.
+- E60. ⭐ **Il cursore della vita**: trascini l'età da zero a ottant'anni e nel disegno si accende l'energia di quel momento.
+- E61. ⭐ **La Matrice di adesso**: l'energia della tua età, del mese e del giorno, tutte e tre insieme.
+- E62. **Soldi, amore e scopo, fino in fondo**: tre capitoli guidati sui punti che oggi hanno solo una scheda breve.
+- E63. **La Matrice del lavoro**: ruolo, ritmo e tipo di capo adatti ai tuoi arcani.
+- E64. **Arcani che litigano**: due punti che si contraddicono e come farli andare d'accordo.
+- E65. **Il nodo karmico**: la terna che si ripete nella tua Matrice e come si scioglie.
+- E66. **Doni del padre e della madre**: che cosa hai preso da ogni ramo e che cosa puoi restituire.
+- E67. **I chakra su una figura**: la tabella di oggi diventa un disegno elegante da toccare, senza consigli medici.
+- E68. **Più o meno**: per ogni arcano dieci segnali per capire se lo vivi nella luce o nell'ombra.
+- E69. ⭐ **Un arcano da curare**: scegli quello che pesa e ricevi ventidue giorni di piccoli passi.
+- E70. **La Matrice di una relazione nel tempo**: l'energia di due persone anno per anno, dal giorno in cui si sono incontrate.
+- E71. **Matrice della madre e del figlio**: che cosa vi insegnate, con parole gentili.
+- E72. **Matrice delle amiche**: chi porta che cosa nel gruppo, da mandare con un link.
+- E73. ⭐ **Chiedi alla tua Matrice**: scrivi una domanda e rispondono i tre punti giusti, senza bisogno dell'IA.
+- E74. **Arcani assenti, persone giuste**: quello che ti manca e chi, fra le date salvate, te lo porta.
+- E75. **La Matrice di una data**: matrimonio, contratto o viaggio, che energia avrà quel giorno.
+- E76. **Le Matrici famose**: attrici, stiliste e artiste con date verificate, da confrontare con la tua.
+- E77. **La Matrice un anno dopo**: rileggi le risposte che avevi scritto e vedi che cosa è cambiato.
+- E78. **Domande a voce alta**: ventidue domande della tua Matrice, una al giorno, da registrare o scrivere.
+- E79. **Matrice da stampare e colorare**: il tuo disegno in linee sottili, con la leggenda degli arcani.
+- E80. **Quiz sulla tua Matrice**: dieci domande sui tuoi arcani, per impararla davvero.
+
+**Numerologia**
+
+- E81. ⭐ **La tua carta dei numeri in una pagina**: tutti i tuoi numeri in un disegno solo, da stampare.
+- E82. ⭐ **Che cosa si dicono i tuoi numeri**: dove vanno d'accordo, dove litigano e chi comanda.
+- E83. ⭐ **Calcolo passo dopo passo**: ogni numero mostra i suoi conti, con le lettere e le cifre che si sommano.
+- E84. **Numero della maturità**: la forza che arriva verso i quarant'anni.
+- E85. **Numeri del debito karmico**: 13, 14, 16 e 19, senza paure e con un compito preciso.
+- E86. **I numeri maestri 11, 22 e 33**: quando sono veri, quando no e come si vivono ogni giorno.
+- E87. **Il ponte tra i tuoi numeri**: come avvicinare quello che sei a quello che mostri.
+- E88. **Le lettere che passano**: quale lettera del tuo nome guida quest'anno e fino a quando.
+- E89. **La prima lettera e la prima vocale**: come cominci le cose e come reagisci d'istinto.
+- E90. **Il bilancio dei nove anni**: scrivi com'è andato ogni anno del ciclo e guardi il disegno intero.
+- E91. **I giorni nel tuo calendario**: l'energia di ogni giorno da stampare o da mettere nel telefono.
+- E92. ⭐ **Un nome per chi nasce**: cognome e data prevista, e fino a cinque nomi a confronto.
+- E93. **Tre giorni forti**: ogni lunedì i giorni migliori della settimana per i tuoi numeri, con il perché.
+- E94. **I numeri della famiglia**: chi porta lo stesso numero e quale manca a tutti.
+- E95. **Il numero del lavoro**: ruoli, ritmo e tipo di gruppo adatti ai tuoi numeri.
+- E96. **Numeri e soldi**: come spendi, risparmi e chiedi un aumento.
+- E97. **I numeri nei sogni**: ne scrivi uno e lo colleghi alla tua data.
+- E98. **Pitagora e Caldei**: lo stesso nome con i due sistemi, uno accanto all'altro.
+- E99. **Il numero di una frase**: scrivi un motto o un'intenzione e scopri che energia porta.
+- E100. ⭐ **Tre lingue della stessa persona**: numeri, Matrice e Arcani della tua data in un ritratto solo, con quello che dicono tutti e tre.
+
 ## 60 idee nuove del 25/12 (chieste alle 16:12): sito, HOV APP, opzioni, pannello, utente, generale
 Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Risposta di Adonis il 25/12 alle 16:28: 🟡 = approvata, da fare; ❔ = indecisa, non iniziarla.**
 
@@ -37,12 +158,12 @@ Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Rispo
 - ✅ D16. **Sposarsi con la propria Venere**: abito, fiori, data e palette per ogni segno.
 
 **Astrologia**
-- 🟡 D17. ⭐ **Il tema in una pagina sola**: tutto il tuo cielo spiegato in dieci righe, prima dei dettagli.
+- ✅ D17. ⭐ **Il tema in una pagina sola**: tutto il tuo cielo spiegato in dieci righe, prima dei dettagli.
 - ✅ D18. **Gli ascendenti uno per uno**: dodici pagine su come ti vedono gli altri e che cosa indossi per primo.
 - ✅ D19. ⭐ **Tutte le combinazioni**: Sole, Luna e Ascendente insieme, un ritratto per ogni incrocio.
 - ❔ D20. **Il cielo dei primi cento giorni**: per un lavoro, un amore o una casa nuova, le date che contano.
-- 🟡 D21. **Pianeti retrogradi alla nascita**: che cosa vuol dire averli nel tema.
-- 🟡 D22. **Le stelle fisse**: Sirio, Regolo, Spica e le altre, e quali toccano il tuo tema.
+- ✅ D21. **Pianeti retrogradi alla nascita**: che cosa vuol dire averli nel tema.
+- ✅ D22. **Le stelle fisse**: Sirio, Regolo, Spica e le altre, e quali toccano il tuo tema.
 - ✅ D23. **Ore planetarie**: quale pianeta governa quest'ora nella tua città, e per che cosa usarla.
 - ❔ D24. **Quiz «riconosci il segno»**: dieci frasi vere, indovini chi le direbbe.
 
@@ -87,7 +208,7 @@ Numeri di QUESTA lista, preceduti da **D**. ⭐ = consigliate da Claude. **Rispo
 **Generale**
 - ❔ D55. ⭐ **Benvenuta su misura**: tre domande alla prima visita e la home si dispone per te.
 - ❔ D56. **Glossario che si apre nel testo**: tocchi una parola difficile e la spieghiamo lì, senza cambiare pagina.
-- ✅ D57. **Il manifesto della casa**: perché vintage e Venere stanno insieme, in una pagina bella da mandare. (spiegata il 25/12 alle 16:30)
+- ✅ D57. **Il manifesto di House of Venus**: perché vintage e Venere stanno insieme, in una pagina bella da mandare. (spiegata il 25/12 alle 16:30)
 - ❔ D58. **Programma ambasciatrici**: un link tuo, e quando un'amica compra ricevete un pensiero tutte e due.
 - ❔ D59. **Le stagioni del sito**: atmosfera leggermente diversa per primavera, estate, autunno e inverno, da accendere.
 - ✅ D60. ⭐ **Cerca con una frase**: «vestito verde per una cena, taglia 38» e trovi capi, guide e carte insieme.

@@ -49,7 +49,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
   const pro = await sectionOn("matrixPro");
   const tn = await getTranslations("PageNav");
   const f = (await getSettings("matrix")).features;
-  const uiNum = await getUiMedia(), set = await getSettings("matrix"), room = set.readingRooms.matrix, coutureOn = pageOn("/matrix/couture", f, set.placeOff), classic = room.classic.on ? { cfg: room.classic, other: coutureOn && room.couture.on, gates: set.appPlans.gates } : undefined;
+  const uiNum = await getUiMedia(), set = await getSettings("matrix"), room = set.readingRooms.matrix, coutureOn = pageOn("/matrix/couture", f, set.placeOff), classic = room.classic.on ? { cfg: room.classic, other: coutureOn && room.couture.on, gates: set.appPlans.gates, below: f.twelveMonths !== false ? "#months" : undefined } : undefined;
   const questions = f.matrixDiary !== false;
   const chapters = ([["calc", true], ["pro", pro], ["lesson", f.matrixLesson !== false], ["questions", questions], ["year", true], ["months", f.twelveMonths !== false], ["love", f.loveYear !== false], ["pair", true], ["kind", f.kindMatrix !== false], ["tree", f.matrixTree !== false], ["shadow", f.shadowCard !== false], ["poster", f.matrixPoster !== false], ["energies", await sectionOn("energies")], ["lines", true]] as [string, boolean][]).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (

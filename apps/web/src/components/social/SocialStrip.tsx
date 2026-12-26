@@ -26,7 +26,7 @@ export function SocialStrip({ network, posts, handle, url, labels, feed }: { net
           <SocialIcon network={network} className="h-4 w-4" /> {labels.open} ↗
         </a>
       </div>
-      <ul className="hov-noscrollbar flex snap-x gap-3 overflow-x-auto px-7 pt-4 pb-8 md:gap-4 md:px-10">
+      <ul className="hov-noscrollbar flex snap-x gap-3 scroll-px-7 overflow-x-auto px-7 pt-4 pb-8 md:scroll-px-10 md:gap-4 md:px-10">
         {posts.map((p, i) => (
           <li key={p.id} className={`${tall ? "w-36 sm:w-44 md:w-52" : "w-44 sm:w-52 md:w-60"} shrink-0 snap-start`} style={{ animation: `hov-card .6s ${Math.min(i, 8) * 60}ms both` }}>
             <button type="button" onClick={() => setOpen(i)} className={`group relative block w-full overflow-hidden rounded-2xl bg-[#0C0B0D] text-left shadow-[0_18px_40px_-24px_rgba(0,0,0,.7)] ${tall ? "aspect-[9/16]" : "aspect-[4/5]"}`}>

@@ -48,9 +48,9 @@ export function CoupleNumbers() {
       <p className="text-[11px] tracking-[0.32em] text-muted uppercase">{t("kicker")}</p>
       <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3.2rem)] leading-[0.95]">{t("title")}</h2>
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{t("lead")}</p>
-      <div className="mt-7 inline-flex rounded-full border border-hairline p-1" role="tablist">
+      <div className="mt-7 flex w-full rounded-full border border-hairline p-1 sm:inline-flex sm:w-auto" role="tablist">
         {(["date", "names"] as const).map((k) => (
-          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("h-10 whitespace-nowrap rounded-full px-5 text-[12px] tracking-[0.14em] uppercase transition-colors", tab === k ? "bg-ink text-bg" : "text-muted hover:text-ink")}>
+          <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("min-h-11 flex-1 rounded-full px-3 py-1.5 text-[14px] leading-tight transition-colors sm:flex-none sm:px-6 sm:text-[15px] sm:whitespace-nowrap", tab === k ? "bg-ink text-bg" : "text-muted hover:text-ink")}>
             {t(`tab.${k}`)}
           </button>
         ))}

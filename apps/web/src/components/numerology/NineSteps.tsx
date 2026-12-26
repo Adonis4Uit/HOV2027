@@ -36,7 +36,7 @@ export function NineSteps() {
       <div className="overflow-hidden rounded-[22px] bg-[radial-gradient(80%_60%_at_50%_30%,#3a2149,#0C0912)] text-[#F6EBD2]">
         <div className="relative h-[430px] sm:h-[500px]">
           <StairsStage hues={HUE} mine={mine} picked={on} onPick={go} label={t("title")} />
-          <p className={cn("pointer-events-none absolute inset-x-0 top-4 text-center text-[14px] transition-opacity duration-700", touched ? "opacity-0" : "opacity-100")}><span className="rounded-full bg-black/45 px-4 py-2 backdrop-blur-sm">{t("tap")}</span></p>
+          <p className={cn("pointer-events-none absolute inset-x-0 top-4 text-center text-[14px] transition-opacity duration-700", touched ? "opacity-0" : "opacity-100")}><span className="mx-4 inline-block max-w-[calc(100%-2rem)] rounded-3xl bg-black/45 px-4 py-2 leading-snug text-balance backdrop-blur-sm">{t("tap")}</span></p>
         </div>
         <ol className="grid grid-cols-9 gap-1 px-3 sm:gap-2 sm:px-6">
           {HUE.map((c, i) => {

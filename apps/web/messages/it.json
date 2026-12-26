@@ -539,7 +539,7 @@
       "lookLead": "Capi di altre categorie che stanno bene con questo: stesso segno di Venere o stesso elemento.",
       "lookAll": "Aggiungi tutto il look · {total}",
       "lookIn": "Il look è nel carrello",
-      "lookAdded": "{n} capi (il look)",
+      "lookAdded": "{n, plural, one {# capo} other {# capi}} (il look)",
       "video": "Guardalo in video",
       "videoSubject": "Videochiamata: {title}",
       "videoBody": "Ciao, vorrei vedere questo capo dal vivo in una breve videochiamata.\n\nCapo: {title}\n{url}\n\nPer me vanno bene (giorno e ora): \nChe cosa voglio vedere da vicino: ",
@@ -560,7 +560,7 @@
     "sale": "Saldi",
     "forYou": "Per la tua Venere",
     "sortMine": "Prima la mia Venere",
-    "mineBanner": "{n} capi risuonano con la tua Venere in {sign}.",
+    "mineBanner": "{n, plural, one {# capo risuona} other {# capi risuonano}} con la tua Venere in {sign}.",
     "mineShow": "Mostrali per primi",
     "mineCta": "Scopri la tua Venere e lo shop metterà i tuoi capi per primi.",
     "mineCtaBtn": "Calcola la mia Venere",
@@ -1288,7 +1288,7 @@
         "auth_required": "Accedi per usare un codice."
       }
     },
-    "capsule": "Capsula del segno · {n} capi con Venere in {sign}"
+    "capsule": "Capsula del segno · {n, plural, one {# capo} other {# capi}} con Venere in {sign}"
   },
   "Readings": {
     "kinds": {
@@ -2648,8 +2648,8 @@
     "joinLead": "Scegli un nome e una foto: la tua pagina di Venere è pronta in un minuto.",
     "login": "Accedi per partecipare",
     "rooms": "Stanze",
-    "threads": "discussioni",
-    "replies": "risposte",
+    "threads": "{n, plural, one {# discussione} other {# discussioni}}",
+    "replies": "{n, plural, one {risposta} other {risposte}}",
     "latest": "Ultime discussioni",
     "members": "Membri",
     "newThread": "Scrivi un nuovo post",
@@ -2769,7 +2769,7 @@
     "verified": "Acquisto verificato",
     "sample": "Esempio · la vede solo il team",
     "avg": "{n} su 5",
-    "count": "{n} recensioni",
+    "count": "{n, plural, one {# recensione} other {# recensioni}}",
     "reply": "Risponde House of Venus",
     "none": "Ancora nessuna recensione: scrivi la prima.",
     "login": "Accedi per lasciare una recensione",
@@ -3049,14 +3049,14 @@
     "title": "I pianeti cambiano segno",
     "enters": "{body} entra in {sign}",
     "today": "Oggi",
-    "inDays": "tra {n} giorni"
+    "inDays": "tra {n, plural, one {# giorno} other {# giorni}}"
   },
   "VenusNow": {
     "kicker": "Venere ora",
     "title": "Venere {sign}",
     "through": "{n}% del segno",
     "retro": "retrograda",
-    "next": "Entra in {sign} il {date}, tra {n} giorni.",
+    "next": "Entra in {sign} il {date}, tra {n, plural, one {# giorno} other {# giorni}}.",
     "open": "Il suo guardaroba",
     "mood": {
       "aries": "Il tono di queste settimane: rosso deciso, spalle nette, la prima a varcare la porta.",
@@ -3404,7 +3404,7 @@
     "back": "Il Salotto",
     "kicker": "Il Salotto",
     "title": "I membri",
-    "lead": "{n} membri mostrano la loro pagina. Trova chi condivide la tua Venere.",
+    "lead": "{n, plural, one {# persona mostra} other {# membri mostrano}} la loro pagina. Trova chi condivide la tua Venere.",
     "all": "Tutti",
     "none": "Ancora nessun membro con questa Venere.",
     "since": "Dal {date}"
@@ -4162,7 +4162,7 @@
       "new": "Nuovo passaporto",
       "empty": "Ancora nessun passaporto salvato.",
       "today": "compie {n} anni oggi",
-      "inDays": "compie {n} anni tra {d} giorni",
+      "inDays": "compie {n, plural, one {# anno} other {# anni}} tra {d, plural, one {# giorno} other {# giorni}}",
       "gift": "Invia un passaporto in regalo",
       "guestTitle": "I passaporti delle persone che ami",
       "guestText": "Accedi per salvare i loro passaporti e ricordare i compleanni.",
@@ -5866,7 +5866,7 @@
     "title": "I tuoi dati",
     "lead": "Scarica tutto ciò che House of Venus conserva su di te (profilo, ordini, letture, carte salvate, post nel Salotto, notifiche e i dati di questo dispositivo) in un unico file JSON.",
     "download": "Scarica i miei dati",
-    "downloaded": "File pronto: {n} gruppi di dati.",
+    "downloaded": "File pronto: {n, plural, one {# gruppo} other {# gruppi}} di dati.",
     "askTitle": "Una richiesta sui tuoi dati",
     "kind": {
       "question": "Domanda",
@@ -5968,7 +5968,7 @@
     "bdayLead": "Con il loro cielo di oggi: la Luna in {sign} sulla loro Venere.",
     "today": "Oggi compie {n} anni!",
     "tomorrow": "Domani compie {n} anni",
-    "inDays": "Tra {d} giorni · compie {n} anni",
+    "inDays": "Tra {d, plural, one {# giorno} other {# giorni}} · compie {n, plural, one {# anno} other {# anni}}",
     "sendGift": "Invia il passaporto",
     "giftIdeas": "Idee regalo",
     "giftKicker": "Un passaporto in regalo",
@@ -6129,7 +6129,7 @@
     "video": {
       "button": "Video di auguri",
       "kicker": "Buon compleanno",
-      "happy": "{n} anni sotto le stelle!",
+      "happy": "{n, plural, one {# anno} other {# anni}} sotto le stelle!",
       "venus": "Venere in {sign}",
       "recording": "Registro il video… (7 secondi)",
       "ready": "Fatto! Invialo o salvalo.",
@@ -8328,7 +8328,7 @@
     "title": "Le eclissi che cambiano il guardaroba",
     "lead": "Le eclissi arrivano a coppie, circa ogni sei mesi. Quelle di Sole aprono un nuovo capitolo, quelle di Luna ne chiudono uno vecchio. Aggiungile al calendario: ti avvisa il giorno prima.",
     "today": "oggi",
-    "in": "tra {n} giorni",
+    "in": "tra {n, plural, one {# giorno} other {# giorni}}",
     "add": "Aggiungi al calendario",
     "addAll": "Aggiungile tutte al calendario",
     "note": "Il file .ics funziona con Google, Apple e Outlook; promemoria il giorno prima.",
@@ -12239,7 +12239,7 @@
   "LearnCard": {
     "title": "Una carta al giorno",
     "count": "Conosci {n} carte su 78",
-    "streak": "{n} giorni di fila",
+    "streak": "{n, plural, one {# giorno} other {# giorni}} di fila",
     "today": "La carta di oggi",
     "done": "Per oggi fatto. Domani la prossima.",
     "know": "L'ho imparata",
@@ -13647,21 +13647,21 @@
     "why": {
       "venus": "I colori vanno d'accordo con la tua Venere in {sign}.",
       "sky": "Oggi Venere è in {sign}: un colore dell'outfit è un omaggio a lei.",
-      "rest": "{name} aspetta da {n} giorni.",
+      "rest": "{name} aspetta da {n, plural, one {# giorno} other {# giorni}}.",
       "never": "{name}: mai indossato finora.",
       "calm": "I colori sono tranquilli e stanno bene insieme."
     },
     "last": "L'ultima volta: {date}",
     "neverWorn": "Mai indossato",
-    "times": "Indossato {n} volte",
+    "times": "Indossato {n, plural, one {# volta} other {# volte}}",
     "today": "Lo metto oggi",
     "onDay": "Aggiungi un giorno",
     "sleeping": "Fermo da tanto",
-    "stats": "{n} capi · {worn} indossati questo mese",
+    "stats": "{n, plural, one {# capo} other {# capi}} · {worn, plural, one {# indossato} other {# indossati}} questo mese",
     "careLead": "Contiamo quante volte un capo è stato indossato dall'ultima cura. L'etichetta viene sempre prima.",
     "due": "Adesso ha bisogno di te",
     "fine": "Tutto a posto",
-    "since": "{n} volte dall'ultima cura",
+    "since": "{n, plural, one {# volta} other {# volte}} dall'ultima cura",
     "cared": "Curato",
     "nothing": "Nessun capo ha bisogno di cure oggi.",
     "care": {
@@ -14043,7 +14043,7 @@
     "accent": "come accento",
     "mineT": "Dal tuo armadio",
     "mineX": "{n} capi su {all} vanno d'accordo con la tua Venere. I migliori sono i primi.",
-    "mineNone": "Nessuno dei tuoi {n} capi ha ancora i colori o i tessuti della tua Venere. Comincia da uno: una sciarpa, una camicia, una borsa.",
+    "mineNone": "{n, plural, one {Il tuo capo non ha ancora} other {Nessuno dei tuoi # capi ha ancora}} i colori o i tessuti della tua Venere. Comincia da uno: una sciarpa, una camicia, una borsa.",
     "mineEmpty": "Aggiungi i tuoi vestiti: ti mostriamo quali parlano già la lingua della tua Venere.",
     "mineGuest": "Entra e aggiungi i tuoi vestiti: ti mostriamo quali vanno d'accordo con la tua Venere.",
     "why": {
@@ -16553,7 +16553,7 @@
     "date": "Data di nascita",
     "time": "Ora, se la sai",
     "city": "Città",
-    "optional": "Ora e città servono solo per essere precise.",
+    "optional": "Con ora e città il calcolo è più esatto.",
     "change": "Cambia i dati",
     "busy": "Leggiamo il cielo…",
     "bad": "Scrivi una data dal 1920 a oggi.",
@@ -23114,7 +23114,12 @@
       "t": "Continua a leggere",
       "d": "Ogni parte della carta ha una pagina tutta sua su House of Venus."
     },
-    "hintSky": "Ora e città aggiungono l'Ascendente, le case e il Medio Cielo. Senza, leggiamo i pianeti nei segni."
+    "hintSky": "Ora e città aggiungono l'Ascendente, le case e il Medio Cielo. Senza, leggiamo i pianeti nei segni.",
+    "below": {
+      "t": "Il tuo mese adesso e il prossimo",
+      "d": "I due mesi più vicini. Più in basso in questa pagina ti aspetta l'anno intero, con carte e calendario.",
+      "go": "Vedi i dodici mesi"
+    }
   },
   "Secrets": {
     "title": "I segreti di Venere",
@@ -23373,9 +23378,9 @@
     "sides": "Da quale ramo arriva",
     "father": "Dal ramo del padre",
     "mother": "Dal ramo della madre",
-    "sideF": "Il ramo del padre torna di più nel resto della matrice: {n} volte contro {m}.",
-    "sideM": "Il ramo della madre torna di più nel resto della matrice: {n} volte contro {m}.",
-    "sideE": "I due rami pesano uguale: {n} volte ciascuno.",
+    "sideF": "Il ramo del padre torna di più nel resto della matrice: {n, plural, one {# volta} other {# volte}} contro {m}.",
+    "sideM": "Il ramo della madre torna di più nel resto della matrice: {n, plural, one {# volta} other {# volte}} contro {m}.",
+    "sideE": "I due rami pesano uguale: {n, plural, one {# volta} other {# volte}} ciascuno.",
     "all": "Tutti insieme",
     "houseCard": "La carta della vostra famiglia",
     "same": "Vi somigliate in questo",
@@ -23931,8 +23936,8 @@
     "wait": "Un momento…",
     "yes": "Sì, cancella",
     "no": "Annulla",
-    "sure": "Cancelliamo {n} elementi per sempre?",
-    "sureBin": "Cancelliamo {n} elementi? Restano nel cestino per trenta giorni, poi spariscono.",
+    "sure": "Cancelliamo {n, plural, one {# elemento} other {# elementi}} per sempre?",
+    "sureBin": "Cancelliamo {n, plural, one {# elemento} other {# elementi}}? {n, plural, one {Resta nel cestino per trenta giorni, poi sparisce.} other {Restano nel cestino per trenta giorni, poi spariscono.}}",
     "saved": "Il file è nella cartella dei download.",
     "gone": "Cancellato.",
     "goneBin": "Cancellato. Per trenta giorni lo ritrovi nel cestino.",

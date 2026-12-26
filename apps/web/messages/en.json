@@ -539,7 +539,7 @@
       "lookLead": "Pieces of other categories that go with this one: the same Venus sign or the same element.",
       "lookAll": "Add the whole look · {total}",
       "lookIn": "The look is in your bag",
-      "lookAdded": "{n} pieces (the look)",
+      "lookAdded": "{n, plural, one {# piece} other {# pieces}} (the look)",
       "video": "See it on video",
       "videoSubject": "Video call: {title}",
       "videoBody": "Hello, I would like to see this piece live in a short video call.\n\nPiece: {title}\n{url}\n\nGood times for me (day and hour): \nWhat I want to see up close: ",
@@ -560,7 +560,7 @@
     "sale": "Sale",
     "forYou": "For your Venus",
     "sortMine": "My Venus first",
-    "mineBanner": "{n} pieces resonate with your Venus in {sign}.",
+    "mineBanner": "{n, plural, one {# piece resonates} other {# pieces resonate}} with your Venus in {sign}.",
     "mineShow": "Show them first",
     "mineCta": "Find your Venus and the shop will put your pieces first.",
     "mineCtaBtn": "Calculate my Venus",
@@ -1288,7 +1288,7 @@
         "auth_required": "Sign in to use a code."
       }
     },
-    "capsule": "Sign capsule · {n} pieces with Venus in {sign}"
+    "capsule": "Sign capsule · {n, plural, one {# piece} other {# pieces}} with Venus in {sign}"
   },
   "Readings": {
     "kinds": {
@@ -2648,8 +2648,8 @@
     "joinLead": "Choose a name and a picture: your Venus page is ready in a minute.",
     "login": "Sign in to take part",
     "rooms": "Rooms",
-    "threads": "threads",
-    "replies": "replies",
+    "threads": "{n, plural, one {# thread} other {# threads}}",
+    "replies": "{n, plural, one {reply} other {replies}}",
     "latest": "Latest threads",
     "members": "Members",
     "newThread": "Write a new post",
@@ -2769,7 +2769,7 @@
     "verified": "Verified purchase",
     "sample": "Example · only the team sees it",
     "avg": "{n} out of 5",
-    "count": "{n} reviews",
+    "count": "{n, plural, one {# review} other {# reviews}}",
     "reply": "House of Venus replies",
     "none": "No reviews yet: be the first.",
     "login": "Sign in to leave a review",
@@ -3049,14 +3049,14 @@
     "title": "The planets change sign",
     "enters": "{body} enters {sign}",
     "today": "Today",
-    "inDays": "in {n} days"
+    "inDays": "in {n, plural, one {# day} other {# days}}"
   },
   "VenusNow": {
     "kicker": "Venus now",
     "title": "Venus {sign}",
     "through": "{n}% through the sign",
     "retro": "retrograde",
-    "next": "She enters {sign} on {date}, in {n} days.",
+    "next": "She enters {sign} on {date}, in {n, plural, one {# day} other {# days}}.",
     "open": "Her wardrobe",
     "mood": {
       "aries": "The mood of these weeks: bold red, sharp shoulders, the first one through the door.",
@@ -3404,7 +3404,7 @@
     "back": "The Salon",
     "kicker": "The Salon",
     "title": "The members",
-    "lead": "{n} members show their page. Find the ones who share your Venus.",
+    "lead": "{n, plural, one {# member shows their} other {# members show their}} page. Find the ones who share your Venus.",
     "all": "All",
     "none": "No member with this Venus yet.",
     "since": "Since {date}"
@@ -4162,7 +4162,7 @@
       "new": "New passport",
       "empty": "No saved passports yet.",
       "today": "turns {n} today",
-      "inDays": "turns {n} in {d} days",
+      "inDays": "turns {n} in {d, plural, one {# day} other {# days}}",
       "gift": "Send a passport as a gift",
       "guestTitle": "Passports of the people you love",
       "guestText": "Sign in to keep their passports and remember their birthdays.",
@@ -5866,7 +5866,7 @@
     "title": "Your data",
     "lead": "Download everything House of Venus keeps about you (profile, orders, readings, saved charts, Salon posts, notifications and what this device stores) in one JSON file.",
     "download": "Download my data",
-    "downloaded": "File ready: {n} groups of data.",
+    "downloaded": "File ready: {n, plural, one {# group} other {# groups}} of data.",
     "askTitle": "A request about your data",
     "kind": {
       "question": "Question",
@@ -5968,7 +5968,7 @@
     "bdayLead": "With their sky for today: the Moon in {sign} on their Venus.",
     "today": "Turns {n} today!",
     "tomorrow": "Turns {n} tomorrow",
-    "inDays": "In {d} days · turns {n}",
+    "inDays": "In {d, plural, one {# day} other {# days}} · turns {n}",
     "sendGift": "Send the passport",
     "giftIdeas": "Gift ideas",
     "giftKicker": "A passport as a gift",
@@ -6129,7 +6129,7 @@
     "video": {
       "button": "Birthday video",
       "kicker": "Happy birthday",
-      "happy": "{n} years under the stars!",
+      "happy": "{n, plural, one {# year} other {# years}} under the stars!",
       "venus": "Venus in {sign}",
       "recording": "Recording the video… (7 seconds)",
       "ready": "Done! Send it or save it.",
@@ -8328,7 +8328,7 @@
     "title": "Eclipses that change the wardrobe",
     "lead": "Eclipses come in pairs, about every six months. Solar ones open a new chapter, lunar ones close an old one. Add them to your calendar: you will be reminded the day before.",
     "today": "today",
-    "in": "in {n} days",
+    "in": "in {n, plural, one {# day} other {# days}}",
     "add": "Add to my calendar",
     "addAll": "Add them all to my calendar",
     "note": "The .ics file works in Google, Apple and Outlook; reminder the day before.",
@@ -12239,7 +12239,7 @@
   "LearnCard": {
     "title": "One card a day",
     "count": "You know {n} of 78 cards",
-    "streak": "{n} days in a row",
+    "streak": "{n, plural, one {# day} other {# days}} in a row",
     "today": "The card for today",
     "done": "Done for today. Another one tomorrow.",
     "know": "I've learned it",
@@ -13647,21 +13647,21 @@
     "why": {
       "venus": "The colours suit your Venus in {sign}.",
       "sky": "Today Venus is in {sign}: one colour of the outfit is a bow to her.",
-      "rest": "{name} has been waiting for {n} days.",
+      "rest": "{name} has been waiting for {n, plural, one {# day} other {# days}}.",
       "never": "{name}: not worn yet.",
       "calm": "The colours are calm and agree with each other."
     },
     "last": "Last worn: {date}",
     "neverWorn": "Not worn yet",
-    "times": "Worn {n} times",
+    "times": "Worn {n, plural, one {# time} other {# times}}",
     "today": "Wearing it today",
     "onDay": "Add a day",
     "sleeping": "Resting for a long time",
-    "stats": "{n} pieces · {worn} worn this month",
+    "stats": "{n, plural, one {# piece} other {# pieces}} · {worn} worn this month",
     "careLead": "We count how often a piece was worn since its last care. The label always comes first.",
     "due": "Needs attention now",
     "fine": "All is well",
-    "since": "{n} wears since the last care",
+    "since": "{n, plural, one {# wear} other {# wears}} since the last care",
     "cared": "Done",
     "nothing": "No piece needs care today.",
     "care": {
@@ -14043,7 +14043,7 @@
     "accent": "as an accent",
     "mineT": "From your wardrobe",
     "mineX": "{n} of {all} pieces agree with your Venus. The best come first.",
-    "mineNone": "None of your {n} pieces has the colours or the fabrics of your Venus yet. Start with one: a scarf, a shirt, a bag.",
+    "mineNone": "{n, plural, one {Your one piece does not have} other {None of your # pieces has}} the colours or the fabrics of your Venus yet. Start with one: a scarf, a shirt, a bag.",
     "mineEmpty": "Add your clothes: we will show which ones already speak the language of your Venus.",
     "mineGuest": "Sign in and add your clothes: we will show which ones agree with your Venus.",
     "why": {
@@ -23114,7 +23114,12 @@
       "t": "Read on",
       "d": "Each part of the chart has its own page on House of Venus."
     },
-    "hintSky": "The hour and the city add the Ascendant, the houses and the Midheaven. Without them we read the planets in the signs."
+    "hintSky": "The hour and the city add the Ascendant, the houses and the Midheaven. Without them we read the planets in the signs.",
+    "below": {
+      "t": "Your month now and the next one",
+      "d": "The two nearest months. The whole year waits further down this page, with cards and calendar.",
+      "go": "See the twelve months"
+    }
   },
   "Secrets": {
     "title": "The secrets of Venus",
@@ -23373,9 +23378,9 @@
     "sides": "Which branch it comes from",
     "father": "From the father's branch",
     "mother": "From the mother's branch",
-    "sideF": "The father's branch comes back more in the rest of the matrix: {n} times against {m}.",
-    "sideM": "The mother's branch comes back more in the rest of the matrix: {n} times against {m}.",
-    "sideE": "The two branches weigh the same: {n} times each.",
+    "sideF": "The father's branch comes back more in the rest of the matrix: {n, plural, one {# time} other {# times}} against {m}.",
+    "sideM": "The mother's branch comes back more in the rest of the matrix: {n, plural, one {# time} other {# times}} against {m}.",
+    "sideE": "The two branches weigh the same: {n, plural, one {once each} other {# times each}}.",
     "all": "All together",
     "houseCard": "The card of your family",
     "same": "You are alike in this",
@@ -23931,8 +23936,8 @@
     "wait": "One moment…",
     "yes": "Yes, delete",
     "no": "Cancel",
-    "sure": "Delete {n} items for good?",
-    "sureBin": "Delete {n} items? They stay in the basket for thirty days, then they are gone.",
+    "sure": "Delete {n, plural, one {# item} other {# items}} for good?",
+    "sureBin": "Delete {n, plural, one {# item? It stays in the basket for thirty days, then it is gone.} other {# items? They stay in the basket for thirty days, then they are gone.}}",
     "saved": "The file is in your downloads folder.",
     "gone": "Deleted.",
     "goneBin": "Deleted. For thirty days you will find it in the basket.",

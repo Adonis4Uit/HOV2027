@@ -42,7 +42,7 @@ export function LooksStrip({ looks, signs, archetypes, drag }: { looks: Record<S
             state.current.moved = false;
           }
         }}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-6 [scrollbar-width:none] select-none md:gap-6"
+        className="flex snap-x snap-mandatory gap-4 scroll-px-6 overflow-x-auto px-6 pb-6 [scrollbar-width:none] select-none md:gap-6"
       >
         {(Object.keys(looks) as Sign[]).map((s, i) => (
           <Link key={s} href={`/venus/${s}`} draggable={false} className="group relative aspect-[4/5] w-[68vw] shrink-0 snap-start overflow-hidden bg-[#0C0B0D] sm:w-[42vw] md:w-[26vw] lg:w-[21vw]">

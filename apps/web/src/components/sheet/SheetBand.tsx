@@ -25,7 +25,7 @@ const tone = (about: SheetAbout, couture: boolean) => (couture ? "bg-[#4a1735]" 
 const Swatches = ({ list, big }: { list: string[]; big?: boolean }) => <span aria-hidden className="flex flex-wrap gap-2">{list.map((c) => <span key={c} className={cn("rounded-full ring-1 ring-white/30", big ? "h-9 w-9" : "h-6 w-6")} style={{ background: c }} />)}</span>;
 
 /** A finished reading of numbers, Matrix (N67) or birth chart (N71), classic or Couture. The texts arrive already composed and translated from /api/sheet. */
-export function SheetBand({ about, couture = false, who, cfg, other, gates, app, fold, className }: { about: SheetAbout; couture?: boolean; who: SheetWho; cfg: SheetCfg; /** The other room is open. */ other: boolean; gates?: Record<string, Gate>; app?: boolean; /** Opens with the first two; the rest after a tap (a page that holds other things too). */ fold?: boolean; className?: string }) {
+export function SheetBand({ about, couture = false, who, cfg, other, gates, app, fold, below, className }: { about: SheetAbout; couture?: boolean; who: SheetWho; cfg: SheetCfg; /** The other room is open. */ other: boolean; gates?: Record<string, Gate>; app?: boolean; /** Opens with the first two; the rest after a tap (a page that holds other things too). */ fold?: boolean; /** The page shows the whole year further down, at this #anchor: here only the month of now and the next one. */ below?: string; className?: string }) {
   const t = useTranslations("SheetRoom"), locale = useLocale(), { media, emblems } = useSiteUi(), [s, setS] = useState<Sheet | null>(null), [bad, setBad] = useState(false), [again, setAgain] = useState(0), [at, setAt] = useState(0), [busy, setBusy] = useState(false), [shut, setShut] = useState(!!fold), refs = useRef<(HTMLElement | null)[]>([]);
   const sky = about === "sky", [chart, setChart] = useState<SkyChart | null>(null);
   // The sky needs the ephemeris: worked out here in the browser, a moment later than numbers and arcana.
@@ -98,7 +98,7 @@ export function SheetBand({ about, couture = false, who, cfg, other, gates, app,
       </div>
 
       {shut ? <button type="button" onClick={() => setShut(false)} className={cn(ROOM_BTN, "mt-10 max-sm:w-full")}>{t("whole")}</button> : <>
-      {sections.map((x) => <Part key={x.k} x={x} now={t("now")} />)}
+      {sections.map((x) => <Part key={x.k} x={x} now={t("now")} below={x.kind === "months" ? below : undefined} />)}
 
       <section className="mt-20 grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="min-w-0"><h2 className={H}>{t("most")}</h2><p className={cn(P, "mt-5")}>{s.most}</p>
@@ -122,9 +122,9 @@ export function SheetBand({ about, couture = false, who, cfg, other, gates, app,
   );
 }
 
-function Part({ x, now }: { x: SheetSection; now: string }) {
+function Part({ x: whole, now, below }: { x: SheetSection; now: string; below?: string }) {
   // On a phone the long lists open with what matters now; the rest is one tap away.
-  const t = useTranslations("SheetRoom"), [all, setAll] = useState(false), cur = Math.max(0, x.rows.findIndex((r) => r.now)), long = (x.kind === "line" || x.kind === "months") && x.rows.length > 3;
+  const t = useTranslations("SheetRoom"), x = below ? { ...whole, title: t("below.t"), lead: t("below.d"), rows: whole.rows.slice(0, 2) } : whole, [all, setAll] = useState(false), cur = Math.max(0, x.rows.findIndex((r) => r.now)), long = (x.kind === "line" || x.kind === "months") && x.rows.length > 3;
   const away = (i: number) => long && !all && !(x.kind === "line" ? i === cur || i === cur + 1 : i < 3) && "max-md:hidden";
   const chip = <span className="rounded-full bg-[#C9A46A] px-3 py-0.5 text-[14px] text-[#1A0A14]">{now}</span>;
   return (
@@ -135,6 +135,7 @@ function Part({ x, now }: { x: SheetSection; now: string }) {
       {x.kind === "rows" && <ul className="mt-7 grid gap-x-14 gap-y-6 md:grid-cols-2">{x.rows.map((r) => <li key={r.label}><p className="font-display text-[1.45rem] text-[#F0D9A4]">{r.label}</p><p className={cn(P, "mt-1")}>{r.text}</p></li>)}</ul>}
       {x.kind === "line" && <ol className="mt-8 grid gap-4 md:grid-cols-2">{x.rows.map((r, i) => <li key={r.label} aria-current={r.now || undefined} className={cn(away(i), "rounded-[22px] border p-5 sm:p-6", r.now ? "border-[#C9A46A] bg-white/8" : "border-white/18")}><p className="flex flex-wrap items-center gap-x-4 gap-y-2"><span className="font-display text-[2.3rem] leading-none text-[#F0D9A4]">{r.n}</span><span className="text-[17px]">{r.label}</span>{r.now && chip}</p>{r.swatch && <span className="mt-4 block"><Swatches list={r.swatch} /></span>}<p className="mt-3 text-[17px] leading-[1.65] text-white/90">{r.text}</p>{r.note && <p className="mt-2.5 text-[16px] leading-relaxed text-white/72">{r.note}</p>}</li>)}</ol>}
       {x.kind === "months" && <ol className="mt-7 grid gap-x-14 md:grid-cols-2">{x.rows.map((r, i) => <li key={r.label} className={cn(away(i), "grid grid-cols-[48px_minmax(0,1fr)] gap-x-4 border-t border-white/15 py-4")}><span className="font-display text-[1.9rem] leading-none text-[#F0D9A4]">{r.n}</span><div className="min-w-0"><p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[17px] first-letter:uppercase"><span className="first-letter:uppercase">{r.label}</span>{r.swatch && <Swatches list={r.swatch} />}{r.now && chip}</p><p className="mt-1 text-[16.5px] leading-relaxed text-white/82">{r.text}</p></div></li>)}</ol>}
+      {below && <a href={below} className={cn(ROOM_GHOST, "mt-6 w-full sm:w-auto")}>{t("below.go")}</a>}
       {long && !all && <button type="button" onClick={() => setAll(true)} className={cn(ROOM_GHOST, "mt-6 md:hidden")}>{t("wall.all", { n: x.rows.length })}</button>}
     </section>
   );

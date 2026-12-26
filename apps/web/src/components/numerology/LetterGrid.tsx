@@ -22,10 +22,10 @@ export function LetterGrid({ labels }: { labels: { kicker: string; title: string
         <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)] leading-[0.95]">{labels.title}</h2>
         <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{labels.lead}</p>
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder={labels.ph} className="mt-8 h-14 w-full border-b border-hairline bg-transparent font-display text-2xl focus:border-gold focus:outline-none" />
-        <div className="mt-6 grid grid-cols-3 gap-3">
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
           {out.map(([k, v]) => (
-            <div key={k} className="border border-hairline p-4 text-center">
-              <p className="text-[11px] tracking-[0.11em] text-muted uppercase">{k}</p>
+            <div key={k} className="min-w-0 border border-hairline px-1.5 py-4 text-center sm:p-4">
+              <p className="text-[13px] leading-tight text-muted sm:text-[15px]">{k}</p>
               <p key={v} className="mt-2 animate-[hov-pop_.4s_both] font-display text-4xl">{v ? reduce(v) : "—"}</p>
               {v > 9 && <p className="font-mono text-[11px] text-muted">{v}</p>}
             </div>

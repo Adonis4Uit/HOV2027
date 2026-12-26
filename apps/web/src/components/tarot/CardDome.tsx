@@ -96,7 +96,7 @@ export function CardDome({ app = false }: { app?: boolean }) {
         <div className="relative mt-6 h-[min(72svh,560px)] min-h-[420px]">
           <div ref={box} role="img" aria-label={t("title")} className="absolute inset-0" />
           {!ready && <p className="absolute inset-0 grid place-items-center text-[15px] text-white/70">{t("wait")}</p>}
-          {ready && !a && <p className="pointer-events-none absolute inset-x-0 bottom-5 text-center text-[14px]"><span className="rounded-full bg-black/45 px-4 py-2 backdrop-blur-sm">{t("hint")}</span></p>}
+          {ready && !a && <p className="pointer-events-none absolute inset-x-0 bottom-5 text-center text-[14px]"><span className="mx-4 inline-block max-w-[calc(100%-2rem)] rounded-3xl bg-black/45 px-4 py-2 leading-snug text-balance backdrop-blur-sm">{t("hint")}</span></p>}
         </div>
       )}
       {ready && !off && (

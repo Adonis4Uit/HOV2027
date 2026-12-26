@@ -3379,3 +3379,15 @@ why some numbers differ, where our calculation comes from, a check against that 
   - Shop (`ShopBrowser.tsx`): `setF` = a choice (goes to `[data-results]` if not well in sight), `setRaw` = a typed letter (stays). New tools that show a result: do the same.
   - `RailList.tsx` no rotation; `KeepColour.tsx` with words = one pill with the colour inside; `StainAid.tsx` opens on wine + denim.
 - **26/12, 00:25 — N81–N87 online** (commit `922f0f1`), checked live in Chrome at 1512 px: menu closes after a choice, shop search lands on the results, Back returns to the same place, colour pill, «Di nuovo in vetrina» hover, stains on red wine + denim, calculator box on the whole row, nine openings (all pictures answer 200). Phone width checked only on the local build. `NextPages` of the Journal sat inside `GuideCover` (shown in every guide): now once at the bottom. Next: first automatic links check Monday 28/12 at 02:20 (`hov-links`); N61 leftovers; N54 waits for the owner's accounts.
+
+### 26/12, 02:33 → · N88 (100 ideas) and N89 (leftovers)
+
+- **N88:** ideas E1–E100 at the top of `docs/it/IDEE.md`, about the dashboard, tarot, Matrix and numerology. At 03:01 the owner approved 51 of them (🟡 in `IDEE.md`, his comments next to each); E10, E25, E32, E44, E54, E55 are undecided and E58–E100 wait for a later answer.
+- **Side strips on the phone:** 20px were eaten because `snap-x` rested on the first card; `hov-x` now carries `scroll-padding-inline`. A strip with its own `px-*` needs the same `scroll-px-*`.
+- **N89, page check:** the other 112 pages of site and HOV APP, signed in, 390 px: no error, no page wider than the screen. (`/podcast` answers 404 on purpose: switched off.)
+- **Plurals:** real ICU plurals in pl/en/it where a number was glued to a fixed word («1 discussioni», «tra 1 giorni»): Salone, reviews, eclipses, passports, wardrobe, family Matrix, privacy, checkout capsule. `Salon.threads` holds the number inside; `Salon.replies` is only the word and needs `n`.
+- **/matrix:** the twelve months were shown twice. `SheetBand` has a prop `below` (anchor): with it only this month and the next are shown, with a link to the full list; the PDF keeps all twelve.
+- **Admin:** order page: status and tracking first on the right, answers in the wide column; «Subtotal», «User», «Role», «Sun», «Moon» now in the three languages.
+- **Printing, every page:** `globals.css` (`@media print`): cookie notice, floating buttons and bars stay out, and what waits for the scroll (`data-reveal`, `data-stagger`) is printed. `ManifestoPage.tsx` has its own print layout. Test: Playwright `page.pdf()`.
+- **Numerology on the phone:** hint over the nine steps (and over the card dome), choice «wedding day / your names», boxes of the letters table.
+- **Tests of the database jobs:** the first runs of `hov-joins`, `hov-check-a/b`, `hov-deep-clean`, `hov-changes-clean` are this night (03:29–04:14 UTC); `hov-monday` and `hov-links` on Monday 28/12.

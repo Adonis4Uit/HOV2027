@@ -98,7 +98,7 @@ export default async function Room({ params }: { params: Promise<{ locale: strin
           </span>
           <span className="relative flex shrink-0 flex-col items-center justify-center rounded-xl border border-hairline bg-bg/80 px-3 backdrop-blur">
             <span className="font-display text-2xl leading-none">{th.reply_count}</span>
-            <span className="text-[11px] tracking-[0.08em] text-muted uppercase">{t("replies")}</span>
+            <span className="text-[11px] tracking-[0.08em] text-muted uppercase">{t("replies", { n: th.reply_count })}</span>
           </span>
         </Link>
             ))}

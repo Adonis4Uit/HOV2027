@@ -22,7 +22,7 @@ import type { Gate } from "@/lib/app-access";
 import { sheetWho, type SheetCfg } from "@/lib/sheet";
 
 /** What the pages pass when the classic reading of the numbers or of the Matrix is on (N67): it takes the place of the locked cards. */
-export type SheetSlot = { cfg: SheetCfg; other: boolean; gates?: Record<string, Gate>; app?: boolean };
+export type SheetSlot = { cfg: SheetCfg; other: boolean; gates?: Record<string, Gate>; app?: boolean; /** Anchor of the twelve months further down the page. */ below?: string };
 
 export function NumerologyExperience({ signNames, sheet }: { signNames: Record<string, string>; sheet?: SheetSlot }) {
   const t = useTranslations("Numerology");

@@ -26,7 +26,7 @@ export function DeckChooser({ className }: { className?: string }) {
       <div className="rounded-[24px] border border-hairline bg-surface/60 px-5 py-7 text-center md:px-10 md:py-9">
         <h2 id="deck-choice" className="font-display text-[clamp(1.7rem,3.6vw,2.6rem)] leading-tight">{t("pickTitle")}</h2>
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted">{t(old ? "pickNote" : "noteHere")}{!old && <> <Link href="/account/settings#tarot" className="text-ink underline decoration-gold underline-offset-4">{t("everywhere")}</Link></>}</p>
-        <div role="radiogroup" aria-labelledby="deck-choice" className="hov-noscrollbar -mx-5 mt-6 flex snap-x items-start gap-4 overflow-x-auto px-5 pt-2 pb-2 md:mx-0 md:flex-wrap md:justify-center md:gap-7 md:px-0">
+        <div role="radiogroup" aria-labelledby="deck-choice" className="hov-noscrollbar -mx-5 mt-6 flex snap-x items-start gap-4 scroll-px-5 overflow-x-auto px-5 pt-2 pb-2 md:mx-0 md:flex-wrap md:justify-center md:gap-7 md:px-0">
           {decks.map((d) => {
             const on = deck?.slug === d.slug;
             return (
