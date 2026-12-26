@@ -1287,7 +1287,10 @@ html:has([data-app-skin="linen"]) { --hov-edge: #0C110B; }
 @keyframes hov-room-fly { from { translate: var(--fx) var(--fy); } to { translate: 0 0; } }
 .hov-room-fan { animation: hov-room-fan .5s var(--hov-ease) backwards; }
 @keyframes hov-room-fan { from { opacity: 0; transform: translateY(70px); } }
-@media (prefers-reduced-motion: reduce) { .hov-room-fly, .hov-room-fan { animation: none; } }
+.hov-room-jump { animation: hov-room-jump .95s cubic-bezier(.2,.75,.3,1.15) both; }
+@keyframes hov-room-jump { from { transform: translateY(46vh) rotate(-200deg) scale(.5); } 60% { transform: translateY(-34px) rotate(14deg) scale(1.05); } to { transform: none; } }
+@keyframes hov-ring { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hov-room-fly, .hov-room-fan, .hov-room-jump { animation: none; } }
 
 /* What depends on her own signs stays blank for the instant in which they are read: never the signs of an example first (N77). */
 html[data-knows] [data-sign-wait] { border-radius: 22px; background: color-mix(in srgb, currentColor 5%, transparent); animation: hov-wait 1.6s ease-in-out infinite alternate; }

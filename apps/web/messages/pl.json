@@ -22495,7 +22495,7 @@
       "love": "Miłość",
       "work": "Praca",
       "money": "Pieniądze",
-      "self": "Ja sama"
+      "self": "O mnie"
     },
     "deck": "Talia",
     "majorsOnly": "Tylko 22 Wielkie Arkana",
@@ -22631,7 +22631,95 @@
         "Jeśli odpowiedź boli, zapytaj jeszcze: czego mnie to uczy."
       ]
     },
-    "resume": "Wróć do rozpoczętego czytania: {s}"
+    "resume": "Wróć do rozpoczętego czytania: {s}",
+    "growAsk": {
+      "why": "Dlaczego?",
+      "hides": "Czego nie widać?",
+      "helps": "Co pomaga?",
+      "against": "Co przeszkadza?",
+      "who": "Jak widzi to druga osoba?",
+      "advice": "Co zrobić?",
+      "next": "Co dalej?"
+    },
+    "ways": {
+      "title": "Jak czytam kartę odwróconą",
+      "contrary": "Na opak",
+      "contraryText": "Karta pokazuje swoją trudną stronę albo przeciwieństwo tego, co mówi prosto.",
+      "inner": "Energia zatrzymana",
+      "innerText": "Znaczenie zostaje to samo, ale pracuje w Tobie: zablokowane, prywatne, jeszcze niewypowiedziane.",
+      "slow": "Ciszej",
+      "slowText": "Znaczenie przychodzi później albo w mniejszej mierze."
+    },
+    "me": {
+      "title": "Moja karta",
+      "text": "Postać, która Cię przedstawia. Wychodzi z talii i zostaje na stole: czytanie powie, które karty mówią właśnie o Tobie.",
+      "none": "Bez niej",
+      "sky": "Z mojego nieba: {c}",
+      "hand": "Wskażę kartę"
+    },
+    "own": {
+      "on": "Mam przy sobie prawdziwą talię",
+      "onText": "Tasujesz i ciągniesz u siebie, a tutaj wskazujesz karty, które wyszły.",
+      "find": "Szukaj karty",
+      "rev": "Wyszła odwrócona",
+      "all": "Wszystkie",
+      "major": "Arkana Wielkie",
+      "cups": "Kielichy",
+      "wands": "Buławy",
+      "pentacles": "Denary",
+      "swords": "Miecze",
+      "none": "Nie ma karty o tej nazwie.",
+      "pick": "Pociągnij ze swojej talii i wskaż tutaj kartę, która wyszła.",
+      "check": "Sprawdź karty na stole, potem czytaj.",
+      "undo": "Cofnij ostatnią"
+    },
+    "clean": {
+      "on": "Najpierw oczyszczam talię",
+      "onText": "Trzydzieści sekund, żeby odpuścić poprzednie pytanie.",
+      "dust": "Przesuń dłonią po kartach",
+      "dustText": "Światło idzie za palcem. Tam, gdzie przejdzie, znika kurz poprzedniego czytania.",
+      "knock": "Trzy puknięcia w talię",
+      "knockText": "Pukaj spokojnie. Po trzecim talia znów jest Twoja.",
+      "skip": "Pomiń"
+    },
+    "moon": {
+      "title": "Karteczka na Pełnię",
+      "text": "Karta «{c}» pokazuje, co odłożyć. Napisz to własnymi słowami, a potem podrzyj tutaj albo wydrukuj i naprawdę wyrzuć.",
+      "ph": "Tej nocy odpuszczam…",
+      "tear": "Podrzyj",
+      "print": "Wydrukuj karteczkę",
+      "done": "Gotowe. Nigdzie tego nie zapisaliśmy.",
+      "again": "Napisz następną",
+      "foot": "Przeczytaj na głos, podrzyj, wyrzuć."
+    },
+    "x": {
+      "leave": "Zostaw",
+      "jump": "Jedna karta wyskoczyła",
+      "jumpText": "Zdarza się: podczas tasowania któraś nie chce czekać.",
+      "jumpTurn": "Zobacz ją",
+      "jumpKept": "Odkładamy ją na bok i czytamy razem z pozostałymi.",
+      "goOn": "Tasuj dalej",
+      "clear": "Wyjaśnij tę kartę",
+      "clearTitle": "Jedna karta, żeby zrozumieć: {c}",
+      "clearText": "Pomyśl tylko o tym, co jest dla Ciebie niejasne, i weź jedną.",
+      "clearOf": "Żeby zrozumieć kartę {c}",
+      "explains": "Żeby lepiej zrozumieć",
+      "under": "Karta na spodzie talii",
+      "underText": "Do końca leżała pod wszystkimi. Odwróć ją, żeby usłyszeć, co jest pod Twoim pytaniem.",
+      "underTurn": "Odwróć ją",
+      "underOwn": "Zajrzyj na spód swojej talii i wskaż tutaj ostatnią kartę.",
+      "grow": "Co chcesz wiedzieć teraz?",
+      "growText": "Wybierz pytanie: na stole otwiera się nowe miejsce i ciągniesz kolejną kartę. Zatrzymaj się, gdy już wiesz.",
+      "growPick": "Weź kartę na to pytanie.",
+      "growFull": "Stół jest pełny",
+      "growFullText": "Siedem kart wystarczy. Przeczytaj je od początku do końca: opowiadają jedną historię.",
+      "names": "Dwie drogi",
+      "name1": "Na przykład: zostaję",
+      "name2": "Na przykład: wyjeżdżam",
+      "duo": "Dwie drogi obok siebie",
+      "help": "wspierają się",
+      "quench": "gaszą się"
+    }
   },
   "Levels": {
     "title": "Chcesz wejść głębiej?",

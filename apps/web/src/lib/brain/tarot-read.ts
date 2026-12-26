@@ -9,13 +9,15 @@ import { SUIT, SUITS, minorBase, minorClassic, minorImage, minorName, minorPatch
 import { ARCANUM_SKY, isHouse, withDeck } from "../decks";
 import { getOracle } from "../oracle";
 import { getSettings } from "../settings";
-import { planOf } from "../tarot-rooms";
-import type { Room, Topic } from "../spreads";
+import { planOf, type Way } from "../tarot-rooms";
+import { grown, type Room, type Topic } from "../spreads";
 import type { Lang } from "../tarot";
 import { createPublicClient } from "../supabase/public";
 import BASE from "./tarot-classic.json";
 import X from "./tarot-cross.json";
 import { PLACE, placeOf } from "./tarot-place";
+import REV from "./tarot-rev.json";
+import { CLEAR, DUO, EXTRA, type ExtraKind, ME, neighbours, TIE, type Tie, tieOf } from "./tarot-ties";
 
 type T = Record<Lang, string>;
 const cross = X as unknown as { pairs: Record<string, T>; element: Record<string, { name: T; dom: T; miss: T; time: T }>; mix: Record<string, T>; rank: Record<string, T>; court: Record<string, T>; courtMany: T; major: Record<string, T>; rev: Record<string, T>; tone: Record<string, T>; yes: Record<string, T>; fabric: Record<string, T> };
@@ -57,6 +59,11 @@ export function toneOf(n: number, rev: boolean) {
   const m = minorOf(n), v = m ? MINOR[m.suit]![m.rank - 1]! : MAJOR[n]!;
   return !rev ? v : v <= -0.5 ? 0.25 : v > 0 ? -0.35 * v - 0.1 : 0;
 }
+/** The three ways of a reversed card (E49): [turned inwards, in a lower voice] for each of the 78 cards. */
+const revWays = REV as unknown as Record<string, Record<Lang, [string, string]>>;
+export const revWay = (n: number, way: Way, l: Lang) => (way === "contrary" ? "" : revWays[String(n)]![l][way === "inner" ? 0 : 1]);
+/** The tone of a card in the chosen way: held inside it keeps most of its colour, in a low voice a little less. */
+export const toneWay = (n: number, rev: boolean, way: Way) => (!rev || way === "contrary" ? toneOf(n, rev) : toneOf(n, false) * (way === "inner" ? 0.6 : 0.45));
 const SIGN_EL: Record<string, string> = { aries: "fire", leo: "fire", sagittarius: "fire", taurus: "earth", virgo: "earth", capricorn: "earth", gemini: "air", libra: "air", aquarius: "air", cancer: "water", scorpio: "water", pisces: "water" };
 const PLANET_EL: Record<string, string> = { sun: "fire", mars: "fire", jupiter: "fire", moon: "water", venus: "earth", mercury: "air", saturn: "earth" };
 const elementOf = (n: number) => { const m = minorOf(n); if (m) return SUIT[m.suit].element as string; const s = ARCANUM_SKY[n]!; return s.element ?? (s.sign ? SIGN_EL[s.sign] : PLANET_EL[s.planet!])!; };
@@ -84,12 +91,16 @@ export type ReadCard = {
   n: number; rev: boolean; name: string; sub: string; mark: string; img: string; kw: string[]; pos: string; hint: string; x: number; y: number; r: number;
   /** The meaning for life, and for the chosen subject. */ text: string; on: string; tip: string; /** What the place adds to the card (classic room). */ here: string; /** One to three cards without a subject: love, work and money of the card. */ life: [string, string, string] | null;
   style: string; shadow: string; palette: string[]; fabric: string; element: string; tone: number; page: string;
+  /** What the neighbours do to it (E40). */ near: { k: "strong" | "weak"; text: string } | null;
 };
+/** A card beyond the spread. `of` = the place of the card it explains. */
+export type ExtraCard = ReadCard & { kind: ExtraKind; of: number | null; say: string };
 export type Reading = {
   room: Room; spread: { id: string; name: string }; topic: Topic; cards: ReadCard[]; open: string; answer: { kind: Asked; text: string } | null;
   crossings: { k: string; text: string }[]; pairs: { a: string; b: string; text: string }[]; synthesis: { n: number; name: string; img: string; text: string; page: string } | null;
   ally: number | null; obstacle: number | null; time: string; steps: string[]; tone: number;
   /** Sheets added by hand in the library about these cards. */ more?: { title: string; rows: { title: string; text: string }[] };
+  /** N88. */ ties: { a: number; b: number; k: Tie }[]; tiesText: string; extra: ExtraCard[]; me: { n: number; name: string; img: string; page: string; text: string } | null; duo: { rows: string[]; end: string } | null; way: Way;
   look: { words: string[]; palette: string[]; fabrics: string[]; sign: string | null; wear: string; avoid: string };
 };
 
@@ -107,8 +118,8 @@ const S = {
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 const uniq = <A,>(a: A[]) => [...new Set(a)];
 
-export async function readTarot(o: { room: Room; spread: string; topic: Topic; deck?: string; lang: Lang; q?: string; cards: { n: number; rev: boolean }[] }): Promise<Reading | null> {
-  const { tarotRooms } = await getSettings(), plan = planOf(tarotRooms, o.room, o.spread), l = o.lang;
+export async function readTarot(o: { room: Room; spread: string; topic: Topic; deck?: string; lang: Lang; q?: string; cards: { n: number; rev: boolean }[]; way?: Way; extra?: { n: number; rev: boolean; kind: ExtraKind; of?: number }[]; me?: number; names?: [string, string]; asks?: string[] }): Promise<Reading | null> {
+  const { tarotRooms } = await getSettings(), laid = planOf(tarotRooms, o.room, o.spread), plan = laid?.grow ? grown(laid, o.asks ?? []) : laid, l = o.lang, way: Way = tarotRooms[o.room].ways && o.way ? o.way : tarotRooms[o.room].way;
   if (!plan || o.cards.length !== plan.pos.length || o.cards.some((c) => !Number.isInteger(c.n) || c.n < 1 || c.n > 78) || uniq(o.cards.map((c) => c.n)).length !== o.cards.length) return null;
   const [oracle, mp, cp] = await Promise.all([getOracle(), minorPatches(), classicPatches()]);
   const deck = o.room === "couture" ? oracle.decks.find((d) => d.slug === "venus") : oracle.decks.find((d) => d.slug === o.deck) ?? oracle.decks[0];
@@ -123,13 +134,45 @@ export async function readTarot(o: { room: Room; spread: string; topic: Topic; d
     const a = majors.find((x) => x.n === n)!, other = a.title[l] !== a.name[l], main = couture || !house ? a.title[l] : a.name[l];
     return { name: main, sub: other ? (couture || !house ? a.name[l] : a.title[l]) : "", mark: a.mark ?? a.numeral, img: typeof a.image === "string" ? a.image : a.image.src, kw: a.keywords[l], style: a.style[l], shadow: a.shadow[l], palette: [...a.palette], page: `/tarot/${n}` };
   };
-  const said = new Set<string>();
-  const cards: ReadCard[] = o.cards.map((c, i) => {
-    const pos = plan.pos[i]!, m = classicWith(c.n, l, cp[String(c.n)]), k = c.rev ? 1 : 0, element = elementOf(c.n);
+  const said = new Set<string>(), seen = new Set(o.cards.map((c) => c.n));
+  const card = (c: { n: number; rev: boolean }, pos: { name: T; hint: T; x: number; y: number; r?: number }): ReadCard => {
+    const m = classicWith(c.n, l, cp[String(c.n)]), k = c.rev && way === "contrary" ? 1 : 0, element = elementOf(c.n);
     const on = topic === "love" ? m.love[k]! : topic === "work" ? m.work[k]! : topic === "money" ? m.money[k]! : topic === "self" ? m.self : "";
-    const v = toneOf(c.n, c.rev), way = couture ? null : PLACE[placeOf(pos.name.en, pos.hint.en)][v > 0.25 ? 0 : v < -0.2 ? 2 : 1]!, here = way ? (way.map((x) => x[l]).find((x) => !said.has(x)) ?? "") : ""; said.add(here);
-    return { here, life: !couture && topic === "general" && o.cards.length <= 3 ? [m.love[k]!, m.work[k]!, m.money[k]!] : null, n: c.n, rev: c.rev, ...face(c.n), pos: pos.name[l], hint: pos.hint[l], x: pos.x, y: pos.y, r: pos.r ?? 0, text: c.rev ? m.rev : m.up, on, tip: m.tip, fabric: cross.fabric[element]![l], element, tone: v };
+    const v = toneWay(c.n, c.rev, way), kin = couture ? null : PLACE[placeOf(pos.name.en, pos.hint.en)][v > 0.25 ? 0 : v < -0.2 ? 2 : 1]!, here = kin ? (kin.map((x) => x[l]).find((x) => !said.has(x)) ?? "") : ""; said.add(here);
+    return { here, life: !couture && topic === "general" && o.cards.length <= 3 ? [m.love[k]!, m.work[k]!, m.money[k]!] : null, n: c.n, rev: c.rev, ...face(c.n), pos: pos.name[l], hint: pos.hint[l], x: pos.x, y: pos.y, r: pos.r ?? 0, text: !c.rev ? m.up : way === "contrary" ? m.rev : `${m.up} ${revWay(c.n, way, l)}`, near: null, on, tip: m.tip, fabric: cross.fabric[element]![l], element, tone: v };
+  };
+  const named = (i: number, x: T): T => { const nm = plan.duo && i > 0 ? (o.names?.[i < 4 ? 0 : 1] ?? "").trim().slice(0, 40) : ""; if (!nm) return x; const f = (v: string) => `${nm}${v.slice(v.indexOf(":"))}`; return { pl: f(x.pl), en: f(x.en), it: f(x.it) }; };
+  const cards = o.cards.map((c, i) => { const p = plan.pos[i]!, r = card(c, p); return { ...r, pos: named(i, p.name)[l] }; });
+  // E40: who stands beside whom. The balance of the neighbours makes a voice louder or quieter; the lines are drawn by the browser.
+  const ties: Reading["ties"] = neighbours(plan.pos).map(([a, b]) => ({ a, b, k: tieOf(cards[a]!.element, cards[b]!.element) })).filter((x) => x.k !== "none");
+  if (tarotRooms[o.room].dignity) cards.forEach((c, i) => {
+    const on = ties.filter((x) => x.a === i || x.b === i), other = (x: { a: number; b: number }) => cards[x.a === i ? x.b : x.a]!.name, good = on.filter((x) => x.k !== "foe"), bad = on.filter((x) => x.k === "foe");
+    if (good.length > bad.length) c.near = { k: "strong", text: fill(TIE.strong[i % 3]![l], { a: good.map(other).join(", ") }) }; else if (bad.length > good.length) c.near = { k: "weak", text: fill(TIE.weak[i % 3]![l], { a: bad.map(other).join(", ") }) };
   });
+  const foes = ties.filter((x) => x.k === "foe").length, tiesText = !tarotRooms[o.room].dignity || !ties.length ? "" : TIE.sum[foes === 0 || ties.length - foes > foes * 2 ? "good" : foes > (ties.length - foes) * 2 ? "bad" : "both"][l];
+  const extra: ExtraCard[] = [];
+  for (const e of (o.extra ?? []).slice(0, 10)) {
+    if (!Number.isInteger(e.n) || e.n < 1 || e.n > 78 || seen.has(e.n)) continue;
+    const of = e.kind === "clear" ? cards[e.of ?? -1] : null; if (e.kind === "clear" && !of) continue;
+    seen.add(e.n);
+    const spot = e.kind === "clear" ? { name: { [l]: of!.pos } as T, hint: { [l]: of!.name } as T } : EXTRA[e.kind];
+    const c = card(e, { ...spot, name: { ...spot.name, en: spot.name.en ?? "" }, hint: { ...spot.hint, en: spot.hint.en ?? "" }, x: 0, y: 0 });
+    let say = "";
+    if (of) {
+      const pair = cross.pairs[[of.n, c.n].sort((x, y) => x - y).join("-")], both = of.element === c.element ? null : cross.mix[[of.element, c.element].sort().join("-")], d = c.tone - of.tone;
+      say = `${fill(CLEAR[d > 0.3 ? "up" : d < -0.3 ? "down" : "same"][l], { a: of.name, b: c.name })} ${couture ? "" : (pair ?? both)?.[l] ?? ""}`.trim();
+    } else { const x = EXTRA[e.kind as "jump" | "under"]; say = (c.tone > 0.3 ? x.bright : c.tone < -0.2 ? x.hard : x.mixed)[l]; }
+    extra.push({ ...c, here: "", kind: e.kind, of: e.kind === "clear" ? e.of! : null, say });
+  }
+  const mine = o.me && Number.isInteger(o.me) && o.me >= 1 && o.me <= 78 && !seen.has(o.me) ? o.me : 0, kin = mine ? cards.filter((c) => c.element === elementOf(mine)).map((c) => c.name) : [];
+  const me: Reading["me"] = mine ? (({ name, img, page }) => ({ n: mine, name, img, page, text: kin.length ? fill(ME.has[l], { a: kin.join(", ") }) : ME.no[l] }))(face(mine)) : null;
+  let duo: Reading["duo"] = null;
+  if (plan.duo) {
+    const nm = [0, 1].map((k) => { const x = cards[k * 3 + 1]!.pos; return x.slice(0, x.lastIndexOf(":")); }) as [string, string], a = [1, 2, 3].map((i) => cards[i]!.tone), b = [4, 5, 6].map((i) => cards[i]!.tone);
+    const rows = a.map((x, i) => `${DUO.at[i]![l]}: ${Math.abs(x - b[i]!) < 0.15 ? DUO.eq[l] : fill(DUO.a[l], { a: x > b[i]! ? nm[0] : nm[1] })}`), sa = a[0]! + a[1]! + a[2]! * 1.2, sb = b[0]! + b[1]! + b[2]! * 1.2;
+    const first = a[0]! - b[0]!, end = a[2]! - b[2]!;
+    duo = { rows, end: first * end < 0 && Math.abs(first) > 0.15 && Math.abs(end) > 0.15 ? fill(DUO.end.cross[l], { a: first > 0 ? nm[0] : nm[1], b: end > 0 ? nm[0] : nm[1] }) : Math.abs(sa - sb) < 0.35 ? DUO.end.even[l] : fill(DUO.end.clear[l], { a: sa > sb ? nm[0] : nm[1] }) };
+  }
   const n = cards.length, tone = cards.reduce((s, c) => s + c.tone, 0) / n, mood = tone > 0.3 ? "high" : tone < -0.12 ? "low" : "mid", last = cards[n - 1]!, first = cards[0]!;
   const crossings: Reading["crossings"] = [], add = (k: string, t?: T) => { if (t) crossings.push({ k, text: t[l] }); };
   const count: Record<string, number> = {}; for (const c of cards) count[c.element] = (count[c.element] ?? 0) + 1;
@@ -162,10 +205,20 @@ export async function readTarot(o: { room: Room; spread: string; topic: Topic; d
   }) };
   const sky = cards.map((c) => (c.n <= 22 ? ARCANUM_SKY[c.n]?.sign : SUIT[minorOf(c.n)!.suit].signs[0])).find(Boolean) ?? null;
   return {
-    room: o.room, spread: { id: plan.id, name: plan.name[l] }, topic, cards, tone,
+    room: o.room, spread: { id: plan.id, name: plan.name[l] }, topic, cards, tone, ties: tarotRooms[o.room].dignity ? ties : [], tiesText, extra, me, duo, way,
     open: `${n > 1 ? fill(S.open.many[l], { a: first.name, b: last.name }) : fill(S.open.one[l], { a: first.name })} ${couture ? "" : cross.tone[mood]![l]}`.trim(),
     answer, crossings: couture ? crossings.filter((c) => c.k === "element" || c.k === "mix") : crossings, pairs: couture ? [] : pairs, synthesis, ally, obstacle, time,
     steps: uniq([lead, last, first, ...cards].map((c) => c.tip)).slice(0, Math.min(3, n)),
     look: { words: uniq(cards.flatMap((c) => c.kw)).slice(0, 6), palette: uniq(cards.flatMap((c) => c.palette)).slice(0, 7), fabrics: uniq(order.map(([e]) => cross.fabric[e]![l])).slice(0, 2), sign: sky, wear: lead.style, avoid: (obstacle !== null ? cards[obstacle]! : last).shadow },
   };
+}
+
+/** The face of one card, before the reading: the card that jumped out of the deck is shown at once (E33), and the grid of «my own deck» needs the 78 faces (E36). */
+export async function tarotFaces(room: Room, deckSlug: string, l: Lang, only?: number): Promise<{ n: number; name: string; img: string }[]> {
+  const [oracle, mp] = await Promise.all([getOracle(), minorPatches()]), deck = room === "couture" ? oracle.decks.find((d) => d.slug === "venus") : oracle.decks.find((d) => d.slug === deckSlug) ?? oracle.decks[0], majors = withDeck(oracle.arcana, deck), full = !deck || ["venus", "rws"].includes(deck.slug);
+  return Array.from({ length: full ? 78 : 22 }, (_, i) => i + 1).filter((n) => !only || n === only).map((n) => {
+    const m = minorOf(n);
+    if (m) { const p = mp[minorSlug(m.suit, m.rank)]; return { n, name: p?.name?.[l]?.trim() || minorName(m.suit, m.rank)[l], img: deck?.slug === "rws" ? minorClassic(m.suit, m.rank, true) : p?.image || minorImage(m.suit, m.rank, true) }; }
+    const a = majors.find((x) => x.n === n)!; return { n, name: room === "couture" || !isHouse(deck) ? a.title[l] : a.name[l], img: typeof a.image === "string" ? a.image : a.image.src };
+  });
 }

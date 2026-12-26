@@ -15,17 +15,29 @@ export type RoomCfg = {
   /** «And for your style?» under the classic reading, «And for your life?» under the couture one. */ bridge: boolean;
   /** Parts of the finished reading. */ cross: boolean; pairs: boolean; synthesis: boolean; steps: boolean; time: boolean;
   /** Paid levels under the free reading (they also need the AI switched on). */ deep: boolean; deeper: boolean; talk: boolean;
+  /** 26/12 (N88). Cards beyond the spread: the one that jumps out while shuffling (chance in %), the ones asked to explain another, the last of the deck. */ jump: number; clarify: Freq; clarifyMax: number; under: Freq;
+  /** Light lines between neighbours that help or quench each other (elemental dignities). */ dignity: boolean;
+  /** The visitor chooses how a reversed card is read, and the way proposed first. */ ways: boolean; way: Way;
+  /** My significator; my own real deck; the deck cleaned before the reading; the spread photographed (AI, off until switched on). */ signif: boolean; ownDeck: boolean; clean: boolean; photo: boolean;
   /** Picture behind the door of the room (own upload), empty = the painted cloth. */ image: string;
 };
+/** How often an extra card is offered. «some» = only where it helps: a card that comes out reversed or unclear, a spread of five cards or more. */
+export type Freq = "never" | "some" | "always";
+export const FREQS: Freq[] = ["never", "some", "always"];
+/** Three ways of reading a reversed card (E49): the opposite, the energy held back inside, the same meaning in a lower voice. */
+export type Way = "contrary" | "inner" | "slow";
+export const WAYS: Way[] = ["contrary", "inner", "slow"];
 /** A spread invented in the dashboard: the cards lie in one of five shapes. */
 export type Shape = "row" | "two" | "cross" | "arch" | "circle";
 export const SHAPES: Shape[] = ["row", "two", "cross", "arch", "circle"];
 export type OwnSpread = { id: string; room: Room; group: SpreadGroup; shape: Shape; off?: boolean; name: T; when: T; pos: { name: T; hint: T }[] };
 export type TarotRooms = { classic: RoomCfg; couture: RoomCfg; spreads: Record<string, SpreadPatch>; own: OwnSpread[] };
 
-const BASE: RoomCfg = { on: true, reversed: 30, majorsOnly: true, shuffle: true, cut: true, sound: false, bridge: true, cross: true, pairs: true, synthesis: true, steps: true, time: true, deep: true, deeper: true, talk: true, image: "" };
+const BASE: RoomCfg = { on: true, reversed: 30, majorsOnly: true, shuffle: true, cut: true, sound: false, bridge: true, cross: true, pairs: true, synthesis: true, steps: true, time: true, deep: true, deeper: true, talk: true, jump: 12, clarify: "some", clarifyMax: 3, under: "some", dignity: true, ways: true, way: "contrary", signif: true, ownDeck: true, clean: true, photo: false, image: "" };
 export const ROOMS_DEFAULT: TarotRooms = { classic: { ...BASE }, couture: { ...BASE, reversed: 20 }, spreads: {}, own: [] };
-export const ROOM_KEYS = Object.keys(BASE).filter((k) => k !== "reversed" && k !== "image") as Exclude<keyof RoomCfg, "reversed" | "image">[];
+/** Every option that is a plain switch. */
+export type RoomSwitch = { [K in keyof RoomCfg]: RoomCfg[K] extends boolean ? K : never }[keyof RoomCfg];
+export const ROOM_KEYS = (Object.keys(BASE) as (keyof RoomCfg)[]).filter((k) => typeof BASE[k] === "boolean") as RoomSwitch[];
 
 const text = (v: unknown): T | undefined => {
   const o = (v ?? {}) as Record<string, unknown>, out: T = {};
@@ -37,6 +49,9 @@ export function normalizeRooms(v: unknown): TarotRooms {
   const room = (x: unknown, d: RoomCfg): RoomCfg => {
     const r = (x ?? {}) as Partial<RoomCfg>, out = { ...d }, n = Number(r.reversed);
     if (r.reversed !== undefined && Number.isFinite(n)) out.reversed = Math.min(60, Math.max(0, Math.round(n)));
+    const num = (x: unknown, a: number, b: number, d0: number) => { const y = Number(x); return x === undefined || x === null || !Number.isFinite(y) ? d0 : Math.min(b, Math.max(a, Math.round(y))); };
+    out.jump = num(r.jump, 0, 100, d.jump); out.clarifyMax = num(r.clarifyMax, 1, 6, d.clarifyMax);
+    if (FREQS.includes(r.clarify as Freq)) out.clarify = r.clarify!; if (FREQS.includes(r.under as Freq)) out.under = r.under!; if (WAYS.includes(r.way as Way)) out.way = r.way!;
     for (const k of ROOM_KEYS) if (typeof r[k] === "boolean") out[k] = r[k]!;
     if (typeof r.image === "string" && /^(https:\/\/|\/)[^\s"'<>]{3,400}$/.test(r.image)) out.image = r.image;
     return out;

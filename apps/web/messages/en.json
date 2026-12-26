@@ -22631,7 +22631,95 @@
         "If the answer hurts, ask one more thing: what is it teaching me?"
       ]
     },
-    "resume": "Go back to the reading you left: {s}"
+    "resume": "Go back to the reading you left: {s}",
+    "growAsk": {
+      "why": "Why?",
+      "hides": "What is hidden?",
+      "helps": "What helps?",
+      "against": "What is in the way?",
+      "who": "How does the other person see it?",
+      "advice": "What to do?",
+      "next": "What comes next?"
+    },
+    "ways": {
+      "title": "How I read a reversed card",
+      "contrary": "The opposite",
+      "contraryText": "The card shows its hard side, or the opposite of what it says upright.",
+      "inner": "Energy held back",
+      "innerText": "The meaning stays the same, but it works inside you: blocked, private, not yet spoken.",
+      "slow": "In a lower voice",
+      "slowText": "The meaning comes later, or in a smaller measure."
+    },
+    "me": {
+      "title": "My card",
+      "text": "A court card that stands for you. It leaves the deck and stays on the table: the reading tells you which cards speak about you.",
+      "none": "Without one",
+      "sky": "From my sky: {c}",
+      "hand": "I choose it"
+    },
+    "own": {
+      "on": "I have my own real deck here",
+      "onText": "You shuffle and draw at home, then point out here the cards that came up.",
+      "find": "Find a card",
+      "rev": "It came up reversed",
+      "all": "All",
+      "major": "Major Arcana",
+      "cups": "Cups",
+      "wands": "Wands",
+      "pentacles": "Pentacles",
+      "swords": "Swords",
+      "none": "No card with this name.",
+      "pick": "Draw from your deck and point out here the card that came up.",
+      "check": "Check the cards on the table, then read.",
+      "undo": "Remove the last"
+    },
+    "clean": {
+      "on": "First I clean the deck",
+      "onText": "Thirty seconds to let the previous question go.",
+      "dust": "Pass your hand over the cards",
+      "dustText": "A light follows your finger. Where it passes, the dust of the last reading goes.",
+      "knock": "Three knocks on the deck",
+      "knockText": "Knock slowly. At the third the deck is yours again.",
+      "skip": "Skip"
+    },
+    "moon": {
+      "title": "The note of the Full Moon",
+      "text": "The card «{c}» shows what to put down. Write it in your own words, then tear it up here, or print it and really throw it away.",
+      "ph": "Tonight I let go of…",
+      "tear": "Tear it up",
+      "print": "Print the note",
+      "done": "Done. We have not saved it anywhere.",
+      "again": "Write another",
+      "foot": "Read aloud, tear, throw away."
+    },
+    "x": {
+      "leave": "Never mind",
+      "jump": "A card jumped out",
+      "jumpText": "It happens: while you shuffle, one does not want to wait.",
+      "jumpTurn": "Look at it",
+      "jumpKept": "We keep it aside and read it with the others.",
+      "goOn": "Go on shuffling",
+      "clear": "Clarify this card",
+      "clearTitle": "One card to understand: {c}",
+      "clearText": "Think only of what is not clear to you, then take one.",
+      "clearOf": "To understand {c}",
+      "explains": "To understand it better",
+      "under": "The card at the bottom of the deck",
+      "underText": "It stayed under all the others to the end. Turn it to hear what lies beneath your question.",
+      "underTurn": "Turn it",
+      "underOwn": "Look at the last card of your deck and point it out here.",
+      "grow": "What do you want to know now?",
+      "growText": "Choose a question: a new place opens on the table and you draw another card. Stop when you have understood.",
+      "growPick": "Take a card for this question.",
+      "growFull": "The table is full",
+      "growFullText": "Seven cards are enough. Read them again from beginning to end: they tell one story.",
+      "names": "The two paths",
+      "name1": "For example: I stay",
+      "name2": "For example: I leave",
+      "duo": "The two paths side by side",
+      "help": "help each other",
+      "quench": "quench each other"
+    }
   },
   "Levels": {
     "title": "Do you want to go deeper?",

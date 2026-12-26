@@ -8,7 +8,7 @@ import { setSetting } from "@/lib/actions/admin";
 import { cn } from "@/lib/cn";
 import { GROUPS, SPREADS, type Room, type SpreadGroup } from "@/lib/spreads";
 import type { Lang } from "@/lib/tarot";
-import { ownSpread, patched, ROOMS_DEFAULT, SHAPES, type OwnSpread, type RoomCfg, type Shape, type SpreadPatch, type T as Txt, type TarotRooms } from "@/lib/tarot-rooms";
+import { ownSpread, patched, ROOMS_DEFAULT, SHAPES, FREQS, WAYS, type Freq, type OwnSpread, type RoomCfg, type RoomSwitch, type Way, type Shape, type SpreadPatch, type T as Txt, type TarotRooms } from "@/lib/tarot-rooms";
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
 import { OwnInput } from "./OwnInput";
@@ -29,7 +29,7 @@ const X = {
   back: l("Teksty House of Venus", "House of Venus texts", "Testi di House of Venus"), save: l("Zapisz", "Save", "Salva"), undo: l("Cofnij zmiany", "Undo the changes", "Annulla le modifiche"), reset: l("Domyślne opcje pokoju", "Default options of the room", "Opzioni predefinite della sala"), saved: l("Pokoje tarota zapisane", "Tarot rooms saved", "Sale dei tarocchi salvate"), changed: l("Zmiany niezapisane", "Changes not saved", "Modifiche non salvate"),
   empty: l("Tekst jest już w polu: popraw go i zapisz. Puste pole przywraca oryginał.", "The text is already in the field: correct it and save. An empty field brings the original back.", "Il testo è già nel campo: correggilo e salva. Un campo vuoto rimette l'originale."), need: l("Podaj nazwę choć w jednym języku.", "Give the name in at least one language.", "Scrivi il nome almeno in una lingua."), upload: l("Wgraj", "Upload", "Carica"), uploading: l("Wgrywam…", "Uploading…", "Carico…"),
 };
-const OPT: [Exclude<keyof RoomCfg, "reversed" | "image">, L3, L3][] = [
+const OPT: [RoomSwitch, L3, L3][] = [
   ["on", l("Pokój otwarty", "Room open", "Sala aperta"), l("Wyłączony: na stronie zostają karta dnia i małe narzędzia.", "Off: the page keeps the card of the day and the small tools.", "Spenta: sulla pagina restano la carta del giorno e gli strumenti piccoli.")],
   ["shuffle", l("Tasowanie palcem lub myszą", "Shuffling with finger or mouse", "Mescolare col dito o col mouse"), l("Wyłączone: karty są już potasowane.", "Off: the cards are already shuffled.", "Spento: le carte sono già mescolate.")],
   ["cut", l("Przełożenie talii na kupki", "Cutting the deck into piles", "Taglio del mazzo in mazzetti"), l("Klientka wybiera, od której kupki zacząć.", "The visitor chooses which pile to start from.", "Chi legge sceglie da quale mazzetto partire.")],
@@ -45,6 +45,27 @@ const OPT: [Exclude<keyof RoomCfg, "reversed" | "image">, L3, L3][] = [
   ["talk", l("Rozmowa z kartami (płatna za pytanie)", "Talk with the cards (paid per question)", "Parla con le carte (a pagamento per domanda)"), l("Pytania o ten rozkład, najwyżej 40 dziennie na osobę. Pod spodem jest napisane, że odpowiada system automatyczny: wymaga tego unijne prawo.", "Questions about this spread, at most 40 a day per person. A line says that an automatic system answers: EU law asks for it.", "Domande su questa stesa, al massimo 40 al giorno per persona. Una riga dice che risponde un sistema automatico: lo chiede la legge europea.")],
   ["bridge", l("Most do drugiego tarota", "Bridge to the other tarot", "Ponte verso l'altro tarocco"), l("«A dla Twojego stylu?» pod klasycznym, «A w życiu?» pod Couture.", "«And for your style?» under the classic one, «And in life?» under Couture.", "«E per il tuo stile?» sotto i classici, «E nella vita?» sotto il Couture.")],
 ];
+/** N88 (26/12): what the table can do beyond the spread. */
+const NEW: [RoomSwitch, L3, L3][] = [
+  ["dignity", l("Światło między kartami", "Light between the cards", "Linee di luce fra le carte"), l("Sąsiednie karty, które się wspierają albo gaszą według żywiołów, z jednym zdaniem przy każdej.", "Neighbours that help or quench each other by element, with one sentence under each card.", "Le carte vicine che si aiutano o si spengono secondo gli elementi, con una frase sotto ognuna.")],
+  ["signif", l("Moja karta (sygnifikator)", "My card (significator)", "La mia carta (significatore)"), l("Kto czyta, wybiera postać dworską albo bierze tę ze znaku Słońca.", "The visitor picks a court card, or takes the one of the Sun sign.", "Chi legge sceglie una figura di corte, o prende quella del proprio segno solare.")],
+  ["ownDeck", l("Mam przy sobie prawdziwą talię", "I have my own real deck", "Ho in mano il mio mazzo vero"), l("Karty wyciągnięte w domu wskazuje się na ekranie, a czytanie jest to samo.", "Cards drawn at home are pointed out on the screen; the reading is the same.", "Le carte pescate a casa si indicano sullo schermo; la lettura è la stessa.")],
+  ["clean", l("Oczyszczanie talii", "Cleaning the deck", "Pulire il mazzo"), l("Gest przed czytaniem: światło pod palcem i trzy puknięcia. Zaznacza go osoba, która czyta.", "A gesture before reading: a light under the finger and three knocks. The visitor ticks it.", "Un gesto prima di leggere: una luce sotto il dito e tre colpi. Lo spunta chi legge.")],
+  ["ways", l("Trzy sposoby czytania odwróconych", "Three ways to read reversed cards", "Tre modi di leggere le rovesciate"), l("Na opak, energia zatrzymana, ciszej. Wyłączone: zawsze sposób wybrany obok.", "The opposite, energy held back, a lower voice. Off: always the way chosen beside.", "Al contrario, energia trattenuta, voce più bassa. Spento: sempre il modo scelto qui accanto.")],
+];
+const FR: Record<Freq, L3> = { never: l("Nigdy", "Never", "Mai"), some: l("Czasem", "Sometimes", "A volte"), always: l("Zawsze", "Always", "Sempre") };
+const WY: Record<Way, L3> = { contrary: l("Na opak", "The opposite", "Al contrario"), inner: l("Energia zatrzymana", "Energy held back", "Energia trattenuta"), slow: l("Ciszej", "Lower voice", "Voce più bassa") };
+const XX = {
+  more: l("Karty poza rozkładem i nowe gesty", "Cards beyond the spread, and new gestures", "Carte oltre la stesa e gesti nuovi"),
+  jump: l("Szansa, że karta wyskoczy przy tasowaniu", "Chance of a card jumping out while shuffling", "Probabilità che una carta salti fuori mentre si mescola"), jumpHelp: l("0% = nigdy.", "0% = never.", "0% = mai."),
+  clarify: l("Wyjaśnij tę kartę", "Clarify this card", "Chiarisci questa carta"), clarifyHelp: l("Czasem = tylko przy kartach odwróconych, trudnych albo niejasnych.", "Sometimes = only for cards that come out reversed, hard or unclear.", "A volte = solo per le carte rovesciate, difficili o poco chiare."),
+  max: l("Najwięcej wyjaśnień w jednym czytaniu", "Most clarifications in one reading", "Massimo di chiarimenti in una lettura"),
+  under: l("Karta na spodzie talii", "Card at the bottom of the deck", "Carta in fondo al mazzo"), underHelp: l("Czasem = tylko w rozkładach od pięciu kart.", "Sometimes = only in spreads of five cards or more.", "A volte = solo nelle stese da cinque carte in su."),
+  way: l("Odwrócone: sposób proponowany na początku", "Reversed cards: the way proposed first", "Rovesciate: il modo proposto per primo"),
+};
+function Pick<K extends string>({ label, help, value, list, names, set, L }: { label: L3; help?: L3; value: K; list: readonly K[]; names: Record<K, L3>; set: (k: K) => void; L: Lang }) {
+  return <div role="group" aria-label={label[L]} className="border-b border-black/5 py-4 last:border-0 dark:border-white/10"><p className="text-[15px] font-medium">{label[L]}</p>{help && <p className="mt-0.5 text-[13px] leading-relaxed text-black/60 dark:text-white/60">{help[L]}</p>}<div className="mt-3 flex flex-wrap gap-2">{list.map((k) => <button key={k} type="button" aria-pressed={value === k} onClick={() => set(k)} className={cn("min-h-11 rounded-full border px-4 text-[14px]", value === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/15 dark:border-white/20")}>{names[k][L]}</button>)}</div></div>;
+}
 const G: Record<SpreadGroup, L3> = { base: l("Na każdą okazję", "For every occasion", "Per ogni occasione"), love: l("Miłość i więzi", "Love and bonds", "Amore e legami"), work: l("Praca i pieniądze", "Work and money", "Lavoro e soldi"), choice: l("Wybory", "Choices", "Scelte"), time: l("W czasie", "In time", "Nel tempo"), deep: l("Głębiej", "Deeper", "Per andare a fondo"), look: l("Twój styl", "Your style", "Il tuo stile"), occasion: l("Na okazję", "For an occasion", "Per un'occasione"), wardrobe: l("Cała szafa", "The whole wardrobe", "Tutto l'armadio") };
 const SH: Record<Shape, L3> = { row: l("Rząd", "Row", "Fila"), two: l("Dwa rzędy", "Two rows", "Due file"), cross: l("Krzyż", "Cross", "Croce"), arch: l("Łuk", "Arch", "Arco"), circle: l("Krąg", "Circle", "Cerchio") };
 
@@ -93,6 +114,17 @@ export function TarotRoomsEditor({ initial }: { initial: TarotRooms }) {
           <div>{OPT.slice(7).map(([k, a, b]) => <Switch key={k} on={cfg[k]} set={(x) => opt({ [k]: x })} label={a[L]} help={b[L]} />)}
             <label className="block pt-4"><span className="flex justify-between gap-4 text-[15px] font-medium"><span>{t("reversed")}</span><output>{cfg.reversed}%</output></span><input type="range" min={0} max={60} step={5} value={cfg.reversed} onChange={(e) => opt({ reversed: Number(e.target.value) })} className="mt-3 h-6 w-full accent-[#B08D57]" /></label>
             <Link href="/admin/hovapp?tab=access" className="mt-5 inline-block text-[14px] underline underline-offset-4">{t("prices")}</Link>
+          </div>
+        </div>
+        <h3 className="mt-8 border-t border-black/5 pt-6 font-display text-xl dark:border-white/10">{XX.more[L]}</h3>
+        <div className="mt-2 grid gap-x-10 lg:grid-cols-2">
+          <div>{NEW.map(([k, a, b]) => <Switch key={k} on={cfg[k]} set={(x) => opt({ [k]: x })} label={a[L]} help={b[L]} />)}
+            <Pick label={XX.way} value={cfg.way} list={WAYS} names={WY} set={(way) => opt({ way })} L={L} /></div>
+          <div>
+            <label className="block border-b border-black/5 py-4 dark:border-white/10"><span className="flex justify-between gap-4 text-[15px] font-medium"><span>{XX.jump[L]}</span><output>{cfg.jump}%</output></span><span className="mt-0.5 block text-[13px] text-black/60 dark:text-white/60">{XX.jumpHelp[L]}</span><input type="range" min={0} max={100} step={2} value={cfg.jump} onChange={(e) => opt({ jump: Number(e.target.value) })} className="mt-3 h-6 w-full accent-[#B08D57]" /></label>
+            <Pick label={XX.clarify} help={XX.clarifyHelp} value={cfg.clarify} list={FREQS} names={FR} set={(clarify) => opt({ clarify })} L={L} />
+            {cfg.clarify !== "never" && <label className="block border-b border-black/5 py-4 dark:border-white/10"><span className="flex justify-between gap-4 text-[15px] font-medium"><span>{XX.max[L]}</span><output>{cfg.clarifyMax}</output></span><input type="range" min={1} max={6} value={cfg.clarifyMax} onChange={(e) => opt({ clarifyMax: Number(e.target.value) })} className="mt-3 h-6 w-full accent-[#B08D57]" /></label>}
+            <Pick label={XX.under} help={XX.underHelp} value={cfg.under} list={FREQS} names={FR} set={(under) => opt({ under })} L={L} />
           </div>
         </div>
         <div className="mt-6 border-t border-black/5 pt-5 dark:border-white/10"><p className="mb-3 text-[15px] font-medium">{t("picture")}</p><div className="max-w-sm"><ImageUploader value={cfg.image ? [cfg.image] : []} onChange={(x) => opt({ image: x[0] ?? "" })} folder="tarot" max={1} labels={{ upload: t("upload"), uploading: t("uploading"), help: t("pictureHelp") }} /></div></div>

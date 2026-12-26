@@ -3391,3 +3391,5 @@ why some numbers differ, where our calculation comes from, a check against that 
 - **Printing, every page:** `globals.css` (`@media print`): cookie notice, floating buttons and bars stay out, and what waits for the scroll (`data-reveal`, `data-stagger`) is printed. `ManifestoPage.tsx` has its own print layout. Test: Playwright `page.pdf()`.
 - **Numerology on the phone:** hint over the nine steps (and over the card dome), choice «wedding day / your names», boxes of the letters table.
 - **Tests of the database jobs:** the first runs of `hov-joins`, `hov-check-a/b`, `hov-deep-clean`, `hov-changes-clean` are this night (03:29–04:14 UTC); `hov-monday` and `hov-links` on Monday 28/12.
+
+- 26/12 mattina, stanza dei tarocchi (E33–E36, E39, E40, E43, E45, E46, E49, E56): motore in lib/brain/tarot-read.ts + tarot-ties.ts + tarot-rev.json, API /api/tarot-read (GET = facce del mazzo), componenti in components/tarot-room (RoomExtras.tsx nuovo), opzioni in lib/tarot-rooms.ts e Admin › Astro › Stanze (salto in %, chiarire/fondo mai-a volte-sempre). Biglietto della Luna: lib/print-sheet.ts. Provato in locale a 390 e 1280, it e pl. Manca E37 (foto della stesa).

@@ -2,10 +2,14 @@
 import type { Reading } from "@/lib/brain/tarot-read";
 import { boundsOf, type Room, type SpreadPos, type Topic } from "@/lib/spreads";
 import { cn } from "@/lib/cn";
+import type { Way } from "@/lib/tarot-rooms";
 
 export type { Reading };
 export type Drawn = { n: number; rev: boolean };
-export type Step = "setup" | "shuffle" | "cut" | "draw" | "turn" | "read";
+/** A card beyond the spread (N88): jumped out, explains another, bottom of the deck. */
+export type Extra = Drawn & { kind: "jump" | "clear" | "under"; of?: number };
+export type Face = { n: number; name: string; img: string };
+export type Step = "setup" | "clean" | "own" | "shuffle" | "cut" | "draw" | "turn" | "read";
 
 /** Buttons of the room. */
 export const ROOM_BTN = "inline-flex min-h-13 items-center justify-center gap-3 rounded-full bg-[#C9A46A] px-7 text-center text-[16.5px] leading-tight text-[#1A0A14] transition-colors hover:bg-[#dcbb83] disabled:opacity-50";
@@ -16,7 +20,7 @@ export const chance = (max: number) => { const lim = Math.floor(4294967296 / max
 export function shuffle(a: number[]) { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = chance(i + 1); [o[i], o[j]] = [o[j]!, o[i]!]; } return o; }
 
 /** The reading under way, kept only in this tab (sessionStorage, gone when it closes): leave the room or go to sign in, and take it up where it was (D45). */
-export type Kept = { spread: string; topic: Topic; size: 22 | 78; rev: boolean; q: string; drawn: Drawn[]; back?: boolean };
+export type Kept = { spread: string; topic: Topic; size: 22 | 78; rev: boolean; q: string; drawn: Drawn[]; back?: boolean; way?: Way; me?: number; names?: [string, string]; own?: boolean; clean?: boolean; asks?: string[]; extra?: Extra[]; under?: Drawn | null };
 const KEY = (r: Room) => `hov.room.${r}`;
 export function kept(r: Room): Kept | null { try { const k = JSON.parse(sessionStorage.getItem(KEY(r)) ?? "null") as Kept | null; return k && typeof k.spread === "string" && Array.isArray(k.drawn) && k.drawn.length > 0 && k.drawn.every((c) => c.n >= 1 && c.n <= 78) ? k : null; } catch { return null; } }
 export function keep(r: Room, k: Kept | null) { try { if (k) sessionStorage.setItem(KEY(r), JSON.stringify(k)); else sessionStorage.removeItem(KEY(r)); } catch { /* storage closed */ } }

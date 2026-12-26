@@ -22495,7 +22495,7 @@
       "love": "Amore",
       "work": "Lavoro",
       "money": "Soldi",
-      "self": "Me stessa"
+      "self": "Su di me"
     },
     "deck": "Mazzo",
     "majorsOnly": "Solo i 22 Arcani Maggiori",
@@ -22631,7 +22631,95 @@
         "Se la risposta fa male, chiedi ancora: che cosa mi insegna?"
       ]
     },
-    "resume": "Riprendi la lettura che avevi lasciato: {s}"
+    "resume": "Riprendi la lettura che avevi lasciato: {s}",
+    "growAsk": {
+      "why": "Perché?",
+      "hides": "Che cosa non si vede?",
+      "helps": "Che cosa aiuta?",
+      "against": "Che cosa ostacola?",
+      "who": "Come lo vede l'altra persona?",
+      "advice": "Che cosa fare?",
+      "next": "Che cosa viene dopo?"
+    },
+    "ways": {
+      "title": "Come leggo una carta rovesciata",
+      "contrary": "Al contrario",
+      "contraryText": "La carta mostra il suo lato difficile, o l'opposto di quello che dice da dritta.",
+      "inner": "Energia trattenuta",
+      "innerText": "Il significato resta lo stesso, ma lavora dentro di te: bloccato, privato, non ancora detto.",
+      "slow": "A voce più bassa",
+      "slowText": "Il significato arriva più tardi o in misura più piccola."
+    },
+    "me": {
+      "title": "La mia carta",
+      "text": "Una figura che ti rappresenta. Esce dal mazzo e resta sul tavolo: la lettura ti dice quali carte parlano proprio di te.",
+      "none": "Senza",
+      "sky": "Dal mio cielo: {c}",
+      "hand": "La scelgo io"
+    },
+    "own": {
+      "on": "Ho in mano il mio mazzo vero",
+      "onText": "Mescoli e peschi a casa tua, poi indichi qui le carte uscite.",
+      "find": "Cerca una carta",
+      "rev": "È uscita rovesciata",
+      "all": "Tutte",
+      "major": "Arcani Maggiori",
+      "cups": "Coppe",
+      "wands": "Bastoni",
+      "pentacles": "Denari",
+      "swords": "Spade",
+      "none": "Nessuna carta con questo nome.",
+      "pick": "Pesca dal tuo mazzo e indica qui la carta uscita.",
+      "check": "Controlla le carte sul tavolo, poi leggi.",
+      "undo": "Togli l'ultima"
+    },
+    "clean": {
+      "on": "Prima pulisco il mazzo",
+      "onText": "Trenta secondi per lasciare andare la domanda di prima.",
+      "dust": "Passa la mano sulle carte",
+      "dustText": "Una luce segue il dito. Dove passa, la polvere della lettura precedente se ne va.",
+      "knock": "Tre colpi sul mazzo",
+      "knockText": "Bussa con calma. Al terzo il mazzo è di nuovo tuo.",
+      "skip": "Salta"
+    },
+    "moon": {
+      "title": "Il biglietto della Luna piena",
+      "text": "La carta «{c}» indica che cosa posare. Scrivilo con parole tue, poi strappalo qui, o stampalo e buttalo via davvero.",
+      "ph": "Questa notte lascio andare…",
+      "tear": "Strappa",
+      "print": "Stampa il biglietto",
+      "done": "Fatto. Non lo abbiamo salvato da nessuna parte.",
+      "again": "Scrivine un altro",
+      "foot": "Leggi ad alta voce, strappa, butta via."
+    },
+    "x": {
+      "leave": "Lascia stare",
+      "jump": "Una carta è saltata fuori",
+      "jumpText": "Succede: mentre mescoli, una non vuole aspettare.",
+      "jumpTurn": "Guardala",
+      "jumpKept": "La teniamo da parte e la leggiamo insieme alle altre.",
+      "goOn": "Continua a mescolare",
+      "clear": "Chiarisci questa carta",
+      "clearTitle": "Una carta per capire: {c}",
+      "clearText": "Pensa solo a quello che non ti è chiaro, poi prendine una.",
+      "clearOf": "Per capire {c}",
+      "explains": "Per capire meglio",
+      "under": "La carta in fondo al mazzo",
+      "underText": "È rimasta sotto tutte le altre fino alla fine. Girala per sentire che cosa c'è sotto la tua domanda.",
+      "underTurn": "Girala",
+      "underOwn": "Guarda l'ultima carta del tuo mazzo e indicala qui.",
+      "grow": "Che cosa vuoi sapere adesso?",
+      "growText": "Scegli una domanda: si apre un posto nuovo sul tavolo e peschi un'altra carta. Fermati quando hai capito.",
+      "growPick": "Prendi una carta per questa domanda.",
+      "growFull": "Il tavolo è pieno",
+      "growFullText": "Sette carte bastano. Rileggile dall'inizio alla fine: raccontano una storia sola.",
+      "names": "Le due strade",
+      "name1": "Per esempio: resto",
+      "name2": "Per esempio: parto",
+      "duo": "Le due strade a confronto",
+      "help": "si aiutano",
+      "quench": "si spengono"
+    }
   },
   "Levels": {
     "title": "Vuoi andare più a fondo?",

@@ -11,13 +11,15 @@ import type { Room, Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
 import type { RoomCfg } from "@/lib/tarot-rooms";
 import { type Drawn, type Reading, ROOM_BTN, ROOM_GHOST } from "./kit";
+import { CardBack } from "@/components/matrix/CardBack";
+import { GrowNext, MoonNote } from "./RoomExtras";
 import { Board } from "./RoomTable";
 
 const H = "font-display text-[clamp(1.8rem,4.4vw,2.7rem)] leading-[1.05] text-balance";
 const P = "text-[17.5px] leading-[1.7] text-[#F3E9DD]/90";
 
 /** The finished reading: the table stays beside the text, and the card being read lights up. */
-export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below }: { room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode }) {
+export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below, canClear, onClear, under, onUnder, asks, onAsk }: { /** One more card (N88): explain the i-th, turn the last of the deck, open a new place. */ canClear: (i: number) => boolean; onClear: (i: number) => void; under: boolean; onUnder: () => void; asks?: string[]; onAsk: (k: string) => void; room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode }) {
   const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(false), [busy, setBusy] = useState(false), n = r.cards.length;
   useEffect(() => {
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }, { rootMargin: "-35% 0px -50% 0px" });
@@ -25,11 +27,15 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
     return () => io.disconnect();
   }, [r]);
   const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  const jump = r.extra.find((e) => e.kind === "jump"), deep = r.extra.find((e) => e.kind === "under"), clearOf = (i: number) => r.extra.filter((e) => e.kind === "clear" && e.of === i), pic = (c: { img: string; rev?: boolean }, w: string, sizes: string) => <span className={cn("relative block shrink-0 self-start overflow-hidden rounded-[8px] bg-[#F3EEE6] shadow-[0_16px_34px_-18px_rgba(0,0,0,.85)]", w, c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt="" sizes={sizes} fit={contain ? "contain" : "cover"} /></span>;
   const swatches = (p: string[], big?: boolean) => <span className="flex flex-wrap gap-2">{p.map((c) => <span key={c} className={cn("rounded-full ring-1 ring-white/25", big ? "h-11 w-11" : "h-7 w-7")} style={{ background: c }} />)}</span>;
   const pdf = async () => {
     setBusy(true);
     const L: string[] = [r.open]; if (r.answer) L.push(r.answer.text);
     for (const c of r.cards) L.push(`## ${c.pos}: ${c.name}${c.rev ? ` (${t("reversed")})` : ""}`, couture ? c.style : `${c.text} ${c.here}`.trim(), ...(c.life ?? []).map((x, j) => `${t(`on.${(["love", "work", "money"] as const)[j]!}`)} ${x}`), ...(couture ? [`${t("shadow")}: ${c.shadow}`, c.fabric] : [c.on].filter(Boolean)), c.tip);
+    for (const e of r.extra) L.push(`## ${e.kind === "clear" ? t("x.clearOf", { c: r.cards[e.of!]!.name }) : e.pos}: ${e.name}${e.rev ? ` (${t("reversed")})` : ""}`, e.say, couture ? e.style : e.text);
+    if (r.me) L.push(`## ${t("me.title")}: ${r.me.name}`, r.me.text);
+    if (r.duo) L.push(`## ${t("x.duo")}`, ...r.duo.rows, r.duo.end);
     if (r.pairs.length || r.crossings.length) L.push(`## ${t("together")}`, ...r.pairs.map((p) => `${p.a} + ${p.b}: ${p.text}`), ...r.crossings.map((c) => c.text));
     if (r.synthesis) L.push(`## ${t("synthesis")}: ${r.synthesis.name}`, r.synthesis.text);
     if (r.more) L.push(`## ${r.more.title}`, ...r.more.rows.map((m) => `${m.title ? `${m.title}: ` : ""}${m.text}`));
@@ -46,16 +52,29 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
         <p className="mt-5 text-[19px] leading-relaxed text-white/90">{r.open}</p>
         {r.answer && <p className="mt-6 border-l-2 border-[#C9A46A] pl-5 font-display text-[clamp(1.4rem,3.6vw,1.9rem)] leading-snug">{r.answer.text}</p>}
       </header>
+      {(jump || r.me) && (
+        <div className={cn("mt-10 grid gap-8 border-y border-white/15 py-8 lg:gap-14", jump && r.me && "lg:grid-cols-2")}>
+          {jump && <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-5 sm:grid-cols-[116px_minmax(0,1fr)] sm:gap-7">{pic(jump, "w-full", "116px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{jump.pos}</p><h3 className="mt-1 font-display text-[1.7rem] leading-tight">{jump.name}{jump.rev && <>{" "}<span className="inline-block text-[0.62em] text-white/70">{t("reversed")}</span></>}</h3><p className="mt-3 text-[17px] leading-relaxed text-white/90">{jump.say}</p><p className="mt-2 text-[16.5px] leading-relaxed text-white/80 lg:max-w-3xl">{couture ? jump.style : jump.text}</p></div></div>}
+          {r.me && <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-5 sm:grid-cols-[116px_minmax(0,1fr)] sm:gap-7">{pic(r.me, "w-full", "116px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{t("me.title")}</p><h3 className="mt-1 font-display text-[1.7rem] leading-tight">{r.me.name}</h3><p className="mt-3 text-[17px] leading-relaxed text-white/90">{r.me.text}</p></div></div>}
+        </div>
+      )}
+      {r.duo && (
+        <section className="mt-10 rounded-[24px] bg-black/28 p-6 sm:p-9">
+          <h3 className="font-display text-[clamp(1.6rem,4vw,2.3rem)] leading-tight">{t("x.duo")}</h3>
+          <ul className="mt-5 grid gap-x-10 gap-y-3 sm:grid-cols-3">{r.duo.rows.map((x) => { const k = x.indexOf(":"); return <li key={x} className="border-t border-white/20 pt-3"><span className="block text-[16px] text-[#E3C98F]">{x.slice(0, k)}</span><span className="mt-1 block text-[17px] leading-snug first-letter:uppercase">{x.slice(k + 2)}</span></li>; })}</ul>
+          <p className="mt-6 max-w-3xl font-display text-[clamp(1.3rem,3.4vw,1.7rem)] leading-snug">{r.duo.end}</p>
+        </section>
+      )}
 
       <div className={cn("mt-12 grid gap-12 lg:gap-16", n > 1 && "lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]")}>
-        {n > 1 && <div className="lg:sticky lg:top-6 lg:self-start"><Board spread={spread} drawn={drawn} open={spread.pos.map(() => true)} reading={r} back={back} ratio={ratio} contain={contain} onTurn={go} active={at} max={150} className={cn("w-full", n > 7 ? "h-[clamp(400px,62vw,620px)]" : "h-[clamp(200px,46vw,460px)]")} /></div>}
+        {n > 1 && <div className="lg:sticky lg:top-6 lg:self-start"><Board spread={spread} drawn={drawn} open={spread.pos.map(() => true)} reading={r} back={back} ratio={ratio} contain={contain} ties={r.ties} onTurn={go} active={at} max={150} className={cn("w-full", n > 7 ? "h-[clamp(400px,62vw,620px)]" : "h-[clamp(200px,46vw,460px)]")} />{r.tiesText && <div className="mt-6 text-[16px] leading-relaxed text-white/80"><p>{r.tiesText}</p><p aria-hidden className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-white/70">{r.ties.some((x) => x.k !== "foe") && <span className="flex items-center gap-2.5"><span className="h-[3px] w-7 rounded-full bg-[#F6DFA6] shadow-[0_0_8px_#ffd98a]" />{t("x.help")}</span>}{r.ties.some((x) => x.k === "foe") && <span className="flex items-center gap-2.5"><span className="w-7 border-t-2 border-dashed border-[#E9907F]" />{t("x.quench")}</span>}</p></div>}</div>}
         <ol className="min-w-0 space-y-12">
           {r.cards.map((c, i) => (
             <li key={i} ref={(e) => { refs.current[i] = e; }} data-i={i} className="grid grid-cols-[92px_minmax(0,1fr)] gap-x-5 gap-y-4 border-t border-white/15 pt-7 sm:grid-cols-[148px_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:gap-x-8">
               <span className={cn("relative block w-full self-start overflow-hidden rounded-[9px] sm:row-span-2 bg-[#F3EEE6] shadow-[0_22px_44px_-20px_rgba(0,0,0,.85)]", c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt={c.name} sizes="(min-width: 640px) 148px, 92px" fit={contain ? "contain" : "cover"} /></span>
               <div className="min-w-0">
                 <p className="text-[16px] leading-snug text-[#E3C98F]">{n > 1 ? `${i + 1}. ` : ""}{c.pos}<span className="text-white/65"> · {c.hint}</span></p>
-                <h3 className="mt-1.5 font-display text-[clamp(1.6rem,4vw,2.2rem)] leading-tight">{c.name}{c.rev && <span className="text-[0.62em] text-white/70"> · {t("reversed")}</span>}</h3>
+                <h3 className="mt-1.5 font-display text-[clamp(1.6rem,4vw,2.2rem)] leading-tight">{c.name}{c.rev && <>{" "}<span className="inline-block text-[0.62em] text-white/70">{t("reversed")}</span></>}</h3>
                 {c.sub && <p className="mt-0.5 text-[16px] text-white/65">{c.sub}</p>}
                 <p className="mt-2 text-[15.5px] text-white/70">{c.kw.join(", ")}</p>
               </div>
@@ -70,11 +89,21 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
                   {c.on && <p className={P}><span className="text-[#E3C98F]">{t(`on.${r.topic}`)}</span> {c.on}</p>}
                 </>}
                 {(i === r.ally || i === r.obstacle) && <p className="text-[16px] text-white/75"><Icon name={i === r.ally ? "star" : "moon"} className="mr-2 inline h-4 w-4 text-[#C9A46A]" />{t(i === r.ally ? "ally" : "obstacle")}</p>}
+                {c.near && <p className="text-[16px] leading-relaxed text-white/75"><span aria-hidden className={cn("mr-2.5 inline-block h-2 w-2 rounded-full align-middle", c.near.k === "strong" ? "bg-[#F6DFA6] shadow-[0_0_8px_#ffd98a]" : "bg-[#E9907F]")} />{c.near.text}</p>}
+                {clearOf(i).map((e) => <div key={e.n} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 rounded-[18px] bg-black/28 p-4 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-5 sm:p-5">{pic(e, "w-full", "88px")}<div className="min-w-0"><p className="text-[15.5px] text-[#E3C98F]">{t("x.explains")}</p><h4 className="mt-0.5 font-display text-[1.4rem] leading-tight">{e.name}{e.rev && <>{" "}<span className="inline-block text-[0.65em] text-white/70">{t("reversed")}</span></>}</h4><p className="mt-2 text-[16.5px] leading-relaxed text-white/90">{e.say}</p><p className="mt-1.5 text-[16px] leading-relaxed text-white/75">{couture ? e.style : e.text}</p></div></div>)}
+                {canClear(i) && <button type="button" onClick={() => onClear(i)} className={ROOM_GHOST}><Icon name="plus" className="h-4 w-4 text-[#C9A46A]" />{t("x.clear")}</button>}
               </div>
             </li>
           ))}
         </ol>
       </div>
+      {asks && <GrowNext asks={asks} onAsk={onAsk} />}
+      {deep ? (
+        <section className="mt-16 grid grid-cols-[104px_minmax(0,1fr)] gap-6 rounded-[24px] bg-black/28 p-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-9 sm:p-9">{pic(deep, "w-full", "150px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{t("x.under")}<span className="text-white/65"> · {deep.hint}</span></p><h3 className="mt-1 font-display text-[clamp(1.7rem,4.4vw,2.5rem)] leading-tight">{deep.name}{deep.rev && <>{" "}<span className="inline-block text-[0.6em] text-white/70">{t("reversed")}</span></>}</h3><p className={cn(P, "mt-4")}>{deep.say}</p><p className="mt-3 text-[17px] leading-relaxed text-white/80">{couture ? deep.style : deep.text}</p></div></section>
+      ) : under ? (
+        <section className="mt-16 flex flex-wrap items-center gap-7 rounded-[24px] border border-white/20 p-6 sm:flex-nowrap sm:p-9"><button type="button" onClick={onUnder} aria-label={t("x.underTurn")} className="relative block w-[84px] shrink-0 transition-transform hover:-translate-y-1" style={{ aspectRatio: ratio }}>{[3, 2, 1, 0].map((k) => <span key={k} className="absolute inset-0" style={{ transform: `translate(${k * 1.6}px, ${k * 2.2}px)` }}><CardBack src={back} /></span>)}</button><div className="min-w-0 basis-60 grow"><h3 className="font-display text-[clamp(1.6rem,4vw,2.3rem)] leading-tight">{t("x.under")}</h3><p className="mt-1.5 max-w-xl text-[17px] leading-relaxed text-white/80">{t("x.underText")}</p></div><button type="button" onClick={onUnder} className={cn(ROOM_BTN, "w-full sm:w-auto sm:shrink-0")}>{t("x.underTurn")}</button></section>
+      ) : null}
+      {spread.letgo && r.cards[2] && <MoonNote card={r.cards[2]} ratio={ratio} contain={contain} />}
 
       {((cfg.cross && r.crossings.length > 0) || (cfg.pairs && r.pairs.length > 0) || (cfg.synthesis && r.synthesis)) && (
         <section className="mt-20 grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-16">
