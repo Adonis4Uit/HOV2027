@@ -16,7 +16,7 @@ export function nextDay(day: number | null, hour: number, from = new Date()): Da
   return d;
 }
 export const PLAN_PAGE = {
-  pl: { title: "Plan", lead: "Promocje, rzeczy, pasek i Listy, które zaczynają się i kończą same.", tabPlan: "Zaplanowane", tabSky: "Z nieba" },
-  en: { title: "Plan", lead: "Sales, pieces, the strip and Letters that start and end by themselves.", tabPlan: "Planned", tabSky: "From the sky" },
-  it: { title: "Programma", lead: "Saldi, capi, striscia e Lettere che partono e finiscono da soli.", tabPlan: "In programma", tabSky: "Dal cielo" },
+  pl: { title: "Plan", lead: "Promocje, rzeczy, pasek i Listy, które zaczynają się i kończą same.", tabPlan: "Zaplanowane", tabSky: "Z nieba", tabEnds: "Co wygasa" },
+  en: { title: "Plan", lead: "Sales, pieces, the strip and Letters that start and end by themselves.", tabPlan: "Planned", tabSky: "From the sky", tabEnds: "What expires" },
+  it: { title: "Programma", lead: "Saldi, capi, striscia e Lettere che partono e finiscono da soli.", tabPlan: "In programma", tabSky: "Dal cielo", tabEnds: "Che cosa scade" },
 };

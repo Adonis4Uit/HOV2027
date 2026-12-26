@@ -24219,5 +24219,22 @@
         "4": "Un negozio di seconda mano ti rimette in piedi con poco, e il ricordo di viaggio è già addosso."
       }
     }
+  },
+  "Away": {
+    "strip": {
+      "soon": "Da {from} a {to} siamo in vacanza. Gli ordini fatti prima partono come sempre.",
+      "now": "Siamo in vacanza fino a {to}. Gli ordini ripartono da {ship}."
+    },
+    "shop": {
+      "soon": "Gli ordini fatti prima di {from} partono come sempre, quelli dopo da {ship}.",
+      "now": "Puoi ordinare adesso: il capo resta riservato a te e il pacco parte {ship}."
+    },
+    "reply": {
+      "now": "Grazie del messaggio. Siamo in vacanza fino a {to} e rispondiamo da {ship}."
+    },
+    "readings": {
+      "soon": "Da {from} a {to} siamo in vacanza: le letture personali ordinate adesso saranno scritte da {ship}.",
+      "now": "Le letture personali si scrivono di nuovo da {ship}. Carte, numeri e Matrice sul sito funzionano come sempre."
+    }
   }
 }

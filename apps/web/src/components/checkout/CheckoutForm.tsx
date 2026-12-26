@@ -12,6 +12,7 @@ import { cn } from "@/lib/cn";
 import { SavedAddresses } from "./SavedAddresses";
 import { cleanAddress, orderFields, type Address } from "@/lib/my-addresses";
 import { newRef, useItems } from "@/lib/my-items";
+import { AwayNote } from "@/components/ui/AwayNote";
 import { useFeature } from "@/components/ui/SiteUi";
 import { useTogether } from "@/lib/together";
 import { hasConsent } from "@/lib/consent";
@@ -100,6 +101,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
           <Icon name="check" className="h-10 w-10 text-gold" />
           <p className="mt-6 font-display text-4xl leading-tight">{t("thanks", { number: done.number })}</p>
           <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-muted">{t("thanksLead")}</p>
+          <AwayNote place="shop" className="mt-5 max-w-lg" />
           <Link href="/account/orders" className="mt-8 inline-flex h-12 items-center gap-3 bg-ink px-8 text-[11px] tracking-[0.24em] text-bg uppercase hover:bg-plum">{t("seeOrder")} <Icon name="arrow" className="h-4 w-4" /></Link>
         </div>
         <div className="space-y-2 border-l-2 border-gold bg-gold/5 p-6 text-sm">
@@ -175,6 +177,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
               );
             })}
           </div>
+          <AwayNote place="shop" className="mt-4" />
         </fieldset>
         <fieldset key={from.ref || "own"} className="grid grid-cols-1 gap-7 sm:grid-cols-2">
           <legend className="mb-6 text-[11px] tracking-[0.28em] text-muted uppercase">{method === "pickup" ? t("contact") : t("address")}</legend>

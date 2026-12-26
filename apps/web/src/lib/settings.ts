@@ -6,6 +6,7 @@ import { LINKS_DEFAULT, normalizeLinks, type LinksPage } from "./links-page";
 import { normalizeSkyLines, SKY_LINES, type SkyLines } from "./sky-sentence";
 import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
 import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
+import { AWAY_DEFAULT, dayAfter, normalizeAway, type AwayCfg } from "./away";
 import { normalizeCampaigns, type Campaign } from "./campaigns";
 import { normalizeWeekQuestions, type WeekQuestions } from "./week-question";
 import { normalizeJournalWeek, type JournalWeek } from "./why";
@@ -215,7 +216,7 @@ export type SiteSettings = {
   clientNews: ClientNews;
   campaigns: Campaign[];
   /** The questions of the week the house wrote itself (Admin › Salon). */ weekQuestions: WeekQuestions;
-  /** Help on WhatsApp and Messenger, with its hours. */ chatHelp: ChatHelp;
+  /** Help on WhatsApp and Messenger, with its hours. */ chatHelp: ChatHelp; /** Holiday mode. */ away: AwayCfg;
   /** The entrance page for Instagram (/links). */ linksPage: LinksPage;
   /** Vintage near you: hidden, corrected and added places (Admin › Journal). */ vintagePlaces: VintagePlaces;
   /** The reading paths of the Journal; null = the ones of the house (Admin › Journal). */ readingPaths: ReadingPaths;
@@ -223,6 +224,8 @@ export type SiteSettings = {
   /** The word and the story of the week; null = a new one every Monday (Admin › Journal). */ journalWeek: JournalWeek;
 };
 
+/** In holiday mode the chat is closed on the same days, until the parcels leave again. */
+const withAway = (c: ChatHelp, a: AwayCfg): ChatHelp => (a.on && a.places.reply ? { ...c, away: [a.from, dayAfter(a.ship, -1)] } : c);
 export const DEFAULT_SETTINGS: SiteSettings = {
   shopEnabled: true,
   announcement: { enabled: false },
@@ -296,6 +299,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   clientNews: CLIENT_NEWS_DEFAULT,
   campaigns: [],
   weekQuestions: { own: {} },
+  away: AWAY_DEFAULT,
   chatHelp: CHAT_DEFAULT,
   linksPage: LINKS_DEFAULT,
   vintagePlaces: { off: [], own: [] },
@@ -329,7 +333,8 @@ async function readSettings(): Promise<SiteSettings> {
       payment: { ...DEFAULT_SETTINGS.payment, ...((m.payment as Payment) ?? {}) },
       fx: { ...DEFAULT_SETTINGS.fx, ...((m.fx as Fx) ?? {}), eur_pln: Number((m.fx as Fx)?.eur_pln) || DEFAULT_SETTINGS.fx.eur_pln },
       weekQuestions: normalizeWeekQuestions(m.week_questions),
-      chatHelp: normalizeChatHelp(m.chat_help),
+      away: normalizeAway(m.away_mode),
+      chatHelp: withAway(normalizeChatHelp(m.chat_help), normalizeAway(m.away_mode)),
       linksPage: normalizeLinks(m.links_page),
       vintagePlaces: normalizeVintage(m.vintage_places),
       readingPaths: normalizeReadingPaths(m.reading_paths),

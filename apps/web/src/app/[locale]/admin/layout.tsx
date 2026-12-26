@@ -19,11 +19,11 @@ export default async function AdminLayout({ children, params }: { children: Reac
   if (!user) return redirect({ href: "/login?next=/admin", locale });
   if (role === "customer") return redirect({ href: "/account", locale });
   const st = await getSettings();
-  const { sections, names, off, bound, isSuper, shared, mine } = await getAdminNav();
+  const { sections, names, off, bound, isSuper, shared, mine, favs } = await getAdminNav();
   // The AI helper exists only with the AI total, the AI in the dashboard and its own switch on.
   const aiHelp = !isScopeRole(role) && st.ai.on !== false && st.ai.adminSite !== false && st.features.aiHelper !== false && (!bound || !off.includes("ai"));
   return (
-    <AdminShell desk={st.features.adminDesk !== false} notices={st.notices} sections={sections} hidden={isSuper && !bound ? off : []} blocked={bound ? off : []} cfg={mine ?? shared} d={{ nav: names, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} user={{ name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
+    <AdminShell desk={st.features.adminDesk !== false} notices={st.notices} sections={sections} hidden={isSuper && !bound ? off : []} blocked={bound ? off : []} cfg={mine ?? shared} d={{ nav: names, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} favs={favs} user={{ id: user.id, name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
       {children}
       <ScrollHintsCore peek={false} />
       {aiHelp && <AdminAiHelper />}

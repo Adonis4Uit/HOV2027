@@ -1,3 +1,4 @@
+import { AwayNote } from "@/components/ui/AwayNote";
 import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { Price } from "@/components/shop/Price";
@@ -112,6 +113,7 @@ export default async function ReadingDetail({ params }: { params: Promise<{ loca
         <div>
           <p className="mb-4 text-[11px] tracking-[0.32em] text-muted uppercase">{d("orderTitle")}</p>
           <Suspense>
+            <AwayNote place="readings" className="mb-8" />
             <ReadingOrder single prices={s.readingPrices} payment={s.payment} money={money} initialKind={kind} />
           </Suspense>
         </div>

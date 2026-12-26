@@ -17,10 +17,12 @@ export type AdminNavCfg = {
   rail: string;
   compact: boolean;
   showIcons: boolean;
+  /** My favourites (up to five pages) on top of the menu. */
+  favs: boolean;
   /** Section opened by the «Admin» link instead of the overview. */
   start: string;
 };
-export const ADMIN_NAV_DEFAULT: AdminNavCfg = { groups: [], hidden: [], labels: {}, icons: {}, accent: "#C6A15B", rail: "#111014", compact: false, showIcons: true, start: "overview" };
+export const ADMIN_NAV_DEFAULT: AdminNavCfg = { groups: [], hidden: [], labels: {}, icons: {}, accent: "#C6A15B", rail: "#111014", compact: false, showIcons: true, favs: true, start: "overview" };
 /** Never hidden: without them one could not come back. */
 export const NAV_KEEP = ["overview", "paneleditor"];
 
@@ -52,6 +54,7 @@ export function normalizeAdminNav(v: unknown): AdminNavCfg {
     rail: hex(o.rail, ADMIN_NAV_DEFAULT.rail),
     compact: o.compact === true,
     showIcons: o.showIcons !== false,
+    favs: o.favs !== false,
     start: key(o.start) ? o.start! : "overview",
   };
 }

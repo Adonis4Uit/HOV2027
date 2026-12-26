@@ -33,7 +33,7 @@ const LEGACY = ["selfscan", "matrix", "compat", "tarot"] as const;
 export function PriceBook({ plans, hand, gen, rate, names }: { plans: AppPlans; hand: ReadingPrices; gen: GenSettings; rate: number; names: Record<string, string> }) {
   const L = useL(), toast = useToast(), router = useRouter(), [busy, start] = useTransition();
   const [gates, setGates] = useState<Record<string, Gate>>({ ...ACCESS_DEFAULT, ...plans.gates }), [mine, setMine] = useState(hand), [prod, setProd] = useState(gen.products);
-  const pln = (n: number) => new Intl.NumberFormat(L, { style: "currency", currency: "PLN", maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  const pln = (n: number) => new Intl.NumberFormat(L, { style: "currency", currency: "PLN", minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
   const unit = useMemo(() => plans.packs.map((p) => p.pln / p.credits).sort((a, b) => a - b), [plans.packs]), top = unit.at(-1) ?? 0;
   const save = (key: string, value: object) => start(async () => { const r = await setSetting(key, value); toast(r.ok ? T.saved[L] : r.error, r.ok ? "ok" : "error"); if (r.ok) router.refresh(); });
   const saveGates = () => { const costs = { ...plans.costs }; for (const k of LEGACY) if (gates[k]) costs[k] = gates[k].cost; save("app_plans", { ...plans, gates, costs }); };
@@ -50,16 +50,16 @@ export function PriceBook({ plans, hand, gen, rate, names }: { plans: AppPlans; 
         {KINDS.map(([g, ks]) => (
           <section key={g} className="mt-7">
             <h3 className="text-[17px] font-medium">{T.groups[g][L]}</h3>
-            <ul className="mt-1 divide-y divide-black/[0.07] dark:divide-white/10">
+            <ul className="mt-1 grid gap-x-12 *:border-b *:border-black/[0.07] xl:grid-cols-2 dark:*:border-white/10">
               {ks.map((k) => {
                 const def = ACCESS_DEFS.find((x) => x.kind === k), v = gates[k]; if (!def || !v) return null;
                 const d = ACCESS_DEFAULT[k]!, pays = v.mode === "credits" || v.mode === "either", moved = d.mode !== v.mode || d.cost !== v.cost;
                 return (
                   <li key={k} className="grid items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[1fr_auto]">
                     <div className="min-w-0"><p className="text-[15px] leading-snug">{def.label[L]}</p>
-                      <p className="mt-0.5 text-[15px] text-black/60 dark:text-white/60">{pays ? T.about[L].replace("{a}", pln(Math.round(v.cost * top))) : v.mode === "free" ? T.free[L] : T.inPremium[L]}{moved && <> · <button type="button" className="underline underline-offset-4" onClick={() => set(k, d)}>{T.back[L].replace("{a}", `${T.mode[d.mode][L]}${d.cost ? `, ${d.cost}` : ""}`)}</button></>}</p></div>
+                      <p className="mt-0.5 text-[15px] text-black/60 dark:text-white/60">{pays ? T.about[L].replace("{a}", pln(v.cost * top < 5 ? Math.round(v.cost * top * 10) / 10 : Math.round(v.cost * top))) : v.mode === "free" ? T.free[L] : T.inPremium[L]}{moved && <> · <button type="button" className="underline underline-offset-4" onClick={() => set(k, d)}>{T.back[L].replace("{a}", `${T.mode[d.mode][L]}${d.cost ? `, ${d.cost}` : ""}`)}</button></>}</p></div>
                     <div className="flex items-center gap-2">
-                      <select aria-label={`${def.label[L]}: ${T.how[L]}`} className={cn(inputClass, "w-48")} value={v.mode} onChange={(e) => set(k, { mode: e.target.value as GateMode })}>{(Object.keys(T.mode) as GateMode[]).map((m) => <option key={m} value={m}>{T.mode[m][L]}</option>)}</select>
+                      <select aria-label={`${def.label[L]}: ${T.how[L]}`} className={cn(inputClass, "w-44")} value={v.mode} onChange={(e) => set(k, { mode: e.target.value as GateMode })}>{(Object.keys(T.mode) as GateMode[]).map((m) => <option key={m} value={m}>{T.mode[m][L]}</option>)}</select>
                       <NumInput type="number" min={0} disabled={!pays} aria-label={`${def.label[L]}: ${T.credits[L]}`} title={T.credits[L]} className={cn(num, !pays && "opacity-40")} value={v.cost} onChange={(e) => set(k, { cost: Math.max(0, Number(e.target.value) || 0) })} />
                     </div>
                   </li>
@@ -70,10 +70,9 @@ export function PriceBook({ plans, hand, gen, rate, names }: { plans: AppPlans; 
         ))}
         {done(saveGates)}
       </Card>
-      <div className="grid items-start gap-6 xl:grid-cols-2">
         <Card>
           <h2 className="font-display text-2xl">{T.hand[L]}</h2>
-          <ul className="mt-3 divide-y divide-black/[0.07] dark:divide-white/10">
+          <ul className="mt-3 grid gap-x-12 *:border-b *:border-black/[0.07] xl:grid-cols-2 dark:*:border-white/10">
             {(["matrix", "astral", "numerology", "complete"] as const).map((k) => (
               <li key={k} className="grid items-end gap-x-4 gap-y-2 py-3 sm:grid-cols-[1fr_auto]">
                 <p className="text-[15px] sm:pb-2.5">{names[k]}</p>
@@ -90,7 +89,7 @@ export function PriceBook({ plans, hand, gen, rate, names }: { plans: AppPlans; 
         <Card>
           <h2 className="font-display text-2xl">{T.rep[L]}</h2>
           <p className={cn("mt-2", soft)}>{T.repT[L]}{gen.again && gen.again.percent > 0 && ` ${T.again[L].replace("{d}", String(gen.again.days)).replace("{p}", String(gen.again.percent))}`}</p>
-          <ul className="mt-3 divide-y divide-black/[0.07] dark:divide-white/10">
+          <ul className="mt-3 grid gap-x-12 *:border-b *:border-black/[0.07] xl:grid-cols-2 dark:*:border-white/10">
             {reports.map(([k, p]) => {
               const put = (x: Partial<typeof p.price>) => setProd({ ...prod, [k]: { ...p, price: { ...p.price, ...x } } });
               return (
@@ -107,7 +106,6 @@ export function PriceBook({ plans, hand, gen, rate, names }: { plans: AppPlans; 
           </ul>
           {done(() => save("ai_gen", { ...gen, products: prod }))}
         </Card>
-      </div>
     </div>
   );
 }

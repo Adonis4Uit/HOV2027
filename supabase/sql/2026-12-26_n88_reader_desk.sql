@@ -70,8 +70,9 @@ drop policy if exists "reading voice: the client listens" on storage.objects;
 create policy "reading voice: the client listens" on storage.objects for select
   using (bucket_id = 'reading-voice' and exists (select 1 from public.readings r where r.voice_path = storage.objects.name and r.user_id = (select auth.uid()) and r.status = 'paid'));
 
--- E20: ready phrases of each person of the team.
+-- E20: ready phrases of each person of the team. E29: my favourites on top of the menu.
 alter table public.admin_prefs add column if not exists phrases jsonb;
+alter table public.admin_prefs add column if not exists favs jsonb;
 
 -- E12: which version of the instruction wrote a reading, and the stars of the reader.
 alter table public.app_deep_readings add column if not exists variant text;

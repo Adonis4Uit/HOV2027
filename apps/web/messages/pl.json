@@ -24219,5 +24219,22 @@
         "4": "Sklep z drugiej ręki szybko postawi Cię na nogi, a pamiątkę z podróży masz już na sobie."
       }
     }
+  },
+  "Away": {
+    "strip": {
+      "soon": "Od {from} do {to} odpoczywamy. Zamówienia złożone wcześniej wysyłamy jak zwykle.",
+      "now": "Odpoczywamy do {to}. Zamówienia wysyłamy znowu od {ship}."
+    },
+    "shop": {
+      "soon": "Zamówienia złożone przed {from} wysyłamy jak zwykle, późniejsze od {ship}.",
+      "now": "Możesz zamówić teraz: rzecz czeka zarezerwowana dla Ciebie, a paczka wyjdzie {ship}."
+    },
+    "reply": {
+      "now": "Dziękujemy za wiadomość. Odpoczywamy do {to}, odpowiemy od {ship}."
+    },
+    "readings": {
+      "soon": "Od {from} do {to} odpoczywamy: odczyty osobiste zamówione teraz powstaną od {ship}.",
+      "now": "Odczyty osobiste powstają znowu od {ship}. Karty, liczby i Matryca na stronie działają jak zawsze."
+    }
   }
 }

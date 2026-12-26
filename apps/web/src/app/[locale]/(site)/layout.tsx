@@ -1,3 +1,4 @@
+import { AwayNote } from "@/components/ui/AwayNote";
 import { HoldMenu } from "@/components/layout/HoldMenu";
 import { PageNote } from "@/components/mine/PageNote";
 import { UsefulBox } from "@/components/layout/UsefulBox";
@@ -93,7 +94,7 @@ export default async function SiteLayout({ children, params }: { children: React
     <Opening cfg={settings.siteTheme.opening} kind="site" locale={locale} />
     {/* The browser's install offer, kept even if it comes before the page is ready (installStore). */}
     <script dangerouslySetInnerHTML={{ __html: `addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__hovBip=e})` }} />
-    <SiteUiProvider value={{ tints: tintsOf(settings.venusTraits), zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia, hovApp: { menu: settings.hovApp.menu, account: settings.hovApp.account }, oauth: settings.authProviders, bottomNav: settings.bottomNav.filter((x) => x.on).map((x) => x.key), bottomIcons: Object.fromEntries(settings.bottomNav.filter((x) => x.icon || x.iconUrl).map((x) => [x.key, { icon: x.icon, iconUrl: x.iconUrl }])), bottomSet: settings.bottomIconSet, userMenu: settings.userMenu, features: settings.features, placeOff: settings.placeOff, trials: settings.features.pieceTrials === false ? [] : settings.trials.filter((x) => x.status === "on") }}>
+    <SiteUiProvider value={{ tints: tintsOf(settings.venusTraits), zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets, media: uiMedia, hovApp: { menu: settings.hovApp.menu, account: settings.hovApp.account }, oauth: settings.authProviders, bottomNav: settings.bottomNav.filter((x) => x.on).map((x) => x.key), bottomIcons: Object.fromEntries(settings.bottomNav.filter((x) => x.icon || x.iconUrl).map((x) => [x.key, { icon: x.icon, iconUrl: x.iconUrl }])), bottomSet: settings.bottomIconSet, userMenu: settings.userMenu, features: settings.features, placeOff: settings.placeOff, away: settings.away.on ? settings.away : undefined, trials: settings.features.pieceTrials === false ? [] : settings.trials.filter((x) => x.status === "on") }}>
     <OracleProvider patches={oracle.patches} decks={oracle.decks} old={settings.features.deckOldSystem === true}>
     <NoticeProvider config={settings.notices}>
     <BagProvider enabled={settings.shopEnabled} eurRate={settings.fx.eur_pln} geo={settings.features.geoCurrency !== false}>
@@ -137,6 +138,7 @@ export default async function SiteLayout({ children, params }: { children: React
       {note && (
         <div className="bg-ink px-6 py-2.5 text-center text-[11px] tracking-[0.22em] text-bg uppercase">{note}</div>
       )}
+      <AwayNote place="strip" />
       <ImpersonateBar />
       <SiteHeader shopEnabled={settings.shopEnabled} items={settings.nav} extra={settings.navExtra} locale={locale} sections={settings.sections} look={settings.headerStyle} />
       <TestNotices cfg={settings.legal} locale={locale} closeLabel={td("close")} />

@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChatIcon } from "@/components/icons/SocialIcons";
+import { AwayNote } from "@/components/ui/AwayNote";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { usePathname } from "@/i18n/navigation";
 import { chatNext, chatOpen, type ChatHelp } from "@/lib/chat-help";
@@ -59,7 +60,7 @@ export function HelpChat({ cfg, about, className }: { cfg: ChatHelp; /** What th
                 {!write && <button type="button" onClick={() => setWrite(true)} className="min-h-12 text-[15px] underline underline-offset-4">{t("orWrite")}</button>}
               </div>
             )}
-            {msg === "sent" ? <p role="status" className="mt-6 rounded-2xl border border-gold/50 bg-gold/10 px-5 py-4 text-[15px] leading-relaxed">{t("sent")}</p> : (!open || write) && (
+            {msg === "sent" ? <><p role="status" className="mt-6 rounded-2xl border border-gold/50 bg-gold/10 px-5 py-4 text-[15px] leading-relaxed">{t("sent")}</p><AwayNote place="reply" className="mt-3" /></> : (!open || write) && (
               <form onSubmit={send} className="mt-6 space-y-4 text-[14px]">
                 <p className="text-[15px] leading-relaxed">{t("leave")}</p>
                 <label className="block">{t("name")}<input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} autoComplete="name" className={FIELD} /></label>

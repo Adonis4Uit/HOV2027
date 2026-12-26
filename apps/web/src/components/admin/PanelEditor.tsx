@@ -186,6 +186,7 @@ export function PanelEditor({ lang, sections, nav, shared, mine }: { lang: strin
           {([["accent", t.accent], ["rail", t.rail]] as const).map(([k, txt]) => (
             <label key={k} className="flex items-center justify-between gap-4 text-sm">{txt}<span className="flex items-center gap-2"><input type="color" value={v[k]} onChange={(e) => up({ [k]: e.target.value })} className="h-9 w-12 rounded border border-black/10 bg-transparent" /><button type="button" className="text-xs underline opacity-60" onClick={() => up({ [k]: ADMIN_NAV_DEFAULT[k] })}>↺</button></span></label>
           ))}
+          {sw(v.favs, () => up({ favs: !v.favs }), { pl: "Ulubione na górze menu (gwiazdka przy nazwie strony)", en: "Favourites on top of the menu (star next to the name of the page)", it: "Preferiti in cima al menu (stella accanto al nome della pagina)" }[L])}
           {sw(v.compact, () => up({ compact: !v.compact }), t.compact)}
           {sw(v.showIcons, () => up({ showIcons: !v.showIcons }), t.icons)}
           <label className="block md:col-span-2"><span className={labelClass}>{t.start}</span>

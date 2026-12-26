@@ -24219,5 +24219,22 @@
         "4": "A second-hand shop gets you back on your feet for little, and your souvenir is already on you."
       }
     }
+  },
+  "Away": {
+    "strip": {
+      "soon": "We are away from {from} to {to}. Orders placed before then ship as usual.",
+      "now": "We are away until {to}. Orders ship again from {ship}."
+    },
+    "shop": {
+      "soon": "Orders placed before {from} ship as usual, later ones from {ship}.",
+      "now": "You can order now: the piece stays reserved for you and the parcel leaves on {ship}."
+    },
+    "reply": {
+      "now": "Thank you for your message. We are away until {to} and will answer from {ship}."
+    },
+    "readings": {
+      "soon": "We are away from {from} to {to}: personal readings ordered now will be written from {ship}.",
+      "now": "Personal readings are written again from {ship}. The cards, the numbers and the Matrix on the site work as always."
+    }
   }
 }

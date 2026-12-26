@@ -19,5 +19,5 @@ export const getAdminNav = cache(async () => {
     user ? supabase.from("admin_prefs").select("*").eq("user_id", user.id).maybeSingle() : Promise.resolve({ data: null }),
   ]);
   const own = (b.data as { nav?: unknown } | null)?.nav;
-  return { sections, names, off, bound, isSuper, shared: normalizeAdminNav((a.data as { value?: unknown } | null)?.value), mine: own ? normalizeAdminNav(own) : null };
+  return { sections, names, off, bound, isSuper, shared: normalizeAdminNav((a.data as { value?: unknown } | null)?.value), favs: (b.data as { favs?: unknown } | null)?.favs ?? null, mine: own ? normalizeAdminNav(own) : null };
 });

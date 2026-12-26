@@ -1,4 +1,5 @@
 "use client";
+import { AwayCard } from "./AwayCard";
 import { ChatHelpCard } from "./ChatHelpCard";
 import { NumInput } from "@/components/ui/NumInput";
 import { useState, useTransition } from "react";
@@ -112,6 +113,7 @@ export function SettingsForms({ s, d }: { s: SiteSettings; d: AdminDict }) {
         </div>
       </Section>
 
+      <AwayCard initial={s.away} ai />
       <ChatHelpCard initial={s.chatHelp} ai />
     </div>
   );

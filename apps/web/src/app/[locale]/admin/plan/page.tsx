@@ -1,5 +1,6 @@
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
+import { EndsLine } from "@/components/admin/EndsLine";
 import { PlanBoard } from "@/components/admin/PlanBoard";
 import { type SkyDone, SkyDrafts } from "@/components/admin/SkyDrafts";
 import { PageHead } from "@/components/admin/ui";
@@ -7,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { categoryLabel, getCategories } from "@/lib/categories";
 import { cn } from "@/lib/cn";
+import { expiring } from "@/lib/expiring";
 import { FEATURE_DEFS } from "@/lib/features";
 import { type PieceI18n, pieceText } from "@/lib/piece-i18n";
 import { type PickPiece, PLAN_PAGE, type Planned } from "@/lib/plan";
@@ -21,12 +23,13 @@ export default async function AdminPlan({ params, searchParams }: { params: Prom
   setRequestLocale(locale);
   const { supabase, d, allowed, role } = await getAdmin(), s = await getSettings(), plan = s.features.planAhead !== false, sky = s.features.skyDrafts !== false;
   if (!allowed("plan") || (!plan && !sky)) return <NoAccess text={d.common.noAccess} />;
-  const t = PLAN_PAGE[lg] ?? PLAN_PAGE.en, onSky = sky && (q.tab === "sky" || !plan), boss = role === "admin";
+  const t = PLAN_PAGE[lg] ?? PLAN_PAGE.en, onEnds = q.tab === "ends", onSky = !onEnds && sky && (q.tab === "sky" || !plan), boss = role === "admin";
   const [pl, en, it] = await Promise.all((["pl", "en", "it"] as const).map((l) => getMessages({ locale: l })));
   const drafts = skyMoments().map((m) => skyDraft(m, signWords({ pl: pl!, en: en!, it: it! })));
 
   let body: React.ReactNode;
-  if (onSky) {
+  if (onEnds) body = <EndsLine items={await expiring(supabase as never, lg, s.campaigns)} lang={lg} now={new Date().toISOString()} />;
+  else if (onSky) {
     const [{ data: strips }, { data: posts }, { data: letters }] = await Promise.all([
       supabase.from("planned_changes" as never).select("data, status").eq("what", "banner").in("status", ["waiting", "on"]),
       supabase.from("editorial_items").select("day, title").eq("kind", "social").gte("day", drafts[0]?.day ?? "2100-01-01"),
@@ -62,7 +65,11 @@ export default async function AdminPlan({ params, searchParams }: { params: Prom
   return (
     <>
       <PageHead title={t.title} lead={t.lead} />
-      {plan && sky && <nav aria-label={t.title} className="mb-6 flex flex-wrap gap-2"><Link href="/admin/plan" aria-current={!onSky ? "page" : undefined} className={tab(!onSky)}>{t.tabPlan}</Link><Link href="/admin/plan?tab=sky" aria-current={onSky ? "page" : undefined} className={tab(onSky)}>{t.tabSky}</Link></nav>}
+      <nav aria-label={t.title} className="mb-6 flex flex-wrap gap-2">
+        {plan && <Link href="/admin/plan" aria-current={!onSky && !onEnds ? "page" : undefined} className={tab(!onSky && !onEnds)}>{t.tabPlan}</Link>}
+        {sky && <Link href="/admin/plan?tab=sky" aria-current={onSky ? "page" : undefined} className={tab(onSky)}>{t.tabSky}</Link>}
+        <Link href="/admin/plan?tab=ends" aria-current={onEnds ? "page" : undefined} className={tab(onEnds)}>{t.tabEnds}</Link>
+      </nav>
       {body}
     </>
   );

@@ -1,3 +1,4 @@
+import { AwayNote } from "@/components/ui/AwayNote";
 import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { eurOf } from "@/lib/money";
@@ -48,6 +49,7 @@ export default async function ReadingsPage({ params }: { params: Promise<{ local
         </div>} />
       <OracleNav current="/readings" className="-mt-14 mb-14" />
       <section className="mx-auto max-w-[1440px] hov-x">
+        <AwayNote place="readings" className="mb-8 max-w-3xl" />
         <Suspense>
           <ReadingOrder prices={s.readingPrices} payment={s.payment} money={money} initialKind="complete" />
         </Suspense>

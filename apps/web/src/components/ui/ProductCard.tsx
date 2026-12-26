@@ -1,6 +1,7 @@
 import { Price } from "@/components/shop/Price";
 import Image from "next/image";
 import { useLocale } from "next-intl";
+import { NotAway } from "./AwayNote";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import type { Product } from "@/lib/catalog";
@@ -100,7 +101,9 @@ export function ProductCard({
           </span>
         )}
         {p.fastShip && !p.sold && labels.fastShip && (
+          <NotAway>
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] tracking-[0.09em] text-white uppercase backdrop-blur">⚡ {labels.fastShip}</span>
+          </NotAway>
         )}
         {/* Why it resonates: slides up on hover. */}
         <div className="absolute inset-x-0 bottom-0 translate-y-full bg-bg/92 p-4 backdrop-blur-sm transition-transform duration-700 ease-[var(--hov-ease)] group-hover:translate-y-0">
