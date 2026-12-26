@@ -70,14 +70,14 @@ Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Rispo
 - ✅ F38. **Vestirsi con la propria Matrice, giorno per giorno**: l'arcano del giorno diventa colore, taglio e un capo del negozio.
 
 ### Numerologia
-- 🟡 F39. ⭐ **La settimana in numeri**: sette giorni in una riga, il migliore per chiedere, firmare, riposare, uscire.
+- ✅ F39. ⭐ **La settimana in numeri**: sette giorni in una riga, il migliore per chiedere, firmare, riposare, uscire.
 - ❔ F40. ⭐ **Scegli una data tra tre**: scrivi tre date possibili per un matrimonio, un trasloco o una firma e confrontale.
-- 🟡 F41. ⭐ **Che cosa vuol dire se si ripete**: lo stesso numero due o tre volte nella tua carta: forza, eccesso e come bilanciarlo.
-- 🟡 F42. **Il tuo nome in tutte le sue forme**: completo, diminutivo, artistico, dei social: come cambia la voce di ognuno.
-- 🟡 F43. **I quattro elementi dei numeri**: quanta aria, acqua, terra e fuoco c'è nei tuoi, unito al tuo cielo di nascita.
-- 🟡 F44. **Prima e dopo i nove anni**: scegli un anno passato, scrivi che cosa è successo e guarda che ciclo era.
+- ✅ F41. ⭐ **Che cosa vuol dire se si ripete**: lo stesso numero due o tre volte nella tua carta: forza, eccesso e come bilanciarlo.
+- ✅ F42. **Il tuo nome in tutte le sue forme**: completo, diminutivo, artistico, dei social: come cambia la voce di ognuno.
+- ✅ F43. **I quattro elementi dei numeri**: quanta aria, acqua, terra e fuoco c'è nei tuoi, unito al tuo cielo di nascita.
+- ✅ F44. **Prima e dopo i nove anni**: scegli un anno passato, scrivi che cosa è successo e guarda che ciclo era.
 - ❔ F45. **Il numero di un nome d'attività**: nomi per un negozio o una pagina, letti e confrontati prima di sceglierne uno.
-- 🟡 F46. **Numeri per due, mese per mese**: quando siete in sintonia e quando conviene lasciarsi spazio.
+- ✅ F46. **Numeri per due, mese per mese**: quando siete in sintonia e quando conviene lasciarsi spazio.
 
 ### Per chi usa il sito
 - 🟡 F47. ⭐ **Da dove comincio?**: quattro domande e il sito propone tre pagine giuste, invece di un menu con cento voci. **Adonis:** acceso per provarlo, poi lo spegne lui.

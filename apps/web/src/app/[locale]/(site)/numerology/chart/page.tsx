@@ -24,7 +24,7 @@ export default async function NumberChartPage({ params }: { params: Promise<{ lo
   return (
     <>
       <div className="mx-auto max-w-[1200px] hov-x pt-6 md:pt-10">
-        <SiteDeck><NumberChart texts={await numDeepIn(pickLang(locale), ["mat", "phase", "debt", "master", "first", "vow", "talk", "chief", "sys", "cmp", "work", "cash"], ["is", "make", "soul", "mask", "gift", "year", "work"], true)} /></SiteDeck>
+        <SiteDeck><NumberChart texts={await numDeepIn(pickLang(locale), ["mat", "phase", "debt", "master", "first", "vow", "talk", "chief", "sys", "cmp", "work", "cash", "again", "voice", "elem", "esky"], ["is", "make", "soul", "mask", "gift", "year", "work"], true)} /></SiteDeck>
       </div>
       <NextPages page="quiz" here="/numerology/chart" />
     </>

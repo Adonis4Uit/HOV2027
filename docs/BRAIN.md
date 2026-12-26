@@ -102,6 +102,8 @@ with keys `tarot_rooms` and `reading_rooms`.
 
 * 26/12/2026: the Matrix, 330 more texts (N90). `matrix-more.json`: for each arcanum what a month favours and what can wait, how a project earns, what wears it out, one move. `lib/matrix-two.ts`: what every arcanum loves and cannot bear.
 
+* 26/12/2026: the numbers, 318 more texts (N90). In `number-deep.json`: the personal day (what to do, what to leave), the number that repeats (strength, excess, remedy), how a name sounds, the four elements of numbers and sky, the years behind, the month for two.
+
 ## Next chapters
 
 To be chosen together.

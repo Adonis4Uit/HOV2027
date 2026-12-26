@@ -7122,6 +7122,18 @@
         "mwear": {
           "t": "The Matrix on a hanger",
           "s": "The arcanum of the day as a colour, a cut and a piece of the shop."
+        },
+        "nweek": {
+          "t": "The week in numbers",
+          "s": "When to ask, sign, rest and go out."
+        },
+        "npast": {
+          "t": "Years that rhyme",
+          "s": "The past years in rows of nine, with notes."
+        },
+        "ntwo": {
+          "t": "Two people, twelve months",
+          "s": "When together, and when each their own way."
         }
       }
     },
@@ -10121,6 +10133,18 @@
       "matrixWear": {
         "n": "The Matrix on a hanger",
         "d": "The arcanum of the day as a colour, a cut and a piece of the shop."
+      },
+      "numberWeek": {
+        "n": "The week in numbers",
+        "d": "When to ask, sign, rest and go out."
+      },
+      "numberPast": {
+        "n": "Years that rhyme",
+        "d": "The past years in rows of nine, with notes."
+      },
+      "numberTwo": {
+        "n": "Two people, twelve months",
+        "d": "When together, and when each their own way."
       }
     },
     "next": "Go on from here"
@@ -18998,7 +19022,8 @@
       "colour": "Colour drawer",
       "folder": "Folder",
       "style": "My style",
-      "tarot": "Tarot reading"
+      "tarot": "Tarot reading",
+      "cycle": "A memory of a past year"
     },
     "back": "Put it back",
     "forever": "Delete for good",
@@ -24889,7 +24914,10 @@
       "tasks": "Tasks and master numbers",
       "name": "The first letter",
       "schools": "Pythagoras and the Chaldeans",
-      "work": "Work and money"
+      "work": "Work and money",
+      "again": "A number that repeats",
+      "elements": "The four elements",
+      "forms": "Your name in every form"
     },
     "maturity": "Maturity number",
     "inName": "The numbers in your name",
@@ -25418,5 +25446,124 @@
     "noPiecesX": "Nothing in the shop has these colours just now. Look for them at home: a scarf, a jumper or a lipstick is quite enough.",
     "all": "Search the shop by these colours",
     "note": "The arcanum of the day: the arcanum of the month from your Matrix and the number of the day, added and brought back to 22. The date stays on your device."
+  },
+  "NumberMore": {
+    "againT": "A number that repeats",
+    "againX": "The same number in two or three places speaks louder than the others. It is strength, and sometimes excess.",
+    "againNone": "None of your main numbers repeats. You have many voices and no one drowns out the rest.",
+    "againName": "With a name there are more numbers, and so more repeats.",
+    "addName": "Add the name",
+    "times": "{n, plural, one {# time} other {# times}}",
+    "again": {
+      "pow": "The strength",
+      "too": "The excess",
+      "bal": "How to balance it"
+    },
+    "formsT": "Your name in all its forms",
+    "formsX": "On your papers, at home, on stage and online: each time it sounds different. Write the ones you use.",
+    "form": {
+      "full": "Full name",
+      "nick": "What those close to you say",
+      "art": "Pen name or stage name",
+      "net": "Name on social media"
+    },
+    "ph": {
+      "full": "Anna Kowalska",
+      "nick": "Annie",
+      "art": "Anna Luna",
+      "net": "annaluna"
+    },
+    "formsOne": "All the forms have one number: whatever they call you, the same person is heard.",
+    "formsMany": "You have {n} different voices. Choose a form the way one chooses clothes.",
+    "formsNear": "Closest to your life path ({n}) is: {name}.",
+    "formsFar": "None of the forms is close to your life path ({n}). Here names are a costume, and that has its charm too.",
+    "formsNote": "Digits and signs in the name don't count, only letters. We neither keep nor send anything.",
+    "elT": "Fire, earth, air, water",
+    "elX": "Each number has its planet, and the planet its element. Beside them, the same four elements in the sky on the day you were born.",
+    "inNum": "In the numbers",
+    "inSky": "In the sky",
+    "el": {
+      "fire": "fire",
+      "earth": "earth",
+      "air": "air",
+      "water": "water"
+    },
+    "name": {
+      "fire": "fire",
+      "earth": "earth",
+      "air": "air",
+      "water": "water"
+    },
+    "elNote": "In the sky: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn and the ascendant.",
+    "elNoteHour": "In the sky: Sun, Moon, Mercury, Venus, Mars, Jupiter and Saturn. With the hour and city of birth in your profile the ascendant is added.",
+    "elName": "Without a name only two numbers show. With the full name the picture is complete."
+  },
+  "NumberWeek": {
+    "metaTitle": "Your week in numbers",
+    "metaDescription": "Seven days and seven personal numbers: the best day to ask, to sign, to rest and to go out.",
+    "title": "The week in numbers",
+    "lead": "Seven days in one row, worked out from your date. You see at once when to ask and when to rest.",
+    "go": "Show me my week",
+    "which": "Which week",
+    "thisWeek": "From today",
+    "nextWeek": "The next one",
+    "leave": "Leave for another day:",
+    "bestT": "The best day to…",
+    "aim": {
+      "ask": "Ask for something",
+      "sign": "Sign and settle",
+      "rest": "Rest",
+      "out": "Go out and meet people"
+    },
+    "cal": {
+      "ask": "A good day to ask",
+      "sign": "A good day to sign",
+      "rest": "A day of rest",
+      "out": "An evening out"
+    },
+    "note": "The personal day: month and day of birth, year, month and day of the calendar, added and brought to one digit. The date stays on your device."
+  },
+  "NumberPast": {
+    "metaTitle": "Years that rhyme: your cycles of nine",
+    "metaDescription": "Choose a past year, write what happened, and see which years of your life had the same number.",
+    "title": "Years that rhyme",
+    "lead": "A life goes in rows of nine years. Choose a year you remember and see which cycle it was in.",
+    "go": "Show me my years",
+    "pick": "Choose a year",
+    "born": "The year you were born",
+    "age": "{n, plural, one {# year old} other {# years old}}",
+    "back": "The same number returns in {y}.",
+    "ph": "A few words are enough",
+    "keep": "Keep this year",
+    "kept": "Kept.",
+    "sameT": "The other years with the number {n}",
+    "sameX": "Read them one under the other. They often tell the same story, a little wiser each time.",
+    "empty": "Nothing here yet. Touch the year and write.",
+    "nowYear": "It is this year. It is being written now."
+  },
+  "NumberTwo": {
+    "metaTitle": "Numbers for two, month by month",
+    "metaDescription": "Two dates and twelve months: when you are in step and when it is better to leave each other some room.",
+    "title": "Two people, twelve months",
+    "lead": "A couple, friends, partners at work: two dates, and one sees when to walk together and when each needs a corner.",
+    "you": "You",
+    "other": "The other person",
+    "name": "Name (if you like)",
+    "date": "Date of birth",
+    "go": "Compare the months",
+    "again": "Work it out again",
+    "pair": "{a} and {b}",
+    "best": "Your best month together",
+    "room": "Leave some room here",
+    "monthsT": "Month by month",
+    "both": "Each of you",
+    "tune": {
+      "same": "The same rhythm",
+      "friends": "Good together",
+      "neutral": "Side by side",
+      "challenge": "Two directions",
+      "space": "A little room"
+    },
+    "note": "The personal month comes from the day and month of birth and from the calendar. It is a game and an excuse to talk, not a verdict. Names and dates stay on your device."
   }
 }

@@ -7122,6 +7122,18 @@
         "mwear": {
           "t": "Matryca na wieszaku",
           "s": "Arkanum dnia jako kolor, krój i rzecz ze sklepu."
+        },
+        "nweek": {
+          "t": "Tydzień w liczbach",
+          "s": "Kiedy prosić, podpisać, odpocząć i wyjść."
+        },
+        "npast": {
+          "t": "Lata, które się rymują",
+          "s": "Minione lata w rzędach po dziewięć, z notatkami."
+        },
+        "ntwo": {
+          "t": "Dwoje, dwanaście miesięcy",
+          "s": "Kiedy razem, a kiedy każdy po swojemu."
         }
       }
     },
@@ -10121,6 +10133,18 @@
       "matrixWear": {
         "n": "Matryca na wieszaku",
         "d": "Arkanum dnia jako kolor, krój i rzecz ze sklepu."
+      },
+      "numberWeek": {
+        "n": "Tydzień w liczbach",
+        "d": "Kiedy prosić, podpisać, odpocząć i wyjść."
+      },
+      "numberPast": {
+        "n": "Lata, które się rymują",
+        "d": "Minione lata w rzędach po dziewięć, z notatkami."
+      },
+      "numberTwo": {
+        "n": "Dwoje, dwanaście miesięcy",
+        "d": "Kiedy razem, a kiedy każdy po swojemu."
       }
     },
     "next": "Co dalej"
@@ -18998,7 +19022,8 @@
       "colour": "Szuflada z kolorami",
       "folder": "Teczka",
       "style": "Mój styl",
-      "tarot": "Czytanie tarota"
+      "tarot": "Czytanie tarota",
+      "cycle": "Wspomnienie z minionego roku"
     },
     "back": "Przywróć",
     "forever": "Usuń na zawsze",
@@ -24889,7 +24914,10 @@
       "tasks": "Zadania i liczby mistrzowskie",
       "name": "Pierwsza litera",
       "schools": "Pitagoras i Chaldejczycy",
-      "work": "Praca i pieniądze"
+      "work": "Praca i pieniądze",
+      "again": "Liczba, która się powtarza",
+      "elements": "Cztery żywioły",
+      "forms": "Imię w każdej wersji"
     },
     "maturity": "Liczba dojrzałości",
     "inName": "Liczby w Twoim imieniu",
@@ -25418,5 +25446,124 @@
     "noPiecesX": "Nic w sklepie nie ma teraz tych kolorów. Poszukaj ich u siebie: szal, sweter albo szminka w zupełności wystarczą.",
     "all": "Szukaj w sklepie według tych kolorów",
     "note": "Arkanum dnia: arkanum miesiąca z Twojej Matrycy i numer dnia, dodane i sprowadzone do 22. Data zostaje na Twoim urządzeniu."
+  },
+  "NumberMore": {
+    "againT": "Liczba, która się powtarza",
+    "againX": "Ta sama liczba w dwóch lub trzech miejscach mówi głośniej od innych. To siła, a czasem nadmiar.",
+    "againNone": "Żadna z Twoich głównych liczb się nie powtarza. Masz wiele głosów i żaden nie zagłusza reszty.",
+    "againName": "Z imieniem i nazwiskiem liczb jest więcej, więc i powtórek.",
+    "addName": "Dodaj imię",
+    "times": "{n, plural, few {# razy} many {# razy} other {# razy}}",
+    "again": {
+      "pow": "Siła",
+      "too": "Nadmiar",
+      "bal": "Jak to zrównoważyć"
+    },
+    "formsT": "Twoje imię we wszystkich wersjach",
+    "formsX": "W dowodzie, w domu, na scenie i w sieci: za każdym razem brzmi inaczej. Wpisz te, których używasz.",
+    "form": {
+      "full": "Pełne imię i nazwisko",
+      "nick": "Tak mówią do Ciebie bliscy",
+      "art": "Pseudonim albo nazwa artystyczna",
+      "net": "Nazwa w mediach społecznościowych"
+    },
+    "ph": {
+      "full": "Anna Kowalska",
+      "nick": "Ania",
+      "art": "Anna Luna",
+      "net": "annaluna"
+    },
+    "formsOne": "Wszystkie wersje mają jedną liczbę: jakkolwiek Cię wołają, słychać tę samą osobę.",
+    "formsMany": "{n, plural, few {Masz # różne głosy} other {Masz # różnych głosów}}. Wybieraj wersję tak, jak wybiera się strój.",
+    "formsNear": "Najbliżej Twojej liczby drogi życia ({n}) jest: {name}.",
+    "formsFar": "Żadna wersja nie jest blisko Twojej liczby drogi życia ({n}). Imiona są tu kostiumem, a to też ma swój urok.",
+    "formsNote": "Cyfry i znaki w nazwie nie liczą się, tylko litery. Nic nie zapisujemy ani nie wysyłamy.",
+    "elT": "Ogień, ziemia, powietrze, woda",
+    "elX": "Każda liczba ma swoją planetę, a planeta swój żywioł. Obok te same cztery żywioły na niebie w dniu Twoich narodzin.",
+    "inNum": "W liczbach",
+    "inSky": "Na niebie",
+    "el": {
+      "fire": "ogień",
+      "earth": "ziemia",
+      "air": "powietrze",
+      "water": "woda"
+    },
+    "name": {
+      "fire": "ogień",
+      "earth": "ziemia",
+      "air": "powietrze",
+      "water": "woda"
+    },
+    "elNote": "Na niebie: Słońce, Księżyc, Merkury, Wenus, Mars, Jowisz, Saturn i ascendent.",
+    "elNoteHour": "Na niebie: Słońce, Księżyc, Merkury, Wenus, Mars, Jowisz i Saturn. Z godziną i miastem urodzenia w profilu dochodzi ascendent.",
+    "elName": "Bez imienia widać tylko dwie liczby. Z imieniem i nazwiskiem obraz jest pełny."
+  },
+  "NumberWeek": {
+    "metaTitle": "Twój tydzień w liczbach",
+    "metaDescription": "Siedem dni i siedem liczb osobistych: najlepszy dzień, żeby poprosić, podpisać, odpocząć i wyjść.",
+    "title": "Tydzień w liczbach",
+    "lead": "Siedem dni w jednym rzędzie, policzonych z Twojej daty. Od razu widać, kiedy prosić, a kiedy odpoczywać.",
+    "go": "Pokaż mój tydzień",
+    "which": "Który tydzień",
+    "thisWeek": "Od dziś",
+    "nextWeek": "Następny",
+    "leave": "Zostaw na inny dzień:",
+    "bestT": "Najlepszy dzień, żeby…",
+    "aim": {
+      "ask": "Poprosić o coś",
+      "sign": "Podpisać i ustalić",
+      "rest": "Odpocząć",
+      "out": "Wyjść i spotkać ludzi"
+    },
+    "cal": {
+      "ask": "Dobry dzień, żeby poprosić",
+      "sign": "Dobry dzień na podpis",
+      "rest": "Dzień odpoczynku",
+      "out": "Wieczór na wyjście"
+    },
+    "note": "Dzień osobisty: miesiąc i dzień urodzenia, rok, miesiąc i dzień w kalendarzu, dodane i sprowadzone do jednej cyfry. Data zostaje na Twoim urządzeniu."
+  },
+  "NumberPast": {
+    "metaTitle": "Lata, które się rymują: Twoje cykle po dziewięć",
+    "metaDescription": "Wybierz miniony rok, zapisz, co się wydarzyło, i zobacz, które lata Twojego życia miały tę samą liczbę.",
+    "title": "Lata, które się rymują",
+    "lead": "Życie idzie rzędami po dziewięć lat. Wybierz rok, który pamiętasz, i sprawdź, w jakim był cyklu.",
+    "go": "Pokaż moje lata",
+    "pick": "Wybierz rok",
+    "born": "Rok Twoich narodzin",
+    "age": "{n, plural, one {# rok} few {# lata} many {# lat} other {# lat}}",
+    "back": "Ta sama liczba wraca w {y} roku.",
+    "ph": "Kilka słów wystarczy",
+    "keep": "Zapisz ten rok",
+    "kept": "Zapisane.",
+    "sameT": "Inne lata z liczbą {n}",
+    "sameX": "Przeczytaj je jedno pod drugim. Często opowiadają tę samą historię, za każdym razem dojrzalej.",
+    "empty": "Tu nic jeszcze nie ma. Dotknij roku i napisz.",
+    "nowYear": "To ten rok. Właśnie się pisze."
+  },
+  "NumberTwo": {
+    "metaTitle": "Liczby dla dwojga, miesiąc po miesiącu",
+    "metaDescription": "Dwie daty i dwanaście miesięcy: kiedy jesteście w zgodnym rytmie, a kiedy lepiej zostawić sobie trochę miejsca.",
+    "title": "Dwoje, dwanaście miesięcy",
+    "lead": "Para, przyjaciółki, wspólnicy: dwie daty i widać, kiedy idzie się razem, a kiedy każdy potrzebuje swojego kąta.",
+    "you": "Ty",
+    "other": "Druga osoba",
+    "name": "Imię (jeśli chcesz)",
+    "date": "Data urodzenia",
+    "go": "Porównaj miesiące",
+    "again": "Policz jeszcze raz",
+    "pair": "{a} i {b}",
+    "best": "Najlepszy wspólny miesiąc",
+    "room": "Tu zostawcie sobie miejsce",
+    "monthsT": "Miesiąc po miesiącu",
+    "both": "Każde z Was",
+    "tune": {
+      "same": "Ten sam rytm",
+      "friends": "Dobrze razem",
+      "neutral": "Obok siebie",
+      "challenge": "W dwie strony",
+      "space": "Trochę miejsca"
+    },
+    "note": "Miesiąc osobisty liczy się z dnia i miesiąca urodzenia oraz z kalendarza. To zabawa i pretekst do rozmowy, nie wyrok. Imiona i daty zostają na Twoim urządzeniu."
   }
 }

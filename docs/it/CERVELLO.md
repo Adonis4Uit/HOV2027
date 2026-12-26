@@ -102,6 +102,8 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 
 * 26/12/2026: la Matrice, altri 330 testi (N90). `matrix-more.json`: per ogni arcano che cosa favorisce un mese e che cosa può aspettare, come guadagna un progetto, che cosa lo consuma, una mossa. `lib/matrix-two.ts`: che cosa ama e che cosa non sopporta ogni arcano (sicurezza, libertà, soldi, persone, creare, imparare, casa, calma, riconoscimento).
 
+* 26/12/2026: i numeri, altri 318 testi (N90). In `number-deep.json`: il giorno personale (che cosa fare, che cosa lasciare), il numero che si ripete (forza, eccesso, rimedio), come suona un nome, i quattro elementi dei numeri e del cielo, gli anni passati, il mese in due.
+
 ## Prossimi capitoli
 
 Da scegliere insieme.

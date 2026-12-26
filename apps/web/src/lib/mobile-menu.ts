@@ -130,6 +130,9 @@ export const MM_TREE_DEFAULT: MMItem[] = [
   m("numerology", "/numerology", "numerology", l("Numerologia", "Numerology", "Numerologia"), [
     c("/numerology", "numerology", l("Twoje liczby", "Your numbers", "I tuoi numeri")),
     c("/numerology/couture", "numerology", l("Numerologia Couture", "Numerology Couture", "Numerologia Couture")),
+    c("/numerology/two", "numerology", l("Dwoje, dwanaście miesięcy", "Two people, twelve months", "In due, dodici mesi")),
+    c("/numerology/past", "numerology", l("Lata, które się rymują", "Years that rhyme", "Anni che fanno rima")),
+    c("/numerology/week", "numerology", l("Tydzień w liczbach", "The week in numbers", "La settimana in numeri")),
     c("/numerology/dreams", "numerology", l("Liczba ze snu", "A number from a dream", "Un numero visto in sogno")),
     c("/numerology/family", "numerology", l("Liczby rodziny", "The numbers of a family", "I numeri della famiglia")),
     c("/numerology/baby", "numerology", l("Imię dla dziecka", "A name for a baby", "Un nome per chi nasce")),

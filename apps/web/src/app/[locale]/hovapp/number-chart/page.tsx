@@ -13,5 +13,5 @@ export default async function AppNumberChart({ params }: { params: Promise<{ loc
   setRequestLocale(locale);
   const s = await getSettings("app-number-chart");
   if (!pageOn("/hovapp/number-chart", s.features, s.placeOff)) notFound();
-  return <SiteDeck><NumberChart texts={await numDeepIn(pickLang(locale), ["mat", "phase", "debt", "master", "first", "vow", "talk", "chief", "sys", "cmp", "work", "cash"], ["is", "make", "soul", "mask", "gift", "year", "work"], true)} app /></SiteDeck>;
+  return <SiteDeck><NumberChart texts={await numDeepIn(pickLang(locale), ["mat", "phase", "debt", "master", "first", "vow", "talk", "chief", "sys", "cmp", "work", "cash", "again", "voice", "elem", "esky"], ["is", "make", "soul", "mask", "gift", "year", "work"], true)} app /></SiteDeck>;
 }

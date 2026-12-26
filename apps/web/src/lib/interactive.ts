@@ -218,6 +218,9 @@ sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
+numberTwo|tool|type|numbers|numerology-two app-number-two
+numberPast|tool|choose type save|numbers|numerology-past app-number-past
+numberWeek|tool|tap choose|numbers|numerology-week app-number-week
 matrixRobe|tool|choose|matrix|matrix-deep app-matrix-deep
 matrixTwoRoads|tool|type choose|matrix|matrix-deep app-matrix-deep
 matrixFrom|tool|tap|matrix|matrix app-oracle
@@ -228,6 +231,9 @@ numberDreams|tool|type choose tap save|numbers|numerology-dreams app-number-drea
 numberFamily|tool|type choose tap|numbers|numerology-family app-number-family
 numberBaby|tool|type choose tap|numbers|numerology-baby app-number-baby
 numberChart|tool|birth type choose tap|numbers|numerology-chart app-number-chart
+numberForms|tool|type|numbers|numerology-chart app-number-chart
+numberElements|tool|tap|numbers|numerology-chart app-number-chart
+numberAgain|tool|tap|numbers|numerology-chart app-number-chart
 matrixThen|tool|type save|matrix|matrix-days app-matrix-days
 matrixAloud|tool|live type save|matrix|matrix-days app-matrix-days
 matrixDays|tool|choose type tap save|matrix|matrix-days app-matrix-days

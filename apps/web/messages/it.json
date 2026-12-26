@@ -7122,6 +7122,18 @@
         "mwear": {
           "t": "La Matrice sulla gruccia",
           "s": "L'arcano del giorno diventa colore, taglio e un capo del negozio."
+        },
+        "nweek": {
+          "t": "La settimana in numeri",
+          "s": "Quando chiedere, firmare, riposare e uscire."
+        },
+        "npast": {
+          "t": "Anni che fanno rima",
+          "s": "Gli anni passati in righe di nove, con le note."
+        },
+        "ntwo": {
+          "t": "In due, dodici mesi",
+          "s": "Quando insieme e quando ognuno per sé."
         }
       }
     },
@@ -10121,6 +10133,18 @@
       "matrixWear": {
         "n": "La Matrice sulla gruccia",
         "d": "L'arcano del giorno diventa colore, taglio e un capo del negozio."
+      },
+      "numberWeek": {
+        "n": "La settimana in numeri",
+        "d": "Quando chiedere, firmare, riposare e uscire."
+      },
+      "numberPast": {
+        "n": "Anni che fanno rima",
+        "d": "Gli anni passati in righe di nove, con le note."
+      },
+      "numberTwo": {
+        "n": "In due, dodici mesi",
+        "d": "Quando insieme e quando ognuno per sé."
       }
     },
     "next": "Continua da qui"
@@ -18998,7 +19022,8 @@
       "colour": "Cassetto dei colori",
       "folder": "Cartella",
       "style": "Il mio stile",
-      "tarot": "Lettura dei tarocchi"
+      "tarot": "Lettura dei tarocchi",
+      "cycle": "Ricordo di un anno passato"
     },
     "back": "Rimetti a posto",
     "forever": "Elimina per sempre",
@@ -24889,7 +24914,10 @@
       "tasks": "Compiti e numeri maestri",
       "name": "La prima lettera",
       "schools": "Pitagora e i Caldei",
-      "work": "Lavoro e soldi"
+      "work": "Lavoro e soldi",
+      "again": "Un numero che si ripete",
+      "elements": "I quattro elementi",
+      "forms": "Il nome in ogni forma"
     },
     "maturity": "Numero della maturità",
     "inName": "I numeri nel tuo nome",
@@ -25418,5 +25446,124 @@
     "noPiecesX": "Adesso in negozio non c'è niente di questi colori. Cercali in casa: bastano una sciarpa, un maglione o un rossetto.",
     "all": "Cerca in negozio con questi colori",
     "note": "L'arcano del giorno: l'arcano del mese della tua Matrice e il numero del giorno, sommati e riportati a 22. La data resta sul tuo dispositivo."
+  },
+  "NumberMore": {
+    "againT": "Un numero che si ripete",
+    "againX": "Lo stesso numero in due o tre posti parla più forte degli altri. È una forza, e a volte un eccesso.",
+    "againNone": "Nessuno dei tuoi numeri principali si ripete. Hai molte voci e nessuna copre le altre.",
+    "againName": "Con il nome i numeri sono di più, e quindi anche le ripetizioni.",
+    "addName": "Aggiungi il nome",
+    "times": "{n, plural, one {# volta} other {# volte}}",
+    "again": {
+      "pow": "La forza",
+      "too": "L'eccesso",
+      "bal": "Come bilanciarlo"
+    },
+    "formsT": "Il tuo nome in tutte le sue forme",
+    "formsX": "Sui documenti, in casa, sul palco e in rete: ogni volta suona diverso. Scrivi quelli che usi.",
+    "form": {
+      "full": "Nome e cognome",
+      "nick": "Come ti chiama chi ti è vicino",
+      "art": "Nome d'arte",
+      "net": "Nome sui social"
+    },
+    "ph": {
+      "full": "Anna Rossi",
+      "nick": "Annina",
+      "art": "Anna Luna",
+      "net": "annaluna"
+    },
+    "formsOne": "Tutte le forme hanno un solo numero: comunque ti chiamino, si sente la stessa persona.",
+    "formsMany": "Hai {n} voci diverse. Scegli la forma come si sceglie un vestito.",
+    "formsNear": "La più vicina al tuo numero del destino ({n}) è: {name}.",
+    "formsFar": "Nessuna forma è vicina al tuo numero del destino ({n}). Qui i nomi sono un costume, e anche questo ha il suo fascino.",
+    "formsNote": "Le cifre e i segni nel nome non contano, solo le lettere. Non conserviamo e non inviamo niente.",
+    "elT": "Fuoco, terra, aria, acqua",
+    "elX": "Ogni numero ha il suo pianeta, e il pianeta il suo elemento. Accanto, gli stessi quattro elementi nel cielo del giorno in cui sei nata o nato.",
+    "inNum": "Nei numeri",
+    "inSky": "Nel cielo",
+    "el": {
+      "fire": "il fuoco",
+      "earth": "la terra",
+      "air": "l'aria",
+      "water": "l'acqua"
+    },
+    "name": {
+      "fire": "fuoco",
+      "earth": "terra",
+      "air": "aria",
+      "water": "acqua"
+    },
+    "elNote": "Nel cielo: Sole, Luna, Mercurio, Venere, Marte, Giove, Saturno e l'ascendente.",
+    "elNoteHour": "Nel cielo: Sole, Luna, Mercurio, Venere, Marte, Giove e Saturno. Con l'ora e la città di nascita nel profilo si aggiunge l'ascendente.",
+    "elName": "Senza nome si vedono solo due numeri. Con nome e cognome il quadro è completo."
+  },
+  "NumberWeek": {
+    "metaTitle": "La tua settimana in numeri",
+    "metaDescription": "Sette giorni e sette numeri personali: il giorno migliore per chiedere, firmare, riposare e uscire.",
+    "title": "La settimana in numeri",
+    "lead": "Sette giorni in una riga, calcolati dalla tua data. Si vede subito quando chiedere e quando riposare.",
+    "go": "Mostrami la settimana",
+    "which": "Quale settimana",
+    "thisWeek": "Da oggi",
+    "nextWeek": "La prossima",
+    "leave": "Lascia a un altro giorno:",
+    "bestT": "Il giorno migliore per…",
+    "aim": {
+      "ask": "Chiedere qualcosa",
+      "sign": "Firmare e mettersi d'accordo",
+      "rest": "Riposare",
+      "out": "Uscire e vedere gente"
+    },
+    "cal": {
+      "ask": "Un buon giorno per chiedere",
+      "sign": "Un buon giorno per firmare",
+      "rest": "Un giorno di riposo",
+      "out": "Una sera fuori"
+    },
+    "note": "Il giorno personale: mese e giorno di nascita, anno, mese e giorno del calendario, sommati e ridotti a una cifra. La data resta sul tuo dispositivo."
+  },
+  "NumberPast": {
+    "metaTitle": "Anni che fanno rima: i tuoi cicli di nove",
+    "metaDescription": "Scegli un anno passato, scrivi che cosa è successo e guarda quali anni della tua vita avevano lo stesso numero.",
+    "title": "Anni che fanno rima",
+    "lead": "Una vita va avanti a righe di nove anni. Scegli un anno che ricordi e guarda in che ciclo era.",
+    "go": "Mostrami i miei anni",
+    "pick": "Scegli un anno",
+    "born": "L'anno in cui sei nata o nato",
+    "age": "{n, plural, one {# anno} other {# anni}}",
+    "back": "Lo stesso numero torna nel {y}.",
+    "ph": "Bastano poche parole",
+    "keep": "Salva questo anno",
+    "kept": "Salvato.",
+    "sameT": "Gli altri anni con il numero {n}",
+    "sameX": "Leggili uno sotto l'altro. Spesso raccontano la stessa storia, ogni volta un po' più matura.",
+    "empty": "Qui non c'è ancora niente. Tocca l'anno e scrivi.",
+    "nowYear": "È questo anno. Si sta scrivendo adesso."
+  },
+  "NumberTwo": {
+    "metaTitle": "Numeri per due, mese per mese",
+    "metaDescription": "Due date e dodici mesi: quando siete in sintonia e quando conviene lasciarsi un po' di spazio.",
+    "title": "In due, dodici mesi",
+    "lead": "Una coppia, due amiche, due soci: due date, e si vede quando si cammina insieme e quando a ognuno serve un angolo suo.",
+    "you": "Tu",
+    "other": "L'altra persona",
+    "name": "Nome (se vuoi)",
+    "date": "Data di nascita",
+    "go": "Confronta i mesi",
+    "again": "Calcola di nuovo",
+    "pair": "{a} e {b}",
+    "best": "Il vostro mese migliore insieme",
+    "room": "Qui lasciatevi spazio",
+    "monthsT": "Mese per mese",
+    "both": "Ognuno di voi",
+    "tune": {
+      "same": "Lo stesso ritmo",
+      "friends": "Bene insieme",
+      "neutral": "Fianco a fianco",
+      "challenge": "In due direzioni",
+      "space": "Un po' di spazio"
+    },
+    "note": "Il mese personale viene dal giorno e dal mese di nascita e dal calendario. È un gioco e una scusa per parlarsi, non una sentenza. Nomi e date restano sul tuo dispositivo."
   }
 }

@@ -10,7 +10,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 
 type Row = { id: number; tbl: string; data: Record<string, unknown>; deleted_at: string };
 const DAYS = 30, sb = () => supabaseBrowser(), table = () => sb().from("member_trash" as never) as unknown as ReturnType<ReturnType<typeof supabaseBrowser>["from"]>;
-const ITEMS = ["tarot", "reading", "season", "number", "transit", "changeover", "note", "cardnote", "answer", "court", "day_when", "year_cards", "fool", "mdays", "maloud", "mthen", "dreamnum", "colour", "folder", "style"] as const, TABLES = ["card_diary", "matrix_notes", "saved_charts", "app_saves", "closet_items", "app_deep_readings"] as const;
+const ITEMS = ["tarot", "reading", "season", "number", "transit", "changeover", "note", "cardnote", "answer", "court", "day_when", "year_cards", "fool", "mdays", "maloud", "mthen", "dreamnum", "cycle", "colour", "folder", "style"] as const, TABLES = ["card_diary", "matrix_notes", "saved_charts", "app_saves", "closet_items", "app_deep_readings"] as const;
 type Kind = (typeof ITEMS)[number] | (typeof TABLES)[number];
 const kindOf = (r: Row): Kind | null => (r.tbl === "member_items" ? ITEMS.find((k) => k === r.data.kind) ?? null : TABLES.find((k) => k === r.tbl) ?? null);
 const text = (v: unknown) => (typeof v === "string" ? v.replace(/[#*_>]+/g, " ").replace(/\s+/g, " ").trim() : "");
