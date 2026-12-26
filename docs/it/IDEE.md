@@ -18,15 +18,15 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 
 **Pannello: lo studio delle letture**
 
-- 🟡 E1. ⭐ **Cabina di prova**: scegli stesa, carte, persona e lingua e vedi la lettura come la vede la cliente, senza consumare crediti.
-- 🟡 E2. ⭐ **Da dove viene questa frase**: in una lettura tocchi una frase e si apre il testo che l'ha scritta, pronto da correggere.
-- 🟡 E3. ⭐ **Buchi del cervello**: l'elenco di carte, numeri e arcani con testi mancanti, troppo corti o uguali fra loro.
-- 🟡 E4. **Frasi che si ripetono**: trova le letture in cui la stessa cliente legge due volte le stesse parole.
-- 🟡 E5. **Tre lingue affiancate**: la stessa lettura in polacco, inglese e italiano, una accanto all'altra.
-- 🟡 E6. **Disegna la stesa col dito**: metti i posti delle carte trascinandoli sul tavolo, con l'anteprima per il telefono.
-- 🟡 E7. **Calendario delle stese**: scegli quale stesa mettere in evidenza a ogni Luna, festa o stagione.
-- 🟡 E8. **Controllo dei mazzi**: carte mancanti, sfocate, di misura o colore diverso, con il pulsante per sostituirle.
-- 🟡 E9. ⭐ **Mazzo nuovo da un file ZIP**: carichi le immagini tutte insieme e il pannello riconosce le carte dal nome.
+- ✅ E1. ⭐ **Cabina di prova**: scegli stesa, carte, persona e lingua e vedi la lettura come la vede la cliente, senza consumare crediti.
+- ✅ E2. ⭐ **Da dove viene questa frase**: in una lettura tocchi una frase e si apre il testo che l'ha scritta, pronto da correggere.
+- ✅ E3. ⭐ **Buchi del cervello**: l'elenco di carte, numeri e arcani con testi mancanti, troppo corti o uguali fra loro.
+- ✅ E4. **Frasi che si ripetono**: trova le letture in cui la stessa cliente legge due volte le stesse parole.
+- ✅ E5. **Tre lingue affiancate**: la stessa lettura in polacco, inglese e italiano, una accanto all'altra.
+- ✅ E6. **Disegna la stesa col dito**: metti i posti delle carte trascinandoli sul tavolo, con l'anteprima per il telefono.
+- ✅ E7. **Calendario delle stese**: scegli quale stesa mettere in evidenza a ogni Luna, festa o stagione.
+- ✅ E8. **Controllo dei mazzi**: carte mancanti, sfocate, di misura o colore diverso, con il pulsante per sostituirle.
+- ✅ E9. ⭐ **Mazzo nuovo da un file ZIP**: carichi le immagini tutte insieme e il pannello riconosce le carte dal nome.
 - ❔ E10. **Dove smettono di leggere**: a che punto le persone lasciano una lettura, stanza per stanza.
 - 🟡 E11. **Classifica delle carte**: quali escono, quali vengono salvate e quali portano a un capo o a un report.
 - 🟡 E12. ⭐ **Due versioni dell'istruzione**: la stessa lettura IA con due istruzioni o due modelli, e scegli la migliore. — *Adonis: opzionale (interruttore).*
@@ -34,8 +34,8 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 - 🟡 E14. ⭐ **Domande delicate**: salute, lutto o paura ricevono una risposta gentile scritta da te, mai una previsione. — *Adonis: tre modelli già scritti da scegliere o un testo suo; se non c'è niente risponde l'IA con istruzioni delicate.*
 - 🟡 E15. **Listino unico delle letture**: gratis, livelli, crediti e sconti di tarocchi, numeri e Matrice in una sola tabella.
 - 🟡 E16. **Regala una lettura**: scegli una cliente o un gruppo e la lettura arriva nel suo account.
-- 🟡 E17. **Correggi il cervello in un foglio**: scarichi i testi per Excel, li correggi e prima di salvare vedi che cosa cambia. — *Adonis: non solo Excel: anche MD, TXT, Word, PDF e altri, tutti consultabili dal pannello, scaricabili, ripristinabili, esportabili, con copie di sicurezza.*
-- 🟡 E18. **Cinque frasi da approvare**: ogni settimana l'IA propone testi per riempire i buchi; tu dici sì o no. — *Adonis: ogni quanto: preimpostati 1/5/7/10/15/20/30 giorni oppure un intervallo scritto a mano, da 1 giorno a un mese.*
+- ✅ E17. **Correggi il cervello in un foglio**: scarichi i testi per Excel, li correggi e prima di salvare vedi che cosa cambia. — *Adonis: non solo Excel: anche MD, TXT, Word, PDF e altri, tutti consultabili dal pannello, scaricabili, ripristinabili, esportabili, con copie di sicurezza.*
+- ✅ E18. **Cinque frasi da approvare**: ogni settimana l'IA propone testi per riempire i buchi; tu dici sì o no. — *Adonis: ogni quanto: preimpostati 1/5/7/10/15/20/30 giorni oppure un intervallo scritto a mano, da 1 giorno a un mese.*
 
 **Pannello: il tavolo di chi legge**
 
@@ -50,8 +50,8 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 - 🟡 E24. ⭐ **Guardiano dell'aspetto**: ogni settimana fotografa le pagine su computer e telefono e segnala quello che si è spostato o schiacciato. — *Adonis: lo fa GitHub una volta a settimana.*
 - ❔ E25. **Ricette**: un pulsante fa più cose insieme, per esempio «Luna nuova» accende banner, stesa e Lettera.
 - 🟡 E26. **Modalità vacanza**: un interruttore con le date cambia avviso, tempi di spedizione e risposte automatiche.
-- 🟡 E27. **Parole vietate**: la tua lista per ogni lingua, controllata in tutti i testi e nelle risposte IA.
-- 🟡 E28. **Testo troppo lungo**: mentre scrivi, avvisa se nel pulsante polacco, inglese o italiano non ci sta.
+- ✅ E27. **Parole vietate**: la tua lista per ogni lingua, controllata in tutti i testi e nelle risposte IA.
+- ✅ E28. **Testo troppo lungo**: mentre scrivi, avvisa se nel pulsante polacco, inglese o italiano non ci sta.
 - 🟡 E29. **I miei preferiti in alto**: fissi le cinque pagine del pannello che usi di più.
 - 🟡 E30. **Rapporto del mese in PDF**: vendite, letture, costi e tre consigli, pronto il primo del mese.
 - 🟡 E31. **Che cosa sta per scadere**: sconti, crediti, regali, banner e capi riservati su una sola linea del tempo.

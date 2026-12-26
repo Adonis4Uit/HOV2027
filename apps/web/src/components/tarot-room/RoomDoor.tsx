@@ -20,9 +20,12 @@ export function RoomDoor({ room, rooms, signs, app, image, gates, className }: {
   // A reading left in this tab: offered again at the door; back from the sign-in page it opens by itself.
   useEffect(() => { const k = kept(room); setLeft(k); if (k?.back) { keep(room, { ...k, back: false }); setResume(k); setOpen(""); } }, [room]);
   useEffect(() => { const f = () => { const m = /^#room(?:-(.+))?$/.exec(window.location.hash); if (m) setOpen(m[1] ?? ""); }; f(); window.addEventListener("hashchange", f); return () => window.removeEventListener("hashchange", f); }, []);
+  // E7: the spread of these days, from the calendar of the dashboard.
+  const [now, setNow] = useState<{ id: string; why: string } | null>(null), front = now ? list.find((s) => s.id === now.id) : undefined;
+  useEffect(() => { let on = true; if (rooms.plan.some((p) => p.room === room && !p.off)) void import("@/lib/spread-plan").then((m) => { const x = m.spreadToday(rooms, room); if (on && x) setNow({ id: x.id, why: x.why[lang] }); }); return () => { on = false; }; }, [rooms, room, lang]);
   const close = useCallback(() => { setOpen(null); setResume(null); setLeft(kept(room)); if (window.location.hash.startsWith("#room")) history.replaceState(history.state, "", window.location.pathname + window.location.search); }, [room]);
   if (!rooms[room].on || !list.length) return null;
-  const some = list.filter((s) => s.pos.length > 1).slice(0, 6);
+  const some = list.filter((s) => s.pos.length > 1 && s.id !== front?.id).slice(0, 6);
   return (
     <section id="table" className={cn("relative scroll-mt-28 overflow-hidden bg-[#1c0c17] text-[#F3E9DD]", app ? "rounded-[26px]" : "", className)}>
       {image && <Image src={image} alt="" fill sizes={app ? "(min-width: 900px) 860px, 100vw" : "100vw"} className="object-cover" />}
@@ -34,11 +37,12 @@ export function RoomDoor({ room, rooms, signs, app, image, gates, className }: {
           <button type="button" onClick={() => setOpen("")} className="mt-8 inline-flex min-h-14 items-center gap-3 rounded-full bg-[#C9A46A] px-8 text-[17px] text-[#1A0A14] transition-colors hover:bg-[#dcbb83]">{t("enter")}<Icon name="arrow" className="h-4 w-4" /></button>
           {left && list.some((s) => s.id === left.spread) && <button type="button" onClick={() => { setResume(left); setOpen(""); }} className="mt-4 block min-h-12 text-left text-[17px] underline decoration-[#C9A46A] underline-offset-[7px]">{t("resume", { s: list.find((s) => s.id === left.spread)!.name[lang] })}</button>}
         </div>
+        {front && now && <button type="button" onClick={() => setOpen(front.id)} className="group mt-10 grid w-full max-w-3xl grid-cols-[auto_minmax(0,1fr)] items-center gap-5 rounded-[20px] border border-[#C9A46A]/45 bg-[#C9A46A]/[0.08] p-5 text-left transition-colors hover:border-[#C9A46A] sm:gap-7 sm:p-6"><SpreadMap pos={front.pos} on className="h-24 w-auto max-w-[38vw] sm:h-28" /><span className="min-w-0"><span className="block text-[16px] text-[#E3C98F]">{now.why}</span><span className="mt-1 block font-display text-[1.7rem] leading-tight decoration-[#C9A46A] underline-offset-4 group-hover:underline sm:text-[2rem]">{front.name[lang]}</span><span className="mt-1.5 block text-[16px] leading-relaxed text-white/80">{front.when[lang]}</span></span></button>}
         <ul className={cn("mt-12 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-white/20 pt-7 sm:grid-cols-3", !app && "lg:grid-cols-6")}>
           {some.map((s) => <li key={s.id}><button type="button" onClick={() => setOpen(s.id)} className="group flex h-full w-full flex-col items-start text-left"><SpreadMap pos={s.pos} className="h-16 w-auto max-w-full transition-transform duration-500 group-hover:-translate-y-1" /><span className="mt-3 font-display text-[1.25rem] leading-tight decoration-[#C9A46A] underline-offset-4 group-hover:underline">{s.name[lang]}</span><span className="mt-1 text-[15px] text-white/70">{t("n", { n: s.pos.length })}</span></button></li>)}
         </ul>
       </div>
-      {open !== null && <ReadingRoom room={room} rooms={rooms} signs={signs} app={app} first={open || undefined} resume={resume} gates={gates} onClose={close} />}
+      {open !== null && <ReadingRoom room={room} rooms={rooms} signs={signs} app={app} first={open || front?.id} resume={resume} gates={gates} onClose={close} />}
     </section>
   );
 }

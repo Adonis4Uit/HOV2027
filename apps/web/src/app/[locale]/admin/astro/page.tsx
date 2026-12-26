@@ -15,6 +15,7 @@ const LEAD: Record<string, string> = {
   it: "Astrologia, Numerologia e Matrice, Tarocchi: ogni porta raccoglie tutto del suo argomento, dagli interruttori ai mazzi, ai testi e alle immagini.",
 };
 
+const LAB: Record<string, [string, string]> = { pl: ["Pracownia czytań", "Wypróbuj czytanie jak klientka, sprawdź teksty, popraw je w Excelu lub Wordzie, zatwierdź propozycje."], en: ["Studio of the readings", "Try a reading as the customer, check the texts, correct them in Excel or Word, approve the proposals."], it: ["Studio delle letture", "Prova una lettura come la cliente, controlla i testi, correggili in Excel o Word, approva le proposte."] };
 const LIB: Record<string, [string, string]> = {
   pl: ["Biblioteka czytań", "Wszystkie teksty kart, liczb i znaków: szukaj, poprawiaj, dodawaj własne."],
   en: ["Library of the readings", "Every text of cards, numbers and signs: search, correct, add your own."],
@@ -34,6 +35,7 @@ export default async function AdminAstro({ params }: { params: Promise<{ locale:
       <div className="mb-6"><HubSearch can={can} /></div>
       <HubDoors pics={{ astrology: pages.astrology, numerology: pages.matrix, tarot: pages.tarot }} can={can} />
       {can.includes("oracle") && <Link href="/admin/astro/library" className="mt-4 flex items-center gap-5 rounded-2xl border border-black/[0.08] bg-white p-5 hover:border-[#B08D57] dark:border-white/10 dark:bg-white/[0.03]"><Icon name="journal" className="h-7 w-7 shrink-0 text-[#8A6A33] dark:text-[#C6A15B]" /><span className="min-w-0 flex-1"><span className="block font-display text-2xl leading-tight">{(LIB[locale] ?? LIB.en)![0]}</span><span className="mt-1 block text-[15px] leading-relaxed text-black/70 dark:text-white/70">{(LIB[locale] ?? LIB.en)![1]}</span></span><Icon name="arrow" className="h-5 w-5 shrink-0" /></Link>}
+      {can.includes("oracle") && <Link href="/admin/astro/workshop" className="mt-4 flex items-center gap-5 rounded-2xl border border-black/[0.08] bg-white p-5 hover:border-[#B08D57] dark:border-white/10 dark:bg-white/[0.03]"><Icon name="eye" className="h-7 w-7 shrink-0 text-[#8A6A33] dark:text-[#C6A15B]" /><span className="min-w-0 flex-1"><span className="block font-display text-2xl leading-tight">{(LAB[locale] ?? LAB.en)![0]}</span><span className="mt-1 block text-[15px] leading-relaxed text-black/70 dark:text-white/70">{(LAB[locale] ?? LAB.en)![1]}</span></span><Icon name="arrow" className="h-5 w-5 shrink-0" /></Link>}
       <HubNote />
     </>
   );

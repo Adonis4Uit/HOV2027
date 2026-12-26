@@ -1,7 +1,7 @@
 "use client";
 import { SIGNS } from "@hov/astro/zodiac";
 import { useLocale } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
 import { saveContent } from "@/lib/actions/admin";
@@ -18,7 +18,7 @@ import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from
 type L3 = Record<Lang, string>;
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it }), LANGS: Lang[] = ["pl", "en", "it"];
 const T = {
-  save: l("Zapisz", "Save", "Salva"), saved: l("Zapisane", "Saved", "Salvato"), orig: l("Oryginał", "Original", "Originale"), all: l("Wszystkie teksty tej karty", "All the texts of this sheet", "Tutti i testi di questa scheda"), less: l("Tylko znalezione", "Only what was found", "Solo quello trovato"),
+  tri: l("Trzy języki obok siebie", "Three languages side by side", "Tre lingue affiancate"), save: l("Zapisz", "Save", "Salva"), saved: l("Zapisane", "Saved", "Salvato"), orig: l("Oryginał", "Original", "Originale"), all: l("Wszystkie teksty tej karty", "All the texts of this sheet", "Tutti i testi di questa scheda"), less: l("Tylko znalezione", "Only what was found", "Solo quello trovato"),
   changed: l("zmienione", "changed", "modificati"), reset: l("Wróć do oryginału", "Back to the original", "Torna all'originale"),
   add: l("Dodaj kartę", "Add a sheet", "Aggiungi una scheda"), moreLead: l("Własny tekst o znaku, liczbie, arkanie albo karcie. Pojawia się na końcu bezpłatnych czytań tej osoby («Jeszcze o Tobie») i dostają go raporty oraz AI.", "Your own text about a sign, a number, an arcanum or a card. It appears at the end of the free readings of that person («More about you»), and the reports and the AI receive it.", "Un tuo testo su un segno, un numero, un arcano o una carta. Appare alla fine delle letture gratuite di quella persona («Ancora su di te») e lo ricevono i report e l'IA."),
   none: l("Nie ma jeszcze własnych kart.", "No sheets of your own yet.", "Non ci sono ancora schede tue."), name: l("Tytuł", "Title", "Titolo"), text: l("Tekst", "Text", "Testo"), about: l("O czym jest", "What it is about", "Di che cosa parla"), needKey: l("Dodaj co najmniej jedną rzecz, o której jest tekst.", "Add at least one thing the text is about.", "Aggiungi almeno una cosa di cui parla il testo."), needText: l("Napisz tekst w trzech językach.", "Write the text in all three languages.", "Scrivi il testo in tutte e tre le lingue."),
@@ -31,8 +31,10 @@ function Langs({ lang, set, missing = [] }: { lang: Lang; set: (g: Lang) => void
   return <span className="flex gap-1">{LANGS.map((g) => <button key={g} type="button" aria-pressed={lang === g} onClick={() => set(g)} className={cn("relative h-11 w-12 rounded-full border text-[14px] uppercase", lang === g ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{g}{missing.includes(g) && <span aria-hidden className="absolute top-1 right-1.5 h-2 w-2 rounded-full bg-[#B4472F]" />}</button>)}</span>;
 }
 
-export function LibrarySheet({ hit, q, group, open = false }: { hit: LibHit; q: string; group: string; open?: boolean }) {
-  const { L, t } = useT(), { sheet, patch } = hit, [lang, setLang] = useState<Lang>(L), [edits, setEdits] = useState<Record<string, Partial<L3>>>({}), [whole, setWhole] = useState(open || !hit.in.length), toast = useToast(), router = useRouter(), [pending, start] = useTransition();
+export function LibrarySheet({ hit, q, group, open = false, onSaved }: { hit: LibHit; q: string; group: string; open?: boolean; /** After a save (the studio looks at the reading again). */ onSaved?: () => void }) {
+  const { L, t } = useT(), { sheet, patch } = hit, [lang, setLang] = useState<Lang>(L), [edits, setEdits] = useState<Record<string, Partial<L3>>>({}), [whole, setWhole] = useState(open || !hit.in.length), toast = useToast(), router = useRouter(), [pending, start] = useTransition(), [tri, setTri] = useState(false);
+  useEffect(() => { try { setTri(localStorage.getItem("hov-lib-tri") === "1"); } catch { /* storage closed */ } }, []);
+  const flip = () => setTri((v) => { try { localStorage.setItem("hov-lib-tri", v ? "0" : "1"); } catch { /* storage closed */ } return !v; });
   const shown = whole ? sheet.fields : sheet.fields.filter((f) => hit.in.includes(f.k)), own = (k: string, g: Lang) => { const x = (patch[k] as Partial<L3> | undefined)?.[g]; return typeof x === "string" ? x : undefined; };
   const now = (k: string, base: L3, g: Lang) => edits[k]?.[g] ?? (own(k, g)?.trim() || base[g]);
   const save = (reset = false) => start(async () => {
@@ -44,15 +46,22 @@ export function LibrarySheet({ hit, q, group, open = false }: { hit: LibHit; q: 
     }
     const r = await saveContent(sheet.id, Object.keys(value).length ? value : null);
     toast(r.ok ? t("saved") : `✗ ${r.error}`, r.ok ? "ok" : "error");
-    if (r.ok) { setEdits({}); router.refresh(); }
+    if (r.ok) { setEdits({}); router.refresh(); onSaved?.(); }
   });
   return (
     <Card>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1 basis-52"><p className="text-[15px] text-black/60 dark:text-white/60">{group}</p><h2 className="font-display text-[1.6rem] leading-tight text-balance">{sheet.name}</h2>{hit.changed > 0 && <p className="mt-1 text-[15px] text-[#8A6A33] dark:text-[#C6A15B]">{hit.changed} {t("changed")}</p>}</div>
-        <Langs lang={lang} set={setLang} />
+        <span className="flex flex-wrap items-center gap-2"><button type="button" aria-pressed={tri} onClick={flip} className={pill(tri)}>{t("tri")}</button>{!tri && <Langs lang={lang} set={setLang} />}</span>
       </div>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">{shown.map((f) => {
+      {tri ? <div className="mt-5 space-y-6">{shown.map((f) => (
+        <fieldset key={f.k} className="min-w-0"><legend className="mb-2 text-[16px] font-medium">{f.label}</legend>
+          <div className="grid gap-3 lg:grid-cols-3">{LANGS.map((g) => { const v = now(f.k, f.base, g), diff = v.trim() !== f.base[g]; return (
+            <div key={g} className="min-w-0"><span className="mb-1 flex min-h-8 items-center gap-2 text-[15px]"><span className="uppercase">{g}</span>{diff && <button type="button" onClick={() => setEdits((e) => ({ ...e, [f.k]: { ...e[f.k], [g]: f.base[g] } }))} className="ml-auto min-h-8 text-[14px] text-[#8A6A33] underline underline-offset-4 dark:text-[#C6A15B]">{t("orig")}</button>}</span>
+              <textarea lang={g} aria-label={`${f.label}, ${g}`} rows={3} value={v} onChange={(e) => setEdits((x) => ({ ...x, [f.k]: { ...x[f.k], [g]: e.target.value } }))} className={cn(textareaClass, "w-full text-[16px] leading-relaxed [field-sizing:content]", diff && "border-[#B08D57]")} /></div>
+          ); })}</div>
+        </fieldset>
+      ))}</div> : <div className={cn("mt-5 grid gap-5", shown.length > 1 && "md:grid-cols-2")}>{shown.map((f) => {
         const v = now(f.k, f.base, lang), diff = v.trim() !== f.base[lang], id = `${sheet.id}-${f.k}`;
         return (
           <div key={f.k} className="min-w-0">
@@ -61,7 +70,7 @@ export function LibrarySheet({ hit, q, group, open = false }: { hit: LibHit; q: 
             {q && hit.in.includes(f.k) && !edits[f.k] && LANGS.filter((g) => g !== lang).every((g) => !findParts(now(f.k, f.base, g), q).some((x) => x[1])) && <p className="mt-1.5 line-clamp-2 text-[15px] leading-snug text-black/60 dark:text-white/60">{findParts(v, q).map(([x, on], i) => (on ? <mark key={i} className="rounded bg-[#C6A15B]/35 px-0.5 text-inherit">{x}</mark> : <span key={i}>{x}</span>))}</p>}
           </div>
         );
-      })}</div>
+      })}</div>}
       <div className="mt-6 flex flex-wrap gap-2">
         <button type="button" disabled={pending || !Object.keys(edits).length} onClick={() => save()} className={btnPrimary}><Icon name="check" className="h-4 w-4" /> {t("save")}</button>
         {hit.in.length > 0 && hit.in.length < sheet.fields.length && <button type="button" onClick={() => setWhole((x) => !x)} className={btnGhost}>{t(whole ? "less" : "all")}</button>}

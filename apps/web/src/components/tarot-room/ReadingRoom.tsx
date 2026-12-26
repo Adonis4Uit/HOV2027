@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { Icon } from "@/components/icons/Icon";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { cn } from "@/lib/cn";
-import { deckRatio, isClassic, isPrinted } from "@/lib/decks";
+import { deckRatio, isClassic, isFull, isPrinted } from "@/lib/decks";
 import { setQuestion, useQuestion } from "@/lib/my-question";
 import { grown, type Room } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
@@ -32,7 +32,7 @@ const couture = (room: Room, c: { style: string; text: string }) => (room === "c
  */
 export function ReadingRoom({ room, rooms, signs, app, first, resume, gates, onClose }: { room: Room; rooms: TarotRooms; signs: Record<string, string>; app?: boolean; /** Spread already chosen by the link. */ first?: string; /** A reading left half-way or finished in this tab. */ resume?: Kept | null; gates?: Record<string, Gate>; onClose: () => void }) {
   const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), o = useOracle(), q = useQuestion(), cfg = rooms[room], spreads = useMemo(() => openSpreads(rooms, room), [rooms, room]);
-  const venus = o.decks.find((d) => d.slug === "venus"), deck = room === "couture" ? venus : o.deck, full = !deck || ["venus", "rws"].includes(deck.slug);
+  const venus = o.decks.find((d) => d.slug === "venus"), deck = room === "couture" ? venus : o.deck, full = isFull(deck);
   const was = resume ? spreads.find((x) => x.id === resume.spread) : undefined, wasLaid = was?.grow ? grown(was, resume!.asks ?? []) : was, again = resume && wasLaid && resume.drawn.length <= wasLaid.pos.length ? resume : null, complete = !!again && wasLaid!.pos.length === again.drawn.length;
   const [step, setStep] = useState<Step>(again ? (complete ? "read" : again.own ? "own" : "draw") : "setup"), [s, setS] = useState<Omit<Setup, "q">>(again ? { spread: again.spread, topic: again.topic, size: again.size, rev: again.rev, way: again.way ?? cfg.way, me: again.me, names: again.names, own: again.own, clean: again.clean } : { spread: spreads.find((x) => x.id === first)?.id ?? spreads.find((x) => x.pos.length === 3)?.id ?? spreads[0]!.id, topic: "general", size: 78, rev: cfg.reversed > 0, way: cfg.way });
   const [drawn, setDrawn] = useState<Drawn[]>(again?.drawn ?? []), [reading, setReading] = useState<Reading | null>(null), [failed, setFailed] = useState(false), [sound, setSound] = useState(cfg.sound), box = useRef<HTMLDivElement>(null), scroll = useRef<HTMLDivElement>(null);

@@ -39,6 +39,8 @@ const NEW_TABS: Record<"rooms" | "classic" | "sheets" | "lore", T> = { sheets: {
 export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, rooms, features, cardBack = "own", only, sheets = SHEET_DEFAULT }: { /** Rooms of numerology and Matrix. */ sheets?: SheetRooms; /** Only these tabs (Admin › Astro, Num, Matrix & Tarot). */ only?: readonly OTab[]; cardBack?: "own" | "stripes" | "frame"; /** Options of the two reading rooms. */ rooms: TarotRooms; features?: Features; /** Built-in texts of the 56 minor arcana. */ minor: MinorBase; patches: Record<string, Patch>; d: AdminDict; decks: Deck[]; decksLimit?: number }) {
   const t = d.oracle, L = useLocale() as Lang;
   const tabs = only ?? OTABS, [tab, setTab] = useState<OTab>(tabs[0]!);
+  // A link can open one tab: ?tab=decks.
+  useEffect(() => { const k = new URLSearchParams(window.location.search).get("tab") as OTab | null; if (k && (only ?? OTABS).includes(k)) setTab(k); }, [only]);
   // ?tab=<name> (admin search): open that tab.
   useEffect(() => {
     const k = new URLSearchParams(window.location.search).get("tab");
@@ -55,7 +57,7 @@ export function OracleEditor({ patches, d, decks, decksLimit = 3, minor, rooms, 
         ))}
       </div>
 
-      {tab === "decks" && <>{features && <DeckMode features={features} />}<BackMode value={cardBack} own={decks.find((x) => x.is_default)?.back ?? null} /><DecksManager decks={decks} d={d} limit={decksLimit} /></>}
+      {tab === "decks" && <>{features && <DeckMode features={features} />}<BackMode value={cardBack} own={decks.find((x) => x.is_default)?.back ?? null} /><DecksManager decks={decks} d={d} limit={decksLimit} patches={patches} /></>}
 
       {tab === "tarot" && (
         <>

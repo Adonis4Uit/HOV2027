@@ -1,4 +1,6 @@
 "use server";
+import { suitOf } from "@/lib/deck-face";
+import { brainFix } from "@/lib/brain/fix";
 import { classicBase } from "@/lib/brain/tarot-read";
 import type { Lang } from "@/lib/tarot";
 import { cleanFlaws, type Flaw } from "@/lib/flaws";
@@ -38,9 +40,9 @@ const slugify = (s: string) =>
 
 // Settings ------------------------------------------------------------------------
 export async function setSetting(key: string, value: unknown): Promise<Result> {
-  const g = await guard(key === "campaigns" ? "pages" : key === "house_letters" ? "letters" : key === "week_questions" ? "community" : key === "vintage_places" || key === "reading_paths" || key === "journal_week" ? "journal" : key === "trials" ? "products" : key === "decks_limit" || key === "card_back" || key === "tarot_rooms" || key === "reading_rooms" || key === "brain_more" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" || key === "account_page" || key === "page_look" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" || key === "app_offline" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" || key === "piece_day" || key === "capsule" || key === "look_price" || key === "bag_mail" || key === "club_gifts" || key === "point_gifts" || key === "sign_feast" ? "lab" : key === "account_join" ? "users" : key === "venus_plus" ? "plus" : key === "podcast" ? "podcast" : key === "notifications" || key === "admin_events" || key === "reminder_texts" ? "notifications" : key === "social" || key === "sky_lines" || key === "links_page" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "place_off" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" || key === "ai_deep" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" || key === "member_look" ? "theme" : key === "notices" ? "notices" : key === "legal" ? "legal" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" || key === "menu_groups" || key === "mobile_menu" ? "menus" : key === "media_defaults" ? "media" : key === "auth_pages" ? "site" : key === "client_news" ? "news" : key === "venus_traits" ? "venustraits" : key === "admin_nav" ? "paneleditor" : "settings");
+  const g = await guard(key === "campaigns" ? "pages" : key === "house_letters" ? "letters" : key === "week_questions" ? "community" : key === "vintage_places" || key === "reading_paths" || key === "journal_week" ? "journal" : key === "trials" ? "products" : key === "decks_limit" || key === "card_back" || key === "tarot_rooms" || key === "reading_rooms" || key === "brain_more" || key === "brain_rules" || key === "brain_five" ? "oracle" : key === "emails" ? "emails" : key === "float_dock" || key === "bottom_nav" || key === "bottom_icon_set" || key === "account_page" || key === "page_look" ? "sections" : key === "app_plans" || key === "app_areas" || key === "app_promo" || key === "app_offline" ? "hovapp" : key === "files" ? "files" : key === "lab" || key === "hold" || key === "piece_day" || key === "capsule" || key === "look_price" || key === "bag_mail" || key === "club_gifts" || key === "point_gifts" || key === "sign_feast" ? "lab" : key === "account_join" ? "users" : key === "venus_plus" ? "plus" : key === "podcast" ? "podcast" : key === "notifications" || key === "admin_events" || key === "reminder_texts" ? "notifications" : key === "social" || key === "sky_lines" || key === "links_page" ? "social" : key === "hov_app" || key === "tryon_garments" || key === "app_brand" || key === "features" || key === "place_off" || key === "extras" ? "hovapp" : key === "vision" || key === "ai" || key === "ai_gen" || key === "ai_deep" ? "ai" : key === "auth_providers" ? "settings" : key === "site_theme" || key === "member_look" ? "theme" : key === "notices" ? "notices" : key === "legal" ? "legal" : key === "zine" ? "zine" : key === "seo" ? "sitemap" : key === "help" ? "help" : key === "analytics" ? "settings" : key === "header_style" || key === "user_menu" || key === "menu_groups" || key === "mobile_menu" ? "menus" : key === "media_defaults" ? "media" : key === "auth_pages" ? "site" : key === "client_news" ? "news" : key === "venus_traits" ? "venustraits" : key === "admin_nav" ? "paneleditor" : "settings");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  const allowed = ["brain_more", "tarot_rooms", "reading_rooms", "chat_help", "links_page", "sky_lines", "point_gifts", "sign_feast", "account_join", "house_letters", "vintage_places", "reading_paths", "journal_week", "trials", "shop_enabled", "member_look", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "card_back", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "auth_pages", "video_set", "test_mode", "bottom_nav", "lab", "hold", "piece_day", "capsule", "look_price", "bag_mail", "club_gifts", "venus_plus", "podcast", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "ai_deep", "app_areas", "app_promo", "app_offline", "files", "legal", "media_defaults", "menu_groups", "mobile_menu", "admin_nav", "venus_traits", "place_off", "client_news", "account_page", "page_look", "reply_templates", "campaigns", "reminder_texts", "week_questions"];
+  const allowed = ["brain_more", "brain_rules", "brain_five", "tarot_rooms", "reading_rooms", "chat_help", "links_page", "sky_lines", "point_gifts", "sign_feast", "account_join", "house_letters", "vintage_places", "reading_paths", "journal_week", "trials", "shop_enabled", "member_look", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "card_back", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "auth_pages", "video_set", "test_mode", "bottom_nav", "lab", "hold", "piece_day", "capsule", "look_price", "bag_mail", "club_gifts", "venus_plus", "podcast", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "ai_deep", "app_areas", "app_promo", "app_offline", "files", "legal", "media_defaults", "menu_groups", "mobile_menu", "admin_nav", "venus_traits", "place_off", "client_news", "account_page", "page_look", "reply_templates", "campaigns", "reminder_texts", "week_questions"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
@@ -436,13 +438,14 @@ export async function saveMessage(key: string, values: Record<string, string>): 
 export async function saveContent(key: string, value: Record<string, unknown> | null): Promise<Result> {
   const g = await guard("oracle");
   if (!g.ok) return { ok: false, error: "forbidden" };
-  if (!/^(tarot|classic|number|matrix|energy|numlore|arclore|skylore|stylelore)\.[a-z0-9_-]{1,40}$/.test(key)) return { ok: false, error: "key" };
+  if (!/^(tarot|classic|number|matrix|energy|numlore|arclore|skylore|stylelore|brain)\.[a-z0-9_-]{1,40}$/.test(key)) return { ok: false, error: "key" };
   const json = value ? JSON.stringify(value) : "";
   if (json.length > 50000) return { ok: false, error: "too_long" };
   const { error } = value
     ? await g.supabase.from("site_content").upsert({ key, value, updated_at: new Date().toISOString() })
     : await g.supabase.from("site_content").delete().eq("key", key);
   if (error) return { ok: false, error: error.message };
+  if (key.startsWith("brain.")) await brainFix(true);
   refresh();
   return { ok: true };
 }
@@ -508,7 +511,7 @@ export async function saveDeck(d: DeckInput): Promise<Result> {
   const slug = slugify(d.slug).slice(0, 40);
   if (slug.length < 2) return { ok: false, error: "slug" };
   const pick = (o: Record<string, string>, n: number) => Object.fromEntries(["pl", "en", "it"].map((l) => [l, str(o?.[l], n)]));
-  const cards = Object.fromEntries(Object.entries(d.cards ?? {}).filter(([k, v]) => /^([1-9]|1\d|2[0-2])$/.test(k) && okUrl(v)));
+  const cards = Object.fromEntries(Object.entries(d.cards ?? {}).filter(([k, v]) => /^([1-9]|[1-6]\d|7[0-8])$/.test(k) && okUrl(v)));
   // Names of the cards of this deck; an empty one means «the classic name». The house deck is named in the Cards tab.
   const titles = slug === "venus" ? {} : Object.fromEntries(
     Object.entries(d.titles ?? {}).filter(([k]) => /^([1-9]|1\d|2[0-2])$/.test(k))
@@ -537,6 +540,27 @@ export async function saveDeck(d: DeckInput): Promise<Result> {
     updated_at: new Date().toISOString(),
   };
   const { error } = await g.supabase.from("tarot_decks").upsert(row);
+  if (error) return { ok: false, error: error.message };
+  refresh();
+  return { ok: true };
+}
+
+/** E8: one card of a deck gets another picture (null = the one the deck came with). The Venus deck keeps its pictures with the texts of the card, the others in `cards`; a ready deck remembers its own as «_n». */
+export async function replaceCard(slug: string, n: number, url: string | null): Promise<Result> {
+  const g = await guard("oracle");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!Number.isInteger(n) || n < 1 || n > 78 || (url !== null && !okUrl(url))) return { ok: false, error: "card" };
+  if (slug === "venus") {
+    const m = suitOf(n), key = m ? `tarot.${m.suit}-${m.rank}` : `tarot.${n}`, { data, error: e } = await g.supabase.from("site_content").select("value").eq("key", key).maybeSingle();
+    if (e) return { ok: false, error: e.message };
+    const v = { ...((data?.value ?? {}) as Record<string, unknown>) }; if (url) v.image = url; else delete v.image;
+    return saveContent(key, Object.keys(v).length ? v : null);
+  }
+  const { data, error: e } = await g.supabase.from("tarot_decks").select("builtin, cards").eq("slug", slug).maybeSingle();
+  if (e || !data) return { ok: false, error: e?.message ?? "deck" };
+  const cards = { ...((data.cards ?? {}) as Record<string, string>) }, k = String(n);
+  if (data.builtin) { if (url) { cards[`_${k}`] ??= cards[k] ?? ""; cards[k] = url; } else if (cards[`_${k}`] !== undefined) { if (cards[`_${k}`]) cards[k] = cards[`_${k}`]!; else delete cards[k]; delete cards[`_${k}`]; } } else if (url) cards[k] = url; else delete cards[k];
+  const { error } = await g.supabase.from("tarot_decks").update({ cards, updated_at: new Date().toISOString() }).eq("slug", slug);
   if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };

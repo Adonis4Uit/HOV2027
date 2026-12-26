@@ -89,6 +89,8 @@ with keys `tarot_rooms` and `reading_rooms`.
 * 25/12/2026: the excerpts for the AI. `excerpt.ts` finds signs, houses, numbers and arcana in the data of a report or of a deep reading and takes only their lines (about 4000 characters at most); hov-gen and hov-deep ask `/api/brain` for them. Switch: `brainNotes`.
 * 25/12/2026: the **Library of the readings** in Admin › Astro, Num, Matrix & Tarot (D47): 325 sheets to search and correct, sheets added by hand (setting `brain_more`, they reach readings, reports and AI texts) and a trial that shows what the AI receives.
 * 26/12/2026: tarot at the table (E33–E49): two more texts for every reversed card (`tarot-rev.json`: energy held back, lower voice), elemental dignities, the card that jumps out, the clarifier, the bottom of the deck, the significator, the two paths compared (`tarot-ties.ts`).
+* 26/12/2026: the **Studio of the readings** (Admin › Astro, Num, Matrix & Tarot › Studio of the readings; E1–E5, E17, E18, E27): test cabin with the real page, source of every sentence, check of gaps, doubles and repetitions, forbidden words (`brain_rules`), texts in Excel, CSV, Word, Markdown, TXT, JSON and PDF with backups, shelf of documents, sentences proposed by the AI to approve (`brain_five`). Corrections live in `site_content` with keys `brain.*` and `lib/brain/fix.ts` applies them.
+* 26/12/2026: the sentence about the neighbouring cards (dignities) is never repeated within a reading.
 
 ## Next chapters
 

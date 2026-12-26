@@ -7,8 +7,10 @@ import { deleteDeck, saveDeck, setDefaultDeck, type DeckInput } from "@/lib/acti
 import { setSetting } from "@/lib/save-setting";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
-import type { Deck } from "@/lib/decks";
+import { isFull, type Deck } from "@/lib/decks";
 import { ARCANA, placeholderFor } from "@/lib/tarot";
+import { DeckCheck } from "./DeckCheck";
+import { DeckZip } from "./DeckZip";
 import { ImageUploader } from "./ImageUploader";
 import { useLightbox } from "./Lightbox";
 import { useToast } from "./Toaster";
@@ -22,7 +24,7 @@ const LANGS = ["pl", "en", "it"] as const;
 const blank: Deck = { slug: "", name: { pl: "", en: "", it: "" }, description: { pl: "", en: "", it: "" }, cover: null, back: null, cards: {}, builtin: false, active: false, is_default: false, sort: 100 };
 
 /** Tarot decks: default, up to three active, covers, backs and the 22 cards of each. */
-export function DecksManager({ decks, d, limit = 3 }: { decks: Deck[]; d: AdminDict; limit?: number }) {
+export function DecksManager({ decks, d, limit = 3, patches = {} }: { decks: Deck[]; d: AdminDict; limit?: number; patches?: Record<string, unknown> }) {
   const t = d.oracle;
   const [sel, setSel] = useState<string>(decks[0]?.slug ?? "__new");
   const current = sel === "__new" ? { ...blank, sort: (decks.at(-1)?.sort ?? 10) + 10 } : decks.find((x) => x.slug === sel);
@@ -43,7 +45,7 @@ export function DecksManager({ decks, d, limit = 3 }: { decks: Deck[]; d: AdminD
               {!x.is_default && x.active && <span className="absolute top-1.5 left-1.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />}
             </span>
             <span className="mt-1.5 block truncate text-xs font-medium">{x.name[lang] || x.name.en || x.name.pl || x.slug}</span>
-            <span className="block text-[10px] text-black/45 dark:text-white/45">{x.builtin ? "22" : Object.keys(x.cards ?? {}).length}/22 {t.cardsCount}</span>
+            <span className="block text-[10px] text-black/45 dark:text-white/45">{x.builtin ? (isFull(x) ? "78" : "22") : `${Object.keys(x.cards ?? {}).length}/78`} {t.cardsCount}</span>
           </button>
         ))}
         <button type="button" onClick={() => setSel("__new")} className={cn("flex aspect-[2/3] w-28 shrink-0 flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-xs", sel === "__new" ? "border-[#B08D57] text-[#8A6A33]" : "border-black/20 text-black/50 dark:border-white/20 dark:text-white/50")}>
@@ -51,6 +53,7 @@ export function DecksManager({ decks, d, limit = 3 }: { decks: Deck[]; d: AdminD
         </button>
       </div>
       {current && <DeckForm key={current.slug || "__new"} deck={current} d={d} onCreated={(s) => setSel(s)} />}
+      {current?.slug && <DeckCheck key={`c-${current.slug}`} deck={current} patches={patches} L={lang} />}
     </div>
   );
 }
@@ -78,6 +81,7 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
     });
   const one = (url: string | null) => (url ? [url] : []);
   return (
+    <div className="space-y-4">
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
       <Card>
         <div className="space-y-5">
@@ -100,19 +104,6 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
             ))}
           </div>
 
-          {!deck.builtin && (
-            <div>
-              <p className="mb-3 text-[11px] font-medium tracking-[0.08em] text-black/55 uppercase dark:text-white/55">{t.cards} · {Object.keys(v.cards).length}/22</p>
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-                {ARCANA.map((a) => (
-                  <div key={a.n}>
-                    <p className="mb-1 truncate text-[10px] text-black/50 dark:text-white/50">{a.numeral} · {a.name.en}</p>
-                    <ImageUploader value={one(v.cards[String(a.n)] ?? null)} onChange={(x) => setV({ ...v, cards: Object.fromEntries(Object.entries({ ...v.cards, [String(a.n)]: x[0] ?? "" }).filter(([, u]) => u)) })} folder={`decks/${v.slug || "new"}`} max={1} labels={{ upload: d.common.upload, uploading: d.common.uploading, help: "" }} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
           {deck.builtin && (
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8 2xl:grid-cols-11">
               {ARCANA.map((a, k) => {
@@ -162,6 +153,8 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
           </div>
         </Card>
       </div>
+    </div>
+    {!deck.builtin && <DeckZip deck={{ slug: v.slug, cards: v.cards, builtin: false, back: v.back, cover: v.cover }} L={lng} onPublish={async (p) => { const next = { ...v, cards: { ...v.cards, ...p.cards }, back: p.back ?? v.back, cover: p.cover ?? v.cover ?? p.cards["22"] ?? p.cards["1"] ?? null }; setV(next); run(() => saveDeck(next), () => isNew && onCreated(next.slug)); }} />}
     </div>
   );
 }

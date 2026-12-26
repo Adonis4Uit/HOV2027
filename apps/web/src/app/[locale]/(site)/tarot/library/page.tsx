@@ -15,6 +15,7 @@ import { MinorGallery } from "@/components/tarot/MinorGallery";
 import { PairFinder, RoomLinks, SpreadBook, SymbolList } from "@/components/tarot-room/LibraryParts";
 import { HubTiles } from "@/components/ui/HubTiles";
 import { InnerHead } from "@/components/ui/InnerHead";
+import { brainFix } from "@/lib/brain/fix";
 import { HISTORY, SYMBOLS, togetherIn, WORDS } from "@/lib/brain/tarot-lore";
 import { getDecks } from "@/lib/decks";
 import { SUITS, type Suit } from "@/lib/minor";
@@ -35,6 +36,7 @@ const H2 = "font-display text-[clamp(2.2rem,4.8vw,4rem)] leading-[0.98] text-bal
 export default async function LibraryPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await brainFix();
   const s = await getSettings("tarot-library"), f = s.features;
   if (!pageOn("/tarot/library", f, s.placeOff) || !(await sectionOn("tarot"))) notFound();
   const lang = pickLang(locale), [t, tn, tg, tmi, both, faces, decks] = await Promise.all([getTranslations("TarotRoom"), getTranslations("PageNav"), getTranslations("TarotGuide"), getTranslations("MinorArcana"), togetherIn(lang), minorFaces(lang), getDecks()]), on = (k: string) => f[k as keyof typeof f] !== false;

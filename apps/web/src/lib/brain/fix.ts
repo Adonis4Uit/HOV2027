@@ -1,0 +1,72 @@
+import "server-only";
+import { createPublicClient } from "../supabase/public";
+import { ARCANA, type Lang } from "../tarot";
+import LORE from "./number-lore.json";
+import X from "./tarot-cross.json";
+import { HISTORY, SYMBOLS, WORDS } from "./tarot-lore";
+import { PLACE } from "./tarot-place";
+import { CLEAR, DUO, EXTRA, ME, SAY, TIE } from "./tarot-ties";
+
+/**
+ * N88 (26/12), E2 and E17: every sentence of the brain can be corrected. The chapters of cards, numbers, arcana and sky already had their drawer; here are the others
+ * (places of a spread, pairs, elements, ranks, table, library). Each is a sheet `brain.<id>` in `site_content`, shown in Admin › Library of the readings.
+ * The texts live in objects {pl,en,it}: the corrections are written over them, the originals are kept aside, so whoever reads the object reads the corrected text.
+ */
+type T = Record<Lang, string>;
+const L: Lang[] = ["pl", "en", "it"], t = (pl: string, en: string, it: string): T => ({ pl, en, it });
+export type BrainGroup = "table" | "pairs" | "number" | "book";
+type Cell = { k: string; label: T; ref: T; base: T };
+export type BrainSheet = { id: string; group: BrainGroup; name: T; cells: Cell[] };
+const is3 = (x: unknown): x is T => !!x && typeof x === "object" && typeof (x as T).pl === "string" && typeof (x as T).en === "string" && typeof (x as T).it === "string";
+const words = (s: string): T => t(s, s, s);
+
+/** Every text under a node, with its path. */
+function walk(x: unknown, path: string[], out: [string[], T][] = []) {
+  if (is3(x)) out.push([path, x]);
+  else if (Array.isArray(x)) x.forEach((v, i) => walk(v, [...path, String(i + 1)], out));
+  else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) walk(v, [...path, k], out);
+  return out;
+}
+const TONE = [t("jasna karta", "bright card", "carta luminosa"), t("karta pośrednia", "card in between", "carta intermedia"), t("trudna karta", "hard card", "carta difficile")];
+const PLACES: Record<string, T> = {
+  past: t("Miejsce: przeszłość", "Place: the past", "Posto: il passato"), now: t("Miejsce: teraz", "Place: now", "Posto: adesso"), block: t("Miejsce: przeszkoda", "Place: the obstacle", "Posto: l'ostacolo"), advice: t("Miejsce: rada", "Place: the advice", "Posto: il consiglio"),
+  future: t("Miejsce: przyszłość", "Place: the future", "Posto: il futuro"), other: t("Miejsce: inni ludzie", "Place: other people", "Posto: le altre persone"), self: t("Miejsce: ja", "Place: myself", "Posto: io"),
+};
+const N = LORE as unknown as { pairs: Record<string, T>; lack: Record<string, T> };
+const C = X as unknown as Record<string, unknown> & { pairs: Record<string, T> };
+
+let all: BrainSheet[] | null = null;
+export function brainSheets(): BrainSheet[] {
+  if (all) return all;
+  const out: BrainSheet[] = [], add = (id: string, group: BrainGroup, name: T, list: [string[], T][], label?: (p: string[]) => T) => { if (list.length) out.push({ id: `brain.${id}`, group, name, cells: list.map(([p, ref]) => ({ k: p.join("-"), label: label?.(p) ?? words(p.join(" · ")), ref, base: { ...ref } })) }); };
+  for (const [p, rows] of Object.entries(PLACE)) add(`place-${p}`, "table", PLACES[p] ?? words(p), walk(rows, []), ([a, b]) => { const x = TONE[Number(a) - 1]!; return t(`${x.pl}, ${b}`, `${x.en}, ${b}`, `${x.it}, ${b}`); });
+  add("elements", "table", t("Żywioły na stole", "The elements on the table", "Gli elementi sul tavolo"), [...walk(C.element, ["element"]), ...walk(C.mix, ["mix"]), ...walk(C.fabric, ["fabric"])]);
+  add("ranks", "table", t("Liczby i dwór", "Numbers and court", "Numeri e corte"), [...walk(C.rank, ["rank"]), ...walk(C.court, ["court"]), ...walk(C.courtMany, ["court", "many"])]);
+  add("mood", "table", t("Ton czytania", "The tone of the reading", "Il tono della lettura"), [...walk(C.tone, ["tone"]), ...walk(C.yes, ["yes"]), ...walk(C.major, ["major"]), ...walk(C.rev, ["reversed"])]);
+  add("frame", "table", t("Początek i odpowiedź", "Opening and answer", "Apertura e risposta"), walk(SAY, []));
+  add("ties", "table", t("Karty, które sobie pomagają", "Cards that help each other", "Carte che si aiutano"), walk(TIE, []));
+  add("extra", "table", t("Karty poza rozkładem", "Cards beyond the spread", "Carte oltre la stesa"), [...walk(EXTRA, []), ...walk(CLEAR, ["clear"]), ...walk(ME, ["me"])]);
+  add("duo", "table", t("Dwie drogi w czasie", "Two paths in time", "Due strade nel tempo"), walk(DUO, []));
+  const nm = (n: number) => ARCANA[n - 1]!.name;
+  for (let a = 1; a < 22; a++) add(`pairs-${a}`, "pairs", nm(a), Object.entries(C.pairs).filter(([k]) => Number(k.split("-")[0]) === a).map(([k, v]) => [[k], v]), ([k]) => { const b = nm(Number(k!.split("-")[1])); return t(`+ ${b.pl}`, `+ ${b.en}`, `+ ${b.it}`); });
+  for (let a = 1; a <= 9; a++) add(`numpairs-${a}`, "number", t(`Liczba ${a} z innymi`, `Number ${a} with the others`, `Il ${a} con gli altri numeri`), Object.entries(N.pairs).filter(([k]) => Number(k.split("-")[0]) === a).map(([k, v]) => [[k], v]), ([k]) => words(k!.replace("-", " + ")));
+  add("lack", "number", t("Liczby, których brakuje albo jest za dużo", "Numbers missing or repeated", "Numeri che mancano o si ripetono"), walk(N.lack, []), ([k]) => (k![0] === "m" ? t(`Brak ${k!.slice(1)}`, `No ${k!.slice(1)}`, `Manca il ${k!.slice(1)}`) : t(`Dużo ${k!.slice(1)}`, `Many ${k!.slice(1)}`, `Tanti ${k!.slice(1)}`)));
+  const book = (id: string, name: T, rows: object[]) => add(id, "book", name, walk(rows, []));
+  book("symbols", t("Symbole na kartach", "Symbols on the cards", "Simboli sulle carte"), SYMBOLS); book("history", t("Historia tarota", "History of tarot", "Storia dei tarocchi"), HISTORY); book("glossary", t("Słownik tarota", "Tarot glossary", "Glossario dei tarocchi"), WORDS);
+  return (all = out);
+}
+
+let at = 0, going: Promise<void> | null = null;
+/** Writes the corrections of the dashboard over the texts. Asked for before every reading; it looks at the database at most three times a minute. */
+export function brainFix(now = false): Promise<void> {
+  if (!now && Date.now() - at < 20_000) return Promise.resolve();
+  return (going ??= (async () => {
+    try {
+      const { data, error } = await createPublicClient().from("site_content").select("key, value").like("key", "brain.%");
+      if (error) return;
+      const p = new Map((data ?? []).map((r) => [String(r.key), (r.value ?? {}) as Record<string, Partial<T>>]));
+      for (const s of brainSheets()) { const x = p.get(s.id); for (const c of s.cells) for (const g of L) c.ref[g] = x?.[c.k]?.[g]?.trim() || c.base[g]; }
+      at = Date.now();
+    } catch { at = Date.now() - 10_000; } finally { going = null; }
+  })());
+}

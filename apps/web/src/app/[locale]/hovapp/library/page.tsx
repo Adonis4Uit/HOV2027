@@ -5,6 +5,7 @@ import { SiteDeck } from "@/components/matrix/OracleProvider";
 import { LearnCard } from "@/components/play/LearnCard";
 import { CardDome } from "@/components/tarot/CardDome";
 import { PairFinder, RoomLinks, SpreadBook, SymbolList } from "@/components/tarot-room/LibraryParts";
+import { brainFix } from "@/lib/brain/fix";
 import { HISTORY, SYMBOLS, togetherIn, WORDS } from "@/lib/brain/tarot-lore";
 import { minorSheets } from "@/lib/minor-server";
 import { pageOn } from "@/lib/places";
@@ -18,6 +19,7 @@ const H2 = "font-display text-[clamp(2rem,7vw,3rem)] leading-[1]", P = "mt-3 mb-
 export default async function AppLibrary({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await brainFix();
   const s = await getSettings("app-library"), f = s.features, lang = pickLang(locale);
   if (!pageOn("/hovapp/library", f, s.placeOff) || !s.sections.tarot) notFound();
   const [t, both, cards] = await Promise.all([getTranslations("TarotRoom"), togetherIn(lang), minorSheets(lang)]), couture = pageOn("/hovapp/couture", f, s.placeOff), rooms = (["classic", "couture"] as const).filter((r) => s.tarotRooms[r].on && (r === "classic" || couture)).map((room) => ({ room, spreads: openSpreads(s.tarotRooms, room) }));

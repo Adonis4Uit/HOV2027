@@ -23,6 +23,7 @@ export type Area = {
 };
 const p = (path: string, name: L3, texts: string, app = false): HubPage => ({ path, name, texts: texts.split(" "), app });
 const LIBRARY: HubTool = { sec: "oracle", href: "/admin/astro/library", icon: "journal", name: l("Biblioteka czytań", "Library of the readings", "Biblioteca delle letture"), info: l("Wszystkie karty tekstów: szukaj, poprawiaj, dodawaj własne.", "Every sheet of texts: search, correct, add your own.", "Tutte le schede dei testi: cerca, correggi, aggiungi le tue.") };
+const STUDIO: HubTool = { sec: "oracle", href: "/admin/astro/workshop", icon: "eye", name: l("Pracownia czytań", "Studio of the readings", "Studio delle letture"), info: l("Kabina prób, źródło zdań, kontrola, teksty w Excelu i Wordzie, propozycje AI.", "Test cabin, source of the sentences, checks, texts in Excel and Word, AI proposals.", "Cabina di prova, fonte delle frasi, controlli, testi in Excel e Word, proposte dell'IA.") };
 const REPORTS: HubTool = { sec: "reports", href: "/admin/reports?tab=products", icon: "star", name: l("Raporty: produkty i ceny", "Reports: products and prices", "Report: prodotti e prezzi"), info: l("Raporty o niebie, liczbach i kartach: włącz, cena, teksty, długość.", "The reports about sky, numbers and cards: on or off, price, texts, length.", "I report su cielo, numeri e carte: acceso o spento, prezzo, testi, lunghezza.") };
 const RULES: HubTool = { sec: "reports", href: "/admin/reports?tab=rules", icon: "edit", name: l("Raporty: zasady AI", "Reports: AI rules", "Report: regole dell'IA"), info: l("Jakie modele piszą raporty i jak.", "Which models write the reports, and how.", "Quali modelli scrivono i report e come.") };
 const READINGS: HubTool = { sec: "readings", href: "/admin/readings", icon: "reading", name: l("Odczyty osobiste", "Personal readings", "Letture personali"), info: l("Zamówione odczyty i odpowiedzi.", "The readings ordered and their answers.", "Le letture ordinate e le risposte.") };
@@ -62,7 +63,7 @@ export const AREAS: Area[] = [
       p("/wardrobe", l("Astralna garderoba", "Astral wardrobe", "Guardaroba astrale"), "Lab"), p("/date-night", l("Wieczór we dwoje", "Date night", "Serata a due"), "DateNight"), p("/birthday", l("Urodziny", "Birthday", "Compleanno"), "Birthday"),
       p("/hovapp/venus", l("HOV APP › Wenus", "HOV APP › Venus", "HOV APP › Venere"), "HovApp", true), p("/hovapp/sky", l("HOV APP › Niebo", "HOV APP › The sky", "HOV APP › Il cielo"), "AppSky", true), p("/hovapp/wheel", l("HOV APP › Horoskop urodzeniowy", "HOV APP › Birth chart", "HOV APP › Tema natale"), "HovApp", true),
     ],
-    tools: [LIBRARY, { sec: "plus", href: "/admin/plus", icon: "star", name: l("Venus Plus", "Venus Plus", "Venus Plus"), info: l("Narzędzia nieba i historie domów mody.", "The tools of the sky and the stories of the houses.", "Gli strumenti del cielo e le storie delle case di moda.") }, { sec: "lab", href: "/admin/lab", icon: "matrix", name: l("Venus Lab", "Venus Lab", "Venus Lab"), info: l("Eksperymenty astro-stylu i zniżka urodzinowa.", "The astro-style experiments and the birthday discount.", "Gli esperimenti di astro-stile e lo sconto di compleanno.") }, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
+    tools: [STUDIO, LIBRARY, { sec: "plus", href: "/admin/plus", icon: "star", name: l("Venus Plus", "Venus Plus", "Venus Plus"), info: l("Narzędzia nieba i historie domów mody.", "The tools of the sky and the stories of the houses.", "Gli strumenti del cielo e le storie delle case di moda.") }, { sec: "lab", href: "/admin/lab", icon: "matrix", name: l("Venus Lab", "Venus Lab", "Venus Lab"), info: l("Eksperymenty astro-stylu i zniżka urodzinowa.", "The astro-style experiments and the birthday discount.", "Gli esperimenti di astro-stile e lo sconto di compleanno.") }, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
   },
   {
     id: "numerology", icon: "matrix", name: l("Numerologia i Matryca", "Numerology and Matrix", "Numerologia e Matrice"), words: "numbers numeri liczby numerology numerologia matrix matrice matryca destiny destino energies energie angel angeli",
@@ -85,7 +86,7 @@ export const AREAS: Area[] = [
       p("/matrix/energy", l("22 energie", "The 22 energies", "Le 22 energie"), "Energy"), p("/numbers", l("Znaczenie dowolnej liczby", "Meaning of any number", "Significato di qualsiasi numero"), "NumberSearch"), p("/calculators", l("Wszystkie kalkulatory", "All the calculators", "Tutti i calcolatori"), "Calculators"),
       p("/hovapp/oracle", l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), "HovApp Angel", true), p("/hovapp/play", l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), "PlayRoom", true),
     ],
-    tools: [LIBRARY, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
+    tools: [STUDIO, LIBRARY, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
   },
   {
     id: "tarot", icon: "tarot", name: l("Tarot", "Tarot", "Tarocchi"), words: "tarot tarocchi carte karty cards decks mazzi talie oracle oracolo wyrocznia arcana arcani arkana",
@@ -106,7 +107,7 @@ export const AREAS: Area[] = [
       p("/tarot/3", l("Strona każdej karty", "The page of every card", "La pagina di ogni carta"), "ArcanumPage"), p("/account/settings", l("Konto › wybór talii", "Account › choice of the deck", "Account › scelta del mazzo"), "DeckChoice"),
       p("/hovapp/oracle", l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), "HovApp", true), p("/hovapp/play", l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), "PlayRoom WishCandle", true), p("/hovapp/diary", l("HOV APP › Dziennik kart", "HOV APP › Card diary", "HOV APP › Diario delle carte"), "DiaryBook", true), p("/hovapp/sos", l("HOV APP › Karta SOS", "HOV APP › SOS card", "HOV APP › Carta SOS"), "Sos", true),
     ],
-    tools: [LIBRARY, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
+    tools: [STUDIO, LIBRARY, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
   },
 ];
 export const areaOf = (id: string) => AREAS.find((a) => a.id === id);

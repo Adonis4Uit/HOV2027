@@ -8,7 +8,7 @@ import { getAdmin } from "@/lib/admin";
 import { normalizeMore } from "@/lib/brain-more";
 import { cn } from "@/lib/cn";
 import { signNames } from "@/lib/i18n-helpers";
-import { LIB_GROUPS, libFind, libSheets, type LibGroup, type LibPatch } from "@/lib/library";
+import { LIB_GROUPS, LIB_NAMES, libFind, libSheets, type LibGroup, type LibPatch } from "@/lib/library";
 
 export const dynamic = "force-dynamic";
 type L = "pl" | "en" | "it";
@@ -20,9 +20,7 @@ const T = {
   find: w("Szukaj w tekstach: jedwab, odwaga, Skorpion…", "Search in the texts: silk, courage, Scorpio…", "Cerca nei testi: seta, coraggio, Scorpione…"), go: w("Szukaj", "Search", "Cerca"), every: w("Wszystko", "Everything", "Tutto"), only: w("Tylko zmienione", "Only changed", "Solo modificate"), none: w("Nic nie pasuje. Spróbuj innego słowa albo innej grupy.", "Nothing matches. Try another word or another group.", "Nessun risultato. Prova con un'altra parola o un altro gruppo."),
   n: w("kart", "sheets", "schede"), more: w("Pokaż więcej", "Show more", "Mostra altre"), list: w("Wróć do listy", "Back to the list", "Torna all'elenco"),
 };
-const G: Record<LibGroup, Record<L, string>> = {
-  sky: w("Niebo: domy, znaki, gwiazdy", "Sky: houses, signs, stars", "Cielo: case, segni, stelle"), secret: w("Sekrety Wenus", "Secrets of Venus", "Segreti di Venere"), number: w("Liczby", "Numbers", "Numeri"), matrix: w("Arkana Matrycy", "Arcana of the Matrix", "Arcani della Matrice"), energy: w("Energie", "Energies", "Energie"), tarot: w("Tarot klasyczny", "Classic tarot", "Tarocchi classici"), couture: w("Tarot Couture", "Couture tarot", "Tarocchi Couture"),
-};
+const G = LIB_NAMES;
 
 /** Admin › Astro › Library of the readings (D47). ?tab=all|mine|ai, ?q=, ?g=<group>, ?only=1, ?id=<sheet>, ?n=<how many>. */
 export default async function AdminLibrary({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | undefined>> }) {

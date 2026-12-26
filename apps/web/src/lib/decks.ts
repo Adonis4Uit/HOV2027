@@ -41,6 +41,9 @@ export function pickable(decks: Deck[], limit = MAX_ACTIVE_DECKS) {
   return limit > 0 ? all.slice(0, limit) : all;
 }
 
+/** A deck of 78: the two ready ones, and an own deck whose 56 minor cards are all there (E9). The minors live in `cards` too, as 23–78. */
+export const isFull = (deck?: Pick<Deck, "slug" | "cards"> | null) => !deck || ["venus", "rws"].includes(deck.slug) || Array.from({ length: 56 }, (_, i) => deck.cards?.[String(i + 23)]).every(Boolean);
+
 /** The house deck: the only one whose cards carry the house names («The Atelier», «The Silk Veil»…). */
 export const isHouse = (deck?: { slug: string } | null) => !deck || deck.slug === "venus";
 /** The ready decks print number and name on the card itself, so nothing is written over the picture. */
@@ -57,7 +60,7 @@ export function withDeck(arcana: Arcanum[], deck: Deck | undefined): Arcanum[] {
     const own = deck.titles?.[String(a.n)];
     const base = house ? a.title : a.name;
     const title = { pl: own?.pl?.trim() || base.pl, en: own?.en?.trim() || base.en, it: own?.it?.trim() || base.it };
-    const image = (deck.slug === "rws" ? RWS_HD[a.n] : undefined) ?? deck.cards?.[String(a.n)] ?? a.image;
+    const image = (deck.slug === "rws" && deck.cards?.[`_${a.n}`] === undefined ? RWS_HD[a.n] : undefined) ?? deck.cards?.[String(a.n)] ?? a.image;
     return { ...a, title, image, mark: printed ? PRINTED_MARK[a.n] : undefined };
   });
 }

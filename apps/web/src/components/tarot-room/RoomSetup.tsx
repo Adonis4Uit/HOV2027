@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons/Icon";
 import { CardBack } from "@/components/matrix/CardBack";
 import { CardImage } from "@/components/matrix/CardImage";
 import { cn } from "@/lib/cn";
-import { deckRatio, isClassic, type Deck } from "@/lib/decks";
+import { deckRatio, isClassic, isFull, type Deck } from "@/lib/decks";
 import { GROUPS, type Room, type Spread, TOPICS, type Topic } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
 import { useMyChart } from "@/components/hovapp/useMyChart";
@@ -20,7 +20,7 @@ const COURT: Record<string, number> = Object.fromEntries((["aries:w:q", "taurus:
 
 /** Before the cards: the question, the spread, the deck. */
 export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22, cfg, onGo }: { cfg: RoomCfg } & { room: Room; spreads: Spread[]; decks: Deck[]; deck?: Deck; setDeck: (s: string) => void; v: Setup; set: (p: Partial<Setup>) => void; only22: boolean; onGo: () => void }) {
-  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), cur = spreads.find((s) => s.id === v.spread) ?? spreads[0]!, big = !!deck && ["venus", "rws"].includes(deck.slug), full = big && v.size === 78, { chart } = useMyChart(), sky = chart ? COURT[chart.sun.sign] : undefined, [hand, setHand] = useState(false), faces = useFaces(room, deck?.slug, cfg.signif && full && (hand || !!v.me || !!sky)), nameOf = (n?: number) => faces.find((f) => f.n === n)?.name ?? "";
+  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), cur = spreads.find((s) => s.id === v.spread) ?? spreads[0]!, big = !!deck && isFull(deck), full = big && v.size === 78, { chart } = useMyChart(), sky = chart ? COURT[chart.sun.sign] : undefined, [hand, setHand] = useState(false), faces = useFaces(room, deck?.slug, cfg.signif && full && (hand || !!v.me || !!sky)), nameOf = (n?: number) => faces.find((f) => f.n === n)?.name ?? "";
   const chip = (on: boolean) => cn("min-h-11 rounded-full border px-4.5 text-[16px] transition-colors", on ? "border-[#C9A46A] bg-[#C9A46A] text-[#1A0A14]" : "border-white/25 hover:border-[#C9A46A]");
   return (
     <div className="mx-auto w-full max-w-[1280px] px-5 pt-6 pb-40 sm:px-8 lg:pt-10">

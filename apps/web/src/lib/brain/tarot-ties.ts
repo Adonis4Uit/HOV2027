@@ -78,3 +78,16 @@ export const DUO = {
     even: s("Karty nie wskazują zwyciężczyni: obie drogi są dobre albo obie wymagają tyle samo. Wybierz tę, o której chętniej opowiadasz.", "The cards name no winner: both paths are good, or both ask the same of you. Choose the one you like talking about.", "Le carte non indicano una vincitrice: le due strade sono buone, o chiedono lo stesso. Scegli quella di cui parli più volentieri."),
   },
 } as const;
+
+/** The sentences that open a reading and answer the question. */
+export const SAY = {
+  open: { one: { pl: "Na stole leży {a}.", en: "On the table lies {a}.", it: "La carta sul tavolo: {a}." }, many: { pl: "Rozkład zaczyna się od karty {a} i dochodzi do karty {b}.", en: "The spread starts from {a} and reaches {b}.", it: "La stesa parte da {a} e arriva a {b}." } },
+  answer: {
+    when: { pl: "Kiedy? Karty mówią: {time}.", en: "When? The cards say: {time}.", it: "Quando? Le carte dicono: {time}." },
+    who: { pl: "Szukaj osoby, którą opisuje karta {c}: {t}", en: "Look for the person described by {c}: {t}", it: "Cerca la persona descritta da {c}: {t}" },
+    how: { pl: "Klucz podaje karta {c}. {t}", en: "The key is given by {c}. {t}", it: "La chiave la dà {c}. {t}" },
+    why: { pl: "Źródło pokazuje karta {c}. {t}", en: "The source is shown by {c}. {t}", it: "L'origine la mostra {c}. {t}" },
+    what: { pl: "Najwyraźniej mówi karta {c}. {t}", en: "The clearest voice is {c}. {t}", it: "La voce più chiara è {c}. {t}" },
+    yesno: { pl: "{y} {t}", en: "{y} {t}", it: "{y} {t}" },
+  },
+};

@@ -89,6 +89,8 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 * 25/12/2026: gli estratti per l'IA. `excerpt.ts` riconosce segni, case, numeri e arcani nei dati di un report o di una lettura profonda e prende solo le loro righe (al massimo circa 4000 caratteri); li chiedono hov-gen e hov-deep a `/api/brain`. Interruttore: «Appunti della biblioteca per l'IA» (`brainNotes`).
 * 25/12/2026: la **Biblioteca delle letture** in Admin › Astro, Num, Matrix & Tarot (D47): 325 schede da cercare e correggere, le schede aggiunte a mano (impostazione `brain_more`, entrano in letture, report e testi dell'IA) e una prova che mostra che cosa riceve l'IA.
 * 26/12/2026: i tarocchi al tavolo (E33–E49): due testi in più per ogni carta rovesciata (`tarot-rev.json`: energia trattenuta, voce più bassa), dignità elementali, carta che salta fuori, carta che chiarisce, fondo del mazzo, significatore, due strade a confronto (`tarot-ties.ts`).
+* 26/12/2026: lo **Studio delle letture** (Admin › Astro, Num, Matrix & Tarot › Studio delle letture; E1–E5, E17, E18, E27): cabina di prova con la pagina vera, fonte di ogni frase, controllo di vuoti, doppioni e ripetizioni, parole vietate (`brain_rules`), testi in Excel, CSV, Word, Markdown, TXT, JSON e PDF con copie di sicurezza, scaffale dei documenti, frasi proposte dall'IA da approvare (`brain_five`). Le correzioni stanno in `site_content` con chiavi `brain.*` e le applica `lib/brain/fix.ts`.
+* 26/12/2026: la frase sulle carte vicine (dignità) non si ripete più nella stessa lettura.
 
 ## Prossimi capitoli
 

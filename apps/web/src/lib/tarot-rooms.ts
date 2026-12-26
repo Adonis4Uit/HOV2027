@@ -27,14 +27,17 @@ export const FREQS: Freq[] = ["never", "some", "always"];
 /** Three ways of reading a reversed card (E49): the opposite, the energy held back inside, the same meaning in a lower voice. */
 export type Way = "contrary" | "inner" | "slow";
 export const WAYS: Way[] = ["contrary", "inner", "slow"];
-/** A spread invented in the dashboard: the cards lie in one of five shapes. */
-export type Shape = "row" | "two" | "cross" | "arch" | "circle";
-export const SHAPES: Shape[] = ["row", "two", "cross", "arch", "circle"];
-export type OwnSpread = { id: string; room: Room; group: SpreadGroup; shape: Shape; off?: boolean; name: T; when: T; pos: { name: T; hint: T }[] };
-export type TarotRooms = { classic: RoomCfg; couture: RoomCfg; spreads: Record<string, SpreadPatch>; own: OwnSpread[] };
+/** A spread invented in the dashboard: the cards lie in one of five shapes, or where the finger left them (E6: «free», in card widths and heights). */
+export type Shape = "row" | "two" | "cross" | "arch" | "circle" | "free";
+export const SHAPES: Shape[] = ["row", "two", "cross", "arch", "circle", "free"];
+export type OwnSpread = { id: string; room: Room; group: SpreadGroup; shape: Shape; off?: boolean; name: T; when: T; pos: OwnPos[] };
+export type OwnPos = { name: T; hint: T; x?: number; y?: number; r?: number };
+/** E7: a spread put in front on certain days (lib/spread-plan.ts). arg = new|full, a feast or a season; dates = from–to. */
+export type SpreadPlan = { id: string; room: Room; spread: string; kind: "moon" | "feast" | "season" | "dates"; arg: string; from?: string; to?: string; name?: T; off?: boolean };
+export type TarotRooms = { classic: RoomCfg; couture: RoomCfg; spreads: Record<string, SpreadPatch>; own: OwnSpread[]; plan: SpreadPlan[] };
 
 const BASE: RoomCfg = { on: true, reversed: 30, majorsOnly: true, shuffle: true, cut: true, sound: false, bridge: true, cross: true, pairs: true, synthesis: true, steps: true, time: true, deep: true, deeper: true, talk: true, jump: 12, clarify: "some", clarifyMax: 3, under: "some", dignity: true, ways: true, way: "contrary", signif: true, ownDeck: true, clean: true, photo: false, image: "" };
-export const ROOMS_DEFAULT: TarotRooms = { classic: { ...BASE }, couture: { ...BASE, reversed: 20 }, spreads: {}, own: [] };
+export const ROOMS_DEFAULT: TarotRooms = { classic: { ...BASE }, couture: { ...BASE, reversed: 20 }, spreads: {}, own: [], plan: [{ id: "full", room: "classic", spread: "fullmoon", kind: "moon", arg: "full" }] };
 /** Every option that is a plain switch. */
 export type RoomSwitch = { [K in keyof RoomCfg]: RoomCfg[K] extends boolean ? K : never }[keyof RoomCfg];
 export const ROOM_KEYS = (Object.keys(BASE) as (keyof RoomCfg)[]).filter((k) => typeof BASE[k] === "boolean") as RoomSwitch[];
@@ -63,13 +66,18 @@ export function normalizeRooms(v: unknown): TarotRooms {
     const p: SpreadPatch = { ...(x.off === true ? { off: true } : {}), ...(text(x.name) ? { name: text(x.name) } : {}), ...(text(x.when) ? { when: text(x.when) } : {}), ...(pos?.some((q) => q.name || q.hint) ? { pos } : {}) };
     if (Object.keys(p).length) spreads[s.id] = p;
   }
-  return { classic: room(o.classic, ROOMS_DEFAULT.classic), couture: room(o.couture, ROOMS_DEFAULT.couture), spreads, own: ownList(o.own) };
+  return { classic: room(o.classic, ROOMS_DEFAULT.classic), couture: room(o.couture, ROOMS_DEFAULT.couture), spreads, own: ownList(o.own), plan: Array.isArray(o.plan) ? planList(o.plan) : ROOMS_DEFAULT.plan };
+}
+function planList(v: unknown[]): SpreadPlan[] {
+  const day = (x: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(String(x ?? "")) ? String(x) : undefined);
+  return (v.slice(0, 40) as Partial<SpreadPlan>[]).filter((p) => p && /^[a-z0-9-]{1,30}$/.test(String(p.id ?? "")) && /^[a-z0-9-]{2,30}$/.test(String(p.spread ?? "")) && ["moon", "feast", "season", "dates"].includes(p.kind as string))
+    .map((p) => ({ id: p.id!, room: p.room === "couture" ? "couture" : "classic", spread: p.spread!, kind: p.kind!, arg: String(p.arg ?? "").replace(/[^a-z]/g, "").slice(0, 20), ...(p.kind === "dates" ? { from: day(p.from), to: day(p.to) } : {}), ...(text(p.name) ? { name: text(p.name) } : {}), ...(p.off === true ? { off: true } : {}) }));
 }
 
 function ownList(v: unknown): OwnSpread[] {
   const out: OwnSpread[] = [], seen = new Set(SPREADS.map((s) => s.id));
   for (const x of (Array.isArray(v) ? v : []).slice(0, 40) as Partial<OwnSpread>[]) {
-    const id = String(x?.id ?? ""), rm: Room = x?.room === "couture" ? "couture" : "classic", name = text(x?.name), pos = (Array.isArray(x?.pos) ? x.pos : []).slice(0, 12).map((q) => ({ name: text(q?.name) ?? {}, hint: text(q?.hint) ?? {} }));
+    const id = String(x?.id ?? ""), rm: Room = x?.room === "couture" ? "couture" : "classic", name = text(x?.name), pos = (Array.isArray(x?.pos) ? x.pos : []).slice(0, 12).map((q): OwnPos => { const n = (z: unknown, a: number, b: number) => { const y = Number(z); return z === undefined || z === null || !Number.isFinite(y) ? undefined : Math.min(b, Math.max(a, Math.round(y * 100) / 100)); }, px = n(q?.x, 0, 12), py = n(q?.y, 0, 12), pr = n(q?.r, 0, 90); return { name: text(q?.name) ?? {}, hint: text(q?.hint) ?? {}, ...(px !== undefined && py !== undefined ? { x: px, y: py } : {}), ...(pr ? { r: 90 } : {}) }; });
     if (!/^my-[a-z0-9]{3,20}$/.test(id) || seen.has(id) || !name || !pos.length) continue;
     seen.add(id);
     out.push({ id, room: rm, group: GROUPS[rm].includes(x.group as SpreadGroup) ? x.group! : GROUPS[rm][0]!, shape: SHAPES.includes(x.shape as Shape) ? x.shape! : "row", ...(x.off === true ? { off: true } : {}), name, when: text(x.when) ?? {}, pos });
@@ -87,7 +95,7 @@ export function shapePos(shape: Shape, n: number): { x: number; y: number }[] {
 }
 /** A text of the dashboard in all three languages: a missing one takes the first that there is. */
 const full = (t: T, d = ""): Record<Lang, string> => { const f = t.pl || t.en || t.it || d; return { pl: t.pl || f, en: t.en || f, it: t.it || f }; };
-export const ownSpread = (o: OwnSpread): Spread => { const xy = shapePos(o.shape, o.pos.length); return { id: o.id, room: o.room, group: o.group, level: o.pos.length < 4 ? 1 : o.pos.length < 8 ? 2 : 3, name: full(o.name), when: full(o.when), pos: o.pos.map((q, i) => ({ ...xy[i]!, name: full(q.name, String(i + 1)), hint: full(q.hint) })) }; };
+export const ownSpread = (o: OwnSpread): Spread => { const xy = shapePos(o.shape, o.pos.length); return { id: o.id, room: o.room, group: o.group, level: o.pos.length < 4 ? 1 : o.pos.length < 8 ? 2 : 3, name: full(o.name), when: full(o.when), pos: o.pos.map((q, i) => ({ ...xy[i]!, ...(o.shape === "free" && q.x !== undefined && q.y !== undefined ? { x: q.x, y: q.y, ...(q.r ? { r: 90 } : {}) } : {}), name: full(q.name, String(i + 1)), hint: full(q.hint) })) }; };
 
 /** A spread with the texts of the dashboard on it. */
 export function patched(s: Spread, p?: SpreadPatch): Spread {

@@ -11,6 +11,8 @@ import type { Lang } from "@/lib/tarot";
 import { ownSpread, patched, ROOMS_DEFAULT, SHAPES, FREQS, WAYS, type Freq, type OwnSpread, type RoomCfg, type RoomSwitch, type Way, type Shape, type SpreadPatch, type T as Txt, type TarotRooms } from "@/lib/tarot-rooms";
 import { ImageUploader } from "./ImageUploader";
 import { useToast } from "./Toaster";
+import { SpreadCalendar } from "./SpreadCalendar";
+import { SpreadDraw } from "./SpreadDraw";
 import { OwnInput } from "./OwnInput";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass } from "./ui";
 
@@ -67,7 +69,8 @@ function Pick<K extends string>({ label, help, value, list, names, set, L }: { l
   return <div role="group" aria-label={label[L]} className="border-b border-black/5 py-4 last:border-0 dark:border-white/10"><p className="text-[15px] font-medium">{label[L]}</p>{help && <p className="mt-0.5 text-[13px] leading-relaxed text-black/60 dark:text-white/60">{help[L]}</p>}<div className="mt-3 flex flex-wrap gap-2">{list.map((k) => <button key={k} type="button" aria-pressed={value === k} onClick={() => set(k)} className={cn("min-h-11 rounded-full border px-4 text-[14px]", value === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/15 dark:border-white/20")}>{names[k][L]}</button>)}</div></div>;
 }
 const G: Record<SpreadGroup, L3> = { base: l("Na każdą okazję", "For every occasion", "Per ogni occasione"), love: l("Miłość i więzi", "Love and bonds", "Amore e legami"), work: l("Praca i pieniądze", "Work and money", "Lavoro e soldi"), choice: l("Wybory", "Choices", "Scelte"), time: l("W czasie", "In time", "Nel tempo"), deep: l("Głębiej", "Deeper", "Per andare a fondo"), look: l("Twój styl", "Your style", "Il tuo stile"), occasion: l("Na okazję", "For an occasion", "Per un'occasione"), wardrobe: l("Cała szafa", "The whole wardrobe", "Tutto l'armadio") };
-const SH: Record<Shape, L3> = { row: l("Rząd", "Row", "Fila"), two: l("Dwa rzędy", "Two rows", "Due file"), cross: l("Krzyż", "Cross", "Croce"), arch: l("Łuk", "Arch", "Arco"), circle: l("Krąg", "Circle", "Cerchio") };
+const CAL = l("Kalendarz rozkładów", "Calendar of the spreads", "Calendario delle stese");
+const SH: Record<Shape, L3> = { row: l("Rząd", "Row", "Fila"), two: l("Dwa rzędy", "Two rows", "Due file"), cross: l("Krzyż", "Cross", "Croce"), arch: l("Łuk", "Arch", "Arco"), circle: l("Krąg", "Circle", "Cerchio"), free: l("Rysowany palcem", "Drawn by hand", "Disegnata col dito") };
 
 function Switch({ on, set, label, help }: { on: boolean; set: (v: boolean) => void; label: string; help?: string }) {
   return (
@@ -180,10 +183,11 @@ export function TarotRoomsEditor({ initial }: { initial: TarotRooms }) {
                     <div className="grid gap-5 md:grid-cols-2"><Three label={t("name")} value={s.name} set={(n) => own(s.id, { name: n })} /><Three label={t("when")} value={s.when} area set={(n) => own(s.id, { when: n })} /></div>
                     <div className="mt-5 flex flex-wrap items-end gap-5">
                       <Field label={t("group")}><select value={s.group} onChange={(e) => own(s.id, { group: e.target.value as SpreadGroup })} className={cn(inputClass, "w-56")}>{GROUPS[room].map((g) => <option key={g} value={g}>{G[g][L]}</option>)}</select></Field>
-                      <div role="group" aria-label={t("shape")} className="flex flex-wrap gap-2">{SHAPES.map((k) => <button key={k} type="button" aria-pressed={s.shape === k} onClick={() => own(s.id, { shape: k })} className={cn("min-h-11 rounded-full border px-4 text-[14px]", s.shape === k ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{SH[k][L]}</button>)}</div>
+                      <div role="group" aria-label={t("shape")} className="flex flex-wrap gap-2">{SHAPES.map((k) => <button key={k} type="button" aria-pressed={s.shape === k} onClick={() => own(s.id, k === "free" && s.shape !== "free" ? { shape: k, pos: s.pos.map((q, i) => (q.x !== undefined ? q : { ...q, x: Math.round((ownSpread(s).pos[i]!.x + 1) * 100) / 100, y: Math.round((ownSpread(s).pos[i]!.y + 1) * 100) / 100 })) } : { shape: k })} className={cn("min-h-11 rounded-full border px-4 text-[14px]", s.shape === k ? "border-[#B08D57] bg-[#B08D57]/10" : "border-black/10 dark:border-white/15")}>{SH[k][L]}</button>)}</div>
                     </div>
+                    {s.shape === "free" && <SpreadDraw spread={s} set={(pos) => own(s.id, { pos })} names={SH} L={L} />}
                     {s.pos.map((q, i) => { const put = (y: Partial<{ name: Txt; hint: Txt }>) => own(s.id, { pos: s.pos.map((z, j) => (j === i ? { ...z, ...y } : z)) }); return <div key={i} className="mt-5 grid gap-5 border-t border-black/5 pt-4 md:grid-cols-2 dark:border-white/10"><Three label={`${i + 1}. ${t("place")}`} value={q.name} set={(n) => put({ name: n })} /><div><Three label={t("hint")} value={q.hint} area set={(n) => put({ hint: n })} />{s.pos.length > 1 && <button type="button" onClick={() => own(s.id, { pos: s.pos.filter((_, j) => j !== i) })} className={cn(btnDanger, "mt-2")}>{t("delPos")}</button>}</div></div>; })}
-                    <div className="mt-5 flex flex-wrap gap-2"><button type="button" disabled={s.pos.length >= 12} onClick={() => own(s.id, { pos: [...s.pos, { name: {}, hint: {} }] })} className={btnGhost}><Icon name="plus" className="h-4 w-4" /> {t("addPos")}</button><button type="button" onClick={() => setV((y) => ({ ...y, own: y.own.filter((z) => z.id !== s.id) }))} className={btnDanger}>{t("del")}</button></div>
+                    <div className="mt-5 flex flex-wrap gap-2"><button type="button" disabled={s.pos.length >= 12} onClick={() => own(s.id, { pos: [...s.pos, { name: {}, hint: {}, ...(s.shape === "free" ? { x: 7, y: 3.6 } : {}) }] })} className={btnGhost}><Icon name="plus" className="h-4 w-4" /> {t("addPos")}</button><button type="button" onClick={() => setV((y) => ({ ...y, own: y.own.filter((z) => z.id !== s.id) }))} className={btnDanger}>{t("del")}</button></div>
                   </div>
                 )}
               </li>
@@ -192,6 +196,8 @@ export function TarotRoomsEditor({ initial }: { initial: TarotRooms }) {
         </ul>
         <button type="button" onClick={add} disabled={v.own.length >= 40} className={cn(btnGhost, "mt-4")}><Icon name="plus" className="h-4 w-4" /> {t("add")}</button>
       </Card>
+
+      <Card title={CAL[L]}><SpreadCalendar v={v} set={(plan) => setV((x) => ({ ...x, plan }))} room={room} L={L} /></Card>
 
       {dirty && <div className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white p-3 shadow-xl dark:border-white/15 dark:bg-[#1C1A20]"><span className="px-2 text-[14px]">{t("changed")}</span><span className="flex gap-2"><button type="button" onClick={() => setV(JSON.parse(was) as TarotRooms)} className={btnGhost}>{t("undo")}</button><button type="button" disabled={pending} onClick={save} className={btnPrimary}><Icon name="check" className="h-4 w-4" /> {t("save")}</button></span></div>}
     </div>

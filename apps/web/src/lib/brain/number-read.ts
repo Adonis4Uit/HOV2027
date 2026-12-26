@@ -11,6 +11,7 @@ import type { Lang } from "@/lib/tarot";
 import { baseNumber, NUMBER_ROLES, type NumberFacts, type NumberRole } from "@/lib/number-facts";
 import type { Sheet, SheetMain, SheetSection } from "@/lib/sheet";
 import { lorePatches } from "./lore";
+import { brainFix } from "./fix";
 import LORE from "./number-lore.json";
 
 type T = Record<Lang, string>;
@@ -42,6 +43,7 @@ export function cleanFacts(b: unknown): NumberFacts | null {
 }
 
 export async function readNumbers(f: NumberFacts, couture: boolean, lang: Lang): Promise<Sheet> {
+  await brainFix();
   const at = { locale: lang };
   const [{ meaning }, tp, say, t, patch] = await Promise.all([getOracleHelpers(), getTranslations({ ...at, namespace: "LifePeaks" }), getTranslations({ ...at, namespace: "SheetSay" }), getTranslations({ ...at, namespace: "Numerology" }), lorePatches("numlore")]);
   const own = (n: number, k: string) => patch[n]?.[k]?.[lang]?.trim() || N[String(n)]?.[k]?.[lang], g = (n: number, k: string) => own(n, k) ?? own(baseNumber(n), k) ?? "";

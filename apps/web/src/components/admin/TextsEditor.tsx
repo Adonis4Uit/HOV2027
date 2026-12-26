@@ -6,6 +6,7 @@ import { saveMessage } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { finder } from "@/lib/find";
+import { overBy } from "@/lib/text-fit";
 import { AI_IDEAS, KIND_NAME, kindOf, lostMarks, partLine, titleAbove, WHERE_UI, type NsWhere } from "@/lib/text-kind";
 import type { AiFieldInfo } from "./AdminAiHelper";
 import { btnGhost, btnPrimary, inputClass, textareaClass } from "./ui";
@@ -120,6 +121,9 @@ export function TextsEditor({ entries, where = {}, d, lang, initialNs = "all", i
   );
 }
 
+/** E28: the warning while writing, before the words come out of the button. */
+const LONG: Record<L, string> = { pl: "Za długi o {n}%: może się nie zmieścić w przycisku lub etykiecie. Skróć go albo sprawdź na telefonie.", en: "Too long by {n}%: it may not fit its button or label. Shorten it or look at it on the phone.", it: "Troppo lungo del {n}%: può uscire dal pulsante o dall'etichetta. Accorcialo o guardalo sul telefono." };
+
 /** The words of the editor added on 25/12/2026: the text itself in the field, where it belongs, ideas for that kind of writing. */
 const ED: Record<L, { info: string; hide: string; key: string; title: string; where: string; kind: string; chars: string; ideas: string; back: string; original: string; lost: string; live: string; all: string; same: string }> = {
   pl: { info: "Gdzie to jest?", hide: "Zwiń", key: "Nazwa techniczna", title: "Część", where: "Gdzie widać", kind: "Rodzaj", chars: "Długość", ideas: "Pomysły AI", back: "Przywróć oryginał", original: "Oryginał", lost: "Brakuje: {m}. Bez tego tekst nie pokaże wszystkiego.", live: "Tekst jest już w polu: popraw go i zapisz. Puste pole wraca do oryginału.", all: "Przywróć wszystkie trzy", same: "bez zmian" },
@@ -198,6 +202,7 @@ function Entry({ e, show, ui, langs, open, onToggle, d, get, where, ai }: { e: T
                   className={cn(textareaClass, "text-[16px] leading-relaxed [field-sizing:content]", own && "border-[#B08D57]/60")}
                 />
                 {lost.length > 0 && vals[l].trim() && <p role="alert" className="mt-1.5 text-[13px] text-red-700 dark:text-red-300">{x.lost.replace("{m}", lost.join(", "))}</p>}
+                {own && overBy(LANGS.map((o) => e.base[o]), vals[l]) > 0 && <p role="status" className="mt-1.5 text-[15px] text-[#8A5A1E] dark:text-[#E3B975]">{LONG[ui].replace("{n}", String(overBy(LANGS.map((o) => e.base[o]), vals[l])))}</p>}
                 {own && <p className="mt-1.5 text-[13px] leading-snug text-black/50 [overflow-wrap:anywhere] dark:text-white/50">{x.original}: {e.base[l]}</p>}
               </div>
             );
