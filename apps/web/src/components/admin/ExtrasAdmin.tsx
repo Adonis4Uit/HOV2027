@@ -7,6 +7,7 @@ import { setSetting } from "@/lib/save-setting";
 import { cn } from "@/lib/cn";
 import { CHALLENGES_DEFAULT, EXTRAS_DEFAULT, type ExtrasSettings } from "@/lib/extras";
 import { FEATURE_DEFS, type Features } from "@/lib/features";
+import { UnusedList } from "./UnusedList";
 import { usageName } from "@/lib/usage-names";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { FeaturesEditor } from "./FeaturesEditor";
@@ -122,11 +123,11 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
   const l = (["pl", "en", "it"].includes(loc) ? loc : "en") as L;
   const toast = useToast();
   const sb = useMemo(() => supabaseBrowser(), []);
-  const [tab, setTab] = useState<"usage" | "auctions" | "looks" | "cal" | "settings" | "switches">("usage");
+  const [tab, setTab] = useState<"usage" | "unused" | "auctions" | "looks" | "cal" | "settings" | "switches">("usage");
   // ?tab=<name> (admin search) opens a tab; #f-<switch> opens the switches and shows that switch.
   useEffect(() => {
     const tb = new URLSearchParams(window.location.search).get("tab");
-    if (tb && ["usage", "auctions", "looks", "cal", "settings", "switches"].includes(tb)) setTab(tb as typeof tab);
+    if (tb && ["usage", "unused", "auctions", "looks", "cal", "settings", "switches"].includes(tb)) setTab(tb as typeof tab);
     else if (window.location.hash.startsWith("#f-")) setTab("switches");
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [sure, setSure] = useState("");
@@ -259,7 +260,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
     </Field>
   );
 
-  const TABS = [["usage", T.tUsage], ["auctions", T.tAuctions], ["looks", T.tLooks], ["cal", T.tCal], ["settings", T.tSettings], ["switches", T.tSwitches]] as const;
+  const TABS = [["usage", T.tUsage], ...(features.unusedList !== false ? [["unused", { pl: "Czego nikt nie otwiera", en: "What nobody opens", it: "Che cosa non apre nessuno" }] as const] : []), ["auctions", T.tAuctions], ["looks", T.tLooks], ["cal", T.tCal], ["settings", T.tSettings], ["switches", T.tSwitches]] as const;
   const stChip = (st: string) => cn("rounded-full px-2 py-0.5 text-[10px] tracking-[0.1em] uppercase", st === "live" || st === "approved" || st === "done" ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : st === "cancelled" || st === "hidden" ? "bg-red-500/10 text-red-700 dark:text-red-300" : "bg-black/5 text-black/55 dark:bg-white/10 dark:text-white/55");
 
   return (
@@ -270,6 +271,7 @@ export function ExtrasAdmin({ initial, features }: { initial: ExtrasSettings; fe
         ))}
       </div>
 
+      {tab === "unused" && <UnusedList features={features} />}
       {tab === "usage" && (
         <>
           <Card title={tr(T.abTitle, l)}>

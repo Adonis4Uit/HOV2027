@@ -8,6 +8,7 @@ import { StaffEditor } from "@/components/admin/StaffEditor";
 import { ReplyBox } from "@/components/admin/ReplyBox";
 import { Reminders } from "@/components/admin/Reminders";
 import { MORE_TEXT } from "@/lib/admin-more-text";
+import { ClientLine, type LineRow } from "@/components/admin/ClientLine";
 import { CustomerNotes } from "@/components/admin/CustomerNotes";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { UserFlags } from "@/components/admin/UserFlags";
@@ -55,7 +56,12 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
   const pln = new Intl.NumberFormat(locale, { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
   const date = (s: string) => new Date(s).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
   const sign = (s: string | null) => (s ? <span className="inline-flex items-center gap-1.5"><Icon name={ZODIAC_ICONS[s as Sign]} className="h-4 w-4 text-[#B08D57]" />{ts(s as Sign)}</span> : <span className="text-black/40">—</span>);
-  const learn = !!p.email && (await getSettings()).features.replyMemory !== false;
+  const ft = (await getSettings()).features, learn = !!p.email && ft.replyMemory !== false;
+  // F7: everything she did on one line, read by the database only for administrators.
+  const story = role === "admin" && ft.clientLine !== false ? ((await supabase.rpc("client_line" as never, { p_user: id } as never)).data as LineRow[] | null) : null;
+  const signs = ([["venus", p.venus_sign], ["sun", p.sun_sign], ["moon", p.moon_sign], ["asc", p.ascendant_sign]] as const).flatMap(([k, s]) => (s ? [[k, `${s}|${ts(s as Sign)}`] as ["venus" | "sun" | "moon" | "asc", string]] : []));
+  const MS: Record<string, string> = ({ pl: { bust: "biust", waist: "talia", hips: "biodra", shoulders: "ramiona", length: "długość", height: "wzrost", inseam: "noga", foot: "stopa" }, it: { bust: "seno", waist: "vita", hips: "fianchi", shoulders: "spalle", length: "lunghezza", height: "altezza", inseam: "gamba", foot: "piede" } } as Record<string, Record<string, string>>)[locale] ?? { bust: "bust", waist: "waist", hips: "hips", shoulders: "shoulders", length: "length", height: "height", inseam: "inside leg", foot: "foot" };
+  const body = Object.entries(((p as { measures?: unknown }).measures ?? {}) as Record<string, unknown>).flatMap(([k, v]) => (MS[k] && Number(v) > 0 ? [[MS[k]!, `${Number(v)} cm`] as [string, string]] : []));
   const addr = (p.address ?? {}) as Record<string, string>;
 
   return (
@@ -67,6 +73,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
         action={p.email ? <a href={`mailto:${p.email}`} className="inline-flex h-10 items-center gap-2 rounded-md border border-black/10 px-4 text-sm hover:bg-black/[0.04] dark:border-white/15"><Icon name="mail" className="h-4 w-4" /> {t.mail}</a> : undefined}
       />
 
+      {story && <ClientLine rows={story} now={Date.now()} c={{ id, name: p.full_name ?? "", email: p.email ?? "", since: p.created_at, lang: p.locale ?? "pl", signs, birth: p.birth_date ?? null, tags: note?.tags ?? [], note: note?.notes ?? "", measures: body, spent, newsletter: !!p.newsletter, test: /@houseofvenus\.test$|\+test/i.test(p.email ?? "") }} />}
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-5">
         {[
           [t.orders, String(orders?.length ?? 0)],
@@ -84,7 +91,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0 space-y-4">
-          <Card title={t.orders}>
+          {!story && <Card title={t.orders}>
             {orders?.length ? (
               <ul className="divide-y divide-black/5 dark:divide-white/10">
                 {orders.map((o) => (
@@ -100,8 +107,8 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
                 ))}
               </ul>
             ) : <p className="text-sm text-black/45">{t.none}</p>}
-          </Card>
-          <Card title={t.readings}>
+          </Card>}
+          {!story && <Card title={t.readings}>
             {readings?.length ? (
               <ul className="divide-y divide-black/5 text-sm dark:divide-white/10">
                 {readings.map((r) => (
@@ -114,7 +121,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
                 ))}
               </ul>
             ) : <p className="text-sm text-black/45">{t.none}</p>}
-          </Card>
+          </Card>}
           {role === "admin" && <Card title={({ pl: "W zespole", it: "Nel team" } as Record<string, string>)[locale] ?? "In the team"}><details open={works} className="group"><summary className="flex min-h-11 cursor-pointer items-center text-[15.5px] underline underline-offset-4 group-open:mb-5">{({ pl: "Panele, tytuły i wizytówka na stronie", it: "Pannelli, titoli e scheda sul sito" } as Record<string, string>)[locale] ?? "Panels, titles and card on the site"}</summary><StaffEditor id={id} admin={p.role === "admin"} desks={desks} card={team} name={p.full_name ?? ""} /></details></Card>}
           <Card title={t.charts}>
             {charts?.length ? (

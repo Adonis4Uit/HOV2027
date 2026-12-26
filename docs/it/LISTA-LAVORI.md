@@ -16,6 +16,8 @@
 **26/12 ore 11:34 (Adonis):** «mandami la richiesta di Supabase… E poi facciamo queste qui».
   - [x] N88 · database: richiesta accettata e applicata (`n88_reader_desk`).
   - [x] N89 · 27 idee: E59, E61–E65, E68–E70, E73, E77–E79, E81–E86, E89, E92, E94–E98, E100. Sette pagine nuove, anche in HOV APP: Matrice fino in fondo, Matrice un po' ogni giorno, Tre lingue della stessa persona, Carta dei numeri, Un nome per chi nasce, I numeri della famiglia, Un numero visto in sogno.
+  - [ ] **Database (Adonis):** lanciare `supabase/sql/2026-12-26_n90_panel_more.sql` (finestra scaduta il 26/12 alle 16:15).
+  - Da provare (Adonis), idee del pannello F7–F17: menu del tuo account › «Correggi questa pagina»; Admin › Utenti › una persona; Admin › Molti insieme; Admin › Le mie scorciatoie; il «?» in alto; Admin › Testi › Lista del traduttore; Admin › IA › Pagella; Admin › Extra › Che cosa non apre nessuno.
   - Da provare (Adonis): registrare una risposta con il microfono (Matrice un po' ogni giorno › Domande a voce); stampare la Matrice da colorare e la carta dei numeri; rileggere qualche testo in polacco (Admin › Studio delle letture).
 
 **Sì di Adonis (24/12 ore 16:40), in lavorazione, sito e HOV APP insieme**

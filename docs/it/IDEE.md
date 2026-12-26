@@ -30,19 +30,19 @@ Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Rispo
 
 ### Pannello: ogni giorno
 - ✅ F6. ⭐ **Coda delle letture**: tutte le letture da consegnare in un tavolo solo, con scadenza, tempo stimato e avviso quando una è in ritardo.
-- 🟡 F7. ⭐ **La cliente in una pagina**: ordini, letture, messaggi, punti, resi, note e misure sulla stessa linea del tempo. **Adonis:** «fatto molto molto molto bene».
-- 🟡 F8. **Fai con molti insieme**: scegli dieci capi, testi o carte e cambia una cosa sola per tutti, vedendo prima il risultato.
-- 🟡 F9. **Registro in parole semplici**: «ieri alle 18 hai cambiato il prezzo di tre capi», con «annulla» accanto a ogni riga.
-- 🟡 F10. **Scorciatoie tue**: tre o quattro azioni in fila sotto un pulsante solo, per esempio «chiudi la giornata».
-- 🟡 F11. **Spiegami questa pagina**: un punto di domanda in ogni pagina del pannello, con tre righe e un esempio fatto sul posto. **Adonis:** serve da guida per gli amministratori che ci lavorano.
+- ✅ F7. ⭐ **La cliente in una pagina**: ordini, letture, messaggi, punti, resi, note e misure sulla stessa linea del tempo. **Adonis:** «fatto molto molto molto bene».
+- ✅ F8. **Fai con molti insieme**: scegli dieci capi, testi o carte e cambia una cosa sola per tutti, vedendo prima il risultato.
+- ✅ F9. **Registro in parole semplici**: «ieri alle 18 hai cambiato il prezzo di tre capi», con «annulla» accanto a ogni riga.
+- ✅ F10. **Scorciatoie tue**: tre o quattro azioni in fila sotto un pulsante solo, per esempio «chiudi la giornata».
+- ✅ F11. **Spiegami questa pagina**: un punto di domanda in ogni pagina del pannello, con tre righe e un esempio fatto sul posto. **Adonis:** serve da guida per gli amministratori che ci lavorano.
 
 ### Pannello: testi, IA e qualità
-- 🟡 F12. ⭐ **Correggi dalla pagina**: guardi il sito da amministratore, tocchi una frase e la correggi lì, nelle tre lingue. **Adonis:** anche immagini, spegnere i pezzi della pagina (strumenti, 3D, sezioni) e link al punto esatto del pannello.
-- 🟡 F13. ⭐ **Lista del traduttore**: tutti i testi mai riletti da una persona, in ordine di quanto sono visti, con «riletto» da spuntare.
+- ✅ F12. ⭐ **Correggi dalla pagina**: guardi il sito da amministratore, tocchi una frase e la correggi lì, nelle tre lingue. **Adonis:** anche immagini, spegnere i pezzi della pagina (strumenti, 3D, sezioni) e link al punto esatto del pannello.
+- ✅ F13. ⭐ **Lista del traduttore**: tutti i testi mai riletti da una persona, in ordine di quanto sono visti, con «riletto» da spuntare.
 - ✅ F14. **Tetto di spesa dell'IA**: un massimo al giorno e al mese per ogni funzione; all'80% avvisa, al 100% passa alla lettura senza IA. **Adonis:** per qualsiasi cosa che usa le IA.
-- 🟡 F15. **Pagella delle risposte IA**: una volta alla settimana un controllo delle letture scritte dall'IA: lingua, promesse da evitare, frasi ripetute, lunghezza.
+- ✅ F15. **Pagella delle risposte IA**: una volta alla settimana un controllo delle letture scritte dall'IA: lingua, promesse da evitare, frasi ripetute, lunghezza.
 - ❔ F16. **Che cosa cercano e non trovano**: parole cercate senza risultato, nel negozio, nella biblioteca e nelle guide, con «crea la risposta».
-- 🟡 F17. **Che cosa non apre nessuno**: le pagine e le funzioni meno usate, con «mettila più in vista» o «spegnila».
+- ✅ F17. **Che cosa non apre nessuno**: le pagine e le funzioni meno usate, con «mettila più in vista» o «spegnila».
 
 ### Tarocchi
 - 🟡 F18. ⭐ **Aiutami a fare la domanda**: scrivi quello che ti gira in testa e ricevi tre domande adatte alle carte, con la stesa giusta per ognuna. **Adonis:** senza IA; l'IA si può accendere come opzione.

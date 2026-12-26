@@ -3,6 +3,8 @@ import { AdminBell } from "./AdminBell";
 import { isInstalled, leaveAdmin } from "@/lib/admin-back";
 import { AdminCommand } from "./AdminCommand";
 import { FavList, FavStar } from "./AdminFavs";
+import { ComboList, ComboRunner } from "./Combos";
+import { PageHelp } from "./PageHelp";
 import { useAdminFavs } from "@/lib/admin-favs";
 import { MediaPickerHost } from "@/components/aistudio/MediaLibrary";
 import { VaultHost } from "@/components/aistudio/Vault";
@@ -26,6 +28,8 @@ export const ADMIN_ICONS: Record<string, IconName> = {
   paneleditor: "edit",
   desks: "users",
   control: "shield",
+  many: "edit",
+  combos: "arrow",
   venustraits: "venus",
   aieasy: "star",
   categories: "filter",
@@ -72,7 +76,7 @@ const DESK = {
 type ShellDict = { nav: Record<string, string>; roles: Record<string, string>; brand: string; backToSite: string };
 
 /** The Studio: dark rail, quiet canvas. Collapses to a drawer on phones. */
-export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, user, children, notices, desk = true, hidden = [], blocked = [], favs: firstFavs = null }: { /** My favourites, from admin_prefs. */ favs?: unknown; /** On a computer: a bar at the top and the menu in groups (switch «adminDesk»). */ desk?: boolean; hidden?: string[]; blocked?: string[]; /** The menu made in Admin › Admin Panel Editor. */ cfg?: AdminNavCfg; sections: string[]; d: ShellDict; lang: string; user: { id?: string; name: string; role: string }; children: React.ReactNode; notices?: NoticeConfig }) {
+export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, user, children, notices, desk = true, hidden = [], blocked = [], favs: firstFavs = null, combos = null, help = true, shortcuts = true }: { /** My shortcuts, from admin_prefs. */ combos?: unknown; /** The «?» of every page (switch «pageHelp»). */ help?: boolean; /** Switch «adminCombos». */ shortcuts?: boolean; /** My favourites, from admin_prefs. */ favs?: unknown; /** On a computer: a bar at the top and the menu in groups (switch «adminDesk»). */ desk?: boolean; hidden?: string[]; blocked?: string[]; /** The menu made in Admin › Admin Panel Editor. */ cfg?: AdminNavCfg; sections: string[]; d: ShellDict; lang: string; user: { id?: string; name: string; role: string }; children: React.ReactNode; notices?: NoticeConfig }) {
   const L = (["pl", "en", "it"].includes(lang) ? lang : "en") as "pl" | "en" | "it";
   // Names and icons chosen in the editor over the original ones, also in the search.
   const d: ShellDict = { ...dict, nav: { ...dict.nav, ...Object.fromEntries(Object.entries(cfg.labels).filter(([, v]) => v[L]).map(([k, v]) => [k, v[L]!])) } };
@@ -122,7 +126,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
   };
   const here = (s: string) => (s === "overview" ? path === "/admin" : path === href(s) || path.startsWith(href(s) + "/"));
   const now = sections.find((s) => s !== "overview" && here(s)) ?? "overview";
-  const hit = finder(find), t2 = DESK[L];
+  const hit = finder(find), t2 = DESK[L], sec = path.split("/")[2] || "overview";
   const drawRail = (big: boolean) => {
     const wide = big && desk;
     const shown = wide && hit ? [{ id: "found", name: {}, items: deskGroups.flatMap((g) => g.items).filter((s) => hit(d.nav[s] ?? s)) } as (typeof groups)[number]] : wide ? deskGroups : groups;
@@ -146,6 +150,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
       <div className="relative min-h-0 flex-1">
       <nav onScroll={(e) => { const el = e.currentTarget; setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 8); }} ref={(el) => { if (el && big) list.current = el; if (el && more === null) setMore(el.scrollHeight > el.clientHeight + 8); }} className={cn("hov-admin-nav h-full space-y-1 overflow-y-auto overscroll-contain px-3", wide ? "py-4" : "py-6")}>
         {cfg.favs && !hit && <FavList favs={favs} save={saveFavs} lang={L} nav={d.nav} accent={cfg.accent} />}
+        {shortcuts && !hit && <ComboList uid={user.id ?? ""} first={combos} accent={cfg.accent} />}
         {wide && !!hit && !shown[0]!.items.length && <p className="px-3 py-4 text-[13px] text-white/60">{t2.none}</p>}
         {shown.map((g) => {
           const name = g.name[L] || g.name.en || g.name.pl || g.name.it;
@@ -226,7 +231,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
             <Icon name="menu" className="h-6 w-6" />
           </button>
           <p className="font-display text-lg">House of Venus · {d.brand}</p>
-          <div className="ml-auto flex items-center gap-1.5">{cfg.favs && <FavStar favs={favs} save={saveFavs} lang={L} />}<AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} compact keys={false} /><AdminBell lang={lang} /></div>
+          <div className="ml-auto flex items-center gap-1.5">{help && <PageHelp sec={sec} name={d.nav[sec] ?? sec} />}{cfg.favs && <FavStar favs={favs} save={saveFavs} lang={L} />}<AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} compact keys={false} /><AdminBell lang={lang} /></div>
         </header>
         {desk && (
           <header className="sticky top-0 z-30 hidden h-16 items-center gap-4 border-b border-black/[0.06] bg-[#F6F3EE]/92 px-10 backdrop-blur lg:flex dark:border-white/10 dark:bg-[#0E0D10]/92">
@@ -235,6 +240,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
               {now !== "overview" && <><span aria-hidden className="text-black/25 dark:text-white/25">/</span><Link href={href(now)} className="truncate">{d.nav[now] ?? now}</Link></>}
             </nav>
             {cfg.favs && <FavStar favs={favs} save={saveFavs} lang={L} className="-ml-2" />}
+            {help && <PageHelp sec={sec} name={d.nav[sec] ?? sec} />}
             <div className="ml-auto flex shrink-0 items-center gap-3">
               <div className="w-60 xl:w-80"><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} /></div>
               <ThemeToggle labels={{ light: t2.light, dark: t2.dark }} />
@@ -251,6 +257,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
           <div className={cn("mb-6 flex justify-end", desk && "lg:hidden")}><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} keys={!desk} /></div>
           {stop ? null : children}
         </main>
+        {shortcuts && <ComboRunner nav={d.nav} />}
       </div>
     </div>
     </LightboxProvider>

@@ -29,13 +29,13 @@ export const NAV_KEEP = ["overview", "paneleditor"];
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 /** A ready order in groups, offered by the editor. */
 export const ADMIN_NAV_GROUPED: AdminNavGroup[] = [
-  { id: "g-home", name: l("Na co dzień", "Every day", "Ogni giorno"), items: ["overview", "today", "control", "plan", "inbox", "news", "options", "interactive", "stats", "orders", "readings", "reports", "users", "desks"] },
+  { id: "g-home", name: l("Na co dzień", "Every day", "Ogni giorno"), items: ["overview", "today", "control", "many", "plan", "inbox", "news", "options", "interactive", "stats", "orders", "readings", "reports", "users", "desks"] },
   { id: "g-shop", name: l("Sklep", "Shop", "Negozio"), items: ["products", "categories", "discounts", "extras"] },
   { id: "g-write", name: l("Treści", "Contents", "Contenuti"), items: ["astro", "journal", "zine", "podcast", "pages", "content", "venustraits", "oracle", "help", "media", "files"] },
   { id: "g-talk", name: l("Kontakt z klientami", "Talking to clients", "Contatto con i clienti"), items: ["notifications", "emails", "letters", "newsletter", "social", "community"] },
   { id: "g-ai", name: l("AI i aplikacja", "AI and app", "IA e app"), items: ["aieasy", "ai", "aistudio", "hovapp", "plus", "lab"] },
   { id: "g-look", name: l("Wygląd strony", "Look of the site", "Aspetto del sito"), items: ["site", "sections", "menus", "theme", "notices", "sitemap"] },
-  { id: "g-tech", name: l("Ustawienia i testy", "Settings and tests", "Impostazioni e prove"), items: ["settings", "legal", "labtest", "paneleditor", "guides", "master"] },
+  { id: "g-tech", name: l("Ustawienia i testy", "Settings and tests", "Impostazioni e prove"), items: ["settings", "legal", "labtest", "combos", "paneleditor", "guides", "master"] },
 ];
 
 const hex = (v: unknown, d: string) => (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v : d);

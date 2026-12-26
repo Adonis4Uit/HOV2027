@@ -1,5 +1,5 @@
 "use client";
-import { isTeam, workHref } from "@/lib/team";
+import { isTeam, roleOf, workHref } from "@/lib/team";
 import type { Sign } from "@hov/astro/zodiac";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -7,7 +7,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { useSiteUi } from "@/components/ui/SiteUi";
+import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { MyFace } from "@/components/ui/Face";
 import { USER_MENU_DEFAULT } from "@/lib/user-menu";
 import { UserMenuPanel } from "./UserMenuPanel";
@@ -20,6 +20,7 @@ export function AccountMenu() {
   const menu = userMenu ?? USER_MENU_DEFAULT;
   const locale = useLocale();
   const { user, profile, signOut } = useAuth();
+  const edit = useFeature("pageEdit");
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const path = usePathname();
@@ -77,6 +78,7 @@ export function AccountMenu() {
           initial={initial}
           venus={venus}
           staff={!!staff}
+          canEdit={edit && roleOf(profile) === "admin"}
           work={workHref(profile)}
           hovAppAccount={!!hovApp?.account}
           onNavigate={() => setOpen(false)}

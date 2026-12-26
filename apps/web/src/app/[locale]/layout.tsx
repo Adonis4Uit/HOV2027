@@ -1,4 +1,5 @@
 import { DraftPill } from "@/components/admin/DraftPill";
+import { EditHere } from "@/components/admin/live/EditHere";
 import { draftMine, draftRows } from "@/lib/drafts";
 import { getSettings } from "@/lib/settings";
 import { themeCss } from "@/lib/site-themes";
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
           <ShellGuard />
           <AdminBack />
           <Providers defaultTheme={siteTheme.mode}>{children}</Providers>
+          <EditHere />
           {drafting >= 0 && <DraftPill n={drafting} />}
         </I18nProvider>
       </body>

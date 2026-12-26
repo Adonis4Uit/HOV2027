@@ -20,7 +20,7 @@ const L = {
 };
 export const libraryLabels = (locale: string) => L[(locale in L ? locale : "en") as keyof typeof L];
 
-export function MediaLibrary({ open, onClose, onPick, multiple }: { open: boolean; onClose: () => void; onPick: (urls: string[]) => void; multiple?: boolean }) {
+export function MediaLibrary({ open, onClose, onPick, multiple, above }: { /** Over the tools of «Correct on the page». */ above?: boolean;  open: boolean; onClose: () => void; onPick: (urls: string[]) => void; multiple?: boolean }) {
   const labels = libraryLabels(useLocale());
   const [uploads, setUploads] = useState<Item[] | null>(null);
   const [tab, setTab] = useState<"uploads" | "site">("uploads");
@@ -41,7 +41,7 @@ export function MediaLibrary({ open, onClose, onPick, multiple }: { open: boolea
   const groups = [...new Set(list.map((x) => x.group))];
   if (!open) return null;
   return createPortal(
-    <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={labels.title}>
+    <div data-edit-ui style={above ? { zIndex: 2147483200 } : undefined} className="fixed inset-0 z-[120] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={labels.title}>
       <div className="flex max-h-[92svh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl bg-white sm:rounded-2xl dark:bg-[#17151A]">
         <div className="flex items-center gap-3 border-b border-black/10 p-4 dark:border-white/10">
           <p className="font-display text-xl">{labels.title}</p>

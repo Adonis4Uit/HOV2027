@@ -30,6 +30,19 @@ export const GUIDES: Guide[] = [
     },
   },
   {
+    slug: "correct-here",
+    icon: "edit",
+    href: "/admin/content?tab=read",
+    title: { pl: "Popraw na stronie i zmień wiele naraz", en: "Correct on the page, and many things at once", it: "Correggere dalla pagina, e molte cose insieme" },
+    intro: { pl: "Najkrótsza droga, gdy widzisz coś do poprawienia.", en: "The shortest way when you see something to correct.", it: "La strada più corta quando vedi qualcosa da correggere." },
+    steps: {
+      pl: ["Otwórz stronę jako administratorka, naciśnij swoje konto na górze i wybierz „Popraw tę stronę”.", "Dotknij zdania: otwiera się w trzech językach. Zapisz, a strona odświeży się sama.", "Dotknij obrazu, aby go zmienić, albo naciśnij „Części strony”, aby coś wyłączyć wszędzie lub tylko tutaj.", "„Przeglądaj” pozwala znowu chodzić po stronie; „Zakończ” zamyka narzędzia.", "Ta sama zmiana w wielu miejscach: Admin › Wiele naraz. Zaznacz, zobacz przed i po, zapisz.", "Wszystko, co zapisałaś, jest w Admin › Dziś › Zmiany, z przyciskiem „cofnij”."],
+      en: ["Open the site as an administrator, press your account at the top and choose «Correct this page».", "Touch a sentence: it opens in the three languages. Save, and the page makes itself fresh.", "Touch a picture to change it, or press «Parts of the page» to switch something off everywhere or only here.", "«Browse» lets you walk the site again; «Finish» closes the tools.", "The same change in many places: Admin › Many at once. Tick, see before and after, save.", "All you saved is in Admin › Today › Changes, with an «undo» button."],
+      it: ["Apri il sito come amministratrice, premi il tuo account in alto e scegli «Correggi questa pagina».", "Tocca una frase: si apre nelle tre lingue. Salva, e la pagina si aggiorna da sola.", "Tocca un'immagine per cambiarla, oppure premi «Pezzi della pagina» per spegnere qualcosa ovunque o solo lì.", "«Naviga» ti lascia girare di nuovo per il sito; «Esci» chiude gli strumenti.", "La stessa modifica in tanti posti: Admin › Molti insieme. Spunta, guarda prima e dopo, salva.", "Tutto quello che hai salvato è in Admin › Oggi › Modifiche, con il pulsante «annulla»."],
+    },
+    tips: { pl: "Gdy pracujesz na szkicu, poprawki na stronie też trafiają do szkicu.", en: "While you work on a draft, corrections on the page go into the draft too.", it: "Mentre lavori su una bozza, anche le correzioni dalla pagina finiscono nella bozza." },
+  },
+  {
     slug: "pieces",
     icon: "shop",
     href: "/admin/products",

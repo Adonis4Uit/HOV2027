@@ -107,3 +107,7 @@ const NAMES: Record<string, Record<L, string>> = {
 };
 /** The name in the language of the dashboard; an unknown key stays as it is. */
 export const usageName = (k: string, l: L) => NAMES[k]?.[l] ?? k;
+/** Everything that is counted under a name of its own. */
+export const USAGE_KEYS = Object.keys(NAMES);
+/** Switches whose use is counted directly under their own key. */
+export const COUNTED_SWITCHES = ["appMinor", "auction", "cardDiary", "challenges", "lookOfWeek", "moodBoards", "natalWheel", "numbersCourse", "plan30", "rituals", "signFace", "similarAlert", "skyDice", "solarReturn", "sosCard", "styleCourse", "together", "venusTwin", "voiceStory", "weeklyAudio", "wishlistShare"];

@@ -1,5 +1,5 @@
 "use client";
-import { isTeam, workHref } from "@/lib/team";
+import { isTeam, roleOf, workHref } from "@/lib/team";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -12,8 +12,8 @@ import { PrefsPanel } from "./PrefsMenu";
 import { openSearch } from "@/components/search/SearchPalette";
 import { useLocale, useTranslations } from "next-intl";
 import { USER_MENU_DEFAULT } from "@/lib/user-menu";
-import { UMLink, umLabel } from "./UserMenuPanel";
-import { useSiteUi } from "@/components/ui/SiteUi";
+import { EditButton, UMLink, umLabel } from "./UserMenuPanel";
+import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { setMyMobileNav } from "@/lib/actions/account";
 import { useMobileNav } from "./BottomBar";
 import { InstallApp } from "./InstallApp";
@@ -66,7 +66,7 @@ export function MobileMenu({
   const { user, profile } = useAuth();
   const tm = useTranslations("AccountMenu");
   const locale = useLocale();
-  const staff = isTeam(profile);
+  const staff = isTeam(profile), edit = useFeature("pageEdit");
   const { hovApp, userMenu } = useSiteUi();
   const um = userMenu ?? USER_MENU_DEFAULT;
   const [mounted, setMounted] = useState(false);
@@ -172,6 +172,7 @@ export function MobileMenu({
                   {staff && um.admin.visible && um.admin.mobile && (
                     <UMLink it={{ icon: "shield" }} style={um.admin.style} label={umLabel({ key: "admin", label: um.admin.label }, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href={workHref(profile)} onClick={() => setOpen(false)} />
                   )}
+                  {edit && roleOf(profile) === "admin" && <EditButton onClick={() => setOpen(false)} />}
                   {um.items.filter((it) => it.visible && it.mobile && (!it.staff || staff) && (!it.hovapp || hovApp?.account)).map((it) => (
                     <UMLink key={it.id} it={it} style={it.style} label={umLabel(it, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href={it.href} onClick={() => setOpen(false)} />
                   ))}

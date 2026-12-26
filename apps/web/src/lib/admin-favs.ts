@@ -16,10 +16,12 @@ export const normalizeFavs = (v: unknown): AdminFav[] => {
 };
 /** The name in the language in use: that of the tool with the same address, that of the section, otherwise the title read when the page was starred. */
 export function favName(f: AdminFav, L: "pl" | "en" | "it", nav: Record<string, string>) {
+  // The plain address of a section has its name; an inner page that of its tool.
+  const sec = /^\/admin\/([\w-]+)$/.exec(f.h)?.[1];
+  if (sec && nav[sec]) return nav[sec]!;
   const tool = ADMIN_TOOLS.find((t) => t.href === f.h);
   if (tool) return tool.title[L];
-  const sec = /^\/admin\/([\w-]+)$/.exec(f.h)?.[1];
-  return (sec && nav[sec]) || f.n || f.h.replace(/^\/admin\/?/, "");
+  return f.n || f.h.replace(/^\/admin\/?/, "");
 }
 export function useAdminFavs(uid: string, first: unknown) {
   const [favs, setFavs] = useState<AdminFav[]>(() => normalizeFavs(first));

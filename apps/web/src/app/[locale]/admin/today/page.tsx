@@ -1,3 +1,5 @@
+import { markAnswers, normalizeAiMarks } from "@/lib/ai-marks";
+import { aiAnswers } from "@/lib/ai-marks-server";
 import { pieceMissing } from "@/lib/piece-i18n";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { ChangesLog, type LogLine } from "@/components/admin/ChangesLog";
@@ -84,6 +86,8 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
     const looks = allowed("products") && settings.features.stillPieces !== false ? await supabase.rpc("piece_interest" as never, { p_days: 30 } as never) : null;
     const still = looks?.data ? stillPieces((prod ?? []) as StillRow[], looks.data as unknown as Interest[], () => false).filter((x) => x.still) : [];
     const late = allowed("content") && settings.features.staleTexts !== false ? (((await supabase.rpc("stale_texts" as never)).data ?? []) as unknown[]).length : 0;
+    const aiCfg = allowed("ai") && settings.features.aiMarks !== false ? normalizeAiMarks((await supabase.from("site_settings").select("value").eq("key", "ai_marks").maybeSingle()).data?.value) : null;
+    const weak = aiCfg ? markAnswers((await aiAnswers(supabase, 7)).rows, aiCfg).filter((x) => x.score < aiCfg.min).length : 0;
     const n = (td ?? {}) as Record<string, number>;
     const WHERE: [string, keyof typeof ACCESS, string, IconName][] = [["orders", "orders", "/admin/orders?status=pending", "orders"], ["readings", "readings", "/admin/readings", "reading"], ["app_orders", "hovapp", "/admin/hovapp", "star"], ["requests", "lab", "/admin/lab", "eye"], ["privacy", "users", "/admin/users", "shield"], ["reviews", "community", "/admin/community", "star"], ["reports", "community", "/admin/community", "shield"], ["holds", "products", "/admin/products", "bag"]];
     const wait = WHERE.filter(([k, s]) => (n[k] ?? 0) > 0 && allowed(s)).map(([k, , href, icon]) => ({ href, icon, n: n[k]!, text: t.wait[k as keyof typeof t.wait] }));
@@ -94,6 +98,7 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
       noSize.length ? { href: "/admin/products", icon: "shop" as IconName, n: noSize.length, text: t.care.noSize, more: noSize.slice(0, 3).map((x) => x.title).join(", ") } : null,
       still.length ? { href: "/admin/products/still", icon: "eye" as IconName, n: still.length, text: STILL[locale as "it"] ?? STILL.en, more: still.slice(0, 3).map((x) => x.title).join(", ") } : null,
       late ? { href: "/admin/content?tab=stale", icon: "globe" as IconName, n: late, text: STALE[locale as "it"] ?? STALE.en, more: "" } : null,
+      weak ? { href: "/admin/ai/marks", icon: "eye" as IconName, n: weak, text: ({ pl: "Odpowiedzi AI z tego tygodnia do przeczytania", it: "Risposte dell'IA di questa settimana da rileggere" } as Record<string, string>)[locale] ?? "AI answers of this week to read again", more: "" } : null,
       drafts ? { href: "/admin/journal", icon: "journal" as IconName, n: drafts, text: t.care.drafts, more: "" } : null,
       ...(auc ?? []).slice(0, 3).map((a) => ({ href: "/admin/extras?tab=auctions", icon: "star" as IconName, n: 0, text: t.care.auction.replace("{title}", a.title as string).replace("{when}", fmt.dateTime(new Date(a.ends_at as string), { weekday: "long", hour: "2-digit", minute: "2-digit" })), more: "" })),
     ].filter((x) => x !== null);
@@ -183,7 +188,7 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
       const old = (r.before ?? r.after) as { title?: unknown } | null;
       return { id: r.id, at: r.at, uid: r.user_id ?? "", tbl: r.tbl, when: fmt.dateTime(new Date(r.at), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), who: name.get(r.user_id ?? "") ?? "—", area: t.tbl[r.tbl as keyof typeof t.tbl] ?? TBL[r.tbl]?.[locale] ?? r.tbl, what: title.get(r.row_key) || (typeof old?.title === "string" ? old.title : "") || t.keys[r.row_key as keyof typeof t.keys] || r.row_key, op: r.op, undone: !!r.undone_at, list: list.map((x) => ({ ...x, from: word(x.from), to: word(x.to) })), more };
     });
-    return <>{error ? <Card><p role="alert" className="text-[15px]">{t.fail}</p></Card> : <ChangesLog lines={lines} t={t.log} keep={kept?.days ?? 120} older={rows.length === cap && cap < 900 ? `?tab=log&n=${cap + 250}` : undefined} />}<p className="mt-6 text-xs leading-relaxed text-black/50 dark:text-white/50">{t.logNote}</p></>;
+    return <>{error ? <Card><p role="alert" className="text-[15px]">{t.fail}</p></Card> : <ChangesLog on={t.on} off={t.off} lines={lines} t={t.log} keep={kept?.days ?? 120} older={rows.length === cap && cap < 900 ? `?tab=log&n=${cap + 250}` : undefined} />}<p className="mt-6 text-xs leading-relaxed text-black/50 dark:text-white/50">{t.logNote}</p></>;
   }
 
   async function State() {

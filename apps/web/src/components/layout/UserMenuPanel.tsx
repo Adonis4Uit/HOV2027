@@ -1,5 +1,7 @@
 "use client";
 import { MyFace } from "@/components/ui/Face";
+import { startEditing } from "@/components/admin/live/EditHere";
+import { useLocale } from "next-intl";
 import { TestReturn } from "@/components/admin/TestReturn";
 import type { Sign } from "@hov/astro/zodiac";
 import { Icon, type IconName, ZODIAC_ICONS } from "@/components/icons/Icon";
@@ -17,6 +19,13 @@ export const UM_CLS: Record<UMStyle, string> = {
   soft: "hov-um-soft group mx-3 my-1.5 flex items-center gap-3 rounded-xl px-3 py-3 text-[11px] tracking-[0.22em] uppercase transition-colors",
   pill: "group mx-3 mt-1.5 flex items-center gap-3 rounded-full border border-gold/45 bg-gold/10 px-3.5 py-2 text-[11px] tracking-[0.2em] uppercase transition-colors hover:bg-gold/20",
 };
+
+const EDIT = { pl: "Popraw tę stronę", en: "Correct this page", it: "Correggi questa pagina" };
+/** Starts «Correct on the page» (N90, F12) in this window. */
+export function EditButton({ onClick }: { onClick?: () => void }) {
+  const L = useLocale();
+  return <button type="button" role="menuitem" onClick={() => { onClick?.(); startEditing(); }} className={cn(UM_CLS.list, "w-full text-left")}><span className="text-gold"><Icon name="edit" className="h-4 w-4" /></span><span>{EDIT[L as "it"] ?? EDIT.en}</span></button>;
+}
 
 function ItemIcon({ it, style }: { it: Pick<UMItem, "icon" | "iconUrl">; style: UMStyle }) {
   const inner = it.iconUrl ? (
@@ -45,10 +54,10 @@ export function UMLink({ it, style, label, onClick, href, preview }: { it: Pick<
 
 /** The inside of the member drop-down: used by the header and by the live preview in the dashboard. */
 export function UserMenuPanel({
-  menu, locale, t, roleLabel, name, initial, venus, staff, work = "/admin", hovAppAccount, onNavigate, onSignOut, preview,
+  menu, locale, t, roleLabel, name, initial, venus, staff, work = "/admin", canEdit, hovAppAccount, onNavigate, onSignOut, preview,
 }: {
   menu: UserMenu; locale: string; t: (k: string) => string; roleLabel: string; name: string; initial: string; venus: Sign | null;
-  staff: boolean; /** The administration, or the panel of who has no administration. */ work?: string; hovAppAccount: boolean; onNavigate?: () => void; onSignOut?: () => void; preview?: boolean;
+  staff: boolean; /** An administrator, with «Correct this page» on. */ canEdit?: boolean; /** The administration, or the panel of who has no administration. */ work?: string; hovAppAccount: boolean; onNavigate?: () => void; onSignOut?: () => void; preview?: boolean;
 }) {
   const items = menu.items.filter((it) => it.visible && (!it.staff || staff) && (!it.hovapp || hovAppAccount));
   return (
@@ -71,6 +80,7 @@ export function UserMenuPanel({
       {staff && menu.admin.visible && (
         <UMLink it={{ icon: "shield" }} style={menu.admin.style} label={umLabel({ key: "admin", label: menu.admin.label }, locale, t)} href={work} onClick={onNavigate} preview={preview} />
       )}
+      {canEdit && !preview && <EditButton onClick={onNavigate} />}
       <ul className={cn("py-2", menu.head && !(staff && menu.admin.visible) && "pt-2")}>
         {items.map((it) => (
           <li key={it.id}>
