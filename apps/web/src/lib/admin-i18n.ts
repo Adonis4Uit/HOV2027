@@ -42,7 +42,7 @@ const it = {
   },
   readings: {
     title: "Letture", lead: "Conferma i pagamenti: la lettura si sblocca subito per la cliente.", kind: "Lettura", subject: "Per", note: "Nota personale per la cliente", markPaid: "Segna come pagata", markCancelled: "Annulla",
-    kinds: { matrix: "Matrice del destino", astral: "Profilo astrale", numerology: "Numerologia", complete: "Lettura completa" },
+    kinds: { matrix: "Matrice del destino", astral: "Profilo astrale", numerology: "Numerologia", complete: "Lettura completa", tarot: "Tarocchi" },
   },
   users: { title: "Utenti", lead: "La community e i ruoli del team.", venus: "Venere", joined: "Iscritta", orders: "Ordini", onlyAdmin: "Solo un admin può cambiare i ruoli.", you: "tu", roleSaved: "Ruolo aggiornato" },
   editor: { h2: "Titoletto", h3: "Sottotitolo", bold: "Grassetto", italic: "Corsivo", quote: "Citazione", list: "Elenco", numbered: "Elenco numerato", link: "Link", lead: "Paragrafo d'apertura", divider: "Separatore", image: "Immagine", wide: "Immagine larga", gallery: "Galleria (più foto)", uploading: "Caricamento…", write: "Scrivi", split: "Affiancato", preview: "Anteprima", words: "parole", minutes: "min di lettura", linkPrompt: "Indirizzo del link", captionPrompt: "Didascalia (facoltativa)" },
@@ -119,7 +119,7 @@ const en: Dict = {
   },
   readings: {
     title: "Readings", lead: "Confirm payments: the reading unlocks for the client at once.", kind: "Reading", subject: "For", note: "Personal note for the client", markPaid: "Mark as paid", markCancelled: "Cancel",
-    kinds: { matrix: "Destiny Matrix", astral: "Astral profile", numerology: "Numerology", complete: "Complete reading" },
+    kinds: { matrix: "Destiny Matrix", astral: "Astral profile", numerology: "Numerology", complete: "Complete reading", tarot: "Tarot" },
   },
   users: { title: "Users", lead: "The community and the team's roles.", venus: "Venus", joined: "Joined", orders: "Orders", onlyAdmin: "Only an admin can change roles.", you: "you", roleSaved: "Role updated" },
   editor: { h2: "Heading", h3: "Subheading", bold: "Bold", italic: "Italic", quote: "Quote", list: "List", numbered: "Numbered list", link: "Link", lead: "Opening paragraph", divider: "Divider", image: "Image", wide: "Wide image", gallery: "Gallery (several photos)", uploading: "Uploading…", write: "Write", split: "Side by side", preview: "Preview", words: "words", minutes: "min read", linkPrompt: "Link address", captionPrompt: "Caption (optional)" },
@@ -194,7 +194,7 @@ const pl: Dict = {
   },
   readings: {
     title: "Odczyty", lead: "Potwierdzaj płatności: odczyt odblokowuje się od razu.", kind: "Odczyt", subject: "Dla", note: "Osobista notatka dla klientki", markPaid: "Oznacz jako opłacony", markCancelled: "Anuluj",
-    kinds: { matrix: "Matryca przeznaczenia", astral: "Profil astralny", numerology: "Numerologia", complete: "Pełny odczyt" },
+    kinds: { matrix: "Matryca przeznaczenia", astral: "Profil astralny", numerology: "Numerologia", complete: "Pełny odczyt", tarot: "Tarot" },
   },
   users: { title: "Użytkownicy", lead: "Społeczność i role zespołu.", venus: "Wenus", joined: "Dołączyła", orders: "Zamówienia", onlyAdmin: "Tylko admin może zmieniać role.", you: "ty", roleSaved: "Rola zmieniona" },
   editor: { h2: "Śródtytuł", h3: "Podtytuł", bold: "Pogrubienie", italic: "Kursywa", quote: "Cytat", list: "Lista", numbered: "Lista numerowana", link: "Link", lead: "Akapit otwierający", divider: "Separator", image: "Zdjęcie", wide: "Szerokie zdjęcie", gallery: "Galeria (kilka zdjęć)", uploading: "Wysyłanie…", write: "Pisz", split: "Obok siebie", preview: "Podgląd", words: "słów", minutes: "min czytania", linkPrompt: "Adres linku", captionPrompt: "Podpis (opcjonalnie)" },

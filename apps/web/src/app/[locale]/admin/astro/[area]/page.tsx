@@ -1,3 +1,4 @@
+import { getDrafts } from "@/lib/drafts";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { HubHead, HubNote, HubPages, HubSwitches, SignSymbols } from "@/components/admin/AstroHub";
@@ -64,8 +65,10 @@ export default async function AdminAstroArea({ params, searchParams }: { params:
     body = <InteractiveManager initial={{ features, plus: s.plus, lab: s.lab, sections, home: s.home, off: s.placeOff }} only={a.themes} />;
   } else if (tab === "media") {
     const [ts, { data }, { data: def }] = await Promise.all([getTranslations("Signs"), supabase.from("site_media").select("key, url"), supabase.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle()]);
+    const dr = await getDrafts(), over = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
+    for (const [k, u] of Object.entries(dr?.media ?? {})) { if (u) over[k] = u; else delete over[k]; }
     const cover = a.id === "astrology" ? ["page.astrology", "page.venus", "page.calculator"] : a.id === "numerology" ? ["page.numerology", "page.matrix"] : ["page.tarot"];
-    body = <MediaManager plain slots={MEDIA_SLOTS.filter((x) => a.media.includes(x.group) || cover.includes(x.key)).sort((x, y) => Number(cover.includes(y.key)) - Number(cover.includes(x.key)))} overrides={Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]))} signNames={Object.fromEntries(SIGN_KEYS.map((k) => [k, ts(k)]))} d={d} defaults={normalizeMediaDefaults(def?.value)} />;
+    body = <MediaManager plain slots={MEDIA_SLOTS.filter((x) => a.media.includes(x.group) || cover.includes(x.key)).sort((x, y) => Number(cover.includes(y.key)) - Number(cover.includes(x.key)))} overrides={over} signNames={Object.fromEntries(SIGN_KEYS.map((k) => [k, ts(k)]))} d={d} defaults={normalizeMediaDefaults(dr?.setting.media_defaults ?? def?.value)} />;
   } else body = <HubPages area={a.id} can={can} />;
 
   return (

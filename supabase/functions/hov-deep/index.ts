@@ -19,7 +19,7 @@ import { venusGuide, venusIn } from "../_shared/guide.ts";
 import { brainNotes } from "../_shared/brain.ts";
 import { loadKeys, billingOf, chat, costOf, route, type Sub } from "./providers.ts";
 import { fixModel, modelChain, normalizePolicy, styleRules } from "../../../apps/web/src/lib/gen-policy.ts";
-import { deepPrompts, normalizeDeep, DEEP_ABOUT, DEEP_KINDS, type DeepKind } from "../../../apps/web/src/lib/ai-prompts.ts";
+import { deepPrompts, examplesText, inTrial, normalizeDeep, versionB, DEEP_ABOUT, DEEP_KINDS, type DeepKind } from "../../../apps/web/src/lib/ai-prompts.ts";
 import { cleanReport, langCheck, type GenLang } from "../../../apps/web/src/lib/gen-text.ts";
 import { delicateOf, delicateRule, normalizeDelicate } from "../../../apps/web/src/lib/delicate.ts";
 import { delicateText } from "../../../apps/web/src/lib/delicate-texts.ts";
@@ -66,9 +66,11 @@ Deno.serve(async (req) => {
   }
   const test = op === "test";
   // A test can try settings that are not saved yet.
-  const set = normalizeDeep(test && body.cfg && typeof body.cfg === "object" ? body.cfg : dset?.value);
+  const set0 = normalizeDeep(test && body.cfg && typeof body.cfg === "object" ? body.cfg : dset?.value);
   const kind = (DEEP_KINDS as readonly string[]).includes(String(body.kind)) ? (String(body.kind) as DeepKind) : null;
   if (!kind) return json({ ok: false, error: "kind" }, 400);
+  // E12: part of the readings is written by the second version of the instruction; a test chooses which one.
+  const variant = (test ? body.variant === "b" : inTrial(set0, kind) && Math.random() * 100 < set0.trial.share) ? "b" : "a", set = variant === "b" ? versionB(set0, kind) : set0;
   const k = set.kinds[kind];
   const lang = ["pl", "en", "it"].includes(String(body.lang)) ? String(body.lang) : "en";
   const subject = String(body.subject ?? "").slice(0, 120);
@@ -129,7 +131,10 @@ Deno.serve(async (req) => {
   // The models chosen for the readings come first, exactly in that order; then the ones of the house, as a reserve.
   const mine = own.filter((m) => !off.includes(m.slice(0, m.indexOf(":"))));
   const chain = test && body.model ? [fixModel(String(body.model))] : [...new Set([...mine, ...(mine.length && !pol.fallback ? [] : rest)])];
-  const sys2 = system + know + guide + notes + "\n" + styleRules(pol, LANG[lang] ?? "English") + rulesLine(normalizeRules(own2("brain_rules")), lang as GenLang) + (touchy ? delicateRule(touchy) : "");
+  // E13: the good examples of this reading and language, chosen in the dashboard. A few more than needed are read, so they change from time to time.
+  const { data: good } = set.examples.on && !talk ? await db.from("ai_examples").select("body").eq("on_air", true).eq("lang", lang).in("kind", [kind, kind.replace("plus", "")]).order("created_at", { ascending: false }).limit(12) : { data: null };
+  const shown = [...((good ?? []) as { body: string }[])].sort(() => Math.random() - 0.5).slice(0, set.examples.n);
+  const sys2 = system + know + guide + notes + examplesText(shown) + "\n" + styleRules(pol, LANG[lang] ?? "English") + rulesLine(normalizeRules(own2("brain_rules")), lang as GenLang) + (touchy ? delicateRule(touchy) : "");
   if (body.show) return json({ ok: true, system: sys2, prompt });
   if (body.chain) return json({ ok: true, chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })) });
 
@@ -138,7 +143,7 @@ Deno.serve(async (req) => {
   const job = `deep:${kind}`;
   /** One line of the diary (Admin › AI › Deep readings). With the diary off only what went wrong is written. */
   const ev = (level: string, step: string, x: { model?: string; ms?: number; msg?: string; detail?: Record<string, unknown> } = {}) => (!set.log && level !== "error" ? Promise.resolve() : db.from("gen_events").insert({ job, level, step, model: x.model ?? null, ms: x.ms ?? null, msg: x.msg?.slice(0, 600) ?? null, detail: { run: key, user: uid, ...(test ? { test: true } : {}), ...(set.log ? x.detail ?? {} : {}) } }).then(() => {}, () => {}));
-  await ev("info", "chain", { msg: chain.map((m, i) => `${i + 1}. ${m} (${bill.get(m) ?? "?"})`).join(" · "), detail: { chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })), lang, style, about, subject: subject || (talk ? question.slice(0, 90) : ""), words: k.words, minChars: k.minChars, maxTokens: k.maxTokens, temperature: k.temperature, charged, system: sys2.slice(0, 20000), prompt: prompt.slice(0, 24000) } });
+  await ev("info", "chain", { msg: chain.map((m, i) => `${i + 1}. ${m} (${bill.get(m) ?? "?"})`).join(" · "), detail: { variant, examples: shown.length, chain: chain.map((m) => ({ m, billing: bill.get(m) ?? "paid" })), lang, style, about, subject: subject || (talk ? question.slice(0, 90) : ""), words: k.words, minChars: k.minChars, maxTokens: k.maxTokens, temperature: k.temperature, charged, system: sys2.slice(0, 20000), prompt: prompt.slice(0, 24000) } });
   // Old lines go away by themselves.
   void db.from("gen_events").delete().like("job", "deep:%").lt("at", new Date(Date.now() - set.keep * 86_400_000).toISOString()).then(() => {}, () => {});
 
@@ -156,8 +161,10 @@ Deno.serve(async (req) => {
     }
     const first = text.split("\n").find((l) => l.trim() && !l.startsWith("## ")) ?? "";
     const title = subject || first.slice(0, 90);
-    const { data: row } = await db.from("app_deep_readings").insert({ user_id: uid, kind, subject, lang, title, body: text, model: real, cost: charged }).select("id").single();
-    return json({ ok: true, id: row?.id ?? null, title, body: text, credits, cost: charged });
+    const rec = { user_id: uid, kind, subject, lang, title, body: text, model: real, cost: charged }, first1 = await db.from("app_deep_readings").insert({ ...rec, variant }).select("id").single();
+    // Before migration n88_reader_desk there is no column «variant»: the reading is saved all the same, without the stars.
+    const row = first1.error ? (await db.from("app_deep_readings").insert(rec).select("id").single()).data : first1.data;
+    return json({ ok: true, id: row?.id ?? null, rate: !first1.error, title, body: text, credits, cost: charged });
   };
   for (const [i, model] of chain.entries()) {
     const t0 = Date.now();

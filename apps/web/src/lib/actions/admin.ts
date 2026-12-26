@@ -1,4 +1,6 @@
 "use server";
+import { draftable } from "@/lib/draft-keys";
+import { draftOn, putDraft } from "@/lib/drafts";
 import { suitOf } from "@/lib/deck-face";
 import { brainFix } from "@/lib/brain/fix";
 import { classicBase } from "@/lib/brain/tarot-read";
@@ -44,6 +46,7 @@ export async function setSetting(key: string, value: unknown): Promise<Result> {
   if (!g.ok) return { ok: false, error: "forbidden" };
   const allowed = ["card_spots", "brain_more", "brain_rules", "brain_five", "tarot_rooms", "reading_rooms", "chat_help", "away_mode", "delicate", "links_page", "sky_lines", "point_gifts", "sign_feast", "account_join", "house_letters", "vintage_places", "reading_paths", "journal_week", "trials", "shop_enabled", "member_look", "announcement", "shipping", "reading_prices", "payment", "contact", "payment_methods", "fx", "nav", "nav_extra", "footer", "hero_video", "sections", "home_blocks", "zodiac_style", "mobile_nav", "maintenance", "referral", "decks_limit", "card_back", "emails", "float_dock", "social", "app_plans", "hov_app", "tryon_garments", "auth_providers", "auth_pages", "video_set", "test_mode", "bottom_nav", "lab", "hold", "piece_day", "capsule", "look_price", "bag_mail", "club_gifts", "venus_plus", "podcast", "notifications", "admin_events", "bottom_icon_set", "site_theme", "notices", "zine", "seo", "help", "analytics", "header_style", "user_menu", "page_videos", "app_brand", "features", "extras", "vision", "ai", "ai_gen", "ai_deep", "app_areas", "app_promo", "app_offline", "files", "legal", "media_defaults", "menu_groups", "mobile_menu", "admin_nav", "venus_traits", "place_off", "client_news", "account_page", "page_look", "reply_templates", "campaigns", "reminder_texts", "week_questions"];
   if (!allowed.includes(key)) return { ok: false, error: "key" };
+  if (draftable(key) && g.role === "admin" && (await draftOn())) { const bad = await putDraft(g.supabase, g.user.id, "setting", key, "", value); return bad ? { ok: false, error: bad } : { ok: true }; }
   const { error } = await g.supabase.from("site_settings").upsert({ key, value });
   if (error) return { ok: false, error: error.message };
   refresh();
@@ -317,6 +320,17 @@ export async function updateReading(id: string, patch: { status?: string; astrol
   return { ok: true };
 }
 
+/** The voice message that goes with a written reading (file already in the private bucket `reading-voice`), or null to take it away. */
+export async function setReadingVoice(id: string, path: string | null, secs: number | null): Promise<Result> {
+  const g = await guard("readings");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!/^[0-9a-f-]{36}$/.test(id) || (path !== null && !new RegExp(`^${id}/[0-9a-f-]{36}\\.[a-z0-9]{3,4}$`).test(path))) return { ok: false, error: "path" };
+  const { error } = await g.supabase.from("readings").update({ voice_path: path, voice_secs: path ? Math.min(130, Math.max(1, Math.round(secs ?? 1))) : null } as never).eq("id", id);
+  if (error) return { ok: false, error: error.message };
+  revalidatePath("/[locale]/admin/readings", "page");
+  return { ok: true };
+}
+
 // Users ------------------------------------------------------------------------------
 /** Pause/restore accounts and switch the newsletter, for one or many users at once. */
 export async function setUserFlags(ids: string[], flags: { blocked?: boolean; reason?: string; newsletter?: boolean }): Promise<Result> {
@@ -422,9 +436,11 @@ export async function saveMessage(key: string, values: Record<string, string>): 
   const g = await guard("content");
   if (!g.ok) return { ok: false, error: "forbidden" };
   if (!/^[A-Za-z0-9_.-]{1,200}$/.test(key)) return { ok: false, error: "key" };
+  const later = g.role === "admin" && (await draftOn());
   for (const locale of ["pl", "en", "it"]) {
     if (!(locale in values)) continue;
     const v = String(values[locale] ?? "").slice(0, 20000);
+    if (later) { const bad = await putDraft(g.supabase, g.user.id, "text", key, locale, v.trim() ? v : null); if (bad) return { ok: false, error: bad }; continue; }
     const { error } = v.trim()
       ? await g.supabase.from("site_messages").upsert({ locale, key, value: v, updated_at: new Date().toISOString() })
       : await g.supabase.from("site_messages").delete().eq("locale", locale).eq("key", key);
@@ -474,6 +490,7 @@ export async function saveMedia(key: string, url: string | null): Promise<Result
   if (!g.ok) return { ok: false, error: "forbidden" };
   if (!/^[a-z0-9_.-]{1,60}$/.test(key)) return { ok: false, error: "key" };
   if (url && !/^(\/media\/|https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/)/.test(url)) return { ok: false, error: "url" };
+  if (g.role === "admin" && (await draftOn())) { const bad = await putDraft(g.supabase, g.user.id, "media", key, "", url); return bad ? { ok: false, error: bad } : { ok: true }; }
   const { error } = url
     ? await g.supabase.from("site_media").upsert({ key, url, updated_at: new Date().toISOString() })
     : await g.supabase.from("site_media").delete().eq("key", key);

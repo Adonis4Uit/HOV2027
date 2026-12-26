@@ -136,4 +136,42 @@ export const GUIDES: Guide[] = [
       it: ["Android/Chrome: menu del sito › “Installa l'app”.", "iPhone: Safari › Condividi › “Aggiungi alla schermata Home”.", "Tieni premuta l'icona per le scorciatoie: Shop, Astrologia, Calcolatore."],
     },
   },
+  {
+    slug: "draft",
+    icon: "edit",
+    href: "/admin/drafts",
+    title: { pl: "Szkic i publikacja", en: "Draft and publish", it: "Bozza e pubblica" },
+    intro: { pl: "Przygotuj kilka zmian na boku, obejrzyj je na prawdziwej stronie i pokaż wszystkim naraz.", en: "Prepare several changes apart, look at them on the real site and show them to everybody at once.", it: "Prepara più modifiche a parte, guardale sul sito vero e mostrale a tutti in una volta." },
+    steps: {
+      pl: ["Otwórz Admin › Szkic i publikacja i naciśnij «Otwórz szkic». Działa tylko w tej przeglądarce.", "Zmieniaj teksty, obrazy, kolory, menu i układ strony głównej tak jak zwykle. U góry panelu widać, że szkic jest otwarty.", "Naciśnij «Obejrzyj stronę»: tylko Ty widzisz zmiany. Mały przycisk na stronie prowadzi z powrotem do szkicu.", "Na liście porównaj, co jest teraz i co będzie. Pojedynczą zmianę możesz odrzucić.", "«Opublikuj wszystko» pokazuje całość wszystkim i zamyka szkic."],
+      en: ["Open Admin › Draft and publish and press «Open the draft». It works only in this browser.", "Change texts, pictures, colours, menus and the layout of the home page as usual. The top of the dashboard says that the draft is open.", "Press «Look at the site»: only you see the changes. A small button on the site leads back to the draft.", "In the list compare what is there now and what will be. You can discard a single change.", "«Publish everything» shows it all to everybody and closes the draft."],
+      it: ["Apri Admin › Bozza e pubblica e premi «Apri la bozza». Vale solo in questo browser.", "Cambia testi, immagini, colori, menu e composizione della home come sempre. In alto nel pannello c'è scritto che la bozza è aperta.", "Premi «Guarda il sito»: le modifiche le vedi solo tu. Un piccolo pulsante sul sito riporta alla bozza.", "Nell'elenco confronta com'è adesso e come sarà. Puoi scartare una sola modifica.", "«Pubblica tutto» mostra tutto a tutti e chiude la bozza."],
+    },
+    tips: { pl: "Ceny, przełączniki, płatności i rzeczy w sklepie nie trafiają do szkicu: zapisują się od razu.", en: "Prices, switches, payments and the pieces of the shop don't go into the draft: they are saved at once.", it: "Prezzi, interruttori, pagamenti e capi del negozio non vanno nella bozza: si salvano subito." },
+  },
+  {
+    slug: "gift-voice",
+    icon: "star",
+    href: "/admin/readings",
+    title: { pl: "Czytanie w prezencie i wiadomość głosowa", en: "A reading as a gift and a voice message", it: "Lettura in regalo e messaggio vocale" },
+    intro: { pl: "Czytanie, które trafia prosto na konto, i dwie minuty Twojego głosu do każdego napisanego czytania.", en: "A reading that goes straight into the account, and two minutes of your voice for any written reading.", it: "Una lettura che arriva direttamente nell'account, e due minuti della tua voce per ogni lettura scritta." },
+    steps: {
+      pl: ["W Admin › Odczyty naciśnij «Podaruj czytanie». Wybierz jedną osobę albo grupę.", "Wybierz rodzaj i napisz tekst. Możesz przygotować go w trzech językach: każda osoba dostanie swój.", "Naciśnij «Podaruj». Osoba dostaje powiadomienie; w grupie e-mail trafia tylko do osób, które poprosiły o Listy.", "Aby dodać głos, otwórz «Napisz odczyt» i naciśnij «Nagraj»: masz dwie minuty. Możesz też wybrać plik z telefonu.", "Odsłuchaj, nagraj jeszcze raz, jeśli trzeba, i naciśnij «Dodaj do czytania»."],
+      en: ["In Admin › Readings press «Give a reading». Choose one person or a group.", "Choose the kind and write the text. You can prepare it in three languages: each person gets her own.", "Press «Give». The person receives a notice; with a group the e-mail goes only to who asked for the Letters.", "To add your voice open «Write the reading» and press «Record»: you have two minutes. You can also choose a file from the phone.", "Listen, record again if needed, and press «Add to the reading»."],
+      it: ["In Admin › Letture premi «Regala una lettura». Scegli una persona o un gruppo.", "Scegli il tipo e scrivi il testo. Puoi prepararlo in tre lingue: ognuno riceve la sua.", "Premi «Regala». La persona riceve un avviso; con un gruppo l'email va solo a chi ha chiesto le Lettere.", "Per aggiungere la voce apri «Scrivi la lettura» e premi «Registra»: hai due minuti. Puoi anche scegliere un file dal telefono.", "Ascolta, registra di nuovo se serve e premi «Aggiungi alla lettura»."],
+    },
+    tips: { pl: "Nagranie jest prywatne: słyszy je tylko osoba, dla której jest czytanie, i Wasz zespół.", en: "The recording is private: only the person of the reading and your team can hear it.", it: "La registrazione è privata: la sentono solo la persona della lettura e il tuo staff." },
+  },
+  {
+    slug: "two-versions-ai",
+    icon: "eye",
+    href: "/admin/ai?tab=deep",
+    title: { pl: "Dwie wersje instrukcji i dobre przykłady", en: "Two versions of the instruction and good examples", it: "Due versioni dell'istruzione ed esempi buoni" },
+    intro: { pl: "Sprawdź na prawdziwych czytaniach, która instrukcja albo który model pisze lepiej, i pokaż modelom teksty, które Ci się podobają.", en: "Find out on real readings which instruction or model writes better, and show the models the texts you like.", it: "Scopri sulle letture vere quale istruzione o quale modello scrive meglio, e mostra ai modelli i testi che ti piacciono." },
+    steps: {
+      pl: ["W pogłębionych czytaniach otwórz «Dwie wersje» i włącz próbę.", "W wersji B zmień tylko jedną rzecz: instrukcję albo modele. Inaczej nie wiadomo, co pomogło.", "Czytelniczki dają gwiazdki pod czytaniem. Nie widzą, która to wersja.", "Poczekaj na co najmniej 10 ocen na wersję, potem zachowaj lepszą jednym przyciskiem.", "W «Dobrych przykładach» wklej udany tekst bez imienia i daty urodzenia i zostaw go w użyciu."],
+      en: ["In the deep readings open «Two versions» and switch the trial on.", "In version B change only one thing: the instruction or the models. Otherwise you can't tell what helped.", "Readers give stars under the reading. They don't see which version it is.", "Wait for at least 10 votes for each version, then keep the better one with one button.", "In «Good examples» paste a text that came out well, without name or date of birth, and leave it in use."],
+      it: ["Nelle letture approfondite apri «Due versioni» e accendi la prova.", "Nella versione B cambia una cosa sola: l'istruzione o i modelli. Altrimenti non sai che cosa ha aiutato.", "Chi legge dà le stelle sotto la lettura. Non vede quale versione è.", "Aspetta almeno 10 voti per versione, poi tieni la migliore con un pulsante.", "In «Esempi buoni» incolla un testo riuscito, senza nome né data di nascita, e lascialo in uso."],
+    },
+  },
 ];

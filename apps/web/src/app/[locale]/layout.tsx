@@ -1,3 +1,5 @@
+import { DraftPill } from "@/components/admin/DraftPill";
+import { draftMine, draftRows } from "@/lib/drafts";
 import { getSettings } from "@/lib/settings";
 import { themeCss } from "@/lib/site-themes";
 import { Bodoni_Moda, Inter_Tight, JetBrains_Mono } from "next/font/google";
@@ -39,6 +41,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const [{ siteTheme }, messages, timeZone] = await Promise.all([getSettings(), getMessages(), getTimeZone()]);
+  const drafting = (await draftMine()) ? (await draftRows()).length : -1;
   const texts = i18nVersion(locale, messages as Record<string, unknown>);
   const skinCss = themeCss(siteTheme);
 
@@ -64,6 +67,7 @@ export default async function LocaleLayout({
           <ShellGuard />
           <AdminBack />
           <Providers defaultTheme={siteTheme.mode}>{children}</Providers>
+          {drafting >= 0 && <DraftPill n={drafting} />}
         </I18nProvider>
       </body>
     </html>

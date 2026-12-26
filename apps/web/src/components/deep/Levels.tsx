@@ -21,14 +21,28 @@ import { track } from "@/lib/track";
 import { DelicateNote, useDelicate } from "@/components/ui/Delicate";
 
 export type About = "tarot" | "number" | "matrix";
-type Out = { title: string; body: string };
-type Answer = { ok: boolean; error?: string; id?: string; title?: string; body?: string; answer?: string; cost?: number; credits?: number };
+type Out = { title: string; body: string; /** The saved reading, when it can take the stars. */ id?: string };
+type Answer = { ok: boolean; rate?: boolean; error?: string; id?: string; title?: string; body?: string; answer?: string; cost?: number; credits?: number };
 const ERR = ["credits", "premium", "limit", "off", "ai", "closed", "auth", "join"];
 const BTN = "inline-flex min-h-13 items-center justify-center gap-3 rounded-full bg-[#C9A46A] px-7 text-center text-[16.5px] leading-tight text-[#1A0A14] transition-colors hover:bg-[#dcbb83] disabled:opacity-60";
 
 /** Titles and paragraphs, never HTML from outside. */
 export function LongText({ text }: { text: string }) {
   return <div className="space-y-4 text-[17.5px] leading-[1.75]">{cleanReport(text).replace(/^(## .+)\n(?!\n)/gm, "$1\n\n").split(/\n{2,}|\n(?=## )/).map((p, i) => { const s = p.trim(); return !s ? null : s.startsWith("## ") ? <h4 key={i} className="pt-5 font-display text-[1.7rem] leading-tight text-balance">{s.slice(3)}</h4> : <p key={i} className="whitespace-pre-line">{s.replace(/\*\*/g, "")}</p>; })}</div>;
+}
+
+/** One to five stars under a finished reading (E12): they stay with the reading, the dashboard sees only the averages. */
+function Stars({ id, line }: { id: string; line: string }) {
+  const t = useTranslations("Levels.stars"), on = useFeature("deepStars"), [n, setN] = useState(0), [st, setSt] = useState<"" | "ok" | "bad">("");
+  if (!on) return null;
+  const give = async (v: number) => { setN(v); const { error } = await supabaseBrowser().rpc("deep_stars", { p_id: id, p_stars: v }); setSt(error ? "bad" : "ok"); };
+  return (
+    <fieldset className={cn("mt-7 max-w-3xl border-t pt-5", line)}>
+      <legend className="sr-only">{t("ask")}</legend>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2"><span className="text-[17px]" aria-hidden>{t("ask")}</span><span className="flex">{[1, 2, 3, 4, 5].map((v) => <button key={v} type="button" aria-pressed={n === v} aria-label={t("n", { n: v })} onClick={() => void give(v)} className={cn("grid h-12 w-12 place-items-center text-[26px] leading-none transition-transform hover:scale-110", v <= n ? "text-[#C9A46A]" : "opacity-40")}>★</button>)}</span></div>
+      <p role="status" className="mt-1 min-h-6 text-[16px] opacity-80">{st === "ok" ? t("thanks") : st === "bad" ? t("bad") : ""}</p>
+    </fieldset>
+  );
 }
 
 export function Levels({ about, couture = false, subject, asked = "", data, show, gates, app, dark = true, path, onLeave, onOrder, className }: {
@@ -57,7 +71,7 @@ export function Levels({ about, couture = false, subject, asked = "", data, show
   const write = async (k: "deep" | "deeper") => {
     setBusy(k); setErr(""); track(`level.${k}`); onOrder?.();
     const j = await call({ kind: kind(k) });
-    if (j.ok && j.body) { setOut((o) => ({ ...o, [k]: { title: j.title || subject, body: j.body! } })); void refresh(); requestAnimationFrame(() => document.getElementById(`${id}-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" })); } else fail(j, g(kind(k)));
+    if (j.ok && j.body) { setOut((o) => ({ ...o, [k]: { title: j.title || subject, body: j.body!, ...(j.rate && j.id ? { id: j.id } : {}) } })); void refresh(); requestAnimationFrame(() => document.getElementById(`${id}-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" })); } else fail(j, g(kind(k)));
     setBusy("");
   };
   const talk = async (text: string) => {
@@ -85,6 +99,7 @@ export function Levels({ about, couture = false, subject, asked = "", data, show
               <h3 className="mt-1 font-display text-[clamp(1.9rem,5vw,3rem)] leading-tight text-balance">{o.title}</h3>
               <div className="mt-5 max-w-3xl"><LongText text={o.body} /></div>
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3"><button type="button" onClick={() => printDeep(o.title, o.body, t(`${k}.name`))} className={cn("inline-flex min-h-12 items-center gap-2.5 rounded-full border px-6 text-[16px]", line)}><Icon name="journal" className="h-4 w-4" />{t("pdf")}</button><Link href="/hovapp/me#deep" className="text-[16px] underline underline-offset-4">{t("saved")}</Link></div>
+              {o.id && <Stars id={o.id} line={line} />}
             </> : (
               <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-12">
                 <div><h3 className="font-display text-[1.75rem] leading-tight">{t(`${k}.name`)}</h3><p className="mt-2 max-w-2xl text-[17px] leading-relaxed opacity-90">{t(`${k}.${about}.${v}`)}</p></div>

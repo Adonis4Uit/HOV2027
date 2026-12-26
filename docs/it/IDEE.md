@@ -29,11 +29,11 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 - ✅ E9. ⭐ **Mazzo nuovo da un file ZIP**: carichi le immagini tutte insieme e il pannello riconosce le carte dal nome.
 - ❔ E10. **Dove smettono di leggere**: a che punto le persone lasciano una lettura, stanza per stanza.
 - 🟡 E11. **Classifica delle carte**: quali escono, quali vengono salvate e quali portano a un capo o a un report.
-- 🟡 E12. ⭐ **Due versioni dell'istruzione**: la stessa lettura IA con due istruzioni o due modelli, e scegli la migliore. — *Adonis: opzionale (interruttore).*
-- 🟡 E13. **Esempi buoni**: segni le letture IA riuscite e i modelli le usano come esempio di stile. — *Adonis: opzionale (interruttore).*
+- ✅ E12. ⭐ **Due versioni dell'istruzione**: la stessa lettura IA con due istruzioni o due modelli, e scegli la migliore. — *Adonis: opzionale (interruttore).*
+- ✅ E13. **Esempi buoni**: segni le letture IA riuscite e i modelli le usano come esempio di stile. — *Adonis: opzionale (interruttore).*
 - ✅ E14. ⭐ **Domande delicate**: salute, lutto o paura ricevono una risposta gentile scritta da te, mai una previsione. — *Adonis: tre modelli già scritti da scegliere o un testo suo; se non c'è niente risponde l'IA con istruzioni delicate.*
 - ✅ E15. **Listino unico delle letture**: gratis, livelli, crediti e sconti di tarocchi, numeri e Matrice in una sola tabella.
-- 🟡 E16. **Regala una lettura**: scegli una cliente o un gruppo e la lettura arriva nel suo account.
+- ✅ E16. **Regala una lettura**: scegli una cliente o un gruppo e la lettura arriva nel suo account.
 - ✅ E17. **Correggi il cervello in un foglio**: scarichi i testi per Excel, li correggi e prima di salvare vedi che cosa cambia. — *Adonis: non solo Excel: anche MD, TXT, Word, PDF e altri, tutti consultabili dal pannello, scaricabili, ripristinabili, esportabili, con copie di sicurezza.*
 - ✅ E18. **Cinque frasi da approvare**: ogni settimana l'IA propone testi per riempire i buchi; tu dici sì o no. — *Adonis: ogni quanto: preimpostati 1/5/7/10/15/20/30 giorni oppure un intervallo scritto a mano, da 1 giorno a un mese.*
 
@@ -41,12 +41,12 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 
 - ✅ E19. ⭐ **Tavolo dell'astrologa**: carte, numeri, Matrice e cielo della cliente accanto al foglio bianco, mentre scrivi. — *Adonis: interattivo; la diretta si vede dopo.*
 - ✅ E20. **Frasi pronte personali**: i tuoi pezzi preferiti, da inserire con due lettere, nelle tre lingue.
-- 🟡 E21. **Due minuti di voce**: registri un messaggio e lo alleghi alla lettura scritta. — *Adonis: registrare la voce sia da web sia da telefono.*
+- ✅ E21. **Due minuti di voce**: registri un messaggio e lo alleghi alla lettura scritta. — *Adonis: registrare la voce sia da web sia da telefono.*
 - ✅ E22. **Scheda prima della consulenza**: una pagina da stampare con l'essenziale della persona e le letture già fatte.
 
 **Pannello: ogni giorno**
 
-- 🟡 E23. ⭐ **Bozza e pubblica**: cambi testi, colori e immagini, li guardi sul sito solo tu e poi li pubblichi tutti insieme.
+- ✅ E23. ⭐ **Bozza e pubblica**: cambi testi, colori e immagini, li guardi sul sito solo tu e poi li pubblichi tutti insieme.
 - ✅ E24. ⭐ **Guardiano dell'aspetto**: ogni settimana fotografa le pagine su computer e telefono e segnala quello che si è spostato o schiacciato. — *Adonis: lo fa GitHub una volta a settimana.*
 - ❔ E25. **Ricette**: un pulsante fa più cose insieme, per esempio «Luna nuova» accende banner, stesa e Lettera.
 - ✅ E26. **Modalità vacanza**: un interruttore con le date cambia avviso, tempi di spedizione e risposte automatiche.

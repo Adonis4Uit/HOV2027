@@ -2,6 +2,7 @@ import { getFormatter, setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { ReadingStats } from "@/components/admin/ReadingStats";
 import { getSettings } from "@/lib/settings";
+import { GiftReading } from "@/components/admin/GiftReading";
 import { ReadingRow } from "@/components/admin/ReadingRow";
 import { Empty, PageHead } from "@/components/admin/ui";
 import { cityById } from "@/lib/cities";
@@ -18,11 +19,15 @@ export default async function AdminReadings({ params }: { params: Promise<{ loca
   if (!allowed("readings")) return <NoAccess text={d.common.noAccess} />;
   const fmt = await getFormatter();
   // `profiles!…user_id…`: a reading points at two profiles, the client and who wrote it (written_by).
-  const [{ data }, { features, tarotRooms }, { signs }] = await Promise.all([
-    supabase.from("readings").select("id, number, kind, status, price, currency, subject, created_at, user_id, astrologer_note, body, body_at, written_by, contact_email, note, is_test, profiles!readings_user_id_fkey(email, full_name)").order("created_at", { ascending: false }).limit(300),
+  // `*`: gifted_by, voice_path and voice_secs are read as soon as the database has them. The gifts have their own limit: a group can be 500 people.
+  const pick = () => supabase.from("readings").select("*, profiles!readings_user_id_fkey(email, full_name)").order("created_at", { ascending: false });
+  const [{ data: bought }, { data: free }, { features, tarotRooms }, { signs }] = await Promise.all([
+    pick().gt("price", 0).limit(300),
+    pick().eq("price", 0).limit(60),
     getSettings(),
     signNames(),
   ]);
+  const data = [...(bought ?? []), ...(free ?? [])].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
   const L = pickLang(locale), table = features.astroTable === false ? undefined : { cards: libSheets(L, signs).filter((x) => x.group === "tarot").map((x) => x.name), spreads: (["classic", "couture"] as const).flatMap((r) => (tarotRooms[r].on ? openSpreads(tarotRooms, r).filter((x) => !x.grow).map((x) => ({ id: x.id, room: r, name: x.name[L], n: x.pos.length, duo: !!x.duo })) : [])) };
   const when = (x: string) => fmt.dateTime(new Date(x), { dateStyle: "medium" }), kindNames = d.readings.kinds as Record<string, string>;
   const writers = [...new Set((data ?? []).map((r) => r.written_by as string | null).filter((x): x is string => !!x))];
@@ -32,8 +37,9 @@ export default async function AdminReadings({ params }: { params: Promise<{ loca
       <PageHead title={d.readings.title} lead={d.readings.lead} />
       {features.readingStats !== false && !!data?.length && (
         <ReadingStats now={new Date().toISOString()} kinds={d.readings.kinds as Record<string, string>} names={Object.fromEntries((names ?? []).map((n) => [n.id, n.full_name || n.email || ""]))}
-          rows={data.map((r) => ({ number: r.number, kind: r.kind, status: r.status, price: Number(r.price), currency: r.currency, created: r.created_at, done: r.body ? ((r.body_at as string | null) ?? r.created_at) : null, words: r.body ? r.body.replace(/<[^>]+>|[#*_>`]/g, " ").trim().split(/\s+/).length : 0, by: r.written_by as string | null, test: !!r.is_test }))} />
+          rows={data.filter((r) => !r.gifted_by).map((r) => ({ number: r.number, kind: r.kind, status: r.status, price: Number(r.price), currency: r.currency, created: r.created_at, done: r.body ? ((r.body_at as string | null) ?? r.created_at) : null, words: r.body ? r.body.replace(/<[^>]+>|[#*_>`]/g, " ").trim().split(/\s+/).length : 0, by: r.written_by as string | null, test: !!r.is_test }))} />
       )}
+      {features.readingGift !== false && <GiftReading kinds={kindNames} signs={signs} />}
       {!data?.length ? (
         <Empty>{d.common.none}</Empty>
       ) : (
@@ -47,7 +53,7 @@ export default async function AdminReadings({ params }: { params: Promise<{ loca
               <ReadingRow
                 key={r.id}
                 table={table}
-                r={{ who, past, ask: r.note ?? "", test: !!r.is_test, id: r.id, number: r.number, kind: r.kind, status: r.status, price: fmt.number(Number(r.price), { style: "currency", currency: r.currency, maximumFractionDigits: 0 }), email: r.contact_email || p?.email || "", name: p?.full_name ?? "", subject: [s.name, s.date, s.time, s.city, s.lang ? `⟶ ${String(s.lang).toUpperCase()}` : "", r.note ? `“${r.note}”` : ""].filter(Boolean).join(" · "), date: fmt.dateTime(new Date(r.created_at), { dateStyle: "medium" }), note: r.astrologer_note ?? "", body: (r as { body?: string | null }).body ?? "", lang: String(s.lang ?? "") }}
+                r={{ who, past, ask: r.note ?? "", test: !!r.is_test, gift: !!r.gifted_by, voice: features.readingVoice === false ? undefined : { path: (r.voice_path as string | null | undefined) ?? null, secs: (r.voice_secs as number | null | undefined) ?? null }, id: r.id, number: r.number, kind: r.kind, status: r.status, price: fmt.number(Number(r.price), { style: "currency", currency: r.currency, maximumFractionDigits: 0 }), email: r.contact_email || p?.email || "", name: p?.full_name ?? "", subject: [s.name, s.date, s.time, s.city, s.lang ? `⟶ ${String(s.lang).toUpperCase()}` : "", r.note ? `“${r.note}”` : ""].filter(Boolean).join(" · "), date: fmt.dateTime(new Date(r.created_at), { dateStyle: "medium" }), note: r.astrologer_note ?? "", body: (r as { body?: string | null }).body ?? "", lang: String(s.lang ?? "") }}
                 d={{ kinds: d.readings.kinds, status: d.status, markPaid: d.readings.markPaid, markCancelled: d.readings.markCancelled, note: d.readings.note, save: d.common.save, saved: d.common.saved }}
               />
             );

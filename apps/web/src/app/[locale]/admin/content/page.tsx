@@ -1,3 +1,4 @@
+import { getDrafts } from "@/lib/drafts";
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { TextsEditor, type TextEntry } from "@/components/admin/TextsEditor";
@@ -42,6 +43,8 @@ export default async function AdminContent({ params, searchParams }: { params: P
   const { data } = await supabase.from("site_messages").select("locale, key, value");
   const edits: Record<string, Record<string, string>> = {};
   for (const r of data ?? []) (edits[r.key] ??= {})[r.locale] = r.value;
+  const dr = await getDrafts();
+  for (const [lg, o] of Object.entries(dr?.text ?? {})) for (const [k, v] of Object.entries(o)) { if (v) (edits[k] ??= {})[lg] = v; else if (edits[k]) delete edits[k]![lg]; }
   const entries: TextEntry[] = Object.keys(base.en).map((key) => ({
     key,
     base: { pl: base.pl[key] ?? "", en: base.en[key] ?? "", it: base.it[key] ?? "" },

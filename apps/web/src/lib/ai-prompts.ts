@@ -52,7 +52,16 @@ export type DeepSettings = {
   perDay: number; talkDay: number; /** Models of all the readings, in order (empty = Reports › AI rules). */ models: string[];
   /** Empty = the text of the house. */ system: string; ask: string; talk: string; couture: string;
   kinds: Record<DeepKind, DeepKindCfg>;
+  /** E12: a second version of the instruction for part of the readings (`share` in 100; no kinds = all of them, never the talk). Empty = like the first. */
+  trial: { on: boolean; share: number; kinds: DeepKind[]; system: string; ask: string; models: string[] };
+  /** E13: good texts (table ai_examples) sent with the request as an example of style. */
+  examples: { on: boolean; n: number };
 };
+/** The settings as version «b» of the instruction sees them. */
+export const versionB = (s: DeepSettings, k: DeepKind): DeepSettings => ({ ...s, system: s.trial.system.trim() || s.system, ask: s.trial.ask.trim() || s.ask, ...(s.trial.models.length ? { models: s.trial.models, kinds: { ...s.kinds, [k]: { ...s.kinds[k], models: [] } } } : {}) });
+export const inTrial = (s: DeepSettings, k: DeepKind) => s.trial.on && k !== "talk" && (!s.trial.kinds.length || s.trial.kinds.includes(k));
+/** What is added after the instruction when there are good examples. */
+export const examplesText = (list: { body: string }[]) => (list.length ? `\n\nEXAMPLES OF THE STYLE WANTED. They are readings written for other people: take from them only the tone, the rhythm and how close they come to the reader. Never take their cards, facts, advice or sentences.\n${list.map((x, i) => `--- example ${i + 1} ---\n${x.body.slice(0, 5000)}`).join("\n")}\n--- end of the examples ---` : "");
 export const DEEP_SYSTEM = `You are the senior astrologer and stylist of House of Venus (houseofvenus.pl), a boutique of one-of-a-kind vintage and couture pieces guided by the natal Venus. You write deep, personal, warm and precise readings for the members of House of Venus. Write in {language}, addressing the person as "you". Use only the data given (never invent dates, numbers or placements); where the data is thin, say what it suggests, not more. Structure: a short opening paragraph, then {sections} sections, each starting with a line "## Title", 2–4 paragraphs each, and a final section with 3–5 concrete suggestions. {words} words. Avoid gendered forms for the reader. No medical, legal or financial advice; no predictions of death, illness or disasters. Plain text with the "## " headings only (no other markdown, no emojis).`;
 export const DEEP_ASK = `Write the deep reading of {brief}.{couture}
 {subject}Member: {member}
@@ -66,6 +75,7 @@ export const DEEP_ABOUT: Record<string, string> = { tarot: "tarot cards", matrix
 const base = (brief: string, plus = false): DeepKindCfg => ({ on: true, brief, words: plus ? [1900, 2600] : [900, 1400], sections: plus ? [9, 12] : [5, 8], models: [], temperature: 0.75, maxTokens: plus ? 7000 : 3200, minChars: plus ? 3000 : 400 });
 export const DEEP_DEFAULT: DeepSettings = {
   log: true, keep: 30, perDay: 6, talkDay: 40, models: [], system: "", ask: "", talk: "", couture: "",
+  trial: { on: false, share: 50, kinds: [], system: "", ask: "", models: [] }, examples: { on: false, n: 1 },
   kinds: {
     tarot: base("this tarot spread (the cards and positions given, with the question if there is one): card by card, then the story they tell together and concrete advice for the coming weeks"),
     tarotplus: base("this tarot spread, read at the greatest depth: the story of the spread; every card in its position, upright or reversed, with what it asks and what it gives; what the cards say to each other (suits, numbers, repeated figures, what is missing); how the spread meets the birth sky of the member where it is given; love, work and money in turn; what may slow things down and how to answer; a path week by week for the next six weeks; five questions to write about; a small ritual that costs nothing", true),
@@ -80,12 +90,14 @@ export const DEEP_DEFAULT: DeepSettings = {
   },
 };
 export function normalizeDeep(v: unknown): DeepSettings {
-  const s = (v && typeof v === "object" ? v : {}) as Record<string, unknown>, ks = (s.kinds && typeof s.kinds === "object" ? s.kinds : {}) as Record<string, Partial<DeepKindCfg> | undefined>;
+  const s = (v && typeof v === "object" ? v : {}) as Record<string, unknown>, t = (s.trial && typeof s.trial === "object" ? s.trial : {}) as Record<string, unknown>, e = (s.examples && typeof s.examples === "object" ? s.examples : {}) as Record<string, unknown>, ks = (s.kinds && typeof s.kinds === "object" ? s.kinds : {}) as Record<string, Partial<DeepKindCfg> | undefined>;
   const kinds = Object.fromEntries(DEEP_KINDS.map((k) => {
     const d = DEEP_DEFAULT.kinds[k], x = ks[k] ?? {};
     return [k, { on: x.on !== false, brief: str(x.brief, 3000).trim() || d.brief, words: pair(x.words, d.words, 6000), sections: pair(x.sections, d.sections, 20), models: list(x.models), temperature: int(x.temperature, d.temperature, 0, 1.5), maxTokens: int(x.maxTokens, d.maxTokens, 300, 16000), minChars: int(x.minChars, d.minChars, 20, 12000) } satisfies DeepKindCfg];
   })) as Record<DeepKind, DeepKindCfg>;
-  return { log: s.log !== false, keep: int(s.keep, DEEP_DEFAULT.keep, 1, 60), perDay: int(s.perDay, DEEP_DEFAULT.perDay, 1, 100), talkDay: int(s.talkDay, DEEP_DEFAULT.talkDay, 1, 500), models: list(s.models), system: str(s.system), ask: str(s.ask), talk: str(s.talk), couture: str(s.couture, 3000), kinds };
+  return { log: s.log !== false, keep: int(s.keep, DEEP_DEFAULT.keep, 1, 60), perDay: int(s.perDay, DEEP_DEFAULT.perDay, 1, 100), talkDay: int(s.talkDay, DEEP_DEFAULT.talkDay, 1, 500), models: list(s.models), system: str(s.system), ask: str(s.ask), talk: str(s.talk), couture: str(s.couture, 3000), kinds,
+    trial: { on: t.on === true, share: int(t.share, 50, 5, 95), kinds: list(t.kinds).filter((k): k is DeepKind => (DEEP_KINDS as readonly string[]).includes(k)), system: str(t.system), ask: str(t.ask), models: list(t.models) },
+    examples: { on: e.on === true, n: int(e.n, 1, 1, 3) } };
 }
 export type DeepIn = { kind: DeepKind; language: string; style: boolean; about: string; subject: string; member: string; data: string; question?: string; past?: string };
 /** The two messages of a deep reading, exactly as they are sent (the house knowledge and the writing rules are added after the first). */

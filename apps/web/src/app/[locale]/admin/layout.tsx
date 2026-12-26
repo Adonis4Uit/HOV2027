@@ -1,3 +1,5 @@
+import { DraftPill } from "@/components/admin/DraftPill";
+import { draftOn, draftRows } from "@/lib/drafts";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
@@ -28,6 +30,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
   return (
     <SiteUiProvider value={{ tints: tintsOf(st.venusTraits), zodiacStyle: st.zodiacStyle, sections: st.sections, mobileNav: st.mobileNav, features: st.features, delicate: st.delicate }}>
     <AdminShell desk={st.features.adminDesk !== false} notices={st.notices} sections={sections} hidden={isSuper && !bound ? off : []} blocked={bound ? off : []} cfg={mine ?? shared} d={{ nav: names, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} favs={favs} user={{ id: user.id, name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
+      {role === "admin" && (await draftOn()) && <DraftPill strip n={(await draftRows()).length} />}
       {children}
       <ScrollHintsCore peek={false} />
       {st.features.adminPhrases !== false && <AdminPhrases uid={user.id} first={phrases} lang={lang as "pl" | "en" | "it"} />}

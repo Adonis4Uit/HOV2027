@@ -11,7 +11,7 @@ async function fn<T>(body: unknown, ms: number): Promise<T> {
     return ((await r.json().catch(() => null)) ?? { ok: false, error: `http ${r.status}` }) as T;
   } catch { return { ok: false, error: "net" } as T; }
 }
-export type DeepTest = { kind: DeepKind; lang: string; style: boolean; subject?: string; about?: string; q?: string; data: unknown; cfg: DeepSettings; model?: string };
+export type DeepTest = { kind: DeepKind; lang: string; style: boolean; subject?: string; about?: string; q?: string; data: unknown; cfg: DeepSettings; model?: string; /** E12: try the second version. */ variant?: "a" | "b" };
 type Out = { ok: boolean; error?: string; run?: string; body?: string; model?: string; ms?: number; system?: string; prompt?: string; chain?: { m: string; billing: string }[] };
 export const deepTest = (x: DeepTest) => fn<Out>({ op: "test", ...x }, 150_000);
 export const deepShow = (x: DeepTest) => fn<Out>({ op: "test", show: true, ...x }, 40_000);

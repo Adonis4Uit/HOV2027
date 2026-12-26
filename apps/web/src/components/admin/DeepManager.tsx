@@ -17,6 +17,7 @@ import { setSetting } from "@/lib/save-setting";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { NumInput } from "@/components/ui/NumInput";
 import { DefOpt, HX, ModelList, optimizedModels } from "./GenPolicyEditor";
+import { ExamplesTab, TrialTab, type Draft } from "./DeepTrial";
 import { DetailedInfo, Terminal, TX, type Ev } from "./GenProblems";
 import { QualityMark } from "./GenQuality";
 import { PROMPT_LANG, PromptBox } from "./PromptBox";
@@ -25,7 +26,7 @@ import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from "./ui";
 
 type L = "pl" | "en" | "it";
-type Tab = "runs" | "models" | "prompts" | "test" | "stats" | "rules";
+type Tab = "runs" | "models" | "prompts" | "trial" | "examples" | "test" | "stats" | "rules";
 const w = (pl: string, en: string, it: string) => ({ pl, en, it });
 const KIND: Record<DeepKind, Record<L, string>> = {
   tarot: w("Tarot: pogłębiony", "Tarot: deep", "Tarocchi: approfondita"), tarotplus: w("Tarot: jeszcze głębszy", "Tarot: even deeper", "Tarocchi: ancora più profonda"),
@@ -35,13 +36,14 @@ const KIND: Record<DeepKind, Record<L, string>> = {
   talk: w("Rozmowa z kartami i liczbami", "Talk with cards and numbers", "Parla con carte e numeri"),
 };
 const T = {
-  tabs: { runs: w("Odczyty i terminal", "Readings and terminal", "Letture e terminale"), models: w("Modele", "Models", "Modelli"), prompts: w("Prompty", "Prompts", "Prompt"), test: w("Test", "Test", "Prova"), stats: w("Liczby", "Numbers", "Numeri"), rules: w("Limity i dziennik", "Limits and diary", "Limiti e registro") } as Record<Tab, Record<L, string>>,
+  tabs: { runs: w("Odczyty i terminal", "Readings and terminal", "Letture e terminale"), models: w("Modele", "Models", "Modelli"), prompts: w("Prompty", "Prompts", "Prompt"), trial: w("Dwie wersje", "Two versions", "Due versioni"), examples: w("Dobre przykłady", "Good examples", "Esempi buoni"), test: w("Test", "Test", "Prova"), stats: w("Liczby", "Numbers", "Numeri"), rules: w("Limity i dziennik", "Limits and diary", "Limiti e registro") } as Record<Tab, Record<L, string>>,
   lead: w("Odczyty pisane na życzenie: pogłębiony, jeszcze głębszy i rozmowa. Ceny są w HOV APP › Dostęp.", "The readings written on request: deep, even deeper and the talk. Prices are in HOV APP › Access.", "Le letture scritte su richiesta: approfondita, ancora più profonda e «parla con le carte». I prezzi sono in HOV APP › Accessi."), prices: w("Ceny i dostęp", "Prices and access", "Prezzi e accessi"),
   save: w("Zapisz", "Save", "Salva"), saved: w("Zapisano", "Saved", "Salvato"), unsaved: w("Masz niezapisane zmiany.", "You have changes to save.", "Hai modifiche da salvare."),
   none: w("Nie ma jeszcze żadnego odczytu. Zrób próbę w «Test»: nie kosztuje punktów i pojawi się tutaj.", "No readings yet. Try one in «Test»: it takes no points and will show here.", "Ancora nessuna lettura. Fanne una in «Prova»: non toglie punti e compare qui."), logOff: w("Dziennik jest wyłączony: widać tylko błędy. Włączysz go w «Limity i dziennik».", "The diary is off: only errors are kept. Switch it on in «Limits and diary».", "Il registro è spento: si vedono solo gli errori. Si accende in «Limiti e registro»."),
   st: { run: w("pisze…", "writing…", "sta scrivendo…"), ok: w("gotowy", "ready", "pronta"), bad: w("nieudany", "failed", "non riuscita"), stop: w("przerwany", "stopped", "interrotta") },
   testTag: w("próba", "test", "prova"), couture: w("Couture", "Couture", "Couture"), client: w("Klientka", "Client", "Cliente"), text: w("Tekst odczytu", "The reading", "Testo della lettura"), quality: w("Ocena automatyczna", "Automatic mark", "Voto automatico"), weak: w("Najsłabsze punkty", "Weakest points", "Punti più deboli"),
   q: { length: w("długość", "length", "lunghezza"), language: w("język", "language", "lingua"), titles: w("tytuły", "titles", "titoli"), ending: w("zakończenie", "ending", "finale"), repeats: w("powtórzenia", "repetitions", "ripetizioni"), personal: w("osobisty ton", "personal tone", "quanto è personale"), clean: w("czystość tekstu", "clean text", "pulizia del testo") } as Record<string, Record<L, string>>,
+  keepEx: w("Zachowaj jako przykład", "Keep as an example", "Tieni come esempio"), verB: w("Wersja B (zakładka «Dwie wersje»)", "Version B (tab «Two versions»)", "Versione B (scheda «Due versioni»)"),
   words: w("słów", "words", "parole"), more: w("Pokaż więcej", "Show more", "Mostra altre"), every: w("Wszystkie odczyty", "All the readings", "Tutte le letture"), all: w("Wszystkie", "All", "Tutte"), bad: w("Z problemami", "With problems", "Con problemi"), tests: w("Próby", "Tests", "Prove"),
   allModels: w("Modele wszystkich odczytów, w kolejności", "Models of all the readings, in order", "Modelli di tutte le letture, in ordine"),
   allModelsH: w("Pisze pierwszy; jeśli nie odpowie, drugi, potem trzeci. Pusto = kolejność House of Venus (Raporty › Zasady AI). Po Twoich modelach próbują te domowe, chyba że zapas jest tam wyłączony.", "The first one writes; if it does not answer the second does, then the third. Empty = the House of Venus order (Reports › AI rules). After yours the House of Venus models are tried, unless the reserve is off there.", "Scrive il primo; se non risponde tocca al secondo, poi al terzo. Vuoto = ordine di House of Venus (Report › Regole IA). Dopo i tuoi provano quelli di House of Venus, a meno che lì la riserva sia spenta."),
@@ -86,18 +88,21 @@ const sample = (k: DeepKind) => SAMPLE[k] ?? SAMPLE[k.replace("plus", "") as Dee
 
 export function DeepManager({ initial, scope }: { initial: DeepSettings; /** Only these readings (the three doors). */ scope?: readonly DeepKind[] }) {
   const lc = useLocale(), l = (["pl", "en", "it"].includes(lc) ? lc : "en") as L, toast = useToast(), kinds = useMemo(() => DEEP_KINDS.filter((k) => !scope || scope.includes(k)), [scope]);
-  const [tab, setTab] = useState<Tab>("runs"), [s, setS] = useState(initial), [kept, setKept] = useState(initial), [focus, setFocus] = useState<string | null>(null), [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState<Tab>("runs"), [s, setS] = useState(initial), [kept, setKept] = useState(initial), [focus, setFocus] = useState<string | null>(null), [draft, setDraft] = useState<Draft | null>(null), [busy, setBusy] = useState(false);
   const dirty = JSON.stringify(s) !== JSON.stringify(kept);
   const save = async (next = s) => { setBusy(true); const r = await setSetting("ai_deep", next); setBusy(false); if (r.ok) { setS(next); setKept(next); } toast(r.ok ? T.saved[l] : r.error, r.ok ? "ok" : "error"); };
   const kind = (k: DeepKind, p: Partial<DeepKindCfg>) => setS((o) => ({ ...o, kinds: { ...o.kinds, [k]: { ...o.kinds[k], ...p } } }));
+  const example = (d: Draft) => { setDraft(d); setTab("examples"); };
   return (
     <div className="space-y-5">
       <p className="max-w-3xl text-[15px] leading-relaxed text-black/75 dark:text-white/75">{T.lead[l]} <Link href="/admin/hovapp?tab=access" className="whitespace-nowrap text-[#7A5C2C] underline underline-offset-4 dark:text-[#C6A15B]">{T.prices[l]}</Link></p>
       <div role="tablist" className="flex flex-wrap gap-2">{(Object.keys(T.tabs) as Tab[]).map((k) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("min-h-11 rounded-full border px-4 text-[15px]", tab === k ? "border-[#B08D57] bg-[#B08D57]/15 font-medium" : "border-black/10 dark:border-white/15")}>{T.tabs[k][l]}</button>)}</div>
-      {tab === "runs" && <Runs l={l} s={s} kinds={kinds} focus={focus} logOn={kept.log} />}
+      {tab === "runs" && <Runs l={l} s={s} kinds={kinds} focus={focus} logOn={kept.log} onExample={example} />}
       {tab === "models" && <Models l={l} s={s} setS={setS} kinds={kinds} kind={kind} />}
       {tab === "prompts" && <Prompts l={l} s={s} setS={setS} kinds={kinds} kind={kind} />}
-      {tab === "test" && <Try l={l} s={s} kinds={kinds} onOpen={(r) => { setFocus(r); setTab("runs"); }} />}
+      {tab === "trial" && <TrialTab l={l} s={s} setS={setS} kinds={kinds} names={KIND} />}
+      {tab === "examples" && <ExamplesTab l={l} s={s} setS={setS} kinds={kinds} names={KIND} draft={draft} onDraft={setDraft} />}
+      {tab === "test" && <Try l={l} s={s} kinds={kinds} onExample={example} onOpen={(r) => { setFocus(r); setTab("runs"); }} />}
       {tab === "stats" && <Stats l={l} kinds={kinds} />}
       {tab === "rules" && (
         <Card>
@@ -112,7 +117,7 @@ export function DeepManager({ initial, scope }: { initial: DeepSettings; /** Onl
   );
 }
 
-function Runs({ l, s, kinds, focus, logOn }: { l: L; s: DeepSettings; kinds: DeepKind[]; focus: string | null; logOn: boolean }) {
+function Runs({ l, s, kinds, focus, logOn, onExample }: { onExample: (d: Draft) => void; l: L; s: DeepSettings; kinds: DeepKind[]; focus: string | null; logOn: boolean }) {
   const [rows, setRows] = useState<Row[] | null>(null), [open, setOpen] = useState<string | null>(focus), [max, setMax] = useState(20), [k, setK] = useState("all"), [only, setOnly] = useState<"all" | "bad" | "tests">("all"), [names, setNames] = useState<Record<string, string>>({});
   const jobs = kinds.map((x) => `deep:${x}`).join(",");
   const load = useCallback(async () => {
@@ -143,7 +148,7 @@ function Runs({ l, s, kinds, focus, logOn }: { l: L; s: DeepSettings; kinds: Dee
             </span>
             <span className="text-[13px] leading-relaxed text-black/70 sm:text-right dark:text-white/70"><span className="block">{T.st[r.st][l]}{r.ms > 0 && ` · ${Math.round(r.ms / 1000)} s`}{r.fails > 0 && ` · ✕ ${r.fails}`}</span><span className="block font-mono [overflow-wrap:anywhere]">{r.model}</span>{r.tout > 0 && <span className="block">{r.tin.toLocaleString()} → {r.tout.toLocaleString()} token{r.cost != null && ` · $${r.cost.toFixed(4)}`}</span>}</span>
           </button>
-          {open === r.run && <Detail l={l} r={r} s={s} />}
+          {open === r.run && <Detail l={l} r={r} s={s} onExample={onExample} />}
         </li>
       ))}</ul>
       {list.length > max && <button type="button" onClick={() => setMax(max + 30)} className={btnGhost}>{T.more[l]}</button>}
@@ -151,7 +156,7 @@ function Runs({ l, s, kinds, focus, logOn }: { l: L; s: DeepSettings; kinds: Dee
   );
 }
 
-function Detail({ l, r, s }: { l: L; r: Run; s: DeepSettings }) {
+function Detail({ l, r, s, onExample }: { onExample: (d: Draft) => void; l: L; r: Run; s: DeepSettings }) {
   const toast = useToast(), [evs, setEvs] = useState<Ev[] | null>(null), live = r.st === "run";
   useEffect(() => {
     let on = true; const read = async () => { const { data } = await supabaseBrowser().from("gen_events").select("*").eq("detail->>run", r.run).order("id"); if (on) setEvs((data ?? []) as unknown as Ev[]); };
@@ -165,6 +170,7 @@ function Detail({ l, r, s }: { l: L; r: Run; s: DeepSettings }) {
       {r.usr && <Link href={`/admin/users/${r.usr}`} className="inline-flex min-h-10 items-center text-sm text-[#7A5C2C] underline underline-offset-4 dark:text-[#C6A15B]">{T.client[l]}</Link>}
       {q && <div className="flex items-center gap-4"><QualityMark q={q} big /><div className="text-sm leading-relaxed"><p className="font-medium">{T.quality[l]} · {q.words.toLocaleString()} {T.words[l]}</p>{q.weak.length > 0 && <p className="text-black/70 dark:text-white/70">{T.weak[l]}: {q.weak.slice(0, 3).map((x) => `${T.q[x.k]?.[l] ?? x.k} ${x.pts}/${x.of}`).join(" · ")}</p>}</div></div>}
       {text && <details className="rounded-xl border border-black/10 dark:border-white/10"><summary className="min-h-11 cursor-pointer px-4 py-2.5 text-[15px] font-medium">{T.text[l]}</summary><div className="max-h-[70vh] overflow-auto border-t border-black/[0.06] p-4 dark:border-white/10"><LongText text={text} /></div></details>}
+      {text && r.kind !== "talk" && <button type="button" className={btnGhost} onClick={() => onExample({ kind: r.kind, lang: (["pl", "en", "it"].includes(r.lang) ? r.lang : l) as L, title: r.subject.slice(0, 120), body: text.slice(0, 12000) })}>{T.keepEx[l]}</button>}
       <Terminal evs={evs} t={TX[l]} toast={toast} live={live} lang={l} />
       <TokenFlow evs={evs} lang={l} words={q?.words ?? null} />
       <DetailedInfo evs={evs} L={l} toast={toast} />
@@ -223,12 +229,12 @@ function Prompts({ l, s, setS, kinds, kind }: { l: L; s: DeepSettings; setS: (f:
   );
 }
 
-function Try({ l, s, kinds, onOpen }: { l: L; s: DeepSettings; kinds: DeepKind[]; onOpen: (run: string) => void }) {
-  const [k, setK] = useState<DeepKind>(kinds[0]!), [lang, setLang] = useState<L>(l), [style, setStyle] = useState(false), [data, setData] = useState(() => JSON.stringify(sample(kinds[0]!), null, 1)), [q, setQ] = useState(""), [model, setModel] = useState(""), [busy, setBusy] = useState(false), [out, setOut] = useState<{ kind: "show" | "text" | "err"; text: string; head?: string; run?: string } | null>(null);
+function Try({ l, s, kinds, onOpen, onExample }: { onExample: (d: Draft) => void; l: L; s: DeepSettings; kinds: DeepKind[]; onOpen: (run: string) => void }) {
+  const [k, setK] = useState<DeepKind>(kinds[0]!), [lang, setLang] = useState<L>(l), [style, setStyle] = useState(false), [vb, setVb] = useState(false), [data, setData] = useState(() => JSON.stringify(sample(kinds[0]!), null, 1)), [q, setQ] = useState(""), [model, setModel] = useState(""), [busy, setBusy] = useState(false), [out, setOut] = useState<{ kind: "show" | "text" | "err"; text: string; head?: string; run?: string } | null>(null);
   const go = async (show: boolean) => {
     let d: unknown; try { d = JSON.parse(data); } catch { return setOut({ kind: "err", text: T.badJson[l] }); }
     setBusy(true); setOut(null);
-    const x: DeepTest = { kind: k, lang, style, data: d, cfg: s, model: model.trim() || undefined, q: k === "talk" ? q.trim() || "What should I pay attention to?" : undefined, about: "tarot" }, r = await (show ? deepShow : deepTest)(x);
+    const x: DeepTest = { kind: k, lang, style, data: d, cfg: s, model: model.trim() || undefined, q: k === "talk" ? q.trim() || "What should I pay attention to?" : undefined, about: "tarot", variant: vb && k !== "talk" ? "b" : "a" }, r = await (show ? deepShow : deepTest)(x);
     setBusy(false);
     setOut(!r.ok ? { kind: "err", text: String(r.error), run: r.run } : show ? { kind: "show", text: `${r.system}\n\n────────\n\n${r.prompt}` } : { kind: "text", text: r.body ?? "", head: `${r.model} · ${Math.round((r.ms ?? 0) / 1000)} s`, run: r.run });
   };
@@ -241,10 +247,11 @@ function Try({ l, s, kinds, onOpen }: { l: L; s: DeepSettings; kinds: DeepKind[]
         <label className="block text-sm"><span className="mb-1.5 block">{T.tModel[l]}</span><input value={model} onChange={(e) => setModel(e.target.value)} placeholder="gemini:gemini-flash-latest" className={inputClass} /></label>
         <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[15px]"><input type="checkbox" checked={style} onChange={(e) => setStyle(e.target.checked)} className="h-5 w-5 accent-[#B08D57]" />{T.couture[l]}</label>
       </div>
+      {k !== "talk" && <label className="mt-3 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 text-[15px]"><input type="checkbox" checked={vb} onChange={(e) => setVb(e.target.checked)} className="h-5 w-5 accent-[#B08D57]" />{T.verB[l]}</label>}
       {k === "talk" && <label className="mt-4 block text-sm"><span className="mb-1.5 block">{T.tQ[l]}</span><input value={q} onChange={(e) => setQ(e.target.value)} className={inputClass} /></label>}
       <label className="mt-4 block text-sm"><span className="mb-1.5 block">{T.tData[l]}</span><textarea rows={9} spellCheck={false} value={data} onChange={(e) => setData(e.target.value)} className={cn(textareaClass, "font-mono text-[13px]")} /></label>
       <div className="mt-4 flex flex-wrap gap-3"><button type="button" disabled={busy} onClick={() => void go(false)} className={btnPrimary}>{busy ? T.busy[l] : T.run[l]}</button><button type="button" disabled={busy} onClick={() => void go(true)} className={btnGhost}>{T.show[l]}</button></div>
-      {out && <div className="mt-6 border-t border-black/[0.06] pt-5 dark:border-white/10">{out.head && <p className="mb-3 font-mono text-sm">{out.head}</p>}{out.run && <button type="button" onClick={() => onOpen(out.run!)} className={cn(btnGhost, "mb-4")}>{T.diary[l]}</button>}{out.kind === "text" ? <LongText text={out.text} /> : <pre className={cn("max-h-[70vh] overflow-auto text-[13px] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]", out.kind === "err" && "text-red-700 dark:text-red-300")}>{out.text}</pre>}</div>}
+      {out && <div className="mt-6 border-t border-black/[0.06] pt-5 dark:border-white/10">{out.head && <p className="mb-3 font-mono text-sm">{out.head}</p>}{out.run && <button type="button" onClick={() => onOpen(out.run!)} className={cn(btnGhost, "mr-3 mb-4")}>{T.diary[l]}</button>}{out.kind === "text" && k !== "talk" && <button type="button" onClick={() => onExample({ kind: k, lang, title: "", body: out.text.slice(0, 12000) })} className={cn(btnGhost, "mb-4")}>{T.keepEx[l]}</button>}{out.kind === "text" ? <LongText text={out.text} /> : <pre className={cn("max-h-[70vh] overflow-auto text-[13px] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]", out.kind === "err" && "text-red-700 dark:text-red-300")}>{out.text}</pre>}</div>}
     </Card>
   );
 }

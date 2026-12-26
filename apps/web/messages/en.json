@@ -1346,6 +1346,15 @@
           "Personal note from our astrologer",
           "Printable keepsake"
         ]
+      },
+      "tarot": {
+        "title": "Tarot reading",
+        "desc": "Cards laid out and explained for you, step by step.",
+        "includes": [
+          "The cards and their places in the spread",
+          "The answer to your question",
+          "Advice for the days ahead"
+        ]
       }
     },
     "metaTitle": "Deep readings",
@@ -1436,7 +1445,15 @@
       "simpleD": "Light and easy to read, good for printing.",
       "busy": "Preparing…",
       "fail": "The PDF could not be made. Try again."
-    }
+    },
+    "voice": {
+      "title": "A voice message for you",
+      "play": "Play",
+      "pause": "Pause",
+      "move": "Move along the recording",
+      "bad": "The recording didn't open. Try again."
+    },
+    "giftLine": "A gift from House of Venus"
   },
   "Matrix": {
     "metaTitle": "Destiny Matrix",
@@ -22899,6 +22916,12 @@
       "auth": "Please sign in again.",
       "join": "Open the HOV APP once to create your profile.",
       "net": "No connection: try again."
+    },
+    "stars": {
+      "ask": "How much did this reading tell you?",
+      "n": "{n, plural, one {# star} other {# stars}}",
+      "thanks": "Thank you, we take it to heart.",
+      "bad": "The stars didn't go through. Try again."
     }
   },
   "SheetSay": {

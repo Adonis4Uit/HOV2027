@@ -1346,6 +1346,15 @@
           "Osobista notatka astrolożki",
           "Pamiątka do wydruku"
         ]
+      },
+      "tarot": {
+        "title": "Czytanie tarota",
+        "desc": "Karty wyłożone i opisane dla Ciebie, krok po kroku.",
+        "includes": [
+          "Karty i ich miejsca w rozkładzie",
+          "Odpowiedź na Twoje pytanie",
+          "Rada na najbliższe dni"
+        ]
       }
     },
     "metaTitle": "Pełne odczyty",
@@ -1436,7 +1445,15 @@
       "simpleD": "Lekki i czytelny, dobry do druku.",
       "busy": "Przygotowuję…",
       "fail": "Nie udało się przygotować PDF. Spróbuj jeszcze raz."
-    }
+    },
+    "voice": {
+      "title": "Wiadomość głosowa do Ciebie",
+      "play": "Odtwórz",
+      "pause": "Wstrzymaj",
+      "move": "Przesuń nagranie",
+      "bad": "Nagranie się nie otworzyło. Spróbuj jeszcze raz."
+    },
+    "giftLine": "Prezent od House of Venus"
   },
   "Matrix": {
     "metaTitle": "Matryca przeznaczenia",
@@ -22899,6 +22916,12 @@
       "auth": "Zaloguj się ponownie.",
       "join": "Otwórz raz HOV APP, żeby założyć profil.",
       "net": "Brak połączenia: spróbuj ponownie."
+    },
+    "stars": {
+      "ask": "Ile powiedziało Ci to czytanie?",
+      "n": "{n, plural, one {# gwiazdka} few {# gwiazdki} many {# gwiazdek} other {# gwiazdki}}",
+      "thanks": "Dziękujemy, bierzemy to pod uwagę.",
+      "bad": "Gwiazdki nie dotarły. Spróbuj jeszcze raz."
     }
   },
   "SheetSay": {

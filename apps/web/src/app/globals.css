@@ -1187,6 +1187,12 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 
 /* The band of hues of the colour picker (My wardrobe, 24/12/2026). */
 .hov-hue { appearance: none; background: transparent; }
+/* The bar of a voice message: what was heard in gold, the rest quiet, in both themes. */
+.hov-seek { appearance: none; background: transparent; cursor: pointer; }
+.hov-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(to right, #B08D57 var(--p, 0%), color-mix(in srgb, currentColor 18%, transparent) var(--p, 0%)); }
+.hov-seek::-moz-range-track { height: 6px; border-radius: 99px; background: linear-gradient(to right, #B08D57 var(--p, 0%), color-mix(in srgb, currentColor 18%, transparent) var(--p, 0%)); }
+.hov-seek::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 99px; background: #B08D57; border: 2px solid #fff; }
+.hov-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 99px; background: #B08D57; border: 2px solid #fff; }
 .hov-hue::-webkit-slider-runnable-track { height: 18px; border-radius: 99px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
 .hov-hue::-moz-range-track { height: 18px; border-radius: 99px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
 .hov-hue::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -6px; border-radius: 99px; background: #fff; border: 1px solid rgba(0, 0, 0, .25); box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }

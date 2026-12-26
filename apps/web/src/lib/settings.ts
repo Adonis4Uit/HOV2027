@@ -1,3 +1,4 @@
+import { draftable, readDrafts } from "@/lib/draft-keys";
 import { normalizeSheets, SHEET_DEFAULT, type SheetRooms } from "./sheet";
 import { normalizeTrials, type Trial } from "./trials";
 import { normalizeRooms, ROOMS_DEFAULT, type TarotRooms } from "./tarot-rooms";
@@ -323,6 +324,8 @@ async function readSettings(): Promise<SiteSettings> {
     const { data, error } = await createPublicClient().from("site_settings").select("key, value");
     if (error || !data) throw error;
     const m = Object.fromEntries(data.map((r: { key: string; value: unknown }) => [r.key, r.value]));
+    // The open draft, only for the administrator looking at it (lib/drafts).
+    const dr = await readDrafts(); if (dr) for (const [k, v] of Object.entries(dr.setting)) if (draftable(k)) m[k] = v;
     // The palettes of the signs, for everything that reads PALETTES and COLOURS on the server.
     const venusTraits = normalizeTraits(m.venus_traits);
     setTints(tintsOf(venusTraits));

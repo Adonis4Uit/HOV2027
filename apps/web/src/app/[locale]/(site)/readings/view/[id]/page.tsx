@@ -9,6 +9,7 @@ import { PaymentInstructions } from "@/components/account/PaymentInstructions";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { PrintButton } from "@/components/readings/PrintButton";
 import { ReadingPdfButton } from "@/components/readings/ReadingPdfButton";
+import { VoicePlayer } from "@/components/readings/VoicePlayer";
 import { ReportBody } from "@/components/reports/ReportView";
 import { Link, redirect } from "@/i18n/navigation";
 import { cityById } from "@/lib/cities";
@@ -64,8 +65,9 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
   }
 
   const show = (k: string) => r.kind === "complete" || r.kind === k;
-  const m = date ? destinyMatrix(date) : null;
-  const nums = date ? numerology(date, subject.name) : null;
+  const cards = r.kind === "tarot"; // a reading on the cards: only the text, no numbers nor chart
+  const m = date && !cards ? destinyMatrix(date) : null;
+  const nums = date && !cards ? numerology(date, subject.name) : null;
   const city = subject.cityId ? cityById(Number(subject.cityId)) : null;
   let chart: ReturnType<typeof computeChart> | null = null;
   if (date && show("astral")) {
@@ -123,6 +125,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
         <h1 className="mt-5 font-display hov-h1">{t(`kinds.${r.kind}.title`)}</h1>
         {/* Always on one line: the letters follow the width of the screen. */}
         <p className="mt-4 overflow-hidden font-display text-[clamp(11px,3.55vw,1.25rem)] text-ellipsis whitespace-nowrap italic">{[subject.name, born, subject.city].filter(Boolean).join(" · ")}</p>
+        {Number(r.price) === 0 && <p className="mt-5 text-[17px]"><Icon name="gift" className="mr-2 inline-block h-5 w-5 align-[-3px] text-gold" />{t("giftLine")}</p>}
         <div className="relative mt-8 flex flex-wrap items-start justify-center gap-3 print:hidden">
           <PrintButton label={t("print")} />
           <ReadingPdfButton
@@ -131,6 +134,10 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
           />
         </div>
       </header>
+
+      {(r as { voice_path?: string | null }).voice_path && (
+        <VoicePlayer path={(r as { voice_path: string }).voice_path} secs={Number((r as { voice_secs?: number }).voice_secs) || 1} title={t("voice.title")} className="mx-auto mt-14 max-w-2xl" />
+      )}
 
       {r.astrologer_note && (
         <section className="mx-auto mt-14 max-w-2xl border-l-2 border-gold pl-6">

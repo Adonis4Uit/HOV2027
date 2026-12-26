@@ -1,5 +1,6 @@
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
+import { getDrafts } from "@/lib/drafts";
 import { createPublicClient } from "@/lib/supabase/public";
 import { normalizeTraits, traitLines } from "@/lib/venus-traits-server";
 import { routing } from "./routing";
@@ -30,9 +31,12 @@ export default getRequestConfig(async ({ requestLocale }) => {
     const db = createPublicClient();
     const [{ data }, { data: st }] = await Promise.all([db.from("site_messages").select("key, value").eq("locale", locale), db.from("site_settings").select("value").eq("key", "venus_traits").maybeSingle()]);
     lines = traitLines(normalizeTraits(st?.value), locale);
-    if (data?.length) {
+    const mine = (await getDrafts())?.text[locale];
+    if (data?.length || mine) {
       messages = structuredClone(base);
-      for (const r of data) setPath(messages, r.key, r.value);
+      // In the open draft a text without a value is the original one again: the published edit is left out.
+      for (const r of data ?? []) if (!mine || mine[r.key] !== null) setPath(messages, r.key, r.value);
+      for (const [k, v] of Object.entries(mine ?? {})) if (v) setPath(messages, k, v);
     }
   } catch {
     /* files only */

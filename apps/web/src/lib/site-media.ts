@@ -1,3 +1,4 @@
+import { readDrafts } from "@/lib/draft-keys";
 import { cache } from "react";
 import type { StaticImageData } from "next/image";
 import { ATELIER_IMAGES, DROP_CAPSULES, GUIDE_LOOKS, GUIDE_STILLS, ORACLE_CARDS } from "./imagery";
@@ -133,7 +134,8 @@ export const getMediaOverrides = cache(async function getMediaOverrides(): Promi
     const sb = createPublicClient();
     const [{ data }, { data: def }] = await Promise.all([sb.from("site_media").select("key, url"), sb.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle()]);
     const own = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
-    const d = normalizeMediaDefaults(def?.value);
+    const dr = await readDrafts(), d = normalizeMediaDefaults(dr?.setting.media_defaults ?? def?.value);
+    if (dr) for (const [k, u] of Object.entries(dr.media)) { if (u) { own[k] = u; d.custom = true; } else delete own[k]; }
     if (!d.custom) for (const k of Object.keys(own)) delete own[k];
     const keys = new Set([...Object.keys(SET_PATHS.d1), ...Object.keys(SET_PATHS.d3), ...Object.keys(SET_PATHS.d2)]);
     const have = await genExisting(sb);

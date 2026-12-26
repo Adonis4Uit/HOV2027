@@ -1346,6 +1346,15 @@
           "Nota personale della nostra astrologa",
           "Un ricordo da stampare"
         ]
+      },
+      "tarot": {
+        "title": "Lettura dei tarocchi",
+        "desc": "Carte stese e spiegate per te, passo dopo passo.",
+        "includes": [
+          "Le carte e il loro posto nella stesa",
+          "La risposta alla tua domanda",
+          "Un consiglio per i prossimi giorni"
+        ]
       }
     },
     "metaTitle": "Letture approfondite",
@@ -1436,7 +1445,15 @@
       "simpleD": "Leggero e facile da leggere, buono da stampare.",
       "busy": "Lo preparo…",
       "fail": "Non è stato possibile fare il PDF. Riprova."
-    }
+    },
+    "voice": {
+      "title": "Un messaggio a voce per te",
+      "play": "Ascolta",
+      "pause": "Pausa",
+      "move": "Spostati nella registrazione",
+      "bad": "La registrazione non si è aperta. Riprova."
+    },
+    "giftLine": "Un regalo di House of Venus"
   },
   "Matrix": {
     "metaTitle": "Matrice del destino",
@@ -22899,6 +22916,12 @@
       "auth": "Accedi di nuovo, per favore.",
       "join": "Apri una volta la HOV APP per creare il profilo.",
       "net": "Nessuna connessione: riprova."
+    },
+    "stars": {
+      "ask": "Quanto ti ha detto questa lettura?",
+      "n": "{n, plural, one {# stella} other {# stelle}}",
+      "thanks": "Grazie, ne teniamo conto.",
+      "bad": "Le stelle non sono partite. Riprova."
     }
   },
   "SheetSay": {
