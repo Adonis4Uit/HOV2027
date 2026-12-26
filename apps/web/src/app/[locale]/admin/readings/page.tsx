@@ -11,13 +11,15 @@ import { libSheets } from "@/lib/library";
 import { pickLang } from "@/lib/tarot";
 import { openSpreads } from "@/lib/tarot-rooms";
 import { getAdmin } from "@/lib/admin";
+import { ReadingQueue } from "@/components/desk/reader/ReadingQueue";
+import { readingQueue } from "@/lib/reading-queue";
 
 export default async function AdminReadings({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const { supabase, d, allowed } = await getAdmin();
   if (!allowed("readings")) return <NoAccess text={d.common.noAccess} />;
-  const fmt = await getFormatter();
+  const fmt = await getFormatter(), queue = await readingQueue();
   // `profiles!…user_id…`: a reading points at two profiles, the client and who wrote it (written_by).
   // `*`: gifted_by, voice_path and voice_secs are read as soon as the database has them. The gifts have their own limit: a group can be 500 people.
   const pick = () => supabase.from("readings").select("*, profiles!readings_user_id_fkey(email, full_name)").order("created_at", { ascending: false });
@@ -35,6 +37,7 @@ export default async function AdminReadings({ params }: { params: Promise<{ loca
   return (
     <>
       <PageHead title={d.readings.title} lead={d.readings.lead} />
+      {features.readingQueue !== false && !!queue.rows.length && <section className="mb-8 [--desk:#4A1732]"><h2 className="mb-1 font-display text-[1.7rem] leading-tight">{({ pl: "Do napisania", en: "To be written", it: "Da scrivere" } as Record<string, string>)[L]}</h2><ReadingQueue {...queue}/></section>}
       {features.readingStats !== false && !!data?.length && (
         <ReadingStats now={new Date().toISOString()} kinds={d.readings.kinds as Record<string, string>} names={Object.fromEntries((names ?? []).map((n) => [n.id, n.full_name || n.email || ""]))}
           rows={data.filter((r) => !r.gifted_by).map((r) => ({ number: r.number, kind: r.kind, status: r.status, price: Number(r.price), currency: r.currency, created: r.created_at, done: r.body ? ((r.body_at as string | null) ?? r.created_at) : null, words: r.body ? r.body.replace(/<[^>]+>|[#*_>`]/g, " ").trim().split(/\s+/).length : 0, by: r.written_by as string | null, test: !!r.is_test }))} />

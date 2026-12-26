@@ -46,6 +46,7 @@ export const AREA_DEFS = [
   { key: "year", path: "/hovapp/year", label: { pl: "Mój rok", en: "My year", it: "Il mio anno" } },
   { key: "saved", path: "/hovapp/saved", label: { pl: "Zapisane", en: "Saved", it: "Salvati" } },
   { key: "my-tarot", path: "/hovapp/tarot", label: { pl: "Moje czytania tarota", en: "My tarot readings", it: "Le mie letture dei tarocchi" } },
+  { key: "live", path: "/hovapp/live", label: { pl: "Stół na żywo", en: "The live table", it: "Il tavolo dal vivo" } },
   { key: "my-matrix", path: "/hovapp/my-matrix", label: { pl: "Moja Matryca i moje liczby", en: "My Matrix and my numbers", it: "La mia Matrice e i miei numeri" } },
   { key: "stains", path: "/hovapp/stains", label: { pl: "Pierwsza pomoc na plamy", en: "First aid for stains", it: "Pronto soccorso macchie" } },
   { key: "question", path: "/hovapp/question", label: { pl: "Pytanie tygodnia", en: "The question of the week", it: "La domanda della settimana" } },

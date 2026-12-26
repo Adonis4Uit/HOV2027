@@ -1455,7 +1455,8 @@
       "move": "Move along the recording",
       "bad": "The recording didn't open. Try again."
     },
-    "giftLine": "A gift from House of Venus"
+    "giftLine": "A gift from House of Venus",
+    "byWho": "This reading was written by"
   },
   "Matrix": {
     "metaTitle": "Destiny Matrix",
@@ -7109,6 +7110,10 @@
         "my-matrix": {
           "t": "My Matrix and my numbers",
           "s": "For life and for fashion, from your date"
+        },
+        "live": {
+          "t": "The live table",
+          "s": "The cards on two phones, with one of us or with somebody close"
         }
       }
     },
@@ -10096,6 +10101,10 @@
       "threeTongues": {
         "n": "Three languages of one person",
         "d": "Numbers, Matrix and Arcana in one portrait."
+      },
+      "live": {
+        "n": "The live table",
+        "d": "The cards on two phones at once."
       }
     },
     "next": "Go on from here"
@@ -22762,6 +22771,10 @@
       "library": {
         "t": "The tarot library",
         "d": "The meanings of the 78 cards, spreads, pairs, symbols and history."
+      },
+      "live": {
+        "t": "The live table",
+        "d": "Cards laid on two screens at once: a live reading with one of us, or a spread with somebody close."
       }
     },
     "meaning": {
@@ -25097,5 +25110,110 @@
       "noneBtn": "Write the date of birth",
       "full": "Open the whole page"
     }
+  },
+  "LiveTable": {
+    "title": "The live table",
+    "lead": "Cards laid together, at the same moment, even when you are in two different places.",
+    "host": "You",
+    "guest": "The other person",
+    "reader": "House of Venus",
+    "me": "You",
+    "coming": "Laying the cloth…",
+    "retry": "Try again",
+    "leave": "Leave",
+    "gone": {
+      "none": "This table is no longer here",
+      "noneT": "The link may have a wrong letter, or the table was closed.",
+      "full": "There is no free seat at this table",
+      "fullT": "The right people are already sitting there. If it is your table, open it on the device where you began, or sign in.",
+      "net": "The connection failed",
+      "netT": "Check the internet and try again: the cards wait on the table."
+    },
+    "ended": "The reading is over",
+    "shut": "The table is closed",
+    "writing": "is writing…",
+    "here": "at the table",
+    "away": "stepped away for a moment",
+    "waitTwo": "Waiting for the other person",
+    "waitReader": "Waiting for the person who reads",
+    "shuffles": "{n} is shuffling",
+    "turnNow": "All the cards are on the table. Touch one to turn it, or turn them all.",
+    "soon": "The words appear here, card by card, as they are written.",
+    "soonNo": "You can already shuffle and choose the cards. When one of us sits down, she sees exactly what you see.",
+    "setup": "Before you shuffle",
+    "q": "Your question",
+    "qPh": "What would you like to ask? You can also leave it empty.",
+    "begin": "To the cards",
+    "edited": "corrected",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "say": "Write",
+    "send": "Send",
+    "bad": "Something did not work. Try again.",
+    "v": {
+      "name": "Voice",
+      "on": "You are talking",
+      "off": "Talk by voice",
+      "wait": "Waiting for {n} to answer",
+      "asked": "{n} would like to talk",
+      "link": "Connecting…",
+      "bad": "The voice does not get through",
+      "mic": "The microphone is blocked",
+      "badT": "Some mobile networks do not let it pass. Try on wi-fi, or go on writing.",
+      "micT": "Allow the site to use the microphone in the settings of your browser.",
+      "note": "The microphone opens only when both people agree. Nothing is recorded.",
+      "start": "Call",
+      "answer": "Answer",
+      "stop": "Hang up",
+      "mute": "Mute me",
+      "unmute": "Unmute me"
+    },
+    "leaveQ": "Are you leaving the table?",
+    "leaveT": "You can come back for a whole day: the cards stay as they are.",
+    "leaveTwo": "You can come back from the same link: the cards stay as they are.",
+    "leaveKeep": "Leave, I will be back",
+    "leaveEnd": "Close the table for good",
+    "stay": "I stay",
+    "copied": "Copied",
+    "savedQ": "The reading is in your account",
+    "savedT": "The cards and the words stay among your readings. You can go back to them and save them as a PDF.",
+    "shutT": "See you at the next spread.",
+    "openIt": "Open the reading",
+    "again": "A new table",
+    "withUs": "A live reading with one of us",
+    "withUsT": "You shuffle, cut and choose the cards on your screen. The person who reads sees them at the same moment and writes and, if you both like, you talk by voice too. At the end the reading stays in your account.",
+    "sit": "Sit at the table",
+    "signIn": "Sign in and sit down",
+    "signInT": "An account is needed so that the reading can reach you.",
+    "nowAt": "At the table now",
+    "nobody": "Nobody is at the table right now",
+    "nobodyT": "You can sit down and leave your question: the table waits for one day. You can also order a written reading.",
+    "written": "Written readings",
+    "resume": "Go back",
+    "booked": "Booked: {d}",
+    "two": {
+      "name": "A spread for four hands",
+      "t": "Two phones, one table. Each person chooses three cards of her own; the last one, in the middle, speaks of both. Good for couples, friends, a mother and her daughter.",
+      "feel": "What I feel",
+      "bring": "What I bring",
+      "need": "What I need",
+      "both": "What holds you together",
+      "bothT": "A card for both of you.",
+      "last": "The last card belongs to both",
+      "lastT": "Whoever feels like it takes it.",
+      "me": "Your name",
+      "q": "A question for both of you",
+      "qPh": "For example: how shall we spend this year together?",
+      "go": "Prepare the table",
+      "note": "You get a link to send. The other person needs no account.",
+      "wait": "Send the link to the other person, or show this code.",
+      "send": "Send the link",
+      "invite": "Sit at the cards with me: each of us chooses her own.",
+      "end": "The spread is finished",
+      "endT": "The cards stay at this link for seven more days."
+    },
+    "hello": "Somebody is waiting for you at the cards",
+    "helloT": "Sit down: each of you chooses her own cards on her own phone."
   }
 }

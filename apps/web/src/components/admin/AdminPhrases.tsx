@@ -70,15 +70,21 @@ export function AdminPhrases({ uid, first, lang: L }: { uid: string; first: unkn
   );
 }
 
-function PhraseBook({ L, list, save, insert, onClose }: { L: Loc; list: Phrase[]; save: (v: Phrase[]) => Promise<void>; insert?: (p: Phrase) => void; onClose: () => void }) {
+/** The same list as a page (the astrologer's panel). */
+export function PhrasePage({ uid, first, lang: L }: { uid: string; first: unknown; lang: Loc }) {
+  const t = T[L], toast = useToast(), { list, save } = usePhrases(uid, first);
+  return <PhraseBook page L={L} list={list} onClose={() => {}} save={async (v) => { const ok = await save(v); toast(ok ? t.saved : t.local, "ok"); }} />;
+}
+
+function PhraseBook({ L, list, save, insert, onClose, page }: { page?: boolean; L: Loc; list: Phrase[]; save: (v: Phrase[]) => Promise<void>; insert?: (p: Phrase) => void; onClose: () => void }) {
   const t = T[L], box = useRef<HTMLDialogElement>(null), [q, setQ] = useState(""), [ed, setEd] = useState<{ i: number; k: string; t: Phrase["t"] } | null>(null), hit = finder(q), key = phraseKey(ed?.k ?? ""), some = !!ed && Object.values(ed.t).some((x) => x?.trim());
   useEffect(() => { const d = box.current; if (d && !d.open) d.showModal(); }, []);
   const twice = !!ed && list.some((p, i) => i !== ed.i && p.k === key), shown = list.map((p, i) => ({ p, i })).filter(({ p }) => !hit || hit(`${p.k} ${Object.values(p.t).join(" ")}`));
   const put = async () => { if (!ed) return; const p: Phrase = { k: key, t: ed.t }; await save(ed.i < 0 ? [...list, p] : list.map((x, i) => (i === ed.i ? p : x))); setEd(null); };
   return (
-    <dialog ref={box} data-no-phrases onClose={onClose} onClick={(e) => { if (e.target === box.current) box.current?.close(); }} aria-label={t.title} className="m-auto max-h-[92dvh] w-[min(720px,calc(100vw-24px))] overflow-y-auto rounded-2xl bg-white p-0 text-[#17151A] shadow-2xl backdrop:bg-black/50 dark:bg-[#17151A] dark:text-[#EDE8E0]">
+    <Frame page={page} box={box} data-no-phrases onClose={onClose} onClick={(e) => { if (e.target === box.current) box.current?.close(); }} aria-label={t.title} className="m-auto max-h-[92dvh] w-[min(720px,calc(100vw-24px))] overflow-y-auto rounded-2xl bg-white p-0 text-[#17151A] shadow-2xl backdrop:bg-black/50 dark:bg-[#17151A] dark:text-[#EDE8E0]">
       <div className="p-5 sm:p-7">
-        <div className="flex items-start justify-between gap-4"><h2 className="font-display text-[1.7rem] leading-tight">{t.title}</h2><button type="button" onClick={() => box.current?.close()} aria-label={t.close} className="-mt-1 -mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-black/5 dark:hover:bg-white/10"><Icon name="close" className="h-5 w-5" /></button></div>
+        <div className="flex items-start justify-between gap-4"><h2 className="font-display text-[1.7rem] leading-tight">{t.title}</h2>{!page && <button type="button" onClick={() => box.current?.close()} aria-label={t.close} className="-mt-1 -mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-black/5 dark:hover:bg-white/10"><Icon name="close" className="h-5 w-5" /></button>}</div>
         {ed ? (
           <div className="mt-5 space-y-5">
             <Field label={t.key} help={t.keyHelp}><input value={ed.k} maxLength={12} autoFocus onChange={(e) => setEd({ ...ed, k: e.target.value })} className={cn(inputClass, "max-w-48")} /></Field>
@@ -98,6 +104,9 @@ function PhraseBook({ L, list, save, insert, onClose }: { L: Loc; list: Phrase[]
           </>
         )}
       </div>
-    </dialog>
+    </Frame>
   );
+}
+function Frame({ page, box, children, ...p }: { page?: boolean; box: React.RefObject<HTMLDialogElement | null> } & React.ComponentProps<"dialog">) {
+  return page ? <div data-no-phrases className="max-w-3xl [&_h2]:text-[clamp(2.2rem,6vw,3.4rem)] [&_h2]:leading-none [&>div]:!p-0">{children}</div> : <dialog ref={box} {...p}>{children}</dialog>;
 }

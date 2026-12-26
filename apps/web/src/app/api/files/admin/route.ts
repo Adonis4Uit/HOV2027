@@ -71,7 +71,7 @@ export async function POST(req: Request) {
     const rel = clean(String(form.get("path") ?? ""));
     const area = form.get("area") === "app" ? "app" : "site";
     if (!(f instanceof File) || !rel || f.size > 60 * 1024 * 1024) return j({ ok: false, error: "file" }, 400);
-    if (me.role === "shop_only" && !(area === "site" && /^products\//.test(rel) && /^(image|video)\//.test(f.type))) return j({ ok: false, error: "forbidden" }, 403);
+    if (!/admin|shop_manager|editor/.test(me.role) && !(area === "site" && /^products\//.test(rel) && /^(image|video)\//.test(f.type))) return j({ ok: false, error: "forbidden" }, 403);
     const data = new Uint8Array(await f.arrayBuffer());
     const { getSettings } = await import("@/lib/settings");
     const where = (await getSettings()).files[area];

@@ -1,4 +1,5 @@
 "use client";
+import { EmergencyNote, useClosed } from "@/components/ui/EmergencyNote";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -38,6 +39,7 @@ export function AppAuth() {
   const want = q.get("mode");
   const [mode, setMode] = useState<Mode>(want === "register" && signupOn ? "register" : want === "forgot" ? "forgot" : "login");
   const [busy, setBusy] = useState("");
+  const closed = useClosed("join");
   const [error, setError] = useState(q.get("error") === "link" ? ta("errors.link") : "");
   const [sent, setSent] = useState("");
   const [show, setShow] = useState(false);
@@ -79,6 +81,7 @@ export function AppAuth() {
       const { data: p } = await sb.from("profiles").select("locale").eq("id", data.user.id).single();
       return goIn(next, ["pl", "en", "it"].includes(p?.locale) ? p!.locale : locale);
     }
+    if (closed) return setError(closed);
     if (password.length < 8) return setError(ta("errors.short"));
     setBusy("form");
     const lang = String(f.get("locale") || locale);
@@ -116,6 +119,7 @@ export function AppAuth() {
           <p role="status" className="relative mt-6 rounded-2xl border border-[color:var(--app-gold)]/40 bg-black/30 p-5 text-sm leading-relaxed">{sent}</p>
         ) : (
           <form onSubmit={submit} className="relative mt-6 space-y-4">
+            {mode === "register" && <EmergencyNote k="join" app />}
             {mode === "register" && (
               <label className="block"><span className={label}>{ta("name")}</span><input name="name" autoComplete="name" required maxLength={120} className={field} /></label>
             )}

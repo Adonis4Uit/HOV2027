@@ -24,6 +24,7 @@ import { finder } from "@/lib/find";
 export const ADMIN_ICONS: Record<string, IconName> = {
   labtest: "matrix",
   paneleditor: "edit",
+  desks: "users",
   venustraits: "venus",
   aieasy: "star",
   categories: "filter",

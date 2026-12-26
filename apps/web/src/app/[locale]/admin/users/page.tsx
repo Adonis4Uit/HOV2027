@@ -17,17 +17,18 @@ export default async function AdminUsers({ params }: { params: Promise<{ locale:
   const { supabase, user, d, allowed, role, profile } = await getAdmin();
   if (!allowed("users")) return <NoAccess text={d.common.noAccess} />;
   const [full, { data: orders }] = await Promise.all([
-    supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at, blocked, newsletter, locale, super, team_scope").order("created_at", { ascending: false }).limit(1000),
+    supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at, blocked, newsletter, locale, super, team_scope, desks" as never).order("created_at", { ascending: false }).limit(1000),
     supabase.from("orders").select("user_id"),
   ]);
   const { data: privacy } = role === "admin" ? await supabase.from("privacy_requests" as never).select("*").order("created_at", { ascending: false }).limit(200) : { data: null };
   // Before the user_flags migration the `blocked` column does not exist: fall back to the old columns.
-  const data = full.error
-    ? (await supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at, newsletter, locale").order("created_at", { ascending: false }).limit(1000)).data
-    : full.data;
+  type Row = { id: string; email: string | null; full_name: string | null; role: string; venus_sign: string | null; created_at: string; blocked?: boolean | null; newsletter?: boolean | null; locale?: string | null; super?: boolean; team_scope?: string | null; desks?: string[] | null };
+  const data = (full.error
+    ? (await supabase.from("profiles").select("id, email, full_name, role, venus_sign, created_at, newsletter, locale, desks" as never).order("created_at", { ascending: false }).limit(1000)).data
+    : full.data) as unknown as Row[] | null;
   const counts = (orders ?? []).reduce<Record<string, number>>((m, o) => (o.user_id ? ((m[o.user_id] = (m[o.user_id] ?? 0) + 1), m) : m), {});
   const s = role === "admin" ? await getSettings() : null;
-  const rows = (data ?? []).map((u) => ({ ...u, role: roleOf({ ...u, blocked: false }), email: u.email ?? "", orders: counts[u.id] ?? 0 }));
+  const rows = (data ?? []).map((u) => ({ ...u, role: roleOf({ ...u, blocked: false, desks: null }), email: u.email ?? "", orders: counts[u.id] ?? 0 }));
   const list = (
     <>
       {role === "admin" && <PrivacyRequests initial={(privacy as PrivacyRow[] | null) ?? []} />}

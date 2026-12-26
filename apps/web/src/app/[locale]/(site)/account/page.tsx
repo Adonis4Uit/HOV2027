@@ -1,5 +1,5 @@
 import { pointReason } from "@/lib/points-reason";
-import { isTeam } from "@/lib/team";
+import { isTeam, workHref } from "@/lib/team";
 import { lightImg } from "@/lib/light-img";
 import { DeckFace, DeckText } from "@/components/matrix/DeckBits";
 import { getOracleHelpers } from "@/lib/oracle";
@@ -279,7 +279,7 @@ export default async function AccountOverview({ params, searchParams }: { params
     <div className="grid grid-cols-1 gap-6 xl:grid-flow-dense xl:grid-cols-2">
       {set.features.venusPortal !== false && <VenusPortal created={user.created_at ?? null} force={portal === "1"} labels={{ hello: firstName ? tpo("helloName", { name: firstName }) : tpo("hello"), text: tpo("text"), enter: tpo("enter"), skip: tpo("skip") }} />}
       {staff && (
-        <Link href="/admin" className="group flex flex-col gap-4 rounded-2xl bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
+        <Link href={workHref(profile)} className="group flex flex-col gap-4 rounded-2xl bg-ink p-6 text-bg transition-colors hover:bg-plum md:flex-row md:items-center md:justify-between md:p-8 xl:col-span-2">
           <span className="flex items-center gap-4">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#C6A15B] text-[#C6A15B]"><Icon name="shield" className="h-5 w-5" /></span>
             <span>

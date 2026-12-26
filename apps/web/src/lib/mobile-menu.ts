@@ -145,6 +145,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/tarot", "tarot", l("Czytelnia tarota", "The reading room", "La sala di lettura")),
     c("/tarot/couture", "tarot", l("Tarot Couture", "Tarot Couture", "Tarot Couture")),
     c("/tarot/library", "journal", l("Biblioteka tarota", "Tarot library", "Biblioteca dei tarocchi")),
+    c("/tarot/live", "users", l("Stół na żywo", "The live table", "Il tavolo dal vivo")),
     c("/tarot/season", "star", l("Rozkład na porę roku", "The spread of the season", "La stesa della stagione")),
     c("/tarot/after", "journal", l("Sprawdziło się?", "Did it come true?", "Com'è andata?")),
     c("/tarot/buy", "bag", l("Kupić czy nie?", "Buy it or not?", "Lo compro o no?")),

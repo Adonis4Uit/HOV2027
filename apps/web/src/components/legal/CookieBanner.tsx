@@ -69,7 +69,7 @@ export function CookieBanner({ cfg, locale }: { cfg: LegalSettings; locale: stri
     }
   }
 
-  if (!c.on || path.startsWith("/admin")) return null;
+  if (!c.on || path.startsWith("/admin") || path.startsWith("/desk")) return null;
   const all = Object.fromEntries(cats.map((k) => [k, true])) as Choice;
   const btn = "inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4 py-2.5 text-center text-[11px] font-medium tracking-[0.1em] uppercase transition-colors";
   // The two answers look exactly alike: neither is pushed.

@@ -1,5 +1,5 @@
 "use client";
-import { isTeam } from "@/lib/team";
+import { isTeam, workHref } from "@/lib/team";
 import type { Sign } from "@hov/astro/zodiac";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -77,6 +77,7 @@ export function AccountMenu() {
           initial={initial}
           venus={venus}
           staff={!!staff}
+          work={workHref(profile)}
           hovAppAccount={!!hovApp?.account}
           onNavigate={() => setOpen(false)}
           onSignOut={async () => {

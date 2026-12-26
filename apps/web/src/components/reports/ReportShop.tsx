@@ -5,6 +5,7 @@
  * The numbers of the report are computed here (lib/gen › genCalc) and sent with the order; the AI writes the text on
  * the server (edge function hov-gen) and the reader follows it in /account/reports/<id> (or /hovapp/reports/<id>).
  */
+import { EmergencyNote, useClosed } from "@/components/ui/EmergencyNote";
 import { lightImg } from "@/lib/light-img";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -67,6 +68,7 @@ export function ReportShop({ items, currency = "PLN", app = false, launch = true
   if (!items.length) return null;
   return (
     <>
+      <EmergencyNote k="pay" app={app} className="mb-6" />
       <YearLater app={app} list={again.flatMap((x) => { const it = items.find(([k]) => k === x.product); if (!it) return []; const p = it[1], free = p.access !== "paid" || price(p) === 0; return [{ ...x, title: gl(p.title, locale), image: p.image || p.icon, was: free ? null : money(price(p), currency), now: free ? null : money(less(price(p), x.percent), currency), open: () => setOpen(it) }]; })} />
       <ul className={cn("grid gap-5", compact ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")}>
         {items.map(([k, p]) => {
@@ -140,7 +142,7 @@ function OrderSheet({ item: [key, p], again, currency, app, onClose }: { item: I
   useEffect(() => { if (user && !free) void genPremium().then((x) => { setPrem(x); if (x && x.left > 0) setMethod("premium"); }); }, [user, free]);
   const included = method === "premium";
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
+  const [err, setErr] = useState(""), closed = useClosed("pay");
   const base = app ? "/hovapp/reports" : "/account/reports";
 
   useEffect(() => {
@@ -186,7 +188,7 @@ function OrderSheet({ item: [key, p], again, currency, app, onClose }: { item: I
     if (!r.ok || !r.id) {
       setBusy(false);
       const code = r.need === "credits" ? "credits" : (r.error ?? "");
-      return setErr(["auth", "consent", "limit", "off", "credits", "email", "net", "premium"].includes(code) ? t(`err.${code}`) : t("err.generic", { e: code || "?" }));
+      return setErr((code === "house_closed_pay" && closed) || (["auth", "consent", "limit", "off", "credits", "email", "net", "premium"].includes(code) ? t(`err.${code}`) : t("err.generic", { e: code || "?" })));
     }
     if (r.status === "paid") await genStart(r.id);
     router.push(`${base}/${r.id}`);

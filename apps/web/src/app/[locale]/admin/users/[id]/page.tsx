@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { normalizeReplies } from "@/lib/reply-templates";
 import { LearnReply } from "@/components/admin/LearnReply";
+import { StaffEditor } from "@/components/admin/StaffEditor";
 import { ReplyBox } from "@/components/admin/ReplyBox";
 import { Reminders } from "@/components/admin/Reminders";
 import { MORE_TEXT } from "@/lib/admin-more-text";
@@ -15,6 +16,8 @@ import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { getSettings } from "@/lib/settings";
+import type { DeskId } from "@/lib/desks";
+import { STAFF_COLS, type StaffCard } from "@/lib/staff";
 
 const L = {
   pl: { back: "Użytkownicy", profile: "Profil", astro: "Profil astralny", orders: "Zamówienia", readings: "Odczyty", charts: "Zapisane daty", referral: "Polecenia", spent: "Wydane", avg: "Średnie zamówienie", joined: "Dołączyła", lang: "Język", phone: "Telefon", newsletter: "Newsletter", address: "Adres", none: "Brak", code: "Kod polecający", friends: "Polecone osoby", referredBy: "Polecona przez", notes: "Notatki zespołu", save: "Zapisz", placeholder: "Rozmiary, preferencje, rozmowy, przymiarki… (widoczne tylko dla zespołu)", tags: "Tagi", mail: "Napisz e-mail", wishlist: "Ulubione", discount: "rabat", acc: "Konto", paused: "Wstrzymane", active: "Aktywne", pause: "Wstrzymaj", restore: "Przywróć", reason: "Powód (tylko dla zespołu)", nlSwitch: "Zapisana do newslettera", saved: "Zapisano", help: "Wstrzymane konto nie może zamawiać rzeczy ani czytań i widzi komunikat po zalogowaniu." },
@@ -44,6 +47,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
     supabase.from("wishlist").select("product_id", { count: "exact", head: true }).eq("user_id", id),
   ]);
   if (!p) notFound();
+  const team = role === "admin" ? ((await supabase.from("staff_cards" as never).select(STAFF_COLS).eq("user_id", id).maybeSingle()).data as StaffCard | null) : null, desks = ((p as { desks?: DeskId[] | null }).desks ?? []) as DeskId[], works = p.role !== "customer" || desks.length > 0 || !!team;
   const { data: rt } = await supabase.from("site_settings").select("value").eq("key", "reply_templates").maybeSingle();
   const { data: referrer } = p.referred_by ? await supabase.from("profiles").select("id, full_name, email").eq("id", p.referred_by).maybeSingle() : { data: null };
   const paid = (orders ?? []).filter((o) => !["cancelled", "refunded", "pending"].includes(o.status));
@@ -59,7 +63,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
       <Link href="/admin/users" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {t.back}</Link>
       <PageHead
         title={p.full_name || p.email || "—"}
-        lead={`${p.email ?? ""} · ${d.roles[roleOf(p) as keyof typeof d.roles] ?? p.role}`}
+        lead={`${p.email ?? ""} · ${roleOf(p).split("+").map((r) => d.roles[r as keyof typeof d.roles] ?? r).join(", ")}`}
         action={p.email ? <a href={`mailto:${p.email}`} className="inline-flex h-10 items-center gap-2 rounded-md border border-black/10 px-4 text-sm hover:bg-black/[0.04] dark:border-white/15"><Icon name="mail" className="h-4 w-4" /> {t.mail}</a> : undefined}
       />
 
@@ -111,6 +115,7 @@ export default async function AdminUser({ params }: { params: Promise<{ locale: 
               </ul>
             ) : <p className="text-sm text-black/45">{t.none}</p>}
           </Card>
+          {role === "admin" && <Card title={({ pl: "W zespole", it: "Nel team" } as Record<string, string>)[locale] ?? "In the team"}><details open={works} className="group"><summary className="flex min-h-11 cursor-pointer items-center text-[15.5px] underline underline-offset-4 group-open:mb-5">{({ pl: "Panele, tytuły i wizytówka na stronie", it: "Pannelli, titoli e scheda sul sito" } as Record<string, string>)[locale] ?? "Panels, titles and card on the site"}</summary><StaffEditor id={id} admin={p.role === "admin"} desks={desks} card={team} name={p.full_name ?? ""} /></details></Card>}
           <Card title={t.charts}>
             {charts?.length ? (
               <ul className="grid gap-2 sm:grid-cols-2">

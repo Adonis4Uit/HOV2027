@@ -17,9 +17,9 @@ Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16
 
 Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Risposta di Adonis il 26/12 alle 14:11:** 🟡 = approvate (37), da fare · ✅ = fatte · ❔ = indecise, non iniziarle (F16, F20, F21, F22, F25, F26, F27, F28, F30, F33, F36, F40, F45).
 
-- 🟡 **F-LIVE. Tavolo dei tarocchi dal vivo (Adonis, 26/12 14:11):** la cliente mescola e sceglie le carte come adesso; dall'altra parte l'astrologa vede le stesse carte in diretta, con gli strumenti e, se vuole, l'aiuto dell'IA; quello che scrive compare sullo schermo della cliente; microfono facoltativo. «Bellissima, funzionante, perfetta, strutturala bene».
-- 🟡 **F-RUOLI. Ruolo doppio (Adonis, 26/12 14:11):** una persona può essere amministratrice e anche astrologa o cartomante, oppure solo astrologa (vede solo letture e tarocchi nel pannello). Il titolo compare sul sito accanto alle sue risposte.
-- 🟡 **F-PANNELLI. Pannelli separati (Adonis, 26/12 14:15):** Amministrazione, Astrologa, Moderatrice, Negozio, Contenuti e social. Ognuno ha indirizzo, menu e aspetto suoi; chi ha un solo ruolo trova solo il suo pannello, chi ne ha di più passa dall'uno all'altro con un tasto in alto.
+- ✅ **F-LIVE. Tavolo dei tarocchi dal vivo (Adonis, 26/12 14:11):** la cliente mescola e sceglie le carte come adesso; dall'altra parte l'astrologa vede le stesse carte in diretta, con gli strumenti e, se vuole, l'aiuto dell'IA; quello che scrive compare sullo schermo della cliente; microfono facoltativo. «Bellissima, funzionante, perfetta, strutturala bene».
+- ✅ **F-RUOLI. Ruolo doppio (Adonis, 26/12 14:11):** una persona può essere amministratrice e anche astrologa o cartomante, oppure solo astrologa (vede solo letture e tarocchi nel pannello). Il titolo compare sul sito accanto alle sue risposte.
+- ✅ **F-PANNELLI. Pannelli separati (Adonis, 26/12 14:15):** Amministrazione, Astrologa, Moderatrice, Negozio, Contenuti e social. Ognuno ha indirizzo, menu e aspetto suoi; chi ha un solo ruolo trova solo il suo pannello, chi ne ha di più passa dall'uno all'altro con un tasto in alto.
 
 ### Pannello: prima di aprire davvero
 - 🟡 F1. ⭐ **Pronti per aprire**: una pagina con tutto quello che manca al lancio (capi di prova, avviso «negozio in prova», IBAN, telefono, orari, pagamenti, spedizioni, testi legali, cookie), in verde o rosso, con il link per sistemare ogni riga.
@@ -29,7 +29,7 @@ Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Rispo
 - 🟡 F5. **Interruttore d'emergenza**: chiude in un tocco le funzioni a pagamento, l'IA o le registrazioni, con un messaggio gentile per chi è sul sito. **Adonis:** strutturalo bene.
 
 ### Pannello: ogni giorno
-- 🟡 F6. ⭐ **Coda delle letture**: tutte le letture da consegnare in un tavolo solo, con scadenza, tempo stimato e avviso quando una è in ritardo.
+- ✅ F6. ⭐ **Coda delle letture**: tutte le letture da consegnare in un tavolo solo, con scadenza, tempo stimato e avviso quando una è in ritardo.
 - 🟡 F7. ⭐ **La cliente in una pagina**: ordini, letture, messaggi, punti, resi, note e misure sulla stessa linea del tempo. **Adonis:** «fatto molto molto molto bene».
 - 🟡 F8. **Fai con molti insieme**: scegli dieci capi, testi o carte e cambia una cosa sola per tutti, vedendo prima il risultato.
 - 🟡 F9. **Registro in parole semplici**: «ieri alle 18 hai cambiato il prezzo di tre capi», con «annulla» accanto a ogni riga.
@@ -51,7 +51,7 @@ Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Rispo
 - ❔ F21. **Dove guarda la figura**: ogni personaggio guarda verso una carta vicina, e la lettura spiega che cosa vuol dire.
 - ❔ F22. **La carta che manca**: quale seme o numero non è uscito e che cosa significa quell'assenza.
 - 🟡 F23. **Tre passi pratici**: a fine stesa tre cose da fare con una data, e il promemoria se lo vuoi.
-- 🟡 F24. **Stesa a quattro mani**: due persone, due telefoni, la stessa stesa: ognuna gira le sue carte e poi si legge insieme. Costruita con la stessa base del tavolo dal vivo.
+- ✅ F24. **Stesa a quattro mani**: due persone, due telefoni, la stessa stesa: ognuna gira le sue carte e poi si legge insieme. Costruita con la stessa base del tavolo dal vivo.
 - ❔ F25. **Il tempo nelle carte**: quando potrebbe muoversi qualcosa, dal seme e dal numero, spiegato come usanza e non come promessa.
 - ❔ F26. **Una carta per l'altra persona**: come ti vede, che cosa non ti dice, che cosa puoi chiedere, con parole prudenti.
 - ❔ F27. **Lettura da ascoltare con le mani occupate**: le carte si girano da sole mentre la voce legge, una dopo l'altra.

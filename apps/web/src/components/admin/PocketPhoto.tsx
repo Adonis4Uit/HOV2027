@@ -1,4 +1,5 @@
 "use client";
+import { hereAdmin } from "@/lib/desks";
 import { useLocale } from "next-intl";
 import { useState } from "react";
 import { ChoosePhoto, TakePhoto } from "@/components/ui/PhotoButtons";
@@ -23,7 +24,7 @@ export function PocketPhoto() {
       if (up.ok) urls.push(up.url); else toast(`${f.name}: ${up.error}`, "error");
       setN((x) => x - 1);
     }
-    if (urls.length) router.push(`/admin/products/new?${new URLSearchParams(urls.map((u) => ["img", u]))}`);
+    if (urls.length) router.push(hereAdmin(`/admin/products/new?${new URLSearchParams(urls.map((u) => ["img", u]))}`));
   };
   const btn = "inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-white/30 px-3 text-[15px] leading-tight text-white active:bg-white/10";
   return (

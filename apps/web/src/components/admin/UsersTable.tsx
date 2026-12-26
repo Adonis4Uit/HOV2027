@@ -7,10 +7,11 @@ import { Link } from "@/i18n/navigation";
 import { CsvButton } from "./CsvButton";
 import { ALL_ROLES } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
+import { DESK_IDS, DESKS } from "@/lib/desks";
 import type { Sign } from "@hov/astro/zodiac";
 import { inputClass } from "./ui";
 
-type U = { id: string; email: string; full_name: string | null; role: string; venus_sign: string | null; created_at: string; orders: number; blocked?: boolean | null; newsletter?: boolean | null; locale?: string | null };
+type U = { id: string; email: string; full_name: string | null; role: string; venus_sign: string | null; created_at: string; orders: number; blocked?: boolean | null; newsletter?: boolean | null; locale?: string | null; desks?: string[] | null };
 
 const X = {
   pl: { blocked: "Wstrzymane", newsletter: "Newsletter", active: "Aktywne", selected: "zaznaczone", pause: "Wstrzymaj konto", restore: "Przywróć", nlOn: "Zapisz do newslettera", nlOff: "Wypisz z newslettera", clear: "Odznacz", done: "Zrobione", self: "Nie możesz wstrzymać siebie.", confirm: "Wstrzymać zaznaczone konta? Nie będą mogły zamawiać ani zamawiać czytań.", status: "Status", lang: "Język" },
@@ -122,6 +123,7 @@ export function UsersTable({ users, me, canEdit, d }: { users: U[]; me: string; 
                     <span className="flex flex-wrap gap-1">
                       {u.blocked ? <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] text-red-800 dark:bg-red-500/20 dark:text-red-200">{x.blocked}</span> : <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-200">{x.active}</span>}
                       {u.newsletter && <span className="rounded-full bg-[#B08D57]/15 px-2 py-0.5 text-[11px] text-[#8A6A33]">✉ Newsletter</span>}
+                      {u.role !== "admin" && DESK_IDS.filter((k) => u.desks?.includes(k)).map((k) => <span key={k} className="rounded-full px-2 py-0.5 text-[11px] text-white" style={{ background: DESKS[k].color }}>{DESKS[k].name[loc as "pl"] ?? DESKS[k].name.en}</span>)}
                       {u.locale && <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] uppercase dark:bg-white/10">{u.locale}</span>}
                       <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] text-black/60 md:hidden dark:bg-white/10 dark:text-white/60">{d.orders}: {u.orders} · {u.created_at.slice(0, 10)}</span>
                     </span>

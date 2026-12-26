@@ -45,10 +45,10 @@ export function UMLink({ it, style, label, onClick, href, preview }: { it: Pick<
 
 /** The inside of the member drop-down: used by the header and by the live preview in the dashboard. */
 export function UserMenuPanel({
-  menu, locale, t, roleLabel, name, initial, venus, staff, hovAppAccount, onNavigate, onSignOut, preview,
+  menu, locale, t, roleLabel, name, initial, venus, staff, work = "/admin", hovAppAccount, onNavigate, onSignOut, preview,
 }: {
   menu: UserMenu; locale: string; t: (k: string) => string; roleLabel: string; name: string; initial: string; venus: Sign | null;
-  staff: boolean; hovAppAccount: boolean; onNavigate?: () => void; onSignOut?: () => void; preview?: boolean;
+  staff: boolean; /** The administration, or the panel of who has no administration. */ work?: string; hovAppAccount: boolean; onNavigate?: () => void; onSignOut?: () => void; preview?: boolean;
 }) {
   const items = menu.items.filter((it) => it.visible && (!it.staff || staff) && (!it.hovapp || hovAppAccount));
   return (
@@ -69,7 +69,7 @@ export function UserMenuPanel({
       )}
       {!preview && <TestReturn variant="menu" onDone={onNavigate} />}
       {staff && menu.admin.visible && (
-        <UMLink it={{ icon: "shield" }} style={menu.admin.style} label={umLabel({ key: "admin", label: menu.admin.label }, locale, t)} href="/admin" onClick={onNavigate} preview={preview} />
+        <UMLink it={{ icon: "shield" }} style={menu.admin.style} label={umLabel({ key: "admin", label: menu.admin.label }, locale, t)} href={work} onClick={onNavigate} preview={preview} />
       )}
       <ul className={cn("py-2", menu.head && !(staff && menu.admin.visible) && "pt-2")}>
         {items.map((it) => (

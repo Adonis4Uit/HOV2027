@@ -1455,7 +1455,8 @@
       "move": "Przesuń nagranie",
       "bad": "Nagranie się nie otworzyło. Spróbuj jeszcze raz."
     },
-    "giftLine": "Prezent od House of Venus"
+    "giftLine": "Prezent od House of Venus",
+    "byWho": "Odczyt napisała osoba z naszego zespołu"
   },
   "Matrix": {
     "metaTitle": "Matryca przeznaczenia",
@@ -7109,6 +7110,10 @@
         "my-matrix": {
           "t": "Moja Matryca i moje liczby",
           "s": "O życiu i o modzie, z Twojej daty"
+        },
+        "live": {
+          "t": "Stół na żywo",
+          "s": "Karty na dwóch telefonach, z kimś z nas albo z bliską osobą"
         }
       }
     },
@@ -10096,6 +10101,10 @@
       "threeTongues": {
         "n": "Trzy języki jednej osoby",
         "d": "Liczby, Matryca i Arkana w jednym portrecie."
+      },
+      "live": {
+        "n": "Stół na żywo",
+        "d": "Karty na dwóch telefonach naraz."
       }
     },
     "next": "Co dalej"
@@ -22762,6 +22771,10 @@
       "library": {
         "t": "Biblioteka tarota",
         "d": "Znaczenia 78 kart, rozkłady, pary, symbole i historia."
+      },
+      "live": {
+        "t": "Stół na żywo",
+        "d": "Karty rozłożone na dwóch ekranach naraz: czytanie na żywo z kimś z nas albo rozkład z bliską osobą."
       }
     },
     "meaning": {
@@ -25097,5 +25110,110 @@
       "noneBtn": "Wpisz datę urodzenia",
       "full": "Otwórz całą stronę"
     }
+  },
+  "LiveTable": {
+    "title": "Stół na żywo",
+    "lead": "Karty rozłożone razem, w tej samej chwili, choć każda z Was jest gdzie indziej.",
+    "host": "Ty",
+    "guest": "Druga osoba",
+    "reader": "House of Venus",
+    "me": "Ty",
+    "coming": "Rozkładam obrus…",
+    "retry": "Spróbuj ponownie",
+    "leave": "Wyjdź",
+    "gone": {
+      "none": "Tego stołu już nie ma",
+      "noneT": "Link mógł zawierać literówkę albo stół został zamknięty.",
+      "full": "Przy tym stole nie ma już miejsca",
+      "fullT": "Siedzą przy nim właściwe osoby. Jeśli to Twój stół, otwórz go na urządzeniu, na którym powstał, albo zaloguj się.",
+      "net": "Połączenie się nie udało",
+      "netT": "Sprawdź internet i spróbuj jeszcze raz: karty czekają na stole."
+    },
+    "ended": "Czytanie zakończone",
+    "shut": "Stół zamknięty",
+    "writing": "pisze…",
+    "here": "przy stole",
+    "away": "na chwilę odeszła",
+    "waitTwo": "Czekamy na drugą osobę",
+    "waitReader": "Czekamy na osobę, która czyta",
+    "shuffles": "{n} tasuje karty",
+    "turnNow": "Wszystkie karty leżą na stole. Dotknij jednej, żeby ją odwrócić, albo odwróć wszystkie.",
+    "soon": "Tu pojawią się słowa, karta po karcie, w chwili gdy są pisane.",
+    "soonNo": "Możesz już tasować i wybierać karty. Gdy ktoś z nas usiądzie, zobaczy dokładnie to, co Ty.",
+    "setup": "Zanim potasujesz",
+    "q": "Twoje pytanie",
+    "qPh": "O co chcesz zapytać? Możesz też zostawić puste.",
+    "begin": "Do kart",
+    "edited": "poprawione",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "edit": "Popraw",
+    "say": "Napisz",
+    "send": "Wyślij",
+    "bad": "Coś się nie udało. Spróbuj ponownie.",
+    "v": {
+      "name": "Głos",
+      "on": "Rozmawiacie",
+      "off": "Rozmowa głosowa",
+      "wait": "Czekamy, aż {n} odbierze",
+      "asked": "{n} chce rozmawiać",
+      "link": "Łączę…",
+      "bad": "Głos nie przechodzi",
+      "mic": "Mikrofon jest zablokowany",
+      "badT": "Niektóre sieci komórkowe tego nie przepuszczają. Spróbujcie przez wi-fi albo piszcie dalej.",
+      "micT": "Pozwól stronie używać mikrofonu w ustawieniach przeglądarki.",
+      "note": "Mikrofon włącza się tylko wtedy, gdy obie osoby się zgodzą. Nic się nie nagrywa.",
+      "start": "Zadzwoń",
+      "answer": "Odbierz",
+      "stop": "Rozłącz",
+      "mute": "Wycisz mnie",
+      "unmute": "Włącz mikrofon"
+    },
+    "leaveQ": "Odchodzisz od stołu?",
+    "leaveT": "Możesz wrócić przez cały dzień: karty zostaną tak, jak są.",
+    "leaveTwo": "Możesz wrócić z tego samego linku: karty zostaną tak, jak są.",
+    "leaveKeep": "Wyjdź, wrócę",
+    "leaveEnd": "Zamknij stół na dobre",
+    "stay": "Zostaję",
+    "copied": "Skopiowano",
+    "savedQ": "Odczyt jest na Twoim koncie",
+    "savedT": "Karty i słowa zostają w Twoich odczytach. Możesz do nich wracać i zapisać je w PDF.",
+    "shutT": "Do zobaczenia przy następnym rozkładzie.",
+    "openIt": "Otwórz odczyt",
+    "again": "Nowy stół",
+    "withUs": "Czytanie na żywo z kimś z nas",
+    "withUsT": "Tasujesz, przekładasz i wybierasz karty na swoim ekranie. Osoba, która czyta, widzi je w tej samej chwili i pisze, a jeśli chcecie, rozmawiacie też głosem. Na koniec odczyt zostaje na Twoim koncie.",
+    "sit": "Usiądź przy stole",
+    "signIn": "Zaloguj się i usiądź",
+    "signInT": "Konto jest potrzebne, żeby odczyt mógł do Ciebie trafić.",
+    "nowAt": "Teraz przy stole",
+    "nobody": "W tej chwili nikogo nie ma przy stole",
+    "nobodyT": "Możesz usiąść i zostawić pytanie: stół czeka przez jeden dzień. Możesz też zamówić odczyt na piśmie.",
+    "written": "Odczyty na piśmie",
+    "resume": "Wróć",
+    "booked": "Umówiony: {d}",
+    "two": {
+      "name": "Rozkład na cztery ręce",
+      "t": "Dwa telefony, jeden stół. Każda osoba wybiera trzy karty dla siebie, a ostatnia, na środku, mówi o Was obojgu. Dobre dla par, przyjaciółek, matki i córki.",
+      "feel": "Co czuję",
+      "bring": "Co wnoszę",
+      "need": "Czego potrzebuję",
+      "both": "Co Was łączy",
+      "bothT": "Karta dla Was obojga.",
+      "last": "Ostatnia karta jest wspólna",
+      "lastT": "Bierze ją ta osoba, która ma ochotę.",
+      "me": "Twoje imię",
+      "q": "Pytanie dla Was obojga",
+      "qPh": "Na przykład: jak spędzić razem ten rok?",
+      "go": "Przygotuj stół",
+      "note": "Dostaniesz link do wysłania. Druga osoba nie potrzebuje konta.",
+      "wait": "Wyślij link drugiej osobie albo pokaż jej ten kod.",
+      "send": "Wyślij link",
+      "invite": "Usiądź ze mną do kart: każde z nas wybiera swoje.",
+      "end": "Rozkład zakończony",
+      "endT": "Karty zostają pod tym linkiem jeszcze przez siedem dni."
+    },
+    "hello": "Ktoś czeka na Ciebie przy kartach",
+    "helloT": "Usiądź: każde z Was wybierze swoje karty na swoim telefonie."
   }
 }

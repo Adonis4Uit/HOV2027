@@ -33,9 +33,11 @@ export function usePhrases(uid: string, first: unknown) {
     if (Array.isArray(first)) return;
     try { const mine = normalizePhrases(JSON.parse(localStorage.getItem(`${KEY}.${uid}`) ?? "[]")); if (mine.length) setList(mine); } catch { /* private window */ }
   }, [first, uid]);
+  // The page of the phrases and the helper that writes them keep the same list.
+  useEffect(() => { const h = (e: Event) => setList(normalizePhrases((e as CustomEvent).detail)); window.addEventListener("hov:phrases-new", h); return () => window.removeEventListener("hov:phrases-new", h); }, []);
   /** False = kept only on this device. */
   const save = useCallback(async (next: Phrase[]) => {
-    const v = normalizePhrases(next); setList(v);
+    const v = normalizePhrases(next); setList(v); window.dispatchEvent(new CustomEvent("hov:phrases-new", { detail: v }));
     try { localStorage.setItem(`${KEY}.${uid}`, JSON.stringify(v)); } catch { /* private window */ }
     if (!uid) return false;
     const { error } = await supabaseBrowser().from("admin_prefs").upsert({ user_id: uid, phrases: v, updated_at: new Date().toISOString() });

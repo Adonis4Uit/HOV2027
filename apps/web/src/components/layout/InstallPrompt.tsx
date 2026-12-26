@@ -55,7 +55,7 @@ export function InstallPrompt() {
       localStorage.setItem(KEY, String(Date.now() + days * 86400000));
     } catch { /* storage blocked */ }
   };
-  if (!show || !offer || path.startsWith("/admin") || path.startsWith("/checkout")) return null;
+  if (!show || !offer || path.startsWith("/admin") || path.startsWith("/desk") || path.startsWith("/checkout")) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[70] p-3 md:right-6 md:bottom-6 md:left-auto md:w-[400px] md:p-0" role="dialog" aria-labelledby="hov-install">

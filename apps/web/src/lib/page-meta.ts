@@ -5,9 +5,9 @@ import { getSeo } from "./seo-server";
 const HOUSE = " · House of Venus";
 /** Said after a very short description, so that Google does not fill the space with menu words. */
 const TAIL = {
-  pl: "House of Venus: pojedyncze ubrania vintage, astrologia, tarot i liczby w jednym domu.",
-  en: "House of Venus: one-of-a-kind vintage clothes, astrology, tarot and numbers in one house.",
-  it: "House of Venus: capi vintage unici, astrologia, tarocchi e numeri in una sola casa.",
+  pl: "House of Venus: pojedyncze ubrania vintage, astrologia, tarot i liczby w jednym miejscu.",
+  en: "House of Venus: one-of-a-kind vintage clothes, astrology, tarot and numbers in one place.",
+  it: "House of Venus: capi vintage unici, astrologia, tarocchi e numeri in un solo posto.",
 } as const;
 const end = (x: string) => (/[.!?…]$/.test(x) ? x : `${x}.`);
 

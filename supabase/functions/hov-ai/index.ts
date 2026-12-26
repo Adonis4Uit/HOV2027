@@ -73,9 +73,11 @@ async function staff(req: Request) {
   if (auth.split(".").length !== 3) return null;
   const { data } = await db.auth.getUser(auth);
   if (!data?.user) return null;
-  const { data: prof } = await db.from("profiles").select("role, full_name").eq("id", data.user.id).maybeSingle();
-  if (!prof || prof.role === "customer") return null;
-  return { id: data.user.id, role: String(prof.role), name: String(prof.full_name ?? ""), email: String(data.user.email ?? "").toLowerCase() };
+  const { data: prof } = await db.from("profiles").select("role, full_name, team_scope, desks, blocked").eq("id", data.user.id).maybeSingle();
+  // A person with only a panel of her own (N90) may ask for a text, never for the tools, the services or the pictures of the administration.
+  const desk = prof?.role === "customer" && !prof.blocked && (!!prof.team_scope || (Array.isArray(prof.desks) && prof.desks.length > 0));
+  if (!prof || (prof.role === "customer" && !desk)) return null;
+  return { id: data.user.id, desk, role: desk ? "team" : String(prof.role), name: String(prof.full_name ?? ""), email: String(data.user.email ?? "").toLowerCase() };
 }
 
 // ——— private vault and studio gate (passwords kept as salt + sha256 in the table ai_vault, service role only) ———
@@ -324,6 +326,7 @@ Deno.serve(async (req) => {
   }
   const me = await staff(req);
   if (!me) return json({ ok: false, error: "forbidden" }, 403);
+  if (me.desk && (body.op || !["write", "translate", "summary"].includes(String(body.task)))) return json({ ok: false, error: "forbidden" }, 403);
 
   if (body.op === "gate") {
     const r = await passOk("gate", body.password, me.id);
@@ -764,6 +767,9 @@ Deno.serve(async (req) => {
   if (!cfg.on) return json({ ok: false, error: "off" });
   const task = ["agent", "write", "translate", "summary", "uncensored"].includes(String(body.task)) ? String(body.task) : "agent";
   const PLACES = ["chat", "text", "image", "vision", "quick", "uncensored"];
+  // Ceilings of the spending (F14) and the emergency switch (F5): lib/ai-caps.ts, function ai_allow of the database.
+  const logKind = body.live === true ? "live" : task, cap = await db.rpc("ai_allow", { p_kind: logKind });
+  if (cap.data && cap.data !== "ok") return json({ ok: false, error: `cap_${cap.data}` });
   const place = PLACES.includes(String(body.place)) ? String(body.place) : task === "uncensored" ? "uncensored" : task === "agent" ? "chat" : "text";
   const chosen = body.mode === "venus" || body.mode === "pure" ? (cfg.brain.toggle || place === "chat" ? body.mode : null) : null;
   const mode = !cfg.brain.on ? "pure" : chosen ?? cfg.brain.places[place] ?? "venus";
@@ -795,13 +801,13 @@ Deno.serve(async (req) => {
     try {
       let convo = [...msgs];
       for (let round = 0; round < 6; round++) {
-        const r = await chat(model, { messages: convo, ...opts }, cfg.timeout || 45, "nano", { src: "hov-ai", kind: task, uid: me.id });
+        const r = await chat(model, { messages: convo, ...opts }, cfg.timeout || 45, "nano", { src: "hov-ai", kind: logKind, uid: me.id });
         tin += r.tin ?? 0;
         tout += r.tout ?? 0;
         if (r.cost != null) paid = (paid ?? 0) + r.cost;
         const call = task === "agent" && !plain ? r.text.match(/```tool\s*([\s\S]*?)```/) : null;
         if (!call || round === 5) {
-          await log({ who: `u:${me.id}`, user_id: me.id, kind: hasImg ? `${task}+img` : task, model, ok: true, ms: Date.now() - m0, tokens_in: tin || null, tokens_out: tout || null }, paid, r.real);
+          await log({ who: `u:${me.id}`, user_id: me.id, kind: hasImg ? `${logKind}+img` : logKind, model, ok: true, ms: Date.now() - m0, tokens_in: tin || null, tokens_out: tout || null }, paid, r.real);
           const c = await costOf(model, tin || null, tout || null, paid, SUBS);
           return json({ ok: true, reply: r.text.replace(/```tool[\s\S]*?```/g, "").trim(), model, real: r.real, steps, ms: Date.now() - t0, tokensIn: tin, tokensOut: tout, cost: c.real, est: c.est, billing: c.billing, mode, tried });
         }
@@ -822,7 +828,7 @@ Deno.serve(async (req) => {
     } catch (e) {
       const err = e instanceof Error ? e.message.slice(0, 200) : "error";
       tried.push(`${model}: ${err}`);
-      await log({ who: `u:${me.id}`, user_id: me.id, kind: task, model, ok: false, ms: Date.now() - m0, error: err });
+      await log({ who: `u:${me.id}`, user_id: me.id, kind: logKind, model, ok: false, ms: Date.now() - m0, error: err });
     }
   }
   return json({ ok: false, error: "ai", tried });

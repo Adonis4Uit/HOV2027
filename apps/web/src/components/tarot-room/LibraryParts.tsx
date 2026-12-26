@@ -6,6 +6,7 @@ import { CardImage } from "@/components/matrix/CardImage";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { useFeature } from "@/components/ui/SiteUi";
 import { deckRatio, isClassic } from "@/lib/decks";
 import { boundsOf, GROUPS, type Room, type Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
@@ -88,14 +89,14 @@ export function SymbolList({ list }: { list: { id: string; name: string; text: s
 
 /** The other rooms of the tarot, at the end of each of the three pages. */
 export function RoomLinks({ here, couture, library, app }: { here: "classic" | "couture" | "library"; couture: boolean; library: boolean; app?: boolean }) {
-  const t = useTranslations("TarotRoom"), to = app ? { classic: "/hovapp/oracle#tarot", couture: "/hovapp/couture", library: "/hovapp/library" } : { classic: "/tarot", couture: "/tarot/couture", library: "/tarot/library" };
-  const list = ([["classic", to.classic, 10], ["couture", to.couture, 3], ["library", to.library, 2]] as const).filter(([k]) => k !== here && (k !== "couture" || couture) && (k !== "library" || library));
+  const t = useTranslations("TarotRoom"), to = app ? { classic: "/hovapp/oracle#tarot", couture: "/hovapp/couture", library: "/hovapp/library", live: "/hovapp/live" } : { classic: "/tarot", couture: "/tarot/couture", library: "/tarot/library", live: "/tarot/live" }, one = useFeature("liveTable"), two = useFeature("fourHands");
+  const list = ([["classic", to.classic, 10], ["couture", to.couture, 3], ["library", to.library, 2], ["live", to.live, 6]] as const).filter(([k]) => k !== here && (k !== "live" || one || two) && (k !== "couture" || couture) && (k !== "library" || library));
   if (!list.length) return null;
   return (
-    <ul className={cn("grid gap-5", list.length > 1 && "sm:grid-cols-2")}>
+    <ul className={cn("grid gap-5", list.length > 1 && "sm:grid-cols-2", list.length === 3 && "xl:grid-cols-3")}>
       {list.map(([k, href, n]) => (
         <li key={k}>
-          <Link href={href} className={cn("group grid h-full grid-cols-[88px_minmax(0,1fr)] items-center gap-6 overflow-hidden rounded-[26px] p-5 transition-transform duration-500 hover:-translate-y-1 sm:grid-cols-[116px_minmax(0,1fr)] sm:p-6", k === "couture" ? "bg-[#5a1c40] text-[#F9EDE2]" : k === "library" ? "bg-[#e9ddc8] text-[#231a14]" : "bg-[#21101c] text-[#F3E9DD]")}>
+          <Link href={href} className={cn("group grid h-full grid-cols-[88px_minmax(0,1fr)] items-center gap-6 overflow-hidden rounded-[26px] p-5 transition-transform duration-500 hover:-translate-y-1 sm:grid-cols-[116px_minmax(0,1fr)] sm:p-6", k === "couture" ? "bg-[#5a1c40] text-[#F9EDE2]" : k === "library" ? "bg-[#e9ddc8] text-[#231a14]" : k === "live" ? "bg-[#7a2f49] text-[#FBEFE4]" : "bg-[#21101c] text-[#F3E9DD]")}>
             <Face n={n} sizes="116px" className="w-full transition-transform duration-500 group-hover:-rotate-3" />
             <span className="min-w-0"><span className="block font-display text-[clamp(1.7rem,4vw,2.4rem)] leading-[1.02]">{t(`links.${k}.t`)}</span><span className="mt-2.5 block text-[16.5px] leading-relaxed opacity-85">{t(`links.${k}.d`)}</span></span>
           </Link>

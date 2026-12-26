@@ -1455,7 +1455,8 @@
       "move": "Spostati nella registrazione",
       "bad": "La registrazione non si è aperta. Riprova."
     },
-    "giftLine": "Un regalo di House of Venus"
+    "giftLine": "Un regalo di House of Venus",
+    "byWho": "Questa lettura è stata scritta da"
   },
   "Matrix": {
     "metaTitle": "Matrice del destino",
@@ -7109,6 +7110,10 @@
         "my-matrix": {
           "t": "La mia Matrice e i miei numeri",
           "s": "Per la vita e per la moda, dalla tua data"
+        },
+        "live": {
+          "t": "Il tavolo dal vivo",
+          "s": "Le carte su due telefoni, con una di noi o con chi vuoi bene"
         }
       }
     },
@@ -10096,6 +10101,10 @@
       "threeTongues": {
         "n": "Tre lingue della stessa persona",
         "d": "Numeri, Matrice e Arcani in un solo ritratto."
+      },
+      "live": {
+        "n": "Il tavolo dal vivo",
+        "d": "Le carte su due telefoni insieme."
       }
     },
     "next": "Continua da qui"
@@ -22762,6 +22771,10 @@
       "library": {
         "t": "La biblioteca dei tarocchi",
         "d": "I significati delle 78 carte, le stese, le coppie, i simboli e la storia."
+      },
+      "live": {
+        "t": "Il tavolo dal vivo",
+        "d": "Le carte stese su due schermi insieme: una lettura dal vivo con una di noi, o una stesa con chi vuoi bene."
       }
     },
     "meaning": {
@@ -25097,5 +25110,110 @@
       "noneBtn": "Scrivi la data di nascita",
       "full": "Apri la pagina intera"
     }
+  },
+  "LiveTable": {
+    "title": "Il tavolo dal vivo",
+    "lead": "Le carte stese insieme, nello stesso momento, anche se siete in due posti diversi.",
+    "host": "Tu",
+    "guest": "L'altra persona",
+    "reader": "House of Venus",
+    "me": "Tu",
+    "coming": "Stendo il telo…",
+    "retry": "Riprova",
+    "leave": "Esci",
+    "gone": {
+      "none": "Questo tavolo non c'è più",
+      "noneT": "Forse il link ha una lettera sbagliata, o il tavolo è stato chiuso.",
+      "full": "A questo tavolo non c'è più posto",
+      "fullT": "Ci sono già sedute le persone giuste. Se il tavolo è tuo, aprilo dal dispositivo con cui hai cominciato o accedi.",
+      "net": "La connessione non è riuscita",
+      "netT": "Controlla internet e riprova: le carte aspettano sul tavolo."
+    },
+    "ended": "La lettura è conclusa",
+    "shut": "Il tavolo è chiuso",
+    "writing": "sta scrivendo…",
+    "here": "al tavolo",
+    "away": "si è allontanata un momento",
+    "waitTwo": "Aspettiamo l'altra persona",
+    "waitReader": "Aspettiamo la persona che legge",
+    "shuffles": "{n} sta mescolando",
+    "turnNow": "Tutte le carte sono sul tavolo. Toccane una per girarla, oppure girale tutte.",
+    "soon": "Qui compaiono le parole, carta per carta, mentre vengono scritte.",
+    "soonNo": "Puoi già mescolare e scegliere le carte. Quando una di noi si siede, vede esattamente quello che vedi tu.",
+    "setup": "Prima di mescolare",
+    "q": "La tua domanda",
+    "qPh": "Che cosa vuoi chiedere? Puoi anche lasciare vuoto.",
+    "begin": "Alle carte",
+    "edited": "corretto",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "edit": "Modifica",
+    "say": "Scrivi",
+    "send": "Invia",
+    "bad": "Qualcosa non ha funzionato. Riprova.",
+    "v": {
+      "name": "Voce",
+      "on": "State parlando",
+      "off": "Parlare a voce",
+      "wait": "Aspettiamo che {n} risponda",
+      "asked": "{n} vorrebbe parlare",
+      "link": "Collego…",
+      "bad": "La voce non passa",
+      "mic": "Il microfono è bloccato",
+      "badT": "Alcune reti del telefono non la lasciano passare. Provate con il wi-fi o continuate a scrivere.",
+      "micT": "Permetti al sito di usare il microfono nelle impostazioni del browser.",
+      "note": "Il microfono si apre solo se siete d'accordo in due. Niente viene registrato.",
+      "start": "Chiama",
+      "answer": "Rispondi",
+      "stop": "Riaggancia",
+      "mute": "Silenziami",
+      "unmute": "Riattiva il microfono"
+    },
+    "leaveQ": "Lasci il tavolo?",
+    "leaveT": "Puoi tornare per un giorno intero: le carte restano come sono.",
+    "leaveTwo": "Puoi tornare dallo stesso link: le carte restano come sono.",
+    "leaveKeep": "Esci, torno dopo",
+    "leaveEnd": "Chiudi il tavolo per sempre",
+    "stay": "Resto",
+    "copied": "Copiato",
+    "savedQ": "La lettura è nel tuo account",
+    "savedT": "Le carte e le parole restano fra le tue letture. Puoi rileggerle e salvarle in PDF.",
+    "shutT": "Alla prossima stesa.",
+    "openIt": "Apri la lettura",
+    "again": "Un nuovo tavolo",
+    "withUs": "Una lettura dal vivo con una di noi",
+    "withUsT": "Mescoli, tagli e scegli le carte sul tuo schermo. Chi legge le vede nello stesso momento e scrive e, se volete, parlate anche a voce. Alla fine la lettura resta nel tuo account.",
+    "sit": "Siediti al tavolo",
+    "signIn": "Accedi e siediti",
+    "signInT": "Serve un account perché la lettura possa arrivarti.",
+    "nowAt": "Adesso al tavolo",
+    "nobody": "In questo momento non c'è nessuno al tavolo",
+    "nobodyT": "Puoi sederti e lasciare la domanda: il tavolo aspetta per un giorno. Oppure puoi ordinare una lettura scritta.",
+    "written": "Letture scritte",
+    "resume": "Torna",
+    "booked": "Fissato: {d}",
+    "two": {
+      "name": "Stesa a quattro mani",
+      "t": "Due telefoni, un solo tavolo. Ognuno sceglie tre carte per sé; l'ultima, al centro, parla di tutti e due. Bella per le coppie, le amiche, una madre e una figlia.",
+      "feel": "Che cosa sento",
+      "bring": "Che cosa porto",
+      "need": "Di che cosa ho bisogno",
+      "both": "Che cosa vi unisce",
+      "bothT": "Una carta per tutti e due.",
+      "last": "L'ultima carta è di tutti e due",
+      "lastT": "La prende chi ne ha voglia.",
+      "me": "Il tuo nome",
+      "q": "Una domanda per tutti e due",
+      "qPh": "Per esempio: come passare insieme quest'anno?",
+      "go": "Prepara il tavolo",
+      "note": "Ricevi un link da mandare. All'altra persona non serve un account.",
+      "wait": "Manda il link all'altra persona o mostrale questo codice.",
+      "send": "Manda il link",
+      "invite": "Siediti alle carte con me: ognuno sceglie le sue.",
+      "end": "La stesa è finita",
+      "endT": "Le carte restano a questo link ancora per sette giorni."
+    },
+    "hello": "Qualcuno ti aspetta alle carte",
+    "helloT": "Siediti: ognuno sceglie le sue carte sul proprio telefono."
   }
 }

@@ -1,5 +1,5 @@
 "use client";
-import { isTeam } from "@/lib/team";
+import { isTeam, workHref } from "@/lib/team";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -170,7 +170,7 @@ export function MobileMenu({
                 <div className="hov-um-m flex flex-col gap-2">
                   <TestReturn variant="menu" onDone={() => setOpen(false)} />
                   {staff && um.admin.visible && um.admin.mobile && (
-                    <UMLink it={{ icon: "shield" }} style={um.admin.style} label={umLabel({ key: "admin", label: um.admin.label }, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href="/admin" onClick={() => setOpen(false)} />
+                    <UMLink it={{ icon: "shield" }} style={um.admin.style} label={umLabel({ key: "admin", label: um.admin.label }, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href={workHref(profile)} onClick={() => setOpen(false)} />
                   )}
                   {um.items.filter((it) => it.visible && it.mobile && (!it.staff || staff) && (!it.hovapp || hovApp?.account)).map((it) => (
                     <UMLink key={it.id} it={it} style={it.style} label={umLabel(it, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href={it.href} onClick={() => setOpen(false)} />

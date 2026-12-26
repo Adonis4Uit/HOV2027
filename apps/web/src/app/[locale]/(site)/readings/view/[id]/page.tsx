@@ -22,6 +22,8 @@ import { getSettings } from "@/lib/settings";
 import { COLOURS } from "@/lib/style";
 import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
+import { StaffPanel } from "@/components/team/Staff";
+import { STAFF_COLS, type StaffCard } from "@/lib/staff";
 import { BackLink } from "@/components/ui/BackLink";
 
 export const dynamic = "force-dynamic";
@@ -117,7 +119,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
     nums?.lifePath != null && [tn("lifePath.title"), String(nums.lifePath)],
   ].filter(Boolean) as [string, string][];
   const covers = m ? (["core", "personality", "love"] as const).map((k) => ({ img: url(arcanum(m[k]).image), label: arcanum(m[k]).title[lang] })).filter((c, i, l) => l.findIndex((q) => q.img === c.img) === i) : [];
-  const ui = await getUiMedia();
+  const ui = await getUiMedia(), writer = r.written_by && r.body ? (((await supabase.from("staff_cards" as never).select(STAFF_COLS).eq("user_id", r.written_by).eq("shown", true).maybeSingle()).data as StaffCard | null) ?? null) : null;
 
   return (
     <article className="mx-auto max-w-[1200px] hov-x pt-6 pb-10 md:pt-10 print:pt-4">
@@ -153,6 +155,8 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
           <ReportBody text={(r as { body: string }).body} />
         </section>
       )}
+
+      {writer && <aside className="mx-auto mt-12 max-w-2xl break-inside-avoid"><p className="mb-3 text-[16px] text-muted">{t("byWho")}</p><StaffPanel c={writer} lang={lang} /></aside>}
 
       {chart && (
         <section className="mt-20 break-inside-avoid">

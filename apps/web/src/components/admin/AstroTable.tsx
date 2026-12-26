@@ -21,7 +21,7 @@ const T = {
 } as const;
 const deal = (n: number) => { const a = Array.from({ length: 78 }, (_, i) => i + 1); for (let i = 0; i < n; i++) { const j = i + Math.floor(Math.random() * (78 - i)); [a[i], a[j]] = [a[j]!, a[i]!]; } return a.slice(0, n).map((x) => ({ n: x, rev: Math.random() < 0.3 })); };
 
-export function AstroTable({ who, lang, first, spreads, cards, question, onPut }: { who: Person; /** Language of the reading. */ lang: Lang; first: Tab; spreads: TableSpread[]; cards: string[]; question: string; onPut: (md: string) => void }) {
+export function AstroTable({ who, lang, first, spreads, cards, question, onPut, view }: { /** Only to read: nothing to insert into (the card of a client). */ view?: boolean; who: Person; /** Language of the reading. */ lang: Lang; first: Tab; spreads: TableSpread[]; cards: string[]; question: string; onPut: (md: string) => void }) {
   const L = useL(), t = (k: keyof typeof T) => T[k][L], g = (k: keyof typeof T) => T[k][lang];
   const [tab, setTab] = useState<Tab>(first), [couture, setCouture] = useState(false), [groups, setGroups] = useState<Record<string, Group[]>>({}), [bad, setBad] = useState(false), [bump, setBump] = useState(0), [used, setUsed] = useState<string[]>([]), side = couture ? "couture" : "classic";
   const list = spreads.filter((s) => s.room === side), [pickId, setPickId] = useState<Record<string, string>>({}), plan = list.find((s) => s.id === pickId[side]) ?? list.find((s) => s.n === 3) ?? list[0], [q, setQ] = useState(question.slice(0, 240)), [hand, setHand] = useState<{ n: number; rev: boolean }[]>([]), [own, setOwn] = useState(false), [busy, setBusy] = useState(false);
@@ -61,13 +61,13 @@ export function AstroTable({ who, lang, first, spreads, cards, question, onPut }
       {tab !== "cards" && who.date && !now && !bad && <p role="status" className={cn("mt-6", soft)}>{t("wait")}</p>}
       {now?.map((x) => { const ids = x.blocks.map((b) => `${key}.${x.k}.${b.k}`); return (
         <section key={x.k} className="mt-7">
-          <div className="flex items-center justify-between gap-3"><h3 className="font-display text-[20px] leading-tight">{x.title}</h3>{x.blocks.length > 1 && <button type="button" onClick={() => { onPut(x.blocks.map((b) => b.md).join("\n\n")); setUsed((u) => [...u, ...ids]); }} className="min-h-11 shrink-0 text-[15px] underline underline-offset-4">{t("all")}</button>}</div>
-          <ul className="mt-1 divide-y divide-black/[0.07] dark:divide-white/10">{x.blocks.map((b, i) => <Row key={b.k} b={b} on={used.includes(ids[i]!)} put={() => put(ids[i]!, b.md)} words={{ put: t("put"), done: t("done") }} />)}</ul>
+          <div className="flex items-center justify-between gap-3"><h3 className="font-display text-[20px] leading-tight">{x.title}</h3>{!view && x.blocks.length > 1 && <button type="button" onClick={() => { onPut(x.blocks.map((b) => b.md).join("\n\n")); setUsed((u) => [...u, ...ids]); }} className="min-h-11 shrink-0 text-[15px] underline underline-offset-4">{t("all")}</button>}</div>
+          <ul className="mt-1 divide-y divide-black/[0.07] dark:divide-white/10">{x.blocks.map((b, i) => <Row key={b.k} b={b} on={used.includes(ids[i]!)} put={view ? undefined : () => put(ids[i]!, b.md)} words={{ put: t("put"), done: t("done") }} />)}</ul>
         </section>); })}
     </div>
   );
 }
-function Row({ b, on, put, words }: { b: Group["blocks"][number]; on: boolean; put: () => void; words: { put: string; done: string } }) {
+function Row({ b, on, put, words }: { b: Group["blocks"][number]; on: boolean; put?: () => void; words: { put: string; done: string } }) {
   const [open, setOpen] = useState(false);
   return (
     <li className="flex gap-3 py-3">
@@ -76,7 +76,7 @@ function Row({ b, on, put, words }: { b: Group["blocks"][number]; on: boolean; p
         <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="block w-full text-left"><span className="block text-[15px] leading-snug font-medium">{b.label}{b.title && <span className="font-normal text-black/60 dark:text-white/60"> · {b.title}</span>}</span><span className={cn("mt-1 text-[15px] leading-relaxed text-black/65 dark:text-white/65", open ? "block" : "line-clamp-3")}>{b.text}</span></button>
         {!!b.swatch?.length && <span aria-hidden className="mt-2 flex gap-1.5">{b.swatch.map((c) => <span key={c} className="h-5 w-5 rounded-full ring-1 ring-black/10 dark:ring-white/20" style={{ background: c }} />)}</span>}
       </div>
-      <button type="button" onClick={put} aria-label={`${on ? words.done : words.put}: ${b.label}`} title={on ? words.done : words.put} className={cn("mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border", on ? "border-[#B08D57] bg-[#B08D57]/15 text-[#8A6A33] dark:text-[#e6c98c]" : "border-black/15 hover:border-[#B08D57] dark:border-white/20")}><Icon name={on ? "check" : "plus"} className="h-5 w-5" /></button>
+      {put && <button type="button" onClick={put} aria-label={`${on ? words.done : words.put}: ${b.label}`} title={on ? words.done : words.put} className={cn("mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border", on ? "border-[#B08D57] bg-[#B08D57]/15 text-[#8A6A33] dark:text-[#e6c98c]" : "border-black/15 hover:border-[#B08D57] dark:border-white/20")}><Icon name={on ? "check" : "plus"} className="h-5 w-5" /></button>}
     </li>
   );
 }

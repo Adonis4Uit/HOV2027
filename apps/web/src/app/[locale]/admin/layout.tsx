@@ -23,6 +23,8 @@ export default async function AdminLayout({ children, params }: { children: Reac
   const { user, profile, role, d, lang } = await getAdmin();
   if (!user) return redirect({ href: "/login?next=/admin", locale });
   if (role === "customer") return redirect({ href: "/account", locale });
+  // The administration is only for administrators (N90): everybody else of the team has a panel of her own.
+  if (role !== "admin") return redirect({ href: "/desk", locale });
   const st = await getSettings();
   const { sections, names, off, bound, isSuper, shared, mine, favs, phrases } = await getAdminNav();
   // The AI helper exists only with the AI total, the AI in the dashboard and its own switch on.

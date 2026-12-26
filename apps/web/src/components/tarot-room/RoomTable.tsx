@@ -25,9 +25,9 @@ export function Cloth() {
 }
 
 /** Stir the cards with your hand: they move away from the finger and spin. Sometimes one jumps out by itself (`onJump`). */
-function Wash({ back, ratio, sound, onDone, onJump }: { back?: string | null; ratio: number; sound: boolean; onDone: () => void; onJump?: () => void }) {
+export function Wash({ back, ratio, sound, onDone, onJump, tell, hand, title, text }: { /** Live table: where my hand passes (0–1), and the hand of the other person moving my cards. */ tell?: (x: number, y: number) => void; hand?: React.RefObject<((x: number, y: number) => void) | null>; title?: string; text?: string; back?: string | null; ratio: number; sound: boolean; onDone: () => void; onJump?: () => void }) {
   const t = useTranslations("TarotRoom"), box = useRef<HTMLDivElement>(null), els = useRef<(HTMLSpanElement | null)[]>([]), [moved, setMoved] = useState(0), N = 26, jump = useRef(onJump);
-  useEffect(() => { jump.current = onJump; }, [onJump]);
+  const say = useRef(tell); useEffect(() => { jump.current = onJump; say.current = tell; }, [onJump, tell]);
   useEffect(() => {
     const el = box.current!; let W = el.clientWidth, H = el.clientHeight, raf = 0, last = 0;
     const still = calm(), cw = Math.min(110, W / 4.4), ch = cw / ratio;
@@ -38,6 +38,8 @@ function Wash({ back, ratio, sound, onDone, onJump }: { back?: string | null; ra
     let lx = 0, ly = 0, has = false, travel = 0; const at = 900 + Math.random() * 700;
     const move = (e: PointerEvent) => { const b = el.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; if (has) { const dx = Math.max(-40, Math.min(40, x - lx)), dy = Math.max(-40, Math.min(40, y - ly)); push(x, y, dx, dy); travel += Math.hypot(dx, dy); if (travel - last > 160) { last = travel; rustle(sound); setMoved(Math.min(100, Math.round(travel / 26))); if (travel > at && jump.current) { jump.current(); jump.current = undefined; } } } lx = x; ly = y; has = true; };
     const out = () => { has = false; };
+    let hx = -1, hy = -1; if (hand) hand.current = (x, y) => { const px = x * W, py = y * H; if (hx >= 0) push(px, py, Math.max(-40, Math.min(40, px - hx)), Math.max(-40, Math.min(40, py - hy))); hx = px; hy = py; };
+    const show = (e: PointerEvent) => { const b = el.getBoundingClientRect(); say.current?.((e.clientX - b.left) / W, (e.clientY - b.top) / H); }; el.addEventListener("pointermove", show);
     const tick = (now: number) => {
       const cx = W / 2, cy = H / 2;
       for (const k of c) {
@@ -51,22 +53,22 @@ function Wash({ back, ratio, sound, onDone, onJump }: { back?: string | null; ra
     put(); if (!still) raf = requestAnimationFrame(tick);
     const ro = new ResizeObserver(() => { W = el.clientWidth; H = el.clientHeight; }); ro.observe(el);
     el.addEventListener("pointermove", move); el.addEventListener("pointerleave", out); el.addEventListener("pointerup", out);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", out); el.removeEventListener("pointerup", out); };
-  }, [ratio, sound]);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); if (hand) hand.current = null; el.removeEventListener("pointermove", show); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", out); el.removeEventListener("pointerup", out); };
+  }, [ratio, sound, hand]);
   return (
     <>
       <div ref={box} className="absolute inset-0 touch-none cursor-grab active:cursor-grabbing">
         {Array.from({ length: N }, (_, i) => <span key={i} ref={(e) => { els.current[i] = e; }} className="absolute top-0 left-0 will-change-transform"><CardBack src={back} /></span>)}
       </div>
-      <Bar title={t("shuffle")} text={t("shuffleText")}>
-        <button type="button" onClick={onDone} className={ROOM_BTN}>{t(moved > 25 ? "enough" : "gather")}</button>
+      <Bar title={title ?? t("shuffle")} text={text ?? (title ? undefined : t("shuffleText"))}>
+        {!title && <button type="button" onClick={onDone} className={ROOM_BTN}>{t(moved > 25 ? "enough" : "gather")}</button>}
       </Bar>
     </>
   );
 }
 
 /** One deck, three piles: the pile you touch goes on top. */
-function Cut({ back, ratio, sound, onDone }: { back?: string | null; ratio: number; sound: boolean; onDone: (pile: 0 | 1 | 2) => void }) {
+export function Cut({ back, ratio, sound, onDone }: { back?: string | null; ratio: number; sound: boolean; onDone: (pile: 0 | 1 | 2) => void }) {
   const t = useTranslations("TarotRoom"), [open, setOpen] = useState(false), [pick, setPick] = useState<number | null>(null);
   useEffect(() => { if (pick === null) return; const id = setTimeout(() => onDone(pick as 0 | 1 | 2), calm() ? 200 : 1150); return () => clearTimeout(id); }, [pick, onDone]);
   return (

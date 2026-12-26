@@ -24,7 +24,7 @@ export default async function AdminOrders({ params, searchParams }: { params: Pr
   return (
     <>
       <PageHead title={d.orders.title} lead={d.orders.lead} />
-      {(role === "admin" || role === "shop_manager") && <AccountingCsv eurRate={(await getSettings()).fx.eur_pln} />}
+      {/admin|shop_manager/.test(role) && <AccountingCsv eurRate={(await getSettings()).fx.eur_pln} />}
       <div className="rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
         <div className="flex flex-col gap-3 border-b border-black/5 p-4 md:flex-row md:items-center md:justify-between dark:border-white/10">
           <div className="flex flex-wrap gap-1">

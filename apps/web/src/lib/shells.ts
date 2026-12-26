@@ -5,9 +5,9 @@ import { leaveAdmin } from "./admin-back";
  * could leave the old page in the document (seen on 21/12: the tarot page above the dashboard), so every move between two
  * shells is a real page load.
  */
-export const shellOf = (path: string): "admin" | "app" | "site" => {
+export const shellOf = (path: string): "admin" | "desk" | "app" | "site" => {
   const p = path.replace(/^\/(pl|en|it)(?=\/|$)/, "") || "/";
-  return /^\/(admin|aistudio)(\/|$)/.test(p) ? "admin" : /^\/hovapp(\/|$)/.test(p) ? "app" : "site";
+  return /^\/(admin|aistudio)(\/|$)/.test(p) ? "admin" : /^\/desk(\/|$)/.test(p) ? "desk" : /^\/hovapp(\/|$)/.test(p) ? "app" : "site";
 };
 
 /** Catches links that cross two shells (capture phase, before the router) and loads the page for real. */

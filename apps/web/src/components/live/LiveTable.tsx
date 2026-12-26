@@ -1,0 +1,198 @@
+"use client";
+import dynamic from "next/dynamic";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { Icon } from "@/components/icons/Icon";
+import { CardBack } from "@/components/matrix/CardBack";
+import { StaffFace } from "@/components/team/Staff";
+import { SpreadMap, type Drawn, type Reading, ROOM_BTN, ROOM_GHOST, chance, rustle } from "@/components/tarot-room/kit";
+import { useFaces } from "@/components/tarot-room/RoomExtras";
+import { Board, Cloth, Cut, Wash } from "@/components/tarot-room/RoomTable";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+import { kept, type LiveLine, type LiveView, twoSpread, useLive } from "@/lib/live";
+import { canTalk, useVoice } from "@/lib/live-voice";
+import { titlesOf } from "@/lib/staff";
+import type { Spread } from "@/lib/spreads";
+import { pickLang } from "@/lib/tarot";
+import { track } from "@/lib/track";
+import type { TableSpread } from "@/components/admin/AstroTable";
+
+export type LiveDeck = { slug: string; name: string; back: string | null; ratio: number; contain: boolean; full: boolean };
+const DeskTools = dynamic(() => import("./DeskTools").then((m) => m.DeskTools), { ssr: false });
+const field = "w-full rounded-[18px] border border-white/25 bg-black/25 px-4 py-3 text-[17px] leading-relaxed outline-none placeholder:text-white/50 focus:border-[#C9A46A]";
+
+/** The table seen by whoever sits at it. `tools`: only in the astrologer's panel (meanings, the person, a draft). */
+export function LiveTable({ code, spreads, decks, leave, tools, app, name }: { code: string; spreads: Spread[]; decks: LiveDeck[]; leave: string; app?: boolean; name?: string; tools?: { spreads: TableSpread[]; cards: string[]; ai: boolean } }) {
+  const t = useTranslations("LiveTable"), { user, profile, loading } = useAuth(), [mine, setMine] = useState(name ?? ""), [sits, setSits] = useState(false), first = (profile?.full_name ?? "").trim().split(/\s+/)[0] ?? "", [on, setOn] = useState(false), ask = on && !loading && !user && !kept(code) && !sits, live = useLive(code, user ? first || name : mine.trim() || undefined, on && !loading && !ask && (!user || !!profile)), { v, gone, act, send } = live;
+  useEffect(() => { setOn(true); const r = document.documentElement, old = r.style.overflow; r.style.overflow = "hidden"; return () => { r.style.overflow = old; }; }, []);
+  if (!on) return null;
+  return createPortal(
+    <div className="hov-room fixed inset-0 z-[96] flex h-dvh flex-col bg-[#170b14] text-[#F3E9DD] [color-scheme:dark]" role="dialog" aria-modal aria-label={t("title")}>
+      <Cloth />
+      {v ? <Table {...{ v, act, send, live, spreads, decks, leave, tools, app }} /> : (
+        <div className="relative z-10 grid flex-1 place-items-center px-6 text-center">
+          {ask ? <form onSubmit={(e) => { e.preventDefault(); setSits(true); }} className="w-full max-w-sm"><h1 className="font-display text-[clamp(2rem,7vw,3rem)] leading-tight text-balance">{t("hello")}</h1><p className="mt-3 text-[17px] leading-relaxed text-white/80">{t("helloT")}</p><label className="mt-6 block text-left text-[16.5px]">{t("two.me")}<input value={mine} maxLength={40} autoComplete="given-name" onChange={(e) => setMine(e.target.value)} className={cn(field, "mt-2 min-h-13")} /></label><button className={cn(ROOM_BTN, "mt-5 w-full")}>{t("sit")}</button></form> : gone ? <div className="max-w-md"><h1 className="font-display text-[clamp(2rem,7vw,3rem)] leading-tight text-balance">{t(`gone.${gone}`)}</h1><p className="mt-3 text-[17px] leading-relaxed text-white/80">{t(`gone.${gone}T`)}</p><div className="mt-7 flex flex-wrap justify-center gap-3">{gone === "net" && <button type="button" onClick={() => void live.join()} className={ROOM_BTN}>{t("retry")}</button>}<Link href={leave} className={ROOM_GHOST}>{t("leave")}</Link></div></div> : <p role="status" className="animate-pulse text-[18px]">{t("coming")}</p>}
+        </div>
+      )}
+    </div>, document.body);
+}
+
+type P = { v: LiveView; act: ReturnType<typeof useLive>["act"]; send: ReturnType<typeof useLive>["send"]; live: ReturnType<typeof useLive>; spreads: Spread[]; decks: LiveDeck[]; leave: string; app?: boolean; tools?: { spreads: TableSpread[]; cards: string[]; ai: boolean } };
+function Table({ v, act, send, live, spreads, decks, leave, tools, app }: P) {
+  const t = useTranslations("LiveTable"), tr = useTranslations("TarotRoom"), lang = pickLang(useLocale()), S = v.state, two = v.kind === "two", mine = v.side, over = v.status === "done" || v.status === "closed";
+  const names = { host: S.names?.host || t("host"), guest: S.names?.guest || t("guest") }, deck = decks.find((d) => d.slug === S.deck) ?? decks[0]!, faces = useFaces("classic", deck.slug);
+  const spread = useMemo(() => (two ? twoSpread(mine, { feel: t("two.feel"), bring: t("two.bring"), need: t("two.need"), both: t("two.both"), hint: t("two.bothT") }, names) : spreads.find((x) => x.id === S.spread && x.pos.length === S.n) ?? spreads.find((x) => x.pos.length === S.n) ?? spreads[0]!), [two, mine, S.spread, S.n, spreads, names.host, names.guest, t]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cards = S.cards, at = (p: number) => cards.find((c) => c.p === p), drawn = spread.pos.map((_, p) => { const c = at(p); return c ? { n: c.c, rev: c.r } : undefined; }) as Drawn[], open = spread.pos.map((_, p) => !!at(p)?.up);
+  const ready = two || !!S.ready, all = cards.length === spread.pos.length, up = all && open.every(Boolean);
+  // Whose turn: in two, each has a row and the last card belongs to both.
+  const row = mine === "guest" ? [3, 4, 5] : [0, 1, 2], next = mine === "reader" || over ? undefined : two ? (row.find((p) => !at(p)) ?? (cards.length >= 6 && !at(6) ? 6 : undefined)) : spread.pos.findIndex((_, p) => !at(p)) >= 0 ? spread.pos.findIndex((_, p) => !at(p)) : undefined;
+  const [stage, setStage] = useState<"shuffle" | "cut" | "go">("shuffle"), step = mine === "reader" ? (cards.length ? "table" : ready ? (live.step || "shuffle") : "wait") : !ready ? "setup" : !cards.some((c) => c.by === mine) && stage !== "go" && !over ? stage : next !== undefined ? "draw" : "table";
+  const go = (s: "shuffle" | "cut" | "go") => { setStage(s); send({ k: "step", s }); };
+  const [from, setFrom] = useState<Record<number, { x: number; y: number }>>({}), [busy, setBusy] = useState(false), [pick, setPick] = useState<number | null>(null), [err, setErr] = useState(false);
+  const take = async (el: HTMLElement) => { if (next === undefined || busy) return; const b = el.getBoundingClientRect(); rustle(true, 0.12); setFrom((f) => ({ ...f, [next]: { x: b.left + b.width / 2, y: b.top + b.height / 2 } })); setBusy(true); setErr(!!(await act("pick", { p: next }))); setBusy(false); };
+  const canTurn = (p: number) => !!at(p) && !at(p)!.up && !over && mine !== "reader" && (all || two) && (!two || at(p)!.by === mine || p === 6);
+  const touch = (p: number) => { if (canTurn(p)) { rustle(true, 0.14); void act("turn", { p }); } setPick(p); };
+  const turnAll = () => spread.pos.forEach((_, p) => { if (canTurn(p)) setTimeout(() => { rustle(true, 0.1, 0.03); void act("turn", { p }); }, p * 320); });
+  // The words of the cards: for two people under the table; for the person who reads, in her tools.
+  const [reads, setReads] = useState<Reading | null>(null), [pair, setPair] = useState<(string | undefined)[]>([]), wantRead = all && (mine === "reader" || two), sign = cards.map((c) => `${c.p}.${c.c}.${c.r}`).join();
+  useEffect(() => {
+    if (!wantRead) return; let off = false;
+    const ask = (id: string, c: Drawn[]) => fetch("/api/tarot-read", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ room: "classic", spread: id, topic: two ? "love" : (S.topic ?? "general"), deck: deck.slug, lang: mine === "reader" ? v.lang : lang, q: S.q ?? "", cards: c }) }).then((r) => (r.ok ? (r.json() as Promise<Reading>) : null)).catch(() => null);
+    if (two) void Promise.all([ask("mbs", drawn.slice(0, 3)), ask("mbs", drawn.slice(3, 6)), ask("one", drawn.slice(6, 7))]).then((x) => { if (!off) setPair(x.flatMap((r) => r?.cards.map((c) => c.text) ?? [])); });
+    else void ask(spread.id, drawn).then((x) => { if (!off) setReads(x); });
+    return () => { off = true; };
+  }, [wantRead, sign, deck.slug, lang]); // eslint-disable-line react-hooks/exhaustive-deps
+  const voice = useVoice(mine === "reader" || (two && mine === "host"), send, live.ear), other = mine === "reader" ? names.host : two ? (mine === "host" ? names.guest : names.host) : v.reader?.name || t("reader");
+  const sat = two ? v.guest_in || mine === "guest" : mine === "reader" || !!v.reader, full = step === "shuffle" || step === "cut" || step === "draw", mirror = mine === "reader" && step === "shuffle" && ready, faceOf = (p: number) => faces.find((f) => f.n === at(p)?.c);
+  const area = cn("absolute inset-x-3 top-2 sm:inset-x-8", step === "draw" ? "bottom-[min(46%,350px)]" : "bottom-3");
+  const words = !full && !(step === "setup"), [show, setShow] = useState(true), chosen = pick !== null && at(pick)?.up ? pick : null;
+  const linesRef = useRef<HTMLDivElement>(null); useEffect(() => { linesRef.current?.scrollTo({ top: linesRef.current.scrollHeight, behavior: "smooth" }); }, [v.lines.length]);
+  return (
+    <>
+      <header className="relative z-20 flex shrink-0 items-center gap-3 px-3 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2 sm:px-6">
+        {mine !== "reader" && v.reader ? <StaffFace c={v.reader} className="h-11 w-11" /> : null}
+        <div className="min-w-0 flex-1"><p className="truncate font-display text-[1.25rem] leading-tight sm:text-[1.4rem]">{sat ? other : t("title")}</p><p className="flex items-center gap-2 text-[14.5px] leading-tight text-white/75"><span aria-hidden className={cn("h-2.5 w-2.5 shrink-0 rounded-full", live.here ? "bg-[#6FCF97]" : "bg-white/35")} /><span className="truncate" aria-live="polite">{over ? t(v.status === "done" ? "ended" : "shut") : live.writing ? t("writing") : live.here ? t("here") : sat ? t("away") : t(two ? "waitTwo" : "waitReader")}</span></p></div>
+        {!over && sat && canTalk() && <Voice {...voice} other={other} />}
+        <Leave v={v} act={act} href={leave} />
+      </header>
+      <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col", (words || mine === "reader") && "lg:grid", mine === "reader" ? "lg:grid-cols-[minmax(0,1fr)_minmax(420px,34rem)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(340px,27rem)]")}>
+        <div className={cn("relative min-h-0 select-none", words || (mine === "reader" && !mirror) ? "h-[44dvh] shrink-0 lg:h-auto" : "flex-1", mirror && "h-[44dvh] flex-none lg:h-auto")}>
+          {step === "setup" ? <Setup {...{ v, spreads, decks, act }} />
+            : step === "shuffle" ? <Wash key={mirror ? "far" : "own"} back={deck.back} ratio={deck.ratio} sound={!mirror} tell={mirror ? undefined : teller(send)} hand={mirror ? live.hand : undefined} title={mirror ? t("shuffles", { n: other }) : undefined} onDone={() => { rustle(true, 0.3, 0.07); go("cut"); }} />
+            : step === "cut" && mine !== "reader" ? <Cut back={deck.back} ratio={deck.ratio} sound onDone={() => go("go")} />
+            : <div className={area}><Board spread={spread} drawn={drawn} from={spread.pos.map((_, p) => from[p] ?? null)} open={open} reading={null} faces={faces} back={deck.back} ratio={deck.ratio} contain={deck.contain} ties={up ? (reads?.ties ?? undefined) : undefined} onTurn={undefined} active={chosen} max={step === "draw" ? 120 : 170} className="h-full w-full" /></div>}
+          {/* The cards can be touched here, above the board: turning is decided by the database. */}
+          {step !== "setup" && step !== "shuffle" && !(step === "cut" && mine !== "reader") && <Hits spread={spread} ratio={deck.ratio} max={step === "draw" ? 120 : 170} has={(p) => !!at(p)} onHit={touch} label={(p) => (at(p)?.up ? `${spread.pos[p]!.name[lang]}: ${faceOf(p)?.name ?? ""}` : tr("turnOne", { p: spread.pos[p]!.name[lang] }))} className={area} />}
+          {step === "draw" && next !== undefined && <Fan n={(S.pool === "22" ? 22 : S.pool === "56" ? 56 : 78) - cards.length} back={deck.back} ratio={deck.ratio} busy={busy} onTake={(el) => void take(el)} title={next === 6 && two ? t("two.last") : tr("drawFor", { p: spread.pos[next]!.name[lang] })} text={err ? t("bad") : next === 6 && two ? t("two.lastT") : two ? "" : spread.pos[next]!.hint[lang]} choose={tr("chooseForMe")} />}
+        </div>
+        {mine === "reader" && tools ? <DeskTools {...{ v, act, send, spread, faces, reads, tools }} pick={chosen} setPick={setPick} client={names.host} /> : words && (
+          <section className="flex min-h-0 flex-1 flex-col border-white/15 max-lg:border-t lg:border-l lg:bg-black/20">
+            {two && !v.guest_in && mine === "host" && !over && <Invite code={v.code} app={app} />}
+            <div ref={linesRef} className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
+              {S.q && <p className="border-l-2 border-[#C9A46A] pl-4 font-display text-[1.35rem] leading-snug">{S.q}</p>}
+              {all && !up && mine !== "reader" && !over && <div><p className="text-[17px] leading-relaxed">{t("turnNow")}</p><button type="button" onClick={turnAll} className={cn(ROOM_BTN, "mt-3")}>{tr("turnAll")}</button></div>}
+              {two && all && spread.pos.map((p, i) => i).filter((i) => open[i]).sort((a, b) => Number(b === 6) - Number(a === 6)).map((i) => <div key={i} className={cn("scroll-mt-4", chosen === i && "text-[#F6DFA6]")}><p className="text-[15px] text-[#E3C98F]">{i === 6 ? t("two.both") : `${i < 3 ? names.host : names.guest}, ${spread.pos[i]!.name[lang].toLowerCase()}`}</p><p className="font-display text-[1.4rem] leading-tight">{faceOf(i)?.name}{at(i)?.r ? `, ${tr("reversed")}` : ""}</p><p className="mt-1.5 text-[16.5px] leading-relaxed text-white/85">{pair[i] ?? tr("wait")}</p></div>)}
+              {!two && !v.lines.length && !over && <p className="text-[17px] leading-relaxed text-white/80">{t(v.reader ? "soon" : "soonNo")}</p>}
+              {chosen !== null && !two && <p className="font-display text-[1.35rem] leading-tight text-[#F6DFA6]">{spread.pos[chosen]!.name[lang]}: {faceOf(chosen)?.name}{at(chosen)?.r ? `, ${tr("reversed")}` : ""}</p>}
+              <Lines v={v} act={act} title={(l) => (l.card !== null && at(l.card) ? `${spread.pos[l.card]?.name[lang]}: ${faceOf(l.card)?.name ?? ""}` : "")} who={(l) => (l.side === mine ? t("me") : l.side === "reader" ? v.reader?.name || t("reader") : names[l.side as "host"])} />
+              {over && <End v={v} app={app} />}
+            </div>
+            {!over && <Say act={act} send={send} open={show} setOpen={setShow} />}
+          </section>
+        )}
+      </div>
+    </>
+  );
+}
+/** My hand on the cards, sent a few times a second. */
+const teller = (send: P["send"]) => { let last = 0; return (x: number, y: number) => { const n = Date.now(); if (n - last > 70) { last = n; send({ k: "hand", x: Math.round(x * 1000) / 1000, y: Math.round(y * 1000) / 1000 }); } }; };
+
+/** Transparent buttons over the cards of the board, with the same geometry. */
+function Hits({ spread, ratio, max, has, onHit, label, className }: { spread: Spread; ratio: number; max: number; has: (p: number) => boolean; onHit: (p: number) => void; label: (p: number) => string; className?: string }) {
+  const box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 0, h: 0 });
+  useEffect(() => { const el = box.current!, f = () => setSize({ w: el.clientWidth, h: el.clientHeight }); f(); const ro = new ResizeObserver(f); ro.observe(el); return () => ro.disconnect(); }, []);
+  const [geo, setGeo] = useState<{ cw: number; ch: number; spots: { left: number; top: number; r: number }[] } | null>(null);
+  useEffect(() => { if (size.w) void import("@/components/tarot-room/kit").then((m) => setGeo(m.layout(spread.pos, size.w, size.h, ratio, max))); }, [size, spread, ratio, max]);
+  return <div ref={box} className={cn("z-10", className)}>{geo?.spots.map((s, p) => has(p) && <button key={p} type="button" aria-label={label(p)} onClick={() => onHit(p)} className="absolute rounded-[9px] focus-visible:ring-2 focus-visible:ring-[#F0D9A4]" style={{ left: s.left, top: s.top, width: geo.cw, height: geo.ch, transform: s.r ? `rotate(${s.r}deg)` : undefined, zIndex: s.r ? 3 : 1 }} />)}</div>;
+}
+
+function Fan({ n, back, ratio, busy, onTake, title, text, choose }: { n: number; back: string | null; ratio: number; busy: boolean; onTake: (el: HTMLElement) => void; title: string; text: string; choose: string }) {
+  const tr = useTranslations("TarotRoom"), box = useRef<HTMLDivElement>(null), [fw, setFw] = useState(0);
+  useEffect(() => { const el = box.current!, f = () => setFw(el.clientWidth); f(); const ro = new ResizeObserver(f); ro.observe(el); const id = requestAnimationFrame(() => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2; }); return () => { ro.disconnect(); cancelAnimationFrame(id); }; }, []);
+  const cw = Math.min(104, Math.max(66, fw * 0.17)), sx = Math.max(fw < 760 ? 27 : 12, n > 1 ? (Math.min(fw, 1240) - cw - 48) / (n - 1) : 0), W = sx * (n - 1) + cw + 48;
+  return (
+    <div className="absolute inset-x-0 bottom-0 z-20 pb-[env(safe-area-inset-bottom)]">
+      <div className="px-5 text-center" aria-live="polite"><p className="font-display text-[clamp(1.35rem,4vw,1.9rem)] leading-tight">{title}</p>{text && <p className="mt-1 text-[16px] text-white/75">{text}</p>}</div>
+      <div ref={box} data-no-hint className="hov-noscrollbar overflow-x-auto overflow-y-hidden overscroll-x-contain"><div className="relative mx-auto" style={{ width: W, height: cw / ratio + 54 }}>
+        {Array.from({ length: n }, (_, i) => { const u = n > 1 ? (i / (n - 1)) * 2 - 1 : 0; return <button key={i} type="button" disabled={busy} aria-label={tr("take", { n: i + 1 })} onClick={(e) => onTake(e.currentTarget)} className="hov-room-fan absolute top-6 origin-[50%_180%] transition-[translate] duration-300 hover:-translate-y-5 focus-visible:-translate-y-5" style={{ left: 24 + i * sx, width: cw, aspectRatio: ratio, rotate: `${(u * 5).toFixed(2)}deg`, marginTop: Math.round(u * u * 22), zIndex: i }}><CardBack src={back} /></button>; })}
+      </div></div>
+      <div className="flex justify-center pb-4"><button type="button" disabled={busy} onClick={() => { const l = box.current!.querySelectorAll("button"); onTake(l[chance(l.length)] as HTMLElement); }} className={ROOM_GHOST}>{choose}</button></div>
+    </div>
+  );
+}
+
+/** Before shuffling: the question and the spread (the client, or the team for her). */
+function Setup({ v, spreads, decks, act }: { v: LiveView; spreads: Spread[]; decks: LiveDeck[]; act: P["act"] }) {
+  const t = useTranslations("LiveTable"), tr = useTranslations("TarotRoom"), lang = pickLang(useLocale()), [q, setQ] = useState(v.state.q ?? ""), [id, setId] = useState(spreads.some((x) => x.id === v.state.spread) ? v.state.spread! : spreads.find((x) => x.pos.length === 3)?.id ?? spreads[0]!.id), [deck, setDeck] = useState(v.state.deck ?? decks[0]!.slug), [rev, setRev] = useState(true), [busy, setBusy] = useState(false), s = spreads.find((x) => x.id === id)!, d = decks.find((x) => x.slug === deck) ?? decks[0]!;
+  const go = async () => { setBusy(true); const e = await act("set", { q: q.trim(), spread: s.id, n: s.pos.length, deck: d.slug, pool: d.full ? "78" : "22", topic: s.topic ?? "general", rev, ready: true }); if (e) setBusy(false); };
+  return (
+    <div className="absolute inset-0 overflow-y-auto overscroll-contain"><div className="mx-auto max-w-3xl px-5 pt-6 pb-16 sm:px-8">
+      <h1 className="font-display text-[clamp(2.1rem,7vw,3.4rem)] leading-none text-balance">{t("setup")}</h1>
+      <label className="mt-8 block text-[17px]">{t("q")}<textarea rows={3} maxLength={400} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("qPh")} className={cn(field, "mt-2 resize-none")} /></label>
+      <fieldset className="mt-8"><legend className="text-[17px]">{tr("spread")}</legend><ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">{spreads.map((x) => <li key={x.id}><button type="button" aria-pressed={x.id === id} onClick={() => setId(x.id)} className={cn("flex h-full w-full flex-col items-start gap-3 rounded-[18px] border p-4 text-left", x.id === id ? "border-[#C9A46A] bg-[#C9A46A]/15" : "border-white/20 hover:border-white/50")}><SpreadMap pos={x.pos} on={x.id === id} className="h-12 w-auto max-w-full" /><span className="text-[16px] leading-tight">{x.name[lang]}</span></button></li>)}</ul></fieldset>
+      {decks.length > 1 && <fieldset className="mt-8"><legend className="text-[17px]">{tr("deck")}</legend><div className="mt-3 flex flex-wrap gap-2.5">{decks.map((x) => <button key={x.slug} type="button" aria-pressed={x.slug === deck} onClick={() => setDeck(x.slug)} className={cn("min-h-11 rounded-full border px-5 text-[16px]", x.slug === deck ? "border-[#C9A46A] bg-[#C9A46A] text-[#1A0A14]" : "border-white/25")}>{x.name}</button>)}</div></fieldset>}
+      <label className="mt-7 flex min-h-12 cursor-pointer items-center gap-3 text-[16.5px]"><input type="checkbox" checked={rev} onChange={(e) => setRev(e.target.checked)} className="h-5 w-5 accent-[#C9A46A]" />{tr("withReversed")}</label>
+      <button type="button" disabled={busy} onClick={() => void go()} className={cn(ROOM_BTN, "mt-6")}>{t("begin")}</button>
+    </div></div>
+  );
+}
+
+function Lines({ v, act, title, who }: { v: LiveView; act: P["act"]; title: (l: LiveLine) => string; who: (l: LiveLine) => string }) {
+  const t = useTranslations("LiveTable"), [ed, setEd] = useState<{ id: number; body: string } | null>(null);
+  return <>{v.lines.map((l) => <article key={l.id} className="hov-rise"><p className="text-[15px] text-[#E3C98F]">{who(l)}{title(l) && <> · {title(l)}</>}{l.edited && <span className="text-white/55"> · {t("edited")}</span>}</p>
+    {ed?.id === l.id ? <div className="mt-2"><textarea autoFocus rows={4} maxLength={4000} value={ed.body} onChange={(e) => setEd({ id: l.id, body: e.target.value })} className={field} /><div className="mt-2 flex gap-2"><button type="button" onClick={() => { void act("edit", { id: l.id, body: ed.body }); setEd(null); }} className={ROOM_GHOST}>{t("save")}</button><button type="button" onClick={() => setEd(null)} className="min-h-12 px-4 text-[16px]">{t("cancel")}</button></div></div>
+      : <p className="mt-1 text-[17px] leading-relaxed whitespace-pre-line">{l.body}{l.side === v.side && v.status === "open" && <button type="button" onClick={() => setEd({ id: l.id, body: l.body })} aria-label={t("edit")} className="ml-2 inline-grid h-9 w-9 place-items-center rounded-full align-middle text-white/60 hover:bg-white/10 hover:text-white"><Icon name="edit" className="h-4 w-4" /></button>}</p>}</article>)}</>;
+}
+
+/** A line to the other person. */
+export function Say({ act, send, open, setOpen }: { act: P["act"]; send: P["send"]; open: boolean; setOpen: (v: boolean) => void }) {
+  const t = useTranslations("LiveTable"), [b, setB] = useState(""), [busy, setBusy] = useState(false), told = useRef(0);
+  const go = async () => { if (!b.trim() || busy) return; setBusy(true); if (!(await act("line", { body: b.trim() }))) setB(""); setBusy(false); };
+  if (!open) return <button type="button" onClick={() => setOpen(true)} className="min-h-12 shrink-0 text-[16px]">{t("say")}</button>;
+  return <div className="flex shrink-0 items-end gap-2 border-t border-white/15 px-4 pt-3 pb-[calc(0.8rem+env(safe-area-inset-bottom))]"><label className="min-w-0 flex-1"><span className="sr-only">{t("say")}</span><textarea rows={1} maxLength={2000} value={b} placeholder={t("say")} onChange={(e) => { setB(e.target.value); if (Date.now() - told.current > 2500) { told.current = Date.now(); send({ k: "typing" }); } }} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void go(); } }} className={cn(field, "block max-h-36 resize-none [field-sizing:content]")} /></label><button type="button" disabled={busy || !b.trim()} onClick={() => void go()} aria-label={t("send")} className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#C9A46A] text-[#1A0A14] disabled:opacity-45"><Icon name="arrow" className="h-5 w-5" /></button></div>;
+}
+
+function Voice({ s, mute, start, stop, hush, other }: ReturnType<typeof useVoice> & { other: string }) {
+  const t = useTranslations("LiveTable"), [box, setBox] = useState(false), live = s === "on" || s === "link" || s === "wait";
+  useEffect(() => { if (s === "asked") setBox(true); if (s !== "on") return; const id = setTimeout(() => setBox(false), 1600); return () => clearTimeout(id); }, [s]);
+  const me = useRef<HTMLDivElement>(null); useEffect(() => { if (!box) return; const f = (e: PointerEvent) => { if (!me.current?.contains(e.target as Node)) setBox(false); }; document.addEventListener("pointerdown", f); return () => document.removeEventListener("pointerdown", f); }, [box]);
+  const mic = <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" />{mute && <path d="M4 4l16 16" />}</svg>;
+  return (
+    <div ref={me} className="relative">
+      <button type="button" aria-expanded={box} onClick={() => setBox(!box)} className={cn("flex h-12 items-center gap-2 rounded-full px-3.5 text-[15.5px]", s === "on" ? "bg-[#6FCF97] text-[#0d2416]" : s === "asked" ? "bg-[#C9A46A] text-[#1A0A14]" : "hover:bg-white/10")}>{mic}<span className="max-sm:sr-only">{t(s === "on" ? "v.on" : "v.name")}</span></button>
+      {box && <div className="z-30 rounded-[20px] max-sm:fixed max-sm:inset-x-3 max-sm:top-[calc(4.4rem+env(safe-area-inset-top))] sm:absolute sm:top-14 sm:right-0 sm:w-80 bg-[#2a1423] p-5 shadow-2xl ring-1 ring-white/20"><p className="font-display text-[1.3rem] leading-tight">{t(`v.${s}`, { n: other })}</p><p className="mt-2 text-[15.5px] leading-relaxed text-white/80">{t(s === "bad" ? "v.badT" : s === "mic" ? "v.micT" : "v.note")}</p><div className="mt-4 flex flex-wrap gap-2">{live ? <><button type="button" onClick={hush} className={ROOM_GHOST}>{t(mute ? "v.unmute" : "v.mute")}</button><button type="button" onClick={() => { stop(); setBox(false); }} className={ROOM_GHOST}>{t("v.stop")}</button></> : <button type="button" onClick={() => void start()} className={ROOM_BTN}>{t(s === "asked" ? "v.answer" : s === "bad" ? "retry" : "v.start")}</button>}</div></div>}
+    </div>
+  );
+}
+
+function Leave({ v, act, href }: { v: LiveView; act: P["act"]; href: string }) {
+  const t = useTranslations("LiveTable"), [ask, setAsk] = useState(false), over = v.status === "done" || v.status === "closed";
+  if (over || v.side === "reader" || v.side === "guest") return <Link href={href} aria-label={t("leave")} className="grid h-12 w-12 shrink-0 place-items-center rounded-full hover:bg-white/10"><Icon name="close" className="h-5 w-5" /></Link>;
+  return <><button type="button" onClick={() => setAsk(true)} aria-label={t("leave")} className="grid h-12 w-12 shrink-0 place-items-center rounded-full hover:bg-white/10"><Icon name="close" className="h-5 w-5" /></button>
+    {ask && <div className="fixed inset-0 z-40 grid place-items-end bg-black/60 p-4 sm:place-items-center"><div className="w-full max-w-md rounded-[26px] bg-[#2a1423] p-6 ring-1 ring-white/20"><p className="font-display text-[1.6rem] leading-tight">{t("leaveQ")}</p><p className="mt-2 text-[16.5px] leading-relaxed text-white/80">{t(v.kind === "two" ? "leaveTwo" : "leaveT")}</p><div className="mt-5 grid gap-2.5"><Link href={href} className={ROOM_BTN}>{t("leaveKeep")}</Link><button type="button" onClick={() => { void act("end"); setAsk(false); }} className={ROOM_GHOST}>{t("leaveEnd")}</button><button type="button" onClick={() => setAsk(false)} className="min-h-12 text-[16.5px]">{t("stay")}</button></div></div></div>}</>;
+}
+
+function Invite({ code, app }: { code: string; app?: boolean }) {
+  const t = useTranslations("LiveTable"), loc = useLocale(), [done, setDone] = useState(false), [qr, setQr] = useState(""), url = typeof location === "undefined" ? "" : `${location.origin}/${loc}${app ? "/hovapp/live" : "/tarot/live"}/${code}`;
+  useEffect(() => { void import("qrcode-generator").then((m) => { const q = m.default(0, "M"); q.addData(url); q.make(); setQr(q.createSvgTag({ scalable: true, margin: 2 })); }); }, [url]);
+  const share = async () => { try { if (navigator.share) await navigator.share({ title: t("two.name"), text: t("two.invite"), url }); else { await navigator.clipboard.writeText(url); setDone(true); setTimeout(() => setDone(false), 2500); } } catch { /* closed */ } };
+  return <div className="flex shrink-0 items-center gap-4 border-b border-white/15 px-5 py-4 sm:px-7">{qr && <span className="h-24 w-24 shrink-0 overflow-hidden rounded-[12px] bg-white [&>svg]:h-full [&>svg]:w-full" dangerouslySetInnerHTML={{ __html: qr }} />}<div className="min-w-0"><p className="text-[16.5px] leading-snug">{t("two.wait")}</p><button type="button" onClick={() => void share()} className={cn(ROOM_BTN, "mt-3 min-h-11 px-5 text-[16px]")}>{t(done ? "copied" : "two.send")}</button></div></div>;
+}
+
+function End({ v, app }: { v: LiveView; app?: boolean }) {
+  const t = useTranslations("LiveTable"), loc = useLocale(); useEffect(() => { track("live.end"); }, []);
+  return <div className="rounded-[22px] border border-[#C9A46A]/50 bg-[#C9A46A]/10 p-6"><p className="font-display text-[1.6rem] leading-tight">{t(v.reading ? "savedQ" : v.kind === "two" ? "two.end" : v.status === "done" ? "ended" : "shut")}</p><p className="mt-2 text-[16.5px] leading-relaxed text-white/85">{t(v.reading ? "savedT" : v.kind === "two" ? "two.endT" : "shutT")}</p>{v.reading ? <Link href={`/readings/view/${v.reading}`} className={cn(ROOM_BTN, "mt-5")}>{t("openIt")}</Link> : <Link href={app ? "/hovapp/live" : "/tarot/live"} className={cn(ROOM_GHOST, "mt-5")}>{t("again")}</Link>}<span className="sr-only">{titlesOf(v.reader ?? {}, loc).join(", ")}</span></div>;
+}

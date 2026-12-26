@@ -19,7 +19,7 @@ export default async function AdminLetters({ params, searchParams }: { params: P
   setRequestLocale(locale);
   const { supabase, d, allowed, role } = await getAdmin(), s = await getSettings();
   if (!allowed("letters") || s.features.clientGroups === false) return <NoAccess text={d.common.noAccess} />;
-  const canSend = role === "admin" || role === "shop_manager", t = LETTERS_PAGE[lg] ?? LETTERS_PAGE.en;
+  const canSend = /admin|shop_manager/.test(role), t = LETTERS_PAGE[lg] ?? LETTERS_PAGE.en;
   const [{ data: counts }, { data: letters }, { data: pieces }, { data: cfg }, { data: day }, msgs] = await Promise.all([
     supabase.rpc("group_counts" as never),
     supabase.from("house_letters" as never).select("*").order("updated_at", { ascending: false }).limit(60),

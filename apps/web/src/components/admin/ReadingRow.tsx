@@ -1,6 +1,7 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { useNotice, useToast } from "./Toaster";
 import { StatusBadge } from "@/components/account/ui";
@@ -13,6 +14,7 @@ import { printHtml } from "@/lib/print-html";
 import type { Person } from "@/lib/reading-table";
 import type { Lang } from "@/lib/tarot";
 import { cn } from "@/lib/cn";
+import { supabaseBrowser } from "@/lib/supabase/client";
 import { ReportEditor } from "./ReportEditor";
 import { VoiceNote } from "./VoiceNote";
 
@@ -20,6 +22,10 @@ export function ReadingRow({ r, d, table }: { r: { test?: boolean; /** Given by 
   const [note, setNote] = useState(r.note);
   const [body, setBody] = useState(r.body ?? "");
   const [desk, setDesk] = useState(false);
+  // «Write» in the list of deadlines (?write=12): the sheet opens by itself. The first time it opens says who took the reading and when.
+  const ask = useSearchParams().get("write");
+  useEffect(() => { if (ask && new URLSearchParams(location.search).get("write") === String(r.number)) { setDesk(true); const u = new URL(location.href); u.searchParams.delete("write"); history.replaceState(null, "", u); } }, [r.number, ask]);
+  useEffect(() => { if (!desk || r.body) return; const sb = supabaseBrowser(); void sb.auth.getSession().then(({ data }) => { const uid = data.session?.user.id; if (uid) void sb.from("readings").update({ started_at: new Date().toISOString(), taken_by: uid } as never).eq("id", r.id).is("started_at" as never, null).then(() => undefined, () => undefined); }); }, [desk, r.id, r.body]);
   const [open, setOpen] = useState(false), [face, setFace] = useState<"sheet" | "table">("sheet"), [beside, setBeside] = useState(true), [paper, setPaper] = useState(false), put = useRef<((md: string) => void) | null>(null);
   const [msg, setMsg] = useState("");
   const [mailed, setMailed] = useState<string | null>(null);

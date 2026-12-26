@@ -1,5 +1,6 @@
 "use client";
 // Dashboard › a piece: duplicate it, print its label with the QR code, print its sheet (ideas 56, 57 and 13, 23/12).
+import { hereAdmin } from "@/lib/desks";
 import { useLocale } from "next-intl";
 import { useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
@@ -17,7 +18,7 @@ export function PieceTools({ piece, signNames }: { piece: ProductInput; signName
     // A draft of its own: no sale, no code of the velvet room, an address nobody has.
     const r = await saveProduct({ ...piece, id: undefined, slug: `${slug.slice(0, 60)}-${Math.random().toString(36).slice(2, 6)}`, title, status: "draft", sale_price: null, sale_price_eur: null, sale_ends_at: null, sale_starts_at: null, sale_label: null, velvet: false, velvet_code: null, velvet_signs: [], velvet_until: null });
     if (!r.ok) return toast(r.error, "error");
-    toast(t.copied); if (r.id) router.push(`/admin/products/${r.id}`);
+    toast(t.copied); if (r.id) router.push(hereAdmin(`/admin/products/${r.id}`));
   });
   return (
     <Card title={t.title}>

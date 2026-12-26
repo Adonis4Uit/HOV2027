@@ -1,4 +1,5 @@
 "use client";
+import { useClosed } from "@/components/ui/EmergencyNote";
 import Image from "next/image";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -67,7 +68,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
     });
     return () => cancelAnimationFrame(id);
   }, [done]);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(""), closed = useClosed("pay");
   const [pending, start] = useTransition();
   const panel = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLDivElement>(null);
@@ -160,7 +161,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
         r = { ok: false, error: "generic" };
       }
       if (r.ok) setDone({ id: r.id, number: r.number });
-      else setError(r.error === "email" ? to("errEmail") : t("error"));
+      else setError(r.error === "email" ? to("errEmail") : closed || t("error"));
     });
 
   const prettyDate = (d: string) => (d ? fmt.dateTime(new Date(`${d}T12:00:00`), { dateStyle: "long" }) : "—");

@@ -27,7 +27,7 @@ export async function signOk(path: string, exp: number, sig: string) {
 export async function staff(upload = false) {
   const { supabase, user, profile } = await getSession();
   const role = roleOf(profile);
-  if (!user || !role || !(["admin", "shop_manager", "editor"].includes(role) || (upload && role === "shop_only"))) return null;
+  if (!user || !role || !role.split("+").some((r) => ["admin", "shop_manager", "editor"].includes(r) || (upload && r === "shop_only"))) return null;
   return { supabase, user, role };
 }
 

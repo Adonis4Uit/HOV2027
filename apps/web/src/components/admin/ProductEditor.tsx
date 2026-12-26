@@ -11,6 +11,7 @@ import type { AdminDict } from "@/lib/admin-i18n";
 import { adminLang } from "@/lib/admin-print-text";
 import { ERAS, OCCASIONS, OCCASION_NAMES, SIZES } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
+import { hereAdmin } from "@/lib/desks";
 import { ImageUploader } from "./ImageUploader";
 import { PhotoFill } from "./PhotoFill";
 import { PhotoVerdict } from "./PhotoCheck";
@@ -77,7 +78,7 @@ export function ProductEditor({
         setMsg(d.common.saved);
         toast(`${p.title || "—"} · ${d.common.saved}${p.images.length ? ` · ${p.images.length} foto` : ""}`);
         if (r.note === "i18n") toast({ pl: "Teksty w pozostałych językach nie zostały zapisane: baza danych czeka na aktualizację.", en: "The texts in the other languages were not saved: the database is waiting for its update.", it: "I testi nelle altre lingue non sono stati salvati: il database aspetta l'aggiornamento." }[adminLang(occLang)], "error");
-        if (!p.id && r.id) router.replace(`/admin/products/${r.id}`);
+        if (!p.id && r.id) router.replace(hereAdmin(`/admin/products/${r.id}`));
         else router.refresh();
       } else {
         setMsg(`${d.common.error} (${r.error})`);
@@ -260,7 +261,7 @@ export function ProductEditor({
               if (!confirm(d.common.deleteConfirm)) return;
               start(async () => {
                 const r = await deleteProduct(p.id!);
-                if (r.ok) router.replace("/admin/products");
+                if (r.ok) router.replace(hereAdmin("/admin/products"));
                 else setMsg(d.common.error);
               });
             }}

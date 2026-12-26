@@ -1,4 +1,5 @@
 "use client";
+import { EmergencyNote, useClosed } from "@/components/ui/EmergencyNote";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
@@ -130,12 +131,13 @@ export function RegisterForm() {
   const [sent, setSent] = useState("");
   const tp = useTranslations("Account.profile");
   const tc = useTranslations("Calculator.form");
-  const [sky, setSky] = useState(false);
+  const [sky, setSky] = useState(false), closed = useClosed("join");
   const [bDate, setBDate] = useState("");
   const [bTime, setBTime] = useState("");
   const [city, setCity] = useState<CityOption | null>(null);
   const [typed, setTyped] = useState("");
   if (sent) return <Message kind="ok"><Icon name="mail" className="mt-0.5 h-4 w-4 text-gold" /> {t("checkEmail", { email: sent })}</Message>;
+  if (closed) return <div className="space-y-7"><EmergencyNote k="join" /><p className="text-center"><Link href="/login" className="inline-flex min-h-12 items-center border-b border-ink">{t("signIn")}</Link></p></div>;
   return (
     <form
       className="space-y-7"

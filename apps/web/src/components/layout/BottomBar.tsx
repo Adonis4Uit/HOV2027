@@ -63,7 +63,7 @@ export function BottomBar({ shopEnabled }: { shopEnabled: boolean }) {
     setSheet(false);
     setPending(null);
   }, [path]);
-  const on = mode === "bar" && !path.startsWith("/admin") && !path.startsWith("/checkout");
+  const on = mode === "bar" && !path.startsWith("/admin") && !path.startsWith("/desk") && !path.startsWith("/checkout");
 
   useEffect(() => {
     const el = document.documentElement;

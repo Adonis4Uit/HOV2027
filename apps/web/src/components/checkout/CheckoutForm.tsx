@@ -1,4 +1,5 @@
 "use client";
+import { EmergencyNote, useClosed } from "@/components/ui/EmergencyNote";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
@@ -28,7 +29,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
   const { items, currency, clear, remove, priceOf, itemPrice } = useBag();
   const [method, setMethod] = useState<Method>(initial.country && !/pol|pl/i.test(initial.country) ? "eu" : "pl");
   const [pending, start] = useTransition();
-  const [error, setError] = useState("");
+  const [error, setError] = useState(""), closed = useClosed("pay");
   const [done, setDone] = useState<{ id: string; number: number; total: number } | null>(null);
   // The order is placed at the bottom of a long form: bring the «Thank you» into view (the page becomes much shorter).
   const thanks = useRef<HTMLDivElement>(null);
@@ -157,7 +158,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
           } else if (r.error.startsWith("code_")) {
             setApplied(null);
             setError(t(`code.errors.${r.error.slice(5)}`));
-          } else setError(t(`errors.${["auth", "unavailable", "held", "closed", "empty"].includes(r.error) ? r.error : "generic"}`));
+          } else setError((r.error === "generic" && closed) || t(`errors.${["auth", "unavailable", "held", "closed", "empty"].includes(r.error) ? r.error : "generic"}`));
         });
       }}
     >
@@ -177,7 +178,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
               );
             })}
           </div>
-          <AwayNote place="shop" className="mt-4" />
+          <AwayNote place="shop" className="mt-4" /><EmergencyNote k="pay" className="mt-4" />
         </fieldset>
         <fieldset key={from.ref || "own"} className="grid grid-cols-1 gap-7 sm:grid-cols-2">
           <legend className="mb-6 text-[11px] tracking-[0.28em] text-muted uppercase">{method === "pickup" ? t("contact") : t("address")}</legend>

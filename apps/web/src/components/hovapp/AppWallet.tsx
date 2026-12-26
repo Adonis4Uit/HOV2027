@@ -1,4 +1,5 @@
 "use client";
+import { EmergencyNote, useClosed } from "@/components/ui/EmergencyNote";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -40,7 +41,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
   const [pick, setPick] = useState<Pick | null>(null);
   const [method, setMethod] = useState<"transfer" | "blik">("transfer");
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
+  const [err, setErr] = useState(""), closed = useClosed("pay");
   const [show, setShow] = useState<AppOrder | null>(null);
   const [copied, setCopied] = useState("");
   const date = (s: string) => new Date(s).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
@@ -94,7 +95,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
     const { data, error } = await supabaseBrowser().rpc("app_order", { p_kind: pk.kind, p_pack: pk.pack ?? null, p_method: given ? "transfer" : method, p_currency: pk.currency });
     setBusy(false);
     if (error || !data) {
-      const msg = error?.message.includes("too_many") ? w("tooMany") : w("error");
+      const msg = error?.message.includes("too_many") ? w("tooMany") : closed || w("error");
       if (given) return toast(msg);
       return setErr(msg);
     }
@@ -156,6 +157,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
 
   return (
     <>
+      <EmergencyNote k="pay" app className="mb-4" />
       {/* The balance */}
       <section className="rounded-[2rem] border border-[color:var(--app-gold)]/35 bg-[linear-gradient(150deg,rgba(201,164,106,.16),rgb(var(--app-deep)/.6))] p-6">
         <p className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{w("kicker")}{tester && <span className="rounded-full bg-emerald-400/20 px-2.5 py-1 tracking-[0.16em] text-emerald-200">{w("testBadge")}</span>}{vip && <span className="rounded-full bg-[color:var(--app-gold)]/25 px-2.5 py-1 tracking-[0.16em] text-[color:var(--app-glow)]">{w("vipBadge")}</span>}{sim && <span className="rounded-full bg-sky-400/20 px-2.5 py-1 tracking-[0.16em] text-sky-100">{w("simBadge")}</span>}</p>

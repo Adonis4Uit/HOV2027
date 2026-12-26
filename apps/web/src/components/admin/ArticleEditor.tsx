@@ -5,6 +5,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { deleteArticle, saveArticle, type ArticleInput } from "@/lib/actions/admin";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
+import { hereAdmin } from "@/lib/desks";
 import { Markdown } from "@/lib/markdown";
 import { ImageUploader } from "./ImageUploader";
 import { RichEditor } from "./RichEditor";
@@ -28,7 +29,7 @@ export function ArticleEditor({ initial, d }: { initial: ArticleInput; d: AdminD
       if (r.ok) {
         setA((s) => ({ ...s, status }));
         setMsg(d.common.saved);
-        if (!a.id && r.id) router.replace(`/admin/journal/${r.id}`);
+        if (!a.id && r.id) router.replace(hereAdmin(`/admin/journal/${r.id}`));
         else router.refresh();
       } else setMsg(`${d.common.error} (${r.error})`);
     });
@@ -89,7 +90,7 @@ export function ArticleEditor({ initial, d }: { initial: ArticleInput; d: AdminD
           <button type="button" disabled={pending} onClick={() => submit("draft")} className={btnGhost}>{d.status.draft}</button>
           {a.id && a.status === "published" && <Link href={`/journal/${a.slug}`} target="_blank" className={btnGhost}><Icon name="eye" className="h-4 w-4" /></Link>}
           {a.id && (
-            <button type="button" className={btnDanger} onClick={() => confirm(d.common.deleteConfirm) && start(async () => { if ((await deleteArticle(a.id!)).ok) router.replace("/admin/journal"); })}>
+            <button type="button" className={btnDanger} onClick={() => confirm(d.common.deleteConfirm) && start(async () => { if ((await deleteArticle(a.id!)).ok) router.replace(hereAdmin("/admin/journal")); })}>
               <Icon name="trash" className="h-4 w-4" />
             </button>
           )}

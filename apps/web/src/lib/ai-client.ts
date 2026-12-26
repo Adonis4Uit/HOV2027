@@ -18,6 +18,10 @@ const AI_ERR: Record<string, Record<string, string>> = {
   vault: { en: "Private mode needs the vault unlocked: switch «Private» off and on again.", it: "La modalità privata richiede la cartella sbloccata: spegni e riaccendi «Privata».", pl: "Tryb prywatny wymaga odblokowanego sejfu: wyłącz i włącz «Prywatne»." },
   password: { en: "Wrong password.", it: "Password sbagliata.", pl: "Złe hasło." },
   locked: { en: "Too many wrong passwords: wait 10 minutes.", it: "Troppe password sbagliate: aspetta 10 minuti.", pl: "Za dużo błędnych haseł: poczekaj 10 minut." },
+  cap_emergency: { en: "The AI is switched off for an emergency (Admin › Control).", it: "L'IA è spenta per un'emergenza (Admin › Controllo).", pl: "AI jest wyłączone awaryjnie (Admin › Kontrola)." },
+  cap_day: { en: "Today's limit of AI requests is used up.", it: "Il limite di richieste IA di oggi è esaurito.", pl: "Dzisiejszy limit zapytań AI został wykorzystany." },
+  cap_month: { en: "This month's limit of AI requests is used up.", it: "Il limite di richieste IA di questo mese è esaurito.", pl: "Limit zapytań AI na ten miesiąc został wykorzystany." },
+  cap_usd: { en: "This month's budget for the AI is used up.", it: "Il budget IA di questo mese è esaurito.", pl: "Budżet na AI na ten miesiąc został wykorzystany." },
   net: { en: "No connection or the answer took too long.", it: "Nessuna connessione o la risposta ci ha messo troppo.", pl: "Brak połączenia lub odpowiedź trwała zbyt długo." },
 };
 export function aiErrText(code: string) {
@@ -47,7 +51,7 @@ async function call<T>(body: unknown, timeoutMs = 150_000): Promise<T | { ok: fa
   }
 }
 
-export type AskOpts = { system?: string; temperature?: number; maxTokens?: number; plain?: boolean; place?: "chat" | "text" | "image" | "vision" | "quick" | "uncensored"; mode?: "venus" | "pure" };
+export type AskOpts = { /** Counted among the live tables, not among the works of the panel. */ live?: boolean; system?: string; temperature?: number; maxTokens?: number; plain?: boolean; place?: "chat" | "text" | "image" | "vision" | "quick" | "uncensored"; mode?: "venus" | "pure" };
 export const askAi = (task: AiTask | "uncensored", messages: AiMsg[], lang: string, model?: string, o: AskOpts = {}) => call<AiReply>({ task, messages, lang, model, ...o });
 export type AiProv = { name: string; site: string; kind: string; secret: string; prefixes: string[]; ready: boolean; nokey: boolean; keys: string[]; image: boolean };
 export const aiProviders = () => call<{ ok: boolean; providers?: Record<string, AiProv>; imageKeyArliai?: boolean }>({ op: "providers" }, 20_000);

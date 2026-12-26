@@ -1,5 +1,5 @@
 "use client";
-import { isTeam } from "@/lib/team";
+import { isTeam, workHref } from "@/lib/team";
 import { TestReturn } from "@/components/admin/TestReturn";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -79,7 +79,7 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
       <ul className="flex gap-2">
         {staff && (
           <li>
-            <Link href="/admin" className="flex items-center gap-3 bg-ink px-4 py-3 text-[11px] tracking-[0.2em] whitespace-nowrap text-bg uppercase transition-colors hover:bg-plum">
+            <Link href={workHref(profile)} className="flex items-center gap-3 bg-ink px-4 py-3 text-[11px] tracking-[0.2em] whitespace-nowrap text-bg uppercase transition-colors hover:bg-plum">
               <Icon name="shield" className="h-4 w-4 text-[#C6A15B]" />
               {t("admin")}
             </Link>
@@ -117,7 +117,7 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
     </nav>
     <nav aria-label={tg("all")} className="hidden overflow-hidden rounded-2xl border border-hairline bg-surface/60 lg:block">
       {staff && (
-        <Link href="/admin" className="group/r m-2.5 flex min-h-12 [@media(max-height:830px)]:min-h-10 items-center gap-3 rounded-xl bg-ink px-4 text-[15px] text-bg transition-colors hover:bg-plum hover:text-white">
+        <Link href={workHref(profile)} className="group/r m-2.5 flex min-h-12 [@media(max-height:830px)]:min-h-10 items-center gap-3 rounded-xl bg-ink px-4 text-[15px] text-bg transition-colors hover:bg-plum hover:text-white">
           <Icon name="shield" className="h-[18px] w-[18px] shrink-0 text-[#C6A15B]" /><span className="min-w-0 flex-1 leading-tight">{t("admin")}</span>
           <Icon name="arrow" className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/r:translate-x-1" />
         </Link>

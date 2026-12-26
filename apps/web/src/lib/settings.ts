@@ -1,3 +1,4 @@
+import { EMERGENCY_OFF, normalizeAiCaps, normalizeEmergency, type AiCaps, type Emergency } from "./control";
 import { draftable, readDrafts } from "@/lib/draft-keys";
 import { normalizeSheets, SHEET_DEFAULT, type SheetRooms } from "./sheet";
 import { normalizeTrials, type Trial } from "./trials";
@@ -206,6 +207,10 @@ export type SiteSettings = {
   notices: NoticeConfig;
   /** Simulated payments for the chosen test accounts (Admin › Settings and Admin › HOV APP). */
   testMode: { site: boolean; app: boolean };
+  /** Admin, Control: closed for a moment (payments, AI, new accounts). */
+  emergency: Emergency;
+  /** Admin, Control: ceilings of the AI spending. */
+  aiCaps: AiCaps;
   /** Extra features, each with a switch (Admin › HOV APP › Features). */
   features: Features;
   /** Tools switched off in one place only (Admin › 3D and interactive). */
@@ -294,6 +299,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   notices: NOTICE_DEFAULT,
   legal: LEGAL_DEFAULT,
   testMode: { site: false, app: false },
+  emergency: EMERGENCY_OFF,
+  aiCaps: { on: true },
   features: FEATURES_DEFAULT,
   placeOff: [],
   extras: EXTRAS_DEFAULT,
@@ -407,6 +414,8 @@ async function readSettings(): Promise<SiteSettings> {
       notices: normalizeNotices(m.notices),
       legal: normalizeLegal(m.legal),
       bottomIconSet: (TAB_SETS as readonly string[]).includes(String(m.bottom_icon_set)) ? (m.bottom_icon_set as TabSet) : "classic",
+      emergency: normalizeEmergency(m.emergency),
+      aiCaps: normalizeAiCaps(m.ai_caps),
       testMode: { site: (m.test_mode as { site?: boolean } | undefined)?.site === true, app: (m.test_mode as { app?: boolean } | undefined)?.app === true },
     });
   } catch {
@@ -433,7 +442,7 @@ export const AI_FEATURES = ["appReports", "voiceReading", "scanLive", "scanCompa
  * the generators, the AI features and the AI reports section all follow it.
  */
 function aiGate(s: SiteSettings): SiteSettings {
-  const on = s.ai.on !== false;
+  const on = s.ai.on !== false && !s.emergency.ai;
   const features = { ...s.features, ai: on, aiReports: on && s.gen.on !== false } as typeof s.features;
   if (on) return { ...s, features };
   for (const k of AI_FEATURES) (features as Record<string, boolean>)[k] = false;
