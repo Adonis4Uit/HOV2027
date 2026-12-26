@@ -63,7 +63,7 @@ export function SignChapterNav({ items }: { items: { id: string; label: string }
           <span className="absolute inset-y-0 rounded-full bg-gold transition-[left] duration-150" style={{ width: `${edge.w * 100}%`, left: `${edge.p * (1 - edge.w) * 100}%` }} />
         </span>
       )}
-      <ol ref={list} onScroll={onScroll} className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-1 overflow-x-auto py-2 pr-14 pl-4 md:justify-center md:px-4" data-lenis-prevent data-no-arrows>
+      <ol ref={list} onScroll={onScroll} className="hov-noscrollbar mx-auto flex max-w-[1440px] gap-1 overflow-x-auto py-2 pr-14 pl-4 md:justify-center-safe md:px-4" data-lenis-prevent data-no-arrows>
         {items.map((it, i) => (
           <li key={it.id} data-id={it.id} className="shrink-0">
             <a

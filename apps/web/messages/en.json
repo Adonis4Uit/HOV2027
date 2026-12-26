@@ -24398,9 +24398,9 @@
     }
   },
   "FoolRoad": {
-    "metaTitle": "The Fool's twenty-one questions",
+    "metaTitle": "The Fool's twenty‑one questions",
     "metaDescription": "A journey through the Major Arcana: one question at every card, and the answers become a little book.",
-    "title": "The Fool's twenty-one questions",
+    "title": "The Fool's twenty‑one questions",
     "lead": "The Fool walks through the Major Arcana with a small bundle. At every card someone asks him one question. This time you answer.",
     "start": "Set out",
     "resume": "Go on: card {n}",

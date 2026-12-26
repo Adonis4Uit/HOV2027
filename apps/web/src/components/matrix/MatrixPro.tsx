@@ -122,7 +122,7 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
         <div ref={ref} data-print-area className="mt-14 scroll-mt-[var(--hov-header-h)]" key={JSON.stringify(shown)}>
           {name && !pair && <p className="mb-4 text-center font-display text-2xl">{name}</p>}
           {pair && <p className="mx-auto mb-6 max-w-2xl text-center text-sm leading-relaxed text-muted">{t("pairLead")}</p>}
-          <nav className="hov-bleed hov-x mb-8 flex justify-start gap-2 overflow-x-auto [scrollbar-width:none] sm:justify-center">
+          <nav className="hov-bleed hov-x mb-8 flex justify-start gap-2 overflow-x-auto [scrollbar-width:none] sm:justify-center-safe">
             {(["map", "chakra", ...(pair ? [] : ["age"]), "code", "purpose"] as Tab[]).map((k) => (
               <button key={k} type="button" onClick={() => setTab(k)} className={cn("shrink-0 border px-4 py-2 text-[11px] tracking-[0.16em] uppercase transition", tab === k ? "border-gold bg-gold/10" : "border-hairline text-muted hover:text-ink")}>
                 {t(`tab${k[0]!.toUpperCase()}${k.slice(1)}` as "tabMap")}

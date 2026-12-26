@@ -12,9 +12,9 @@ export const GUIDES: Guide[] = [
     title: { pl: "Pierwsze kroki", en: "Getting started", it: "Primi passi" },
     intro: { pl: "Studio to zaplecze strony: wszystko, co widzą klientki, zmienisz tutaj.", en: "The Studio is the back room of the site: everything customers see is changed here.", it: "Lo Studio è il retro del sito: tutto ciò che vedono le clienti si cambia da qui." },
     steps: {
-      pl: ["Język panelu zmienisz na dole menu (pl / en / it); zapisuje się w twoim profilu.", "Podsumowanie pokazuje sprzedaż, zamówienia i odczyty do zrobienia.", "Każda zmiana zapisana w Studio pojawia się na stronie w kilka sekund.", "Zmiany w kodzie (nowe funkcje) publikuje się automatycznie w ok. 1,5 minuty."],
-      en: ["Change the dashboard language at the bottom of the menu (pl / en / it); it is saved in your profile.", "Overview shows sales, orders and readings waiting for you.", "Every change saved in the Studio reaches the site within seconds.", "Code changes (new features) go live automatically in about 1.5 minutes."],
-      it: ["Cambi la lingua del pannello in fondo al menu (pl / en / it); resta salvata nel tuo profilo.", "La Panoramica mostra vendite, ordini e letture da fare.", "Ogni modifica salvata nello Studio arriva sul sito in pochi secondi.", "Le modifiche al codice (nuove funzioni) vanno online da sole in circa 1,5 minuti."],
+      pl: ["Język panelu zmienisz na dole menu (pl / en / it); zapisuje się w twoim profilu.", "Podsumowanie pokazuje sprzedaż, zamówienia i odczyty do zrobienia.", "Każda zmiana zapisana w Studio pojawia się na stronie w kilka sekund.", "Zmiany w kodzie (nowe funkcje) publikuje się automatycznie w ok. 10 minuty."],
+      en: ["Change the dashboard language at the bottom of the menu (pl / en / it); it is saved in your profile.", "Overview shows sales, orders and readings waiting for you.", "Every change saved in the Studio reaches the site within seconds.", "Code changes (new features) go live automatically in about 10 minutes."],
+      it: ["Cambi la lingua del pannello in fondo al menu (pl / en / it); resta salvata nel tuo profilo.", "La Panoramica mostra vendite, ordini e letture da fare.", "Ogni modifica salvata nello Studio arriva sul sito in pochi secondi.", "Le modifiche al codice (nuove funzioni) vanno online da sole in circa 10 minuti."],
     },
   },
   {

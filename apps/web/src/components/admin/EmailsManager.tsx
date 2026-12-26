@@ -221,7 +221,7 @@ export function EmailsManager({ initial, status, log }: { initial: Partial<MailS
         </Card>
 
         {tab === "preview" ? (
-          <div className="flex justify-center overflow-x-auto rounded-xl bg-[#E9E4DC] p-3 sm:p-4 dark:bg-black/40">
+          <div className="flex justify-center-safe overflow-x-auto rounded-xl bg-[#E9E4DC] p-3 sm:p-4 dark:bg-black/40">
             <iframe key={`${kind}-${lang}-${design}`} title={kind} srcDoc={r.html} className={cn("h-[780px] rounded-lg bg-white shadow-xl transition-all duration-500", width === "mobile" ? "w-[375px] max-w-full" : "w-full max-w-[720px]")} />
           </div>
         ) : (

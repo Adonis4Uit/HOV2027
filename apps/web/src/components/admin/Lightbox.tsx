@@ -202,7 +202,7 @@ function Viewer({ list, start, onClose }: { list: string[]; start: number; onClo
       </div>
 
       {list.length > 1 && (
-        <div className="flex justify-center gap-2 overflow-x-auto hov-noscrollbar px-4 py-3">
+        <div className="flex justify-center-safe gap-2 overflow-x-auto hov-noscrollbar px-4 py-3">
           {list.map((u, k) => (
             <button key={u + k} type="button" onClick={() => { setI(k); setZoom(1); setPos({ x: 0, y: 0 }); }} className={cn("h-14 w-11 shrink-0 overflow-hidden rounded ring-2 transition", k === i ? "ring-[#C6A15B]" : "opacity-50 ring-transparent hover:opacity-100")}>
               <img src={u} alt="" className="h-full w-full object-cover" />
