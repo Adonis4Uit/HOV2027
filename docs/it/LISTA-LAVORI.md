@@ -4,6 +4,14 @@
 > riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 25/12/2026, notte, sessione 41.
 
 
+
+## N93 · 27/12/2026 (richieste 00:20, 00:21, 00:22, 00:31)
+- [ ] «Il mio libro» a pagamento (predefinito), gratis come seconda opzione o in offerta con date; prova con i soldi finti
+- [ ] Controllo di tutto quello che era stato chiesto e non fatto (indecisi e in pausa restano così)
+- [ ] Copertine e ingressi belli per i pannelli
+- [ ] Tavolo dal vivo più completo per chi legge e per chi chiede; impostazioni in Admin; sfondi soffusi e un po' animati
+- [ ] Migliorie in tutto il sito, HOV APP, admin (niente giochi e quiz); transizioni ed effetti misurati
+
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
 
 - [x] ✅ tutte e 37 fatte 26/12 sera · **N90 (26/12, 14:11)** **37 idee F approvate** (elenco e commenti in `IDEE.md`), più **F-LIVE** (tavolo dei tarocchi dal vivo con l'astrologa) e **F-RUOLI** (amministratrice e astrologa insieme, oppure solo astrologa). Ordine: pannello F1–F15 e F17 → ruoli e tavolo dal vivo (con F24) → tarocchi F18, F19, F23, F29 → Matrice F31, F32, F34, F35, F37, F38 → numeri F39, F41–F44, F46 → F47–F50.
