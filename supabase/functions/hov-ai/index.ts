@@ -622,6 +622,8 @@ Deno.serve(async (req) => {
   }
 
   if (body.op === "image") {
+    const { data: cap } = await db.rpc("ai_allow", { p_kind: "image" });
+    if (cap && cap !== "ok") return json({ ok: false, error: `cap_${cap}` });
     const prompt = String(body.prompt ?? "").trim().slice(0, 3000);
     if (!prompt) return json({ ok: false, error: "prompt" }, 400);
     const size = /^\d{3,4}x\d{3,4}$/.test(String(body.size)) ? String(body.size) : cfg.imageSize || "1024x1024";

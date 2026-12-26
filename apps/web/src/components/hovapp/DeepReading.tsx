@@ -74,7 +74,7 @@ export function DeepReading({ kind, subject, data, className }: { kind: DeepKind
       const j = (await r.json().catch(() => ({ ok: false, error: "net" }))) as { ok: boolean; error?: string; title?: string; body?: string; cost?: number; credits?: number; refunded?: number };
       if (j.ok && j.body) { setOut({ title: j.title || subject || t("title"), body: j.body }); void refresh(); }
       else {
-        const c = ["credits", "premium", "limit", "off", "ai", "closed", "auth", "join"].includes(j.error ?? "") ? j.error! : "net";
+        const c = j.error === "cap" ? "off" : ["credits", "premium", "limit", "off", "ai", "closed", "auth", "join"].includes(j.error ?? "") ? j.error! : "net";
         setCode(c);
         setErr(t(`err.${c}`, { cost: j.cost ?? g.cost, n: j.credits ?? account?.credits ?? 0 }));
       }

@@ -24,7 +24,7 @@ import { DelicateNote, useDelicate } from "@/components/ui/Delicate";
 export type About = "tarot" | "number" | "matrix";
 type Out = { title: string; body: string; /** The saved reading, when it can take the stars. */ id?: string };
 type Answer = { ok: boolean; rate?: boolean; error?: string; id?: string; title?: string; body?: string; answer?: string; cost?: number; credits?: number };
-const ERR = ["credits", "premium", "limit", "off", "ai", "closed", "auth", "join"];
+const ERR = ["cap", "credits", "premium", "limit", "off", "ai", "closed", "auth", "join"];
 const BTN = "inline-flex min-h-13 items-center justify-center gap-3 rounded-full bg-[#C9A46A] px-7 text-center text-[16.5px] leading-tight text-[#1A0A14] transition-colors hover:bg-[#dcbb83] disabled:opacity-60";
 
 /** Titles and paragraphs, never HTML from outside. */

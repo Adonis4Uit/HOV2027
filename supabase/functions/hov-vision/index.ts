@@ -266,6 +266,9 @@ Deno.serve(async (req) => {
   const aiS = (await aiCfg().catch(() => ({}))) as { on?: boolean; adminSite?: boolean; adminApp?: boolean; staffUnlimited?: boolean };
   if (aiS.on === false) return json({ ok: false, error: "off" });
   if (me.staff && body.admin && ((body.where === "app" && aiS.adminApp === false) || (body.where !== "app" && aiS.adminSite === false))) return json({ ok: false, error: "off_admin" });
+  // Ceilings of the spending and the emergency switch (Admin, Control).
+  const { data: cap } = await db.rpc("ai_allow", { p_kind: tool });
+  if (cap && cap !== "ok") return json({ ok: false, error: "budget" });
   // Limits: for everyone but the staff (Admin › AI › «Staff without limits», on by default).
   if (!me.staff || aiS.staffUnlimited === false) {
     const since = new Date(Date.now() - 86_400_000).toISOString();

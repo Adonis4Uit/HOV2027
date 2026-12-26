@@ -23057,7 +23057,8 @@
       "closed": "Teraz niedostępne.",
       "auth": "Zaloguj się ponownie.",
       "join": "Otwórz raz HOV APP, żeby założyć profil.",
-      "net": "Brak połączenia: spróbuj ponownie."
+      "net": "Brak połączenia: spróbuj ponownie.",
+      "cap": "Czytania pisane na miarę na dziś się skończyły. Pełne czytanie powyżej zostaje Twoje, a Venus Point nie ubyło."
     },
     "stars": {
       "ask": "Ile powiedziało Ci to czytanie?",

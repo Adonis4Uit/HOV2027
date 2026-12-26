@@ -23057,7 +23057,8 @@
       "closed": "Not available right now.",
       "auth": "Please sign in again.",
       "join": "Open the HOV APP once to create your profile.",
-      "net": "No connection: try again."
+      "net": "No connection: try again.",
+      "cap": "The readings written to measure are finished for today. The whole one above stays yours, and no Venus Point was used."
     },
     "stars": {
       "ask": "How much did this reading tell you?",

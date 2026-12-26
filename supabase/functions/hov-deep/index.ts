@@ -89,6 +89,9 @@ Deno.serve(async (req) => {
     return json(talk ? { ok: true, id: conv, answer: text, credits: null, cost: 0 } : { ok: true, id: null, title: subject, body: text, credits: null, cost: 0 });
   }
 
+  // Ceilings of the spending and the emergency switch (Admin, Control): before anything is paid. The reading without AI stays.
+  if (!test) { const { data: cap } = await db.rpc("ai_allow", { p_kind: `deep:${kind}` }); if (cap && cap !== "ok") return json({ ok: false, error: "cap", cap }); }
+
   const key = crypto.randomUUID();
   let charged = 0, credits: number | null = null;
   if (!test) {

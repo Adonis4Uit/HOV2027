@@ -88,7 +88,10 @@ Deno.serve(async (req) => {
   // The same diary as the reports (gen_events): what was asked, what was answered, with which model, how long, what went wrong.
   let tries = 0;
   const ev = (level: string, x: { model?: string; ms?: number; msg?: string; detail?: unknown }) => db.from("gen_events").insert({ order_id: q.order_id, job: `gen:${o?.product ?? "?"}`, level, step: "ask", model: x.model ?? null, ms: x.ms ?? null, msg: x.msg?.slice(0, 600) ?? null, detail: { note: id, by: uid, question: q.question, part: q.quote, credits: q.credits, ...(x.detail as object ?? {}) } }).then(() => {}, () => {});
-  if (ai.on !== false && o?.body) for (const m of [...new Set([...(ai.models?.write ?? []), ...WRITE])]) {
+  // Ceilings of the spending and the emergency switch (Admin, Control): nobody writes, and the Venus Point goes back.
+  const { data: cap } = await db.rpc("ai_allow", { p_kind: `gen:${o?.product ?? "?"}:explain` });
+  if (cap && cap !== "ok") await ev("warn", { msg: `ceiling of the AI spending: ${cap}` });
+  else if (ai.on !== false && o?.body) for (const m of [...new Set([...(ai.models?.write ?? []), ...WRITE])]) {
     const i = m.indexOf(":"), p = m.slice(0, i), model = m.slice(i + 1);
     if (i < 1 || !PROV[p] || off.some((x) => m === x || m.startsWith(`${x}:`))) continue;
     const sub = (ai.subs ?? []).find((x) => x.p === p && x.on);

@@ -395,6 +395,15 @@ async function afterPass(o: Order, title: string, error: string, rec: Recovery, 
 async function start(o: Order, products: Record<string, Product>, ai: Awaited<ReturnType<typeof cfg>>["ai"], gen: Awaited<ReturnType<typeof cfg>>["gen"], opt: { only?: string; reason?: string; reset?: boolean } = {}) {
   const p = products[o.product];
   if (!p) return { ok: false, error: "product" };
+  // Ceilings of the spending and the emergency switch (Admin, Control): the report waits its turn and tries again in an hour. The dashboard can always write.
+  if (!opt.reset && !opt.only) {
+    const { data: cap } = await db.rpc("ai_allow", { p_kind: `gen:${o.product}` });
+    if (cap && cap !== "ok") {
+      await db.from("gen_orders").update({ status: "retry", next_at: new Date(Date.now() + 3600_000).toISOString(), updated_at: new Date().toISOString() }).eq("id", o.id).eq("status", o.status);
+      if (o.status !== "retry") await ev(o.id, `gen:${o.product}`, "warn", "ceiling", { msg: `ceiling of the AI spending (${cap}): it tries again in an hour` });
+      return { ok: true, status: "retry" };
+    }
+  }
   const patch: Record<string, unknown> = { status: "generating", tries: o.tries + 1, updated_at: new Date().toISOString(), next_at: null };
   if (opt.reset) Object.assign(patch, { rounds: 0, chain_pos: 0 });
   const { data: claimed } = await db.from("gen_orders").update(patch).eq("id", o.id).eq("status", o.status).select("*");
@@ -511,6 +520,8 @@ Deno.serve(async (req) => {
     if ((count ?? 0) >= 14 && !(staff && (ai as { staffUnlimited?: boolean }).staffUnlimited !== false)) return json({ ok: false, error: "limit" });
     // The switch and the model of «Explain it simply» (Admin › Reports › Look): empty model = like the report.
     if (gen.look?.explain === false) return json({ ok: false, error: "off" });
+    const { data: cap } = await db.rpc("ai_allow", { p_kind: `gen:${o.product}:explain` });
+    if (cap && cap !== "ok") return json({ ok: false, error: "limit" });
     const lang = (["pl", "en", "it"].includes(o.lang) ? o.lang : "pl") as GenLang;
     const subs = Array.isArray(ai.subs) ? ai.subs : [];
     const own = String(gen.look?.explainModel ?? "").trim();
