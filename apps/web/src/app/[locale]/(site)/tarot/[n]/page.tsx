@@ -1,5 +1,6 @@
 import { pageMeta } from "@/lib/page-meta";
 import { Price } from "@/components/shop/Price";
+import { MyCardNote } from "@/components/tarot/CardNotebook";
 import { ClassicMeaning } from "@/components/tarot/ClassicMeaning";
 import { MinorPage } from "@/components/tarot/MinorPage";
 import { parseMinor } from "@/lib/minor";
@@ -90,6 +91,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
 
       <div className="mx-auto max-w-[1200px] space-y-14 hov-x pt-14">
         <ClassicMeaning n={k} lang={lang} />
+        <MyCardNote n={k} />
         <section className="grid gap-6 md:grid-cols-2">
           {field(t("style"), a.style[lang])}
           {field(t("shadow"), a.shadow[lang])}

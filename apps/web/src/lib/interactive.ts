@@ -219,6 +219,9 @@ homeNumber|tool|type live|numbers|numerology-home app-homeNumber
 tarotCouture|3d tool|tap type drag sound|tarot|tarot-couture app-couture
 tarotLibrary|tool|choose tap|tarot|tarot-library app-library
 courtPeople|tool|choose tap type|tarot|tarot-court app-court
+cardNotebook|tool|tap type choose|tarot|tarot-notebook app-notebook
+foolRoad|tool|tap type choose|tarot|tarot-fool app-fool
+youCards|tool|choose type|tarot|tarot-you app-you
 yearCards|3d tool|tap type live|tarot|tarot-year app-year-cards
 buyOrNot|3d tool|tap type|tarot|tarot-buy app-buy
 skyOneLine|tool|auto choose live|sky|astrology-one-line app-line

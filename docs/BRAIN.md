@@ -91,6 +91,7 @@ with keys `tarot_rooms` and `reading_rooms`.
 * 26/12/2026: tarot at the table (E33–E49): two more texts for every reversed card (`tarot-rev.json`: energy held back, lower voice), elemental dignities, the card that jumps out, the clarifier, the bottom of the deck, the significator, the two paths compared (`tarot-ties.ts`).
 * 26/12/2026: the **Studio of the readings** (Admin › Astro, Num, Matrix & Tarot › Studio of the readings; E1–E5, E17, E18, E27): test cabin with the real page, source of every sentence, check of gaps, doubles and repetitions, forbidden words (`brain_rules`), texts in Excel, CSV, Word, Markdown, TXT, JSON and PDF with backups, shelf of documents, sentences proposed by the AI to approve (`brain_five`). Corrections live in `site_content` with keys `brain.*` and `lib/brain/fix.ts` applies them.
 * 26/12/2026: the sentence about the neighbouring cards (dignities) is never repeated within a reading.
+* 26/12/2026: two new chapters. `brain/tarot-you.ts` (card of life and of the soul, cards at home in the birth sky, the card that keeps coming back) and `brain/tarot-fool.ts` (the 21 stops of the Fool: scene, question, push), in three languages, read only on the server.
 
 ## Next chapters
 

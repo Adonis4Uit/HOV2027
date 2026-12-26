@@ -216,3 +216,5 @@ export async function tarotFaces(room: Room, deckSlug: string, l: Lang, only?: n
     const a = majors.find((x) => x.n === n)!; return { n, name: room === "couture" || !isHouse(deck) ? a.title[l] : a.name[l], img: typeof a.image === "string" ? a.image : a.image.src };
   });
 }
+/** Upright and reversed meaning of the 78 cards, with the changes made in the dashboard: for the notebook (E57). */
+export async function oursIn(l: Lang): Promise<Record<number, [string, string]>> { const p = await classicPatches(); return Object.fromEntries(Array.from({ length: 78 }, (_, i) => { const c = classicWith(i + 1, l, p[String(i + 1)]); return [i + 1, [c.up, c.rev]]; })); }

@@ -91,6 +91,7 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 * 26/12/2026: i tarocchi al tavolo (E33–E49): due testi in più per ogni carta rovesciata (`tarot-rev.json`: energia trattenuta, voce più bassa), dignità elementali, carta che salta fuori, carta che chiarisce, fondo del mazzo, significatore, due strade a confronto (`tarot-ties.ts`).
 * 26/12/2026: lo **Studio delle letture** (Admin › Astro, Num, Matrix & Tarot › Studio delle letture; E1–E5, E17, E18, E27): cabina di prova con la pagina vera, fonte di ogni frase, controllo di vuoti, doppioni e ripetizioni, parole vietate (`brain_rules`), testi in Excel, CSV, Word, Markdown, TXT, JSON e PDF con copie di sicurezza, scaffale dei documenti, frasi proposte dall'IA da approvare (`brain_five`). Le correzioni stanno in `site_content` con chiavi `brain.*` e le applica `lib/brain/fix.ts`.
 * 26/12/2026: la frase sulle carte vicine (dignità) non si ripete più nella stessa lettura.
+* 26/12/2026: due capitoli nuovi. `brain/tarot-you.ts` (carta della vita e dell'anima, carte di casa nel cielo di nascita, la carta che ritorna) e `brain/tarot-fool.ts` (21 tappe del Matto: scena, domanda, spinta), in tre lingue, letti solo dal server.
 
 ## Prossimi capitoli
 

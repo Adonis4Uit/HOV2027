@@ -1,3 +1,4 @@
+import { MyCardNote } from "@/components/tarot/CardNotebook";
 import { ClassicMeaning } from "@/components/tarot/ClassicMeaning";
 import { Price } from "@/components/shop/Price";
 import Image from "next/image";
@@ -57,6 +58,7 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
 
       <div className="hov-x mx-auto max-w-[1200px] space-y-14 pt-14">
         <ClassicMeaning n={22 + SUITS.indexOf(suit) * 14 + rank} lang={lang} />
+        <MyCardNote n={22 + SUITS.indexOf(suit) * 14 + rank} />
         <section className="grid gap-6 md:grid-cols-2">
           {field(t("style"), c.style)}
           {field(t("shadow"), c.shadow)}

@@ -7,7 +7,9 @@ import type { Arcanum, Lang } from "@/lib/tarot";
 
 /** Name, picture, three words, style, shadow, 1 when the picture is the house's own (see /api/minor). */
 type Minor = [string, string, string[], string, string, 0 | 1];
-const memo: Partial<Record<Lang, Minor[]>> = {};
+const memo: Partial<Record<Lang, Minor[]>> = {}, asking: Partial<Record<Lang, Promise<Minor[] | null>>> = {};
+/** One question to the server however many cards ask at the same time. */
+const ask = (lang: Lang) => (asking[lang] ??= fetch(`/api/minor?l=${lang}`).then(async (r) => (r.ok ? (memo[lang] = (await r.json()) as Minor[]) : null)).catch(() => null).finally(() => { delete asking[lang]; }));
 
 /** The whole deck: 1–22 the major arcana of the chosen deck, 23–78 the minor ones, read only when somebody asks for them. */
 export function useFullDeck(lang: Lang) {
@@ -17,13 +19,9 @@ export function useFullDeck(lang: Lang) {
   useEffect(() => { live.current = true; return () => { live.current = false; }; }, []);
   const load = useCallback(async () => {
     if (memo[lang]) { setMinor(memo[lang]!); return true; }
-    try {
-      const r = await fetch(`/api/minor?l=${lang}`);
-      if (!r.ok) return false;
-      memo[lang] = (await r.json()) as Minor[];
-      if (live.current) setMinor(memo[lang]!);
-      return true;
-    } catch { return false; }
+    const m = await ask(lang);
+    if (m && live.current) setMinor(m);
+    return !!m;
   }, [lang]);
   const arcanum = (n: number): Arcanum => {
     if (n <= 22) return major(n);

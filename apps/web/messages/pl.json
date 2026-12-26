@@ -7012,6 +7012,18 @@
         "travel": {
           "t": "Tryb podróży",
           "s": "Karta i Księżyc na każdy dzień, walizka i poradniki, także bez internetu."
+        },
+        "youCards": {
+          "t": "Twoje karty",
+          "s": "Karta życia, karta duszy i Arkana Twojego nieba."
+        },
+        "foolRoad": {
+          "t": "Pytania Głupca",
+          "s": "Dwadzieścia jeden kart, dwadzieścia jeden odpowiedzi."
+        },
+        "notebook": {
+          "t": "Zeszyt kart",
+          "s": "Własne znaczenia obok naszych."
         }
       }
     },
@@ -9959,6 +9971,18 @@
       "tripMode": {
         "n": "Tryb podróży",
         "d": "Karta i Księżyc na każdy dzień, walizka i poradniki, także bez internetu."
+      },
+      "youCards": {
+        "n": "Twoje karty",
+        "d": "Karta życia, karta duszy i Arkana Twojego nieba."
+      },
+      "foolRoad": {
+        "n": "Pytania Głupca",
+        "d": "Dwadzieścia jeden kart, dwadzieścia jeden odpowiedzi."
+      },
+      "notebook": {
+        "n": "Zeszyt kart",
+        "d": "Własne znaczenia obok naszych."
       }
     },
     "next": "Co dalej"
@@ -22719,7 +22743,9 @@
       "duo": "Dwie drogi obok siebie",
       "help": "wspierają się",
       "quench": "gaszą się"
-    }
+    },
+    "follow": "{card}: to już {n}. raz w ostatnich trzydziestu dniach. Ta karta czegoś od Ciebie chce.",
+    "followGo": "Odczyt tej karty"
   },
   "Levels": {
     "title": "Chcesz wejść głębiej?",
@@ -24241,5 +24267,121 @@
     "title": "Zanim pójdziesz dalej",
     "now": "Jesteśmy z Tobą",
     "other": "Możesz też wpisać inne pytanie."
+  },
+  "YouCards": {
+    "metaTitle": "Twoje karty: karta życia, karta duszy i Arkana Twojego nieba",
+    "metaDescription": "Dwie karty z daty urodzenia, Arkana, które mieszkają w Twoim kosmogramie, i karta, która do Ciebie wraca.",
+    "title": "Twoje karty",
+    "lead": "Dwie karty wynikają z Twojej daty urodzenia. Inne mieszkają w Twoim niebie. A jedna może właśnie do Ciebie wraca.",
+    "go": "Pokaż moje karty",
+    "life": "Karta życia",
+    "soul": "Karta duszy",
+    "both": "Karta życia i duszy",
+    "pair": "{a} i {b}",
+    "how": "Dodajemy dzień, miesiąc i rok: {sum}. Potem sumujemy cyfry: {steps}. Karta życia ma numer {life}.",
+    "how2": "Dalej, aż zostanie jedna cyfra: karta duszy ma numer {soul}.",
+    "homeT": "Karty u siebie w Twoim niebie",
+    "homeX": "Każdy z Wielkich Arkanów ma swój znak albo swoją planetę. Te karty mają w Twoim niebie kogoś bliskiego. Mówią Twoim głosem.",
+    "homeAsk": "Każdy z Wielkich Arkanów ma swój znak albo swoją planetę. Wpisz datę urodzenia na górze strony, a pokażemy, które karty są u Ciebie w domu.",
+    "more": "Pokaż wszystkie ({n})",
+    "decT": "Twoje stopnie w talii",
+    "decX": "Karty od dwójki do dziesiątki dzielą zodiak na trzydzieści sześć części po dziesięć stopni. W tych kartach stoją Twoje najważniejsze punkty.",
+    "asc": "Ascendent",
+    "skyT": "Arkana i ich niebo",
+    "skyX": "Dwanaście kart należy do znaków, dziesięć do planet i żywiołów.",
+    "inSign": "w znaku: {sign}",
+    "followT": "Karta, która do Ciebie wraca",
+    "followX": "Kiedy ta sama karta wychodzi trzy razy w trzydzieści dni, dostaje własny odczyt. Liczymy tylko karty z Sali Odczytów i Sali Couture.",
+    "times": "{n, plural, few {# razy w ostatnich trzydziestu dniach} other {# razy w ostatnich trzydziestu dniach}}",
+    "on": "Wyszła: {days}.",
+    "askIt": "Rozłóż karty",
+    "none": "Na razie żadna karta nie wraca. Zajrzyj tu po kilku rozkładach.",
+    "noneOff": "Żeby zauważyć powracającą kartę, trzeba pamiętać poprzednie rozkłady. Zaloguj się albo zgódź się na pliki cookie z preferencjami.",
+    "forget": "Zapomnij moje karty",
+    "el": {
+      "air": "Powietrze",
+      "water": "Woda",
+      "fire": "Ogień"
+    },
+    "st": {
+      "own": "Planeta u siebie",
+      "high": "Planeta na honorowym miejscu",
+      "guest": "Planeta w gościnie",
+      "hard": "Planeta w niewygodnym znaku",
+      "slow": "Powolne planety",
+      "slowX": "Stoją w jednym znaku przez całe lata. Ten odcień dzielisz z ludźmi ze swojego rocznika."
+    }
+  },
+  "FoolRoad": {
+    "metaTitle": "Dwadzieścia jeden pytań Głupca",
+    "metaDescription": "Podróż przez Wielkie Arkana: przy każdej karcie jedno pytanie, a z odpowiedzi powstaje książeczka.",
+    "title": "Dwadzieścia jeden pytań Głupca",
+    "lead": "Głupiec idzie przez Wielkie Arkana z małym tobołkiem. Przy każdej karcie ktoś zadaje mu jedno pytanie. Tym razem odpowiadasz Ty.",
+    "start": "Ruszam w drogę",
+    "resume": "Idę dalej: karta {n}",
+    "reread": "Przejdź drogę jeszcze raz",
+    "soFar": "Odpowiedzi: {n} z 21. Droga czeka tam, gdzie została przerwana.",
+    "pace": "Nie trzeba iść szybko. Jedna karta dziennie to dwadzieścia jeden dni.",
+    "stop": "Przystanek {n}: {card}",
+    "here": "Pisz tutaj…",
+    "help": "Nie wiem, od czego zacząć",
+    "kept": "Zapisane",
+    "left": "Zostało znaków: {n}",
+    "on": "Dalej",
+    "skip": "Pomiń na razie",
+    "back": "Poprzednia karta",
+    "end": "Zamknij drogę",
+    "bookT": "Książeczka z drogi",
+    "bookX": "{n, plural, one {# odpowiedź} few {# odpowiedzi} many {# odpowiedzi} other {# odpowiedzi}} na drodze Głupca.",
+    "bookDone": "Dwadzieścia jeden odpowiedzi. Droga zamknięta.",
+    "bookLead": "Dwadzieścia jeden Arkanów, dwadzieścia jeden pytań. To są odpowiedzi z drogi Głupca.",
+    "dates": "{a} – {b}",
+    "trips": "Podróże",
+    "trip": "Podróż {n}",
+    "first": "Pierwszego dnia, przy Magu",
+    "last": "Na końcu, przy Świecie",
+    "edit": "Zmień odpowiedź",
+    "pdf": "Pobierz książeczkę (PDF)",
+    "making": "Składamy strony…",
+    "again": "Zacznij nową podróż",
+    "againSure": "Tak, nowa podróż. Stara zostaje."
+  },
+  "CardNotebook": {
+    "metaTitle": "Mój zeszyt kart: własne znaczenia tarota",
+    "metaDescription": "Własne znaczenia siedemdziesięciu ośmiu kart obok znaczeń House of Venus, do przeszukiwania i wydruku.",
+    "title": "Mój zeszyt kart",
+    "lead": "Karta mówi do każdego trochę inaczej. Zapisz, co mówi do Ciebie, obok znaczeń House of Venus, a potem wydrukuj swój zeszyt.",
+    "done": "{n, plural, one {# karta z 78 zapisana} few {# karty z 78 zapisane} many {# kart z 78 zapisanych} other {# z 78 kart}}",
+    "start": "Otwórz pierwszą kartę",
+    "next": "Następna pusta karta",
+    "page": "Strona karty",
+    "ours": "House of Venus",
+    "mine": "Moje znaczenie",
+    "hideOurs": "Zakryj, najpierw piszę ja",
+    "showOurs": "Zawsze pokazuj",
+    "covered": "Najpierw napisz swoje. Dotknij, żeby odkryć znaczenie House of Venus.",
+    "up": "Prosta",
+    "rev": "Odwrócona",
+    "words": "Trzy słowa",
+    "wordsPh": "na przykład: cisza, próg, klucz",
+    "upPh": "Co widzisz, co czujesz, z czym Ci się kojarzy?",
+    "revPh": "Co się zmienia, kiedy stoi na głowie?",
+    "kept": "Zapisane",
+    "prev": "Poprzednia",
+    "following": "Następna",
+    "all": "Wszystkie karty",
+    "find": "Szukaj w kartach i w notatkach",
+    "filter": "Pokaż karty",
+    "gAll": "Wszystkie",
+    "gDone": "Zapisane",
+    "gOpen": "Puste",
+    "gMajor": "Wielkie Arkana",
+    "written": "zapisana",
+    "nothing": "Żadna karta nie pasuje.",
+    "pdf": "Pobierz zeszyt (PDF)",
+    "making": "Składamy strony…",
+    "pdfOurs": "Dodaj też znaczenia House of Venus",
+    "open": "Otwórz zeszyt",
+    "onCard": "A co ta karta mówi do Ciebie? Notatka trafia do Twojego zeszytu."
   }
 }

@@ -80,6 +80,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (settings.features.manifestoPage !== false) paths.push({ p: "/about/manifesto", prio: 0.7, freq: "yearly" });
   if (on("tarot")) for (const [k, p] of [["tarotCouture", "couture"], ["tarotLibrary", "library"]] as const) if (settings.features[k] !== false) paths.push({ p: `/tarot/${p}`, prio: 0.8, freq: "weekly" });
   if (on("tarot") && settings.features.courtPeople !== false) paths.push({ p: "/tarot/court", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.cardNotebook !== false) paths.push({ p: "/tarot/notebook", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.foolRoad !== false) paths.push({ p: "/tarot/fool", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.youCards !== false) paths.push({ p: "/tarot/you", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.yearCards !== false) paths.push({ p: "/tarot/year", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.buyOrNot !== false) paths.push({ p: "/tarot/buy", prio: 0.7, freq: "monthly" });
   if (on("astrology") && settings.features.skyOneLine !== false) paths.push({ p: "/astrology/one-line", prio: 0.7, freq: "monthly" });

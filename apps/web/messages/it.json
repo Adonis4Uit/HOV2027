@@ -7012,6 +7012,18 @@
         "travel": {
           "t": "Modalità viaggio",
           "s": "Carta e Luna di ogni giorno, valigia e guide, anche senza rete."
+        },
+        "youCards": {
+          "t": "Le tue carte",
+          "s": "La carta della vita, quella dell'anima e gli Arcani del tuo cielo."
+        },
+        "foolRoad": {
+          "t": "Le domande del Matto",
+          "s": "Ventuno carte, ventuno risposte."
+        },
+        "notebook": {
+          "t": "Quaderno delle carte",
+          "s": "I tuoi significati accanto ai nostri."
         }
       }
     },
@@ -9959,6 +9971,18 @@
       "tripMode": {
         "n": "Modalità viaggio",
         "d": "Carta e Luna di ogni giorno, valigia e guide, anche senza rete."
+      },
+      "youCards": {
+        "n": "Le tue carte",
+        "d": "La carta della vita, quella dell'anima e gli Arcani del tuo cielo."
+      },
+      "foolRoad": {
+        "n": "Le domande del Matto",
+        "d": "Ventuno carte, ventuno risposte."
+      },
+      "notebook": {
+        "n": "Quaderno delle carte",
+        "d": "I tuoi significati accanto ai nostri."
       }
     },
     "next": "Continua da qui"
@@ -22719,7 +22743,9 @@
       "duo": "Le due strade a confronto",
       "help": "si aiutano",
       "quench": "si spengono"
-    }
+    },
+    "follow": "{card}: è la volta numero {n} negli ultimi trenta giorni. Questa carta vuole qualcosa da te.",
+    "followGo": "La sua lettura"
   },
   "Levels": {
     "title": "Vuoi andare più a fondo?",
@@ -24241,5 +24267,121 @@
     "title": "Prima di andare avanti",
     "now": "Ti siamo vicini",
     "other": "Puoi anche scrivere un'altra domanda."
+  },
+  "YouCards": {
+    "metaTitle": "Le tue carte: la carta della vita, la carta dell'anima e gli Arcani del tuo cielo",
+    "metaDescription": "Due carte dalla tua data di nascita, gli Arcani di casa nel tuo tema natale e la carta che continua a tornare.",
+    "title": "Le tue carte",
+    "lead": "Due carte nascono dalla tua data di nascita. Altre sono di casa nel tuo cielo. E una, forse, sta tornando proprio adesso.",
+    "go": "Mostra le mie carte",
+    "life": "Carta della vita",
+    "soul": "Carta dell'anima",
+    "both": "Carta della vita e dell'anima",
+    "pair": "{a} e {b}",
+    "how": "Sommiamo giorno, mese e anno: {sum}. Poi le cifre: {steps}. La carta della vita è la numero {life}.",
+    "how2": "E ancora, finché resta una sola cifra: la carta dell'anima è la numero {soul}.",
+    "homeT": "Le carte di casa nel tuo cielo",
+    "homeX": "Ogni Arcano Maggiore ha il suo segno o il suo pianeta. Queste carte hanno qualcuno di famiglia nel tuo cielo. Parlano con la tua voce.",
+    "homeAsk": "Ogni Arcano Maggiore ha il suo segno o il suo pianeta. Scrivi la data di nascita in cima alla pagina e ti mostriamo quali carte sono di casa da te.",
+    "more": "Mostrale tutte ({n})",
+    "decT": "I tuoi gradi nel mazzo",
+    "decX": "Le carte dal due al dieci dividono lo zodiaco in trentasei parti di dieci gradi. Su queste stanno i tuoi punti più importanti.",
+    "asc": "Ascendente",
+    "skyT": "Gli Arcani e il loro cielo",
+    "skyX": "Dodici carte appartengono ai segni, dieci ai pianeti e agli elementi.",
+    "inSign": "in {sign}",
+    "followT": "La carta che ti insegue",
+    "followX": "Quando la stessa carta esce tre volte in trenta giorni, ha una lettura tutta sua. Contiamo solo le carte della Sala delle letture e della Sala Couture.",
+    "times": "{n, plural, one {# volta negli ultimi trenta giorni} other {# volte negli ultimi trenta giorni}}",
+    "on": "È uscita: {days}.",
+    "askIt": "Stendi le carte",
+    "none": "Per ora nessuna carta ti insegue. Torna qui dopo qualche stesa.",
+    "noneOff": "Per accorgersi di una carta che ritorna bisogna ricordare le stese di prima. Accedi, oppure accetta i cookie delle preferenze.",
+    "forget": "Dimentica le mie carte",
+    "el": {
+      "air": "Aria",
+      "water": "Acqua",
+      "fire": "Fuoco"
+    },
+    "st": {
+      "own": "Pianeta a casa sua",
+      "high": "Pianeta al posto d'onore",
+      "guest": "Pianeta ospite",
+      "hard": "Pianeta in un segno scomodo",
+      "slow": "I pianeti lenti",
+      "slowX": "Restano per anni nello stesso segno. Questa sfumatura la condividi con la tua generazione."
+    }
+  },
+  "FoolRoad": {
+    "metaTitle": "Le ventuno domande del Matto",
+    "metaDescription": "Un viaggio negli Arcani Maggiori: una domanda per ogni carta, e le risposte diventano un libretto.",
+    "title": "Le ventuno domande del Matto",
+    "lead": "Il Matto attraversa gli Arcani Maggiori con un piccolo fagotto. A ogni carta qualcuno gli fa una domanda. Stavolta rispondi tu.",
+    "start": "Mi metto in cammino",
+    "resume": "Riprendo: carta {n}",
+    "reread": "Ripercorri la strada",
+    "soFar": "Risposte: {n} su 21. La strada ti aspetta dove l'hai lasciata.",
+    "pace": "Non c'è fretta. Una carta al giorno fa ventuno giorni.",
+    "stop": "Tappa {n}: {card}",
+    "here": "Scrivi qui…",
+    "help": "Non so da dove cominciare",
+    "kept": "Salvato",
+    "left": "Caratteri rimasti: {n}",
+    "on": "Avanti",
+    "skip": "Salta per ora",
+    "back": "Carta precedente",
+    "end": "Chiudi la strada",
+    "bookT": "Il libretto della strada",
+    "bookX": "{n, plural, one {# risposta} other {# risposte}} sulla strada del Matto.",
+    "bookDone": "Ventuno risposte. La strada è chiusa.",
+    "bookLead": "Ventuno Arcani, ventuno domande. Queste sono le risposte raccolte sulla strada del Matto.",
+    "dates": "{a} – {b}",
+    "trips": "Viaggi",
+    "trip": "Viaggio {n}",
+    "first": "All'inizio, davanti al Mago",
+    "last": "Alla fine, davanti al Mondo",
+    "edit": "Cambia la risposta",
+    "pdf": "Scarica il libretto (PDF)",
+    "making": "Mettiamo insieme le pagine…",
+    "again": "Comincia un nuovo viaggio",
+    "againSure": "Sì, un nuovo viaggio. Quello vecchio resta."
+  },
+  "CardNotebook": {
+    "metaTitle": "Il mio quaderno delle carte: i tuoi significati dei tarocchi",
+    "metaDescription": "I tuoi significati per le settantotto carte accanto a quelli di House of Venus, da cercare e da stampare.",
+    "title": "Il mio quaderno delle carte",
+    "lead": "Una carta parla a ciascuno in modo un po' diverso. Scrivi che cosa dice a te, accanto ai significati di House of Venus, e poi stampa il tuo quaderno.",
+    "done": "{n, plural, one {# carta su 78 scritta} other {# carte su 78 scritte}}",
+    "start": "Apri la prima carta",
+    "next": "La prossima carta vuota",
+    "page": "Pagina della carta",
+    "ours": "House of Venus",
+    "mine": "Il mio significato",
+    "hideOurs": "Coprilo, prima scrivo io",
+    "showOurs": "Mostralo sempre",
+    "covered": "Prima scrivi il tuo. Tocca per scoprire il significato di House of Venus.",
+    "up": "Dritta",
+    "rev": "Rovesciata",
+    "words": "Tre parole",
+    "wordsPh": "per esempio: silenzio, soglia, chiave",
+    "upPh": "Che cosa vedi, che cosa senti, che cosa ti ricorda?",
+    "revPh": "Che cosa cambia quando è capovolta?",
+    "kept": "Salvato",
+    "prev": "Precedente",
+    "following": "Successiva",
+    "all": "Tutte le carte",
+    "find": "Cerca nelle carte e nei tuoi appunti",
+    "filter": "Mostra le carte",
+    "gAll": "Tutte",
+    "gDone": "Scritte",
+    "gOpen": "Vuote",
+    "gMajor": "Arcani Maggiori",
+    "written": "scritta",
+    "nothing": "Nessuna carta corrisponde.",
+    "pdf": "Scarica il quaderno (PDF)",
+    "making": "Mettiamo insieme le pagine…",
+    "pdfOurs": "Aggiungi anche i significati di House of Venus",
+    "open": "Apri il quaderno",
+    "onCard": "E a te, che cosa dice questa carta? L'appunto va nel tuo quaderno."
   }
 }

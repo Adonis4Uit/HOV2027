@@ -7012,6 +7012,18 @@
         "travel": {
           "t": "Travel mode",
           "s": "Card and Moon of every day, suitcase and guides, even offline."
+        },
+        "youCards": {
+          "t": "Your cards",
+          "s": "The card of life, the card of the soul and the Arcana of your sky."
+        },
+        "foolRoad": {
+          "t": "The Fool's questions",
+          "s": "Twenty-one cards, twenty-one answers."
+        },
+        "notebook": {
+          "t": "Card notebook",
+          "s": "Your own meanings beside ours."
         }
       }
     },
@@ -9959,6 +9971,18 @@
       "tripMode": {
         "n": "Travel mode",
         "d": "Card and Moon of every day, suitcase and guides, even offline."
+      },
+      "youCards": {
+        "n": "Your cards",
+        "d": "The card of life, the card of the soul and the Arcana of your sky."
+      },
+      "foolRoad": {
+        "n": "The Fool's questions",
+        "d": "Twenty-one cards, twenty-one answers."
+      },
+      "notebook": {
+        "n": "Card notebook",
+        "d": "Your own meanings beside ours."
       }
     },
     "next": "Go on from here"
@@ -22719,7 +22743,9 @@
       "duo": "The two paths side by side",
       "help": "help each other",
       "quench": "quench each other"
-    }
+    },
+    "follow": "{card}: this is time number {n} in the last thirty days. This card wants something from you.",
+    "followGo": "Its own reading"
   },
   "Levels": {
     "title": "Do you want to go deeper?",
@@ -24241,5 +24267,121 @@
     "title": "Before you go on",
     "now": "You are not alone",
     "other": "You can also write another question."
+  },
+  "YouCards": {
+    "metaTitle": "Your cards: the card of life, the card of the soul and the Arcana of your sky",
+    "metaDescription": "Two cards from your date of birth, the Arcana that live in your birth chart, and the card that keeps coming back.",
+    "title": "Your cards",
+    "lead": "Two cards come from your date of birth. Others live in your sky. And one may be coming back to you right now.",
+    "go": "Show my cards",
+    "life": "Card of life",
+    "soul": "Card of the soul",
+    "both": "Card of life and of the soul",
+    "pair": "{a} and {b}",
+    "how": "We add day, month and year: {sum}. Then the digits: {steps}. The card of life is number {life}.",
+    "how2": "And on, until one digit is left: the card of the soul is number {soul}.",
+    "homeT": "Cards at home in your sky",
+    "homeX": "Every Major Arcanum has its own sign or its own planet. These cards have someone of theirs in your sky. They speak with your voice.",
+    "homeAsk": "Every Major Arcanum has its own sign or its own planet. Write your date of birth at the top of the page and we will show which cards are at home with you.",
+    "more": "Show them all ({n})",
+    "decT": "Your degrees in the deck",
+    "decX": "The cards from two to ten divide the zodiac into thirty-six parts of ten degrees. Your most important points stand on these.",
+    "asc": "Ascendant",
+    "skyT": "The Arcana and their sky",
+    "skyX": "Twelve cards belong to the signs, ten to the planets and the elements.",
+    "inSign": "in {sign}",
+    "followT": "The card that keeps coming back",
+    "followX": "When the same card comes three times in thirty days, it gets a reading of its own. Only cards from the Reading Room and the Couture Room are counted.",
+    "times": "{n, plural, one {# time in the last thirty days} other {# times in the last thirty days}}",
+    "on": "It came on {days}.",
+    "askIt": "Lay the cards",
+    "none": "No card is coming back for now. Look here again after a few spreads.",
+    "noneOff": "To notice a card that returns, the earlier spreads must be remembered. Sign in, or accept the preference cookies.",
+    "forget": "Forget my cards",
+    "el": {
+      "air": "Air",
+      "water": "Water",
+      "fire": "Fire"
+    },
+    "st": {
+      "own": "Planet in its own place",
+      "high": "Planet in the seat of honour",
+      "guest": "Planet as a guest",
+      "hard": "Planet in an awkward sign",
+      "slow": "The slow planets",
+      "slowX": "They stay in one sign for years. You share this shade with the people of your generation."
+    }
+  },
+  "FoolRoad": {
+    "metaTitle": "The Fool's twenty-one questions",
+    "metaDescription": "A journey through the Major Arcana: one question at every card, and the answers become a little book.",
+    "title": "The Fool's twenty-one questions",
+    "lead": "The Fool walks through the Major Arcana with a small bundle. At every card someone asks him one question. This time you answer.",
+    "start": "Set out",
+    "resume": "Go on: card {n}",
+    "reread": "Walk the road again",
+    "soFar": "{n} of 21 answered. The road waits where you left it.",
+    "pace": "There is no hurry. One card a day makes twenty-one days.",
+    "stop": "Stop {n}: {card}",
+    "here": "Write here…",
+    "help": "I don't know where to begin",
+    "kept": "Kept",
+    "left": "{n} characters left",
+    "on": "Go on",
+    "skip": "Skip for now",
+    "back": "Previous card",
+    "end": "Close the road",
+    "bookT": "The little book of the road",
+    "bookX": "{n, plural, one {# answer} other {# answers}} on the road of the Fool.",
+    "bookDone": "Twenty-one answers. The road is closed.",
+    "bookLead": "Twenty-one Arcana, twenty-one questions. These are the answers from the road of the Fool.",
+    "dates": "{a} – {b}",
+    "trips": "Journeys",
+    "trip": "Journey {n}",
+    "first": "At the beginning, with the Magician",
+    "last": "At the end, with the World",
+    "edit": "Change the answer",
+    "pdf": "Download the little book (PDF)",
+    "making": "Putting the pages together…",
+    "again": "Begin a new journey",
+    "againSure": "Yes, a new journey. The old one stays."
+  },
+  "CardNotebook": {
+    "metaTitle": "My card notebook: your own tarot meanings",
+    "metaDescription": "Your own meanings for the seventy-eight cards beside those of House of Venus, to search and to print.",
+    "title": "My card notebook",
+    "lead": "A card speaks to everyone a little differently. Write what it says to you beside the meanings of House of Venus, then print your notebook.",
+    "done": "{n, plural, one {# card of 78 written} other {# cards of 78 written}}",
+    "start": "Open the first card",
+    "next": "The next empty card",
+    "page": "Page of the card",
+    "ours": "House of Venus",
+    "mine": "My meaning",
+    "hideOurs": "Cover it, I write first",
+    "showOurs": "Always show it",
+    "covered": "Write yours first. Tap to uncover the meaning by House of Venus.",
+    "up": "Upright",
+    "rev": "Reversed",
+    "words": "Three words",
+    "wordsPh": "for example: silence, threshold, key",
+    "upPh": "What do you see, what do you feel, what does it remind you of?",
+    "revPh": "What changes when it is upside down?",
+    "kept": "Kept",
+    "prev": "Previous",
+    "following": "Next",
+    "all": "All the cards",
+    "find": "Search the cards and your notes",
+    "filter": "Show the cards",
+    "gAll": "All",
+    "gDone": "Written",
+    "gOpen": "Empty",
+    "gMajor": "Major Arcana",
+    "written": "written",
+    "nothing": "No card fits.",
+    "pdf": "Download the notebook (PDF)",
+    "making": "Putting the pages together…",
+    "pdfOurs": "Add the meanings of House of Venus too",
+    "open": "Open the notebook",
+    "onCard": "And what does this card say to you? The note goes into your notebook."
   }
 }
