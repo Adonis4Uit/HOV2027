@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { isFull, type Deck } from "@/lib/decks";
 import { ARCANA, placeholderFor } from "@/lib/tarot";
 import { DeckCheck } from "./DeckCheck";
+import { DeckSigns } from "./DeckSigns";
 import { DeckZip } from "./DeckZip";
 import { ImageUploader } from "./ImageUploader";
 import { useLightbox } from "./Lightbox";
@@ -54,6 +55,7 @@ export function DecksManager({ decks, d, limit = 3, patches = {} }: { decks: Dec
       </div>
       {current && <DeckForm key={current.slug || "__new"} deck={current} d={d} onCreated={(s) => setSel(s)} />}
       {current?.slug && <DeckCheck key={`c-${current.slug}`} deck={current} patches={patches} L={lang} />}
+      {current?.slug && <DeckSigns key={`s-${current.slug}`} deck={current} patches={patches} L={lang} />}
     </div>
   );
 }

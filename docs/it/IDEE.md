@@ -40,7 +40,7 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 **Pannello: il tavolo di chi legge**
 
 - ✅ E19. ⭐ **Tavolo dell'astrologa**: carte, numeri, Matrice e cielo della cliente accanto al foglio bianco, mentre scrivi. — *Adonis: interattivo; la diretta si vede dopo.*
-- 🟡 E20. **Frasi pronte personali**: i tuoi pezzi preferiti, da inserire con due lettere, nelle tre lingue.
+- ✅ E20. **Frasi pronte personali**: i tuoi pezzi preferiti, da inserire con due lettere, nelle tre lingue.
 - 🟡 E21. **Due minuti di voce**: registri un messaggio e lo alleghi alla lettura scritta. — *Adonis: registrare la voce sia da web sia da telefono.*
 - ✅ E22. **Scheda prima della consulenza**: una pagina da stampare con l'essenziale della persona e le letture già fatte.
 
@@ -63,7 +63,7 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 - ✅ E34. ⭐ **Chiarisci questa carta**: su una carta che non capisci ne peschi un'altra, e la lettura si completa. — *Adonis: studiarla bene; disattivabile, con la frequenza nelle opzioni.*
 - ✅ E35. **Carta in fondo al mazzo**: alla fine giri l'ultima, l'energia nascosta sotto tutta la stesa. — *Adonis: studiarla bene; disattivabile, con la frequenza nelle opzioni.*
 - ✅ E36. ⭐ **Mescola il mio mazzo vero**: hai le carte in mano, scegli quelle uscite e il sito ti fa la lettura.
-- 🟡 E37. **Fotografa la tua stesa**: scatti le carte sul tavolo e il sito le riconosce. — *Adonis: usa l'IA: spenta di partenza.*
+- ✅ E37. **Fotografa la tua stesa**: scatti le carte sul tavolo e il sito le riconosce. — *Adonis: usa l'IA: spenta di partenza.*
 - ✅ E38. **La Carta della vita e dell'anima**: le due carte della tua data di nascita, con la loro storia insieme.
 - ✅ E39. **Il mio significatore**: scegli la carta che ti rappresenta e la ritrovi al centro delle stese. — *Adonis: a scelta dell'utente.*
 - ✅ E40. **Dignità degli elementi**: quali carte vicine si aiutano o si spengono, con linee di luce tra loro.
@@ -73,13 +73,13 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 - ❔ E44. **La stesa del compleanno**: una carta per l'anno finito, una per quello nuovo e una per il regalo.
 - ✅ E45. **La stesa delle due strade nel tempo**: come sta ogni scelta fra un mese, sei mesi e un anno.
 - ✅ E46. ⭐ **La stesa che cresce**: ogni risposta apre un posto nuovo sul tavolo, finché la domanda è chiara.
-- 🟡 E47. **Rileggi a distanza**: la stesa di tre mesi fa letta con quello che sai adesso, una accanto all'altra.
+- ✅ E47. **Rileggi a distanza**: la stesa di tre mesi fa letta con quello che sai adesso, una accanto all'altra.
 - ✅ E48. **La carta che ti insegue**: quando un Arcano esce tre volte in un mese, una lettura dedicata.
 - ✅ E49. **Tre modi di leggere le rovesciate**: contrario, energia bloccata o solo dritte; scegli tu e la lettura cambia. — *Adonis: importante, fatto molto bene.*
-- 🟡 E50. **Simboli da toccare**: sulla carta grande tocchi cane, torre o fiume e scopri perché è lì. — *Adonis: alla perfezione, per tutte le carte e tutti i mazzi.*
-- 🟡 E51. **Tre scuole a confronto**: la stessa carta nella tradizione di Marsiglia, inglese e di Venere.
-- 🟡 E52. **La storia dei tarocchi**: dalle corti italiane del Quattrocento a oggi, una linea da scorrere. — *Adonis: nella Biblioteca dei tarocchi.*
-- 🟡 E53. ⭐ **Il dizionario delle situazioni**: trasloco, esame, gelosia, silenzio: quali carte ne parlano e che cosa consigliano.
+- ✅ E50. **Simboli da toccare**: sulla carta grande tocchi cane, torre o fiume e scopri perché è lì. — *Adonis: alla perfezione, per tutte le carte e tutti i mazzi.*
+- ✅ E51. **Tre scuole a confronto**: la stessa carta nella tradizione di Marsiglia, inglese e di Venere.
+- ✅ E52. **La storia dei tarocchi**: dalle corti italiane del Quattrocento a oggi, una linea da scorrere. — *Adonis: nella Biblioteca dei tarocchi.*
+- ✅ E53. ⭐ **Il dizionario delle situazioni**: trasloco, esame, gelosia, silenzio: quali carte ne parlano e che cosa consigliano.
 - ❔ E54. **Una carta a testa**: fino a sei persone attorno al tavolo, e che aria tira nel gruppo.
 - ❔ E55. **Inventa la tua stesa**: scrivi i posti e le domande, la salvi e la ritrovi tra le tue.
 - ✅ E56. **Pulisci il mazzo**: un gesto di trenta secondi prima di leggere, con luce e suono spenti di partenza.

@@ -284,6 +284,21 @@
     "aquarius": "Aquarius",
     "pisces": "Pisces"
   },
+  "CardSigns": {
+    "open": "See the signs on the card",
+    "touch": "Touch the signs",
+    "hint": "{n, plural, one {There is # sign} other {There are # signs}} on this card. Touch a gold ring and the card tells you what it means.",
+    "none": "The signs of this card are not described yet. You can look at it up close.",
+    "wait": "Turning the card…",
+    "bad": "The card did not open. Check the connection and try again.",
+    "close": "Close",
+    "prev": "Previous card",
+    "next": "Next card",
+    "deck": "Deck",
+    "clean": "Hide the rings",
+    "marks": "Show the rings",
+    "page": "The page of the card"
+  },
   "SignDNA": {
     "aries": "Sharp tailoring",
     "taurus": "Cashmere & weight",
@@ -11094,7 +11109,9 @@
     "words": "Glossary",
     "sheet": "The reading",
     "wardrobe": "The whole wardrobe",
-    "parts": "Parts of the chart"
+    "parts": "Parts of the chart",
+    "situations": "Situations",
+    "schools": "Three schools"
   },
   "Plan30": {
     "kicker": "Style plan",
@@ -17282,7 +17299,18 @@
     "top": "The card that comes back in the readings that came true: {card}",
     "empty": "There is no reading here yet",
     "emptyText": "Lay the cards, read them, then press “Keep the reading”.",
-    "toCards": "Lay the cards"
+    "toCards": "Lay the cards",
+    "againT": "Read it again from afar",
+    "againX": "The same cards three months later. First what it was then, next what you know today.",
+    "then": "Then",
+    "today": "Now",
+    "againQ": "What do you see in them now that could not be seen then?",
+    "againPh": "For example: the second card was about me, not about him.",
+    "againSave": "Keep the second look",
+    "againWait": "The first reading comes back here on {date}.",
+    "noTold": "After a month you did not write how it went.",
+    "againDone": "Second look of {date}",
+    "againEdit": "Correct"
   },
   "SeasonSpread": {
     "metaTitle": "The spread of the season",
@@ -22653,7 +22681,23 @@
         "One question for one spread. Two at once mix the answers.",
         "Do not ask the same thing three times in a row. The cards do answer, but you stop hearing them.",
         "If the answer hurts, ask one more thing: what is it teaching me?"
-      ]
+      ],
+      "situations": "What is going on?",
+      "situationsText": "Find your situation. Three cards that talk about it, and one thing to begin with.",
+      "schools": "Three schools, one card",
+      "schoolsText": "The same Arcanum changes its voice with the hand that drew it. Choose a card and compare.",
+      "historyText": "From the Italian courts to today. Slide the line sideways or choose a year.",
+      "marseille": "Tarot of Marseilles",
+      "english": "English deck, 1909",
+      "noNumber": "no number",
+      "num": "number {n}",
+      "pick": "Choose a card",
+      "back": "Back",
+      "next": "Next",
+      "open": "Read the whole card",
+      "find": "Search: work, silence, moving…",
+      "noFind": "There is no such situation. Try one simple word.",
+      "doIt": "Where to begin"
     },
     "resume": "Go back to the reading you left: {s}",
     "growAsk": {
@@ -22745,7 +22789,25 @@
       "quench": "quench each other"
     },
     "follow": "{card}: this is time number {n} in the last thirty days. This card wants something from you.",
-    "followGo": "Its own reading"
+    "followGo": "Its own reading",
+    "photo": {
+      "title": "Photograph your spread",
+      "text": "Lay the cards as in the drawing and take a picture from above, in good light, with all of them in view. We recognise them and put them in their places.",
+      "wait": "Recognising the cards…",
+      "check": "Are these your cards?",
+      "checkText": "Check the names and tick the ones that lie upside down. Then we read.",
+      "missing": "{n, plural, one {One card is hard to see: pick it from the list.} other {# cards are hard to see: pick them from the list.}}",
+      "pick": "Choose the card",
+      "twice": "This card is already in another place.",
+      "ok": "That's right",
+      "or": "Or point out the cards one by one",
+      "privacy": "The photo is read by an AI, once. We don't keep it.",
+      "bad": "The photo could not be read. Try again in better light, or point out the cards one by one.",
+      "none": "We can't see any cards in this photo. Try from above, closer, without glare.",
+      "limit": "That's all the photos for today. You can point out the cards one by one.",
+      "budget": "That's all the photos for today. You can point out the cards one by one.",
+      "off": "Photo recognition is switched off right now. Point out the cards one by one."
+    }
   },
   "Levels": {
     "title": "Do you want to go deeper?",

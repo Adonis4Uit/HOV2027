@@ -11,6 +11,7 @@ import { available } from "@/lib/catalog";
 import { signNames } from "@/lib/i18n-helpers";
 import { productImage } from "@/lib/media";
 import { minorName, minorSky, minorSlug, SUIT, SUITS, type Suit } from "@/lib/minor";
+import { CardOpen } from "./CardSigns";
 import { CardZoom } from "./CardZoom";
 import { minorCard, minorFaces } from "@/lib/minor-server";
 import { getSettings } from "@/lib/settings";
@@ -52,6 +53,7 @@ export async function MinorPage({ suit, rank, locale }: { suit: Suit; rank: numb
           </div>
           <div className="relative mx-auto w-52 overflow-hidden rounded-xl bg-[#F3EEE6] shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)] ring-1 ring-[#C6A15B]/40 md:w-full" style={{ aspectRatio: 2 / 3 }}>
             <CardZoom src={c.image} name={c.name} />
+            <CardOpen n={22 + SUITS.indexOf(suit) * 14 + rank} name={c.name} deck="venus" />
           </div>
         </div>
       </section>

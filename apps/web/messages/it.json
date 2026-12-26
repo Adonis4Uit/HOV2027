@@ -284,6 +284,21 @@
     "aquarius": "Acquario",
     "pisces": "Pesci"
   },
+  "CardSigns": {
+    "open": "Guarda i segni sulla carta",
+    "touch": "Tocca i segni",
+    "hint": "{n, plural, one {Su questa carta c'è # segno} other {Su questa carta ci sono # segni}}. Tocca un cerchio dorato e la carta ti dice che cosa significa.",
+    "none": "I segni di questa carta non sono ancora descritti. Puoi guardarla da vicino.",
+    "wait": "Giro la carta…",
+    "bad": "La carta non si è aperta. Controlla la connessione e riprova.",
+    "close": "Chiudi",
+    "prev": "Carta precedente",
+    "next": "Carta successiva",
+    "deck": "Mazzo",
+    "clean": "Nascondi i cerchi",
+    "marks": "Mostra i cerchi",
+    "page": "La pagina della carta"
+  },
   "SignDNA": {
     "aries": "Sartoria tagliente",
     "taurus": "Cashmere e peso",
@@ -11094,7 +11109,9 @@
     "words": "Glossario",
     "sheet": "La lettura",
     "wardrobe": "Tutto l'armadio",
-    "parts": "Le parti della carta"
+    "parts": "Le parti della carta",
+    "situations": "Situazioni",
+    "schools": "Tre scuole"
   },
   "Plan30": {
     "kicker": "Piano di stile",
@@ -17282,7 +17299,18 @@
     "top": "La carta che torna nelle letture andate così: {card}",
     "empty": "Qui non c'è ancora nessuna lettura",
     "emptyText": "Stendi le carte, leggile, poi tocca «Tieni la lettura».",
-    "toCards": "Stendi le carte"
+    "toCards": "Stendi le carte",
+    "againT": "Rileggi a distanza",
+    "againX": "Le stesse carte tre mesi dopo. Prima com'era allora, poi quello che sai oggi.",
+    "then": "Allora",
+    "today": "Adesso",
+    "againQ": "Che cosa ci vedi adesso che allora non si vedeva?",
+    "againPh": "Per esempio: la seconda carta parlava di me, non di lui.",
+    "againSave": "Tieni il secondo sguardo",
+    "againWait": "La prima lettura torna qui il {date}.",
+    "noTold": "Dopo un mese non hai scritto com'è andata.",
+    "againDone": "Secondo sguardo del {date}",
+    "againEdit": "Correggi"
   },
   "SeasonSpread": {
     "metaTitle": "La stesa della stagione",
@@ -22653,7 +22681,23 @@
         "Una domanda per ogni stesa. Due insieme confondono le risposte.",
         "Non chiedere la stessa cosa tre volte di fila. Le carte rispondono, ma tu smetti di sentirle.",
         "Se la risposta fa male, chiedi ancora: che cosa mi insegna?"
-      ]
+      ],
+      "situations": "Che cosa sta succedendo?",
+      "situationsText": "Trova la tua situazione. Tre carte che ne parlano e una cosa da cui cominciare.",
+      "schools": "Tre scuole, una carta",
+      "schoolsText": "Lo stesso Arcano cambia voce secondo la mano che l'ha disegnato. Scegli una carta e confronta.",
+      "historyText": "Dalle corti italiane a oggi. Fai scorrere la linea di lato o scegli un anno.",
+      "marseille": "Tarocco di Marsiglia",
+      "english": "Mazzo inglese, 1909",
+      "noNumber": "senza numero",
+      "num": "numero {n}",
+      "pick": "Scegli una carta",
+      "back": "Indietro",
+      "next": "Avanti",
+      "open": "Leggi tutta la carta",
+      "find": "Cerca: lavoro, silenzio, trasloco…",
+      "noFind": "Questa situazione non c'è. Prova con una parola semplice.",
+      "doIt": "Da dove cominciare"
     },
     "resume": "Riprendi la lettura che avevi lasciato: {s}",
     "growAsk": {
@@ -22745,7 +22789,25 @@
       "quench": "si spengono"
     },
     "follow": "{card}: è la volta numero {n} negli ultimi trenta giorni. Questa carta vuole qualcosa da te.",
-    "followGo": "La sua lettura"
+    "followGo": "La sua lettura",
+    "photo": {
+      "title": "Fotografa la tua stesa",
+      "text": "Disponi le carte come nel disegno e scatta dall'alto, con una buona luce, in modo che si vedano tutte. Le riconosciamo e le mettiamo al loro posto.",
+      "wait": "Riconosco le carte…",
+      "check": "Sono queste le tue carte?",
+      "checkText": "Controlla i nomi e spunta quelle che stanno a testa in giù. Poi leggiamo.",
+      "missing": "{n, plural, one {Una carta non si vede bene: sceglila dall’elenco.} other {# carte non si vedono bene: sceglile dall’elenco.}}",
+      "pick": "Scegli la carta",
+      "twice": "Questa carta è già in un altro posto.",
+      "ok": "Sì, sono queste",
+      "or": "Oppure indica le carte una per una",
+      "privacy": "La foto la legge un'IA, una volta sola. Non viene conservata.",
+      "bad": "Non siamo riusciti a leggere la foto. Riprova con più luce, oppure indica le carte una per una.",
+      "none": "In questa foto non vediamo carte. Prova dall'alto, più da vicino, senza riflessi.",
+      "limit": "Per oggi le foto sono finite. Puoi indicare le carte una per una.",
+      "budget": "Per oggi le foto sono finite. Puoi indicare le carte una per una.",
+      "off": "Il riconoscimento delle foto adesso è spento. Indica le carte una per una."
+    }
   },
   "Levels": {
     "title": "Vuoi andare più a fondo?",

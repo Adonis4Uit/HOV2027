@@ -12,11 +12,14 @@ import { DeckCompare } from "@/components/play/DeckCompare";
 import { LearnCard } from "@/components/play/LearnCard";
 import { CardDome } from "@/components/tarot/CardDome";
 import { MinorGallery } from "@/components/tarot/MinorGallery";
+import { HistoryLine, Schools, Situations } from "@/components/tarot-room/LibraryMore";
 import { PairFinder, RoomLinks, SpreadBook, SymbolList } from "@/components/tarot-room/LibraryParts";
 import { HubTiles } from "@/components/ui/HubTiles";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { brainFix } from "@/lib/brain/fix";
 import { HISTORY, SYMBOLS, togetherIn, WORDS } from "@/lib/brain/tarot-lore";
+import { schoolsIn } from "@/lib/brain/tarot-schools";
+import { situationsIn } from "@/lib/brain/tarot-situations";
 import { getDecks } from "@/lib/decks";
 import { SUITS, type Suit } from "@/lib/minor";
 import { minorFaces } from "@/lib/minor-server";
@@ -41,7 +44,7 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
   if (!pageOn("/tarot/library", f, s.placeOff) || !(await sectionOn("tarot"))) notFound();
   const lang = pickLang(locale), [t, tn, tg, tmi, both, faces, decks] = await Promise.all([getTranslations("TarotRoom"), getTranslations("PageNav"), getTranslations("TarotGuide"), getTranslations("MinorArcana"), togetherIn(lang), minorFaces(lang), getDecks()]), on = (k: string) => f[k as keyof typeof f] !== false;
   const couture = pageOn("/tarot/couture", f, s.placeOff), compare = on("deckCompare") && decks.filter((d) => d.active).length > 1, rooms = (["classic", "couture"] as const).filter((r) => s.tarotRooms[r].on && (r === "classic" || couture)).map((room) => ({ room, spreads: openSpreads(s.tarotRooms, room) }));
-  const items = ["arcana", "minor", ...(rooms.length ? ["spreads"] : []), "together", "symbols", "history", "asking", ...(on("learnCard") ? ["learn"] : []), ...(on("cardDome") ? ["dome"] : []), ...(on("cardPuzzle") ? ["puzzle"] : []), ...(compare ? ["compare"] : []), "words"], box = "mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28";
+  const items = ["arcana", "minor", ...(rooms.length ? ["spreads"] : []), "together", ...(on("tarotSituations") ? ["situations"] : []), "symbols", ...(on("tarotSchools") ? ["schools"] : []), "history", "asking", ...(on("learnCard") ? ["learn"] : []), ...(on("cardDome") ? ["dome"] : []), ...(on("cardPuzzle") ? ["puzzle"] : []), ...(compare ? ["compare"] : []), "words"], box = "mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28";
   return (
     <>
       <InnerHead up={["tarot"]} title={t("lib.title")} lead={t("lib.lead")} glow={{ light: "radial-gradient(50% 60% at 82% 20%, rgba(201,164,106,.28), transparent 70%)" }} />
@@ -61,10 +64,12 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
           </div>
         </div>
       </section>
+      {on("tarotSituations") && <section id="situations" className={box}><h2 className={H2}>{t("lib.situations")}</h2><p className={`${LEAD} mb-10`}>{t("lib.situationsText")}</p><SiteDeck><Situations list={situationsIn(lang)} /></SiteDeck></section>}
       <section id="symbols" className={box}><h2 className={H2}>{t("lib.symbols")}</h2><p className={`${LEAD} mb-8`}>{t("lib.symbolsText")}</p><SymbolList list={SYMBOLS.map((x) => ({ id: x.id, cards: x.cards, name: x.name[lang], text: x.text[lang] }))} /></section>
+      {on("tarotSchools") && <section id="schools" className={box}><h2 className={H2}>{t("lib.schools")}</h2><p className={`${LEAD} mb-10`}>{t("lib.schoolsText")}</p><SiteDeck><Schools list={schoolsIn(lang)} /></SiteDeck></section>}
       <section id="history" className="mt-20 scroll-mt-32 bg-[#21101c] py-16 text-[#F3E9DD] md:mt-28 md:py-24">
-        <div className="mx-auto max-w-[1440px] hov-x"><h2 className={H2}>{t("lib.history")}</h2>
-          <ol className="mt-10">{HISTORY.map((h) => <li key={h.title.en} className="grid gap-x-10 gap-y-2 border-t border-white/18 py-7 md:grid-cols-[13rem_minmax(0,19rem)_minmax(0,1fr)]"><p className="font-display text-[1.5rem] leading-tight text-[#E3C98F]">{h.year[lang]}</p><h3 className="font-display text-[1.7rem] leading-tight">{h.title[lang]}</h3><p className="text-[17px] leading-relaxed text-white/85">{h.text[lang]}</p></li>)}</ol>
+        <div className="mx-auto max-w-[1440px] hov-x"><h2 className={H2}>{t("lib.history")}</h2><p className="mt-4 max-w-2xl text-[17.5px] leading-relaxed text-white/80">{t("lib.historyText")}</p>
+          <SiteDeck><HistoryLine list={HISTORY.map((h) => ({ year: h.year[lang], title: h.title[lang], text: h.text[lang], card: h.card }))} /></SiteDeck>
         </div>
       </section>
       <section id="asking" className={box}><h2 className={H2}>{t("lib.asking")}</h2><ul className="mt-8 grid gap-x-12 gap-y-7 md:grid-cols-2">{[...(t.raw("lib.tips") as string[]), ...(tg.raw("tips") as string[])].map((x) => <li key={x} className="border-t border-hairline pt-5 font-display text-[1.45rem] leading-snug">{x}</li>)}</ul></section>

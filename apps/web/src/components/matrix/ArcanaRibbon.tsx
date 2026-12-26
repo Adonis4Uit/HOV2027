@@ -7,6 +7,7 @@ import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { ARCANA, placeholderFor, type Lang } from "@/lib/tarot";
+import { CardOpen } from "@/components/tarot/CardSigns";
 import { ArcanumCard } from "./ArcanumCard";
 import { useOracle } from "./OracleProvider";
 
@@ -269,8 +270,9 @@ export function CardSheet({ n, lang, onClose, onMove }: { n: number; lang: Lang;
             <Icon name="close" className="h-4 w-4" />
           </button>
           <div className="grid gap-8 md:grid-cols-[minmax(0,300px)_1fr] md:items-center">
-            <div className="mx-auto w-[min(62vw,260px)] md:w-full">
+            <div className="relative mx-auto w-[min(62vw,260px)] md:w-full">
               <ArcanumCard a={a} lang={lang} sizes="300px" priority />
+              <CardOpen n={a.n} name={a.name[lang]} mark />
             </div>
             <div>
               <p className="font-mono text-[11px] tracking-[0.3em] text-gold">{a.numeral}{a.title[lang] !== a.name[lang] ? ` · ${a.name[lang]}` : ""}</p>

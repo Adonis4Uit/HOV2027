@@ -10,7 +10,9 @@ import { useLocale } from "next-intl";
 import { useRef, useState } from "react";
 import { ReportBody } from "@/components/reports/ReportView";
 import { askAi } from "@/lib/ai-client";
+import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
+import { openPhrases, PHRASES_NAME } from "./AdminPhrases";
 import { ImageUploader } from "./ImageUploader";
 import { btnGhost, btnPrimary, inputClass } from "./ui";
 
@@ -37,7 +39,7 @@ const ASK: Record<string, string> = {
 };
 
 export function ReportEditor({ value, onChange, lang = "it", rows = 22, folder = "reports", put: hand, narrow }: { /** Filled with a function that puts a piece of text where the cursor is. */ put?: { current: ((md: string) => void) | null }; /** Something stands beside the desk: text and preview one under the other. */ narrow?: boolean; value: string; onChange: (v: string) => void; lang?: string; rows?: number; folder?: string }) {
-  const lc = useLocale();
+  const lc = useLocale(), phrases = useFeature("adminPhrases");
   const L = (["pl", "en", "it"].includes(lc) ? lc : "en") as Lang;
   const t = TX[L];
   const ta = useRef<HTMLTextAreaElement>(null), /** Where the cursor was when the sheet was left. */ spot = useRef<number | null>(null);
@@ -97,6 +99,7 @@ export function ReportEditor({ value, onChange, lang = "it", rows = 22, folder =
             </div>
           )}
         </div>
+        {phrases && <button type="button" className={cn(tb, "px-3")} onClick={openPhrases}>{PHRASES_NAME[L]}</button>}
         <span className="ml-auto flex gap-1">
           {(["write", "both", "preview"] as const).map((v) => <button key={v} type="button" onClick={() => setView(v)} className={cn("h-8 rounded-full px-3 text-[11px]", view === v ? "bg-[#17151A] text-white dark:bg-[#C6A15B] dark:text-black" : "border border-black/10 dark:border-white/15", v === "both" && "hidden lg:inline-flex lg:items-center")}>{v === "write" ? t.write : v === "preview" ? t.preview : `${t.write} + ${t.preview}`}</button>)}
         </span>
@@ -121,7 +124,7 @@ export function ReportEditor({ value, onChange, lang = "it", rows = 22, folder =
         </div>
       )}
       <div className={cn("grid", view === "both" && !narrow && "lg:grid-cols-2")}>
-        {view !== "preview" && <textarea ref={ta} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} onBlur={(e) => { spot.current = e.target.selectionStart; }} className="w-full resize-y bg-transparent p-4 font-mono text-[13px] leading-relaxed focus:outline-none" spellCheck />}
+        {view !== "preview" && <textarea ref={ta} lang={lang} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} onBlur={(e) => { spot.current = e.target.selectionStart; }} className="w-full resize-y bg-transparent p-4 font-mono text-[13px] leading-relaxed focus:outline-none" spellCheck />}
         {view !== "write" && <div className={cn("max-h-[70vh] overflow-auto p-4", view === "both" && "border-t border-black/10 lg:border-t-0 lg:border-l dark:border-white/10")}><ReportBody text={value} /></div>}
       </div>
       <p className="border-t border-black/10 px-3 py-1.5 text-[11px] text-black/50 dark:border-white/10 dark:text-white/50">{words.toLocaleString()} {t.words} · {value.length.toLocaleString()} {t.chars}</p>

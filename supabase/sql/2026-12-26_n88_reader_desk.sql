@@ -25,6 +25,15 @@ end $$;
 revoke all on function public.card_hits(text, text, smallint[]) from public;
 grant execute on function public.card_hits(text, text, smallint[]) to anon, authenticated;
 
+create or replace function public.card_rank(p_days integer default 30) returns table (kind text, room text, card smallint, n bigint)
+language plpgsql stable security definer set search_path to '' as $$
+begin
+  if not public.is_staff() then raise exception 'not_allowed'; end if;
+  return query select s.kind, s.room, s.card, sum(s.n) from public.card_stats s where s.day > current_date - least(greatest(p_days, 1), 3650) group by 1, 2, 3;
+end $$;
+revoke all on function public.card_rank(integer) from public, anon;
+grant execute on function public.card_rank(integer) to authenticated;
+
 -- E16 + E21: a reading given as a gift, a reading on the cards, a voice message.
 alter table public.readings add column if not exists gifted_by uuid references public.profiles(id) on delete set null;
 alter table public.readings add column if not exists voice_path text;

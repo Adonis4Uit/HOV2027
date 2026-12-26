@@ -3,21 +3,24 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
+import { useFeature } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { type Item, useItems } from "@/lib/my-items";
-import { dueOn, type Reading } from "./KeepReading";
+
+import { againOn, dueOn, type Reading } from "./KeepReading";
 import { GOLD_BTN, H2, Kept, lineOf, MiniCard, Opening, useCardName } from "./kit";
 
 type R = Item<Reading>;
 const ANSWERS = ["yes", "part", "no"] as const;
 
-export function AfterReading({ app }: { app?: boolean }) {
+export function AfterReading({ app, ours }: { app?: boolean; /** Meaning of the 78 cards: [upright, reversed], for the second look. */ ours?: Record<number, [string, string]> }) {
   const t = useTranslations("AfterReading"), { items, put, drop, where, signed } = useItems<Reading>("reading"), { name } = useCardName();
   const now = Date.now(), all = items ?? [], open = all.filter((r) => !r.data.answer), due = open.filter((r) => dueOn(r.at).getTime() <= now).reverse(), wait = open.filter((r) => dueOn(r.at).getTime() > now).reverse(), told = all.filter((r) => r.data.answer);
   const yes = told.filter((r) => r.data.answer === "yes"), part = told.filter((r) => r.data.answer === "part"), seen = new Map<number, number>();
   yes.forEach((r) => r.data.cards.forEach((c) => seen.set(c.n, (seen.get(c.n) ?? 0) + 1)));
   const best = [...seen].sort((a, b) => b[1] - a[1])[0], top = best && best[1] > 1 ? best[0] : 0, line = lineOf(app), here = app ? "/hovapp/after" : "/tarot/after", cards = app ? "/hovapp/oracle#tarot" : "/tarot#room";
+  const far = useFeature("rereadLater"), old = far ? all.filter((r) => againOn(r.at).getTime() <= now) : [], fresh = old.filter((r) => !r.data.again).reverse(), seenAgain = old.filter((r) => r.data.again), nextFar = far && !old.length && all.length ? all[all.length - 1]! : null, fmt = useFormatter();
   const row = { app, onSave: (r: R, d: Reading) => put(r.ref, d, r.at), onDrop: (r: R) => void drop(r.ref) };
   return (
     <div className="space-y-16 md:space-y-24">
@@ -27,6 +30,11 @@ export function AfterReading({ app }: { app?: boolean }) {
       </Opening>
 
       {due.length > 0 && <section><h2 className={H2}>{t("due")}</h2><div className="mt-8 space-y-6">{due.map((r) => <Told key={r.ref} r={r} {...row} open />)}</div></section>}
+
+      {(old.length > 0 || nextFar) && <section id="again" className="scroll-mt-32">
+        <h2 className={H2}>{t("againT")}</h2><p className="mt-4 max-w-2xl text-[17.5px] leading-relaxed opacity-80">{old.length ? t("againX") : t("againWait", { date: fmt.dateTime(againOn(nextFar!.at), { day: "numeric", month: "long", year: "numeric" }) })}</p>
+        <div className="mt-8 space-y-6">{[...fresh, ...seenAgain].map((r) => <Again key={r.ref} r={r} app={app} ours={ours} onSave={row.onSave} />)}</div>
+      </section>}
 
       {told.length > 0 && <section>
         <h2 className={H2}>{t("done")}</h2>
@@ -38,6 +46,30 @@ export function AfterReading({ app }: { app?: boolean }) {
 
       {wait.length > 0 && <section><h2 className={H2}>{t("wait")}</h2><div className={cn("mt-8 border-b", line)}>{wait.map((r) => <Told key={r.ref} r={r} {...row} />)}</div></section>}
     </div>
+  );
+}
+
+/** E47: the reading of three months ago beside the one of today: same cards, what one knew then and what one knows now. */
+function Again({ r, app, ours, onSave }: { r: R; app?: boolean; ours?: Record<number, [string, string]>; onSave: (r: R, d: Reading) => Promise<boolean> }) {
+  const t = useTranslations("AfterReading"), tm = useTranslations("Mine"), fmt = useFormatter(), { name } = useCardName(), id = useId(), d = r.data, [note, setNote] = useState(d.again?.note ?? ""), [edit, setEdit] = useState(!d.again), [bad, setBad] = useState(false), line = lineOf(app), day = (x: string | Date) => fmt.dateTime(new Date(x), { day: "numeric", month: "long", year: "numeric" });
+  const save = async () => { if (!note.trim()) return; setBad(false); if (await onSave(r, { ...d, again: { at: new Date().toISOString().slice(0, 10), note: note.trim().slice(0, 1500) } })) setEdit(false); else setBad(true); };
+  return (
+    <article className={cn("overflow-hidden rounded-[24px] border lg:grid lg:grid-cols-2", line)}>
+      <div className="p-5 sm:p-8">
+        <p className="font-display text-[1.5rem] leading-tight">{t("then")}</p><p className="mt-1 text-[15.5px] opacity-70">{day(r.at)}</p>
+        <h3 className="mt-5 font-display text-[clamp(1.5rem,4vw,2rem)] leading-tight text-balance">{d.q ?? t("noQ")}</h3>
+        <ol className={cn("mt-6 grid gap-4", d.cards.length > 3 ? "grid-cols-4 sm:grid-cols-5" : "max-w-md grid-cols-3")}>{d.cards.map((c, i) => <li key={i} className="min-w-0"><MiniCard c={c} sizes="150px" /><p className="mt-2.5 text-[14px] leading-snug opacity-70 hyphens-auto">{d.pos[i]}</p></li>)}</ol>
+        {d.answer ? <><p className="mt-6 flex items-center gap-3 text-[17px]"><span aria-hidden className={cn("h-3 w-3 shrink-0 rounded-full border border-[#C9A46A]", d.answer === "yes" ? "bg-[#C9A46A]" : d.answer === "part" && "bg-[#C9A46A]/40")} />{t(d.answer)}</p>{d.note && <p className="mt-2 text-[17px] leading-relaxed whitespace-pre-line opacity-85">{d.note}</p>}</> : <p className="mt-6 text-[16.5px] leading-relaxed opacity-70">{t("noTold")}</p>}
+      </div>
+      <div className="bg-[#21101c] p-5 text-[#F3E9DD] sm:p-8">
+        <p className="font-display text-[1.5rem] leading-tight text-[#E3C98F]">{t("today")}</p><p className="mt-1 text-[15.5px] text-white/70">{d.again && !edit ? t("againDone", { date: day(d.again.at) }) : day(new Date())}</p>
+        {ours && <dl className="mt-5">{d.cards.slice(0, 10).map((c, i) => ours[c.n] && <div key={i} className="border-t border-white/15 py-3.5"><dt className="text-[17px] text-[#E3C98F]">{name(c)}</dt><dd className="mt-1 text-[16.5px] leading-relaxed text-white/85">{ours[c.n]![c.rev ? 1 : 0]}</dd></div>)}</dl>}
+        {edit ? <><label htmlFor={id} className="mt-5 block font-display text-[1.45rem] leading-snug text-balance">{t("againQ")}</label>
+          <textarea id={id} rows={5} maxLength={1500} value={note} placeholder={t("againPh")} onChange={(e) => setNote(e.target.value)} className="mt-4 block w-full rounded-2xl bg-[#FBF5EA] p-4 text-[17px] leading-relaxed text-[#2A1A20] outline-none placeholder:text-[#2A1A20]/50 focus:ring-2 focus:ring-[#C9A46A]" />
+          <button type="button" disabled={!note.trim()} onClick={() => void save()} className={cn(GOLD_BTN, "mt-5 disabled:opacity-45")}>{t("againSave")}</button>{bad && <p role="alert" className="mt-3 text-[16px]">{tm("failed")}</p>}</>
+          : <><p className="mt-5 rounded-2xl bg-[#FBF5EA] p-5 text-[17.5px] leading-relaxed whitespace-pre-line text-[#2A1A20]">{d.again?.note}</p><button type="button" onClick={() => setEdit(true)} className="mt-3 min-h-12 text-[16px] underline underline-offset-[6px] hover:text-[#E3C98F]">{t("againEdit")}</button></>}
+      </div>
+    </article>
   );
 }
 

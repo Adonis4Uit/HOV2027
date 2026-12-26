@@ -108,6 +108,9 @@ planetRecords|game|sound tap|sky|app-play#records
 natalWheel|tool|tap birth|sky|app-wheel
 askCard|tool|type tap|tarot|tarot#ask app-oracle#ask
 learnCard|game|tap|tarot|tarot-library#learn app-play#learn
+tarotSchools|tool|tap|tarot|tarot-library#schools app-library#schools
+cardSymbols|tool|tap|tarot|tarot-library app-library tarot app-oracle
+tarotSituations|tool|type tap|tarot|tarot-library#situations app-library#situations
 cardDome|3d|drag tap|tarot|tarot-library#dome app-library#dome
 scratchMoon|game|draw|tarot|tarot#scratch app-oracle#scratch
 yesNo|tool|type tap|tarot|tarot#yesno app-oracle#yesno
@@ -188,6 +191,7 @@ readingPaths|tool|tap|journal|journal article reading-paths app-paths
 wordWhy|tool|tap|journal|journal fashion-words app-words
 houseStories|tool|tap audio|journal|journal fashion-houses app-houses
 readerLetters|tool|type|journal|journal reader-letters app-letters
+rereadLater|tool|type|tarot|reading-after#again app-after#again
 cameTrue|tool|choose type|tarot|reading-after app-after tarot-couture#table app-couture#table
 rightQuestion|tool|type live|tarot|tarot#question app-oracle#question
 seasonSpread|3d tool|tap type|tarot|season-spread app-season

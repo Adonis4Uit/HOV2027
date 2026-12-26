@@ -31,9 +31,9 @@ export function LongText({ text }: { text: string }) {
   return <div className="space-y-4 text-[17.5px] leading-[1.75]">{cleanReport(text).replace(/^(## .+)\n(?!\n)/gm, "$1\n\n").split(/\n{2,}|\n(?=## )/).map((p, i) => { const s = p.trim(); return !s ? null : s.startsWith("## ") ? <h4 key={i} className="pt-5 font-display text-[1.7rem] leading-tight text-balance">{s.slice(3)}</h4> : <p key={i} className="whitespace-pre-line">{s.replace(/\*\*/g, "")}</p>; })}</div>;
 }
 
-export function Levels({ about, couture = false, subject, asked = "", data, show, gates, app, dark = true, path, onLeave, className }: {
+export function Levels({ about, couture = false, subject, asked = "", data, show, gates, app, dark = true, path, onLeave, onOrder, className }: {
   about: About; /** Read for clothes and style. */ couture?: boolean; subject: string; /** The question written by the member, if there is one. */ asked?: string; /** What the free reading already knows: only this is sent. */ data: Record<string, unknown>;
-  show: { deep: boolean; deeper: boolean; talk: boolean }; gates?: Record<string, Gate>; app?: boolean; dark?: boolean; /** Where to come back after signing in. */ path: string; onLeave?: () => void; className?: string;
+  show: { deep: boolean; deeper: boolean; talk: boolean }; gates?: Record<string, Gate>; app?: boolean; dark?: boolean; /** Where to come back after signing in. */ path: string; onLeave?: () => void; /** A written level is asked for. */ onOrder?: () => void; className?: string;
 }) {
   const t = useTranslations("Levels"), locale = useLocale(), on = useFeature("ai"), { account, premium, vip, tester, unlimited, loading, refresh } = useAppAccount(), id = useId();
   const [busy, setBusy] = useState<"" | "deep" | "deeper" | "talk">(""), [err, setErr] = useState(""), [out, setOut] = useState<Partial<Record<"deep" | "deeper", Out>>>({});
@@ -55,14 +55,14 @@ export function Levels({ about, couture = false, subject, asked = "", data, show
   };
   const fail = (j: Answer, x: Gate) => setErr(t(`err.${ERR.includes(j.error ?? "") ? j.error! : "net"}`, { cost: j.cost ?? x.cost, n: j.credits ?? account?.credits ?? 0 }));
   const write = async (k: "deep" | "deeper") => {
-    setBusy(k); setErr(""); track(`level.${k}`);
+    setBusy(k); setErr(""); track(`level.${k}`); onOrder?.();
     const j = await call({ kind: kind(k) });
     if (j.ok && j.body) { setOut((o) => ({ ...o, [k]: { title: j.title || subject, body: j.body! } })); void refresh(); requestAnimationFrame(() => document.getElementById(`${id}-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" })); } else fail(j, g(kind(k)));
     setBusy("");
   };
   const talk = async (text: string) => {
     const q = text.trim(); if (q.length < 3 || busy || dq.ready) return;
-    setBusy("talk"); setErr(""); setAsk(q); track("level.talk");
+    setBusy("talk"); setErr(""); setAsk(q); track("level.talk"); onOrder?.();
     const j = await call({ kind: "talk", about, q, ...(conv.current ? { id: conv.current } : {}) });
     if (j.ok && j.answer) { conv.current = j.id ?? conv.current; setChat((c) => [...c, { q, a: j.answer! }]); setAsk(""); void refresh(); requestAnimationFrame(() => box.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })); } else fail(j, g("talk"));
     setBusy("");

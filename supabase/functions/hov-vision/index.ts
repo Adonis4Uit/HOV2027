@@ -9,6 +9,7 @@
 // Settings: site_settings key `vision` (Admin › HOV APP › AI vision): on, garment, face, models (tried in order),
 // guestDay / userDay (photos per day), minConf (face), dayBudget (USD per 24 h), timeout, extraGarment / extraFace.
 // `use: "site"` = the public site (not the app): needs the switch `site` (off by default).
+// kind "tarot" (E37): the cards of a spread photographed on a table → { cards: [{ n, rev, x, y }] }; own switch `tarot_rooms`.<room>.photo, off by default.
 // Staff-only test kinds: "outfit" (a full look: pieces, Venus sign, style), "venus" (one piece → Venus signs), "ask" (free question, text answer).
 // `use: "wardrobe"` marks a garment photo from the wardrobe scanner (own switch, logged as kind "wardrobe").
 
@@ -61,6 +62,14 @@ const VENUS = "aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagitt
 function prompt(kind: string, lang: string, extra: string, question = "") {
   const L = LANG[lang] ?? "English";
   const add = extra.trim() ? `\nExtra instructions from the shop (follow them, but keep the JSON shape): ${extra.trim().slice(0, 800)}` : "";
+  if (kind === "tarot") return `The photo shows tarot cards that somebody laid on a table to read them${question ? ` (${question} cards are expected)` : ""}. Say which cards they are.
+Any deck can be there: the Rider-Waite-Smith deck of 1909, a deck inspired by it, a Marseilles deck, a modern one. Use the number or name printed on the card when it can be read, else the picture.
+Answer ONLY with one JSON object, no other text:
+{"cards":[{"card":"the_moon","reversed":false,"side":false,"x":50,"y":50}]}
+card = for the 22 major arcana one of: the_fool, the_magician, the_high_priestess, the_empress, the_emperor, the_hierophant, the_lovers, the_chariot, strength, the_hermit, wheel_of_fortune, justice, the_hanged_man, death, temperance, the_devil, the_tower, the_star, the_moon, the_sun, judgement, the_world;
+for the 56 minor ones «<rank>_of_<suit>»: rank ace, two, three, four, five, six, seven, eight, nine, ten, page, knight, queen, king; suit cups, wands, pentacles, swords (coins = pentacles, batons or staves = wands).
+reversed = the card lies upside down for who looks at the photo (a card lying on its side is not reversed). side = the card lies on its side, across the others. x, y = the middle of the card in percent of the picture, from the top left corner.
+Every card once, only cards lying face up. If a card can't be recognised, leave it out: never guess. No cards in the photo: {"cards":[]}.`;
   if (kind === "ask") return `You are the fashion, colour and style expert of House of Venus, a vintage boutique joined with astrology (Venus signs). Look at the photo and answer the question in ${L}, clearly, with short paragraphs or a list. Do not identify people. Question: ${question.slice(0, 1500) || "Describe what you see and what is useful for a vintage fashion shop."}`;
   if (kind === "outfit") {
     return `You are the stylist of House of Venus: vintage fashion read through the Venus sign (the sign of Venus in a birth chart says how a person loves beauty and dresses). Look at the WHOLE outfit in the photo (do not identify the person, no age or ethnicity).
@@ -111,6 +120,14 @@ function parse(text: string): Record<string, unknown> | null {
 }
 
 const hexOk = (h: unknown) => typeof h === "string" && /^#[0-9a-fA-F]{6}$/.test(h);
+/** The cards of House of Venus: 1–22 the major arcana (8 Justice, 11 Strength, 22 the Fool), 23–36 cups, 37–50 wands, 51–64 pentacles, 65–78 swords (as in apps/web/src/lib/deck-face.ts). */
+const MAJOR = ["magician", "priestess", "empress", "emperor", "hierophant", "lover", "chariot", "justice", "hermit", "wheel", "strength", "hanged", "death", "temperance", "devil", "tower", "star", "moon", "sun", "judg", "world", "fool"];
+const RANK = ["ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "page", "knight", "queen", "king"], SUIT = ["cup", "wand", "pentacle", "sword"];
+function cardNumber(v: unknown): number {
+  const s = String(v ?? "").toLowerCase().replace(/coins?/, "pentacles").replace(/batons?|staves|staffs?/, "wands").replace(/\bjack\b|\bprincess\b|\bknave\b/, "page"), su = SUIT.findIndex((x) => s.includes(x));
+  if (su >= 0) { const w = s.split(/[^a-z0-9]+/), r = RANK.findIndex((x, i) => w.includes(x) || w.includes(String(i + 1))); return r < 0 ? 0 : 23 + su * 14 + r; }
+  return MAJOR.findIndex((x) => s.includes(x)) + 1;
+}
 /** Only the fields the site uses, with safe values. */
 function clean(kind: string, d: Record<string, unknown>) {
   const s = (v: unknown, n = 160) => (typeof v === "string" ? v.slice(0, n) : "");
@@ -139,6 +156,10 @@ function clean(kind: string, d: Record<string, unknown>) {
       care: s(d.care, 200),
       summary: s(d.summary, 400),
     };
+  }
+  if (kind === "tarot") {
+    const pc = (v: unknown) => Math.max(0, Math.min(100, Number(v) || 0)), seen = new Set<number>();
+    return { cards: (Array.isArray(d.cards) ? d.cards : []).slice(0, 24).flatMap((c: Record<string, unknown>) => { const n = cardNumber(c?.card); if (!n || seen.has(n)) return []; seen.add(n); return [{ n, rev: c.reversed === true, x: pc(c.x), y: pc(c.y), side: c.side === true }]; }) };
   }
   if (kind === "outfit" || kind === "venus" || kind === "ask") return d;
   if (d.face_found === false) return { face_found: false };
@@ -204,7 +225,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   await loadKeys(); // keys pasted in the admin (Vault), once a minute
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
-  let body: { kind?: string; image?: string; lang?: string; op?: string; use?: string; model?: string; question?: string; admin?: boolean; where?: string; mode?: string };
+  let body: { kind?: string; image?: string; lang?: string; op?: string; use?: string; model?: string; question?: string; admin?: boolean; where?: string; mode?: string; count?: number; room?: string };
   try {
     body = await req.json();
   } catch {
@@ -227,7 +248,7 @@ Deno.serve(async (req) => {
     const spent = (day ?? []).reduce((a, r) => a + Number(r.cost_usd ?? 0), 0);
     return json({ ok: true, keys: { nanogpt: keysOf("nano").length > 0, arliaiText: keysOf("arliai").length > 0, arliaiImage: !!Deno.env.get("ARLIAI_API_KEY_IMAGE"), gemini: keysOf("gemini").length, openrouter: keysOf("openrouter").length > 0, pollinations: keysOf("pollinations").length > 0, llm7: keysOf("llm7").length > 0 }, ready: Object.fromEntries(Object.keys(PROV).map((k) => [k, ready(k)])), spent24h: spent, calls24h: day?.length ?? 0, settings: await settings() });
   }
-  const kind = ["face", "garment", "outfit", "venus", "ask"].includes(String(body.kind)) ? String(body.kind) : "";
+  const kind = ["face", "garment", "outfit", "venus", "ask", "tarot"].includes(String(body.kind)) ? String(body.kind) : "";
   if (!kind) return json({ ok: false, error: "kind" }, 400);
   const img = String(body.image ?? "");
   if (!/^data:image\/(jpeg|png|webp);base64,/.test(img) || img.length > 2_800_000) return json({ ok: false, error: "image" }, 400);
@@ -235,8 +256,12 @@ Deno.serve(async (req) => {
   const me = await who(req);
   // Admins can always try (the test box in the admin), even with the feature switched off.
   const tool = kind === "garment" && body.use === "wardrobe" ? "wardrobe" : kind;
-  if (!me.staff && !["face", "garment", "wardrobe"].includes(tool)) return json({ ok: false, error: "forbidden" }, 403);
-  if (!me.staff && (!cfg.on || !cfg[tool as "face"] || (body.use === "site" && !cfg.site))) return json({ ok: false, error: "off" });
+  if (!me.staff && !["face", "garment", "wardrobe", "tarot"].includes(tool)) return json({ ok: false, error: "forbidden" }, 403);
+  // E37: the photo of a spread has its own switch in the options of the reading room (Admin › Tarot rooms), off until switched on.
+  if (tool === "tarot" && !me.staff) {
+    const { data } = await db.from("site_settings").select("value").eq("key", "tarot_rooms").maybeSingle(), r = (data?.value ?? {}) as Record<string, { photo?: boolean }>;
+    if (!cfg.on || r[body.room === "couture" ? "couture" : "classic"]?.photo !== true) return json({ ok: false, error: "off" });
+  } else if (!me.staff && (!cfg.on || !cfg[tool as "face"] || (body.use === "site" && !cfg.site))) return json({ ok: false, error: "off" });
   // AI total switch (site_settings ai.on) and AI in the admin panels: they stop the photo tools for everyone, staff too.
   const aiS = (await aiCfg().catch(() => ({}))) as { on?: boolean; adminSite?: boolean; adminApp?: boolean; staffUnlimited?: boolean };
   if (aiS.on === false) return json({ ok: false, error: "off" });
@@ -264,7 +289,7 @@ Deno.serve(async (req) => {
     const t0 = Date.now();
     let err = "";
     try {
-      const prompt0 = house + prompt(kind, lang, kind === "face" ? String(cfg.extraFace ?? "") : String(cfg.extraGarment ?? ""), String(body.question ?? ""));
+      const prompt0 = house + prompt(kind, lang, kind === "face" ? String(cfg.extraFace ?? "") : String(cfg.extraGarment ?? ""), kind === "tarot" ? String(Math.max(0, Math.min(20, Math.round(Number(body.count) || 0))) || "") : String(body.question ?? ""));
       const r0 = await chat(model, { temperature: kind === "ask" ? 0.5 : 0.2, max_tokens: kind === "ask" ? 2500 : 1600, messages: [{ role: "user", content: [{ type: "text", text: prompt0 }, { type: "image_url", image_url: { url: img } }] }] }, Math.max(8, Math.min(60, Number(cfg.timeout) || 30)), "nano", { src: "hov-vision", kind: String(kind), uid: me.user });
       const { text, tin, tout } = r0;
       const subs = await subsOf();

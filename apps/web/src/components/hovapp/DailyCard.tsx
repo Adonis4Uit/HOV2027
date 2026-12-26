@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { ArcanumCard } from "@/components/matrix/ArcanumCard";
 import { useOracle } from "@/components/matrix/OracleProvider";
+import { cardHits } from "@/lib/card-hits";
 import { dayCard, dayKey } from "@/lib/day-card";
 import { pickLang } from "@/lib/tarot";
 import { useFeature } from "@/components/ui/SiteUi";
@@ -15,7 +16,7 @@ import { MorningCard } from "./MorningCard";
 
 /** The card of the day: face down until you turn it; the same card all day for the same person. */
 export function DailyCard({ seed }: { seed: string }) {
-  const t = useTranslations("HovApp.daily");
+  const t = useTranslations("HovApp.daily"), rank = useFeature("cardRanking");
   const lang = pickLang(useLocale());
   const { arcanum } = useOracle();
   const today = dayKey();
@@ -41,6 +42,8 @@ export function DailyCard({ seed }: { seed: string }) {
   const n = dayCard(today, seed), a = arcanum(n);
   const turn = () => {
     setOpen(true);
+    // One count a day for this device (E11).
+    try { if (rank && localStorage.getItem("hov.app.daily") !== `${today}|${seed}`) cardHits("out", "day", [dayCard(today, seed)]); } catch { /* storage blocked */ }
     try {
       localStorage.setItem("hov.app.daily", `${today}|${seed}`);
     } catch { /* storage blocked */ }

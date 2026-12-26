@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { deckRatio, isClassic } from "@/lib/decks";
 import { boundsOf, GROUPS, type Room, type Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
+import { CardOpen } from "@/components/tarot/CardSigns";
 import { SpreadMap } from "./kit";
 
 function Face({ n, className, sizes = "160px" }: { n: number; className?: string; sizes?: string }) {
@@ -74,7 +75,7 @@ export function SymbolList({ list }: { list: { id: string; name: string; text: s
       <ul className="grid gap-x-12 md:grid-cols-2">
         {shown.map((s) => (
           <li key={s.id} className="grid grid-cols-[76px_minmax(0,1fr)] gap-5 border-t border-hairline py-6 sm:grid-cols-[92px_minmax(0,1fr)]">
-            <Link href={`/tarot/${s.cards[0]}`} aria-label={arcana[s.cards[0]! - 1]!.name[lang]}><Face n={s.cards[0]!} sizes="92px" className="w-full" /></Link>
+            <span className="relative self-start"><Link href={`/tarot/${s.cards[0]}`} aria-label={arcana[s.cards[0]! - 1]!.name[lang]}><Face n={s.cards[0]!} sizes="92px" className="w-full" /></Link><CardOpen n={s.cards[0]!} name={arcana[s.cards[0]! - 1]!.name[lang]} mark /></span>
             <div className="min-w-0"><h3 className="font-display text-[1.6rem] leading-tight">{s.name}</h3><p className="mt-2 text-[16.5px] leading-relaxed">{s.text}</p>
               <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[15.5px] text-muted">{s.cards.map((n) => <Link key={n} href={`/tarot/${n}`} className="inline-flex min-h-8 items-center underline decoration-hairline underline-offset-4 hover:text-ink hover:decoration-gold">{arcana[n - 1]!.name[lang]}</Link>)}</p></div>
           </li>

@@ -9,6 +9,7 @@ import { finder } from "@/lib/find";
 import { GROW, GROW_MAX, type Room, type Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
 import { chance, type Drawn, type Face, ROOM_BTN, ROOM_GHOST, rustle, shuffle } from "./kit";
+import { PhotoSpread } from "./PhotoSpread";
 import { Board } from "./RoomTable";
 
 /** N88 (26/12): what the reading room can do beyond laying a spread: the deck cleaned (E56), the visitor's own real deck (E36), one more card (E34, E46), the note of the Full Moon (E43). */
@@ -53,7 +54,7 @@ export function FaceGrid({ faces, used, ratio, contain, onPick }: { faces: Face[
 }
 
 /** E36: the visitor shuffled at home; here she says which cards came out and where they lie. */
-export function OwnCards({ spread, faces, drawn, taken, setDrawn, ratio, contain, back, onRead }: { spread: Spread; faces: Face[]; drawn: Drawn[]; taken: number[]; setDrawn: (d: Drawn[]) => void; ratio: number; contain: boolean; back?: string | null; onRead: () => void }) {
+export function OwnCards({ photo, room, spread, faces, drawn, taken, setDrawn, ratio, contain, back, onRead }: { /** E37: the spread may be photographed. */ photo: boolean; room: Room; spread: Spread; faces: Face[]; drawn: Drawn[]; taken: number[]; setDrawn: (d: Drawn[]) => void; ratio: number; contain: boolean; back?: string | null; onRead: () => void }) {
   const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), next = spread.pos[drawn.length], many = spread.pos.length > 5;
   return (
     <div className="mx-auto w-full max-w-[1280px] px-5 pt-3 pb-16 sm:px-8">
@@ -62,6 +63,7 @@ export function OwnCards({ spread, faces, drawn, taken, setDrawn, ratio, contain
           <Board spread={spread} drawn={drawn} open={spread.pos.map(() => true)} reading={null} faces={faces} back={back} ratio={ratio} contain={contain} max={130} className={cn("w-full", many ? "h-[clamp(230px,56vw,440px)]" : "h-[clamp(150px,38vw,300px)]")} />
         </div>
         <div className="min-w-0">
+          {photo && !drawn.length && faces.length > 0 && <><PhotoSpread room={room} spread={spread} faces={faces} taken={taken} onDone={setDrawn} /><p className="mt-9 border-t border-white/15 pt-7 text-[17px] text-[#E3C98F]">{t("photo.or")}</p></>}
           <div className="sticky top-0 z-10 -mx-5 bg-[#1d0d18]/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none" aria-live="polite">
             <p className="font-display text-[clamp(1.5rem,4.4vw,2.2rem)] leading-tight">{next ? t("drawFor", { p: next.name[lang] }) : t("allDrawn")}</p>
             <p className="mt-1 text-[16px] text-white/75">{next ? t("own.pick") : t("own.check")}</p>

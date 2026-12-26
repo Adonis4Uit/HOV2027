@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteDeck } from "@/components/matrix/OracleProvider";
 import { YouCards } from "@/components/tarot/YouCards";
 import { NextPages } from "@/components/ui/NextPages";
+import { brainFix } from "@/lib/brain/fix";
 import { youIn } from "@/lib/brain/tarot-you";
 import { signNames } from "@/lib/i18n-helpers";
 import { pageMeta } from "@/lib/page-meta";
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function YouCardsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await brainFix();
   const s = await getSettings("tarot-you");
   if (!pageOn("/tarot/you", s.features, s.placeOff) || !(await sectionOn("tarot"))) notFound();
   const { signs } = await signNames();

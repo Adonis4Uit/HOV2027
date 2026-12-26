@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { SiteUiProvider } from "@/components/ui/SiteUi";
+import { tintsOf } from "@/lib/venus-traits-server";
+import { AdminPhrases } from "@/components/admin/AdminPhrases";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ScrollHintsCore } from "@/components/layout/ScrollHints";
 import { AdminAiHelper } from "@/components/admin/AdminAiHelper";
@@ -19,14 +22,17 @@ export default async function AdminLayout({ children, params }: { children: Reac
   if (!user) return redirect({ href: "/login?next=/admin", locale });
   if (role === "customer") return redirect({ href: "/account", locale });
   const st = await getSettings();
-  const { sections, names, off, bound, isSuper, shared, mine, favs } = await getAdminNav();
+  const { sections, names, off, bound, isSuper, shared, mine, favs, phrases } = await getAdminNav();
   // The AI helper exists only with the AI total, the AI in the dashboard and its own switch on.
   const aiHelp = !isScopeRole(role) && st.ai.on !== false && st.ai.adminSite !== false && st.features.aiHelper !== false && (!bound || !off.includes("ai"));
   return (
+    <SiteUiProvider value={{ tints: tintsOf(st.venusTraits), zodiacStyle: st.zodiacStyle, sections: st.sections, mobileNav: st.mobileNav, features: st.features, delicate: st.delicate }}>
     <AdminShell desk={st.features.adminDesk !== false} notices={st.notices} sections={sections} hidden={isSuper && !bound ? off : []} blocked={bound ? off : []} cfg={mine ?? shared} d={{ nav: names, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} favs={favs} user={{ id: user.id, name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
       {children}
       <ScrollHintsCore peek={false} />
+      {st.features.adminPhrases !== false && <AdminPhrases uid={user.id} first={phrases} lang={lang as "pl" | "en" | "it"} />}
       {aiHelp && <AdminAiHelper />}
     </AdminShell>
+    </SiteUiProvider>
   );
 }

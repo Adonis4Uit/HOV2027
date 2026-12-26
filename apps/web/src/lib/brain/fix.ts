@@ -4,8 +4,13 @@ import { ARCANA, type Lang } from "../tarot";
 import LORE from "./number-lore.json";
 import X from "./tarot-cross.json";
 import { HISTORY, SYMBOLS, WORDS } from "./tarot-lore";
+import { ROAD } from "./tarot-fool";
 import { PLACE } from "./tarot-place";
+import { SCHOOLS } from "./tarot-schools";
+import { SIGNS } from "./tarot-signs";
+import { SITUATIONS } from "./tarot-situations";
 import { CLEAR, DUO, EXTRA, ME, SAY, TIE } from "./tarot-ties";
+import { FOLLOW, FOLLOW_SUIT, HOME, TWO } from "./tarot-you";
 
 /**
  * N88 (26/12), E2 and E17: every sentence of the brain can be corrected. The chapters of cards, numbers, arcana and sky already had their drawer; here are the others
@@ -53,6 +58,14 @@ export function brainSheets(): BrainSheet[] {
   add("lack", "number", t("Liczby, których brakuje albo jest za dużo", "Numbers missing or repeated", "Numeri che mancano o si ripetono"), walk(N.lack, []), ([k]) => (k![0] === "m" ? t(`Brak ${k!.slice(1)}`, `No ${k!.slice(1)}`, `Manca il ${k!.slice(1)}`) : t(`Dużo ${k!.slice(1)}`, `Many ${k!.slice(1)}`, `Tanti ${k!.slice(1)}`)));
   const book = (id: string, name: T, rows: object[]) => add(id, "book", name, walk(rows, []));
   book("symbols", t("Symbole na kartach", "Symbols on the cards", "Simboli sulle carte"), SYMBOLS); book("history", t("Historia tarota", "History of tarot", "Storia dei tarocchi"), HISTORY); book("glossary", t("Słownik tarota", "Tarot glossary", "Glossario dei tarocchi"), WORDS);
+  // N88 (E38–E57): the pages around the cards.
+  const part = (x: string | undefined) => ({ m: t("Marsylia", "Marseilles", "Marsiglia"), e: t("Talia angielska 1909", "English deck of 1909", "Mazzo inglese del 1909"), name: t("Sytuacja", "Situation", "Situazione"), look: t("Inne słowa do szukania", "Other words to search", "Altre parole per la ricerca"), do: t("Co zrobić", "What to do", "Che cosa fare") })[x ?? ""] ?? words(x ?? ""), with3 = (a: T, b: T) => t(`${a.pl}: ${b.pl}`, `${a.en}: ${b.en}`, `${a.it}: ${b.it}`), arc = (n: string | undefined) => (Number(n) >= 1 && Number(n) <= 22 ? nm(Number(n)) : words(n ?? ""));
+  add("signs", "book", t("Małe znaki na kartach", "Small signs on the cards", "Piccoli segni sulle carte"), walk(SIGNS, []), ([a, b]) => with3(SIGNS[Number(a) - 1]!.name, b === "name" ? t("nazwa", "name", "nome") : t("tekst", "text", "testo")));
+  add("schools", "book", t("Trzy szkoły", "Three schools", "Tre scuole"), walk(SCHOOLS, []), ([a, b]) => with3(arc(a), part(b)));
+  add("situations", "book", t("Słownik sytuacji", "Dictionary of situations", "Dizionario delle situazioni"), walk(SITUATIONS, []), ([a, b, c]) => with3(SITUATIONS[Number(a) - 1]!.name, b === "cards" ? t(`karta ${c}`, `card ${c}`, `carta ${c}`) : part(b)));
+  add("fool", "book", t("Pytania Głupca", "Questions of the Fool", "Domande del Matto"), walk(ROAD, []), ([a, b]) => with3(arc(a), [t("scena", "scene", "scena"), t("pytanie", "question", "domanda"), t("podpowiedź", "hint", "spunto")][Number(b) - 1]!));
+  add("you", "book", t("Twoje karty", "Your cards", "Le tue carte"), [...walk(TWO, ["two"]), ...walk(HOME, ["home"])]);
+  add("follow", "book", t("Karta, która wraca", "The card that keeps coming back", "La carta che ti insegue"), [...walk(FOLLOW, ["card"]), ...walk(FOLLOW_SUIT, ["suit"])], ([a, b, c]) => with3(a === "card" ? arc(b) : words(b!), c === "1" ? t("dlaczego", "why", "perché") : t("co zrobić", "what to do", "che cosa fare")));
   return (all = out);
 }
 

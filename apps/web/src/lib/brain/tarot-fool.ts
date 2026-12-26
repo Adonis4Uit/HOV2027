@@ -7,7 +7,7 @@ import type { Lang } from "../tarot";
 type T = Record<Lang, string>;
 type Stop = [scene: T, ask: T, push: T];
 const l = (pl: string, en: string, it: string): T => ({ pl, en, it });
-const ROAD: Stop[] = [
+export const ROAD: Stop[] = [
   [l("Przy drodze stoi stół, a na nim kij, kielich, miecz i moneta. Mag podnosi wzrok i nie pyta, skąd idziesz, tylko co umiesz.", "By the road stands a table with a staff, a cup, a sword and a coin. The Magician looks up and does not ask where you come from, only what you can do.", "Accanto alla strada c'è un tavolo con un bastone, una coppa, una spada e una moneta. Il Mago alza gli occhi e non chiede da dove vieni, solo che cosa sai fare."),
     l("Co potrafisz robić tak dobrze, że przestało Ci się to wydawać wyjątkowe?", "What do you do so well that it no longer seems special to you?", "Che cosa sai fare così bene che ormai non ti sembra più speciale?"),
     l("Przypomnij sobie, o co ludzie proszą Cię najczęściej.", "Think of what people ask you for most often.", "Pensa a che cosa ti chiedono più spesso gli altri.")],

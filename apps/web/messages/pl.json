@@ -284,6 +284,21 @@
     "aquarius": "Wodnik",
     "pisces": "Ryby"
   },
+  "CardSigns": {
+    "open": "Zobacz znaki na karcie",
+    "touch": "Dotknij znaków",
+    "hint": "{n, plural, one {Na tej karcie jest # znak} few {Na tej karcie są # znaki} many {Na tej karcie jest # znaków} other {Na tej karcie jest # znaku}}. Dotknij złotego kółka, a karta powie, co znaczy.",
+    "none": "Ta karta nie ma jeszcze opisanych znaków. Możesz obejrzeć ją z bliska.",
+    "wait": "Odkrywam kartę…",
+    "bad": "Karta się nie otworzyła. Sprawdź połączenie i spróbuj jeszcze raz.",
+    "close": "Zamknij",
+    "prev": "Poprzednia karta",
+    "next": "Następna karta",
+    "deck": "Talia",
+    "clean": "Ukryj kółka",
+    "marks": "Pokaż kółka",
+    "page": "Strona karty"
+  },
   "SignDNA": {
     "aries": "Ostry krój",
     "taurus": "Kaszmir i ciężar",
@@ -11094,7 +11109,9 @@
     "words": "Słowniczek",
     "sheet": "Czytanie",
     "wardrobe": "Cała szafa",
-    "parts": "Części karty"
+    "parts": "Części karty",
+    "situations": "Sytuacje",
+    "schools": "Trzy szkoły"
   },
   "Plan30": {
     "kicker": "Plan stylu",
@@ -17282,7 +17299,18 @@
     "top": "Karta, która wraca w czytaniach, które się sprawdziły: {card}",
     "empty": "Nie ma tu jeszcze żadnego czytania",
     "emptyText": "Rozłóż karty, przeczytaj je i naciśnij „Zachowaj czytanie”.",
-    "toCards": "Rozłóż karty"
+    "toCards": "Rozłóż karty",
+    "againT": "Przeczytaj z daleka",
+    "againX": "Te same karty po trzech miesiącach. Najpierw to, co było wtedy, potem to, co wiesz dzisiaj.",
+    "then": "Wtedy",
+    "today": "Teraz",
+    "againQ": "Co widzisz w nich teraz, czego wtedy nie było widać?",
+    "againPh": "Na przykład: ta druga karta mówiła o mnie, nie o nim.",
+    "againSave": "Zachowaj drugie spojrzenie",
+    "againWait": "Pierwsze czytanie wróci tu {date}.",
+    "noTold": "Po miesiącu nie ma zapisu, jak poszło.",
+    "againDone": "Drugie spojrzenie z dnia {date}",
+    "againEdit": "Popraw"
   },
   "SeasonSpread": {
     "metaTitle": "Rozkład na porę roku",
@@ -22653,7 +22681,23 @@
         "Jedno pytanie na jeden rozkład. Dwa naraz mieszają odpowiedzi.",
         "Nie zadawaj tego samego pytania trzy razy pod rząd. Karty odpowiadają, ale przestajesz je słyszeć.",
         "Jeśli odpowiedź boli, zapytaj jeszcze: czego mnie to uczy."
-      ]
+      ],
+      "situations": "Co się dzieje?",
+      "situationsText": "Znajdź swoją sytuację. Trzy karty, które o niej mówią, i jedna rzecz, od której można zacząć.",
+      "schools": "Trzy szkoły, jedna karta",
+      "schoolsText": "Ten sam Arkan zmienia głos zależnie od tego, kto go narysował. Wybierz kartę i porównaj.",
+      "historyText": "Od włoskich dworów do dziś. Przesuwaj linię w bok albo wybierz rok.",
+      "marseille": "Tarot marsylski",
+      "english": "Talia angielska, 1909",
+      "noNumber": "bez numeru",
+      "num": "numer {n}",
+      "pick": "Wybierz kartę",
+      "back": "Wstecz",
+      "next": "Dalej",
+      "open": "Przeczytaj całą kartę",
+      "find": "Szukaj: praca, cisza, przeprowadzka…",
+      "noFind": "Nie ma takiej sytuacji. Spróbuj jednego prostego słowa.",
+      "doIt": "Od czego zacząć"
     },
     "resume": "Wróć do rozpoczętego czytania: {s}",
     "growAsk": {
@@ -22745,7 +22789,25 @@
       "quench": "gaszą się"
     },
     "follow": "{card}: to już {n}. raz w ostatnich trzydziestu dniach. Ta karta czegoś od Ciebie chce.",
-    "followGo": "Odczyt tej karty"
+    "followGo": "Odczyt tej karty",
+    "photo": {
+      "title": "Sfotografuj swój rozkład",
+      "text": "Połóż karty tak jak na rysunku i zrób zdjęcie z góry, przy dobrym świetle, tak żeby było widać wszystkie. Rozpoznamy je i ułożymy na miejscach.",
+      "wait": "Rozpoznajemy karty…",
+      "check": "Czy to Twoje karty?",
+      "checkText": "Sprawdź nazwy i zaznacz te, które leżą do góry nogami. Potem czytamy.",
+      "missing": "{n, plural, one {Jednej karty nie widać dobrze: wskaż ją z listy.} few {# kart nie widać dobrze: wskaż je z listy.} many {# kart nie widać dobrze: wskaż je z listy.} other {# karty nie widać dobrze: wskaż je z listy.}}",
+      "pick": "Wybierz kartę",
+      "twice": "Ta karta jest już na innym miejscu.",
+      "ok": "Zgadza się",
+      "or": "Albo wskaż karty po kolei",
+      "privacy": "Zdjęcie czyta AI, tylko raz. Nie zapisujemy go.",
+      "bad": "Nie udało się odczytać zdjęcia. Spróbuj jeszcze raz przy lepszym świetle albo wskaż karty po kolei.",
+      "none": "Nie widzimy kart na tym zdjęciu. Spróbuj z góry, bliżej, bez odblasków.",
+      "limit": "Na dziś to wszystkie zdjęcia. Karty możesz wskazać po kolei.",
+      "budget": "Na dziś to wszystkie zdjęcia. Karty możesz wskazać po kolei.",
+      "off": "Rozpoznawanie zdjęć jest teraz wyłączone. Wskaż karty po kolei."
+    }
   },
   "Levels": {
     "title": "Chcesz wejść głębiej?",

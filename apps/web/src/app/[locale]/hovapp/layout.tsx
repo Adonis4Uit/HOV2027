@@ -17,6 +17,7 @@ import { TrailKeeper } from "@/components/layout/TrailKeeper";
 import { VisitKeeper } from "@/components/layout/VisitKeeper";
 import { OracleProvider } from "@/components/matrix/OracleProvider";
 import { tintsOf } from "@/lib/venus-traits-server";
+import { SignsHost } from "@/components/tarot/CardSigns";
 import { HoldMenu } from "@/components/layout/HoldMenu";
 import { LevelKeeper } from "@/components/layout/ReadLevel";
 import { SiteUiProvider } from "@/components/ui/SiteUi";
@@ -77,6 +78,7 @@ export default async function HovAppLayout({ children, params }: { children: Rea
         <ScrollHints />
         <LevelKeeper />
         <HoldMenu />
+        <SignsHost app />
         {/* Scroll reveals ([data-reveal]) work in the app too: without it, content shared with the site stayed invisible. */}
         <MotionRoot viewLabel="" cursor={false} />
         </NoticeProvider>

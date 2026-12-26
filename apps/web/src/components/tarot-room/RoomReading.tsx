@@ -6,6 +6,8 @@ import { Icon } from "@/components/icons/Icon";
 import { CardImage } from "@/components/matrix/CardImage";
 import { KeepReading } from "@/components/mine/KeepReading";
 import { Link } from "@/i18n/navigation";
+import { useFeature } from "@/components/ui/SiteUi";
+import { cardHits } from "@/lib/card-hits";
 import { cn } from "@/lib/cn";
 import { downloadPdf } from "@/lib/pdf/download";
 import type { Room, Spread } from "@/lib/spreads";
@@ -14,6 +16,7 @@ import type { RoomCfg } from "@/lib/tarot-rooms";
 import { type Drawn, type Reading, ROOM_BTN, ROOM_GHOST } from "./kit";
 import { CardBack } from "@/components/matrix/CardBack";
 import { GrowNext, MoonNote } from "./RoomExtras";
+import { CardOpen } from "@/components/tarot/CardSigns";
 import { Board } from "./RoomTable";
 
 const H = "font-display text-[clamp(1.8rem,4.4vw,2.7rem)] leading-[1.05] text-balance";
@@ -21,7 +24,7 @@ const P = "text-[17.5px] leading-[1.7] text-[#F3E9DD]/90";
 
 /** The finished reading: the table stays beside the text, and the card being read lights up. */
 export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below, canClear, onClear, under, onUnder, asks, onAsk }: { /** One more card (N88): explain the i-th, turn the last of the deck, open a new place. */ canClear: (i: number) => boolean; onClear: (i: number) => void; under: boolean; onUnder: () => void; asks?: string[]; onAsk: (k: string) => void; room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode }) {
-  const dl = useDelicate(q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(false), [busy, setBusy] = useState(false), n = r.cards.length;
+  const dl = useDelicate(q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", rank = useFeature("cardRanking"), count = (k: "saved" | "piece") => { if (rank) cardHits(k, room, drawn.map((c) => c.n)); }, refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(false), [busy, setBusy] = useState(false), n = r.cards.length;
   useEffect(() => {
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }, { rootMargin: "-35% 0px -50% 0px" });
     refs.current.forEach((e) => e && io.observe(e));
@@ -73,7 +76,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
         <ol className="min-w-0 space-y-12">
           {r.cards.map((c, i) => (
             <li key={i} ref={(e) => { refs.current[i] = e; }} data-i={i} className="grid grid-cols-[92px_minmax(0,1fr)] gap-x-5 gap-y-4 border-t border-white/15 pt-7 sm:grid-cols-[148px_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:gap-x-8">
-              <span className={cn("relative block w-full self-start overflow-hidden rounded-[9px] sm:row-span-2 bg-[#F3EEE6] shadow-[0_22px_44px_-20px_rgba(0,0,0,.85)]", c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt={c.name} sizes="(min-width: 640px) 148px, 92px" fit={contain ? "contain" : "cover"} /></span>
+              <span className={cn("relative block w-full self-start overflow-hidden rounded-[9px] sm:row-span-2 bg-[#F3EEE6] shadow-[0_22px_44px_-20px_rgba(0,0,0,.85)]", c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt={c.name} sizes="(min-width: 640px) 148px, 92px" fit={contain ? "contain" : "cover"} />{drawn[i] && <CardOpen n={drawn[i]!.n} name={c.name} deck={couture ? "venus" : undefined} mark turn={c.rev} />}</span>
               <div className="min-w-0">
                 <p className="text-[16px] leading-snug text-[#E3C98F]">{n > 1 ? `${i + 1}. ` : ""}{c.pos}<span className="text-white/65"> · {c.hint}</span></p>
                 <h3 className="mt-1.5 font-display text-[clamp(1.6rem,4vw,2.2rem)] leading-tight">{c.name}{c.rev && <>{" "}<span className="inline-block text-[0.62em] text-white/70">{t("reversed")}</span></>}</h3>
@@ -146,7 +149,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
           <p className={cn(P, "mt-5")}>{r.look.words.join(", ")}</p>
           <div className="mt-6">{swatches(r.look.palette, true)}</div>
           <p className={cn(P, "mt-6")}>{r.look.fabrics.join("; ")}</p>
-          <Shop sign={r.look.sign} signs={signs} app={app} />
+          <Shop sign={r.look.sign} signs={signs} app={app} hit={() => count("piece")} />
         </section>
       )}
 
@@ -158,14 +161,14 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
             <div className="hov-rise mt-8">
               {!couture && <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-4">{swatches(r.look.palette, true)}<span className="text-[17px] text-white/85">{r.look.fabrics.join("; ")}</span></div>}
               <ul className="divide-y divide-white/15 border-y border-white/15">{r.cards.map((c, i) => <li key={i} className="grid gap-1.5 py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8"><p className="text-[16px] text-[#E3C98F]">{c.pos}<span className="block font-display text-[1.3rem] leading-tight text-[#F3E9DD]">{c.name}</span></p><p className={P}>{couture ? c.text : c.style}</p></li>)}</ul>
-              {!couture && <><p className={cn(P, "mt-6")}><span className="text-[#E3C98F]">{t("shadow")}:</span> {r.look.avoid}</p><Shop sign={r.look.sign} signs={signs} app={app} /></>}
+              {!couture && <><p className={cn(P, "mt-6")}><span className="text-[#E3C98F]">{t("shadow")}:</span> {r.look.avoid}</p><Shop sign={r.look.sign} signs={signs} app={app} hit={() => count("piece")} /></>}
             </div>
           )}
         </section>
       )}
 
       {below}
-      <KeepReading dark kind={`room.${spread.id}`} question={q || undefined} cards={drawn.map((c) => (c.rev ? { n: c.n, rev: true } : { n: c.n }))} pos={r.cards.map((c) => c.pos)} className="mt-14" />
+      <KeepReading onKept={() => count("saved")} dark kind={`room.${spread.id}`} question={q || undefined} cards={drawn.map((c) => (c.rev ? { n: c.n, rev: true } : { n: c.n }))} pos={r.cards.map((c) => c.pos)} className="mt-14" />
       <div className="mt-12 flex flex-wrap gap-3">
         <button type="button" onClick={onAgain} className={ROOM_BTN}>{t("again")}</button>
         <button type="button" onClick={onSame} className={ROOM_GHOST}>{t("same")}</button>
@@ -176,8 +179,8 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
   );
 }
 
-function Shop({ sign, signs, app }: { sign: string | null; signs: Record<string, string>; app?: boolean }) {
+function Shop({ sign, signs, app, hit }: { sign: string | null; signs: Record<string, string>; app?: boolean; /** The cards that led to the shop. */ hit: () => void }) {
   const t = useTranslations("TarotRoom");
   if (!sign) return null;
-  return <Link href={`/shop?venus=${sign}`} target={app ? "_blank" : undefined} className="mt-7 inline-flex min-h-12 items-center gap-2.5 text-[17px] underline decoration-[#C9A46A] underline-offset-[7px] hover:text-[#F0D9A4]">{t("shop", { sign: signs[sign] ?? sign })}<Icon name="arrow" className="h-4 w-4" /></Link>;
+  return <Link href={`/shop?venus=${sign}`} onClick={hit} target={app ? "_blank" : undefined} className="mt-7 inline-flex min-h-12 items-center gap-2.5 text-[17px] underline decoration-[#C9A46A] underline-offset-[7px] hover:text-[#F0D9A4]">{t("shop", { sign: signs[sign] ?? sign })}<Icon name="arrow" className="h-4 w-4" /></Link>;
 }

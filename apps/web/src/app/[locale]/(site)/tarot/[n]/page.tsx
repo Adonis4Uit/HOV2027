@@ -2,6 +2,7 @@ import { pageMeta } from "@/lib/page-meta";
 import { Price } from "@/components/shop/Price";
 import { MyCardNote } from "@/components/tarot/CardNotebook";
 import { ClassicMeaning } from "@/components/tarot/ClassicMeaning";
+import { CardOpen } from "@/components/tarot/CardSigns";
 import { MinorPage } from "@/components/tarot/MinorPage";
 import { parseMinor } from "@/lib/minor";
 import { minorCard } from "@/lib/minor-server";
@@ -73,6 +74,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
         <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 hov-x pt-6 pb-12 md:grid-cols-[minmax(0,300px)_1fr] md:pt-10 md:pb-16">
           <div className="relative mx-auto aspect-[2/3] w-56 overflow-hidden rounded-2xl shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)] ring-1 ring-[#C6A15B]/40 md:w-full">
             <DeckFace n={k} sizes="300px" priority />
+            <CardOpen n={k} name={a.name[lang]} />
           </div>
           <div className="min-w-0">
             <PageTitle

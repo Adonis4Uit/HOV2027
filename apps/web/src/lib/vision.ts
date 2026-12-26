@@ -53,8 +53,8 @@ export function toDataUrl(src: HTMLImageElement | HTMLCanvasElement, max = 1024)
 
 export type VisionVenus = { sign: string; score: number; why?: string };
 /** Staff test kinds: a full outfit, one piece and its Venus signs, a free question (text answer). */
-export type VisionKind = "garment" | "face" | "outfit" | "venus" | "ask";
-export async function askVision<T = VisionGarment | VisionFace>(kind: VisionKind, image: string, lang: string, opts: { use?: "wardrobe" | "site"; timeoutMs?: number; model?: string; question?: string } = {}): Promise<VisionAnswer<T>> {
+export type VisionKind = "garment" | "face" | "outfit" | "venus" | "ask" | "tarot";
+export async function askVision<T = VisionGarment | VisionFace>(kind: VisionKind, image: string, lang: string, opts: { use?: "wardrobe" | "site"; timeoutMs?: number; model?: string; question?: string; /** E37: how many cards the spread has, and in which reading room. */ count?: number; room?: string } = {}): Promise<VisionAnswer<T>> {
   const timeoutMs = opts.timeoutMs ?? 95_000;
   const ctl = new AbortController();
   const timer = window.setTimeout(() => ctl.abort(), timeoutMs);
@@ -65,7 +65,7 @@ export async function askVision<T = VisionGarment | VisionFace>(kind: VisionKind
       method: "POST",
       signal: ctl.signal,
       headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
-      body: JSON.stringify({ kind, image, lang, use: opts.use, model: opts.model, question: opts.question, admin: /\/(admin|aistudio)/.test(location.pathname) || undefined, where: location.pathname.includes("/hovapp") ? "app" : "site" }),
+      body: JSON.stringify({ kind, image, lang, use: opts.use, model: opts.model, question: opts.question, count: opts.count, room: opts.room, admin: /\/(admin|aistudio)/.test(location.pathname) || undefined, where: location.pathname.includes("/hovapp") ? "app" : "site" }),
     });
     const j = await r.json().catch(() => null);
     if (j?.ok && j.data) return { ok: true, model: String(j.model ?? ""), minConf: Number(j.minConf ?? 0.55), data: j.data as T, ms: j.ms, tokensIn: j.tokensIn, tokensOut: j.tokensOut, cost: j.cost, raw: j.raw };

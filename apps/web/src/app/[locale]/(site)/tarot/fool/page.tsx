@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteDeck } from "@/components/matrix/OracleProvider";
 import { FoolRoad } from "@/components/tarot/FoolRoad";
 import { NextPages } from "@/components/ui/NextPages";
+import { brainFix } from "@/lib/brain/fix";
 import { foolRoad } from "@/lib/brain/tarot-fool";
 import { pageMeta } from "@/lib/page-meta";
 import { pageOn } from "@/lib/places";
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function FoolRoadPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await brainFix();
   const s = await getSettings("tarot-fool");
   if (!pageOn("/tarot/fool", s.features, s.placeOff) || !(await sectionOn("tarot"))) notFound();
   return (

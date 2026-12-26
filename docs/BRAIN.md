@@ -92,6 +92,8 @@ with keys `tarot_rooms` and `reading_rooms`.
 * 26/12/2026: the **Studio of the readings** (Admin › Astro, Num, Matrix & Tarot › Studio of the readings; E1–E5, E17, E18, E27): test cabin with the real page, source of every sentence, check of gaps, doubles and repetitions, forbidden words (`brain_rules`), texts in Excel, CSV, Word, Markdown, TXT, JSON and PDF with backups, shelf of documents, sentences proposed by the AI to approve (`brain_five`). Corrections live in `site_content` with keys `brain.*` and `lib/brain/fix.ts` applies them.
 * 26/12/2026: the sentence about the neighbouring cards (dignities) is never repeated within a reading.
 * 26/12/2026: two new chapters. `brain/tarot-you.ts` (card of life and of the soul, cards at home in the birth sky, the card that keeps coming back) and `brain/tarot-fool.ts` (the 21 stops of the Fool: scene, question, push), in three languages, read only on the server.
+* 26/12/2026: Tarot Library, three more chapters. `brain/tarot-schools.ts` (the 22 Major Arcana in the Marseilles deck and in the English deck of 1909), `brain/tarot-situations.ts` (25 situations, three cards each and one thing to do), history in `tarot-lore.ts` from 9 to 16 stops. All editable in the Studio of the readings (new sheets: schools, situations, fool, you).
+* 26/12/2026: small signs on the cards (E50). `tarot-signs.ts` (186 signs, name and meaning in pl/en/it) + the 24 great symbols of `tarot-lore.ts`, joined in `sign-texts.ts`. Where each sign is on each picture: `lib/card-spots.ts` (seven decks, 1,099 places, in percent of the picture). Corrected in Studio of the readings › «Small signs on the cards»; places and own signs in Admin › Tarot › Decks › «Signs on the cards» (setting `card_spots`).
 
 ## Next chapters
 

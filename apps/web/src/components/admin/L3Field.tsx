@@ -34,7 +34,7 @@ export function L3Field({ label, value, onChange, about, rows = 1, max = 300, pl
   const L = adminLang(useLocale()), t = T[L], toast = useToast(), [tab, setTab] = useState<Lang3>(L), [busy, setBusy] = useState(false);
   const some = LANGS3.some((l) => value[l]?.trim()), miss = some && LANGS3.some((l) => !value[l]?.trim());
   const fill = async () => { setBusy(true); try { onChange(await fillL3(value, about)); toast(t.read); } catch (e) { const m = (e as Error).message; toast(m === "json" ? t.bad : m, "error"); } setBusy(false); };
-  const p = { value: value[tab] ?? "", maxLength: max, placeholder: placeholder?.[tab], "aria-label": `${label} · ${TAB[tab]}`, onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange({ ...value, [tab]: e.target.value }) };
+  const p = { lang: tab, value: value[tab] ?? "", maxLength: max, placeholder: placeholder?.[tab], "aria-label": `${label} · ${TAB[tab]}`, onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange({ ...value, [tab]: e.target.value }) };
   return (
     <div>
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">

@@ -8,7 +8,7 @@ type T = Record<Lang, string>;
 const l = (pl: string, en: string, it: string): T => ({ pl, en, it });
 
 /** «life-soul», or one number when the two cards are the same: what they do together. Numbers of House of Venus: 8 Justice, 11 Strength, 22 the Fool. */
-const TWO: Record<string, T> = {
+export const TWO: Record<string, T> = {
   "1": l("Obie karty to Mag. Talent i potrzeba duszy wskazują to samo miejsce: robić własnymi rękami. Nie rozglądaj się za pozwoleniem. Kiedy zaczynasz, reszta przychodzi sama.", "Both cards are the Magician. Talent and the need of the soul point to the same place: making things with your own hands. Don't look around for permission. Once you begin, the rest arrives.", "Tutte e due le carte sono il Mago. Il talento e il bisogno dell'anima indicano lo stesso posto: fare con le proprie mani. Non cercare il permesso. Quando cominci, il resto arriva."),
   "2": l("Obie karty to Kapłanka. Wiesz więcej, niż mówisz, i często wcześniej niż wszyscy w pokoju. Twoja droga nie polega na głośniejszym mówieniu, tylko na zaufaniu temu, co już słyszysz.", "Both cards are the High Priestess. You know more than you say, and you are often the first in the room to know it. Your road is not to speak louder but to trust what you already hear.", "Tutte e due le carte sono la Papessa. Sai più di quanto dici, e spesso lo sai prima di tutti nella stanza. La tua strada non è parlare più forte, è fidarti di quello che già senti."),
   "3": l("Obie karty to Cesarzowa. Pod Twoją ręką rzeczy rosną: ludzie, rośliny, pomysły. Uważaj tylko, żeby w tym ogrodzie zostało też miejsce dla Ciebie.", "Both cards are the Empress. Under your hand things grow: people, plants, ideas. Only take care that in this garden there is room left for you.", "Tutte e due le carte sono l'Imperatrice. Sotto la tua mano le cose crescono: persone, piante, idee. Bada solo che in quel giardino resti posto anche per te."),
@@ -34,7 +34,7 @@ const TWO: Record<string, T> = {
 };
 
 /** Why each Arcanum comes back again and again, and what to do about it. */
-const FOLLOW: Record<number, [why: T, act: T]> = {
+export const FOLLOW: Record<number, [why: T, act: T]> = {
   1: [l("Masz już wszystkie narzędzia i nadal szukasz jeszcze jednego.", "You already have all the tools and keep looking for one more.", "Hai già tutti gli strumenti e ne cerchi ancora uno."), l("Zacznij dziś od małej, gotowej rzeczy i pokaż ją jednej osobie.", "Begin today with one small finished thing and show it to one person.", "Comincia oggi da una piccola cosa finita e mostrala a una persona.")],
   2: [l("Odpowiedź jest w Tobie od dawna, a Ty pytasz dookoła.", "The answer has been in you for a long time, and you keep asking around.", "La risposta è in te da tempo, e continui a chiederla in giro."), l("Przez trzy dni nie pytaj nikogo o radę. Zapisuj rano, co się śniło.", "For three days ask nobody for advice. In the morning write down what you dreamed.", "Per tre giorni non chiedere consigli. La mattina scrivi che cosa hai sognato.")],
   3: [l("Coś chce rosnąć i czeka na czułość, nie na plan.", "Something wants to grow and is waiting for tenderness, not for a plan.", "Qualcosa vuole crescere e aspetta tenerezza, non un piano."), l("Ugotuj, posadź, dotknij materiału. Daj ciału jeden dobry wieczór.", "Cook, plant, touch a fabric. Give your body one good evening.", "Cucina, pianta, tocca un tessuto. Regala al corpo una buona serata.")],
@@ -59,7 +59,7 @@ const FOLLOW: Record<number, [why: T, act: T]> = {
   22: [l("Stoisz na progu i sprawdzasz pogodę po raz dziesiąty.", "You are standing on the threshold, checking the weather for the tenth time.", "Sei sulla soglia e controlli il tempo per la decima volta."), l("Zrób pierwszy krok bez pakowania. Resztę kupisz po drodze.", "Take the first step without packing. You will buy the rest on the way.", "Fai il primo passo senza valigia. Il resto lo compri per strada.")],
 };
 /** For the Minor Arcana: the suit that insists. */
-const FOLLOW_SUIT: Record<string, [T, T]> = {
+export const FOLLOW_SUIT: Record<string, [T, T]> = {
   cups: [l("Uczucie prosi o uwagę i nie da się go odłożyć na później.", "A feeling is asking for attention and will not be put off.", "Un sentimento chiede attenzione e non si lascia rimandare."), l("Powiedz komuś jedno zdanie, które zwykle zostaje w środku.", "Tell someone one sentence that usually stays inside.", "Di' a qualcuno una frase che di solito resta dentro.")],
   wands: [l("Jest w Tobie ogień, który szuka komina.", "There is a fire in you looking for a chimney.", "C'è un fuoco in te che cerca un camino."), l("Wybierz jeden pomysł z trzech i daj mu godzinę dziennie.", "Pick one idea out of three and give it an hour a day.", "Scegli un'idea su tre e dalle un'ora al giorno.")],
   pentacles: [l("Sprawa jest praktyczna: pieniądze, ciało, dach, czas.", "The matter is practical: money, body, roof, time.", "La questione è pratica: soldi, corpo, tetto, tempo."), l("Załatw jedną odkładaną rzecz, tę z papierem albo z rachunkiem.", "Deal with one postponed thing, the one with a paper or a bill.", "Sistema una cosa rimandata, quella con un foglio o una bolletta.")],
@@ -67,7 +67,7 @@ const FOLLOW_SUIT: Record<string, [T, T]> = {
 };
 
 /** What it means that a card is at home: {b} the planets of hers that live there. */
-const HOME = {
+export const HOME = {
   sign: l("W tym znaku mieszka u Ciebie: {b}.", "In this sign you have: {b}.", "In questo segno hai: {b}."),
   asc: l("To znak Twojego Ascendentu: tak wchodzisz do pokoju, zanim powiesz choć słowo.", "It is the sign of your Ascendant: this is how you enter a room before you say a word.", "È il segno del tuo Ascendente: così entri in una stanza, prima di dire una parola."),
   own: l("Jej planeta stoi u Ciebie w swoim własnym znaku: karta działa pełną siłą.", "Its planet stands in its own sign in your chart: the card works at full strength.", "Il suo pianeta è nel proprio segno nel tuo cielo: la carta lavora a piena forza."),

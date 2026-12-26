@@ -1,4 +1,5 @@
 import { AwayNote } from "@/components/ui/AwayNote";
+import { SignsHost } from "@/components/tarot/CardSigns";
 import { HoldMenu } from "@/components/layout/HoldMenu";
 import { PageNote } from "@/components/mine/PageNote";
 import { UsefulBox } from "@/components/layout/UsefulBox";
@@ -130,6 +131,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <HandMode />
       <LevelKeeper />
       <HoldMenu />
+      <SignsHost />
       <MyLook allowed={settings.memberLook} />
       {settings.features.phonePush !== false && <PushKeeper />}
       {settings.features.welcomeVenus !== false && settings.sections.venus && <WelcomeVenus />}
