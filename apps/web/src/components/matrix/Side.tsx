@@ -24,6 +24,8 @@ const load = (l: Lang) => {
   if (!p) { p = fetch(`/api/arcana?lang=${l}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<ArcTexts>; }); kept.set(l, p); p.catch(() => kept.delete(l)); }
   return p;
 };
+/** For who needs them outside a component (the book in PDF). */
+export const arcTexts = load;
 /** What the arcana say on the points, asked once for each language and kept while the page is open. */
 export function useArcTexts(): ArcTexts | null {
   const lang = pickLang(useLocale()), [x, setX] = useState<ArcTexts | null>(null);

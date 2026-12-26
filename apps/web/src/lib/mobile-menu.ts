@@ -67,6 +67,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     ...VENUS_GROUPS.map((g) => m(g.id, g.href, g.icon, g.label, g.items.map((x) => c(x.href, x.icon, x.label, x.shopOnly ? { shopOnly: true } : {})))),
   ], { start: true }),
   m("style", "/looks", "heart", l("Styl i kolory", "Style and colours", "Stile e colori"), [
+    c("/start", "star", l("Od czego zacząć?", "Where do I begin?", "Da dove comincio?")),
     c("/looks", "atelier", l("Stylizacje", "Looks", "I look")),
     c("/shop/colours", "eye", l("Kolory na Tobie", "Colours on you", "I colori su di te"), { shopOnly: true }),
     c("/wardrobe", "shop", l("Szafa Wenus", "The Venus wardrobe", "Il guardaroba di Venere")),
@@ -81,6 +82,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/drops", "drops", l("Dropy", "Drops", "Drop")),
     c("/gifts", "gift", l("Znajdź prezent", "Find a gift", "Trova un regalo")),
     c("/gifts/voucher", "tarot", l("Bon z kartą", "Voucher with a card", "Buono con una carta")),
+    c("/for-you", "gift", l("Podaruj stronę", "Give a page", "Regala una pagina")),
     c("/auctions", "chart", l("Aukcje", "Auctions", "Aste")),
     c("/trade-in", "bag", l("Oddaj rzecz", "Trade in", "Dai indietro un capo")),
     c("/shop/sold", "sold", l("Już sprzedane", "Already sold", "Già venduti")),
@@ -158,6 +160,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/tarot/court", "users", l("Dwory to ludzie", "Courts are people", "Le corti sono persone")),
     c("/tarot/notebook", "journal", l("Mój zeszyt kart", "My card notebook", "Il mio quaderno delle carte")),
     c("/tarot/fool", "journal", l("Dwadzieścia jeden pytań Głupca", "The Fool's twenty-one questions", "Le ventuno domande del Matto")),
+    c("/my-book", "reading", l("Moja książka", "My book", "Il mio libro")),
     c("/tarot/you", "star", l("Twoje karty", "Your cards", "Le tue carte")),
   ]),
   m("readings", "/readings", "reading", l("Odczyty", "Readings", "Letture"), [

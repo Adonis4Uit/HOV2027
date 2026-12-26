@@ -984,7 +984,8 @@
       "colours": "My colours",
       "privacy": "My privacy",
       "tarot": "Tarot readings",
-      "matrix": "Matrix and numbers"
+      "matrix": "Matrix and numbers",
+      "found": "My discoveries"
     },
     "planets": {
       "sun": "Sun",
@@ -7134,6 +7135,22 @@
         "ntwo": {
           "t": "Two people, twelve months",
           "s": "When together, and when each their own way."
+        },
+        "startHere": {
+          "t": "Where do I begin?",
+          "s": "Four questions and three pages to begin with."
+        },
+        "giftPage": {
+          "t": "Give a page",
+          "s": "A Matrix or a number chart in a link, for someone close."
+        },
+        "myBook": {
+          "t": "My book",
+          "s": "Cards, Matrix, numbers and sky in one PDF."
+        },
+        "foundAll": {
+          "t": "Everything I found out",
+          "s": "Readings, notes and numbers in one place."
         }
       }
     },
@@ -10145,6 +10162,18 @@
       "numberTwo": {
         "n": "Two people, twelve months",
         "d": "When together, and when each their own way."
+      },
+      "startHere": {
+        "n": "Where do I begin?",
+        "d": "Four questions and three pages to begin with."
+      },
+      "giftPage": {
+        "n": "Give a page",
+        "d": "A Matrix or a number chart in a link, for someone close."
+      },
+      "myBook": {
+        "n": "My book",
+        "d": "Cards, Matrix, numbers and sky in one PDF."
       }
     },
     "next": "Go on from here"
@@ -25578,5 +25607,187 @@
       "space": "A little room"
     },
     "note": "The personal month comes from the day and month of birth and from the calendar. It is a game and an excuse to talk, not a verdict. Names and dates stay on your device."
+  },
+  "StartHere": {
+    "metaTitle": "Where do I begin?",
+    "metaDescription": "Four short questions and the three pages to begin with: tarot, numbers, the sky or clothes.",
+    "title": "Where do I begin?",
+    "lead": "Four short questions and, at the end, three pages chosen for you. Nothing is saved.",
+    "band": "There is a lot to discover here. Answer four short questions and we will point you to three pages to begin with.",
+    "step": "Question {n} of 4",
+    "q": {
+      "why": "What brings you here?",
+      "time": "How much time do you have?",
+      "likes": "What are you most curious about?",
+      "know": "What do you know about your birth?"
+    },
+    "a": {
+      "me": "I want to know myself better",
+      "decide": "I have something to decide",
+      "wear": "I am looking for my style",
+      "other": "I am thinking of someone close",
+      "min": "A few minutes",
+      "quarter": "A quarter of an hour",
+      "evening": "A whole evening",
+      "cards": "Tarot cards",
+      "numbers": "Numbers and the Matrix",
+      "sky": "The sky and the signs",
+      "clothes": "Clothes and colours",
+      "none": "I would rather not give a date",
+      "date": "I know the date",
+      "full": "I know the date, time and place"
+    },
+    "back": "Back one question",
+    "yours": "Begin with these three",
+    "more": "Three more",
+    "other": "Show me three others",
+    "again": "Answer again",
+    "time": {
+      "min": "a few minutes",
+      "quarter": "about a quarter of an hour",
+      "evening": "for a quiet evening"
+    },
+    "need": {
+      "none": "no birth date",
+      "date": "the date is enough",
+      "full": "time and place needed"
+    }
+  },
+  "GiftPage": {
+    "metaTitle": "Give a page",
+    "metaDescription": "A Matrix or a number chart, already done, for someone you care about: you send a link and they open the present without an account.",
+    "title": "Give a page",
+    "lead": "Prepare a Matrix or a number chart for someone you care about. You get a link to send, and they open the present without an account.",
+    "whatQ": "What would you like to give?",
+    "k": {
+      "matrix": "A Destiny Matrix",
+      "number": "A number chart"
+    },
+    "what": {
+      "matrix": "Inside is your Destiny Matrix: its points, the cards that lie on them and what they say about you.",
+      "number": "Inside is your number chart: the numbers hidden in your date and your name, and what they say about you."
+    },
+    "name": "Name of who receives it",
+    "date": "Date of birth",
+    "from": "From",
+    "lang": "Language of the present",
+    "note": "A few words from you",
+    "notePh": "To begin the year well",
+    "bad": "Check the date of birth.",
+    "make": "Prepare the present",
+    "ready": "The present is ready",
+    "link": "Link of the present",
+    "send": "Send",
+    "copy": "Copy the link",
+    "copied": "Copied",
+    "see": "See how it looks",
+    "safeT": "Where the details are",
+    "safe": "The name, the date and your words are only in the link itself. We do not save them and they never reach the server. Whoever has the link can see them, so send it only to that person.",
+    "message": "{name}, I have a small present for you. Open it when you have a quiet moment.",
+    "friend": "you",
+    "fromX": "A present from {name}",
+    "present": "A present",
+    "for": "For {name}",
+    "open": "Open the present",
+    "nextT": "And then?",
+    "next": "The present is complete as it is. If you like, you can go deeper, or prepare one for somebody else.",
+    "deeper": "Go deeper",
+    "give": "Give a page to someone"
+  },
+  "MyBook": {
+    "metaTitle": "My book: cards, Matrix, numbers and sky in a PDF",
+    "metaDescription": "Your cards, your Matrix, your numbers and your sky gathered in one PDF book, for you or as a present.",
+    "title": "My book",
+    "lead": "Your cards, your Matrix, your numbers and your sky in one PDF book. For you, or as a present.",
+    "who": "Who the book is for",
+    "forMe": "For me",
+    "forGift": "As a present",
+    "name": "Name on the cover",
+    "nameGift": "Name of who receives it",
+    "next": "Open the book",
+    "update": "Change the details",
+    "insideT": "What goes inside",
+    "chapters": "Chapters",
+    "sides": "What it talks about",
+    "part": {
+      "cards": "The cards",
+      "matrix": "The Destiny Matrix",
+      "number": "The numbers",
+      "sky": "The sky"
+    },
+    "side": {
+      "classic": "You and your life",
+      "couture": "Style and clothes"
+    },
+    "cardsLead": "The cards that come from the date of birth: some stay for life, others change every year.",
+    "life": "Life card",
+    "soul": "Soul card",
+    "lifeSoul": "Life and soul card",
+    "year": "Card of {year}",
+    "words": "Dedication on the first page",
+    "wordsMe": "A few words to yourself, if you like",
+    "wordsGift": "A few words for who receives it",
+    "members": "The book is made by people with an account.",
+    "signIn": "Sign in",
+    "make": "Download the book",
+    "busy": "Binding the book, it takes a moment",
+    "bad": "The book could not be bound. Check the internet and try again.",
+    "done": "The book is among your downloads.",
+    "private": "The book is made in your browser. We never send the name, the date or the dedication; only numbers and planet positions are used to fetch the texts.",
+    "bookTitle": "The book",
+    "born": "Born",
+    "place": "Place",
+    "toc": "Contents"
+  },
+  "FoundAll": {
+    "title": "Everything I found out",
+    "lead": "Readings, notes, numbers and cards from the whole site in one place, the newest first.",
+    "count": "{n, plural, one {# discovery} other {# discoveries}}, the first in {date}.",
+    "search": "Search a word, a card or a number",
+    "clear": "Clear",
+    "filter": "Show only",
+    "g": {
+      "all": "Everything",
+      "cards": "Tarot",
+      "matrix": "Matrix",
+      "numbers": "Numbers",
+      "sky": "Sky",
+      "texts": "Longer texts",
+      "notes": "Notes"
+    },
+    "k": {
+      "tarot": "Tarot reading",
+      "reading": "Cards: how it went",
+      "season": "Spread for the season",
+      "number": "Number diary",
+      "transit": "Transit diary",
+      "note": "Private note",
+      "cardnote": "Card notebook",
+      "answer": "Answer card",
+      "court": "Person on a court card",
+      "day_when": "An important day in numbers",
+      "fool": "The Fool's question",
+      "mdays": "Arcanum looked after",
+      "maloud": "Answer said aloud",
+      "mthen": "The Matrix a year later",
+      "dreamnum": "Number from a dream",
+      "cycle": "A year that rhymes",
+      "diary": "Card of the day",
+      "matrixnote": "Note on the Matrix",
+      "deep": "Long reading",
+      "report": "Report",
+      "chart": "Saved chart"
+    },
+    "none": "There is nothing like that here.",
+    "more": "Show older ones ({n})",
+    "all": "Read it all",
+    "less": "Close",
+    "go": "Open it where it was born",
+    "empty": "Everything you find out will gather here",
+    "emptyX": "The readings, notes and numbers you keep around the site appear here by themselves, in order of date.",
+    "bad": "Your discoveries could not be loaded",
+    "retry": "Try again",
+    "part": "You see only what is on this device.",
+    "begin": "Lay out the first cards"
   }
 }

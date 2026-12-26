@@ -984,7 +984,8 @@
       "colours": "I miei colori",
       "privacy": "La mia privacy",
       "tarot": "Letture dei tarocchi",
-      "matrix": "Matrice e numeri"
+      "matrix": "Matrice e numeri",
+      "found": "Le mie scoperte"
     },
     "planets": {
       "sun": "Sole",
@@ -7134,6 +7135,22 @@
         "ntwo": {
           "t": "In due, dodici mesi",
           "s": "Quando insieme e quando ognuno per sé."
+        },
+        "startHere": {
+          "t": "Da dove comincio?",
+          "s": "Quattro domande e tre pagine da cui partire."
+        },
+        "giftPage": {
+          "t": "Regala una pagina",
+          "s": "Una Matrice o una carta dei numeri in un link, per una persona cara."
+        },
+        "myBook": {
+          "t": "Il mio libro",
+          "s": "Carte, Matrice, numeri e cielo in un solo PDF."
+        },
+        "foundAll": {
+          "t": "Tutto quello che ho scoperto",
+          "s": "Letture, note e numeri in un posto solo."
         }
       }
     },
@@ -10145,6 +10162,18 @@
       "numberTwo": {
         "n": "In due, dodici mesi",
         "d": "Quando insieme e quando ognuno per sé."
+      },
+      "startHere": {
+        "n": "Da dove comincio?",
+        "d": "Quattro domande e tre pagine da cui partire."
+      },
+      "giftPage": {
+        "n": "Regala una pagina",
+        "d": "Una Matrice o una carta dei numeri in un link, per una persona cara."
+      },
+      "myBook": {
+        "n": "Il mio libro",
+        "d": "Carte, Matrice, numeri e cielo in un solo PDF."
       }
     },
     "next": "Continua da qui"
@@ -25578,5 +25607,187 @@
       "space": "Un po' di spazio"
     },
     "note": "Il mese personale viene dal giorno e dal mese di nascita e dal calendario. È un gioco e una scusa per parlarsi, non una sentenza. Nomi e date restano sul tuo dispositivo."
+  },
+  "StartHere": {
+    "metaTitle": "Da dove comincio?",
+    "metaDescription": "Quattro domande brevi e le tre pagine da cui partire: tarocchi, numeri, cielo o vestiti.",
+    "title": "Da dove comincio?",
+    "lead": "Quattro domande brevi e, alla fine, tre pagine scelte per te. Non salviamo niente.",
+    "band": "Qui c'è tanto da scoprire. Rispondi a quattro domande brevi e ti indichiamo tre pagine da cui partire.",
+    "step": "Domanda {n} di 4",
+    "q": {
+      "why": "Che cosa ti porta qui?",
+      "time": "Quanto tempo hai?",
+      "likes": "Che cosa ti incuriosisce di più?",
+      "know": "Che cosa sai della tua nascita?"
+    },
+    "a": {
+      "me": "Voglio conoscermi meglio",
+      "decide": "Ho qualcosa da decidere",
+      "wear": "Cerco il mio stile",
+      "other": "Penso a una persona cara",
+      "min": "Qualche minuto",
+      "quarter": "Un quarto d'ora",
+      "evening": "Una serata intera",
+      "cards": "Le carte dei tarocchi",
+      "numbers": "I numeri e la Matrice",
+      "sky": "Il cielo e i segni",
+      "clothes": "I vestiti e i colori",
+      "none": "Preferisco non dare la data",
+      "date": "So la data",
+      "full": "So data, ora e luogo"
+    },
+    "back": "Torna alla domanda prima",
+    "yours": "Comincia da queste tre",
+    "more": "Altre tre",
+    "other": "Mostrami altre tre",
+    "again": "Rispondi di nuovo",
+    "time": {
+      "min": "qualche minuto",
+      "quarter": "circa un quarto d'ora",
+      "evening": "per una serata tranquilla"
+    },
+    "need": {
+      "none": "senza data di nascita",
+      "date": "basta la data",
+      "full": "servono ora e luogo"
+    }
+  },
+  "GiftPage": {
+    "metaTitle": "Regala una pagina",
+    "metaDescription": "Una Matrice o una carta dei numeri già pronta per una persona cara: mandi un link e il regalo si apre senza account.",
+    "title": "Regala una pagina",
+    "lead": "Prepara una Matrice o una carta dei numeri per una persona cara. Ricevi un link da mandare, e il regalo si apre senza bisogno di un account.",
+    "whatQ": "Che cosa vuoi regalare?",
+    "k": {
+      "matrix": "La Matrice del Destino",
+      "number": "La carta dei numeri"
+    },
+    "what": {
+      "matrix": "Dentro c'è la tua Matrice del Destino: i punti, le carte che ci stanno sopra e quello che dicono di te.",
+      "number": "Dentro c'è la tua carta dei numeri: i numeri nascosti nella data e nel nome, e quello che dicono di te."
+    },
+    "name": "Nome di chi lo riceve",
+    "date": "Data di nascita",
+    "from": "Da parte di",
+    "lang": "Lingua del regalo",
+    "note": "Due parole da parte tua",
+    "notePh": "Per cominciare bene l'anno",
+    "bad": "Controlla la data di nascita.",
+    "make": "Prepara il regalo",
+    "ready": "Il regalo è pronto",
+    "link": "Link del regalo",
+    "send": "Invia",
+    "copy": "Copia il link",
+    "copied": "Copiato",
+    "see": "Guarda com'è",
+    "safeT": "Dove stanno i dati",
+    "safe": "Il nome, la data e le tue parole stanno solo dentro il link. Non li salviamo e non arrivano al server. Chi ha il link può vederli, quindi mandalo solo a quella persona.",
+    "message": "{name}, ho un piccolo regalo per te. Aprilo quando hai un momento tranquillo.",
+    "friend": "te",
+    "fromX": "Un regalo da {name}",
+    "present": "Un regalo",
+    "for": "Per {name}",
+    "open": "Apri il regalo",
+    "nextT": "E poi?",
+    "next": "Il regalo è completo così. Se vuoi, puoi andare più a fondo o prepararne uno per un'altra persona.",
+    "deeper": "Vai più a fondo",
+    "give": "Regala una pagina a qualcuno"
+  },
+  "MyBook": {
+    "metaTitle": "Il mio libro: carte, Matrice, numeri e cielo in PDF",
+    "metaDescription": "Le tue carte, la tua Matrice, i tuoi numeri e il tuo cielo raccolti in un solo libro PDF, per te o da regalare.",
+    "title": "Il mio libro",
+    "lead": "Le tue carte, la tua Matrice, i tuoi numeri e il tuo cielo in un solo libro PDF. Per te, o da regalare.",
+    "who": "Per chi è il libro",
+    "forMe": "Per me",
+    "forGift": "Da regalare",
+    "name": "Nome in copertina",
+    "nameGift": "Nome di chi lo riceve",
+    "next": "Apri il libro",
+    "update": "Cambia i dati",
+    "insideT": "Che cosa ci metti dentro",
+    "chapters": "Capitoli",
+    "sides": "Di che cosa parla",
+    "part": {
+      "cards": "Le carte",
+      "matrix": "La Matrice del Destino",
+      "number": "I numeri",
+      "sky": "Il cielo"
+    },
+    "side": {
+      "classic": "Di te e della tua vita",
+      "couture": "Di stile e vestiti"
+    },
+    "cardsLead": "Le carte che nascono dalla data di nascita: alcune restano per tutta la vita, altre cambiano ogni anno.",
+    "life": "Carta della vita",
+    "soul": "Carta dell'anima",
+    "lifeSoul": "Carta della vita e dell'anima",
+    "year": "Carta del {year}",
+    "words": "Dedica nella prima pagina",
+    "wordsMe": "Due parole per te, se ti va",
+    "wordsGift": "Due parole per chi lo riceve",
+    "members": "Il libro lo crea chi ha un account.",
+    "signIn": "Accedi",
+    "make": "Scarica il libro",
+    "busy": "Rilego il libro, ci vuole un momento",
+    "bad": "Il libro non si è composto. Controlla internet e riprova.",
+    "done": "Il libro è tra i tuoi download.",
+    "private": "Il libro nasce nel tuo browser. Nome, data e dedica non li mandiamo da nessuna parte: per trovare i testi usiamo solo numeri e posizioni dei pianeti.",
+    "bookTitle": "Il libro",
+    "born": "Nascita",
+    "place": "Luogo",
+    "toc": "Indice"
+  },
+  "FoundAll": {
+    "title": "Tutto quello che ho scoperto",
+    "lead": "Letture, note, numeri e carte di tutto il sito in un posto solo, dalle più recenti.",
+    "count": "{n, plural, one {# scoperta} other {# scoperte}}, la prima a {date}.",
+    "search": "Cerca una parola, una carta o un numero",
+    "clear": "Cancella",
+    "filter": "Mostra solo",
+    "g": {
+      "all": "Tutto",
+      "cards": "Tarocchi",
+      "matrix": "Matrice",
+      "numbers": "Numeri",
+      "sky": "Cielo",
+      "texts": "Testi lunghi",
+      "notes": "Note"
+    },
+    "k": {
+      "tarot": "Lettura dei tarocchi",
+      "reading": "Carte: com'è andata",
+      "season": "Stesa della stagione",
+      "number": "Diario dei numeri",
+      "transit": "Diario dei transiti",
+      "note": "Nota privata",
+      "cardnote": "Quaderno delle carte",
+      "answer": "Carta delle risposte",
+      "court": "Persona su una carta di corte",
+      "day_when": "Un giorno importante, in numeri",
+      "fool": "Domanda del Matto",
+      "mdays": "Arcano da curare",
+      "maloud": "Risposta a voce alta",
+      "mthen": "La Matrice un anno dopo",
+      "dreamnum": "Numero di un sogno",
+      "cycle": "Un anno che fa rima",
+      "diary": "Carta del giorno",
+      "matrixnote": "Nota sulla Matrice",
+      "deep": "Lettura lunga",
+      "report": "Report",
+      "chart": "Tema salvato"
+    },
+    "none": "Qui non c'è niente del genere.",
+    "more": "Mostra le più vecchie ({n})",
+    "all": "Leggi tutto",
+    "less": "Chiudi",
+    "go": "Apri dove è nata",
+    "empty": "Qui si raccoglie tutto quello che scopri",
+    "emptyX": "Le letture, le note e i numeri che salvi nel sito compaiono qui da soli, in ordine di data.",
+    "bad": "Le tue scoperte non si sono caricate",
+    "retry": "Riprova",
+    "part": "Vedi solo quello che è rimasto su questo dispositivo.",
+    "begin": "Stendi le prime carte"
   }
 }

@@ -18,10 +18,10 @@ type Tile = { k: string; href: string; img: string };
 
 /** The pages of each group, in order (addresses, pictures and switches: lib/page-look.ts and ./tiles.ts). */
 const GROUPS: Record<Hub, TileKey[]> = {
-  venus: ["passport", "signs", "venusChapter", "goddesses", "seasonChange", "feast", "venusMars", "uniform", "work", "mother", "cabin", "tripMode", "guest", "styles", "quiz", "wardrobe", "colours", "fitting", "birthday", "icons", "dateNight"],
+  venus: ["startHere", "passport", "signs", "venusChapter", "goddesses", "seasonChange", "feast", "venusMars", "uniform", "work", "mother", "cabin", "tripMode", "guest", "styles", "quiz", "wardrobe", "colours", "fitting", "birthday", "icons", "dateNight"],
   sky: ["astrology", "birthChart", "chartCouture", "together", "today", "tonight", "horoscope", "jupiter", "ruler", "sunRising", "emptyHouses", "transitDiary", "sidereal", "moonSign", "myMars", "myMercury", "lifeLine", "oneLine", "starMap", "returns", "lilith", "chinese", "flower", "pet", "planets", "houses", "calendar", "glossary"],
-  numbers: ["numerology", "numbersCouture", "numberTwo", "numberPast", "numberWeek", "numberDreams", "numberFamily", "numberBaby", "numberChart", "matrix", "matrixCouture", "matrixFive", "matrixWear", "matrixProject", "threeTongues", "matrixDays", "matrixDeep", "familyMatrix", "energies", "tarot", "tarotCouture", "tarotLibrary", "season", "answerDeck", "imageSpread", "after", "youCards", "foolRoad", "notebook", "court", "yearCards", "buyOrNot", "numbers", "numberDiary", "dayWhen", "homeNumber", "calculators"],
-  readings: ["reports", "readings", "scanner"],
+  numbers: ["numerology", "numbersCouture", "numberTwo", "numberPast", "numberWeek", "numberDreams", "numberFamily", "numberBaby", "numberChart", "matrix", "matrixCouture", "matrixFive", "matrixWear", "matrixProject", "threeTongues", "matrixDays", "matrixDeep", "familyMatrix", "energies", "tarot", "tarotCouture", "tarotLibrary", "season", "answerDeck", "imageSpread", "after", "youCards", "foolRoad", "giftPage", "myBook", "notebook", "court", "yearCards", "buyOrNot", "numbers", "numberDiary", "dayWhen", "homeNumber", "calculators"],
+  readings: ["reports", "readings", "myBook", "giftPage", "scanner"],
 };
 
 export async function HubTiles({ hub, here, sign, className }: { hub: Hub; /** The page's own address, left out. */ here?: string; /** A Venus sign: its pieces and its page lead the Venus group. */ sign?: string; className?: string }) {

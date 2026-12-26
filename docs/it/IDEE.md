@@ -80,10 +80,10 @@ Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Rispo
 - ✅ F46. **Numeri per due, mese per mese**: quando siete in sintonia e quando conviene lasciarsi spazio.
 
 ### Per chi usa il sito
-- 🟡 F47. ⭐ **Da dove comincio?**: quattro domande e il sito propone tre pagine giuste, invece di un menu con cento voci. **Adonis:** acceso per provarlo, poi lo spegne lui.
-- 🟡 F48. ⭐ **Il mio libro**: carte, Matrice, numeri e cielo di una persona in un solo libro in PDF, da scaricare o regalare. Può diventare un prodotto a pagamento.
-- 🟡 F49. **Tutto quello che ho scoperto**: ogni lettura, nota, numero sognato e carta curata in una pagina sola, con la ricerca.
-- 🟡 F50. **Regala una pagina**: mandi a un'amica la sua Matrice o la sua carta dei numeri già pronta; lei la apre senza registrarsi.
+- ✅ F47. ⭐ **Da dove comincio?**: quattro domande e il sito propone tre pagine giuste, invece di un menu con cento voci. **Adonis:** acceso per provarlo, poi lo spegne lui.
+- ✅ F48. ⭐ **Il mio libro**: carte, Matrice, numeri e cielo di una persona in un solo libro in PDF, da scaricare o regalare. Può diventare un prodotto a pagamento.
+- ✅ F49. **Tutto quello che ho scoperto**: ogni lettura, nota, numero sognato e carta curata in una pagina sola, con la ricerca.
+- ✅ F50. **Regala una pagina**: mandi a un'amica la sua Matrice o la sua carta dei numeri già pronta; lei la apre senza registrarsi.
 
 ## 100 idee del 26/12 (chieste alle 02:33): pannello, tarocchi, Matrice del Destino, numerologia
 Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Risposta del 26/12 alle 03:01:** 🟡 = approvate (51), da fare · ✅ = fatte · ❔ = indecise, non scartate (E10, E25, E32, E44, E54, E55). **Risposta del 26/12 alle 11:34 per E58–E100:** 27 approvate, tutte fatte il 26/12 (✅); le altre 16 indecise (❔), messe da parte, non scartate: non iniziarle.

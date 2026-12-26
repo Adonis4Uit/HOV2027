@@ -252,6 +252,12 @@ tarotLibrary|tool|choose tap|tarot|tarot-library app-library
 courtPeople|tool|choose tap type|tarot|tarot-court app-court
 cardNotebook|tool|tap type choose|tarot|tarot-notebook app-notebook
 foolRoad|tool|tap type choose|tarot|tarot-fool app-fool
+foundAll|tool|choose type|account|acc-found app-found
+myBookAccount|tool|choose|account|my-book app-my-book
+myBook|tool|birth choose|account|my-book app-my-book
+giftPage|tool|birth type|matrix|for-you app-for-you
+startHome|tool|choose|look|home
+startHere|tool|choose|look|start app-start
 youCards|tool|choose type|tarot|tarot-you app-you
 yearCards|3d tool|tap type live|tarot|tarot-year app-year-cards
 buyOrNot|3d tool|tap type|tarot|tarot-buy app-buy

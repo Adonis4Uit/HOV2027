@@ -20,7 +20,7 @@ export default async function AccountLayout({ children, params }: { children: Re
   const set = await getSettings();
   const lab = set.lab;
   // A section switched off in the dashboard has no page: its entry goes away too.
-  const hide = [set.features.myStylePage === false && "style", set.features.colourDrawer === false && "colours", set.features.addressBook === false && "addresses", set.features.myDevices === false && "devices", set.features.memberTrash === false && "trash", set.features.privacyCentre === false && "privacy", set.features.savedAll === false && "saved", !pageOn("/account/tarot", set.features, set.placeOff) && "tarot", (!pageOn("/account/matrix", set.features, set.placeOff) || !(set.sections.matrix || set.sections.numerology)) && "matrix", set.features.myYear === false && "year", !pageOn("/account/venus", set.features, set.placeOff) && "venus", !pageOn("/account/closet", set.features, set.placeOff) && "closet", set.features.reminders === false && "reminders", set.features.skyLine === false && "sky", (!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
+  const hide = [set.features.myStylePage === false && "style", set.features.colourDrawer === false && "colours", set.features.addressBook === false && "addresses", set.features.myDevices === false && "devices", set.features.memberTrash === false && "trash", set.features.privacyCentre === false && "privacy", set.features.savedAll === false && "saved", set.features.foundAll === false && "found", !pageOn("/account/tarot", set.features, set.placeOff) && "tarot", (!pageOn("/account/matrix", set.features, set.placeOff) || !(set.sections.matrix || set.sections.numerology)) && "matrix", set.features.myYear === false && "year", !pageOn("/account/venus", set.features, set.placeOff) && "venus", !pageOn("/account/closet", set.features, set.placeOff) && "closet", set.features.reminders === false && "reminders", set.features.skyLine === false && "sky", (!set.shopEnabled || !set.sections.wishlist) && "wishlist", !set.sections.community && "community", !set.sections.community && "messages", !lab.certificate && "certificates", !lab.club && "club", !set.plus.tools.sizeGuide && "size", set.features.myCalendar === false && "calendar", set.features.myYear === false && "year"].filter(Boolean) as string[];
   const ts = await getTranslations("SignsIn");
   const first = (profile?.full_name ?? user.email ?? "").split(" ")[0];
   const venus = profile?.venus_sign as Sign | null;
@@ -30,6 +30,7 @@ export default async function AccountLayout({ children, params }: { children: Re
   const [tad, tdv, tbs] = await Promise.all([getTranslations("Addresses"), getTranslations("Devices"), getTranslations("Trash")]);
   const [tms, tcd] = await Promise.all([getTranslations("MyStyle"), getTranslations("ColourDrawer")]);
   const tpv = await getTranslations("Privacy");
+  const tfa = await getTranslations("FoundAll");
   const heads = {
     privacy: { title: tpv("title"), lead: tpv("lead") },
     style: { title: tms("title"), lead: tms("lead") },
@@ -40,6 +41,7 @@ export default async function AccountLayout({ children, params }: { children: Re
     wishlist: { title: t("nav.wishlist"), lead: t("leads.wishlist") },
     tarot: { title: tmt("title"), lead: tmt("lead") },
     matrix: { title: tsm("title"), lead: tsm("lead") },
+    found: { title: tfa("title"), lead: tfa("lead") },
     saved: { title: tsav("title"), lead: tsav("lead") },
     closet: { title: t("nav.closet"), lead: tcl("lead") },
     reminders: { title: t("nav.reminders"), lead: trm("lead") },

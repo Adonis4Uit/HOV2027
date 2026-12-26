@@ -54,8 +54,8 @@ export function MiniCard({ c, className, sizes = "120px", alt }: { c: Laid; clas
 }
 /** The name of a card in the language of the page, «reversed» included. */
 export function useCardName() {
-  const lang = pickLang(useLocale()), t = useTranslations("ThemeSpreads"), { arcanum } = useFullDeck(lang);
-  return { arcanum, lang, name: (c: Laid) => { const a = arcanum(c.n); return `${a.title[lang]}${c.rev ? ` · ${t("reversed")}` : ""}`; } };
+  const lang = pickLang(useLocale()), t = useTranslations("ThemeSpreads"), { arcanum, load } = useFullDeck(lang);
+  return { arcanum, load, lang, name: (c: Laid) => { const a = arcanum(c.n); return `${a.title[lang]}${c.rev ? ` · ${t("reversed")}` : ""}`; } };
 }
 
 /** One quiet line: the things of a visitor stay on this phone until she signs in. */

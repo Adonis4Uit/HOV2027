@@ -984,7 +984,8 @@
       "colours": "Moje kolory",
       "privacy": "Moja prywatność",
       "tarot": "Czytania tarota",
-      "matrix": "Matryca i liczby"
+      "matrix": "Matryca i liczby",
+      "found": "Moje odkrycia"
     },
     "planets": {
       "sun": "Słońce",
@@ -7134,6 +7135,22 @@
         "ntwo": {
           "t": "Dwoje, dwanaście miesięcy",
           "s": "Kiedy razem, a kiedy każdy po swojemu."
+        },
+        "startHere": {
+          "t": "Od czego zacząć?",
+          "s": "Cztery pytania i trzy strony na początek."
+        },
+        "giftPage": {
+          "t": "Podaruj stronę",
+          "s": "Matryca albo karta liczb w linku, dla kogoś bliskiego."
+        },
+        "myBook": {
+          "t": "Moja książka",
+          "s": "Karty, Matryca, liczby i niebo w jednym PDF."
+        },
+        "foundAll": {
+          "t": "Wszystkie moje odkrycia",
+          "s": "Czytania, notatki i liczby w jednym miejscu."
         }
       }
     },
@@ -10145,6 +10162,18 @@
       "numberTwo": {
         "n": "Dwoje, dwanaście miesięcy",
         "d": "Kiedy razem, a kiedy każdy po swojemu."
+      },
+      "startHere": {
+        "n": "Od czego zacząć?",
+        "d": "Cztery pytania i trzy strony na początek."
+      },
+      "giftPage": {
+        "n": "Podaruj stronę",
+        "d": "Matryca albo karta liczb w linku, dla kogoś bliskiego."
+      },
+      "myBook": {
+        "n": "Moja książka",
+        "d": "Karty, Matryca, liczby i niebo w jednym PDF."
       }
     },
     "next": "Co dalej"
@@ -25578,5 +25607,187 @@
       "space": "Trochę miejsca"
     },
     "note": "Miesiąc osobisty liczy się z dnia i miesiąca urodzenia oraz z kalendarza. To zabawa i pretekst do rozmowy, nie wyrok. Imiona i daty zostają na Twoim urządzeniu."
+  },
+  "StartHere": {
+    "metaTitle": "Od czego zacząć?",
+    "metaDescription": "Cztery krótkie pytania i trzy strony, od których warto zacząć: tarot, liczby, niebo albo ubrania.",
+    "title": "Od czego zacząć?",
+    "lead": "Cztery krótkie pytania, a na końcu trzy strony wybrane dla Ciebie. Niczego nie zapisujemy.",
+    "band": "Jest tu dużo do odkrycia. Odpowiedz na cztery krótkie pytania, a wskażemy trzy strony na początek.",
+    "step": "Pytanie {n} z 4",
+    "q": {
+      "why": "Co Cię tu sprowadza?",
+      "time": "Ile masz czasu?",
+      "likes": "Co Cię najbardziej ciekawi?",
+      "know": "Co wiesz o swoich narodzinach?"
+    },
+    "a": {
+      "me": "Chcę lepiej poznać siebie",
+      "decide": "Mam coś do rozstrzygnięcia",
+      "wear": "Szukam swojego stylu",
+      "other": "Myślę o kimś bliskim",
+      "min": "Kilka minut",
+      "quarter": "Kwadrans",
+      "evening": "Cały wieczór",
+      "cards": "Karty tarota",
+      "numbers": "Liczby i Matryca",
+      "sky": "Niebo i znaki",
+      "clothes": "Ubrania i kolory",
+      "none": "Wolę nie podawać daty",
+      "date": "Znam datę",
+      "full": "Znam datę, godzinę i miejsce"
+    },
+    "back": "Wróć o jedno pytanie",
+    "yours": "Zacznij od tych trzech",
+    "more": "Kolejne trzy",
+    "other": "Pokaż trzy inne",
+    "again": "Odpowiedz od nowa",
+    "time": {
+      "min": "kilka minut",
+      "quarter": "około kwadransa",
+      "evening": "na spokojny wieczór"
+    },
+    "need": {
+      "none": "bez daty urodzenia",
+      "date": "wystarczy data",
+      "full": "potrzebna godzina i miejsce"
+    }
+  },
+  "GiftPage": {
+    "metaTitle": "Podaruj stronę",
+    "metaDescription": "Gotowa Matryca albo karta liczb dla bliskiej osoby: wysyłasz link, a ona otwiera prezent bez konta.",
+    "title": "Podaruj stronę",
+    "lead": "Przygotuj Matrycę albo kartę liczb dla bliskiej osoby. Dostaniesz link do wysłania, a ona otworzy prezent bez zakładania konta.",
+    "whatQ": "Co chcesz podarować?",
+    "k": {
+      "matrix": "Matrycę Przeznaczenia",
+      "number": "Kartę liczb"
+    },
+    "what": {
+      "matrix": "W środku czeka Twoja Matryca Przeznaczenia: punkty, karty, które na nich leżą, i to, co mówią o Tobie.",
+      "number": "W środku czeka Twoja karta liczb: liczby ukryte w dacie i w imieniu oraz to, co mówią o Tobie."
+    },
+    "name": "Imię osoby obdarowanej",
+    "date": "Data urodzenia",
+    "from": "Od kogo",
+    "lang": "Język prezentu",
+    "note": "Kilka słów od Ciebie",
+    "notePh": "Na dobry początek roku",
+    "bad": "Sprawdź datę urodzenia.",
+    "make": "Przygotuj prezent",
+    "ready": "Prezent gotowy",
+    "link": "Link do prezentu",
+    "send": "Wyślij",
+    "copy": "Skopiuj link",
+    "copied": "Skopiowano",
+    "see": "Zobacz, jak wygląda",
+    "safeT": "Gdzie są dane",
+    "safe": "Imię, data i Twoje słowa są tylko w samym linku. Nie zapisujemy ich i nie trafiają na serwer. Kto ma link, może je zobaczyć, więc wyślij go tylko tej osobie.",
+    "message": "{name}, mam dla Ciebie mały prezent. Otwórz go w wolnej chwili.",
+    "friend": "Ciebie",
+    "fromX": "Prezent od: {name}",
+    "present": "Prezent",
+    "for": "Dla: {name}",
+    "open": "Otwórz prezent",
+    "nextT": "A dalej?",
+    "next": "To prezent w całości. Jeśli chcesz, możesz zajrzeć głębiej albo przygotować taki sam dla kogoś innego.",
+    "deeper": "Zajrzyj głębiej",
+    "give": "Podaruj komuś stronę"
+  },
+  "MyBook": {
+    "metaTitle": "Moja książka: karty, Matryca, liczby i niebo w PDF",
+    "metaDescription": "Twoje karty, Matryca, liczby i niebo zebrane w jednej książce PDF, dla Ciebie albo na prezent.",
+    "title": "Moja książka",
+    "lead": "Twoje karty, Matryca, liczby i niebo w jednej książce PDF. Dla Ciebie albo na prezent.",
+    "who": "Dla kogo jest książka",
+    "forMe": "Dla mnie",
+    "forGift": "Na prezent",
+    "name": "Imię na okładce",
+    "nameGift": "Imię osoby obdarowanej",
+    "next": "Otwórz książkę",
+    "update": "Zmień dane",
+    "insideT": "Co w niej będzie",
+    "chapters": "Rozdziały",
+    "sides": "Jak opowiada",
+    "part": {
+      "cards": "Karty",
+      "matrix": "Matryca Przeznaczenia",
+      "number": "Liczby",
+      "sky": "Niebo"
+    },
+    "side": {
+      "classic": "O Tobie i Twoim życiu",
+      "couture": "O stylu i ubraniach"
+    },
+    "cardsLead": "Karty, które wychodzą z daty urodzenia: zostają na całe życie i zmieniają się co rok.",
+    "life": "Karta życia",
+    "soul": "Karta duszy",
+    "lifeSoul": "Karta życia i duszy",
+    "year": "Karta roku {year}",
+    "words": "Dedykacja na pierwszej stronie",
+    "wordsMe": "Kilka słów do siebie, jeśli chcesz",
+    "wordsGift": "Kilka słów dla osoby, która ją dostanie",
+    "members": "Książkę tworzą osoby z kontem.",
+    "signIn": "Zaloguj się",
+    "make": "Pobierz książkę",
+    "busy": "Składam książkę, to chwilę potrwa",
+    "bad": "Nie udało się złożyć książki. Sprawdź internet i spróbuj jeszcze raz.",
+    "done": "Książka jest w Twoich pobranych plikach.",
+    "private": "Książka powstaje w Twojej przeglądarce. Imienia, daty i dedykacji nigdzie nie wysyłamy; do odczytu trafiają tylko liczby i pozycje planet.",
+    "bookTitle": "Księga",
+    "born": "Urodziny",
+    "place": "Miejsce",
+    "toc": "Spis treści"
+  },
+  "FoundAll": {
+    "title": "Wszystkie moje odkrycia",
+    "lead": "Czytania, notatki, liczby i karty z całej strony w jednym miejscu, od najnowszych.",
+    "count": "{n, plural, one {# odkrycie} few {# odkrycia} many {# odkryć} other {# odkrycia}}, pierwsze: {date}.",
+    "search": "Szukaj słowa, karty albo liczby",
+    "clear": "Wyczyść",
+    "filter": "Pokaż tylko",
+    "g": {
+      "all": "Wszystko",
+      "cards": "Tarot",
+      "matrix": "Matryca",
+      "numbers": "Liczby",
+      "sky": "Niebo",
+      "texts": "Dłuższe teksty",
+      "notes": "Notatki"
+    },
+    "k": {
+      "tarot": "Czytanie tarota",
+      "reading": "Karty: jak się potoczyło",
+      "season": "Rozkład na porę roku",
+      "number": "Dziennik liczb",
+      "transit": "Dziennik tranzytów",
+      "note": "Prywatna notatka",
+      "cardnote": "Zeszyt kart",
+      "answer": "Karta odpowiedzi",
+      "court": "Osoba z karty dworskiej",
+      "day_when": "Ważny dzień w liczbach",
+      "fool": "Pytanie Głupca",
+      "mdays": "Arkan pod opieką",
+      "maloud": "Odpowiedź na głos",
+      "mthen": "Matryca rok później",
+      "dreamnum": "Liczba ze snu",
+      "cycle": "Rok, który się powtarza",
+      "diary": "Karta dnia",
+      "matrixnote": "Notatka przy Matrycy",
+      "deep": "Długi odczyt",
+      "report": "Raport",
+      "chart": "Zapisany horoskop"
+    },
+    "none": "Niczego takiego tu nie ma.",
+    "more": "Pokaż starsze ({n})",
+    "all": "Czytaj całość",
+    "less": "Zwiń",
+    "go": "Otwórz tam, gdzie powstało",
+    "empty": "Tu zbierze się wszystko, co odkryjesz",
+    "emptyX": "Czytania, notatki i liczby, które zapisujesz na stronie, pojawią się tutaj same, ułożone według dat.",
+    "bad": "Nie udało się wczytać Twoich odkryć",
+    "retry": "Spróbuj ponownie",
+    "part": "Widać tylko to, co zostało na tym urządzeniu.",
+    "begin": "Rozłóż pierwsze karty"
   }
 }
