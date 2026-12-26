@@ -61,7 +61,7 @@ export function VenusQuiz({ cover, emblems }: { cover?: string; emblems: Record<
         {step < 0 && (
           <div className="animate-[hov-fade-in_.5s_both]">
             <p className="text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
-            <h2 className="mt-3 font-display text-[clamp(2.4rem,6vw,4rem)] leading-[1]">{t("title")}</h2>
+            <h1 className="mt-3 font-display text-[clamp(2.4rem,6vw,4rem)] leading-[1]">{t("title")}</h1>
             <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#EDE6DA]/75">{t("lead", { n: all.length })}</p>
             <button type="button" onClick={() => setStep(0)} className="mt-8 inline-flex min-h-12 items-center justify-center bg-[#EDE6DA] px-8 text-[11px] tracking-[0.24em] text-[#0C0B0D] uppercase transition-colors hover:bg-[#C9A46A]">{t("start")}</button>
           </div>

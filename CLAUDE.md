@@ -74,6 +74,9 @@ done and what comes next) before touching anything.
     file to paste in the SQL editor is the last resort: only when the request really does not reach him, and saying so.
     **At once (owner's rule, 25/12/2026, 12:21):** as soon as he says «manda» (or a change is ready and he is in the chat) send the request IMMEDIATELY as the
     first action of the turn, with no waiting message before it: the window stays open only 2 minutes and he waits for it. If it expires, say so and send it again at his next word.
+    **Always both (owner's rule, 26/12/2026, 14:28):** for every migration (1) send the SQL file with SendUserFile and, next to it, the manual steps («if the window does not
+    appear»: direct link https://supabase.com/dashboard/project/kwtphyuywrnlxulanqsd/sql/new, paste, green **Run** button, what must appear at the bottom, write «fatto»), then (2) at once the
+    window with `apply_migration`. The file must be safe to run twice and end with a line that shows «OK: database aggiornato», so he can do it himself whenever he opens the app.
 20. **«Aggiorna il cervello» (owner's words, 25/12/2026, 16:24).** The «brain» is the knowledge base of the house: `apps/web/src/lib/brain/` (texts in pl/en/it, read only on the
     server) + the additions made in the dashboard. When he says «aggiorna il cervello», add NEW knowledge there: definitions, interpretations, crossings, readings (tarot, numerology,
     Destiny Matrix, astrology, style). More is better, no size limit, but everything is loaded only by who asks for it (never in the browser bundle). The same base feeds the

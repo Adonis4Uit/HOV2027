@@ -982,7 +982,8 @@
       "trash": "Kosz",
       "style": "Mój styl",
       "colours": "Moje kolory",
-      "privacy": "Moja prywatność"
+      "privacy": "Moja prywatność",
+      "tarot": "Czytania tarota"
     },
     "planets": {
       "sun": "Słońce",
@@ -1700,7 +1701,8 @@
     "logout": "Wyloguj",
     "salon": "Salon · społeczność",
     "passports": "Paszporty Wenus",
-    "reports": "Moje raporty"
+    "reports": "Moje raporty",
+    "tarot": "Moje czytania tarota"
   },
   "Roles": {
     "customer": "Venus User",
@@ -1854,7 +1856,7 @@
       },
       {
         "k": "IV",
-        "title": "Dom",
+        "title": "Ręcznie",
         "text": "W Warszawie każda rzecz, vintage czy nowa, jest sprawdzona, datowana, sfotografowana i uczciwie opisana, zanim do Ciebie trafi."
       }
     ],
@@ -1889,7 +1891,7 @@
       },
       {
         "n": 3,
-        "label": "Języki domu"
+        "label": "Języki, w których nas czytasz"
       },
       {
         "n": 1,
@@ -3466,7 +3468,7 @@
       {
         "y": "Wyrocznia",
         "t": "Astrologia spotyka garderobę",
-        "d": "Do Domu dołączają Paszport Wenus, Matryca Przeznaczenia, numerologia i Tarot Wenus."
+        "d": "Do House of Venus dołączają Paszport Wenus, Matryca Przeznaczenia, numerologia i Tarot Wenus."
       },
       {
         "y": "Salon",
@@ -7084,6 +7086,10 @@
         "mthree": {
           "t": "Trzy języki jednej osoby",
           "s": "Liczby, Matryca i Arkana w jednym portrecie."
+        },
+        "my-tarot": {
+          "t": "Moje czytania tarota",
+          "s": "Twoje rozkłady, do ponownej lektury i druku"
         }
       }
     },
@@ -18932,7 +18938,21 @@
       "number": "Dziennik liczb",
       "transit": "Dziennik tranzytów",
       "changeover": "Zmiana szafy",
-      "note": "Prywatna notatka"
+      "note": "Prywatna notatka",
+      "cardnote": "Zeszyt kart",
+      "answer": "Karta z talii odpowiedzi",
+      "court": "Osoba na karcie dworskiej",
+      "day_when": "Ważny dzień w liczbach",
+      "year_cards": "Karty roku",
+      "fool": "Pytania Głupca",
+      "mdays": "Arkanum pod opieką",
+      "maloud": "Odpowiedź na głos",
+      "mthen": "Matryca rok później",
+      "dreamnum": "Liczba ze snu",
+      "colour": "Szuflada z kolorami",
+      "folder": "Teczka",
+      "style": "Mój styl",
+      "tarot": "Czytanie tarota"
     },
     "back": "Przywróć",
     "forever": "Usuń na zawsze",
@@ -22880,6 +22900,41 @@
       "limit": "Na dziś to wszystkie zdjęcia. Karty możesz wskazać po kolei.",
       "budget": "Na dziś to wszystkie zdjęcia. Karty możesz wskazać po kolei.",
       "off": "Rozpoznawanie zdjęć jest teraz wyłączone. Wskaż karty po kolei."
+    },
+    "whole": {
+      "title": "Cały rozkład, czytany razem",
+      "lead": "Karty jedna po drugiej już znasz. Tutaj układają się w jedną opowieść na wybrany temat.",
+      "go": "Przejdź do czytania całego rozkładu"
+    },
+    "home": {
+      "ask": "Zachować to czytanie?",
+      "kept": "To czytanie jest na Twoim koncie",
+      "keptText": "Znajdziesz je w «Moich czytaniach tarota», z tymi samymi kartami i tekstami, także z czytaniami pogłębionymi.",
+      "keptHere": "Na razie jest na tym urządzeniu. Po zalogowaniu przejdzie na Twoje konto.",
+      "askText": "Znajdziesz je, kiedy zechcesz, z tymi samymi kartami, do ponownej lektury albo druku.",
+      "askOff": "Zgodnie z Twoim wyborem czytania nie zapisują się same. To jedno możesz mimo to zachować.",
+      "keep": "Zachowaj czytanie",
+      "open": "Moje czytania",
+      "join": "Zaloguj się",
+      "bad": "Nie udało się zapisać. Spróbuj ponownie."
+    },
+    "pdfC": {
+      "ask": "Jaki PDF przygotować?",
+      "close": "Zamknij",
+      "album": "Z obrazami",
+      "albumD": "Narysowany rozkład, każda karta obok swojego tekstu, dwa ilustrowane pasy.",
+      "text": "Sam tekst",
+      "textD": "Kilka stron, lekkich do druku.",
+      "save": "Zapisz",
+      "print": "Drukuj",
+      "bad": "Nie udało się przygotować PDF. Spróbuj ponownie.",
+      "toc": "W tym czytaniu",
+      "cards": "Karty",
+      "deep": "Czytanie pogłębione",
+      "deeper": "Czytanie najgłębsze",
+      "talk": "Rozmowa z kartami",
+      "note": "Moja notatka",
+      "day": "Data"
     }
   },
   "Levels": {
@@ -24921,5 +24976,52 @@
     "silent": "milczy",
     "print": "Wydrukuj portret",
     "here": "Wszystko liczymy w Twojej przeglądarce."
+  },
+  "MyTarot": {
+    "title": "Moje czytania tarota",
+    "lead": "Każdy rozkład zrobiony na stronie zostaje tutaj, ze swoimi kartami i tekstami. Przeczytaj go ponownie, dopisz notatkę, wydrukuj.",
+    "count": "{n, plural, one {# czytanie.} few {# czytania.} many {# czytań.} other {# czytania.}}",
+    "often": "Najczęściej wraca karta {card}: {n} razy.",
+    "lay": "Rozłóż karty",
+    "search": "Szukaj: pytanie, karta, słowo",
+    "f": {
+      "all": "Wszystkie",
+      "fav": "Ulubione",
+      "deep": "Z czytaniem pogłębionym",
+      "note": "Z notatką",
+      "classic": "Tarot"
+    },
+    "newFirst": "Od najnowszych",
+    "oldFirst": "Od najstarszych",
+    "many": "Wybierz kilka",
+    "all": "Wszystkie",
+    "none": "Żadne",
+    "cancel": "Anuluj",
+    "delMany": "Usuń ({n})",
+    "del": "Usuń",
+    "sure": "Na pewno usunąć?",
+    "gone": "{n, plural, one {Czytanie trafiło do kosza: zostanie tam trzydzieści dni.} few {# czytania trafiły do kosza: zostaną tam trzydzieści dni.} many {# czytań trafiło do kosza: zostaną tam trzydzieści dni.} other {# czytania trafiły do kosza: zostaną tam trzydzieści dni.}}",
+    "goneHere": "{n, plural, one {Czytanie usunięte z tego urządzenia.} few {# czytania usunięte z tego urządzenia.} many {# czytań usuniętych z tego urządzenia.} other {# czytania usunięte z tego urządzenia.}}",
+    "nothing": "Brak czytań z tymi słowami lub filtrami.",
+    "more": "Pokaż więcej ({n})",
+    "open": "Czytaj ponownie",
+    "openOne": "Czytaj ponownie: {x}",
+    "note": "Dodaj notatkę",
+    "noteEdit": "Zmień notatkę",
+    "notePh": "Co wydarzyło się później? Co z tego zostało?",
+    "noteSave": "Zapisz notatkę",
+    "favOn": "Dodaj do ulubionych",
+    "favOff": "Usuń z ulubionych",
+    "paid": {
+      "deep": "Czytanie pogłębione",
+      "deeper": "Czytanie najgłębsze",
+      "talk": "Rozmowa z kartami"
+    },
+    "lost": "Tego rozkładu nie ma już w pokojach tarota. Karty i notatka zostają tutaj.",
+    "bad": "Nie udało się zapisać. Spróbuj ponownie.",
+    "empty": "Tu trafią Twoje czytania",
+    "emptyText": "Po skończonym czytaniu w pokoju tarota rozkład zapisze się tu sam, z kartami i tekstami.",
+    "auto": "Zapisuj nowe czytania automatycznie",
+    "autoText": "Po wyłączeniu pod każdym czytaniem jest przycisk, którym zachowasz tylko wybrane."
   }
 }

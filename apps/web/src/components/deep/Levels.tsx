@@ -5,7 +5,7 @@
  * switched on and off per room (Admin › Tarot › Rooms). A failed reading gives the points back by itself.
  */
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { appSignIn } from "@/components/hovapp/Gate";
 import { useAppAccount } from "@/components/hovapp/useAppAccount";
@@ -17,6 +17,7 @@ import { cn } from "@/lib/cn";
 import { cleanReport } from "@/lib/gen-text";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
+import { type DeepKind, type DeepOut, type DeepOuts, talkPairs } from "@/lib/tarot-log";
 import { track } from "@/lib/track";
 import { DelicateNote, useDelicate } from "@/components/ui/Delicate";
 
@@ -45,13 +46,18 @@ function Stars({ id, line }: { id: string; line: string }) {
   );
 }
 
-export function Levels({ about, couture = false, subject, asked = "", data, show, gates, app, dark = true, path, onLeave, onOrder, className }: {
+export function Levels({ about, couture = false, subject, asked = "", data, show, gates, app, dark = true, path, onLeave, onOrder, had, onOut, className }: {
   about: About; /** Read for clothes and style. */ couture?: boolean; subject: string; /** The question written by the member, if there is one. */ asked?: string; /** What the free reading already knows: only this is sent. */ data: Record<string, unknown>;
-  show: { deep: boolean; deeper: boolean; talk: boolean }; gates?: Record<string, Gate>; app?: boolean; dark?: boolean; /** Where to come back after signing in. */ path: string; onLeave?: () => void; /** A written level is asked for. */ onOrder?: () => void; className?: string;
+  show: { deep: boolean; deeper: boolean; talk: boolean }; gates?: Record<string, Gate>; app?: boolean; dark?: boolean; /** Where to come back after signing in. */ path: string; onLeave?: () => void; /** A written level is asked for. */ onOrder?: () => void; /** Texts already paid for this same reading: shown at once, never sold again. */ had?: DeepOuts; /** A text has arrived (or the talk has grown). */ onOut?: (k: DeepKind, o: DeepOut) => void; className?: string;
 }) {
   const t = useTranslations("Levels"), locale = useLocale(), on = useFeature("ai"), { account, premium, vip, tester, unlimited, loading, refresh } = useAppAccount(), id = useId();
   const [busy, setBusy] = useState<"" | "deep" | "deeper" | "talk">(""), [err, setErr] = useState(""), [out, setOut] = useState<Partial<Record<"deep" | "deeper", Out>>>({});
   const [ask, setAsk] = useState(""), [chat, setChat] = useState<{ q: string; a: string }[]>([]), conv = useRef<string | null>(null), box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!had) return;
+    setOut((o) => ({ ...(had.deep ? { deep: { title: had.deep.title, body: had.deep.body } } : {}), ...(had.deeper ? { deeper: { title: had.deeper.title, body: had.deeper.body } } : {}), ...o }));
+    if (had.talk) { conv.current ??= had.talk.id ?? null; const p = talkPairs(had.talk.body); setChat((c) => (c.length ? c : p)); }
+  }, [had]);
   const dl = useDelicate(asked), dq = useDelicate(ask);
   const levels = (["deep", "deeper"] as const).filter((k) => show[k]);
   // A question that gets the ready words is not sent to the AI, and costs nothing.
@@ -71,14 +77,14 @@ export function Levels({ about, couture = false, subject, asked = "", data, show
   const write = async (k: "deep" | "deeper") => {
     setBusy(k); setErr(""); track(`level.${k}`); onOrder?.();
     const j = await call({ kind: kind(k) });
-    if (j.ok && j.body) { setOut((o) => ({ ...o, [k]: { title: j.title || subject, body: j.body!, ...(j.rate && j.id ? { id: j.id } : {}) } })); void refresh(); requestAnimationFrame(() => document.getElementById(`${id}-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" })); } else fail(j, g(kind(k)));
+    if (j.ok && j.body) { setOut((o) => ({ ...o, [k]: { title: j.title || subject, body: j.body!, ...(j.rate && j.id ? { id: j.id } : {}) } })); onOut?.(k, { id: j.id, title: j.title || subject, body: j.body! }); void refresh(); requestAnimationFrame(() => document.getElementById(`${id}-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" })); } else fail(j, g(kind(k)));
     setBusy("");
   };
   const talk = async (text: string) => {
     const q = text.trim(); if (q.length < 3 || busy || dq.ready) return;
     setBusy("talk"); setErr(""); setAsk(q); track("level.talk"); onOrder?.();
     const j = await call({ kind: "talk", about, q, ...(conv.current ? { id: conv.current } : {}) });
-    if (j.ok && j.answer) { conv.current = j.id ?? conv.current; setChat((c) => [...c, { q, a: j.answer! }]); setAsk(""); void refresh(); requestAnimationFrame(() => box.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })); } else fail(j, g("talk"));
+    if (j.ok && j.answer) { conv.current = j.id ?? conv.current; const all = [...chat, { q, a: j.answer }]; setChat(all); onOut?.("talk", { id: conv.current ?? undefined, title: subject, body: all.map((x) => `## ${x.q}\n\n${x.a}`).join("\n\n") }); setAsk(""); void refresh(); requestAnimationFrame(() => box.current?.scrollIntoView({ behavior: "smooth", block: "nearest" })); } else fail(j, g("talk"));
     setBusy("");
   };
   const line = dark ? "border-white/20" : "border-hairline", gold = dark ? "text-[#E3C98F]" : "text-gold", v = couture ? "style" : "life", tg = g("talk");

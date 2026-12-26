@@ -95,7 +95,7 @@ export function Suitcase({ app = false }: { app?: boolean }) {
   }, []);
   const total = list.reduce((a, i) => a + i.n, 0), left = list.filter((i) => !done[i.k]).length;
   const text = `${t("listTitle", { place: t(`place.${place}`), days })}\n${list.map((i) => `☐ ${i.n} × ${t(`item.${i.k}` as "item.top")}`).join("\n")}\n\nhouseofvenus.pl`;
-  const chip = (on: boolean) => cn("min-h-11 rounded-full border px-4 text-[15px] transition-colors", on ? "border-gold bg-gold text-[#1A1210]" : app ? "border-white/20" : "border-hairline hover:border-ink");
+  const Title = app ? "h1" : "h2", chip = (on: boolean) => cn("min-h-11 rounded-full border px-4 text-[15px] transition-colors", on ? "border-gold bg-gold text-[#1A1210]" : app ? "border-white/20" : "border-hairline hover:border-ink");
   return (
     <div className={cn("overflow-hidden rounded-[22px] border lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]", app ? "border-white/12" : "border-hairline")}>
       <div className="relative h-[340px] bg-[radial-gradient(80%_70%_at_50%_25%,#F3E4CC,#C9A887)] sm:h-[460px] lg:h-full lg:min-h-[560px]">
@@ -103,7 +103,7 @@ export function Suitcase({ app = false }: { app?: boolean }) {
         <button type="button" onClick={() => setShut((v) => !v)} className="absolute bottom-4 left-1/2 min-h-12 -translate-x-1/2 rounded-full bg-[#2A140B] px-6 text-[15px] whitespace-nowrap text-[#FFE9C4] shadow-lg active:scale-95">{shut ? t("open") : t("shut")}</button>
       </div>
       <div className="px-5 py-7 md:px-10 md:py-10">
-        <h2 className="font-display text-[clamp(2.1rem,4vw,3.2rem)] leading-[0.98]">{t("title")}</h2>
+        <Title className="font-display text-[clamp(2.1rem,4vw,3.2rem)] leading-[0.98]">{t("title")}</Title>
         <p className={cn("mt-3 max-w-md text-[15px] leading-relaxed", app ? "opacity-75" : "text-muted")}>{t("lead")}</p>
         <div role="group" aria-label={t("where")} className="mt-5 flex flex-wrap gap-2">{PLACES.map((p) => <button key={p} type="button" aria-pressed={p === place} onClick={() => setPlace(p)} className={chip(p === place)}>{t(`place.${p}`)}</button>)}</div>
         <div role="group" aria-label={t("weather")} className="mt-3 flex flex-wrap gap-2">{AIR.map((a) => <button key={a} type="button" aria-pressed={a === air} onClick={() => setAir(a)} className={chip(a === air)}>{t(`air.${a}`)}</button>)}</div>

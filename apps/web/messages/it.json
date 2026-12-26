@@ -982,7 +982,8 @@
       "trash": "Il cestino",
       "style": "Il mio stile",
       "colours": "I miei colori",
-      "privacy": "La mia privacy"
+      "privacy": "La mia privacy",
+      "tarot": "Letture dei tarocchi"
     },
     "planets": {
       "sun": "Sole",
@@ -1700,7 +1701,8 @@
     "logout": "Esci",
     "salon": "Salon · community",
     "passports": "Passaporti di Venere",
-    "reports": "I miei report"
+    "reports": "I miei report",
+    "tarot": "Le mie letture dei tarocchi"
   },
   "Roles": {
     "customer": "Venus User",
@@ -1854,7 +1856,7 @@
       },
       {
         "k": "IV",
-        "title": "La casa",
+        "title": "A mano",
         "text": "A Varsavia ogni capo, vintage o nuovo, è controllato, datato, fotografato e descritto con onestà prima di arrivare a te."
       }
     ],
@@ -1889,7 +1891,7 @@
       },
       {
         "n": 3,
-        "label": "Lingue della casa"
+        "label": "Lingue in cui leggerci"
       },
       {
         "n": 1,
@@ -7084,6 +7086,10 @@
         "mthree": {
           "t": "Tre lingue della stessa persona",
           "s": "Numeri, Matrice e Arcani in un solo ritratto."
+        },
+        "my-tarot": {
+          "t": "Le mie letture dei tarocchi",
+          "s": "Le stese fatte, da rileggere e stampare"
         }
       }
     },
@@ -18932,7 +18938,21 @@
       "number": "Diario dei numeri",
       "transit": "Diario dei transiti",
       "changeover": "Cambio di stagione",
-      "note": "Nota privata"
+      "note": "Nota privata",
+      "cardnote": "Quaderno delle carte",
+      "answer": "Carta del mazzo delle risposte",
+      "court": "Persona su una carta di corte",
+      "day_when": "Un giorno importante, in numeri",
+      "year_cards": "Carte dell'anno",
+      "fool": "Domande del Matto",
+      "mdays": "Arcano da curare",
+      "maloud": "Risposta a voce alta",
+      "mthen": "La Matrice un anno dopo",
+      "dreamnum": "Numero di un sogno",
+      "colour": "Cassetto dei colori",
+      "folder": "Cartella",
+      "style": "Il mio stile",
+      "tarot": "Lettura dei tarocchi"
     },
     "back": "Rimetti a posto",
     "forever": "Elimina per sempre",
@@ -22880,6 +22900,41 @@
       "limit": "Per oggi le foto sono finite. Puoi indicare le carte una per una.",
       "budget": "Per oggi le foto sono finite. Puoi indicare le carte una per una.",
       "off": "Il riconoscimento delle foto adesso è spento. Indica le carte una per una."
+    },
+    "whole": {
+      "title": "Tutta la stesa, letta insieme",
+      "lead": "Le carte una per una le hai già lette. Qui diventano un solo racconto, sull'argomento che hai scelto.",
+      "go": "Vai alla lettura di tutta la stesa"
+    },
+    "home": {
+      "ask": "Vuoi tenere questa lettura?",
+      "kept": "Questa lettura è nel tuo account",
+      "keptText": "La ritrovi in «Le mie letture dei tarocchi» con le stesse carte e gli stessi testi, anche quelli delle letture approfondite.",
+      "keptHere": "Per ora è su questo dispositivo. Se entri, passa nel tuo account.",
+      "askText": "La ritrovi quando vuoi, con le stesse carte, da rileggere o stampare.",
+      "askOff": "Le letture non si salvano da sole, come hai scelto. Questa la puoi tenere comunque.",
+      "keep": "Tieni la lettura",
+      "open": "Le mie letture",
+      "join": "Entra",
+      "bad": "Non siamo riusciti a salvarla. Riprova."
+    },
+    "pdfC": {
+      "ask": "Come vuoi il PDF?",
+      "close": "Chiudi",
+      "album": "Con le immagini",
+      "albumD": "La stesa disegnata, ogni carta accanto al suo testo, le due fasce illustrate.",
+      "text": "Solo testo",
+      "textD": "Poche pagine, leggere da stampare.",
+      "save": "Salva",
+      "print": "Stampa",
+      "bad": "Non siamo riusciti a preparare il PDF. Riprova.",
+      "toc": "In questa lettura",
+      "cards": "Le carte",
+      "deep": "Lettura approfondita",
+      "deeper": "Lettura ancora più profonda",
+      "talk": "La conversazione con le carte",
+      "note": "La mia nota",
+      "day": "Data"
     }
   },
   "Levels": {
@@ -24921,5 +24976,52 @@
     "silent": "tace",
     "print": "Stampa il ritratto",
     "here": "Calcoliamo tutto nel tuo browser."
+  },
+  "MyTarot": {
+    "title": "Le mie letture dei tarocchi",
+    "lead": "Ogni stesa che fai sul sito resta qui, con le sue carte e i suoi testi. Rileggila, scrivici una nota, stampala.",
+    "count": "{n, plural, one {# lettura.} other {# letture.}}",
+    "often": "La carta che torna più spesso è {card}: {n} volte.",
+    "lay": "Stendi le carte",
+    "search": "Cerca domanda, carta, parola",
+    "f": {
+      "all": "Tutte",
+      "fav": "Preferite",
+      "deep": "Con lettura approfondita",
+      "note": "Con nota",
+      "classic": "Tarocchi"
+    },
+    "newFirst": "Dalla più recente",
+    "oldFirst": "Dalla più vecchia",
+    "many": "Scegline più di una",
+    "all": "Tutte",
+    "none": "Nessuna",
+    "cancel": "Annulla",
+    "delMany": "Elimina ({n})",
+    "del": "Elimina",
+    "sure": "Eliminare davvero?",
+    "gone": "{n, plural, one {Lettura spostata nel cestino: resta lì trenta giorni.} other {# letture spostate nel cestino: restano lì trenta giorni.}}",
+    "goneHere": "{n, plural, one {Lettura eliminata da questo dispositivo.} other {# letture eliminate da questo dispositivo.}}",
+    "nothing": "Nessuna lettura con queste parole o questi filtri.",
+    "more": "Mostrane altre ({n})",
+    "open": "Rileggi",
+    "openOne": "Rileggi: {x}",
+    "note": "Aggiungi una nota",
+    "noteEdit": "Cambia la nota",
+    "notePh": "Che cosa è successo dopo? Che cosa ti è rimasto?",
+    "noteSave": "Salva la nota",
+    "favOn": "Metti fra le preferite",
+    "favOff": "Togli dalle preferite",
+    "paid": {
+      "deep": "Lettura approfondita",
+      "deeper": "Lettura ancora più profonda",
+      "talk": "Conversazione con le carte"
+    },
+    "lost": "Questa stesa non c'è più nelle sale dei tarocchi. Le carte e la nota restano qui.",
+    "bad": "Non siamo riusciti a salvare. Riprova.",
+    "empty": "Qui arriveranno le tue letture",
+    "emptyText": "Quando finisci una lettura nella sala dei tarocchi, la stesa si salva qui da sola con le carte e i testi.",
+    "auto": "Salva da sole le nuove letture",
+    "autoText": "Se lo spegni, sotto ogni lettura trovi il pulsante per tenere solo quelle che vuoi."
   }
 }

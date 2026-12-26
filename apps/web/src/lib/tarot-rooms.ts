@@ -13,7 +13,7 @@ export type RoomCfg = {
   /** The visitor may also read with the 22 major arcana only. */ majorsOnly: boolean;
   /** Steps of the table. */ shuffle: boolean; cut: boolean; sound: boolean;
   /** «And for your style?» under the classic reading, «And for your life?» under the couture one. */ bridge: boolean;
-  /** Parts of the finished reading. */ cross: boolean; pairs: boolean; synthesis: boolean; steps: boolean; time: boolean;
+  /** Parts of the finished reading. */ cross: boolean; pairs: boolean; synthesis: boolean; steps: boolean; time: boolean; /** N91: the whole spread told in chapters. The readings made on the site are kept in the account. */ whole: boolean; history: boolean;
   /** Paid levels under the free reading (they also need the AI switched on). */ deep: boolean; deeper: boolean; talk: boolean;
   /** 26/12 (N88). Cards beyond the spread: the one that jumps out while shuffling (chance in %), the ones asked to explain another, the last of the deck. */ jump: number; clarify: Freq; clarifyMax: number; under: Freq;
   /** Light lines between neighbours that help or quench each other (elemental dignities). */ dignity: boolean;
@@ -36,7 +36,7 @@ export type OwnPos = { name: T; hint: T; x?: number; y?: number; r?: number };
 export type SpreadPlan = { id: string; room: Room; spread: string; kind: "moon" | "feast" | "season" | "dates"; arg: string; from?: string; to?: string; name?: T; off?: boolean };
 export type TarotRooms = { classic: RoomCfg; couture: RoomCfg; spreads: Record<string, SpreadPatch>; own: OwnSpread[]; plan: SpreadPlan[] };
 
-const BASE: RoomCfg = { on: true, reversed: 30, majorsOnly: true, shuffle: true, cut: true, sound: false, bridge: true, cross: true, pairs: true, synthesis: true, steps: true, time: true, deep: true, deeper: true, talk: true, jump: 12, clarify: "some", clarifyMax: 3, under: "some", dignity: true, ways: true, way: "contrary", signif: true, ownDeck: true, clean: true, photo: false, image: "" };
+const BASE: RoomCfg = { on: true, reversed: 30, majorsOnly: true, shuffle: true, cut: true, sound: false, bridge: true, cross: true, pairs: true, synthesis: true, steps: true, time: true, whole: true, history: true, deep: true, deeper: true, talk: true, jump: 12, clarify: "some", clarifyMax: 3, under: "some", dignity: true, ways: true, way: "contrary", signif: true, ownDeck: true, clean: true, photo: false, image: "" };
 export const ROOMS_DEFAULT: TarotRooms = { classic: { ...BASE }, couture: { ...BASE, reversed: 20 }, spreads: {}, own: [], plan: [{ id: "full", room: "classic", spread: "fullmoon", kind: "moon", arg: "full" }] };
 /** Every option that is a plain switch. */
 export type RoomSwitch = { [K in keyof RoomCfg]: RoomCfg[K] extends boolean ? K : never }[keyof RoomCfg];

@@ -982,7 +982,8 @@
       "trash": "The basket",
       "style": "My style",
       "colours": "My colours",
-      "privacy": "My privacy"
+      "privacy": "My privacy",
+      "tarot": "Tarot readings"
     },
     "planets": {
       "sun": "Sun",
@@ -1700,7 +1701,8 @@
     "logout": "Sign out",
     "salon": "Salon · community",
     "passports": "Venus Passports",
-    "reports": "My reports"
+    "reports": "My reports",
+    "tarot": "My tarot readings"
   },
   "Roles": {
     "customer": "Venus User",
@@ -1854,7 +1856,7 @@
       },
       {
         "k": "IV",
-        "title": "The house",
+        "title": "By hand",
         "text": "In Warsaw every piece, vintage or new, is checked, dated, photographed and described honestly before it reaches you."
       }
     ],
@@ -1889,7 +1891,7 @@
       },
       {
         "n": 3,
-        "label": "Languages of the house"
+        "label": "Languages you can read us in"
       },
       {
         "n": 1,
@@ -3466,7 +3468,7 @@
       {
         "y": "The oracle",
         "t": "Astrology meets the wardrobe",
-        "d": "The Venus Passport, the Destiny Matrix, numerology and the Venus Tarot join the house."
+        "d": "The Venus Passport, the Destiny Matrix, numerology and the Venus Tarot come to House of Venus."
       },
       {
         "y": "The salon",
@@ -7084,6 +7086,10 @@
         "mthree": {
           "t": "Three languages of one person",
           "s": "Numbers, Matrix and Arcana in one portrait."
+        },
+        "my-tarot": {
+          "t": "My tarot readings",
+          "s": "The spreads you laid, to read again and print"
         }
       }
     },
@@ -18932,7 +18938,21 @@
       "number": "Number diary",
       "transit": "Diary of transits",
       "changeover": "Change of season",
-      "note": "Private note"
+      "note": "Private note",
+      "cardnote": "Card notebook",
+      "answer": "A card of your answer deck",
+      "court": "A person on a court card",
+      "day_when": "A day that matters, in numbers",
+      "year_cards": "Cards of the year",
+      "fool": "The Fool's questions",
+      "mdays": "A card in your care",
+      "maloud": "Answer said aloud",
+      "mthen": "The Matrix a year later",
+      "dreamnum": "Number from a dream",
+      "colour": "Colour drawer",
+      "folder": "Folder",
+      "style": "My style",
+      "tarot": "Tarot reading"
     },
     "back": "Put it back",
     "forever": "Delete for good",
@@ -22880,6 +22900,41 @@
       "limit": "That's all the photos for today. You can point out the cards one by one.",
       "budget": "That's all the photos for today. You can point out the cards one by one.",
       "off": "Photo recognition is switched off right now. Point out the cards one by one."
+    },
+    "whole": {
+      "title": "The whole spread, read as one",
+      "lead": "You have read the cards one by one. Here they become a single story, on the subject you chose.",
+      "go": "Go to the reading of the whole spread"
+    },
+    "home": {
+      "ask": "Would you like to keep this reading?",
+      "kept": "This reading is in your account",
+      "keptText": "You will find it in «My tarot readings» with the same cards and the same texts, the deeper readings included.",
+      "keptHere": "For now it is on this device. When you sign in it moves to your account.",
+      "askText": "You will find it whenever you like, with the same cards, to read again or print.",
+      "askOff": "Readings are not kept by themselves, as you chose. You can still keep this one.",
+      "keep": "Keep the reading",
+      "open": "My readings",
+      "join": "Sign in",
+      "bad": "We could not save it. Please try again."
+    },
+    "pdfC": {
+      "ask": "How would you like the PDF?",
+      "close": "Close",
+      "album": "With the pictures",
+      "albumD": "The spread drawn, every card beside its text, two illustrated bands.",
+      "text": "Text only",
+      "textD": "A few pages, light to print.",
+      "save": "Save",
+      "print": "Print",
+      "bad": "We could not prepare the PDF. Please try again.",
+      "toc": "In this reading",
+      "cards": "The cards",
+      "deep": "Deeper reading",
+      "deeper": "The deepest reading",
+      "talk": "The talk with the cards",
+      "note": "My note",
+      "day": "Date"
     }
   },
   "Levels": {
@@ -24921,5 +24976,52 @@
     "silent": "silent",
     "print": "Print the portrait",
     "here": "Everything is worked out in your browser."
+  },
+  "MyTarot": {
+    "title": "My tarot readings",
+    "lead": "Every spread you lay on the site stays here, with its cards and its texts. Read it again, write a note, print it.",
+    "count": "{n, plural, one {# reading.} other {# readings.}}",
+    "often": "The card that comes back most often is {card}: {n} times.",
+    "lay": "Lay the cards",
+    "search": "Search question, card, word",
+    "f": {
+      "all": "All",
+      "fav": "Favourites",
+      "deep": "With a deeper reading",
+      "note": "With a note",
+      "classic": "Tarot"
+    },
+    "newFirst": "Newest first",
+    "oldFirst": "Oldest first",
+    "many": "Choose more than one",
+    "all": "All",
+    "none": "None",
+    "cancel": "Cancel",
+    "delMany": "Delete ({n})",
+    "del": "Delete",
+    "sure": "Really delete?",
+    "gone": "{n, plural, one {Reading moved to the basket: it stays there for thirty days.} other {# readings moved to the basket: they stay there for thirty days.}}",
+    "goneHere": "{n, plural, one {Reading deleted from this device.} other {# readings deleted from this device.}}",
+    "nothing": "No reading with these words or filters.",
+    "more": "Show more ({n})",
+    "open": "Read again",
+    "openOne": "Read again: {x}",
+    "note": "Add a note",
+    "noteEdit": "Change the note",
+    "notePh": "What happened afterwards? What stayed with you?",
+    "noteSave": "Save the note",
+    "favOn": "Add to favourites",
+    "favOff": "Remove from favourites",
+    "paid": {
+      "deep": "Deeper reading",
+      "deeper": "The deepest reading",
+      "talk": "Talk with the cards"
+    },
+    "lost": "This spread is no longer in the tarot rooms. The cards and the note stay here.",
+    "bad": "We could not save. Please try again.",
+    "empty": "Your readings will arrive here",
+    "emptyText": "When you finish a reading in the tarot room, the spread is kept here by itself with its cards and texts.",
+    "auto": "Keep new readings by themselves",
+    "autoText": "If you turn it off, a button under each reading lets you keep only the ones you want."
   }
 }

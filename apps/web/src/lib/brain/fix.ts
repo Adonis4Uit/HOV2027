@@ -1,6 +1,7 @@
 import "server-only";
 import { createPublicClient } from "../supabase/public";
 import { ARCANA, type Lang } from "../tarot";
+import { minorName, SUITS } from "./minor-kit";
 import LORE from "./number-lore.json";
 import { matrixDeep } from "./matrix-deep";
 import { numberDeep } from "./number-deep";
@@ -12,6 +13,7 @@ import { SCHOOLS } from "./tarot-schools";
 import { SIGNS } from "./tarot-signs";
 import { SITUATIONS } from "./tarot-situations";
 import { CLEAR, DUO, EXTRA, ME, SAY, TIE } from "./tarot-ties";
+import { CORE, KEEP, WHOLE } from "./tarot-whole";
 import { FOLLOW, FOLLOW_SUIT, HOME, TWO } from "./tarot-you";
 
 /**
@@ -67,6 +69,13 @@ export function brainSheets(): BrainSheet[] {
   add("ties", "table", t("Karty, które sobie pomagają", "Cards that help each other", "Carte che si aiutano"), walk(TIE, []));
   add("extra", "table", t("Karty poza rozkładem", "Cards beyond the spread", "Carte oltre la stesa"), [...walk(EXTRA, []), ...walk(CLEAR, ["clear"]), ...walk(ME, ["me"])]);
   add("duo", "table", t("Dwie drogi w czasie", "Two paths in time", "Due strade nel tempo"), walk(DUO, []));
+  // N91: the whole spread told in chapters.
+  const WL: Record<string, T> = { general: t("Ogólnie", "In general", "In generale"), love: t("Miłość", "Love", "Amore"), work: t("Praca", "Work", "Lavoro"), money: t("Pieniądze", "Money", "Soldi"), self: t("O osobie", "The person", "La persona"), style: t("Styl", "Style", "Stile"), high: t("jasny rozkład", "bright spread", "stesa luminosa"), mid: t("rozkład pośredni", "spread in between", "stesa intermedia"), low: t("trudny rozkład", "hard spread", "stesa difficile"), fire: t("Ogień", "Fire", "Fuoco"), water: t("Woda", "Water", "Acqua"), air: t("Powietrze", "Air", "Aria"), earth: t("Ziemia", "Earth", "Terra"), up: t("coraz jaśniej", "growing brighter", "sempre più chiara"), down: t("coraz trudniej", "growing harder", "sempre più difficile"), good: t("dobrze do końca", "good throughout", "buona fino in fondo"), hard: t("trudno do końca", "hard throughout", "difficile fino in fondo"), sway: t("falami", "in waves", "a onde"), yesno: t("Czy…?", "Will it…?", "Sì o no?"), when: t("Kiedy?", "When?", "Quando?"), who: t("Kto?", "Who?", "Chi?"), how: t("Jak?", "How?", "Come?"), why: t("Dlaczego?", "Why?", "Perché?"), what: t("Co?", "What?", "Che cosa?") };
+  const WW = (p: string[]) => { const x = p.map((k) => WL[k] ?? words(k)), j = (g: Lang) => x.map((y) => y[g]).join(", "); return t(j("pl"), j("en"), j("it")); };
+  const CH: Record<string, T> = { mood: t("O co chodzi", "What it is about", "Di che cosa si tratta"), element: t("Przewaga żywiołu", "The prevailing element", "L'elemento che prevale"), arc: t("Kierunek", "The direction", "La direzione"), do: t("Co zrobić", "What to do", "Che cosa fare"), hold: t("Co hamuje", "What holds back", "Che cosa frena"), help: t("Co pomaga", "What helps", "Che cosa aiuta"), ask: t("Według pytania", "By the question", "Secondo la domanda"), say: t("Zdania, które łączą", "The sentences that join", "Le frasi che uniscono"), title: t("Tytuły", "Titles", "Titoli") };
+  for (const [k, name] of Object.entries(CH)) add(`whole-${k}`, "table", t(`Cały rozkład: ${name.pl}`, `The whole spread: ${name.en}`, `Tutta la stesa: ${name.it}`), walk((WHOLE as unknown as Record<string, unknown>)[k], []), WW);
+  add("whole-core", "table", t("Cały rozkład: sedno każdej karty", "The whole spread: the heart of each card", "Tutta la stesa: il cuore di ogni carta"), walk(CORE, []), ([a, b]) => { const x = b === "1" ? t("prosta", "upright", "dritta") : t("odwrócona", "reversed", "rovesciata"), w = Number(a) <= 22 ? ARCANA[Number(a) - 1]!.name : minorName(SUITS[Math.floor((Number(a) - 23) / 14)]!, ((Number(a) - 23) % 14) + 1); return t(`${w.pl}: ${x.pl}`, `${w.en}: ${x.en}`, `${w.it}: ${x.it}`); });
+  add("whole-keep", "table", t("Cały rozkład: zdanie do zabrania", "The whole spread: the sentence to take away", "Tutta la stesa: la frase da portare con te"), walk(KEEP, []), ([a]) => ARCANA[Number(a) - 1]!.name);
   const nm = (n: number) => ARCANA[n - 1]!.name;
   for (let a = 1; a < 22; a++) add(`pairs-${a}`, "pairs", nm(a), Object.entries(C.pairs).filter(([k]) => Number(k.split("-")[0]) === a).map(([k, v]) => [[k], v]), ([k]) => { const b = nm(Number(k!.split("-")[1])); return t(`+ ${b.pl}`, `+ ${b.en}`, `+ ${b.it}`); });
   for (let a = 1; a <= 9; a++) add(`numpairs-${a}`, "number", t(`Liczba ${a} z innymi`, `Number ${a} with the others`, `Il ${a} con gli altri numeri`), Object.entries(N.pairs).filter(([k]) => Number(k.split("-")[0]) === a).map(([k, v]) => [[k], v]), ([k]) => words(k!.replace("-", " + ")));

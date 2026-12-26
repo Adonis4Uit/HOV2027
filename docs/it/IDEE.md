@@ -13,6 +13,78 @@
 32 pagina eventi e dirette con iscrizione · 39 accesso con impronta o viso.
 Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16 «cosa è cambiato»** (N46).
 
+## 50 idee del 26/12 (ore 14:00)
+
+Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Risposta di Adonis il 26/12 alle 14:11:** 🟡 = approvate (37), da fare · ✅ = fatte · ❔ = indecise, non iniziarle (F16, F20, F21, F22, F25, F26, F27, F28, F30, F33, F36, F40, F45).
+
+- 🟡 **F-LIVE. Tavolo dei tarocchi dal vivo (Adonis, 26/12 14:11):** la cliente mescola e sceglie le carte come adesso; dall'altra parte l'astrologa vede le stesse carte in diretta, con gli strumenti e, se vuole, l'aiuto dell'IA; quello che scrive compare sullo schermo della cliente; microfono facoltativo. «Bellissima, funzionante, perfetta, strutturala bene».
+- 🟡 **F-RUOLI. Ruolo doppio (Adonis, 26/12 14:11):** una persona può essere amministratrice e anche astrologa o cartomante, oppure solo astrologa (vede solo letture e tarocchi nel pannello). Il titolo compare sul sito accanto alle sue risposte.
+- 🟡 **F-PANNELLI. Pannelli separati (Adonis, 26/12 14:15):** Amministrazione, Astrologa, Moderatrice, Negozio, Contenuti e social. Ognuno ha indirizzo, menu e aspetto suoi; chi ha un solo ruolo trova solo il suo pannello, chi ne ha di più passa dall'uno all'altro con un tasto in alto.
+
+### Pannello: prima di aprire davvero
+- 🟡 F1. ⭐ **Pronti per aprire**: una pagina con tutto quello che manca al lancio (capi di prova, avviso «negozio in prova», IBAN, telefono, orari, pagamenti, spedizioni, testi legali, cookie), in verde o rosso, con il link per sistemare ogni riga.
+- 🟡 F2. ⭐ **Fai la cliente finta**: un pulsante percorre da solo registrazione, borsa, ordine, email e lettura con un account di prova, e dice dove si è fermato.
+- 🟡 F3. ⭐ **Punto di ripristino**: una copia di testi, menu, colori, impostazioni e cervello con un clic, da rimettere tutta o solo in parte. **Adonis:** strutturalo bene.
+- 🟡 F4. **Pulisci le prove**: elenca ordini, letture, account e messaggi nati dalle prove e, dopo la tua conferma, li toglie tutti insieme, numeri delle statistiche compresi. **Adonis:** le prove si possono anche salvare in un archivio delle prove, che resta.
+- 🟡 F5. **Interruttore d'emergenza**: chiude in un tocco le funzioni a pagamento, l'IA o le registrazioni, con un messaggio gentile per chi è sul sito. **Adonis:** strutturalo bene.
+
+### Pannello: ogni giorno
+- 🟡 F6. ⭐ **Coda delle letture**: tutte le letture da consegnare in un tavolo solo, con scadenza, tempo stimato e avviso quando una è in ritardo.
+- 🟡 F7. ⭐ **La cliente in una pagina**: ordini, letture, messaggi, punti, resi, note e misure sulla stessa linea del tempo. **Adonis:** «fatto molto molto molto bene».
+- 🟡 F8. **Fai con molti insieme**: scegli dieci capi, testi o carte e cambia una cosa sola per tutti, vedendo prima il risultato.
+- 🟡 F9. **Registro in parole semplici**: «ieri alle 18 hai cambiato il prezzo di tre capi», con «annulla» accanto a ogni riga.
+- 🟡 F10. **Scorciatoie tue**: tre o quattro azioni in fila sotto un pulsante solo, per esempio «chiudi la giornata».
+- 🟡 F11. **Spiegami questa pagina**: un punto di domanda in ogni pagina del pannello, con tre righe e un esempio fatto sul posto. **Adonis:** serve da guida per gli amministratori che ci lavorano.
+
+### Pannello: testi, IA e qualità
+- 🟡 F12. ⭐ **Correggi dalla pagina**: guardi il sito da amministratore, tocchi una frase e la correggi lì, nelle tre lingue. **Adonis:** anche immagini, spegnere i pezzi della pagina (strumenti, 3D, sezioni) e link al punto esatto del pannello.
+- 🟡 F13. ⭐ **Lista del traduttore**: tutti i testi mai riletti da una persona, in ordine di quanto sono visti, con «riletto» da spuntare.
+- 🟡 F14. **Tetto di spesa dell'IA**: un massimo al giorno e al mese per ogni funzione; all'80% avvisa, al 100% passa alla lettura senza IA. **Adonis:** per qualsiasi cosa che usa le IA.
+- 🟡 F15. **Pagella delle risposte IA**: una volta alla settimana un controllo delle letture scritte dall'IA: lingua, promesse da evitare, frasi ripetute, lunghezza.
+- ❔ F16. **Che cosa cercano e non trovano**: parole cercate senza risultato, nel negozio, nella biblioteca e nelle guide, con «crea la risposta».
+- 🟡 F17. **Che cosa non apre nessuno**: le pagine e le funzioni meno usate, con «mettila più in vista» o «spegnila».
+
+### Tarocchi
+- 🟡 F18. ⭐ **Aiutami a fare la domanda**: scrivi quello che ti gira in testa e ricevi tre domande adatte alle carte, con la stesa giusta per ognuna. **Adonis:** senza IA; l'IA si può accendere come opzione.
+- 🟡 F19. ⭐ **Una lettura a strati**: prima una frase, poi il racconto, poi carta per carta, infine i simboli. Ognuno si ferma dove vuole. **Adonis:** sempre accendibile e spegnibile.
+- ❔ F20. ⭐ **Il filo tra le letture**: le ultime letture messe in fila: temi che tornano, semi che crescono, che cosa è cambiato in tre mesi.
+- ❔ F21. **Dove guarda la figura**: ogni personaggio guarda verso una carta vicina, e la lettura spiega che cosa vuol dire.
+- ❔ F22. **La carta che manca**: quale seme o numero non è uscito e che cosa significa quell'assenza.
+- 🟡 F23. **Tre passi pratici**: a fine stesa tre cose da fare con una data, e il promemoria se lo vuoi.
+- 🟡 F24. **Stesa a quattro mani**: due persone, due telefoni, la stessa stesa: ognuna gira le sue carte e poi si legge insieme. Costruita con la stessa base del tavolo dal vivo.
+- ❔ F25. **Il tempo nelle carte**: quando potrebbe muoversi qualcosa, dal seme e dal numero, spiegato come usanza e non come promessa.
+- ❔ F26. **Una carta per l'altra persona**: come ti vede, che cosa non ti dice, che cosa puoi chiedere, con parole prudenti.
+- ❔ F27. **Lettura da ascoltare con le mani occupate**: le carte si girano da sole mentre la voce legge, una dopo l'altra.
+- ❔ F28. **Quando le carte non sono d'accordo**: due carte opposte nella stessa stesa, lette insieme e non una contro l'altra.
+- 🟡 F29. **Il mazzo dei soli Minori**: stese per la vita di tutti i giorni, senza Arcani Maggiori: lavoro, soldi, vestiti, umore.
+
+### Matrice del Destino
+- ❔ F30. ⭐ **La Matrice in tre livelli**: «è la prima volta», «la conosco», «la studio»: la stessa pagina cambia parole e quantità.
+- 🟡 F31. ⭐ **Da dove viene questo numero**: tocchi un punto e vedi il calcolo e i punti che lo formano accendersi sul disegno.
+- 🟡 F32. ⭐ **I prossimi dodici mesi**: ogni mese il suo arcano, che cosa favorisce, che cosa rimandare, da stampare o mettere nel calendario.
+- ❔ F33. **Le età che contano**: le tappe della tua linea della vita con il passaggio da un arcano all'altro, prima e dopo.
+- 🟡 F34. **Due strade nella Matrice**: scrivi due scelte e vedi quale parte di te sostiene l'una e quale l'altra.
+- 🟡 F35. **L'arcano che cambia veste**: lo stesso arcano spiegato a seconda di dove sta: al centro, nei soldi, nell'amore, nella coda.
+- ❔ F36. **Sfida della settimana**: un compito piccolo preso dal tuo punto debole, con il conto delle settimane riuscite.
+- 🟡 F37. **La Matrice di un progetto**: la data in cui hai aperto un'attività, un blog o un lavoro nuovo, letta come una persona.
+- 🟡 F38. **Vestirsi con la propria Matrice, giorno per giorno**: l'arcano del giorno diventa colore, taglio e un capo del negozio.
+
+### Numerologia
+- 🟡 F39. ⭐ **La settimana in numeri**: sette giorni in una riga, il migliore per chiedere, firmare, riposare, uscire.
+- ❔ F40. ⭐ **Scegli una data tra tre**: scrivi tre date possibili per un matrimonio, un trasloco o una firma e confrontale.
+- 🟡 F41. ⭐ **Che cosa vuol dire se si ripete**: lo stesso numero due o tre volte nella tua carta: forza, eccesso e come bilanciarlo.
+- 🟡 F42. **Il tuo nome in tutte le sue forme**: completo, diminutivo, artistico, dei social: come cambia la voce di ognuno.
+- 🟡 F43. **I quattro elementi dei numeri**: quanta aria, acqua, terra e fuoco c'è nei tuoi, unito al tuo cielo di nascita.
+- 🟡 F44. **Prima e dopo i nove anni**: scegli un anno passato, scrivi che cosa è successo e guarda che ciclo era.
+- ❔ F45. **Il numero di un nome d'attività**: nomi per un negozio o una pagina, letti e confrontati prima di sceglierne uno.
+- 🟡 F46. **Numeri per due, mese per mese**: quando siete in sintonia e quando conviene lasciarsi spazio.
+
+### Per chi usa il sito
+- 🟡 F47. ⭐ **Da dove comincio?**: quattro domande e il sito propone tre pagine giuste, invece di un menu con cento voci. **Adonis:** acceso per provarlo, poi lo spegne lui.
+- 🟡 F48. ⭐ **Il mio libro**: carte, Matrice, numeri e cielo di una persona in un solo libro in PDF, da scaricare o regalare. Può diventare un prodotto a pagamento.
+- 🟡 F49. **Tutto quello che ho scoperto**: ogni lettura, nota, numero sognato e carta curata in una pagina sola, con la ricerca.
+- 🟡 F50. **Regala una pagina**: mandi a un'amica la sua Matrice o la sua carta dei numeri già pronta; lei la apre senza registrarsi.
+
 ## 100 idee del 26/12 (chieste alle 02:33): pannello, tarocchi, Matrice del Destino, numerologia
 Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Risposta del 26/12 alle 03:01:** 🟡 = approvate (51), da fare · ✅ = fatte · ❔ = indecise, non scartate (E10, E25, E32, E44, E54, E55). **Risposta del 26/12 alle 11:34 per E58–E100:** 27 approvate, tutte fatte il 26/12 (✅); le altre 16 indecise (❔), messe da parte, non scartate: non iniziarle.
 
@@ -28,7 +100,7 @@ Numeri di QUESTA lista, preceduti da **E**. ⭐ = consigliate da Claude. **Rispo
 - ✅ E8. **Controllo dei mazzi**: carte mancanti, sfocate, di misura o colore diverso, con il pulsante per sostituirle.
 - ✅ E9. ⭐ **Mazzo nuovo da un file ZIP**: carichi le immagini tutte insieme e il pannello riconosce le carte dal nome.
 - ❔ E10. **Dove smettono di leggere**: a che punto le persone lasciano una lettura, stanza per stanza.
-- 🟡 E11. **Classifica delle carte**: quali escono, quali vengono salvate e quali portano a un capo o a un report.
+- ✅ E11. **Classifica delle carte**: quali escono, quali vengono salvate e quali portano a un capo o a un report.
 - ✅ E12. ⭐ **Due versioni dell'istruzione**: la stessa lettura IA con due istruzioni o due modelli, e scegli la migliore. — *Adonis: opzionale (interruttore).*
 - ✅ E13. **Esempi buoni**: segni le letture IA riuscite e i modelli le usano come esempio di stile. — *Adonis: opzionale (interruttore).*
 - ✅ E14. ⭐ **Domande delicate**: salute, lutto o paura ricevono una risposta gentile scritta da te, mai una previsione. — *Adonis: tre modelli già scritti da scegliere o un testo suo; se non c'è niente risponde l'IA con istruzioni delicate.*

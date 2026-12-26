@@ -76,6 +76,7 @@ const NAMES: Record<string, Record<L, string>> = {
   "present.taken": { pl: "Prezent odebrany", en: "Present taken", it: "Regalo ritirato" },
   "room.start": { pl: "Pokój tarota: początek rozkładu", en: "Tarot room: spread started", it: "Sala dei tarocchi: stesa cominciata" },
   "room.read": { pl: "Pokój tarota: czytanie", en: "Tarot room: reading", it: "Sala dei tarocchi: lettura" },
+  "tarot.again": { pl: "Czytanie tarota otwarte ponownie", en: "Tarot reading opened again", it: "Lettura dei tarocchi riaperta" },
   "sheet.number": { pl: "Czytanie liczb", en: "Reading of the numbers", it: "Lettura dei numeri" },
   "sheet.sky": { pl: "Czytanie karty urodzenia", en: "Reading of the birth chart", it: "Lettura della carta natale" },
   "sheet.matrix": { pl: "Czytanie Matrycy", en: "Reading of the Matrix", it: "Lettura della Matrice" },

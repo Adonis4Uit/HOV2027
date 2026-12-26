@@ -12,6 +12,7 @@ export const ACCOUNT_TABS: { href: string; key: string; icon: IconName; group: A
   { href: "/account/year", key: "year", icon: "star", group: "sky" },
   { href: "/account/reports", key: "reports", icon: "journal", group: "texts" },
   { href: "/account/readings", key: "readings", icon: "reading", group: "texts" },
+  { href: "/account/tarot", key: "tarot", icon: "tarot", group: "texts" },
   { href: "/account/documents", key: "documents", icon: "orders", group: "texts" },
   { href: "/account/orders", key: "orders", icon: "bag", group: "shop" },
   { href: "/account/closet", key: "closet", icon: "shop", group: "shop" },

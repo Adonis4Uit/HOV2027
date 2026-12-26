@@ -16,6 +16,7 @@ import { createPublicClient } from "../supabase/public";
 import BASE from "./tarot-classic.json";
 import X from "./tarot-cross.json";
 import { PLACE, placeOf } from "./tarot-place";
+import { type Chapter, tellWhole } from "./tarot-story";
 import REV from "./tarot-rev.json";
 import { brainFix } from "./fix";
 import { CLEAR, DUO, EXTRA, type ExtraKind, ME, neighbours, SAY, TIE, type Tie, tieOf } from "./tarot-ties";
@@ -102,6 +103,7 @@ export type Reading = {
   ally: number | null; obstacle: number | null; time: string; steps: string[]; tone: number;
   /** Sheets added by hand in the library about these cards. */ more?: { title: string; rows: { title: string; text: string }[] };
   /** N88. */ ties: { a: number; b: number; k: Tie }[]; tiesText: string; extra: ExtraCard[]; me: { n: number; name: string; img: string; page: string; text: string } | null; duo: { rows: string[]; end: string } | null; way: Way;
+  /** N91: the whole spread told in a few chapters, by the subject. */ whole: Chapter[];
   look: { words: string[]; palette: string[]; fabrics: string[]; sign: string | null; wear: string; avoid: string };
 };
 
@@ -198,7 +200,9 @@ export async function readTarot(o: { room: Room; spread: string; topic: Topic; d
     t: kind === "who" ? (court ? cross.court[String(minorOf(court.n)!.rank)]![l] : lead.text) : kind === "how" ? lead.tip : kind === "why" ? first.text : kind === "what" ? cards[byTone[0]![1]]!.text : last.tip,
   }) };
   const sky = cards.map((c) => (c.n <= 22 ? ARCANUM_SKY[c.n]?.sign : SUIT[minorOf(c.n)!.suit].signs[0])).find(Boolean) ?? null;
+  const whole = tarotRooms[o.room].whole ? tellWhole({ cards: cards.map((c, i) => ({ n: c.n, rev: c.rev, name: c.name, tone: c.tone, element: c.element, at: placeOf(plan.pos[i]!.name.en, plan.pos[i]!.hint.en) })), topic: couture ? "style" : topic, lang: l, ally, obstacle, asked: kind, time, sum }) : [];
   return {
+    whole,
     room: o.room, spread: { id: plan.id, name: plan.name[l] }, topic, cards, tone, ties: tarotRooms[o.room].dignity ? ties : [], tiesText, extra, me, duo, way,
     open: `${n > 1 ? fill(SAY.open.many[l], { a: first.name, b: last.name }) : fill(SAY.open.one[l], { a: first.name })} ${couture ? "" : cross.tone[mood]![l]}`.trim(),
     answer, crossings: couture ? crossings.filter((c) => c.k === "element" || c.k === "mix") : crossings, pairs: couture ? [] : pairs, synthesis, ally, obstacle, time,

@@ -59,7 +59,7 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, c
         <div className="flex items-center gap-4">
           {aura && chart ? <Aura colours={PALETTES[chart.venus.sign]} size={1.7}>{face}</Aura> : face}
           <div className="min-w-0">
-            <p className="font-display text-2xl leading-tight">{name}</p>
+            <h1 className="font-display text-2xl leading-tight">{name}</h1>
             <p className="text-xs text-[color:var(--app-ink)]/60">{user ? profile?.email : t("guestLead")}</p>
           </div>
         </div>

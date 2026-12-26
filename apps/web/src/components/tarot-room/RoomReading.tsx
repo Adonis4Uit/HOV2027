@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { useFeature } from "@/components/ui/SiteUi";
 import { cardHits } from "@/lib/card-hits";
 import { cn } from "@/lib/cn";
-import { downloadPdf } from "@/lib/pdf/download";
+import type { DeepOuts } from "@/lib/tarot-log";
 import type { Room, Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
 import type { RoomCfg } from "@/lib/tarot-rooms";
@@ -18,13 +18,14 @@ import { CardBack } from "@/components/matrix/CardBack";
 import { GrowNext, MoonNote } from "./RoomExtras";
 import { CardOpen } from "@/components/tarot/CardSigns";
 import { Board } from "./RoomTable";
+import { TarotPdfButton } from "./TarotPdfButton";
 
 const H = "font-display text-[clamp(1.8rem,4.4vw,2.7rem)] leading-[1.05] text-balance";
 const P = "text-[17.5px] leading-[1.7] text-[#F3E9DD]/90";
 
 /** The finished reading: the table stays beside the text, and the card being read lights up. */
-export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below, canClear, onClear, under, onUnder, asks, onAsk }: { /** One more card (N88): explain the i-th, turn the last of the deck, open a new place. */ canClear: (i: number) => boolean; onClear: (i: number) => void; under: boolean; onUnder: () => void; asks?: string[]; onAsk: (k: string) => void; room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode }) {
-  const dl = useDelicate(q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", rank = useFeature("cardRanking"), count = (k: "saved" | "piece") => { if (rank) cardHits(k, room, drawn.map((c) => c.n)); }, refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(false), [busy, setBusy] = useState(false), n = r.cards.length;
+export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below, outs, deck, at: made, note, home, canClear, onClear, under, onUnder, asks, onAsk }: { /** One more card (N88): explain the i-th, turn the last of the deck, open a new place. */ canClear: (i: number) => boolean; onClear: (i: number) => void; under: boolean; onUnder: () => void; asks?: string[]; onAsk: (k: string) => void; room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode; /** The paid readings already written for these cards: they go into the PDF. */ outs?: DeepOuts; deck?: string; /** A reading opened from the account: when it was made, what she wrote under it. */ at?: string; note?: string; /** «Kept in your account». */ home?: React.ReactNode }) {
+  const dl = useDelicate(q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", rank = useFeature("cardRanking"), count = (k: "saved" | "piece") => { if (rank) cardHits(k, room, drawn.map((c) => c.n)); }, refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(false), n = r.cards.length;
   useEffect(() => {
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }, { rootMargin: "-35% 0px -50% 0px" });
     refs.current.forEach((e) => e && io.observe(e));
@@ -33,21 +34,6 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
   const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
   const jump = r.extra.find((e) => e.kind === "jump"), deep = r.extra.find((e) => e.kind === "under"), clearOf = (i: number) => r.extra.filter((e) => e.kind === "clear" && e.of === i), pic = (c: { img: string; rev?: boolean }, w: string, sizes: string) => <span className={cn("relative block shrink-0 self-start overflow-hidden rounded-[8px] bg-[#F3EEE6] shadow-[0_16px_34px_-18px_rgba(0,0,0,.85)]", w, c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt="" sizes={sizes} fit={contain ? "contain" : "cover"} /></span>;
   const swatches = (p: string[], big?: boolean) => <span className="flex flex-wrap gap-2">{p.map((c) => <span key={c} className={cn("rounded-full ring-1 ring-white/25", big ? "h-11 w-11" : "h-7 w-7")} style={{ background: c }} />)}</span>;
-  const pdf = async () => {
-    setBusy(true);
-    const L: string[] = [r.open]; if (r.answer) L.push(r.answer.text);
-    for (const c of r.cards) L.push(`## ${c.pos}: ${c.name}${c.rev ? ` (${t("reversed")})` : ""}`, couture ? c.style : `${c.text} ${c.here}`.trim(), ...(c.life ?? []).map((x, j) => `${t(`on.${(["love", "work", "money"] as const)[j]!}`)} ${x}`), ...(couture ? [`${t("shadow")}: ${c.shadow}`, c.fabric] : [c.on].filter(Boolean)), c.tip);
-    for (const e of r.extra) L.push(`## ${e.kind === "clear" ? t("x.clearOf", { c: r.cards[e.of!]!.name }) : e.pos}: ${e.name}${e.rev ? ` (${t("reversed")})` : ""}`, e.say, couture ? e.style : e.text);
-    if (r.me) L.push(`## ${t("me.title")}: ${r.me.name}`, r.me.text);
-    if (r.duo) L.push(`## ${t("x.duo")}`, ...r.duo.rows, r.duo.end);
-    if (r.pairs.length || r.crossings.length) L.push(`## ${t("together")}`, ...r.pairs.map((p) => `${p.a} + ${p.b}: ${p.text}`), ...r.crossings.map((c) => c.text));
-    if (r.synthesis) L.push(`## ${t("synthesis")}: ${r.synthesis.name}`, r.synthesis.text);
-    if (r.more) L.push(`## ${r.more.title}`, ...r.more.rows.map((m) => `${m.title ? `${m.title}: ` : ""}${m.text}`));
-    if (!couture && r.steps.length) L.push(`## ${t("steps")}`, ...r.steps);
-    if (bridge) L.push(`## ${t(couture ? "toLife" : "toStyle")}`, ...r.cards.map((c) => `${c.name}: ${couture ? c.text : c.style}`));
-    await downloadPdf({ title: r.spread.name, kicker: `House of Venus · ${t(`${room}.name`)}`, subtitle: q || new Date().toLocaleDateString(lang), body: L.filter(Boolean).join("\n\n"), footer: "House of Venus · houseofvenus.pl", file: `house-of-venus-tarot-${spread.id}` }).catch(() => {});
-    setBusy(false);
-  };
   return (
     <div className="mx-auto w-full max-w-[1280px] px-5 pt-8 pb-28 sm:px-8 lg:pt-14">
       <header className="max-w-3xl">
@@ -56,6 +42,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
         {dl.kind && <DelicateNote kind={dl.kind} dark className="mt-6" />}
         <p className="mt-5 text-[19px] leading-relaxed text-white/90">{r.open}</p>
         {r.answer && <p className="mt-6 border-l-2 border-[#C9A46A] pl-5 font-display text-[clamp(1.4rem,3.6vw,1.9rem)] leading-snug">{r.answer.text}</p>}
+        {r.whole.length > 0 && n > 1 && <button type="button" onClick={() => document.getElementById("whole")?.scrollIntoView({ behavior: "smooth", block: "start" })} className="mt-6 inline-flex min-h-12 items-center gap-2.5 text-[17px] underline decoration-[#C9A46A] underline-offset-[7px] hover:text-[#F0D9A4]">{t("whole.go")}<Icon name="arrow" className="h-4 w-4 rotate-90" /></button>}
       </header>
       {(jump || r.me) && (
         <div className={cn("mt-10 grid gap-8 border-y border-white/15 py-8 lg:gap-14", jump && r.me && "lg:grid-cols-2")}>
@@ -153,6 +140,21 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
         </section>
       )}
 
+      {r.whole.length > 0 && (
+        <section id="whole" className="mt-20 scroll-mt-6 rounded-[28px] bg-[#FBF5EA] px-5 py-10 text-[#2A1A20] [color-scheme:light] sm:px-10 sm:py-14 lg:px-14">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <div className="max-w-2xl"><h2 className="font-display text-[clamp(2.1rem,5.4vw,3.4rem)] leading-[1.02] text-balance">{t("whole.title")}</h2><p className="mt-4 text-[17.5px] leading-relaxed text-[#2A1A20]/80">{t("whole.lead")}</p></div>
+            <span aria-hidden className="flex">{r.cards.slice(0, 7).map((c, i) => <span key={i} className={cn("relative block w-12 overflow-hidden rounded-[5px] shadow-[0_8px_18px_-8px_rgba(0,0,0,.6)] sm:w-14", i > 0 && "-ml-4", c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt="" sizes="56px" fit={contain ? "contain" : "cover"} /></span>)}</span>
+          </div>
+          <div className="mt-10">{r.whole.map((c) => (
+            <div key={c.k} className="grid gap-x-12 gap-y-3 border-t border-[#2A1A20]/15 py-7 lg:grid-cols-[minmax(0,3fr)_minmax(0,8fr)]">
+              <h3 className="font-display text-[clamp(1.5rem,3.8vw,1.95rem)] leading-tight text-balance text-[#7A2A48]">{c.title}</h3>
+              <div className="space-y-3.5">{c.text.map((x, i) => <p key={i} className="text-[17.5px] leading-[1.72]">{x}</p>)}</div>
+            </div>
+          ))}</div>
+        </section>
+      )}
+
       {cfg.bridge && (
         <section className="mt-20 rounded-[26px] border border-[#C9A46A]/45 bg-[linear-gradient(140deg,rgba(201,164,106,.16),rgba(0,0,0,.2))] p-6 sm:p-10">
           <h2 className={H}>{t(couture ? "toLife" : "toStyle")}</h2>
@@ -168,11 +170,12 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
       )}
 
       {below}
+      {home}
       <KeepReading onKept={() => count("saved")} dark kind={`room.${spread.id}`} question={q || undefined} cards={drawn.map((c) => (c.rev ? { n: c.n, rev: true } : { n: c.n }))} pos={r.cards.map((c) => c.pos)} className="mt-14" />
       <div className="mt-12 flex flex-wrap gap-3">
         <button type="button" onClick={onAgain} className={ROOM_BTN}>{t("again")}</button>
         <button type="button" onClick={onSame} className={ROOM_GHOST}>{t("same")}</button>
-        <button type="button" disabled={busy} onClick={() => void pdf()} className={ROOM_GHOST}><Icon name="journal" className="h-4 w-4" />{t(busy ? "pdfBusy" : "pdf")}</button>
+        <TarotPdfButton data={{ r, q: q || undefined, deck, at: made, note, outs, bridge, ratio }} />
       </div>
       <p className="mt-10 max-w-2xl text-[15px] leading-relaxed text-white/60">{t("note")}</p>
     </div>
