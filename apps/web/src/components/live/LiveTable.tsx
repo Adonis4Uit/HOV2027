@@ -9,18 +9,20 @@ import { CardBack } from "@/components/matrix/CardBack";
 import { SpreadMap, type Drawn, type Reading, ROOM_BTN, ROOM_GHOST, chance, rustle } from "@/components/tarot-room/kit";
 import { useFaces } from "@/components/tarot-room/RoomExtras";
 import { Board, Cut, Wash } from "@/components/tarot-room/RoomTable";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { type LiveCfg } from "@/lib/live-cfg";
-import { FINAL, kept, type LiveLine, type LivePast, type LiveState, type LiveTools, type LiveView, TOGETHER, twoSpread, useLive } from "@/lib/live";
+import { FINAL, kept, type LiveLine, type LivePast, type LiveState, type LiveTools, type LiveView, livePlan, TOGETHER, twoSpread, useLive } from "@/lib/live";
 import { canTalk, useVoice } from "@/lib/live-voice";
 import { titlesOf } from "@/lib/staff";
+import type { Payment } from "@/lib/settings";
 import type { Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
 import { track } from "@/lib/track";
 import { Atmosphere, BigCard, ExtraRow, Marks } from "./LiveParts";
 import { Scene, useScene } from "./Scene";
 import { WhoReads } from "./WhoReads";
+import { PayTable } from "./PayTable";
 import { Stage, Strip } from "./Stage";
 import { Translate } from "./Translate";
 
@@ -31,14 +33,14 @@ const DeskTools = dynamic(() => import("./DeskTools").then((m) => m.DeskTools), 
 const field = "w-full rounded-[18px] border border-white/25 bg-black/25 px-4 py-3 text-[17px] leading-relaxed outline-none placeholder:text-white/50 focus:border-[#C9A46A]";
 
 /** The table seen by whoever sits at it. `tools`: only in the astrologer's panel (meanings, the person, a draft). */
-export function LiveTable({ code, spreads, decks, leave, tools, app, name, cfg }: { /** Admin › The live table. */ cfg: LiveCfg; code: string; spreads: Spread[]; decks: LiveDeck[]; leave: string; app?: boolean; name?: string; tools?: LiveTools }) {
-  const t = useTranslations("LiveTable"), [scene, setScene] = useScene(cfg), { user, profile, loading } = useAuth(), [mine, setMine] = useState(name ?? ""), [sits, setSits] = useState(false), first = (profile?.full_name ?? "").trim().split(/\s+/)[0] ?? "", [on, setOn] = useState(false), ask = on && !loading && !user && !kept(code) && !sits, live = useLive(code, user ? first || name : mine.trim() || undefined, on && !loading && !ask && (!user || !!profile), tools ? "reader" : "client"), { v, gone, act, send } = live;
+export function LiveTable({ code, spreads, decks, leave, tools, app, name, cfg, payment }: { /** How money is paid. */ payment?: Payment; /** Admin › The live table. */ cfg: LiveCfg; code: string; spreads: Spread[]; decks: LiveDeck[]; leave: string; app?: boolean; name?: string; tools?: LiveTools }) {
+  const t = useTranslations("LiveTable"), router = useRouter(), [scene, setScene] = useScene(cfg), { user, profile, loading } = useAuth(), [mine, setMine] = useState(name ?? ""), [sits, setSits] = useState(false), first = (profile?.full_name ?? "").trim().split(/\s+/)[0] ?? "", [on, setOn] = useState(false), ask = on && !loading && !user && !kept(code) && !sits, live = useLive(code, user ? first || name : mine.trim() || undefined, on && !loading && !ask && (!user || !!profile), tools ? "reader" : "client"), { v, gone, act, send } = live;
   useEffect(() => { setOn(true); const r = document.documentElement, old = r.style.overflow; r.style.overflow = "hidden"; return () => { r.style.overflow = old; }; }, []);
   if (!on) return null;
   return createPortal(
     <div className="hov-room fixed inset-0 z-[96] flex h-dvh flex-col bg-[#170b14] text-[#F3E9DD] [color-scheme:dark]" role="dialog" aria-modal aria-label={t("title")}>
       <Scene id={scene.id} level={cfg.level} move={scene.move} />
-      {v ? <Table {...{ v, act, send, live, spreads, decks, leave, tools, app, cfg }} mood={<Atmosphere cfg={cfg} mine={scene} set={setScene} />} /> : (
+      {v && payment && v.side === "host" && v.kind === "reader" && v.pay?.status === "pending" && (v.status === "pay" || v.status === "wait") ? <PayTable v={v} payment={payment} leave={leave} again={() => void live.pull()} close={async () => { await livePlan(v.code, "cancel"); router.push(leave); }} /> : v ? <Table {...{ v, act, send, live, spreads, decks, leave, tools, app, cfg }} mood={<Atmosphere cfg={cfg} mine={scene} set={setScene} />} /> : (
         <div className="relative z-10 grid flex-1 place-items-center px-6 text-center">
           {ask ? <form onSubmit={(e) => { e.preventDefault(); setSits(true); }} className="w-full max-w-sm"><h1 className="font-display text-[clamp(2rem,7vw,3rem)] leading-tight text-balance">{t("hello")}</h1><p className="mt-3 text-[17px] leading-relaxed text-white/80">{t("helloT")}</p><label className="mt-6 block text-left text-[16.5px]">{t("two.me")}<input value={mine} maxLength={40} autoComplete="given-name" onChange={(e) => setMine(e.target.value)} className={cn(field, "mt-2 min-h-13")} /></label><button className={cn(ROOM_BTN, "mt-5 w-full")}>{t("sit")}</button></form> : gone ? <div className="max-w-md"><h1 className="font-display text-[clamp(2rem,7vw,3rem)] leading-tight text-balance">{t(`gone.${gone}`)}</h1><p className="mt-3 text-[17px] leading-relaxed text-white/80">{t(`gone.${gone}T`)}</p><div className="mt-7 flex flex-wrap justify-center gap-3">{gone === "desk" && <Link href={`/desk/reader/live?t=${code}`} className={ROOM_BTN}>{t("toDesk")}</Link>}{gone === "net" && <button type="button" onClick={() => void live.join()} className={ROOM_BTN}>{t("retry")}</button>}<Link href={leave} className={ROOM_GHOST}>{t("leave")}</Link></div></div> : <p role="status" className="animate-pulse text-[18px]">{t("coming")}</p>}
         </div>
@@ -102,7 +104,7 @@ function Table({ v, act, send, live, spreads, decks, leave, tools, app, cfg, moo
     <>
       <header className="relative z-30 flex shrink-0 items-center gap-3 px-3 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2 sm:px-6">
         {mine !== "reader" && !two && <WhoReads v={v} here={live.here} writing={live.writing} open={cfg.help.who} />}
-        <div className="min-w-0 flex-1"><p className="truncate font-display text-[1.25rem] leading-tight sm:text-[1.4rem]">{sat ? other : t("title")}</p><p className="flex items-center gap-2 text-[14.5px] leading-tight text-white/75"><span aria-hidden className={cn("h-2.5 w-2.5 shrink-0 rounded-full", live.here ? "bg-[#6FCF97]" : "bg-white/35")} /><span className="truncate" aria-live="polite">{over ? t(v.status === "done" ? "ended" : "shut") : live.writing ? t("writing") : live.here ? t("here") : sat ? t("away") : t(two ? "waitTwo" : "waitReader")}</span></p></div>
+        <div className="min-w-0 flex-1"><p className="truncate font-display text-[1.25rem] leading-tight sm:text-[1.4rem]">{sat ? other : t("title")}</p><p className="flex items-center gap-2 text-[14.5px] leading-tight text-white/75"><span aria-hidden className={cn("h-2.5 w-2.5 shrink-0 rounded-full", live.here ? "bg-[#6FCF97]" : "bg-white/35")} /><span className="truncate" aria-live="polite">{over ? t(v.status === "done" ? "ended" : "shut") : v.back && Date.parse(v.back) > Date.now() ? (mine === "reader" ? t("pause.you", { h: hm(v.back) }) : t("pause.back", { h: hm(v.back) })) : live.writing ? t("writing") : live.here ? t("here") : sat ? t("away") : t(two ? "waitTwo" : "waitReader")}</span></p></div>
         {mine === "reader" && <Clock v={v} plan={S.mins ?? cfg.mins} />}
         {mood}
         {!over && sat && canTalk() && <Voice {...voice} other={other} />}
@@ -128,7 +130,7 @@ function Table({ v, act, send, live, spreads, decks, leave, tools, app, cfg, moo
         </div>
         {toolsOn ? <DeskTools key={round} {...{ v, act, send, spread, spreads, faces, reads, xr, was, cfg }} tools={tools!} at={look} move={moveTo} info={info} setInfo={setInfo} look={seen} deck={deck.slug} reversed={tr("reversed")} client={names.host} hide={hands && full} /> : explained && mine === "host" ? <TalkPane {...{ v, act, send, past, spreads, faces, round }} other={other} names={names} about={chosen !== null ? { p: chosen, n: faceOf(chosen)?.name ?? "" } : null} onBoard={() => setBoard(true)} /> : words && mine !== "reader" && (
           <section className="flex min-h-0 flex-1 flex-col border-white/15 max-lg:border-t lg:border-l bg-[#120911]/80">
-            {two && !v.guest_in && mine === "host" && !over && <Invite code={v.code} app={app} />}
+            {(two || v.pair) && !v.guest_in && mine === "host" && !over && <Invite code={v.code} app={app} />}
             <div ref={linesRef} className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">
               {S.q && <p className="border-l-2 border-[#C9A46A] pl-4 font-display text-[1.35rem] leading-snug">{S.q}</p>}
               {past.map((x, i) => <PastRound key={i} i={i} x={x} spreads={spreads} faces={faces} lines={v.lines.filter((l) => (l.round ?? 0) === i)} who={(l) => (l.side === "reader" ? (l.by || v.reader?.name || t("reader")) : l.side === mine ? t("me") : names[l.side as "host"])} />)}
@@ -245,6 +247,7 @@ function Voice({ s, mute, start, stop, hush, other }: ReturnType<typeof useVoice
   );
 }
 
+const hm = (x: string) => new Date(x).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" });
 function Leave({ v, act, href }: { v: LiveView; act: P["act"]; href: string }) {
   const t = useTranslations("LiveTable"), [ask, setAsk] = useState(false), over = v.status === "done" || v.status === "closed";
   if (over || v.side === "reader" || v.side === "guest") return <Link href={href} aria-label={t("leave")} className="grid h-12 w-12 shrink-0 place-items-center rounded-full hover:bg-white/10"><Icon name="close" className="h-5 w-5" /></Link>;

@@ -33,7 +33,7 @@ export const EXTRA_KEYS = ["fitting", "wardrobe", "self", "app", "calculator", "
 export const GUIDE_KEYS = ["glossary", "sizes", "care"] as const;
 /** Openings of pages without a cover: the dark boxes (N69) and, since 27/12/2026 (N93), the bands of the inner pages (InnerHead `pic`). See docs/media/generated.md. */
 /** The covers of the panels of the team, of the administration and of the live table (N93, 27/12/2026). */
-export const DESK_KEYS = ["reader", "moderator", "shop", "content", "admin", "table", "room"] as const;
+export const DESK_KEYS = ["reader", "moderator", "shop", "content", "admin", "table", "room", "door"] as const;
 export const OPEN_KEYS = ["images", "buy", "season", "travel", "day", "year", "change", "family", "home", "two", "project", "past", "week", "five", "rising", "diary", "book", "gift", "glossary", "together", "calendar", "aspects", "icons", "library", "colours", "sold", "podcast", "famous", "news", "school", "looks", "mother", "care", "start", "extra", "portrait"] as const;
 export type PageHeroKey = (typeof PAGE_HERO_KEYS)[number];
 export type PlanetKey = (typeof PLANET_KEYS)[number];

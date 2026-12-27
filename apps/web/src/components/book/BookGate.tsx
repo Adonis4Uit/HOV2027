@@ -6,6 +6,7 @@ import { useMoneyCurrency } from "@/components/bag/BagProvider";
 import { appSignIn } from "@/components/hovapp/Gate";
 import { GOLD_BTN } from "@/components/mine/kit";
 import { Price } from "@/components/shop/Price";
+import { PointsPay } from "@/components/pay/PointsPay";
 import { TestPay } from "@/components/sim/TestPay";
 import { Link } from "@/i18n/navigation";
 import { type BookOrder, type BookPrice, bookPrice, myBooks, orderBook, pickBook } from "@/lib/book";
@@ -50,6 +51,7 @@ export function BookGate({ books, kind, seal, max, payment, app, uid, here, line
             {!payment.iban && !payment.blik_phone && <p className="sm:col-span-2 opacity-80">{tp("soon")}</p>}
           </dl>
         )}
+        <PointsPay kind="book" id={open.id} pln={p.pln} uid={uid} onPaid={() => void load()} className="mt-5" />
       </div>
     );
   }

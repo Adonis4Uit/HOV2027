@@ -29,7 +29,7 @@ export default async function AdminSections({ params }: { params: Promise<{ loca
     <>
       <PageHead title={d.nav.sections} lead={LEAD[locale] ?? LEAD.en} />
       <SectionsManager
-        initial={{ sections: await savedSections(), home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock, appPlans: s.appPlans }}
+        initial={{ sections: await savedSections(), home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock, appPlans: s.appPlansSaved }}
         shopEnabled={s.shopEnabled}
         eurRate={s.fx.eur_pln}
         savedLabel={d.common.saved}

@@ -7,6 +7,7 @@ import { CHAT_DEFAULT, normalizeChatHelp, type ChatHelp } from "./chat-help";
 import { LINKS_DEFAULT, normalizeLinks, type LinksPage } from "./links-page";
 import { normalizeSkyLines, SKY_LINES, type SkyLines } from "./sky-sentence";
 import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
+import { normalizePay, PAY_DEFAULT, type PayRule, pointsOn } from "./pay-rule";
 import { LIVE_DEFAULT, type LiveCfg, normalizeLive } from "./live-cfg";
 import { LIVE_PHRASES_DEFAULT, type LivePhrasesCfg, normalizeLivePhrases } from "./live-phrases";
 import { BOOK_DEFAULT, type BookCfg, normalizeBook } from "./book-cfg";
@@ -95,6 +96,13 @@ export function normalizeAppPlans(v: unknown): AppPlans {
   const fixEur = (v: unknown) => (Number(v) > 0 ? Math.round(Number(v) * 100) / 100 : null);
   return { monthly: n(d.monthly, APP_PLANS_DEFAULT.monthly), yearly: n(d.yearly, APP_PLANS_DEFAULT.yearly), monthlyEur: fixEur(d.monthlyEur), yearlyEur: fixEur(d.yearlyEur), packs: packs.length ? packs : APP_PLANS_DEFAULT.packs, payments: d.payments === true, welcome: i(d.welcome, APP_PLANS_DEFAULT.welcome, 500), premiumCredits: i(d.premiumCredits, APP_PLANS_DEFAULT.premiumCredits, 1000), reportsPerMonth: i(d.reportsPerMonth, APP_PLANS_DEFAULT.reportsPerMonth, 31), costs: Object.fromEntries(APP_COST_KEYS.map((k) => [k, i(d.costs?.[k], APP_PLANS_DEFAULT.costs[k], 1000)])) as Record<AppCostKey, number>, gates: normalizeGates(d.gates, d.costs as Record<string, number> | undefined), scanFree: normalizeScanFree(d.scanFree) };
 }
+const clamp = (v: unknown, d: number, max: number) => (Number(v) >= 1 ? Math.min(max, Math.round(Number(v))) : d);
+export const normalizeAfter = (v: unknown) => ({ days: clamp((v as { days?: unknown } | null)?.days, 2, 60), hours: clamp((v as { hours?: unknown } | null)?.hours, 24, 720) });
+/** Money only: nobody can buy points, and what cost points in the app comes with Premium (the same as the functions app_gate and app_order). */
+function withoutPoints(p: AppPlans, r: PayRule): AppPlans {
+  const gates = pointsOn(r, "app") ? p.gates : (Object.fromEntries(Object.entries(p.gates).map(([k, g]) => [k, g.mode === "credits" || g.mode === "either" ? { ...g, mode: "premium" } : g])) as AppPlans["gates"]);
+  return { ...p, gates, packs: r.points ? p.packs : [] };
+}
 /** The HOV APP on the site: where it is linked from, and how the fitting room opens (Admin › HOV APP). */
 export type HovAppSettings = { menu: boolean; banner: boolean; dock: boolean; account: boolean; bannerImage: string; mannequin: "couture" | "classic" | "scan"; ownPieces: boolean; snapshots: boolean; /** The body modelled from a photograph (GLB), offered as a third mannequin. */ scan: boolean; scanFemale: string; scanMale: string; /** Looks of the app members may choose from, and the one it opens with. */ skins: AppSkin[]; skin: AppSkin; skinPicker: boolean; /** The fitting room opens like a real one: two curtains part. */ curtain: boolean; curtainTone: "plum" | "noir" | "ivory" | "emerald"; curtainEvery: boolean; /** A picture instead of the house mark in the app logo. */ logo: string; /** The band on the app home that leads to the scanners and the fitting room. */ homeBanner: boolean; /** The realistic mannequin wears the cloth of the packshot itself (weave and print read from the photo). */ photoCloth: boolean; /** How the fitting room opens: always on the bare female mannequin in photo view ("photo"), or on the last look in 3D ("last"). */ fitOpen: "photo" | "last"; /** The counsel of Venus in the fitting room, and a look composed for each sign (slugs of pieces; empty = the house picks). */ advice: boolean; signLooks: Record<string, string[]>; /** 2 = the list of skins was saved after cobalt, garnet and pearl existed; 3 = after the pro and glass palettes; 4 = after marble, nacre, champagne, damask, linen. */ skinsV?: number; /** When the admin last set the default palette: picks made before it are ignored, so everyone gets the new default. */ skinRev: number; /** Self scanner: the new automatic one (v2) or the first one with points set by hand (classic). */ scanner: "v2" | "classic" };
 const SCAN_URL = `${SITE_URL}/gen/tryon/`;
@@ -170,7 +178,11 @@ export type SiteSettings = {
   /** Look of the site header (Admin › Menus › Header look). */
   headerStyle: HeaderStyle;
   userMenu: UserMenu;
+  /** As the site and the app follow them: without points when only money is accepted (setting «pay»). */
   appPlans: AppPlans;
+  /** As they were saved: only for the forms of the administration. */
+  appPlansSaved: AppPlans;
+  pay: PayRule;
   appAreas: AppAreas;
   appPromo: AppPromo;
   appOffline: AppOffline;
@@ -199,6 +211,8 @@ export type SiteSettings = {
   book: BookCfg;
   /** The live table: background, minutes, hours that can be asked for (lib/live-cfg). */
   live: LiveCfg;
+  /** After a reading: days before «how did it go?», hours for one more question (the database reads the same). */
+  after: { days: number; hours: number };
   /** The ready words of the live table changed in the administration (lib/live-phrases). */
   livePhrases: LivePhrasesCfg;
   signFeast: SignFeastCfg;
@@ -277,6 +291,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   headerStyle: HEADER_DEFAULT,
   userMenu: USER_MENU_DEFAULT,
   appPlans: APP_PLANS_DEFAULT,
+  appPlansSaved: APP_PLANS_DEFAULT,
+  pay: PAY_DEFAULT,
   appAreas: APP_AREAS_DEFAULT,
   appPromo: APP_PROMO_DEFAULT,
   appOffline: APP_OFFLINE_DEFAULT,
@@ -300,6 +316,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   accountJoin: ACCOUNT_JOIN,
   book: BOOK_DEFAULT,
   live: LIVE_DEFAULT,
+  after: { days: 2, hours: 24 },
   livePhrases: LIVE_PHRASES_DEFAULT,
   signFeast: SIGN_FEAST,
   skyLines: SKY_LINES,
@@ -394,7 +411,9 @@ async function readSettings(): Promise<SiteSettings> {
       floatDock: normalizeDock(m.float_dock),
       headerStyle: normalizeHeader(m.header_style),
       userMenu: normalizeUserMenu(m.user_menu),
-      appPlans: normalizeAppPlans(m.app_plans),
+      appPlans: withoutPoints(normalizeAppPlans(m.app_plans), normalizePay(m.pay)),
+      appPlansSaved: normalizeAppPlans(m.app_plans),
+      pay: normalizePay(m.pay),
       appAreas: normalizeAppAreas(m.app_areas),
       appPromo: normalizeAppPromo(m.app_promo),
       appOffline: normalizeAppOffline(m.app_offline),
@@ -419,6 +438,7 @@ async function readSettings(): Promise<SiteSettings> {
       accountJoin: normalizeAccountJoin(m.account_join),
       book: normalizeBook(m.book),
       live: normalizeLive(m.live),
+      after: normalizeAfter(m.after),
       livePhrases: normalizeLivePhrases(m.live_phrases),
       signFeast: normalizeSignFeast(m.sign_feast),
       skyLines: normalizeSkyLines(m.sky_lines),

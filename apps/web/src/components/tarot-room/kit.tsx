@@ -12,7 +12,7 @@ export type Face = { n: number; name: string; img: string };
 export type Step = "setup" | "clean" | "own" | "shuffle" | "cut" | "draw" | "turn" | "read";
 
 /** Buttons of the room. */
-export const ROOM_BTN = "inline-flex min-h-13 items-center justify-center gap-3 rounded-full bg-[#C9A46A] px-7 text-center text-[16.5px] leading-tight text-[#1A0A14] transition-colors hover:bg-[#dcbb83] disabled:opacity-50";
+export { ROOM_BTN } from "./room-btn";
 export const ROOM_GHOST = "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-white/25 px-5 text-center text-[16px] leading-tight transition-colors hover:border-[#C9A46A] disabled:opacity-40";
 
 /** True chance: the browser's own generator, not Math.random. */

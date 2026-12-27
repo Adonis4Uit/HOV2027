@@ -16,11 +16,13 @@ import type { Lang } from "./tarot";
 export type Side = "host" | "guest" | "reader";
 export type LiveCard = { p: number; c: number; r: boolean; by: Side; up: boolean };
 export type LiveLine = { id: number; side: Side; card: number | null; body: string; at: string; edited: boolean; /** Who read, when the line is hers. */ by?: string | null; /** Which question of this table (0 = the first). */ round?: number; /** What the person who asks says of it: clear, or tell me more. */ mark?: "yes" | "more" | null; /** Translations already made. */ tr?: Partial<Record<Lang, string>> | null };
+/** Only when a table is asked for: the name of who sits down, who is asked for by name, two people with the same reader. */
+export type NewTable = { name?: string; wish?: string; pair?: boolean };
 export type LiveState = { n: number; spread?: string; deck?: string; pool: "22" | "78" | "56"; topic?: string; q?: string; rev: boolean; names?: { host?: string; guest?: string }; cards: LiveCard[]; ready?: boolean; /** Whose hands shuffle and draw. */ hands?: "host" | "reader"; /** Planned minutes. */ mins?: number; /** Cards beyond the spread, places from 50. */ extra?: LiveExtra[]; /** The questions already answered at this table. */ past?: LivePast[] };
 export type LiveExtra = { p: number; of?: number; why?: string };
 export type LivePast = { n: number; spread?: string; deck?: string; topic?: string; q?: string; cards: LiveCard[]; extra?: LiveExtra[] };
-export type LiveView = { id: string; code: string; kind: "reader" | "two"; status: "wait" | "open" | "done" | "closed"; room: string; side: Side; lang: Lang; state: LiveState; at: string | null; created: string; closed: string | null; reading: string | null; guest_in: boolean; reader: Pick<StaffCard, "name" | "photo" | "titles" | "bio"> | null; lines: LiveLine[]; key: string; /** The person who reads opened this table herself, to try it. */ own?: boolean; opened?: string | null; /** Private notes, only in the reader's seat. */ note?: string | null; now?: string };
-export type LiveRow = { code: string; kind: "reader" | "two"; status: LiveView["status"] | "ask"; at: string | null; opened?: string | null; by?: string | null; note?: boolean | null; created: string; closed: string | null; reading: string | null; lang: Lang; q: string | null; cards: number; who: string | null; client: string | null; mine: boolean; test: boolean };
+export type LiveView = { id: string; code: string; kind: "reader" | "two"; status: "pay" | "wait" | "open" | "done" | "closed"; /** What is to be paid for this table (null for whoever reads for free). */ pay?: { id: string; n: number; status: "pending" | "paid"; pln: number; eur: number; points: number; method: string | null; test: boolean } | null; /** Two people with the same reader (switch «liveDuo»). */ pair?: boolean; /** Whoever reads is away until then. */ back?: string | null; room: string; side: Side; lang: Lang; state: LiveState; at: string | null; created: string; closed: string | null; reading: string | null; guest_in: boolean; reader: Pick<StaffCard, "name" | "photo" | "titles" | "bio"> | null; lines: LiveLine[]; key: string; /** The person who reads opened this table herself, to try it. */ own?: boolean; opened?: string | null; /** Private notes, only in the reader's seat. */ note?: string | null; now?: string };
+export type LiveRow = { code: string; kind: "reader" | "two"; status: LiveView["status"] | "ask"; /** Whether it is paid. */ pay?: "pending" | "paid" | "cancelled" | "refunded" | null; /** Who was asked for by name (only in the panel). */ wish?: string | null; at: string | null; opened?: string | null; by?: string | null; note?: boolean | null; created: string; closed: string | null; reading: string | null; lang: Lang; q: string | null; cards: number; who: string | null; client: string | null; mine: boolean; test: boolean };
 export type LiveMsg = { k: "sync" | "typing" | "here" } | { k: "hand"; x: number; y: number } | { k: "step"; s: string } | { k: "card"; p: number } | { k: "voice"; on: boolean; echo?: boolean } | { k: "rtc"; d: unknown };
 
 const KEY = (code: string) => `hov.live.${code}`;
@@ -28,14 +30,20 @@ export const kept = (code: string) => { try { return localStorage.getItem(KEY(co
 const keep = (code: string, key: string) => { try { localStorage.setItem(KEY(code), key); } catch { /* private window */ } };
 const rpc = async <T,>(name: string, args: object): Promise<{ data: T | null; error: string | null }> => { const { data, error } = await supabaseBrowser().rpc(name as never, args as never); return { data: (data as T | null) ?? null, error: error?.message ?? null }; };
 
-export async function liveNew(kind: "reader" | "two", state: Partial<LiveState> & { name?: string }, lang: Lang, o: { for?: string; at?: string } = {}): Promise<LiveView | null> {
+export async function liveNew(kind: "reader" | "two", state: Partial<LiveState> & NewTable, lang: Lang, o: { for?: string; at?: string } = {}): Promise<LiveView | null> {
   const { data } = await rpc<LiveView>("live_new", { p_kind: kind, p_state: state, p_lang: lang, ...(o.for ? { p_for: o.for } : {}), ...(o.at ? { p_at: o.at } : {}) });
   if (data) keep(data.code, data.key);
   return data;
 }
 /** Ask for a day and an hour; the reason when it cannot be done. */
-export async function liveAsk(state: Partial<LiveState> & { name?: string }, lang: Lang, at: string): Promise<string | null> { const { error } = await rpc("live_new", { p_kind: "reader", p_state: { ...state, ask: true }, p_lang: lang, p_at: at }); return error ? (["when", "already", "off", "auth_required"].find((x) => error.includes(x)) ?? "bad") : null; }
+export async function liveAsk(state: Partial<LiveState> & NewTable, lang: Lang, at: string): Promise<string | null> { const { error } = await rpc("live_new", { p_kind: "reader", p_state: { ...state, ask: true }, p_lang: lang, p_at: at }); return error ? (["when", "already", "off", "auth_required"].find((x) => error.includes(x)) ?? "bad") : null; }
 export async function livePlan(code: string, act: "yes" | "no" | "cancel", at?: string, note?: string): Promise<string | null> { const { error } = await rpc("live_plan", { p_code: code, p_do: act, p_at: at ?? null, p_note: note ?? null }); return error; }
+/** The client says how she pays; the money itself arrives later. */
+export async function livePay(code: string, method: string, currency: string): Promise<string | null> { const { error } = await rpc("live_pay", { p_code: code, p_method: method, p_currency: currency, p_consent: true }); return error; }
+/** The team: the reading is offered, the money arrived, the money was given back. */
+export async function liveOrder(id: string, act: "gift" | "paid" | "refund"): Promise<string | null> { const { error } = await rpc("live_order_do", { p_id: id, p_do: act }); return error; }
+/** The hours still free, with who can be there (ids). */
+export const liveSlots = async (days: number, reader?: string) => (await rpc<{ at: string; r: string[] }[]>("live_slots", { p_days: days, ...(reader ? { p_reader: reader } : {}) })).data;
 export const liveMine = async (desk = false) => (await rpc<LiveRow[]>("live_mine", { p_desk: desk })).data ?? [];
 
 /** One line in another language: made once by the function «hov-ask» and kept beside the line. */
@@ -90,7 +98,7 @@ export function useLive(code: string, name?: string, on = true, as: "reader" | "
   }, [room, over, linked, pull, send]);
   // «Here» and «writing» fade by themselves.
   const [now, setNow] = useState(0); useEffect(() => { if (!room) return; const id = window.setInterval(() => setNow(Date.now()), 2000); return () => clearInterval(id); }, [room]);
-  return { v, gone, join, act, send, hand, ear, step, spot, here: seen > 0 && now - seen < 22_000, writing: typing > 0 && now - typing < 5000 };
+  return { v, pull, gone, join, act, send, hand, ear, step, spot, here: seen > 0 && now - seen < 22_000, writing: typing > 0 && now - typing < 5000 };
 }
 
 /** The spread for two people (F24): three cards each, one row before every one of them, and one card in the middle for both. Mine are always the near ones. */

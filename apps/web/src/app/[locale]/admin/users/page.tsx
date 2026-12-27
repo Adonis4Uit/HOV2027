@@ -46,7 +46,7 @@ export default async function AdminUsers({ params }: { params: Promise<{ locale:
   const test = (
     <>
       <TestMode scope="site" initial={s.testMode} locale={locale} myEmail={profile?.email ?? user?.email ?? ""} admin savedLabel={d.common.saved} errorLabel={d.common.error} />
-      <TestLab only="site" plans={{ monthly: s.appPlans.monthly, yearly: s.appPlans.yearly, packs: s.appPlans.packs }} testMode={s.testMode} />
+      <TestLab only="site" plans={{ monthly: s.appPlansSaved.monthly, yearly: s.appPlansSaved.yearly, packs: s.appPlansSaved.packs }} testMode={s.testMode} />
     </>
   );
   return (

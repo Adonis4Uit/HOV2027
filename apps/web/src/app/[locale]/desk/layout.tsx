@@ -22,7 +22,7 @@ export default async function DeskLayout({ children, params }: { children: React
   if (!mine.length) return redirect({ href: "/account", locale });
   const [st, media, { data: prefs }] = await Promise.all([getSettings(), getUiMedia(), supabase.from("admin_prefs").select("phrases").eq("user_id", user.id).maybeSingle()]);
   return (
-    <SiteUiProvider value={{ media, tints: tintsOf(st.venusTraits), zodiacStyle: st.zodiacStyle, sections: st.sections, mobileNav: st.mobileNav, features: st.features, delicate: st.delicate }}>
+    <SiteUiProvider value={{ pay: st.pay, media, tints: tintsOf(st.venusTraits), zodiacStyle: st.zodiacStyle, sections: st.sections, mobileNav: st.mobileNav, features: st.features, delicate: st.delicate }}>
       <DeskShell desks={mine} admin={role === "admin"} lang={lang} user={(profile as { full_name?: string | null } | null)?.full_name || user.email || ""} notices={st.notices}>
         {children}
         <ScrollHintsCore peek={false} />

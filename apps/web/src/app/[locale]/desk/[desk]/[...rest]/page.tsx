@@ -22,7 +22,7 @@ const TOOLS: Record<string, () => Promise<Page>> = {
 /** Pages made for the panels. */
 const OWN: Record<string, () => Promise<Page>> = {
   "reader/queue": as(() => import("@/components/desk/reader/QueuePage")), "reader/live": as(() => import("@/components/desk/reader/LivePage")), "reader/clients": as(() => import("@/components/desk/reader/ClientsPage")),
-  "reader/phrases": as(() => import("@/components/desk/reader/PhrasesPage")), "reader/card": as(() => import("@/components/desk/reader/CardPage")), "reader/stats": as(() => import("@/components/desk/reader/StatsPage")),
+  "reader/phrases": as(() => import("@/components/desk/reader/PhrasesPage")), "reader/card": as(() => import("@/components/desk/reader/CardPage")), "reader/after": as(() => import("@/components/desk/reader/AfterPage")), "reader/stats": as(() => import("@/components/desk/reader/StatsPage")),
 };
 
 export default async function DeskTool({ params, searchParams }: { params: Promise<{ locale: string; desk: string; rest: string[] }>; searchParams: Promise<Any> }) {

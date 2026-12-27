@@ -31,7 +31,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
   // The AI helper exists only with the AI total, the AI in the dashboard and its own switch on.
   const aiHelp = !isScopeRole(role) && st.ai.on !== false && st.ai.adminSite !== false && st.features.aiHelper !== false && (!bound || !off.includes("ai"));
   return (
-    <SiteUiProvider value={{ tints: tintsOf(st.venusTraits), zodiacStyle: st.zodiacStyle, sections: st.sections, mobileNav: st.mobileNav, features: st.features, delicate: st.delicate }}>
+    <SiteUiProvider value={{ pay: st.pay, tints: tintsOf(st.venusTraits), zodiacStyle: st.zodiacStyle, sections: st.sections, mobileNav: st.mobileNav, features: st.features, delicate: st.delicate }}>
     <AdminShell desk={st.features.adminDesk !== false} notices={st.notices} sections={sections} hidden={isSuper && !bound ? off : []} blocked={bound ? off : []} cfg={mine ?? shared} d={{ nav: names, roles: d.roles, brand: d.brand, backToSite: d.backToSite }} lang={lang} favs={favs} combos={combos} help={st.features.pageHelp !== false} shortcuts={st.features.adminCombos !== false} user={{ id: user.id, name: profile?.full_name ?? user.email ?? "", role: (profile as { super?: boolean } | null)?.super ? "super" : role }}>
       {role === "admin" && (await draftOn()) && <DraftPill strip n={(await draftRows()).length} />}
       <ControlStrip e={st.emergency} caps={st.aiCaps} />

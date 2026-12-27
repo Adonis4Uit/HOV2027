@@ -1,5 +1,5 @@
 "use client";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useToast } from "@/components/admin/Toaster";
@@ -7,7 +7,7 @@ import { Icon } from "@/components/icons/Icon";
 import { TelegramCard } from "@/components/team/TelegramCard";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { liveMine, livePlan, type LiveRow } from "@/lib/live";
+import { liveMine, liveOrder, livePlan, type LiveRow } from "@/lib/live";
 import { pushOn, pushState, pushWay, type PushWay } from "@/lib/push";
 import { atTable, type StaffCard } from "@/lib/staff";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -38,15 +38,35 @@ export function LiveDesk({ card, off }: { card: StaffCard | null; off: boolean }
   return (
     <div>
       <section className="grid items-center gap-6 rounded-[24px] bg-[var(--desk)] p-6 text-[#FBF3E8] sm:grid-cols-[minmax(0,1fr)_auto] sm:p-8"><div><h2 className="flex items-center gap-3 font-display text-[1.8rem] leading-tight"><span aria-hidden className={cn("h-3 w-3 rounded-full", here ? "bg-[#6FCF97]" : "bg-white/35")} />{t(here ? "here" : "away")}</h2><p className="mt-2 max-w-xl text-[16.5px] leading-relaxed opacity-85">{t(!c?.live ? "off" : here ? "hereT" : "awayT")}</p></div>{c?.live && <button type="button" disabled={busy} onClick={() => void sit()} className="min-h-13 rounded-full bg-[#E8C27A] px-7 text-[16.5px] text-[#1A0A14] disabled:opacity-50">{t(here ? "up" : "sit")}</button>}</section>
+      {here && c && <Pause c={c} onSet={setC} />}
       <Bells off={off} />
       <TelegramCard className="mt-4" />
       {!!asks.length && <section className="mt-12"><h2 className="font-display text-[1.9rem] leading-tight">{t("asks")}</h2><p className="mt-1.5 text-[16px] opacity-75">{t("asksT")}</p><ul className={cn(dRows, "mt-3")}>{asks.map((r) => <Ask key={r.code} r={r} t={t} when={when} onDone={(e) => { toast(t(e ? "bad" : "done1"), e ? "error" : undefined); refresh(); }} />)}</ul></section>}
-      {!!later.length && <section className="mt-12"><h2 className="font-display text-[1.9rem] leading-tight">{t("planned")}</h2><ul className={cn(dRows, "mt-3")}>{later.map((r) => <li key={r.code} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4"><span className="min-w-0 flex-1 basis-60 text-[17px]">{when(r.at!)}<span className="block text-[15.5px] opacity-75">{r.who}{r.q && ` · ${r.q}`}</span></span><Link href={`/desk/reader/live?t=${r.code}`} className="min-h-11 content-center text-[16px] underline underline-offset-4">{t("openIt")}</Link></li>)}</ul></section>}
+      {!!later.length && <section className="mt-12"><h2 className="font-display text-[1.9rem] leading-tight">{t("planned")}</h2><ul className={cn(dRows, "mt-3")}>{later.map((r) => <li key={r.code} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4"><span className="min-w-0 flex-1 basis-60 text-[17px]">{when(r.at!)}<span className="block text-[15.5px] opacity-75">{r.who}{r.q && ` · ${r.q}`}</span>{r.pay === "pending" && <Unpaid code={r.code} onDone={refresh} />}</span><Link href={`/desk/reader/live?t=${r.code}`} className="min-h-11 content-center text-[16px] underline underline-offset-4">{t("openIt")}</Link></li>)}</ul></section>}
       <div className="mt-12 flex flex-wrap items-end justify-between gap-4"><h2 className="font-display text-[1.9rem] leading-tight">{t("wait")}</h2><Link href="/desk/reader/clients" className="inline-flex min-h-11 items-center gap-2 text-[16px] underline underline-offset-4"><Icon name="users" className="h-4 w-4" />{t("invite")}</Link></div>
-      {open.length ? <ul className={cn(dRows, "mt-3")}>{open.map((r) => <li key={r.code} className="flex flex-wrap items-center gap-x-6 gap-y-3 py-5"><div className="min-w-0 flex-1 basis-64"><p className="font-display text-[1.5rem] leading-tight">{r.who}</p><p className="mt-1 text-[16px] leading-relaxed">{r.q || t("noQ")}</p><p className="mt-1.5 flex flex-wrap items-center gap-2 text-[15px] opacity-85">{r.test && <Chip>{t("test")}</Chip>}{r.at ? `${t("booked")}: ${when(r.at)}` : when(r.created)}{r.cards > 0 && ` · ${t("cards", r.cards)}`}</p></div><Link href={`/desk/reader/live?t=${r.code}`} className={dBtn}>{t(r.status === "done" ? "recap" : r.mine ? "back" : "go")}</Link></li>)}</ul> : <p className="mt-3 text-[17px] opacity-75">{t("none")}</p>}
+      {open.length ? <ul className={cn(dRows, "mt-3")}>{open.map((r) => <li key={r.code} className="flex flex-wrap items-center gap-x-6 gap-y-3 py-5"><div className="min-w-0 flex-1 basis-64"><p className="font-display text-[1.5rem] leading-tight">{r.who}</p><p className="mt-1 text-[16px] leading-relaxed">{r.q || t("noQ")}</p><p className="mt-1.5 flex flex-wrap items-center gap-2 text-[15px] opacity-85">{r.test && <Chip>{t("test")}</Chip>}{r.pay === "pending" && <Unpaid code={r.code} onDone={refresh} />}{r.at ? `${t("booked")}: ${when(r.at)}` : when(r.created)}{r.cards > 0 && ` · ${t("cards", r.cards)}`}</p></div><Link href={`/desk/reader/live?t=${r.code}`} className={dBtn}>{t(r.status === "done" ? "recap" : r.mine ? "back" : "go")}</Link></li>)}</ul> : <p className="mt-3 text-[17px] opacity-75">{t("none")}</p>}
       {!!old.length && <><h2 className="mt-12 font-display text-[1.9rem] leading-tight">{t("old")}</h2><ul className={cn(dRows, "mt-3")}>{old.map((r) => <li key={r.code} className="flex flex-wrap items-center gap-x-5 gap-y-1 py-4"><span className="min-w-0 flex-1 text-[16.5px]">{r.who}<span className="block text-[15px] opacity-75">{when(r.closed ?? r.created)}{r.opened && r.closed && ` · ${t("mins", Math.max(1, Math.round((Date.parse(r.closed) - Date.parse(r.opened)) / 60000)))}`}</span></span>{r.note && <Link href={`/desk/reader/live?t=${r.code}`} className="min-h-11 content-center text-[16px] underline underline-offset-4">{t("notes")}</Link>}{r.reading && <Link href={`/readings/view/${r.reading}`} target="_blank" className="min-h-11 content-center text-[16px] underline underline-offset-4">{t("read")}</Link>}</li>)}</ul></>}
     </div>
   );
+}
+
+const PT = { t: l("Krótka przerwa", "A short pause", "Una pausa breve"), x: l("Klientki widzą, o której wracasz, a Ty nadal jesteś przy stole.", "Clients see when you are back, and you are still at the table.", "Le clienti vedono a che ora torni e resti al tavolo."), on: l("Wracasz o {h}", "You are back at {h}", "Torni alle {h}"), min: l("{n} min", "{n} min", "{n} min"), own: l("Ile minut", "How many minutes", "Quanti minuti"), go: l("Zacznij przerwę", "Start the pause", "Inizia la pausa"), end: l("Już jestem", "I am back", "Sono tornata") };
+/** A pause of as many minutes as she likes (N96, G8). */
+function Pause({ c, onSet }: { c: StaffCard; onSet: (c: StaffCard) => void }) {
+  const L = useLocale() as "pl", toast = useToast(), [n, setN] = useState(10), [busy, setBusy] = useState(false), away = !!c.back_at && Date.parse(c.back_at) > Date.now();
+  const go = async (m: number) => { setBusy(true); const { data, error } = await supabaseBrowser().rpc("staff_pause" as never, { p_mins: m } as never); setBusy(false); if (error || !data) toast(T.bad[L], "error"); else onSet(data as unknown as StaffCard); };
+  return (
+    <section className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-[20px] border border-current/15 px-6 py-5"><div className="min-w-0 flex-1 basis-72"><h3 className="font-display text-[1.35rem] leading-tight">{away ? PT.on[L].replace("{h}", new Date(c.back_at!).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" })) : PT.t[L]}</h3><p className="mt-1 text-[16px] leading-relaxed opacity-80">{PT.x[L]}</p></div>
+      {away ? <button type="button" disabled={busy} onClick={() => void go(0)} className={dBtn}>{PT.end[L]}</button> : <div className="flex flex-wrap items-center gap-2">{[2, 5, 10, 15, 30].map((m) => <button key={m} type="button" aria-pressed={n === m} onClick={() => setN(m)} className={cn("min-h-12 min-w-12 rounded-full border px-4 text-[16px]", n === m ? "border-[var(--desk)] bg-[var(--desk)] text-[#FBF3E8]" : "border-current/25")}>{PT.min[L].replace("{n}", String(m))}</button>)}<label className="sr-only" htmlFor="pause-n">{PT.own[L]}</label><input id="pause-n" type="number" min={1} max={180} value={n} onChange={(e) => setN(Math.min(180, Math.max(1, Number(e.target.value) || 1)))} className="min-h-12 w-20 rounded-full border border-current/25 bg-transparent px-4 text-center text-[16px]" /><button type="button" disabled={busy} onClick={() => void go(n)} className={dBtn}>{PT.go[L]}</button></div>}
+    </section>
+  );
+}
+
+/** Not paid yet: the cards stay closed; whoever reads can offer the reading. */
+function Unpaid({ code, onDone }: { code: string; onDone: () => void }) {
+  const tp = useTranslations("LiveTable.pay"), toast = useToast(), [sure, setSure] = useState(false);
+  const go = async () => { if (!sure) return setSure(true); const { data } = await supabaseBrowser().from("live_orders" as never).select("id").eq("code", code).eq("status", "pending").limit(1).maybeSingle(), id = (data as { id?: string } | null)?.id; const e = id ? await liveOrder(id, "gift") : "missing"; toast(e ? e : tp("gifted"), e ? "error" : undefined); setSure(false); onDone(); };
+  return <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1"><Chip>{tp("row")}</Chip><button type="button" onClick={() => void go()} className="min-h-11 text-[15.5px] underline underline-offset-4">{tp(sure ? "giftSure" : "gift")}</button></span>;
 }
 
 /** One request: yes, another hour, or no. */

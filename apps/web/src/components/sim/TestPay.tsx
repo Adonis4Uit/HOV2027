@@ -9,7 +9,7 @@ import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "./
  * Site: for a TEST account (Admin › Settings › Test mode), a pending order or reading can be paid with play money,
  * through the same steps as a real payment. Shows nothing for everybody else.
  */
-export function TestPay({ kind, id, title, onPaid, className }: { kind: "order" | "reading" | "book"; id: string; title: string; onPaid?: () => void; className?: string }) {
+export function TestPay({ kind, id, title, onPaid, className }: { kind: "order" | "reading" | "book" | "live"; id: string; title: string; onPaid?: () => void; className?: string }) {
   const t = useTranslations("SimPay");
   const [rec, setRec] = useState<{ status: string; total: number; currency: "PLN" | "EUR"; test: boolean } | null>(null);
   const [wallet, setWallet] = useState<{ pln: number; eur: number } | null>(null);
@@ -20,7 +20,7 @@ export function TestPay({ kind, id, title, onPaid, className }: { kind: "order" 
     const sb = supabaseBrowser();
     const r = kind === "order"
       ? await sb.from("orders").select("status, total, currency, is_test").eq("id", id).maybeSingle()
-      : await sb.from((kind === "book" ? "book_orders" : "readings") as "readings").select("status, total:price, currency, is_test").eq("id", id).maybeSingle();
+      : await sb.from((kind === "book" ? "book_orders" : kind === "live" ? "live_orders" : "readings") as "readings").select("status, total:price, currency, is_test").eq("id", id).maybeSingle();
     const d = r.data as { status: string; total: number; currency: string; is_test: boolean } | null;
     if (!d) return;
     setRec({ status: d.status, total: Number(d.total), currency: d.currency === "EUR" ? "EUR" : "PLN", test: d.is_test === true });

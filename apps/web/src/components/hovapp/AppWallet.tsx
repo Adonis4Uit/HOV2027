@@ -229,7 +229,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
       </section>
 
       {/* Credits */}
-      <section>
+      {P.packs.length > 0 && <section>
         <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("creditsKicker")}</p>
         <h2 className="mt-2 font-display text-3xl">{t("creditsTitle")}</h2>
         <p className="mt-2 text-sm text-[color:var(--app-ink)]/65">{t("creditsLead")}</p>
@@ -242,7 +242,7 @@ export function AppWallet({ plans, pay }: { plans: WalletPlans; pay: PayInfo }) 
             </button>
           ))}
         </div>
-      </section>
+      </section>}
 
       {/* Orders and movements */}
       {user && (orders.length > 0 || ledger.length > 0) && (

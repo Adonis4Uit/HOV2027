@@ -1,3 +1,4 @@
+import { LiveDoor } from "@/components/live/LiveDoor";
 import { RoomDoor } from "@/components/tarot-room/RoomDoor";
 import { RoomLinks } from "@/components/tarot-room/LibraryParts";
 import { HashMove } from "@/components/tarot-room/HashMove";
@@ -71,6 +72,7 @@ export default async function AppOracle({ params }: { params: Promise<{ locale: 
       {question && <section id="question" className="scroll-mt-32"><RightQuestion app to="#tarot" /></section>}
       <section id="tarot" className="scroll-mt-32">
         <h2 className="mb-4 font-display text-3xl">{t("nav.tarot")}</h2>
+        <div className="mb-8"><LiveDoor app /></div>
         <RoomDoor app room="classic" rooms={settings.tarotRooms} gates={settings.appPlans.gates} signs={signs} image={settings.tarotRooms.classic.image || undefined} className="mb-10" />
         {!couture && <AppTarot signs={signs} cost={settings.appPlans.costs.tarot} />}
         {doors && <TarotDoors app className="mt-8" />}

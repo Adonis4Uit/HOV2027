@@ -24,7 +24,7 @@ export default async function AdminLiveTable({ params }: { params: Promise<{ loc
   return (
     <>
       <PageHead title={t.title} lead={t.lead} action={<div className="flex flex-wrap gap-2"><Link href="/admin/desks" className={btnGhost}>{t.team}</Link><Link href="/desk/reader/live" className={btnGhost}>{t.go}</Link><Link href="/admin/astro" className={btnGhost}><Icon name="arrow" className="h-4 w-4 rotate-180" /> {t.back}</Link></div>} />
-      <LiveAdmin cfg={s.live} />
+      <LiveAdmin cfg={s.live} after={s.after} />
       <LivePhrasesAdmin cfg={s.livePhrases} />
     </>
   );

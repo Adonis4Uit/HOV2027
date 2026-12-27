@@ -5,6 +5,8 @@
  * The numbers of the report are computed here (lib/gen › genCalc) and sent with the order; the AI writes the text on
  * the server (edge function hov-gen) and the reader follows it in /account/reports/<id> (or /hovapp/reports/<id>).
  */
+import { usePayRule } from "@/components/ui/SiteUi";
+import { pointsOn } from "@/lib/pay-rule";
 import { EmergencyNote, useClosed } from "@/components/ui/EmergencyNote";
 import { lightImg } from "@/lib/light-img";
 import { useLocale, useTranslations } from "next-intl";
@@ -46,7 +48,7 @@ const APP = {
 export function ReportShop({ items, currency = "PLN", app = false, launch = true, compact = false }: { items: Item[]; currency?: "PLN" | "EUR"; app?: boolean; launch?: boolean; compact?: boolean }) {
   const t = useTranslations("Reports");
   const locale = useLocale();
-  const K = app ? APP : SITE;
+  const K = app ? APP : SITE, byPoints = pointsOn(usePayRule(), "report");
   const [open, setOpen] = useState<Item | null>(null), { user } = useAuth(), uid = user?.id;
   // Idea 48: what the member ordered a year ago costs less today; /reports?again=<id> (from the notice) opens the form by itself.
   const [again, setAgain] = useState<GenAgain[]>([]);
@@ -101,7 +103,7 @@ export function ReportShop({ items, currency = "PLN", app = false, launch = true
                         {pc > 0 && <p className={cn("text-[13px]", K.mute)}><span className="line-through">{money(price(p), currency)}</span> · −{pc}% {t("again.tag")}</p>}
                         {!pc && launch && old(p) > price(p) && <p className={cn("text-[11px]", K.mute)}><span className="line-through">{money(old(p), currency)}</span> · {t("launch")}</p>}
                         <p className={cn("font-display text-2xl", K.ink)}>{money(less(price(p), pc), currency)}</p>
-                        {p.credits > 0 && <p className={cn("text-[13px]", K.mute)}>{t("orPay")} {t("credits", { n: less(p.credits, pc) })}</p>}
+                        {p.credits > 0 && byPoints && <p className={cn("text-[13px]", K.mute)}>{t("orPay")} {t("credits", { n: less(p.credits, pc) })}</p>}
                       </>
                     )}
                   </div>
@@ -124,8 +126,8 @@ function OrderSheet({ item: [key, p], again, currency, app, onClose }: { item: I
   const path = usePathname();
   const { user, profile } = useAuth();
   const K = app ? APP : SITE;
-  const pc = again?.percent ?? 0, cut = (n: number) => Math.round((n * (100 - pc)) / 100), full = currency === "EUR" ? p.price.eur : p.price.pln, pr = cut(full), credits = cut(p.credits);
-  const free = p.access !== "paid" || (pr === 0 && credits === 0);
+  const pc = again?.percent ?? 0, cut = (n: number) => Math.round((n * (100 - pc)) / 100), full = currency === "EUR" ? p.price.eur : p.price.pln, pr = cut(full), rule = usePayRule(), credits = pointsOn(rule, "report") ? cut(p.credits) : 0;
+  const free = p.access !== "paid" || (pr === 0 && p.credits === 0);
   const [v, setV] = useState<Record<string, string>>({});
   const [voice, setVoice] = useState("f");
   // The report is written in the language of the site; the reader may pick another.

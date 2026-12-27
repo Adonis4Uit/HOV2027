@@ -1460,7 +1460,8 @@
       "bad": "La registrazione non si è aperta. Riprova."
     },
     "giftLine": "Un regalo di House of Venus",
-    "byWho": "Questa lettura è stata scritta da"
+    "byWho": "Questa lettura è stata scritta da",
+    "herPage": "Vedi la pagina di questa persona"
   },
   "Matrix": {
     "metaTitle": "Matrice del destino",
@@ -25439,7 +25440,10 @@
       "sure": "Sì, annulla",
       "ics": "Salva nel calendario",
       "open": "Quando preferisci?",
-      "event": "Tavolo dal vivo, House of Venus"
+      "event": "Tavolo dal vivo, House of Venus",
+      "who": "Chi deve leggere",
+      "any": "Chi ha tempo",
+      "none": "Questa persona non ha orari liberi al momento."
     },
     "covered": "Carta ancora coperta",
     "tr": {
@@ -25484,7 +25488,41 @@
       "meet": "Al tavolo con te",
       "by": "Le parole che leggi qui te le manda questa persona, adesso."
     },
-    "info": "significato e testi pronti"
+    "info": "significato e testi pronti",
+    "pay": {
+      "title": "Lettura dal vivo",
+      "t": "Il tavolo è tuo: manca il pagamento",
+      "x": "Appena arriva, la persona che legge viene avvisata e la pagina va avanti da sola.",
+      "waitT": "Aspettiamo il pagamento",
+      "wait": "Puoi chiudere questa pagina: il tavolo ti aspetta e lo ritrovi tra i tuoi tavoli.",
+      "back": "Se il tavolo si chiude prima della prima carta, ti torna tutto.",
+      "later": "Più tardi",
+      "drop": "Rinuncio al tavolo",
+      "sure": "Sì, rinuncio",
+      "row": "Da pagare",
+      "go": "Paga",
+      "or": "oppure {n} punti Venus",
+      "unpaid": "Non è ancora pagato: le carte si aprono dopo.",
+      "gift": "Offri questa lettura",
+      "gifted": "Offerta",
+      "giftSure": "Sì, la offro"
+    },
+    "door": {
+      "t": "Le carte dal vivo, con una persona vera",
+      "x": "Vi sedete allo stesso tavolo, ognuno dal suo telefono. Mescoli, scegli le carte, fai la tua domanda, e la risposta arriva mentre le guardate insieme.",
+      "who": "Legge {n}",
+      "go": "Siediti al tavolo"
+    },
+    "page": "Vedi la pagina",
+    "whoReads": "Chi legge:",
+    "pause": {
+      "back": "Torna alle {h}",
+      "you": "Sei in pausa fino alle {h}"
+    },
+    "duo": {
+      "t": "Siamo in due",
+      "x": "La seconda persona riceve un link e vede le stesse carte."
+    }
   },
   "MatrixFrom": {
     "open": "Da dove viene questo numero?",
@@ -26007,5 +26045,71 @@
     "slow": "Lenta",
     "normal": "Normale",
     "fast": "Veloce"
+  },
+  "Pay": {
+    "points": "{n, plural, one {# punto Venus} other {# punti Venus}}",
+    "reading": "Guardo quanti punti hai…",
+    "have": "Ne hai {n}.",
+    "few": "Ne mancano {n}.",
+    "more": "Come averne altri",
+    "fewNow": "I punti non bastano.",
+    "consent": "Accetto che il lavoro cominci subito e capisco che, una volta consegnato, perdo il diritto di recesso.",
+    "consentLive": "Accetto che la lettura si faccia nel momento che ho scelto e capisco che, una volta conclusa, perdo il diritto di recesso.",
+    "paying": "Un momento…",
+    "payPoints": "Paga con i punti",
+    "payMoney": "Paga in denaro",
+    "e": {
+      "consent": "Prima spunta la casella qui sopra.",
+      "bad": "Qualcosa non ha funzionato. Riprova."
+    }
+  },
+  "Readers": {
+    "title": "Chi legge",
+    "now": "Adesso al tavolo",
+    "langs": "Legge in {l}",
+    "live": "Siediti al tavolo",
+    "written": "Letture scritte",
+    "next": "I prossimi orari liberi",
+    "nextNone": "Nelle prossime settimane non ci sono orari liberi. Torna tra qualche giorno o ordina una lettura scritta.",
+    "ask": "Chiedi un appuntamento",
+    "how": "Come si svolge una lettura",
+    "words": "Che cosa scrivono dopo la lettura",
+    "avg": "{a} su 5, letture: {n}"
+  },
+  "After": {
+    "askT": "Una domanda in più",
+    "ask": "Fino a {d} puoi chiedere ancora una cosa su questa lettura.",
+    "yourQ": "La tua domanda",
+    "wait": "La risposta compare qui e ti arriva un avviso.",
+    "send": "Invia",
+    "how": "Com'è andata con questa lettura?",
+    "howT": "Lo legge la persona che ha letto per te.",
+    "words": "Due parole, se vuoi",
+    "show": "Queste parole si possono mostrare sulla pagina di chi ha letto per me, con il mio nome.",
+    "thanks": "Grazie per avercelo detto",
+    "change": "Cambia",
+    "late": "Il tempo per una domanda in più è finito.",
+    "bad": "Qualcosa non ha funzionato. Riprova.",
+    "s": {
+      "1": "Non fa per me",
+      "2": "Così così",
+      "3": "Bene",
+      "4": "Molto bene",
+      "5": "Proprio quello che mi serviva"
+    }
+  },
+  "Film": {
+    "title": "La tua lettura, ancora una volta",
+    "text": "Le carte si girano una alla volta e le parole tornano come sono state dette. Circa {m, plural, one {# minuto} other {# minuti}}.",
+    "open": "Rivedila",
+    "close": "Chiudi",
+    "round": "Domanda {n} di {m}",
+    "you": "Le tue parole",
+    "line": "Muoviti nella lettura",
+    "back": "Prima",
+    "next": "Avanti",
+    "play": "Avvia",
+    "pause": "Pausa",
+    "by": "Legge {n}"
   }
 }

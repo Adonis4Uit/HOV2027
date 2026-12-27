@@ -1460,7 +1460,8 @@
       "bad": "The recording didn't open. Try again."
     },
     "giftLine": "A gift from House of Venus",
-    "byWho": "This reading was written by"
+    "byWho": "This reading was written by",
+    "herPage": "See this person's page"
   },
   "Matrix": {
     "metaTitle": "Destiny Matrix",
@@ -25439,7 +25440,10 @@
       "sure": "Yes, cancel",
       "ics": "Save in the calendar",
       "open": "When would you prefer?",
-      "event": "Live table, House of Venus"
+      "event": "Live table, House of Venus",
+      "who": "Who should read",
+      "any": "Whoever has time",
+      "none": "This person has no free hours at the moment."
     },
     "covered": "Still face down",
     "tr": {
@@ -25484,7 +25488,41 @@
       "meet": "At the table with you",
       "by": "The words you read here are sent to you by this person, now."
     },
-    "info": "meaning and ready texts"
+    "info": "meaning and ready texts",
+    "pay": {
+      "title": "Live reading",
+      "t": "The table is yours: only the payment is missing",
+      "x": "As soon as it arrives, whoever reads is told and this page moves on by itself.",
+      "waitT": "Waiting for the payment",
+      "wait": "You can close this page: the table waits for you and you will find it among your tables.",
+      "back": "If the table closes before the first card, you get everything back.",
+      "later": "Later",
+      "drop": "Give up the table",
+      "sure": "Yes, give it up",
+      "row": "To be paid",
+      "go": "Pay",
+      "or": "or {n} Venus Points",
+      "unpaid": "Not paid yet: the cards open afterwards.",
+      "gift": "Offer this reading",
+      "gifted": "Offered",
+      "giftSure": "Yes, offer it"
+    },
+    "door": {
+      "t": "Live cards, with a real person",
+      "x": "You sit at the same table, each from your own phone. You shuffle, choose the cards, ask your question, and the answer comes while you both look at them.",
+      "who": "{n} reads",
+      "go": "Sit at the table"
+    },
+    "page": "See the page",
+    "whoReads": "Who reads:",
+    "pause": {
+      "back": "Back at {h}",
+      "you": "You are on a pause until {h}"
+    },
+    "duo": {
+      "t": "We are two",
+      "x": "The second person gets a link and sees the same cards."
+    }
   },
   "MatrixFrom": {
     "open": "Where does this number come from?",
@@ -26007,5 +26045,71 @@
     "slow": "Slow",
     "normal": "Normal",
     "fast": "Fast"
+  },
+  "Pay": {
+    "points": "{n} Venus Points",
+    "reading": "Checking your points…",
+    "have": "You have {n}.",
+    "few": "{n} more needed.",
+    "more": "How to get more",
+    "fewNow": "There are not enough points.",
+    "consent": "I agree that the work starts at once and understand that once it is delivered I lose the right of withdrawal.",
+    "consentLive": "I agree that the reading takes place at the time I chose and understand that once it is over I lose the right of withdrawal.",
+    "paying": "One moment…",
+    "payPoints": "Pay with points",
+    "payMoney": "Pay with money",
+    "e": {
+      "consent": "Tick the box above first.",
+      "bad": "Something went wrong. Try again."
+    }
+  },
+  "Readers": {
+    "title": "Who reads",
+    "now": "At the table now",
+    "langs": "Reads in {l}",
+    "live": "Sit at the table",
+    "written": "Written readings",
+    "next": "The next free hours",
+    "nextNone": "There are no free hours in the next weeks. Look again in a few days, or order a written reading.",
+    "ask": "Ask for a time",
+    "how": "How a reading goes",
+    "words": "What people write afterwards",
+    "avg": "{a} out of 5, readings: {n}"
+  },
+  "After": {
+    "askT": "One more question",
+    "ask": "Until {d} you can ask one thing about this reading.",
+    "yourQ": "Your question",
+    "wait": "The answer will appear here, and you will get a message.",
+    "send": "Send",
+    "how": "How did this reading go for you?",
+    "howT": "The person who read for you will see it.",
+    "words": "Two words, if you like",
+    "show": "These words can be shown on the page of whoever read for me, with my first name.",
+    "thanks": "Thank you for telling us",
+    "change": "Change",
+    "late": "The time for one more question is over.",
+    "bad": "Something went wrong. Try again.",
+    "s": {
+      "1": "Not for me",
+      "2": "So so",
+      "3": "Good",
+      "4": "Very good",
+      "5": "Just what I needed"
+    }
+  },
+  "Film": {
+    "title": "Your reading, once more",
+    "text": "The cards turn over one by one and the words come back as they were said. About {m, plural, one {# minute} other {# minutes}}.",
+    "open": "Watch it",
+    "close": "Close",
+    "round": "Question {n} of {m}",
+    "you": "Your words",
+    "line": "Move along the reading",
+    "back": "Before",
+    "next": "Next",
+    "play": "Play",
+    "pause": "Pause",
+    "by": "{n} reads"
   }
 }

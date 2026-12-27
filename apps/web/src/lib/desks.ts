@@ -23,6 +23,7 @@ export const DESKS: Record<DeskId, DeskDef> = {
       { id: "clients", icon: "venus", name: l("Klientki", "Clients", "Clienti") },
       { id: "phrases", icon: "edit", name: l("Gotowe zdania", "Ready phrases", "Frasi pronte") },
       { id: "readings", icon: "tarot", admin: "readings", fixed: true, name: l("Wszystkie odczyty", "All the readings", "Tutte le letture") },
+      { id: "after", icon: "journal", name: l("Po czytaniu", "After the reading", "Dopo la lettura") },
       { id: "card", icon: "star", name: l("Moja wizytówka", "My card", "La mia scheda") },
       { id: "stats", icon: "chart", name: l("Moje liczby", "My figures", "Le mie statistiche") },
       { id: "guides", icon: "journal", admin: "guides", name: l("Przewodniki", "Guides", "Guide"), off: true },

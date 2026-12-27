@@ -91,7 +91,7 @@ export default async function AdminMenus({ params, searchParams }: { params: Pro
       {m === "fan" && (
         <div className="grid gap-8 xl:grid-cols-[minmax(0,48rem)_1fr]">
           <div>
-          <SectionsManager only="dock" initial={{ sections: s.sections, home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock, appPlans: s.appPlans }} shopEnabled={s.shopEnabled} savedLabel={d.common.saved} errorLabel={d.common.error} />
+          <SectionsManager only="dock" initial={{ sections: s.sections, home: s.home, zodiacStyle: s.zodiacStyle, mobileNav: s.mobileNav, maintenance: s.maintenance, floatDock: s.floatDock, appPlans: s.appPlansSaved }} shopEnabled={s.shopEnabled} savedLabel={d.common.saved} errorLabel={d.common.error} />
           </div>
           <DockPreview locale={locale} />
         </div>

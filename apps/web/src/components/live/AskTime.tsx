@@ -1,40 +1,35 @@
 "use client";
-/** Asking for a day and an hour at the live table (N93): the days and hours are those of Admin › The live table, always in Warsaw time, with the hour of who asks beside it. */
+/** Asking for a day and an hour at the live table (N93). Since N96 the hours come from the database: those of whoever reads, without what is taken already; always Warsaw time, with the hour of who asks beside it. */
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { ROOM_BTN } from "@/components/tarot-room/kit";
-import { instantOf } from "@/lib/born";
 import { cn } from "@/lib/cn";
-import { liveAsk } from "@/lib/live";
+import { liveAsk, liveSlots } from "@/lib/live";
 import type { LiveCfg } from "@/lib/live-cfg";
+import type { StaffCard } from "@/lib/staff";
 import type { Lang } from "@/lib/tarot";
 import { track } from "@/lib/track";
 
-const ZONE = "Europe/Warsaw", mins = (h: string) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3)), hh = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-/** The hours that can still be asked for on a day of Warsaw. */
-export function hoursOf(cfg: LiveCfg, day: string, now = Date.now()) {
-  const out: string[] = []; for (let m = mins(cfg.ask.from); m <= mins(cfg.ask.to); m += cfg.ask.step) { const h = hh(m); if (instantOf(day, h, ZONE).getTime() > now + 30 * 60_000) out.push(h); } return out;
-}
-export function daysOf(cfg: LiveCfg, now = Date.now()) {
-  const out: string[] = [], today = new Date(now).toLocaleDateString("sv-SE", { timeZone: ZONE });
-  for (let i = 0; i <= cfg.ask.days; i++) { const d = new Date(`${today}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + i); const s = d.toISOString().slice(0, 10); if (!cfg.ask.closed.includes(d.getUTCDay()) && hoursOf(cfg, s, now).length) out.push(s); }
-  return out;
-}
+const ZONE = "Europe/Warsaw", dayOf = (at: string) => new Date(at).toLocaleDateString("sv-SE", { timeZone: ZONE }), hourOf = (at: string) => new Date(at).toLocaleTimeString("sv-SE", { timeZone: ZONE, hour: "2-digit", minute: "2-digit" });
 
-export function AskTime({ cfg, q, name, lang, signed, onDone }: { cfg: LiveCfg; q: string; name: string; lang: Lang; signed: boolean; onDone: () => void }) {
-  const t = useTranslations("LiveTable.ask"), loc = useLocale(), [now, setNow] = useState(0), [day, setDay] = useState(""), [hour, setHour] = useState(""), [st, setSt] = useState<"" | "going" | "done" | "already" | "when" | "off" | "bad" | "auth_required">("");
-  useEffect(() => setNow(Date.now()), []);
-  const days = useMemo(() => (now ? daysOf(cfg, now) : []), [cfg, now]), d = day || days[0] || "", hours = useMemo(() => (d ? hoursOf(cfg, d, now) : []), [cfg, d, now]), h = hours.includes(hour) ? hour : (hours[0] ?? "");
-  if (!now || !days.length || !signed) return null;
-  const at = instantOf(d, h, ZONE), far = new Date(at).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" }) !== h, label = (x: string) => new Date(`${x}T12:00:00Z`).toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
-  const go = async () => { setSt("going"); track("live.ask"); const e = await liveAsk({ n: 3, spread: "ppf", q: q.trim(), rev: true, name }, lang, at.toISOString()); setSt((e as "bad" | null) ?? "done"); if (!e) onDone(); }, sel = "mt-2 min-h-13 w-full rounded-[16px] border border-white/25 bg-[#170b14]/80 px-4 text-[17px] outline-none focus:border-[#C9A46A] [&>option]:bg-[#241020]";
+export function AskTime({ cfg, q, name, lang, signed, team, reader: first, pair, onDone }: { cfg: LiveCfg; q: string; name: string; lang: Lang; signed: boolean; /** Whoever can be asked for by name. */ team: StaffCard[]; /** Asked for from her page. */ reader?: string; pair?: boolean; onDone: () => void }) {
+  const t = useTranslations("LiveTable.ask"), loc = useLocale(), [slots, setSlots] = useState<{ at: string; r: string[] }[] | null>(null), [who, setWho] = useState(first ?? ""), [day, setDay] = useState(""), [at, setAt] = useState(""), [st, setSt] = useState<"" | "going" | "done" | "already" | "when" | "off" | "bad" | "auth_required">("");
+  useEffect(() => setWho(first ?? ""), [first]);
+  const load = () => void liveSlots(cfg.ask.days, who || undefined).then((x) => setSlots(x ?? []));
+  useEffect(load, [cfg.ask.days, who]); // eslint-disable-line react-hooks/exhaustive-deps
+  const days = useMemo(() => [...new Set((slots ?? []).map((x) => dayOf(x.at)))], [slots]), d = days.includes(day) ? day : (days[0] ?? ""), hours = useMemo(() => (slots ?? []).filter((x) => dayOf(x.at) === d), [slots, d]), h = hours.find((x) => x.at === at) ?? hours[0];
+  if (!slots || !signed || (!days.length && !who)) return null;
+  const far = h && new Date(h.at).toLocaleTimeString("sv-SE", { hour: "2-digit", minute: "2-digit" }) !== hourOf(h.at), label = (x: string) => new Date(`${x}T12:00:00Z`).toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  const go = async () => { if (!h) return; setSt("going"); track("live.ask"); const e = await liveAsk({ n: 3, spread: "ppf", q: q.trim(), rev: true, name, ...(who ? { wish: who } : {}), ...(pair ? { pair: true } : {}) }, lang, h.at); setSt((e as "bad" | null) ?? "done"); if (e === "when") load(); if (!e) onDone(); }, sel = "mt-2 min-h-13 w-full rounded-[16px] border border-white/25 bg-[#170b14]/80 px-4 text-[17px] outline-none focus:border-[#C9A46A] [&>option]:bg-[#241020]";
   return (
-    <div className="relative border-t border-white/15 bg-[#170b14]/70 px-6 py-8 sm:px-10 lg:px-14">
+    <div id="time" className="relative scroll-mt-32 border-t border-white/15 bg-[#170b14]/70 px-6 py-8 sm:px-10 lg:px-14">
       {st === "done" ? <p role="status" className="hov-two-in font-display text-[1.6rem] leading-tight">{t("done")}</p> : <div className="grid items-end gap-x-8 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,36rem)]">
         <div><h3 className="font-display text-[1.8rem] leading-tight">{t("title")}</h3><p className="mt-2 max-w-xl text-[16.5px] leading-relaxed text-white/80">{t("t")}</p></div>
-        <div><div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_9rem]"><label className="text-[16.5px]">{t("day")}<select value={d} onChange={(e) => { setDay(e.target.value); setSt(""); }} className={sel}>{days.map((x) => <option key={x} value={x}>{label(x)}</option>)}</select></label><label className="text-[16.5px]">{t("hour")}<select value={h} onChange={(e) => { setHour(e.target.value); setSt(""); }} className={sel}>{hours.map((x) => <option key={x}>{x}</option>)}</select></label></div>
-          {far && <p className="mt-2 text-[15.5px] text-white/75">{t("yours", { h: new Date(at).toLocaleString(loc, { weekday: "long", hour: "2-digit", minute: "2-digit" }) })}</p>}
-          <button type="button" disabled={st === "going"} onClick={() => void go()} className={cn(ROOM_BTN, "mt-4")}>{t(st === "going" ? "going" : "go")}</button>{st && st !== "going" && <p role="alert" className="mt-3 text-[16px] text-[#F3A7A0]">{t(st)}</p>}</div>
+        <div>
+          {team.length > 1 && <label className="mb-4 block text-[16.5px]">{t("who")}<select value={who} onChange={(e) => { setWho(e.target.value); setSt(""); }} className={sel}><option value="">{t("any")}</option>{team.map((c) => <option key={c.user_id} value={c.user_id}>{c.name}</option>)}</select></label>}
+          {days.length ? <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_9rem]"><label className="text-[16.5px]">{t("day")}<select value={d} onChange={(e) => { setDay(e.target.value); setSt(""); }} className={sel}>{days.map((x) => <option key={x} value={x}>{label(x)}</option>)}</select></label><label className="text-[16.5px]">{t("hour")}<select value={h?.at ?? ""} onChange={(e) => { setAt(e.target.value); setSt(""); }} className={sel}>{hours.map((x) => <option key={x.at} value={x.at}>{hourOf(x.at)}</option>)}</select></label></div> : <p className="text-[16.5px] text-white/85">{t("none")}</p>}
+          {far && h && <p className="mt-2 text-[15.5px] text-white/75">{t("yours", { h: new Date(h.at).toLocaleString(loc, { weekday: "long", hour: "2-digit", minute: "2-digit" }) })}</p>}
+          {h && <button type="button" disabled={st === "going"} onClick={() => void go()} className={cn(ROOM_BTN, "mt-4")}>{t(st === "going" ? "going" : "go")}</button>}{st && st !== "going" && <p role="alert" className="mt-3 text-[16px] text-[#F3A7A0]">{t(st)}</p>}</div>
       </div>}
     </div>
   );

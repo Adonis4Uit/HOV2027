@@ -18,17 +18,17 @@ Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16
 Numeri di QUESTA lista, preceduti da **G**. ⭐ = consigliate da Claude. **Risposta del 27/12, 13:29**: tutte approvate tranne G39 (❔), in lavorazione con N96.
 
 **Tavolo dal vivo**
-- G1. 🟡 approvata 27/12 («deve essere figo e fatto bene») · ⭐ Lettura rivista: la cliente rivede la sua lettura dal vivo come un piccolo film, carta dopo carta, con le parole nell'ordine in cui sono arrivate.
-- G2. 🟡 approvata 27/12 (da accendere: interruttore spento di partenza) · ⭐ «Com'è andata?»: due giorni (o due settimane) dopo la lettura arriva una domanda gentile; la risposta la vede chi ha letto.
-- G3. 🟡 approvata 27/12 · Una domanda in più: dopo la lettura la cliente può mandare una sola domanda scritta entro 24 ore.
-- G4. 🟡 approvata 27/12 (costruita ma spenta) · ⭐ Lettura per due: due persone allo stesso tavolo con la stessa astrologa, ognuna dal suo telefono (coppia, madre e figlia, amiche).
+- G1. ✅ fatta 27/12 («deve essere figo e fatto bene») · ⭐ Lettura rivista: la cliente rivede la sua lettura dal vivo come un piccolo film, carta dopo carta, con le parole nell'ordine in cui sono arrivate.
+- G2. ✅ fatta 27/12 (da accendere: interruttore spento di partenza) · ⭐ «Com'è andata?»: due giorni (o due settimane) dopo la lettura arriva una domanda gentile; la risposta la vede chi ha letto.
+- G3. ✅ fatta 27/12 · Una domanda in più: dopo la lettura la cliente può mandare una sola domanda scritta entro 24 ore.
+- G4. ✅ fatta 27/12 (costruita ma spenta) · ⭐ Lettura per due: due persone allo stesso tavolo con la stessa astrologa, ognuna dal suo telefono (coppia, madre e figlia, amiche).
 - G5. 🟡 approvata 27/12 · Che cosa vi eravate dette: quando si siede una cliente che torna, chi legge vede tre righe dell'ultima lettura.
 
 **Pannello Astrologia**
 - G6. 🟡 approvata 27/12 (per ora l'astrologa è una) · ⭐ Agenda con più astrologhe: ognuna con i suoi turni, le sue pause e i suoi appuntamenti; la cliente vede solo gli orari liberi.
-- G7. 🟡 approvata 27/12 (la prima è Kaja, con immagine e testo provvisori) · ⭐ La pagina di chi legge: foto, lingue parlate, come lavora, recensioni delle sue letture e «prenota con lei».
-- G8. 🟡 approvata 27/12 (minuti a scelta) · Torno fra dieci minuti: un tocco mette in pausa il tavolo e chi aspetta lo vede.
-- G9. 🟡 approvata 27/12 (per quando saranno più d'una) · Passa la lettura: affidi una lettura scritta a una collega con una nota, e resta scritto chi l'ha presa.
+- G7. ✅ fatta 27/12 (la prima è Kaja, con immagine e testo provvisori) · ⭐ La pagina di chi legge: foto, lingue parlate, come lavora, recensioni delle sue letture e «prenota con lei».
+- G8. ✅ fatta 27/12 (minuti a scelta) · Torno fra dieci minuti: un tocco mette in pausa il tavolo e chi aspetta lo vede.
+- G9. ✅ fatta 27/12 (per quando saranno più d'una) · Passa la lettura: affidi una lettura scritta a una collega con una nota, e resta scritto chi l'ha presa.
 - G10. 🟡 approvata 27/12 (le più frequenti si memorizzano da sole) · Le frasi che funzionano: le frasi delle tue letture che le clienti hanno salvato o ringraziato, pronte da riusare.
 
 **Pannello Negozio**

@@ -3,7 +3,9 @@ import { TableSheet } from "@/components/live/TableSheet";
 import { tarotFaces } from "@/lib/brain/tarot-read";
 import { sheetOf, sheetPdf, tableOf } from "@/lib/live-sheet";
 import { DeckFace } from "@/components/matrix/DeckBits";
-import { getOracleHelpers } from "@/lib/oracle";
+import { ReadingFilm } from "@/components/live/ReadingFilm";
+import { filmOf } from "@/lib/live-film";
+import { getOracle, getOracleHelpers } from "@/lib/oracle";
 import { computeChart } from "@hov/astro";
 import type { Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
@@ -27,7 +29,8 @@ import { COLOURS } from "@/lib/style";
 import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
 import { StaffPanel } from "@/components/team/Staff";
-import { STAFF_COLS, type StaffCard } from "@/lib/staff";
+import { AfterReading, type After } from "@/components/readings/AfterReading";
+import { pageOf, STAFF_COLS, type StaffCard } from "@/lib/staff";
 import { BackLink } from "@/components/ui/BackLink";
 
 export const dynamic = "force-dynamic";
@@ -128,6 +131,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
     nums?.lifePath != null && [tn("lifePath.title"), String(nums.lifePath)],
   ].filter(Boolean) as [string, string][];
   const covers = m ? (["core", "personality", "love"] as const).map((k) => ({ img: url(arcanum(m[k]).image), label: arcanum(m[k]).full[lang] })).filter((c, i, l) => l.findIndex((q) => q.img === c.img) === i) : [];
+  const settings = await getSettings(), mineNow = r.user_id === user.id, decks = lay ? (await getOracle()).decks : [], backs = (lay ?? []).map((x) => decks.find((d) => d.slug === x.deck)?.back ?? null), after = mineNow && r.body ? (((await supabase.from("reading_after" as never).select("stars, words, show, said_at, q, q_at, a, a_at").eq("reading_id", r.id).maybeSingle()).data as After | null) ?? null) : null;
   const ui = await getUiMedia(), writer = r.written_by && r.body ? (((await supabase.from("staff_cards" as never).select(STAFF_COLS).eq("user_id", r.written_by).eq("shown", true).maybeSingle()).data as StaffCard | null) ?? null) : null;
 
   return (
@@ -159,13 +163,15 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
         </section>
       )}
 
+      {rounds && settings.features.readingFilm !== false && <ReadingFilm rounds={rounds} film={filmOf(rounds, (r.subject as { film?: unknown }).film, lay!.map((x) => [...x.cards].sort((a, b) => a.p - b.p).map((c) => (c as { t?: number }).t)))} backs={backs} scene={settings.live.scene} reader={writer?.name} lang={told} />}
       {(r as { body?: string | null }).body && (
         rounds ? <section lang={told} className="mx-auto mt-12 max-w-4xl"><TableSheet rounds={rounds} /></section> : <section className="mx-auto mt-14 max-w-2xl">
           <ReportBody text={(r as { body: string }).body} />
         </section>
       )}
 
-      {writer && <aside className="mx-auto mt-12 max-w-2xl break-inside-avoid"><p className="mb-3 text-[16px] text-muted">{t("byWho")}</p><StaffPanel c={writer} lang={lang} /></aside>}
+      {writer && <aside className="mx-auto mt-12 max-w-2xl break-inside-avoid"><p className="mb-3 text-[16px] text-muted">{t("byWho")}</p><StaffPanel c={writer} lang={lang}>{pageOf(writer) && <Link href={pageOf(writer)!} className="mt-4 inline-flex min-h-11 items-center text-[16px] underline underline-offset-4 hover:text-gold print:hidden">{t("herPage")}</Link>}</StaffPanel></aside>}
+      {r.body && mineNow && <AfterReading id={r.id} first={after} say={settings.features.afterCare !== false || !!after?.said_at} ask={settings.features.oneMore !== false && !after?.q && !!r.body_at && Date.parse(r.body_at) + settings.after.hours * 3600_000 > Date.now()} until={r.body_at ? new Date(Date.parse(r.body_at) + settings.after.hours * 3600_000).toISOString() : undefined} />}
 
       {chart && (
         <section className="mt-20 break-inside-avoid">

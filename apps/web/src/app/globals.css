@@ -1181,6 +1181,9 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 
 /* Venus in two minutes, and the small welcome with the Venus finder. */
 @keyframes hov-two { from { width: 0; } to { width: 100%; } }
+@keyframes hov-film { from { opacity: 0; transform: translateY(14px); filter: blur(5px); } }
+.hov-film-in { animation: hov-film .9s var(--hov-ease, ease) both; }
+@media (prefers-reduced-motion: reduce) { .hov-film-in { animation: none; } }
 .hov-two-in { animation: hov-two-up .8s var(--hov-ease, ease) both; }
 @keyframes hov-two-up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 .hov-wv { animation: hov-two-up .6s var(--hov-ease, ease) both; }

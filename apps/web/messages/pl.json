@@ -1460,7 +1460,8 @@
       "bad": "Nagranie się nie otworzyło. Spróbuj jeszcze raz."
     },
     "giftLine": "Prezent od House of Venus",
-    "byWho": "Odczyt napisała osoba z naszego zespołu"
+    "byWho": "Odczyt napisała osoba z naszego zespołu",
+    "herPage": "Zobacz stronę tej osoby"
   },
   "Matrix": {
     "metaTitle": "Matryca przeznaczenia",
@@ -25439,7 +25440,10 @@
       "sure": "Tak, odwołuję",
       "ics": "Zapisz w kalendarzu",
       "open": "Kiedy Ci pasuje?",
-      "event": "Stół na żywo, House of Venus"
+      "event": "Stół na żywo, House of Venus",
+      "who": "Kto ma czytać",
+      "any": "Ktokolwiek ma czas",
+      "none": "Ta osoba nie ma teraz wolnych godzin."
     },
     "covered": "Karta jeszcze zakryta",
     "tr": {
@@ -25484,7 +25488,41 @@
       "meet": "Przy stole siedzi z Tobą",
       "by": "Słowa, które tu czytasz, wysyła Ci ta osoba, teraz."
     },
-    "info": "znaczenie i gotowe teksty"
+    "info": "znaczenie i gotowe teksty",
+    "pay": {
+      "title": "Czytanie na żywo",
+      "t": "Stół jest Twój: brakuje tylko płatności",
+      "x": "Gdy tylko wpłynie, osoba, która czyta, dostanie wiadomość, a strona przejdzie dalej sama.",
+      "waitT": "Czekamy na płatność",
+      "wait": "Możesz zamknąć tę stronę: stół poczeka i znajdziesz go wśród swoich stołów.",
+      "back": "Jeśli stół zamknie się przed pierwszą kartą, wszystko do Ciebie wraca.",
+      "later": "Później",
+      "drop": "Rezygnuję ze stołu",
+      "sure": "Tak, rezygnuję",
+      "row": "Do zapłaty",
+      "go": "Zapłać",
+      "or": "albo {n, plural, one {# Punkt Wenus} few {# Punkty Wenus} other {# Punktów Wenus}}",
+      "unpaid": "Jeszcze nieopłacone: karty otworzą się potem.",
+      "gift": "Podaruj to czytanie",
+      "gifted": "Podarowane",
+      "giftSure": "Tak, podarowuję"
+    },
+    "door": {
+      "t": "Karty na żywo, z prawdziwą osobą",
+      "x": "Siadacie przy tym samym stole, każde ze swojego telefonu. Tasujesz, wybierasz karty, zadajesz pytanie, a odpowiedź przychodzi, gdy patrzycie na nie razem.",
+      "who": "Czyta {n}",
+      "go": "Usiądź przy stole"
+    },
+    "page": "Zobacz stronę",
+    "whoReads": "Kto czyta:",
+    "pause": {
+      "back": "Wraca o {h}",
+      "you": "Masz przerwę do {h}"
+    },
+    "duo": {
+      "t": "Siadamy we dwoje",
+      "x": "Druga osoba dostaje link i widzi te same karty."
+    }
   },
   "MatrixFrom": {
     "open": "Skąd się bierze ta liczba?",
@@ -26007,5 +26045,71 @@
     "slow": "Wolno",
     "normal": "Normalnie",
     "fast": "Szybko"
+  },
+  "Pay": {
+    "points": "{n, plural, one {# Punkt Wenus} few {# Punkty Wenus} other {# Punktów Wenus}}",
+    "reading": "Sprawdzam Twoje punkty…",
+    "have": "Masz {n}.",
+    "few": "Brakuje {n}.",
+    "more": "Jak zdobyć więcej",
+    "fewNow": "Punktów jest za mało.",
+    "consent": "Zgadzam się na rozpoczęcie pracy od razu i rozumiem, że po jej dostarczeniu tracę prawo odstąpienia od umowy.",
+    "consentLive": "Zgadzam się, by czytanie odbyło się w wybranym przeze mnie czasie, i rozumiem, że po jego zakończeniu tracę prawo odstąpienia od umowy.",
+    "paying": "Chwileczkę…",
+    "payPoints": "Zapłać punktami",
+    "payMoney": "Zapłać pieniędzmi",
+    "e": {
+      "consent": "Najpierw zaznacz pole powyżej.",
+      "bad": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "Readers": {
+    "title": "Kto czyta",
+    "now": "Teraz przy stole",
+    "langs": "Czyta w językach: {l}",
+    "live": "Usiądź przy stole",
+    "written": "Czytania pisemne",
+    "next": "Najbliższe wolne godziny",
+    "nextNone": "W najbliższych tygodniach nie ma wolnych godzin. Zajrzyj za kilka dni albo zamów czytanie pisemne.",
+    "ask": "Poproś o termin",
+    "how": "Jak wygląda czytanie",
+    "words": "Co piszą po czytaniu",
+    "avg": "{a} na 5, czytań: {n}"
+  },
+  "After": {
+    "askT": "Jeszcze jedno pytanie",
+    "ask": "Do {d} możesz zapytać o jedną rzecz z tego czytania.",
+    "yourQ": "Twoje pytanie",
+    "wait": "Odpowiedź pojawi się tutaj, dostaniesz też wiadomość.",
+    "send": "Wyślij",
+    "how": "Jak Ci z tym czytaniem?",
+    "howT": "Przeczyta to osoba, która dla Ciebie czytała.",
+    "words": "Dwa słowa, jeśli chcesz",
+    "show": "Można pokazać te słowa na stronie osoby, która czytała, z moim imieniem.",
+    "thanks": "Dziękujemy za te słowa",
+    "change": "Zmień",
+    "late": "Czas na dodatkowe pytanie już minął.",
+    "bad": "Coś poszło nie tak. Spróbuj ponownie.",
+    "s": {
+      "1": "Nie dla mnie",
+      "2": "Tak sobie",
+      "3": "Dobrze",
+      "4": "Bardzo dobrze",
+      "5": "Dokładnie tego mi było trzeba"
+    }
+  },
+  "Film": {
+    "title": "Twoje czytanie jeszcze raz",
+    "text": "Karty odwracają się po kolei, a słowa wracają tak, jak padały. Około {m, plural, one {# minuty} other {# minut}}.",
+    "open": "Obejrzyj",
+    "close": "Zamknij",
+    "round": "Pytanie {n} z {m}",
+    "you": "Twoje słowa",
+    "line": "Przesuń po czytaniu",
+    "back": "Wcześniej",
+    "next": "Dalej",
+    "play": "Odtwórz",
+    "pause": "Wstrzymaj",
+    "by": "Czyta {n}"
   }
 }

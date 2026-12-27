@@ -5,10 +5,11 @@ import { useState, useTransition } from "react";
 import { SceneTile } from "@/components/live/LiveParts";
 import { Scene } from "@/components/live/Scene";
 import { NumInput } from "@/components/ui/NumInput";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { LIVE_DEFAULT, type LiveCfg, normalizeLive, SCENES, type SceneId } from "@/lib/live-cfg";
 import { setSetting } from "@/lib/save-setting";
+import { LiveOrders } from "./LiveOrders";
 import { L3Field } from "./L3Field";
 import { l, soft, useL } from "./studio/kit";
 import { useToast } from "./Toaster";
@@ -16,6 +17,7 @@ import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
 
 const NAME: Record<SceneId, ReturnType<typeof l>> = { velvet: l("Aksamit", "Velvet", "Velluto"), candles: l("Świece", "Candles", "Candele"), incense: l("Kadzidło", "Incense", "Incenso"), moon: l("Księżyc", "Moon", "Luna"), stars: l("Gwiezdny pył", "Star dust", "Polvere di stelle"), mist: l("Mgła", "Mist", "Nebbia"), glow: l("Blask księżyca", "Moonlight", "Luce di luna") };
 const T = {
+  price: l("Cena stołu", "Price of the table", "Prezzo del tavolo"), priceT: l("Płaci się, zanim otworzą się karty. Zespół nigdy nie płaci. Gdy stół zamknie się przed pierwszą kartą, wszystko wraca.", "It is paid before the cards open. The team never pays. If the table closes before the first card, everything goes back.", "Si paga prima di aprire le carte. Il team non paga mai. Se il tavolo si chiude prima della prima carta, torna tutto indietro."), paid: l("Stół jest płatny", "The table is paid", "Il tavolo è a pagamento"), pln: l("Cena w złotych", "Price in złoty", "Prezzo in złoty"), eur: l("Cena w euro (puste = kurs dnia)", "Price in euro (empty = rate of the day)", "Prezzo in euro (vuoto = cambio del giorno)"), pairPln: l("Cena dla dwojga w złotych (puste = ta sama)", "Price for two in złoty (empty = the same)", "Prezzo per due in złoty (vuoto = uguale)"), points: l("Punkty Wenus: przyjmować czy nie", "Venus Points: accept them or not", "Punti Venus: accettarli o no"),
   bg: l("Tło stołu", "Background of the table", "Sfondo del tavolo"), bgT: l("Dotknij, żeby zobaczyć na podglądzie i ustawić jako domyślne. Tło jest zawsze ciemne w środku, gdzie leżą karty.", "Touch one to see it in the preview and make it the default. The background is always dark in the middle, where the cards lie.", "Toccane uno per vederlo nell'anteprima e renderlo predefinito. Al centro, dove stanno le carte, lo sfondo è sempre scuro."), def: l("Domyślne", "Default", "Predefinito"), can: l("Do wyboru przy stole", "Can be chosen at the table", "Si può scegliere al tavolo"), one: l("Z jednym tłem do wyboru przycisk nastroju znika.", "With only one to choose, the atmosphere button disappears.", "Con un solo sfondo a scelta il pulsante dell'atmosfera sparisce."),
   level: l("Ile tła widać", "How much of it is seen", "Quanto si vede"), move: l("Ruchome tło", "Moving background", "Sfondo animato"), moveT: l("Kto na urządzeniu ogranicza animacje albo oszczędza dane, zawsze widzi nieruchomy obraz.", "Whoever limits animations or saves data on her device always sees a still picture.", "Chi sul dispositivo riduce le animazioni o risparmia dati vede sempre l'immagine ferma."),
   time: l("Czas i terminy", "Time and appointments", "Tempo e appuntamenti"), mins: l("Planowany czas czytania w minutach (0 = bez planu)", "Planned length in minutes (0 = no plan)", "Durata prevista in minuti (0 = libera)"), minsT: l("Licznik widzi tylko osoba, która czyta; przy stole może go zmienić.", "Only the reader sees the counter, and can change it at the table.", "Il contatore lo vede solo chi legge, che al tavolo può cambiarlo."),
@@ -27,12 +29,19 @@ const T = {
 };
 const DAY = (loc: string, i: number) => new Date(Date.UTC(2026, 10, 1 + i)).toLocaleDateString(loc, { weekday: "short", timeZone: "UTC" });
 
-export function LiveAdmin({ cfg }: { cfg: LiveCfg }) {
+export function LiveAdmin({ cfg, after }: { cfg: LiveCfg; after: { days: number; hours: number } }) {
   const L = useL(), loc = useLocale(), toast = useToast(), router = useRouter(), [busy, start] = useTransition(), [v, setV] = useState(cfg), put = (x: Partial<LiveCfg>) => setV({ ...v, ...x }), ask = (x: Partial<LiveCfg["ask"]>) => setV({ ...v, ask: { ...v.ask, ...x } });
   const save = (x: LiveCfg) => start(async () => { const n = normalizeLive(x), r = await setSetting("live", n); if (r.ok) { setV(n); toast(T.saved[L]); router.refresh(); } else toast(r.error, "error"); });
   const lab = "block text-[14.5px] text-black/65 dark:text-white/65", inp = cn(inputClass, "mt-1.5 block w-full"), tick = "h-5 w-5 shrink-0 accent-[#1C1B1A] dark:accent-[#C9A46A]";
   return (
     <div className="space-y-6">
+      <Card>
+        <h2 className="font-display text-2xl">{T.price[L]}</h2><p className={cn("mt-2 max-w-3xl", soft)}>{T.priceT[L]}</p>
+        <label className="mt-4 flex min-h-12 cursor-pointer items-center gap-3 text-[16px] leading-snug"><input type="checkbox" checked={v.price.on} onChange={(e) => put({ price: { ...v.price, on: e.target.checked } })} className={tick} />{T.paid[L]}</label>
+        {v.price.on && <div className="mt-3 grid gap-4 sm:grid-cols-3">{(["pln", "eur", "pairPln"] as const).map((k) => <label key={k} className={lab}>{T[k][L]}<input type="number" inputMode="decimal" min={0} value={v.price[k] || ""} onChange={(e) => put({ price: { ...v.price, [k]: Math.max(0, Number(e.target.value) || 0) } })} className={inp} /></label>)}</div>}
+        <Link href="/admin/settings#pay" className="mt-4 inline-flex min-h-11 items-center text-[15.5px] underline underline-offset-4">{T.points[L]}</Link>
+      </Card>
+      <LiveOrders />
       <Card>
         <h2 className="font-display text-2xl">{T.bg[L]}</h2><p className={cn("mt-2 max-w-3xl", soft)}>{T.bgT[L]}</p>
         <div className="mt-5 grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
@@ -56,7 +65,16 @@ export function LiveAdmin({ cfg }: { cfg: LiveCfg }) {
         <h2 className="font-display text-2xl">{T.help[L]}</h2><p className={cn("mt-2", soft)}>{T.helpT[L]}</p>
         <div className="mt-4 grid gap-x-8 lg:grid-cols-2">{(["sheet", "wide", "who", "sparks"] as const).map((k) => <label key={k} className="flex min-h-12 cursor-pointer items-center gap-3 text-[16px] leading-snug"><input type="checkbox" checked={v.help[k]} onChange={(e) => put({ help: { ...v.help, [k]: e.target.checked } })} className={tick} />{T[k][L]}</label>)}</div>
       </Card>
+      <AfterCard first={after} />
       <div className="sticky bottom-4 flex flex-wrap justify-end gap-2"><button type="button" disabled={busy} onClick={() => save(LIVE_DEFAULT)} className={cn(btnGhost, "bg-white dark:bg-[#17151A]")}>{T.back[L]}</button><button type="button" disabled={busy} onClick={() => save(v)} className={cn(btnPrimary, "shadow-lg")}>{T.save[L]}</button></div>
     </div>
   );
+}
+
+const A = { t: l("Po czytaniu", "After the reading", "Dopo la lettura"), x: l("Jeszcze jedno pytanie i „jak było”. Oba włączasz i wyłączasz w przełącznikach.", "One more question, and «how did it go?». Both are switched on and off among the options.", "Una domanda in più e «com'è andata». Entrambe si accendono e si spengono nelle opzioni."), hours: l("Przez ile godzin można jeszcze zapytać", "For how many hours one more question can be asked", "Per quante ore si può fare ancora una domanda"), days: l("Po ilu dniach pytamy, jak było", "After how many days we ask how it went", "Dopo quanti giorni chiediamo com'è andata"), go: l("Przełączniki", "The switches", "Gli interruttori") };
+/** Setting «after»: how long, how soon. */
+function AfterCard({ first }: { first: { days: number; hours: number } }) {
+  const L = useL(), toast = useToast(), [v, setV] = useState(first), [busy, start] = useTransition(), inp = cn(inputClass, "mt-1.5 block w-full max-w-32");
+  return <Card><h2 className="font-display text-2xl">{A.t[L]}</h2><p className={cn("mt-2 max-w-3xl", soft)}>{A.x[L]}</p><div className="mt-4 flex flex-wrap gap-x-10 gap-y-4"><label className="block text-[15px]">{A.hours[L]}<NumInput type="number" min={1} max={720} value={v.hours} onChange={(e) => setV({ ...v, hours: Number(e.target.value) || 24 })} className={inp} /></label><label className="block text-[15px]">{A.days[L]}<NumInput type="number" min={1} max={60} value={v.days} onChange={(e) => setV({ ...v, days: Number(e.target.value) || 2 })} className={inp} /></label></div>
+    <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><Link href="/admin/options" className="inline-flex min-h-11 items-center text-[15.5px] underline underline-offset-4">{A.go[L]}</Link><button type="button" disabled={busy} onClick={() => start(async () => { const r = await setSetting("after", v); toast(r.ok ? T.saved[L] : r.error, r.ok ? undefined : "error"); })} className={btnPrimary}>{T.save[L]}</button></div></Card>;
 }

@@ -11,9 +11,10 @@ import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { Icon } from "@/components/icons/Icon";
 import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { QuestionHints } from "@/components/mine/RightQuestion";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { orderReading } from "@/lib/actions/shop";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { PointsPay } from "@/components/pay/PointsPay";
 import { TestPay } from "@/components/sim/TestPay";
 import { cn } from "@/lib/cn";
 import { READING_KINDS, type ReadingKind } from "@/lib/reading-kinds";
@@ -38,13 +39,12 @@ function toTop(el: HTMLElement | null) {
  * `single` shows only the order panel for one reading (on its detail page).
  */
 export function ReadingOrder({ prices, payment, initialKind, money, single }: { prices: ReadingPrices; payment: Payment; initialKind: ReadingKind; money: Record<string, string>; single?: boolean }) {
-  void prices;
   const t = useTranslations("Readings");
   const to = useTranslations("ReadingOrder");
   const tc = useTranslations("Calculator.form");
   const tp = useTranslations("Checkout.pay");
   const fmt = useFormatter();
-  const locale = useLocale();
+  const locale = useLocale(), router = useRouter();
   const { user, profile } = useAuth();
   const { currency } = useBag();
   const { media } = useSiteUi();
@@ -195,6 +195,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
             {payment.note && <p className="mt-2 text-xs text-muted">{payment.note}</p>}
             <TestPay kind="reading" id={done.id} title={`HOV-R${done.number}`} className="pt-4" />
           </div>
+          <PointsPay kind="reading" id={done.id} pln={Number(prices[kind]?.PLN ?? 0)} item={kind} uid={user?.id} onPaid={() => router.push("/account/readings")} className="mt-5 text-left" />
         </div>
         <Timeline active={1} />
         <div className="mt-10 flex flex-wrap justify-center gap-3">

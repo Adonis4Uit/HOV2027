@@ -1,3 +1,4 @@
+import { PayRuleCard } from "@/components/admin/PayRuleCard";
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { SettingsForms } from "@/components/admin/SettingsForms";
@@ -17,12 +18,13 @@ export default async function AdminSettings({ params }: { params: Promise<{ loca
     <>
       <PageHead title={d.settings.title} lead={d.settings.lead} />
       <SettingsForms s={s} d={d} />
+      <div className="mt-6"><PayRuleCard rule={s.pay} /></div>
       <div className="mt-6">
         <TestMode scope="site" initial={s.testMode} locale={locale} myEmail={profile?.email ?? user?.email ?? ""} admin={role === "admin"} savedLabel={d.common.saved} errorLabel={d.common.error} />
       </div>
       {role === "admin" && (
         <div className="mt-6">
-          <TestLab only="site" plans={{ monthly: s.appPlans.monthly, yearly: s.appPlans.yearly, packs: s.appPlans.packs }} testMode={s.testMode} />
+          <TestLab only="site" plans={{ monthly: s.appPlansSaved.monthly, yearly: s.appPlansSaved.yearly, packs: s.appPlansSaved.packs }} testMode={s.testMode} />
         </div>
       )}
     </>
