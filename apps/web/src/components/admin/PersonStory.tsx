@@ -17,7 +17,7 @@ const X = {
   "s-open": l("otwarte", "open", "aperta"), "s-done": l("uznane", "accepted", "accolta"), "s-dismissed": l("odrzucone", "dismissed", "ignorata"),
 };
 const DOT: Record<Row["k"], string> = { report: "bg-red-600", reported: "bg-amber-500", hidden: "bg-red-400", team: "bg-[#6E2340]", request: "bg-sky-500", message: "bg-black/30 dark:bg-white/40" };
-const WHO: Record<string, [string, string]> = { thread: ["forum_threads", "author_id"], post: ["forum_posts", "author_id"], wall: ["wall_posts", "author_id"], review: ["reviews", "author_id"], message: ["direct_messages", "sender_id"], answer: ["week_answers", "user_id"] };
+const WHO: Record<string, [string, string]> = { thread: ["forum_threads", "author_id"], post: ["forum_posts", "author_id"], wall: ["wall_posts", "author_id"], review: ["reviews", "author_id"], message: ["direct_messages", "sender_id"], answer: ["week_answers", "author_id"] };
 
 export function PersonStory({ user, target }: { user?: string; /** A report: whose content it is about is looked up. */ target?: { type: string; id: string } }) {
   const L = adminLang(useLocale()), t = (k: string) => X[k as keyof typeof X]?.[L] ?? k, [open, setOpen] = useState(false), [s, setS] = useState<Story | null | "bad" | "gone">(null);
