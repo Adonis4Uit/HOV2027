@@ -118,7 +118,7 @@ export default async function AdminToday({ params, searchParams }: { params: Pro
     );
     return (
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        {(boss || role === "shop_manager" || role === "moderator") && <Reminders t={more.rem} />}
+        {(boss || ["shop_manager", "moderator"].some((r) => role.split("+").includes(r))) && <Reminders t={more.rem} />}
         <Card title={t.waitTitle}>{wait.length ? <ul className="-my-3 divide-y divide-black/[0.06] dark:divide-white/10">{wait.map(row)}</ul> : <p className="text-[15px]">{t.waitNone}</p>}</Card>
         <Card title={t.careTitle}>{care.length ? <ul className="-my-3 divide-y divide-black/[0.06] dark:divide-white/10">{care.map(row)}</ul> : <p className="text-[15px]">{t.careNone}</p>}</Card>
         {once.length > 0 && <Card title={t.onceTitle}><ul className="space-y-2.5 text-[15px]">{once.map((x) => <li key={x} className="flex gap-3"><span aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-[3px] border border-[#B08D57]" />{x}</li>)}</ul><Link href="/admin/settings" className="mt-5 inline-flex min-h-11 items-center rounded-full border border-black/10 px-5 text-sm hover:border-[#B08D57] dark:border-white/15">{t.onceGo} →</Link></Card>}
