@@ -1,5 +1,6 @@
 "use client";
 import type { Reading } from "@/lib/brain/tarot-read";
+import { drawnAt, type Figure, FIGURES } from "@/lib/spread-figures";
 import { boundsOf, type Room, type SpreadPos, type Topic } from "@/lib/spreads";
 import { cn } from "@/lib/cn";
 import type { Way } from "@/lib/tarot-rooms";
@@ -28,11 +29,23 @@ const KEY = (r: Room) => `hov.room.${r}`;
 export function kept(r: Room): Kept | null { try { const k = JSON.parse(sessionStorage.getItem(KEY(r)) ?? "null") as Kept | null; return k && typeof k.spread === "string" && Array.isArray(k.drawn) && k.drawn.length > 0 && k.drawn.every((c) => c.n >= 1 && c.n <= 78) ? k : null; } catch { return null; } }
 export function keep(r: Room, k: Kept | null) { try { if (k) sessionStorage.setItem(KEY(r), JSON.stringify(k)); else sessionStorage.removeItem(KEY(r)); } catch { /* storage closed */ } }
 
+/** The lines of a drawn spread (G44), inside an svg. `sx`, `sy` = the step from a card to the next, `ox`, `oy` = the middle of the place 0, 0. */
+export function FigureLines({ figure, sx, sy, ox, oy, w = 1.4, live }: { figure: Figure; sx: number; sy: number; ox: number; oy: number; w?: number; /** Draws itself. */ live?: boolean }) {
+  const f = FIGURES[figure], line = (d: string, i: number, main: boolean) => <path key={`${main}${i}`} d={drawnAt(d, sx, sy, ox, oy)} pathLength={live ? 1 : undefined} strokeWidth={main ? w : w * 0.6} strokeOpacity={main ? 0.85 : 0.42} className={live ? "hov-figure" : undefined} style={live ? { animationDelay: `${(main ? 0 : 0.5) + i * 0.25}s` } : undefined} />;
+  return (
+    <g fill="none" stroke="#C9A46A" strokeLinecap="round" strokeLinejoin="round">
+      {f.soft.map((d, i) => line(d, i, false))}{f.main.map((d, i) => line(d, i, true))}
+      {live && f.dots.map(([x, y], i) => <circle key={i} cx={(ox + x * sx).toFixed(1)} cy={(oy + y * sy).toFixed(1)} r={3.2} fill="#F3DFAE" stroke="none" className="hov-figure-dot" style={{ animationDelay: `${1.6 + i * 0.2}s` }} />)}
+    </g>
+  );
+}
+
 /** The drawing of a spread, for lists and guides. */
-export function SpreadMap({ pos, on, className }: { pos: SpreadPos[]; on?: boolean; className?: string }) {
+export function SpreadMap({ pos, on, className, figure }: { pos: SpreadPos[]; on?: boolean; className?: string; figure?: Figure }) {
   const b = boundsOf(pos), w = 10, h = 15, gx = 1.16, gy = 1.12, W = ((b.w - 1) * gx + 1) * w, H = ((b.h - 1) * gy + 1) * h;
   return (
     <svg aria-hidden viewBox={`-1 -1 ${(W + 2).toFixed(1)} ${(H + 2).toFixed(1)}`} className={className}>
+      {figure && <FigureLines figure={figure} sx={gx * w} sy={gy * h} ox={(-0.5 - b.x0) * gx * w + w / 2} oy={(-0.5 - b.y0) * gy * h + h / 2} w={0.9} />}
       {pos.map((p, i) => { const x = (p.x - 0.5 - b.x0) * gx * w, y = (p.y - 0.5 - b.y0) * gy * h; return <rect key={i} x={x.toFixed(1)} y={y.toFixed(1)} width={w} height={h} rx="1.4" transform={p.r ? `rotate(${p.r} ${(x + w / 2).toFixed(1)} ${(y + h / 2).toFixed(1)})` : undefined} className={cn("transition-colors", on ? "fill-[#C9A46A]/35 stroke-[#F0D9A4]" : "fill-white/5 stroke-[#C9A46A]/70")} strokeWidth=".7" />; })}
     </svg>
   );
@@ -42,7 +55,7 @@ export function SpreadMap({ pos, on, className }: { pos: SpreadPos[]; on?: boole
 export function layout(pos: SpreadPos[], w: number, h: number, ratio: number, max = 190) {
   const b = boundsOf(pos, ratio), gx = 1.14, gy = 1.1, cw = Math.max(34, Math.min(max, w / ((b.w - 1) * gx + 1), (h * ratio) / ((b.h - 1) * gy + 1))), ch = cw / ratio;
   const W = ((b.w - 1) * gx + 1) * cw, H = ((b.h - 1) * gy + 1) * ch;
-  return { cw, ch, spots: pos.map((p) => ({ left: (w - W) / 2 + (p.x - 0.5 - b.x0) * gx * cw, top: (h - H) / 2 + (p.y - 0.5 - b.y0) * gy * ch, r: p.r ?? 0 })) };
+  return { cw, ch, sx: gx * cw, sy: gy * ch, ox: (w - W) / 2 + (-0.5 - b.x0) * gx * cw + cw / 2, oy: (h - H) / 2 + (-0.5 - b.y0) * gy * ch + ch / 2, spots: pos.map((p) => ({ left: (w - W) / 2 + (p.x - 0.5 - b.x0) * gx * cw, top: (h - H) / 2 + (p.y - 0.5 - b.y0) * gy * ch, r: p.r ?? 0 })) };
 }
 
 /** A soft rustle of cards, made on the spot (no file), only when the sound is on. */

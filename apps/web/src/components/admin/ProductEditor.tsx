@@ -1,6 +1,7 @@
 "use client";
 import { isScopeRole, roleOf } from "@/lib/team";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { useFeature } from "@/components/ui/SiteUi";
 import { NumInput } from "@/components/ui/NumInput";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useEffect, useMemo, useState, useTransition } from "react";
@@ -17,6 +18,7 @@ import { PhotoFill } from "./PhotoFill";
 import { PhotoVerdict } from "./PhotoCheck";
 import { PriceHint } from "./PriceHint";
 import { FlawCard } from "./FlawCard";
+import { MendSheet } from "./MendSheet";
 import { PieceStoryCard } from "./PieceStoryCard";
 import { PieceTextsCard } from "./PieceTextsCard";
 import { CONDITIONS, mainLang, pieceStale } from "@/lib/piece-i18n";
@@ -44,6 +46,7 @@ export function ProductEditor({
   // «Shop only» has neither the AI nor the notices to the members.
   const narrow = isScopeRole(roleOf(useAuth().profile));
   const [p, setP] = useState<ProductInput>(initial);
+  const mending = useFeature("mendSheet");
   const [eurManual, setEurManual] = useState(initial.price_eur != null);
   const [msg, setMsg] = useState("");
   const [pending, start] = useTransition();
@@ -229,6 +232,7 @@ export function ProductEditor({
         <SaleCard p={p} set={set} />
         <VelvetCard p={p} set={set} />
         <PieceStoryCard p={p} set={set} />
+        {mending && p.id && <MendSheet product={p.id} />}
         <FlawCard p={p} set={(v) => set("flaws", v)} ai={!narrow} />
 
         <Card title={t.sShop}>

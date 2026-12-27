@@ -6888,7 +6888,7 @@
         },
         "vintage": {
           "t": "Vintage blisko Ciebie",
-          "s": "Sklepy, targi i pracownie w Polsce"
+          "s": "Sklepy i targi w Polsce"
         },
         "paths": {
           "t": "Ścieżki czytania",
@@ -6932,7 +6932,7 @@
         },
         "change": {
           "t": "Zmiana szafy z Wenus",
-          "s": "Co zostaje, co do naprawy, co dalej."
+          "s": "Co zostaje, a co idzie dalej."
         },
         "styles": {
           "t": "Słownik stylów",
@@ -7229,6 +7229,22 @@
         "mplain": {
           "t": "Portret charakteru, bez magii",
           "s": "Matryca dla tych, którzy w nią nie wierzą."
+        },
+        "memories": {
+          "t": "Karta i fotografia",
+          "s": "Talia wspomnień z Twoich zdjęć."
+        },
+        "evening": {
+          "t": "Strona na wieczór",
+          "s": "Jutrzejszy Księżyc i jedno pytanie przed snem."
+        },
+        "new": {
+          "t": "Trzy nowe rzeczy dla Ciebie",
+          "s": "Nowości miesiąca, wybrane dla Ciebie."
+        },
+        "mending": {
+          "t": "Piękna naprawa",
+          "s": "Naprawa, która zostaje na widoku."
         }
       }
     },
@@ -9991,7 +10007,7 @@
       },
       "vintageNear": {
         "n": "Vintage blisko Ciebie",
-        "d": "Sklepy, targi i pracownie w Polsce."
+        "d": "Sklepy i targi w Polsce"
       },
       "paths": {
         "n": "Ścieżki czytania",
@@ -10039,7 +10055,7 @@
       },
       "seasonChange": {
         "n": "Zmiana szafy z Wenus",
-        "d": "Co zostaje, co do naprawy, co dalej."
+        "d": "Co zostaje, a co idzie dalej."
       },
       "styles": {
         "n": "Słownik stylów",
@@ -10300,6 +10316,18 @@
       "plainPortrait": {
         "n": "Portret charakteru, bez magii",
         "d": "Matryca dla tych, którzy w nią nie wierzą."
+      },
+      "cardPhotos": {
+        "n": "Karta i fotografia",
+        "d": "Talia wspomnień z Twoich zdjęć."
+      },
+      "eveningPage": {
+        "n": "Strona na wieczór",
+        "d": "Jutrzejszy Księżyc i jedno pytanie przed snem."
+      },
+      "mending": {
+        "n": "Piękna naprawa",
+        "d": "Naprawa, która zostaje na widoku."
       }
     },
     "next": "Co dalej"
@@ -18150,10 +18178,10 @@
     "report": "Zgłoś"
   },
   "VintageNear": {
-    "metaTitle": "Vintage w Polsce: sklepy, targi i pracownie",
+    "metaTitle": "Vintage w Polsce: sklepy i targi",
     "title": "Vintage blisko Ciebie",
-    "lead": "Sklepy, targi staroci i pracownie, które dają ubraniom drugie życie. W dziewięciu miejscach w Polsce, z najbliższą datą każdego targu.",
-    "short": "Sklepy, targi i pracownie w Polsce, miasto po mieście.",
+    "lead": "Sklepy i targi staroci, gdzie ubrania dostają drugie życie. W dziewięciu miejscach w Polsce, z najbliższą datą każdego targu.",
+    "short": "Sklepy i targi w Polsce, miasto po mieście.",
     "open": "Znajdź swoje miasto",
     "locate": "Najbliższe mi miasto",
     "asking": "Szukam…",
@@ -18992,10 +19020,10 @@
     }
   },
   "SeasonChange": {
-    "metaTitle": "Zmiana szafy z Wenus: co zostawić, naprawić i oddać",
+    "metaTitle": "Zmiana szafy z Wenus: co zostawić, a co oddać",
     "metaDescription": "Cztery razy w roku: trzy pytania na każdą rzecz, dobre dni ubywającego Księżyca i rady, jak przechować ubrania.",
     "title": "Zmiana szafy z Wenus",
-    "lead": "Cztery razy w roku wyjmujesz wszystko i pytasz każdą rzecz, czy zostaje. Trzy pytania na sztukę, a na końcu wiesz, co nosić, co naprawić i co oddać dalej.",
+    "lead": "Cztery razy w roku wyjmujesz wszystko i pytasz każdą rzecz, czy zostaje. Trzy pytania na sztukę, a na końcu wiesz, co nosić, co odłożyć i co oddać dalej.",
     "now": "{season} {year}",
     "until": "Do {date}",
     "addT": "Weź jedną rzecz do ręki",
@@ -19023,7 +19051,9 @@
       },
       "mend": {
         "n": "Do naprawy",
-        "d": "Warto ją uratować. Zapisz, co trzeba zrobić, i umów krawcową w tym tygodniu."
+        "d": "Warto ją uratować. Zapisz, co trzeba zrobić, i umów krawcową w tym tygodniu.",
+        "offN": "Na później",
+        "offD": "Lubisz ją, ale nie jest teraz w formie. Odłóż ją osobno i zdecyduj przy następnej zmianie szafy."
       },
       "house": {
         "n": "Dla kogoś innego",
@@ -22881,7 +22911,8 @@
       "look": "Twój styl",
       "occasion": "Na okazję",
       "wardrobe": "Cała szafa",
-      "minor": "Na co dzień, same Arkana Małe"
+      "minor": "Na co dzień, same Arkana Małe",
+      "drawn": "Rozkłady rysowane"
     },
     "n": "{n, plural, one {# karta} few {# karty} many {# kart} other {# karty}}",
     "start": "Do stołu",
@@ -23215,6 +23246,11 @@
     "wear": {
       "title": "Co dziś założyć",
       "text": "Trzy karty przeczytane dla szafy: kolory, tkaniny i po jednej rzeczy z każdej karty."
+    },
+    "other": {
+      "title": "Te same karty, inne pytanie",
+      "text": "Karty zostają na stole. Wybierz obszar życia, a przeczytamy je jeszcze raz.",
+      "now": "Teraz czytamy: {t}."
     }
   },
   "Levels": {
@@ -27297,5 +27333,271 @@
     "ro": "Dobra rola:",
     "pa": "Dobry rytm:",
     "coreSame": "U Ciebie widać od razu to, co jest w środku. Nie ma drugiego dna: ludzie po pięciu minutach znają Cię lepiej, niż myślisz."
+  },
+  "CardPhotos": {
+    "metaTitle": "Karta i fotografia",
+    "metaDescription": "Połącz kartę tarota z własnym zdjęciem. Z czasem powstaje talia wspomnień, którą widzisz tylko Ty.",
+    "title": "Karta i fotografia",
+    "lead": "Wybierz kartę i znajdź w telefonie zdjęcie, które mówi to samo. Jedno po drugim powstanie Twoja talia wspomnień.",
+    "count": "{n, plural, =0 {Talia czeka na pierwsze zdjęcie} one {Jedno zdjęcie w talii} few {# zdjęcia w talii} many {# zdjęć w talii} other {# zdjęcia w talii}}",
+    "draw": "Wylosuj wspomnienie",
+    "ask": "Niech karta poprosi o zdjęcie",
+    "deck": "Twoja talia",
+    "turn": "Dotknij, żeby odwrócić",
+    "free": "Karty, które czekają",
+    "freeX": "Dotknij tej, która przypomina Ci osobę, miejsce albo dzień.",
+    "hint": "Poszukaj zdjęcia, w którym jest coś z tych słów: {w}.",
+    "line": "Jedno zdanie do tego zdjęcia",
+    "linePh": "Kto na nim jest, co było potem…",
+    "day": "Kiedy to było",
+    "save": "Zachowaj w talii",
+    "saving": "Zapisuję…",
+    "remove": "Usuń zdjęcie",
+    "sure": "Na pewno? Dotknij jeszcze raz",
+    "bad": "Nie udało się zapisać. Spróbuj jeszcze raz albo wybierz mniejsze zdjęcie.",
+    "edit": "Zmień",
+    "close": "Zamknij",
+    "page": "Strona tej karty",
+    "yours": "Twoje zdjęcie do tej karty",
+    "onCard": "Masz zdjęcie, które mówi to samo co ta karta? Dołącz je do swojej talii wspomnień.",
+    "openIt": "Otwórz w talii",
+    "addIt": "Dodaj zdjęcie",
+    "whyT": "Kto to widzi",
+    "why1": "Tylko Ty. Zdjęcia leżą w prywatnym miejscu Twojego konta, nikt z zespołu ich nie ogląda i nie trafiają do żadnego automatu.",
+    "why2": "Każde zdjęcie usuniesz jednym przyciskiem, a wszystkie naraz w Koncie, w Centrum prywatności."
+  },
+  "CardsYear": {
+    "title": "Twoje karty w {y} roku",
+    "which": "Który rok",
+    "wait": "Zbieram karty…",
+    "few": "Tu pojawi się opowieść o kartach z całego roku. Potrzeba ich przynajmniej sześciu: z karty dnia, z rozkładów albo z zeszytu.",
+    "toTarot": "Otwórz tarota",
+    "lead": "{n, plural, one {# karta} few {# karty} many {# kart} other {# karty}} od stycznia do grudnia. Dotknij miesiąca, żeby zobaczyć, co w nim przeważało.",
+    "cards": "{n, plural, one {# karta} few {# karty} many {# kart} other {# karty}}",
+    "times": "{n, plural, one {raz} other {# razy}}",
+    "k": {
+      "major": "Arkana Wielkie",
+      "cups": "Kielichy",
+      "wands": "Buławy",
+      "pentacles": "Denary",
+      "swords": "Miecze"
+    },
+    "monthOf": "{m}: prowadzą {k}.",
+    "monthMix": "{m}: żaden kolor nie przeważył.",
+    "story": "Opowieść roku",
+    "s": {
+      "major": "Wielkie karty jedna po drugiej: czas, w którym działo się coś ważniejszego niż codzienność. Decyzje z tego okresu ważą dłużej niż inne.",
+      "cups": "Karty mówiły o uczuciach: o ludziach, tęsknocie, pogodzeniu się. Jeśli wtedy trudno było myśleć o pracy, to właśnie dlatego.",
+      "wands": "Czas zapału: pomysły, ruch, chęć zaczynania. Sprawdź, które z tych początków wciąż trwają.",
+      "pentacles": "Sprawy konkretne: dom, pieniądze, zdrowie, praca rąk. Wolniej niż inne miesiące, za to z czymś, co można dotknąć.",
+      "swords": "Dużo myśli i rozmów, także tych trudnych. Miecze przecinają, ale po nich lepiej widać, co zostało."
+    },
+    "often": "Karty, które wracały",
+    "people": "Kto kręcił się w pobliżu",
+    "peopleX": "Paziowie, rycerze, królowe i królowie to często ludzie. Pomyśl, kogo Ci przypominają."
+  },
+  "Evening": {
+    "metaTitle": "Strona na wieczór",
+    "metaDescription": "Jutrzejszy Księżyc, jedno pytanie na zamknięcie dnia i jedna rzecz do puszczenia przed snem.",
+    "title": "Strona na wieczór",
+    "lead": "Dwie minuty przed snem: jaki będzie jutrzejszy Księżyc, jedno pytanie i jedna rzecz, której nie trzeba brać do łóżka.",
+    "tomorrow": "Jutro, {d}",
+    "moonIn": "Księżyc w znaku {s}",
+    "then": "Od {h} Księżyc przechodzi do znaku {s} i nastrój dnia się zmienia.",
+    "yoursMoon": "To Twój Księżyc: jutro uczucia będą bliżej niż zwykle, dobre i te trudniejsze.",
+    "yoursVenus": "Jutro Księżyc przechodzi przez znak Twojej Wenus: dobry dzień, żeby włożyć coś ładnego i umówić się z kimś.",
+    "m": {
+      "aries": "Dzień rusza szybko. Połóż wieczorem ubranie i klucze w jednym miejscu, rano nie będzie cierpliwości.",
+      "taurus": "Dzień wolny i cielesny. Zaplanuj dobre śniadanie i jedną rzecz, której nie trzeba przyspieszać.",
+      "gemini": "Dużo słów, wiadomości i drobnych spraw. Zapisz dziś trzy najważniejsze, bo jutro będzie ich trzydzieści.",
+      "cancer": "Dzień do domu i do bliskich. Jeśli możesz, nie umawiaj trudnych rozmów na wieczór.",
+      "leo": "Jutro warto dać się zobaczyć. Wybierz teraz ubranie, w którym lubisz siebie.",
+      "virgo": "Dzień porządku i szczegółów. Dobra chwila na zaległe sprawy, zła na ocenianie siebie.",
+      "libra": "Łatwiej o zgodę niż o decyzję. Jeśli masz coś rozstrzygnąć, ustal dziś, co jest dla Ciebie najważniejsze.",
+      "scorpio": "Rozmowy pójdą w głąb. Nie sprawdzaj cudzych słów po trzy razy, zapytaj wprost.",
+      "sagittarius": "Potrzeba przestrzeni: spacer, plan podróży, nowy temat. Zostaw w kalendarzu godzinę bez nazwy.",
+      "capricorn": "Dzień do zrobienia tego, co odkładasz. Zacznij od najtrudniejszego i skończ wcześniej.",
+      "aquarius": "Nieoczekiwane wiadomości i świeże pomysły. Nie trzymaj się planu za wszelką cenę.",
+      "pisces": "Dzień miękki i senny. Muzyka, woda, cisza. Ważne rzeczy zapisuj, bo łatwo się rozpłyną."
+    },
+    "p": {
+      "new": {
+        "n": "Nów",
+        "x": "Puść oczekiwanie, że już dziś ma być widać efekt. Ziarno jest w ziemi."
+      },
+      "waxC": {
+        "n": "Przybywający sierp",
+        "x": "Puść cudze zdanie o tym, co dopiero zaczynasz."
+      },
+      "firstQ": {
+        "n": "Pierwsza kwadra",
+        "x": "Puść wątpliwość, którą masz od trzech dni. Jutro zrób krok i sprawdź."
+      },
+      "waxG": {
+        "n": "Księżyc przybywający",
+        "x": "Puść jedną poprawkę. To, co robisz, jest już wystarczająco dobre."
+      },
+      "full": {
+        "n": "Pełnia",
+        "x": "Puść rozmowę, którą prowadzisz w głowie. Przy pełni wszystko brzmi głośniej, niż jest."
+      },
+      "wanG": {
+        "n": "Księżyc ubywający",
+        "x": "Puść to, co już zostało powiedziane i czego nie da się cofnąć."
+      },
+      "lastQ": {
+        "n": "Ostatnia kwadra",
+        "x": "Puść jedną rzecz z listy. Skreśl ją, zamiast przenosić na jutro."
+      },
+      "wanC": {
+        "n": "Ubywający sierp",
+        "x": "Puść dzisiejszy dzień w całości. Został tylko sen."
+      }
+    },
+    "askT": "Pytanie na zamknięcie dnia",
+    "write": "Jeśli chcesz, odpowiedz jednym zdaniem",
+    "keep": "Zachowaj",
+    "kept": "Zachowane. Dobrej nocy.",
+    "bad": "Nie udało się zapisać. Spróbuj jeszcze raz.",
+    "letT": "Co zostawić za drzwiami sypialni",
+    "doT": "Mały gest",
+    "past": "Twoje wieczory",
+    "older": "Pokaż wcześniejsze ({n})",
+    "q": {
+      "0": "Co dziś było łatwiejsze, niż się zapowiadało?",
+      "1": "Kto dziś zrobił coś dobrego i czy ta osoba o tym wie?",
+      "2": "Co dziś szczerze Cię rozbawiło?",
+      "3": "Co powiedziało dziś ciało, a głowa nie posłuchała?",
+      "4": "Które zdanie z dzisiaj warto zapamiętać?",
+      "5": "Na co dziś patrzyło się z przyjemnością?",
+      "6": "Co chcesz jutro zrobić jako pierwsze, zanim sięgniesz po telefon?",
+      "7": "Komu należy się odpowiedź, którą odkładasz?",
+      "8": "Co dziś było tylko dla Ciebie?",
+      "9": "Za co dziś możesz sobie wybaczyć?",
+      "10": "Jaki zapach miał ten dzień?",
+      "11": "Czego dziś było za dużo?",
+      "12": "Czego dziś zabrakło?",
+      "13": "O czym chcesz śnić?",
+      "14": "Która decyzja może poczekać do rana?",
+      "15": "Z kim chciałoby Ci się jutro wypić kawę?",
+      "16": "Co wydarzyło się dziś po raz pierwszy?",
+      "17": "Które słowo opisuje ten dzień?",
+      "18": "Co było dziś piękne, choć nikt tego nie zauważył?",
+      "19": "Gdzie dziś padło «tak», choć myśl mówiła «nie»?",
+      "20": "Co udało się dokończyć?",
+      "21": "Jaki kolor miał ten dzień i czy chcesz go jutro na sobie?",
+      "22": "Co powiedziałaby Ci dziś osoba, która dobrze Ci życzy?",
+      "23": "Co zostaje z tego dnia, kiedy zgasną światła?"
+    },
+    "d": {
+      "0": "Odłóż telefon do innego pokoju, chociaż na dziś.",
+      "1": "Otwórz okno na trzy minuty i policz światła.",
+      "2": "Umyj twarz powoli, jakby to był masaż.",
+      "3": "Powieś jutrzejsze ubranie na wieszaku, w zasięgu wzroku.",
+      "4": "Napisz komuś jedno dobre zdanie i nie czekaj na odpowiedź.",
+      "5": "Wypij szklankę ciepłej wody, stojąc przy oknie.",
+      "6": "Zgaś górne światło i zostaw jedną małą lampę."
+    }
+  },
+  "Unclear": {
+    "open": "Coś jest niejasne? Pokaż nam to miejsce",
+    "pill": "Nie rozumiem tego",
+    "tap": "Dotknij fragmentu, którego nie rozumiesz.",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "title": "Ten fragment jest niejasny?",
+    "why": "Co dokładnie? Możesz to pominąć.",
+    "send": "Wyślij",
+    "bad": "Nie udało się wysłać. Spróbuj jeszcze raz.",
+    "thanks": "Dziękujemy",
+    "thanksX": "Przeczytamy ten fragment jeszcze raz i napiszemy go prościej."
+  },
+  "MonthNew": {
+    "title": "Trzy nowe rzeczy dla Ciebie",
+    "lead": "Co miesiąc wybieramy trzy nowości według tego, co lubisz otwierać. Jedna z nich prowadzi zawsze w inną stronę.",
+    "show": "Pokaż mi",
+    "seen": "Już otwarte",
+    "none": "W tym miesiącu nie ma jeszcze nowości. Zajrzyj za kilka dni.",
+    "next": "Pierwszego dnia następnego miesiąca pojawią się trzy kolejne.",
+    "all": "Wszystkie trzy już znasz. Kolejne pojawią się pierwszego dnia miesiąca.",
+    "list": "Wszystkie nowości"
+  },
+  "MendVenus": {
+    "metaTitle": "Piękna naprawa według Wenus: sashiko, cery i hafty",
+    "metaDescription": "Sześć sposobów, żeby naprawa stała się ozdobą ubrania, i ten dla Twojej Wenus.",
+    "title": "Piękna naprawa",
+    "lead": "Dziury nie trzeba chować. Dobra nić, dwa wieczory i ubranie jest bardziej Twoje niż w dniu zakupu.",
+    "ring": "Wybierz znak Wenus",
+    "for": "Tak naprawia Wenus w znaku {sign}",
+    "all": "Sześć sposobów",
+    "hurtT": "Co się zepsuło?",
+    "w": {
+      "sashiko": {
+        "n": "Sashiko",
+        "x": "Japoński prosty ścieg, równy jak deszcz. Podłóż kawałek bawełny, narysuj kredą siatkę i szyj z góry na dół, zostawiając na lewej stronie małą pętelkę przy każdym zakręcie.",
+        "need": "Na dżins, bawełnę i płótno. Gruba nić bawełniana, długa igła."
+      },
+      "darn": {
+        "n": "Tkana cera",
+        "x": "Najpierw nitki w jedną stronę, potem w poprzek, raz nad, raz pod. Powstaje mały kawałek tkaniny dokładnie tam, gdzie go brakowało. Nie ściągaj: dzianina musi oddychać.",
+        "need": "Na swetry i skarpety. Wełna tej samej grubości, grzybek do cerowania albo łyżka."
+      },
+      "flower": {
+        "n": "Haftowany kwiat",
+        "x": "Mała plama lub dziurka znika pod płatkami. Haftuj kilka kwiatów różnej wielkości, nie jeden: wtedy wyglądają na zamysł, a nie na zakrycie.",
+        "need": "Na len, bawełnę i wełnę. Mulina, tamborek, dwie nitki na raz."
+      },
+      "patch": {
+        "n": "Widoczna łata",
+        "x": "Łata nie udaje, że jej nie ma. Zaokrąglij rogi, podwiń brzeg na pół centymetra i przyszyj kontrastową nicią. Druga łata z tej samej tkaniny w innym miejscu zamyka historię.",
+        "need": "Na łokcie, kolana i torby. Tkanina o podobnej wadze."
+      },
+      "beads": {
+        "n": "Koraliki i cekiny",
+        "x": "Rozsyp je wokół uszkodzenia, gęściej pośrodku i rzadziej na brzegu, jak krople. Każdy koralik przyszyj dwa razy i zawiąż nitkę co pięć.",
+        "need": "Na wieczorowe suknie, aksamit i swetry. Cienka mocna nić i igła do koralików."
+      },
+      "gold": {
+        "n": "Złoty szew",
+        "x": "Pomysł przychodzi z japońskiej ceramiki, którą skleja się złotem. Zszyj rozdarcie od spodu, a z wierzchu poprowadź po nim złotą nić ściegiem sznureczkowym. Linia pęknięcia staje się rysunkiem.",
+        "need": "Na jedwab, podszewki i cienką wełnę. Metalizowana nić, krótkie odcinki."
+      }
+    },
+    "h": {
+      "hole": {
+        "t": "Dziurka po molu",
+        "x": "Najpierw wypierz albo zamroź ubranie na trzy dni, żeby nie wróciły. Potem cera, dopóki dziurka jest mniejsza od grochu."
+      },
+      "elbow": {
+        "t": "Przetarty łokieć",
+        "x": "Nie czekaj na dziurę. Gdy pod światło widać siatkę, wzmocnij materiał od spodu i przyszyj łatę na oba łokcie."
+      },
+      "seam": {
+        "t": "Puszczony szew",
+        "x": "Najłatwiejsza naprawa ze wszystkich. Zacznij dwa centymetry przed miejscem, w którym szew puścił, i skończ dwa centymetry za nim, ściegiem za igłą."
+      },
+      "stain": {
+        "t": "Plama, która nie zeszła",
+        "x": "Jeśli trzy prania nie pomogły, przestań trzeć: niszczysz tkaninę. Kwiat, koraliki albo naszyta kieszeń zakryją ją na zawsze."
+      },
+      "button": {
+        "t": "Brakujący guzik",
+        "x": "Nie szukaj identycznego. Wymień wszystkie na ładniejsze albo wszyj jeden inny u góry, jakby tak miało być od początku."
+      }
+    },
+    "s": {
+      "aries": "Szybko i na czerwono. Ten znak nie ma cierpliwości do ukrywania: proste ściegi widać z drugiej strony ulicy.",
+      "taurus": "Miękka nić, która jest przyjemna pod palcami. Haft powstaje wolno, przy herbacie.",
+      "gemini": "Każda łata z innej koszuli. Lubisz, gdy ubranie ma kilka wersji tej samej historii.",
+      "cancer": "Cera, jakiej uczyły babcie, w srebrnej nici. To naprawa rzeczy, której nie chcesz oddać nikomu.",
+      "leo": "Skoro ma być widać, niech błyszczy. Złota linia na plecach żakietu robi większe wrażenie niż nowy żakiet.",
+      "virgo": "Równa jak pod linijkę, w kolorze prawie takim samym. Tylko z bliska widać, ile w niej pracy, i o to chodzi.",
+      "libra": "Drobne kwiaty ustawione tak, żeby jedna strona odpowiadała drugiej. Naprawa ma być ładna, zanim będzie praktyczna.",
+      "scorpio": "Ciemne koraliki, które widać dopiero w ruchu. Rana na tkaninie zamienia się w tajemnicę.",
+      "sagittarius": "Łata z każdej podróży: kawałek chusty, targowej tkaniny, starej koszuli. Kurtka staje się mapą.",
+      "capricorn": "Kremowa nić na granacie, siatka co do milimetra. Robisz ją raz i trzyma dwadzieścia lat.",
+      "aquarius": "Cekiny na szarym swetrze, turkus tam, gdzie nikt by go nie położył. Uszkodzenie było tylko pretekstem.",
+      "pisces": "Nić, która płynie za rozdarciem jak rzeka. Nie prostuj jej: najładniejsza jest tam, gdzie skręca."
+    }
   }
 }

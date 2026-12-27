@@ -17,7 +17,7 @@ export async function readAsked(db: SupabaseClient, days = 180): Promise<Asked[]
   const [miss, piece, page, msg, letter] = await Promise.all([
     db.from("site_stats").select("key, n, day").eq("kind", "miss").gte("day", from.slice(0, 10)).limit(3000),
     db.from("piece_questions").select("id, question, locale, created_at").gte("created_at", from).order("created_at", { ascending: false }).limit(200),
-    db.from("page_feedback").select("id, question, locale, created_at").not("question", "is", null).gte("created_at", from).order("created_at", { ascending: false }).limit(200),
+    db.from("page_feedback").select("id, question, locale, created_at").not("question", "is", null).is("passage" as never, null).gte("created_at", from).order("created_at", { ascending: false }).limit(200),
     db.from("contact_messages").select("id, body, locale, created_at").gte("created_at", from).order("created_at", { ascending: false }).limit(200),
     db.from("reader_letters").select("id, body, locale, created_at").gte("created_at", from).order("created_at", { ascending: false }).limit(100),
   ]);

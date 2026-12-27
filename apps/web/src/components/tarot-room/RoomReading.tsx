@@ -11,9 +11,10 @@ import { useFeature } from "@/components/ui/SiteUi";
 import { cardHits } from "@/lib/card-hits";
 import { cn } from "@/lib/cn";
 import type { DeepOuts } from "@/lib/tarot-log";
-import type { Room, Spread } from "@/lib/spreads";
+import { type Room, type Spread, type Topic, TOPICS } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
 import type { RoomCfg } from "@/lib/tarot-rooms";
+import { track } from "@/lib/track";
 import { type Drawn, type Reading, ROOM_BTN, ROOM_GHOST } from "./kit";
 import { CardBack } from "@/components/matrix/CardBack";
 import { GrowNext, MoonNote } from "./RoomExtras";
@@ -27,8 +28,8 @@ const H = "font-display text-[clamp(1.8rem,4.4vw,2.7rem)] leading-[1.05] text-ba
 const P = "text-[17.5px] leading-[1.7] text-[#F3E9DD]/90";
 
 /** The finished reading: the table stays beside the text, and the card being read lights up. */
-export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below, outs, deck, deckSlug, at: made, note, home, canClear, onClear, under, onUnder, asks, onAsk }: { /** One more card (N88): explain the i-th, turn the last of the deck, open a new place. */ canClear: (i: number) => boolean; onClear: (i: number) => void; under: boolean; onUnder: () => void; asks?: string[]; onAsk: (k: string) => void; room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode; /** The paid readings already written for these cards: they go into the PDF. */ outs?: DeepOuts; deck?: string; /** Whose signs are read in the last layer. */ deckSlug?: string; /** A reading opened from the account: when it was made, what she wrote under it. */ at?: string; note?: string; /** «Kept in your account». */ home?: React.ReactNode }) {
-  const dl = useDelicate(q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", rank = useFeature("cardRanking"), count = (k: "saved" | "piece") => { if (rank) cardHits(k, room, drawn.map((c) => c.n)); }, refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(r.wearFirst), signsOn = useFeature("cardSymbols"), [lay, setLay] = useLayers(cfg.layers, !!made), n = r.cards.length;
+export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, contain, app, signs, onAgain, onSame, below, outs, deck, deckSlug, at: made, note, home, canClear, onClear, under, onUnder, asks, onAsk, onTopic }: { /** Reads the same cards again for another part of life (G43). */ onTopic?: (t: Topic) => void; /** One more card (N88): explain the i-th, turn the last of the deck, open a new place. */ canClear: (i: number) => boolean; onClear: (i: number) => void; under: boolean; onUnder: () => void; asks?: string[]; onAsk: (k: string) => void; room: Room; r: Reading; spread: Spread; drawn: Drawn[]; q: string; cfg: RoomCfg; back?: string | null; ratio: number; contain: boolean; app?: boolean; signs: Record<string, string>; onAgain: () => void; onSame: () => void; below?: React.ReactNode; /** The paid readings already written for these cards: they go into the PDF. */ outs?: DeepOuts; deck?: string; /** Whose signs are read in the last layer. */ deckSlug?: string; /** A reading opened from the account: when it was made, what she wrote under it. */ at?: string; note?: string; /** «Kept in your account». */ home?: React.ReactNode }) {
+  const dl = useDelicate(q), t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), couture = room === "couture", rank = useFeature("cardRanking"), other = useFeature("otherQuestion"), count = (k: "saved" | "piece") => { if (rank) cardHits(k, room, drawn.map((c) => c.n)); }, refs = useRef<(HTMLElement | null)[]>([]), [at, setAt] = useState<number | null>(null), [bridge, setBridge] = useState(r.wearFirst), signsOn = useFeature("cardSymbols"), [lay, setLay] = useLayers(cfg.layers, !!made), n = r.cards.length;
   useEffect(() => {
     const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i)); }, { rootMargin: "-35% 0px -50% 0px" });
     refs.current.forEach((e) => e && io.observe(e));
@@ -193,6 +194,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
       {lay === 0 && whole}
       {see(3) && !r.wearFirst && style}
       {see(2) && below}
+      {onTopic && !couture && other && <OtherQuestion at={r.topic} onPick={onTopic} />}
       {home}
       <KeepReading onKept={() => count("saved")} dark kind={`room.${spread.id}`} question={q || undefined} cards={drawn.map((c) => (c.rev ? { n: c.n, rev: true } : { n: c.n }))} pos={r.cards.map((c) => c.pos)} className="mt-14" />
       <div className="mt-12 flex flex-wrap gap-3">
@@ -209,4 +211,20 @@ function Shop({ sign, signs, app, hit }: { sign: string | null; signs: Record<st
   const t = useTranslations("TarotRoom");
   if (!sign) return null;
   return <Link href={`/shop?venus=${sign}`} onClick={hit} target={app ? "_blank" : undefined} className="mt-7 inline-flex min-h-12 items-center gap-2.5 text-[17px] underline decoration-[#C9A46A] underline-offset-[7px] hover:text-[#F0D9A4]">{t("shop", { sign: signs[sign] ?? sign })}<Icon name="arrow" className="h-4 w-4" /></Link>;
+}
+
+/** G43 (switch «otherQuestion»): the cards stay, the question turns: the same spread read for love, work, money or oneself. */
+function OtherQuestion({ at, onPick }: { at: Topic; onPick: (t: Topic) => void }) {
+  const t = useTranslations("TarotRoom"), [busy, setBusy] = useState<Topic | null>(null), was = useRef(at);
+  useEffect(() => { setBusy(null); }, [at]);
+  return (
+    <section aria-labelledby="other-q" className="mt-16 border-t border-white/15 pt-9">
+      <h3 id="other-q" className="font-display text-[clamp(1.6rem,4vw,2.3rem)] leading-tight">{t("other.title")}</h3>
+      <p className="mt-2 max-w-2xl text-[16.5px] leading-relaxed text-white/75">{t("other.text")}</p>
+      <div role="group" aria-labelledby="other-q" className="mt-5 flex flex-wrap gap-2.5">{TOPICS.map((k) => (
+        <button key={k} type="button" aria-pressed={at === k} disabled={!!busy} onClick={() => { if (k === at) return; setBusy(k); track("room.other"); onPick(k); window.setTimeout(() => setBusy(null), 6000); }}
+          className={cn("min-h-12 rounded-full border px-5 text-[16.5px] transition-colors disabled:opacity-70", at === k ? "border-[#C9A46A] bg-[#C9A46A]/20 text-[#F6E3B8]" : "border-white/25 hover:border-white/60", busy === k && "animate-pulse")}>{t(`topics.${k}`)}</button>))}</div>
+      {at !== was.current && <p role="status" className="mt-4 text-[16px] text-[#E3C98F]">{t("other.now", { t: t(`topics.${at}`) })}</p>}
+    </section>
+  );
 }

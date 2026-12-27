@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useState } from "react";
 import { lineOf } from "@/components/mine/kit";
 import { SiteLink } from "@/components/hovapp/SiteLink";
+import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
 import { CARE_CLOTH, FABRICS, type Fabric } from "@/lib/fabrics";
 import { LOOK, neverFor, outlookFor, type Stain, STAINS, type StepId, stepsFor } from "@/lib/stains";
@@ -31,6 +32,7 @@ function Mark({ stain, left }: { stain: Stain; left: number }) {
 }
 
 export function StainAid({ app }: { app?: boolean }) {
+  const repairs = useFeature("repairPlaces");
   const t = useTranslations("Stains"), tf = useTranslations("Extras.care"), line = lineOf(app);
   const [stain, setStain] = useState<Stain>("wine"), [fabric, setFabric] = useState<Fabric>("denim"), [dry, setDry] = useState(false), [done, setDone] = useState<StepId[]>([]);
   useEffect(() => { const q = new URLSearchParams(location.search), s = STAINS.find((x) => x === q.get("stain")), f = FABRICS.find((x) => x === q.get("fabric")); if (s) setStain(s); if (f) setFabric(f); if (q.get("dry")) setDry(true); }, []);
@@ -73,7 +75,7 @@ export function StainAid({ app }: { app?: boolean }) {
           <h3 className="mt-11 font-display text-[clamp(1.6rem,4.4vw,2.1rem)] leading-tight">{t("neverTitle")}</h3>
           <ul className="mt-4 space-y-3">{never.map((x) => <li key={x} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 text-[17px] leading-relaxed"><svg aria-hidden viewBox="0 0 24 24" className="mt-1.5 h-5 w-5 text-[#B4495B]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg><span>{t(`never.${x}`)}</span></li>)}</ul>
           <p className={cn("mt-10 border-t pt-6 text-[16px] leading-relaxed opacity-80", line)}>{t("test")}</p>
-          <p className="mt-4 flex flex-wrap gap-x-7 gap-y-1">{([["/journal/vintage", "near"], [app ? "" : `/care#${fabric}`, "guide"]] as const).filter(([h]) => h).map(([h, k]) => (h === "/journal/vintage" && app ? <SiteLink key={k} href="/hovapp/vintage" className="inline-flex min-h-11 items-center text-[16px] underline decoration-[#C9A46A] underline-offset-[6px]">{t(k)}</SiteLink> : <SiteLink key={k} href={h} className="inline-flex min-h-11 items-center text-[16px] underline decoration-[#C9A46A] underline-offset-[6px]">{t(k)}</SiteLink>))}</p>
+          <p className="mt-4 flex flex-wrap gap-x-7 gap-y-1">{([["/journal/vintage", "near"], [app ? "" : `/care#${fabric}`, "guide"]] as const).filter(([h, k]) => h && (k !== "near" || repairs)).map(([h, k]) => (h === "/journal/vintage" && app ? <SiteLink key={k} href="/hovapp/vintage" className="inline-flex min-h-11 items-center text-[16px] underline decoration-[#C9A46A] underline-offset-[6px]">{t(k)}</SiteLink> : <SiteLink key={k} href={h} className="inline-flex min-h-11 items-center text-[16px] underline decoration-[#C9A46A] underline-offset-[6px]">{t(k)}</SiteLink>))}</p>
         </div>
       </div>
     </div>

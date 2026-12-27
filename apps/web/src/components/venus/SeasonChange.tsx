@@ -10,6 +10,7 @@ import { Icon } from "@/components/icons/Icon";
 import { Kept, Opening } from "@/components/mine/kit";
 import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
+import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
 import type { ClosetKind } from "@/lib/closet";
 import { garmentOf, maskOf } from "@/lib/garments";
@@ -25,7 +26,7 @@ const Shape = ({ k, ink, className }: { k: Kind; ink: string; className?: string
 
 /** `tradeIn`, `stain`: those pages are open. */
 export function SeasonChange({ signs, tradeIn, stain, app }: { signs: Record<Sign, string>; tradeIn?: boolean; stain?: boolean; app?: boolean }) {
-  const t = useTranslations("SeasonChange"), tk = useTranslations("Closet.kinds"), tm = useTranslations("Mine"), fmt = useFormatter(), id = useId(), { items, put, drop, where, signed } = useItems<Piece>("changeover"), line = lineOf(app), verdictBox = useRef<HTMLDivElement>(null);
+  const t = useTranslations("SeasonChange"), mend = useFeature("mendAdvice"), tk = useTranslations("Closet.kinds"), tm = useTranslations("Mine"), fmt = useFormatter(), id = useId(), { items, put, drop, where, signed } = useItems<Piece>("changeover"), line = lineOf(app), verdictBox = useRef<HTMLDivElement>(null);
   const [s, setS] = useState<Season | null>(null), [moon, setMoon] = useState<{ from: Date; to: Date; now: boolean } | null>(null), [path, setPath] = useState<Stay[]>([]), [k, setK] = useState<Kind | null>(null), [n, setN] = useState(""), [a, setA] = useState<Partial<Record<(typeof Q)[number], boolean>>>({}), [bad, setBad] = useState<"" | "pickKind" | "answer" | "failed">(""), [done, setDone] = useState<{ v: Verdict; k: Kind; n: string } | null>(null);
   useEffect(() => {
     const now = new Date(), q = seasonOf(now); setS(q);
@@ -57,7 +58,7 @@ export function SeasonChange({ signs, tradeIn, stain, app }: { signs: Record<Sig
           {done ? (
             <div ref={verdictBox} tabIndex={-1} className="mt-6 grid gap-6 outline-none sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-center">
               <Shape k={done.k} ink={INK[done.v]} className="h-32 w-32 sm:h-36 sm:w-36" />
-              <div><p className="text-[16.5px] text-white/75 first-letter:uppercase">{nm(done)}</p><p className="font-display text-[clamp(2.2rem,7vw,3.6rem)] leading-none">{t(`v.${done.v}.n`)}</p><p className="mt-4 max-w-xl text-[17.5px] leading-relaxed text-white/85">{done.v === "house" && !tradeIn ? t("v.house.off") : t(`v.${done.v}.d`, { date: by ? day(by) : "" })}</p>
+              <div><p className="text-[16.5px] text-white/75 first-letter:uppercase">{nm(done)}</p><p className="font-display text-[clamp(2.2rem,7vw,3.6rem)] leading-none">{done.v === "mend" && !mend ? t("v.mend.offN") : t(`v.${done.v}.n`)}</p><p className="mt-4 max-w-xl text-[17.5px] leading-relaxed text-white/85">{done.v === "mend" && !mend ? t("v.mend.offD") : done.v === "house" && !tradeIn ? t("v.house.off") : t(`v.${done.v}.d`, { date: by ? day(by) : "" })}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"><button type="button" onClick={next} className={GOLD_BTN}>{t("next")}</button>{done.v === "house" && tradeIn && <Link href="/trade-in" className="min-h-11 content-center text-[16.5px] text-[#E8CB8F] underline underline-offset-[6px]">{t("toHouse")}</Link>}{done.v === "mend" && <Link href="/care" className="min-h-11 content-center text-[16.5px] text-[#E8CB8F] underline underline-offset-[6px]">{t("toMend")}</Link>}</div></div>
             </div>
           ) : (
@@ -78,8 +79,8 @@ export function SeasonChange({ signs, tradeIn, stain, app }: { signs: Record<Sig
         <div aria-hidden="true" className="mt-9 h-2 rounded-full bg-linear-to-r from-[#8d6430] via-[#E8CB8F] to-[#8d6430]" />
         {mine.length === 0 ? <p className="mt-6 max-w-xl text-[17px] leading-relaxed opacity-85">{t("empty")}</p> : <div className="grid gap-x-10 sm:grid-cols-2 lg:flex lg:gap-x-8">{VERDICTS.map((v) => { const l = mine.filter((x) => x.data.v === v); return l.length ? (
           <div key={v} className="flex min-w-0 flex-col pt-1 max-sm:mt-6 lg:max-w-60 lg:flex-1"><ul>{l.map((x) => <li key={x.ref} className="group relative flex items-center gap-4 border-l-2 border-[#C9A46A]/40 py-3 pl-4 lg:flex-col lg:items-start lg:gap-1 lg:border-l-0 lg:pl-0"><Shape k={x.data.k} ink={INK[v]} className="h-16 w-16 shrink-0 lg:-mt-1 lg:h-24 lg:w-24" /><span className="min-w-0 flex-1 text-[16px] leading-snug break-words first-letter:uppercase lg:flex-none">{nm(x.data)}</span><button type="button" onClick={() => void drop(x.ref)} aria-label={`${t("remove")}: ${nm(x.data)}`} className="grid h-11 w-11 shrink-0 place-items-center opacity-55 hover:opacity-100 lg:absolute lg:top-2 lg:left-24"><Icon name="trash" className="h-4.5 w-4.5" /></button></li>)}</ul>
-            <div className={cn("order-first pb-2 lg:order-none lg:mt-2 lg:border-t lg:pt-3 lg:pb-0", line)}><h3 className="font-display text-2xl leading-tight"><i aria-hidden="true" className="mr-2.5 inline-block h-3 w-3 rounded-full align-middle" style={{ background: INK[v] }} />{t(`v.${v}.n`)}</h3>
-            {v === "house" && tradeIn && <Link href="/trade-in" className="mt-1 inline-block min-h-11 content-center text-[15.5px] underline underline-offset-[5px] hover:text-gold">{t("toHouse")}</Link>}{v === "mend" && <Link href={stain ? "/care/stains" : "/care"} className="mt-1 inline-block min-h-11 content-center text-[15.5px] underline underline-offset-[5px] hover:text-gold">{t(stain ? "toStain" : "toMend")}</Link>}</div></div>) : null; })}</div>}
+            <div className={cn("order-first pb-2 lg:order-none lg:mt-2 lg:border-t lg:pt-3 lg:pb-0", line)}><h3 className="font-display text-2xl leading-tight"><i aria-hidden="true" className="mr-2.5 inline-block h-3 w-3 rounded-full align-middle" style={{ background: INK[v] }} />{v === "mend" && !mend ? t("v.mend.offN") : t(`v.${v}.n`)}</h3>
+            {v === "house" && tradeIn && <Link href="/trade-in" className="mt-1 inline-block min-h-11 content-center text-[15.5px] underline underline-offset-[5px] hover:text-gold">{t("toHouse")}</Link>}{v === "mend" && mend && <Link href={stain ? "/care/stains" : "/care"} className="mt-1 inline-block min-h-11 content-center text-[15.5px] underline underline-offset-[5px] hover:text-gold">{t(stain ? "toStain" : "toMend")}</Link>}</div></div>) : null; })}</div>}
       </section>}
       {before.length > 0 && <section className={cn("rounded-[22px] border p-6 sm:p-9", line)}><h2 className="font-display text-[clamp(1.8rem,4.6vw,2.6rem)] leading-tight">{t("beforeT")}</h2><p className="mt-3 max-w-2xl text-[17.5px] leading-relaxed">{t("before", { list: fmt.list(before.map((x) => nm(x.data))) })}</p></section>}
       {s && <>

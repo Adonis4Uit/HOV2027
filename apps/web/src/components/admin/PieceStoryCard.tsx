@@ -3,6 +3,7 @@ import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import type { ProductInput } from "@/lib/actions/admin";
+import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
 import type { PieceI18n } from "@/lib/piece-i18n";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -38,6 +39,7 @@ type Set = <K extends keyof ProductInput>(k: K, v: ProductInput[K]) => void;
 
 /** Story of one piece (provenance, timeline, restorations, before/after) and its 30-second voice note. */
 export function PieceStoryCard({ p, set }: { p: ProductInput; set: Set }) {
+  const repairs = useFeature("pieceRepairs");
   const loc = useLocale();
   const T = L[(loc in L ? loc : "en") as keyof typeof L];
   const s = p.story ?? {};
@@ -120,6 +122,7 @@ export function PieceStoryCard({ p, set }: { p: ProductInput; set: Set }) {
         )}
       </div>
 
+      {repairs && <>
       <label className="mt-5 block">
         <span className="text-xs font-medium">{T.rest}</span>
         <textarea value={s.restorations ?? ""} onChange={(e) => put({ restorations: e.target.value })} placeholder={T.restPh} rows={3} maxLength={2000} className={textareaClass} />
@@ -133,6 +136,7 @@ export function PieceStoryCard({ p, set }: { p: ProductInput; set: Set }) {
           </div>
         ))}
       </div>
+      </>}
 
       <div className="mt-6 rounded-2xl border border-black/10 p-4 dark:border-white/10">
         <p className="text-xs font-medium">{T.voice}</p>

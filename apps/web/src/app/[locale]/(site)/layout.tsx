@@ -1,6 +1,7 @@
 import { AwayNote } from "@/components/ui/AwayNote";
 import { SignsHost } from "@/components/tarot/CardSigns";
 import { HoldMenu } from "@/components/layout/HoldMenu";
+import { Unclear } from "@/components/ui/Unclear";
 import { PageNote } from "@/components/mine/PageNote";
 import { UsefulBox } from "@/components/layout/UsefulBox";
 import { HandMode } from "@/components/layout/HandMode";
@@ -146,6 +147,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <TestNotices cfg={settings.legal} locale={locale} closeLabel={td("close")} />
       <main data-shop={settings.shopEnabled ? "on" : "off"} data-enter={fx.enter} data-scrollfx={fx.scroll}>{children}</main>
       <PageNote />
+      {settings.features.unclear !== false && <Unclear />}
       {settings.features.usefulBox !== false && <UsefulBox />}
       <SiteFooter shopEnabled={settings.shopEnabled} contact={settings.contact} paymentMethods={settings.paymentMethods} columns={settings.footer} locale={locale} sections={settings.sections} legal={settings.legal} />
       <BagDrawer />

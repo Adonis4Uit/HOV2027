@@ -1366,3 +1366,19 @@ html[data-knows] [data-sign-wait] > * { visibility: hidden; }
 @keyframes hov-door-lit { 0%, 100% { box-shadow: 0 0 0 0 rgba(240, 217, 164, .55), 0 10px 30px -8px rgba(240, 217, 164, .3); } 50% { box-shadow: 0 0 0 7px rgba(240, 217, 164, 0), 0 10px 34px -4px rgba(240, 217, 164, .55); } }
 .hov-door-lit { animation: hov-door-lit 2.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .hov-door-lit { animation: none; } }
+
+/* G49: pointing at the passage that is not clear. */
+[data-picktext] main { cursor: help; }
+[data-picktext] [data-hot] { outline: 2px solid #C9A46A; outline-offset: 6px; border-radius: 6px; }
+
+/* G44: the drawing under a spread draws itself, then its small lights come on. */
+.hov-figure { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hov-figure 2.4s cubic-bezier(.4,.1,.2,1) forwards; }
+.hov-figure-dot { opacity: 0; animation: hov-figure-dot 1.2s ease-out forwards; }
+@keyframes hov-figure { to { stroke-dashoffset: 0; } }
+@keyframes hov-figure-dot { to { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .hov-figure { animation: none; stroke-dashoffset: 0; } .hov-figure-dot { animation: none; opacity: .9; } }
+
+/* G46: the columns of the year rise from the line. */
+.hov-col { animation: hov-col .8s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes hov-col { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .hov-col { animation: none; } }

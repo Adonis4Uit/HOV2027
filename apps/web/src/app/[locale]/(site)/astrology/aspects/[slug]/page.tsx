@@ -1,3 +1,4 @@
+import { Sense } from "@/components/ui/Sense";
 import { pageMeta } from "@/lib/page-meta";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -49,7 +50,7 @@ export default async function AspectPage({ params }: P) {
           <p className="mt-4 font-display text-[clamp(1.45rem,2.6vw,2rem)] leading-snug">{t(`p.${x.key}.${toneOf(x.kind)}` as "p.venusMars.m")}</p>
           {x.kind !== "conjunction" && <p className="mt-5 text-[17px] leading-relaxed text-muted">{t(`p.${x.key}.m` as "p.venusMars.m")}</p>}
           <h2 className="mt-10 font-display text-3xl leading-tight">{t("wear")}</h2>
-          <p className="mt-3 text-[17px] leading-relaxed">{t(`p.${x.key}.w` as "p.venusMars.w")}</p>
+          <p className="mt-3 text-[17px] leading-relaxed"><Sense>{t(`p.${x.key}.w` as "p.venusMars.w")}</Sense></p>
           <h2 className="mt-10 font-display text-3xl leading-tight">{t("same")}</h2>
           {kinds.length < 5 && <p className="mt-3 text-[15px] leading-relaxed text-muted">{t("only")}</p>}
           <p className="mt-4 flex flex-wrap gap-2">{kinds.filter((y) => y !== x.kind).map((y) => <Link key={y} href={`/astrology/aspects/${aspectSlug(x.key, y)}`} className="inline-flex min-h-11 items-center rounded-full border border-hairline px-4 text-[15px] hover:border-gold hover:text-gold">{t(`a.${y}.name`)} {DEG[y]}°</Link>)}<Link href="/astrology/aspects" className="inline-flex min-h-11 items-center px-2 text-[15px] underline underline-offset-4">{t("all")}</Link></p>

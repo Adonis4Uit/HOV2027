@@ -1,3 +1,4 @@
+import { Sense } from "@/components/ui/Sense";
 import { pageMeta } from "@/lib/page-meta";
 import { Price } from "@/components/shop/Price";
 import { PageTitle } from "@/components/ui/InnerHead";
@@ -108,7 +109,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <section className={box}>
             <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("meaning")}</p>
-            <p className="mt-4 text-[16px] leading-relaxed">{k("meaning")}</p>
+            <p className="mt-4 text-[16px] leading-relaxed"><Sense>{k("meaning")}</Sense></p>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-hairline pt-5 sm:grid-cols-3">
               <div><dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("day")}</dt><dd className="mt-1">{k("day")}</dd></div>
               <div><dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("metal")}</dt><dd className="mt-1">{k("metal")}</dd></div>
@@ -141,7 +142,7 @@ export default async function PlanetPage({ params }: { params: Promise<{ locale:
           </section>
           <section className={box}>
             <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("retroTitle")}</p>
-            <p className="mt-4 text-[15px] leading-relaxed">{k("retro")}</p>
+            <p className="mt-4 text-[15px] leading-relaxed"><Sense>{k("retro")}</Sense></p>
             {st && (
               <p className="mt-4 rounded-xl bg-gold/10 px-4 py-3 text-sm">
                 {st.retro && st.end ? t("retroNow", { date: day(st.end) }) : st.nextStart && st.nextEnd ? t("retroNext", { start: day(st.nextStart), end: day(st.nextEnd) }) : null}

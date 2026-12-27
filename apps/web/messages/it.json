@@ -6888,7 +6888,7 @@
         },
         "vintage": {
           "t": "Vintage vicino a te",
-          "s": "Negozi, mercati e sartorie in Polonia"
+          "s": "Negozi e mercati in Polonia"
         },
         "paths": {
           "t": "Percorsi di lettura",
@@ -6932,7 +6932,7 @@
         },
         "change": {
           "t": "Il cambio di stagione con Venere",
-          "s": "Che cosa resta, che cosa va rammendato."
+          "s": "Che cosa resta e che cosa va via."
         },
         "styles": {
           "t": "Il dizionario degli stili",
@@ -7229,6 +7229,22 @@
         "mplain": {
           "t": "Un ritratto del carattere, senza magia",
           "s": "La Matrice per chi non ci crede."
+        },
+        "memories": {
+          "t": "Una carta, una fotografia",
+          "s": "Un mazzo di ricordi fatto con le tue foto."
+        },
+        "evening": {
+          "t": "La pagina della sera",
+          "s": "La Luna di domani e una domanda prima di dormire."
+        },
+        "new": {
+          "t": "Tre cose nuove per te",
+          "s": "Le novità del mese, scelte per te."
+        },
+        "mending": {
+          "t": "Il rammendo bello",
+          "s": "Una riparazione che si fa vedere."
         }
       }
     },
@@ -9991,7 +10007,7 @@
       },
       "vintageNear": {
         "n": "Vintage vicino a te",
-        "d": "Negozi, mercati e sartorie in Polonia."
+        "d": "Negozi e mercati in Polonia"
       },
       "paths": {
         "n": "Percorsi di lettura",
@@ -10039,7 +10055,7 @@
       },
       "seasonChange": {
         "n": "Il cambio di stagione con Venere",
-        "d": "Che cosa resta, che cosa va rammendato."
+        "d": "Che cosa resta e che cosa va via."
       },
       "styles": {
         "n": "Il dizionario degli stili",
@@ -10300,6 +10316,18 @@
       "plainPortrait": {
         "n": "Un ritratto del carattere, senza magia",
         "d": "La Matrice per chi non ci crede."
+      },
+      "cardPhotos": {
+        "n": "Una carta, una fotografia",
+        "d": "Un mazzo di ricordi fatto con le tue foto."
+      },
+      "eveningPage": {
+        "n": "La pagina della sera",
+        "d": "La Luna di domani e una domanda prima di dormire."
+      },
+      "mending": {
+        "n": "Il rammendo bello",
+        "d": "Una riparazione che si fa vedere."
       }
     },
     "next": "Continua da qui"
@@ -18150,10 +18178,10 @@
     "report": "Segnala"
   },
   "VintageNear": {
-    "metaTitle": "Vintage in Polonia: negozi, mercati e sartorie",
+    "metaTitle": "Vintage in Polonia: negozi e mercati",
     "title": "Vintage vicino a te",
-    "lead": "Negozi, mercati delle pulci e botteghe che danno ai vestiti una seconda vita. In nove zone della Polonia, con la prossima data di ogni mercato.",
-    "short": "Negozi, mercati e sartorie in Polonia, città per città.",
+    "lead": "Negozi e mercati delle pulci dove i vestiti trovano una seconda vita. In nove zone della Polonia, con la prossima data di ogni mercato.",
+    "short": "Negozi e mercati in Polonia, città per città.",
     "open": "Trova la tua città",
     "locate": "La città più vicina a me",
     "asking": "Cerco…",
@@ -18992,10 +19020,10 @@
     }
   },
   "SeasonChange": {
-    "metaTitle": "Il cambio di stagione con Venere: che cosa tenere, rammendare e dare",
+    "metaTitle": "Il cambio di stagione con Venere: che cosa tenere e che cosa dare",
     "metaDescription": "Quattro volte l'anno: tre domande per ogni capo, i giorni buoni della Luna calante e i consigli per riporre i vestiti.",
     "title": "Il cambio di stagione con Venere",
-    "lead": "Quattro volte l'anno tiri fuori tutto e chiedi a ogni capo se resta. Tre domande l'uno, e alla fine sai che cosa mettere, che cosa rammendare e che cosa lasciar andare.",
+    "lead": "Quattro volte l'anno tiri fuori tutto e chiedi a ogni capo se resta. Tre domande l'uno, e alla fine sai che cosa mettere, che cosa mettere da parte e che cosa lasciar andare.",
     "now": "{season} {year}",
     "until": "Fino al {date}",
     "addT": "Prendi in mano un capo",
@@ -19023,7 +19051,9 @@
       },
       "mend": {
         "n": "Da rammendare",
-        "d": "Vale la pena salvarlo. Scrivi che cosa serve e chiama la sarta questa settimana."
+        "d": "Vale la pena salvarlo. Scrivi che cosa serve e chiama la sarta questa settimana.",
+        "offN": "Per dopo",
+        "offD": "Ci tieni, ma adesso non è in forma. Mettila da parte e decidi al prossimo cambio di stagione."
       },
       "house": {
         "n": "Per qualcun'altra",
@@ -22881,7 +22911,8 @@
       "look": "Il tuo stile",
       "occasion": "Per un'occasione",
       "wardrobe": "Tutto l'armadio",
-      "minor": "Tutti i giorni, solo Arcani Minori"
+      "minor": "Tutti i giorni, solo Arcani Minori",
+      "drawn": "Stese disegnate"
     },
     "n": "{n, plural, one {# carta} other {# carte}}",
     "start": "Al tavolo",
@@ -23215,6 +23246,11 @@
     "wear": {
       "title": "Che cosa mettere oggi",
       "text": "Le tre carte lette per l'armadio: colori, tessuti e una cosa da ogni carta."
+    },
+    "other": {
+      "title": "Le stesse carte, un'altra domanda",
+      "text": "Le carte restano sul tavolo. Scegli un ambito e le rileggiamo.",
+      "now": "Ora leggiamo: {t}."
     }
   },
   "Levels": {
@@ -27297,5 +27333,271 @@
     "ro": "Il ruolo giusto:",
     "pa": "Il ritmo giusto:",
     "coreSame": "In te si vede subito quello che c'è dentro. Non c'è un doppio fondo: dopo cinque minuti la gente ti conosce meglio di quanto credi."
+  },
+  "CardPhotos": {
+    "metaTitle": "Una carta, una fotografia",
+    "metaDescription": "Abbina a una carta dei tarocchi una tua foto. Con il tempo nasce un mazzo di ricordi che vedi solo tu.",
+    "title": "Una carta, una fotografia",
+    "lead": "Scegli una carta e cerca nel telefono la foto che dice la stessa cosa. Una alla volta, nasce il tuo mazzo di ricordi.",
+    "count": "{n, plural, =0 {Il mazzo aspetta la prima foto} one {Una foto nel mazzo} other {# foto nel mazzo}}",
+    "draw": "Pesca un ricordo",
+    "ask": "Lascia che una carta chieda una foto",
+    "deck": "Il tuo mazzo",
+    "turn": "Tocca per girarla",
+    "free": "Le carte che aspettano",
+    "freeX": "Tocca quella che ti ricorda una persona, un luogo o un giorno.",
+    "hint": "Cerca una foto in cui ci sia qualcosa di queste parole: {w}.",
+    "line": "Una frase per questa foto",
+    "linePh": "Chi c'è, che cosa è successo dopo…",
+    "day": "Quando è stata scattata",
+    "save": "Tienila nel mazzo",
+    "saving": "Salvo…",
+    "remove": "Elimina la foto",
+    "sure": "Tocca ancora per confermare",
+    "bad": "Non è stato possibile salvare. Riprova, o scegli una foto più piccola.",
+    "edit": "Modifica",
+    "close": "Chiudi",
+    "page": "La pagina di questa carta",
+    "yours": "La tua foto per questa carta",
+    "onCard": "Hai una foto che dice la stessa cosa di questa carta? Aggiungila al tuo mazzo di ricordi.",
+    "openIt": "Aprila nel mazzo",
+    "addIt": "Aggiungi una foto",
+    "whyT": "Chi le vede",
+    "why1": "Solo tu. Le foto stanno in uno spazio privato del tuo account, nessuno del team le guarda e non vengono date a nessun sistema automatico.",
+    "why2": "Ogni foto si elimina con un pulsante, e tutte insieme dall'Account, nel Centro privacy."
+  },
+  "CardsYear": {
+    "title": "Le tue carte nel {y}",
+    "which": "Quale anno",
+    "wait": "Raccolgo le carte…",
+    "few": "Qui troverai il racconto delle carte di un anno. Ne servono almeno sei: dalla carta del giorno, dalle stese o dal quaderno.",
+    "toTarot": "Apri i tarocchi",
+    "lead": "{n} carte da gennaio a dicembre. Tocca un mese per vedere che cosa ha prevalso.",
+    "cards": "{n, plural, one {# carta} other {# carte}}",
+    "times": "{n, plural, one {una volta} other {# volte}}",
+    "k": {
+      "major": "Arcani Maggiori",
+      "cups": "Coppe",
+      "wands": "Bastoni",
+      "pentacles": "Denari",
+      "swords": "Spade"
+    },
+    "monthOf": "{m}: prevalgono {k}.",
+    "monthMix": "{m}: nessun seme ha prevalso.",
+    "story": "Il racconto dell'anno",
+    "s": {
+      "major": "Una grande carta dopo l'altra: un periodo in cui accadeva qualcosa di più grande della vita di ogni giorno. Le decisioni prese allora pesano più a lungo.",
+      "cups": "Le carte parlavano di sentimenti: persone, nostalgia, riconciliazioni. Se allora era difficile pensare al lavoro, ecco perché.",
+      "wands": "Un periodo di fuoco: idee, movimento, voglia di cominciare. Guarda quali di quegli inizi sono ancora vivi.",
+      "pentacles": "Cose concrete: casa, soldi, salute, lavoro delle mani. Più lento di altri mesi, ma con qualcosa che si può toccare.",
+      "swords": "Tanti pensieri e discorsi, anche difficili. Le spade tagliano, e dopo si vede meglio che cosa resta."
+    },
+    "often": "Le carte che tornavano",
+    "people": "Chi ti stava intorno",
+    "peopleX": "Fanti, cavalieri, regine e re sono spesso persone. Pensa a chi ti ricordano."
+  },
+  "Evening": {
+    "metaTitle": "La pagina della sera",
+    "metaDescription": "La Luna di domani, una domanda per chiudere la giornata e una cosa da lasciare andare prima di dormire.",
+    "title": "La pagina della sera",
+    "lead": "Due minuti prima di dormire: com'è la Luna di domani, una domanda e una cosa da non portare a letto.",
+    "tomorrow": "Domani, {d}",
+    "moonIn": "La Luna in {s}",
+    "then": "Dalle {h} la Luna passa in {s} e l'umore della giornata cambia.",
+    "yoursMoon": "È la tua Luna: domani i sentimenti saranno più vicini del solito, quelli buoni e quelli difficili.",
+    "yoursVenus": "Domani la Luna attraversa il segno della tua Venere: un buon giorno per mettersi qualcosa di bello e vedere qualcuno.",
+    "m": {
+      "aries": "La giornata parte in fretta. Prepara stasera vestiti e chiavi nello stesso posto: domattina mancherà la pazienza.",
+      "taurus": "Una giornata lenta, vicina al corpo. Prevedi una buona colazione e una cosa senza fretta.",
+      "gemini": "Tante parole, messaggi e piccole faccende. Scrivi stasera le tre più importanti: domani saranno trenta.",
+      "cancer": "Una giornata per la casa e per chi ami. Se puoi, non fissare discorsi difficili per la sera.",
+      "leo": "Domani vale la pena farsi vedere. Scegli adesso il vestito in cui ti piaci.",
+      "virgo": "Una giornata di ordine e dettagli. Buona per le cose rimaste indietro, cattiva per giudicarsi.",
+      "libra": "È più facile un accordo di una decisione. Se devi scegliere qualcosa, stabilisci stasera che cosa conta di più.",
+      "scorpio": "I discorsi andranno a fondo. Non controllare tre volte le parole degli altri: chiedi e basta.",
+      "sagittarius": "Voglia di spazio: una passeggiata, un viaggio da pensare, un argomento nuovo. Lascia in agenda un'ora senza nome.",
+      "capricorn": "Il giorno per fare quello che rimandi. Comincia dalla cosa più difficile e finisci prima.",
+      "aquarius": "Notizie inattese e idee fresche. Non tenere il programma a tutti i costi.",
+      "pisces": "Una giornata morbida e assonnata. Musica, acqua, silenzio. Scrivi le cose importanti: si sciolgono facilmente."
+    },
+    "p": {
+      "new": {
+        "n": "Luna nuova",
+        "x": "Lascia andare l'attesa di vedere già un risultato. Il seme è sotto terra."
+      },
+      "waxC": {
+        "n": "Falce crescente",
+        "x": "Lascia andare l'opinione degli altri su ciò che hai appena cominciato."
+      },
+      "firstQ": {
+        "n": "Primo quarto",
+        "x": "Lascia andare il dubbio che ti porti dietro da tre giorni. Domani fai un passo e guarda."
+      },
+      "waxG": {
+        "n": "Gibbosa crescente",
+        "x": "Lascia andare una correzione. Quello che fai va già abbastanza bene."
+      },
+      "full": {
+        "n": "Luna piena",
+        "x": "Lascia andare il discorso che continui a fare nella testa. Con la Luna piena tutto suona più forte di com'è."
+      },
+      "wanG": {
+        "n": "Gibbosa calante",
+        "x": "Lascia andare quello che è stato detto e non si può riprendere."
+      },
+      "lastQ": {
+        "n": "Ultimo quarto",
+        "x": "Lascia andare una voce della lista. Cancellala invece di spostarla a domani."
+      },
+      "wanC": {
+        "n": "Falce calante",
+        "x": "Lascia andare la giornata intera. Resta solo il sonno."
+      }
+    },
+    "askT": "Una domanda per chiudere la giornata",
+    "write": "Se vuoi, rispondi con una frase",
+    "keep": "Conserva",
+    "kept": "Conservato. Buonanotte.",
+    "bad": "Non è stato possibile salvare. Riprova.",
+    "letT": "Che cosa lasciare fuori dalla camera",
+    "doT": "Un piccolo gesto",
+    "past": "Le tue sere",
+    "older": "Mostra le precedenti ({n})",
+    "q": {
+      "0": "Che cosa oggi è stato più facile del previsto?",
+      "1": "Chi oggi ha fatto qualcosa di buono, e lo sa?",
+      "2": "Che cosa oggi ti ha fatto ridere davvero?",
+      "3": "Che cosa ha detto oggi il corpo, che la testa non ha ascoltato?",
+      "4": "Quale frase di oggi vale la pena ricordare?",
+      "5": "Che cosa hai guardato oggi con piacere?",
+      "6": "Che cosa vuoi fare domani per prima, prima di prendere il telefono?",
+      "7": "A chi devi la risposta che stai rimandando?",
+      "8": "Che cosa oggi è stato solo per te?",
+      "9": "Che cosa puoi perdonarti, oggi?",
+      "10": "Che profumo ha avuto questa giornata?",
+      "11": "Di che cosa, oggi, ce n'è stato troppo?",
+      "12": "Che cosa è mancato, oggi?",
+      "13": "Che cosa ti piacerebbe sognare?",
+      "14": "Quale decisione può aspettare domattina?",
+      "15": "Con chi vorresti prendere un caffè domani?",
+      "16": "Che cosa è successo oggi per la prima volta?",
+      "17": "Quale parola descrive questa giornata?",
+      "18": "Che cosa oggi era bello, anche se nessuno l'ha notato?",
+      "19": "Dove oggi hai detto sì pensando no?",
+      "20": "Che cosa hai portato a termine?",
+      "21": "Di che colore è stata questa giornata, e vuoi indossarlo domani?",
+      "22": "Che cosa ti direbbe oggi una persona che ti vuole bene?",
+      "23": "Che cosa resta di questa giornata quando si spengono le luci?"
+    },
+    "d": {
+      "0": "Lascia il telefono in un'altra stanza, almeno stasera.",
+      "1": "Apri la finestra per tre minuti e conta le luci.",
+      "2": "Lava il viso piano, come fosse un massaggio.",
+      "3": "Appendi i vestiti di domani dove li vedi.",
+      "4": "Scrivi a qualcuno una frase gentile e non aspettare la risposta.",
+      "5": "Bevi un bicchiere d'acqua tiepida vicino alla finestra.",
+      "6": "Spegni la luce grande e lascia una lampada piccola."
+    }
+  },
+  "Unclear": {
+    "open": "Qualcosa non è chiaro? Mostraci il punto",
+    "pill": "Non ho capito",
+    "tap": "Tocca il passaggio che non hai capito.",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "title": "Questo passaggio non è chiaro?",
+    "why": "Che cosa, di preciso? Puoi anche lasciare vuoto.",
+    "send": "Invia",
+    "bad": "Invio non riuscito. Riprova.",
+    "thanks": "Grazie",
+    "thanksX": "Rileggeremo questo passaggio e lo scriveremo in modo più semplice."
+  },
+  "MonthNew": {
+    "title": "Tre cose nuove per te",
+    "lead": "Ogni mese scegliamo tre novità in base a quello che ti piace aprire. Una porta sempre da un'altra parte.",
+    "show": "Fammi vedere",
+    "seen": "Già aperta",
+    "none": "Questo mese non ci sono ancora novità. Torna fra qualche giorno.",
+    "next": "Il primo del mese prossimo ne arriveranno altre tre.",
+    "all": "Ora le conosci tutte e tre. Le prossime arrivano il primo del mese.",
+    "list": "Tutte le novità"
+  },
+  "MendVenus": {
+    "metaTitle": "Il rammendo bello secondo Venere: sashiko, rammendi e ricami",
+    "metaDescription": "Sei modi per far diventare un rammendo parte del capo, e quello adatto alla tua Venere.",
+    "title": "Il rammendo bello",
+    "lead": "Un buco non va per forza nascosto. Un buon filo, due sere, e il capo è più tuo di quando l'hai comprato.",
+    "ring": "Scegli il segno di Venere",
+    "for": "Così rammenda Venere in {sign}",
+    "all": "Sei modi",
+    "hurtT": "Che cosa si è rovinato?",
+    "w": {
+      "sashiko": {
+        "n": "Sashiko",
+        "x": "Un punto filza giapponese, regolare come la pioggia. Metti sotto un pezzo di cotone, disegna una griglia con il gesso e cuci su e giù, lasciando sul rovescio un piccolo anello a ogni curva.",
+        "need": "Per denim, cotone e tela. Filo di cotone grosso, ago lungo."
+      },
+      "darn": {
+        "n": "Rammendo a telaio",
+        "x": "Prima i fili in un verso, poi di traverso, uno sopra e uno sotto. Nasce un pezzetto di stoffa proprio dove mancava. Non tirare: la maglia deve respirare.",
+        "need": "Per maglioni e calze. Lana dello stesso spessore, un fungo da rammendo o un cucchiaio."
+      },
+      "flower": {
+        "n": "Un fiore ricamato",
+        "x": "Una macchiolina o un forellino spariscono sotto i petali. Ricamane più d'uno, di grandezze diverse: sembreranno voluti, non messi lì per coprire.",
+        "need": "Per lino, cotone e lana. Mouliné, un telaietto, due capi alla volta."
+      },
+      "patch": {
+        "n": "Una toppa in vista",
+        "x": "La toppa non finge di non esserci. Arrotonda gli angoli, ripiega il bordo di mezzo centimetro e cucila con un filo a contrasto. Una seconda toppa della stessa stoffa, altrove, chiude il discorso.",
+        "need": "Per gomiti, ginocchia e borse. Una stoffa di peso simile."
+      },
+      "beads": {
+        "n": "Perline e paillettes",
+        "x": "Spargile intorno al danno, fitte al centro e rade verso il bordo, come gocce. Cuci ogni perlina due volte e fai un nodo ogni cinque.",
+        "need": "Per abiti da sera, velluto e maglioni. Filo sottile e resistente, ago da perline."
+      },
+      "gold": {
+        "n": "La cucitura d'oro",
+        "x": "L'idea viene dalla ceramica giapponese riparata con l'oro. Chiudi lo strappo dal rovescio, poi seguilo sul dritto con un filo dorato a punto erba. La linea dello strappo diventa un disegno.",
+        "need": "Per seta, fodere e lana sottile. Filo metallizzato, in tratti corti."
+      }
+    },
+    "h": {
+      "hole": {
+        "t": "Un buco di tarma",
+        "x": "Prima lava il capo o tienilo tre giorni in congelatore, così non tornano. Poi rammenda, finché il buco è più piccolo di un pisello."
+      },
+      "elbow": {
+        "t": "Un gomito consumato",
+        "x": "Non aspettare il buco. Quando in controluce si vede la rete, rinforza la stoffa dal rovescio e metti una toppa su tutti e due i gomiti."
+      },
+      "seam": {
+        "t": "Una cucitura aperta",
+        "x": "La riparazione più facile. Comincia due centimetri prima del punto in cui si è aperta e finisci due centimetri dopo, a punto indietro."
+      },
+      "stain": {
+        "t": "Una macchia che non va via",
+        "x": "Se tre lavaggi non sono bastati, smetti di strofinare: consumi la stoffa. Un fiore, qualche perlina o una tasca applicata la coprono per sempre."
+      },
+      "button": {
+        "t": "Un bottone perso",
+        "x": "Non cercarne uno identico. Cambiali tutti con altri più belli, oppure mettine uno diverso in alto, come se fosse previsto dall'inizio."
+      }
+    },
+    "s": {
+      "aries": "Veloce e in rosso. Questo segno non ha pazienza per nascondere: punti semplici che si vedono dall'altra parte della strada.",
+      "taurus": "Un filo morbido, piacevole sotto le dita. Il ricamo cresce piano, davanti a una tazza di tè.",
+      "gemini": "Ogni toppa da una camicia diversa. Ti piace quando un capo racconta la stessa storia in più versioni.",
+      "cancer": "Il rammendo che insegnavano le nonne, in filo d'argento. È per il capo che non daresti a nessuno.",
+      "leo": "Se si deve vedere, che brilli. Una linea d'oro sulla schiena di una giacca colpisce più di una giacca nuova.",
+      "virgo": "Dritto come un righello, in un colore quasi uguale. Solo da vicino si vede quanto lavoro c'è, ed è proprio questo il bello.",
+      "libra": "Fiori piccoli, disposti in modo che un lato risponda all'altro. Il rammendo deve essere bello prima che pratico.",
+      "scorpio": "Perline scure che si vedono solo quando ti muovi. La ferita nella stoffa diventa un segreto.",
+      "sagittarius": "Una toppa per ogni viaggio: un pezzo di foulard, di stoffa del mercato, di vecchia camicia. La giacca diventa una mappa.",
+      "capricorn": "Filo color crema sul blu, una griglia precisa al millimetro. La fai una volta e tiene vent'anni.",
+      "aquarius": "Paillettes su un maglione grigio, turchese dove nessuno lo metterebbe. Il danno era solo una scusa.",
+      "pisces": "Un filo che segue lo strappo come un fiume. Non raddrizzarlo: è più bello dove curva."
+    }
   }
 }

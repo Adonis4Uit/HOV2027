@@ -35,7 +35,7 @@ Numeri di QUESTA lista, preceduti da **G**. ⭐ = consigliate da Claude. **Rispo
 - G11. 🟡 approvata 27/12 · ⭐ Cartellini con codice QR: li stampi, li attacchi al capo, e inquadrandoli dal telefono si apre la sua scheda.
 - G12. 🟡 approvata 27/12 (con istruzioni per tipo di capo; poi serve alle spedizioni) · ⭐ Pacco chiuso bene: lista da spuntare prima di spedire, con una foto del capo e del pacco che resta nell'ordine.
 - G13. 🟡 approvata 27/12 · Entrata del capo in cinque passi: lavato, controllato, misurato, fotografato, pubblicato; vedi dove è fermo ognuno.
-- G14. 🟡 approvata 27/12 (costruita ma SPENTA, dentro «Sartoria») · Scheda dei rammendi: bottone, orlo, macchia; chi lo fa, quanto è costato, prima e dopo.
+- G14. ✅ approvata 27/12 (costruita ma SPENTA, dentro «Sartoria») · Scheda dei rammendi: bottone, orlo, macchia; chi lo fa, quanto è costato, prima e dopo.
 
 **Pannello Moderazione**
 - G15. 🟡 approvata 27/12 · Tre toni per la stessa risposta: gentile, breve, ferma; ne scegli uno e la correggi.
@@ -65,7 +65,7 @@ Numeri di QUESTA lista, preceduti da **G**. ⭐ = consigliate da Claude. **Rispo
 **Venere e stile**
 - G32. ✅ approvata 27/12 · ⭐ Venere del giorno, in un capo: ogni mattina il cielo indica un dettaglio (un colore, un bottone, una sciarpa) e un capo del negozio che ce l'ha.
 - G33. ✅ approvata 27/12 · La tavola degli abbinamenti: scegli un colore che hai già e vedi quattro combinazioni adatte alla tua Venere.
-- G34. 🟡 approvata 27/12 (costruita ma SPENTA, dentro «Sartoria») · Rammendo bello: come riparare e trasformare un capo con filo, toppe e bottoni, secondo la tua Venere.
+- G34. ✅ approvata 27/12 (costruita ma SPENTA, dentro «Sartoria») · Rammendo bello: come riparare e trasformare un capo con filo, toppe e bottoni, secondo la tua Venere.
 - G35. ✅ approvata 27/12 · Venere e i tessuti da toccare: seta, lana, lino, velluto; che cosa cerca la tua pelle e perché.
 
 **Numerologia**
@@ -80,16 +80,16 @@ Numeri di QUESTA lista, preceduti da **G**. ⭐ = consigliate da Claude. **Rispo
 - G42. ✅ approvata 27/12 · La Matrice per chi non ci crede: la stessa lettura detta come un ritratto del carattere, senza parole esoteriche.
 
 **Tarocchi**
-- G43. 🟡 approvata 27/12 · ⭐ Cambia la domanda, non le carte: rileggi la stessa stesa per un altro tema (dall'amore al lavoro) senza pescare di nuovo.
-- G44. 🟡 approvata 27/12 («figo») · La stesa disegnata: le carte si posano su una figura (ponte, porta, sentiero, albero) che aiuta a capire il posto di ognuna.
-- G45. 🟡 approvata 27/12 («figo») · Una carta, una fotografia: abbini a una carta una foto tua e con il tempo nasce il tuo mazzo di ricordi.
-- G46. 🟡 approvata 27/12 · Le tue carte in un anno: quali semi e quali figure sono usciti di più, mese per mese, e che storia raccontano.
+- G43. ✅ approvata 27/12 · ⭐ Cambia la domanda, non le carte: rileggi la stessa stesa per un altro tema (dall'amore al lavoro) senza pescare di nuovo.
+- G44. ✅ approvata 27/12 («figo») · La stesa disegnata: le carte si posano su una figura (ponte, porta, sentiero, albero) che aiuta a capire il posto di ognuna.
+- G45. ✅ approvata 27/12 («figo») · Una carta, una fotografia: abbini a una carta una foto tua e con il tempo nasce il tuo mazzo di ricordi.
+- G46. ✅ approvata 27/12 · Le tue carte in un anno: quali semi e quali figure sono usciti di più, mese per mese, e che storia raccontano.
 
 **Tutto il sito e l'account**
-- G47. 🟡 approvata 27/12 · La pagina della sera: la Luna di domani, una domanda per chiudere la giornata e che cosa lasciare andare prima di dormire.
-- G48. 🟡 approvata 27/12 · Collegamenti con senso: mentre leggi un testo, le parole importanti portano alla pagina giusta sui TUOI dati, non a quella generica.
-- G49. 🟡 approvata 27/12 · ⭐ «Non ho capito»: in ogni spiegazione un tocco segnala il passaggio poco chiaro, e a te arriva l'elenco dei testi da migliorare.
-- G50. 🟡 approvata 27/12 · ⭐ Il giro delle novità per le clienti: una volta al mese tre cose nuove da provare, scelte su quello che usano, con un pulsante «mostrami».
+- G47. ✅ approvata 27/12 · La pagina della sera: la Luna di domani, una domanda per chiudere la giornata e che cosa lasciare andare prima di dormire.
+- G48. ✅ approvata 27/12 · Collegamenti con senso: mentre leggi un testo, le parole importanti portano alla pagina giusta sui TUOI dati, non a quella generica.
+- G49. ✅ approvata 27/12 · ⭐ «Non ho capito»: in ogni spiegazione un tocco segnala il passaggio poco chiaro, e a te arriva l'elenco dei testi da migliorare.
+- G50. ✅ approvata 27/12 · ⭐ Il giro delle novità per le clienti: una volta al mese tre cose nuove da provare, scelte su quello che usano, con un pulsante «mostrami».
 
 ## 50 idee del 26/12 (ore 14:00)
 

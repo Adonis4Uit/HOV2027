@@ -66,7 +66,7 @@ export const ADMIN_ICONS: Record<string, IconName> = {
   files: "atelier",
   notifications: "mail",
   master: "shield",
-  options: "filter", interactive: "globe", astro: "tarot", overview: "dashboard", today: "check", inbox: "mail", products: "shop", orders: "orders", readings: "reading", reports: "star", users: "users", journal: "journal", newsletter: "mail", settings: "settings",
+  options: "filter", tailoring: "edit", interactive: "globe", astro: "tarot", overview: "dashboard", today: "check", inbox: "mail", products: "shop", orders: "orders", readings: "reading", reports: "star", users: "users", journal: "journal", newsletter: "mail", settings: "settings",
 };
 
 const DESK = {

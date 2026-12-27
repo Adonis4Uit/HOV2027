@@ -6,6 +6,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { dropCardPhotos } from "@/lib/card-photos";
 import { rereadAllItems } from "@/lib/my-items";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
@@ -75,6 +76,7 @@ export function PrivacyCentre({ app = false }: { app?: boolean }) {
     let bad = false;
     for (const [tb, col, own] of g.tables) if (own) { const { error } = await from(tb).delete().eq(col, uid); if (error) bad = true; }
     await count(g);
+    if (g.key === "readings") await dropCardPhotos(uid);
     if (g.bin) { rereadAllItems(); void count(DATA_GROUPS.find((x) => x.key === "bin")!); }
     setBusy(""); setMsg({ k: g.key, s: t(bad ? "bad" : g.bin ? "goneBin" : "gone") });
   };

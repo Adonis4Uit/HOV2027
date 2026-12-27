@@ -154,11 +154,11 @@ function BeforeAfter({ before, after, labels }: { before: string; after: string;
 }
 
 /** Story of the piece: provenance, timeline, restorations, before and after. */
-export function PieceStoryBlock({ story, title }: { story: PieceStory; title: string }) {
-  const on = useFeature("pieceStory");
+export function PieceStoryBlock({ story: told, title }: { story: PieceStory; title: string }) {
+  const on = useFeature("pieceStory"), repairs = useFeature("pieceRepairs");
   const t = useTranslations("Extras.story");
-  if (!on) return null;
-  const tl = (story.timeline ?? []).filter((x) => x.text?.trim());
+  const story = repairs ? told : { ...told, restorations: undefined, before: undefined, after: undefined }, tl = (story.timeline ?? []).filter((x) => x.text?.trim());
+  if (!on || (!repairs && !story.intro?.trim() && !tl.length)) return null;
   return (
     <section className="mx-auto max-w-[1440px] hov-x pt-24">
       <div className="grid grid-cols-12 gap-x-6 gap-y-10">

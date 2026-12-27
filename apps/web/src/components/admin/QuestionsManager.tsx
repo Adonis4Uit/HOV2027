@@ -9,7 +9,7 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
 import { btnDanger, btnGhost, btnPrimary, Card, textareaClass } from "./ui";
 
-export type Feedback = { id: string; page: string; useful: boolean; question: string | null; locale: string; user_id: string | null; status: "new" | "open" | "solved"; reply: string | null; created_at: string };
+export type Feedback = { id: string; page: string; useful: boolean; question: string | null; /** A passage somebody marked as unclear (G49). */ passage?: string | null; locale: string; user_id: string | null; status: "new" | "open" | "solved"; reply: string | null; created_at: string };
 const l = (pl: string, en: string, it: string) => ({ pl, en, it });
 const X = {
   open: l("Bez odpowiedzi", "Not solved", "Da risolvere"), solved: l("Rozwiązane", "Solved", "Risolte"), none: l("Nic tu nie ma.", "Nothing here.", "Qui non c'è niente."),
@@ -21,8 +21,8 @@ const X = {
 export function QuestionsManager({ rows }: { rows: Feedback[] }) {
   const L = adminLang(useLocale()), t = (k: keyof typeof X) => X[k][L], toast = useToast(), router = useRouter();
   const [tab, setTab] = useState<"open" | "solved">("open"), [text, setText] = useState<Record<string, string>>({}), [busy, setBusy] = useState("");
-  const list = rows.filter((r) => r.question && r.status === tab);
-  const pages = useMemo(() => { const m = new Map<string, { yes: number; no: number }>(); for (const r of rows) { const x = m.get(r.page) ?? { yes: 0, no: 0 }; if (r.useful) x.yes++; else x.no++; m.set(r.page, x); } return [...m].map(([page, x]) => ({ page, ...x, share: x.yes / (x.yes + x.no) })).sort((a, b) => a.share - b.share || b.no - a.no).slice(0, 30); }, [rows]);
+  const list = rows.filter((r) => r.question && !r.passage && r.status === tab);
+  const pages = useMemo(() => { const m = new Map<string, { yes: number; no: number }>(); for (const r of rows) { if (r.passage) continue; const x = m.get(r.page) ?? { yes: 0, no: 0 }; if (r.useful) x.yes++; else x.no++; m.set(r.page, x); } return [...m].map(([page, x]) => ({ page, ...x, share: x.yes / (x.yes + x.no) })).sort((a, b) => a.share - b.share || b.no - a.no).slice(0, 30); }, [rows]);
   const go = async (id: string, reply: string, solved: boolean) => { setBusy(id); const { error } = await supabaseBrowser().rpc("answer_feedback" as never, { p_id: id, p_reply: reply, p_solved: solved } as never); setBusy(""); toast(error ? error.message : t("saved"), error ? "error" : "ok"); if (!error) router.refresh(); };
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">

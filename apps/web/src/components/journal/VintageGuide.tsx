@@ -6,10 +6,12 @@ import { Icon } from "@/components/icons/Icon";
 import { GOLD_BTN, lineOf } from "@/components/mine/kit";
 import { SiteLink } from "@/components/hovapp/SiteLink";
 import { cn } from "@/lib/cn";
+import { useFeature } from "@/components/ui/SiteUi";
 import { type L3, nearestCity, nextDay, V_CITIES, V_KINDS, type VPlace } from "@/lib/vintage-places";
 
 const KEY = "hov.vintage.city", link = "inline-flex min-h-11 items-center text-[16px] underline decoration-[#C9A46A] underline-offset-[6px]";
-export function VintageGuide({ places, img, app, checked, story }: { places: VPlace[]; img?: string | null; app?: boolean; checked: string; /** The article on markets, when it is published. */ story?: { slug: string; title: string } | null }) {
+export function VintageGuide({ places: every, img, app, checked, story }: { places: VPlace[]; img?: string | null; app?: boolean; checked: string; /** The article on markets, when it is published. */ story?: { slug: string; title: string } | null }) {
+  const repairs = useFeature("repairPlaces"), places = useMemo(() => (repairs ? every : every.filter((p) => p.kind !== "repair")), [every, repairs]);
   const t = useTranslations("VintageNear"), fmt = useFormatter(), lang = useLocale() as keyof L3, line = lineOf(app);
   const [city, setCity] = useState(""), [today, setToday] = useState<Date | null>(null), [near, setNear] = useState(""), [asking, setAsking] = useState(false);
   const say = (x?: Partial<L3>) => x?.[lang] || x?.en || Object.values(x ?? {})[0] || "", cityName = (id: string) => { const c = V_CITIES.find((x) => x.id === id); return c ? c.name[lang] : id; };
@@ -69,7 +71,7 @@ export function VintageGuide({ places, img, app, checked, story }: { places: VPl
         </section>
       ) : (
         <div key={city} className="hov-rise space-y-14 pt-10 md:space-y-20 md:pt-14">
-          {V_KINDS.map((k) => { const list = places.filter((p) => p.city === city && p.kind === k); return (list.length > 0 || k === "repair") && (
+          {V_KINDS.filter((k) => k !== "repair" || repairs).map((k) => { const list = places.filter((p) => p.city === city && p.kind === k); return (list.length > 0 || k === "repair") && (
             <section key={k} className="grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
               <div className="lg:sticky lg:top-28 lg:self-start"><h2 className="font-display text-[clamp(2rem,5.6vw,3.2rem)] leading-[1.02]">{t(k)}</h2>{k === "repair" && <p className="mt-3 max-w-sm text-[16.5px] leading-relaxed opacity-80">{t(list.length ? "repairLead" : "noRepair")}</p>}</div>
               {list.length > 0 && <ul className={cn("border-b", line)}>{list.map((p) => <Row key={p.id} p={p} />)}</ul>}

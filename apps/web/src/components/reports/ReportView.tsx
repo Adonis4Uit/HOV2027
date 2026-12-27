@@ -10,6 +10,7 @@ import { AskPart, AskScope, ExplainPart, NotesList } from "./AskPart";
 import { PrintAsk } from "@/components/lab/HouseAsk";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Sense, SenseScope } from "@/components/ui/Sense";
 import { Icon } from "@/components/icons/Icon";
 import { cn } from "@/lib/cn";
 import type { GenLook, GenOrder } from "@/lib/gen";
@@ -62,7 +63,7 @@ export function ReportBody({ text, ask, app = false, middle, explain, explainL, 
   const isHead = (b?: string) => !!b && b.trim().startsWith("## ");
   const secText = (end: number) => { const out: string[] = []; for (let j = end; j >= 0 && !isHead(blocks[j]); j--) if (!/^!\[/.test(blocks[j]!.trim())) out.unshift(blocks[j]!.trim()); return out.join("\n\n"); };
   return (
-    <div className={cn("space-y-3 text-[15.5px] leading-[1.75]", app ? "text-[color:var(--app-ink)]/85" : "text-ink/85")}>
+    <SenseScope><div className={cn("space-y-3 text-[15.5px] leading-[1.75]", app ? "text-[color:var(--app-ink)]/85" : "text-ink/85")}>
       {blocks.map((p, i) => {
         const s = p.trim();
         const before = i === mid ? <div key={`m${i}`} className="py-6">{middle}</div> : null;
@@ -74,7 +75,7 @@ export function ReportBody({ text, ask, app = false, middle, explain, explainL, 
         else {
           const im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(s);
           // eslint-disable-next-line @next/next/no-img-element
-          el = im ? <figure key={i} className="my-6"><img src={im[2]} alt={im[1]} className="mx-auto max-h-[480px] rounded-xl object-contain" />{im[1] && <figcaption className="mt-2 text-center text-xs opacity-60">{im[1]}</figcaption>}</figure> : <p key={i} className="whitespace-pre-line">{s}</p>;
+          el = im ? <figure key={i} className="my-6"><img src={im[2]} alt={im[1]} className="mx-auto max-h-[480px] rounded-xl object-contain" />{im[1] && <figcaption className="mt-2 text-center text-xs opacity-60">{im[1]}</figcaption>}</figure> : <p key={i} className="whitespace-pre-line"><Sense>{s}</Sense></p>;
         }
         const endOfSec = (ask || (explain && explainL)) && !s.startsWith("## ") && (i === blocks.length - 1 || isHead(blocks[i + 1]));
         const part = endOfSec ? secText(i) : "";
@@ -83,7 +84,7 @@ export function ReportBody({ text, ask, app = false, middle, explain, explainL, 
         return [before, el, fig, ex, qu].filter(Boolean);
       })}
       <div className="clear-both" />
-    </div>
+    </div></SenseScope>
   );
 }
 

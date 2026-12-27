@@ -34,7 +34,7 @@
 - [ ] G11 · ⭐ Cartellini con codice QR: li stampi, li attacchi al capo, e inquadrandoli dal telefono si apre la sua scheda.
 - [ ] G12 · (con istruzioni per tipo di capo; poi serve alle spedizioni) ⭐ Pacco chiuso bene: lista da spuntare prima di spedire, con una foto del capo e del pacco che resta nell'ordine.
 - [ ] G13 · Entrata del capo in cinque passi: lavato, controllato, misurato, fotografato, pubblicato; vedi dove è fermo ognuno.
-- [ ] G14 · (costruita ma SPENTA, dentro «Sartoria») Scheda dei rammendi: bottone, orlo, macchia; chi lo fa, quanto è costato, prima e dopo.
+- [x] G14 · (costruita ma SPENTA, dentro «Sartoria») Scheda dei rammendi: bottone, orlo, macchia; chi lo fa, quanto è costato, prima e dopo.
 - [ ] G15 · Tre toni per la stessa risposta: gentile, breve, ferma; ne scegli uno e la correggi.
 - [ ] G16 · La storia di una persona: segnalazioni, avvisi e risposte già date, in ordine, prima di decidere.
 - [ ] G17 · ⭐ Da un articolo a tutto il resto: Lettera, post, storia e avviso, in tre lingue, come bozze da approvare.
@@ -54,7 +54,7 @@
 - [x] G31 · I cieli delle generazioni: Plutone, Nettuno e Urano per anno di nascita; che cosa hai in comune con chi è nata con te.
 - [x] G32 · ⭐ Venere del giorno, in un capo: ogni mattina il cielo indica un dettaglio (un colore, un bottone, una sciarpa) e un capo del negozio che ce l'ha.
 - [x] G33 · La tavola degli abbinamenti: scegli un colore che hai già e vedi quattro combinazioni adatte alla tua Venere.
-- [ ] G34 · (costruita ma SPENTA, dentro «Sartoria») Rammendo bello: come riparare e trasformare un capo con filo, toppe e bottoni, secondo la tua Venere.
+- [x] G34 · (costruita ma SPENTA, dentro «Sartoria») Rammendo bello: come riparare e trasformare un capo con filo, toppe e bottoni, secondo la tua Venere.
 - [x] G35 · Venere e i tessuti da toccare: seta, lana, lino, velluto; che cosa cerca la tua pelle e perché.
 - [x] G36 · («fallo benissimo»: con immagini e classica) ⭐ L'agenda del tuo anno da stampare: dodici mesi con numeri personali, Lune e arcani, in PDF e nelle tre lingue.
 - [x] G37 · Il numero che manca, da indossare: colore, forma e accessorio per l'energia che nella tua data non c'è.
@@ -62,14 +62,14 @@
 - [x] G40 · ⭐ Il punto del giorno: ogni giorno si accende un punto della tua Matrice, con due righe e un gesto.
 - [x] G41 · Riconoscere un arcano nelle persone: per ognuna delle ventidue energie come si comporta, che cosa la ferisce e come parlarle.
 - [x] G42 · La Matrice per chi non ci crede: la stessa lettura detta come un ritratto del carattere, senza parole esoteriche.
-- [ ] G43 · ⭐ Cambia la domanda, non le carte: rileggi la stessa stesa per un altro tema (dall'amore al lavoro) senza pescare di nuovo.
-- [ ] G44 · («figo») La stesa disegnata: le carte si posano su una figura (ponte, porta, sentiero, albero) che aiuta a capire il posto di ognuna.
-- [ ] G45 · («figo») Una carta, una fotografia: abbini a una carta una foto tua e con il tempo nasce il tuo mazzo di ricordi.
-- [ ] G46 · Le tue carte in un anno: quali semi e quali figure sono usciti di più, mese per mese, e che storia raccontano.
-- [ ] G47 · La pagina della sera: la Luna di domani, una domanda per chiudere la giornata e che cosa lasciare andare prima di dormire.
-- [ ] G48 · Collegamenti con senso: mentre leggi un testo, le parole importanti portano alla pagina giusta sui TUOI dati, non a quella generica.
-- [ ] G49 · ⭐ «Non ho capito»: in ogni spiegazione un tocco segnala il passaggio poco chiaro, e a te arriva l'elenco dei testi da migliorare.
-- [ ] G50 · ⭐ Il giro delle novità per le clienti: una volta al mese tre cose nuove da provare, scelte su quello che usano, con un pulsante «mostrami».
+- [x] G43 · ⭐ Cambia la domanda, non le carte: rileggi la stessa stesa per un altro tema (dall'amore al lavoro) senza pescare di nuovo.
+- [x] G44 · («figo») La stesa disegnata: le carte si posano su una figura (ponte, porta, sentiero, albero) che aiuta a capire il posto di ognuna.
+- [x] G45 · («figo») Una carta, una fotografia: abbini a una carta una foto tua e con il tempo nasce il tuo mazzo di ricordi.
+- [x] G46 · Le tue carte in un anno: quali semi e quali figure sono usciti di più, mese per mese, e che storia raccontano.
+- [x] G47 · La pagina della sera: la Luna di domani, una domanda per chiudere la giornata e che cosa lasciare andare prima di dormire.
+- [x] G48 · Collegamenti con senso: mentre leggi un testo, le parole importanti portano alla pagina giusta sui TUOI dati, non a quella generica.
+- [x] G49 · ⭐ «Non ho capito»: in ogni spiegazione un tocco segnala il passaggio poco chiaro, e a te arriva l'elenco dei testi da migliorare.
+- [x] G50 · ⭐ Il giro delle novità per le clienti: una volta al mese tre cose nuove da provare, scelte su quello che usano, con un pulsante «mostrami».
 
 ## N95 · 27/12/2026, 12:04 · Tavolo dal vivo versione tre, amministrazione grande, Telegram, 50 idee
 - [x] Pannello amministrativo di nuovo grande e sempre separato dagli altri pannelli: menu del profilo (header), menu del telefono, account; gli altri restano chiusi a fisarmonica

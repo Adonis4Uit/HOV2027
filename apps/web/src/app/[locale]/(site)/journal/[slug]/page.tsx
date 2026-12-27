@@ -119,7 +119,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
         </nav>
       )}
       <div data-article-body className="mx-auto max-w-[680px] hov-x pt-10 text-[17px] leading-[1.8] [&>div>p:first-child]:first-letter:float-left [&>div>p:first-child]:first-letter:mr-3 [&>div>p:first-child]:first-letter:font-display [&>div>p:first-child]:first-letter:text-[4.2rem] [&>div>p:first-child]:first-letter:leading-[0.85] [&>div>p:first-child]:first-letter:text-gold">
-        {body ? <Markdown source={body} /> : <p className="mt-6 text-muted">{t("soon")}</p>}
+        {body ? <Markdown source={body} sense={set.features.senseLinks !== false} /> : <p className="mt-6 text-muted">{t("soon")}</p>}
       </div>
       <div className="mx-auto mt-16 flex max-w-[680px] justify-center hov-x"><ShareBar title={tr(a.title, locale)} labels={{ share: t("share"), copy: t("copyLink"), copied: t("copied") }} /></div>
 

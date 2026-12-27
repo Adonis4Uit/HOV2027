@@ -75,7 +75,7 @@ const XX = {
 function Pick<K extends string>({ label, help, value, list, names, set, L }: { label: L3; help?: L3; value: K; list: readonly K[]; names: Record<K, L3>; set: (k: K) => void; L: Lang }) {
   return <div role="group" aria-label={label[L]} className="border-b border-black/5 py-4 last:border-0 dark:border-white/10"><p className="text-[15px] font-medium">{label[L]}</p>{help && <p className="mt-0.5 text-[13px] leading-relaxed text-black/60 dark:text-white/60">{help[L]}</p>}<div className="mt-3 flex flex-wrap gap-2">{list.map((k) => <button key={k} type="button" aria-pressed={value === k} onClick={() => set(k)} className={cn("min-h-11 rounded-full border px-4 text-[14px]", value === k ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/15 dark:border-white/20")}>{names[k][L]}</button>)}</div></div>;
 }
-const G: Record<SpreadGroup, L3> = { minor: l("Na co dzień (same Arkana Małe)", "Everyday (Minor Arcana only)", "Vita di tutti i giorni (solo Arcani Minori)"), base: l("Na każdą okazję", "For every occasion", "Per ogni occasione"), love: l("Miłość i więzi", "Love and bonds", "Amore e legami"), work: l("Praca i pieniądze", "Work and money", "Lavoro e soldi"), choice: l("Wybory", "Choices", "Scelte"), time: l("W czasie", "In time", "Nel tempo"), deep: l("Głębiej", "Deeper", "Per andare a fondo"), look: l("Twój styl", "Your style", "Il tuo stile"), occasion: l("Na okazję", "For an occasion", "Per un'occasione"), wardrobe: l("Cała szafa", "The whole wardrobe", "Tutto l'armadio") };
+const G: Record<SpreadGroup, L3> = { minor: l("Na co dzień (same Arkana Małe)", "Everyday (Minor Arcana only)", "Vita di tutti i giorni (solo Arcani Minori)"), base: l("Na każdą okazję", "For every occasion", "Per ogni occasione"), drawn: l("Rozkłady rysowane", "Drawn spreads", "Stese disegnate"), love: l("Miłość i więzi", "Love and bonds", "Amore e legami"), work: l("Praca i pieniądze", "Work and money", "Lavoro e soldi"), choice: l("Wybory", "Choices", "Scelte"), time: l("W czasie", "In time", "Nel tempo"), deep: l("Głębiej", "Deeper", "Per andare a fondo"), look: l("Twój styl", "Your style", "Il tuo stile"), occasion: l("Na okazję", "For an occasion", "Per un'occasione"), wardrobe: l("Cała szafa", "The whole wardrobe", "Tutto l'armadio") };
 const CAL = l("Kalendarz rozkładów", "Calendar of the spreads", "Calendario delle stese");
 const SH: Record<Shape, L3> = { row: l("Rząd", "Row", "Fila"), two: l("Dwa rzędy", "Two rows", "Due file"), cross: l("Krzyż", "Cross", "Croce"), arch: l("Łuk", "Arch", "Arco"), circle: l("Krąg", "Circle", "Cerchio"), free: l("Rysowany palcem", "Drawn by hand", "Disegnata col dito") };
 
@@ -151,7 +151,7 @@ export function TarotRoomsEditor({ initial }: { initial: TarotRooms }) {
                 return (
                   <li key={s.id} className="border-b border-black/5 py-3 last:border-0 dark:border-white/10">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <SpreadMap pos={s.pos} on className={cn(mini, !on && "opacity-40")} />
+                      <SpreadMap pos={s.pos} figure={s.figure} on className={cn(mini, !on && "opacity-40")} />
                       <span className={cn("min-w-0 flex-1 basis-40", !on && "opacity-50")}><span className="block text-[15.5px] leading-tight font-medium">{x.name[L]}{changed && <span className="ml-2 inline-block h-2 w-2 rounded-full bg-[#C6A15B]" />}</span><span className="mt-0.5 block text-[13px] text-black/60 dark:text-white/60">{howMany(s.pos.length)} · {x.when[L]}</span></span>
                       <button type="button" onClick={() => setOpen(ed ? null : s.id)} aria-expanded={ed} className={btnGhost}><Icon name="edit" className="h-4 w-4" /> {t(ed ? "close" : "edit")}</button>
                       <button type="button" role="switch" aria-checked={on} aria-label={x.name[L]} onClick={() => patch(s.id, { off: on })} className="ml-auto p-2 sm:ml-0"><Dot on={on} /></button>
@@ -180,7 +180,7 @@ export function TarotRoomsEditor({ initial }: { initial: TarotRooms }) {
             return (
               <li key={s.id} className="border-b border-black/5 py-3 last:border-0 dark:border-white/10">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <SpreadMap pos={x.pos} on className={cn(mini, s.off && "opacity-40")} />
+                  <SpreadMap pos={x.pos} figure={x.figure} on className={cn(mini, s.off && "opacity-40")} />
                   <span className={cn("min-w-0 flex-1 basis-40", s.off && "opacity-50")}><span className="block text-[15.5px] leading-tight font-medium">{x.name[L] || t("add")}</span><span className="mt-0.5 block text-[13px] text-black/60 dark:text-white/60">{howMany(s.pos.length)} · {G[s.group][L]}</span></span>
                   <button type="button" onClick={() => setOpen(ed ? null : s.id)} aria-expanded={ed} className={btnGhost}><Icon name="edit" className="h-4 w-4" /> {t(ed ? "close" : "edit")}</button>
                   <button type="button" role="switch" aria-checked={!s.off} aria-label={x.name[L] || t("add")} onClick={() => own(s.id, { off: !s.off })} className="ml-auto p-2 sm:ml-0"><Dot on={!s.off} /></button>

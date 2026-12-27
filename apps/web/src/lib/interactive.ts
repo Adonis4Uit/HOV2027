@@ -211,6 +211,7 @@ jupiterYear|tool|birth live|sky|jupiter app-jupiter
 birthChart|tool|birth choose|sky|astrology-chart app-chart
 chartCouture|tool|birth choose|sky|astrology-chart-couture app-chart-couture
 chartRuler|tool|birth|sky|ruler app-ruler
+eveningPage|tool|type save|sky|evening app-evening
 generations|tool|birth tap|sky|generations app-generations
 homeAway|tool|birth|sky|home-away app-home-away
 yearHouse|tool|birth tap choose|sky|year-house app-year-house
@@ -227,6 +228,7 @@ sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
+cardPhotos|tool|upload tap save|tarot|tarot-memories app-memories
 plainPortrait|tool|birth choose|matrix|matrix-plain app-plain-portrait
 arcPeople|tool|choose type|matrix|matrix-people app-arc-people
 birthHour|tool|type|numbers|numerology-hour app-birth-hour
@@ -266,6 +268,12 @@ tarotCouture|3d tool|tap type drag sound|tarot|tarot-couture app-couture
 tarotLibrary|tool|choose tap|tarot|tarot-library app-library
 courtPeople|tool|choose tap type|tarot|tarot-court app-court
 cardNotebook|tool|tap type choose|tarot|tarot-notebook app-notebook
+monthNew|tool|tap|look|month-new app-new
+unclear|tool|select tap type|look|*
+senseLinks|tool|tap|look|article planet house
+cardsYear|chart|tap|tarot|acc-tarot app-tarot
+drawnSpreads|tool|choose|tarot|tarot tarot-couture app-oracle
+otherQuestion|tool|choose|tarot|tarot tarot-couture app-oracle
 foolRoad|tool|tap type choose|tarot|tarot-fool app-fool
 foundAll|tool|choose type|account|acc-found app-found
 myBookAccount|tool|choose|account|my-book app-my-book
@@ -283,6 +291,7 @@ lifeLine|tool|birth live|sky|astrology-life-line app-life
 mercuryWrites|tool|birth choose live|sky|astrology-mercury app-mercury
 marsAnger|tool|birth choose drag live|sky|astrology-mars app-mars
 venusUniform|tool|choose live|venus|venus-uniform app-uniform
+mendVenus|tool|choose|venus|venus-mending app-mending
 venusDetail|tool|live|venus|venus app-venus
 venusTouch|tool|choose tap|venus|venus-fabrics app-fabrics
 venusPairings|tool|choose live|venus|venus-pairings app-pairings

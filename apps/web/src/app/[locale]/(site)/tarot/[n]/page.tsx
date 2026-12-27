@@ -1,6 +1,8 @@
+import { Sense } from "@/components/ui/Sense";
 import { pageMeta } from "@/lib/page-meta";
 import { Price } from "@/components/shop/Price";
 import { MyCardNote } from "@/components/tarot/CardNotebook";
+import { MyCardPhoto } from "@/components/tarot/CardPhotos";
 import { ClassicMeaning } from "@/components/tarot/ClassicMeaning";
 import { CardOpen } from "@/components/tarot/CardSigns";
 import { MinorPage } from "@/components/tarot/MinorPage";
@@ -64,7 +66,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
   const field = (label: string, text: string) => (
     <div className="border-t border-hairline pt-4">
       <p className="text-[11px] tracking-[0.21em] text-gold uppercase">{label}</p>
-      <p className="mt-2 text-[15px] leading-relaxed">{text}</p>
+      <p className="mt-2 text-[15px] leading-relaxed"><Sense>{text}</Sense></p>
     </div>
   );
   return (
@@ -92,7 +94,7 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
 
       <div className="mx-auto max-w-[1200px] space-y-14 hov-x pt-14">
         <ClassicMeaning n={k} lang={lang} />
-        <MyCardNote n={k} />
+        <MyCardPhoto n={k} /><MyCardNote n={k} />
         <section className="grid gap-6 md:grid-cols-2">
           {field(t("style"), a.style[lang])}
           {field(t("shadow"), a.shadow[lang])}

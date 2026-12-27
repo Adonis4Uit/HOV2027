@@ -1,3 +1,4 @@
+import { Sense } from "@/components/ui/Sense";
 import { pageMeta } from "@/lib/page-meta";
 import { PageTitle } from "@/components/ui/InnerHead";
 import { NextPages } from "@/components/ui/NextPages";
@@ -70,7 +71,7 @@ export default async function HousePage({ params, searchParams }: { params: Prom
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
           <section className="rounded-[24px] border border-hairline p-6 md:p-8">
             <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("meaning")}</p>
-            <p className="mt-4 text-[16px] leading-relaxed">{h("meaning")}</p>
+            <p className="mt-4 text-[16px] leading-relaxed"><Sense>{h("meaning")}</Sense></p>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-hairline pt-5">
               <div><dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("natural")}</dt><dd className="mt-1"><Link href={`/horoscope/${ns}`} className="inline-flex items-center gap-1.5 hover:text-gold"><Icon name={ZODIAC_ICONS[ns]} className="h-4 w-4 text-gold" /> {signs[ns]}</Link></dd></div>
               <div><dt className="text-[11px] tracking-[0.18em] text-muted uppercase">{t("ruler")}</dt><dd className="mt-1"><Link href={`/astrology/planets/${nr}`} className="inline-flex items-center gap-1.5 hover:text-gold"><span className="font-display text-lg text-gold">{GLYPH[nr]}</span> {ta(`bodies.${BODY[nr]}` as "bodies.Sun")}</Link></dd></div>

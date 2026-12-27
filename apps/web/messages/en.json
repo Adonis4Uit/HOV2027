@@ -6888,7 +6888,7 @@
         },
         "vintage": {
           "t": "Vintage near you",
-          "s": "Shops, markets and menders in Poland"
+          "s": "Shops and markets in Poland"
         },
         "paths": {
           "t": "Reading paths",
@@ -6932,7 +6932,7 @@
         },
         "change": {
           "t": "The change of season with Venus",
-          "s": "What stays, what to mend, what goes on."
+          "s": "What stays and what moves on."
         },
         "styles": {
           "t": "The dictionary of styles",
@@ -7229,6 +7229,22 @@
         "mplain": {
           "t": "A portrait of character, without magic",
           "s": "The Matrix for those who do not believe in it."
+        },
+        "memories": {
+          "t": "A card, a photograph",
+          "s": "A deck of memories made of your photos."
+        },
+        "evening": {
+          "t": "The page of the evening",
+          "s": "Tomorrow's Moon and one question before sleep."
+        },
+        "new": {
+          "t": "Three new things for you",
+          "s": "The novelties of the month, chosen for you."
+        },
+        "mending": {
+          "t": "Beautiful mending",
+          "s": "Mending made to be seen."
         }
       }
     },
@@ -9991,7 +10007,7 @@
       },
       "vintageNear": {
         "n": "Vintage near you",
-        "d": "Shops, markets and menders in Poland."
+        "d": "Shops and markets in Poland"
       },
       "paths": {
         "n": "Reading paths",
@@ -10039,7 +10055,7 @@
       },
       "seasonChange": {
         "n": "The change of season with Venus",
-        "d": "What stays, what to mend, what goes on."
+        "d": "What stays and what moves on."
       },
       "styles": {
         "n": "The dictionary of styles",
@@ -10300,6 +10316,18 @@
       "plainPortrait": {
         "n": "A portrait of character, without magic",
         "d": "The Matrix for those who do not believe in it."
+      },
+      "cardPhotos": {
+        "n": "A card, a photograph",
+        "d": "A deck of memories made of your photos."
+      },
+      "eveningPage": {
+        "n": "The page of the evening",
+        "d": "Tomorrow's Moon and one question before sleep."
+      },
+      "mending": {
+        "n": "Beautiful mending",
+        "d": "Mending made to be seen."
       }
     },
     "next": "Go on from here"
@@ -18150,10 +18178,10 @@
     "report": "Report"
   },
   "VintageNear": {
-    "metaTitle": "Vintage in Poland: shops, markets and menders",
+    "metaTitle": "Vintage in Poland: shops and markets",
     "title": "Vintage near you",
-    "lead": "Shops, flea markets and workshops that give clothes a second life. In nine places in Poland, with the next day of every market.",
-    "short": "Shops, markets and menders in Poland, city by city.",
+    "lead": "Shops and flea markets where clothes get a second life. In nine places in Poland, with the next day of every market.",
+    "short": "Shops and markets in Poland, city by city.",
     "open": "Find your city",
     "locate": "The city nearest to me",
     "asking": "Looking…",
@@ -18992,10 +19020,10 @@
     }
   },
   "SeasonChange": {
-    "metaTitle": "Changing the wardrobe over with Venus: what to keep, mend and pass on",
+    "metaTitle": "Changing the wardrobe over with Venus: what to keep and what to pass on",
     "metaDescription": "Four times a year: three questions for each piece, the good days of the waning Moon and how to store your clothes.",
     "title": "The change of season with Venus",
-    "lead": "Four times a year you take everything out and ask each piece whether it stays. Three questions for each, and at the end you know what to wear, what to mend and what to pass on.",
+    "lead": "Four times a year you take everything out and ask each piece whether it stays. Three questions for each, and at the end you know what to wear, what to put aside and what to pass on.",
     "now": "{season} {year}",
     "until": "Until {date}",
     "addT": "Take one piece in your hands",
@@ -19023,7 +19051,9 @@
       },
       "mend": {
         "n": "To mend",
-        "d": "Worth saving. Write down what it needs and call the tailor this week."
+        "d": "Worth saving. Write down what it needs and call the tailor this week.",
+        "offN": "For later",
+        "offD": "You love it, but it is not at its best now. Put it aside and decide at the next change of season."
       },
       "house": {
         "n": "For someone else",
@@ -22881,7 +22911,8 @@
       "look": "Your style",
       "occasion": "For an occasion",
       "wardrobe": "The whole wardrobe",
-      "minor": "Everyday, Minor Arcana only"
+      "minor": "Everyday, Minor Arcana only",
+      "drawn": "Drawn spreads"
     },
     "n": "{n, plural, one {# card} other {# cards}}",
     "start": "To the table",
@@ -23215,6 +23246,11 @@
     "wear": {
       "title": "What to wear today",
       "text": "The three cards read for the wardrobe: colours, fabrics, and one thing from each card."
+    },
+    "other": {
+      "title": "The same cards, another question",
+      "text": "The cards stay on the table. Choose a part of life and we read them again.",
+      "now": "Now reading: {t}."
     }
   },
   "Levels": {
@@ -27297,5 +27333,271 @@
     "ro": "A good role:",
     "pa": "A good pace:",
     "coreSame": "With you, what is inside shows at once. There is no hidden floor: after five minutes people know you better than you think."
+  },
+  "CardPhotos": {
+    "metaTitle": "A card, a photograph",
+    "metaDescription": "Pair a tarot card with a photo of your own. In time a deck of memories grows, and only you can see it.",
+    "title": "A card, a photograph",
+    "lead": "Choose a card and find on your phone the photo that says the same thing. One by one, your own deck of memories grows.",
+    "count": "{n, plural, =0 {The deck is waiting for its first photo} one {One photo in the deck} other {# photos in the deck}}",
+    "draw": "Draw a memory",
+    "ask": "Let a card ask for a photo",
+    "deck": "Your deck",
+    "turn": "Tap to turn it over",
+    "free": "Cards that are waiting",
+    "freeX": "Tap the one that reminds you of a person, a place or a day.",
+    "hint": "Look for a photo with something of these words in it: {w}.",
+    "line": "A sentence for this photo",
+    "linePh": "Who is in it, what came after…",
+    "day": "When it was",
+    "save": "Keep it in the deck",
+    "saving": "Saving…",
+    "remove": "Delete the photo",
+    "sure": "Are you sure? Tap again",
+    "bad": "It could not be saved. Try again, or choose a smaller photo.",
+    "edit": "Change",
+    "close": "Close",
+    "page": "The page of this card",
+    "yours": "Your photo for this card",
+    "onCard": "Do you have a photo that says the same as this card? Add it to your deck of memories.",
+    "openIt": "Open it in the deck",
+    "addIt": "Add a photo",
+    "whyT": "Who can see it",
+    "why1": "Only you. The photos are kept in a private place of your account; nobody on the team looks at them and no automatic system receives them.",
+    "why2": "You can delete each photo with one button, and all of them together in your Account, in the Privacy centre."
+  },
+  "CardsYear": {
+    "title": "Your cards in {y}",
+    "which": "Which year",
+    "wait": "Gathering the cards…",
+    "few": "Here you will find the story of a whole year of cards. It takes at least six: from the card of the day, from spreads or from the notebook.",
+    "toTarot": "Open the tarot",
+    "lead": "{n} cards from January to December. Tap a month to see what led it.",
+    "cards": "{n, plural, one {# card} other {# cards}}",
+    "times": "{n, plural, one {once} other {# times}}",
+    "k": {
+      "major": "Major Arcana",
+      "cups": "Cups",
+      "wands": "Wands",
+      "pentacles": "Pentacles",
+      "swords": "Swords"
+    },
+    "monthOf": "{m}: led by {k}.",
+    "monthMix": "{m}: no suit took the lead.",
+    "story": "The story of the year",
+    "s": {
+      "major": "Great cards one after another: a time when something larger than everyday life was going on. The decisions of this period weigh longer than others.",
+      "cups": "The cards spoke of feelings: of people, longing, making peace. If work was hard to think about then, this is why.",
+      "wands": "A time of fire: ideas, movement, the wish to begin. See which of those beginnings are still alive.",
+      "pentacles": "Practical matters: home, money, health, the work of hands. Slower than other months, but with something you can touch.",
+      "swords": "Many thoughts and talks, the hard ones too. Swords cut, and afterwards it is easier to see what remains."
+    },
+    "often": "The cards that kept returning",
+    "people": "Who was around",
+    "peopleX": "Pages, knights, queens and kings are often people. Think of whom they remind you."
+  },
+  "Evening": {
+    "metaTitle": "The page of the evening",
+    "metaDescription": "Tomorrow's Moon, one question to close the day and one thing to let go before sleep.",
+    "title": "The page of the evening",
+    "lead": "Two minutes before sleep: what tomorrow's Moon is like, one question, and one thing you need not take to bed.",
+    "tomorrow": "Tomorrow, {d}",
+    "moonIn": "The Moon in {s}",
+    "then": "From {h} the Moon moves into {s} and the mood of the day changes.",
+    "yoursMoon": "This is your own Moon: tomorrow feelings will be closer than usual, the good and the harder ones.",
+    "yoursVenus": "Tomorrow the Moon crosses the sign of your Venus: a good day to wear something lovely and to meet someone.",
+    "m": {
+      "aries": "The day starts fast. Put clothes and keys in one place tonight; there will be no patience in the morning.",
+      "taurus": "A slow day, close to the body. Plan a good breakfast and one thing that need not be hurried.",
+      "gemini": "Many words, messages and small matters. Write down the three most important tonight; tomorrow there will be thirty.",
+      "cancer": "A day for home and for those close to you. If you can, keep difficult talks out of the evening.",
+      "leo": "Tomorrow it is worth being seen. Choose now the outfit in which you like yourself.",
+      "virgo": "A day of order and details. Good for things left behind, bad for judging yourself.",
+      "libra": "Agreement comes more easily than a decision. If you must settle something, decide tonight what matters most to you.",
+      "scorpio": "Talks will go deep. Do not check other people's words three times over: ask directly.",
+      "sagittarius": "A need for space: a walk, a travel plan, a new subject. Leave an hour without a name in the calendar.",
+      "capricorn": "A day to do what you keep putting off. Begin with the hardest and finish earlier.",
+      "aquarius": "Unexpected news and fresh ideas. Do not hold to the plan at any cost.",
+      "pisces": "A soft and sleepy day. Music, water, quiet. Write important things down, they dissolve easily."
+    },
+    "p": {
+      "new": {
+        "n": "New Moon",
+        "x": "Let go of the wish to see results already. The seed is in the ground."
+      },
+      "waxC": {
+        "n": "Waxing crescent",
+        "x": "Let go of other people's opinion on what you have only just begun."
+      },
+      "firstQ": {
+        "n": "First quarter",
+        "x": "Let go of the doubt you have carried for three days. Tomorrow take a step and see."
+      },
+      "waxG": {
+        "n": "Waxing gibbous",
+        "x": "Let go of one correction. What you are doing is already good enough."
+      },
+      "full": {
+        "n": "Full Moon",
+        "x": "Let go of the conversation going on in your head. At the Full Moon everything sounds louder than it is."
+      },
+      "wanG": {
+        "n": "Waning gibbous",
+        "x": "Let go of what has been said and cannot be taken back."
+      },
+      "lastQ": {
+        "n": "Last quarter",
+        "x": "Let go of one thing on the list. Cross it out rather than move it to tomorrow."
+      },
+      "wanC": {
+        "n": "Waning crescent",
+        "x": "Let go of the whole of today. Only sleep is left."
+      }
+    },
+    "askT": "A question to close the day",
+    "write": "If you like, answer in one sentence",
+    "keep": "Keep it",
+    "kept": "Kept. Good night.",
+    "bad": "It could not be saved. Try again.",
+    "letT": "What to leave outside the bedroom",
+    "doT": "A small gesture",
+    "past": "Your evenings",
+    "older": "Show earlier ones ({n})",
+    "q": {
+      "0": "What was easier today than it promised to be?",
+      "1": "Who did something good today, and does that person know it?",
+      "2": "When did you truly laugh today?",
+      "3": "What did your body say today that your head did not hear?",
+      "4": "Which sentence of today is worth remembering?",
+      "5": "What did you look at with pleasure today?",
+      "6": "What do you want to do first tomorrow, before you reach for the phone?",
+      "7": "Who is owed the answer you keep putting off?",
+      "8": "What was only for you today?",
+      "9": "What can you forgive yourself for today?",
+      "10": "What did this day smell like?",
+      "11": "What was there too much of today?",
+      "12": "What was missing today?",
+      "13": "What would you like to dream of?",
+      "14": "Which decision can wait until morning?",
+      "15": "Whom would you like to have coffee with tomorrow?",
+      "16": "What happened today for the first time?",
+      "17": "Which word describes this day?",
+      "18": "What was beautiful today, though nobody noticed?",
+      "19": "Where did you say yes today while thinking no?",
+      "20": "What did you manage to finish?",
+      "21": "What colour was this day, and do you want to wear it tomorrow?",
+      "22": "What would someone who wishes you well tell you today?",
+      "23": "What is left of this day when the lights go out?"
+    },
+    "d": {
+      "0": "Leave the phone in another room, just for tonight.",
+      "1": "Open the window for three minutes and count the lights.",
+      "2": "Wash your face slowly, as if it were a massage.",
+      "3": "Hang tomorrow's clothes where you can see them.",
+      "4": "Send somebody one kind sentence and do not wait for a reply.",
+      "5": "Drink a glass of warm water standing by the window.",
+      "6": "Turn off the ceiling light and leave one small lamp."
+    }
+  },
+  "Unclear": {
+    "open": "Is something unclear? Show us where",
+    "pill": "I don't understand this",
+    "tap": "Tap the passage you don't understand.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "title": "Is this passage unclear?",
+    "why": "What exactly? You can leave this empty.",
+    "send": "Send",
+    "bad": "It could not be sent. Try again.",
+    "thanks": "Thank you",
+    "thanksX": "We will read this passage again and write it more simply."
+  },
+  "MonthNew": {
+    "title": "Three new things for you",
+    "lead": "Every month we choose three novelties based on what you like to open. One of them always leads somewhere different.",
+    "show": "Show me",
+    "seen": "Already opened",
+    "none": "There is nothing new yet this month. Come back in a few days.",
+    "next": "On the first of next month there will be three more.",
+    "all": "You know all three now. The next ones arrive on the first of the month.",
+    "list": "All the novelties"
+  },
+  "MendVenus": {
+    "metaTitle": "Beautiful mending by your Venus: sashiko, darning, embroidery",
+    "metaDescription": "Six ways to turn a repair into part of the garment, and the one for your Venus.",
+    "title": "Beautiful mending",
+    "lead": "A hole does not have to be hidden. Good thread, two evenings, and the garment is more yours than the day you bought it.",
+    "ring": "Choose the sign of Venus",
+    "for": "How Venus in {sign} mends",
+    "all": "Six ways",
+    "hurtT": "What went wrong?",
+    "w": {
+      "sashiko": {
+        "n": "Sashiko",
+        "x": "A plain Japanese running stitch, even as rain. Put a piece of cotton underneath, draw a grid in chalk and sew up and down, leaving a small loop on the back at every turn.",
+        "need": "For denim, cotton and canvas. Thick cotton thread, a long needle."
+      },
+      "darn": {
+        "n": "Woven darning",
+        "x": "First the threads one way, then across, once over and once under. A small piece of cloth appears exactly where it was missing. Do not pull: a knit has to breathe.",
+        "need": "For jumpers and socks. Wool of the same thickness, a darning mushroom or a spoon."
+      },
+      "flower": {
+        "n": "An embroidered flower",
+        "x": "A small stain or hole disappears under petals. Embroider several flowers of different sizes, not one: they will look planned, not placed to cover.",
+        "need": "For linen, cotton and wool. Embroidery cotton, a hoop, two strands at a time."
+      },
+      "patch": {
+        "n": "A patch on show",
+        "x": "The patch does not pretend. Round the corners, turn the edge under by half a centimetre and sew it with a contrasting thread. A second patch of the same cloth somewhere else completes the story.",
+        "need": "For elbows, knees and bags. Cloth of a similar weight."
+      },
+      "beads": {
+        "n": "Beads and sequins",
+        "x": "Scatter them around the damage, close in the middle and sparse at the edge, like drops. Sew every bead twice and knot the thread every five.",
+        "need": "For evening dresses, velvet and jumpers. Strong thin thread and a beading needle."
+      },
+      "gold": {
+        "n": "The golden seam",
+        "x": "The idea comes from Japanese pottery mended with gold. Close the tear from behind, then follow it on the front with golden thread in stem stitch. The line of the tear becomes a drawing.",
+        "need": "For silk, linings and fine wool. Metallic thread, in short lengths."
+      }
+    },
+    "h": {
+      "hole": {
+        "t": "A moth hole",
+        "x": "First wash the garment or freeze it for three days, so they do not come back. Then darn it while the hole is smaller than a pea."
+      },
+      "elbow": {
+        "t": "A worn elbow",
+        "x": "Do not wait for the hole. When you can see a mesh against the light, strengthen the cloth from behind and sew a patch on both elbows."
+      },
+      "seam": {
+        "t": "An open seam",
+        "x": "The easiest repair of all. Start two centimetres before the seam gave way and finish two centimetres after it, in backstitch."
+      },
+      "stain": {
+        "t": "A stain that stayed",
+        "x": "If three washes did not help, stop rubbing: you are wearing the cloth out. A flower, beads or a sewn-on pocket will cover it for good."
+      },
+      "button": {
+        "t": "A missing button",
+        "x": "Do not look for the same one. Change them all for nicer ones, or sew a different one at the top as if it had always been the plan."
+      }
+    },
+    "s": {
+      "aries": "Fast and in red. This sign has no patience for hiding: plain stitches you can see from across the street.",
+      "taurus": "A soft thread that feels good under the fingers. The embroidery grows slowly, over tea.",
+      "gemini": "Every patch from a different shirt. You like a garment with several versions of the same story.",
+      "cancer": "The darning grandmothers taught, in silver thread. It is for the piece you would never give away.",
+      "leo": "If it is going to show, let it shine. A golden line on the back of a jacket impresses more than a new jacket.",
+      "virgo": "Straight as a ruler, in a colour almost the same. Only from close by can you see the work, and that is the point.",
+      "libra": "Small flowers placed so that one side answers the other. The repair must be pretty before it is practical.",
+      "scorpio": "Dark beads that show only when you move. The wound in the cloth turns into a secret.",
+      "sagittarius": "A patch from every journey: a bit of scarf, of market cloth, of an old shirt. The jacket becomes a map.",
+      "capricorn": "Cream thread on navy, a grid measured to the millimetre. You do it once and it holds for twenty years.",
+      "aquarius": "Sequins on a grey jumper, turquoise where nobody would put it. The damage was only an excuse.",
+      "pisces": "A thread that follows the tear like a river. Do not straighten it: it is loveliest where it turns."
+    }
   }
 }

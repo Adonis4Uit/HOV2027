@@ -7,7 +7,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { notFound } from "next/navigation";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import { clientText, publicNews } from "@/lib/client-news";
+import { clientWords, publicNews } from "@/lib/client-news";
 import { getSettings } from "@/lib/settings";
 import { AREAS, type NewsArea } from "@/lib/whats-new";
 
@@ -29,7 +29,7 @@ export default async function WhatsNewPage({ params }: { params: Promise<{ local
   const [t, tn] = await Promise.all([getTranslations("ClientNews"), getTranslations("Nav")]);
   const fmt = await getFormatter();
   const L = (locale === "en" || locale === "it" ? locale : "pl") as "pl" | "en" | "it";
-  const list = publicNews(s);
+  const list = publicNews(s), tiles = (await getTranslations("Hub")).raw("t") as Record<string, { n?: string; d?: string }>;
   const days = [...new Set(list.map((n) => n.date))];
   return (
     <>
@@ -41,18 +41,18 @@ export default async function WhatsNewPage({ params }: { params: Promise<{ local
           <section key={d} className="grid gap-5 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
             <h2 className="font-display text-2xl leading-tight text-gold md:sticky md:top-28 md:self-start">{fmt.dateTime(new Date(`${d}T12:00:00`), { day: "numeric", month: "long", year: "numeric" })}</h2>
             <ul className="divide-y divide-hairline border-y border-hairline">
-              {list.filter((n) => n.date === d).map((n) => (
+              {list.filter((n) => n.date === d).map((n) => { const w = clientWords(n, L, tiles); return (
                 <li key={n.id}>
                   <Link href={n.page!} className="group flex gap-4 py-6 md:gap-6">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-hairline text-gold transition-colors group-hover:border-gold"><Icon name={ICON[n.area]} className="h-5 w-5" /></span>
                     <span className="min-w-0 flex-1">
-                      <span className="block font-display text-2xl leading-tight">{n.title[L]}</span>
-                      <span className="mt-2 block max-w-2xl text-[15px] leading-relaxed text-muted">{clientText(n.what[L])}</span>
+                      <span className="block font-display text-2xl leading-tight">{w.t}</span>
+                      {w.x && <span className="mt-2 block max-w-2xl text-[16px] leading-relaxed text-muted">{w.x}</span>}
                       <span className="mt-3 block text-sm"><span className="text-muted">{AREAS[n.area][L]} · </span><span className="underline decoration-gold underline-offset-4">{t("open")}</span></span>
                     </span>
                   </Link>
                 </li>
-              ))}
+              ); })}
             </ul>
           </section>
         ))}

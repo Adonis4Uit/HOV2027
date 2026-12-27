@@ -105,7 +105,7 @@ export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22,
                 {list.map((s) => { const on = s.id === cur.id; return (
                   <li key={s.id}>
                     <button type="button" aria-pressed={on} onClick={() => set({ spread: s.id })} className={cn("grid w-full grid-cols-[84px_minmax(0,1fr)_auto] items-center gap-4 rounded-[16px] px-3 py-3 text-left transition-colors", on ? "bg-[#C9A46A]/15 ring-1 ring-[#C9A46A]" : "hover:bg-white/6")}>
-                      <SpreadMap pos={s.pos} on={on} className="h-14 w-full" />
+                      <SpreadMap pos={s.pos} figure={s.figure} on={on} className="h-14 w-full" />
                       <span className="min-w-0"><span className="block font-display text-[1.35rem] leading-tight">{s.name[lang]}</span><span className="mt-1 block text-[15.5px] leading-snug text-white/75">{s.when[lang]}</span></span>
                       <span className="self-start pt-1 text-[15px] whitespace-nowrap text-white/65">{t("n", { n: s.pos.length })}</span>
                     </button>

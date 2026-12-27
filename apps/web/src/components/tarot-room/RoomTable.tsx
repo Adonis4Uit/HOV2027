@@ -3,10 +3,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CardBack } from "@/components/matrix/CardBack";
 import { CardImage } from "@/components/matrix/CardImage";
+import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
 import type { Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
-import { chance, type Drawn, type Face, layout, type Reading, ROOM_BTN, ROOM_GHOST, rustle, shuffle, type Step, packOf } from "./kit";
+import { chance, type Drawn, type Face, FigureLines, layout, type Reading, ROOM_BTN, ROOM_GHOST, rustle, shuffle, type Step, packOf } from "./kit";
 
 const calm = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -102,11 +103,12 @@ function Bar({ title, text, children }: { title: string; text?: string; children
 
 /** The spread on the cloth: empty places, cards face down, cards turned. */
 export function Board({ spread, drawn, from, open, reading, back, ratio, contain, onTurn, active, max, className, ties, faces }: { /** Neighbours that help or quench each other. */ ties?: Reading["ties"]; /** Faces known without a reading (own deck). */ faces?: Face[]; spread: Spread; drawn: Drawn[]; /** Where each card flies from (page coordinates). */ from?: ({ x: number; y: number } | null)[]; open: boolean[]; reading: Reading | null; back?: string | null; ratio: number; contain?: boolean; onTurn?: (i: number) => void; active?: number | null; max?: number; className?: string }) {
-  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 0, h: 0 });
+  const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), figures = useFeature("drawnSpreads"), box = useRef<HTMLDivElement>(null), [size, setSize] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => { const el = box.current!, f = () => setSize({ w: el.clientWidth, h: el.clientHeight }); f(); const ro = new ResizeObserver(f); ro.observe(el); return () => ro.disconnect(); }, []);
   const L = useMemo(() => (size.w ? layout(spread.pos, size.w, size.h, ratio, max) : null), [spread, size, ratio, max]), rect = () => box.current!.getBoundingClientRect();
   return (
     <div ref={box} className={cn("relative", className)}>
+      {L && spread.figure && figures && <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"><FigureLines figure={spread.figure} sx={L.sx} sy={L.sy} ox={L.ox} oy={L.oy} w={2} live /></svg>}
       {L?.spots.map((s, i) => {
         const c = drawn[i], p = spread.pos[i]!, card = reading?.cards[i], up = open[i], known = faces?.find((x) => x.n === c?.n), face = card ?? known, f = from?.[i], b = f && box.current ? rect() : null;
         const fly = b && f ? { ["--fx" as string]: `${(f.x - b.left - s.left - L.cw / 2).toFixed(0)}px`, ["--fy" as string]: `${(f.y - b.top - s.top - L.ch / 2).toFixed(0)}px` } : {};
