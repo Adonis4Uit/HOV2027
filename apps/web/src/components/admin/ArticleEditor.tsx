@@ -7,6 +7,11 @@ import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { hereAdmin } from "@/lib/desks";
 import { Markdown } from "@/lib/markdown";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { useFeature } from "@/components/ui/SiteUi";
+import { isScopeRole, roleOf } from "@/lib/team";
+import { ArticleBundle } from "./ArticleBundle";
+import { ReadWell } from "./ReadWell";
 import { ImageUploader } from "./ImageUploader";
 import { RichEditor } from "./RichEditor";
 import { btnDanger, btnGhost, btnPrimary, Card, Field, inputClass, textareaClass } from "./ui";
@@ -33,7 +38,9 @@ export function ArticleEditor({ initial, d }: { initial: ArticleInput; d: AdminD
         else router.refresh();
       } else setMsg(`${d.common.error} (${r.error})`);
     });
+  const bundle = useFeature("articleBundle"), ai = !isScopeRole(roleOf(useAuth().profile));
   return (
+    <div className="space-y-4">
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
       <Card>
         <div className="mb-5 flex items-center justify-between gap-4">
@@ -97,6 +104,9 @@ export function ArticleEditor({ initial, d }: { initial: ArticleInput; d: AdminD
         </div>
         {msg && <p role="status" className="text-sm text-[#8A6A33] dark:text-[#C6A15B]">{msg}</p>}
       </div>
+    </div>
+      <ReadWell title={a.title} body={a.body} onLang={(l) => { setPreview(false); setLang(l); }} />
+      {bundle && <ArticleBundle article={a} ai={ai} />}
     </div>
   );
 }

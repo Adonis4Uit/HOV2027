@@ -7,6 +7,7 @@ import { adminLang } from "@/lib/admin-print-text";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useToast } from "./Toaster";
+import { ThreeTones } from "./ThreeTones";
 import { btnDanger, btnGhost, btnPrimary, Card, textareaClass } from "./ui";
 
 export type Feedback = { id: string; page: string; useful: boolean; question: string | null; /** A passage somebody marked as unclear (G49). */ passage?: string | null; locale: string; user_id: string | null; status: "new" | "open" | "solved"; reply: string | null; created_at: string };
@@ -34,7 +35,7 @@ export function QuestionsManager({ rows }: { rows: Feedback[] }) {
             <p className="text-base leading-relaxed">{r.question}</p>
             <p className="mt-1 text-sm text-black/55 dark:text-white/55"><a href={`/${r.locale}${r.page}`} target="_blank" rel="noopener" className="underline underline-offset-2">{r.page}</a> · {r.locale} · {r.useful ? t("yes") : t("no")} · {new Date(r.created_at).toLocaleString(L)}</p>
             {r.reply && <p className="mt-2 border-l-2 border-[#B08D57] pl-3 text-sm whitespace-pre-line">{r.reply}</p>}
-            {r.status === "open" ? <div className="mt-3"><textarea rows={3} maxLength={2000} value={text[r.id] ?? ""} onChange={(e) => setText({ ...text, [r.id]: e.target.value })} placeholder={r.user_id ? t("reply") : t("guest")} className={textareaClass} /><div className="mt-2 flex flex-wrap gap-2">{!!text[r.id]?.trim() && <button type="button" disabled={busy === r.id} onClick={() => void go(r.id, text[r.id]!, true)} className={btnPrimary}>{r.user_id ? t("send") : t("close")}</button>}{!text[r.id]?.trim() && <button type="button" disabled={busy === r.id} onClick={() => void go(r.id, "", true)} className={btnGhost}>{t("close")}</button>}<button type="button" className={btnDanger} onClick={async () => { if (!confirm(t("sure"))) return; await supabaseBrowser().from("page_feedback" as never).delete().eq("id", r.id); router.refresh(); }}>{t("del")}</button></div></div>
+            {r.status === "open" ? <div className="mt-3"><textarea rows={3} maxLength={2000} value={text[r.id] ?? ""} onChange={(e) => setText({ ...text, [r.id]: e.target.value })} placeholder={r.user_id ? t("reply") : t("guest")} className={textareaClass} /><ThreeTones text={text[r.id] ?? ""} lang={r.locale ?? "pl"} question={r.question ?? ""} onPick={(v) => setText({ ...text, [r.id]: v })} /><div className="mt-2 flex flex-wrap gap-2">{!!text[r.id]?.trim() && <button type="button" disabled={busy === r.id} onClick={() => void go(r.id, text[r.id]!, true)} className={btnPrimary}>{r.user_id ? t("send") : t("close")}</button>}{!text[r.id]?.trim() && <button type="button" disabled={busy === r.id} onClick={() => void go(r.id, "", true)} className={btnGhost}>{t("close")}</button>}<button type="button" className={btnDanger} onClick={async () => { if (!confirm(t("sure"))) return; await supabaseBrowser().from("page_feedback" as never).delete().eq("id", r.id); router.refresh(); }}>{t("del")}</button></div></div>
             : <button type="button" disabled={busy === r.id} onClick={() => void go(r.id, "", false)} className={cn(btnGhost, "mt-3")}>{t("again")}</button>}
           </li>))}</ul>
       </Card>

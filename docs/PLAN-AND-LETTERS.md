@@ -71,3 +71,8 @@ The groups make and update themselves.
 Technical: tables `house_letters`, `house_letter_queue`, `planned_changes`; crons `hov-plan` (2 min) and `hov-letters`
 (10 min); setting `site_settings.house_letters.day`; e-mail kind `house_letter` in `lib/emails/house-emails.ts` and the edge
 function `hov-mail`.
+
+## The Journal: ideas, reading check and everything else (27/12/2026)
+- **Ideas** (Admin › Journal › Ideas): titles, photos and hints for later. «Make an article of it» prepares the draft; if you like, the AI writes a first version in three languages.
+- **Does it read well?** (under every article): long sentences, repeated words, paragraphs like walls, wrong spaces and titles that break badly, in the three languages. «Show it in the text» takes you there.
+- **From the article to everything else** (under every article): a Letter, a post, a story and a notice in three languages. Read, correct, approve. Then the Letter becomes a draft in Letters, the notice opens in Notifications, and for post and story you download the picture. Nothing leaves from there by itself.

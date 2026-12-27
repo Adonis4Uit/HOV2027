@@ -51,8 +51,25 @@ Switches (Admin › Features): «Live table», «Live table: asking for a time»
 - The client sees who is reading: the photo of the staff card, or else the profile picture or emblem of the account, with a card «who is reading».
 - The four switches are in Admin › Astro, Num, Matrix & Tarot › Live table › During the reading.
 
+### The paid table (27/12/2026)
+- The price is in Admin › Astro › Live table: money, Venus points, price for two people. To begin with, 149 PLN or 447 points. You and the team never pay.
+- The client sees the cost before she starts and, if you allow it, chooses between money and Venus points. In Admin › Settings, «Payments», you decide for each thing: **points and money** or **money only**.
+- The person who reads has a page of her own, `/readers/<name>`, with a photo, what she reads, her hours and the words of clients. Words and photo are changed in Admin › Panels of the team.
+- The film of the reading is on; the message some days later (`afterCare`) and the table for two (`liveDuo`) are off until you switch them on in Options.
+
 ### Notices on Telegram
 See [TELEGRAM.md](TELEGRAM.md).
+
+## See with their eyes, and the other helps of the team (27/12/2026)
+Admin › Panels of the team:
+1. **See with their eyes**: touch a role (super administrator, administrator, a panel, client) or a person. Her page opens with her menu. The bar «You are looking as…» stays on top with **Back to yourself**. Nothing changes in her account. The data, such as orders, stay yours.
+2. **Who is signed in**: every device of the team with an open session, since when and which browser. **Sign out** closes that session (the device loses access within an hour at the latest).
+
+At the top of every page of the dashboard and of the panels:
+- if somebody else of the team is on the same page you read it, so nobody overwrites the other's work;
+- **Sticky note**: a coloured note that stays on that page, for you or for the whole team. «Done» takes it away. «All the notes» shows them together.
+
+Admin › Control › **Sentinel**: every hour it checks visits, errors, e-mails not sent, odd sign-ups, stopped reports and money to give back. When something is wrong the administrators get a notification (on Telegram too, once the bot is ready). The thresholds are changed there.
 
 ## Your panels: folded, and where you want them
 In the menu of the profile, in the account and in the administration the panels are in one folded line, «Your panels». Open it and press the wheel: for each place untick the ones you do not want there. It is only for you. When somebody asks for a live reading, or one is going on, the Astrology panel shows itself anyway, lit, with «Reading requested» or «Reading in progress».

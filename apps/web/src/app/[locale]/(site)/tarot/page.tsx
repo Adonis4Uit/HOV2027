@@ -55,7 +55,7 @@ export default async function TarotPage({ params }: { params: Promise<{ locale: 
       </PageHero>
       <OracleNav current="/tarot" />
       {on("pageNav") && <SignChapterNav items={items.map((id) => ({ id, label: tn(id as "daily") }))} />}
-      <div className="mx-auto max-w-[1440px] hov-x pt-10 md:pt-14"><LiveDoor /></div>
+      <div className="mx-auto max-w-[1440px] hov-x pt-10 pb-12 md:pt-14 md:pb-20"><LiveDoor /></div>
       <div id="room-door" className="scroll-mt-24"><RoomDoor room="classic" rooms={s.tarotRooms} gates={s.appPlans.gates} signs={signs} image={s.tarotRooms.classic.image || undefined} /></div>
       <DeckChooser />
       <div className="pt-12 md:pt-16"><DayClassic texts={texts} couture={couture} /></div>

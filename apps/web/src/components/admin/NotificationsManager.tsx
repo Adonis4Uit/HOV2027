@@ -1,7 +1,7 @@
 "use client";
 import { SIGNS } from "@hov/astro/zodiac";
 import { useLocale } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { broadcastNotification, unsendNotification } from "@/lib/actions/admin";
 import { setSetting } from "@/lib/save-setting";
@@ -40,6 +40,8 @@ export function NotificationsManager({ batches, member, team, extra }: { batches
   const [body, setBody] = useState<Record<string, string>>({ pl: "", en: "", it: "" });
   const [href, setHref] = useState("");
   const [all, setAll] = useState(false);
+  // A notice prepared from an article (G17) opens here, to read and send.
+  useEffect(() => { try { const v = JSON.parse(sessionStorage.getItem("hov.notice.draft") ?? "null") as { title: Record<string, string>; body: Record<string, string>; href: string } | null; if (!v) return; sessionStorage.removeItem("hov.notice.draft"); setTitle({ pl: "", en: "", it: "", ...v.title }); setBody({ pl: "", en: "", it: "", ...v.body }); setHref(v.href); } catch { /* an empty form */ } }, []);
   const [signs, setSigns] = useState<string[]>([]);
   const [els, setEls] = useState<string[]>([]);
   const [roles, setRoles] = useState<string[]>([]);

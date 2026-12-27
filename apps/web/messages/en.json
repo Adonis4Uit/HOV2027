@@ -26102,7 +26102,9 @@
       "matrixnote": "Note on the Matrix",
       "deep": "Long reading",
       "report": "Report",
-      "chart": "Saved chart"
+      "chart": "Saved chart",
+      "cardphoto": "Photo beside a card",
+      "evening": "Evening page"
     },
     "none": "There is nothing like that here.",
     "more": "Show older ones ({n})",
@@ -27599,5 +27601,10 @@
       "aquarius": "Sequins on a grey jumper, turquoise where nobody would put it. The damage was only an excuse.",
       "pisces": "A thread that follows the tear like a river. Do not straighten it: it is loveliest where it turns."
     }
+  },
+  "PackPhotos": {
+    "title": "Your parcel before it left",
+    "lead": "This is how it was packed.",
+    "alt": "Photo of the parcel"
   }
 }

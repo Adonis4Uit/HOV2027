@@ -24,7 +24,7 @@ const T = {
   panels: l("Panele", "Panels", "Pannelli"), open: l("Otwórz panel", "Open the panel", "Apri il pannello"), name: l("Nazwa", "Name", "Nome"), color: l("Kolor", "Colour", "Colore"), note: l("Wiadomość na pierwszej stronie", "Message on the first page", "Messaggio nella prima pagina"), items: l("Co widać w tym panelu", "What this panel shows", "Che cosa mostra questo pannello"), must: l("zawsze", "always", "sempre"),
   covers: l("Zmień okładki", "Change the covers", "Cambia le copertine"), save: l("Zapisz panele", "Save the panels", "Salva i pannelli"), saved: l("Zapisane", "Saved", "Salvato"), back: l("Przywróć domyślny", "Back to default", "Torna al predefinito"), empty: l("Puste pole = nazwa domyślna: {n}", "Empty = the default name: {n}", "Vuoto = nome predefinito: {n}"),
 };
-export function DesksManager({ people: first, cfg: cfg0 }: { people: TeamRow[]; cfg: DesksCfg }) {
+export function DesksManager({ people: first, cfg: cfg0, top, end }: { people: TeamRow[]; cfg: DesksCfg; top?: React.ReactNode; end?: React.ReactNode }) {
   const L = useLocale() as "pl", t = (k: keyof typeof T, n?: string) => (T[k][L] ?? T[k].en).replace("{n}", n ?? ""), toast = useToast(), [people, setPeople] = useState(first), [on, setOn] = useState<string | null>(null), [cfg, setCfg] = useState(cfg0), [busy, setBusy] = useState(false), [q, setQ] = useState(""), [found, setFound] = useState<TeamRow[] | null>(null);
   const look = async () => { const s = q.trim().replace(/[%,()]/g, ""); if (s.length < 2) return; const { data } = await supabaseBrowser().from("profiles").select("id, full_name, email, role, team_scope, desks" as never).or(`email.ilike.%${s}%,full_name.ilike.%${s}%`).limit(8); setFound(((data ?? []) as unknown as { id: string; full_name: string | null; email: string | null; role: string; team_scope: string | null; desks: DeskId[] | null }[]).map((p) => ({ id: p.id, name: p.full_name ?? "", email: p.email ?? "", role: p.role, team_scope: p.team_scope, desks: p.desks ?? [], card: null }))); };
   const take = (p: TeamRow) => { if (!people.some((x) => x.id === p.id)) setPeople([...people, p]); setFound(null); setQ(""); setOn(p.id); };
@@ -33,6 +33,7 @@ export function DesksManager({ people: first, cfg: cfg0 }: { people: TeamRow[]; 
   return (
     <>
       <PageHead title={t("title")} lead={t("lead")} />
+      {top}
       <h2 className="mb-4 font-display text-[1.9rem] leading-tight">{t("people")}</h2>
       <ul className="divide-y divide-black/8 rounded-2xl border border-black/8 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-white/[0.03]">
         {people.map((p) => { const adm = p.role === "admin", mine = adm ? (p.sup ? [] : p.desks) : desksOf(p); return (
@@ -57,6 +58,7 @@ export function DesksManager({ people: first, cfg: cfg0 }: { people: TeamRow[]; 
           </section>); })}
       </div>
       <div className="sticky bottom-4 mt-6 flex justify-end"><button type="button" disabled={busy} onClick={() => void save()} className={cn(btnPrimary, "shadow-lg")}>{t("save")}</button></div>
+      {end}
     </>
   );
 }

@@ -16,6 +16,7 @@ const GROUPS = Object.keys(FOUND_GROUPS) as FoundGroup[], PAGE = 40;
 const AT: Record<FoundKind, [site: string, app: string]> = {
   tarot: ["/account/tarot", "/hovapp/tarot"], reading: ["/tarot/after", "/hovapp/after"], season: ["/tarot/season", "/hovapp/season"], number: ["/numerology/diary", "/hovapp/numbers"], transit: ["/astrology/diary", "/hovapp/transits"], note: ["/account/saved", "/hovapp/saved"], cardnote: ["/tarot/notebook", "/hovapp/notebook"],
   answer: ["/tarot/answers", "/hovapp/answers"], court: ["/tarot/court", "/hovapp/court"], day_when: ["/numerology/day-when", "/hovapp/day"], fool: ["/tarot/fool", "/hovapp/fool"], mdays: ["/matrix/days", "/hovapp/matrix-days"], maloud: ["/matrix/days", "/hovapp/matrix-days"], mthen: ["/matrix/days", "/hovapp/matrix-days"], dreamnum: ["/numerology/dreams", "/hovapp/number-dreams"], cycle: ["/numerology/past", "/hovapp/number-past"],
+  cardphoto: ["/tarot/memories", "/hovapp/memories"], evening: ["/astrology/evening", "/hovapp/evening"],
   diary: ["/account/year", "/hovapp/diary"], matrixnote: ["/account/matrix", "/hovapp/my-matrix"], deep: ["/account/readings", "/hovapp/me"], report: ["/account/reports", "/hovapp/reports"], chart: ["/account/profile", "/hovapp/me"],
 };
 export function FoundAll({ app }: { app?: boolean }) {

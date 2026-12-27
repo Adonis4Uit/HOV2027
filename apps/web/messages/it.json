@@ -26102,7 +26102,9 @@
       "matrixnote": "Nota sulla Matrice",
       "deep": "Lettura lunga",
       "report": "Report",
-      "chart": "Tema salvato"
+      "chart": "Tema salvato",
+      "cardphoto": "Foto accanto a una carta",
+      "evening": "Pagina della sera"
     },
     "none": "Qui non c'è niente del genere.",
     "more": "Mostra le più vecchie ({n})",
@@ -27599,5 +27601,10 @@
       "aquarius": "Paillettes su un maglione grigio, turchese dove nessuno lo metterebbe. Il danno era solo una scusa.",
       "pisces": "Un filo che segue lo strappo come un fiume. Non raddrizzarlo: è più bello dove curva."
     }
+  },
+  "PackPhotos": {
+    "title": "Il tuo pacco prima della spedizione",
+    "lead": "Ecco come è stato preparato.",
+    "alt": "Foto del pacco"
   }
 }

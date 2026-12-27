@@ -40,6 +40,8 @@ export default async function AdminProducts({ params, searchParams }: { params: 
         lead={d.products.lead}
         action={
           <div className="flex flex-wrap gap-2">
+            {ft.pieceSteps !== false && <Link href="/admin/products/steps" className={btnGhost}><Icon name="check" className="h-4 w-4" /> {({ pl: "Droga do sklepu", en: "The way to the shop", it: "Verso il negozio" } as Record<string, string>)[locale] ?? "The way to the shop"}</Link>}
+            {ft.pieceTags !== false && <Link href="/admin/products/tags" className={btnGhost}><Icon name="external" className="h-4 w-4" /> {({ pl: "Metki", en: "Tags", it: "Cartellini" } as Record<string, string>)[locale] ?? "Tags"}</Link>}
             {ft.marketMode !== false && allowed("orders") && <Link href="/admin/products/market" className={btnGhost}><Icon name="bag" className="h-4 w-4" /> {X[0]}</Link>}
             {ft.stillPieces !== false && <Link href="/admin/products/still" className={btnGhost}><Icon name="eye" className="h-4 w-4" /> {X[1]}</Link>}
             {ft.photoCheck !== false && <Link href="/admin/products/photos" className={btnGhost}><Icon name="camera" className="h-4 w-4" /> {X[2]}</Link>}

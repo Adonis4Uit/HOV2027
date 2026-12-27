@@ -51,8 +51,25 @@ Interruttori (Admin › Funzioni): «Tavolo dal vivo», «Tavolo dal vivo: chied
 - La cliente vede chi legge: la foto della scheda del team, oppure l'immagine o l'emblema del profilo, con un riquadro «chi ti legge le carte».
 - I quattro interruttori sono in Admin › Astro, Num, Matrix & Tarot › Il tavolo dal vivo › Durante la lettura.
 
+### Il tavolo a pagamento (27/12/2026)
+- Il prezzo è in Admin › Astro › Tavolo dal vivo: soldi, punti Venus, prezzo per due persone. All'inizio 149 PLN oppure 447 punti. Tu e il team non pagate mai.
+- La cliente vede il costo prima di cominciare e, se glielo permetti, sceglie tra soldi e punti Venus. In Admin › Impostazioni, «Pagamenti», decidi per ogni cosa: **punti e soldi** oppure **solo soldi**.
+- La persona che legge ha una pagina sua, `/readers/<nome>`, con foto, che cosa legge, orari e le parole delle clienti. Le parole e la foto si cambiano in Admin › Pannelli del team.
+- Il film della lettura è acceso. Il messaggio alcuni giorni dopo (`afterCare`) e il tavolo per due (`liveDuo`) restano spenti finché non li accendi tu nelle Opzioni.
+
 ### Avvisi su Telegram
 Vedi [TELEGRAM.md](TELEGRAM.md).
+
+## Guarda con i loro occhi, e gli altri aiuti del team (27/12/2026)
+Admin › Pannelli del team:
+1. **Guarda con i loro occhi**: tocca un ruolo (super amministratore, amministratore, un pannello, cliente) o una persona. Si apre la sua pagina con il suo menu. In alto resta la barra «Stai guardando come…» con **Torna a te**. Nel suo account non cambia niente. I dati, per esempio gli ordini, restano i tuoi.
+2. **Chi è entrato**: ogni dispositivo del team con una sessione aperta, da quando e quale browser. **Fai uscire** chiude quella sessione (al massimo entro un'ora il dispositivo perde l'accesso).
+
+In alto in ogni pagina dell'amministrazione e dei pannelli:
+- se un'altra persona del team è sulla stessa pagina lo leggi, così non vi cancellate il lavoro;
+- **Biglietto**: una nota colorata che resta su quella pagina, per te o per tutto il team. «Fatto» la toglie. «Tutti i biglietti» li mostra insieme.
+
+Admin › Controllo › **Sentinella**: ogni ora controlla visite, errori, e-mail non partite, iscrizioni strane, report fermi e soldi da restituire. Se qualcosa non va arriva una notifica agli amministratori (anche su Telegram, quando il bot è pronto). Le soglie si cambiano lì.
 
 ## I tuoi pannelli: chiusi, e dove vuoi tu
 Nel menu del profilo, nell'account e in amministrazione i pannelli stanno in una riga chiusa, «I tuoi pannelli». Aprila e premi la rotella: per ogni posto togli la spunta a quelli che non vuoi vedere lì. Vale solo per te. Quando qualcuno chiede o ha in corso una lettura dal vivo, il Pannello Astrologia compare comunque, illuminato, con «Lettura richiesta» o «Lettura in corso».

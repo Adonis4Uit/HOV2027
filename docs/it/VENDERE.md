@@ -43,3 +43,8 @@ Il capo sparisce subito dal sito. Sotto vedi le vendite di oggi e il totale. Uno
 - Android e computer: Chrome, Edge o Firefox. iPhone: prima «Aggiungi alla schermata Home».
 - Nell'app Android gli avvisi del team non arrivano ad app chiusa: attivali dal sito in Chrome.
 - Se non arrivano: [NOTIFICHE.md](NOTIFICHE.md).
+
+## Dal capo al pacco (27/12/2026)
+- **La strada verso il negozio** (Admin › Prodotti): lavato, controllato, misurato, fotografato, pubblicato. In cima trovi i capi fermi da più tempo. Gli stessi passi sono nella scheda di ogni bozza.
+- **Cartellini con codice QR** (Admin › Prodotti › Cartellini): scegli i capi, la misura e il colore, poi Stampa. Carta spessa, scala 100%, fronte e retro con rilegatura sul lato lungo. Il codice apre la pagina del capo.
+- **Il pacco** (dentro l'ordine pagato): elenco da spuntare, come piegare quel tipo di capo, misure e peso stimati, quale Paczkomat basta, foto del capo e del pacco chiuso. Le foto le vede la cliente solo se lo spunti tu. L'elenco si cambia con «Modifica l'elenco».

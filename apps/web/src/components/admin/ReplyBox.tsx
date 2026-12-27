@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { fillReply, REPLY_DEFAULT, replyTitle, type ReplyLang, type ReplyTemplate } from "@/lib/reply-templates";
 import { setSetting } from "@/lib/save-setting";
+import { ThreeTones } from "./ThreeTones";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, Card, inputClass, labelClass, textareaClass } from "./ui";
 
@@ -49,6 +50,7 @@ export function ReplyBox({ initial, email, lang, vars, canEdit }: { initial: Rep
           <label className="block"><span className={labelClass}>{t.subject}</span><input value={edit ? cur.text[l].subject : out.subject} onChange={(e) => (edit ? text({ subject: e.target.value }) : setMine({ ...out, subject: e.target.value }))} className={inputClass} /></label>
           <label className="block"><span className={labelClass}>{t.body}</span><textarea rows={10} value={edit ? cur.text[l].body : out.body} onChange={(e) => (edit ? text({ body: e.target.value }) : setMine({ ...out, body: e.target.value }))} className={textareaClass} /></label>
           {edit ? <p className="text-xs text-black/50 dark:text-white/50">{t.vars}</p> : missing.length > 0 && <p role="status" className="text-xs text-amber-700 dark:text-amber-300">{t.miss}: {missing.map((k) => `{${k}}`).join(" ")}</p>}
+          {!edit && <ThreeTones text={out.body} lang={l} onPick={(b) => setMine({ ...out, body: b })} />}
           {!edit && (
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => void navigator.clipboard.writeText(out.body).then(() => toast(t.copied, "ok"), () => undefined)} className={btnPrimary}>{t.copy}</button>

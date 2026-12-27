@@ -9,6 +9,7 @@ import { PromptPickerHost } from "@/components/aistudio/PromptVault";
 import { Mark } from "@/components/brand/Logo";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { TeamHere } from "@/components/team/TeamHere";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { setMyLocale } from "@/lib/actions/account";
 import { cn } from "@/lib/cn";
@@ -81,7 +82,7 @@ export function DeskShell({ desks, admin, lang, user, notices, children }: { des
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 bg-[var(--desk)] px-4 text-[#FBF3E8] lg:hidden"><Mark className="h-7 w-auto shrink-0 text-[#E8C27A]" /><p className="min-w-0 flex-1 truncate font-display text-[1.3rem] leading-tight">{now.name}</p><ThemeToggle labels={{ light: t.light, dark: t.dark }} className="h-11 w-11" /></header>
         <div className="hidden justify-end px-10 pt-5 lg:flex"><ThemeToggle labels={{ light: t.light, dark: t.dark }} className="h-11 w-11 text-ink" /></div>
         <LiveCall /><ModelCardHost /><MediaPickerHost /><PromptPickerHost />
-        <main className="hov-admin-main mx-auto max-w-[1320px] min-w-0 px-4 pt-8 pb-32 md:px-10 lg:pt-4 lg:pb-16 lg:pl-[20.5rem] 2xl:max-w-[1640px]">{children}</main>
+        <main className="hov-admin-main mx-auto max-w-[1320px] min-w-0 px-4 pt-8 pb-32 md:px-10 lg:pt-4 lg:pb-16 lg:pl-[20.5rem] 2xl:max-w-[1640px]"><TeamHere />{children}</main>
         <nav aria-label={t.menu} className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-[#FBF8F3]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden dark:border-white/10 dark:bg-[#0F0D11]/95">
           <ul className="grid auto-cols-fr grid-flow-col">
             {bar.map((i) => { const on = ready && at === i.id; return <li key={i.id}><Link href={i.href} aria-current={on ? "page" : undefined} className={cn("relative flex min-h-[4.4rem] flex-col items-center justify-start pt-2.5 gap-1 px-1 text-center text-[13px] leading-tight", on ? "font-medium text-[var(--desk)] dark:text-[#E8C27A]" : "opacity-75")}><span className="relative"><Icon name={i.icon} className="h-[22px] w-[22px]" />{i.n > 0 && <span className="absolute -top-2 -right-3 grid h-5 min-w-5 place-items-center rounded-full bg-[#B0325A] px-1 text-[12px] text-white">{i.n > 99 ? "99+" : i.n}</span>}</span><span className="line-clamp-2">{i.name}</span></Link></li>; })}

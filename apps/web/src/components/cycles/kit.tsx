@@ -2,7 +2,7 @@
 // Shared pieces of the pages on the cycles of the sky (24/12): the dark opening with the birth details, which opens by itself when we already know them.
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { Children, useEffect, useId, useRef, useState } from "react";
 import { rememberBirth, useBirth } from "@/components/auth/useBirth";
 import { CityField } from "@/components/calculator/CityField";
 import { Icon } from "@/components/icons/Icon";
@@ -54,7 +54,9 @@ export function BornForm({ b, button, dateOnly, extra }: { b: Hook; button: stri
 }
 
 /** The dark opening: title and form, or the result with «change the details». */
-export function Night({ b, title, lead, button, dateOnly, art, children, extra, pic, glow = "#3a1230" }: { b: Hook; /** A picture of Admin › Images › Openings, while there is only the form. */ pic?: string; extra?: React.ReactNode; title: string; lead: string; button: string; dateOnly?: boolean; art?: React.ReactNode; glow?: string; /** The result: replaces title and form. */ children?: React.ReactNode }) {
+export function Night({ b, title, lead, button, dateOnly, art, children: kids, extra, pic, glow = "#3a1230" }: { b: Hook; /** A picture of Admin › Images › Openings, while there is only the form. */ pic?: string; extra?: React.ReactNode; title: string; lead: string; button: string; dateOnly?: boolean; art?: React.ReactNode; glow?: string; /** The result: replaces title and form. */ children?: React.ReactNode }) {
+  // Two empty results are a list, and a list is never empty for React: count what is really there, or the form disappears.
+  const children = Children.toArray(kids).length ? kids : null;
   const t = useTranslations("Born"), form = <BornForm b={b} button={button} dateOnly={dateOnly} extra={extra} />, src = useUiMedia(`open.${pic}`), side = !!pic && !!src && !children;
   return (
     <div className={cn("relative overflow-hidden rounded-[26px] text-[#F3E9DD]", !side && "p-6 sm:p-10 lg:p-14")} style={{ background: `radial-gradient(120% 90% at 85% 0%, ${glow} 0%, #160d14 60%)` }}>

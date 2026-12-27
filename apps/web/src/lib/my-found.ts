@@ -7,9 +7,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-export const FOUND_KINDS = ["tarot", "reading", "season", "number", "transit", "note", "cardnote", "answer", "court", "day_when", "fool", "mdays", "maloud", "mthen", "dreamnum", "cycle"] as const;
+export const FOUND_KINDS = ["tarot", "reading", "season", "number", "transit", "note", "cardnote", "answer", "court", "day_when", "fool", "mdays", "maloud", "mthen", "dreamnum", "cycle", "cardphoto", "evening"] as const;
 export type FoundKind = (typeof FOUND_KINDS)[number] | "diary" | "matrixnote" | "deep" | "report" | "chart";
-export const FOUND_GROUPS = { cards: ["tarot", "reading", "season", "diary", "answer", "court", "fool"], matrix: ["mdays", "maloud", "mthen", "matrixnote"], numbers: ["number", "dreamnum", "cycle", "day_when"], sky: ["transit", "chart"], texts: ["deep", "report"], notes: ["note", "cardnote"] } as const satisfies Record<string, readonly FoundKind[]>;
+export const FOUND_GROUPS = { cards: ["tarot", "reading", "season", "diary", "answer", "court", "fool", "cardphoto"], matrix: ["mdays", "maloud", "mthen", "matrixnote"], numbers: ["number", "dreamnum", "cycle", "day_when"], sky: ["transit", "evening", "chart"], texts: ["deep", "report"], notes: ["note", "cardnote"] } as const satisfies Record<string, readonly FoundKind[]>;
 export type FoundGroup = keyof typeof FOUND_GROUPS;
 export const groupOf = (k: FoundKind): FoundGroup => (Object.keys(FOUND_GROUPS) as FoundGroup[]).find((g) => (FOUND_GROUPS[g] as readonly string[]).includes(k)) ?? "notes";
 /** `title` and `text` are her own words; `n` a number or an arcanum; `cards` what was drawn. */
@@ -38,6 +38,8 @@ function fromItem(kind: string, ref: string, at: string, d: Any): Found | null {
     case "mthen": return { ...b, text: str(d.a) };
     case "dreamnum": return { ...b, n: str(d.v), text: str(d.t) };
     case "cycle": return { ...b, n: ref, text: str(d.t) };
+    case "cardphoto": return Number(ref) > 0 ? { ...b, text: str(d.x), cards: [{ n: Number(ref) }] } : null;
+    case "evening": return str(d.x) ? { ...b, text: str(d.x), to: ref } : null;
     default: return null;
   }
 }

@@ -6,6 +6,8 @@ import { NoAccess } from "@/components/admin/NoAccess";
 import { normalizeReplies } from "@/lib/reply-templates";
 import { LearnReply } from "@/components/admin/LearnReply";
 import { ReplyBox } from "@/components/admin/ReplyBox";
+import { PackSheet } from "@/components/admin/PackSheet";
+import { packKind } from "@/lib/packing";
 import { OrderControls } from "@/components/admin/OrderControls";
 import { Card, PageHead } from "@/components/admin/ui";
 import { Link } from "@/i18n/navigation";
@@ -36,6 +38,8 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
   const pdfL = { pdf: W({ pl: "PDF zamówienia", en: "Order PDF", it: "PDF ordine" }), title: W({ pl: "Zamówienie", en: "Order", it: "Ordine" }), pieces: d.orders.items, subtotal: "Subtotal", shipping: d.orders.method, total: d.common.total, status: W({ pl: "Stan", en: "Status", it: "Stato" }), method: d.orders.method, tracking: d.orders.tracking, note: "", footer: [c.company || "House of Venus", c.nip ? `NIP ${c.nip}` : "", "houseofvenus.pl"].filter(Boolean).join(" · ") };
   const slip = [`## ${d.orders.customer}`, [a.name, o.email, a.phone].filter(Boolean).join("\n"), `## ${d.orders.address}`, [a.line1, a.line2, `${a.postcode ?? ""} ${a.city ?? ""}`.trim(), a.country].filter(Boolean).join("\n"), o.notes ? `## ${d.orders.notes}\n\n${o.notes}` : ""].filter(Boolean).join("\n\n");
   const pdfBtn = "inline-flex h-10 items-center gap-2 rounded-full border border-black/10 px-4 text-sm hover:bg-black/[0.04] dark:border-white/15 dark:hover:bg-white/5 disabled:opacity-50";
+  const packOn = set.features.packSheet !== false && ["paid", "shipped", "delivered"].includes(o.status), lines = o.order_items as { title: string; product_id: string | null }[], ids = lines.map((i) => i.product_id).filter((x): x is string => !!x);
+  const [{ data: cats }, { data: pk }] = packOn ? await Promise.all([ids.length ? supabase.from("products").select("id, category").in("id", ids) : Promise.resolve({ data: [] as { id: string; category: string }[] }), supabase.from("site_settings").select("value").eq("key", "packing").maybeSingle()]) : [{ data: null }, { data: null }];
   return (
     <>
       <Link href="/admin/orders" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {d.orders.title}</Link>
@@ -82,6 +86,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
             </Card>
           )}
           {o.notes && <Card title={d.orders.notes}><p className="text-sm whitespace-pre-line">{o.notes}</p></Card>}
+          {packOn && <PackSheet order={o.id} initial={(o as { packing?: unknown }).packing} items={lines.map((i) => ({ title: i.title, kind: packKind(cats?.find((c) => c.id === i.product_id)?.category, i.title) }))} cfg={pk?.value} canEdit={role === "admin"} />}
           {/* The answers have the wide column; status, tracking and notes come first on the right. */}
           <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
             {set.features.replyMemory !== false && <Card title={W({ pl: "Odpowiedz w trzech słowach", en: "Answer with three words", it: "Rispondi con tre parole" })}><LearnReply source={`order-${o.number}`} question={o.notes ?? ""} email={o.email} name={(a.name ?? "").trim().split(" ")[0] ?? ""} lang={(who as { locale?: string } | null)?.locale ?? "pl"} subject={`House of Venus · #${o.number}`} /></Card>}

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { NO_SOURCE, PieceSourceCard, type Source } from "@/components/admin/PieceSourceCard";
+import { PieceStepsStrip } from "@/components/admin/PieceSteps";
 import { PieceTools } from "@/components/admin/PieceTools";
 import { ProductEditor } from "@/components/admin/ProductEditor";
 import { PageHead } from "@/components/admin/ui";
@@ -39,6 +40,7 @@ export default async function EditProduct({ params }: { params: Promise<{ locale
       <Link href="/admin/products" className="mb-5 inline-flex h-11 items-center gap-2 rounded-full border border-black/10 px-4 text-sm text-black/70 hover:bg-black/[0.04] hover:text-black dark:border-white/15 dark:text-white/70 dark:hover:bg-white/5"><span aria-hidden className="text-base">←</span> {d.products.title}</Link>
       <PageHead title={data.title} lead={d.products.editTitle} />
       <div className="mb-5"><PieceTools piece={initial} signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} /></div>
+      {st.features.pieceSteps !== false && <div className="mb-5"><PieceStepsStrip piece={{ id: data.id, title: data.title, image: data.images?.[0] ?? null, status: data.status, created_at: data.created_at, measurements: data.measurements, photos: data.images?.length ?? 0 }} /></div>}
       <ProductEditor eurRate={st.fx.eur_pln} categories={(await getCategories()).map((c) => ({ slug: c.slug, label: categoryLabel(c, c.slug, locale) + (c.visible ? "" : " · —") }))} d={d} initial={initial} signNames={Object.fromEntries(SIGNS.map((s) => [s, ts(s)]))} />
       {book && <div className="mt-6"><PieceSourceCard id={id} eur={st.fx.eur_pln} price={initial.sale_price ?? initial.price} suppliers={(sup?.data ?? []) as unknown as { id: string; name: string }[]} initial={from ? { ...from, cost: from.cost == null ? null : Number(from.cost), docs: cleanDocs(from.docs) } : NO_SOURCE} /></div>}
     </>

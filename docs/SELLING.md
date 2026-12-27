@@ -43,3 +43,8 @@ The piece leaves the site at once. Below are the sales of today and their total.
 - Android and computers: Chrome, Edge or Firefox. iPhone: first «Add to Home Screen».
 - In the Android app the team's alerts do not arrive while the app is closed: switch them on from the site in Chrome.
 - If they do not arrive: [NOTIFICATIONS.md](NOTIFICATIONS.md).
+
+## From the piece to the parcel (27/12/2026)
+- **The way to the shop** (Admin › Pieces): washed, checked, measured, photographed, published. The pieces waiting longest are on top. The same steps are in the card of every draft.
+- **Tags with a QR code** (Admin › Pieces › Tags): choose the pieces, the size and the colour, then Print. Thick paper, scale 100%, two sides flipped on the long edge. The code opens the page of the piece.
+- **The parcel** (inside a paid order): list to tick, how to fold that kind of piece, estimated size and weight, which Paczkomat box is enough, photos of the piece and of the closed parcel. The client sees the photos only if you tick it. The list is changed with «Change the list».

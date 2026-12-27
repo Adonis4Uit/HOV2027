@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ZoomViewer } from "@/components/aistudio/ZoomViewer";
 import { cn } from "@/lib/cn";
+import { ImageUses } from "./ImageUses";
 import { EFFECTS_TITLE, PhotoEffects } from "./PhotoEffects";
 
 type Loc = "pl" | "en" | "it";
@@ -123,6 +124,7 @@ export function SlotInfo({ src, title, used, open, onClose, onUse }: { src: stri
             </div>
           </div>
         </div>
+        <ImageUses src={src} />
         {fx && <div className="mt-6 border-t border-black/10 pt-5 dark:border-white/10"><PhotoEffects key={src} src={src} onUse={onUse && ((u) => { onUse(u); onClose(); })} /></div>}
       </div>
       {zoom && <ZoomViewer items={[{ url: src }]} index={0} onIndex={() => {}} onClose={() => setZoom(false)} />}

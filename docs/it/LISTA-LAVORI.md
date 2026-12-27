@@ -31,21 +31,21 @@
 - [x] G8 · (minuti a scelta) Torno fra dieci minuti: un tocco mette in pausa il tavolo e chi aspetta lo vede.
 - [x] G9 · (per quando saranno più d'una) Passa la lettura: affidi una lettura scritta a una collega con una nota, e resta scritto chi l'ha presa.
 - [x] G10 · (le più frequenti si memorizzano da sole) Le frasi che funzionano: le frasi delle tue letture che le clienti hanno salvato o ringraziato, pronte da riusare.
-- [ ] G11 · ⭐ Cartellini con codice QR: li stampi, li attacchi al capo, e inquadrandoli dal telefono si apre la sua scheda.
-- [ ] G12 · (con istruzioni per tipo di capo; poi serve alle spedizioni) ⭐ Pacco chiuso bene: lista da spuntare prima di spedire, con una foto del capo e del pacco che resta nell'ordine.
-- [ ] G13 · Entrata del capo in cinque passi: lavato, controllato, misurato, fotografato, pubblicato; vedi dove è fermo ognuno.
+- [x] G11 · ⭐ Cartellini con codice QR: li stampi, li attacchi al capo, e inquadrandoli dal telefono si apre la sua scheda.
+- [x] G12 · (con istruzioni per tipo di capo; poi serve alle spedizioni) ⭐ Pacco chiuso bene: lista da spuntare prima di spedire, con una foto del capo e del pacco che resta nell'ordine.
+- [x] G13 · Entrata del capo in cinque passi: lavato, controllato, misurato, fotografato, pubblicato; vedi dove è fermo ognuno.
 - [x] G14 · (costruita ma SPENTA, dentro «Sartoria») Scheda dei rammendi: bottone, orlo, macchia; chi lo fa, quanto è costato, prima e dopo.
-- [ ] G15 · Tre toni per la stessa risposta: gentile, breve, ferma; ne scegli uno e la correggi.
-- [ ] G16 · La storia di una persona: segnalazioni, avvisi e risposte già date, in ordine, prima di decidere.
-- [ ] G17 · ⭐ Da un articolo a tutto il resto: Lettera, post, storia e avviso, in tre lingue, come bozze da approvare.
-- [ ] G18 · (tutte le lingue) Si legge bene?: mentre scrivi segnala frasi troppo lunghe, parole ripetute e titoli che vanno a capo male.
-- [ ] G19 · Magazzino delle idee: un posto unico per titoli, foto e spunti, che diventano articolo con un tocco.
-- [ ] G20 · (anche super amministratore e amministratore) ⭐ Guarda con i suoi occhi: scegli una persona del team o un ruolo e vedi l'amministrazione come la vede lei.
-- [ ] G21 · ⭐ Sentinella: ti avvisa da sola se qualcosa cambia di colpo (visite a zero, pagamenti falliti, e-mail non partite, troppe iscrizioni strane).
-- [ ] G22 · In due sulla stessa pagina: se una collega sta modificando la stessa cosa lo vedi, così nessuna cancella il lavoro dell'altra.
-- [ ] G23 · Foglietti: una nota adesiva su qualsiasi pagina dell'amministrazione, per te o per il team.
-- [ ] G24 · Dove è usata questa immagine: tocchi un'immagine e vedi tutte le pagine in cui appare, prima di cambiarla.
-- [ ] G25 · Registro degli accessi del team: chi è entrato, quando e da quale dispositivo, con un pulsante per farlo uscire.
+- [x] G15 · Tre toni per la stessa risposta: gentile, breve, ferma; ne scegli uno e la correggi.
+- [x] G16 · La storia di una persona: segnalazioni, avvisi e risposte già date, in ordine, prima di decidere.
+- [x] G17 · ⭐ Da un articolo a tutto il resto: Lettera, post, storia e avviso, in tre lingue, come bozze da approvare.
+- [x] G18 · (tutte le lingue) Si legge bene?: mentre scrivi segnala frasi troppo lunghe, parole ripetute e titoli che vanno a capo male.
+- [x] G19 · Magazzino delle idee: un posto unico per titoli, foto e spunti, che diventano articolo con un tocco.
+- [x] G20 · (anche super amministratore e amministratore) ⭐ Guarda con i suoi occhi: scegli una persona del team o un ruolo e vedi l'amministrazione come la vede lei.
+- [x] G21 · ⭐ Sentinella: ti avvisa da sola se qualcosa cambia di colpo (visite a zero, pagamenti falliti, e-mail non partite, troppe iscrizioni strane).
+- [x] G22 · In due sulla stessa pagina: se una collega sta modificando la stessa cosa lo vedi, così nessuna cancella il lavoro dell'altra.
+- [x] G23 · Foglietti: una nota adesiva su qualsiasi pagina dell'amministrazione, per te o per il team.
+- [x] G24 · Dove è usata questa immagine: tocchi un'immagine e vedi tutte le pagine in cui appare, prima di cambiarla.
+- [x] G25 · Registro degli accessi del team: chi è entrato, quando e da quale dispositivo, con un pulsante per farlo uscire.
 - [x] G26 · ⭐ La tua mappa del mondo: le città in cui Venere, Sole o Giove sono più forti per te, per viaggiare o trasferirsi.
 - [x] G27 · ⭐ Il tuo ritorno lunare: ogni mese la Luna torna dove era alla tua nascita; che mese sarà, in una pagina.
 - [x] G28 · ⭐ La casa dell'anno: ogni compleanno si accende una casa astrologica diversa; quale tocca a te e quale pianeta guida l'anno.

@@ -1,4 +1,5 @@
 "use client";
+import { TeamHere } from "@/components/team/TeamHere";
 import { DoorTiles, LiveCall } from "@/components/team/Doors";
 import { AdminBell } from "./AdminBell";
 import { isInstalled, leaveAdmin } from "@/lib/admin-back";
@@ -257,6 +258,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
       <PromptPickerHost />
         <main className="hov-admin-main mx-auto max-w-[1400px] min-w-0 px-4 py-8 md:px-10 md:py-10 2xl:max-w-[1560px]">
           <div className={cn("mb-6 flex justify-end", desk && "lg:hidden")}><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} keys={!desk} /></div>
+          {!stop && <TeamHere />}
           {stop ? null : children}
         </main>
         {shortcuts && <ComboRunner nav={d.nav} />}

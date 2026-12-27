@@ -1,3 +1,4 @@
+import { applyViewAs, VIEW_COOKIE } from "@/lib/view-as";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { cache } from "react";
@@ -38,5 +39,5 @@ export const getSession = cache(async () => {
   const data = { user };
   if (!data.user) return { supabase, user: null, profile: null } as const;
   const { data: profile } = await supabase.from("profiles").select("*").eq("id", data.user.id).single();
-  return { supabase, user: data.user, profile } as const;
+  return { supabase, user: data.user, profile: applyViewAs(profile, (await cookies()).get(VIEW_COOKIE)?.value) } as const;
 });

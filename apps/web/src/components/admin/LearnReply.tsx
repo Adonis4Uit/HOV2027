@@ -8,6 +8,7 @@ import { aiErrText, askAi } from "@/lib/ai-client";
 import { cn } from "@/lib/cn";
 import { findWords } from "@/lib/find";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { ThreeTones } from "./ThreeTones";
 import { useToast } from "./Toaster";
 import { btnGhost, btnPrimary, inputClass, labelClass, textareaClass } from "./ui";
 
@@ -64,6 +65,7 @@ export function LearnReply({ question = "", lang, name = "", email = "", subject
         <div>
           <label className={labelClass} htmlFor={`lo-${source}`}>{t.body}</label>
           <textarea id={`lo-${source}`} rows={9} value={out} onChange={(e) => setOut(e.target.value)} className={textareaClass} />
+          <ThreeTones text={out} lang={l} question={question} onPick={setOut} />
           <label className="mt-2 flex min-h-11 items-center gap-2.5 text-sm"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="h-5 w-5 accent-[#B08D57]" />{t.keep}</label>
           <div className="mt-1 flex flex-wrap gap-2">
             <button type="button" onClick={() => void navigator.clipboard.writeText(out).then(() => { toast(t.copied, "ok"); void remember(); }, () => undefined)} className={cn(btnPrimary, "h-11")}>{t.copy}</button>

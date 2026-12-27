@@ -1,3 +1,4 @@
+import { PackPhotos } from "@/components/account/PackPhotos";
 import { EmptyBox } from "@/components/ui/EmptyBox";
 import { Icon } from "@/components/icons/Icon";
 import Image from "next/image";
@@ -18,7 +19,7 @@ const STEPS = ["pending", "paid", "shipped", "delivered"] as const;
 
 type Order = {
   id: string; number: number; status: string; total: number; subtotal: number; shipping: number; currency: string; created_at: string;
-  tracking: string | null; shipping_method: string | null; deliver_on: string | null;
+  tracking: string | null; shipping_method: string | null; deliver_on: string | null; packing?: unknown;
   order_items: { id: string; slug: string | null; title: string; price: number; image: string | null }[];
 };
 
@@ -30,14 +31,14 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
   const fmt = await getFormatter();
   const { data } = await supabase
     .from("orders")
-    .select("id, number, status, total, subtotal, shipping, currency, created_at, tracking, shipping_method, deliver_on, order_items(id, slug, title, price, image)")
+    .select("id, number, status, total, subtotal, shipping, currency, created_at, tracking, shipping_method, deliver_on, packing, order_items(id, slug, title, price, image)")
     // The staff may read every order: here only their own.
     .eq("user_id", user?.id ?? "")
     .order("created_at", { ascending: false });
   const names = await pieceNames(locale), orders = ((data ?? []) as Order[]).map((o) => ({ ...o, order_items: o.order_items.map((i) => ({ ...i, title: names.of(i.slug, i.title) })) }));
   const mail = (await getSettings()).contact.email;
   const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
-  const st0 = await getSettings("acc-orders"), steps = st0.features.returnSteps !== false, form = st0.legal.withdrawal.on, tr = await getTranslations("PieceReturns");
+  const st0 = await getSettings("acc-orders"), packed = st0.features.packSheet !== false, steps = st0.features.returnSteps !== false, form = st0.legal.withdrawal.on, tr = await getTranslations("PieceReturns");
   const returns = steps ? <Returns address={[st0.contact.company || "House of Venus", st0.contact.address].filter(Boolean).join("\n")} form={form} /> : null;
   if (!orders.length)
     return (
@@ -125,6 +126,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
               )}
             </dl>
           </div>
+          {packed && !!o.packing && <PackPhotos packing={o.packing} />}
         </li>
       ))}
     </ul>

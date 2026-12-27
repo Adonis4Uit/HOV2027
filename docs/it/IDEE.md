@@ -32,27 +32,27 @@ Numeri di QUESTA lista, preceduti da **G**. ⭐ = consigliate da Claude. **Rispo
 - G10. ✅ approvata 27/12 (le più frequenti si memorizzano da sole) · Le frasi che funzionano: le frasi delle tue letture che le clienti hanno salvato o ringraziato, pronte da riusare.
 
 **Pannello Negozio**
-- G11. 🟡 approvata 27/12 · ⭐ Cartellini con codice QR: li stampi, li attacchi al capo, e inquadrandoli dal telefono si apre la sua scheda.
-- G12. 🟡 approvata 27/12 (con istruzioni per tipo di capo; poi serve alle spedizioni) · ⭐ Pacco chiuso bene: lista da spuntare prima di spedire, con una foto del capo e del pacco che resta nell'ordine.
-- G13. 🟡 approvata 27/12 · Entrata del capo in cinque passi: lavato, controllato, misurato, fotografato, pubblicato; vedi dove è fermo ognuno.
+- G11. ✅ approvata 27/12 · ⭐ Cartellini con codice QR: li stampi, li attacchi al capo, e inquadrandoli dal telefono si apre la sua scheda.
+- G12. ✅ approvata 27/12 (con istruzioni per tipo di capo; poi serve alle spedizioni) · ⭐ Pacco chiuso bene: lista da spuntare prima di spedire, con una foto del capo e del pacco che resta nell'ordine.
+- G13. ✅ approvata 27/12 · Entrata del capo in cinque passi: lavato, controllato, misurato, fotografato, pubblicato; vedi dove è fermo ognuno.
 - G14. ✅ approvata 27/12 (costruita ma SPENTA, dentro «Sartoria») · Scheda dei rammendi: bottone, orlo, macchia; chi lo fa, quanto è costato, prima e dopo.
 
 **Pannello Moderazione**
-- G15. 🟡 approvata 27/12 · Tre toni per la stessa risposta: gentile, breve, ferma; ne scegli uno e la correggi.
-- G16. 🟡 approvata 27/12 · La storia di una persona: segnalazioni, avvisi e risposte già date, in ordine, prima di decidere.
+- G15. ✅ approvata 27/12 · Tre toni per la stessa risposta: gentile, breve, ferma; ne scegli uno e la correggi.
+- G16. ✅ approvata 27/12 · La storia di una persona: segnalazioni, avvisi e risposte già date, in ordine, prima di decidere.
 
 **Pannello Contenuti**
-- G17. 🟡 approvata 27/12 · ⭐ Da un articolo a tutto il resto: Lettera, post, storia e avviso, in tre lingue, come bozze da approvare.
-- G18. 🟡 approvata 27/12 (tutte le lingue) · Si legge bene?: mentre scrivi segnala frasi troppo lunghe, parole ripetute e titoli che vanno a capo male.
-- G19. 🟡 approvata 27/12 · Magazzino delle idee: un posto unico per titoli, foto e spunti, che diventano articolo con un tocco.
+- G17. ✅ approvata 27/12 · ⭐ Da un articolo a tutto il resto: Lettera, post, storia e avviso, in tre lingue, come bozze da approvare.
+- G18. ✅ approvata 27/12 (tutte le lingue) · Si legge bene?: mentre scrivi segnala frasi troppo lunghe, parole ripetute e titoli che vanno a capo male.
+- G19. ✅ approvata 27/12 · Magazzino delle idee: un posto unico per titoli, foto e spunti, che diventano articolo con un tocco.
 
 **Amministrazione**
-- G20. 🟡 approvata 27/12 (anche super amministratore e amministratore) · ⭐ Guarda con i suoi occhi: scegli una persona del team o un ruolo e vedi l'amministrazione come la vede lei.
-- G21. 🟡 approvata 27/12 · ⭐ Sentinella: ti avvisa da sola se qualcosa cambia di colpo (visite a zero, pagamenti falliti, e-mail non partite, troppe iscrizioni strane).
-- G22. 🟡 approvata 27/12 · In due sulla stessa pagina: se una collega sta modificando la stessa cosa lo vedi, così nessuna cancella il lavoro dell'altra.
-- G23. 🟡 approvata 27/12 · Foglietti: una nota adesiva su qualsiasi pagina dell'amministrazione, per te o per il team.
-- G24. 🟡 approvata 27/12 · Dove è usata questa immagine: tocchi un'immagine e vedi tutte le pagine in cui appare, prima di cambiarla.
-- G25. 🟡 approvata 27/12 · Registro degli accessi del team: chi è entrato, quando e da quale dispositivo, con un pulsante per farlo uscire.
+- G20. ✅ approvata 27/12 (anche super amministratore e amministratore) · ⭐ Guarda con i suoi occhi: scegli una persona del team o un ruolo e vedi l'amministrazione come la vede lei.
+- G21. ✅ approvata 27/12 · ⭐ Sentinella: ti avvisa da sola se qualcosa cambia di colpo (visite a zero, pagamenti falliti, e-mail non partite, troppe iscrizioni strane).
+- G22. ✅ approvata 27/12 · In due sulla stessa pagina: se una collega sta modificando la stessa cosa lo vedi, così nessuna cancella il lavoro dell'altra.
+- G23. ✅ approvata 27/12 · Foglietti: una nota adesiva su qualsiasi pagina dell'amministrazione, per te o per il team.
+- G24. ✅ approvata 27/12 · Dove è usata questa immagine: tocchi un'immagine e vedi tutte le pagine in cui appare, prima di cambiarla.
+- G25. ✅ approvata 27/12 · Registro degli accessi del team: chi è entrato, quando e da quale dispositivo, con un pulsante per farlo uscire.
 
 **Astrologia**
 - G26. ✅ approvata 27/12 · ⭐ La tua mappa del mondo: le città in cui Venere, Sole o Giove sono più forti per te, per viaggiare o trasferirsi.

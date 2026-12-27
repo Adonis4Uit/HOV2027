@@ -3,6 +3,7 @@
 import { hereAdmin } from "@/lib/desks";
 import { useLocale } from "next-intl";
 import { useTransition } from "react";
+import { useFeature } from "@/components/ui/SiteUi";
 import { useRouter } from "@/i18n/navigation";
 import { saveProduct, type ProductInput } from "@/lib/actions/admin";
 import { printLabels, printSheet } from "@/lib/admin-print";
@@ -11,7 +12,7 @@ import { useToast } from "./Toaster";
 import { btnGhost, Card } from "./ui";
 
 export function PieceTools({ piece, signNames }: { piece: ProductInput; signNames: Record<string, string> }) {
-  const lang = adminLang(useLocale()), t = PRINT_TEXT[lang], toast = useToast(), router = useRouter(), [busy, start] = useTransition();
+  const loc = useLocale(), tags = useFeature("pieceTags"), lang = adminLang(loc), t = PRINT_TEXT[lang], toast = useToast(), router = useRouter(), [busy, start] = useTransition();
   const slug = piece.slug ?? "", print = (ok: boolean) => { if (!ok) toast(t.blocked, "error"); };
   const copy = () => start(async () => {
     const title = `${piece.title} (${t.suffix})`.slice(0, 160);
@@ -26,6 +27,7 @@ export function PieceTools({ piece, signNames }: { piece: ProductInput; signName
         <button type="button" disabled={busy} onClick={copy} title={t.copyHint} className={btnGhost}>{t.copy}</button>
         <button type="button" onClick={() => print(printLabels([{ ...piece, slug }], lang))} title={t.labelHint} className={btnGhost}>{t.label}</button>
         <button type="button" onClick={() => print(printSheet({ ...piece, slug }, lang, signNames))} title={t.sheetHint} className={btnGhost}>{t.sheet}</button>
+        {tags && slug && <a href={`/${loc}${hereAdmin("/admin/products/tags")}?p=${encodeURIComponent(slug)}`} className={btnGhost}>{{ pl: "Metka do ubrania", en: "Tag for the garment", it: "Cartellino" }[lang]}</a>}
       </div>
       <p className="mt-3 text-sm text-black/55 dark:text-white/55">{t.copyHint} {t.labelHint} {t.unsaved}</p>
     </Card>

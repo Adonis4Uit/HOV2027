@@ -67,3 +67,8 @@ I gruppi si fanno da soli e si aggiornano da soli.
 - In fondo a ogni Lettera c'è il link per disiscriversi. Chi lo usa non riceve più Lettere, neanche quelle già in coda.
 - **Ferma** blocca quelle non ancora partite. Quelle partite non si possono richiamare.
 - Lo stile dell'email (noir, atelier, celeste) si sceglie in Admin › E-mail, voce «Lettera a un gruppo di clienti».
+
+## Il Journal: idee, controllo e tutto il resto (27/12/2026)
+- **Idee** (Admin › Journal › Idee): titoli, foto e spunti per dopo. «Fanne un articolo» prepara la bozza; se vuoi, una prima versione in tre lingue la scrive l'IA.
+- **Si legge bene?** (sotto ogni articolo): frasi lunghe, parole ripetute, paragrafi come muri, spazi sbagliati e titoli che vanno a capo male, nelle tre lingue. «Mostra nel testo» ti porta al punto.
+- **Dall'articolo a tutto il resto** (sotto ogni articolo): Lettera, post, storia e avviso in tre lingue. Leggi, correggi, approva. Poi la Lettera diventa una bozza in Lettere, l'avviso si apre in Notifiche, per post e storia scarichi l'immagine. Da lì non parte niente da solo.

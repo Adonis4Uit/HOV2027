@@ -8,6 +8,8 @@ import { cn } from "@/lib/cn";
 import type { Category, Member, Review, Thread } from "@/lib/community";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import type { WeekQuestions } from "@/lib/week-question";
+import { useFeature } from "@/components/ui/SiteUi";
+import { PersonStory } from "./PersonStory";
 import { useToast } from "./Toaster";
 import { WeekQuestionCard } from "./WeekQuestionCard";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from "./ui";
@@ -84,6 +86,7 @@ export function CommunityManager({ reports, reviews, rooms, members, threads, qu
   const lang = (useLocale() as keyof L3) ?? "en";
   const t = (k: K) => T[k][lang] ?? T[k].en;
   const [tab, setTab] = useState<"overview" | "reports" | "reviews" | "rooms" | "members" | "content" | "question">(reports.some((r) => r.status === "open") ? "reports" : "overview");
+  const story = useFeature("personStory");
   const [mq, setMq] = useState("");
   const [mf, setMf] = useState<"all" | "banned" | "private" | "nosign">("all");
   const [tq, setTq] = useState("");
@@ -157,6 +160,7 @@ export function CommunityManager({ reports, reviews, rooms, members, threads, qu
                 {TABLE[r.target_type] && r.target_type !== "profile" && <button type="button" className={cn(btnGhost, "h-8 text-xs")} onClick={() => run(sb.from(TABLE[r.target_type]!).update(r.target_type === "review" ? { status: "rejected" } : { hidden: true }).eq("id", r.target_id))}>{t("hideTarget")}</button>}
                 {r.status === "open" && <button type="button" className={cn(btnPrimary, "h-8 text-xs")} onClick={() => run(sb.from("reports").update({ status: "done" }).eq("id", r.id))}>{t("done")}</button>}
                 {r.status === "open" && <button type="button" className={cn(btnGhost, "h-8 text-xs")} onClick={() => run(sb.from("reports").update({ status: "dismissed" }).eq("id", r.id))}>{t("dismiss")}</button>}
+                {story && <PersonStory target={{ type: r.target_type, id: r.target_id }} />}
               </li>
             ))}
           </ul>
@@ -228,6 +232,7 @@ export function CommunityManager({ reports, reviews, rooms, members, threads, qu
                 <a href={`/u/${m.handle}`} target="_blank" className={cn(btnGhost, "h-8 text-xs")}>{t("page")} ↗</a>
                 <button type="button" className={cn(btnGhost, "h-8 text-xs")} onClick={() => run(sb.from("community_profiles").update({ visible: !m.visible }).eq("id", m.id))}>{m.visible ? t("hideProfile") : t("showProfile")}</button>
                 <button type="button" className={cn(m.banned ? btnGhost : btnDanger, "h-8 text-xs")} onClick={() => run(sb.from("community_profiles").update({ banned: !m.banned }).eq("id", m.id))}>{m.banned ? t("unban") : t("ban")}</button>
+                {story && <PersonStory user={m.id} />}
               </li>
             ))}
           </ul>

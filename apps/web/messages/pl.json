@@ -26102,7 +26102,9 @@
       "matrixnote": "Notatka przy Matrycy",
       "deep": "Długi odczyt",
       "report": "Raport",
-      "chart": "Zapisany horoskop"
+      "chart": "Zapisany horoskop",
+      "cardphoto": "Zdjęcie przy karcie",
+      "evening": "Strona na wieczór"
     },
     "none": "Niczego takiego tu nie ma.",
     "more": "Pokaż starsze ({n})",
@@ -27599,5 +27601,10 @@
       "aquarius": "Cekiny na szarym swetrze, turkus tam, gdzie nikt by go nie położył. Uszkodzenie było tylko pretekstem.",
       "pisces": "Nić, która płynie za rozdarciem jak rzeka. Nie prostuj jej: najładniejsza jest tam, gdzie skręca."
     }
+  },
+  "PackPhotos": {
+    "title": "Twoja paczka przed wysyłką",
+    "lead": "Tak ją zapakowano.",
+    "alt": "Zdjęcie paczki"
   }
 }

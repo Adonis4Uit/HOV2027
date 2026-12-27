@@ -1,3 +1,5 @@
+import { staffCards } from "@/lib/live-server";
+import { pageOf } from "@/lib/staff";
 import { allPairs } from "@/lib/sun-rising";
 import { LESSONS } from "@/lib/venus-school";
 import { allAspects } from "@/lib/aspects";
@@ -19,7 +21,7 @@ const LOCALES = ["pl", "en", "it"] as const;
 
 /** sitemap.xml: every public page in the three languages, with the other languages as alternates. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [settings, products, articles, zine] = await Promise.all([getSettings(), listProducts().catch(() => []), listArticles(500).catch(() => []), getZine()]);
+  const [settings, products, articles, zine, readers] = await Promise.all([getSettings(), listProducts().catch(() => []), listArticles(500).catch(() => []), getZine(), staffCards().catch(() => [])]);
   const on = (k: SectionKey) => settings.sections[k];
   const paths: { p: string; prio: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"]; mod?: string }[] = [
     { p: "", prio: 1, freq: "daily" },
@@ -131,6 +133,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const pr of products) paths.push({ p: `/shop/${pr.slug}`, prio: 0.7, freq: "weekly" });
   }
   if (on("journal")) for (const a of articles) paths.push({ p: `/journal/${a.slug}`, prio: 0.6, freq: "monthly", mod: a.published_at ?? undefined });
+  if (on("tarot")) for (const c of readers) { const p = pageOf(c); if (p) paths.push({ p, prio: 0.6, freq: "monthly" }); }
   if (on("zine") && zine.enabled) for (const i of publishedIssues(zine)) paths.push({ p: `/zine/${i.slug}`, prio: 0.6, freq: "monthly", mod: i.date });
   const seen = new Set<string>();
   return paths.filter((x) => (seen.has(x.p) ? false : (seen.add(x.p), true))).flatMap((x) =>
