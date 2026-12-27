@@ -8,6 +8,7 @@ import { LINKS_DEFAULT, normalizeLinks, type LinksPage } from "./links-page";
 import { normalizeSkyLines, SKY_LINES, type SkyLines } from "./sky-sentence";
 import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look";
 import { LIVE_DEFAULT, type LiveCfg, normalizeLive } from "./live-cfg";
+import { LIVE_PHRASES_DEFAULT, type LivePhrasesCfg, normalizeLivePhrases } from "./live-phrases";
 import { BOOK_DEFAULT, type BookCfg, normalizeBook } from "./book-cfg";
 import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
 import { DELICATE_DEFAULT, normalizeDelicate, type DelicateCfg } from "./delicate";
@@ -198,6 +199,8 @@ export type SiteSettings = {
   book: BookCfg;
   /** The live table: background, minutes, hours that can be asked for (lib/live-cfg). */
   live: LiveCfg;
+  /** The ready words of the live table changed in the administration (lib/live-phrases). */
+  livePhrases: LivePhrasesCfg;
   signFeast: SignFeastCfg;
   /** C16: the owner's own sentences of the day. */ skyLines: SkyLines;
   /** Skins and typefaces a member may choose for herself (lib/my-look.ts). */
@@ -297,6 +300,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   accountJoin: ACCOUNT_JOIN,
   book: BOOK_DEFAULT,
   live: LIVE_DEFAULT,
+  livePhrases: LIVE_PHRASES_DEFAULT,
   signFeast: SIGN_FEAST,
   skyLines: SKY_LINES,
   memberLook: MEMBER_LOOK,
@@ -415,6 +419,7 @@ async function readSettings(): Promise<SiteSettings> {
       accountJoin: normalizeAccountJoin(m.account_join),
       book: normalizeBook(m.book),
       live: normalizeLive(m.live),
+      livePhrases: normalizeLivePhrases(m.live_phrases),
       signFeast: normalizeSignFeast(m.sign_feast),
       skyLines: normalizeSkyLines(m.sky_lines),
       memberLook: normalizeMemberLook(m.member_look),

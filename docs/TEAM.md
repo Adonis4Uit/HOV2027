@@ -27,7 +27,13 @@ Every paid reading has a deadline: seven days, unless you choose another. Late o
 3. The client shuffles, cuts and chooses; the astrologer sees it at the same moment. The cards are drawn by the database: nobody can choose which one comes out.
 4. The astrologer has: conversation, meanings, the person (numbers, Matrix, sky), an AI draft only she sees, ready phrases. What she writes appears at once.
 5. Voice opens only if both agree, nothing is recorded. On some mobile networks it may not connect: writing always works.
-6. «End and hand over the reading»: text and cards stay in the client's account.
+6. «End and hand over the reading»: text and cards stay in the client's account. The table does **not** close: both see the summary with the cards and can still write, until one of them presses «Close the table» (otherwise it closes after twelve hours).
+
+**What the client sees:** the card you are speaking of, large, with your words beside it (below it on a phone); at the foot the whole spread, with a mark on the cards already explained. When you move to another card, her page follows.
+**Ready phrases:** under the card a few that suit the place, the card and the question; «Ready phrases» opens the whole list (more than a hundred) with search, moments and subjects, and your own. Change, hide or add them in Admin › The live table.
+**AI draft (optional):** it receives the question, the spread with its meanings, the talk, the notes and what you have already written. It stays apart until you press «Put it in the field»; a cut or senseless answer is refused and another model is asked; «What was sent to the AI» shows the text.
+**Translate:** the small icon under the words of the other person, into Polish, English or Italian, for both sides.
+**Notices:** whoever can read is told of every request (bell, strip at the foot of the page, lit panel). For the phone with the site closed: Astrology panel › Live table › «Also on this phone or computer». The client is told when you sit down and when the reading is ready (also by e-mail).
 
 **During the reading (tab «Table»):** one more card about one place or about the whole (up to five); a new question at the same table, with what was already said kept and put in the final text (up to six questions); who holds the deck (the client, or the reader if she prefers); the planned time with a clock only the reader sees. Tab «Notes»: private notes, kept 60 days. On screens from 1536 px the talk stays open beside the reading.
 **For who asks:** «Clear» and «Tell me more» under every message, a question about the card touched, a card seen up close, the atmosphere (background) on her own screen.
@@ -36,7 +42,10 @@ Every paid reading has a deadline: seven days, unless you choose another. Late o
 
 **Spread for four hands:** two people, two phones, a link or a code; the second person needs no account.
 
-Switches (Admin › Features): «Live table», «Live table: asking for a time», «Spread for four hands», «AI draft at the table».
+Switches (Admin › Features): «Live table», «Live table: asking for a time», «Spread for four hands», «AI draft at the table», «Live table: translation».
+
+## Your panels: folded, and where you want them
+In the menu of the profile, in the account and in the administration the panels are in one folded line, «Your panels». Open it and press the wheel: for each place untick the ones you do not want there. It is only for you. When somebody asks for a live reading, or one is going on, the Astrology panel shows itself anyway, lit, with «Reading requested» or «Reading in progress».
 
 ## For developers
-`lib/team.ts` (roles), `lib/desks.ts` + `lib/desk-server.ts` (panels, setting `desks`), `app/[locale]/desk/**`, `components/desk/**`, `components/admin/{StaffEditor,DesksManager}.tsx`, `lib/staff.ts`, table `staff_cards`. Live table: `lib/live.ts` (Realtime broadcast `live-<room>`, polling 9 s / 3 s without the channel), `lib/live-voice.ts` (WebRTC, STUN only), `components/live/**`, `lib/live-cfg.ts` (setting `live`), `components/admin/LiveAdmin.tsx`, SQL functions `live_*` in `supabase/sql/2026-12-26_n90_panel_live.sql`.
+`lib/team.ts` (roles), `lib/desks.ts` + `lib/desk-server.ts` (panels, setting `desks`), `app/[locale]/desk/**`, `components/desk/**`, `components/admin/{StaffEditor,DesksManager}.tsx`, `lib/staff.ts`, table `staff_cards`. Live table: `lib/live.ts` (Realtime broadcast `live-<room>`, polling 9 s / 3 s without the channel), `lib/live-voice.ts` (WebRTC, STUN only), `components/live/**`, `lib/live-cfg.ts` (setting `live`), `components/admin/LiveAdmin.tsx`, SQL functions `live_*` in `supabase/sql/2026-12-26_n90_panel_live.sql`, version two in `2026-12-27_n94_live_two.sql`. N94: `components/live/{Stage,Recap,TableSheet,Translate,Draft,Words}.tsx`, `lib/live-{sheet,draft,phrases,phrase-names}.ts` (setting `live_phrases`), `lib/door-prefs.ts` (`admin_prefs.doors`, rpc `live_calls`).

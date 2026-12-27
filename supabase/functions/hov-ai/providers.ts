@@ -176,7 +176,9 @@ async function chatOnce(model: string, body: Record<string, unknown>, timeoutSec
       const msg = out?.choices?.[0]?.message;
       let text = typeof msg?.content === "string" ? msg.content : Array.isArray(msg?.content) ? msg.content.map((c: { text?: string }) => c?.text ?? "").join("") : "";
       text = text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
-      if (r.ok && text) {
+      // A model that thinks before writing can use up its room and hand over only the tail of its thoughts: that is not an answer (N94).
+      const cut = out?.choices?.[0]?.finish_reason === "length" && text.length < Math.min(400, Number(body.max_tokens ?? 1800));
+      if (r.ok && text && !cut) {
         if (k >= 0) lastGood[p] = k;
         return { text, real: String(out?.model ?? id), tin: Number(out?.usage?.prompt_tokens) || null, tout: Number(out?.usage?.completion_tokens) || null, key: k, raw: out, cost: Number.isFinite(Number(out?.usage?.cost)) ? Number(out.usage.cost) : null };
       }

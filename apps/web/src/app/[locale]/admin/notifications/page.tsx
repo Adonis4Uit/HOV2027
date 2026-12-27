@@ -34,7 +34,7 @@ export default async function AdminNotifications({ params }: { params: Promise<{
   return (
     <>
       <PageHead title={d.nav.notifications ?? "Notifications"} lead={LEAD[locale] ?? LEAD.en} />
-      {settings.features.staffPush !== false && settings.features.phonePush !== false && <StaffPushCard chosen={((mine as { push?: string[] | null } | null)?.push ?? []).filter(Boolean)} />}
+      {settings.features.staffPush !== false && settings.features.phonePush !== false && <StaffPushCard chosen={((mine as { push?: string[] | null } | null)?.push ?? []).filter(Boolean)} liveOff={(mine as { live_off?: boolean } | null)?.live_off === true} />}
       <NotificationsManager
         batches={((batches ?? []) as Batch[]).map((b) => ({ ...b, read: read.get(b.id) ?? 0 }))}
         member={(s1?.value ?? {}) as Record<string, boolean>}

@@ -171,7 +171,7 @@ export function MobileMenu({
                 <div className="hov-um-m flex flex-col gap-2">
                   <TestReturn variant="menu" onDone={() => setOpen(false)} />
                   {staff && um.admin.visible && um.admin.mobile && (
-                    <DoorRows onNavigate={() => setOpen(false)} />
+                    <DoorRows place="menu" onNavigate={() => setOpen(false)} />
                   )}
                   {edit && roleOf(profile) === "admin" && <EditButton onClick={() => setOpen(false)} />}
                   {um.items.filter((it) => it.visible && it.mobile && (!it.staff || staff) && (!it.hovapp || hovApp?.account)).map((it) => (

@@ -1,4 +1,5 @@
 "use client";
+import { LiveCall } from "@/components/team/Doors";
 import { useEffect, useState } from "react";
 import { LightboxProvider } from "@/components/admin/Lightbox";
 import { ToastProvider } from "@/components/admin/Toaster";
@@ -79,7 +80,7 @@ export function DeskShell({ desks, admin, lang, user, notices, children }: { des
         </aside>
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 bg-[var(--desk)] px-4 text-[#FBF3E8] lg:hidden"><Mark className="h-7 w-auto shrink-0 text-[#E8C27A]" /><p className="min-w-0 flex-1 truncate font-display text-[1.3rem] leading-tight">{now.name}</p><ThemeToggle labels={{ light: t.light, dark: t.dark }} className="h-11 w-11" /></header>
         <div className="hidden justify-end px-10 pt-5 lg:flex"><ThemeToggle labels={{ light: t.light, dark: t.dark }} className="h-11 w-11 text-ink" /></div>
-        <ModelCardHost /><MediaPickerHost /><PromptPickerHost />
+        <LiveCall /><ModelCardHost /><MediaPickerHost /><PromptPickerHost />
         <main className="hov-admin-main mx-auto max-w-[1320px] min-w-0 px-4 pt-8 pb-32 md:px-10 lg:pt-4 lg:pb-16 lg:pl-[20.5rem] 2xl:max-w-[1640px]">{children}</main>
         <nav aria-label={t.menu} className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-[#FBF8F3]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden dark:border-white/10 dark:bg-[#0F0D11]/95">
           <ul className="grid auto-cols-fr grid-flow-col">

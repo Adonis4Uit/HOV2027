@@ -27,7 +27,13 @@ Ogni lettura pagata ha una scadenza: sette giorni, se non ne scegli un'altra. In
 3. La cliente mescola, taglia e sceglie. L'astrologa vede tutto nello stesso momento. Le carte escono dal database: nessuno può scegliere quale esce.
 4. L'astrologa ha: dialogo, significati (anche delle carte insieme), la persona (numeri, Matrice, cielo), bozza dell'IA che vede solo lei, frasi pronte. Quello che scrive compare subito alla cliente.
 5. Voce: si apre solo se sono d'accordo in due, niente viene registrato. Su alcune reti di telefonia può non collegarsi: la scrittura funziona sempre.
-6. «Concludi e consegna la lettura»: il testo e le carte restano nell'account della cliente.
+6. «Concludi e consegna la lettura»: il testo e le carte restano nell'account della cliente. Il tavolo **non** si chiude: tutti e due vedono il riepilogo con le carte e possono ancora scriversi, finché uno dei due preme «Chiudi il tavolo» (altrimenti si chiude dopo dodici ore).
+
+**Che cosa vede la cliente:** la carta di cui stai parlando, grande, con accanto (sul telefono sotto) le tue parole; in basso tutta la stesa, con un segno sulle carte già spiegate. Quando passi a un'altra carta, anche la sua pagina ci va.
+**Frasi pronte:** sotto la carta ne trovi alcune adatte al posto, alla carta e alla domanda; «Frasi pronte» apre tutta la lista (oltre cento) con la ricerca, i momenti e i temi, e le tue personali. Si cambiano, nascondono o aggiungono in Admin › Il tavolo dal vivo.
+**Bozza dell'IA (facoltativa):** riceve domanda, stesa con i significati, dialogo, note e quello che hai già scritto. Resta in un riquadro a parte finché non premi «Metti nel campo»; una risposta tagliata o senza senso viene scartata e si chiede a un altro modello; «Che cosa è stato mandato all'IA» mostra il testo inviato.
+**Traduci:** la piccola icona sotto le parole dell'altra persona, in polacco, inglese o italiano. Vale per tutte e due.
+**Avvisi:** chi può leggere riceve ogni richiesta (campanella, striscia in fondo alla pagina, pannello illuminato). Per il telefono a sito chiuso: Pannello Astrologia › Tavolo dal vivo › «Anche su questo telefono o computer». La cliente viene avvisata quando ti siedi e quando la lettura è pronta (anche via e-mail).
 
 **Durante la lettura (scheda «Tavolo»):** una carta in più su un posto o sull'insieme (fino a cinque); una nuova domanda allo stesso tavolo, e quello che è già scritto resta ed entra nel testo finale (fino a sei domande); chi tiene il mazzo (la cliente, oppure chi legge se lei preferisce); la durata prevista, con un contatore che vede solo chi legge. Scheda «Note»: appunti privati, restano 60 giorni. Sugli schermi larghi il dialogo resta aperto accanto alla lettura.
 **Per chi chiede:** «Chiaro» e «Dimmi di più» sotto ogni messaggio, domande sulla carta toccata, carta vista da vicino, atmosfera (sfondo) sul proprio schermo.
@@ -36,4 +42,7 @@ Ogni lettura pagata ha una scadenza: sette giorni, se non ne scegli un'altra. In
 
 **Stesa a quattro mani:** due persone, due telefoni. Chi apre il tavolo manda un link o mostra il codice; all'altra non serve un account. Tre carte ciascuna e una insieme.
 
-Interruttori (Admin › Funzioni): «Tavolo dal vivo», «Tavolo dal vivo: chiedere un orario», «Stesa a quattro mani», «Bozza dell'IA al tavolo».
+Interruttori (Admin › Funzioni): «Tavolo dal vivo», «Tavolo dal vivo: chiedere un orario», «Stesa a quattro mani», «Bozza dell'IA al tavolo», «Tavolo dal vivo: traduzione».
+
+## I tuoi pannelli: chiusi, e dove vuoi tu
+Nel menu del profilo, nell'account e in amministrazione i pannelli stanno in una riga chiusa, «I tuoi pannelli». Aprila e premi la rotella: per ogni posto togli la spunta a quelli che non vuoi vedere lì. Vale solo per te. Quando qualcuno chiede o ha in corso una lettura dal vivo, il Pannello Astrologia compare comunque, illuminato, con «Lettura richiesta» o «Lettura in corso».

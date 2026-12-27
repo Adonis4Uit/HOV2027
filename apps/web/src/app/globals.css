@@ -1338,3 +1338,13 @@ html[data-knows] [data-sign-wait] > * { visibility: hidden; }
 .hov-beam-pool { position: absolute; inset: 0; display: block; background: radial-gradient(46% 34% at 56% 58%, rgba(206, 214, 244, .20), transparent 72%); }
 @keyframes hov-beam { 50% { transform: rotate(5deg); opacity: .55; } }
 @media (prefers-reduced-motion: reduce) { .hov-scene-in, .hov-star-a, .hov-star-b, .hov-star-c, .hov-mist-a, .hov-mist-b, .hov-beam { animation: none; } }
+
+/* N94: the card that is being explained at the live table comes forward. */
+@keyframes hov-stage-card { from { opacity: 0; translate: 0 26px; scale: .94; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.hov-stage-card { animation: hov-stage-card .8s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hov-stage-card { animation: none; } }
+
+/* N94: a panel where somebody waits lights up. */
+@keyframes hov-door-lit { 0%, 100% { box-shadow: 0 0 0 0 rgba(240, 217, 164, .55), 0 10px 30px -8px rgba(240, 217, 164, .3); } 50% { box-shadow: 0 0 0 7px rgba(240, 217, 164, 0), 0 10px 34px -4px rgba(240, 217, 164, .55); } }
+.hov-door-lit { animation: hov-door-lit 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hov-door-lit { animation: none; } }

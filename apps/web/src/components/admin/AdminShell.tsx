@@ -1,5 +1,5 @@
 "use client";
-import { DoorTiles } from "@/components/team/Doors";
+import { DoorTiles, LiveCall } from "@/components/team/Doors";
 import { AdminBell } from "./AdminBell";
 import { isInstalled, leaveAdmin } from "@/lib/admin-back";
 import { AdminCommand } from "./AdminCommand";
@@ -260,6 +260,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
           {stop ? null : children}
         </main>
         {shortcuts && <ComboRunner nav={d.nav} />}
+        <LiveCall />
       </div>
     </div>
     </LightboxProvider>

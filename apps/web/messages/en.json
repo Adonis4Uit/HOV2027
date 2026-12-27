@@ -1139,7 +1139,8 @@
         "venus": "New pieces for my Venus",
         "message": "Private messages in the Salon",
         "wall": "Posts on my wall",
-        "like": "Likes on my posts"
+        "like": "Likes on my posts",
+        "live": "The live table with the astrologer"
       },
       "notifyDefault": "Back to default (all on)"
     },
@@ -5878,7 +5879,8 @@
       "club": "The 4 Elements club",
       "price_drop": "New price",
       "request": "Request",
-      "staff": "For the team"
+      "staff": "For the team",
+      "live": "Live table"
     },
     "phone": "Reminders and phone"
   },
@@ -25427,6 +25429,43 @@
       "ics": "Save in the calendar",
       "open": "When would you prefer?",
       "event": "Live table, House of Venus"
+    },
+    "covered": "Still face down",
+    "tr": {
+      "go": "Translate",
+      "hide": "Close the translation",
+      "auto": "Automatic translation",
+      "wait": "Translating…",
+      "bad": "It did not work now. Touch the language to try again."
+    },
+    "stage": {
+      "writing": "{n} is writing about this card",
+      "looks": "{n} is looking at this card",
+      "same": "{n} sees the same thing now",
+      "board": "See the cards on the table",
+      "back": "Back to the explanations",
+      "talk": "Talk",
+      "talkT": "You can write at any moment: a question, a memory, a doubt.",
+      "ask": "Ask or answer"
+    },
+    "recap": {
+      "title": "Your reading",
+      "titleR": "The reading is handed over",
+      "lead": "All the cards and the words in one place. Read it calmly, everything is already saved in your account.",
+      "leadR": "{n} sees exactly the same now. The table stays open until one of you closes it.",
+      "closed": "The table is closed and the reading stays in your account.",
+      "closedR": "The table is closed. The reading stays in the account of {n}.",
+      "sees": "{n} is reading the summary",
+      "away": "{n} is not at the table now",
+      "openR": "Open it as the client does",
+      "shut": "Close the table",
+      "sure": "Really close it?",
+      "shutT": "Once closed, you can no longer write at this table. The reading stays in your account.",
+      "shutTR": "First leave time to read and for a last question. If nobody closes the table, it closes after twelve hours.",
+      "notes": "My notes",
+      "talk": "One more word",
+      "talkT": "If anything is unclear, ask now.",
+      "talkTR": "Here you can still write to each other before the table closes."
     }
   },
   "MatrixFrom": {

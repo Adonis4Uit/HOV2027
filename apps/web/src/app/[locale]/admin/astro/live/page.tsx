@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { LiveAdmin } from "@/components/admin/LiveAdmin";
+import { LivePhrasesAdmin } from "@/components/admin/LivePhrasesAdmin";
 import { btnGhost, PageHead } from "@/components/admin/ui";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -24,6 +25,7 @@ export default async function AdminLiveTable({ params }: { params: Promise<{ loc
     <>
       <PageHead title={t.title} lead={t.lead} action={<div className="flex flex-wrap gap-2"><Link href="/admin/desks" className={btnGhost}>{t.team}</Link><Link href="/desk/reader/live" className={btnGhost}>{t.go}</Link><Link href="/admin/astro" className={btnGhost}><Icon name="arrow" className="h-4 w-4 rotate-180" /> {t.back}</Link></div>} />
       <LiveAdmin cfg={s.live} />
+      <LivePhrasesAdmin cfg={s.livePhrases} />
     </>
   );
 }

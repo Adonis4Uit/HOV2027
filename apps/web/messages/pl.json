@@ -1139,7 +1139,8 @@
         "venus": "Nowe rzeczy dla mojej Wenus",
         "message": "Prywatne wiadomości w Salonie",
         "wall": "Wpisy na mojej tablicy",
-        "like": "Polubienia moich wpisów"
+        "like": "Polubienia moich wpisów",
+        "live": "Stół na żywo z astrolożką"
       },
       "notifyDefault": "Przywróć domyślne (wszystkie włączone)"
     },
@@ -5878,7 +5879,8 @@
       "club": "Klub 4 Żywiołów",
       "price_drop": "Nowa cena",
       "request": "Prośba",
-      "staff": "Dla zespołu"
+      "staff": "Dla zespołu",
+      "live": "Stół na żywo"
     },
     "phone": "Przypomnienia i telefon"
   },
@@ -25427,6 +25429,43 @@
       "ics": "Zapisz w kalendarzu",
       "open": "Kiedy Ci pasuje?",
       "event": "Stół na żywo, House of Venus"
+    },
+    "covered": "Karta jeszcze zakryta",
+    "tr": {
+      "go": "Przetłumacz",
+      "hide": "Zamknij tłumaczenie",
+      "auto": "Tłumaczenie automatyczne",
+      "wait": "Tłumaczę…",
+      "bad": "Teraz się nie udało. Dotknij języka, żeby spróbować ponownie."
+    },
+    "stage": {
+      "writing": "{n} pisze o tej karcie",
+      "looks": "{n} patrzy na tę kartę",
+      "same": "To samo widzi teraz {n}",
+      "board": "Zobacz karty na stole",
+      "back": "Wróć do wyjaśnień",
+      "talk": "Rozmowa",
+      "talkT": "Możesz napisać w każdej chwili: pytanie, wspomnienie, wątpliwość.",
+      "ask": "Zapytaj albo odpowiedz"
+    },
+    "recap": {
+      "title": "Twoje czytanie",
+      "titleR": "Czytanie oddane",
+      "lead": "Wszystkie karty i słowa w jednym miejscu. Przeczytaj spokojnie, wszystko jest już zapisane na Twoim koncie.",
+      "leadR": "{n} widzi teraz dokładnie to samo. Stół pozostaje otwarty, aż ktoś z Was go zamknie.",
+      "closed": "Stół jest zamknięty, a czytanie zostaje na Twoim koncie.",
+      "closedR": "Stół jest zamknięty. Czytanie zostaje na koncie: {n}.",
+      "sees": "{n} czyta podsumowanie",
+      "away": "{n} nie ma teraz przy stole",
+      "openR": "Otwórz jak klientka",
+      "shut": "Zamknij stół",
+      "sure": "Na pewno zamknąć?",
+      "shutT": "Po zamknięciu nie można już pisać przy tym stole. Czytanie zostaje na koncie.",
+      "shutTR": "Najpierw daj czas na przeczytanie i ostatnie pytanie. Jeśli nikt nie zamknie stołu, zamknie się po dwunastu godzinach.",
+      "notes": "Moje notatki",
+      "talk": "Jeszcze słowo",
+      "talkT": "Jeśli coś jest niejasne, zapytaj teraz.",
+      "talkTR": "Tu możecie jeszcze napisać do siebie, zanim stół się zamknie."
     }
   },
   "MatrixFrom": {

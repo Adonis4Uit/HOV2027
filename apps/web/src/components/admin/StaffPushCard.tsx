@@ -16,22 +16,22 @@ const T = {
   pl: { title: "Zamówienia i wiadomości na Twoim telefonie", lead: "Prawdziwe powiadomienie, także gdy strona jest zamknięta. Tylko dla Ciebie: każda osoba z zespołu wybiera swoje.", kinds: { order: "Nowe zamówienie", reading: "Zamówiony odczyt", app_order: "Zakup w HOV APP", question: "Pytanie klientki", request: "Prośba do House of Venus (poszukiwania, wymiana, wizyta)", withdrawal: "Odstąpienie od zamówienia", privacy: "Prośba o dane osobowe", report: "Zgłoszenie w Salonie", review: "Nowa opinia", member: "Nowa klientka", subscriber: "Zapis do newslettera", plan: "Coś zaplanowanego się nie udało", piece_question: "Pytanie o ubranie", reader_letter: "List od klientki", contact: "Wiadomość z czatu", site_check: "Coś nie działa na stronie", site_links: "Zerwane linki na stronie", book: "Zamówiona książka", live: "Ktoś prosi o stół na żywo" }, ring: "Powiadamiaj mnie o", go: "Włącz na tym urządzeniu", on: "To urządzenie jest włączone.", off: "To urządzenie nie dostaje jeszcze powiadomień.", test: "Wypróbuj teraz", ok: "Wysłane: powinno dojść za kilka sekund.", wait: "Poczekaj dziesięć sekund i spróbuj ponownie.", err: "Nie wyszło. Spróbuj za chwilę.", saved: "Wybór zapisany", none: "Nic nie wybrano: telefon milczy.", way: { web: "", native: "W aplikacji na Androida powiadomienia zespołu nie przychodzą, gdy aplikacja jest zamknięta. Otwórz houseofvenus.pl w Chrome na telefonie, zaloguj się i włącz je tutaj.", iphone: "Na iPhonie i iPadzie: otwórz stronę w Safari, Udostępnij › Dodaj do ekranu początkowego, potem otwórz stamtąd House of Venus i włącz je na tej stronie.", update: "Zaktualizuj aplikację na Androida albo otwórz stronę w Chrome i włącz je tutaj.", none: "Ta przeglądarka nie może ich odbierać. Spróbuj w Chrome, Edge albo Firefox, nie w oknie prywatnym." }, e: { denied: "Powiadomienia są zablokowane dla tej strony: zezwól na nie w ustawieniach przeglądarki i spróbuj ponownie.", auth: "Wyloguj się, zaloguj i spróbuj ponownie.", net: "Brak połączenia. Spróbuj ponownie.", blocked: "Przeglądarka na to nie pozwala. Spróbuj w Chrome." } },
 };
 
-export function StaffPushCard({ chosen }: { chosen: string[] }) {
+export function StaffPushCard({ chosen, liveOff }: { chosen: string[]; /** The live table tells whoever can read by itself, unless she has switched it off. */ liveOff?: boolean }) {
   const loc = useLocale() as keyof typeof T, t = T[loc] ?? T.en, locale = useLocale(), { user } = useAuth(), toast = useToast();
-  const [way, setWay] = useState<PushWay | null>(null), [state, setState] = useState<"on" | "off" | "denied">("off"), [list, setList] = useState(chosen), [busy, setBusy] = useState(false), [msg, setMsg] = useState("");
+  const [way, setWay] = useState<PushWay | null>(null), [state, setState] = useState<"on" | "off" | "denied">("off"), [list, setList] = useState([...chosen.filter((k) => k !== "live"), ...(liveOff ? [] : ["live"])]), [busy, setBusy] = useState(false), [msg, setMsg] = useState("");
   const load = useCallback(async () => { setWay(pushWay()); setState(await pushState()); }, []);
   useEffect(() => { void load(); }, [load]);
   const save = async (next: string[]) => {
     if (!user) return false;
     const old = list; setList(next);
-    const { error } = await supabaseBrowser().from("admin_prefs").upsert({ user_id: user.id, push: next, updated_at: new Date().toISOString() } as never);
+    const { error } = await supabaseBrowser().from("admin_prefs").upsert({ user_id: user.id, push: next.filter((k) => k !== "live"), live_off: !next.includes("live"), updated_at: new Date().toISOString() } as never);
     if (error) { setList(old); toast(error.message, "error"); return false; }
     toast(t.saved); return true;
   };
   const turnOn = async () => {
     if (!user) return; setBusy(true); setMsg("");
     const e = await pushOn(user.id, locale, readKept()?.all);
-    if (e) setMsg(t.e[e]); else if (!list.length) await save(["order", "reading", "question", "request", "withdrawal", "privacy"]);
+    if (e) setMsg(t.e[e]); else if (!list.some((k) => k !== "live")) await save(["order", "reading", "question", "request", "withdrawal", "privacy", ...(list.includes("live") ? ["live"] : [])]);
     await load(); setBusy(false);
   };
   const test = async () => { setBusy(true); const r = await pushTest(false); setMsg(t[r]); setBusy(false); };

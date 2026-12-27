@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { MyFace } from "@/components/ui/Face";
 import { USER_MENU_DEFAULT } from "@/lib/user-menu";
+import { LiveCall, LiveDot } from "@/components/team/Doors";
 import { UserMenuPanel } from "./UserMenuPanel";
 
 /** The avatar in the header opens a small menu of shortcuts; staff also see the Studio. */
@@ -55,6 +56,7 @@ export function AccountMenu() {
         className="group relative ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-gold sm:ml-0 sm:h-9 sm:w-9 font-display text-[15px] text-gold transition-colors hover:bg-gold hover:text-bg"
       >
         <MyFace sizes="40px">{initial}</MyFace>
+        {staff && <LiveDot />}
         {venus && (
           <span className="absolute -right-1 -bottom-1 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-bg ring-2 ring-bg">
             <Icon name={ZODIAC_ICONS[venus]} className="h-2.5 w-2.5" />
@@ -90,6 +92,7 @@ export function AccountMenu() {
           }}
         />
       </div>
+      {staff && <LiveCall />}
     </div>
   );
 }

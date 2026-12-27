@@ -51,7 +51,7 @@ async function call<T>(body: unknown, timeoutMs = 150_000): Promise<T | { ok: fa
   }
 }
 
-export type AskOpts = { /** Counted among the live tables, not among the works of the panel. */ live?: boolean; system?: string; temperature?: number; maxTokens?: number; plain?: boolean; place?: "chat" | "text" | "image" | "vision" | "quick" | "uncensored"; mode?: "venus" | "pure" };
+export type AskOpts = { /** Models to leave out: their answer has already been refused. */ skip?: string[]; /** Counted among the live tables, not among the works of the panel. */ live?: boolean; system?: string; temperature?: number; maxTokens?: number; plain?: boolean; place?: "chat" | "text" | "image" | "vision" | "quick" | "uncensored"; mode?: "venus" | "pure" };
 export const askAi = (task: AiTask | "uncensored", messages: AiMsg[], lang: string, model?: string, o: AskOpts = {}) => call<AiReply>({ task, messages, lang, model, ...o });
 export type AiProv = { name: string; site: string; kind: string; secret: string; prefixes: string[]; ready: boolean; nokey: boolean; keys: string[]; image: boolean };
 export const aiProviders = () => call<{ ok: boolean; providers?: Record<string, AiProv>; imageKeyArliai?: boolean }>({ op: "providers" }, 20_000);

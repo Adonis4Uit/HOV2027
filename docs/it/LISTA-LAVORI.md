@@ -14,12 +14,17 @@
 - [ ] Migliorie in tutto il sito, HOV APP, admin (niente giochi e quiz): primo blocco online il 27/12; continua con l'admin e le pagine sul telefono
 
 ## N94 · 27/12/2026, 01:25 · Tavolo dal vivo, seconda versione
-- [ ] Chi ascolta vede la carta grande con accanto (telefono: sotto) la spiegazione, dal vivo
-- [ ] Fine lettura: riepilogo con le carte che resta sul tavolo per tutti e due finché non si chiude; poi chiusura definitiva
-- [ ] Immagini delle carte nella lettura salvata e nel riepilogo
-- [ ] «Prepara una bozza»: contesto completo, risposte senza senso scartate, sempre facoltativa
-- [ ] Molte più frasi pronte e testi predefiniti, con ricerca, per momento, posto e tema; suggerimenti per chi legge
-- [ ] Aspetto più ricco e vivo
+- [x] ✅ Chi ascolta vede la carta grande con accanto (telefono: sotto) la spiegazione, dal vivo
+- [x] ✅ Fine lettura: riepilogo con le carte che resta sul tavolo per tutti e due finché non si chiude; poi chiusura definitiva
+- [x] ✅ Immagini delle carte nella lettura salvata e nel riepilogo
+- [x] ✅ «Prepara una bozza»: contesto completo, risposte senza senso scartate, sempre facoltativa
+- [x] ✅ Molte più frasi pronte e testi predefiniti, con ricerca, per momento, posto e tema; suggerimenti per chi legge
+- [x] ✅ Aspetto più ricco e vivo
+- [x] ✅ Notifiche che non arrivano: tavolo chiesto (astrologa), tavolo aperto e lettura finita (cliente)
+- [x] ✅ Pannelli chiusi di partenza e da nascondere dove si vuole (menu del profilo, account, admin); si illumina solo quello con una lettura richiesta o in corso
+- [x] ✅ Traduttore piccolo sotto i messaggi del dialogo (pl, en, it), per tutti e due
+- [ ] Avvisi all'astrologa anche su Telegram (WhatsApp: da studiare, serve un account aziendale Meta)
+- [ ] **Da provare (Adonis):** una lettura vera dall'inizio alla fine con due account; attivare la campanella sul telefono in Pannello Astrologia › Tavolo dal vivo («Anche su questo telefono»); la rotella accanto a «I tuoi pannelli»; «Traduci»; «Prepara una bozza» con un modello vero; il PDF di una lettura nuova (le carte ci sono solo nelle letture fatte da adesso in poi)
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
 

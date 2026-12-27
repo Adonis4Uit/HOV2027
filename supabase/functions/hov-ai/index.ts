@@ -783,7 +783,7 @@ Deno.serve(async (req) => {
     .map((m: InMsg) => ({ role: m.role, content: m.content.slice(0, 16000), images: Array.isArray(m.images) ? m.images : undefined }));
   if (!history.length) return json({ ok: false, error: "empty" }, 400);
   const hasImg = history.some((m: InMsg, i: number) => i === history.length - 1 && m.images?.length);
-  const chain = (typeof body.model === "string" && body.model.trim() ? [body.model.trim()] : hasImg ? cfg.models.vision ?? DEFAULTS.models.vision! : cfg.models[task] ?? DEFAULTS.models[task]!).filter((m) => !isOff(m));
+  const chain = (typeof body.model === "string" && body.model.trim() ? [body.model.trim()] : hasImg ? cfg.models.vision ?? DEFAULTS.models.vision! : cfg.models[task] ?? DEFAULTS.models[task]!).filter((m) => !isOff(m) && !(Array.isArray(body.skip) && body.skip.includes(m)));
   if (!chain.length) return json({ ok: false, error: "provider_off" });
   const extra = typeof body.system === "string" && body.system.trim() ? `\n\nInstructions for this chat:\n${body.system.trim().slice(0, 4000)}` : "";
   const L = LANG[lang] ?? "English";

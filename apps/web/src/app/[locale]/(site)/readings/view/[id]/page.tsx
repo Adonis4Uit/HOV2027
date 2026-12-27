@@ -1,3 +1,6 @@
+import { TableSheet } from "@/components/live/TableSheet";
+import { tarotFaces } from "@/lib/brain/tarot-read";
+import { sheetOf, sheetPdf, tableOf } from "@/lib/live-sheet";
 import { DeckFace } from "@/components/matrix/DeckBits";
 import { getOracleHelpers } from "@/lib/oracle";
 import { computeChart } from "@hov/astro";
@@ -68,6 +71,11 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
     );
   }
 
+  // Given at a live table: the cards that lay there are kept with it, each one goes back beside its words.
+  const lay = r.kind === "tarot" ? tableOf((r.subject as { table?: unknown } | null)?.table) : null, told = pickLang(subject.lang ?? locale);
+  const deckFaces = lay ? Object.fromEntries(await Promise.all([...new Set(lay.map((x) => x.deck ?? ""))].map(async (d) => [d, await tarotFaces("classic", d, told)] as const))) : {};
+  const rounds = lay ? sheetOf(String((r as { body?: string | null }).body ?? ""), lay, (d, n) => deckFaces[d ?? ""]?.find((f) => f.n === n)) : null;
+
   const show = (k: string) => r.kind === "complete" || r.kind === k;
   const cards = r.kind === "tarot"; // a reading on the cards: only the text, no numbers nor chart
   const m = date && !cards ? destinyMatrix(date) : null;
@@ -89,7 +97,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
   const card = (x: { img?: unknown; n?: string | number; k?: string; t?: string; m?: string[]; c?: readonly string[]; text?: string }) =>
     out.push([x.img ? `@img ${url(x.img)}` : "", x.n != null ? `@n ${x.n}` : "", x.k ? `@k ${x.k}` : "", x.t ? `@t ${x.t}` : "", x.text ?? "", ...(x.m ?? []).filter(Boolean).map((l) => `@m ${l}`), x.c ? `@c ${x.c.join(" ")}` : ""].map((l) => l.replace(/\n+/g, " ").trim()).filter(Boolean).join("\n"));
   if (r.astrologer_note) out.push(`## ${t("note")}`, ...String(r.astrologer_note).split(/\n{2,}/).map((x) => `^ ${x.replace(/\n/g, " ")}`));
-  if ((r as { body?: string | null }).body) out.push(String((r as { body: string }).body));
+  if ((r as { body?: string | null }).body) out.push(rounds ? sheetPdf(rounds) : String((r as { body: string }).body));
   if (chart) {
     out.push(`## ${t("sections.astral")}`);
     for (const k of ["venus", "sun", "moon", "ascendant"] as const) {
@@ -151,7 +159,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
       )}
 
       {(r as { body?: string | null }).body && (
-        <section className="mx-auto mt-14 max-w-2xl">
+        rounds ? <section lang={told} className="mx-auto mt-12 max-w-4xl"><TableSheet rounds={rounds} /></section> : <section className="mx-auto mt-14 max-w-2xl">
           <ReportBody text={(r as { body: string }).body} />
         </section>
       )}

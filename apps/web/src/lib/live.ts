@@ -6,14 +6,16 @@
  */
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { LivePhrasesCfg } from "./live-phrases";
 import type { Spread } from "./spreads";
 import type { StaffCard } from "./staff";
 import { supabaseBrowser } from "./supabase/client";
+import { SUPABASE_KEY, SUPABASE_URL } from "./supabase/config";
 import type { Lang } from "./tarot";
 
 export type Side = "host" | "guest" | "reader";
 export type LiveCard = { p: number; c: number; r: boolean; by: Side; up: boolean };
-export type LiveLine = { id: number; side: Side; card: number | null; body: string; at: string; edited: boolean; /** Who read, when the line is hers. */ by?: string | null; /** Which question of this table (0 = the first). */ round?: number; /** What the person who asks says of it: clear, or tell me more. */ mark?: "yes" | "more" | null };
+export type LiveLine = { id: number; side: Side; card: number | null; body: string; at: string; edited: boolean; /** Who read, when the line is hers. */ by?: string | null; /** Which question of this table (0 = the first). */ round?: number; /** What the person who asks says of it: clear, or tell me more. */ mark?: "yes" | "more" | null; /** Translations already made. */ tr?: Partial<Record<Lang, string>> | null };
 export type LiveState = { n: number; spread?: string; deck?: string; pool: "22" | "78" | "56"; topic?: string; q?: string; rev: boolean; names?: { host?: string; guest?: string }; cards: LiveCard[]; ready?: boolean; /** Whose hands shuffle and draw. */ hands?: "host" | "reader"; /** Planned minutes. */ mins?: number; /** Cards beyond the spread, places from 50. */ extra?: LiveExtra[]; /** The questions already answered at this table. */ past?: LivePast[] };
 export type LiveExtra = { p: number; of?: number; why?: string };
 export type LivePast = { n: number; spread?: string; deck?: string; topic?: string; q?: string; cards: LiveCard[]; extra?: LiveExtra[] };
@@ -36,8 +38,20 @@ export async function liveAsk(state: Partial<LiveState> & { name?: string }, lan
 export async function livePlan(code: string, act: "yes" | "no" | "cancel", at?: string, note?: string): Promise<string | null> { const { error } = await rpc("live_plan", { p_code: code, p_do: act, p_at: at ?? null, p_note: note ?? null }); return error; }
 export const liveMine = async (desk = false) => (await rpc<LiveRow[]>("live_mine", { p_desk: desk })).data ?? [];
 
+/** One line in another language: made once by the function «hov-ask» and kept beside the line. */
+export async function liveTranslate(v: Pick<LiveView, "id" | "key">, line: number, lang: Lang): Promise<string | null> {
+  try {
+    const { data } = await supabaseBrowser().auth.getSession(), tok = data.session?.access_token; if (!tok) return null;
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/hov-ask`, { method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: `Bearer ${tok}` }, body: JSON.stringify({ op: "line", table: v.id, key: v.key, line, lang }), signal: AbortSignal.timeout(60_000) });
+    const j = (await r.json()) as { ok?: boolean; text?: string }; return j.ok && j.text ? j.text : null;
+  } catch { return null; }
+}
+
 /** Parts of a reading that are not a card: the cards together, the final answer. They live in the same column as the place of the card. */
 export const TOGETHER = 100, FINAL = 101;
+
+/** What only the person who reads has at the table. */
+export type LiveTools = { spreads: { id: string; room: "classic" | "couture"; name: string; n: number; duo: boolean }[]; cards: string[]; /** The help of the AI is on. */ ai: boolean; phrases: LivePhrasesCfg; /** Her own ready phrases (admin_prefs). */ mine?: unknown };
 
 /** `as`: the seat is asked for by the page, never guessed from the browser: «reader» only in the panel, «client» everywhere else. */
 export function useLive(code: string, name?: string, on = true, as: "reader" | "client" = "client") {
@@ -52,15 +66,16 @@ export function useLive(code: string, name?: string, on = true, as: "reader" | "
     if (as === "client") keep(code, data.key); setGone(""); put(data);
   }, [code, name, put, as]);
   const send = useCallback((m: LiveMsg) => { void ch.current?.send({ type: "broadcast", event: "m", payload: m }); }, []);
-  const pull = useCallback(async () => { const x = at.current; if (!x) return; const { data } = await rpc<LiveView>("live_get", { p_id: x.id, p_key: x.key }); if (data) { if (data.state.cards.length !== x.state.cards.length || data.lines.length !== x.lines.length || data.guest_in !== x.guest_in || (data.state.past?.length ?? 0) !== (x.state.past?.length ?? 0) || data.state.cards.filter((c) => c.up).length !== x.state.cards.filter((c) => c.up).length) setSeen(Date.now()); put(data); } }, [put]);
-  const act = useCallback(async (a: "set" | "pick" | "turn" | "line" | "edit" | "end" | "hands" | "mins" | "more" | "round" | "mark" | "note", p: object = {}): Promise<string | null> => {
+  const pull = useCallback(async () => { const x = at.current; if (!x) return; const { data } = await rpc<LiveView>("live_get", { p_id: x.id, p_key: x.key }); if (data) { if (data.state.cards.length !== x.state.cards.length || data.lines.length !== x.lines.length || data.guest_in !== x.guest_in || data.status !== x.status || (data.state.past?.length ?? 0) !== (x.state.past?.length ?? 0) || data.state.cards.filter((c) => c.up).length !== x.state.cards.filter((c) => c.up).length) setSeen(Date.now()); put(data); } }, [put]);
+  const act = useCallback(async (a: "set" | "pick" | "turn" | "line" | "edit" | "end" | "hands" | "mins" | "more" | "round" | "mark" | "note" | "shut", p: object = {}): Promise<string | null> => {
     const x = at.current; if (!x) return "missing"; const { data, error } = await rpc<LiveView>("live_do", { p_id: x.id, p_key: x.key, p_act: a, p });
     if (data) { put(data); send({ k: "sync" }); } return error;
   }, [put, send]);
   useEffect(() => { if (on) void join(); }, [join, on]);
   // A new question: the steps of the other hand start again.
   const turn = v?.state.past?.length ?? 0; useEffect(() => { setStep(""); setSpot(null); }, [turn]);
-  const room = v?.room, over = v?.status === "done" || v?.status === "closed";
+  // A reading handed over stays on the table until somebody closes it.
+  const room = v?.room, over = v?.status === "closed" || (v?.status === "done" && v.kind === "two");
   useEffect(() => {
     if (!room) return; const sb = supabaseBrowser(), c = sb.channel(`live-${room}`, { config: { broadcast: { self: false } } }); ch.current = c;
     c.on("broadcast", { event: "m" }, ({ payload }) => {

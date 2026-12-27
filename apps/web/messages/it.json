@@ -1139,7 +1139,8 @@
         "venus": "Nuovi capi per la mia Venere",
         "message": "Messaggi privati nel Salon",
         "wall": "Messaggi sulla mia bacheca",
-        "like": "Mi piace ai miei post"
+        "like": "Mi piace ai miei post",
+        "live": "Il tavolo dal vivo con l'astrologa"
       },
       "notifyDefault": "Torna al predefinito (tutte attive)"
     },
@@ -5878,7 +5879,8 @@
       "club": "Club «I 4 Elementi»",
       "price_drop": "Nuovo prezzo",
       "request": "Richiesta",
-      "staff": "Per il team"
+      "staff": "Per il team",
+      "live": "Tavolo dal vivo"
     },
     "phone": "Promemoria e telefono"
   },
@@ -25427,6 +25429,43 @@
       "ics": "Salva nel calendario",
       "open": "Quando preferisci?",
       "event": "Tavolo dal vivo, House of Venus"
+    },
+    "covered": "Carta ancora coperta",
+    "tr": {
+      "go": "Traduci",
+      "hide": "Chiudi la traduzione",
+      "auto": "Traduzione automatica",
+      "wait": "Traduco…",
+      "bad": "Adesso non è riuscita. Tocca la lingua per riprovare."
+    },
+    "stage": {
+      "writing": "{n} sta scrivendo di questa carta",
+      "looks": "{n} sta guardando questa carta",
+      "same": "{n} adesso vede la stessa cosa",
+      "board": "Guarda le carte sul tavolo",
+      "back": "Torna alle spiegazioni",
+      "talk": "Dialogo",
+      "talkT": "Puoi scrivere in qualsiasi momento: una domanda, un ricordo, un dubbio.",
+      "ask": "Chiedi o rispondi"
+    },
+    "recap": {
+      "title": "La tua lettura",
+      "titleR": "Lettura consegnata",
+      "lead": "Tutte le carte e le parole in un posto solo. Rileggi con calma, è già tutto salvato nel tuo account.",
+      "leadR": "{n} adesso vede esattamente la stessa cosa. Il tavolo resta aperto finché uno di voi non lo chiude.",
+      "closed": "Il tavolo è chiuso e la lettura resta nel tuo account.",
+      "closedR": "Il tavolo è chiuso. La lettura resta nell'account di {n}.",
+      "sees": "{n} sta leggendo il riepilogo",
+      "away": "{n} non è al tavolo in questo momento",
+      "openR": "Aprila come la vede la cliente",
+      "shut": "Chiudi il tavolo",
+      "sure": "Confermi la chiusura?",
+      "shutT": "Dopo la chiusura non si può più scrivere a questo tavolo. La lettura resta nell'account.",
+      "shutTR": "Prima lascia il tempo di leggere e di fare un'ultima domanda. Se nessuno chiude il tavolo, si chiude da solo dopo dodici ore.",
+      "notes": "Le mie note",
+      "talk": "Ancora una parola",
+      "talkT": "Se qualcosa non è chiaro, chiedi adesso.",
+      "talkTR": "Qui potete ancora scrivervi prima che il tavolo si chiuda."
     }
   },
   "MatrixFrom": {
