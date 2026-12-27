@@ -29,6 +29,11 @@ Ogni lettura pagata ha una scadenza: sette giorni, se non ne scegli un'altra. In
 5. Voce: si apre solo se sono d'accordo in due, niente viene registrato. Su alcune reti di telefonia può non collegarsi: la scrittura funziona sempre.
 6. «Concludi e consegna la lettura»: il testo e le carte restano nell'account della cliente.
 
+**Durante la lettura (scheda «Tavolo»):** una carta in più su un posto o sull'insieme (fino a cinque); una nuova domanda allo stesso tavolo, e quello che è già scritto resta ed entra nel testo finale (fino a sei domande); chi tiene il mazzo (la cliente, oppure chi legge se lei preferisce); la durata prevista, con un contatore che vede solo chi legge. Scheda «Note»: appunti privati, restano 60 giorni. Sugli schermi larghi il dialogo resta aperto accanto alla lettura.
+**Per chi chiede:** «Chiaro» e «Dimmi di più» sotto ogni messaggio, domande sulla carta toccata, carta vista da vicino, atmosfera (sfondo) sul proprio schermo.
+**Appuntamenti:** nella pagina del tavolo la cliente sceglie giorno e ora (di Varsavia); nel pannello confermi, proponi un altro orario o rifiuti, con due parole. Mezz'ora prima arriva un avviso a tutte e due; la cliente può salvarlo nel calendario o annullare.
+**Impostazioni:** Admin › Astro, Num, Matrix & Tarot › Il tavolo dal vivo: sfondo predefinito (velluto, candele, incenso, luna, polvere di stelle, nebbia, luce di luna), quali si possono scegliere, quanto si vede, animato o fermo, durata prevista, giorni e ore che si possono chiedere, una frase sotto l'invito, torna al predefinito.
+
 **Stesa a quattro mani:** due persone, due telefoni. Chi apre il tavolo manda un link o mostra il codice; all'altra non serve un account. Tre carte ciascuna e una insieme.
 
-Interruttori (Admin › Funzioni): «Tavolo dal vivo», «Stesa a quattro mani», «Bozza dell'IA al tavolo».
+Interruttori (Admin › Funzioni): «Tavolo dal vivo», «Tavolo dal vivo: chiedere un orario», «Stesa a quattro mani», «Bozza dell'IA al tavolo».

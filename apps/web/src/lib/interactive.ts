@@ -193,6 +193,7 @@ houseStories|tool|tap audio|journal|journal fashion-houses app-houses
 readerLetters|tool|type|journal|journal reader-letters app-letters
 rereadLater|tool|type|tarot|reading-after#again app-after#again
 liveTable|tool|tap choose mic type|tarot|live app-live tarot
+liveAsk|tool|choose type|tarot|live app-live
 fourHands|tool|tap choose type|tarot|live app-live
 cameTrue|tool|choose type|tarot|reading-after app-after tarot-couture#table app-couture#table
 mySides|tool|tap choose|account|acc-matrix app-my-matrix

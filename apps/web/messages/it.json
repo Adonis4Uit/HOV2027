@@ -25358,6 +25358,61 @@
       "reader": "Leggi tu le carte, come {n}",
       "host": "Sei al tavolo come persona che chiede",
       "own": "Questo tavolo è stato aperto dal tuo account: è una prova, quindi sei da tutte e due le parti."
+    },
+    "close": "Chiudi",
+    "zoom": "Guarda la carta da vicino",
+    "about": "Su {n}",
+    "aboutOff": "Scrivi senza riferirti a una carta",
+    "prep": "Preparo io la stesa",
+    "prepT": "Puoi aspettare che scelga la domanda e la stesa, oppure prepararle tu.",
+    "handsYou": "Le tue mani mescolano e scelgono",
+    "past": "Prima domanda",
+    "pastN": "Domanda {n}",
+    "noQ": "Senza domanda",
+    "newQ": "Una nuova domanda, stesso tavolo",
+    "scene": {
+      "name": "Atmosfera",
+      "t": "Lo sfondo cambia solo sul tuo schermo.",
+      "move": "Sfondo animato",
+      "velvet": "Velluto",
+      "candles": "Candele",
+      "incense": "Incenso",
+      "moon": "Luna",
+      "stars": "Polvere di stelle",
+      "mist": "Nebbia",
+      "glow": "Luce di luna"
+    },
+    "extra": {
+      "name": "Una carta in più",
+      "turn": "Toccala per girarla",
+      "wait": "Da scegliere",
+      "pick": "Scegli una carta in più",
+      "of": "Per capire meglio: {n}"
+    },
+    "mark": {
+      "yes": "Chiaro",
+      "more": "Dimmi di più"
+    },
+    "ask": {
+      "title": "Scegli un giorno e un'ora",
+      "t": "Se adesso non è il momento, proponi quando ti va bene. Ti confermiamo l'orario con una notifica.",
+      "day": "Giorno",
+      "hour": "Ora di Varsavia",
+      "yours": "Da te sono le {h}",
+      "go": "Chiedi questo orario",
+      "going": "Invio…",
+      "done": "Richiesta inviata. Trovi qui la risposta.",
+      "already": "Hai già una richiesta in attesa di risposta.",
+      "when": "Scegli un orario un po' più avanti.",
+      "off": "In questo momento non si possono chiedere orari.",
+      "bad": "La richiesta non è partita. Riprova.",
+      "auth_required": "Accedi e riprova.",
+      "wait": "In attesa di conferma: {d}",
+      "cancel": "Annulla",
+      "sure": "Sì, annulla",
+      "ics": "Salva nel calendario",
+      "open": "Quando preferisci?",
+      "event": "Tavolo dal vivo, House of Venus"
     }
   },
   "MatrixFrom": {

@@ -10,8 +10,9 @@ import { openSpreads } from "./tarot-rooms";
 
 /** Decks and spreads of the live table: the ones of the classic reading room, up to ten cards. */
 export async function liveKit(locale: string) {
-  const [{ decks }, { tarotRooms }] = await Promise.all([getOracle(), getSettings()]), L = pickLang(locale);
+  const [{ decks }, { tarotRooms, live: cfg }] = await Promise.all([getOracle(), getSettings()]), L = pickLang(locale);
   return {
+    cfg,
     spreads: openSpreads(tarotRooms, "classic").filter((s) => !s.grow && !s.minors && !s.duo && s.pos.length <= 10),
     decks: decks.map((d): LiveDeck => ({ slug: d.slug, name: d.name[L] ?? d.slug, back: d.back ?? null, ratio: deckRatio(d), contain: isClassic(d) || isPrinted(d), full: isFull(d) })),
   };

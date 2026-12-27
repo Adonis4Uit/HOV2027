@@ -25358,6 +25358,61 @@
       "reader": "Czytasz karty jako {n}",
       "host": "Siedzisz przy stole jako osoba, która pyta",
       "own": "Ten stół otwarto z Twojego konta: to próba, więc obie strony to Ty."
+    },
+    "close": "Zamknij",
+    "zoom": "Zobacz kartę z bliska",
+    "about": "O karcie: {n}",
+    "aboutOff": "Pisz bez wskazywania karty",
+    "prep": "Przygotuję rozkład",
+    "prepT": "Możesz poczekać na wybór pytania i rozkładu albo przygotować je za tę osobę.",
+    "handsYou": "Twoje dłonie tasują i wybierają",
+    "past": "Pierwsze pytanie",
+    "pastN": "Pytanie {n}",
+    "noQ": "Bez pytania",
+    "newQ": "Nowe pytanie, ten sam stół",
+    "scene": {
+      "name": "Nastrój",
+      "t": "Tło zmienia się tylko na Twoim ekranie.",
+      "move": "Ruchome tło",
+      "velvet": "Aksamit",
+      "candles": "Świece",
+      "incense": "Kadzidło",
+      "moon": "Księżyc",
+      "stars": "Gwiezdny pył",
+      "mist": "Mgła",
+      "glow": "Blask księżyca"
+    },
+    "extra": {
+      "name": "Dodatkowa karta",
+      "turn": "Dotknij, żeby odkryć",
+      "wait": "Do wybrania",
+      "pick": "Wybierz dodatkową kartę",
+      "of": "Żeby lepiej zrozumieć: {n}"
+    },
+    "mark": {
+      "yes": "Jasne",
+      "more": "Powiedz więcej"
+    },
+    "ask": {
+      "title": "Wybierz dzień i godzinę",
+      "t": "Jeśli teraz to nie ta chwila, zaproponuj, kiedy Ci pasuje. Termin potwierdzimy powiadomieniem.",
+      "day": "Dzień",
+      "hour": "Czas warszawski",
+      "yours": "U Ciebie będzie {h}",
+      "go": "Poproś o ten termin",
+      "going": "Wysyłam…",
+      "done": "Prośba wysłana. Odpowiedź znajdziesz tutaj.",
+      "already": "Masz już prośbę, która czeka na odpowiedź.",
+      "when": "Wybierz trochę późniejszą godzinę.",
+      "off": "Teraz nie można prosić o termin.",
+      "bad": "Prośba nie została wysłana. Spróbuj ponownie.",
+      "auth_required": "Zaloguj się i spróbuj ponownie.",
+      "wait": "Czeka na potwierdzenie: {d}",
+      "cancel": "Odwołaj",
+      "sure": "Tak, odwołuję",
+      "ics": "Zapisz w kalendarzu",
+      "open": "Kiedy Ci pasuje?",
+      "event": "Stół na żywo, House of Venus"
     }
   },
   "MatrixFrom": {

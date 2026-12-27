@@ -13,10 +13,12 @@ import type { Lang } from "./tarot";
 
 export type Side = "host" | "guest" | "reader";
 export type LiveCard = { p: number; c: number; r: boolean; by: Side; up: boolean };
-export type LiveLine = { id: number; side: Side; card: number | null; body: string; at: string; edited: boolean; /** Who read, when the line is hers. */ by?: string | null };
-export type LiveState = { n: number; spread?: string; deck?: string; pool: "22" | "78" | "56"; topic?: string; q?: string; rev: boolean; names?: { host?: string; guest?: string }; cards: LiveCard[]; ready?: boolean };
-export type LiveView = { id: string; code: string; kind: "reader" | "two"; status: "wait" | "open" | "done" | "closed"; room: string; side: Side; lang: Lang; state: LiveState; at: string | null; created: string; closed: string | null; reading: string | null; guest_in: boolean; reader: Pick<StaffCard, "name" | "photo" | "titles" | "bio"> | null; lines: LiveLine[]; key: string; /** The person who reads opened this table herself, to try it. */ own?: boolean };
-export type LiveRow = { code: string; kind: "reader" | "two"; status: LiveView["status"]; at: string | null; created: string; closed: string | null; reading: string | null; lang: Lang; q: string | null; cards: number; who: string | null; client: string | null; mine: boolean; test: boolean };
+export type LiveLine = { id: number; side: Side; card: number | null; body: string; at: string; edited: boolean; /** Who read, when the line is hers. */ by?: string | null; /** Which question of this table (0 = the first). */ round?: number; /** What the person who asks says of it: clear, or tell me more. */ mark?: "yes" | "more" | null };
+export type LiveState = { n: number; spread?: string; deck?: string; pool: "22" | "78" | "56"; topic?: string; q?: string; rev: boolean; names?: { host?: string; guest?: string }; cards: LiveCard[]; ready?: boolean; /** Whose hands shuffle and draw. */ hands?: "host" | "reader"; /** Planned minutes. */ mins?: number; /** Cards beyond the spread, places from 50. */ extra?: LiveExtra[]; /** The questions already answered at this table. */ past?: LivePast[] };
+export type LiveExtra = { p: number; of?: number; why?: string };
+export type LivePast = { n: number; spread?: string; deck?: string; topic?: string; q?: string; cards: LiveCard[]; extra?: LiveExtra[] };
+export type LiveView = { id: string; code: string; kind: "reader" | "two"; status: "wait" | "open" | "done" | "closed"; room: string; side: Side; lang: Lang; state: LiveState; at: string | null; created: string; closed: string | null; reading: string | null; guest_in: boolean; reader: Pick<StaffCard, "name" | "photo" | "titles" | "bio"> | null; lines: LiveLine[]; key: string; /** The person who reads opened this table herself, to try it. */ own?: boolean; opened?: string | null; /** Private notes, only in the reader's seat. */ note?: string | null; now?: string };
+export type LiveRow = { code: string; kind: "reader" | "two"; status: LiveView["status"] | "ask"; at: string | null; opened?: string | null; by?: string | null; note?: boolean | null; created: string; closed: string | null; reading: string | null; lang: Lang; q: string | null; cards: number; who: string | null; client: string | null; mine: boolean; test: boolean };
 export type LiveMsg = { k: "sync" | "typing" | "here" } | { k: "hand"; x: number; y: number } | { k: "step"; s: string } | { k: "card"; p: number } | { k: "voice"; on: boolean; echo?: boolean } | { k: "rtc"; d: unknown };
 
 const KEY = (code: string) => `hov.live.${code}`;
@@ -29,6 +31,9 @@ export async function liveNew(kind: "reader" | "two", state: Partial<LiveState> 
   if (data) keep(data.code, data.key);
   return data;
 }
+/** Ask for a day and an hour; the reason when it cannot be done. */
+export async function liveAsk(state: Partial<LiveState> & { name?: string }, lang: Lang, at: string): Promise<string | null> { const { error } = await rpc("live_new", { p_kind: "reader", p_state: { ...state, ask: true }, p_lang: lang, p_at: at }); return error ? (["when", "already", "off", "auth_required"].find((x) => error.includes(x)) ?? "bad") : null; }
+export async function livePlan(code: string, act: "yes" | "no" | "cancel", at?: string, note?: string): Promise<string | null> { const { error } = await rpc("live_plan", { p_code: code, p_do: act, p_at: at ?? null, p_note: note ?? null }); return error; }
 export const liveMine = async (desk = false) => (await rpc<LiveRow[]>("live_mine", { p_desk: desk })).data ?? [];
 
 /** Parts of a reading that are not a card: the cards together, the final answer. They live in the same column as the place of the card. */
@@ -47,12 +52,14 @@ export function useLive(code: string, name?: string, on = true, as: "reader" | "
     if (as === "client") keep(code, data.key); setGone(""); put(data);
   }, [code, name, put, as]);
   const send = useCallback((m: LiveMsg) => { void ch.current?.send({ type: "broadcast", event: "m", payload: m }); }, []);
-  const pull = useCallback(async () => { const x = at.current; if (!x) return; const { data } = await rpc<LiveView>("live_get", { p_id: x.id, p_key: x.key }); if (data) { if (data.state.cards.length !== x.state.cards.length || data.lines.length !== x.lines.length || data.guest_in !== x.guest_in || data.state.cards.filter((c) => c.up).length !== x.state.cards.filter((c) => c.up).length) setSeen(Date.now()); put(data); } }, [put]);
-  const act = useCallback(async (a: "set" | "pick" | "turn" | "line" | "edit" | "end", p: object = {}): Promise<string | null> => {
+  const pull = useCallback(async () => { const x = at.current; if (!x) return; const { data } = await rpc<LiveView>("live_get", { p_id: x.id, p_key: x.key }); if (data) { if (data.state.cards.length !== x.state.cards.length || data.lines.length !== x.lines.length || data.guest_in !== x.guest_in || (data.state.past?.length ?? 0) !== (x.state.past?.length ?? 0) || data.state.cards.filter((c) => c.up).length !== x.state.cards.filter((c) => c.up).length) setSeen(Date.now()); put(data); } }, [put]);
+  const act = useCallback(async (a: "set" | "pick" | "turn" | "line" | "edit" | "end" | "hands" | "mins" | "more" | "round" | "mark" | "note", p: object = {}): Promise<string | null> => {
     const x = at.current; if (!x) return "missing"; const { data, error } = await rpc<LiveView>("live_do", { p_id: x.id, p_key: x.key, p_act: a, p });
     if (data) { put(data); send({ k: "sync" }); } return error;
   }, [put, send]);
   useEffect(() => { if (on) void join(); }, [join, on]);
+  // A new question: the steps of the other hand start again.
+  const turn = v?.state.past?.length ?? 0; useEffect(() => { setStep(""); setSpot(null); }, [turn]);
   const room = v?.room, over = v?.status === "done" || v?.status === "closed";
   useEffect(() => {
     if (!room) return; const sb = supabaseBrowser(), c = sb.channel(`live-${room}`, { config: { broadcast: { self: false } } }); ch.current = c;

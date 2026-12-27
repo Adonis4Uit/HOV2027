@@ -28,6 +28,7 @@ const REPORTS: HubTool = { sec: "reports", href: "/admin/reports?tab=products", 
 const RULES: HubTool = { sec: "reports", href: "/admin/reports?tab=rules", icon: "edit", name: l("Raporty: zasady AI", "Reports: AI rules", "Report: regole dell'IA"), info: l("Jakie modele piszą raporty i jak.", "Which models write the reports, and how.", "Quali modelli scrivono i report e come.") };
 const READINGS: HubTool = { sec: "readings", href: "/admin/readings", icon: "reading", name: l("Odczyty osobiste", "Personal readings", "Letture personali"), info: l("Zamówione odczyty i odpowiedzi.", "The readings ordered and their answers.", "Le letture ordinate e le risposte.") };
 const PRICES: HubTool = { sec: "settings", href: "/admin/astro/prices", icon: "bag", name: l("Jeden cennik czytań", "One price list of the readings", "Listino unico delle letture"), info: l("Darmowe, poziomy, kredyty, Twoje odczyty i raporty na jednej stronie.", "Free ones, levels, credits, your own readings and reports on one page.", "Gratis, livelli, crediti, le tue letture e i report in una pagina.") };
+const LIVE: HubTool = { sec: "readings", href: "/admin/astro/live", icon: "users", name: l("Stół na żywo", "The live table", "Il tavolo dal vivo"), info: l("Tło, czas, dni i godziny, o które można prosić.", "Background, time, days and hours that can be asked for.", "Sfondo, tempo, giorni e ore che si possono chiedere.") };
 const SEO: HubTool = { sec: "sitemap", href: "/admin/sitemap", icon: "search", name: l("Google: tytuły i opisy stron", "Google: titles and descriptions of the pages", "Google: titoli e descrizioni delle pagine"), info: l("Mapa strony i SEO.", "Site map and SEO.", "Mappa del sito e SEO.") };
 const MENU: HubTool = { sec: "menus", href: "/admin/menus", icon: "menu", name: l("Menu strony", "Menus of the site", "Menu del sito"), info: l("Gdzie te strony pojawiają się w menu i stopce.", "Where these pages appear in menus and footer.", "Dove queste pagine compaiono nei menu e nel footer.") };
 const VIDEO: HubTool = { sec: "media", href: "/admin/media?v=video", icon: "camera", name: l("Wideo na górze stron", "Videos at the top of the pages", "Video in cima alle pagine"), info: l("Wybierz wideo lub zdjęcie dla każdej strony.", "Choose a video or a picture for each page.", "Scegli un video o un'immagine per ogni pagina.") };
@@ -86,7 +87,7 @@ export const AREAS: Area[] = [
       p("/matrix/energy", l("22 energie", "The 22 energies", "Le 22 energie"), "Energy"), p("/numbers", l("Znaczenie dowolnej liczby", "Meaning of any number", "Significato di qualsiasi numero"), "NumberSearch"), p("/calculators", l("Wszystkie kalkulatory", "All the calculators", "Tutti i calcolatori"), "Calculators"),
       p("/hovapp/oracle", l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), "HovApp Angel", true), p("/hovapp/play", l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), "PlayRoom", true),
     ],
-    tools: [STUDIO, LIBRARY, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
+    tools: [STUDIO, LIBRARY, LIVE, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
   },
   {
     id: "tarot", icon: "tarot", name: l("Tarot", "Tarot", "Tarocchi"), words: "tarot tarocchi carte karty cards decks mazzi talie oracle oracolo wyrocznia arcana arcani arkana",
@@ -107,7 +108,7 @@ export const AREAS: Area[] = [
       p("/tarot/3", l("Strona każdej karty", "The page of every card", "La pagina di ogni carta"), "ArcanumPage"), p("/account/settings", l("Konto › wybór talii", "Account › choice of the deck", "Account › scelta del mazzo"), "DeckChoice"),
       p("/hovapp/oracle", l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), "HovApp", true), p("/hovapp/play", l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), "PlayRoom WishCandle", true), p("/hovapp/diary", l("HOV APP › Dziennik kart", "HOV APP › Card diary", "HOV APP › Diario delle carte"), "DiaryBook", true), p("/hovapp/sos", l("HOV APP › Karta SOS", "HOV APP › SOS card", "HOV APP › Carta SOS"), "Sos", true),
     ],
-    tools: [STUDIO, LIBRARY, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
+    tools: [STUDIO, LIBRARY, LIVE, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
   },
 ];
 export const areaOf = (id: string) => AREAS.find((a) => a.id === id);

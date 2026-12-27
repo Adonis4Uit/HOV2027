@@ -21,7 +21,7 @@ export default async function LivePage({ params }: { params: Promise<{ locale: s
   if (!s.sections.tarot || !pageOn("/tarot/live", f, s.placeOff) || (f.liveTable === false && f.fourHands === false)) notFound();
   return (
     <>
-      <div className="mx-auto max-w-[1440px] hov-x pt-10 md:pt-16"><h1 className="font-display text-[clamp(2.8rem,9vw,6rem)] leading-[0.94] text-balance">{t("title")}</h1><p className="mt-5 mb-10 max-w-2xl text-[18px] leading-relaxed text-muted md:mb-14">{t("lead")}</p><LiveLobby team={team.filter((c) => c.live)} reader={f.liveTable !== false} two={f.fourHands !== false} /></div>
+      <div className="mx-auto max-w-[1440px] hov-x pt-10 md:pt-16"><h1 className="font-display text-[clamp(2.8rem,9vw,6rem)] leading-[0.94] text-balance">{t("title")}</h1><p className="mt-5 mb-10 max-w-2xl text-[18px] leading-relaxed text-muted md:mb-14">{t("lead")}</p><LiveLobby team={team.filter((c) => c.live)} reader={f.liveTable !== false} two={f.fourHands !== false} cfg={s.live} ask={f.liveAsk !== false} /></div>
       <HubTiles hub="numbers" here="/tarot/live" />
     </>
   );

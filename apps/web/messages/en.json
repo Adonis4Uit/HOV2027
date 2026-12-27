@@ -25358,6 +25358,61 @@
       "reader": "You read the cards, as {n}",
       "host": "You sit at the table as the person who asks",
       "own": "This table was opened from your own account: it is a trial, so you are on both sides."
+    },
+    "close": "Close",
+    "zoom": "See the card up close",
+    "about": "About {n}",
+    "aboutOff": "Write without a card",
+    "prep": "I prepare the spread",
+    "prepT": "You can wait for the question and the spread to be chosen, or prepare them yourself.",
+    "handsYou": "Your hands shuffle and choose",
+    "past": "First question",
+    "pastN": "Question {n}",
+    "noQ": "No question",
+    "newQ": "A new question, the same table",
+    "scene": {
+      "name": "Atmosphere",
+      "t": "The background changes only on your screen.",
+      "move": "Moving background",
+      "velvet": "Velvet",
+      "candles": "Candles",
+      "incense": "Incense",
+      "moon": "Moon",
+      "stars": "Star dust",
+      "mist": "Mist",
+      "glow": "Moonlight"
+    },
+    "extra": {
+      "name": "One more card",
+      "turn": "Touch it to turn it",
+      "wait": "To be chosen",
+      "pick": "Choose one more card",
+      "of": "To understand better: {n}"
+    },
+    "mark": {
+      "yes": "Clear",
+      "more": "Tell me more"
+    },
+    "ask": {
+      "title": "Choose a day and an hour",
+      "t": "If now is not the moment, suggest when it suits you. We confirm the time with a notification.",
+      "day": "Day",
+      "hour": "Warsaw time",
+      "yours": "For you it is {h}",
+      "go": "Ask for this time",
+      "going": "Sending…",
+      "done": "Request sent. You will find the answer here.",
+      "already": "You already have a request waiting for an answer.",
+      "when": "Choose a time a little later.",
+      "off": "Times cannot be asked for at the moment.",
+      "bad": "The request did not go through. Try again.",
+      "auth_required": "Sign in and try again.",
+      "wait": "Waiting for confirmation: {d}",
+      "cancel": "Cancel",
+      "sure": "Yes, cancel",
+      "ics": "Save in the calendar",
+      "open": "When would you prefer?",
+      "event": "Live table, House of Venus"
     }
   },
   "MatrixFrom": {

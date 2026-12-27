@@ -49,9 +49,10 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Tutto modificabile dalla dashboard, con «torna al predefinito», e con un interruttore. Rispetta gli interruttori che ho
   spento io.
 - Dove si carica un'immagine: sempre due pulsanti, «Scatta una foto» e «Scegli una foto»; sul computer solo il secondo.
-- Higgsfield (regola del 24/12): si può usare, ma avvisami SEMPRE prima e valutiamo insieme; solo modelli economici (immagini
-  nano_banana_2, video kling3_0 std 5 s senza audio). Se sono poche cose, preparami un artifact con i prompt pronti da
-  copiare: le genero io dal sito con i modelli unlimited.
+- Higgsfield (regola del 27/12): PRIMA di ogni generazione controlla dal connettore che cosa è gratis adesso (balance e
+  models_explore con unlim: true). Immagini solo con i modelli illimitati (use_unlim: true: Seedream 5 Pro, Nano Banana Pro,
+  GPT Image 2.6…) o con le Soul gratis (use_free_gens: true). I crediti si usano solo per i video (kling3_0 std 5 s senza
+  audio, 7,5 crediti) e solo dopo avermelo detto. I 56 arcani minori li genero io.
 - Dagli altri siti si prendono solo idee, mai testi o immagini.
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
