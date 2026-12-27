@@ -32,7 +32,7 @@ function Maker({ app }: { app?: boolean }) {
   const text = t("message", { name: f.name.trim() || t("friend") }), copy = async () => { try { await navigator.clipboard.writeText(url); setSaid(true); } catch { /* the link stays there to be selected */ } }, send = async () => { try { await navigator.share({ title: "House of Venus", text, url }); track("gpage.sent"); } catch { /* closed */ } };
   return (
     <div className="space-y-14">
-      <Opening title={t("title")} lead={t("lead")} glow="#4a1c34">
+      <Opening pic="gift" title={t("title")} lead={t("lead")} glow="#4a1c34">
         <form onSubmit={make} className="mt-9 max-w-3xl space-y-7">
           <fieldset><legend className="text-[17px]">{t("whatQ")}</legend><div className="mt-3 flex flex-wrap gap-2.5">{(["matrix", "number"] as const).map((x) => <button key={x} type="button" aria-pressed={k === x} onClick={() => { setK(x); setUrl(""); }} className={pill(k === x)}>{t(`k.${x}`)}</button>)}</div></fieldset>
           <div className="grid gap-5 sm:grid-cols-2">

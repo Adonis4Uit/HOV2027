@@ -22,7 +22,7 @@ export function NumberTwo({ texts: x, app }: { texts: NumTexts; app?: boolean })
   const field = (k: "a" | "b") => <fieldset className="min-w-0 space-y-4"><legend className="font-display text-[1.35rem]">{t(k === "a" ? "you" : "other")}</legend><label className="block text-[15px] text-white/75">{t("name")}<input maxLength={30} autoComplete="off" value={f[`n${k}`]} onChange={(e) => setF({ ...f, [`n${k}`]: e.target.value })} className={INPUT} /></label><label className="block text-[15px] text-white/75">{t("date")}<input type="date" required min="1900-01-01" value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} className={INPUT} /></label></fieldset>;
   return (
     <div className="space-y-14 md:space-y-20">
-      <Opening title={t("title")} lead={t("lead")} glow="#4a1c34">
+      <Opening pic="two" title={t("title")} lead={t("lead")} glow="#4a1c34">
         <form className="mt-8 max-w-3xl" onSubmit={(e) => { e.preventDefault(); if (!ok(f.a) || !ok(f.b)) return; setP({ ...f }); track("ntwo.go"); }}><div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">{field("a")}{field("b")}</div><button type="submit" className={cn(GOLD_BTN, "mt-8")}>{t(p ? "again" : "go")}<Icon name="arrow" className="h-4 w-4" /></button></form>
       </Opening>
       {p && top && low && <div key={`${p.a}${p.b}`} aria-live="polite" className="hov-two-in space-y-14">

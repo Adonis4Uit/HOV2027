@@ -525,7 +525,7 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 ### 60 novità per sito, pannello e app
 **Home**
 1. ✅ Saluto secondo l'ora e la Luna, diverso mattina, pomeriggio, sera e notte.
-2. Riga «Cosa è cambiato dall'ultima volta che sei venuta».
+2. ✅ Riga «Cosa è cambiato dall'ultima volta che sei venuta».
 3. ✅ Riquadro «In tre minuti»: una cosa da leggere, una da provare, una da guardare.
 4. ✅ Il numero del giorno accanto al cielo di oggi.
 5. ✅ (24/12) Vetrina «Ultima possibilità»: i pezzi riservati che tornano liberi.
@@ -535,23 +535,23 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 7. ✅ «Quanto mi costa ogni volta che lo indosso»: il prezzo diviso per gli usi.
 8. ✅ Fai un'offerta su un capo, con risposta dal pannello.
 9. ✅ Prenota una videochiamata per vedere il capo dal vivo. *(scheda del capo, per email)*
-10. Misure messe a confronto con un capo che hai già nell'armadio.
+10. ✅ Misure messe a confronto con un capo che hai già nell'armadio. *(27/12, pagina del capo: «Come un capo che hai già»)*
 11. ✅ Quanta acqua e quanta CO₂ risparmia l'usato, con la fonte. *(Chi siamo, 23/12: dati generali di EuRIC, Utrecht e WRAP)*
 12. ✅ (22/12) Avviso «è sceso di prezzo» per i preferiti.
 13. ✅ Scheda del capo da stampare, con foto, misure e cura. *(Admin › Prodotti)*
 
 **Venere e astrologia**
-14. «Venere in due minuti»: spiegazione illustrata per chi parte da zero.
-15. Il segno di Venere di persone famose, con ricerca per nome.
+14. ✅ «Venere in due minuti»: spiegazione illustrata per chi parte da zero.
+15. ✅ Il segno di Venere di persone famose, con ricerca per nome.
 16. ✅ Calendario delle retrogradazioni da aggiungere al telefono. *(c'era già, in Astrologia)*
 17. ✅ Le date dell'anno in cui Venere torna nel tuo segno. *(c'era già, pagine dei segni)*
-18. Pagina di ogni aspetto fra pianeti, con esempi di stile.
-19. Mappa «dove vivere bene»: i luoghi in cui la tua Venere è forte.
+18. ✅ Pagina di ogni aspetto fra pianeti, con esempi di stile.
+19. ✅ Mappa «dove vivere bene»: i luoghi in cui la tua Venere è forte. *(Atlante delle Veneri, in Astrologia)*
 
 **Tarocchi**
 20. ✅ La carta ombra: quella che ti mette alla prova, e come fartela amica. *(Matrice)*
 21. ✅ «La carta che torna»: quando una carta ti esce tre volte in un mese, una lettura speciale. *(app › Diario delle carte)*
-22. Stesa da condividere con un'amica, che la gira dal suo telefono.
+22. ✅ Stesa da condividere con un'amica, che la gira dal suo telefono. *(Stesa a quattro mani)*
 23. ✅ «Impara una carta al giorno», con ripasso. *(Tarocchi)*
 24. ✅ Confronto fra i mazzi: la stessa carta in tutti gli stili. *(Tarocchi)*
 25. ✅ Stesa da tre minuti prima di dormire. *(Tarocchi)*
@@ -567,7 +567,7 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 **Account**
 32. ✅ (24/12) Festa del club: un piccolo regalo quando sali di livello.
 33. ✅ Un diario solo per carte, rituali, note e letture. *(app › Diario)*
-34. Il tuo armadio: capi comprati, quando li hai indossati, cura.
+34. ✅ Il tuo armadio: capi comprati, quando li hai indossati, cura.
 35. ✅ (24/12) Emblema del segno come foto del profilo.
 36. ✅ Notifiche da scegliere una per una. *(c'era già, Account › Impostazioni)*
 37. Accesso con impronta o viso.
@@ -575,18 +575,18 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 **Journal, Extra e pagine generali**
 38. ✅ «Salva per dopo» negli articoli. *(c'era già)*
 39. ✅ Citazioni degli articoli come immagini per le Storie. *(articoli del Journal)*
-40. Risposta «ti è stata utile?» che porta le domande irrisolte nel pannello.
+40. ✅ Risposta «ti è stata utile?» che porta le domande irrisolte nel pannello.
 41. ✅ (22/12) Pagina stampa e collaborazioni.
 42. ✅ Giro guidato del sito in cinque passi, la prima volta.
-43. Pagina di campagna creata dal pannello in pochi minuti.
+43. ✅ Pagina di campagna creata dal pannello in pochi minuti. *(Admin › Pagine, indirizzo /c/…)*
 44. Musica d'atmosfera leggera, spenta di partenza.
 
 **HOV APP**
 45. ✅ Riepilogo della settimana ogni domenica. *(app › La tua settimana)*
-46. Outfit del giorno composto dai capi del tuo armadio.
+46. ✅ Outfit del giorno composto dai capi del tuo armadio.
 47. Serie di giorni con un giorno di riposo che non la rompe.
-48. Promemoria gentile all'ora che scegli tu, uno al giorno e basta.
-49. Modalità «una mano»: comandi in basso.
+48. ✅ Promemoria gentile all'ora che scegli tu, uno al giorno e basta.
+49. ✅ Modalità «una mano»: comandi in basso.
 50. ✅ Ricerca dentro l'app. *(c'era già, in Altro)*
 
 **Pannello**
@@ -594,11 +594,11 @@ I10. ✅ **Disegna il tuo sigillo**: unisci le lettere di un'intenzione sul cerc
 52. ✅ Ricerca degli errori SEO: titoli, descrizioni e immagini mancanti.
 53. ✅ Copia di sicurezza dei testi e delle impostazioni con un clic.
 54. ✅ «Guarda come una cliente»: il sito con gli occhi di chi non è del team. *(c'era già)*
-55. Riepilogo della settimana via email.
+55. ✅ Riepilogo della settimana via email.
 56. ✅ Duplica un capo o un articolo con un tocco, per partire da uno già pronto. *(Admin › Prodotti)*
 57. ✅ Etichetta con codice QR per ogni capo in magazzino. *(Admin › Prodotti)*
 58. ✅ Statistiche delle ricerche: cosa cercano e non trovano. *(Admin › Statistiche, 23/12)*
-59. Centro avvisi unico con «già visto».
+59. ✅ Centro avvisi unico con «già visto».
 60. ✅ Spesa per ogni servizio di IA, mese per mese. *(c'era già, in Costi)*
 
 ## Ordine dei lavori approvato da Adonis (22/12 ore 12:15)

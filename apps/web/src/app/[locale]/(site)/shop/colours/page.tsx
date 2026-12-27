@@ -28,7 +28,7 @@ export default async function ColoursPage({ params }: { params: Promise<{ locale
   const pieces = (s.shopEnabled ? await available(locale) : []).map((p) => { const im = productImage(p); return { slug: p.slug, title: p.title, image: typeof im === "string" ? im : (im?.src ?? null), price: <Price pln={p.price} eur={p.priceEur} />, colours: p.venus.flatMap((v) => [...(PALETTES[v as Sign] ?? [])]) }; });
   return (
     <>
-      <InnerHead up={["shop"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
+      <InnerHead pic="colours" up={["shop"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
       <div className="hov-x mx-auto max-w-[1440px]">
         <ColourTry pieces={pieces} />
       </div>

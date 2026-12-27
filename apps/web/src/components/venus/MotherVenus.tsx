@@ -1,5 +1,6 @@
 "use client";
 // C11 (switch «venusMother»): two birth dates, two Venuses: what you took from her taste and what you refused. The dates are not sent and not kept.
+import { Opening } from "@/components/mine/kit";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
@@ -28,10 +29,9 @@ export function MotherVenus(d: RoomData) {
   const chip = (x: LocalSwatch) => <span className="flex items-center gap-3"><span aria-hidden className="h-12 w-12 shrink-0 rounded-full ring-1 ring-current/20" style={swatchStyle(x)} /><span className="min-w-0 text-[17px] leading-tight first-letter:uppercase">{x.name}</span></span>;
   return (
     <div className="space-y-14 md:space-y-20">
-      <div className="rounded-[26px] bg-[radial-gradient(120%_90%_at_85%_0%,#4a1f22_0%,#160d14_60%)] p-6 text-[#F3E9DD] sm:p-10 lg:p-14">
-        <h1 className="max-w-3xl font-display text-[clamp(2.7rem,8vw,4.9rem)] leading-[0.95] text-balance">{t("title")}</h1><p className="mt-5 max-w-xl text-[17.5px] leading-relaxed text-white/80">{t("lead")}</p>
+      <Opening pic="mother" title={t("title")} lead={t("lead")} glow="#4a1f22">
         <form className="mt-8 max-w-2xl" onSubmit={(e) => { e.preventDefault(); void go(); }}><div className="grid gap-5 sm:grid-cols-2">{field("her", her, setHer)}{field("me", me, setMe)}</div>{bad && <p role="alert" className="mt-4 text-[16px] text-[#F0A79A]">{t("bad")}</p>}<button type="submit" className={cn(GOLD_BTN, "mt-7")}>{t("go")}</button><p className="mt-5 text-[15px] text-white/65">{t("private")}</p></form>
-      </div>
+      </Opening>
       {m && y && c && (
         <div ref={box} tabIndex={-1} className="scroll-mt-28 space-y-14 outline-none md:space-y-20">
           <section>

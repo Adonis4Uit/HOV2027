@@ -38,7 +38,7 @@ export default async function AspectsPage({ params }: { params: Promise<{ locale
   );
   return (
     <div>
-      <InnerHead up={["astrology"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
+      <InnerHead pic="aspects" up={["astrology"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
       <section className="mx-auto mt-10 max-w-[1440px] hov-x"><AspectExplorer pics={pics} /></section>
       <section className="mx-auto mt-16 max-w-[1440px] hov-x md:mt-24"><h2 className="font-display text-[clamp(2rem,4.5vw,3.4rem)] leading-none">{t("venusFirst")}</h2>{list(PAIRS.slice(0, 6))}</section>
       <section className="mx-auto mt-14 max-w-[1440px] hov-x md:mt-20"><h2 className="font-display text-[clamp(1.8rem,3.6vw,2.7rem)] leading-none">{t("others")}</h2>{list(PAIRS.slice(6))}</section>

@@ -37,7 +37,7 @@ export function TransitDiary({ app }: { app?: boolean }) {
   const say = (h: { body: string; point: string; angle: number }) => t("hit", { planet: tk(`planet.${h.body as AnyBody}`), angle: t(`angle.${h.angle}` as "angle.0"), point: t(`point.${h.point}` as "point.Sun") }), long = (d: string) => fmt.dateTime(new Date(`${d}T12:00:00Z`), { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
   return (
     <div className="space-y-16 md:space-y-24">
-      <Night b={b} title={t("title")} lead={t("lead")} button={t("go")} glow="#2d1f52">
+      <Night pic="diary" b={b} title={t("title")} lead={t("lead")} button={t("go")} glow="#2d1f52">
         {c && <form className="mt-4 max-w-3xl" onSubmit={(e) => { e.preventDefault(); void save(); }}>
           <fieldset><legend className="font-display text-[clamp(2.2rem,6.6vw,3.6rem)] leading-[1]">{t("howT")}</legend>
             <div className="mt-6 grid grid-cols-5 gap-1.5 sm:gap-3">{([1, 2, 3, 4, 5] as const).map((x) => <label key={x} className={cn("flex min-h-24 cursor-pointer flex-col items-center justify-between gap-2 rounded-2xl border px-0.5 py-3.5 text-center text-[13px] leading-tight transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[#F6E3B8] sm:text-[15.5px]", m === x ? "border-[#D9B36A] bg-white/10" : "border-white/20 hover:border-white/45")}>

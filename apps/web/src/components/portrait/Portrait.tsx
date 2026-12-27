@@ -13,6 +13,7 @@ import { useSiteUi } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { saveAstroProfile } from "@/lib/actions/account";
 import { PairLink } from "@/components/sunrising/Mine";
+import { Opening } from "@/components/mine/kit";
 import { cn } from "@/lib/cn";
 import { tensionOf } from "@/lib/lab";
 import { lightImg, lightUrl } from "@/lib/light-img";
@@ -86,11 +87,9 @@ export function Portrait({ data, app }: { data: PortraitData; app?: boolean }) {
   );
   const shell = "relative scroll-mt-28 overflow-hidden rounded-[26px] bg-[radial-gradient(120%_90%_at_85%_0%,#3a1230_0%,#160d14_60%)] p-6 text-[#F3E9DD] sm:p-10 lg:p-14";
   if (!sky) return (
-    <div ref={top} className={shell}>
-      <h1 className="max-w-3xl font-display text-[clamp(2.7rem,8.5vw,5.4rem)] leading-[0.93]">{t("title")}</h1>
-      <p className="mt-5 max-w-xl text-[17.5px] leading-relaxed text-white/80">{t("lead")}</p>
+    <div ref={top} className="scroll-mt-28"><Opening pic="portrait" title={t("title")} lead={t("lead")}>
       {busy && !edit && birth.date ? <p aria-live="polite" className="mt-10 animate-pulse text-[17px] text-[#E8CB8F]">{t("form.busy")}</p> : form}
-    </div>
+    </Opening></div>
   );
 
   const P = sky.points, v = P.Venus.sign, opt = guess ? sky.options.find((o) => o.sign === guess) : undefined;

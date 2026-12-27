@@ -24,7 +24,7 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
   const cats = t.raw("cats") as Record<string, string>;
   return (
     <div>
-      <InnerHead
+      <InnerHead pic="glossary"
         up={["astrology"]}
         kicker={t("kicker")}
         title={t("title")}

@@ -7,10 +7,19 @@
 
 ## N93 · 27/12/2026 (richieste 00:20, 00:21, 00:22, 00:31)
 - [x] ✅ 27/12 · «Il mio libro» a pagamento (predefinito, 59 PLN), gratis come seconda opzione o in offerta con date; prova con i soldi finti
-- [ ] Controllo di tutto quello che era stato chiesto e non fatto (indecisi e in pausa restano così)
+- [x] ✅ 27/12 · Controllo della lista del 22/12: mancava solo «misure a confronto con un capo tuo» (fatto). Restano, da rivedere insieme: accesso con impronta o viso (37), musica d'atmosfera spenta di partenza (44), giorno di riposo nella serie (47)
+- [x] ✅ 27/12 · Negozio: occhiata veloce, barra di acquisto, taglia a confronto · HOV APP: tre pagine nuove, pannelli con copertina in Io · 28 aperture di pagina con foto (tutte gratis)
 - [x] ✅ 27/12 · Copertine e ingressi belli per i pannelli e l'amministrazione
 - [x] ✅ 27/12 · Tavolo dal vivo più completo per chi legge e per chi chiede; impostazioni in Admin; sfondi soffusi e un po' animati
-- [ ] Migliorie in tutto il sito, HOV APP, admin (niente giochi e quiz); transizioni ed effetti misurati
+- [ ] Migliorie in tutto il sito, HOV APP, admin (niente giochi e quiz): primo blocco online il 27/12; continua con l'admin e le pagine sul telefono
+
+## N94 · 27/12/2026, 01:25 · Tavolo dal vivo, seconda versione
+- [ ] Chi ascolta vede la carta grande con accanto (telefono: sotto) la spiegazione, dal vivo
+- [ ] Fine lettura: riepilogo con le carte che resta sul tavolo per tutti e due finché non si chiude; poi chiusura definitiva
+- [ ] Immagini delle carte nella lettura salvata e nel riepilogo
+- [ ] «Prepara una bozza»: contesto completo, risposte senza senso scartate, sempre facoltativa
+- [ ] Molte più frasi pronte e testi predefiniti, con ricerca, per momento, posto e tema; suggerimenti per chi legge
+- [ ] Aspetto più ricco e vivo
 
 ## ADESSO (sessione 41, 24/12 dalle 16:25)
 
@@ -30,7 +39,7 @@
 **26/12 ore 11:34 (Adonis):** «mandami la richiesta di Supabase… E poi facciamo queste qui».
   - [x] N88 · database: richiesta accettata e applicata (`n88_reader_desk`).
   - [x] N89 · 27 idee: E59, E61–E65, E68–E70, E73, E77–E79, E81–E86, E89, E92, E94–E98, E100. Sette pagine nuove, anche in HOV APP: Matrice fino in fondo, Matrice un po' ogni giorno, Tre lingue della stessa persona, Carta dei numeri, Un nome per chi nasce, I numeri della famiglia, Un numero visto in sogno.
-  - [ ] **Database (Adonis):** lanciare `supabase/sql/2026-12-26_n90_panel_more.sql` (finestra scaduta il 26/12 alle 16:15).
+  - [x] ✅ 26/12 17:02 · **Database (Adonis):** lanciare `supabase/sql/2026-12-26_n90_panel_more.sql` (finestra scaduta il 26/12 alle 16:15).
   - Da provare (Adonis), idee del pannello F7–F17: menu del tuo account › «Correggi questa pagina»; Admin › Utenti › una persona; Admin › Molti insieme; Admin › Le mie scorciatoie; il «?» in alto; Admin › Testi › Lista del traduttore; Admin › IA › Pagella; Admin › Extra › Che cosa non apre nessuno.
   - Da provare (Adonis): registrare una risposta con il microfono (Matrice un po' ogni giorno › Domande a voce); stampare la Matrice da colorare e la carta dei numeri; rileggere qualche testo in polacco (Admin › Studio delle letture).
 

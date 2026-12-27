@@ -42,7 +42,7 @@ export default async function BestDaysPage({ params, searchParams }: { params: P
   const why = Object.fromEntries(ACTS.map((a) => [a, t(`why.${a}` as "why.shop")])) as Record<Act, string>;
   return (
     <>
-      <InnerHead up={["astrology"]} kicker={<>{t("kicker")} · {fmt.dateTime(new Date(Date.UTC(year, month, 15)), { month: "long", year: "numeric" })}</>} title={t("title")} lead={t("lead")}>
+      <InnerHead pic="calendar" up={["astrology"]} kicker={<>{t("kicker")} · {fmt.dateTime(new Date(Date.UTC(year, month, 15)), { month: "long", year: "numeric" })}</>} title={t("title")} lead={t("lead")}>
         <nav className="flex flex-wrap gap-2">
         <Link href={`/astrology/calendar?m=${monthKey(prev.year, prev.month)}`} className={pill}>← {th("prev")}</Link>
         {today === null && <Link href="/astrology/calendar" className={pill}>{th("now")}</Link>}

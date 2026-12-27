@@ -1,10 +1,12 @@
 "use client";
 // Shared pieces of the pages on the cycles of the sky (24/12): the dark opening with the birth details, which opens by itself when we already know them.
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { rememberBirth, useBirth } from "@/components/auth/useBirth";
 import { CityField } from "@/components/calculator/CityField";
 import { Icon } from "@/components/icons/Icon";
+import { useUiMedia } from "@/components/ui/SiteUi";
 import { type Born, okBirth } from "@/lib/born";
 import { cn } from "@/lib/cn";
 import { moonFace } from "@/lib/moon-face";
@@ -52,12 +54,13 @@ export function BornForm({ b, button, dateOnly, extra }: { b: Hook; button: stri
 }
 
 /** The dark opening: title and form, or the result with «change the details». */
-export function Night({ b, title, lead, button, dateOnly, art, children, extra, glow = "#3a1230" }: { b: Hook; extra?: React.ReactNode; title: string; lead: string; button: string; dateOnly?: boolean; art?: React.ReactNode; glow?: string; /** The result: replaces title and form. */ children?: React.ReactNode }) {
-  const t = useTranslations("Born"), form = <BornForm b={b} button={button} dateOnly={dateOnly} extra={extra} />;
+export function Night({ b, title, lead, button, dateOnly, art, children, extra, pic, glow = "#3a1230" }: { b: Hook; /** A picture of Admin › Images › Openings, while there is only the form. */ pic?: string; extra?: React.ReactNode; title: string; lead: string; button: string; dateOnly?: boolean; art?: React.ReactNode; glow?: string; /** The result: replaces title and form. */ children?: React.ReactNode }) {
+  const t = useTranslations("Born"), form = <BornForm b={b} button={button} dateOnly={dateOnly} extra={extra} />, src = useUiMedia(`open.${pic}`), side = !!pic && !!src && !children;
   return (
-    <div className="relative overflow-hidden rounded-[26px] p-6 text-[#F3E9DD] sm:p-10 lg:p-14" style={{ background: `radial-gradient(120% 90% at 85% 0%, ${glow} 0%, #160d14 60%)` }}>
-      <div className={cn("grid grid-cols-1 items-center gap-10", !!art && "lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]")}>
-        <div className="min-w-0">
+    <div className={cn("relative overflow-hidden rounded-[26px] text-[#F3E9DD]", !side && "p-6 sm:p-10 lg:p-14")} style={{ background: `radial-gradient(120% 90% at 85% 0%, ${glow} 0%, #160d14 60%)` }}>
+      {side && <div aria-hidden className="hov-open-pic relative aspect-[5/4] w-full sm:aspect-[2/1] lg:absolute lg:top-0 lg:right-0 lg:aspect-auto lg:h-full lg:max-h-[900px] lg:w-[46%]"><Image src={src} alt="" fill priority sizes="(min-width: 1280px) 552px, (min-width: 1024px) 46vw, 100vw" className="object-cover" /></div>}
+      <div className={cn("relative grid grid-cols-1 items-center gap-10", !!art && "lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]", side && "-mt-10 p-6 pt-0 sm:-mt-16 sm:p-10 sm:pt-0 lg:mt-0 lg:min-h-[620px] lg:p-14")}>
+        <div className={cn("min-w-0", side && "lg:max-w-[54%]")}>
           {children ? <><h1 className="text-[17px] text-white/75">{title}</h1>{children}</> : <>
             <h1 className="max-w-3xl font-display text-[clamp(2.7rem,8.5vw,5rem)] leading-[0.95] text-balance">{title}</h1>
             <p className="mt-5 max-w-xl text-[17.5px] leading-relaxed text-white/80">{lead}</p>

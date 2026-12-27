@@ -33,7 +33,7 @@ export default async function WhatsNewPage({ params }: { params: Promise<{ local
   const days = [...new Set(list.map((n) => n.date))];
   return (
     <>
-      <InnerHead width="mid" up={["home"]} title={t("title")} lead={t("lead")} />
+      <InnerHead pic="news" width="mid" up={["home"]} title={t("title")} lead={t("lead")} />
       <div className="hov-x mx-auto max-w-[1200px]">
       {!list.length && <EmptyBox icon="star" title={t("empty")} href="/shop" cta={tn("shop")} />}
       <div className="space-y-16">

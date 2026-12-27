@@ -25,7 +25,7 @@ export function MatrixFive({ app, full }: { app?: boolean; /** Where the whole m
   const copy = async () => { try { await navigator.clipboard.writeText(K.map((k) => `${label(k)}: ${say(k)}`).join("\n")); setOk(true); window.setTimeout(() => setOk(false), 1800); } catch { /* blocked */ } };
   const plain = "inline-flex min-h-12 items-center gap-2 text-[16.5px] underline underline-offset-[6px]";
   return (
-    <Night b={b} title={t("title")} lead={t("lead")} button={t("go")} dateOnly glow="#4a1c30">
+    <Night pic="five" b={b} title={t("title")} lead={t("lead")} button={t("go")} dateOnly glow="#4a1c30">
       {n && <>
         <ol ref={box} aria-label={t("whose")} className="mt-7 max-w-4xl border-b border-white/15">{K.map((k) => (
           <li key={k} className="grid grid-cols-[3.6rem_minmax(0,1fr)] items-center gap-x-5 border-t border-white/15 py-5 sm:grid-cols-[4.6rem_minmax(0,1fr)] sm:gap-x-8 sm:py-6">

@@ -8,7 +8,7 @@ import { lightImg } from "@/lib/light-img";
 
 const SECONDS = 15;
 /** «Venus in two minutes»: eight cards that go on by themselves (15 s each); tap, swipe or arrow keys to move, pause to stay. */
-export function TwoMinutes({ pics }: { pics: string[] }) {
+export function TwoMinutes({ pics, app }: { pics: string[]; app?: boolean }) {
   const t = useTranslations("TwoMinutes");
   const steps = t.raw("steps") as { icon: IconName; t: string; x: string }[];
   const [i, setI] = useState(0), [play, setPlay] = useState(false), [x0, setX0] = useState<number | null>(null);
@@ -28,7 +28,7 @@ export function TwoMinutes({ pics }: { pics: string[] }) {
         <Icon name={s.icon} className="h-11 w-11 text-[#E3C287]" />
         <h2 className="mt-4 max-w-3xl font-display text-[clamp(2.2rem,7vw,4.4rem)] leading-[0.98]">{s.t}</h2>
         <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-white/85 md:text-lg">{s.x}</p>
-        {last && <p className="mt-6 flex flex-wrap gap-3"><Link href="/calculator" className="inline-flex h-12 items-center rounded-full bg-[#7A1E4E] px-6 text-[15px] hover:bg-[#8f2a5e]">{t("calc")}</Link><Link href="/venus/style" className={btn}>{t("sheet")}</Link></p>}
+        {last && <p className="mt-6 flex flex-wrap gap-3"><Link href={app ? "/hovapp/venus/mine" : "/calculator"} className="inline-flex h-12 items-center rounded-full bg-[#7A1E4E] px-6 text-[15px] hover:bg-[#8f2a5e]">{t("calc")}</Link><Link href={app ? "/hovapp/sheet" : "/venus/style"} className={btn}>{t("sheet")}</Link></p>}
       </div>
       <div className="flex items-center gap-2 border-t border-white/15 p-4 md:px-10">
         <button type="button" disabled={!i} onClick={() => go(-1)} className={btn}>{t("prev")}</button>

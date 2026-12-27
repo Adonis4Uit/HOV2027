@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { GOLD_BTN, H2 } from "@/components/mine/kit";
 import { Link } from "@/i18n/navigation";
+import { useUiMedia } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
 import { START_Q, START_STEPS, type StartAnswers, type StartPage, startRank } from "@/lib/start-here";
 import { track } from "@/lib/track";
@@ -15,11 +16,13 @@ export function StartHere({ pages }: { pages: StartPage[] }) {
   // From the box of the home the first answer is already given.
   useEffect(() => { const w = new URLSearchParams(location.search).get("why"); if (w && (START_Q.why as readonly string[]).includes(w)) { setA({ why: w }); setStep(1); } }, []);
   useEffect(() => { if (moved.current) box.current?.focus({ preventScroll: true }); }, [step]);
-  const q = START_STEPS[step], done = !q, rank = done ? startRank(pages, a as StartAnswers) : [], three = rank.slice(from, from + 3);
+  const q = START_STEPS[step], src = useUiMedia("open.start"), side = step === 0 && !!src, done = !q, rank = done ? startRank(pages, a as StartAnswers) : [], three = rank.slice(from, from + 3);
   const pick = (v: string) => { moved.current = true; setA({ ...a, [q!]: v }); setStep(step + 1); setFrom(0); if (step === 3) track("start.done"); }, back = () => { moved.current = true; setStep(step - 1); };
   return (
-    <div className="relative overflow-hidden rounded-[26px] bg-[radial-gradient(120%_90%_at_85%_0%,#3d1a3f_0%,#160d14_62%)] p-6 text-[#F3E9DD] sm:p-10 lg:p-14">
-      <h1 className={cn(step === 0 ? "max-w-3xl font-display text-[clamp(2.7rem,8.5vw,5rem)] leading-[0.95] text-balance" : "text-[17px] text-white/75")}>{t("title")}</h1>
+    <div className="relative overflow-hidden rounded-[26px] bg-[radial-gradient(120%_90%_at_85%_0%,#3d1a3f_0%,#160d14_62%)] text-[#F3E9DD]">
+      {side && <div aria-hidden className="hov-open-pic relative aspect-[5/4] w-full sm:aspect-[2/1] lg:absolute lg:top-0 lg:right-0 lg:aspect-auto lg:h-[440px] lg:w-[46%]"><Image src={src} alt="" fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover object-[72%_50%]" /></div>}
+      <div className={cn("relative p-6 sm:p-10 lg:p-14", side && "-mt-10 pt-0 sm:-mt-16 sm:pt-0 lg:mt-0 lg:pt-14")}>
+      <h1 className={cn(step === 0 ? "max-w-3xl font-display text-[clamp(2.7rem,8.5vw,5rem)] leading-[0.95] text-balance lg:max-w-[52%]" : "text-[17px] text-white/75")}>{t("title")}</h1>
       {step === 0 && <p className="mt-5 max-w-xl text-[17.5px] leading-relaxed text-white/80">{t("lead")}</p>}
       {q ? <div key={q} className="hov-two-in mt-9">
         <p className="text-[16px] text-[#E8CB8F]">{t("step", { n: step + 1 })}</p>
@@ -34,6 +37,7 @@ export function StartHere({ pages }: { pages: StartPage[] }) {
         </Link></li>)}</ol>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">{rank.length > from + 3 && from < 6 && <button type="button" onClick={() => { moved.current = true; setFrom(from + 3); track("start.more"); }} className={GOLD_BTN}>{t("other")}</button>}<button type="button" onClick={() => { moved.current = true; setA({}); setStep(0); setFrom(0); }} className="min-h-12 text-[16px] text-[#E8CB8F] underline underline-offset-[6px]">{t("again")}</button></div>
       </div>}
+      </div>
     </div>
   );
 }

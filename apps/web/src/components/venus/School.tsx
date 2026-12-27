@@ -1,3 +1,4 @@
+import { Opening } from "@/components/mine/kit";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -24,7 +25,7 @@ async function List({ app, but }: { app?: boolean; but?: Lesson }) {
 /** /venus/school: the eight lessons. */
 export async function SchoolIndex({ app }: { app?: boolean }) {
   const t = await getTranslations("VenusSchool");
-  return <div className="space-y-12 md:space-y-16"><div className={cn("rounded-[26px] p-6 sm:p-10 lg:p-14", DARK)}><h1 className="max-w-3xl font-display text-[clamp(2.8rem,9vw,5.8rem)] leading-[0.93]">{t("title")}</h1><p className="mt-5 max-w-xl text-[18px] leading-relaxed text-white/80">{t("lead")}</p></div><List app={app} /></div>;
+  return <div className="space-y-12 md:space-y-16"><Opening pic="school" wide title={t("title")} lead={t("lead")} /><List app={app} /></div>;
 }
 
 const Lines = ({ list, app, ok }: { list: string[]; app?: boolean; ok?: boolean }) => <ul className="mt-5">{list.map((x) => <li key={x} className={cn("grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 border-t py-4 text-[17.5px] leading-relaxed", L(app))}><span aria-hidden className={ok === false ? "opacity-50" : "text-gold"}>{ok === false ? "–" : "✓"}</span>{x}</li>)}</ul>;

@@ -1,5 +1,8 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/cn";
+import { getSettings } from "@/lib/settings";
+import { getUiMedia } from "@/lib/site-media";
 import { Trail, type Crumb } from "./Trail";
 
 /** Pages above, by name: address and label (Nav.*) in one word. */
@@ -27,19 +30,23 @@ type Glow = { bg?: string; /** One or more CSS gradients behind the text. */ lig
 /**
  * The opening of an inner page without a cover picture. Light: on the page's own colour. Dark (`glow`): the night band
  * of the sky and tarot pages, with its own light. `aside` sits on the right on computers and below on phones.
+ `pic`: a picture of
+ * Admin › Images › Openings on the right of a dark band (phone: above the title). Switch: Features › headPics.
  */
-export function InnerHead({ width = "full", glow, aside, asideWidth = "auto", className, extra, ...head }: { width?: keyof typeof WIDTH; glow?: Glow; aside?: React.ReactNode; asideWidth?: string; className?: string; /** Decoration of the dark band. */ extra?: React.ReactNode } & Omit<Parameters<typeof PageTitle>[0], "tone" | "className">) {
+export async function InnerHead({ width = "full", glow: own, aside, asideWidth = "auto", className, extra, pic, ...head }: { pic?: string; width?: keyof typeof WIDTH; glow?: Glow; aside?: React.ReactNode; asideWidth?: string; className?: string; /** Decoration of the dark band. */ extra?: React.ReactNode } & Omit<Parameters<typeof PageTitle>[0], "tone" | "className">) {
+  const src = pic && !aside && (await getSettings()).features.headPics !== false ? (await getUiMedia())[`open.${pic}`] : undefined;
+  const glow = own ?? (src ? { bg: "#0F0A10", light: "radial-gradient(60% 90% at 70% 0%, rgba(122,30,78,.35), transparent 70%)" } : undefined);
   const box = (
-    <div className={cn("hov-x mx-auto", WIDTH[width], glow ? "relative pt-6 pb-12 md:pt-8 md:pb-16" : "pt-6 pb-10 md:pt-8", !!aside && "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_var(--hov-aside)]", className)} style={aside ? ({ "--hov-aside": asideWidth } as React.CSSProperties) : undefined}>
+    <div className={cn("hov-x mx-auto", WIDTH[width], src ? "relative pb-12 max-md:-mt-8 md:flex md:min-h-[clamp(340px,34vw,470px)] md:flex-col md:justify-center md:pt-8 md:pb-14 [&>div]:md:max-w-[56%]" : glow ? "relative pt-6 pb-12 md:pt-8 md:pb-16" : "pt-6 pb-10 md:pt-8", !!aside && "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_var(--hov-aside)]", className)} style={aside ? ({ "--hov-aside": asideWidth } as React.CSSProperties) : undefined}>
       <PageTitle {...head} tone={glow ? "dark" : "light"} />
       {aside}
     </div>
   );
   if (!glow) return <header>{box}</header>;
   return (
-    <header className="relative overflow-hidden text-[#F3ECE0]" style={{ background: glow.bg ?? "#07060A" }}>
+    <header data-theme={src ? "dark" : undefined} className={cn("relative overflow-hidden text-[#F3ECE0]", src && !own && "mb-8 md:mb-10")} style={{ background: glow.bg ?? "#07060A" }}>
       <div aria-hidden className="absolute inset-0" style={{ background: glow.light, opacity: glow.opacity ?? 0.6 }} />
-      {extra}
+      {src ? <div aria-hidden className="hov-head-pic relative aspect-[8/5] w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[58%]"><Image src={src} alt="" fill priority sizes="(min-width: 768px) 58vw, 100vw" className="hov-desk-zoom object-cover" /></div> : extra}
       {box}
     </header>
   );

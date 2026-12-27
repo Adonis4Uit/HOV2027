@@ -42,9 +42,11 @@ import { getSiteImages, ph } from "@/lib/site-media";
 import { PRODUCT_CREDITS, productImage, unsplashHomeUrl, unsplashProfileUrl } from "@/lib/media";
 import { getSettings, sectionOn } from "@/lib/settings";
 import { ProductReviews } from "@/components/salon/ProductReviews";
+import { BuyBar } from "@/components/shop/BuyBar";
 import { BackLink } from "@/components/ui/BackLink";
 import { RecentlyViewed, TrackView } from "@/components/shop/Recent";
 import { SizeGuide } from "@/components/shop/SizeGuide";
+import { HomeTwin } from "@/components/shop/HomeTwin";
 import { MeasureMatch } from "@/components/lab/LabAccount";
 import { FabricScent } from "@/components/lab/LabSenses";
 import { ShareButton } from "@/components/ui/ShareButton";
@@ -225,7 +227,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
               <p className="hov-rise mt-8 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-[12px] [animation-delay:350ms]"><span aria-hidden>⚡</span> {t("fastShipLong")}</p>
             )}</NotAway>
             {!p.sold && siteSettings.shopEnabled && <AwayNote place="shop" className="mt-6" />}
-            <div className="hov-rise mt-10 flex gap-3 [animation-delay:400ms]">
+            <div id="buy" className="hov-rise mt-10 flex gap-3 [animation-delay:400ms]">
               <div className="flex-1">
                 <AddToBag
                   state={p.sold ? "sold" : p.reserved ? "reserved" : "available"}
@@ -274,6 +276,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                 {lab.scent && <FabricScent fabric={p.fabric} />}
               </div>
             )}
+            {siteSettings.features.homeTwin !== false && !p.sold && <HomeTwin measurements={p.measurements} title={p.title} className="mt-3" />}
             {siteSettings.features.fabric3d !== false && cloth && <FabricPicker fold className="mt-6" list={[cloth]} names={{ [cloth]: tcare(`f.${cloth}.name`) }} labels={{ hint: tf("hint"), touch: tf("touch"), close: tf("close") }} />}
             <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price), pln: p.price, eur: p.priceEur }} />
 
@@ -310,6 +313,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         </div>
       </article>
 
+      {!p.sold && !p.reserved && siteSettings.shopEnabled && <BuyBar item={bagOf(p)} />}
       {marks && <FlawLens flaws={p.flaws!} cover={typeof image === "string" ? image : (image?.src ?? null)} title={p.title} locale={locale} />}
 
       {siteSettings.features.goldThread !== false && siteSettings.features.pieceStory !== false && (p.story?.timeline ?? []).filter((x) => x.text?.trim()).length > 1 && <section className="mx-auto max-w-[1440px] hov-x pt-20 md:pt-28"><GoldThread stops={p.story!.timeline!} /></section>}

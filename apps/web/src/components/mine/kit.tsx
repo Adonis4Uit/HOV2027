@@ -16,7 +16,7 @@ export { H2 } from "@/components/cycles/look";
 export type Laid = { n: number; rev?: boolean };
 
 /** What must stay in sight when the picture is cut to a band (phone). */
-const SEEN: Record<string, string> = { images: "50% 52%", buy: "45% 30%", season: "50% 48%", travel: "40% 72%", day: "60% 52%", year: "50% 40%", change: "60% 30%", family: "50% 42%", home: "60% 48%" };
+export const SEEN: Record<string, string> = { images: "50% 52%", buy: "45% 30%", season: "50% 48%", travel: "40% 72%", day: "60% 52%", year: "50% 40%", change: "60% 30%", family: "50% 42%", home: "60% 48%" };
 
 /**
  * The dark opening of a page. `pic` = a picture of Admin › Images › Openings: on the phone a band on top that melts into the colour, from laptops on

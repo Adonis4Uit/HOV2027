@@ -38,7 +38,7 @@ type Names = Record<Sign, string>;
 export function FindPair({ signs, titles, app }: { signs: Names; titles: Record<string, string>; app?: boolean }) {
   const t = useTranslations("SunRising"), b = useBorn(), sky = useSky(b.born), a = sky?.rising;
   return (
-    <Night b={b} title={t("title")} lead={t("lead")} button={t("go")}>
+    <Night pic="rising" b={b} title={t("title")} lead={t("lead")} button={t("go")}>
       {!sky ? undefined : a ? (
         <div className="mt-4">
           <p className="flex items-center gap-4 text-[#E8CB8F]"><SignGlyph sign={sky.sun.sign} variant="line" className="h-10 w-10" /><span aria-hidden className="text-2xl opacity-60">×</span><SignGlyph sign={a.sign} variant="line" className="h-10 w-10" /></p>

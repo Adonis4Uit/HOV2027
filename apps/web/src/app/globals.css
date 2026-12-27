@@ -381,8 +381,12 @@ html[data-hfade-off] [data-hscroll] { -webkit-mask-image: none !important; mask-
 @keyframes hov-sheet-up { from { transform: translateY(100%); } }
 /* Floating dock: above the phone bottom bar when there is one. */
 .hov-dock { bottom: calc(1.25rem + env(safe-area-inset-bottom)); }
+.hov-buybar { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+html[data-bottombar] .hov-buybar { bottom: calc(4.6rem + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) { html[data-bottombar] .hov-buybar, .hov-buybar { bottom: 1.5rem; } }
 html[data-bottombar] .hov-dock { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 @media (min-width: 768px) { html[data-bottombar] .hov-dock { bottom: 1.5rem; } .hov-dock { bottom: 1.5rem; } }
+@media (max-width: 767.9px) { .hov-dock { transition: translate .45s var(--hov-ease); } html[data-buybar] :is(.hov-dock, .hov-ck-tab) { translate: 0 -5.2rem; } }
 /* Room for the phone bottom bar (BottomBar sets data-bottombar on <html>). */
 @media (max-width: 767px) {
   html[data-bottombar] body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
@@ -1118,6 +1122,8 @@ html[data-hov-sess] .hov-gate-wait { visibility: hidden; }
 /* A page was chosen or Escape pressed: the panel closes even with the mouse still on it (components/layout/MenuPanels.tsx). */
 .hov-hd-sub[data-shut] > :is(.hov-hd-mega, .hov-hd-drop) { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
 /* The picture of an opening melts into the colour behind it: below on the phone, on the left from laptops on (components/mine/kit.tsx). */
+.hov-head-pic { -webkit-mask-image: linear-gradient(#000 52%, transparent); mask-image: linear-gradient(#000 52%, transparent); }
+@media (min-width: 768px) { .hov-head-pic { -webkit-mask-image: linear-gradient(90deg, transparent, #000 46%); mask-image: linear-gradient(90deg, transparent, #000 46%); } }
 .hov-open-pic { -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 @media (min-width: 1024px) { .hov-open-pic { --m: linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 82%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); -webkit-mask-composite: source-in; mask-composite: intersect; } }
 .hov-hd-sub[data-shut] > .hov-hd-link svg { rotate: 0deg !important; }

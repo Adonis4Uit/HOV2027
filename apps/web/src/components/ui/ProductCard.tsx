@@ -8,6 +8,7 @@ import type { Product } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 import { productImage } from "@/lib/media";
 import { TrialPhoto, TrialTitle } from "@/components/shop/PieceTrial";
+import { QuickLook } from "@/components/shop/QuickLook";
 import { Placeholder } from "./Placeholder";
 
 export type ProductCardLabels = {
@@ -49,7 +50,8 @@ export function ProductCard({
   const sign = forSign && p.venus.includes(forSign) ? forSign : p.venus[0]!;
   const off = p.onSale && p.was ? Math.round((1 - p.price / p.was) * 100) : 0;
   return (
-    <Link href={`/shop/${p.slug}`} className={cn("group block", className)} data-cursor="view">
+    <div className={cn("group/q relative", className)}>
+    <Link href={`/shop/${p.slug}`} className="group block" data-cursor="view">
       <div className={cn("@container relative overflow-hidden", mine && "ring-1 ring-gold/70 ring-offset-2 ring-offset-bg")} data-reveal="curtain">
         {mine && (
           <span className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] flex items-center justify-center gap-1.5 bg-gradient-to-t from-black/70 to-transparent pt-8 pb-2.5 text-[11px] tracking-[0.13em] text-[#F3E3BC] uppercase transition-opacity duration-500 group-hover:opacity-0">
@@ -122,5 +124,7 @@ export function ProductCard({
         </p>
       </div>
     </Link>
+    <QuickLook p={p} />
+    </div>
   );
 }

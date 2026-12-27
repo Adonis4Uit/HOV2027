@@ -51,8 +51,8 @@ export default async function ExtraPage({ params }: { params: Promise<{ locale: 
       <Trail to={[{ href: "/", label: tn("home") }]} label={tn("back")} className="mb-5" />
       <header className="relative overflow-hidden rounded-[28px] bg-[#170b16] px-7 py-14 text-[#F3ECE0] sm:px-14 sm:py-20">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_10%,#5b1f47_0%,transparent_55%),radial-gradient(90%_80%_at_5%_100%,#6E1F2B_0%,transparent_60%)]" />
-        <div aria-hidden className="absolute -right-6 -bottom-24 font-display text-[22rem] leading-none text-[#C6A15B]/10 select-none">+</div>
-        <div className="relative max-w-2xl">
+        {s.features.headPics !== false && ui["open.extra"] ? <div aria-hidden className="hov-head-pic absolute inset-0 opacity-45 [mask-image:none] sm:left-auto sm:w-[58%] sm:opacity-100 sm:[mask-image:linear-gradient(90deg,transparent,#000_46%)]"><Image src={ui["open.extra"]} alt="" fill priority sizes="(min-width: 640px) 58vw, 100vw" className="hov-desk-zoom object-cover object-[80%_50%]" /></div> : <div aria-hidden className="absolute -right-6 -bottom-24 font-display text-[22rem] leading-none text-[#C6A15B]/10 select-none">+</div>}
+        <div className="relative max-w-2xl md:max-w-[54%]">
           <p className="text-[11px] tracking-[0.27em] text-[#C6A15B] uppercase">{t("kicker")}</p>
           <h1 className="mt-4 font-display hov-h1">{t("title")}</h1>
           <p className="mt-5 text-[15px] leading-relaxed text-[#F3ECE0]/75">{t("lead")}</p>

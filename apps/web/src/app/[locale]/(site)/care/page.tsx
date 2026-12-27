@@ -38,7 +38,7 @@ export default async function CarePage({ params }: { params: Promise<{ locale: s
   return (
     <>
     <div>
-      <ExtrasHead up={["shop"]} icon="atelier" kicker={t("kicker")} title={t("pageTitle")} lead={t("lead")}>
+      <ExtrasHead pic="care" up={["shop"]} icon="atelier" kicker={t("kicker")} title={t("pageTitle")} lead={t("lead")}>
         <CareToggle />
       </ExtrasHead>
       <section className="mx-auto max-w-[1200px] hov-x">

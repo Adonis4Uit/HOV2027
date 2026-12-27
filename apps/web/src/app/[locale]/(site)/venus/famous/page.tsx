@@ -24,7 +24,7 @@ export default async function FamousPage({ params, searchParams }: { params: Pro
   const [t, { signs, signsIn }] = await Promise.all([getTranslations("Famous"), signNames()]);
   return (
     <>
-      <InnerHead up={["venus"]} title={t("title")} lead={t("lead")} width="mid" />
+      <InnerHead pic="famous" up={["venus"]} title={t("title")} lead={t("lead")} width="mid" />
       <div className="mx-auto max-w-[1200px] hov-x pt-8"><FamousVenus signs={signs} signsIn={signsIn} start={oneSign(q.sign)} /></div>
       <NextPages page="icons" here="/venus/famous" />
     </>

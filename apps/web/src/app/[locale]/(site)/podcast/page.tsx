@@ -24,7 +24,7 @@ export default async function PodcastPage({ params }: { params: Promise<{ locale
   const eps = p.episodes.filter((e) => e.published);
   return (
     <div>
-      <InnerHead
+      <InnerHead pic="podcast"
         width="mid"
         up={["journal"]}
         kicker={<><span aria-hidden className="flex h-3 items-end gap-0.5">{[6, 10, 4, 12, 8].map((h, i) => <span key={i} className="w-0.5 animate-pulse bg-[#C6A15B]" style={{ height: h, animationDelay: `${i * 120}ms` }} />)}</span> House of Venus</>}

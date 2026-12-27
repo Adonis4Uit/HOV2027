@@ -28,7 +28,7 @@ const ELS: Element[] = ["fire", "earth", "air", "water"];
 const EL_COLOUR: Record<Element, string> = { fire: "#C9562B", earth: "#7A8B4F", air: "#9FB0BF", water: "#6FA3B5" };
 
 /** Two charts, or a group of up to six: every planet against every planet, by area of life, and how to dress together. */
-export function Together({ signs, signsIn, links }: { signs: Record<Sign, string>; signsIn: Record<Sign, string>; links: { dateNight: boolean; matrix: boolean } }) {
+export function Together({ signs, signsIn, links, app }: { app?: boolean; signs: Record<Sign, string>; signsIn: Record<Sign, string>; links: { dateNight: boolean; matrix: boolean } }) {
   const t = useTranslations("Together");
   const ts2 = useTranslations("Scenes2.room");
   const room = useFeature("mirrorRoom");
@@ -138,12 +138,12 @@ export function Together({ signs, signsIn, links }: { signs: Record<Sign, string
           {young && <p className="mb-6 rounded-2xl border border-hairline px-5 py-4 text-[14px] text-muted">{t("minor")}</p>}
           {done.length > 2 && <Group done={done} pairs={pairs} cur={cur} onPick={(i, j) => setPick([i, j])} t={t} te={te} />}
           {room && <MirrorRoom key={`${cur.i}-${cur.j}`} a={{ name: done[cur.i]!.name, colours: PALETTES[done[cur.i]!.chart.venus!.sign] }} b={{ name: done[cur.j]!.name, colours: PALETTES[done[cur.j]!.chart.venus!.sign] }} score={cur.r.score} label={ts2("label", { n: cur.r.score })} />}
-          <Pair key={`${cur.i}-${cur.j}-${eff}`} a={done[cur.i]!} b={done[cur.j]!} r={cur.r} kind={eff} signs={signs} t={t} />
+          <Pair key={`${cur.i}-${cur.j}-${eff}`} a={done[cur.i]!} b={done[cur.j]!} r={cur.r} kind={eff} signs={signs} t={t} app={app} />
           {/* The week for two (idea 21): only for a couple or two friends, never with a minor. */}
           {!young && (eff === "couple" || eff === "friends") && done[cur.i]!.chart.venus && done[cur.j]!.chart.venus && <CoupleWeek a={{ name: done[cur.i]!.name, venus: done[cur.i]!.chart.venus!.sign }} b={{ name: done[cur.j]!.name, venus: done[cur.j]!.chart.venus!.sign }} signsIn={signsIn} />}
           <div className="mt-10 flex flex-wrap gap-3">
             {eff === "couple" && links.dateNight && <Link href="/date-night" className="inline-flex min-h-11 items-center rounded-full border border-hairline px-5 text-[13px] hover:border-gold">{t("dateNight")} →</Link>}
-            {links.matrix && <Link href="/matrix#pair" className="inline-flex min-h-11 items-center rounded-full border border-hairline px-5 text-[13px] hover:border-gold">{t("matrix")} →</Link>}
+            {links.matrix && <Link href={app ? "/hovapp/my-matrix" : "/matrix#pair"} className="inline-flex min-h-11 items-center rounded-full border border-hairline px-5 text-[13px] hover:border-gold">{t("matrix")} →</Link>}
           </div>
           <p className="mt-8 text-[13px] text-muted">{t("note")}</p>
         </div>
@@ -154,7 +154,7 @@ export function Together({ signs, signsIn, links }: { signs: Record<Sign, string
 
 type TT = ReturnType<typeof useTranslations<"Together">>;
 
-function Pair({ a, b, r, kind, signs, t }: { a: Done; b: Done; r: ReturnType<typeof compare>; kind: Kind; signs: Record<Sign, string>; t: TT }) {
+function Pair({ a, b, r, kind, signs, t, app }: { app?: boolean; a: Done; b: Done; r: ReturnType<typeof compare>; kind: Kind; signs: Record<Sign, string>; t: TT }) {
   const va = a.chart.venus!.sign, vb = b.chart.venus!.sign;
   const mix = bridgeColour(va, vb);
   const verdict = r.score >= 82 ? "high" : r.score >= 68 ? "mid" : "low";
@@ -199,18 +199,18 @@ function Pair({ a, b, r, kind, signs, t }: { a: Done; b: Done; r: ReturnType<typ
         <h3 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] leading-tight">{t("wear")}</h3>
         <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">{t("wearText")}</p>
         <div className="mt-6 grid gap-6 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
-          <Swatches name={a.name} sign={va} label={t("venusIn", { sign: signs[va] })} />
+          <Swatches name={a.name} sign={va} app={app} label={t("venusIn", { sign: signs[va] })} />
           <div className="flex items-center gap-3 sm:flex-col sm:text-center"><span className="h-16 w-16 rounded-full ring-2 ring-gold ring-offset-4 ring-offset-bg" style={{ background: mix }} /><span className="text-[13px] text-muted">{t("bridge")}</span></div>
-          <Swatches name={b.name} sign={vb} label={t("venusIn", { sign: signs[vb] })} />
+          <Swatches name={b.name} sign={vb} app={app} label={t("venusIn", { sign: signs[vb] })} />
         </div>
       </div>
     </div>
   );
 }
 
-function Swatches({ name, sign, label }: { name: string; sign: Sign; label: string }) {
+function Swatches({ name, sign, label, app }: { name: string; sign: Sign; label: string; app?: boolean }) {
   return (
-    <Link href={`/venus/${sign}`} className="group block">
+    <Link href={`${app ? "/hovapp" : ""}/venus/${sign}`} className="group block">
       <span className="block font-display text-lg">{name}</span>
       <span className="mt-1 flex items-center gap-2 text-[13px] text-muted group-hover:text-gold"><Icon name={ZODIAC_ICONS[sign]} className="h-4 w-4 text-gold" /> {label}</span>
       <span className="mt-3 flex h-12 overflow-hidden rounded-xl">{PALETTES[sign].map((c) => <span key={c} className="flex-1" style={{ background: c }} />)}</span>

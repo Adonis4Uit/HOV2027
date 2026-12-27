@@ -47,7 +47,7 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
   const items = ["arcana", "minor", ...(rooms.length ? ["spreads"] : []), "together", ...(on("tarotSituations") ? ["situations"] : []), "symbols", ...(on("tarotSchools") ? ["schools"] : []), "history", "asking", ...(on("learnCard") ? ["learn"] : []), ...(on("cardDome") ? ["dome"] : []), ...(on("cardPuzzle") ? ["puzzle"] : []), ...(compare ? ["compare"] : []), "words"], box = "mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28";
   return (
     <>
-      <InnerHead up={["tarot"]} title={t("lib.title")} lead={t("lib.lead")} glow={{ light: "radial-gradient(50% 60% at 82% 20%, rgba(201,164,106,.28), transparent 70%)" }} />
+      <InnerHead pic="library" up={["tarot"]} title={t("lib.title")} lead={t("lib.lead")} glow={{ light: "radial-gradient(50% 60% at 82% 20%, rgba(201,164,106,.28), transparent 70%)" }} />
       <OracleNav current="/tarot/library" />
       <SignChapterNav items={items.map((id) => ({ id, label: tn(id as "daily") }))} />
       <section id="arcana" className={box}><h2 className={H2}>{t("lib.arcana")}</h2><p className={LEAD}>{t("lib.arcanaText")}</p><ArcanaGallery classic /></section>

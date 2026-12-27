@@ -87,7 +87,7 @@ export const AREAS: Area[] = [
       p("/matrix/energy", l("22 energie", "The 22 energies", "Le 22 energie"), "Energy"), p("/numbers", l("Znaczenie dowolnej liczby", "Meaning of any number", "Significato di qualsiasi numero"), "NumberSearch"), p("/calculators", l("Wszystkie kalkulatory", "All the calculators", "Tutti i calcolatori"), "Calculators"),
       p("/hovapp/oracle", l("HOV APP › Wyrocznia", "HOV APP › Oracle", "HOV APP › Oracolo"), "HovApp Angel", true), p("/hovapp/play", l("HOV APP › Pokój gier", "HOV APP › The playroom", "HOV APP › La stanza dei giochi"), "PlayRoom", true),
     ],
-    tools: [STUDIO, LIBRARY, LIVE, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
+    tools: [STUDIO, LIBRARY, REPORTS, RULES, READINGS, PRICES, VIDEO, SEO, MENU, APP],
   },
   {
     id: "tarot", icon: "tarot", name: l("Tarot", "Tarot", "Tarocchi"), words: "tarot tarocchi carte karty cards decks mazzi talie oracle oracolo wyrocznia arcana arcani arkana",

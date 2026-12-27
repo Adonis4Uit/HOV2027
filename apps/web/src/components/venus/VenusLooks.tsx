@@ -1,3 +1,4 @@
+import { Opening } from "@/components/mine/kit";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { getTranslations } from "next-intl/server";
 import { Icon, type IconName } from "@/components/icons/Icon";
@@ -30,7 +31,7 @@ export async function LooksIndex({ locale, app }: { locale: string; app?: boolea
   const [t, { signs, signsIn }, d, tst] = await Promise.all([getTranslations("VenusLooks"), signNames(), sheetData(locale), getTranslations("Style")]), base = app ? "/hovapp/venus" : "/venus";
   return (
     <div className="space-y-16 md:space-y-24">
-      <div className={cn("rounded-[26px] p-6 sm:p-10 lg:p-14", DARK)}><h1 className="max-w-3xl font-display text-[clamp(2.7rem,8.5vw,5.4rem)] leading-[0.93]">{t("title")}</h1><p className="mt-5 max-w-xl text-[17.5px] leading-relaxed text-white/80">{t("lead")}</p><MyLooks label={t.raw("mine") as string} names={signsIn} base={base} /></div>
+      <Opening pic="looks" wide title={t("title")} lead={t("lead")}><MyLooks label={t.raw("mine") as string} names={signsIn} base={base} /></Opening>
       <section><h2 className={H2}>{t("pick")}</h2><ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">{SIGNS.map((s) => <li key={s}><Link href={`${base}/${s}/looks`} className="group block"><span className="block overflow-hidden rounded-[20px] bg-current/[0.05]">{/* eslint-disable-next-line @next/next/no-img-element */}<img {...lightImg(d.pics[s].look, 390)} alt="" loading="lazy" className="aspect-[3/4] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" /></span><span className="mt-3 flex items-center gap-2.5 font-display text-[clamp(1.35rem,4vw,1.7rem)] leading-tight"><SignGlyph sign={s} variant="line" className="h-5 w-5 shrink-0 text-gold" />{signs[s]}</span><span className="mt-1 block text-[15px] opacity-75">{tst(`${s}.archetype`)}</span></Link></li>)}</ul></section>
       <section id="aesthetics" className="scroll-mt-32"><h2 className={H2}>{t("aesT")}</h2><p className="mt-4 max-w-2xl text-[17px] leading-relaxed opacity-80">{t("aesX")}</p><Aesthetics keys={Object.keys(AESTHETICS)} app={app} all /></section>
     </div>

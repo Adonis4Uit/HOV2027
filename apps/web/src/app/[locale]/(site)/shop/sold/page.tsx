@@ -29,7 +29,7 @@ export default async function SoldPage({ params }: { params: Promise<{ locale: s
   const sold = await soldProducts(locale);
   return (
     <>
-      <InnerHead up={["shop"]} kicker={t("kicker")} title={t("soldArchive")} lead={t("soldLead")} />
+      <InnerHead pic="sold" up={["shop"]} kicker={t("kicker")} title={t("soldArchive")} lead={t("soldLead")} />
       <section className="hov-x mx-auto max-w-[1440px]">
       {!sold.length && <EmptyBox icon="shop" title={t("soldEmpty")} href="/shop" cta={tn("shop")} />}
       <div className="grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4">

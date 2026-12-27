@@ -25,7 +25,7 @@ export default async function TogetherPage({ params }: { params: Promise<{ local
   const [t, { signs, signsIn }] = await Promise.all([getTranslations("Together"), signNames()]);
   return (
     <>
-      <InnerHead width="mid" up={["astrology"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
+      <InnerHead pic="together" width="mid" up={["astrology"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
       <div className="hov-x mx-auto max-w-[1200px]">
         <Together signs={signs} signsIn={signsIn} links={{ dateNight: !!s.lab.datenight, matrix: s.sections.matrix !== false }} />
       </div>

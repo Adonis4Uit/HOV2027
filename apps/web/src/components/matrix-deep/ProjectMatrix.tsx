@@ -32,7 +32,7 @@ export function ProjectMatrix({ app }: { app?: boolean }) {
   };
   return (
     <div className="space-y-14 md:space-y-20">
-      <Opening title={t("title")} lead={t("lead")} glow="#4a2a1a" art={m ? <div className="mx-auto w-[58%] max-w-[260px] lg:w-full"><MiniCard c={{ n: m.E }} sizes="260px" /></div> : undefined}>
+      <Opening pic={m ? undefined : "project"} title={t("title")} lead={t("lead")} glow="#4a2a1a" art={m ? <div className="mx-auto w-[58%] max-w-[260px] lg:w-full"><MiniCard c={{ n: m.E }} sizes="260px" /></div> : undefined}>
         <form onSubmit={go} className="mt-8 grid max-w-2xl gap-5 sm:grid-cols-2">
           <label className="block text-[15px] text-white/75">{t("name")}<input maxLength={60} value={f.name} placeholder={t("ph")} onChange={(e) => setF({ ...f, name: e.target.value })} className={INPUT} /></label>
           <label className="block text-[15px] text-white/75">{t("date")}<input type="date" required min="1800-01-01" value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} className={INPUT} /></label>

@@ -875,7 +875,9 @@
     "reserved": "Reserved",
     "sold": "Sold",
     "shopClosed": "The boutique is closed for now",
-    "hurry": "{n, plural, one {# person is} other {# people are}} looking at this piece now: it is the only one."
+    "hurry": "{n, plural, one {# person is} other {# people are}} looking at this piece now: it is the only one.",
+    "barAdd": "Add to bag",
+    "barIn": "See the bag"
   },
   "Auth": {
     "email": "Email",
@@ -7151,6 +7153,18 @@
         "foundAll": {
           "t": "Everything I found out",
           "s": "Readings, notes and numbers in one place."
+        },
+        "together": {
+          "t": "Two charts together",
+          "s": "A couple, friends, family: planet by planet"
+        },
+        "famous": {
+          "t": "The Venus of famous people",
+          "s": "Search by name or by sign"
+        },
+        "twoMinutes": {
+          "t": "Venus in two minutes",
+          "s": "For who starts from zero"
         }
       }
     },
@@ -25874,5 +25888,59 @@
     "retry": "Try again",
     "part": "You see only what is on this device.",
     "begin": "Lay out the first cards"
+  },
+  "QuickLook": {
+    "open": "Quick look",
+    "close": "Close",
+    "photo": "Photo",
+    "size": "Size",
+    "all": "The whole page of this piece",
+    "prev": "Previous piece",
+    "next": "Next piece"
+  },
+  "HomeTwin": {
+    "title": "Like a piece you already own",
+    "lead": "Take a garment that fits you well from your wardrobe: beside this one, the size is clear at once.",
+    "which": "Your pieces",
+    "start": "Compare with a piece of mine",
+    "mine": "My piece",
+    "drawing": "Outline of “{piece}” and, dashed, outline of “{mine}”",
+    "this": "This one",
+    "yours": "Yours",
+    "flat": "Centimetres, with the garment lying flat.",
+    "edit": "Correct",
+    "remove": "Remove",
+    "other": "Another piece",
+    "name": "What do you call it?",
+    "nameHint": "Blue dress",
+    "how": "Lay the garment flat, fasten it and measure without pulling. Even one measure is enough.",
+    "compare": "Compare",
+    "cancel": "Cancel",
+    "bad": "Write at least one measure in centimetres.",
+    "private": "The measures stay on this device.",
+    "lenSame": "Same length.",
+    "lenMore": "{n} cm longer.",
+    "lenLess": "{n} cm shorter.",
+    "word": {
+      "small": "Narrower than yours.",
+      "same": "As wide as yours.",
+      "big": "Roomier than yours."
+    },
+    "k": {
+      "shoulders": "Shoulders",
+      "bust": "Chest",
+      "waist": "Waist",
+      "hips": "Hips",
+      "length": "Length",
+      "sleeve": "Sleeve"
+    },
+    "h": {
+      "shoulders": "From one shoulder seam to the other",
+      "bust": "From armpit to armpit",
+      "waist": "At the narrowest point",
+      "hips": "At the widest point",
+      "length": "From the shoulder to the hem",
+      "sleeve": "From the shoulder to the wrist"
+    }
   }
 }

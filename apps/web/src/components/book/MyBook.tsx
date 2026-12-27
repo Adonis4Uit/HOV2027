@@ -74,7 +74,7 @@ export function MyBook({ app, payment = { iban: "", holder: "", blik_phone: "", 
   const tick = (k: string, label: string) => { const yes = !off.has(k); return <label key={k} className={cn("flex min-h-13 cursor-pointer items-center gap-3 rounded-2xl border px-5 py-2 text-[16.5px] leading-snug transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold", yes ? "border-gold bg-gold/12" : cn(line, "opacity-75"))}><input type="checkbox" checked={yes} onChange={() => flip(k)} className="h-5 w-5 shrink-0 accent-[#C9A46A]" />{label}</label>; };
   return (
     <div className="space-y-14 md:space-y-20">
-      <Opening title={t("title")} lead={t("lead")} glow="#4A1428">
+      <Opening pic="book" title={t("title")} lead={t("lead")} glow="#4A1428">
         <div role="group" aria-label={t("who")} className="mt-8 flex flex-wrap gap-2.5">{(["me", "gift"] as const).map((x) => <button key={x} type="button" aria-pressed={who === x} onClick={() => setWho(x)} className={cn("min-h-12 rounded-full border px-6 text-[16px] transition-colors", who === x ? "border-[#C9A46A] bg-[#C9A46A] text-[#1A0A14]" : "border-white/25 hover:border-[#C9A46A]")}>{t(x === "me" ? "forMe" : "forGift")}</button>)}</div>
         <BornForm b={b} button={t(born ? "update" : "next")} extra={<div><label htmlFor={`${id}n`} className="block text-[15px] text-white/75">{t(who === "me" ? "name" : "nameGift")}</label><input id={`${id}n`} maxLength={70} autoComplete={who === "me" ? "name" : "off"} value={names[who]} onChange={(e) => setNames({ ...names, [who]: e.target.value })} className={INPUT} /></div>} />
       </Opening>

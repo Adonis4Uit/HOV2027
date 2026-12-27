@@ -875,7 +875,9 @@
     "reserved": "Riservato",
     "sold": "Venduto",
     "shopClosed": "La boutique è chiusa per ora",
-    "hurry": "{n, plural, one {# persona sta} other {# persone stanno}} guardando questo pezzo ora: è l’unico."
+    "hurry": "{n, plural, one {# persona sta} other {# persone stanno}} guardando questo pezzo ora: è l’unico.",
+    "barAdd": "In borsa",
+    "barIn": "Vedi la borsa"
   },
   "Auth": {
     "email": "Email",
@@ -7151,6 +7153,18 @@
         "foundAll": {
           "t": "Tutto quello che ho scoperto",
           "s": "Letture, note e numeri in un posto solo."
+        },
+        "together": {
+          "t": "Due temi insieme",
+          "s": "Coppia, amicizia, famiglia: pianeta per pianeta"
+        },
+        "famous": {
+          "t": "La Venere delle persone famose",
+          "s": "Cerca per nome o per segno"
+        },
+        "twoMinutes": {
+          "t": "Venere in due minuti",
+          "s": "Per chi parte da zero"
         }
       }
     },
@@ -25874,5 +25888,59 @@
     "retry": "Riprova",
     "part": "Vedi solo quello che è rimasto su questo dispositivo.",
     "begin": "Stendi le prime carte"
+  },
+  "QuickLook": {
+    "open": "Occhiata veloce",
+    "close": "Chiudi",
+    "photo": "Foto",
+    "size": "Taglia",
+    "all": "Tutta la pagina del capo",
+    "prev": "Capo precedente",
+    "next": "Capo successivo"
+  },
+  "HomeTwin": {
+    "title": "Come un capo che hai già",
+    "lead": "Prendi dall'armadio un capo che ti sta bene: messo accanto a questo, la taglia si vede subito.",
+    "which": "I tuoi capi",
+    "start": "Confronta con un mio capo",
+    "mine": "Il mio capo",
+    "drawing": "Sagoma di «{piece}» e, tratteggiata, sagoma di «{mine}»",
+    "this": "Questo",
+    "yours": "Il tuo",
+    "flat": "Centimetri, con il capo disteso sul tavolo.",
+    "edit": "Correggi",
+    "remove": "Togli",
+    "other": "Un altro capo",
+    "name": "Come lo chiami?",
+    "nameHint": "Vestito blu",
+    "how": "Distendi il capo sul tavolo, allaccialo e misura senza tirare. Basta anche una sola misura.",
+    "compare": "Confronta",
+    "cancel": "Annulla",
+    "bad": "Scrivi almeno una misura in centimetri.",
+    "private": "Le misure restano su questo dispositivo.",
+    "lenSame": "Stessa lunghezza.",
+    "lenMore": "{n} cm più lungo.",
+    "lenLess": "{n} cm più corto.",
+    "word": {
+      "small": "Più stretto del tuo.",
+      "same": "Largo come il tuo.",
+      "big": "Più ampio del tuo."
+    },
+    "k": {
+      "shoulders": "Spalle",
+      "bust": "Petto",
+      "waist": "Vita",
+      "hips": "Fianchi",
+      "length": "Lunghezza",
+      "sleeve": "Manica"
+    },
+    "h": {
+      "shoulders": "Da una cucitura della spalla all'altra",
+      "bust": "Da ascella ad ascella",
+      "waist": "Nel punto più stretto",
+      "hips": "Nel punto più largo",
+      "length": "Dalla spalla all'orlo",
+      "sleeve": "Dalla spalla al polso"
+    }
   }
 }

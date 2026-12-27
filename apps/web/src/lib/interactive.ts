@@ -146,7 +146,10 @@ aroundNumbers|tool|type|numbers|numerology#around app-oracle#around
 goodDates|tool|choose|numbers|numerology#dates app-oracle#dates
 coupleNumbers|tool|type|numbers|numerology#couple
 shopWindow|3d|auto drag|shop|shop
+homeTwin|tool|type|shop|piece
 wishBalance|3d|tap|shop|piece
+quickLook|tool|tap|shop|shop
+buyBar|tool|tap|shop|piece
 pricePerWear|tool|drag|shop|piece
 sentenceSearch|tool|type|shop|shop
 goldThread|3d!|scroll|shop|piece

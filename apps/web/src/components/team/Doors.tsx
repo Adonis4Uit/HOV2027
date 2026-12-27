@@ -39,9 +39,9 @@ export function DoorTiles({ title, accent, onNavigate }: { title: string; accent
   return <div className="px-1 pb-4"><p className="px-2 pb-2 text-[14px]" style={{ color: accent }}>{title}</p><ul className="grid gap-1.5">{list.map((d) => <li key={d.key}><Link href={d.href} onClick={onNavigate} title={d.name} className="flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-[14px] leading-tight text-[#FBF3E8] ring-1 ring-white/20 hover:brightness-125" style={{ background: d.color }}><Icon name={d.icon} className="h-4 w-4 shrink-0 text-[#E8C27A]" /><span className="min-w-0 flex-1">{SHORT[d.key]?.[L] ?? d.name}</span><Icon name="arrow" className="h-3.5 w-3.5 shrink-0" /></Link></li>)}</ul></div>;
 }
 /** The big doors of the first page of the account: the cover of each panel (Admin, Images, Covers of the panels) over its colour. */
-export function DoorCards({ className }: { className?: string }) {
-  const { doors, title } = useDoors(); if (!doors.length) return null;
-  return <section aria-label={title} className={className}><h2 className="font-display text-3xl leading-tight">{title}</h2><ul className={cn("mt-4 grid gap-3", doors.length > 1 && "sm:grid-cols-2", doors.length > 2 && "xl:grid-cols-3")}>{doors.map((d, i) => <DoorCard key={d.key} d={d} i={i} />)}</ul></section>;
+export function DoorCards({ className, app }: { className?: string; /** In HOV APP: one column, without the administration (the app has its own). */ app?: boolean }) {
+  const { doors: all, title } = useDoors(), doors = app ? all.filter((d) => d.key !== "admin") : all; if (!doors.length) return null;
+  return <section aria-label={title} className={className}><h2 className="font-display text-3xl leading-tight">{title}</h2><ul className={cn("mt-4 grid gap-3", !app && doors.length > 1 && "sm:grid-cols-2", !app && doors.length > 2 && "xl:grid-cols-3")}>{doors.map((d, i) => <DoorCard key={d.key} d={d} i={i} />)}</ul></section>;
 }
 function DoorCard({ d, i }: { d: Door; i: number }) {
   const pic = useUiMedia(`desk.${d.key}`);

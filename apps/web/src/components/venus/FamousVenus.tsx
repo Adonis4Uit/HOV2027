@@ -14,7 +14,7 @@ type Row = Omit<Famous, "cat"> & { cat?: Famous["cat"]; note?: string };
 const CATS = ["f", "m", "s", "a"] as const;
 
 /** Famous people by name or by Venus sign; names we don't have are looked up on Wikidata, by our server, only when asked. */
-export function FamousVenus({ signs, signsIn, start }: { signs: Record<string, string>; signsIn: Record<string, string>; start?: Sign }) {
+export function FamousVenus({ signs, signsIn, start, app }: { app?: boolean; signs: Record<string, string>; signsIn: Record<string, string>; start?: Sign }) {
   const t = useTranslations("Famous"), locale = useLocale(), fmt = useFormatter();
   const { chart } = useMyChart();
   const [q, setQ] = useState(""), [sign, setSign] = useState<Sign | "">(start ?? ""), [cat, setCat] = useState<Famous["cat"] | "">(""), [n, setN] = useState(24);
@@ -28,7 +28,7 @@ export function FamousVenus({ signs, signsIn, start }: { signs: Record<string, s
     const p = PALETTES[x.venus];
     return (
       <li key={x.name + x.date} className="min-w-0">
-        <Link href={{ pathname: "/venus/style", query: { sign: x.venus } }} className="group flex h-full min-w-0 items-stretch overflow-hidden rounded-2xl border border-hairline bg-surface transition-colors hover:border-gold">
+        <Link href={app ? `/hovapp/venus/${x.venus}` : { pathname: "/venus/style", query: { sign: x.venus } }} className="group flex h-full min-w-0 items-stretch overflow-hidden rounded-2xl border border-hairline bg-surface transition-colors hover:border-gold">
           <span aria-hidden className="grid w-14 shrink-0 place-items-center" style={{ background: `linear-gradient(160deg, ${p[0]}, ${p[1]})` }}><SignGlyph sign={x.venus} className="h-7 w-7 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,.6)]" /></span>
           <span className="min-w-0 flex-1 p-4">
             <span className="block font-display text-xl leading-tight">{x.name}</span>

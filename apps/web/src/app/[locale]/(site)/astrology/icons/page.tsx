@@ -31,7 +31,7 @@ export default async function IconsPage({ params }: { params: Promise<{ locale: 
   const list = styleIcons(t.raw("list"));
   return (
     <div>
-      <InnerHead up={["astrology"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} glow={{ bg: "#0F0C16", light: "radial-gradient(50% 60% at 80% 30%, rgba(198,161,91,.22), transparent 70%)" }} />
+      <InnerHead pic="icons" up={["astrology"]} kicker={t("kicker")} title={t("title")} lead={t("lead")} glow={{ bg: "#0F0C16", light: "radial-gradient(50% 60% at 80% 30%, rgba(198,161,91,.22), transparent 70%)" }} />
       {settings.features.iconGallery !== false && (
         <div className="mx-auto mt-10 max-w-[1440px] hov-x">
           <IconGallery
