@@ -88,6 +88,7 @@ const PATHS = {
   arrow: <path d="M4 12h16M14 6l6 6-6 6" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  expand: <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />,
   star: <path d="M12 3.5 14 10l6.5 2-6.5 2-2 6.5-2-6.5L3.5 12 10 10Z" />,
   translate: (
     <path d="M3 5.5h10M8 3.5v2c0 4.8-2.300 7.7-5 9.5M5.200 9c1 2.600 3.400 4.600 6.300 5.600M11.5 20.5 16.200 10l4.8 10.5M13.200 17h6" />

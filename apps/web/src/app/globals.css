@@ -1342,6 +1342,21 @@ html[data-knows] [data-sign-wait] > * { visibility: hidden; }
 /* N94: the card that is being explained at the live table comes forward. */
 @keyframes hov-stage-card { from { opacity: 0; translate: 0 26px; scale: .94; } to { opacity: 1; translate: 0 0; scale: 1; } }
 .hov-stage-card { animation: hov-stage-card .8s cubic-bezier(.2, .8, .2, 1) both; }
+/* N95: the writing room and the sheet of a card open from where they were asked for. */
+@keyframes hov-write-in { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+.hov-write-in { animation: hov-write-in .32s cubic-bezier(.2, .8, .2, 1) both; }
+.hov-sheet-veil { animation: hov-fade-in .22s ease-out both; }
+/* A ring of light around who reads: still, and it breathes only while she writes. */
+.hov-who > i { position: absolute; inset: -9px; border-radius: 999px; background: radial-gradient(closest-side, transparent 78%, rgba(232, 194, 122, .5) 86%, transparent 100%); opacity: 0; }
+.hov-who.is-writing > i { animation: hov-who 1.9s ease-in-out infinite; }
+@keyframes hov-who { 0%, 100% { opacity: .15; transform: scale(.96); } 50% { opacity: .9; transform: scale(1.07); } }
+@keyframes hov-hello { from { opacity: 0; transform: translateY(-14px); } }
+.hov-hello { animation: hov-hello .5s cubic-bezier(.2, .8, .2, 1) both; }
+/* Ten small lights leave the card once, when it is its turn. */
+.hov-sparks { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.hov-sparks > i { position: absolute; width: 5px; height: 5px; margin: -2.5px; border-radius: 999px; background: #F7E3B0; box-shadow: 0 0 10px 2px rgba(240, 217, 164, .75); opacity: 0; animation: hov-spark 1.5s cubic-bezier(.16, .8, .3, 1) both; }
+@keyframes hov-spark { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .hov-write-in, .hov-sheet-veil, .hov-hello, .hov-who.is-writing > i { animation: none; } .hov-who.is-writing > i { opacity: .7; } .hov-sparks { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hov-stage-card { animation: none; } }
 
 /* N94: a panel where somebody waits lights up. */

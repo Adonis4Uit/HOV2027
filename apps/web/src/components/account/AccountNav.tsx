@@ -49,7 +49,7 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
   return (
     <>
     <TestReturn variant="nav" />
-    {staff && !home && <DoorRows place="account" className="mb-3 rounded-2xl border border-hairline p-1.5 lg:hidden" />}
+    {staff && !home && <DoorRows admin place="account" className="mb-3 rounded-2xl border border-hairline p-1.5 lg:hidden" />}
     <div className="mb-3 lg:hidden">
       <button type="button" aria-expanded={open} aria-controls="account-sections" onClick={() => setOpen((v) => !v)} className="flex h-12 w-full items-center justify-between gap-3 border border-hairline px-4 text-[11px] tracking-[0.2em] uppercase">
         <span className="flex min-w-0 items-center gap-3"><Icon name="menu" className="h-4 w-4 shrink-0 text-gold" /><span className="truncate">{tg("all")}</span></span>
@@ -111,7 +111,7 @@ export function AccountNav({ hide = [] }: { hide?: string[] }) {
     </nav>
     <nav aria-label={tg("all")} className="hidden overflow-hidden rounded-2xl border border-hairline bg-surface/60 lg:block">
       {staff && !home && (
-<DoorRows place="account" className="border-b border-hairline p-2" />
+<DoorRows admin place="account" className="border-b border-hairline p-2" />
       )}
       {ACCOUNT_GROUPS.map((g) => {
         const list = ACCOUNT_TABS.filter((x) => x.group === g && !hide.includes(x.key)), here = cur.group === g, show = !fold || group === g;

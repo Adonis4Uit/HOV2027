@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useToast } from "@/components/admin/Toaster";
 import { Icon } from "@/components/icons/Icon";
+import { TelegramCard } from "@/components/team/TelegramCard";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { liveMine, livePlan, type LiveRow } from "@/lib/live";
@@ -38,6 +39,7 @@ export function LiveDesk({ card, off }: { card: StaffCard | null; off: boolean }
     <div>
       <section className="grid items-center gap-6 rounded-[24px] bg-[var(--desk)] p-6 text-[#FBF3E8] sm:grid-cols-[minmax(0,1fr)_auto] sm:p-8"><div><h2 className="flex items-center gap-3 font-display text-[1.8rem] leading-tight"><span aria-hidden className={cn("h-3 w-3 rounded-full", here ? "bg-[#6FCF97]" : "bg-white/35")} />{t(here ? "here" : "away")}</h2><p className="mt-2 max-w-xl text-[16.5px] leading-relaxed opacity-85">{t(!c?.live ? "off" : here ? "hereT" : "awayT")}</p></div>{c?.live && <button type="button" disabled={busy} onClick={() => void sit()} className="min-h-13 rounded-full bg-[#E8C27A] px-7 text-[16.5px] text-[#1A0A14] disabled:opacity-50">{t(here ? "up" : "sit")}</button>}</section>
       <Bells off={off} />
+      <TelegramCard className="mt-4" />
       {!!asks.length && <section className="mt-12"><h2 className="font-display text-[1.9rem] leading-tight">{t("asks")}</h2><p className="mt-1.5 text-[16px] opacity-75">{t("asksT")}</p><ul className={cn(dRows, "mt-3")}>{asks.map((r) => <Ask key={r.code} r={r} t={t} when={when} onDone={(e) => { toast(t(e ? "bad" : "done1"), e ? "error" : undefined); refresh(); }} />)}</ul></section>}
       {!!later.length && <section className="mt-12"><h2 className="font-display text-[1.9rem] leading-tight">{t("planned")}</h2><ul className={cn(dRows, "mt-3")}>{later.map((r) => <li key={r.code} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4"><span className="min-w-0 flex-1 basis-60 text-[17px]">{when(r.at!)}<span className="block text-[15.5px] opacity-75">{r.who}{r.q && ` · ${r.q}`}</span></span><Link href={`/desk/reader/live?t=${r.code}`} className="min-h-11 content-center text-[16px] underline underline-offset-4">{t("openIt")}</Link></li>)}</ul></section>}
       <div className="mt-12 flex flex-wrap items-end justify-between gap-4"><h2 className="font-display text-[1.9rem] leading-tight">{t("wait")}</h2><Link href="/desk/reader/clients" className="inline-flex min-h-11 items-center gap-2 text-[16px] underline underline-offset-4"><Icon name="users" className="h-4 w-4" />{t("invite")}</Link></div>

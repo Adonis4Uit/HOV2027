@@ -6,7 +6,6 @@ import { createPortal } from "react-dom";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Icon } from "@/components/icons/Icon";
 import { CardBack } from "@/components/matrix/CardBack";
-import { StaffFace } from "@/components/team/Staff";
 import { SpreadMap, type Drawn, type Reading, ROOM_BTN, ROOM_GHOST, chance, rustle } from "@/components/tarot-room/kit";
 import { useFaces } from "@/components/tarot-room/RoomExtras";
 import { Board, Cut, Wash } from "@/components/tarot-room/RoomTable";
@@ -21,6 +20,7 @@ import { pickLang } from "@/lib/tarot";
 import { track } from "@/lib/track";
 import { Atmosphere, BigCard, ExtraRow, Marks } from "./LiveParts";
 import { Scene, useScene } from "./Scene";
+import { WhoReads } from "./WhoReads";
 import { Stage, Strip } from "./Stage";
 import { Translate } from "./Translate";
 
@@ -95,12 +95,13 @@ function Table({ v, act, send, live, spreads, decks, leave, tools, app, cfg, moo
   useEffect(() => { if (mine === "reader" && up && live.here) send({ k: "card", p: look }); }, [up, live.here]); // eslint-disable-line react-hooks/exhaustive-deps
   const shutBig = useCallback(() => setBig(null), []);
   const places = [...spread.pos.map((_, p) => p), ...extra.map((x) => x.p)], here = v.lines.filter((l) => (l.round ?? 0) === round), explained = !two && !over && step === "table" && up && !board, seen = { places, cards, faces, back: deck.back, ratio: deck.ratio, name: nameOf, lines: here };
+  /** N95: the sheet of a card, opened by who reads. */ const [info, setInfo] = useState<number | null>(null);
   const linesRef = useRef<HTMLDivElement>(null); useEffect(() => { linesRef.current?.scrollTo({ top: linesRef.current.scrollHeight, behavior: "smooth" }); }, [v.lines.length]);
   const recap = !two && over && !!v.reading;
   return (
     <>
       <header className="relative z-30 flex shrink-0 items-center gap-3 px-3 pt-[calc(0.6rem+env(safe-area-inset-top))] pb-2 sm:px-6">
-        {mine !== "reader" && v.reader ? <StaffFace c={v.reader} className="h-11 w-11" /> : null}
+        {mine !== "reader" && !two && <WhoReads v={v} here={live.here} writing={live.writing} open={cfg.help.who} />}
         <div className="min-w-0 flex-1"><p className="truncate font-display text-[1.25rem] leading-tight sm:text-[1.4rem]">{sat ? other : t("title")}</p><p className="flex items-center gap-2 text-[14.5px] leading-tight text-white/75"><span aria-hidden className={cn("h-2.5 w-2.5 shrink-0 rounded-full", live.here ? "bg-[#6FCF97]" : "bg-white/35")} /><span className="truncate" aria-live="polite">{over ? t(v.status === "done" ? "ended" : "shut") : live.writing ? t("writing") : live.here ? t("here") : sat ? t("away") : t(two ? "waitTwo" : "waitReader")}</span></p></div>
         {mine === "reader" && <Clock v={v} plan={S.mins ?? cfg.mins} />}
         {mood}
@@ -110,10 +111,10 @@ function Table({ v, act, send, live, spreads, decks, leave, tools, app, cfg, moo
       {!two && !recap && <p className="relative z-20 shrink-0 border-y border-white/12 bg-black/25 px-4 py-2 text-center text-[15px] leading-snug text-[#F1DDB4] sm:px-6">{mine === "reader" ? t("seat.reader", { n: v.reader?.name || t("reader") }) : t("seat.host", { n: names.host })}{v.own && ` ${t("seat.own")}`}</p>}
       {recap ? <div className="relative z-10 flex min-h-0 flex-1 flex-col bg-[#120911]/72"><Recap v={v} client={names.host} here={live.here} leave={leave} app={app} onShut={() => act("shut")} talk={<AfterTalk {...{ v, act, send }} other={other} />} notes={mine === "reader" ? <details className="group mx-auto mt-10 max-w-2xl rounded-[20px] bg-white/7 text-left"><summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 text-[17px] [&::-webkit-details-marker]:hidden">{t("recap.notes")}<Icon name="plus" className="h-5 w-5 transition-transform group-open:rotate-45" /></summary><Notes v={v} act={act} L={lang} /></details> : null} /></div>
       : <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col", (words || toolsOn) && "lg:grid", mine === "reader" ? "lg:grid-cols-[minmax(0,1fr)_minmax(420px,36rem)] 2xl:grid-cols-[minmax(0,1fr)_31rem_23rem]" : explained ? "lg:grid-cols-[minmax(0,1fr)_minmax(320px,24rem)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(340px,27rem)]")}>
-        <div className={cn("relative min-h-0", !explained && "select-none", explained ? (mine === "reader" ? "h-[126px] shrink-0 lg:h-auto" : "flex flex-1 flex-col") : toolsOn && !mirror && !(hands && full) ? (extra.length ? "h-[34dvh] shrink-0 lg:h-auto" : "h-[27dvh] shrink-0 lg:h-auto") : words ? "h-[44dvh] shrink-0 lg:h-auto" : "flex-1", mirror && toolsOn && "h-[34dvh] flex-none lg:h-auto")}>
+        <div className={cn("relative min-h-0", !explained && "select-none", explained ? (mine === "reader" ? "h-[clamp(172px,25.5dvh,214px)] shrink-0 lg:h-auto" : "flex flex-1 flex-col") : toolsOn && !mirror && !(hands && full) ? (extra.length ? "h-[34dvh] shrink-0 lg:h-auto" : "h-[27dvh] shrink-0 lg:h-auto") : words ? "h-[44dvh] shrink-0 lg:h-auto" : "flex-1", mirror && toolsOn && "h-[34dvh] flex-none lg:h-auto")}>
           {explained ? <div className="flex h-full min-h-0 flex-1 flex-col">
-              <div className={cn("min-h-0 flex-1", mine === "reader" && "max-lg:hidden")}>{mine === "reader" && <p className="px-6 pt-2 text-center text-[15px] text-white/65">{t("stage.same", { n: names.host })}</p>}<Stage v={v} cur={look} live={mine === "reader" ? look : spot} other={other} writing={live.writing} hint={look < TOGETHER ? hintOf(look) : undefined} reversed={tr("reversed")} onZoom={setBig} onMark={mine === "host" ? (l, m) => void act("mark", { id: l.id, mark: m }) : undefined} {...seen} /></div>
-              <div className="shrink-0 border-t border-white/12 bg-[#120911]/55"><Strip {...seen} cur={look} live={mine === "host" ? spot : null} ends small onPick={moveTo} className="pb-1" /></div>
+              <div className={cn("min-h-0 flex-1", mine === "reader" && "max-lg:hidden")}>{mine === "reader" && <p className="px-6 pt-2 text-center text-[15px] text-white/65">{t("stage.same", { n: names.host })}</p>}<Stage sparks={cfg.help.sparks} v={v} cur={look} live={mine === "reader" ? look : spot} other={other} writing={live.writing} hint={look < TOGETHER ? hintOf(look) : undefined} reversed={tr("reversed")} onZoom={mine === "reader" && toolsOn ? setInfo : setBig} onMark={mine === "host" ? (l, m) => void act("mark", { id: l.id, mark: m }) : undefined} {...seen} /></div>
+              <div className="shrink-0 border-t border-white/12 bg-[#120911]/55"><Strip {...seen} cur={look} live={mine === "host" ? spot : null} ends small big={mine === "reader"} onInfo={mine === "reader" && toolsOn && cfg.help.sheet ? setInfo : undefined} infoName={(p) => `${p === TOGETHER ? t("together") : p === FINAL ? t("final") : (faceOf(p)?.name ?? nameOf(p))}: ${t("info")}`} onPick={moveTo} className="pb-1" /></div>
             </div>
             : step === "setup" ? <Setup {...{ v, spreads, decks, act }} />
             : step === "shuffle" ? <Wash key={mirror ? "far" : "own"} back={deck.back} ratio={deck.ratio} sound={!mirror} tell={mirror ? undefined : teller(send)} hand={mirror ? live.hand : undefined} title={mirror ? t("shuffles", { n: other }) : undefined} onDone={() => { rustle(true, 0.3, 0.07); go("cut"); }} />
@@ -125,7 +126,7 @@ function Table({ v, act, send, live, spreads, decks, leave, tools, app, cfg, moo
           {step === "wait" && <div className="absolute inset-0 z-20 grid place-items-center p-6 text-center"><div className="max-w-sm rounded-[22px] bg-[#120911]/80 p-6"><p className="text-[16.5px] leading-relaxed text-white/85">{t("prepT")}</p><button type="button" onClick={() => setPrep(true)} className={cn(ROOM_GHOST, "mt-4 bg-black/30")}>{t("prep")}</button></div></div>}
           {step === "draw" && next !== undefined && <Fan n={(S.pool === "22" ? 22 : S.pool === "56" ? 56 : 78) - cards.length} back={deck.back} ratio={deck.ratio} busy={busy} onTake={(el) => void take(el)} title={next === 6 && two ? t("two.last") : next >= spread.pos.length ? t("extra.pick") : tr("drawFor", { p: spread.pos[next]!.name[lang] })} text={err ? t("bad") : next === 6 && two ? t("two.lastT") : two ? "" : next >= spread.pos.length ? (nameOf(next) === t("extra.name") ? "" : nameOf(next)) : hintOf(next)} choose={tr("chooseForMe")} />}
         </div>
-        {toolsOn ? <DeskTools key={round} {...{ v, act, send, spread, spreads, faces, reads, xr, was, cfg }} tools={tools!} at={look} move={moveTo} zoom={setBig} client={names.host} hide={hands && full} /> : explained && mine === "host" ? <TalkPane {...{ v, act, send, past, spreads, faces, round }} other={other} names={names} about={chosen !== null ? { p: chosen, n: faceOf(chosen)?.name ?? "" } : null} onBoard={() => setBoard(true)} /> : words && mine !== "reader" && (
+        {toolsOn ? <DeskTools key={round} {...{ v, act, send, spread, spreads, faces, reads, xr, was, cfg }} tools={tools!} at={look} move={moveTo} info={info} setInfo={setInfo} look={seen} deck={deck.slug} reversed={tr("reversed")} client={names.host} hide={hands && full} /> : explained && mine === "host" ? <TalkPane {...{ v, act, send, past, spreads, faces, round }} other={other} names={names} about={chosen !== null ? { p: chosen, n: faceOf(chosen)?.name ?? "" } : null} onBoard={() => setBoard(true)} /> : words && mine !== "reader" && (
           <section className="flex min-h-0 flex-1 flex-col border-white/15 max-lg:border-t lg:border-l bg-[#120911]/80">
             {two && !v.guest_in && mine === "host" && !over && <Invite code={v.code} app={app} />}
             <div ref={linesRef} className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7">

@@ -16,7 +16,7 @@ export const umLabel = (it: { key?: string; label?: Partial<Record<UL, string>> 
 /** Classes of each look, shared by the drop-down and the phone menu. */
 export const UM_CLS: Record<UMStyle, string> = {
   list: "group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-gold/10",
-  dark: "group flex items-center gap-3 border-y border-hairline bg-ink px-4 py-3.5 text-[11px] tracking-[0.22em] text-bg uppercase transition-colors hover:bg-plum",
+  dark: "group flex items-center gap-3 border-y border-hairline bg-ink px-4 py-4 text-[12.5px] tracking-[0.18em] text-bg uppercase transition-colors hover:bg-plum",
   soft: "hov-um-soft group mx-3 my-1.5 flex items-center gap-3 rounded-xl px-3 py-3 text-[11px] tracking-[0.22em] uppercase transition-colors",
   pill: "group mx-3 mt-1.5 flex items-center gap-3 rounded-full border border-gold/45 bg-gold/10 px-3.5 py-2 text-[11px] tracking-[0.2em] uppercase transition-colors hover:bg-gold/20",
 };
@@ -78,10 +78,11 @@ export function UserMenuPanel({
         </div>
       )}
       {!preview && <TestReturn variant="menu" onDone={onNavigate} />}
-      {staff && menu.admin.visible && !preview && <DoorRows place="menu" admin={!menu.admin.label || !Object.values(menu.admin.label).some(Boolean)} onNavigate={onNavigate} dense className="border-b border-hairline p-2" />}
-      {staff && menu.admin.visible && (preview || (work === "/admin" && !!menu.admin.label && Object.values(menu.admin.label).some(Boolean))) && (
-        <UMLink it={{ icon: "shield" }} style={menu.admin.style} label={umLabel({ key: "admin", label: menu.admin.label }, locale, t)} href={work} onClick={onNavigate} preview={preview} />
+      {/* The administration is the main panel: always whole, on its own, first. The other panels are folded under it. */}
+      {staff && menu.admin.visible && (preview || work === "/admin") && (
+        <UMLink it={{ icon: "shield" }} style={menu.admin.style} label={umLabel({ key: "admin", label: menu.admin.label }, locale, t)} href="/admin" onClick={onNavigate} preview={preview} />
       )}
+      {staff && !preview && <DoorRows place="menu" onNavigate={onNavigate} dense className="border-b border-hairline p-2" />}
       {canEdit && !preview && <EditButton onClick={onNavigate} />}
       <ul className={cn("py-2", menu.head && !(staff && menu.admin.visible) && "pt-2")}>
         {items.map((it) => (

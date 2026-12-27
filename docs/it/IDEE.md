@@ -13,6 +13,84 @@
 32 pagina eventi e dirette con iscrizione · 39 accesso con impronta o viso.
 Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16 «cosa è cambiato»** (N46).
 
+## 50 idee del 27/12 (ore 12:20)
+
+Numeri di QUESTA lista, preceduti da **G**. ⭐ = consigliate da Claude. **In attesa della risposta di Adonis**: non iniziarle.
+
+**Tavolo dal vivo**
+- G1. ⭐ Lettura rivista: la cliente rivede la sua lettura dal vivo come un piccolo film, carta dopo carta, con le parole nell'ordine in cui sono arrivate.
+- G2. ⭐ «Com'è andata?»: due giorni (o due settimane) dopo la lettura arriva una domanda gentile; la risposta la vede chi ha letto.
+- G3. Una domanda in più: dopo la lettura la cliente può mandare una sola domanda scritta entro 24 ore.
+- G4. ⭐ Lettura per due: due persone allo stesso tavolo con la stessa astrologa, ognuna dal suo telefono (coppia, madre e figlia, amiche).
+- G5. Che cosa vi eravate dette: quando si siede una cliente che torna, chi legge vede tre righe dell'ultima lettura.
+
+**Pannello Astrologia**
+- G6. ⭐ Agenda con più astrologhe: ognuna con i suoi turni, le sue pause e i suoi appuntamenti; la cliente vede solo gli orari liberi.
+- G7. ⭐ La pagina di chi legge: foto, lingue parlate, come lavora, recensioni delle sue letture e «prenota con lei».
+- G8. Torno fra dieci minuti: un tocco mette in pausa il tavolo e chi aspetta lo vede.
+- G9. Passa la lettura: affidi una lettura scritta a una collega con una nota, e resta scritto chi l'ha presa.
+- G10. Le frasi che funzionano: le frasi delle tue letture che le clienti hanno salvato o ringraziato, pronte da riusare.
+
+**Pannello Negozio**
+- G11. ⭐ Cartellini con codice QR: li stampi, li attacchi al capo, e inquadrandoli dal telefono si apre la sua scheda.
+- G12. ⭐ Pacco chiuso bene: lista da spuntare prima di spedire, con una foto del capo e del pacco che resta nell'ordine.
+- G13. Entrata del capo in cinque passi: lavato, controllato, misurato, fotografato, pubblicato; vedi dove è fermo ognuno.
+- G14. Scheda dei rammendi: bottone, orlo, macchia; chi lo fa, quanto è costato, prima e dopo.
+
+**Pannello Moderazione**
+- G15. Tre toni per la stessa risposta: gentile, breve, ferma; ne scegli uno e la correggi.
+- G16. La storia di una persona: segnalazioni, avvisi e risposte già date, in ordine, prima di decidere.
+
+**Pannello Contenuti**
+- G17. ⭐ Da un articolo a tutto il resto: Lettera, post, storia e avviso, in tre lingue, come bozze da approvare.
+- G18. Si legge bene?: mentre scrivi segnala frasi troppo lunghe, parole ripetute e titoli che vanno a capo male.
+- G19. Magazzino delle idee: un posto unico per titoli, foto e spunti, che diventano articolo con un tocco.
+
+**Amministrazione**
+- G20. ⭐ Guarda con i suoi occhi: scegli una persona del team o un ruolo e vedi l'amministrazione come la vede lei.
+- G21. ⭐ Sentinella: ti avvisa da sola se qualcosa cambia di colpo (visite a zero, pagamenti falliti, e-mail non partite, troppe iscrizioni strane).
+- G22. In due sulla stessa pagina: se una collega sta modificando la stessa cosa lo vedi, così nessuna cancella il lavoro dell'altra.
+- G23. Foglietti: una nota adesiva su qualsiasi pagina dell'amministrazione, per te o per il team.
+- G24. Dove è usata questa immagine: tocchi un'immagine e vedi tutte le pagine in cui appare, prima di cambiarla.
+- G25. Registro degli accessi del team: chi è entrato, quando e da quale dispositivo, con un pulsante per farlo uscire.
+
+**Astrologia**
+- G26. ⭐ La tua mappa del mondo: le città in cui Venere, Sole o Giove sono più forti per te, per viaggiare o trasferirsi.
+- G27. ⭐ Il tuo ritorno lunare: ogni mese la Luna torna dove era alla tua nascita; che mese sarà, in una pagina.
+- G28. ⭐ La casa dell'anno: ogni compleanno si accende una casa astrologica diversa; quale tocca a te e quale pianeta guida l'anno.
+- G29. Pianeti a casa e in viaggio: dove i tuoi pianeti stanno comodi, dove fanno fatica e come aiutarli.
+- G30. La Luna quando sei nata: la fase (nuova, piena, calante) e il modo in cui cominci e finisci le cose.
+- G31. I cieli delle generazioni: Plutone, Nettuno e Urano per anno di nascita; che cosa hai in comune con chi è nata con te.
+
+**Venere e stile**
+- G32. ⭐ Venere del giorno, in un capo: ogni mattina il cielo indica un dettaglio (un colore, un bottone, una sciarpa) e un capo del negozio che ce l'ha.
+- G33. La tavola degli abbinamenti: scegli un colore che hai già e vedi quattro combinazioni adatte alla tua Venere.
+- G34. Rammendo bello: come riparare e trasformare un capo con filo, toppe e bottoni, secondo la tua Venere.
+- G35. Venere e i tessuti da toccare: seta, lana, lino, velluto; che cosa cerca la tua pelle e perché.
+
+**Numerologia**
+- G36. ⭐ L'agenda del tuo anno da stampare: dodici mesi con numeri personali, Lune e arcani, in PDF e nelle tre lingue.
+- G37. Il numero che manca, da indossare: colore, forma e accessorio per l'energia che nella tua data non c'è.
+- G38. L'ora in cui sei nata, in numeri: che cosa aggiunge al tuo percorso.
+- G39. Due indirizzi a confronto: stai scegliendo casa? I numeri di due o tre indirizzi, uno accanto all'altro.
+
+**Matrice del Destino**
+- G40. ⭐ Il punto del giorno: ogni giorno si accende un punto della tua Matrice, con due righe e un gesto.
+- G41. Riconoscere un arcano nelle persone: per ognuna delle ventidue energie come si comporta, che cosa la ferisce e come parlarle.
+- G42. La Matrice per chi non ci crede: la stessa lettura detta come un ritratto del carattere, senza parole esoteriche.
+
+**Tarocchi**
+- G43. ⭐ Cambia la domanda, non le carte: rileggi la stessa stesa per un altro tema (dall'amore al lavoro) senza pescare di nuovo.
+- G44. La stesa disegnata: le carte si posano su una figura (ponte, porta, sentiero, albero) che aiuta a capire il posto di ognuna.
+- G45. Una carta, una fotografia: abbini a una carta una foto tua e con il tempo nasce il tuo mazzo di ricordi.
+- G46. Le tue carte in un anno: quali semi e quali figure sono usciti di più, mese per mese, e che storia raccontano.
+
+**Tutto il sito e l'account**
+- G47. La pagina della sera: la Luna di domani, una domanda per chiudere la giornata e che cosa lasciare andare prima di dormire.
+- G48. Collegamenti con senso: mentre leggi un testo, le parole importanti portano alla pagina giusta sui TUOI dati, non a quella generica.
+- G49. ⭐ «Non ho capito»: in ogni spiegazione un tocco segnala il passaggio poco chiaro, e a te arriva l'elenco dei testi da migliorare.
+- G50. ⭐ Il giro delle novità per le clienti: una volta al mese tre cose nuove da provare, scelte su quello che usano, con un pulsante «mostrami».
+
 ## 50 idee del 26/12 (ore 14:00)
 
 Numeri di QUESTA lista, preceduti da **F**. ⭐ = consigliate da Claude. **Risposta di Adonis il 26/12 alle 14:11:** 🟡 = approvate (37), da fare · ✅ = fatte · ❔ = indecise, non iniziarle (F16, F20, F21, F22, F25, F26, F27, F28, F30, F33, F36, F40, F45).

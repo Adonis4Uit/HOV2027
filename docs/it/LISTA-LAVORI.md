@@ -5,6 +5,21 @@
 
 
 
+## N95 · 27/12/2026, 12:04 · Tavolo dal vivo versione tre, amministrazione grande, Telegram, 50 idee
+- [x] Pannello amministrativo di nuovo grande e sempre separato dagli altri pannelli: menu del profilo (header), menu del telefono, account; gli altri restano chiusi a fisarmonica
+- [x] Tavolo, chi legge (telefono): carte in alto un po' più grandi, con un'icona vicino a ogni carta
+- [x] La carta si apre SOPRA in un pannello: significato generale, significato in quel posto, e uno o più testi suggeriti costruiti su questa lettura; copia o inserisci nel testo che si sta scrivendo. Anche per le carte insieme e per il responso finale
+- [x] Campo di scrittura a tutto schermo, con sempre a portata di mano il generale e l'anteprima di quello che appare al cliente
+- [x] Il cliente vede chi gli legge le carte: foto del profilo, nome, «guarda chi è» con le informazioni
+- [x] Altre migliorie del tavolo per l'astrologo e per il cliente: grafica, animazioni, interazione; prova con altre stese
+- [x] Avvisi su Telegram per l'astrologo (approvato): codice, collegamento con un pulsante, impostazioni, guida. WhatsApp più avanti (serve un account aziendale)
+- [x] «Prośba do domu / Request to the house / Richiesta alla maison» in `staff_push()` da correggere nella stessa migrazione
+- [ ] Completare quello che resta di N93
+- [x] 50 idee nuove (G1–G50) proposte in chat e in IDEE.md: si aspetta la risposta
+- [ ] (Adonis) Creare il bot con @BotFather e mettere il token nei segreti di Supabase: guida `docs/it/TELEGRAM.md`
+- [ ] Provare Telegram dal vivo con il bot vero (finora provato solo con un Telegram finto)
+- [ ] WhatsApp: quando ci sarà l'account aziendale di Meta
+
 ## N93 · 27/12/2026 (richieste 00:20, 00:21, 00:22, 00:31)
 - [x] ✅ 27/12 · «Il mio libro» a pagamento (predefinito, 59 PLN), gratis come seconda opzione o in offerta con date; prova con i soldi finti
 - [x] ✅ 27/12 · Controllo della lista del 22/12: mancava solo «misure a confronto con un capo tuo» (fatto). Restano, da rivedere insieme: accesso con impronta o viso (37), musica d'atmosfera spenta di partenza (44), giorno di riposo nella serie (47)

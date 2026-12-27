@@ -44,5 +44,15 @@ Ogni lettura pagata ha una scadenza: sette giorni, se non ne scegli un'altra. In
 
 Interruttori (Admin › Funzioni): «Tavolo dal vivo», «Tavolo dal vivo: chiedere un orario», «Stesa a quattro mani», «Bozza dell'IA al tavolo», «Tavolo dal vivo: traduzione».
 
+### Mentre scrivi (27/12/2026)
+- La fila delle carte sul telefono è più grande e ogni carta ha una piccola lente: apre la carta **sopra** il tavolo, con il significato generale, il significato in quel posto e i testi pronti costruiti su questa lettura (la carta, il posto, la domanda, le vicine). «Metti nel testo» o «Copia»; «Con altre parole» li riscrive. Lo stesso per «Le carte insieme» e «Il responso finale».
+- Le frecce sul campo di scrittura lo aprono **a tutto schermo**: sul telefono tre schede (Scrivo, Che cosa vede la cliente, Testi pronti), sul computer tutte e tre affiancate.
+- Con una carta sola non c'è il passo «Le carte insieme».
+- La cliente vede chi legge: la foto della scheda del team, oppure l'immagine o l'emblema del profilo, con un riquadro «chi ti legge le carte».
+- I quattro interruttori sono in Admin › Astro, Num, Matrix & Tarot › Il tavolo dal vivo › Durante la lettura.
+
+### Avvisi su Telegram
+Vedi [TELEGRAM.md](TELEGRAM.md).
+
 ## I tuoi pannelli: chiusi, e dove vuoi tu
 Nel menu del profilo, nell'account e in amministrazione i pannelli stanno in una riga chiusa, «I tuoi pannelli». Aprila e premi la rotella: per ogni posto togli la spunta a quelli che non vuoi vedere lì. Vale solo per te. Quando qualcuno chiede o ha in corso una lettura dal vivo, il Pannello Astrologia compare comunque, illuminato, con «Lettura richiesta» o «Lettura in corso».

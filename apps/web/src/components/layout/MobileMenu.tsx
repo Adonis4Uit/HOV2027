@@ -170,9 +170,10 @@ export function MobileMenu({
     account: user && (
                 <div className="hov-um-m flex flex-col gap-2">
                   <TestReturn variant="menu" onDone={() => setOpen(false)} />
-                  {staff && um.admin.visible && um.admin.mobile && (
-                    <DoorRows place="menu" onNavigate={() => setOpen(false)} />
+                  {roleOf(profile) === "admin" && um.admin.visible && um.admin.mobile && (
+                    <UMLink it={{ icon: "shield" }} style={um.admin.style} label={umLabel({ key: "admin", label: um.admin.label }, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href="/admin" onClick={() => setOpen(false)} />
                   )}
+                  {staff && <DoorRows place="menu" onNavigate={() => setOpen(false)} />}
                   {edit && roleOf(profile) === "admin" && <EditButton onClick={() => setOpen(false)} />}
                   {um.items.filter((it) => it.visible && it.mobile && (!it.staff || staff) && (!it.hovapp || hovApp?.account)).map((it) => (
                     <UMLink key={it.id} it={it} style={it.style} label={umLabel(it, locale, (k) => tm(k as Parameters<typeof tm>[0]))} href={it.href} onClick={() => setOpen(false)} />

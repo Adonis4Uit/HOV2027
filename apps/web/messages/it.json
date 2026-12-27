@@ -3302,7 +3302,7 @@
     "ph": "La tua domanda (facoltativa)",
     "draw": "Pesca una carta",
     "again": "Pesca ancora",
-    "reversed": "rovesciata",
+    "reversed": "al rovescio",
     "history": "Le ultime estrazioni (questo browser)",
     "a": {
       "yes": "Sì.",
@@ -8426,7 +8426,7 @@
     "ph": "La tua domanda (facoltativa)",
     "lay": "Stendi la croce",
     "again": "Nuova stesa",
-    "reversed": "rovesciata",
+    "reversed": "al rovescio",
     "prev": "Precedente",
     "next": "Successiva",
     "diary": "Il tuo diario dei tarocchi",
@@ -11624,7 +11624,7 @@
     "lay": "Stendi le carte",
     "again": "Nuova stesa",
     "turn": "Gira la carta {n}",
-    "reversed": "rovesciata",
+    "reversed": "al rovescio",
     "tap": "Tocca la prima carta.",
     "wait": "Un momento…",
     "fail": "Il mazzo non si è caricato. Usiamo i 22 arcani di House of Venus.",
@@ -22787,7 +22787,7 @@
     "cutPick": "Scegli un mazzetto",
     "cutPickText": "Quello che tocchi va in cima.",
     "pile": "Mazzetto {n}",
-    "reversed": "rovesciata",
+    "reversed": "al rovescio",
     "turnOne": "Gira la carta: {p}",
     "drawFor": "La carta per: {p}",
     "allDrawn": "Tutte le carte sono sul tavolo",
@@ -24538,7 +24538,7 @@
       "block": "Che cosa rallenta",
       "advice": "Il consiglio"
     },
-    "reversed": "rovesciata",
+    "reversed": "al rovescio",
     "bagT": "La valigia",
     "bagX": "{n, plural, one {Per un giorno} other {Per # giorni}}. Scegli il posto e il tempo che troverai: le spunte restano qui.",
     "left": "{n, plural, one {Manca una cosa} other {Mancano # cose}}",
@@ -25466,7 +25466,14 @@
       "talk": "Ancora una parola",
       "talkT": "Se qualcosa non è chiaro, chiedi adesso.",
       "talkTR": "Qui potete ancora scrivervi prima che il tavolo si chiuda."
-    }
+    },
+    "who": {
+      "see": "Guarda chi è",
+      "now": "Sta leggendo le tue carte adesso",
+      "meet": "Al tavolo con te",
+      "by": "Le parole che leggi qui te le manda questa persona, adesso."
+    },
+    "info": "significato e testi pronti"
   },
   "MatrixFrom": {
     "open": "Da dove viene questo numero?",

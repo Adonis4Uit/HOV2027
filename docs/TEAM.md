@@ -44,6 +44,16 @@ Every paid reading has a deadline: seven days, unless you choose another. Late o
 
 Switches (Admin › Features): «Live table», «Live table: asking for a time», «Spread for four hands», «AI draft at the table», «Live table: translation».
 
+### While you write (27/12/2026)
+- The strip of the cards is bigger on the phone, and each card has a small lens: it opens the card **above** the table, with its general meaning, its meaning in that place, and ready texts built from this reading (the card, its place, the question, the neighbours). «Put in the text» or «Copy»; «In other words» writes them again. The same for «The cards together» and «The final answer».
+- The arrows on the writing field open it **full screen**: on a phone three tabs (I write, What the client sees, Ready texts), on a computer all three side by side.
+- With one card alone there is no step «The cards together».
+- The client sees who is reading: the photo of the staff card, or else the profile picture or emblem of the account, with a card «who is reading».
+- The four switches are in Admin › Astro, Num, Matrix & Tarot › Live table › During the reading.
+
+### Notices on Telegram
+See [TELEGRAM.md](TELEGRAM.md).
+
 ## Your panels: folded, and where you want them
 In the menu of the profile, in the account and in the administration the panels are in one folded line, «Your panels». Open it and press the wheel: for each place untick the ones you do not want there. It is only for you. When somebody asks for a live reading, or one is going on, the Astrology panel shows itself anyway, lit, with «Reading requested» or «Reading in progress».
 

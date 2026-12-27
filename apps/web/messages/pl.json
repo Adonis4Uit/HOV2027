@@ -3302,7 +3302,7 @@
     "ph": "Twoje pytanie (opcjonalnie)",
     "draw": "Wyciągnij kartę",
     "again": "Jeszcze raz",
-    "reversed": "odwrócona",
+    "reversed": "w odwróceniu",
     "history": "Ostatnie losowania (ta przeglądarka)",
     "a": {
       "yes": "Tak.",
@@ -8426,7 +8426,7 @@
     "ph": "Twoje pytanie (nie musisz go pisać)",
     "lay": "Rozłóż krzyż",
     "again": "Nowy rozkład",
-    "reversed": "odwrócona",
+    "reversed": "w odwróceniu",
     "prev": "Poprzednia",
     "next": "Następna",
     "diary": "Twój dziennik tarota",
@@ -11624,7 +11624,7 @@
     "lay": "Rozłóż karty",
     "again": "Nowy rozkład",
     "turn": "Odwróć kartę {n}",
-    "reversed": "odwrócona",
+    "reversed": "w odwróceniu",
     "tap": "Dotknij pierwszej karty.",
     "wait": "Chwileczkę…",
     "fail": "Nie udało się wczytać talii. Rozkładamy 22 arkana House of Venus.",
@@ -22787,7 +22787,7 @@
     "cutPick": "Wybierz stos",
     "cutPickText": "Ten, którego dotkniesz, trafi na wierzch.",
     "pile": "Stos {n}",
-    "reversed": "odwrócona",
+    "reversed": "w odwróceniu",
     "turnOne": "Odkryj kartę: {p}",
     "drawFor": "Karta na miejsce: {p}",
     "allDrawn": "Wszystkie karty leżą na stole",
@@ -24538,7 +24538,7 @@
       "block": "Co spowalnia",
       "advice": "Rada"
     },
-    "reversed": "odwrócona",
+    "reversed": "w odwróceniu",
     "bagT": "Walizka",
     "bagX": "{n, plural, one {Na jeden dzień} few {Na # dni} many {Na # dni} other {Na # dni}}. Wybierz miejsce i pogodę: zaznaczenia zostają tutaj.",
     "left": "{n, plural, one {Brakuje jednej rzeczy} few {Brakuje # rzeczy} many {Brakuje # rzeczy} other {Brakuje # rzeczy}}",
@@ -25466,7 +25466,14 @@
       "talk": "Jeszcze słowo",
       "talkT": "Jeśli coś jest niejasne, zapytaj teraz.",
       "talkTR": "Tu możecie jeszcze napisać do siebie, zanim stół się zamknie."
-    }
+    },
+    "who": {
+      "see": "Kto to jest",
+      "now": "Teraz czyta Twoje karty",
+      "meet": "Przy stole siedzi z Tobą",
+      "by": "Słowa, które tu czytasz, wysyła Ci ta osoba, teraz."
+    },
+    "info": "znaczenie i gotowe teksty"
   },
   "MatrixFrom": {
     "open": "Skąd się bierze ta liczba?",

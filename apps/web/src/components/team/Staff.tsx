@@ -1,11 +1,14 @@
 import Image from "next/image";
+import { EmblemFace } from "@/components/ui/Face";
 import { cn } from "@/lib/cn";
+import { parseFace, safeFace } from "@/lib/face";
 import { atTable, bioOf, titlesOf, type StaffCard } from "@/lib/staff";
 
 type C = Pick<StaffCard, "name" | "photo" | "titles" | "bio"> & Partial<StaffCard>;
-/** The face of a person of the team; without a photo, her initial. */
-export function StaffFace({ c, className }: { c: Pick<C, "name" | "photo">; className?: string }) {
-  return <span className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-[#4A1733] font-display text-[1.6rem] text-[#E8C27A]", className)}>{c.photo ? <Image src={c.photo} alt="" fill sizes="160px" className="object-cover" unoptimized /> : (c.name || "V").charAt(0).toUpperCase()}</span>;
+/** The face of a person of the team: her photo, else her profile picture (a photo or the emblem of a sign), else her initial. */
+export function StaffFace({ c, className }: { c: Pick<C, "name" | "photo" | "face">; className?: string }) {
+  const own = safeFace(c.photo) ? c.photo : null, pic = c.photo && !parseFace(own) ? c.photo : null, emblem = parseFace(own) ?? (pic ? null : parseFace(safeFace(c.face))), src = pic ?? (emblem ? null : safeFace(c.face));
+  return <span className={cn("relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-[#4A1733] font-display text-[1.6rem] text-[#E8C27A]", className)}>{emblem ? <EmblemFace {...emblem} /> : src ? <Image src={src} alt="" fill sizes="160px" className="object-cover" unoptimized /> : (c.name || "V").charAt(0).toUpperCase()}</span>;
 }
 const NOW = { pl: "Teraz przy stole", en: "At the table now", it: "Adesso al tavolo" };
 /** Her card on the site: next to a reading she wrote, on the page of the readings and at the live table. */

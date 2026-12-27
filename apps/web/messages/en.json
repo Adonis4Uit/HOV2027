@@ -25466,7 +25466,14 @@
       "talk": "One more word",
       "talkT": "If anything is unclear, ask now.",
       "talkTR": "Here you can still write to each other before the table closes."
-    }
+    },
+    "who": {
+      "see": "Who is it",
+      "now": "Reading your cards right now",
+      "meet": "At the table with you",
+      "by": "The words you read here are sent to you by this person, now."
+    },
+    "info": "meaning and ready texts"
   },
   "MatrixFrom": {
     "open": "Where does this number come from?",
