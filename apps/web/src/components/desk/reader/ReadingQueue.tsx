@@ -6,6 +6,7 @@ import { useToast } from "@/components/admin/Toaster";
 import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { PassReading } from "./PassReading";
 import { Chip, dBtn, dField, dGhost, dRows, l, Nothing } from "../kit";
 
 export type QueueRow = { id: string; n: number; kind: string; who: string; ask: string; at: string; due: string; own: boolean; started: string | null; by: string | null; byName: string; test: boolean };
@@ -39,6 +40,7 @@ export function ReadingQueue({ rows: first, uid, today }: { rows: QueueRow[]; ui
             <div className="flex flex-wrap gap-2.5 md:flex-col">
               <Link href={`/admin/readings?write=${r.n}#r-${r.n}`} className={dBtn}>{t(r.started && mine ? "go" : "write")}</Link>
               {(!r.by || mine) && <button type="button" onClick={() => void put(r, mine ? { taken_by: null, started_at: null } : { taken_by: uid }, mine ? { by: null, started: null } : { by: uid })} className={dGhost}>{t(mine ? "leave" : "take")}</button>}
+              <PassReading id={r.id} uid={uid} />
             </div>
           </li>
         ); })}

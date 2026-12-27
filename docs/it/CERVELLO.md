@@ -104,6 +104,8 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 
 * 26/12/2026: i numeri, altri 318 testi (N90). In `number-deep.json`: il giorno personale (che cosa fare, che cosa lasciare), il numero che si ripete (forza, eccesso, rimedio), come suona un nome, i quattro elementi dei numeri e del cielo, gli anni passati, il mese in due.
 
+* 27/12/2026: le persone (N96). In `matrix-deep.json`, per ognuno dei 22 arcani: come si comporta chi gli somiglia (`pb`), che cosa lo ferisce (`ph`), come parlargli (`ps`). 66 testi in tre lingue; li usano /matrix/people e i testi dei punti.
+
 ## Prossimi capitoli
 
 Da scegliere insieme.

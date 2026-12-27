@@ -1,3 +1,6 @@
+import { available } from "@/lib/catalog";
+import { VenusDetail } from "@/components/venus/VenusDetail";
+import { detailPieces } from "@/lib/detail-pieces";
 import { Moon3D } from "@/components/sky/Moon3D";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -60,6 +63,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
       </section>
       {more && f.venusStar !== false && <VenusStar year={venusStarYear(now)} from={now.toISOString()} />}
       {more && f.perfume !== false && <section id="scent" className="scroll-mt-32"><MyScent app now={venusNow(now).sign} /></section>}
+      {f.venusDetail !== false && <section id="detail" className="scroll-mt-32"><VenusDetail app pieces={settings.shopEnabled ? detailPieces(await available(locale)) : []} /></section>}
       {f.coupleCompat !== false && <section id="compat" className="scroll-mt-32 rounded-3xl border border-white/10 bg-white/[0.02] p-2">
         <AppCompat signs={signs} cover={ui["decor.coupes"]} cost={settings.appPlans.costs.compat} />
       </section>}

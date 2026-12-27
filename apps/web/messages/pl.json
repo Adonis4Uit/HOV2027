@@ -7181,6 +7181,54 @@
         "twoMinutes": {
           "t": "Wenus w dwie minuty",
           "s": "Dla kogoś, kto zaczyna od zera"
+        },
+        "world": {
+          "t": "Twoja mapa świata",
+          "s": "Miasta, w których Twoje planety są najsilniejsze."
+        },
+        "mreturn": {
+          "t": "Powrót Twojego Księżyca",
+          "s": "Jaki będzie Twój miesiąc, od dnia powrotu."
+        },
+        "yhouse": {
+          "t": "Dom Twojego roku",
+          "s": "Co zapala się od urodzin do urodzin."
+        },
+        "homeaway": {
+          "t": "Planety w domu i w podróży",
+          "s": "Gdzie Twoim planetom jest łatwo, a co im pomaga."
+        },
+        "generations": {
+          "t": "Niebo pokoleń",
+          "s": "Co łączy Cię z rówieśnikami."
+        },
+        "pairings": {
+          "t": "Tabela połączeń",
+          "s": "Jeden kolor, cztery zestawy dla Twojej Wenus."
+        },
+        "fabricTouch": {
+          "t": "Tkaniny Wenus",
+          "s": "Jedwab, wełna, len: rozpoznaj je dotykiem."
+        },
+        "nagenda": {
+          "t": "Agenda Twojego roku",
+          "s": "Dwanaście miesięcy z Twoimi liczbami, do wydruku."
+        },
+        "nmissing": {
+          "t": "Brakująca liczba do noszenia",
+          "s": "Kolor, krój i dodatek zamiast liczby, której nie ma w imieniu."
+        },
+        "nhour": {
+          "t": "Godzina urodzenia w liczbach",
+          "s": "Jak wchodzisz do pokoju i które godziny są Twoje."
+        },
+        "mpeople": {
+          "t": "Rozpoznaj arkan w ludziach",
+          "s": "Jak się zachowują, co ich boli i jak rozmawiać."
+        },
+        "mplain": {
+          "t": "Portret charakteru, bez magii",
+          "s": "Matryca dla tych, którzy w nią nie wierzą."
         }
       }
     },
@@ -10204,6 +10252,54 @@
       "myBook": {
         "n": "Moja książka",
         "d": "Karty, Matryca, liczby i niebo w jednym PDF."
+      },
+      "worldMap": {
+        "n": "Twoja mapa świata",
+        "d": "Miasta, w których Twoje planety są najsilniejsze."
+      },
+      "moonReturn": {
+        "n": "Powrót Twojego Księżyca",
+        "d": "Jaki będzie Twój miesiąc, od dnia powrotu."
+      },
+      "yearHouse": {
+        "n": "Dom Twojego roku",
+        "d": "Co zapala się od urodzin do urodzin."
+      },
+      "homeAway": {
+        "n": "Planety w domu i w podróży",
+        "d": "Gdzie Twoim planetom jest łatwo, a co im pomaga."
+      },
+      "generations": {
+        "n": "Niebo pokoleń",
+        "d": "Co łączy Cię z rówieśnikami."
+      },
+      "pairings": {
+        "n": "Tabela połączeń",
+        "d": "Jeden kolor, cztery zestawy dla Twojej Wenus."
+      },
+      "fabricTouch": {
+        "n": "Tkaniny Wenus",
+        "d": "Jedwab, wełna, len: rozpoznaj je dotykiem."
+      },
+      "yearAgenda": {
+        "n": "Agenda Twojego roku",
+        "d": "Dwanaście miesięcy z Twoimi liczbami, do wydruku."
+      },
+      "missingWear": {
+        "n": "Brakująca liczba do noszenia",
+        "d": "Kolor, krój i dodatek zamiast liczby, której nie ma w imieniu."
+      },
+      "birthHour": {
+        "n": "Godzina urodzenia w liczbach",
+        "d": "Jak wchodzisz do pokoju i które godziny są Twoje."
+      },
+      "arcPeople": {
+        "n": "Rozpoznaj arkan w ludziach",
+        "d": "Jak się zachowują, co ich boli i jak rozmawiać."
+      },
+      "plainPortrait": {
+        "n": "Portret charakteru, bez magii",
+        "d": "Matryca dla tych, którzy w nią nie wierzą."
       }
     },
     "next": "Co dalej"
@@ -26111,5 +26207,1095 @@
     "play": "Odtwórz",
     "pause": "Wstrzymaj",
     "by": "Czyta {n}"
+  },
+  "WorldMap": {
+    "metaTitle": "Twoja mapa świata: miasta, w których Wenus jest najsilniejsza",
+    "metaDescription": "Linie Wenus, Słońca, Jowisza i innych planet na mapie Ziemi, wyliczone z Twojej daty, godziny i miasta urodzenia. Na podróż i na przeprowadzkę.",
+    "title": "Twoja mapa świata",
+    "lead": "W chwili Twoich urodzin każda planeta gdzieś na Ziemi wschodziła, a gdzie indziej stała wysoko na niebie. W tych miejscach jej wpływ czuje się mocniej.",
+    "go": "Narysuj moją mapę",
+    "needT": "Do mapy potrzebna jest godzina i miasto urodzenia",
+    "need": "Ziemia obraca się o jeden stopień co cztery minuty, więc bez godziny linie wypadłyby w złych miejscach. Godzina jest w pełnym odpisie aktu urodzenia.",
+    "which": "Wybierz planetę",
+    "mapT": "Mapa Ziemi, linie: {planet}",
+    "km": "{n} km",
+    "sea": "Ta linia przechodzi dalej od dużych miast z naszej listy. Sprawdź swoje miasto niżej.",
+    "credit": "Mapa: Solar System Scope, CC BY 4.0. Miasta: GeoNames.",
+    "whereT": "Miasta najbliżej linii: {planet}",
+    "cityT": "A miasto, o którym myślisz?",
+    "cityX": "Wakacje, studia, przeprowadzka: wpisz miasto i zobacz, która planeta jest tam najbliżej.",
+    "city": "Miasto",
+    "cityPh": "Zacznij pisać nazwę",
+    "cityNone": "Nie mamy tego miasta. Wpisz większe w pobliżu.",
+    "strong": "{city}: {planet}, {angle}",
+    "quiet": "{city} leży daleko od wszystkich Twoich linii: spokojne miejsce, w którym więcej zależy od Ciebie niż od nieba.",
+    "how": "Linię czuje się wyraźnie do około 300 km, słabiej do 800. Dla planet liczymy miejsca, nad którymi stały w chwili urodzenia. Potraktuj to jako podpowiedź przy wyborze podróży, a nie powód, żeby gdzieś nie jechać.",
+    "angle": {
+      "asc": {
+        "n": "na wschodzie",
+        "x": "Tu widać to od razu: ludzie zauważają Cię w ten sposób już przy pierwszym spotkaniu."
+      },
+      "mc": {
+        "n": "w najwyższym punkcie",
+        "x": "Tu widać to w pracy i w opinii, jaką mają o Tobie inni."
+      },
+      "dsc": {
+        "n": "na zachodzie",
+        "x": "Tu przychodzi to przez innych: przez miłość, wspólników i nowe znajomości."
+      },
+      "ic": {
+        "n": "w najniższym punkcie",
+        "x": "Tu działa po cichu, w domu: dobre miejsce, żeby zamieszkać albo odpocząć."
+      }
+    },
+    "short": {
+      "mc": "Szczyt",
+      "ic": "Dół"
+    },
+    "gives": {
+      "Venus": {
+        "t": "Gdzie Wenus najbardziej Cię lubi",
+        "x": "Łatwiej się tam zakochać, ładnie ubrać i trafić na miłych ludzi. Dobre miejsce na urlop we dwoje i na zakupy."
+      },
+      "Sun": {
+        "t": "Gdzie najbardziej Cię widać",
+        "x": "Masz tam więcej energii i pewności. Dobre miejsce, żeby zacząć coś pod własnym nazwiskiem."
+      },
+      "Jupiter": {
+        "t": "Gdzie drzwi otwierają się łatwiej",
+        "x": "Ludzie pomagają tam chętniej, a okazje przychodzą częściej. Dobre miejsce na studia, nową pracę i większe plany."
+      },
+      "Moon": {
+        "t": "Gdzie szybko czujesz się jak w domu",
+        "x": "Uczucia są tam bliżej skóry. Dobre miejsce, żeby zamieszkać z rodziną; na szybki wyjazd służbowy trochę mniej."
+      },
+      "Mars": {
+        "t": "Gdzie rośnie odwaga",
+        "x": "Masz tam siłę do sportu, walki o swoje i szybkich decyzji. Łatwiej też o kłótnię, więc zostaw sobie czas na odpoczynek."
+      },
+      "Mercury": {
+        "t": "Gdzie rozmowy płyną same",
+        "x": "Szybciej uczysz się tam języka i poznajesz ludzi. Dobre miejsce na kurs, targi i pisanie."
+      },
+      "Saturn": {
+        "t": "Gdzie dojrzewa się szybciej",
+        "x": "Wymaga pracy i cierpliwości, a w zamian daje rzeczy trwałe. Lepsze na poważny projekt niż na wakacje."
+      }
+    }
+  },
+  "MoonReturn": {
+    "metaTitle": "Twój powrót Księżyca: jaki będzie ten miesiąc",
+    "metaDescription": "Co 27 dni Księżyc wraca tam, gdzie był w dniu Twoich urodzin. Dokładna data, dom miesiąca, nastrój i Wenus, z następnymi czterema powrotami.",
+    "title": "Powrót Twojego Księżyca",
+    "lead": "Mniej więcej co 27 dni Księżyc staje dokładnie tam, gdzie był w chwili Twoich urodzin. Od tego momentu zaczyna się Twój własny miesiąc.",
+    "go": "Pokaż mój miesiąc",
+    "since": "Twój miesiąc trwa od {d}",
+    "from": "Twój miesiąc zacznie się {d}",
+    "until": "Potrwa do {d}.",
+    "rough": "Bez godziny i miasta urodzenia data może się różnić o pół dnia, a domy liczymy od Słońca. Z nimi pokażemy dokładną chwilę i nastrój miesiąca.",
+    "toneT": "Nastrój: Ascendent w znaku {sign}",
+    "venusT": "Wenus w domu {n}",
+    "doT": "Co pomoże",
+    "nextT": "Następne powroty",
+    "nextX": "Dotknij miesiąca, żeby przeczytać go w całości.",
+    "open": "otwarty",
+    "nowM": "teraz",
+    "see": "zobacz",
+    "house": {
+      "1": {
+        "t": "Miesiąc o Tobie",
+        "x": "Chcesz robić rzeczy po swojemu i szybciej czujesz, co Ci nie pasuje.",
+        "d": "Zacznij od ciała: fryzjer, nowe buty, dłuższy spacer. Reszta pójdzie za tym."
+      },
+      "2": {
+        "t": "Miesiąc o tym, co masz",
+        "x": "Pieniądze i poczucie własnej wartości chodzą teraz razem. Jedno poprawia drugie.",
+        "d": "Przejrzyj wydatki i szafę tego samego dnia. Kup jedną rzecz, która posłuży latami."
+      },
+      "3": {
+        "t": "Miesiąc rozmów",
+        "x": "Wiadomości, krótkie wyjazdy, rodzeństwo i sąsiedzi: dużo się dzieje blisko domu.",
+        "d": "Napisz do osoby, której od dawna nie odpisujesz. Zapisz się na coś, czego chcesz się nauczyć."
+      },
+      "4": {
+        "t": "Miesiąc w domu",
+        "x": "Potrzebujesz własnego kąta i spokojniejszych wieczorów. Wracają sprawy rodzinne.",
+        "d": "Zmień jedną rzecz w sypialni: pościel, lampę, zapach. Zadzwoń do rodziny, zanim ona zadzwoni do Ciebie."
+      },
+      "5": {
+        "t": "Miesiąc przyjemności",
+        "x": "Romans, zabawa, coś robionego dla radości. Łatwiej się teraz spodobać.",
+        "d": "Umów się na wieczór, na który włożysz coś odważnego. Zostaw go wolnym od pracy."
+      },
+      "6": {
+        "t": "Miesiąc porządku",
+        "x": "Ciało i kalendarz proszą o uwagę. Małe nawyki dają teraz szybki efekt.",
+        "d": "Umów odkładaną wizytę u lekarza i napraw rzecz, która psuje Ci poranki."
+      },
+      "7": {
+        "t": "Miesiąc we dwoje",
+        "x": "Druga osoba ma teraz większe znaczenie: partner, wspólniczka, najlepsza przyjaciółka.",
+        "d": "Powiedz wprost, na co się umawiacie. Posłuchaj odpowiedzi do końca."
+      },
+      "8": {
+        "t": "Miesiąc szczerości",
+        "x": "Głębsze rozmowy, wspólne pieniądze i bliskość. Coś, co było przemilczane, wychodzi na wierzch.",
+        "d": "Ureguluj jeden dług: finansowy albo taki, w którym ktoś czeka na „dziękuję”."
+      },
+      "9": {
+        "t": "Miesiąc szerszego spojrzenia",
+        "x": "Ciągnie Cię w drogę, do książek i do ludzi, którzy żyją inaczej.",
+        "d": "Kup bilet, choćby do miasta godzinę drogi stąd. Wróć z jedną nową myślą."
+      },
+      "10": {
+        "t": "Miesiąc pracy",
+        "x": "Widać teraz to, co robisz. Ktoś ważny patrzy.",
+        "d": "Pokaż skończoną rzecz, nawet małą. Ubierz się tak, jak na stanowisko, którego chcesz."
+      },
+      "11": {
+        "t": "Miesiąc przyjaciół",
+        "x": "Grupa, wspólny plan, ludzie o podobnych marzeniach dodają sił.",
+        "d": "Zaproś kogoś nowego do starego grona. Poproś o pomoc przy planie, który niesiesz w pojedynkę."
+      },
+      "12": {
+        "t": "Miesiąc ciszy",
+        "x": "Więcej śpisz, mniej mówisz, sny są wyraźniejsze. To przygotowanie do następnego miesiąca.",
+        "d": "Zostaw jeden wieczór w tygodniu bez planów i bez telefonu."
+      }
+    },
+    "tone": {
+      "aries": "Szybko i odważnie. Uważaj tylko na słowa wypowiedziane w biegu.",
+      "taurus": "Wolno, przyjemnie, przy dobrym jedzeniu. Nie daj się poganiać.",
+      "gemini": "Lekko i z ciekawością. Zapisuj pomysły, bo będzie ich dużo.",
+      "cancer": "Czule i ostrożnie. Najlepiej wśród ludzi, przy których nie trzeba nic udawać.",
+      "leo": "Z rozmachem. Daj się zobaczyć i pochwal też innych.",
+      "virgo": "Dokładnie, z listą w ręku. Nie poprawiaj tego, co już jest dobre.",
+      "libra": "Uprzejmie i ładnie. Decyzje dojrzewają w rozmowie.",
+      "scorpio": "Głęboko, bez powierzchownych rozmów. Nie wszystko trzeba od razu wyjaśnić.",
+      "sagittarius": "Otwarcie i z humorem. Zostaw miejsce na nieplanowany wyjazd.",
+      "capricorn": "Rzeczowo. Jeden cel naraz i będzie widać wynik.",
+      "aquarius": "Inaczej niż zwykle. Dobre na zmianę przyzwyczajeń i nowe towarzystwo.",
+      "pisces": "Miękko i sennie. Muzyka i woda pomagają bardziej niż kawa."
+    },
+    "venus": {
+      "1": "Podobasz się bez wysiłku. Dobry czas na zdjęcia i zmianę stylu.",
+      "2": "Ładne rzeczy same Cię znajdują. Kupuj dotykiem, a nie z ekranu.",
+      "3": "Komplement w wiadomości może tu zdziałać więcej niż prezent.",
+      "4": "Uroda wraca do domu: kwiaty, obrus, miękkie światło.",
+      "5": "Wenus jest w swoim żywiole. Randka, taniec, kolor na ustach.",
+      "6": "Miłość widać w drobiazgach: ugotowanym obiedzie i wyprasowanej koszuli.",
+      "7": "Dobry miesiąc na zgodę i na pierwsze spotkania.",
+      "8": "Pociąga Cię to, co ukryte. Pamiętaj, że tajemnica to nie zawsze głębia.",
+      "9": "Zachwyca Cię to, co przyszło z daleka: tkanina, smak, akcent.",
+      "10": "W pracy pomaga Ci wdzięk. Na ważne spotkanie włóż coś, w czym masz dobre wspomnienia.",
+      "11": "Miłość może przyjść przez przyjaciół. Przyjmij zaproszenie.",
+      "12": "Uczucie, o którym jeszcze nie mówisz. Daj mu dojrzeć."
+    }
+  },
+  "YearHouse": {
+    "metaTitle": "Dom Twojego roku: co zapala się w te urodziny",
+    "metaDescription": "Stara metoda astrologów: z każdymi urodzinami zapala się następny dom horoskopu. Zobacz swój dom roku, planetę, która go prowadzi, i dwanaście miesięcy.",
+    "title": "Dom Twojego roku",
+    "lead": "W każde urodziny zapala się następny z dwunastu domów astrologicznych. Po dwunastu latach wszystko zaczyna się od nowa, dlatego niektóre lata są do siebie podobne.",
+    "go": "Pokaż mój rok",
+    "now": "Masz {a} lat, to Twój rok:",
+    "then": "Wiek {a}, od {y} roku:",
+    "in": "Dom {n}, w znaku {sign}",
+    "range": "Od {a} do {b}.",
+    "lordT": "Planeta, która prowadzi",
+    "lordIn": "W Twoim horoskopie {planet} stoi w domu {n}: {about}. Tam szukaj wskazówek, gdy trzeba podjąć decyzję.",
+    "doT": "Jak z tego skorzystać",
+    "guests": "W tym domu od urodzenia mieszka u Ciebie: {list}. Ten rok poczujesz więc wyraźniej niż inne.",
+    "monthsT": "Miesiąc po miesiącu",
+    "monthsX": "Wewnątrz roku co miesiąc zapala się następny dom, zawsze w dniu Twoich urodzin.",
+    "nowM": "teraz",
+    "lifeT": "Całe życie, rok po roku",
+    "lifeX": "Lata w złotej ramce mają ten sam dom co wybrany. Przypomnij sobie, co się wtedy działo: temat zwykle wraca w nowej postaci.",
+    "age": "{a} lat",
+    "house": {
+      "1": {
+        "t": "Rok, w którym zaczynasz",
+        "x": "Nowe dwanaście lat zaczyna się od Ciebie: od wyglądu, zdrowia i tego, jak się przedstawiasz.",
+        "d": "Wybierz jedną zmianę, którą inni zobaczą od razu, i jedną, o której będziesz wiedzieć tylko Ty."
+      },
+      "2": {
+        "t": "Rok pieniędzy i wartości",
+        "x": "Sprawdzasz, co naprawdę masz, ile bierzesz za swoją pracę i co chcesz zachować.",
+        "d": "Policz raz, porządnie. Potem kupuj rzadziej, a lepiej, i nie wstydź się poprosić o podwyżkę."
+      },
+      "3": {
+        "t": "Rok słów i dróg",
+        "x": "Uczysz się, piszesz, podpisujesz, jeździsz. Rodzeństwo i sąsiedzi mają tu większą rolę niż zwykle.",
+        "d": "Dokończ jeden kurs albo jeden tekst. Trzy zaczęte naraz rozproszą ten rok."
+      },
+      "4": {
+        "t": "Rok domu",
+        "x": "Mieszkanie, rodzice, korzenie. Czasem przeprowadzka, czasem tylko zgoda na to, skąd pochodzisz.",
+        "d": "Urządź choć jeden pokój tak, jak Ty chcesz. Zapytaj starszych o historię, której jeszcze nie znasz."
+      },
+      "5": {
+        "t": "Rok miłości i zabawy",
+        "x": "Romans, dzieci, twórczość: wszystko, co robi się dla radości.",
+        "d": "Zrób coś własnego i pokaż to ludziom. Ubieraj się tak, żeby bawić się tym, co nosisz."
+      },
+      "6": {
+        "t": "Rok codzienności",
+        "x": "Praca, zdrowie, rytm dnia. To, co robisz codziennie, waży teraz więcej niż wielkie postanowienia.",
+        "d": "Zmień jeden nawyk na raz i daj mu czterdzieści dni. Badania zrób na początku roku, nie na końcu."
+      },
+      "7": {
+        "t": "Rok drugiej osoby",
+        "x": "Związek, wspólnik, umowa. Wiele ważnych spraw decyduje się teraz we dwoje.",
+        "d": "Mów, czego potrzebujesz, zanim ktoś zgadnie źle. Przed podpisem przeczytaj drobny druk."
+      },
+      "8": {
+        "t": "Rok głębokiej zmiany",
+        "x": "Coś się kończy, żeby zrobić miejsce. Wspólne pieniądze, spadki i bliskość wymagają szczerości.",
+        "d": "Pożegnaj jedną rzecz, której trzymasz się z przyzwyczajenia. Nie musisz przechodzić przez to w samotności."
+      },
+      "9": {
+        "t": "Rok dalekiej drogi",
+        "x": "Podróż, studia, wiara, obcy język: świat robi się większy.",
+        "d": "Zaplanuj jedną podróż, która nauczy Cię czegoś nowego. Dokumenty sprawdź wcześniej."
+      },
+      "10": {
+        "t": "Rok, w którym Cię widać",
+        "x": "Zawód, nazwisko, awans. Zbierasz to, na co pracujesz od lat.",
+        "d": "Powiedz głośno, jakie stanowisko Cię interesuje. Zadbaj o jeden bardzo dobry strój na ważne dni."
+      },
+      "11": {
+        "t": "Rok przyjaciół i planów",
+        "x": "Ludzie, z którymi dzielisz marzenia, otwierają drzwi szybciej niż wysiłek w pojedynkę.",
+        "d": "Wróć do jednego marzenia, które odkładasz, i opowiedz o nim trzem osobom."
+      },
+      "12": {
+        "t": "Rok ciszy",
+        "x": "Kończy się dwanaście lat. Sprzątasz, odpoczywasz, zamykasz sprawy.",
+        "d": "Nie zaczynaj wielkich rzeczy na siłę. Oddaj ubrania, w których Cię już nie ma."
+      }
+    },
+    "lord": {
+      "Sun": "Prowadzi przez to, co daje Ci dumę. Decyzje podejmuj w dzień, po dobrze przespanej nocy.",
+      "Moon": "Prowadzi przez nastrój i potrzeby. Rok będzie falował, więc nie oceniaj go po jednym gorszym tygodniu.",
+      "Mercury": "Prowadzi przez rozmowy, papiery i ciekawość. Gdy cofa się na niebie, sprawdź wszystko dwa razy.",
+      "Venus": "Prowadzi przez to, co lubisz i kogo kochasz. W tym roku gust jest dobrym doradcą.",
+      "Mars": "Prowadzi przez działanie. Ruszaj, zanim plan będzie doskonały, ale zostaw jeden dzień w tygodniu na odpoczynek.",
+      "Jupiter": "Prowadzi przez szczęście i rozmach. Mów „tak” częściej niż zwykle, tylko nie wszystkiemu naraz.",
+      "Saturn": "Prowadzi przez obowiązek i czas. Wyniki przychodzą później, za to zostają."
+    }
+  },
+  "HomeAway": {
+    "metaTitle": "Planety w domu i w podróży: godności w Twoim horoskopie",
+    "metaDescription": "W jednych znakach planeta czuje się u siebie, w innych musi się starać. Zobacz siedem planet swojego horoskopu i co im pomaga.",
+    "title": "Planety w domu i w podróży",
+    "lead": "Każda planeta ma znaki, w których jest u siebie, i takie, w których żyje na walizkach. Dawni astrolodzy nazywali to godnościami.",
+    "go": "Sprawdź moje planety",
+    "stairs": "Twoje planety na pięciu stopniach",
+    "easy": "Wiele przychodzi Ci naturalnie",
+    "easyX": "Więcej Twoich planet stoi tam, gdzie lubi. Uważaj tylko, żeby talentu nie brać za coś oczywistego.",
+    "hard": "Siłę wyrabiasz w drodze",
+    "hardX": "Kilka Twoich planet stoi daleko od domu. Tacy ludzie uczą się wcześniej i często zachodzą dalej, bo nic nie dostali za darmo.",
+    "even": "Równowaga między łatwym a trudnym",
+    "evenX": "Jedne sprawy idą same, inne trzeba oswoić. Poniżej zobaczysz, które są które.",
+    "mine": "Twoje siedem planet",
+    "inSign": "{planet} w znaku {sign}",
+    "planet": "Planeta",
+    "allT": "Cała tabela",
+    "allX": "Siedem planet widocznych gołym okiem i ich znaki, tak jak zapisano je w starożytności.",
+    "seat": {
+      "home": {
+        "n": "u siebie",
+        "x": "Ta planeta jest u siebie i działa bez tłumaczenia."
+      },
+      "honour": {
+        "n": "gość honorowy",
+        "x": "Przyjmują ją tu z honorami, więc pokazuje najlepszą stronę."
+      },
+      "guest": {
+        "n": "w gościnie",
+        "x": "Jest tu zwykłym gościem: dostosowuje się do gospodarza znaku."
+      },
+      "abroad": {
+        "n": "daleko od domu",
+        "x": "Stoi naprzeciw własnego domu, więc musi mówić cudzym językiem."
+      },
+      "tired": {
+        "n": "bez sił",
+        "x": "Tu ma najmniej wsparcia i szybciej się męczy."
+      }
+    },
+    "about": {
+      "Sun": "Chodzi o pewność siebie i to, jak zajmujesz miejsce.",
+      "Moon": "Chodzi o poczucie bezpieczeństwa i o to, co Cię uspokaja.",
+      "Mercury": "Chodzi o myślenie, słowa i sposób, w jaki się uczysz.",
+      "Venus": "Chodzi o miłość, gust i to, na ile sobie pozwalasz.",
+      "Mars": "Chodzi o odwagę, złość i ruszanie z miejsca.",
+      "Jupiter": "Chodzi o szczęście, wiarę i wielkie plany.",
+      "Saturn": "Chodzi o czas, granice i to, co budujesz latami."
+    },
+    "help": {
+      "Sun": "Pomaga mówienie „ja” bez przepraszania i jedna rzecz tygodniowo zrobiona tylko dla siebie.",
+      "Moon": "Pomaga stała pora snu, ciepły posiłek i ktoś, przy kim można nic nie mówić.",
+      "Mercury": "Pomaga zapisywanie, a przed ważną rozmową trzy zdania przygotowane na kartce.",
+      "Venus": "Pomaga kupowanie dotykiem, a nie wzrokiem, i przyjmowanie komplementów zwykłym „dziękuję”.",
+      "Mars": "Pomaga ruch, najlepiej codziennie, i mówienie „nie” od razu, zanim urośnie złość.",
+      "Jupiter": "Pomaga nauka od kogoś, kto jest dalej, i hojność w małych sprawach.",
+      "Saturn": "Pomaga plan z datą i prawo do przerwy wpisane w kalendarz."
+    }
+  },
+  "BirthPhase": {
+    "title": "Faza Księżyca i Twój sposób zaczynania",
+    "titleMine": "Księżyc tamtej nocy i Twój sposób zaczynania",
+    "lead": "Księżyc rośnie i maleje, a z fazy, w której był przy narodzinach, czyta się, jak ktoś wchodzi w nowe sprawy i jak je kończy. Dotknij pozostałych, żeby porównać.",
+    "yours": "Twoja",
+    "begin": "Jak zaczynasz",
+    "end": "Jak kończysz",
+    "help": "Co pomaga",
+    "new": {
+      "t": "Na instynkt",
+      "begin": "Ruszasz, zanim plan jest gotowy, i często masz rację.",
+      "end": "Kończysz, gdy mija ciekawość, a nie gdy praca jest zrobiona.",
+      "help": "Ktoś obok, kto lubi domykać szczegóły."
+    },
+    "waxC": {
+      "t": "Mimo wiatru",
+      "begin": "Potrzebujesz oderwać się od tego, co było; pierwszy krok kosztuje, kolejne już nie.",
+      "end": "Kończysz uparcie, nawet gdy inni dawno odpuścili.",
+      "help": "Mniej oglądania się za siebie i jedna osoba, która w Ciebie wierzy."
+    },
+    "first": {
+      "t": "Przez działanie",
+      "begin": "Zaczynasz od przeszkody: coś trzeba rozstrzygnąć albo zbudować od nowa.",
+      "end": "Kończysz szybko, czasem za szybko, żeby zacząć następne.",
+      "help": "Dzień przerwy przed ważną decyzją."
+    },
+    "waxG": {
+      "t": "Aż będzie dobrze",
+      "begin": "Przygotowujesz się długo i zadajesz dobre pytania.",
+      "end": "Kończysz z trudem, bo zawsze można coś jeszcze poprawić.",
+      "help": "Data, po której już nic nie poprawiasz."
+    },
+    "full": {
+      "t": "Oczami innych",
+      "begin": "Zaczynasz, gdy ktoś jest obok: rozmowa rozjaśnia Ci w głowie.",
+      "end": "Kończysz, gdy widzisz efekt w cudzych oczach.",
+      "help": "Godzina sam na sam ze sobą, zanim zapytasz o zdanie."
+    },
+    "wanG": {
+      "t": "Dzieląc się",
+      "begin": "Zaczynasz, gdy masz co przekazać: wiedzę, przepis, doświadczenie.",
+      "end": "Kończysz, opowiadając o tym innym.",
+      "help": "Słuchanie z tą samą uwagą, z jaką uczysz."
+    },
+    "last": {
+      "t": "Z krytycznym okiem",
+      "begin": "Zaczynasz od porządku: najpierw odrzucasz to, co nie działa.",
+      "end": "Kończysz zdecydowanie i nie wracasz.",
+      "help": "Dobre słowo także dla tego, co się nie udało."
+    },
+    "wanC": {
+      "t": "Po cichu",
+      "begin": "Zaczynasz w głowie, długo przed innymi, i rzadko o tym mówisz.",
+      "end": "Kończysz pięknie: umiesz się żegnać i zostawiać miejsce na nowe.",
+      "help": "Zapisanie jednego marzenia i pokazanie go komuś."
+    }
+  },
+  "Generations": {
+    "metaTitle": "Niebo pokoleń: Pluton, Neptun i Uran według roku urodzenia",
+    "metaDescription": "Trzy powolne planety zostają w jednym znaku latami. Zobacz, co łączy Cię z rówieśnikami i gdzie dotyka to właśnie Ciebie.",
+    "title": "Niebo pokoleń",
+    "lead": "Pluton, Neptun i Uran poruszają się tak wolno, że mają je w tym samym znaku całe roczniki. Mówią, o co walczy pokolenie, o czym marzy i co zmienia.",
+    "go": "Pokaż moje pokolenie",
+    "inSign": "{planet} w znaku {sign}",
+    "years": "{a}–{b}",
+    "to": "do {b}",
+    "from": "od {a}",
+    "mine": "Co łączy Cię z rówieśnikami",
+    "here": "U Ciebie działa to w domu {n}: {about}. Tam przeżywasz sprawę całego pokolenia po swojemu.",
+    "allT": "Wszystkie pokolenia od 1920 roku",
+    "allX": "Znajdź rodziców, dzieci, szefową. Na granicy dwóch znaków lata się zazębiają: planety cofają się i wracają.",
+    "what": {
+      "Pluto": {
+        "t": "O co walczycie",
+        "x": "Pluton pokazuje, co pokolenie burzy i buduje od nowa."
+      },
+      "Neptune": {
+        "t": "O czym marzycie",
+        "x": "Neptun nadaje kolor muzyce, modzie i tęsknotom swoich lat."
+      },
+      "Uranus": {
+        "t": "Co zmieniacie",
+        "x": "Uran zostaje około siedmiu lat, więc dzieli pokolenie na mniejsze grupy."
+      }
+    },
+    "pluto": {
+      "cancer": {
+        "t": "Pokolenie, które broniło domu",
+        "x": "Dorastało, gdy dom i ojczyznę można było stracić. Rodzina i zapasy w spiżarni były sprawą życia."
+      },
+      "leo": {
+        "t": "Pokolenie, które chciało być kimś",
+        "x": "Po wojnie postawiło na siebie: gwiazdy kina, rock, własny samochód i prawo do szczęścia."
+      },
+      "virgo": {
+        "t": "Pokolenie, które poprawiało świat",
+        "x": "Zmieniło pracę, medycynę i kuchnię. Szuka sposobu, żeby rzeczy działały lepiej i zdrowiej."
+      },
+      "libra": {
+        "t": "Pokolenie, które wymyśliło związki od nowa",
+        "x": "Rozwody rodziców nauczyły je, że miłość to umowa dwojga równych ludzi. Ma świetne oko do ubrań i wzornictwa."
+      },
+      "scorpio": {
+        "t": "Pokolenie, które nie boi się prawdy",
+        "x": "Mówi głośno o tym, o czym inni milczeli: o ciele, terapii, pieniądzach i władzy."
+      },
+      "sagittarius": {
+        "t": "Pokolenie bez granic",
+        "x": "Tanie loty, internet, przyjaciele na trzech kontynentach. Pyta, w co warto wierzyć."
+      },
+      "capricorn": {
+        "t": "Pokolenie, które liczy inaczej",
+        "x": "Urodziło się w czasie kryzysów i nie ufa starym obietnicom. Zbuduje własne zasady pracy."
+      },
+      "aquarius": {
+        "t": "Pokolenie, które dopiero przychodzi",
+        "x": "Dzieci dorastające obok mądrych maszyn. Zapytają, co należy do człowieka."
+      }
+    },
+    "neptune": {
+      "leo": "Marzenie o wielkiej scenie: kino, jazz i blask po trudnych latach.",
+      "virgo": "Marzenie skromne i pracowite: chleb, zdrowie, porządek w świecie, który go stracił.",
+      "libra": "Marzenie o pokoju i o miłości jak z filmu. Moda wraca do elegancji.",
+      "scorpio": "Marzenie o wolności bez wstydu: psychodelia, wielkie pytania, muzyka, która zostaje pod skórą.",
+      "sagittarius": "Marzenie o drodze i o mądrości z daleka: plecak, joga, tkaniny z innych stron świata.",
+      "capricorn": "Marzenie o sukcesie, który widać: marynarka, dobra firma, własne mieszkanie. Potem przyszło pytanie, czy to wystarczy.",
+      "aquarius": "Marzenie o sieci, która łączy wszystkich. Przyjaźnie z ekranu bywają tu równie prawdziwe jak te ze szkoły.",
+      "pisces": "Marzenie o czułości: zdrowie psychiczne, wyobraźnia, obrazy, w których trudno odróżnić sen od zdjęcia.",
+      "aries": "Marzenie, które dopiero się zapala: odwaga, żeby zacząć coś, czego jeszcze nie ma."
+    },
+    "uranus": {
+      "aries": "Zmieniacie wszystko, co wymaga pierwszego kroku. Nie czekacie na pozwolenie.",
+      "taurus": "Zmieniacie pieniądze, jedzenie i stosunek do rzeczy: kupić raz, a porządnie.",
+      "gemini": "Zmieniacie sposób mówienia: nowe słowa, nowe media, wszystko szybciej.",
+      "cancer": "Zmieniacie dom i rodzinę. Każdy może ją skomponować po swojemu.",
+      "leo": "Zmieniacie to, jak się pokazujemy: odważniejsze kolory, własny głos, nowa scena.",
+      "virgo": "Zmieniacie codzienną pracę i dbanie o zdrowie, krok po kroku.",
+      "libra": "Zmieniacie związki i pojęcie elegancji. Równość staje się czymś zwyczajnym.",
+      "scorpio": "Zmieniacie to, o czym się milczało. Wracacie silniejsi po każdym upadku.",
+      "sagittarius": "Zmieniacie szkołę, podróże i wiarę. Świat jest dla Was jednym dużym miastem.",
+      "capricorn": "Zmieniacie firmy i urzędy od środka, cierpliwie i skutecznie.",
+      "aquarius": "Zmieniacie technikę i przyjaźń. Dziwne pomysły stają się Waszym domem.",
+      "pisces": "Zmieniacie wyobraźnię i współczucie. Sztuka i pomaganie idą u Was razem."
+    }
+  },
+  "Pairings": {
+    "metaTitle": "Tabela połączeń: jeden kolor, cztery zestawy dla Twojej Wenus",
+    "metaDescription": "Masz marynarkę w kolorze, do którego nic nie pasuje? Wybierz rzecz i kolor, a zobaczysz cztery sposoby noszenia dobrane do Twojej Wenus.",
+    "title": "Tabela połączeń",
+    "lead": "Wybierz rzecz, którą już masz. Dobieramy do niej kolory z palety Twojej Wenus: na co dzień, do pracy i na wieczór.",
+    "ring": "Wybierz znak Wenus",
+    "have": "Mam…",
+    "colour": "w kolorze",
+    "drawer": "Z Twojej szuflady kolorów",
+    "for": "{piece}, {colour}: Wenus w znaku {sign}",
+    "shop": "Rzeczy dla Wenus w znaku {sign}",
+    "m": {
+      "jacket": "Marynarka",
+      "top": "Bluzka",
+      "skirt": "Spódnica",
+      "trousers": "Spodnie",
+      "dress": "Sukienka",
+      "bag": "Torebka",
+      "shoes": "Buty"
+    },
+    "c": {
+      "black": "czarny",
+      "graphite": "grafitowy",
+      "grey": "szary",
+      "ivory": "złamana biel",
+      "cream": "kremowy",
+      "camel": "camelowy",
+      "brown": "brązowy",
+      "burgundy": "bordowy",
+      "red": "czerwony",
+      "orange": "pomarańczowy",
+      "mustard": "musztardowy",
+      "olive": "oliwkowy",
+      "green": "butelkowa zieleń",
+      "teal": "morski",
+      "sky": "błękitny",
+      "navy": "granatowy",
+      "violet": "fioletowy",
+      "lilac": "liliowy",
+      "pink": "różowy",
+      "fuchsia": "fuksja"
+    },
+    "n": {
+      "cream": "krem",
+      "sand": "piaskowy",
+      "camel": "camel",
+      "grey": "szary",
+      "chocolate": "czekoladowy",
+      "navy": "granat",
+      "black": "czerń",
+      "deeper": "ciemniejszy odcień",
+      "lighter": "jaśniejszy odcień"
+    },
+    "w": {
+      "tone": {
+        "t": "Ton w ton",
+        "x": "Ten sam kolor, jaśniejszy i ciemniejszy. Wydłuża sylwetkę i wygląda drogo nawet przy prostych rzeczach. Zmieniaj faktury, nie kolor."
+      },
+      "calm": {
+        "t": "Spokojnie",
+        "x": "Dwa neutralne kolory robią miejsce dla Twojego. Zestaw do pracy i na dni, w których nie chcesz myśleć o ubraniu."
+      },
+      "awake": {
+        "t": "Żywo",
+        "x": "Jeden kolor z palety Twojej Wenus rozmawia z Twoim. Trzeci zostaje cichy, żeby nie zrobiło się głośno."
+      },
+      "night": {
+        "t": "Na wieczór",
+        "x": "Najciemniejszy i najjaśniejszy kolor Twojej Wenus. Dodaj jedną błyszczącą rzecz i zdejmij jedną przed wyjściem."
+      }
+    },
+    "ruleT": "Zasada 60, 30, 10",
+    "rule": "Najwięcej jednego koloru, połowę mniej drugiego, a trzeciego tylko odrobinę: torebka, usta, apaszka. Dzięki temu nawet trudny kolor znajduje swoje miejsce."
+  },
+  "FabricTouch": {
+    "metaTitle": "Tkaniny Wenus: rozpoznaj je dotykiem",
+    "metaDescription": "Jedwab, wełna, len, aksamit, kaszmir i bawełna: jak je rozpoznać palcami w sklepie z rzeczami z drugiej ręki i które Wenus je kochają.",
+    "title": "Tkaniny Wenus",
+    "lead": "Metki się gubią, palce pamiętają. Naucz się sześciu tkanin, a w każdym sklepie z rzeczami z drugiej ręki znajdziesz coś dobrego.",
+    "ring": "Wybierz znak Wenus",
+    "for": "Czego szuka Wenus w znaku {sign}",
+    "tabs": "Tkaniny",
+    "loves": "Które Wenus ją kochają",
+    "q": {
+      "feel": "Pod palcami",
+      "test": "Próba w sklepie",
+      "fake": "Co ją udaje",
+      "body": "Na ciele",
+      "age": "Jak się starzeje"
+    },
+    "f": {
+      "silk": {
+        "n": "Jedwab",
+        "feel": "Gładki i chłodny, po chwili ma temperaturę dłoni. Lekko „chwyta” suchą skórę.",
+        "test": "Zgnieć róg w dłoni na pięć sekund: powinny zostać miękkie, płytkie zagniecenia. Potarty przy uchu cicho skrzypi jak śnieg.",
+        "fake": "Poliestrowa satyna: śliska, zawsze chłodna, błyszczy na biało, a nie w swoim kolorze.",
+        "body": "Chłodzi latem i grzeje zimą. Pokazuje ruch, nie kształt.",
+        "age": "Pierwszy słabnie pod pachami i na szwach. Obejrzyj je pod światło."
+      },
+      "wool": {
+        "n": "Wełna",
+        "feel": "Sprężysta i sucha, z lekkim puszkiem. Dobra nie drapie w zagięciu łokcia.",
+        "test": "Ściśnij i puść: wraca do kształtu niemal bez zagnieceń.",
+        "fake": "Akryl: lżejszy, elektryzuje włosy i mechaci się w twarde kulki.",
+        "body": "Trzyma linię ramion i kantów, oddycha, nie chłonie zapachów.",
+        "age": "Szukaj dziurek od moli przy kołnierzu i pod paskiem. Kulki można zgolić, dziurki wymagają cerowania."
+      },
+      "linen": {
+        "n": "Len",
+        "feel": "Chłodny i konkretny, z małymi zgrubieniami nitki, które są jego podpisem.",
+        "test": "Zagnieć go: ostre zagniecenia to dobry znak. Kropla wody znika natychmiast.",
+        "fake": "Mieszanki z wiskozą: miękkie od pierwszego dnia i całkiem równe.",
+        "body": "Nie klei się do skóry w upale. Zagniecenia są częścią uroku.",
+        "age": "Z każdym praniem mięknie. Stary len bywa lepszy od nowego."
+      },
+      "velvet": {
+        "n": "Aksamit",
+        "feel": "Gęsty i głęboki. W jedną stronę gładki, w drugą stawia opór i ciemnieje.",
+        "test": "Przeciągnij palcem pod włos: ślad powinien być wyraźny i zniknąć po pogłaskaniu.",
+        "fake": "Welur z poliestru: błyszczy równo i jest gumowy w dotyku.",
+        "body": "Pochłania światło, więc twarz wygląda jaśniej. Dodaje objętości.",
+        "age": "Wyciera się na łokciach i siedzeniu. Zgniecione włosie podniesie para, wytarte już nie wróci."
+      },
+      "cashmere": {
+        "n": "Kaszmir",
+        "feel": "Lekki jak oddech i ciepły natychmiast. Palce zapadają się, a nie ślizgają.",
+        "test": "Rozciągnij delikatnie ściągacz i puść: dobry wraca do siebie.",
+        "fake": "Bardzo miękka wełna zmiękczana silikonem: śliska w dotyku, po praniu drapie.",
+        "body": "Grzeje bez grubości. Dobry na płaszcz zbyt cienki na zimę.",
+        "age": "Mechaci się na początku, potem przestaje. Pranie ręczne go odmładza."
+      },
+      "cotton": {
+        "n": "Bawełna",
+        "feel": "Sucha, matowa i uczciwa. Gruba popelina jest gładka jak papier.",
+        "test": "Spójrz pod światło: im gęstszy splot, tym dłużej posłuży.",
+        "fake": "Mieszanki z poliestrem: nie gniotą się, ale po południu robi się w nich gorąco.",
+        "body": "Daje swobodę i świeżość, najlepsza blisko skóry.",
+        "age": "Blaknie i mięknie. Sprawdź kołnierz i mankiety, bo tam przeciera się najszybciej."
+      }
+    },
+    "s": {
+      "aries": "Tkaniny, które nie przeszkadzają w ruchu: mocna bawełna i skóra. Zapytaj ręki, czy rzecz wytrzyma Twoje tempo.",
+      "taurus": "Najpierw dotyk, potem kolor. Kaszmir, aksamit i gruby jedwab to Twój język.",
+      "gemini": "Lekkie i przewiewne, łatwe do zmieniania w ciągu dnia: popelina, len, cienki jedwab.",
+      "cancer": "To, co już kiedyś kogoś ogrzało: miękki kaszmir, jedwab sprany przez lata.",
+      "leo": "Tkaniny, które łapią światło: aksamit i jedwabna satyna. Błysk ma być głęboki, nie plastikowy.",
+      "virgo": "Czysty skład i porządny splot. Len, dobra bawełna, sucha wełna: rzeczy, które wytrzymają pranie.",
+      "libra": "Jedwab, który sam układa się w dobrą linię. Unikaj wszystkiego, co sztywne i skrzypi.",
+      "scorpio": "Tkaniny z tajemnicą: aksamit, skóra, matowy jedwab. Mają prosić, żeby ich dotknąć.",
+      "sagittarius": "Rzeczy na drogę: wełna, która się nie gniecie, i len, któremu gniecenie pasuje.",
+      "capricorn": "Gęsta wełna i kaszmir na lata. Sprawdź podszewkę: mówi prawdę o całej reszcie.",
+      "aquarius": "Zaskakujące połączenia: bawełna o metalicznym połysku, techniczne nitki, stary len w nowym kroju.",
+      "pisces": "Miękkie i płynne, prawie bez wagi. Jedwab, w którym czuć powietrze."
+    },
+    "handsT": "Cztery ruchy ręki",
+    "handsX": "Zajmują dziesięć sekund i mówią więcej niż metka.",
+    "h": {
+      "1": {
+        "t": "Pogłaszcz",
+        "x": "Wierzchem dłoni, bo tam skóra czuje najwięcej. Sztuczne włókna zostają chłodne."
+      },
+      "2": {
+        "t": "Zgnieć",
+        "x": "Pięć sekund w pięści. Zagniecenia powiedzą, z czego jest rzecz i ile będzie pracy z żelazkiem."
+      },
+      "3": {
+        "t": "Podnieś pod światło",
+        "x": "Widać przetarcia, dziurki i gęstość splotu."
+      },
+      "4": {
+        "t": "Zajrzyj do środka",
+        "x": "Szwy, podszewka i zapas materiału. Szeroki zapas to znak, że ktoś szył z myślą o latach."
+      }
+    },
+    "care": "Jak prać i przechowywać"
+  },
+  "VenusDetail": {
+    "today": "Dziś wypatruj na ubraniu",
+    "in": "Wenus w znaku {sign}",
+    "has": "Ma go ta rzecz",
+    "near": "Rzecz dla dzisiejszej Wenus",
+    "d": {
+      "pearl": {
+        "t": "Perłowy guzik",
+        "x": "Dotknij go wargą: prawdziwa masa perłowa jest chłodna, plastik ciepły. Odpowiada kolczykom lepiej niż naszyjnik."
+      },
+      "gold": {
+        "t": "Złote okucia",
+        "x": "Klamra albo guziki wystarczą za biżuterię. Dobierz do nich tylko jedną złotą rzecz, najlepiej zegarek."
+      },
+      "bow": {
+        "t": "Kokarda",
+        "x": "Zawiązana luźno, z nierównymi końcami, nie jest słodka. Najlepiej wygląda pod surową marynarką."
+      },
+      "lining": {
+        "t": "Podszewka w innym kolorze",
+        "x": "Sekret, który widać przy zdejmowaniu płaszcza. Powtórz jej kolor na paznokciach albo w szalu."
+      },
+      "cuff": {
+        "t": "Mankiet na pokaz",
+        "x": "Wysuń go na dwa centymetry spod rękawa. Ręce mówią, zanim Ty zaczniesz."
+      },
+      "pleat": {
+        "t": "Plisa",
+        "x": "Rusza się, kiedy idziesz. Noś ją z płaskim butem i prostą górą, żeby grała pierwsze skrzypce."
+      },
+      "collar": {
+        "t": "Kołnierz, który rysuje twarz",
+        "x": "Postaw go z tyłu, z przodu zostaw otwarty. Szyja robi się dłuższa bez żadnej biżuterii."
+      },
+      "belt": {
+        "t": "Pasek w talii",
+        "x": "Przewiąż nim coś, co paska nie miało: płaszcz, kardigan, za dużą koszulę."
+      },
+      "lace": {
+        "t": "Koronka na brzegu",
+        "x": "Dwa centymetry spod swetra działają mocniej niż cała sukienka. Szukaj koronki z wyraźną nitką."
+      },
+      "seam": {
+        "t": "Przeszycie w kontraście",
+        "x": "Cienka linia, która pokazuje, jak rzecz jest zbudowana. Dobierz do niej kolor butów."
+      },
+      "pocket": {
+        "t": "Dobra kieszeń",
+        "x": "Włóż rękę: ma się zmieścić cała i wisieć swobodnie. Kieszeń zmienia postawę."
+      },
+      "embroidery": {
+        "t": "Haft",
+        "x": "Obejrzyj lewą stronę: porządne nitki znaczą, że ktoś się nie spieszył. Reszta stroju gładka."
+      },
+      "back": {
+        "t": "Plecy",
+        "x": "Wycięcie, zakładka albo rząd guzików z tyłu. Zostaje w pamięci, kiedy wychodzisz."
+      },
+      "shoulder": {
+        "t": "Mocne ramię",
+        "x": "Dół zostaw wąski albo miękki. Jedna duża linia wystarczy na cały strój."
+      },
+      "fringe": {
+        "t": "Frędzle",
+        "x": "Policz miejsca, w których coś się rusza: jedno wystarczy. Szal, torebka albo rąbek."
+      },
+      "velvet": {
+        "t": "Kawałek aksamitu",
+        "x": "Wstążka, wyłogi, but. Nawet w południe, jeśli obok jest dżins albo wełna."
+      },
+      "shine": {
+        "t": "Jeden błysk",
+        "x": "Metaliczna nitka przy codziennych rzeczach. Im prostszy sweter, tym lepiej świeci."
+      },
+      "drape": {
+        "t": "Drapowanie",
+        "x": "Tkanina sama rysuje linię. Sprawdź je w ruchu, a nie na wieszaku, bo tam wygląda na przypadek."
+      }
+    }
+  },
+  "YearAgenda": {
+    "metaTitle": "Agenda Twojego roku do wydruku",
+    "metaDescription": "Dwanaście miesięcy z Twoimi liczbami, fazami Księżyca i arkanami. PDF w dwóch stylach, w formacie A4 i A5, po polsku, angielsku i włosku.",
+    "title": "Agenda Twojego roku",
+    "lead": "Podaj datę urodzenia. Każdy miesiąc i każdy dzień dostanie Twoją liczbę, a do tego Księżyce i arkana. Potem wydrukuj całość.",
+    "go": "Pokaż mój rok",
+    "which": "Który rok",
+    "yearIs": "Twoja liczba na rok {year}",
+    "printT": "Twoja agenda w PDF",
+    "printX": "Siedemnaście stron: okładka, rok na jednej stronie, dwanaście miesięcy, objaśnienie liczb i miejsce na notatki.",
+    "name": "Imię na okładce",
+    "size": "Format",
+    "s": {
+      "A4": "A4, do segregatora",
+      "A5": "A5, do torebki"
+    },
+    "style": "Styl agendy",
+    "save": "Pobierz PDF",
+    "print": "Otwórz i drukuj",
+    "wait": "Składamy strony…",
+    "bad": "PDF nie powstał. Spróbuj jeszcze raz.",
+    "private": "Agenda powstaje na Twoim urządzeniu. Data urodzenia nigdzie nie jest wysyłana.",
+    "st": {
+      "lux": {
+        "t": "Ilustrowana",
+        "x": "Karta miesiąca, siatka dni i złote liczby."
+      },
+      "classic": {
+        "t": "Klasyczna",
+        "x": "Tabela z linijką na każdy dzień, mało tuszu."
+      }
+    },
+    "allT": "Rok {year}, miesiąc po miesiącu",
+    "arc": "Arkan miesiąca: {name}",
+    "moonAt": "{d}: {sign}",
+    "h": {
+      "month": "Miesiąc",
+      "number": "Twoja liczba",
+      "arc": "Arkan",
+      "new": "Nów",
+      "full": "Pełnia",
+      "day": "Dzień",
+      "no": "Liczba",
+      "moon": "Księżyc"
+    },
+    "q": {
+      "0": "Nów",
+      "1": "Pierwsza kwadra",
+      "2": "Pełnia",
+      "3": "Ostatnia kwadra"
+    },
+    "pdf": {
+      "title": "Agenda mojego roku",
+      "sub": "Dwanaście miesięcy z moimi liczbami, Księżycami i arkanami.",
+      "file": "agenda",
+      "year": "Rok {year}",
+      "yearX": "Liczba miesiąca mówi, na co jest teraz dobry czas. Arkan podaje ton. Przy nowiu zaczynaj, przy pełni sprawdzaj i dziękuj.",
+      "notes": "Notatki",
+      "intent": "Czego chcę w tym miesiącu",
+      "readT": "Jak czytać liczby",
+      "readX": "Mała liczba przy każdym dniu to Twój dzień osobisty. Dni z szóstką, liczbą Wenus, i dni zgodne z liczbą miesiąca zostaw na to, co ważne.",
+      "yes": "Tak:",
+      "no": "Nie:"
+    },
+    "n": {
+      "1": {
+        "t": "Początek",
+        "x": "Dobry czas na pierwszy krok i decyzje podejmowane bez pytania innych. To, co teraz zasiejesz, będzie rosło długo.",
+        "w": "Załóż jedną rzecz w czerwieni albo nowe buty: mają prowadzić."
+      },
+      "2": {
+        "t": "Cierpliwość i dwoje",
+        "x": "Rzeczy dojrzewają powoli i najlepiej z kimś. Słuchaj dłużej niż zwykle, a odpowiadaj następnego dnia.",
+        "w": "Miękkie tkaniny i dwa odcienie tego samego koloru."
+      },
+      "3": {
+        "t": "Głos i radość",
+        "x": "Pokaż to, co robisz: napisz, zaśpiewaj, zaproś. Ludzie chętniej niż zwykle powiedzą „tak”.",
+        "w": "Żółty, złoto albo kolczyki, które się ruszają."
+      },
+      "4": {
+        "t": "Porządek",
+        "x": "Papiery, dom, zdrowie, konto. Mało błysku, dużo spokoju, który zostaje na później.",
+        "w": "Proste linie i dobre kieszenie. Zrób przegląd szafy."
+      },
+      "5": {
+        "t": "Zmiana",
+        "x": "Przychodzi coś, czego nie było w planie. Zostaw wolne miejsce w kalendarzu i nie podpisuj niczego na długie lata.",
+        "w": "Coś, czego jeszcze nie nosisz: inny krój, wzór, turkus."
+      },
+      "6": {
+        "t": "Miłość i dom",
+        "x": "Liczba Wenus. Bliskie osoby wołają o czas, a piękne rzeczy same Cię znajdują. Uważaj, żeby nie dźwigać za wszystkich.",
+        "w": "Róż, zieleń, perfumy. To miesiąc na najładniejszą rzecz w szafie."
+      },
+      "7": {
+        "t": "Cisza",
+        "x": "Mniej ludzi, więcej myśli. Dobry czas na naukę, badania i odpowiedź, która przychodzi na spacerze.",
+        "w": "Granat, fiolet i jedna rzecz tylko dla siebie, pod spodem."
+      },
+      "8": {
+        "t": "Siła i pieniądze",
+        "x": "Proś o stawkę, zamykaj umowy, spłacaj. To, co zostało uczciwie zrobione, teraz wraca.",
+        "w": "Marynarka z mocnym ramieniem i zegarek."
+      },
+      "9": {
+        "t": "Zamknięcie",
+        "x": "Dokończ, oddaj, wybacz. Nie zaczynaj teraz niczego wielkiego, zrób na to miejsce.",
+        "w": "Oddaj trzy rzeczy, których nie nosisz. Bordo pasuje do pożegnań."
+      }
+    }
+  },
+  "MissingWear": {
+    "metaTitle": "Brakująca liczba do noszenia",
+    "metaDescription": "Której liczby nie ma w Twoim imieniu? Zobacz kolor, krój, tkaninę i dodatek, którymi możesz ją założyć.",
+    "title": "Brakująca liczba do noszenia",
+    "lead": "Każda litera imienia niesie liczbę. Czego nie ma w imieniu, można włożyć na siebie: w kolorze, kroju i jednym dodatku.",
+    "name": "Imię i nazwisko",
+    "go": "Znajdź brakujące liczby",
+    "miss": "{k, plural, one {Brakuje liczby: {n}} other {Brakuje liczb: {n}}}",
+    "none": "Masz wszystkie dziewięć liczb, to rzadkość. Najciszej brzmi {n}.",
+    "pick": "Wybierz liczbę",
+    "key": "Przerywana ramka oznacza liczbę, której nie ma w imieniu.",
+    "lack": "Brakuje Ci liczby {n}",
+    "have": "Liczba {n} jest w Twoim imieniu",
+    "num": "Liczba {n}",
+    "q": {
+      "colour": "Kolor",
+      "shape": "Krój",
+      "cloth": "Tkanina",
+      "detail": "Dodatek",
+      "when": "Kiedy"
+    },
+    "n": {
+      "1": {
+        "shape": "Jedna wyraźna linia, bez wzoru: marynarka albo prosty płaszcz.",
+        "cloth": "Gęsta wełna albo gładka skóra.",
+        "detail": "Pasek z mocną klamrą.",
+        "when": "W dniu, w którym prosisz o coś dla siebie."
+      },
+      "2": {
+        "shape": "Otulający i miękki, wiązany lub na zakładkę.",
+        "cloth": "Kaszmir, jedwab, dżersej.",
+        "detail": "Apaszka, którą pożyczasz albo dostajesz w prezencie.",
+        "when": "Na rozmowę, w której chcesz usłyszeć drugą osobę."
+      },
+      "3": {
+        "shape": "Coś, co się rusza: bluzka z falbaną, spódnica z koła.",
+        "cloth": "Lekka bawełna albo krepa w druk.",
+        "detail": "Kolczyki, o które ktoś zapyta.",
+        "when": "Kiedy masz coś pokazać albo opowiedzieć."
+      },
+      "4": {
+        "shape": "Prosty i dopasowany, na guziki.",
+        "cloth": "Bawełna, len, gabardyna.",
+        "detail": "Zegarek albo torebka z przegródkami.",
+        "when": "W poniedziałek i zawsze, gdy w głowie jest bałagan."
+      },
+      "5": {
+        "shape": "Luźny i swobodny, taki, który można nosić na dwa sposoby.",
+        "cloth": "Dżins, len, techniczna popelina.",
+        "detail": "Szal we wzór albo buty z podróży.",
+        "when": "Gdy dzień zapowiada się taki sam jak wczoraj."
+      },
+      "6": {
+        "shape": "Okrągły dekolt i talia: linie, które obejmują.",
+        "cloth": "Jedwab, koronka, miękka wełna.",
+        "detail": "Mała torebka i zapach, który lubisz.",
+        "when": "W domu, bez okazji. Szóstka zaczyna od Ciebie."
+      },
+      "7": {
+        "shape": "Długi i zakryty, z jednym odsłoniętym miejscem.",
+        "cloth": "Aksamit, cienka wełna, matowy jedwab.",
+        "detail": "Rękawiczki albo pierścionek, który znaczy coś tylko dla Ciebie.",
+        "when": "Na spacer bez telefonu i na dni nauki."
+      },
+      "8": {
+        "shape": "Mocne ramiona i pełna długość.",
+        "cloth": "Ciężka wełna, zamsz, dobra podszewka.",
+        "detail": "Buty na obcasie, który słychać.",
+        "when": "Na rozmowę o pieniądzach."
+      },
+      "9": {
+        "shape": "Szeroki, płynny, noszony na ramionach.",
+        "cloth": "Jedwab z historią, aksamit z drugiej ręki.",
+        "detail": "Coś po kimś bliskim.",
+        "when": "Kiedy coś kończysz i chcesz to zrobić pięknie."
+      }
+    },
+    "howT": "Jak ją nosić",
+    "how": {
+      "1": "Zacznij od dodatku. Brakująca liczba na początku bywa obca, więc daj jej mało miejsca.",
+      "2": "Noś ją przez dziewięć dni, nie z rzędu, tylko wtedy, gdy jej potrzebujesz.",
+      "3": "Potem włóż całą rzecz w tym kolorze i zobacz, co się zmieniło w rozmowach."
+    },
+    "more": "Wszystkie Twoje liczby w szafie"
+  },
+  "BirthHour": {
+    "metaTitle": "Godzina urodzenia w liczbach",
+    "metaDescription": "Jaka liczba kryje się w godzinie Twoich narodzin, które godziny dnia są Twoje i co mówi pora, o której ktoś przyszedł na świat.",
+    "title": "Godzina urodzenia w liczbach",
+    "lead": "Data mówi, dokąd idziesz. Godzina mówi, jak wchodzisz: do pokoju, do pracy, w nowy dzień. Wpisz ją choćby w przybliżeniu.",
+    "hour": "Godzina urodzenia",
+    "go": "Pokaż liczbę",
+    "again": "Sprawdź tę godzinę",
+    "dial": "Tarcza z Twoimi godzinami: {list}",
+    "yoursT": "Twoje godziny",
+    "yoursX": "W ciągu doby ta liczba wraca o {list}.",
+    "bondT": "Razem z drogą życia",
+    "bond": {
+      "same": "Godzina i droga życia mają tę samą liczbę: {n}. Jak wchodzisz, tak zostajesz. Ludzie od razu wiedzą, z kim mają do czynienia.",
+      "friends": "{n} i {life} się lubią. Pierwsze wrażenie, które robisz, pracuje na to, dokąd idziesz.",
+      "challenge": "{n} i {life} ciągną w dwie strony. Ludzie najpierw widzą kogoś innego, niż jesteś. Daj im drugą rozmowę.",
+      "neutral": "{n} i {life} sobie nie przeszkadzają. Możesz wchodzić na jeden sposób, a żyć na inny, i oba są prawdziwe."
+    },
+    "q": {
+      "night": {
+        "t": "Noc, między północą a szóstą",
+        "x": "Kto przychodzi nocą, najlepiej myśli wtedy, gdy inni śpią. Chroń swoją ciszę i nie obiecuj nic przed pierwszą kawą."
+      },
+      "morning": {
+        "t": "Poranek, między szóstą a dwunastą",
+        "x": "Kto przychodzi rano, ma siłę początku. Ważne sprawy załatwiaj przed obiadem, a wieczorem niczego nie rozstrzygaj."
+      },
+      "noon": {
+        "t": "Popołudnie, między dwunastą a osiemnastą",
+        "x": "Kto przychodzi w pełnym świetle, rozkwita wśród ludzi. Umawiaj spotkania na popołudnie, a samotną pracę przesuń na rano."
+      },
+      "evening": {
+        "t": "Wieczór, między osiemnastą a północą",
+        "x": "Kto przychodzi wieczorem, rozkręca się późno i ma najlepsze rozmowy przy stole. Dawaj sobie rano trochę czasu, zanim zaczniesz."
+      }
+    },
+    "n": {
+      "1": {
+        "t": "Wchodzisz jako pierwsza myśl",
+        "x": "Zanim usiądziesz, już coś proponujesz. Ludzie czekają, aż zaczniesz, nawet jeśli tego nie widzisz.",
+        "g": "O tej godzinie zaczynaj to, co odkładasz."
+      },
+      "2": {
+        "t": "Wchodzisz cicho i widzisz wszystko",
+        "x": "Najpierw sprawdzasz, jak się mają inni. Po minucie wiesz, kto z kim się pokłócił.",
+        "g": "O tej godzinie dzwoń do kogoś, za kim tęsknisz."
+      },
+      "3": {
+        "t": "Wchodzisz ze słowem",
+        "x": "Żart, historia, uśmiech: robi się lżej, zanim ktokolwiek zapyta, po co przychodzisz.",
+        "g": "O tej godzinie pisz, nagrywaj, mów."
+      },
+      "4": {
+        "t": "Wchodzisz o czasie",
+        "x": "Przy Tobie sprawy stają na nogi. Ludzie czują, że ktoś ma klucze.",
+        "g": "O tej godzinie rób listy i rachunki."
+      },
+      "5": {
+        "t": "Wchodzisz jak przeciąg",
+        "x": "Razem z Tobą przychodzi coś nowego. Nikt nie wie, na jak długo, i to jest część uroku.",
+        "g": "O tej godzinie wyjdź, zmień drogę, zapytaj o nieznane."
+      },
+      "6": {
+        "t": "Wchodzisz i robi się ciepło",
+        "x": "Liczba Wenus. Poprawiasz kwiaty, pytasz, czy ktoś jadł. Ludzie zwierzają Ci się w kuchni.",
+        "g": "O tej godzinie zadbaj o siebie jak o gościa."
+      },
+      "7": {
+        "t": "Wchodzisz i milkną szczegóły",
+        "x": "Mówisz mało, więc słuchają. Pierwsze wrażenie: tajemnica. Drugie: dobra pamięć.",
+        "g": "O tej godzinie czytaj i niczego nie wyjaśniaj."
+      },
+      "8": {
+        "t": "Wchodzisz i prostują się plecy",
+        "x": "Bez jednego słowa wyglądasz jak osoba, która decyduje. Uśmiechnij się wcześniej, niż Ci się wydaje potrzebne.",
+        "g": "O tej godzinie rozmawiaj o pieniądzach."
+      },
+      "9": {
+        "t": "Wchodzisz, jakby Cię znali od lat",
+        "x": "Ludzie opowiadają Ci życie na przystanku. Twoja obecność coś w nich domyka.",
+        "g": "O tej godzinie kończ, wybaczaj, sprzątaj."
+      }
+    },
+    "allT": "Dziewięć sposobów wchodzenia",
+    "allX": "Zapytaj bliskich o godzinę urodzenia. Potem popatrz, jak wchodzą do pokoju."
+  },
+  "DayPoint": {
+    "title": "Punkt dnia w Twojej Matrycy",
+    "gesture": "Gest na dziś:",
+    "wait": "Chwila…",
+    "p": {
+      "E": "Dziś świeci środek: Ty",
+      "love": "Dziś świeci punkt miłości",
+      "C": "Dziś świeci praca",
+      "B": "Dziś świeci Twój talent",
+      "family": "Dziś świeci dom i rodzina",
+      "money": "Dziś świeci punkt pieniędzy",
+      "A": "Dziś świeci to, co widzą inni",
+      "balance": "Dziś świeci równowaga między sercem a portfelem",
+      "D": "Dziś świeci to, co się powtarza",
+      "social": "Dziś świecisz wśród ludzi",
+      "C2": "Dziś świeci to, na co uciekają pieniądze",
+      "personal": "Dziś świeci Twój cel",
+      "D2": "Dziś świeci początek bliskości"
+    }
+  },
+  "ArcPeople": {
+    "metaTitle": "Rozpoznaj arkan w ludziach",
+    "metaDescription": "Dwadzieścia dwa portrety: jak ktoś się zachowuje, co go boli i jak z nim rozmawiać. Wystarczy data urodzenia albo dobra obserwacja.",
+    "title": "Rozpoznaj arkan w ludziach",
+    "lead": "Szefowa, siostra, ktoś, kto właśnie się przysiadł. Wpisz datę urodzenia tej osoby albo wybierz kartę, która najbardziej ją przypomina.",
+    "date": "Data urodzenia tej osoby",
+    "go": "Kto to jest?",
+    "first": "Co widać od razu",
+    "inside": "Co jest w środku",
+    "wants": "Czego chce",
+    "fears": "Czego się boi",
+    "hurts": "Co boli",
+    "talk": "Jak rozmawiać",
+    "allT": "Dwadzieścia dwie osoby",
+    "allX": "Nie znasz daty? Popatrz na zachowanie i zgadnij. Potem zapytaj."
+  },
+  "PlainPortrait": {
+    "metaTitle": "Portret charakteru, bez magii",
+    "metaDescription": "Matryca Przeznaczenia dla tych, którzy w nią nie wierzą: siedem akapitów prostym językiem, do sprawdzenia zdanie po zdaniu.",
+    "title": "Portret charakteru, bez magii",
+    "lead": "Nie wierzysz w karty ani w liczby? W porządku. Podaj datę, przeczytaj siedem akapitów prostym językiem i zaznacz, co się zgadza.",
+    "go": "Pokaż portret",
+    "core": "Jest w Tobie część, która chce{wa}, i boi się{fe}.",
+    "sub": "To zdanie najkrócej opisuje całość. Reszta jest poniżej.",
+    "coreX": "Na pierwszy rzut oka wyglądasz na osobę, która chce{wa}. Mało kto domyśla się, że ta osoba boi się{fe}.",
+    "h": {
+      "core": "Pierwsze wrażenie",
+      "talent": "Co Ci wychodzi",
+      "work": "Praca",
+      "money": "Pieniądze",
+      "near": "Bliskość",
+      "loop": "Co się powtarza",
+      "step": "Jedna rzecz do zrobienia"
+    },
+    "isIt": "Czy to Ty?",
+    "fit": {
+      "yes": "To o mnie",
+      "half": "Trochę",
+      "no": "Wcale nie"
+    },
+    "much": "Zgadza się {n} z {of}. Jak na dwie minuty i jedną datę to sporo.",
+    "some": "Zgadza się {n} z {of}. Weź to, co pasuje, a resztę zostaw.",
+    "little": "Zgadza się {n} z {of}. Uczciwy wynik: ten portret nie jest Twój.",
+    "howT": "Skąd to się bierze",
+    "how1": "Z daty urodzenia powstaje kilka liczb od 1 do 22, a do każdej z nich mamy opis. Tyle. To nie jest badanie ani diagnoza i nikt nie udowodnił, że data kształtuje charakter.",
+    "how2": "Po co więc czytać? Bo dobre pytanie działa także wtedy, gdy przychodzi przypadkiem. Zdanie, przy którym się krzywisz, bywa ciekawsze od tego, które się zgadza.",
+    "more": "Zobacz całą Matrycę, z kartami",
+    "ro": "Dobra rola:",
+    "pa": "Dobry rytm:",
+    "coreSame": "U Ciebie widać od razu to, co jest w środku. Nie ma drugiego dna: ludzie po pięciu minutach znają Cię lepiej, niż myślisz."
   }
 }

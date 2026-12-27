@@ -211,6 +211,11 @@ jupiterYear|tool|birth live|sky|jupiter app-jupiter
 birthChart|tool|birth choose|sky|astrology-chart app-chart
 chartCouture|tool|birth choose|sky|astrology-chart-couture app-chart-couture
 chartRuler|tool|birth|sky|ruler app-ruler
+generations|tool|birth tap|sky|generations app-generations
+homeAway|tool|birth|sky|home-away app-home-away
+yearHouse|tool|birth tap choose|sky|year-house app-year-house
+moonReturn|tool|birth tap|sky|moon-return app-moon-return
+worldMap|tool|type choose|sky|world app-world
 planetHours|tool|live choose|sky|hours app-hours
 emptyHouses|tool|birth tap|sky|empty-houses app-empty
 siderealVenus|tool|birth|sky|sidereal app-sidereal
@@ -222,6 +227,11 @@ sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
+plainPortrait|tool|birth choose|matrix|matrix-plain app-plain-portrait
+arcPeople|tool|choose type|matrix|matrix-people app-arc-people
+birthHour|tool|type|numbers|numerology-hour app-birth-hour
+missingWear|tool|type tap|numbers|numerology-missing app-missing-number
+yearAgenda|tool|birth choose download print|numbers|numerology-agenda app-year-agenda
 numberTwo|tool|type|numbers|numerology-two app-number-two
 numberPast|tool|choose type save|numbers|numerology-past app-number-past
 numberWeek|tool|tap choose|numbers|numerology-week app-number-week
@@ -241,6 +251,7 @@ numberAgain|tool|tap|numbers|numerology-chart app-number-chart
 matrixThen|tool|type save|matrix|matrix-days app-matrix-days
 matrixAloud|tool|live type save|matrix|matrix-days app-matrix-days
 matrixDays|tool|choose type tap save|matrix|matrix-days app-matrix-days
+dayPoint|tool|live|matrix|matrix app-my-matrix
 matrixColour|tool|choose tap save|matrix|matrix-deep app-matrix-deep
 matrixCoupleYears|tool|type choose|matrix|matrix-deep app-matrix-deep
 matrixAsk|tool|type choose|matrix|matrix-deep app-matrix-deep
@@ -272,6 +283,9 @@ lifeLine|tool|birth live|sky|astrology-life-line app-life
 mercuryWrites|tool|birth choose live|sky|astrology-mercury app-mercury
 marsAnger|tool|birth choose drag live|sky|astrology-mars app-mars
 venusUniform|tool|choose live|venus|venus-uniform app-uniform
+venusDetail|tool|live|venus|venus app-venus
+venusTouch|tool|choose tap|venus|venus-fabrics app-fabrics
+venusPairings|tool|choose live|venus|venus-pairings app-pairings
 venusWork|tool|choose tap live|venus|venus-work app-work
 venusScent|tool|choose tap live|venus|venus-secret-scent app-secret-scent
 venusJewels|tool|choose live|venus|venus-secret-jewels app-secret-jewels

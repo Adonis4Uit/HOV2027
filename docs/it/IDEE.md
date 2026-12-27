@@ -22,14 +22,14 @@ Numeri di QUESTA lista, preceduti da **G**. ⭐ = consigliate da Claude. **Rispo
 - G2. ✅ fatta 27/12 (da accendere: interruttore spento di partenza) · ⭐ «Com'è andata?»: due giorni (o due settimane) dopo la lettura arriva una domanda gentile; la risposta la vede chi ha letto.
 - G3. ✅ fatta 27/12 · Una domanda in più: dopo la lettura la cliente può mandare una sola domanda scritta entro 24 ore.
 - G4. ✅ fatta 27/12 (costruita ma spenta) · ⭐ Lettura per due: due persone allo stesso tavolo con la stessa astrologa, ognuna dal suo telefono (coppia, madre e figlia, amiche).
-- G5. 🟡 approvata 27/12 · Che cosa vi eravate dette: quando si siede una cliente che torna, chi legge vede tre righe dell'ultima lettura.
+- G5. ✅ approvata 27/12 · Che cosa vi eravate dette: quando si siede una cliente che torna, chi legge vede tre righe dell'ultima lettura.
 
 **Pannello Astrologia**
-- G6. 🟡 approvata 27/12 (per ora l'astrologa è una) · ⭐ Agenda con più astrologhe: ognuna con i suoi turni, le sue pause e i suoi appuntamenti; la cliente vede solo gli orari liberi.
+- G6. ✅ approvata 27/12 (per ora l'astrologa è una) · ⭐ Agenda con più astrologhe: ognuna con i suoi turni, le sue pause e i suoi appuntamenti; la cliente vede solo gli orari liberi.
 - G7. ✅ fatta 27/12 (la prima è Kaja, con immagine e testo provvisori) · ⭐ La pagina di chi legge: foto, lingue parlate, come lavora, recensioni delle sue letture e «prenota con lei».
 - G8. ✅ fatta 27/12 (minuti a scelta) · Torno fra dieci minuti: un tocco mette in pausa il tavolo e chi aspetta lo vede.
 - G9. ✅ fatta 27/12 (per quando saranno più d'una) · Passa la lettura: affidi una lettura scritta a una collega con una nota, e resta scritto chi l'ha presa.
-- G10. 🟡 approvata 27/12 (le più frequenti si memorizzano da sole) · Le frasi che funzionano: le frasi delle tue letture che le clienti hanno salvato o ringraziato, pronte da riusare.
+- G10. ✅ approvata 27/12 (le più frequenti si memorizzano da sole) · Le frasi che funzionano: le frasi delle tue letture che le clienti hanno salvato o ringraziato, pronte da riusare.
 
 **Pannello Negozio**
 - G11. 🟡 approvata 27/12 · ⭐ Cartellini con codice QR: li stampi, li attacchi al capo, e inquadrandoli dal telefono si apre la sua scheda.
@@ -55,29 +55,29 @@ Numeri di QUESTA lista, preceduti da **G**. ⭐ = consigliate da Claude. **Rispo
 - G25. 🟡 approvata 27/12 · Registro degli accessi del team: chi è entrato, quando e da quale dispositivo, con un pulsante per farlo uscire.
 
 **Astrologia**
-- G26. 🟡 approvata 27/12 · ⭐ La tua mappa del mondo: le città in cui Venere, Sole o Giove sono più forti per te, per viaggiare o trasferirsi.
-- G27. 🟡 approvata 27/12 · ⭐ Il tuo ritorno lunare: ogni mese la Luna torna dove era alla tua nascita; che mese sarà, in una pagina.
-- G28. 🟡 approvata 27/12 · ⭐ La casa dell'anno: ogni compleanno si accende una casa astrologica diversa; quale tocca a te e quale pianeta guida l'anno.
-- G29. 🟡 approvata 27/12 · Pianeti a casa e in viaggio: dove i tuoi pianeti stanno comodi, dove fanno fatica e come aiutarli.
-- G30. 🟡 approvata 27/12 · La Luna quando sei nata: la fase (nuova, piena, calante) e il modo in cui cominci e finisci le cose.
-- G31. 🟡 approvata 27/12 · I cieli delle generazioni: Plutone, Nettuno e Urano per anno di nascita; che cosa hai in comune con chi è nata con te.
+- G26. ✅ approvata 27/12 · ⭐ La tua mappa del mondo: le città in cui Venere, Sole o Giove sono più forti per te, per viaggiare o trasferirsi.
+- G27. ✅ approvata 27/12 · ⭐ Il tuo ritorno lunare: ogni mese la Luna torna dove era alla tua nascita; che mese sarà, in una pagina.
+- G28. ✅ approvata 27/12 · ⭐ La casa dell'anno: ogni compleanno si accende una casa astrologica diversa; quale tocca a te e quale pianeta guida l'anno.
+- G29. ✅ approvata 27/12 · Pianeti a casa e in viaggio: dove i tuoi pianeti stanno comodi, dove fanno fatica e come aiutarli.
+- G30. ✅ approvata 27/12 · La Luna quando sei nata: la fase (nuova, piena, calante) e il modo in cui cominci e finisci le cose.
+- G31. ✅ approvata 27/12 · I cieli delle generazioni: Plutone, Nettuno e Urano per anno di nascita; che cosa hai in comune con chi è nata con te.
 
 **Venere e stile**
-- G32. 🟡 approvata 27/12 · ⭐ Venere del giorno, in un capo: ogni mattina il cielo indica un dettaglio (un colore, un bottone, una sciarpa) e un capo del negozio che ce l'ha.
-- G33. 🟡 approvata 27/12 · La tavola degli abbinamenti: scegli un colore che hai già e vedi quattro combinazioni adatte alla tua Venere.
+- G32. ✅ approvata 27/12 · ⭐ Venere del giorno, in un capo: ogni mattina il cielo indica un dettaglio (un colore, un bottone, una sciarpa) e un capo del negozio che ce l'ha.
+- G33. ✅ approvata 27/12 · La tavola degli abbinamenti: scegli un colore che hai già e vedi quattro combinazioni adatte alla tua Venere.
 - G34. 🟡 approvata 27/12 (costruita ma SPENTA, dentro «Sartoria») · Rammendo bello: come riparare e trasformare un capo con filo, toppe e bottoni, secondo la tua Venere.
-- G35. 🟡 approvata 27/12 · Venere e i tessuti da toccare: seta, lana, lino, velluto; che cosa cerca la tua pelle e perché.
+- G35. ✅ approvata 27/12 · Venere e i tessuti da toccare: seta, lana, lino, velluto; che cosa cerca la tua pelle e perché.
 
 **Numerologia**
-- G36. 🟡 approvata 27/12 («fallo benissimo»: con immagini e classica) · ⭐ L'agenda del tuo anno da stampare: dodici mesi con numeri personali, Lune e arcani, in PDF e nelle tre lingue.
-- G37. 🟡 approvata 27/12 · Il numero che manca, da indossare: colore, forma e accessorio per l'energia che nella tua data non c'è.
-- G38. 🟡 approvata 27/12 · L'ora in cui sei nata, in numeri: che cosa aggiunge al tuo percorso.
+- G36. ✅ approvata 27/12 («fallo benissimo»: con immagini e classica) · ⭐ L'agenda del tuo anno da stampare: dodici mesi con numeri personali, Lune e arcani, in PDF e nelle tre lingue.
+- G37. ✅ approvata 27/12 · Il numero che manca, da indossare: colore, forma e accessorio per l'energia che nella tua data non c'è.
+- G38. ✅ approvata 27/12 · L'ora in cui sei nata, in numeri: che cosa aggiunge al tuo percorso.
 - G39. ❔ non nominata il 27/12 · Due indirizzi a confronto: stai scegliendo casa? I numeri di due o tre indirizzi, uno accanto all'altro.
 
 **Matrice del Destino**
-- G40. 🟡 approvata 27/12 · ⭐ Il punto del giorno: ogni giorno si accende un punto della tua Matrice, con due righe e un gesto.
-- G41. 🟡 approvata 27/12 · Riconoscere un arcano nelle persone: per ognuna delle ventidue energie come si comporta, che cosa la ferisce e come parlarle.
-- G42. 🟡 approvata 27/12 · La Matrice per chi non ci crede: la stessa lettura detta come un ritratto del carattere, senza parole esoteriche.
+- G40. ✅ approvata 27/12 · ⭐ Il punto del giorno: ogni giorno si accende un punto della tua Matrice, con due righe e un gesto.
+- G41. ✅ approvata 27/12 · Riconoscere un arcano nelle persone: per ognuna delle ventidue energie come si comporta, che cosa la ferisce e come parlarle.
+- G42. ✅ approvata 27/12 · La Matrice per chi non ci crede: la stessa lettura detta come un ritratto del carattere, senza parole esoteriche.
 
 **Tarocchi**
 - G43. 🟡 approvata 27/12 · ⭐ Cambia la domanda, non le carte: rileggi la stessa stesa per un altro tema (dall'amore al lavoro) senza pescare di nuovo.

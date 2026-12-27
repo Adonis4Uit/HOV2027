@@ -104,6 +104,8 @@ with keys `tarot_rooms` and `reading_rooms`.
 
 * 26/12/2026: the numbers, 318 more texts (N90). In `number-deep.json`: the personal day (what to do, what to leave), the number that repeats (strength, excess, remedy), how a name sounds, the four elements of numbers and sky, the years behind, the month for two.
 
+* 27/12/2026: people (N96). In `matrix-deep.json`, for each of the 22 arcana: how somebody like that behaves (`pb`), what hurts them (`ph`), how to talk to them (`ps`). 66 texts in three languages; used by /matrix/people and by the texts of the points.
+
 ## Next chapters
 
 To be chosen together.

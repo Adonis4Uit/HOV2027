@@ -7,6 +7,7 @@ import { SignGlyph } from "@/components/ui/SignGlyph";
 import { Link } from "@/i18n/navigation";
 import { bornAt, instantOf, moonShape, signAt } from "@/lib/born";
 import { cn } from "@/lib/cn";
+import { BirthPhase } from "./BirthPhase";
 import { H2, lineOf, MoonDisc, Night, Rows, useBorn } from "./kit";
 
 export const MOON_ROWS = ["calm", "home", "wear", "night", "storm", "gift"] as const;
@@ -46,6 +47,7 @@ export function MoonMine({ signs, signsIn, app }: { signs: Record<Sign, string>;
         <Rows app={app} rows={MOON_ROWS.slice(1).map((k) => [t(k), t(`signs.${s}.${k}`)])} />
         <div className={cn("rounded-[22px] border p-6 sm:p-9", lineOf(app))}><h2 className="font-display text-[clamp(1.7rem,4.6vw,2.5rem)] leading-tight">{t("with")}</h2><p className="mt-3 max-w-2xl text-[17px] leading-relaxed opacity-85">{t("withText", { venus: signsIn[me.venus], moon: signsIn[s] })}</p></div>
       </>}
+      <BirthPhase mine={me ? moonShape(me.angle) : null} app={app} />
       {app && <section><h2 className={H2}>{t("all")}</h2><p className="mt-4 text-[17px] leading-relaxed opacity-80">{t("allLead")}</p>
         <div className={cn("mt-6 border-b", lineOf(app))}>{SIGNS.map((x) => <details key={x} name="moons" className={cn("group border-t", lineOf(app))}><summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 [&::-webkit-details-marker]:hidden"><SignGlyph sign={x} variant="line" className="h-6 w-6 shrink-0 text-[color:var(--app-gold)]" /><span className="min-w-0 flex-1 font-display text-xl">{t("ofSign", { sign: signsIn[x] })}</span><Icon name="arrow" className="h-4 w-4 rotate-90 opacity-60 transition-transform group-open:-rotate-90" /></summary><dl className="space-y-4 pb-7">{MOON_ROWS.map((k) => <div key={k}><dt className="text-[14.5px] opacity-70">{t(k)}</dt><dd className="mt-0.5 text-[16.5px] leading-relaxed">{t(`signs.${x}.${k}`)}</dd></div>)}</dl></details>)}</div></section>}
     </div>

@@ -7181,6 +7181,54 @@
         "twoMinutes": {
           "t": "Venus in two minutes",
           "s": "For who starts from zero"
+        },
+        "world": {
+          "t": "Your map of the world",
+          "s": "The cities where your planets are strongest."
+        },
+        "mreturn": {
+          "t": "Your lunar return",
+          "s": "What your month will be like, from the day of the return."
+        },
+        "yhouse": {
+          "t": "The house of your year",
+          "s": "What lights up from one birthday to the next."
+        },
+        "homeaway": {
+          "t": "Planets at home and away",
+          "s": "Where your planets are at ease, and what helps them."
+        },
+        "generations": {
+          "t": "The skies of the generations",
+          "s": "What you share with those born when you were."
+        },
+        "pairings": {
+          "t": "A table of pairings",
+          "s": "One colour, four outfits for your Venus."
+        },
+        "fabricTouch": {
+          "t": "The fabrics of Venus",
+          "s": "Silk, wool, linen: know them by touch."
+        },
+        "nagenda": {
+          "t": "The agenda of your year",
+          "s": "Twelve months with your numbers, to print."
+        },
+        "nmissing": {
+          "t": "The missing number, to wear",
+          "s": "A colour, a cut and an accessory for the number a name lacks."
+        },
+        "nhour": {
+          "t": "The hour of birth, in numbers",
+          "s": "How you enter a room and which hours are yours."
+        },
+        "mpeople": {
+          "t": "Recognise an arcanum in people",
+          "s": "How they behave, what hurts, how to talk."
+        },
+        "mplain": {
+          "t": "A portrait of character, without magic",
+          "s": "The Matrix for those who do not believe in it."
         }
       }
     },
@@ -10204,6 +10252,54 @@
       "myBook": {
         "n": "My book",
         "d": "Cards, Matrix, numbers and sky in one PDF."
+      },
+      "worldMap": {
+        "n": "Your map of the world",
+        "d": "The cities where your planets are strongest."
+      },
+      "moonReturn": {
+        "n": "Your lunar return",
+        "d": "What your month will be like, from the day of the return."
+      },
+      "yearHouse": {
+        "n": "The house of your year",
+        "d": "What lights up from one birthday to the next."
+      },
+      "homeAway": {
+        "n": "Planets at home and away",
+        "d": "Where your planets are at ease, and what helps them."
+      },
+      "generations": {
+        "n": "The skies of the generations",
+        "d": "What you share with those born when you were."
+      },
+      "pairings": {
+        "n": "A table of pairings",
+        "d": "One colour, four outfits for your Venus."
+      },
+      "fabricTouch": {
+        "n": "The fabrics of Venus",
+        "d": "Silk, wool, linen: know them by touch."
+      },
+      "yearAgenda": {
+        "n": "The agenda of your year",
+        "d": "Twelve months with your numbers, to print."
+      },
+      "missingWear": {
+        "n": "The missing number, to wear",
+        "d": "A colour, a cut and an accessory for the number a name lacks."
+      },
+      "birthHour": {
+        "n": "The hour of birth, in numbers",
+        "d": "How you enter a room and which hours are yours."
+      },
+      "arcPeople": {
+        "n": "Recognise an arcanum in people",
+        "d": "How they behave, what hurts, how to talk."
+      },
+      "plainPortrait": {
+        "n": "A portrait of character, without magic",
+        "d": "The Matrix for those who do not believe in it."
       }
     },
     "next": "Go on from here"
@@ -26111,5 +26207,1095 @@
     "play": "Play",
     "pause": "Pause",
     "by": "{n} reads"
+  },
+  "WorldMap": {
+    "metaTitle": "Your map of the world: the cities where Venus is strongest",
+    "metaDescription": "The lines of Venus, the Sun, Jupiter and the other planets on a map of the Earth, worked out from your date, time and city of birth. For a trip or a move.",
+    "title": "Your map of the world",
+    "lead": "At the moment of your birth each planet was rising somewhere on Earth, and somewhere else it stood high in the sky. In those places its influence is felt more.",
+    "go": "Draw my map",
+    "needT": "The map needs the time and the city of birth",
+    "need": "The Earth turns one degree every four minutes, so without the time the lines would fall in the wrong places. The full copy of the birth certificate has the time.",
+    "which": "Choose a planet",
+    "mapT": "Map of the Earth, lines of {planet}",
+    "km": "{n} km",
+    "sea": "This line runs far from the large cities on our list. Check your own city below.",
+    "credit": "Map: Solar System Scope, CC BY 4.0. Cities: GeoNames.",
+    "whereT": "Cities closest to the lines of {planet}",
+    "cityT": "And the city you have in mind?",
+    "cityX": "A holiday, studies, a move: write the city and see which planet is closest there.",
+    "city": "City",
+    "cityPh": "Start writing the name",
+    "cityNone": "We do not have this city. Try a larger one nearby.",
+    "strong": "{city}: {planet}, {angle}",
+    "quiet": "{city} is far from all your lines: a calm place, where more depends on you than on the sky.",
+    "how": "A line is felt clearly up to about 300 km, and faintly up to 800. We work out the places each planet stood over at the moment of birth. Take it as a hint when choosing a trip, never as a reason not to go somewhere.",
+    "angle": {
+      "asc": {
+        "n": "rising",
+        "x": "Here it shows at once: people notice you this way at the first meeting."
+      },
+      "mc": {
+        "n": "at the highest point",
+        "x": "Here it shows in your work and in what people say of you."
+      },
+      "dsc": {
+        "n": "setting",
+        "x": "Here it comes through others: love, partners, new acquaintances."
+      },
+      "ic": {
+        "n": "at the lowest point",
+        "x": "Here it works quietly, at home: a good place to live or to rest."
+      }
+    },
+    "short": {
+      "mc": "High",
+      "ic": "Low"
+    },
+    "gives": {
+      "Venus": {
+        "t": "Where Venus likes you most",
+        "x": "It is easier there to fall in love, dress well and meet kind people. A good place for a holiday for two, and for shopping."
+      },
+      "Sun": {
+        "t": "Where you are seen most",
+        "x": "You have more energy and confidence there. A good place to start something under your own name."
+      },
+      "Jupiter": {
+        "t": "Where doors open more easily",
+        "x": "People help more readily there and chances come more often. A good place for studies, a new job and bigger plans."
+      },
+      "Moon": {
+        "t": "Where you soon feel at home",
+        "x": "Feelings are closer to the skin there. A good place to live with a family; a little less for a quick business trip."
+      },
+      "Mars": {
+        "t": "Where courage grows",
+        "x": "You have the strength there for sport, for standing up for yourself and for quick decisions. Quarrels come easily too, so leave time to rest."
+      },
+      "Mercury": {
+        "t": "Where talk flows by itself",
+        "x": "You learn the language and meet people faster there. A good place for a course, a fair or writing."
+      },
+      "Saturn": {
+        "t": "Where one grows up faster",
+        "x": "It asks for work and patience, and gives lasting things in return. Better for a serious project than for a holiday."
+      }
+    }
+  },
+  "MoonReturn": {
+    "metaTitle": "Your lunar return: what this month will be like",
+    "metaDescription": "Every 27 days the Moon returns to where it was when you were born. The exact date, the house of the month, its mood and Venus, with the next four returns.",
+    "title": "Your lunar return",
+    "lead": "About every 27 days the Moon stands exactly where it was at the moment of your birth. Your own month begins there.",
+    "go": "Show my month",
+    "since": "Your month began on {d}",
+    "from": "Your month will begin on {d}",
+    "until": "It lasts until {d}.",
+    "rough": "Without the time and city of birth the date can be half a day off, and we count the houses from the Sun. With them we show the exact moment and the mood of the month.",
+    "toneT": "The mood: Ascendant {sign}",
+    "venusT": "Venus in house {n}",
+    "doT": "What helps",
+    "nextT": "The next returns",
+    "nextX": "Tap a month to read all of it.",
+    "open": "open",
+    "nowM": "now",
+    "see": "see",
+    "house": {
+      "1": {
+        "t": "A month about you",
+        "x": "You want to do things your way, and you notice sooner what does not suit you.",
+        "d": "Start with the body: a haircut, new shoes, a longer walk. The rest follows."
+      },
+      "2": {
+        "t": "A month about what you have",
+        "x": "Money and self-worth go together now. One improves the other.",
+        "d": "Go through your spending and your wardrobe on the same day. Buy one thing that will last for years."
+      },
+      "3": {
+        "t": "A month of conversations",
+        "x": "Messages, short trips, siblings and neighbours: a lot happens close to home.",
+        "d": "Write to the person you have not answered for a while. Sign up for something you want to learn."
+      },
+      "4": {
+        "t": "A month at home",
+        "x": "You need a corner of your own and calmer evenings. Family matters come back.",
+        "d": "Change one thing in the bedroom: the bed linen, a lamp, the scent. Call the family before they call you."
+      },
+      "5": {
+        "t": "A month of pleasure",
+        "x": "Romance, fun, something made for the joy of it. It is easier to be liked now.",
+        "d": "Plan an evening for which you will wear something bold. Keep work out of it."
+      },
+      "6": {
+        "t": "A month of order",
+        "x": "The body and the calendar ask for attention. Small habits show results quickly.",
+        "d": "Book the check-up you keep putting off, and mend the one thing that spoils your mornings."
+      },
+      "7": {
+        "t": "A month for two",
+        "x": "The other person matters more now: a partner, an associate, the best friend.",
+        "d": "Say clearly what you are agreeing on. Listen to the answer to the end."
+      },
+      "8": {
+        "t": "A month of honesty",
+        "x": "Deeper talks, shared money and closeness. Something left unsaid comes up.",
+        "d": "Settle one debt: of money, or one where somebody is waiting for a «thank you»."
+      },
+      "9": {
+        "t": "A month to look further",
+        "x": "You are drawn to travel, to books and to people who live differently.",
+        "d": "Buy a ticket, even to a town an hour away. Come back with one new thought."
+      },
+      "10": {
+        "t": "A month for work",
+        "x": "What you do is seen now. Somebody who matters is watching.",
+        "d": "Show something finished, even small. Dress for the position you want."
+      },
+      "11": {
+        "t": "A month with friends",
+        "x": "A group, a shared plan and people with similar dreams give strength.",
+        "d": "Invite somebody new to the old circle. Ask for help with the plan you carry alone."
+      },
+      "12": {
+        "t": "A quiet month",
+        "x": "You sleep more, speak less, and dreams are clearer. It prepares the month to come.",
+        "d": "Keep one evening a week without plans and without the phone."
+      }
+    },
+    "tone": {
+      "aries": "Fast and brave. Just mind the words said in a hurry.",
+      "taurus": "Slow and pleasant, with good food. Do not let anyone rush you.",
+      "gemini": "Light and curious. Write ideas down: there will be many.",
+      "cancer": "Tender and careful. Best among people with whom nothing has to be pretended.",
+      "leo": "On a grand scale. Let yourself be seen, and praise others too.",
+      "virgo": "Precise, with a list in hand. Do not correct what is already good.",
+      "libra": "Polite and graceful. Decisions ripen in conversation.",
+      "scorpio": "Deep, with no small talk. Not everything has to be cleared up at once.",
+      "sagittarius": "Open and good-humoured. Leave room for an unplanned trip.",
+      "capricorn": "Practical. One goal at a time, and the result will show.",
+      "aquarius": "Different from usual. Good for changing habits and for new company.",
+      "pisces": "Soft and dreamy. Music and water help more than coffee."
+    },
+    "venus": {
+      "1": "People like you without effort. A good time for photos and a change of style.",
+      "2": "Lovely things find you. Buy by touch, not from a screen.",
+      "3": "A compliment in a message can do more here than a present.",
+      "4": "Beauty comes home: flowers, a tablecloth, soft light.",
+      "5": "Venus is in her element. A date, a dance, colour on the lips.",
+      "6": "Love shows in small things: a cooked meal, an ironed shirt.",
+      "7": "A good month for making peace and for first meetings.",
+      "8": "What is hidden attracts you. Remember that a mystery is not always depth.",
+      "9": "What came from afar delights you: a fabric, a taste, an accent.",
+      "10": "Grace helps you at work. For an important meeting wear something with good memories.",
+      "11": "Love can come through friends. Accept the invitation.",
+      "12": "A feeling you do not talk about yet. Let it ripen."
+    }
+  },
+  "YearHouse": {
+    "metaTitle": "The house of your year: what lights up on this birthday",
+    "metaDescription": "An old method of astrologers: with each birthday the next house of the chart lights up. See your house of the year, the planet that leads it and the twelve months.",
+    "title": "The house of your year",
+    "lead": "On each birthday the next of the twelve astrological houses lights up. After twelve years it starts again, which is why some years resemble each other.",
+    "go": "Show my year",
+    "now": "You are {a}, and your year is:",
+    "then": "Age {a}, from {y}:",
+    "in": "House {n}, sign: {sign}",
+    "range": "From {a} to {b}.",
+    "lordT": "The planet that leads",
+    "lordIn": "In your chart {planet} stands in house {n}: {about}. Look there for guidance when you have to decide.",
+    "doT": "How to use it",
+    "guests": "In this house you have, since birth: {list}. You will feel this year more clearly than others.",
+    "monthsT": "Month by month",
+    "monthsX": "Inside the year the next house lights up each month, always on the day of your birthday.",
+    "nowM": "now",
+    "lifeT": "A whole life, year by year",
+    "lifeX": "The years in a gold frame share the house of the chosen one. Remember what was happening then: the theme usually comes back in a new form.",
+    "age": "{a}",
+    "house": {
+      "1": {
+        "t": "The year you begin",
+        "x": "A new twelve years begins with you: how you look, how you feel, how you introduce yourself.",
+        "d": "Choose one change others will see at once, and one only you will know of."
+      },
+      "2": {
+        "t": "The year of money and worth",
+        "x": "You check what you really have, what you charge for your work and what you want to keep.",
+        "d": "Do the sums once, properly. Then buy less and better, and do not be shy about asking for a raise."
+      },
+      "3": {
+        "t": "The year of words and roads",
+        "x": "You learn, write, sign and travel about. Siblings and neighbours matter more than usual.",
+        "d": "Finish one course or one piece of writing. Three begun at once would scatter the year."
+      },
+      "4": {
+        "t": "The year of home",
+        "x": "Where you live, your parents, your roots. Sometimes a move, sometimes simply making peace with where you come from.",
+        "d": "Arrange at least one room the way you want it. Ask the elders for a story you do not know yet."
+      },
+      "5": {
+        "t": "The year of love and play",
+        "x": "Romance, children, creating: everything done for the joy of it.",
+        "d": "Make something of your own and show it. Dress so that you have fun with what you wear."
+      },
+      "6": {
+        "t": "The year of everyday life",
+        "x": "Work, health, the rhythm of the day. What you do daily weighs more than great resolutions.",
+        "d": "Change one habit at a time and give it forty days. Do your check-ups at the start of the year, not at the end."
+      },
+      "7": {
+        "t": "The year of the other person",
+        "x": "A relationship, a partner, a contract. Much of what matters is decided by two.",
+        "d": "Say what you need before somebody guesses wrong. Read the small print before signing."
+      },
+      "8": {
+        "t": "The year of deep change",
+        "x": "Something ends to make room. Shared money, inheritance and closeness ask for honesty.",
+        "d": "Let go of one thing you keep out of habit. You do not have to go through it alone."
+      },
+      "9": {
+        "t": "The year of the long road",
+        "x": "Travel, studies, faith, a foreign language: the world grows larger.",
+        "d": "Plan one journey that will teach you something new. Check your papers early."
+      },
+      "10": {
+        "t": "The year you are seen",
+        "x": "Career, name, promotion. You gather what you have worked for over the years.",
+        "d": "Say out loud which position interests you. Have one very good outfit ready for the days that matter."
+      },
+      "11": {
+        "t": "The year of friends and plans",
+        "x": "The people you share dreams with open doors faster than effort made alone.",
+        "d": "Go back to one dream you keep putting off, and tell three people about it."
+      },
+      "12": {
+        "t": "The quiet year",
+        "x": "Twelve years come to an end. You tidy, rest and close things.",
+        "d": "Do not force great beginnings. Give away the clothes that are no longer you."
+      }
+    },
+    "lord": {
+      "Sun": "It leads through what makes you proud. Decide by day: a rested head sees more clearly.",
+      "Moon": "It leads through mood and needs. The year will come in waves, so do not judge it by one bad week.",
+      "Mercury": "It leads through talks, papers and curiosity. When it goes backwards in the sky, check everything twice.",
+      "Venus": "It leads through what you like and whom you love. This year your taste is a good adviser.",
+      "Mars": "It leads through action. Move before the plan is perfect, but keep one day a week to rest.",
+      "Jupiter": "It leads through luck and breadth. Say yes more often than usual, just not to everything at once.",
+      "Saturn": "It leads through duty and time. Results come later, and they stay."
+    }
+  },
+  "HomeAway": {
+    "metaTitle": "Planets at home and away: the dignities in your chart",
+    "metaDescription": "In some signs a planet is at home, in others it has to make an effort. See the seven planets of your chart and what helps them.",
+    "title": "Planets at home and away",
+    "lead": "Each planet has signs where it is at home, and signs where it lives out of a suitcase. The old astrologers called these the dignities.",
+    "go": "Check my planets",
+    "stairs": "Your planets on five steps",
+    "easy": "Much comes to you naturally",
+    "easyX": "More of your planets stand where they like to be. Just do not take your talent for granted.",
+    "hard": "You build your strength on the road",
+    "hardX": "Several of your planets stand far from home. People like this learn early and often go further, because nothing was handed to them.",
+    "even": "A balance of easy and hard",
+    "evenX": "Some things go by themselves, others have to be tamed. Below you will see which is which.",
+    "mine": "Your seven planets",
+    "inSign": "{planet} in {sign}",
+    "planet": "Planet",
+    "allT": "The whole table",
+    "allX": "The seven planets seen with the naked eye and their signs, as they were written down in antiquity.",
+    "seat": {
+      "home": {
+        "n": "at home",
+        "x": "This planet is at home and works without explanations."
+      },
+      "honour": {
+        "n": "guest of honour",
+        "x": "It is received with honours here, so it shows its best side."
+      },
+      "guest": {
+        "n": "visiting",
+        "x": "It is an ordinary guest here, adapting to the host of the sign."
+      },
+      "abroad": {
+        "n": "far from home",
+        "x": "It stands opposite its own home, so it has to speak a foreign language."
+      },
+      "tired": {
+        "n": "out of strength",
+        "x": "Here it has the least support and tires sooner."
+      }
+    },
+    "about": {
+      "Sun": "It is about confidence and how you take up space.",
+      "Moon": "It is about feeling safe and what calms you.",
+      "Mercury": "It is about thinking, words and the way you learn.",
+      "Venus": "It is about love, taste and how much you allow yourself.",
+      "Mars": "It is about courage, anger and getting going.",
+      "Jupiter": "It is about luck, faith and large plans.",
+      "Saturn": "It is about time, limits and what you build over years."
+    },
+    "help": {
+      "Sun": "It helps to say «I» without apologising, and to do one thing a week only for yourself.",
+      "Moon": "A regular bedtime helps, a warm meal, and somebody with whom you can stay silent.",
+      "Mercury": "Writing things down helps, and before an important talk three sentences ready on paper.",
+      "Venus": "It helps to buy by touch rather than by sight, and to accept compliments with a plain «thank you».",
+      "Mars": "Movement helps, daily if possible, and saying no at once, before anger grows.",
+      "Jupiter": "It helps to learn from somebody further along, and to be generous in small things.",
+      "Saturn": "A plan with a date helps, and the right to a break written in the calendar."
+    }
+  },
+  "BirthPhase": {
+    "title": "The phase of the Moon and your way of beginning",
+    "titleMine": "The Moon of that night and your way of beginning",
+    "lead": "The Moon grows and shrinks, and from its phase at birth one reads how a person enters new things and how they finish them. Tap the others to compare.",
+    "yours": "yours",
+    "begin": "How you begin",
+    "end": "How you finish",
+    "help": "What helps",
+    "new": {
+      "t": "By instinct",
+      "begin": "You set off before the plan is ready, and are often right.",
+      "end": "You finish when curiosity fades, not when the work is done.",
+      "help": "Somebody beside you who likes to see to the details."
+    },
+    "waxC": {
+      "t": "Against the wind",
+      "begin": "You need to pull away from what was; the first step is costly, the next ones are not.",
+      "end": "You finish stubbornly, even when others gave up long ago.",
+      "help": "Looking back less, and one person who believes in you."
+    },
+    "first": {
+      "t": "Through action",
+      "begin": "You begin with an obstacle: something has to be settled or built again.",
+      "end": "You finish quickly, sometimes too quickly, to start the next thing.",
+      "help": "A day's pause before an important decision."
+    },
+    "waxG": {
+      "t": "Until it is right",
+      "begin": "You prepare for a long time and ask good questions.",
+      "end": "You find it hard to finish, because something can always be improved.",
+      "help": "A date after which you change nothing more."
+    },
+    "full": {
+      "t": "Through others' eyes",
+      "begin": "You begin when somebody is there: talking makes things clear to you.",
+      "end": "You finish when you see the effect in other people's eyes.",
+      "help": "An hour alone with yourself before you ask for an opinion."
+    },
+    "wanG": {
+      "t": "By sharing",
+      "begin": "You begin when you have something to pass on: knowledge, a recipe, experience.",
+      "end": "You finish by telling others about it.",
+      "help": "Listening with the same care with which you teach."
+    },
+    "last": {
+      "t": "With a critical eye",
+      "begin": "You begin by clearing up: first you throw out what does not work.",
+      "end": "You finish firmly and do not go back.",
+      "help": "A kind word also for what did not work out."
+    },
+    "wanC": {
+      "t": "Quietly",
+      "begin": "You begin in your head, long before the others, and seldom speak of it.",
+      "end": "You finish beautifully: you know how to say goodbye and leave room for the new.",
+      "help": "Writing one dream down and showing it to somebody."
+    }
+  },
+  "Generations": {
+    "metaTitle": "The skies of the generations: Pluto, Neptune and Uranus by year of birth",
+    "metaDescription": "Three slow planets stay in one sign for years. See what you share with those born when you were, and where it touches you.",
+    "title": "The skies of the generations",
+    "lead": "Pluto, Neptune and Uranus move so slowly that whole generations have them in the same sign. They tell what a generation fights for, dreams of and changes.",
+    "go": "Show my generation",
+    "inSign": "{planet} in {sign}",
+    "years": "{a}–{b}",
+    "to": "until {b}",
+    "from": "from {a}",
+    "mine": "What you share with people your age",
+    "here": "For you it works in house {n}: {about}. That is where you live the matter of a whole generation in your own way.",
+    "allT": "All the generations since 1920",
+    "allX": "Find your parents, your children, your boss. Between two signs the years overlap: the planets step back and return.",
+    "what": {
+      "Pluto": {
+        "t": "What you fight for",
+        "x": "Pluto shows what a generation tears down and builds again."
+      },
+      "Neptune": {
+        "t": "What you dream of",
+        "x": "Neptune colours the music, the fashion and the longings of its years."
+      },
+      "Uranus": {
+        "t": "What you change",
+        "x": "Uranus stays about seven years, so it divides a generation into smaller groups."
+      }
+    },
+    "pluto": {
+      "cancer": {
+        "t": "The generation that defended the home",
+        "x": "It grew up when a home and a country could be lost. Family and a full pantry were a matter of life."
+      },
+      "leo": {
+        "t": "The generation that wanted to be somebody",
+        "x": "After the war it bet on itself: film stars, rock, a car of one's own and the right to be happy."
+      },
+      "virgo": {
+        "t": "The generation that kept improving the world",
+        "x": "It changed work, medicine and the kitchen. It looks for ways to make things work better and healthier."
+      },
+      "libra": {
+        "t": "The generation that reinvented relationships",
+        "x": "Its parents' divorces taught it that love is an agreement between two equals. It has an excellent eye for clothes and design."
+      },
+      "scorpio": {
+        "t": "The generation that is not afraid of the truth",
+        "x": "It speaks aloud of what others kept quiet: the body, therapy, money and power."
+      },
+      "sagittarius": {
+        "t": "The generation without borders",
+        "x": "Cheap flights, the internet, friends on three continents. It asks what is worth believing in."
+      },
+      "capricorn": {
+        "t": "The generation that counts differently",
+        "x": "It was born in times of crisis and does not trust old promises. It will build its own rules of work."
+      },
+      "aquarius": {
+        "t": "The generation just arriving",
+        "x": "Children growing up beside clever machines. They will ask what belongs to people."
+      }
+    },
+    "neptune": {
+      "leo": "The dream of the great stage: cinema, jazz and glitter after hard years.",
+      "virgo": "A modest, hard-working dream: bread, health, and order in a world that had lost it.",
+      "libra": "The dream of peace and of love as in films. Fashion returns to elegance.",
+      "scorpio": "The dream of freedom without shame: psychedelia, great questions, music that stays under the skin.",
+      "sagittarius": "The dream of the road and of wisdom from afar: a backpack, yoga, fabrics from other parts of the world.",
+      "capricorn": "The dream of visible success: a jacket, a good company, a flat of one's own. Then came the question whether that is enough.",
+      "aquarius": "The dream of a network joining everybody. Friendships from a screen can be as real as those from school.",
+      "pisces": "The dream of tenderness: mental health, imagination, pictures in which a dream is hard to tell from a photo.",
+      "aries": "A dream only just catching fire: the courage to begin something that does not exist yet."
+    },
+    "uranus": {
+      "aries": "You change whatever needs a first step. You do not wait for permission.",
+      "taurus": "You change money, food and the way things are owned: buy once, and buy well.",
+      "gemini": "You change the way people talk: new words, new media, everything faster.",
+      "cancer": "You change home and family. Everyone can put one together in their own way.",
+      "leo": "You change how people show themselves: bolder colours, one's own voice, a new stage.",
+      "virgo": "You change daily work and the care of health, step by step.",
+      "libra": "You change relationships and the idea of elegance. Equality becomes ordinary.",
+      "scorpio": "You change what was kept silent. You come back stronger after every fall.",
+      "sagittarius": "You change school, travel and faith. The world is one large city to you.",
+      "capricorn": "You change companies and offices from inside, patiently and effectively.",
+      "aquarius": "You change technology and friendship. Strange ideas are where you feel at home.",
+      "pisces": "You change imagination and compassion. Art and helping go together for you."
+    }
+  },
+  "Pairings": {
+    "metaTitle": "A table of pairings: one colour, four outfits for your Venus",
+    "metaDescription": "A jacket in a colour nothing goes with? Choose the piece and the colour and see four ways to wear it, matched to your Venus.",
+    "title": "A table of pairings",
+    "lead": "Choose something you already own. We match it with colours from the palette of your Venus: for every day, for work and for the evening.",
+    "ring": "Choose the sign of Venus",
+    "have": "I have…",
+    "colour": "in this colour",
+    "drawer": "From your drawer of colours",
+    "for": "{piece}, {colour}: Venus in {sign}",
+    "shop": "Pieces for Venus in {sign}",
+    "m": {
+      "jacket": "A jacket",
+      "top": "A blouse",
+      "skirt": "A skirt",
+      "trousers": "Trousers",
+      "dress": "A dress",
+      "bag": "A handbag",
+      "shoes": "Shoes"
+    },
+    "c": {
+      "black": "black",
+      "graphite": "graphite",
+      "grey": "grey",
+      "ivory": "ivory",
+      "cream": "cream",
+      "camel": "camel",
+      "brown": "brown",
+      "burgundy": "burgundy",
+      "red": "red",
+      "orange": "orange",
+      "mustard": "mustard",
+      "olive": "olive",
+      "green": "bottle green",
+      "teal": "teal",
+      "sky": "sky blue",
+      "navy": "navy",
+      "violet": "violet",
+      "lilac": "lilac",
+      "pink": "pink",
+      "fuchsia": "fuchsia"
+    },
+    "n": {
+      "cream": "cream",
+      "sand": "sand",
+      "camel": "camel",
+      "grey": "grey",
+      "chocolate": "chocolate",
+      "navy": "navy",
+      "black": "black",
+      "deeper": "a deeper shade",
+      "lighter": "a lighter shade"
+    },
+    "w": {
+      "tone": {
+        "t": "Tone on tone",
+        "x": "The same colour, lighter and darker. It lengthens the figure and looks expensive even with simple pieces. Change the textures, not the colour."
+      },
+      "calm": {
+        "t": "Calm",
+        "x": "Two neutrals make room for yours. An outfit for work and for days when you would rather not think about clothes."
+      },
+      "awake": {
+        "t": "Awake",
+        "x": "One colour from the palette of your Venus talks to yours. The third stays quiet, so it never gets loud."
+      },
+      "night": {
+        "t": "For the evening",
+        "x": "The darkest and the lightest colour of your Venus. Add one thing that shines, and take one off before leaving."
+      }
+    },
+    "ruleT": "The rule of 60, 30, 10",
+    "rule": "Most of one colour, half as much of the second and only a touch of the third: a bag, the lips, a scarf. This way even a difficult colour finds its place."
+  },
+  "FabricTouch": {
+    "metaTitle": "The fabrics of Venus: know them by touch",
+    "metaDescription": "Silk, wool, linen, velvet, cashmere and cotton: how to recognise them with your fingers when buying second-hand, and which Venuses love them.",
+    "title": "The fabrics of Venus",
+    "lead": "Labels get lost, fingers remember. Learn six fabrics and you will find something good in any second-hand shop.",
+    "ring": "Choose the sign of Venus",
+    "for": "What Venus in {sign} looks for",
+    "tabs": "Fabrics",
+    "loves": "Which Venuses love it",
+    "q": {
+      "feel": "Under the fingers",
+      "test": "A test in the shop",
+      "fake": "What imitates it",
+      "body": "On the body",
+      "age": "How it ages"
+    },
+    "f": {
+      "silk": {
+        "n": "Silk",
+        "feel": "Smooth and cool, and in a moment as warm as your hand. It catches slightly on dry skin.",
+        "test": "Crush a corner in your fist for five seconds: soft, shallow creases should stay. Rubbed near the ear it creaks softly, like snow.",
+        "fake": "Polyester satin: slippery, always cool, with a white shine rather than one in its own colour.",
+        "body": "Cools in summer and warms in winter. It shows movement, not shape.",
+        "age": "It gives way first under the arms and at the seams. Hold them up to the light."
+      },
+      "wool": {
+        "n": "Wool",
+        "feel": "Springy and dry, with a light fuzz. A good one does not scratch in the crook of the arm.",
+        "test": "Squeeze and let go: it returns to shape almost without creases.",
+        "fake": "Acrylic: lighter, it makes hair static and pills into hard little balls.",
+        "body": "It holds the line of shoulders and creases, breathes and does not keep smells.",
+        "age": "Look for moth holes near the collar and under the belt. Pills can be shaved off, holes need darning."
+      },
+      "linen": {
+        "n": "Linen",
+        "feel": "Cool and firm, with small knots in the thread that are its signature.",
+        "test": "Crease it: sharp folds are a good sign. A drop of water disappears at once.",
+        "fake": "Blends with viscose: soft from the first day and perfectly even.",
+        "body": "It does not stick to the skin in the heat. The creases are part of its charm.",
+        "age": "It softens with every wash. Old linen is often better than new."
+      },
+      "velvet": {
+        "n": "Velvet",
+        "feel": "Dense and deep. Smooth one way; the other way it resists and turns darker.",
+        "test": "Draw a finger against the pile: the mark should be clear and vanish when you stroke it back.",
+        "fake": "Polyester velour: it shines evenly and feels rubbery.",
+        "body": "It drinks the light, so the face looks brighter. It adds volume.",
+        "age": "It wears thin on elbows and seat. Steam lifts crushed pile, but worn pile does not return."
+      },
+      "cashmere": {
+        "n": "Cashmere",
+        "feel": "Light as a breath and warm at once. The fingers sink in, they do not slide.",
+        "test": "Gently stretch the ribbing and let go: a good one returns.",
+        "fake": "Very soft wool treated with silicone: slippery to the touch, scratchy after washing.",
+        "body": "Warm without bulk. Good under a coat too thin for winter.",
+        "age": "It pills at first, then stops. Washing by hand makes it young again."
+      },
+      "cotton": {
+        "n": "Cotton",
+        "feel": "Dry, matt and honest. A thick poplin is smooth as paper.",
+        "test": "Hold it to the light: the denser the weave, the longer it will last.",
+        "fake": "Blends with polyester: they do not crease, but by the afternoon they feel hot.",
+        "body": "It gives freedom and freshness, best close to the skin.",
+        "age": "It fades and softens. Check collar and cuffs, where it wears through first."
+      }
+    },
+    "s": {
+      "aries": "Fabrics that do not get in the way: strong cotton and leather. Ask your hand whether the piece can keep up with you.",
+      "taurus": "Touch first, colour second. Cashmere, velvet and heavy silk are your language.",
+      "gemini": "Light and airy, easy to change during the day: poplin, linen, thin silk.",
+      "cancer": "What has already kept somebody warm: soft cashmere, silk washed for years.",
+      "leo": "Fabrics that catch the light: velvet and silk satin. The shine should be deep, never plastic.",
+      "virgo": "A clean composition and a proper weave. Linen, good cotton, dry wool: things that survive washing.",
+      "libra": "Silk that falls into a good line by itself. Avoid whatever is stiff and squeaks.",
+      "scorpio": "Fabrics with a secret: velvet, leather, matt silk. They should ask to be touched.",
+      "sagittarius": "Things for the road: wool that does not crease, and linen that looks well creased.",
+      "capricorn": "Dense wool and cashmere for years. Check the lining: it tells the truth about the rest.",
+      "aquarius": "Surprising combinations: cotton with a metallic glint, technical threads, old linen in a new cut.",
+      "pisces": "Soft and flowing, almost weightless. Silk in which you feel the air."
+    },
+    "handsT": "Four gestures of the hand",
+    "handsX": "They take ten seconds and tell more than the label.",
+    "h": {
+      "1": {
+        "t": "Stroke",
+        "x": "With the back of your hand, where the skin feels most. Synthetic fibres stay cool."
+      },
+      "2": {
+        "t": "Crush",
+        "x": "Five seconds in the fist. The creases tell what it is made of and how much ironing awaits you."
+      },
+      "3": {
+        "t": "Hold up to the light",
+        "x": "You see worn spots, small holes and how dense the weave is."
+      },
+      "4": {
+        "t": "Look inside",
+        "x": "Seams, lining and spare fabric. A wide seam allowance means somebody sewed with the years in mind."
+      }
+    },
+    "care": "How to wash and store"
+  },
+  "VenusDetail": {
+    "today": "Today look for this on a garment",
+    "in": "Venus in {sign}",
+    "has": "This piece has it",
+    "near": "A piece for the Venus of today",
+    "d": {
+      "pearl": {
+        "t": "A pearl button",
+        "x": "Touch it with your lip: real mother of pearl is cool, plastic is warm. It answers your earrings better than a necklace does."
+      },
+      "gold": {
+        "t": "Gold hardware",
+        "x": "A buckle or buttons are jewellery enough. Add one single gold thing, ideally a watch."
+      },
+      "bow": {
+        "t": "A bow",
+        "x": "Tied loosely, with uneven ends, it stops being sweet. It looks best under a strict jacket."
+      },
+      "lining": {
+        "t": "A lining in another colour",
+        "x": "A secret seen when the coat comes off. Repeat its colour on your nails or in a scarf."
+      },
+      "cuff": {
+        "t": "A cuff on show",
+        "x": "Let it show two centimetres below the sleeve. Your hands speak before you do."
+      },
+      "pleat": {
+        "t": "A pleat",
+        "x": "It moves as you walk. Wear it with a flat shoe and a plain top, so it leads."
+      },
+      "collar": {
+        "t": "A collar that draws the face",
+        "x": "Lift it at the back and leave it open in front. The neck grows longer without any jewellery."
+      },
+      "belt": {
+        "t": "A belt at the waist",
+        "x": "Put it on something that never had one: a coat, a cardigan, an oversized shirt."
+      },
+      "lace": {
+        "t": "Lace at the edge",
+        "x": "Two centimetres below a sweater do more than a whole dress. Look for lace with a clear thread."
+      },
+      "seam": {
+        "t": "A contrast stitch",
+        "x": "A thin line that shows how a piece is built. Match your shoes to it."
+      },
+      "pocket": {
+        "t": "A good pocket",
+        "x": "Put your hand in: it should fit whole and hang at ease. A pocket changes how you stand."
+      },
+      "embroidery": {
+        "t": "Embroidery",
+        "x": "Look at the wrong side: tidy threads mean somebody took their time. Keep the rest plain."
+      },
+      "back": {
+        "t": "The back",
+        "x": "A low cut, a pleat or a row of buttons behind. It is what people remember as you leave."
+      },
+      "shoulder": {
+        "t": "A strong shoulder",
+        "x": "Keep the lower half narrow or soft. One big line is enough for a whole outfit."
+      },
+      "fringe": {
+        "t": "Fringe",
+        "x": "Count the places where something moves: one is enough. A scarf, a bag or a hem."
+      },
+      "velvet": {
+        "t": "A touch of velvet",
+        "x": "A ribbon, the lapels, a shoe. Even at noon, if denim or wool stands beside it."
+      },
+      "shine": {
+        "t": "One flash of shine",
+        "x": "A metallic thread among everyday things. The plainer the sweater, the better it shines."
+      },
+      "drape": {
+        "t": "A drape",
+        "x": "The fabric draws the line by itself. Judge it moving, not on the hanger, where it looks like an accident."
+      }
+    }
+  },
+  "YearAgenda": {
+    "metaTitle": "The agenda of your year, to print",
+    "metaDescription": "Twelve months with your numbers, the phases of the Moon and the arcana. A PDF in two styles, A4 and A5, in English, Italian and Polish.",
+    "title": "The agenda of your year",
+    "lead": "Enter your date of birth. Every month and every day gets your number, with the Moons and the arcana. Then print it all.",
+    "go": "Show my year",
+    "which": "Which year",
+    "yearIs": "Your number for {year}",
+    "printT": "Your agenda as a PDF",
+    "printX": "Seventeen pages: a cover, the year on one page, twelve months, how to read the numbers and room for notes.",
+    "name": "The name on the cover",
+    "size": "Size",
+    "s": {
+      "A4": "A4, for a binder",
+      "A5": "A5, for a handbag"
+    },
+    "style": "Style of the agenda",
+    "save": "Download the PDF",
+    "print": "Open and print",
+    "wait": "Putting the pages together…",
+    "bad": "The PDF could not be made. Try again.",
+    "private": "The agenda is made on your device. Your date of birth is not sent anywhere.",
+    "st": {
+      "lux": {
+        "t": "Illustrated",
+        "x": "The card of the month, a grid of days and golden numbers."
+      },
+      "classic": {
+        "t": "Classic",
+        "x": "A table with a line for each day, little ink."
+      }
+    },
+    "allT": "{year}, month by month",
+    "arc": "Arcanum of the month: {name}",
+    "moonAt": "{d}: {sign}",
+    "h": {
+      "month": "Month",
+      "number": "Your number",
+      "arc": "Arcanum",
+      "new": "New Moon",
+      "full": "Full Moon",
+      "day": "Day",
+      "no": "Number",
+      "moon": "Moon"
+    },
+    "q": {
+      "0": "New Moon",
+      "1": "First quarter",
+      "2": "Full Moon",
+      "3": "Last quarter"
+    },
+    "pdf": {
+      "title": "The agenda of my year",
+      "sub": "Twelve months with my numbers, the Moons and the arcana.",
+      "file": "agenda",
+      "year": "{year} at a glance",
+      "yearX": "The number of the month says what it is a good time for. The arcanum gives the tone. Begin at the new Moon; check and give thanks at the full.",
+      "notes": "Notes",
+      "intent": "What I want from this month",
+      "readT": "How to read the numbers",
+      "readX": "The small number beside each day is your personal day. The days of the six, the number of Venus, and the days that match the month are the ones to keep for what matters.",
+      "yes": "Yes:",
+      "no": "No:"
+    },
+    "n": {
+      "1": {
+        "t": "A beginning",
+        "x": "A good time for a first step and for decisions nobody else needs to approve. What you sow now will grow for long.",
+        "w": "Wear one red thing or new shoes: let them lead."
+      },
+      "2": {
+        "t": "Patience and two",
+        "x": "Things ripen slowly, and best with somebody. Listen longer than usual and answer the next day.",
+        "w": "Soft fabrics and two shades of the same colour."
+      },
+      "3": {
+        "t": "Voice and joy",
+        "x": "Show what you do: write, sing, invite. People say yes more readily than usual.",
+        "w": "Yellow, gold or earrings that move."
+      },
+      "4": {
+        "t": "Order",
+        "x": "Papers, home, health, bank account. Little glamour, much peace that lasts.",
+        "w": "Straight lines and good pockets. Go through your wardrobe."
+      },
+      "5": {
+        "t": "Change",
+        "x": "Something not in the plan arrives. Leave room in the diary and sign nothing for long years.",
+        "w": "Something you do not wear yet: another cut, a pattern, turquoise."
+      },
+      "6": {
+        "t": "Love and home",
+        "x": "The number of Venus. Those close to you ask for time, and beautiful things find you. Mind you do not carry it for everybody.",
+        "w": "Pink, green, perfume. This is the month for the loveliest thing in the wardrobe."
+      },
+      "7": {
+        "t": "Silence",
+        "x": "Fewer people, more thoughts. A good time for study, for check-ups and for the answer that comes on a walk.",
+        "w": "Navy, violet and one thing just for yourself, underneath."
+      },
+      "8": {
+        "t": "Strength and money",
+        "x": "Ask for your price, close agreements, pay back. What was done honestly comes back now.",
+        "w": "A jacket with a strong shoulder, and a watch."
+      },
+      "9": {
+        "t": "A closing",
+        "x": "Finish, give back, forgive. Start nothing big now; make room for it.",
+        "w": "Give away three things you do not wear. Burgundy suits farewells."
+      }
+    }
+  },
+  "MissingWear": {
+    "metaTitle": "The missing number, to wear",
+    "metaDescription": "Which number is missing from your name? See the colour, the shape, the fabric and the accessory that let you wear it.",
+    "title": "The missing number, to wear",
+    "lead": "Every letter of a name carries a number. What the name does not have you can put on: in a colour, a cut and one accessory.",
+    "name": "First name and surname",
+    "go": "Find the missing numbers",
+    "miss": "{k, plural, one {Missing number: {n}} other {Missing numbers: {n}}}",
+    "none": "You have all nine numbers, which is rare. The quietest one is {n}.",
+    "pick": "Choose a number",
+    "key": "A dashed frame marks a number missing from the name.",
+    "lack": "You are missing the {n}",
+    "have": "The {n} is in your name",
+    "num": "Number {n}",
+    "q": {
+      "colour": "Colour",
+      "shape": "Cut",
+      "cloth": "Fabric",
+      "detail": "Accessory",
+      "when": "When"
+    },
+    "n": {
+      "1": {
+        "shape": "One clear line and no pattern: a jacket or a straight coat.",
+        "cloth": "Dense wool or smooth leather.",
+        "detail": "A belt with a strong buckle.",
+        "when": "On the day you ask for something for yourself."
+      },
+      "2": {
+        "shape": "Soft and enveloping, tied or wrapped.",
+        "cloth": "Cashmere, silk, jersey.",
+        "detail": "A scarf borrowed or received as a gift.",
+        "when": "For a talk in which you want to hear the other person."
+      },
+      "3": {
+        "shape": "Something that moves: a blouse with a frill, a full skirt.",
+        "cloth": "Light cotton or printed crêpe.",
+        "detail": "Earrings somebody will ask about.",
+        "when": "When you have something to show or tell."
+      },
+      "4": {
+        "shape": "Straight and fitted, with buttons.",
+        "cloth": "Cotton, linen, gabardine.",
+        "detail": "A watch, or a bag with compartments.",
+        "when": "On Monday, and whenever your head is untidy."
+      },
+      "5": {
+        "shape": "Loose and free, one you can wear in two ways.",
+        "cloth": "Denim, linen, technical poplin.",
+        "detail": "A patterned scarf, or shoes bought on a journey.",
+        "when": "When the day promises to be like yesterday."
+      },
+      "6": {
+        "shape": "A round neckline and a waist: lines that embrace.",
+        "cloth": "Silk, lace, soft wool.",
+        "detail": "A small bag and a scent you love.",
+        "when": "At home, for no occasion. The six begins with you."
+      },
+      "7": {
+        "shape": "Long and covered, with one place left bare.",
+        "cloth": "Velvet, fine wool, matt silk.",
+        "detail": "Gloves, or a ring whose meaning only you know.",
+        "when": "For a walk without the phone and for days of study."
+      },
+      "8": {
+        "shape": "Strong shoulders and full length.",
+        "cloth": "Heavy wool, suede, a good lining.",
+        "detail": "Shoes with a heel that can be heard.",
+        "when": "For a talk about money."
+      },
+      "9": {
+        "shape": "Wide and flowing, worn on the shoulders.",
+        "cloth": "Silk with a history, second-hand velvet.",
+        "detail": "Something that belonged to somebody close.",
+        "when": "When you are ending something and want to do it beautifully."
+      }
+    },
+    "howT": "How to wear it",
+    "how": {
+      "1": "Begin with the accessory. A missing number feels foreign at first, so give it little room.",
+      "2": "Wear it for nine days, not in a row, only when you need it.",
+      "3": "Then wear a whole piece in that colour and see what has changed in your conversations."
+    },
+    "more": "All your numbers in the wardrobe"
+  },
+  "BirthHour": {
+    "metaTitle": "The hour you were born, in numbers",
+    "metaDescription": "Which number hides in the hour you were born, which hours of the day are yours, and what the time of a birth says.",
+    "title": "The hour of birth, in numbers",
+    "lead": "The date says where you are going. The hour says how you come in: into a room, into work, into a new day. Enter it, even roughly.",
+    "hour": "Hour of birth",
+    "go": "Show the number",
+    "again": "Look at this hour",
+    "dial": "A dial with your hours: {list}",
+    "yoursT": "Your hours",
+    "yoursX": "Through the day this number returns at {list}.",
+    "bondT": "Together with the life path",
+    "bond": {
+      "same": "The hour and the life path share the same number, {n}. As you come in, so you remain. People know at once who they are dealing with.",
+      "friends": "{n} and {life} are friends. The first impression you make works in favour of where you are going.",
+      "challenge": "{n} and {life} pull two ways. People first see somebody other than you are. Give them a second conversation.",
+      "neutral": "{n} and {life} do not get in each other's way. You may come in one way and live another, and both are true."
+    },
+    "q": {
+      "night": {
+        "t": "Night, between midnight and six",
+        "x": "Those who come at night think best while others sleep. Guard your silence and promise nothing before the first coffee."
+      },
+      "morning": {
+        "t": "Morning, between six and noon",
+        "x": "Those who come in the morning have the strength of beginnings. Settle what matters before lunch and decide nothing in the evening."
+      },
+      "noon": {
+        "t": "Afternoon, between noon and six",
+        "x": "Those who come in full light bloom among people. Arrange meetings for the afternoon and move solitary work to the morning."
+      },
+      "evening": {
+        "t": "Evening, between six and midnight",
+        "x": "Those who come in the evening warm up late and have their best conversations at table. Give yourself time in the morning before you begin."
+      }
+    },
+    "n": {
+      "1": {
+        "t": "You come in as the first thought",
+        "x": "Before you sit down you are already proposing something. People wait for you to begin, even if you do not see it.",
+        "g": "At this hour begin what you keep putting off."
+      },
+      "2": {
+        "t": "You come in quietly and see everything",
+        "x": "First you check how the others are. Within a minute you know who has quarrelled with whom.",
+        "g": "At this hour call somebody you miss."
+      },
+      "3": {
+        "t": "You come in with a word",
+        "x": "A joke, a story, a smile: the air grows lighter before anybody asks why you came.",
+        "g": "At this hour write, record, speak."
+      },
+      "4": {
+        "t": "You come in on time",
+        "x": "With you things get back on their feet. People feel that somebody has the keys.",
+        "g": "At this hour make lists and do the accounts."
+      },
+      "5": {
+        "t": "You come in like a breeze",
+        "x": "Something new arrives with you. Nobody knows for how long, and that is part of the charm.",
+        "g": "At this hour go out, change your route, ask about the unknown."
+      },
+      "6": {
+        "t": "You come in and it gets warm",
+        "x": "The number of Venus. You straighten the flowers and ask who has eaten. People confide in you in the kitchen.",
+        "g": "At this hour take care of yourself as of a guest."
+      },
+      "7": {
+        "t": "You come in and the details fall silent",
+        "x": "You speak little, so they listen. The first impression is a mystery, the second a good memory.",
+        "g": "At this hour read, and explain nothing."
+      },
+      "8": {
+        "t": "You come in and backs straighten",
+        "x": "Without a word you look like the person who decides. Smile sooner than you think is needed.",
+        "g": "At this hour talk about money."
+      },
+      "9": {
+        "t": "You come in as if they had known you for years",
+        "x": "People tell you their lives at the bus stop. Your presence closes something in them.",
+        "g": "At this hour finish, forgive, tidy up."
+      }
+    },
+    "allT": "Nine ways of coming in",
+    "allX": "Ask those close to you for the hour they were born. Then watch how they enter a room."
+  },
+  "DayPoint": {
+    "title": "The point of the day in your Matrix",
+    "gesture": "A gesture for today:",
+    "wait": "A moment…",
+    "p": {
+      "E": "Today the centre lights up: you",
+      "love": "Today the point of love lights up",
+      "C": "Today work lights up",
+      "B": "Today your talent lights up",
+      "family": "Today home and family light up",
+      "money": "Today the point of money lights up",
+      "A": "Today what others see lights up",
+      "balance": "Today the balance between heart and purse lights up",
+      "D": "Today what keeps returning lights up",
+      "social": "Today you light up among people",
+      "C2": "Today the place where money leaks lights up",
+      "personal": "Today your purpose lights up",
+      "D2": "Today the beginning of closeness lights up"
+    }
+  },
+  "ArcPeople": {
+    "metaTitle": "Recognise an arcanum in people",
+    "metaDescription": "Twenty-two portraits: how somebody behaves, what hurts and how to talk to them. A date of birth is enough, or a good eye.",
+    "title": "Recognise an arcanum in people",
+    "lead": "A boss, a sister, somebody who has just sat down beside you. Enter that person's date of birth, or choose the card that resembles them most.",
+    "date": "That person's date of birth",
+    "go": "Who is this?",
+    "first": "What shows at once",
+    "inside": "What is inside",
+    "wants": "What this card wants",
+    "fears": "What it fears",
+    "hurts": "What hurts",
+    "talk": "How to talk",
+    "allT": "Twenty-two people",
+    "allX": "You do not know the date? Watch how they behave and guess. Then ask."
+  },
+  "PlainPortrait": {
+    "metaTitle": "A portrait of character, without magic",
+    "metaDescription": "The Destiny Matrix for those who do not believe in it: seven paragraphs in plain words, to check line by line.",
+    "title": "A portrait of character, without magic",
+    "lead": "You believe in neither cards nor numbers? That is fine. Enter a date, read seven paragraphs in plain words and mark what fits.",
+    "go": "Show the portrait",
+    "core": "There is a part of you that wants{wa}, and fears{fe}.",
+    "sub": "That sentence is the shortest version. The rest is below.",
+    "coreX": "At first sight people meet a part of you that wants{wa}. Few of them guess that it fears{fe}.",
+    "h": {
+      "core": "First impression",
+      "talent": "What you do well",
+      "work": "Work",
+      "money": "Money",
+      "near": "Closeness",
+      "loop": "What repeats itself",
+      "step": "One thing to do"
+    },
+    "isIt": "Is this you?",
+    "fit": {
+      "yes": "That is me",
+      "half": "A little",
+      "no": "Not at all"
+    },
+    "much": "{n} out of {of} fit. For two minutes and one date, that is a lot.",
+    "some": "{n} out of {of} fit. Keep what suits you and leave the rest.",
+    "little": "{n} out of {of} fit. An honest result: this portrait is not yours.",
+    "howT": "Where it comes from",
+    "how1": "A date of birth gives a few numbers from 1 to 22, and each has a description. That is all. It is neither a test nor a diagnosis, and nobody has proved that a date shapes a character.",
+    "how2": "So why read it? Because a good question works even when it comes by chance. The sentence that makes you frown is often more interesting than the one that fits.",
+    "more": "See the whole Matrix, with its cards",
+    "ro": "A good role:",
+    "pa": "A good pace:",
+    "coreSame": "With you, what is inside shows at once. There is no hidden floor: after five minutes people know you better than you think."
   }
 }

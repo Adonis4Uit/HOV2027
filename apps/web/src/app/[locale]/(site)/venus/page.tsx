@@ -1,3 +1,5 @@
+import { VenusDetail } from "@/components/venus/VenusDetail";
+import { detailPieces } from "@/lib/detail-pieces";
 import { pageMeta } from "@/lib/page-meta";
 import { LabStrip } from "@/components/lab/LabStrip";
 import { Pillars } from "@/components/portrait/Pillars";
@@ -66,7 +68,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
   const st = await getSettings("venus");
   const grid = st.features.venusSignGrid !== false;
   const ringOn = (st.features as unknown as Record<string, boolean>).zodiacRing !== false;
-  const pieces = ringOn && st.shopEnabled ? await available(locale) : [];
+  const pieces = (ringOn || st.features.venusDetail !== false) && st.shopEnabled ? await available(locale) : [];
   const tr = await getTranslations("ZodiacRing");
   // The richer page (23/12): what is about Venus elsewhere in the house, and small bridges between one block and the next.
   const f = st.features, v = await getTranslations("VenusPage"), sec = st.sections, more = f.venusMore !== false, bridges = f.venusBridges !== false, day = new Date();
@@ -187,6 +189,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
       {more && f.perfume !== false && (
         <section id="scent" className={box}><MyScent now={vn.sign} /></section>
       )}
+      {f.venusDetail !== false && <section id="detail" className={box}><VenusDetail pieces={detailPieces(pieces)} /></section>}
       {bridges && (
         <div className={`${box} grid grid-cols-2 gap-3 sm:gap-5`}>
           <VenusBannerTile href="/date-night" title={v("date.t")} text={v("date.x")} cta={v("date.c")} image={uiV["decor.coupes"]} />

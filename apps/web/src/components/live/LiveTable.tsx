@@ -19,6 +19,7 @@ import type { Payment } from "@/lib/settings";
 import type { Spread } from "@/lib/spreads";
 import { pickLang } from "@/lib/tarot";
 import { track } from "@/lib/track";
+import { Before } from "./Before";
 import { Atmosphere, BigCard, ExtraRow, Marks } from "./LiveParts";
 import { Scene, useScene } from "./Scene";
 import { WhoReads } from "./WhoReads";
@@ -111,6 +112,7 @@ function Table({ v, act, send, live, spreads, decks, leave, tools, app, cfg, moo
         <Leave v={v} act={act} href={leave} />
       </header>
       {!two && !recap && <p className="relative z-20 shrink-0 border-y border-white/12 bg-black/25 px-4 py-2 text-center text-[15px] leading-snug text-[#F1DDB4] sm:px-6">{mine === "reader" ? t("seat.reader", { n: v.reader?.name || t("reader") }) : t("seat.host", { n: names.host })}{v.own && ` ${t("seat.own")}`}</p>}
+      {mine === "reader" && !two && !recap && <Before v={v} />}
       {recap ? <div className="relative z-10 flex min-h-0 flex-1 flex-col bg-[#120911]/72"><Recap v={v} client={names.host} here={live.here} leave={leave} app={app} onShut={() => act("shut")} talk={<AfterTalk {...{ v, act, send }} other={other} />} notes={mine === "reader" ? <details className="group mx-auto mt-10 max-w-2xl rounded-[20px] bg-white/7 text-left"><summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 text-[17px] [&::-webkit-details-marker]:hidden">{t("recap.notes")}<Icon name="plus" className="h-5 w-5 transition-transform group-open:rotate-45" /></summary><Notes v={v} act={act} L={lang} /></details> : null} /></div>
       : <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col", (words || toolsOn) && "lg:grid", mine === "reader" ? "lg:grid-cols-[minmax(0,1fr)_minmax(420px,36rem)] 2xl:grid-cols-[minmax(0,1fr)_31rem_23rem]" : explained ? "lg:grid-cols-[minmax(0,1fr)_minmax(320px,24rem)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(340px,27rem)]")}>
         <div className={cn("relative min-h-0", !explained && "select-none", explained ? (mine === "reader" ? "h-[clamp(172px,25.5dvh,214px)] shrink-0 lg:h-auto" : "flex flex-1 flex-col") : toolsOn && !mirror && !(hands && full) ? (extra.length ? "h-[34dvh] shrink-0 lg:h-auto" : "h-[27dvh] shrink-0 lg:h-auto") : words ? "h-[44dvh] shrink-0 lg:h-auto" : "flex-1", mirror && toolsOn && "h-[34dvh] flex-none lg:h-auto")}>

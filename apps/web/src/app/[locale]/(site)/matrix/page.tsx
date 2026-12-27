@@ -1,3 +1,4 @@
+import { DayPoint } from "@/components/matrix-deep/DayPoint";
 import { arcanumFace } from "@/lib/tarot";
 import { pageMeta } from "@/lib/page-meta";
 import { MatrixTree } from "@/components/matrix/MatrixTree";
@@ -63,6 +64,7 @@ export default async function MatrixPage({ params }: { params: Promise<{ locale:
       <OracleNav current="/matrix" />
       {f.pageNav !== false && <SignChapterNav items={chapters} />}
       <ArcanaRibbon locale={locale} className="mt-10" mobileArrows={(await getSettings("matrix")).floatDock.ribbonArrows} />
+      {f.dayPoint !== false && <div className="mx-auto max-w-[1440px] hov-x pt-10 empty:hidden"><SiteDeck><DayPoint /></SiteDeck></div>}
       <section id="calc" className="mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-8">
         <Suspense>
           <MatrixExperience sheet={classic} />

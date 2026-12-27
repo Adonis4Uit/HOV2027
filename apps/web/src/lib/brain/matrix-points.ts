@@ -11,7 +11,7 @@ import MORE from "./matrix-more.json";
 type T = Record<Lang, string>;
 /** N90 (F32, F37): what a month favours and what can wait; how a project earns, what wears it out, one move. */
 export const matrixMore = MORE as unknown as Record<string, Record<string, T>>;
-const BOOK = ["is", "gift", "lesson", "family", "purpose", "year", "cut", "detail", "letgo"], DEEP = ["mi", "mo", "md", "li", "lo", "ld", "pd", "ro", "pa", "wa", "fe", "kn", "un", "mn", "cy", "q"], ENERGY = ["plus", "minus", "love", "money", "aff", "crystal"] as const;
+const BOOK = ["is", "gift", "lesson", "family", "purpose", "year", "cut", "detail", "letgo"], DEEP = ["mi", "mo", "md", "li", "lo", "ld", "pd", "ro", "pa", "wa", "fe", "kn", "un", "mn", "cy", "q", "pb", "ph", "ps"], ENERGY = ["plus", "minus", "love", "money", "aff", "crystal"] as const;
 const up = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
 /** The fields written «Role: …», «Pace: …» already have their name in front: here the page gives it. */
 const bare = (s: string) => { const at = s.indexOf(": "); return at > 0 && at < 14 ? s.slice(at + 2) : s; };
