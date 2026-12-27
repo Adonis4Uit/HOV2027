@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 25/12/2026, pomeriggio.
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 27/12/2026, sera.
 > Il sito online è l'ultimo commit di `main`: tutto pubblicato, niente lasciato a metà.
 
 ```
@@ -14,11 +14,11 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 
 1) DOVE STA TUTTO
 - Repo: Adonis4Uit/HOV2027 (aggiungilo alla sessione e clonalo in /home/claude/hov2027). Sito: https://houseofvenus.pl
-  (Hostinger, utente u866475500; un push su `main` pubblica da solo in 2–6 minuti). Supabase: progetto kwtphyuywrnlxulanqsd.
+  (Hostinger, utente u866475500; un push su `main` pubblica da solo in 8–11 minuti). Supabase: progetto kwtphyuywrnlxulanqsd.
 - Connettori da usare (mai token in chat): GitHub, Supabase, Hostinger, Higgsfield, Unsplash, Resend.
 
 2) DA LEGGERE PRIMA DI TOCCARE QUALSIASI COSA (in quest'ordine)
-- CLAUDE.md (regole fisse, 19).
+- CLAUDE.md (regole fisse, 21).
 - docs/PROJECT.md (anche la parte «The world of Venus and the portrait»), poi docs/HANDOFF.md: leggi bene «Session 41»
   (in fondo), scorri la 40.
 - docs/it/LISTA-LAVORI.md (la parte «ADESSO» in cima e l'elenco numerato), docs/it/IDEE.md, questo docs/it/RIPRESA.md.
@@ -34,17 +34,16 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Guarda ogni pagina a 390 e 1280 px, tema chiaro e scuro, nelle tre lingue, sul sito e nella HOV APP. «Graficamente
   perfetto e layout perfetto, sempre.»
 - Database Supabase (regola 19): dimmi in parole semplici cosa cambia e manda la richiesta QUI in chat con il connettore
-  (`apply_migration`), così io la accetto. Mandala SUBITO, come prima cosa del turno: la finestra dura 2 minuti. Se scade non rilanciarla finché non rispondo. SQL salvato in supabase/sql/. Il file da
-  incollare a mano è solo l'ultima possibilità.
+  (`apply_migration`), così io la accetto. Mandala SUBITO, come prima cosa del turno: la finestra dura 2 minuti. Se scade non rilanciarla finché non rispondo. SQL salvato in supabase/sql/. SEMPRE
+  tutte e due le cose: il file con SendUserFile e i passi a mano (link diretto, Run, che cosa deve apparire), e subito la finestra.
 - Funzioni edge: si pubblicano come «stub» che importa il file da raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit
-  completo>/supabase/functions/<nome>/index.ts, dopo il push. Oggi: hov-gen v20, hov-ask v2 (commit 904c128),
-  hov-ai v23, hov-vision v15, hov-deep v11, hov-import v13, hov-mail v22 (commit 6bcd775),
-  hov-push v2 (commit cd6758c; hov-mail e hov-push senza verify_jwt).
+  completo>/supabase/functions/<nome>/index.ts, dopo il push. Oggi: hov-gen v25, hov-ask v8,
+  hov-ai v26, hov-vision v18, hov-deep v19, hov-mail v25, hov-social v11, hov-links v1, hov-telegram v1 (senza token); i commit esatti sono in HANDOFF.
 - Immagini: mai l'indirizzo di Supabase nel codice, sempre /gen/… (piano gratuito: 5 GB di traffico al mese).
 - Prezzi: sempre <Price pln eur />, che segue la moneta scelta da chi visita.
 - Pagina nuova: la lista dei file da toccare è in PROJECT.md e HANDOFF (places, features, option-topics, app-catalog,
   PAGES in api/hovapp/pack/route.ts, sitemap, venus-world, astro-hub, interactive, whats-new).
-- App native: versione in native/VERSION (oggi 1.0.3), sempre +0.0.1.
+- App native: versione in native/VERSION (oggi 1.0.4), sempre +0.0.1.
 - Mai nominare l'IA nelle funzioni per le clienti (si dice «Report di HOV»).
 - Tutto modificabile dalla dashboard, con «torna al predefinito», e con un interruttore. Rispetta gli interruttori che ho
   spento io.
@@ -57,30 +56,30 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 
-4) A CHE PUNTO SIAMO (25/12, pomeriggio, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
-- Finite le 21 idee della seconda lista (N50) e le 36 idee C (N56, blocchi 1–7), sito e HOV APP, tre lingue, ognuna con il
-  suo interruttore. Finiti anche: unione di due account, «Sole e Ascendente» (144 pagine), Fornitori, Programma, Lettere.
-- Revisione completa per computer e tablet (N59): menu Astrologia, account, HOV APP con menu di lato, pannello con barra in
-  alto, tabelle con righe cliccabili, Opzioni in schede intere, pagine 404 proprie per app e pannello. Ventaglio dei dodici
-  segni ridisegnato (N60). Dettagli in HANDOFF, «Session 41».
-- Spedizioni e pagamenti (N53) solo studiati: guide STRIPE, SPEDIZIONI, PAGAMENTI-E-SPEDIZIONI. Prima Stripe in prova
-  (`hov-pay`), poi Furgonetka con l'integrazione «Własne» (`hov-ship`).
-NON provato (serve il mio accesso o il mio telefono): la lista «Da provare» in cima a docs/it/LISTA-LAVORI.md. Una Lettera
-vera, un programma vero e l'email del lunedì non sono ancora partiti.
+4) A CHE PUNTO SIAMO (27/12, sera, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
+- Finite le idee F (37) e G (49, tutte tranne G39): dettagli in HANDOFF, N90–N97. Le ultime: tavolo dal vivo a pagamento e in
+  evidenza, pagina di Kaja (/readers/kaja, è lei l'astrologa), film della lettura, 13 pagine nuove tra astrologia, Venere, numeri e
+  tarocchi, cartellini con QR, pacco, entrata dei capi, aiuti per il Journal, «Guarda con i loro occhi», Sentinella, biglietti.
+- SPENTI, li accendo io: «Com'è andata?» (afterCare), tavolo per due (liveDuo), tutta la sezione «Sartoria» (non facciamo sartoria).
+- Regola: ogni cosa a pagamento ha la scelta «punti e soldi» o «solo soldi» (Admin › Impostazioni, Pagamenti). Niente giochi, quiz
+  o cose futili. Il marchio è solo «House of Venus», mai «la casa».
+NON provato (serve il mio accesso o il mio telefono): le righe «Da provare» in docs/it/LISTA-LAVORI.md, prima di tutte N96.
 
 5) COSA FARE (in ordine) — sempre sito e HOV APP insieme
 a. Correggi quello che non va nelle mie prove (punto 4).
-b. Stripe in modalità prova e poi Furgonetka (N54): IN PAUSA dal 25/12. Devo prima creare io i due account; poi ti mando le schermate del vecchio pannello di spirit-candle.com.
-c. Idee C: le 36 confermate sono fatte. Le 14 con ❔ (C1, C3, C5, C6, C7, C8, C12, C17, C20, C32, C35, C39, C42, C43) non si toccano.
-d. Dopo il 15 gennaio controlla l'uso di Supabase (tolleranza fino al 22 gennaio 2027).
-e. IDEE in docs/it/IDEE.md: 22 della prima lista sono «indecise», 28 della seconda (B) non le ho scelte. Non iniziarle.
-In pausa o incerte: vedi IDEE.md. ADOStudio AI, manichino e camerino 3D sono in pausa.
+b. Migliorie «di testa tua» senza stravolgere (N93): transizioni professionali, immagini mancanti, pannelli al buio.
+c. Lunedì 28/12: controlla che siano partiti hov-monday e hov-links.
+d. Da decidere insieme: accesso con impronta o viso, musica di sottofondo, giorno di riposo nella serie.
+e. Stripe in prova e Furgonetka (N54): IN PAUSA finché non creo i due account.
+f. Dopo il 15 gennaio controlla l'uso di Supabase (tolleranza fino al 22 gennaio 2027).
+Le idee con ❔ in docs/it/IDEE.md non si iniziano e non si ripropongono. ADOStudio AI, manichino e camerino 3D sono in pausa.
 
 6) COSE CHE DEVO FARE IO (ricordamele)
-- SUBITO: Impostazioni › Pagamento: conto (IBAN) e telefono per BLIK sono vuoti, chi ordina non sa dove pagare.
+- Bot Telegram: crearlo seguendo docs/it/TELEGRAM.md (il token va solo nei segreti di Supabase).
+- Prima dell'apertura vera: conto (IBAN) e telefono per BLIK in Impostazioni › Pagamento.
 - Partita IVA (NIP / REGON) e telefono nelle Impostazioni, poi Stripe e Furgonetka per il vero (per le prove non servono).
 - Togliere i 15 capi di prova e spegnere l'avviso «negozio in prova» PRIMA di collegare Google Merchant Center e Pinterest.
-- Copiare il vault sul server; scegliere il tipo di Gemini in Costi; provare le app native (1.0.3); rileggere i testi
+- Copiare il vault sul server; scegliere il tipo di Gemini in Costi; provare le app native (1.0.4); rileggere i testi
   polacchi e italiani dei capi; nuovo abbonamento Higgsfield quando i crediti stanno per finire (174 il 24/12).
 - Decidere se rendere privato il repository (ATTENZIONE: le funzioni edge leggono il codice da raw.githubusercontent.com, con
   il repo privato smetterebbero di funzionare: prima vanno ripubblicate intere).

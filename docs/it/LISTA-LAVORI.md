@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 27/12/2026, pomeriggio, sessione 41.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 27/12/2026, sera, sessione 41.
 
 
 
@@ -14,13 +14,14 @@
 
 ## N96 · 27/12/2026, 13:29 · 49 idee G approvate, Sartoria, Kaja astrologa, tavolo in evidenza e a pagamento
 - [x] Kaja (amministratrice) è l'astrologa: pannello Astrologia, scheda con immagine provvisoria e breve descrizione semplice, nelle tre lingue
-- [ ] «Sartoria»: una sezione sola dell'amministrazione che raccoglie tutto quello che riguarda rammendi e modifiche, tutta SPENTA (anche quello che c'era già)
+- [x] «Sartoria»: una sezione sola dell'amministrazione che raccoglie tutto quello che riguarda rammendi e modifiche, tutta SPENTA (anche quello che c'era già)
 - [x] Il tavolo dal vivo dei tarocchi anche in alto nella pagina, in rilievo, oltre a dove sta adesso
 - [x] Il tavolo è a pagamento: prezzo in soldi e in punti Venus detto prima; controllare che cosa c'è già
 - [x] Regola per TUTTO quello che si paga: opzione «soldi e punti» oppure «solo soldi» (generale e per singola cosa)
 - [x] Controllare che tutte le richieste di Supabase siano state applicate
 - [ ] Immagini, icone, sfondi e riquadri con Higgsfield, solo modelli senza limiti
 - [ ] Completare quello che resta di N93 e quello che manca o può essere utile
+- [ ] **Da provare (Adonis), N96:** sedersi al tavolo con un account di prova e pagare con soldi finti o punti; Kaja: Pannello Astrologia › La mia scheda (foto vera, parole, orari); Admin › Prodotti › Cartellini (stampa di prova fronte e retro); un ordine pagato › Il pacco; Admin › Prodotti › La strada verso il negozio; un articolo › «Si legge bene?» e «Dall'articolo a tutto il resto»; Journal › Idee; Admin › Pannelli del team › «Guarda con i loro occhi» e «Chi è entrato»; Admin › Controllo › Sentinella; un biglietto su una pagina, e tu e Kaja sulla stessa pagina; la «i» di un'immagine
 - [x] G1 · («deve essere figo e fatto bene») ⭐ Lettura rivista: la cliente rivede la sua lettura dal vivo come un piccolo film, carta dopo carta, con le parole nell'ordine in cui sono arrivate.
 - [x] G2 · (da accendere: interruttore spento di partenza) ⭐ «Com'è andata?»: due giorni (o due settimane) dopo la lettura arriva una domanda gentile; la risposta la vede chi ha letto.
 - [x] G3 · Una domanda in più: dopo la lettura la cliente può mandare una sola domanda scritta entro 24 ore.
