@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { SiteDeck } from "@/components/matrix/OracleProvider";
+import { FashionNames, SiteDeck } from "@/components/matrix/OracleProvider";
 import { MatrixWear } from "@/components/matrix-deep/MatrixWear";
 import { wearPieces } from "@/lib/wear-pieces";
 import { pageOn } from "@/lib/places";
@@ -13,5 +13,5 @@ export default async function AppMatrixWear({ params }: { params: Promise<{ loca
   setRequestLocale(locale);
   const s = await getSettings("app-matrix-wear");
   if (!pageOn("/hovapp/matrix-wear", s.features, s.placeOff)) notFound();
-  return <SiteDeck><MatrixWear pieces={await wearPieces(locale)} app /></SiteDeck>;
+  return <SiteDeck><FashionNames><MatrixWear pieces={await wearPieces(locale)} app /></FashionNames></SiteDeck>;
 }

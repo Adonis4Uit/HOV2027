@@ -4,6 +4,7 @@
  * the colours of the seven chakras, the two lines of the family, money and love. Tap a point for its meaning, tap a number of the
  * rim for the age it rules. Same drawing on the site and in the HOV APP, in the light and in the dark theme.
  */
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -126,7 +127,7 @@ export function MatrixFull({ m, date, sel, onSel, basic, locked, lit: from, clas
       {shown && (
         <div role="status" className="mx-auto mt-5 flex max-w-[560px] items-center gap-4 border-y border-[color:var(--color-gold,#B98B45)]/35 py-3">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1B1222] font-display text-xl text-[#F3DDA4]">{shown.n}</span>
-          <p className="min-w-0 text-sm leading-relaxed"><span className="block text-xs opacity-70">{tf(pick ? "ageRange" : "ageToday", { a: years(shown.age), b: years(shown.age + 1.25), n: age ?? 0 })}</span>{arcanum(shown.n).name[lang]}. {t(`energy.${shown.n}.light`)}</p>
+          <p className="min-w-0 text-sm leading-relaxed"><span className="block text-xs opacity-70">{tf(pick ? "ageRange" : "ageToday", { a: years(shown.age), b: years(shown.age + 1.25), n: age ?? 0 })}</span><CardName t={arcanum(shown.n).full[lang]} />. {t(`energy.${shown.n}.light`)}</p>
         </div>
       )}
       <p className="mt-3 text-center text-xs opacity-70">{tf("hint")}</p>

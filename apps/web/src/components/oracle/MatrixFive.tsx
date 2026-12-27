@@ -29,7 +29,7 @@ export function MatrixFive({ app, full }: { app?: boolean; /** Where the whole m
       {n && <>
         <ol ref={box} aria-label={t("whose")} className="mt-7 max-w-4xl border-b border-white/15">{K.map((k) => (
           <li key={k} className="grid grid-cols-[3.6rem_minmax(0,1fr)] items-center gap-x-5 border-t border-white/15 py-5 sm:grid-cols-[4.6rem_minmax(0,1fr)] sm:gap-x-8 sm:py-6">
-            {app ? <MiniCard c={{ n: n[k] }} sizes="80px" /> : <Link href={`/tarot/${n[k]}`} aria-label={t("card", { n: n[k], name: arcanum(n[k]).title[lang] })} className="rounded-[8px] outline-offset-4"><MiniCard c={{ n: n[k] }} sizes="80px" alt={false} /></Link>}
+            {app ? <MiniCard c={{ n: n[k] }} sizes="80px" /> : <Link href={`/tarot/${n[k]}`} aria-label={t("card", { n: n[k], name: arcanum(n[k]).full[lang] })} className="rounded-[8px] outline-offset-4"><MiniCard c={{ n: n[k] }} sizes="80px" alt={false} /></Link>}
             <div className="min-w-0"><h2 className="text-[16px] text-[#E8CB8F]">{label(k)}</h2><p className="mt-1.5 font-display text-[clamp(1.5rem,4.4vw,2.45rem)] leading-[1.14] text-balance">{say(k)}</p></div>
           </li>))}</ol>
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2"><button type="button" onClick={() => void picture()} className={GOLD_BTN}>{t("save")}</button><button type="button" onClick={() => void copy()} className={cn(plain, "text-[#E8CB8F]")}>{t(ok ? "copied" : "copy")}{ok && <Icon name="check" className="h-4 w-4" />}</button>{full && <Link href={full} className={plain}>{t("full")}</Link>}</div>

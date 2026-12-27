@@ -42,7 +42,7 @@ export function LifeDiary() {
   const rows = useMemo<Row[]>(() => {
     if (!raw) return [];
     const s = (v: unknown) => String(v ?? ""), out: Row[] = [];
-    for (const r of raw.card) { const n = Number(r.card), a = Number.isFinite(n) && n > 0 ? arcanum(n) : null; out.push({ id: `c${r.id}`, kind: "card", at: `${s(r.day)}T12:00:00`, title: `${a?.title[lang] ?? t("k.card")}${r.mood ? ` ${FACE[Number(r.mood)] ?? ""}` : ""}`, text: r.note as string | null }); }
+    for (const r of raw.card) { const n = Number(r.card), a = Number.isFinite(n) && n > 0 ? arcanum(n) : null; out.push({ id: `c${r.id}`, kind: "card", at: `${s(r.day)}T12:00:00`, title: `${a?.full[lang] ?? t("k.card")}${r.mood ? ` ${FACE[Number(r.mood)] ?? ""}` : ""}`, text: r.note as string | null }); }
     for (const r of raw.reading) out.push({ id: `r${r.id}`, kind: "reading", at: s(r.created_at), title: tr(`${r.kind}.title` as "complete.title"), href: `/readings/view/${r.id}` });
     for (const r of raw.report) out.push({ id: `g${r.id}`, kind: "report", at: s(r.created_at), title: s(r.title) || t("k.report"), href: `/hovapp/reports/${r.id}` });
     for (const r of raw.deep) out.push({ id: `d${r.id}`, kind: "deep", at: s(r.created_at), title: s(r.title) || t("k.deep"), href: "/hovapp/me" });

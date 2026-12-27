@@ -56,7 +56,7 @@ export function AppTarot({ signs, cost }: { signs: Record<string, string>; cost:
   return (
     <>
       <TarotReading signs={signs} gate={gate} onOpen={(a) => setOpen(Math.max(0, ARCANA.findIndex((x) => x.n === a.n)))} after={({ spread, cards, positions }) => (
-        <DeepReading key={cards.map((c) => c.n).join("-")} kind="tarot" subject={cards.map((c) => c.title[lang]).join(" · ")} data={{ spread, cards: cards.map((c, i) => ({ position: positions[i] ?? "", card: c.title.en, numeral: c.numeral, style: c.style.en, shadow: c.shadow.en })) }} className="mt-10 text-left" />
+        <DeepReading key={cards.map((c) => c.n).join("-")} kind="tarot" subject={cards.map((c) => c.full[lang]).join(" · ")} data={{ spread, cards: cards.map((c, i) => ({ position: positions[i] ?? "", card: c.title.en, numeral: c.numeral, style: c.style.en, shadow: c.shadow.en })) }} className="mt-10 text-left" />
       )} />
       {ask && (
         <div className="mt-4">

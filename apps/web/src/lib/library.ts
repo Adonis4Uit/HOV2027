@@ -45,7 +45,7 @@ export function libSheets(L: Lang, signs: Record<string, string>): LibSheet[] {
   };
   lore("skylore", "sky", skyLore, [...new Set([...SKY, ...Object.keys(skyLore)])], (n) => loreTitle("skylore", n, L, signs));
   for (const k of Object.keys(SK)) lore("stylelore", "secret", styleLore, SECRETS[k]!, (n) => `${SK[k]![L]}: ${loreTitle("stylelore", n, L, signs)}`);
-  const arc = (n: number) => { const a = ARCANA[n - 1]!; return `${a.numeral}. ${a.name[L]}`; };
+  const arc = (n: number) => { const a = ARCANA[n - 1]!; return `${a.numeral}. ${a.full[L]}`; };
   lore("numlore", "number", numberLore, Object.keys(numberLore), (n) => `${NUM[L]} ${n}`);
   for (const [n, x] of Object.entries(NUMBERS)) out.push({ id: `number.${n}`, group: "number", name: `${NUM[L]} ${n}: ${LIFE[L]}`, fields: (["title", "essence", "style"] as const).map((k) => ({ k, label: Q[k]![L], base: x[k] })) });
   lore("arclore", "matrix", matrixLore, ARCANA.map((a) => String(a.n)), (n) => arc(Number(n)));

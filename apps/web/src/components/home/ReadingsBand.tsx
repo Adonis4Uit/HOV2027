@@ -38,7 +38,7 @@ export async function ReadingsBand() {
             <span className="font-mono text-xs text-white/50">{t("from", { price: "\u0001" }).split("\u0001").flatMap((x, i) => (i ? [<span key={i}>{from}</span>, x] : [x]))}</span>
           </div>
         </div>
-        <CardFan cards={cards.map((a) => ({ src: a.image, alt: a.title[lang] }))} />
+        <CardFan cards={cards.map((a) => ({ src: a.image, alt: a.full[lang] }))} />
       </div>
     </section>
   );

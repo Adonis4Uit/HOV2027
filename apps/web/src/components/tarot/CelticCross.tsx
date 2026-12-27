@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -53,9 +54,9 @@ export function CelticCross() {
   const arcanum = (n: number): Arcanum => {
     if (n <= 22) return major(n);
     const i = n - 23, m = minor?.[i], pic = m && rws ? minorClassic(SUITS[Math.floor(i / 14)]!, RANKS[i % 14]!, true) : m?.[1] ?? "";
-    return { n, numeral: "", image: pic, name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: [], en: [], it: [], [lang]: m?.[2] ?? [] } as unknown as Arcanum["keywords"], palette: ["#6E2340", "#C6A15B", "#F3ECE0"] };
+    return { n, numeral: "", image: pic, name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), full: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: [], en: [], it: [], [lang]: m?.[2] ?? [] } as unknown as Arcanum["keywords"], palette: ["#6E2340", "#C6A15B", "#F3ECE0"] };
   };
-  const label = (a: Arcanum) => (a.numeral ? `${a.numeral} · ${a.title[lang]}` : a.title[lang]);
+  const label = (a: Arcanum) => (a.numeral ? `${a.numeral} · ${a.full[lang]}` : a.full[lang]);
   const old = (n: number) => n > 22 && (rws || !minor?.[n - 23]?.[5]);
   const pos = t.raw("pos") as { name: string; hint: string }[];
 
@@ -114,7 +115,7 @@ export function CelticCross() {
               const s = SPOT[i]!;
               const ar = arcanum(x.n);
               return (
-                <button key={i} type="button" onClick={() => setSel(i)} aria-label={`${i + 1}. ${pos[i]?.name} · ${ar.title[lang]}`}
+                <button key={i} type="button" onClick={() => setSel(i)} aria-label={`${i + 1}. ${pos[i]?.name} · ${ar.full[lang]}`}
                   className={cn("relative self-center justify-self-center transition-all duration-500", i < shown ? "opacity-100" : "translate-y-3 opacity-0", i === 1 ? "z-10 w-[62%] rotate-90" : "w-full", sel === i && "drop-shadow-[0_0_14px_rgba(201,164,106,0.55)]")}
                   style={{ gridColumn: s.col, gridRow: s.row }}>
                   <span className={cn("block", x.rev && "[&>div]:rotate-180")}><ArcanumCard a={ar} lang={lang} sizes="140px" contain={old(x.n)} /></span>
@@ -158,7 +159,7 @@ export function CelticCross() {
               <li key={d.at} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                 <button type="button" onClick={() => { setCur(d); setShown(10); setSel(0); }} className="min-w-0 flex-1 text-left hover:text-gold">
                   <span className="font-mono text-xs text-muted">{new Date(d.at).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" })}</span>{" "}
-                  {d.q ? `“${d.q.slice(0, 60)}”` : t("noQ")} · <span className="text-muted">{arcanum(d.cards[0]!.n).title[lang]} / {arcanum(d.cards[9]!.n).title[lang]}</span>
+                  {d.q ? `“${d.q.slice(0, 60)}”` : t("noQ")} · <span className="text-muted"><CardName t={arcanum(d.cards[0]!.n).full[lang]} /> / <CardName t={arcanum(d.cards[9]!.n).full[lang]} /></span>
                 </button>
                 <span className="flex gap-3">
                   <button type="button" onClick={() => void pdf(d)} className="text-xs text-muted underline-offset-4 hover:text-ink hover:underline">PDF</button>

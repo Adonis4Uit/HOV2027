@@ -8,7 +8,7 @@ import { AppSphere } from "@/components/hovapp/AppSphere";
 import { lonsNow, venusNow } from "@/lib/sky";
 import { PopUpBook } from "@/components/venus/PopUpBook";
 import { VenusStar } from "@/components/sky/VenusStar";
-import { VenusPerfume } from "@/components/astrology/VenusPerfume";
+import { MyScent } from "@/components/astrology/MyScent";
 import { venusStarYear } from "@/lib/venus-star";
 import { AppCompat } from "@/components/hovapp/AppUnlocks";
 import { Pillars } from "@/components/portrait/Pillars";
@@ -59,7 +59,7 @@ export default async function AppVenus({ params }: { params: Promise<{ locale: s
         </ul>
       </section>
       {more && f.venusStar !== false && <VenusStar year={venusStarYear(now)} from={now.toISOString()} />}
-      {more && f.perfume !== false && <VenusPerfume sign={venusNow(now).sign} dark />}
+      {more && f.perfume !== false && <section id="scent" className="scroll-mt-32"><MyScent app now={venusNow(now).sign} /></section>}
       {f.coupleCompat !== false && <section id="compat" className="scroll-mt-32 rounded-3xl border border-white/10 bg-white/[0.02] p-2">
         <AppCompat signs={signs} cover={ui["decor.coupes"]} cost={settings.appPlans.costs.compat} />
       </section>}

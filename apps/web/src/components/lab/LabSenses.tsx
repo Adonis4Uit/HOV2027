@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ELEMENT_OF, type Element, type Sign } from "@hov/astro/zodiac";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
+import { PlayBar, usePlayer } from "@/components/ui/Player";
 import { cn } from "@/lib/cn";
 import { FABRIC_NOTE, noteForFabric, SCENT, SOUND } from "@/lib/lab";
 import { SEASON_PALETTE, SEASONS, type Season } from "@/lib/season";
@@ -230,6 +231,7 @@ export function LightSim({ pieces }: { pieces: LightPiece[] }) {
   const t = useTranslations("Lab");
   const [i, setI] = useState(0);
   const [light, setLight] = useState(20);
+  const p2 = usePlayer({ at: light, set: setLight, min: 0, max: 100, secs: 12, step: 1 });
   const [spot, setSpot] = useState({ x: 40, y: 30 });
   const p = pieces[i];
   if (!p) return null;
@@ -255,8 +257,9 @@ export function LightSim({ pieces }: { pieces: LightPiece[] }) {
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">{t(`light.fabric.${kind in SHEEN && ["silk", "velvet", "lace", "leather", "lame"].includes(kind) ? kind : "other"}`)}</p>
         <label className="mt-7 block">
           <span className="flex justify-between text-[11px] tracking-[0.18em] text-muted uppercase"><span>☀ {t("light.day")}</span><span>{t("light.evening")} ☾</span></span>
-          <input type="range" min={0} max={100} value={light} onChange={(ev) => setLight(Number(ev.target.value))} className="mt-2 w-full accent-[#C6A15B]" aria-label={t("light.title")} />
+          <input type="range" min={0} max={100} value={light} onChange={(ev) => { p2.stop(); setLight(Number(ev.target.value)); }} className="mt-2 w-full accent-[#C6A15B]" aria-label={t("light.title")} />
         </label>
+        <PlayBar p={p2} dark={false} className="mt-3" />
         <div className="mt-6 flex gap-3 overflow-x-auto pb-2" data-lenis-prevent>
           {pieces.map((x, n) => (
             <button key={x.slug} type="button" aria-pressed={n === i} onClick={() => setI(n)} className={cn("relative h-24 w-20 shrink-0 overflow-hidden rounded-2xl border-2 transition", n === i ? "border-gold" : "border-transparent opacity-70")} title={x.title}>

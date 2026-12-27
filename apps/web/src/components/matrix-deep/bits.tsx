@@ -14,10 +14,10 @@ export const split = (s: string): [string, string] => { const i = s.indexOf(": "
 /** A card that opens its page (on the site). */
 export function DoorCard({ n, app, className, sizes }: { n: number; app?: boolean; className?: string; sizes?: string }) {
   const { arcanum, lang } = useCardName(), c = <MiniCard c={{ n }} sizes={sizes} alt={false} className={cn(!app && "transition-transform duration-500 group-hover:-translate-y-1")} />;
-  return app ? <span className={cn("block", className)}>{c}</span> : <Link href={`/tarot/${n}`} aria-label={`${n}. ${arcanum(n).title[lang]}`} className={cn("group block", className)}>{c}</Link>;
+  return app ? <span className={cn("block", className)}>{c}</span> : <Link href={`/tarot/${n}`} aria-label={`${n}. ${arcanum(n).full[lang]}`} className={cn("group block", className)}>{c}</Link>;
 }
 /** «9 · The Hermit». */
-export function useArc() { const { arcanum, lang } = useCardName(); return { name: (n: number) => arcanum(n).title[lang], old: (n: number) => arcanum(n).name[lang], label: (n: number) => `${n} · ${arcanum(n).title[lang]}` }; }
+export function useArc() { const { arcanum, lang } = useCardName(); return { name: (n: number) => arcanum(n).full[lang], old: (n: number) => arcanum(n).name[lang], label: (n: number) => `${n} · ${arcanum(n).full[lang]}` }; }
 
 /** The chapters of a long page: a column that stays in view on a computer, a row that scrolls on a phone. */
 export function Chapters<K extends string>({ list, now, go, label, app }: { list: { k: K; name: string }[]; now: K; go: (k: K) => void; label: string; app?: boolean }) {

@@ -110,8 +110,7 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
           </div></TiltCard>
           <div className="min-w-0">
             <p className="text-[11px] tracking-[0.24em] text-gold uppercase">{t("cardOf", { year: yearOf })}</p>
-            <h2 className="mt-2 font-display text-3xl leading-tight">{card.name[L]}</h2>
-            <p className="mt-1 text-sm text-muted"><DeckText n={card.n} field="title" hideSame /></p>
+            <h2 className="mt-2 font-display text-3xl leading-tight"><DeckText n={card.n} field="title" /></h2>
             <p className="mt-4 text-sm leading-relaxed">{card.style[L]}</p>
             <p className="mt-3 text-xs leading-relaxed text-muted"><b className="font-medium text-ink">{t("shadow")}</b> {card.shadow[L]}</p>
           </div>

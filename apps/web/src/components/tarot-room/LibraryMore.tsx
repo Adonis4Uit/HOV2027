@@ -54,7 +54,7 @@ export function HistoryLine({ list }: { list: { year: string; title: string; tex
 export function Schools({ list, app }: { list: { fr: string; en?: number; m: string; e: string }[]; app?: boolean }) {
   const t = useTranslations("TarotRoom.lib"), lang = pickLang(useLocale()), { arcana, arcanum } = useOracle(), [n, setN] = useState(6), s = list[n - 1]!, a = arcanum(n), line = app ? "border-white/18" : "border-hairline";
   const num = n === 22 ? t("noNumber") : t("num", { n }), col = [
-    { k: "m", head: t("marseille"), sub: `${s.fr} · ${num}`, text: s.m }, { k: "e", head: t("english"), sub: `${arcana[n - 1]!.name[lang]} · ${t("num", { n: s.en ?? n })}`, text: s.e }, { k: "v", head: "House of Venus", sub: `${a.title[lang]} · ${t("num", { n })}`, text: a.style[lang] },
+    { k: "m", head: t("marseille"), sub: `${s.fr} · ${num}`, text: s.m }, { k: "e", head: t("english"), sub: `${arcana[n - 1]!.name[lang]} · ${t("num", { n: s.en ?? n })}`, text: s.e }, { k: "v", head: "House of Venus", sub: `${a.full[lang]} · ${t("num", { n })}`, text: a.style[lang] },
   ];
   const step = (d: number) => setN(((n - 1 + d + 22) % 22) + 1);
   return (
@@ -68,7 +68,7 @@ export function Schools({ list, app }: { list: { fr: string; en?: number; m: str
         </div>
       </div>
       <div className="min-w-0">
-        <label className="block max-w-sm"><span className="sr-only">{t("pick")}</span><select value={n} onChange={(e) => setN(Number(e.target.value))} className={cn("h-14 w-full rounded-full border bg-transparent px-5 text-[17px]", line, app && "[&>option]:text-black")}>{arcana.map((x) => <option key={x.n} value={x.n}>{x.n}. {x.name[lang]}</option>)}</select></label>
+        <label className="block max-w-sm"><span className="sr-only">{t("pick")}</span><select value={n} onChange={(e) => setN(Number(e.target.value))} className={cn("h-14 w-full rounded-full border bg-transparent px-5 text-[17px]", line, app && "[&>option]:text-black")}>{arcana.map((x) => <option key={x.n} value={x.n}>{x.n}. {x.full[lang]}</option>)}</select></label>
         <div key={n} aria-live="polite" className="hov-rise mt-6">{col.map((c) => <article key={c.k} className={cn("grid gap-x-10 gap-y-2 border-t py-6 md:grid-cols-[14rem_minmax(0,1fr)]", line)}><div><h3 className="font-display text-[1.6rem] leading-tight">{c.head}</h3><p className="mt-1.5 text-[16px] leading-snug opacity-70">{c.sub}</p></div><p className="text-[17.5px] leading-relaxed">{c.text}</p></article>)}</div>
         <Link href={app ? "/hovapp/library#dome" : `/tarot/${n}`} className="mt-1 inline-flex min-h-12 items-center text-[17px] underline decoration-[#C9A46A] underline-offset-[7px] hover:text-gold">{t("open")}</Link>
       </div>
@@ -93,7 +93,7 @@ export function Situations({ list, app }: { list: Sit[]; app?: boolean }) {
       </div>
       {s && <article ref={art} key={s.id} className="hov-rise scroll-mt-32 rounded-[26px] bg-[#21101c] p-6 text-[#F3E9DD] sm:p-9 lg:p-12">
         <h3 className="font-display text-[clamp(1.9rem,4.4vw,2.9rem)] leading-[1.04] text-balance">{s.name}</h3>
-        <ul className="mt-6 grid gap-x-10 lg:mt-8 lg:grid-cols-3">{s.cards.map((c) => { const i = c.text.indexOf(":"), rest = c.text.slice(i + 1).trim(), mini = <MiniCard c={c} alt={false} sizes="140px" />, name = arcanum(c.n).title[lang]; return (
+        <ul className="mt-6 grid gap-x-10 lg:mt-8 lg:grid-cols-3">{s.cards.map((c) => { const i = c.text.indexOf(":"), rest = c.text.slice(i + 1).trim(), mini = <MiniCard c={c} alt={false} sizes="140px" />, name = arcanum(c.n).full[lang]; return (
           <li key={c.n} className="grid grid-cols-[76px_minmax(0,1fr)] gap-5 border-t border-white/15 py-5 sm:grid-cols-[96px_minmax(0,1fr)] lg:block lg:border-0 lg:py-0"><span className="block lg:w-[128px]">
             {app ? mini : <Link href={cardPath(c.n)} aria-label={name}>{mini}</Link>}</span>
             <div className="min-w-0 self-center lg:mt-5"><h4 className="font-display text-[1.45rem] leading-tight text-[#E3C98F]">{c.text.slice(0, i)}</h4><p className="mt-1.5 text-[17px] leading-relaxed text-white/88">{rest.charAt(0).toLocaleUpperCase(lang) + rest.slice(1)}</p></div>

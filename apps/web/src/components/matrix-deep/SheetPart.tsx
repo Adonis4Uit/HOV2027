@@ -1,5 +1,6 @@
 "use client";
 // E79: her Matrix in thin lines, to print and colour. The drawing is made here from the numbers; the colours tried on the screen are printed too, if she wants.
+import { CardName } from "@/components/matrix/CardName";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -48,7 +49,7 @@ export function SheetPart({ m, date, app }: PartProps) {
           {any && <button type="button" onClick={() => print(true)} className={cn("mt-3 inline-flex min-h-14 w-full items-center justify-center rounded-full border px-5 text-[16.5px] hover:border-gold sm:w-auto xl:w-full", lineOf(app))}>{t("printMine")}</button>}
         </div>
       </div>
-      <h3 className="mt-11 font-display text-[clamp(1.6rem,3.6vw,2.1rem)] leading-tight">{t("legend")}</h3><ul className="mt-4 columns-2 gap-8 text-[16.5px] leading-loose md:columns-3">{used.map((n) => <li key={n} className="grid break-inside-avoid grid-cols-[30px_minmax(0,1fr)] py-1.5 leading-snug"><span className="text-gold tabular-nums">{n}</span>{arc.name(n)}</li>)}</ul>
+      <h3 className="mt-11 font-display text-[clamp(1.6rem,3.6vw,2.1rem)] leading-tight">{t("legend")}</h3><ul className="mt-4 columns-2 gap-8 text-[16.5px] leading-loose md:columns-3">{used.map((n) => <li key={n} className="grid break-inside-avoid grid-cols-[30px_minmax(0,1fr)] py-1.5 leading-snug"><span className="text-gold tabular-nums">{n}</span><CardName t={arc.name(n)} /></li>)}</ul>
     </section>
   );
 }

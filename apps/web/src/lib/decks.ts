@@ -1,5 +1,6 @@
 import { homeUrl } from "./home-url";
 import { createPublicClient } from "./supabase/public";
+import { bothNames } from "./both-names";
 import type { Arcanum } from "./tarot";
 
 /** A tarot deck: the house deck, the 1909 classic, or one made in the dashboard. */
@@ -61,7 +62,7 @@ export function withDeck(arcana: Arcanum[], deck: Deck | undefined): Arcanum[] {
     const base = house ? a.title : a.name;
     const title = { pl: own?.pl?.trim() || base.pl, en: own?.en?.trim() || base.en, it: own?.it?.trim() || base.it };
     const image = (deck.slug === "rws" && deck.cards?.[`_${a.n}`] === undefined ? RWS_HD[a.n] : undefined) ?? deck.cards?.[String(a.n)] ?? a.image;
-    return { ...a, title, image, mark: printed ? PRINTED_MARK[a.n] : undefined };
+    return { ...a, title, full: bothNames(title, a.name), image, mark: printed ? PRINTED_MARK[a.n] : undefined };
   });
 }
 

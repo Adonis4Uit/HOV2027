@@ -1,5 +1,6 @@
 "use client";
 /** «Which arcanum are you?»: 7 questions, each answer gives points to a few arcana; the winner opens its energy page. Texts: messages › ArcanaQuiz. */
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -58,11 +59,11 @@ export function ArcanaQuiz() {
       {done && (
         <div className="mt-6 grid animate-[hov-fade-in_.5s_both] items-center gap-6 sm:grid-cols-[160px_1fr]">
           <div className="relative mx-auto aspect-[2/3] w-40 overflow-hidden rounded-lg shadow-[0_24px_50px_-26px_rgba(0,0,0,.6)]">
-            <CardImage src={arcanum(win).image} alt={arcanum(win).name[l]} sizes="160px" />
+            <CardImage src={arcanum(win).image} alt={arcanum(win).full[l]} sizes="160px" />
           </div>
           <div>
             <p className="text-[11px] tracking-[0.24em] text-muted uppercase">{t("you")}</p>
-            <p className="mt-1 font-display text-3xl">{win} · {arcanum(win).name[l]}</p>
+            <p className="mt-1 font-display text-3xl">{win} · <CardName t={arcanum(win).full[l]} /></p>
             <p className="mt-2 text-sm text-muted">{arcanum(win).keywords[l].join(" · ")}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href={`/matrix/energy/${win}`} className="inline-flex min-h-11 items-center gap-2 bg-ink px-5 text-[11px] tracking-[0.2em] text-bg uppercase">{t("read")}<Icon name="arrow" className="h-4 w-4" /></Link>

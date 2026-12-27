@@ -6152,7 +6152,20 @@
         "notes": "Lotus · water violet · ambrette",
         "how": "On the hair and on silk: a soft trail that follows you."
       }
-    }
+    },
+    "kickNow": "Venus right now",
+    "kickSign": "Scents of the twelve Venuses",
+    "whose": "Whose Venus",
+    "mineB": "My Venus",
+    "nowB": "Venus today",
+    "headMine": "The scent of your Venus",
+    "headNow": "The scent of today's Venus",
+    "headSign": "The scent of a Venus in {sign}",
+    "textMine": "Your Venus is in {sign}: here are the notes that are like you.",
+    "textNow": "Venus is in {sign} now: here are the notes that suit her.",
+    "textSign": "The notes of those with Venus in {sign}.",
+    "add": "Find your Venus",
+    "others": "Tap a sign to meet the others."
   },
   "PassportX": {
     "rank": {
@@ -13188,9 +13201,7 @@
       "t": "A gift by her Venus",
       "x": "The sign is enough: we suggest what will hit her taste.",
       "c": "Find the gift"
-    },
-    "scentT": "The scent of today's Venus",
-    "scentX": "Venus is in {sign} now: here are the notes that suit her."
+    }
   },
   "Sheet": {
     "metaTitle": "The style sheet of your Venus: sign and house",
@@ -16476,7 +16487,7 @@
     "lead": "Eleven points, two questions for each. Take your time: the answers stay in your diary and only you can see them.",
     "date": "Date of birth",
     "start": "Type your date to begin.",
-    "energy": "Your energy here is {n}: {name}",
+    "energy": "Your energy here is {n}",
     "words": "Words that may help",
     "other": "Another question",
     "placeholder": "Write whatever comes, even just two lines.",
@@ -25988,5 +25999,13 @@
       "length": "From the shoulder to the hem",
       "sleeve": "From the shoulder to the wrist"
     }
+  },
+  "Player": {
+    "play": "Play",
+    "pause": "Pause",
+    "speed": "Speed",
+    "slow": "Slow",
+    "normal": "Normal",
+    "fast": "Fast"
   }
 }

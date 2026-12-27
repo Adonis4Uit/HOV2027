@@ -58,7 +58,7 @@ export function YearStories({ year, data, app }: { year: number; data: MyYear | 
       const { x, serif, sans } = c, a = arcanum(n), i = a.image ? await load(lightUrl(typeof a.image === "string" ? a.image : a.image.src, 1080)) : null; ground(c, ["#7A3B55", tint[0]!, "#3a2a10"]);
       x.fillStyle = INK; x.font = `400 60px ${serif}`; wrap(x, best ? t("card") : t("cardYear", { year }), W / 2, 220, W - 220, 72);
       if (i) { x.shadowColor = "rgba(0,0,0,.65)"; x.shadowBlur = 90; x.shadowOffsetY = 40; x.fillStyle = "#1a1210"; x.beginPath(); x.roundRect(215, 390, 650, 975, 22); x.fill(); x.shadowColor = "transparent"; cover(x, i, 215, 390, 650, 975, 22); x.strokeStyle = GOLD; x.lineWidth = 3; x.beginPath(); x.roundRect(215, 390, 650, 975, 22); x.stroke(); }
-      fit(c, a.title[lang], 1510, 104, serif, GOLD); if (best && best.times > 1) fit(c, t("times", { n: best.times }), 1590, 44, sans, INK);
+      fit(c, a.full[lang], 1510, 104, serif, GOLD); if (best && best.times > 1) fit(c, t("times", { n: best.times }), 1590, 44, sans, INK);
     } });
     if (data.readings.length || data.top.length > 2) out.push({ k: "readings", draw: async (c) => {
       const { x, serif, sans } = c; ground(c, ["#2B2350", "#6E2340", tint[1]!]);
@@ -92,7 +92,7 @@ export function YearStories({ year, data, app }: { year: number; data: MyYear | 
     if (birth) out.push({ k: "next", draw: async (c) => {
       const { x, serif, sans } = c, a = arcanum(yearArcanum(birth, year + 1)), i = a.image ? await load(lightUrl(typeof a.image === "string" ? a.image : a.image.src, 828)) : null, p = personalCycles(birth, new Date(year + 1, 5, 1)).year; ground(c, [tint[1]!, "#43203f", tint[2]!]);
       fit(c, t("next", { year: year + 1 }), 290, 130, serif, GOLD); if (i) { cover(x, i, 310, 420, 460, 690, 18); x.strokeStyle = GOLD; x.lineWidth = 3; x.beginPath(); x.roundRect(310, 420, 460, 690, 18); x.stroke(); }
-      fit(c, a.title[lang], 1250, 84, serif, INK); fit(c, t("personal", { n: p }), 1330, 42, sans, `${INK}C8`); x.fillStyle = INK; x.font = `400 44px ${serif}`; wrap(x, a.style[lang].split(/(?<=[.:])\s/)[0]!.replace(/:$/, "."), W / 2, 1440, W - 220, 58);
+      fit(c, a.full[lang], 1250, 84, serif, INK); fit(c, t("personal", { n: p }), 1330, 42, sans, `${INK}C8`); x.fillStyle = INK; x.font = `400 44px ${serif}`; wrap(x, a.style[lang].split(/(?<=[.:])\s/)[0]!.replace(/:$/, "."), W / 2, 1440, W - 220, 58);
     } });
     return out;
   }, [data, venus, birth, first, year, t, tIn, tSt, fmt, arcanum, lang, names]);

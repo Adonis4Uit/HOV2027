@@ -1,5 +1,6 @@
 "use client";
 // F38 (switch «matrixWear»): the arcanum of the day becomes a colour, a cut, a detail and a piece of the shop. Seven days at a time.
+import { CardName } from "@/components/matrix/CardName";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -31,7 +32,7 @@ export function MatrixWear({ pieces, app }: { pieces: WearPiece[]; app?: boolean
   return (
     <div className="space-y-12 md:space-y-16">
       <Night b={b} title={t("title")} lead={t("lead")} button={t("go")} dateOnly glow="#4a1a30" art={cur ? <div className="mx-auto w-[56%] max-w-[250px] lg:w-full"><MiniCard c={{ n: cur.n }} sizes="250px" /></div> : undefined}>
-        {cur ? <><p className="mt-4 text-[17px] text-[#E8CB8F] first-letter:uppercase">{i === 0 ? t("today") : day(cur.d, { weekday: "long", day: "numeric", month: "long" })}</p><p className="mt-1 font-display text-[clamp(2.2rem,6vw,3.8rem)] leading-[1] text-balance">{arc.name(cur.n)}</p>
+        {cur ? <><p className="mt-4 text-[17px] text-[#E8CB8F] first-letter:uppercase">{i === 0 ? t("today") : day(cur.d, { weekday: "long", day: "numeric", month: "long" })}</p><p className="mt-1 font-display text-[clamp(2.2rem,6vw,3.8rem)] leading-[1] text-balance"><CardName t={arc.name(cur.n)} /></p>
           <p className="mt-6 flex gap-3" aria-hidden>{pal.map((c) => <span key={c} className="h-14 w-14 rounded-full ring-1 ring-white/30 sm:h-16 sm:w-16" style={{ background: c }} />)}</p>
           <p className="mt-6 max-w-xl text-[17.5px] leading-relaxed text-white/85">{arcanum(cur.n).style[lang]}</p></> : undefined}
       </Night>

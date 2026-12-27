@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useFeature } from "@/components/ui/SiteUi";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -168,14 +169,14 @@ export function MatrixPro({ reportHref = "/readings?kind=matrix#reading-matrix" 
             {!pair && (
               <div className="border border-hairline p-5">
                 <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t("year", { year: new Date().getFullYear() })}</p>
-                <p className="mt-2 font-display text-3xl">{yearOf(shown.a, new Date().getFullYear())} · {arcanum(yearOf(shown.a, new Date().getFullYear())).name[lang]}</p>
+                <p className="mt-2 font-display text-3xl">{yearOf(shown.a, new Date().getFullYear())} · <CardName t={arcanum(yearOf(shown.a, new Date().getFullYear())).full[lang]} /></p>
                 <p className="mt-2 text-sm text-muted">{t(`energy.${yearOf(shown.a, new Date().getFullYear())}.advice`)}</p>
               </div>
             )}
             {pair && shown.rel && (
               <div className="border border-hairline p-5">
                 <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t("relation")}</p>
-                <p className="mt-2 font-display text-3xl">{relationArcanum(shown.rel)} · {arcanum(relationArcanum(shown.rel)).name[lang]}</p>
+                <p className="mt-2 font-display text-3xl">{relationArcanum(shown.rel)} · <CardName t={arcanum(relationArcanum(shown.rel)).full[lang]} /></p>
                 <p className="mt-2 text-sm text-muted">{t("relationText")}</p>
               </div>
             )}
@@ -232,7 +233,7 @@ function PointPanel({ m, k, onSel, lang, card, date, onLight }: { date?: string;
       <ArcanumCard a={card} lang={lang} className="hov-rise mx-auto w-[170px] sm:mx-0" sizes="170px" />
       <div className="hov-rise min-w-0">
         <p className="text-[11px] tracking-[0.22em] text-gold uppercase">{k.length <= 2 ? `${k} · ` : ""}{t(`roles.${role}.title`)}</p>
-        <h3 className="mt-2 font-display text-3xl leading-tight">{card.numeral} · {card.name[lang]}</h3>
+        <h3 className="mt-2 font-display text-3xl leading-tight">{card.numeral} · <CardName t={card.full[lang]} /></h3>
         <p className="mt-3 text-sm leading-relaxed text-muted">{t(`roles.${role}.text`)}</p>
         <WhereFrom m={m} k={k} date={date} onLight={onLight} onSel={onSel} className="mt-3" />
         <dl className="mt-5 space-y-3 text-[15px] leading-relaxed">

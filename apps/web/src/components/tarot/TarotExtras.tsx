@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { DeckBack } from "@/components/matrix/CardBack";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
@@ -67,7 +68,7 @@ export function YesNo({ cover }: { cover?: string }) {
             <div className="mt-8 max-w-lg animate-[hov-fade-in_.5s_both]">
               <p key={hist[0]?.at} className={cn("font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-none text-[#C9A46A]", lantern && "hov-smoke")}>{t(`a.${ans}` as "a.yes")}</p>
               {draw.q && <p className="mt-2 text-sm text-[#EDE6DA]/60 italic">“{draw.q}”</p>}
-              <p className="mt-4 text-[15px] leading-relaxed"><strong className="font-normal text-[#C9A46A]">{a.mark ?? a.numeral} · {a.title[lang]}{draw.rev ? ` · ${t("reversed")}` : ""}</strong> — {draw.rev ? a.shadow[lang] : a.style[lang]}</p>
+              <p className="mt-4 text-[15px] leading-relaxed"><strong className="font-normal text-[#C9A46A]">{a.mark ?? a.numeral} · <CardName t={a.full[lang]} />{draw.rev ? ` · ${t("reversed")}` : ""}</strong> — {draw.rev ? a.shadow[lang] : a.style[lang]}</p>
             </div>
           )}
           {hist.length > 1 && (
@@ -75,7 +76,7 @@ export function YesNo({ cover }: { cover?: string }) {
               <p className="text-[11px] tracking-[0.19em] text-[#EDE6DA]/50 uppercase">{t("history")}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {hist.slice(1).map((h) => (
-                  <li key={h.at} className="rounded-full border border-white/15 px-3 py-1 text-[11px] text-[#EDE6DA]/70">{ARCANA[h.n - 1]?.numeral} · {arcanum(h.n).title[lang]}{h.q ? ` — ${h.q.slice(0, 24)}` : ""}</li>
+                  <li key={h.at} className="rounded-full border border-white/15 px-3 py-1 text-[11px] text-[#EDE6DA]/70">{ARCANA[h.n - 1]?.numeral} · <CardName t={arcanum(h.n).full[lang]} />{h.q ? ` — ${h.q.slice(0, 24)}` : ""}</li>
                 ))}
               </ul>
             </div>
@@ -103,7 +104,7 @@ export function ArcanaGrid() {
   const [open, setOpen] = useState<number | null>(null);
   const list = useMemo(() => {
     const hit = finder(q);
-    return ARCANA.map((x) => arcanum(x.n)).filter((a) => !hit || hit([a.title[lang], a.name[lang], a.numeral, ...a.keywords[lang], a.style[lang]].join(" ")));
+    return ARCANA.map((x) => arcanum(x.n)).filter((a) => !hit || hit([a.full[lang], a.numeral, ...a.keywords[lang], a.style[lang]].join(" ")));
   }, [q, arcanum, lang]);
   return (
     <div>
@@ -124,7 +125,7 @@ export function ArcanaGrid() {
               <span className="block transition-transform duration-500 group-hover:-translate-y-1.5">
                 <ArcanumCard a={a} lang={lang} sizes="160px" />
               </span>
-              <span className="mt-2 block truncate text-center text-[11px] tracking-[0.06em]">{a.title[lang]}</span>
+              <span className="mt-2 block text-center text-[12px] leading-snug text-balance">{a.full[lang]}</span>
             </button>
           </li>
         ))}
@@ -161,7 +162,7 @@ export function CardOfWeek({ signs }: { signs: Record<string, string> }) {
             </button>
           ))}
         </div>
-        <p key={`${sign}${n}`} className="mt-6 animate-[hov-fade-in_.5s_both] font-display text-2xl">{a.numeral} · {a.title[lang]}</p>
+        <p key={`${sign}${n}`} className="mt-6 animate-[hov-fade-in_.5s_both] font-display text-2xl">{a.numeral} · <CardName t={a.full[lang]} /></p>
         <p className="mt-3 max-w-xl text-[15px] leading-relaxed">{a.style[lang]}</p>
         <p className="mt-2 max-w-xl text-sm text-muted italic">{t("avoid")}: {a.shadow[lang]}</p>
       </div>

@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { useLocale, useTranslations } from "next-intl";
@@ -80,7 +81,7 @@ export function DailyCard({ seed }: { seed: string }) {
           {open ? (
             <div className="animate-[hov-app-in_.7s_.25s_backwards]">
               <p className="font-mono text-[11px] text-[color:var(--app-gold)]">{a.numeral}</p>
-              <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
+              <p className="mt-1 font-display text-2xl leading-tight"><CardName t={a.full[lang]} /></p>
               <p className="mt-3 text-sm leading-relaxed text-[color:var(--app-ink)]/75">{a.style[lang]}</p>
               <CardVoice n={n} className="mt-3 border-t border-white/15 pt-3 font-display text-[1.15rem] leading-snug text-[color:var(--app-glow)]" />
               <p className="mt-3 flex flex-wrap gap-1.5">{a.keywords[lang].slice(0, 3).map((k) => <span key={k} className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] tracking-[0.09em] uppercase">{k}</span>)}</p>

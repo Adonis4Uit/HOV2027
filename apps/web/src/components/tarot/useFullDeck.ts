@@ -26,7 +26,7 @@ export function useFullDeck(lang: Lang) {
   const arcanum = (n: number): Arcanum => {
     if (n <= 22) return major(n);
     const i = n - 23, m = minor?.[i], pic = m && old ? minorClassic(SUITS[Math.floor(i / 14)]!, RANKS[i % 14]!, true) : m?.[1] ?? "", same = (x: string) => ({ pl: x, en: x, it: x });
-    return { n, numeral: "", image: pic, name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: m?.[2] ?? [], en: m?.[2] ?? [], it: m?.[2] ?? [] } } as unknown as Arcanum;
+    return { n, numeral: "", image: pic, name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), full: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: m?.[2] ?? [], en: m?.[2] ?? [], it: m?.[2] ?? [] } } as unknown as Arcanum;
   };
   /** A 1909 picture: shown whole, it is narrower than the house's cards. */
   const classic = (n: number) => n > 22 && (old || !minor?.[n - 23]?.[5]);

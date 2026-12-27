@@ -1,5 +1,6 @@
 "use client";
 // Idea 25 of N48 (switch «cameTrue»): the readings she kept. After thirty days each one asks if it went that way; the answers make a small count.
+import { CardName } from "@/components/matrix/CardName";
 import { useFormatter, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -63,7 +64,7 @@ function Again({ r, app, ours, onSave }: { r: R; app?: boolean; ours?: Record<nu
       </div>
       <div className="bg-[#21101c] p-5 text-[#F3E9DD] sm:p-8">
         <p className="font-display text-[1.5rem] leading-tight text-[#E3C98F]">{t("today")}</p><p className="mt-1 text-[15.5px] text-white/70">{d.again && !edit ? t("againDone", { date: day(d.again.at) }) : day(new Date())}</p>
-        {ours && <dl className="mt-5">{d.cards.slice(0, 10).map((c, i) => ours[c.n] && <div key={i} className="border-t border-white/15 py-3.5"><dt className="text-[17px] text-[#E3C98F]">{name(c)}</dt><dd className="mt-1 text-[16.5px] leading-relaxed text-white/85">{ours[c.n]![c.rev ? 1 : 0]}</dd></div>)}</dl>}
+        {ours && <dl className="mt-5">{d.cards.slice(0, 10).map((c, i) => ours[c.n] && <div key={i} className="border-t border-white/15 py-3.5"><dt className="text-[17px] text-[#E3C98F]"><CardName t={name(c)} /></dt><dd className="mt-1 text-[16.5px] leading-relaxed text-white/85">{ours[c.n]![c.rev ? 1 : 0]}</dd></div>)}</dl>}
         {edit ? <><label htmlFor={id} className="mt-5 block font-display text-[1.45rem] leading-snug text-balance">{t("againQ")}</label>
           <textarea id={id} rows={5} maxLength={1500} value={note} placeholder={t("againPh")} onChange={(e) => setNote(e.target.value)} className="mt-4 block w-full rounded-2xl bg-[#FBF5EA] p-4 text-[17px] leading-relaxed text-[#2A1A20] outline-none placeholder:text-[#2A1A20]/50 focus:ring-2 focus:ring-[#C9A46A]" />
           <button type="button" disabled={!note.trim()} onClick={() => void save()} className={cn(GOLD_BTN, "mt-5 disabled:opacity-45")}>{t("againSave")}</button>{bad && <p role="alert" className="mt-3 text-[16px]">{tm("failed")}</p>}</>
@@ -83,7 +84,7 @@ function Told({ r, app, open, onSave, onDrop }: { r: R; app?: boolean; open?: bo
       <p className="text-[15px] opacity-70">{day(r.at)}{!d.answer && !open && <> · {t("open", { date: day(due) })}</>}</p>
       <h3 className="mt-1.5 max-w-3xl font-display text-[clamp(1.5rem,4vw,2.1rem)] leading-tight">{d.q ?? t("noQ")}</h3>
       <ol className={cn("mt-5 grid gap-4", d.cards.length > 5 ? "grid-cols-4 sm:grid-cols-5 lg:grid-cols-10" : "grid-cols-3 sm:grid-cols-5")}>
-        {d.cards.map((c, i) => <li key={i} className="min-w-0"><MiniCard c={c} sizes="150px" /><p className="mt-2.5 text-[13.5px] leading-snug opacity-70 hyphens-auto">{d.pos[i]}</p><p className="text-[15px] leading-snug hyphens-auto">{name(c)}</p></li>)}
+        {d.cards.map((c, i) => <li key={i} className="min-w-0"><MiniCard c={c} sizes="150px" /><p className="mt-2.5 text-[13.5px] leading-snug opacity-70 hyphens-auto">{d.pos[i]}</p><p className="text-[15px] leading-snug hyphens-auto"><CardName t={name(c)} /></p></li>)}
       </ol>
       {open && d.cards.length <= 5 && <ul className="mt-6 max-w-3xl space-y-3">{d.cards.map((c, i) => { const a = arcanum(c.n), s = c.rev ? a.shadow[lang] : a.style[lang]; return s ? <li key={i} className="text-[17px] leading-relaxed"><span className="opacity-70">{d.pos[i]}: </span>{s}</li> : null; })}</ul>}
       {!asking && d.answer && <div className="mt-5 max-w-3xl"><p className="flex items-center gap-3 text-[17px]"><span aria-hidden className={cn("h-3 w-3 shrink-0 rounded-full border border-[#C9A46A]", d.answer === "yes" ? "bg-[#C9A46A]" : d.answer === "part" && "bg-[#C9A46A]/40")} />{t(d.answer)}</p>{d.note && <p className="mt-2 text-[17px] leading-relaxed whitespace-pre-line opacity-85">{d.note}</p>}</div>}

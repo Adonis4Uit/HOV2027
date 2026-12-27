@@ -53,7 +53,7 @@ export function MatrixPoster() {
         x.fillStyle = core ? "#FFF0D8" : L.ink; x.font = `400 ${s * 1.05}px ${serif}`; x.textAlign = "center"; x.textBaseline = "alphabetic"; const n = String(m[k]), b = x.measureText(n); x.fillText(n, px, py + (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2);
       }
       // The six main points in words.
-      const six: MatrixPointKey[] = ["core", "personality", "talent", "material", "love", "money"]; six.forEach((k, i) => { const px = cx + ((i % 3) - 1) * 640, py = 2650 + Math.floor(i / 3) * 190, a = arcanum(m[k]); text(`${m[k]} · ${a.title[lang]}`, px, py, 54, L.ink, 600); text(tm(`${k}.title`), px, py + 52, 34, L.soft, 600); });
+      const six: MatrixPointKey[] = ["core", "personality", "talent", "material", "love", "money"]; six.forEach((k, i) => { const px = cx + ((i % 3) - 1) * 640, py = 2650 + Math.floor(i / 3) * 190, a = arcanum(m[k]); const two = a.full[lang] !== a.title[lang]; text(`${m[k]} · ${a.title[lang]}`, px, py - (two ? 22 : 0), 54, L.ink, 600); if (two) text(`(${a.name[lang]})`, px, py + 26, 36, L.ink, 600); text(tm(`${k}.title`), px, py + (two ? 74 : 52), 34, L.soft, 600); });
       x.strokeStyle = L.gold; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - 420, 2545); x.lineTo(cx + 420, 2545); x.stroke();
       const day = fmt.dateTime(new Date(`${date}T12:00:00Z`), { dateStyle: "long" }); if (name.trim()) { text(name.trim(), cx, 3060, 88, L.gold, 1700); text(day, cx, 3136, 46, L.soft); } else text(day, cx, 3080, 72, L.gold);
     });

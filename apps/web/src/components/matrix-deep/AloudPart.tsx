@@ -1,5 +1,6 @@
 "use client";
 // E78: twenty-two questions, one a day, answered in writing or with the voice. The voice stays on this device.
+import { CardName } from "@/components/matrix/CardName";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GOLD_BTN, H2, Kept, lineOf } from "@/components/mine/kit";
@@ -34,7 +35,7 @@ export function AloudPart({ x, mine, app }: { x: DeepTexts; mine: number[]; app?
         {!next && !pick ? <p className="font-display text-[clamp(1.7rem,4vw,2.4rem)] leading-snug">{t("aloudAll")}</p>
         : rest ? <><p className="font-display text-[clamp(1.7rem,4vw,2.4rem)] leading-snug">{t("aloudRest")}</p><button type="button" onClick={() => setPick(next!)} className="mt-4 min-h-12 text-[16.5px] text-[#E8CB8F] underline underline-offset-[6px]">{t("ahead")}</button></>
         : <div className="grid gap-x-10 gap-y-6 md:grid-cols-[130px_minmax(0,1fr)]"><DoorCard n={n} app={app} sizes="140px" className="w-[104px] md:w-full" />
-          <div className="min-w-0"><p className="text-[16px] text-[#E8CB8F]">{arc.name(n)}</p><label htmlFor="maloud-t" className="mt-2 block font-display text-[clamp(1.75rem,4.6vw,2.7rem)] leading-[1.08] text-balance">{x.arc[n]!.q}</label>
+          <div className="min-w-0"><p className="text-[16px] text-[#E8CB8F]"><CardName t={arc.name(n)} /></p><label htmlFor="maloud-t" className="mt-2 block font-display text-[clamp(1.75rem,4.6vw,2.7rem)] leading-[1.08] text-balance">{x.arc[n]!.q}</label>
             {can && <div className="mt-6"><button type="button" onClick={() => void rec()} className={cn("inline-flex min-h-14 items-center gap-3 rounded-full border px-6 text-[17px]", secs >= 0 ? "border-[#F0A79A] bg-[#F0A79A] text-[#2a1026]" : "border-white/35 hover:border-[#C9A46A]")}><span aria-hidden className={cn("h-3.5 w-3.5", secs >= 0 ? "rounded-[3px] bg-current" : "rounded-full bg-[#F0A79A]")} />{secs >= 0 ? t("recStop", { t: mm(secs) }) : t(voices.has(key) ? "recAgain" : "rec")}</button>{voices.has(key) && secs < 0 && <VoicePlay key={`${key}${turn}`} id={key} />}</div>}
             <textarea id="maloud-t" rows={4} maxLength={1500} value={text} onChange={(e) => setText(e.target.value)} placeholder={t(can ? "orWrite" : "write")} className="mt-5 block w-full resize-y rounded-2xl border border-white/25 bg-white/5 px-4 py-3 text-[17.5px] leading-relaxed outline-none placeholder:text-white/45 focus:border-[#C9A46A]" />
             {bad && <p role="alert" className="mt-3 text-[16px] text-[#F0A79A]">{bad === "failed" ? tm("failed") : t(bad as "noMic")}</p>}

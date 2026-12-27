@@ -51,7 +51,7 @@ export function NativeReminders() {
         const [h, m] = r.at_time.split(":").map(Number); at.setHours(h!, m!, 0, 0);
         if (at.getTime() < now + 30_000 || !r.days.includes(((at.getDay() + 6) % 7) + 1)) continue;
         const show = r.kind === "card" && r.opts?.show === true, a = show ? arcanumIn(arcana, dayCard(dayKey(at), seed)) : null;
-        const title = r.kind === "own" ? r.label ?? "" : reminderText(own, a ? "show" : (r.kind as ReminderKey), l, a?.title[l]);
+        const title = r.kind === "own" ? r.label ?? "" : reminderText(own, a ? "show" : (r.kind as ReminderKey), l, a?.full[l]);
         out.push({ at, title, body: r.kind !== "own" && r.label ? r.label : a ? a.style[l] : "", href: reminderHref(r.kind, show) });
       }
       out.sort((x, y) => x.at.getTime() - y.at.getTime());

@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -77,7 +78,7 @@ export function AngelHours() {
         ) : (
           <p className="mt-3 text-sm text-muted">{t("composed")}</p>
         )}
-        <p className="mt-4 text-[11px] tracking-[0.19em] text-muted uppercase">{t("arcanum")} {ar} · {card.name[lang]}</p>
+        <p className="mt-4 text-[11px] tracking-[0.19em] text-muted uppercase">{t("arcanum")} {ar} · <CardName t={card.full[lang]} /></p>
         <p className="mt-1 text-sm">{tm(`energy.${ar}.light`)} {tm(`energy.${ar}.advice`)}</p>
         <p className="mt-4 text-[11px] tracking-[0.19em] text-muted uppercase">{t("digits")}</p>
         <ul className="mt-2 flex flex-wrap gap-2">

@@ -1,6 +1,7 @@
 "use client";
 // New idea 20 (23/12): the shadow card of a birth date. The digits of the whole date give your card; among the arcana with the same root
 // the one left over is the shadow: what tests you, and what grows when you befriend it.
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { offerBirth, useBirth } from "@/components/auth/useBirth";
@@ -34,7 +35,7 @@ export function ShadowCard() {
           <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/75">{t("lead")}</p>
           <label className="mt-6 block max-w-xs"><span className="block text-sm text-white/65">{t("date")}</span><input type="date" min="1900-01-01" value={date} onChange={(e) => setDate(e.target.value)} onBlur={(e) => offerBirth(e.target.value)} className="h-12 w-full border-b border-white/40 bg-transparent text-lg [color-scheme:dark] focus:border-[#E8C27A] focus:outline-none" /></label>
           {sh && <div key={date} aria-live="polite" className="mt-7 animate-[hov-fade-in_.6s_both]">
-            <p className="font-display text-2xl leading-tight">{sh.title[lang]}</p>
+            <p className="font-display text-2xl leading-tight"><CardName t={sh.full[lang]} /></p>
             <dl className="mt-4 space-y-4 text-[16px] leading-relaxed"><div><dt className="text-[14px] text-[#E8C27A]">{t("tests")}</dt><dd className="text-white/85">{sh.shadow[lang]}</dd></div><div><dt className="text-[14px] text-[#E8C27A]">{t("friend")}</dt><dd className="text-white/85">{sh.style[lang]}</dd></div></dl>
           </div>}
         </div>

@@ -1,3 +1,4 @@
+import { bothNames } from "./both-names";
 import type { StaticImageData } from "next/image";
 import c01 from "../../public/media/tarot/01.jpg";
 import c02 from "../../public/media/tarot/02.jpg";
@@ -32,7 +33,9 @@ export type Arcanum = {
   mark?: string;
   image: StaticImageData | string;
   name: T; // classical name
-  title: T; // the house's name for it
+  title: T; // the name on the card of the deck in use
+  /** Both names, «The Bloom (The Empress)», when the deck has names of its own; otherwise the only one. This is what the pages write (N97). */
+  full: T;
   style: T; // what it means for the wardrobe
   shadow: T; // the trap to avoid
   keywords: Record<Lang, [string, string, string]>;
@@ -41,7 +44,7 @@ export type Arcanum = {
 
 const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI", "XXII"];
 
-const raw: Omit<Arcanum, "numeral" | "image">[] = [
+const raw: Omit<Arcanum, "numeral" | "image" | "full">[] = [
   { n: 1, palette: ["#111014", "#B08D57", "#F3EEE6"],
     name: { en: "The Magician", pl: "Mag", it: "Il Mago" },
     title: { en: "The Atelier", pl: "Atelier", it: "L'Atelier" },
@@ -178,7 +181,7 @@ const raw: Omit<Arcanum, "numeral" | "image">[] = [
 
 const IMAGES = [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14, c15, c16, c17, c18, c19, c20, c21, c22];
 
-export const ARCANA: Arcanum[] = raw.map((a) => ({ ...a, numeral: ROMAN[a.n]!, image: IMAGES[a.n - 1]! }));
+export const ARCANA: Arcanum[] = raw.map((a) => ({ ...a, full: bothNames(a.title, a.name), numeral: ROMAN[a.n]!, image: IMAGES[a.n - 1]! }));
 export const arcanum = (n: number) => ARCANA[((n - 1) % 22 + 22) % 22]!;
 export const pickLang = (locale: string): Lang => (locale === "pl" || locale === "it" ? locale : "en");
 
@@ -193,11 +196,11 @@ export function applyArcanaPatches(patches: Record<number, ArcanumPatch>): Arcan
       const k = (o.keywords?.[l] ?? []).map((x) => x.trim()).filter(Boolean);
       return (k.length ? [k[0] ?? "", k[1] ?? "", k[2] ?? ""] : a.keywords[l]) as [string, string, string];
     };
+    const name = mergeT(a.name, o.name), title = mergeT(a.title, o.title);
     return {
       ...a,
       image: o.image || a.image,
-      name: mergeT(a.name, o.name),
-      title: mergeT(a.title, o.title),
+      name, title, full: bothNames(title, name),
       style: mergeT(a.style, o.style),
       shadow: mergeT(a.shadow, o.shadow),
       keywords: { en: kw("en"), pl: kw("pl"), it: kw("it") },

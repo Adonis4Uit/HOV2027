@@ -37,7 +37,7 @@ import { PopUpBook } from "@/components/venus/PopUpBook";
 import { Pigments } from "@/components/play/Pigments";
 import { VenusStar } from "@/components/sky/VenusStar";
 import { venusStarYear } from "@/lib/venus-star";
-import { VenusPerfume } from "@/components/astrology/VenusPerfume";
+import { MyScent } from "@/components/astrology/MyScent";
 import { getOracle } from "@/lib/oracle";
 import { applyArcanaPatches, pickLang } from "@/lib/tarot";
 
@@ -185,10 +185,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
         <div className={box}><VenusBannerBig href="/calculator" kicker={v("passport.k")} title={v("passport.t")} text={v("passport.x")} cta={v("passport.c")} art={<TurningBall map="venus_atmosphere.jpg" seconds={26} className="w-40 sm:w-56" />} /></div>
       )}
       {more && f.perfume !== false && (
-        <section id="scent" className={`${box} grid items-center gap-8 md:grid-cols-2 md:gap-14`}>
-          <div><h2 className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[0.98]">{v("scentT")}</h2><p className="mt-4 max-w-md text-[16px] leading-relaxed text-muted">{v("scentX", { sign: signsIn[vn.sign] ?? "" })}</p></div>
-          <VenusPerfume sign={vn.sign} className="mx-auto w-full max-w-xl" />
-        </section>
+        <section id="scent" className={box}><MyScent now={vn.sign} /></section>
       )}
       {bridges && (
         <div className={`${box} grid grid-cols-2 gap-3 sm:gap-5`}>

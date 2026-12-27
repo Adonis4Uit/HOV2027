@@ -6152,7 +6152,20 @@
         "notes": "Loto · violetta d'acqua · ambretta",
         "how": "Sui capelli e sulla seta: una scia leggera che ti segue."
       }
-    }
+    },
+    "kickNow": "Venere di adesso",
+    "kickSign": "Profumi delle dodici Veneri",
+    "whose": "Di quale Venere",
+    "mineB": "La mia Venere",
+    "nowB": "Venere di oggi",
+    "headMine": "Il profumo della tua Venere",
+    "headNow": "Il profumo della Venere di oggi",
+    "headSign": "Il profumo di una Venere in {sign}",
+    "textMine": "La tua Venere è in {sign}: ecco le note che ti somigliano.",
+    "textNow": "Venere adesso è in {sign}: ecco le note che le somigliano.",
+    "textSign": "Le note che somigliano a chi ha Venere in {sign}.",
+    "add": "Scopri la tua Venere",
+    "others": "Tocca un segno per sentire le altre."
   },
   "PassportX": {
     "rank": {
@@ -13188,9 +13201,7 @@
       "t": "Un regalo secondo la sua Venere",
       "x": "Basta il segno: suggeriamo quello che incontra il suo gusto.",
       "c": "Trova il regalo"
-    },
-    "scentT": "Il profumo della Venere di oggi",
-    "scentX": "Venere adesso è in {sign}: ecco le note che le somigliano."
+    }
   },
   "Sheet": {
     "metaTitle": "La scheda di stile della tua Venere: segno e casa",
@@ -16476,7 +16487,7 @@
     "lead": "Undici punti, due domande per ognuno. Rispondi con calma: le risposte restano nel tuo diario e le vedi solo tu.",
     "date": "Data di nascita",
     "start": "Scrivi la tua data per cominciare.",
-    "energy": "Qui c’è la tua energia {n}: {name}",
+    "energy": "Qui c’è la tua energia {n}",
     "words": "Parole che possono aiutarti",
     "other": "Un’altra domanda",
     "placeholder": "Scrivi quello che ti viene, anche solo due righe.",
@@ -25988,5 +25999,13 @@
       "length": "Dalla spalla all'orlo",
       "sleeve": "Dalla spalla al polso"
     }
+  },
+  "Player": {
+    "play": "Play",
+    "pause": "Pausa",
+    "speed": "Velocità",
+    "slow": "Lenta",
+    "normal": "Normale",
+    "fast": "Veloce"
   }
 }

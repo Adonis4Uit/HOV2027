@@ -4,6 +4,8 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { Opening } from "@/components/mine/kit";
+import { PlayBar, usePlayer } from "@/components/ui/Player";
+import { useFeature } from "@/components/ui/SiteUi";
 import { type Place, placeOf } from "@/lib/born";
 import { cn } from "@/lib/cn";
 import { DISC, PlanetDot } from "./HousesRing";
@@ -35,6 +37,8 @@ export function Tonight({ app }: { app?: boolean }) {
     });
     return () => { off = true; };
   }, [place]);
+  // The night goes by itself, slowly, from sunset to sunrise and again (switch «tonightAuto»).
+  const auto = useFeature("tonightAuto"), box = useRef<HTMLDivElement>(null), p = usePlayer({ at, set: setAt, min: night?.sunset.getTime() ?? 0, max: night?.sunrise.getTime() ?? 1, secs: 34, step: 60_000, auto, from: night?.sunset.getTime(), box, ready: !!night });
   const choose = (c: CityOption | null) => { if (!c) return; setTown(c); try { localStorage.setItem(KEY, JSON.stringify(c)); } catch { /* no room */ } };
   const zone = place?.timeZone ?? "Europe/Warsaw", hm = useCallback((d: Date | number) => fmt.dateTime(new Date(d), { hour: "2-digit", minute: "2-digit", timeZone: zone }), [fmt, zone]);
   const pos = useMemo(() => { if (!lib.current || !place || !night) return null; const d = new Date(at); return { sun: lib.current.heightOf("Sun", d, place.latitude, place.longitude).alt, list: ORDER.map((b) => ({ b, ...lib.current!.heightOf(b, d, place.latitude, place.longitude) })) }; }, [at, place, night]);
@@ -50,7 +54,7 @@ export function Tonight({ app }: { app?: boolean }) {
       <Opening title={t("title")} lead={t("lead")} glow="#1b2c55" art={<div className="self-end lg:pb-1"><CityField label={<span className="text-[15px] tracking-normal text-white/75 normal-case">{t("city")}</span>} hint="" placeholder={t("cityPh")} emptyText={t("cityNo")} value={town} onChange={choose} invalid={bad} />{bad && <p role="alert" className="mt-2 text-[15.5px] text-[#F0A79A]">{t("noCity")}</p>}</div>} />
       <section ref={sky} className="-mt-8 scroll-mt-24 md:-mt-14">
         {night === null ? <div className={cn("rounded-[22px] border p-6 sm:p-9", line)}><h2 className="font-display text-[clamp(1.7rem,4.6vw,2.5rem)] leading-tight">{t("whiteT")}</h2><p className="mt-3 text-[17px] leading-relaxed">{t("white")}</p></div> : <>
-          <div className="overflow-hidden rounded-[22px] bg-[#0b0d1c] text-[#F3E9DD]">
+          <div ref={box} className="overflow-hidden rounded-[22px] bg-[#0b0d1c] text-[#F3E9DD]">
             <svg viewBox="0 0 270 178" className="block w-full" role="img" aria-label={night && pos ? (up.length ? t("sky", { time: hm(at), list: fmt.list(up.map((x) => `${tk(`planet.${x.b}`)} (${t(`dir.${dirOf(x.az)}`)})`)) }) : t("skyNone", { time: hm(at) })) : t("busy")}>
               <defs><linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={mix([52, 74, 128], [9, 10, 26], f)} /><stop offset=".72" stopColor={mix([150, 110, 140], [22, 24, 52], f)} /><stop offset="1" stopColor={mix([236, 150, 110], [48, 40, 66], f)} /></linearGradient></defs>
               <rect width="270" height="178" fill={`url(#${id}s)`} />
@@ -62,7 +66,7 @@ export function Tonight({ app }: { app?: boolean }) {
             </svg>
             <div className="px-5 pt-4 pb-6 sm:px-8">
               {night ? <><div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"><label htmlFor={`${id}r`} className="font-display text-[1.7rem] leading-none tabular-nums">{hm(at)}</label><p className="text-[15px] text-white/70">{t("night", { from: hm(night.sunset), to: hm(night.sunrise), day: fmt.dateTime(night.sunset, { day: "numeric", month: "long", timeZone: zone }) })}</p></div>
-                <input id={`${id}r`} type="range" aria-label={t("time")} aria-valuetext={hm(at)} min={night.sunset.getTime()} max={night.sunrise.getTime()} step={STEP} value={at} onChange={(e) => setAt(Number(e.target.value))} className="mt-4 h-11 w-full accent-[#D9B36A]" /></> : <p className="py-6 text-[16px] text-white/75">{t("busy")}</p>}
+                <input id={`${id}r`} type="range" aria-label={t("time")} aria-valuetext={hm(at)} min={night.sunset.getTime()} max={night.sunrise.getTime()} step={60_000} value={at} onChange={(e) => { p.stop(); setAt(Number(e.target.value)); }} className="mt-4 h-11 w-full accent-[#D9B36A]" /><PlayBar p={p} className="mt-3">{(() => { const now = Date.now(); return now > night.sunset.getTime() && now < night.sunrise.getTime() ? <button type="button" onClick={() => { p.stop(); setAt(now); }} className="min-h-12 rounded-full border border-white/25 px-5 text-[15px] hover:border-[#E3C27E]">{t("nowB")}</button> : null; })()}</PlayBar></> : <p className="py-6 text-[16px] text-white/75">{t("busy")}</p>}
             </div>
           </div>
           {night && <>

@@ -1,6 +1,7 @@
 "use client";
 // Idea 57 (22/12): what two arcana say together. The first is the moment, the second the answer; their numbers, added as in the
 // Matrix, give a third card. The order counts. Site (/tarot#two) and HOV APP (Oracle).
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { DeckFace } from "@/components/matrix/DeckBits";
@@ -32,7 +33,7 @@ export function TwoCards() {
       <button type="button" aria-pressed={slot === i} onClick={() => setSlot(i)} className="group min-w-0 text-center">
         <span className="block text-[13px] text-muted">{t(i === 0 ? "first" : "second")}</span>
         <span key={x.n} className={cn("relative mt-2 block aspect-[2/3] animate-[hov-pop_.45s_both] overflow-hidden rounded-xl shadow-[0_24px_50px_-28px_rgba(0,0,0,.7)] ring-2 transition-shadow", slot === i ? "ring-gold" : "ring-hairline group-hover:ring-gold/60")}><DeckFace n={x.n} sizes="(min-width:1024px) 220px, 34vw" /></span>
-        <span className="mt-2 block font-display text-lg leading-tight sm:text-xl">{x.title[lang]}</span>
+        <span className="mt-2 block font-display text-lg leading-tight sm:text-xl"><CardName t={x.full[lang]} /></span>
       </button>
     );
   };
@@ -50,14 +51,14 @@ export function TwoCards() {
           <div className="min-w-0 text-center">
             <span className="block text-[13px] text-muted">{t("third")}</span>
             <span key={c.n} className="relative mt-2 block aspect-[2/3] animate-[hov-fade-in_.9s_.25s_both] overflow-hidden rounded-lg ring-1 ring-gold/70 shadow-[0_0_34px_-6px_rgba(198,161,91,.6)]"><DeckFace n={c.n} sizes="(min-width:1024px) 150px, 24vw" /></span>
-            <span className="mt-2 block text-[13px] leading-tight sm:text-[15px]">{c.title[lang]}</span>
+            <span className="mt-2 block text-[13px] leading-tight sm:text-[15px]"><CardName t={c.full[lang]} /></span>
           </div>
         </div>
         <article aria-live="polite" className="self-center border-l-2 border-gold/60 pl-5 md:pl-8">
           <p className="text-[13px] text-gold">{t("reading")}</p>
           <div key={pair.join("-")} className="animate-[hov-fade-in_.6s_both]">
             <p className="mt-2 font-display text-[clamp(1.5rem,2.6vw,2.2rem)] leading-snug">{t(`a.${a.n}` as "a.1")} {t(`b.${b.n}` as "b.1")}</p>
-            <p className="mt-4 text-[16px] leading-relaxed">{a.n === b.n ? t("twice") : t("born", { name: c.title[lang] })}</p>
+            <p className="mt-4 text-[16px] leading-relaxed">{a.n === b.n ? t("twice") : t("born", { name: c.full[lang] })}</p>
             <p className="mt-2 text-[14px] text-muted">{c.keywords[lang].join(" · ")}</p>
             <p className="mt-5 text-[13px] text-muted">{t("look")}</p>
             <div className="mt-2 flex h-9 max-w-xs overflow-hidden rounded-full ring-1 ring-hairline">{palette.map((x) => <span key={x} className="flex-1" style={{ background: x }} />)}</div>
@@ -72,7 +73,7 @@ export function TwoCards() {
       <ul ref={strip} aria-label={t("strip")} className="relative mt-3 flex gap-2 hov-noscrollbar overflow-x-auto pb-3">
         {arcana.map((x) => (
           <li key={x.n} className="w-[66px] shrink-0">
-            <button type="button" onClick={() => put(x.n)} aria-label={x.title[lang]} aria-pressed={pair[slot] === x.n} className="block w-full">
+            <button type="button" onClick={() => put(x.n)} aria-label={x.full[lang]} aria-pressed={pair[slot] === x.n} className="block w-full">
               <span className={cn("relative block aspect-[2/3] overflow-hidden rounded-md ring-1 transition", pair[slot] === x.n ? "ring-2 ring-gold" : "opacity-80 ring-hairline hover:opacity-100")}><DeckFace n={x.n} sizes="66px" /></span>
               <span className="mt-1 block font-mono text-[12px] text-muted">{x.mark ?? x.numeral}</span>
             </button>

@@ -2,6 +2,7 @@
 // 3D idea 25 (approved 22/12): Venus as evening or morning star. The horizon of the visitor's town at dusk or at dawn, with
 // Venus where she really stands that day; the slider walks through the next twelve months.
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { PlayBar, usePlayer } from "@/components/ui/Player";
 import { useEffect, useId, useMemo, useState } from "react";
 import { ATLAS_CITIES } from "@/lib/atlas-cities";
 import { cityName } from "@/lib/city-names";
@@ -28,6 +29,7 @@ export function VenusStar({ year, from }: { year: VenusStarDay[]; from: string }
   const [name, , la, lo] = ATLAS_CITIES[city]!;
   const lat = mine?.lat ?? la, lon = mine?.lon ?? lo;
   const max = (year.length - 1) * STEP;
+  const p = usePlayer({ at: day, set: setDay, min: 0, max, secs: 32, step: 1 });
   const v = useMemo(() => venusStar(lat, dayAt(year, day)), [lat, year, day]);
   // The months in which she can be seen, one after the other.
   const seasons = useMemo(() => {
@@ -61,7 +63,7 @@ export function VenusStar({ year, from }: { year: VenusStarDay[]; from: string }
           </defs>
           <rect width={W} height={H} fill={`url(#${id}s)`} />
           {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={(i * 137.5) % W} cy={(i * 61.3) % 210} r={0.6 + (i % 3) * 0.4} fill="#fff" opacity={0.5 - ((i * 61.3) % 210) / 480} />)}
-          {v && <ellipse cx={X(v.sun.az)} cy={GROUND} rx="250" ry="120" fill={`url(#${id}g)`} />}
+          {v && <ellipse cx={X(v.sun.az).toFixed(1)} cy={GROUND} rx="250" ry="120" fill={`url(#${id}g)`} />}
           {v && v.v.alt > -1 && (
             <g opacity={v.seen ? 1 : 0.35}>
               <polyline points={v.path.filter((p) => p.alt > -3).map((p) => `${X(p.az).toFixed(1)},${Y(p.alt).toFixed(1)}`).join(" ")} fill="none" stroke="#FFF3D2" strokeOpacity=".55" strokeWidth="1.5" strokeDasharray="2 7" strokeLinecap="round" />
@@ -80,7 +82,8 @@ export function VenusStar({ year, from }: { year: VenusStarDay[]; from: string }
         <p aria-live="polite" className="mt-5 font-display text-2xl leading-snug text-[#F1D9A3]">{v?.seen ? t(ev ? "evening" : "morning") : t("hidden")}</p>
         <p className="mt-2 min-h-[4.5em] text-[15px] leading-relaxed text-white/85">{v?.seen && when ? t(ev ? "eveningText" : "morningText", { sun: hm(when.sun), venus: hm(when.venus), h: Math.floor(v.minutes / 60), m: v.minutes % 60 }) : t("hiddenText")}</p>
         <label className="mt-4 block text-[14px]" htmlFor={`${id}d`}>{fmt.dateTime(date, { day: "numeric", month: "long", year: "numeric" })}</label>
-        <input id={`${id}d`} type="range" min={0} max={max} value={day} onChange={(e) => setDay(Number(e.target.value))} aria-label={t("slider")} className="h-9 w-full accent-[#C6A15B]" />
+        <input id={`${id}d`} type="range" min={0} max={max} value={day} onChange={(e) => { p.stop(); setDay(Number(e.target.value)); }} aria-label={t("slider")} className="h-9 w-full accent-[#C6A15B]" />
+        <PlayBar p={p} className="mt-1 mb-4" />
         <div aria-hidden className="flex h-2 gap-px overflow-hidden rounded-full">{seasons.map((s) => <span key={s.a} style={{ flexGrow: s.b - s.a + STEP, background: colour[s.side] }} />)}</div>
         <ul className="mt-3 space-y-1 text-[13px] text-white/70">{seasons.filter((s) => s.side !== "none" && s.b > s.a).map((s) => <li key={s.a} className="flex items-center gap-2"><i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colour[s.side] }} />{t(s.side === "evening" ? "eveningFrom" : "morningFrom", { a: dm(s.a), b: s === seasons.at(-1) ? "…" : dm(s.b) })}</li>)}</ul>
         <div className="mt-5 flex flex-wrap items-center gap-2">

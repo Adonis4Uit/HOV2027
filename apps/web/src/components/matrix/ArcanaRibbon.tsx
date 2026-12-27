@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -186,7 +187,7 @@ export function ArcanaRibbon({ locale, className, dark, mobileArrows = false }: 
                 style={{ rotate: `${i % 2 ? 3 : -3}deg` }}
               >
                 <span className={cn("absolute inset-0 overflow-hidden rounded-[6px] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)] ring-1 transition-shadow duration-500", on ? "shadow-[0_24px_60px_-16px_rgba(201,164,106,.7)] ring-2 ring-gold" : "ring-gold/30 group-hover/card:ring-gold")}>
-                  <Image src={a.image} alt={i < N ? `${a.numeral} · ${a.title[lang]}` : ""} fill sizes="140px" placeholder={placeholderFor(a.image)} draggable={false} className="pointer-events-none object-cover" />
+                  <Image src={a.image} alt={i < N ? `${a.numeral} · ${a.full[lang]}` : ""} fill sizes="140px" placeholder={placeholderFor(a.image)} draggable={false} className="pointer-events-none object-cover" />
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent pt-5 pb-1 text-center font-mono text-[9px] text-white/85">{a.numeral}</span>
                 </span>
               </figure>
@@ -231,7 +232,7 @@ export function ArcanaRibbon({ locale, className, dark, mobileArrows = false }: 
             <div key={k} className="flex shrink-0 items-center gap-8 pr-8" aria-hidden>
               {ARCANA.map((a) => (
                 <span key={a.n} className="flex items-center gap-8 whitespace-nowrap">
-                  <span className="font-display text-lg italic">{a.title[lang]}</span>
+                  <span className="font-display text-lg italic"><CardName t={a.full[lang]} /></span>
                   <span className="h-1 w-1 rotate-45 bg-gold" />
                 </span>
               ))}
@@ -263,7 +264,7 @@ export function CardSheet({ n, lang, onClose, onMove }: { n: number; lang: Lang;
       };
     }, [onClose, onMove]);
     return (
-      <div className="fixed inset-0 z-[80] flex items-end justify-center md:items-center" role="dialog" aria-modal="true" aria-label={a.title[lang]}>
+      <div className="fixed inset-0 z-[80] flex items-end justify-center md:items-center" role="dialog" aria-modal="true" aria-label={a.full[lang]}>
         <button type="button" aria-label={t("close")} onClick={onClose} className="absolute inset-0 animate-[hov-fade-in_.3s_both] bg-black/60 backdrop-blur-sm" />
         <div key={n} className="relative max-h-[92svh] w-full max-w-4xl animate-[hov-sheet-up_.5s_cubic-bezier(.2,.9,.25,1)_both] overflow-y-auto rounded-t-3xl bg-bg p-6 md:rounded-3xl md:p-10">
           <button type="button" onClick={onClose} aria-label={t("close")} className="absolute top-3 right-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-bg hover:border-gold">
@@ -272,11 +273,11 @@ export function CardSheet({ n, lang, onClose, onMove }: { n: number; lang: Lang;
           <div className="grid gap-8 md:grid-cols-[minmax(0,300px)_1fr] md:items-center">
             <div className="relative mx-auto w-[min(62vw,260px)] md:w-full">
               <ArcanumCard a={a} lang={lang} sizes="300px" priority />
-              <CardOpen n={a.n} name={a.name[lang]} mark />
+              <CardOpen n={a.n} name={a.full[lang]} mark />
             </div>
             <div>
-              <p className="font-mono text-[11px] tracking-[0.3em] text-gold">{a.numeral}{a.title[lang] !== a.name[lang] ? ` · ${a.name[lang]}` : ""}</p>
-              <h3 className="mt-3 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95]">{a.title[lang]}</h3>
+              <p className="font-mono text-[11px] tracking-[0.3em] text-gold">{a.numeral}</p>
+              <h3 className="mt-3 font-display text-[clamp(2.2rem,5vw,3.6rem)] leading-[0.95]"><CardName t={a.full[lang]} /></h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {a.keywords[lang].map((k) => <span key={k} className="rounded-full border border-hairline px-3 py-1 text-[11px] tracking-[0.12em] uppercase">{k}</span>)}
               </div>

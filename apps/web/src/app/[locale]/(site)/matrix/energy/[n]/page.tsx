@@ -1,3 +1,4 @@
+import { CardName } from "@/components/matrix/CardName";
 import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { DeckFace } from "@/components/matrix/DeckBits";
@@ -46,7 +47,7 @@ export default async function EnergyPage({ params }: { params: Promise<{ locale:
   const blocks: [string, string, string][] = [["heart", t("love"), e.love[l]], ["chart", t("money"), e.money[l]], ["moon", t("body"), e.body[l]]];
   return (
     <>
-      <PageHero image={imgs.pages.matrix} align="center" kicker={`${t("kicker")} · ${t("arcanum")} ${a.numeral}`} title1={t("title", { n: k })} title2={a.name[l]} lead={e.plus[l]}>
+      <PageHero image={imgs.pages.matrix} align="center" kicker={`${t("kicker")} · ${t("arcanum")} ${a.numeral}`} title1={t("title", { n: k })} title2={a.full[l]} lead={e.plus[l]}>
         <Link href="/matrix" className={heroBtn}><Icon name="matrix" className="h-4 w-4" />{t("calc")}</Link>
         <Link href="/matrix/energy" className={heroBtnGhost}>{t("all")}</Link>
       </PageHero>
@@ -56,7 +57,7 @@ export default async function EnergyPage({ params }: { params: Promise<{ locale:
             <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)]">
               <DeckFace n={a.n} sizes="260px" priority />
             </div>
-            <p className="mt-4 text-center font-display text-2xl">{a.numeral} · {a.name[l]}</p>
+            <p className="mt-4 text-center font-display text-2xl">{a.numeral} · <CardName t={a.full[l]} /></p>
             <div className="mt-3 flex justify-center gap-2">{a.palette.map((c) => <span key={c} className="h-5 w-5 rounded-full ring-1 ring-black/10" style={{ background: c }} />)}</div>
           </div>
           <div className="min-w-0 space-y-6">

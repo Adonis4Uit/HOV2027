@@ -123,7 +123,7 @@ export function Studio({ at, ...made }: Day & { at?: string }) {
         const cw = W * 0.56, ch = cw * 1.5, cx = (W - cw) / 2, cy = H * 0.2;
         g.save(); g.beginPath(); g.roundRect(cx, cy, cw, ch, 28); g.clip(); if (im) g.drawImage(im, cx, cy, cw, ch); else { g.fillStyle = "#222"; g.fillRect(cx, cy, cw, ch); } g.restore();
         g.strokeStyle = accent; g.lineWidth = 4; g.beginPath(); g.roundRect(cx, cy, cw, ch, 28); g.stroke();
-        g.fillStyle = "#fff"; g.font = `italic ${W * 0.07}px ${display}`; g.fillText(`${card.numeral} · ${card.name[lang]}`, W / 2, cy + ch + H * 0.07);
+        g.fillStyle = "#fff"; const line = `${card.numeral} · ${card.full[lang]}`; g.font = `italic ${W * 0.07}px ${display}`; const wide = g.measureText(line).width; if (wide > W * 0.88) g.font = `italic ${(W * 0.07 * W * 0.88) / wide}px ${display}`; g.fillText(line, W / 2, cy + ch + H * 0.07);
         g.fillStyle = accent; g.font = `${W * 0.032}px ${body}`; g.fillText(card.keywords[lang].join(" · ").toUpperCase(), W / 2, cy + ch + H * 0.11);
       } else if (tpl === "number") {
         g.font = `${W * 0.034}px ${body}`; g.fillText(t("myDay").toUpperCase(), W / 2, H * 0.24);

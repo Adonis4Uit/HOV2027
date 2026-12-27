@@ -1,3 +1,4 @@
+import { CardName } from "@/components/matrix/CardName";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { SIGNS, type Sign } from "@hov/astro/zodiac";
 import { yearArcanum } from "@/lib/numerology";
@@ -35,7 +36,7 @@ export async function BirthdayCard({ birthDate, sun, locale }: { birthDate: stri
         </div>
         <div>
           <p className="text-[11px] tracking-[0.24em] text-[#C9A46A] uppercase">{t("year", { year: next.getFullYear() })}</p>
-          <p className="mt-3 font-display text-2xl leading-tight">{a.numeral} · {a.title[lang]}</p>
+          <p className="mt-3 font-display text-2xl leading-tight">{a.numeral} · <CardName t={a.full[lang]} /></p>
           <p className="mt-2 text-sm leading-relaxed text-[#EDE6DA]/70">{a.style[lang]}</p>
         </div>
       </div>

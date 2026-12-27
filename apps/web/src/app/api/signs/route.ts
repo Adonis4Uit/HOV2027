@@ -3,7 +3,7 @@ import { brainFix } from "@/lib/brain/fix";
 import { signTexts } from "@/lib/brain/sign-texts";
 import { spotsOf, type OwnSigns } from "@/lib/card-spots";
 import { faceChanged, faceOf, suitOf } from "@/lib/deck-face";
-import { getDecks, isPrinted } from "@/lib/decks";
+import { getDecks } from "@/lib/decks";
 import { minorCard } from "@/lib/minor-server";
 import { getOracleHelpers } from "@/lib/oracle";
 import { getSettings } from "@/lib/settings";
@@ -33,5 +33,5 @@ export async function GET(req: Request) {
   // Another picture was put on this card: our places no longer match, only those of the dashboard count.
   const spots = (put || !faceChanged(deck, n, patches) ? spotsOf(deck.slug, n, mine?.decks) : []).flatMap(([id, x, y]) => { const t = texts.get(id); return t ? [{ id, x, y, name: t.name[l], text: t.text[l] }] : []; });
   const m = suitOf(n), a = m ? null : o.arcanum(n), c = m ? await minorCard(m.suit, m.rank, l) : null, title = a ? deck.titles?.[String(n)]?.[l]?.trim() || (deck.slug === "venus" ? a.title[l] : a.name[l]) : c!.name;
-  return NextResponse.json({ n, deck: deck.slug, img: homeUrl(img), name: a ? a.name[l] : c!.name, title: a && title !== a.name[l] && !isPrinted(deck) ? title : "", words: a ? a.keywords[l] : c!.keywords, spots }, { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=86400" } });
+  return NextResponse.json({ n, deck: deck.slug, img: homeUrl(img), name: a && title !== a.name[l] ? `${title} (${a.name[l]})` : title, title: "", words: a ? a.keywords[l] : c!.keywords, spots }, { headers: { "Cache-Control": "public, max-age=300, stale-while-revalidate=86400" } });
 }

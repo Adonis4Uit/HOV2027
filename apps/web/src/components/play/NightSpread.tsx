@@ -1,5 +1,6 @@
 "use client";
 // New idea 25 (23/12): three minutes before sleeping. One card a minute, a circle to breathe with, nothing to write and nothing kept.
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -26,10 +27,10 @@ export function NightSpread() {
         <div key={i} className="mx-auto mt-7 max-w-md animate-[hov-fade-in_1.4s_both]">
           <div className="relative mx-auto grid h-[330px] w-full place-items-center">
             <span aria-hidden className={cn("absolute h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(190,198,255,.42),rgba(120,130,255,.1)_60%,transparent_70%)]", !stay && "motion-safe:[animation:hov-breathe_10s_ease-in-out_infinite]")} />
-            <img {...lightImg(src(a), 190)} alt={a.title[lang]} className="relative aspect-[2/3] w-[180px] rounded-xl object-cover shadow-[0_24px_60px_-10px_#000] ring-1 ring-white/25" />
+            <img {...lightImg(src(a), 190)} alt={a.full[lang]} className="relative aspect-[2/3] w-[180px] rounded-xl object-cover shadow-[0_24px_60px_-10px_#000] ring-1 ring-white/25" />
           </div>
           <p className="mt-4 text-[15px] text-[#B9C0FF]">{t(`${STEPS[i]!}.t`)}</p>
-          <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
+          <p className="mt-1 font-display text-2xl leading-tight"><CardName t={a.full[lang]} /></p>
           <p className="mt-1 text-[15px] text-white/70">{a.keywords[lang].slice(0, 3).join(" · ")}</p>
           <p className="mt-3 text-[16px] leading-relaxed text-white/85">{t(`${STEPS[i]!}.d`)}</p>
           <div className="mt-6 flex justify-center gap-2"><button type="button" onClick={() => setStay((v) => !v)} className="min-h-12 rounded-full border border-white/35 px-6 text-[15px]">{t(stay ? "go" : "stay")}</button><button type="button" onClick={() => { setLeft(MIN); setI((x) => x + 1); }} className="min-h-12 rounded-full border border-white/35 px-6 text-[15px]">{t(i < 2 ? "next" : "close")}</button></div>
@@ -39,7 +40,7 @@ export function NightSpread() {
       {cards && i >= 3 && (
         <div aria-live="polite" className="mx-auto mt-6 max-w-lg animate-[hov-fade-in_1.6s_both]">
           <p className="font-display text-2xl leading-tight">{t("end")}</p>
-          <div className="mt-6 grid grid-cols-3 gap-3">{cards.map((n, k) => { const c = arcanum(n); return <div key={n}><img {...lightImg(src(c), 128)} alt={c.title[lang]} className="mx-auto aspect-[2/3] w-full max-w-[120px] rounded-lg object-cover opacity-90" /><p className="mt-2 text-[13px] leading-snug text-white/75">{t(`${STEPS[k]!}.t`)}</p></div>; })}</div>
+          <div className="mt-6 grid grid-cols-3 gap-3">{cards.map((n, k) => { const c = arcanum(n); return <div key={n}><img {...lightImg(src(c), 128)} alt={c.full[lang]} className="mx-auto aspect-[2/3] w-full max-w-[120px] rounded-lg object-cover opacity-90" /><p className="mt-2 text-[13px] leading-snug text-white/75">{t(`${STEPS[k]!}.t`)}</p></div>; })}</div>
           <button type="button" onClick={() => setCards(null)} className="mt-7 min-h-12 rounded-full border border-white/35 px-7 text-[15px]">{t("again")}</button>
         </div>
       )}

@@ -12,5 +12,5 @@ export async function GET(req: Request) {
   if (!Number.isInteger(n) || n < 1 || n > 22) return NextResponse.json({ error: "card" }, { status: 400 });
   const o = await getOracle(), deck = o.decks.find((d) => d.slug === q.get("d")) ?? o.decks[0];
   const a = arcanumIn(withDeck(o.arcana, deck), n);
-  return NextResponse.json({ n, title: a.title[l], style: a.style[l], words: a.keywords[l], image: `/api/hovapp/card/image?n=${n}${deck ? `&d=${encodeURIComponent(deck.slug)}` : ""}` }, { headers: { "Cache-Control": "public, max-age=600, stale-while-revalidate=86400" } });
+  return NextResponse.json({ n, title: a.full[l], style: a.style[l], words: a.keywords[l], image: `/api/hovapp/card/image?n=${n}${deck ? `&d=${encodeURIComponent(deck.slug)}` : ""}` }, { headers: { "Cache-Control": "public, max-age=600, stale-while-revalidate=86400" } });
 }

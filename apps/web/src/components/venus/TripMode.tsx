@@ -1,6 +1,7 @@
 "use client";
 // D36 (switch «tripMode», 25/12/2026): travel mode. Dates and place, then every day of the trip with its card and its Moon, three cards to draw, the list of the
 // suitcase and six short guides. All of it is on the page already or worked out on the phone, so it goes on without a network.
+import { CardName } from "@/components/matrix/CardName";
 import { longitudeOf } from "@hov/astro/cycles";
 import type { Sign } from "@hov/astro/zodiac";
 import { moonPhase } from "@hov/astro";
@@ -75,10 +76,10 @@ export function TripMode({ app = false, cards, signsIn, pages = [] }: { app?: bo
             {days.map((x, i) => <button key={x.day} type="button" aria-pressed={x === now} onClick={() => setAt(i)} className={cn("min-w-[4.6rem] shrink-0 snap-start rounded-2xl border px-3 py-3 text-center transition-colors", x === now ? "border-gold bg-gold text-[#1A1210]" : line)}><span className="block text-[15px] opacity-80">{day(x.d, { weekday: "short" })}</span><span className="block font-display text-[1.7rem] leading-none">{x.d.getDate()}</span><SignGlyph sign={x.moon} className="mx-auto mt-1.5 h-5 w-5" /></button>)}
           </div>
           <div className={cn("mt-7 grid gap-8 border-t pt-8 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-12 lg:grid-cols-[240px_minmax(0,1fr)]", line)}>
-            <span className="relative mx-auto block aspect-[2/3] w-[170px] overflow-hidden rounded-xl bg-[#F3EEE6] shadow-[0_24px_50px_-24px_rgba(0,0,0,.7)] sm:w-full"><CardImage src={card(now.n).image} alt={card(now.n).name[lang]} sizes="240px" /></span>
+            <span className="relative mx-auto block aspect-[2/3] w-[170px] overflow-hidden rounded-xl bg-[#F3EEE6] shadow-[0_24px_50px_-24px_rgba(0,0,0,.7)] sm:w-full"><CardImage src={card(now.n).image} alt={card(now.n).full[lang]} sizes="240px" /></span>
             <div className="min-w-0">
               <p className="text-[16.5px] opacity-75">{day(now.d, { weekday: "long", day: "numeric", month: "long" })}</p>
-              <h3 className="mt-1 font-display text-[clamp(2rem,5vw,3.2rem)] leading-[1.02]">{card(now.n).name[lang]}</h3>
+              <h3 className="mt-1 font-display text-[clamp(2rem,5vw,3.2rem)] leading-[1.02]"><CardName t={card(now.n).full[lang]} /></h3>
               <p className="mt-4 max-w-2xl text-[17.5px] leading-relaxed">{cards[now.n]!.up}</p>
               <p className="mt-3 max-w-2xl font-display text-[1.45rem] leading-snug text-gold">{cards[now.n]!.tip}</p>
               <dl className="mt-7 grid gap-x-10 gap-y-6 lg:grid-cols-2">
@@ -94,7 +95,7 @@ export function TripMode({ app = false, cards, signsIn, pages = [] }: { app?: bo
         <h2 className={H2}>{t("drawT")}</h2><p className="mt-4 max-w-2xl text-[17.5px] leading-relaxed opacity-85">{t("drawX")}</p>
         <div className="mt-6 flex max-w-2xl flex-col gap-4 sm:flex-row sm:items-end"><label className="min-w-0 flex-1"><span className="text-[16px] opacity-80">{t("q")}</span><input value={trip.q} maxLength={140} placeholder={t("qPh")} onChange={(e) => put({ q: e.target.value })} className={cn(field, "mt-2 w-full")} /></label><button type="button" onClick={draw} className={cn(GOLD_BTN, "shrink-0")}>{trip.drawn.length ? t("again") : t("draw")}</button></div>
         {trip.drawn.length === 3 && (
-          <ol aria-live="polite" className="mt-9 grid gap-9 md:grid-cols-3 md:gap-8">{trip.drawn.map((c, i) => <li key={`${i}-${c.n}`} className="grid grid-cols-[96px_minmax(0,1fr)] gap-x-5 md:block"><span className={cn("relative block aspect-[2/3] w-full self-start overflow-hidden rounded-lg bg-[#F3EEE6] shadow-[0_18px_36px_-20px_rgba(0,0,0,.7)] md:w-36", c.rev && "rotate-180")}><CardImage src={card(c.n).image} alt="" sizes="144px" /></span><div className="min-w-0 md:mt-5"><p className="text-[16px] text-gold">{t(`pos.${(["now", "block", "advice"] as const)[i]!}`)}</p><h3 className="mt-0.5 font-display text-[1.7rem] leading-tight">{card(c.n).name[lang]}{c.rev && <span className="text-[0.62em] opacity-70"> · {t("reversed")}</span>}</h3><p className="mt-2 text-[17px] leading-relaxed">{i === 2 ? cards[c.n]!.tip : c.rev ? cards[c.n]!.rev : cards[c.n]!.up}</p></div></li>)}</ol>
+          <ol aria-live="polite" className="mt-9 grid gap-9 md:grid-cols-3 md:gap-8">{trip.drawn.map((c, i) => <li key={`${i}-${c.n}`} className="grid grid-cols-[96px_minmax(0,1fr)] gap-x-5 md:block"><span className={cn("relative block aspect-[2/3] w-full self-start overflow-hidden rounded-lg bg-[#F3EEE6] shadow-[0_18px_36px_-20px_rgba(0,0,0,.7)] md:w-36", c.rev && "rotate-180")}><CardImage src={card(c.n).image} alt="" sizes="144px" /></span><div className="min-w-0 md:mt-5"><p className="text-[16px] text-gold">{t(`pos.${(["now", "block", "advice"] as const)[i]!}`)}</p><h3 className="mt-0.5 font-display text-[1.7rem] leading-tight"><CardName t={card(c.n).full[lang]} />{c.rev && <span className="text-[0.62em] opacity-70"> · {t("reversed")}</span>}</h3><p className="mt-2 text-[17px] leading-relaxed">{i === 2 ? cards[c.n]!.tip : c.rev ? cards[c.n]!.rev : cards[c.n]!.up}</p></div></li>)}</ol>
         )}
       </section>
 

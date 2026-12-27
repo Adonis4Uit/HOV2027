@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { DelicateNote, useDelicate } from "@/components/ui/Delicate";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -40,8 +41,8 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
   const cards = <>
       {(jump || r.me) && (
         <div className={cn("mt-10 grid gap-8 border-y border-white/15 py-8 lg:gap-14", jump && r.me && "lg:grid-cols-2")}>
-          {jump && <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-5 sm:grid-cols-[116px_minmax(0,1fr)] sm:gap-7">{pic(jump, "w-full", "116px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{jump.pos}</p><h3 className="mt-1 font-display text-[1.7rem] leading-tight">{jump.name}{jump.rev && <>{" "}<span className="inline-block text-[0.62em] text-white/70">{t("reversed")}</span></>}</h3><p className="mt-3 text-[17px] leading-relaxed text-white/90">{jump.say}</p><p className="mt-2 text-[16.5px] leading-relaxed text-white/80 lg:max-w-3xl">{couture ? jump.style : jump.text}</p></div></div>}
-          {r.me && <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-5 sm:grid-cols-[116px_minmax(0,1fr)] sm:gap-7">{pic(r.me, "w-full", "116px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{t("me.title")}</p><h3 className="mt-1 font-display text-[1.7rem] leading-tight">{r.me.name}</h3><p className="mt-3 text-[17px] leading-relaxed text-white/90">{r.me.text}</p></div></div>}
+          {jump && <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-5 sm:grid-cols-[116px_minmax(0,1fr)] sm:gap-7">{pic(jump, "w-full", "116px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{jump.pos}</p><h3 className="mt-1 font-display text-[1.7rem] leading-tight"><CardName t={jump.name} />{jump.rev && <>{" "}<span className="inline-block text-[0.62em] text-white/70">{t("reversed")}</span></>}</h3><p className="mt-3 text-[17px] leading-relaxed text-white/90">{jump.say}</p><p className="mt-2 text-[16.5px] leading-relaxed text-white/80 lg:max-w-3xl">{couture ? jump.style : jump.text}</p></div></div>}
+          {r.me && <div className="grid grid-cols-[92px_minmax(0,1fr)] gap-5 sm:grid-cols-[116px_minmax(0,1fr)] sm:gap-7">{pic(r.me, "w-full", "116px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{t("me.title")}</p><h3 className="mt-1 font-display text-[1.7rem] leading-tight"><CardName t={r.me.name} /></h3><p className="mt-3 text-[17px] leading-relaxed text-white/90">{r.me.text}</p></div></div>}
         </div>
       )}
       {r.duo && (
@@ -60,8 +61,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
               <span className={cn("relative block w-full self-start overflow-hidden rounded-[9px] sm:row-span-2 bg-[#F3EEE6] shadow-[0_22px_44px_-20px_rgba(0,0,0,.85)]", c.rev && "rotate-180")} style={{ aspectRatio: ratio }}><CardImage src={c.img} alt={c.name} sizes="(min-width: 640px) 148px, 92px" fit={contain ? "contain" : "cover"} />{drawn[i] && <CardOpen n={drawn[i]!.n} name={c.name} deck={couture ? "venus" : undefined} mark turn={c.rev} />}</span>
               <div className="min-w-0">
                 <p className="text-[16px] leading-snug text-[#E3C98F]">{n > 1 ? `${i + 1}. ` : ""}{c.pos}<span className="text-white/65"> · {c.hint}</span></p>
-                <h3 className="mt-1.5 font-display text-[clamp(1.6rem,4vw,2.2rem)] leading-tight">{c.name}{c.rev && <>{" "}<span className="inline-block text-[0.62em] text-white/70">{t("reversed")}</span></>}</h3>
-                {c.sub && <p className="mt-0.5 text-[16px] text-white/65">{c.sub}</p>}
+                <h3 className="mt-1.5 font-display text-[clamp(1.6rem,4vw,2.2rem)] leading-tight"><CardName t={c.name} />{c.rev && <>{" "}<span className="inline-block text-[0.62em] text-white/70">{t("reversed")}</span></>}</h3>
                 <p className="mt-2 text-[15.5px] text-white/70">{c.kw.join(", ")}</p>
               </div>
               <div className="col-span-2 space-y-3.5 sm:col-span-1 sm:col-start-2">
@@ -76,7 +76,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
                 </>}
                 {(i === r.ally || i === r.obstacle) && <p className="text-[16px] text-white/75"><Icon name={i === r.ally ? "star" : "moon"} className="mr-2 inline h-4 w-4 text-[#C9A46A]" />{t(i === r.ally ? "ally" : "obstacle")}</p>}
                 {c.near && <p className="text-[16px] leading-relaxed text-white/75"><span aria-hidden className={cn("mr-2.5 inline-block h-2 w-2 rounded-full align-middle", c.near.k === "strong" ? "bg-[#F6DFA6] shadow-[0_0_8px_#ffd98a]" : "bg-[#E9907F]")} />{c.near.text}</p>}
-                {clearOf(i).map((e) => <div key={e.n} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 rounded-[18px] bg-black/28 p-4 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-5 sm:p-5">{pic(e, "w-full", "88px")}<div className="min-w-0"><p className="text-[15.5px] text-[#E3C98F]">{t("x.explains")}</p><h4 className="mt-0.5 font-display text-[1.4rem] leading-tight">{e.name}{e.rev && <>{" "}<span className="inline-block text-[0.65em] text-white/70">{t("reversed")}</span></>}</h4><p className="mt-2 text-[16.5px] leading-relaxed text-white/90">{e.say}</p><p className="mt-1.5 text-[16px] leading-relaxed text-white/75">{couture ? e.style : e.text}</p></div></div>)}
+                {clearOf(i).map((e) => <div key={e.n} className="grid grid-cols-[72px_minmax(0,1fr)] gap-4 rounded-[18px] bg-black/28 p-4 sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-5 sm:p-5">{pic(e, "w-full", "88px")}<div className="min-w-0"><p className="text-[15.5px] text-[#E3C98F]">{t("x.explains")}</p><h4 className="mt-0.5 font-display text-[1.4rem] leading-tight"><CardName t={e.name} />{e.rev && <>{" "}<span className="inline-block text-[0.65em] text-white/70">{t("reversed")}</span></>}</h4><p className="mt-2 text-[16.5px] leading-relaxed text-white/90">{e.say}</p><p className="mt-1.5 text-[16px] leading-relaxed text-white/75">{couture ? e.style : e.text}</p></div></div>)}
                 {canClear(i) && <button type="button" onClick={() => onClear(i)} className={ROOM_GHOST}><Icon name="plus" className="h-4 w-4 text-[#C9A46A]" />{t("x.clear")}</button>}
               </div>
             </li>
@@ -85,7 +85,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
       </div>
       {asks && <GrowNext asks={asks} onAsk={onAsk} />}
       {deep ? (
-        <section className="mt-16 grid grid-cols-[104px_minmax(0,1fr)] gap-6 rounded-[24px] bg-black/28 p-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-9 sm:p-9">{pic(deep, "w-full", "150px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{t("x.under")}<span className="text-white/65"> · {deep.hint}</span></p><h3 className="mt-1 font-display text-[clamp(1.7rem,4.4vw,2.5rem)] leading-tight">{deep.name}{deep.rev && <>{" "}<span className="inline-block text-[0.6em] text-white/70">{t("reversed")}</span></>}</h3><p className={cn(P, "mt-4")}>{deep.say}</p><p className="mt-3 text-[17px] leading-relaxed text-white/80">{couture ? deep.style : deep.text}</p></div></section>
+        <section className="mt-16 grid grid-cols-[104px_minmax(0,1fr)] gap-6 rounded-[24px] bg-black/28 p-6 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-9 sm:p-9">{pic(deep, "w-full", "150px")}<div className="min-w-0"><p className="text-[16px] text-[#E3C98F]">{t("x.under")}<span className="text-white/65"> · {deep.hint}</span></p><h3 className="mt-1 font-display text-[clamp(1.7rem,4.4vw,2.5rem)] leading-tight"><CardName t={deep.name} />{deep.rev && <>{" "}<span className="inline-block text-[0.6em] text-white/70">{t("reversed")}</span></>}</h3><p className={cn(P, "mt-4")}>{deep.say}</p><p className="mt-3 text-[17px] leading-relaxed text-white/80">{couture ? deep.style : deep.text}</p></div></section>
       ) : under ? (
         <section className="mt-16 flex flex-wrap items-center gap-7 rounded-[24px] border border-white/20 p-6 sm:flex-nowrap sm:p-9"><button type="button" onClick={onUnder} aria-label={t("x.underTurn")} className="relative block w-[84px] shrink-0 transition-transform hover:-translate-y-1" style={{ aspectRatio: ratio }}>{[3, 2, 1, 0].map((k) => <span key={k} className="absolute inset-0" style={{ transform: `translate(${k * 1.6}px, ${k * 2.2}px)` }}><CardBack src={back} /></span>)}</button><div className="min-w-0 basis-60 grow"><h3 className="font-display text-[clamp(1.6rem,4vw,2.3rem)] leading-tight">{t("x.under")}</h3><p className="mt-1.5 max-w-xl text-[17px] leading-relaxed text-white/80">{t("x.underText")}</p></div><button type="button" onClick={onUnder} className={cn(ROOM_BTN, "w-full sm:w-auto sm:shrink-0")}>{t("x.underTurn")}</button></section>
       ) : null}
@@ -105,7 +105,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
               <p className="text-[16px] text-[#E3C98F]">{t("synthesis")}</p>
               <div className="mt-4 grid grid-cols-[84px_minmax(0,1fr)] gap-5">
                 <span className="relative block w-full self-start overflow-hidden rounded-[8px] bg-[#F3EEE6]" style={{ aspectRatio: ratio }}><CardImage src={r.synthesis.img} alt="" sizes="84px" fit={contain ? "contain" : "cover"} /></span>
-                <div className="min-w-0"><h3 className="font-display text-[1.6rem] leading-tight">{r.synthesis.name}</h3><p className="mt-2 text-[16.5px] leading-relaxed text-white/85">{r.synthesis.text}</p></div>
+                <div className="min-w-0"><h3 className="font-display text-[1.6rem] leading-tight"><CardName t={r.synthesis.name} /></h3><p className="mt-2 text-[16.5px] leading-relaxed text-white/85">{r.synthesis.text}</p></div>
               </div>
               <p className="mt-4 text-[15px] leading-relaxed text-white/65">{t("synthesisHow")}</p>
             </div>
@@ -137,7 +137,7 @@ export function RoomReading({ room, r, spread, drawn, q, cfg, back, ratio, conta
           {!bridge ? <button type="button" onClick={() => setBridge(true)} className={cn(ROOM_BTN, "mt-7")}>{t(couture ? "toLifeBtn" : "toStyleBtn")}</button> : (
             <div className="hov-rise mt-8">
               {!couture && <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-4">{swatches(r.look.palette, true)}<span className="text-[17px] text-white/85">{r.look.fabrics.join("; ")}</span></div>}
-              <ul className="divide-y divide-white/15 border-y border-white/15">{r.cards.map((c, i) => <li key={i} className="grid gap-1.5 py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8"><p className="text-[16px] text-[#E3C98F]">{c.pos}<span className="block font-display text-[1.3rem] leading-tight text-[#F3E9DD]">{c.name}</span></p><p className={P}>{couture ? c.text : c.style}</p></li>)}</ul>
+              <ul className="divide-y divide-white/15 border-y border-white/15">{r.cards.map((c, i) => <li key={i} className="grid gap-1.5 py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8"><p className="text-[16px] text-[#E3C98F]">{c.pos}<span className="block font-display text-[1.3rem] leading-tight text-[#F3E9DD]"><CardName t={c.name} /></span></p><p className={P}>{couture ? c.text : c.style}</p></li>)}</ul>
               {!couture && <><p className={cn(P, "mt-6")}><span className="text-[#E3C98F]">{t("shadow")}:</span> {r.look.avoid}</p><Shop sign={r.look.sign} signs={signs} app={app} hit={() => count("piece")} /></>}
             </div>
           )}

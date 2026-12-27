@@ -1,6 +1,7 @@
 "use client";
 // New idea I3 (22/12): a silver Moon to scratch with the finger; under it the card, the number and the colours of the day. The same for
 // everybody, a new one every day, nothing is saved.
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useOracle } from "@/components/matrix/OracleProvider";
@@ -52,7 +53,7 @@ export function ScratchMoon({ className }: { className?: string }) {
       <div className="relative mx-auto mt-7 aspect-square w-full max-w-[340px] overflow-hidden rounded-full shadow-[0_0_90px_-10px_rgba(230,225,210,.4)]">
         <div aria-live="polite" className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_50%_30%,#3a2440,#160d1d)] px-10" aria-hidden={!open}>
           {now && <>
-            <p className="font-display text-[26px] leading-tight text-[#F0D79A]">{a.title[lang]}</p>
+            <p className="font-display text-[26px] leading-tight text-[#F0D79A]"><CardName t={a.full[lang]} /></p>
             <p className="text-[14px] leading-snug text-white/85">{a.keywords[lang].join(" · ")}</p>
             <span className="mt-1 flex overflow-hidden rounded-full ring-1 ring-white/25">{a.palette.map((p) => <span key={p} className="h-6 w-9" style={{ background: p }} />)}</span>
             <p className="text-[14px] text-white/70">{t("number", { n })}</p>

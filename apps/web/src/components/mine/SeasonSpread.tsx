@@ -1,5 +1,6 @@
 "use client";
 // Idea 27 of N48 (switch «seasonSpread»): four cards at the beginning of every season, kept; the next time they lie beside the new ones.
+import { CardName } from "@/components/matrix/CardName";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -56,7 +57,7 @@ export function SeasonSpread({ app }: { app?: boolean }) {
               <div className="min-w-0 xl:mt-5">
                 <h2 className="font-display text-[1.6rem] leading-tight">{t(`p.${i}.n`)}</h2>
                 <p className="mt-1 text-[15px] leading-snug opacity-70">{t(`p.${i}.h`)}</p>
-                {o && <div aria-live="polite" className="mt-4 animate-[hov-fade-in_.6s_.2s_both]"><p className="text-[16px] text-gold">{name(c)}</p><p className="mt-1.5 text-[17px] leading-relaxed">{c.rev ? a.shadow[lang] : a.style[lang]}</p></div>}
+                {o && <div aria-live="polite" className="mt-4 animate-[hov-fade-in_.6s_.2s_both]"><p className="text-[16px] text-gold"><CardName t={name(c)} /></p><p className="mt-1.5 text-[17px] leading-relaxed">{c.rev ? a.shadow[lang] : a.style[lang]}</p></div>}
               </div>
             </li>); })}
         </ol>
@@ -74,13 +75,13 @@ export function SeasonSpread({ app }: { app?: boolean }) {
           {back.map((c) => <p key={c.n} className="mt-5 font-display text-[1.5rem] leading-snug text-gold">{t("same", { card: name({ n: c.n }) })}</p>)}
           <div className={cn("mt-8 border-b", line)}>
             <div className="grid grid-cols-2 gap-4 pb-3 text-[15px] opacity-75 md:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)]"><span className="hidden md:block" /><span>{lab(last)}</span><span>{title(s!)}</span></div>
-            {P.map((i) => <div key={i} className={cn("grid grid-cols-2 gap-x-4 gap-y-3 border-t py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)]", line)}><h3 className="col-span-2 font-display text-[1.35rem] leading-tight md:col-span-1">{t(`p.${i}.n`)}</h3>{[last.data.cards[i], mine!.data.cards[i]].map((c, k) => c && <div key={k} className={cn("flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4", k === 0 && "opacity-75")}><span className="w-16 shrink-0"><MiniCard c={c} alt={false} sizes="64px" /></span><span className="min-w-0 text-[16.5px] leading-snug">{name(c)}</span></div>)}</div>)}
+            {P.map((i) => <div key={i} className={cn("grid grid-cols-2 gap-x-4 gap-y-3 border-t py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)]", line)}><h3 className="col-span-2 font-display text-[1.35rem] leading-tight md:col-span-1">{t(`p.${i}.n`)}</h3>{[last.data.cards[i], mine!.data.cards[i]].map((c, k) => c && <div key={k} className={cn("flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4", k === 0 && "opacity-75")}><span className="w-16 shrink-0"><MiniCard c={c} alt={false} sizes="64px" /></span><span className="min-w-0 text-[16.5px] leading-snug"><CardName t={name(c)} /></span></div>)}</div>)}
           </div>
           {last.data.note && <p className="mt-5 text-[17px] opacity-85">{t("said", { note: last.data.note })}</p>}
         </>}
       </section>}
 
-      {before.length > 1 && <section><h2 className={H2}>{t("old")}</h2><div className={cn("mt-6 border-b", line)}>{before.slice(1).map((x) => <details key={x.ref} className={cn("group border-t", line)}><summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 font-display text-[1.4rem] [&::-webkit-details-marker]:hidden">{lab(x)}<Icon name="plus" className="h-4 w-4 text-gold transition-transform group-open:rotate-45" /></summary><ol className="grid grid-cols-2 gap-5 pb-7 sm:grid-cols-4">{x.data.cards.map((c, i) => <li key={i}><MiniCard c={c} alt={false} sizes="200px" /><p className="mt-2 text-[14px] opacity-70">{t(`p.${i}.n` as "p.0.n")}</p><p className="text-[16px]">{name(c)}</p></li>)}</ol>{x.data.note && <p className="pb-7 text-[17px]">{t("said", { note: x.data.note })}</p>}</details>)}</div></section>}
+      {before.length > 1 && <section><h2 className={H2}>{t("old")}</h2><div className={cn("mt-6 border-b", line)}>{before.slice(1).map((x) => <details key={x.ref} className={cn("group border-t", line)}><summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 font-display text-[1.4rem] [&::-webkit-details-marker]:hidden">{lab(x)}<Icon name="plus" className="h-4 w-4 text-gold transition-transform group-open:rotate-45" /></summary><ol className="grid grid-cols-2 gap-5 pb-7 sm:grid-cols-4">{x.data.cards.map((c, i) => <li key={i}><MiniCard c={c} alt={false} sizes="200px" /><p className="mt-2 text-[14px] opacity-70">{t(`p.${i}.n` as "p.0.n")}</p><p className="text-[16px]"><CardName t={name(c)} /></p></li>)}</ol>{x.data.note && <p className="pb-7 text-[17px]">{t("said", { note: x.data.note })}</p>}</details>)}</div></section>}
       <p className="max-w-2xl text-[15px] leading-relaxed opacity-70">{tt("note")}</p>
     </div>
   );

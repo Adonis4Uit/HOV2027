@@ -1,9 +1,75 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 25/12/2026, notte, sessione 41.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 27/12/2026, pomeriggio, sessione 41.
 
 
+
+## N97 · 27/12/2026, 16:03 · Profumo giusto, animazioni con play, doppio nome delle carte (8 schermate dal telefono)
+- [x] Il profumo mostra sempre il segno di chi guarda (nella pagina Venere usciva quello della Venere di oggi, Scorpione, a chi ha Venere in Capricorno); controllare tutti i profumi in tutte le pagine
+- [x] «Che cosa vedo stasera»: il cielo parte da solo, lento e in circolo; tasti play, pausa e velocità; dall'amministrazione si può spegnere la partenza da sola
+- [x] Gli stessi tasti (play, pausa, velocità) su tutte le animazioni con la linea da spostare a sinistra e destra; quelle NON partono da sole
+- [x] Doppio nome delle carte nei mazzi con nomi propri (Mazzo Venus): «La Coppia (Gli Amanti)» in tutte le letture e pagine di tarocchi, numerologia e Destiny Matrix; nei mazzi con i nomi classici resta uno solo
+- [x] Nelle parti di moda il nome classico tra parentesi si può spegnere dalle opzioni (adesso acceso); nelle letture c'è sempre
+
+## N96 · 27/12/2026, 13:29 · 49 idee G approvate, Sartoria, Kaja astrologa, tavolo in evidenza e a pagamento
+- [ ] Kaja (amministratrice) è l'astrologa: pannello Astrologia, scheda con immagine provvisoria e breve descrizione semplice, nelle tre lingue
+- [ ] «Sartoria»: una sezione sola dell'amministrazione che raccoglie tutto quello che riguarda rammendi e modifiche, tutta SPENTA (anche quello che c'era già)
+- [ ] Il tavolo dal vivo dei tarocchi anche in alto nella pagina, in rilievo, oltre a dove sta adesso
+- [ ] Il tavolo è a pagamento: prezzo in soldi e in punti Venus detto prima; controllare che cosa c'è già
+- [ ] Regola per TUTTO quello che si paga: opzione «soldi e punti» oppure «solo soldi» (generale e per singola cosa)
+- [ ] Controllare che tutte le richieste di Supabase siano state applicate
+- [ ] Immagini, icone, sfondi e riquadri con Higgsfield, solo modelli senza limiti
+- [ ] Completare quello che resta di N93 e quello che manca o può essere utile
+- [ ] G1 · («deve essere figo e fatto bene») ⭐ Lettura rivista: la cliente rivede la sua lettura dal vivo come un piccolo film, carta dopo carta, con le parole nell'ordine in cui sono arrivate.
+- [ ] G2 · (da accendere: interruttore spento di partenza) ⭐ «Com'è andata?»: due giorni (o due settimane) dopo la lettura arriva una domanda gentile; la risposta la vede chi ha letto.
+- [ ] G3 · Una domanda in più: dopo la lettura la cliente può mandare una sola domanda scritta entro 24 ore.
+- [ ] G4 · (costruita ma spenta) ⭐ Lettura per due: due persone allo stesso tavolo con la stessa astrologa, ognuna dal suo telefono (coppia, madre e figlia, amiche).
+- [ ] G5 · Che cosa vi eravate dette: quando si siede una cliente che torna, chi legge vede tre righe dell'ultima lettura.
+- [ ] G6 · (per ora l'astrologa è una) ⭐ Agenda con più astrologhe: ognuna con i suoi turni, le sue pause e i suoi appuntamenti; la cliente vede solo gli orari liberi.
+- [ ] G7 · (la prima è Kaja, con immagine e testo provvisori) ⭐ La pagina di chi legge: foto, lingue parlate, come lavora, recensioni delle sue letture e «prenota con lei».
+- [ ] G8 · (minuti a scelta) Torno fra dieci minuti: un tocco mette in pausa il tavolo e chi aspetta lo vede.
+- [ ] G9 · (per quando saranno più d'una) Passa la lettura: affidi una lettura scritta a una collega con una nota, e resta scritto chi l'ha presa.
+- [ ] G10 · (le più frequenti si memorizzano da sole) Le frasi che funzionano: le frasi delle tue letture che le clienti hanno salvato o ringraziato, pronte da riusare.
+- [ ] G11 · ⭐ Cartellini con codice QR: li stampi, li attacchi al capo, e inquadrandoli dal telefono si apre la sua scheda.
+- [ ] G12 · (con istruzioni per tipo di capo; poi serve alle spedizioni) ⭐ Pacco chiuso bene: lista da spuntare prima di spedire, con una foto del capo e del pacco che resta nell'ordine.
+- [ ] G13 · Entrata del capo in cinque passi: lavato, controllato, misurato, fotografato, pubblicato; vedi dove è fermo ognuno.
+- [ ] G14 · (costruita ma SPENTA, dentro «Sartoria») Scheda dei rammendi: bottone, orlo, macchia; chi lo fa, quanto è costato, prima e dopo.
+- [ ] G15 · Tre toni per la stessa risposta: gentile, breve, ferma; ne scegli uno e la correggi.
+- [ ] G16 · La storia di una persona: segnalazioni, avvisi e risposte già date, in ordine, prima di decidere.
+- [ ] G17 · ⭐ Da un articolo a tutto il resto: Lettera, post, storia e avviso, in tre lingue, come bozze da approvare.
+- [ ] G18 · (tutte le lingue) Si legge bene?: mentre scrivi segnala frasi troppo lunghe, parole ripetute e titoli che vanno a capo male.
+- [ ] G19 · Magazzino delle idee: un posto unico per titoli, foto e spunti, che diventano articolo con un tocco.
+- [ ] G20 · (anche super amministratore e amministratore) ⭐ Guarda con i suoi occhi: scegli una persona del team o un ruolo e vedi l'amministrazione come la vede lei.
+- [ ] G21 · ⭐ Sentinella: ti avvisa da sola se qualcosa cambia di colpo (visite a zero, pagamenti falliti, e-mail non partite, troppe iscrizioni strane).
+- [ ] G22 · In due sulla stessa pagina: se una collega sta modificando la stessa cosa lo vedi, così nessuna cancella il lavoro dell'altra.
+- [ ] G23 · Foglietti: una nota adesiva su qualsiasi pagina dell'amministrazione, per te o per il team.
+- [ ] G24 · Dove è usata questa immagine: tocchi un'immagine e vedi tutte le pagine in cui appare, prima di cambiarla.
+- [ ] G25 · Registro degli accessi del team: chi è entrato, quando e da quale dispositivo, con un pulsante per farlo uscire.
+- [ ] G26 · ⭐ La tua mappa del mondo: le città in cui Venere, Sole o Giove sono più forti per te, per viaggiare o trasferirsi.
+- [ ] G27 · ⭐ Il tuo ritorno lunare: ogni mese la Luna torna dove era alla tua nascita; che mese sarà, in una pagina.
+- [ ] G28 · ⭐ La casa dell'anno: ogni compleanno si accende una casa astrologica diversa; quale tocca a te e quale pianeta guida l'anno.
+- [ ] G29 · Pianeti a casa e in viaggio: dove i tuoi pianeti stanno comodi, dove fanno fatica e come aiutarli.
+- [ ] G30 · La Luna quando sei nata: la fase (nuova, piena, calante) e il modo in cui cominci e finisci le cose.
+- [ ] G31 · I cieli delle generazioni: Plutone, Nettuno e Urano per anno di nascita; che cosa hai in comune con chi è nata con te.
+- [ ] G32 · ⭐ Venere del giorno, in un capo: ogni mattina il cielo indica un dettaglio (un colore, un bottone, una sciarpa) e un capo del negozio che ce l'ha.
+- [ ] G33 · La tavola degli abbinamenti: scegli un colore che hai già e vedi quattro combinazioni adatte alla tua Venere.
+- [ ] G34 · (costruita ma SPENTA, dentro «Sartoria») Rammendo bello: come riparare e trasformare un capo con filo, toppe e bottoni, secondo la tua Venere.
+- [ ] G35 · Venere e i tessuti da toccare: seta, lana, lino, velluto; che cosa cerca la tua pelle e perché.
+- [ ] G36 · («fallo benissimo»: con immagini e classica) ⭐ L'agenda del tuo anno da stampare: dodici mesi con numeri personali, Lune e arcani, in PDF e nelle tre lingue.
+- [ ] G37 · Il numero che manca, da indossare: colore, forma e accessorio per l'energia che nella tua data non c'è.
+- [ ] G38 · L'ora in cui sei nata, in numeri: che cosa aggiunge al tuo percorso.
+- [ ] G40 · ⭐ Il punto del giorno: ogni giorno si accende un punto della tua Matrice, con due righe e un gesto.
+- [ ] G41 · Riconoscere un arcano nelle persone: per ognuna delle ventidue energie come si comporta, che cosa la ferisce e come parlarle.
+- [ ] G42 · La Matrice per chi non ci crede: la stessa lettura detta come un ritratto del carattere, senza parole esoteriche.
+- [ ] G43 · ⭐ Cambia la domanda, non le carte: rileggi la stessa stesa per un altro tema (dall'amore al lavoro) senza pescare di nuovo.
+- [ ] G44 · («figo») La stesa disegnata: le carte si posano su una figura (ponte, porta, sentiero, albero) che aiuta a capire il posto di ognuna.
+- [ ] G45 · («figo») Una carta, una fotografia: abbini a una carta una foto tua e con il tempo nasce il tuo mazzo di ricordi.
+- [ ] G46 · Le tue carte in un anno: quali semi e quali figure sono usciti di più, mese per mese, e che storia raccontano.
+- [ ] G47 · La pagina della sera: la Luna di domani, una domanda per chiudere la giornata e che cosa lasciare andare prima di dormire.
+- [ ] G48 · Collegamenti con senso: mentre leggi un testo, le parole importanti portano alla pagina giusta sui TUOI dati, non a quella generica.
+- [ ] G49 · ⭐ «Non ho capito»: in ogni spiegazione un tocco segnala il passaggio poco chiaro, e a te arriva l'elenco dei testi da migliorare.
+- [ ] G50 · ⭐ Il giro delle novità per le clienti: una volta al mese tre cose nuove da provare, scelte su quello che usano, con un pulsante «mostrami».
 
 ## N95 · 27/12/2026, 12:04 · Tavolo dal vivo versione tre, amministrazione grande, Telegram, 50 idee
 - [x] Pannello amministrativo di nuovo grande e sempre separato dagli altri pannelli: menu del profilo (header), menu del telefono, account; gli altri restano chiusi a fisarmonica
@@ -15,7 +81,7 @@
 - [x] Avvisi su Telegram per l'astrologo (approvato): codice, collegamento con un pulsante, impostazioni, guida. WhatsApp più avanti (serve un account aziendale)
 - [x] «Prośba do domu / Request to the house / Richiesta alla maison» in `staff_push()` da correggere nella stessa migrazione
 - [ ] Completare quello che resta di N93
-- [x] 50 idee nuove (G1–G50) proposte in chat e in IDEE.md: si aspetta la risposta
+- [x] 50 idee nuove (G1–G50) proposte: risposta il 27/12 alle 13:29, vedi N96
 - [ ] (Adonis) Creare il bot con @BotFather e mettere il token nei segreti di Supabase: guida `docs/it/TELEGRAM.md`
 - [ ] Provare Telegram dal vivo con il bot vero (finora provato solo con un Telegram finto)
 - [ ] WhatsApp: quando ci sarà l'account aziendale di Meta

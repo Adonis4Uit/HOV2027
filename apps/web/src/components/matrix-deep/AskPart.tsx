@@ -1,5 +1,6 @@
 "use client";
 // E73: a question, and the three points of the Matrix that can answer it. No AI: the words of the question choose the doors, here in the browser.
+import { CardName } from "@/components/matrix/CardName";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { GOLD_BTN, H2, lineOf } from "@/components/mine/kit";
@@ -29,7 +30,7 @@ export function AskPart({ x, m, date, now, app }: PartProps) {
         </div>}
         {topic && !dl.stop && <div key={topic} className="hov-two-in mt-9 rounded-[26px] bg-[#141a33] p-6 text-[#F3E9DD] sm:p-10">
           <p className="max-w-3xl font-display text-[clamp(1.5rem,3.6vw,2.2rem)] leading-snug text-balance [overflow-wrap:anywhere]">«{said}»</p>
-          <ol className="mt-9 grid gap-9 md:grid-cols-3">{doors.map((d, i) => <li key={i} className="grid grid-cols-[84px_minmax(0,1fr)] gap-5 md:block"><DoorCard n={d.n} app={app} sizes="140px" className="md:w-[116px]" /><div className="min-w-0 md:mt-5"><p className="text-[15.5px] text-[#E8CB8F]">{d.title}</p><h3 className="mt-1 font-display text-[1.45rem] leading-tight">{arc.name(d.n)}</h3><p className="mt-3 text-[17px] leading-relaxed">{full((x.arc[d.n]![d.f] ?? "").replace(/^[^:]{3,14}: (.)/, (s, c: string) => (d.f === "ro" ? c.toUpperCase() : s)))}</p></div></li>)}</ol>
+          <ol className="mt-9 grid gap-9 md:grid-cols-3">{doors.map((d, i) => <li key={i} className="grid grid-cols-[84px_minmax(0,1fr)] gap-5 md:block"><DoorCard n={d.n} app={app} sizes="140px" className="md:w-[116px]" /><div className="min-w-0 md:mt-5"><p className="text-[15.5px] text-[#E8CB8F]">{d.title}</p><h3 className="mt-1 font-display text-[1.45rem] leading-tight"><CardName t={arc.name(d.n)} /></h3><p className="mt-3 text-[17px] leading-relaxed">{full((x.arc[d.n]![d.f] ?? "").replace(/^[^:]{3,14}: (.)/, (s, c: string) => (d.f === "ro" ? c.toUpperCase() : s)))}</p></div></li>)}</ol>
           <p className="mt-9 border-t border-white/15 pt-6 text-[17.5px] leading-relaxed">{t("ask.back")} <span className="font-display text-[1.3em] leading-tight">{x.arc[doors[0]!.n]!.q}</span></p>
         </div>}
       </div>

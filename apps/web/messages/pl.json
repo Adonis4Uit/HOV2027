@@ -6152,7 +6152,20 @@
         "notes": "Lotos · fiołek wodny · ambreta",
         "how": "Na włosy i na jedwab: delikatny ślad, który płynie za Tobą."
       }
-    }
+    },
+    "kickNow": "Wenus w tej chwili",
+    "kickSign": "Zapachy dwunastu Wenus",
+    "whose": "Której Wenus",
+    "mineB": "Moja Wenus",
+    "nowB": "Dzisiejsza Wenus",
+    "headMine": "Zapach Twojej Wenus",
+    "headNow": "Zapach dzisiejszej Wenus",
+    "headSign": "Zapach Wenus w znaku {sign}",
+    "textMine": "Twoja Wenus jest w znaku {sign}: oto nuty podobne do Ciebie.",
+    "textNow": "Wenus jest teraz w znaku {sign}: oto nuty, które do niej pasują.",
+    "textSign": "Nuty osób, które mają Wenus w znaku {sign}.",
+    "add": "Sprawdź swoją Wenus",
+    "others": "Dotknij znaku, by poznać pozostałe."
   },
   "PassportX": {
     "rank": {
@@ -13188,9 +13201,7 @@
       "t": "Prezent według jej Wenus",
       "x": "Wystarczy znak: podpowiemy rzecz, która trafi w gust.",
       "c": "Znajdź prezent"
-    },
-    "scentT": "Zapach dzisiejszej Wenus",
-    "scentX": "Wenus jest teraz w znaku {sign}: oto nuty, które do niej pasują."
+    }
   },
   "Sheet": {
     "metaTitle": "Karta stylu Twojej Wenus: znak i dom",
@@ -16476,7 +16487,7 @@
     "lead": "Jedenaście punktów, po dwa pytania do każdego. Odpowiadaj bez pośpiechu: odpowiedzi zostają w Twoim dzienniku i widzisz je tylko Ty.",
     "date": "Data urodzenia",
     "start": "Wpisz datę, aby zacząć.",
-    "energy": "Twoja energia w tym miejscu to {n}: {name}",
+    "energy": "Twoja energia w tym miejscu to {n}",
     "words": "Słowa, które mogą pomóc",
     "other": "Inne pytanie",
     "placeholder": "Napisz, co przychodzi, choćby dwie linijki.",
@@ -25988,5 +25999,13 @@
       "length": "Od ramienia do dołu",
       "sleeve": "Od ramienia do nadgarstka"
     }
+  },
+  "Player": {
+    "play": "Odtwórz",
+    "pause": "Zatrzymaj",
+    "speed": "Tempo",
+    "slow": "Wolno",
+    "normal": "Normalnie",
+    "fast": "Szybko"
   }
 }

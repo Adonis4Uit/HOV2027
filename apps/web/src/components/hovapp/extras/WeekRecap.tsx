@@ -1,6 +1,7 @@
 "use client";
 // The week in one page (old idea 82, 23/12): the cards, the moods and the Moon of the last seven days, and what the next seven bring.
 // Who wants it gets a notification on Sunday (profiles.week_recap, public.week_tick).
+import { CardName } from "@/components/matrix/CardName";
 import { moonPhase } from "@hov/astro";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -58,7 +59,7 @@ export function WeekRecap() {
               <li key={d.iso}>
                 <button type="button" disabled={!c} aria-pressed={i === pick} onClick={() => setPick(i)} className="block w-full text-center">
                   <span className="block text-[12px] opacity-65 first-letter:uppercase">{fmt.dateTime(d.at, { weekday: "short" })}</span>
-                  <span className={cn("relative mt-1 block aspect-[2/3] overflow-hidden rounded-md border transition-transform", i === pick ? "-translate-y-1.5 border-[color:var(--app-gold)] shadow-[0_8px_18px_-6px_var(--app-gold)]" : "border-white/15", !c && "border-dashed")}>{c && <CardImage src={c.image} alt={c.title[lang]} sizes="60px" />}</span>
+                  <span className={cn("relative mt-1 block aspect-[2/3] overflow-hidden rounded-md border transition-transform", i === pick ? "-translate-y-1.5 border-[color:var(--app-gold)] shadow-[0_8px_18px_-6px_var(--app-gold)]" : "border-white/15", !c && "border-dashed")}>{c && <CardImage src={c.image} alt={c.full[lang]} sizes="60px" />}</span>
                   <span className="mt-1.5 block h-5 text-[15px] leading-5">{d.mood ? FACE[d.mood] : ""}</span>
                   <MoonGlyph angle={moonPhase(d.at).angle} className="mx-auto mt-1 h-5 w-5" />
                 </button>
@@ -69,7 +70,7 @@ export function WeekRecap() {
         {a && cur ? (
           <div key={cur.iso} className="mt-5 animate-[hov-fade-in_.4s_both] rounded-3xl border border-white/12 bg-white/[0.04] p-5">
             <p className="text-[14px] opacity-65 first-letter:uppercase">{fmt.dateTime(cur.at, { weekday: "long", day: "numeric", month: "long" })}</p>
-            <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
+            <p className="mt-1 font-display text-2xl leading-tight"><CardName t={a.full[lang]} /></p>
             <p className="mt-2 text-[16px] leading-relaxed opacity-85">{cur.note || a.style[lang]}</p>
           </div>
         ) : !cards.length && <div className="mt-6 rounded-3xl border border-dashed border-white/20 p-6 text-center"><p className="text-[16px] leading-relaxed">{t(user ? "empty" : "guest")}</p><Link href={user ? "/hovapp/oracle#tarot" : "/login?next=/hovapp/week"} className="mt-4 inline-flex min-h-12 items-center rounded-full border border-[color:var(--app-gold)] px-6 text-[15px]">{t(user ? "draw" : "login")}</Link></div>}

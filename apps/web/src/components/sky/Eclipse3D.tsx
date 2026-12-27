@@ -8,6 +8,7 @@ import { mountStage, PLANET_MAPS } from "@/lib/stage3d";
 import { burningSun, fitDistance, stars } from "@/lib/stage3d-kit";
 import type { EclipseKind } from "@/lib/eclipses";
 import { PlayMark } from "@/components/ui/PlayMark";
+import { type Pace, PaceButtons, RATE } from "@/components/ui/Player";
 import { cn } from "@/lib/cn";
 
 type Labels = { play: string; stop: string; slider: string; sun: string; earth: string; moon: string; seen: string; scale: string; hint: string };
@@ -18,7 +19,7 @@ const EARTH_R = 0.72, MOON_R = 0.24, DIST = 2.1;
 export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; labels: Labels; className?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const [p, setP] = useState(0.5);
-  const [play, setPlay] = useState(false);
+  const [play, setPlay] = useState(false), [pace, setPace] = useState<Pace>(1);
   const [webgl, setWebgl] = useState(true);
   const st = useRef({ p: 0.5, kind });
   st.current.kind = kind;
@@ -94,13 +95,13 @@ export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; l
     let raf = 0, last = 0;
     const go = (now: number) => {
       const dt = last ? now - last : 16; last = now;
-      const n = Math.min(1, st.current.p + dt / 9000);
+      const n = Math.min(1, st.current.p + (dt / 9000) * RATE[pace]);
       st.current.p = n; setP(n);
       if (n < 1) raf = requestAnimationFrame(go); else setPlay(false);
     };
     raf = requestAnimationFrame(go);
     return () => cancelAnimationFrame(raf);
-  }, [play]);
+  }, [play, pace]);
 
   // From the ground: the disc that covers (Sun) or the shadow that crosses (Moon).
   const x = (p - 0.5) * 3.4;
@@ -138,6 +139,7 @@ export function Eclipse3D({ kind, labels: t, className }: { kind: EclipseKind; l
         <button type="button" onClick={() => { if (!play && p >= 1) { st.current.p = 0; setP(0); } setPlay((v) => !v); }} aria-label={play ? t.stop : t.play} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 hover:border-[#C9A46A]"><PlayMark on={play} /></button>
         <input type="range" min={0} max={1000} value={Math.round(p * 1000)} aria-label={t.slider} onChange={(e) => { setPlay(false); setP(Number(e.target.value) / 1000); }} className="h-9 min-w-0 flex-1 accent-[#C6A15B]" />
       </div>
+      <PaceButtons pace={pace} setPace={setPace} className="mx-4 mt-2 mb-1" />
       <p className="px-4 pt-1 pb-3 text-[11px] leading-snug text-white/45">{t.hint} · {t.scale}</p>
     </div>
   );

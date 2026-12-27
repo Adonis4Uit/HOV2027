@@ -5,7 +5,7 @@ import { ARCANA, type Lang } from "./tarot";
 
 /** The 78 pictures of a deck as the dashboard sees them: 1–22 majors, 23–78 minors. An own deck has only what was put in it. */
 export const suitOf = (n: number): { suit: Suit; rank: number } | null => (n > 22 && n < 79 ? { suit: SUITS[Math.floor((n - 23) / 14)]!, rank: RANKS[(n - 23) % 14]! } : null);
-export const cardName = (n: number, l: Lang) => { const m = suitOf(n); if (m) return minorName(m.suit, m.rank)[l]; const a = ARCANA.find((x) => x.n === n)!; return `${a.numeral} ${a.name[l]}`; };
+export const cardName = (n: number, l: Lang) => { const m = suitOf(n); if (m) return minorName(m.suit, m.rank)[l]; const a = ARCANA.find((x) => x.n === n)!; return `${a.numeral} ${a.full[l]}`; };
 type Patches = Record<string, unknown>;
 const own = (p: Patches, k: string) => (p[k] as { image?: string } | undefined)?.image;
 export function faceOf(deck: Pick<Deck, "slug" | "cards" | "builtin">, n: number, patches: Patches): string | null {

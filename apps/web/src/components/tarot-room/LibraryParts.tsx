@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -53,7 +54,7 @@ export function PairFinder({ pairs }: { pairs: Record<string, string> }) {
   const t = useTranslations("TarotRoom"), lang = pickLang(useLocale()), { arcana } = useOracle(), [a, setA] = useState(6), [b, setB] = useState(19), key = `${Math.min(a, b)}-${Math.max(a, b)}`, text = pairs[key], keys = Object.keys(pairs);
   const pick = (v: number, set: (n: number) => void, other: number, label: string) => (
     <label className="block min-w-0"><span className="sr-only">{label}</span><Face n={v} sizes="200px" className="w-full" />
-      <select value={v} onChange={(e) => set(Number(e.target.value))} className="mt-3 h-12 w-full min-w-0 rounded-full border border-hairline bg-bg px-4 text-[16px]">{arcana.map((x) => <option key={x.n} value={x.n} disabled={x.n === other}>{x.name[lang]}</option>)}</select></label>
+      <select value={v} onChange={(e) => set(Number(e.target.value))} className="mt-3 h-12 w-full min-w-0 rounded-full border border-hairline bg-bg px-4 text-[16px]">{arcana.map((x) => <option key={x.n} value={x.n} disabled={x.n === other}>{x.full[lang]}</option>)}</select></label>
   );
   const near = keys.filter((k) => k.split("-").map(Number).includes(a) && k !== key).slice(0, 6);
   return (
@@ -61,7 +62,7 @@ export function PairFinder({ pairs }: { pairs: Record<string, string> }) {
       <div className="grid grid-cols-2 gap-4 sm:gap-7">{pick(a, setA, b, t("first"))}{pick(b, setB, a, t("second"))}</div>
       <div className="min-w-0" aria-live="polite">
         <p key={key} className="hov-rise font-display text-[clamp(1.6rem,3.8vw,2.4rem)] leading-snug">{text ?? t("noPair")}</p>
-        {near.length > 0 && <><p className="mt-7 text-[16px] text-muted">{t("also", { a: arcana[a - 1]!.name[lang] })}</p><div className="mt-3 flex flex-wrap gap-2">{near.map((k) => { const o = k.split("-").map(Number).find((x) => x !== a)!; return <button key={k} type="button" onClick={() => setB(o)} className="min-h-11 rounded-full border border-hairline px-4 text-[16px] hover:border-gold">{arcana[o - 1]!.name[lang]}</button>; })}</div></>}
+        {near.length > 0 && <><p className="mt-7 text-[16px] text-muted">{t("also", { a: arcana[a - 1]!.full[lang] })}</p><div className="mt-3 flex flex-wrap gap-2">{near.map((k) => { const o = k.split("-").map(Number).find((x) => x !== a)!; return <button key={k} type="button" onClick={() => setB(o)} className="min-h-11 rounded-full border border-hairline px-4 text-[16px] hover:border-gold"><CardName t={arcana[o - 1]!.full[lang]} /></button>; })}</div></>}
         <button type="button" onClick={() => { const k = keys[Math.floor(Math.random() * keys.length)]!.split("-").map(Number); setA(k[0]!); setB(k[1]!); }} className="mt-7 inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-[16px] text-bg">{t("anyPair")}</button>
       </div>
     </div>
@@ -78,7 +79,7 @@ export function SymbolList({ list }: { list: { id: string; name: string; text: s
           <li key={s.id} className="grid grid-cols-[76px_minmax(0,1fr)] gap-5 border-t border-hairline py-6 sm:grid-cols-[92px_minmax(0,1fr)]">
             <span className="relative self-start"><Link href={`/tarot/${s.cards[0]}`} aria-label={arcana[s.cards[0]! - 1]!.name[lang]}><Face n={s.cards[0]!} sizes="92px" className="w-full" /></Link><CardOpen n={s.cards[0]!} name={arcana[s.cards[0]! - 1]!.name[lang]} mark /></span>
             <div className="min-w-0"><h3 className="font-display text-[1.6rem] leading-tight">{s.name}</h3><p className="mt-2 text-[16.5px] leading-relaxed">{s.text}</p>
-              <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[15.5px] text-muted">{s.cards.map((n) => <Link key={n} href={`/tarot/${n}`} className="inline-flex min-h-8 items-center underline decoration-hairline underline-offset-4 hover:text-ink hover:decoration-gold">{arcana[n - 1]!.name[lang]}</Link>)}</p></div>
+              <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[15.5px] text-muted">{s.cards.map((n) => <Link key={n} href={`/tarot/${n}`} className="inline-flex min-h-8 items-center underline decoration-hairline underline-offset-4 hover:text-ink hover:decoration-gold"><CardName t={arcana[n - 1]!.full[lang]} /></Link>)}</p></div>
           </li>
         ))}
       </ul>

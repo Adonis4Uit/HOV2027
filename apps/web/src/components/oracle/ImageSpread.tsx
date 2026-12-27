@@ -1,6 +1,7 @@
 "use client";
 // D28 (switch «imageSpread»): a spread the other way round. Twelve cards face up without their names; three are chosen with the eyes
 // (which you'd walk into, which bothers you, which you'd hang at home) and only then they speak. Texts: messages › ImageSpread.
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -49,7 +50,7 @@ export function ImageSpread({ app }: { app?: boolean }) {
           <ol className={cn("mt-8 border-b", line)}>{got.map((n, i) => (
             <li key={n} className={cn("grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-6 border-t py-7 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-10", line)}>
               <MiniCard c={{ n }} sizes="170px" />
-              <div className="min-w-0"><p className="text-[16px] text-gold">{t(`r${i + 1}` as "r1")}</p><h3 className="font-display text-[clamp(1.6rem,4.6vw,2.4rem)] leading-tight">{arcanum(n).title[lang]}</h3><p className="mt-2.5 max-w-xl text-[17.5px] leading-relaxed opacity-90">{t(`c.${n}.${FIELD[i]!}` as "c.1.w")}</p>
+              <div className="min-w-0"><p className="text-[16px] text-gold">{t(`r${i + 1}` as "r1")}</p><h3 className="font-display text-[clamp(1.6rem,4.6vw,2.4rem)] leading-tight"><CardName t={arcanum(n).full[lang]} /></h3><p className="mt-2.5 max-w-xl text-[17.5px] leading-relaxed opacity-90">{t(`c.${n}.${FIELD[i]!}` as "c.1.w")}</p>
                 {!app && <Link href={`/tarot/${n}`} className="mt-3 inline-flex min-h-11 items-center gap-2 text-[16px] underline underline-offset-[6px] opacity-80 hover:text-gold hover:opacity-100">{t("open")}<Icon name="arrow" className="h-3.5 w-3.5" /></Link>}</div>
             </li>))}</ol>
           <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">

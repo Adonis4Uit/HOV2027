@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -24,14 +25,14 @@ function Detail({ a, onClose }: { a: Arcanum; onClose: () => void }) {
     };
   }, [onClose]);
   return createPortal(
-    <div className="fixed inset-0 z-[95] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={a.title[lang]}>
+    <div className="fixed inset-0 z-[95] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label={a.full[lang]}>
       <button type="button" aria-label={t("close")} onClick={onClose} className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
       <div className="hov-rise relative grid max-h-[92svh] w-full max-w-4xl grid-cols-1 gap-8 overflow-y-auto bg-bg p-6 md:grid-cols-[300px_1fr] md:p-10">
         <ArcanumCard a={a} lang={lang} sizes="300px" className="mx-auto w-[240px] md:w-full" />
         <div>
           <button type="button" onClick={onClose} className="absolute top-4 right-4 p-2 hover:text-muted" aria-label={t("close")}><Icon name="close" className="h-5 w-5" /></button>
-          <p className="font-mono text-[11px] tracking-[0.3em] text-gold">{a.mark ?? a.numeral}{a.title[lang] !== a.name[lang] ? ` · ${a.name[lang]}` : ""}</p>
-          <h2 className="mt-3 font-display text-5xl leading-none">{a.title[lang]}</h2>
+          <p className="font-mono text-[11px] tracking-[0.3em] text-gold">{a.mark ?? a.numeral}</p>
+          <h2 className="mt-3 font-display text-5xl leading-none"><CardName t={a.full[lang]} /></h2>
           <p className="mt-6 font-display text-2xl leading-snug">{a.style[lang]}</p>
           <p className="mt-5 text-sm text-muted"><span className="text-[11px] tracking-[0.19em] uppercase">{t("shadow")}</span> · {a.shadow[lang]}</p>
           <p className="mt-6 flex flex-wrap gap-2">{a.keywords[lang].map((k) => <span key={k} className="border border-hairline px-3 py-1 text-[11px] tracking-[0.16em] uppercase">{k}</span>)}</p>
@@ -65,8 +66,8 @@ export function TarotDeck({ signs, before, chooser = true }: { signs: Record<str
         </button>
         <div data-reveal>
           <p className="text-[11px] tracking-[0.32em] text-gold uppercase">{t("daily")} · {today.toLocaleDateString(lang, { day: "numeric", month: "long" })}</p>
-          <p className="mt-4 font-mono text-[11px] tracking-[0.3em] text-muted">{daily.mark ?? daily.numeral}{daily.title[lang] !== daily.name[lang] ? ` · ${daily.name[lang]}` : ""}</p>
-          <h2 className="mt-2 font-display text-[clamp(2.4rem,5vw,4rem)] leading-none">{daily.title[lang]}</h2>
+          <p className="mt-4 font-mono text-[11px] tracking-[0.3em] text-muted">{daily.mark ?? daily.numeral}</p>
+          <h2 className="mt-2 font-display text-[clamp(2.4rem,5vw,4rem)] leading-none"><CardName t={daily.full[lang]} /></h2>
           <p className="mt-6 max-w-xl font-display text-2xl leading-snug italic">{daily.style[lang]}</p>
           <p className="mt-6 flex flex-wrap gap-2">{daily.keywords[lang].map((k) => <span key={k} className="border border-hairline px-3 py-1 text-[11px] tracking-[0.16em] uppercase">{k}</span>)}</p>
           {sky?.sign && <Link href={`/shop?venus=${sky.sign}`} className="mt-8 inline-block border-b border-gold pb-1 text-[11px] tracking-[0.24em] uppercase">{t("shopSign", { sign: signs[sky.sign] ?? sky.sign })} →</Link>}

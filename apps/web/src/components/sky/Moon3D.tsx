@@ -6,6 +6,7 @@ import { useLocale } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { mountStage, PLANET_MAPS } from "@/lib/stage3d";
 import { PlayMark } from "@/components/ui/PlayMark";
+import { type Pace, PaceButtons, RATE } from "@/components/ui/Player";
 import { cn } from "@/lib/cn";
 
 const DAY = 86_400_000;
@@ -18,7 +19,7 @@ export function Moon3D({ labels: t, phases, signs, className }: { labels: Labels
   const sun = useRef<[number, number, number]>([0, 0.35, 6]);
   const [base, setBase] = useState<number | null>(null);
   const [shift, setShift] = useState(0);
-  const [play, setPlay] = useState(false);
+  const [play, setPlay] = useState(false), [pace, setPace] = useState<Pace>(1);
   const [webgl, setWebgl] = useState(true);
   const [astro, setAstro] = useState<typeof import("@hov/astro") | null>(null);
   useEffect(() => { setBase(Date.now()); void import("@hov/astro").then((m) => setAstro(m)); }, []);
@@ -75,9 +76,9 @@ export function Moon3D({ labels: t, phases, signs, className }: { labels: Labels
   }, [sky]);
   useEffect(() => {
     if (!play) return;
-    const id = window.setInterval(() => setShift((s) => (s >= 29.5 ? 0 : Math.round((s + 0.1) * 100) / 100)), 40);
+    const id = window.setInterval(() => setShift((s) => (s >= 29.5 ? 0 : Math.round((s + 0.1 * RATE[pace]) * 1000) / 1000)), 40);
     return () => window.clearInterval(id);
-  }, [play]);
+  }, [play, pace]);
 
   const fmt = (d: Date) => d.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
   const pill = "min-h-10 rounded-full border px-4 text-xs transition-colors";
@@ -105,6 +106,7 @@ export function Moon3D({ labels: t, phases, signs, className }: { labels: Labels
           <div className="mt-2 flex flex-wrap gap-2">
             <button type="button" onClick={() => { setPlay(false); setShift(0); }} className={cn(pill, shift === 0 ? "border-[#C6A15B] text-[#E3C98F]" : "border-white/20 hover:border-[#C6A15B]")}>{t.today}</button>
             <button type="button" onClick={() => setPlay((p) => !p)} className={cn(pill, "border-white/20 hover:border-[#C6A15B]")}><span className="inline-flex items-center gap-2"><PlayMark on={play} className="h-3.5 w-3.5" />{play ? t.stop : t.play}</span></button>
+            <PaceButtons pace={pace} setPace={setPace} />
           </div>
           {base !== null && marks.length > 0 && (
             <div className="mt-5 border-t border-white/12 pt-4">

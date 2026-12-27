@@ -4,6 +4,7 @@
 // a pentagram. The line traces itself while the years run; drag to turn it, move the years with the slider, and switch
 // to «tower of time»: the same rose rising year after year. Still for «reduced motion».
 import { useEffect, useMemo, useRef, useState } from "react";
+import { PlayBar, usePlayer } from "@/components/ui/Player";
 import { cn } from "@/lib/cn";
 import { helio } from "./VenusSystem";
 
@@ -51,6 +52,8 @@ export function VenusRose({ labels, className, locale }: { labels: Labels; class
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setYears(1); return; }
     st.current.p = 0; st.current.play = true; setP(0); setSel(null);
   };
+
+  const years = usePlayer({ at: p, set: setYears, min: 0, max: 1, secs: 14, box: host });
 
   useEffect(() => {
     const el = host.current, cv = canvas.current;
@@ -185,16 +188,17 @@ export function VenusRose({ labels, className, locale }: { labels: Labels; class
         {([[false, labels.flat], [true, labels.tower]] as const).map(([k, l]) => (
           <button key={l} type="button" aria-pressed={tower === k} onClick={() => setTower(k)} className={cn(pill, tower === k ? "border-[#C6A15B] bg-[#C6A15B] text-[#0C0B0D]" : "border-white/20 hover:border-[#C6A15B]")}>{l}</button>
         ))}
-        <button type="button" onClick={replay} className={cn(pill, "border-white/20 hover:border-[#C6A15B]")}>↻ {labels.replay}</button>
+        <button type="button" onClick={() => { years.stop(); replay(); }} className={cn(pill, "border-white/20 hover:border-[#C6A15B]")}>↻ {labels.replay}</button>
       </div>
       <div ref={host} className="relative mx-auto mt-3 aspect-square w-full max-w-[560px] cursor-grab touch-pan-y select-none active:cursor-grabbing">
         <canvas ref={canvas} aria-hidden className="absolute inset-0 h-full w-full" />
       </div>
       <label className="mx-auto mt-2 flex max-w-[560px] items-center gap-3">
         <span className="sr-only">{labels.years}</span>
-        <input type="range" min={0} max={1000} value={Math.round(p * 1000)} onChange={(e) => setYears(Number(e.target.value) / 1000)} className="h-8 min-w-0 flex-1 accent-[#C6A15B]" />
+        <input type="range" min={0} max={1000} value={Math.round(p * 1000)} onChange={(e) => { years.stop(); setYears(Number(e.target.value) / 1000); }} className="h-8 min-w-0 flex-1 accent-[#C6A15B]" />
         <span className="w-10 font-mono text-xs text-white/70">{new Date(start + DAYS * DAY * p).getUTCFullYear()}</span>
       </label>
+      <PlayBar p={years} className="mt-1 justify-center" />
       {/* The five meetings, also as buttons */}
       <div className="mt-3 flex flex-wrap justify-center gap-2">
         {meets.slice(0, 5).map((m, i) => (

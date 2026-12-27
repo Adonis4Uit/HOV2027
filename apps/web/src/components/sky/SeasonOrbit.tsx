@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SIGNS } from "@hov/astro/zodiac";
 import { PlayMark } from "@/components/ui/PlayMark";
+import { type Pace, PaceButtons, RATE } from "@/components/ui/Player";
 import { cn } from "@/lib/cn";
 import { mountStage, PLANET_MAPS, studioLight } from "@/lib/stage3d";
 import { burningSun, fitDistance, glyphCoin, goldMaterial, litPlanet, stars } from "@/lib/stage3d-kit";
@@ -20,7 +21,7 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
   const fmt = useFormatter();
   const t0 = Date.parse(start);
   const [day, setDay] = useState(0);
-  const [play, setPlay] = useState(false);
+  const [play, setPlay] = useState(false), [pace, setPace] = useState<Pace>(1);
   const [webgl, setWebgl] = useState(true);
   const host = useRef<HTMLDivElement>(null);
   const lon = sunLon(t0 + day * DAY);
@@ -99,10 +100,10 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
   useEffect(() => {
     if (!play) return;
     let raf = 0, last = 0;
-    const go = (now: number) => { const dt = last ? Math.min(60, now - last) : 16; last = now; const d = live.current.day + dt / 55; if (d >= 365) { setDay(0); setPlay(false); return; } live.current.day = d; setDay(d); raf = requestAnimationFrame(go); };
+    const go = (now: number) => { const dt = last ? Math.min(60, now - last) : 16; last = now; const d = live.current.day + (dt / 55) * RATE[pace]; if (d >= 365) { setDay(0); setPlay(false); return; } live.current.day = d; setDay(d); raf = requestAnimationFrame(go); };
     raf = requestAnimationFrame(go);
     return () => cancelAnimationFrame(raf);
-  }, [play]);
+  }, [play, pace]);
 
   const date = new Date(t0 + day * DAY), sign = SIGNS[Math.floor(lon / 30)]!;
   const dec = Math.asin(Math.sin(23.44 * D) * Math.sin(lon * D));
@@ -123,6 +124,7 @@ export function SeasonOrbit({ start, signs, signsIn, colours }: { start: string;
           <button type="button" aria-label={play ? t("stop") : t("play")} onClick={() => setPlay((x) => !x)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 hover:border-[#C9A46A]"><PlayMark on={play} /></button>
           <input type="range" min={0} max={365} value={Math.round(day)} onChange={(e) => go(Number(e.target.value))} aria-label={t("slider")} className="h-9 min-w-0 flex-1 accent-[#C6A15B]" />
         </div>
+        <PaceButtons pace={pace} setPace={setPace} className="mt-2" />
         <div className="mt-3 grid grid-cols-2 gap-2">
           {doors.map((x) => <button key={x.k} type="button" onClick={() => go(x.d)} className={cn("min-h-12 rounded-xl border px-3 py-2 text-left text-[13px] leading-tight transition-colors hover:border-[#C9A46A]", Math.abs(day - x.d) < 1 ? "border-[#C9A46A] bg-[#C9A46A]/15" : "border-white/20")}><span className="block">{t(`door.${x.k}`)}</span><span className="block text-white/60">{fmt.dateTime(new Date(t0 + x.d * DAY), { day: "numeric", month: "short", year: "numeric" })}</span></button>)}
         </div>

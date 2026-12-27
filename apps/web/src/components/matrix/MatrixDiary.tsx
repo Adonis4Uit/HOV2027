@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { destinyMatrix, type MatrixPointKey } from "@/lib/numerology";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { pickLang } from "@/lib/tarot";
+import { CardName } from "./CardName";
 import { ArcanumCard } from "./ArcanumCard";
 import { useOracle } from "./OracleProvider";
 
@@ -90,8 +91,9 @@ export function MatrixDiary({ app }: { app?: boolean }) {
             <div className="flex items-start gap-5">
               <ArcanumCard a={card} lang={lang} className="w-[86px] shrink-0 sm:w-[112px]" sizes="112px" />
               <div className="min-w-0">
-                <h3 className="font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-tight">{tm(`${k}.title`)}</h3>
-                <p className={cn("mt-1.5 text-[15px] leading-relaxed", mute)}>{t("energy", { n, name: card.title[lang] })}</p>
+                <p className="font-display text-[1.35rem] leading-tight text-gold"><CardName t={card.full[lang]} /></p>
+                <h3 className="mt-1.5 font-display text-[clamp(1.7rem,3.4vw,2.5rem)] leading-tight">{tm(`${k}.title`)}</h3>
+                <p className={cn("mt-1.5 text-[15px] leading-relaxed", mute)}>{t("energy", { n })}</p>
                 <p className={cn("mt-1.5 text-[15px] leading-relaxed", mute)}>{t("words")}: {card.keywords[lang].slice(0, 4).join(", ")}</p>
               </div>
             </div>

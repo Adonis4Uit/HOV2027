@@ -1,4 +1,5 @@
 "use client";
+import { useFeature } from "@/components/ui/SiteUi";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -76,6 +77,13 @@ export function SiteDeck({ children }: { children: React.ReactNode }) {
 export function HouseDeck({ children }: { children: React.ReactNode }) {
   const o = useContext(C);
   const ctx = useMemo<Ctx>(() => { const v = o.decks.find((d) => d.slug === "venus"); return !v || o.deck === v ? o : { ...o, deck: v, arcana: withDeck(o.plain, v) }; }, [o]);
+  return <C.Provider value={ctx}><FashionNames>{children}</FashionNames></C.Provider>;
+}
+
+/** The fashion side of tarot, numbers and matrix: the classic name in brackets can be switched off there (`fashionClassicNames`); the readings always show both. */
+export function FashionNames({ on = true, children }: { on?: boolean; children: React.ReactNode }) {
+  const o = useContext(C), one = !useFeature("fashionClassicNames") && on;
+  const ctx = useMemo<Ctx>(() => (one ? { ...o, arcana: o.arcana.map((a) => ({ ...a, full: a.title })) } : o), [o, one]);
   return <C.Provider value={ctx}>{children}</C.Provider>;
 }
 

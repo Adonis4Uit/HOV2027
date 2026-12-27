@@ -50,12 +50,12 @@ export function Opening({ title, lead, glow = "#3a1230", art, pic, wide, childre
 export function MiniCard({ c, className, sizes = "120px", alt }: { c: Laid; className?: string; sizes?: string; alt?: boolean }) {
   const lang = pickLang(useLocale()), { arcanum, classic, load } = useFullDeck(lang), a = arcanum(c.n);
   useEffect(() => { if (c.n > 22) void load(); }, [c.n, load]);
-  return <span className={cn("relative block aspect-[2/3] w-full overflow-hidden rounded-[8px] bg-[#F3EEE6] shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] ring-1 ring-[#C9A46A]/50", c.rev && "rotate-180", className)}>{a.image && <CardImage src={a.image} alt={alt === false ? "" : a.title[lang]} sizes={sizes} fit={classic(c.n) ? "contain" : "cover"} />}</span>;
+  return <span className={cn("relative block aspect-[2/3] w-full overflow-hidden rounded-[8px] bg-[#F3EEE6] shadow-[0_14px_30px_-16px_rgba(0,0,0,.6)] ring-1 ring-[#C9A46A]/50", c.rev && "rotate-180", className)}>{a.image && <CardImage src={a.image} alt={alt === false ? "" : a.full[lang]} sizes={sizes} fit={classic(c.n) ? "contain" : "cover"} />}</span>;
 }
 /** The name of a card in the language of the page, «reversed» included. */
 export function useCardName() {
   const lang = pickLang(useLocale()), t = useTranslations("ThemeSpreads"), { arcanum, load } = useFullDeck(lang);
-  return { arcanum, load, lang, name: (c: Laid) => { const a = arcanum(c.n); return `${a.title[lang]}${c.rev ? ` · ${t("reversed")}` : ""}`; } };
+  return { arcanum, load, lang, name: (c: Laid) => { const a = arcanum(c.n); return `${a.full[lang]}${c.rev ? ` · ${t("reversed")}` : ""}`; } };
 }
 
 /** One quiet line: the things of a visitor stay on this phone until she signs in. */

@@ -7,6 +7,7 @@ import { glSeat } from "@/lib/gl-budget";
 import type * as T from "three";
 import { ATLAS_CITIES } from "@/lib/atlas-cities";
 import { cityName } from "@/lib/city-names";
+import { PlayBar, usePlayer } from "@/components/ui/Player";
 import { cn } from "@/lib/cn";
 
 const EARTH = "/gen/planets/earth.jpg";
@@ -27,6 +28,7 @@ export function VenusAtlas({ locale, labels: t, place, className }: { locale: st
   const [tick, setTick] = useState(0);
   const [sub, setSub] = useState<{ lat: number; lon: number } | null>(null);
   const [webgl, setWebgl] = useState(true);
+  const p = usePlayer({ at: shift, set: setShift, min: -12, max: 12, secs: 26, step: 0.05, box: host });
   const draw = useRef<((s: { lat: number; lon: number }) => void) | null>(null);
   const face = useRef<((lat: number, lon: number) => void) | null>(null);
   const astro = useRef<typeof import("@hov/astro") | null>(null);
@@ -138,9 +140,10 @@ export function VenusAtlas({ locale, labels: t, place, className }: { locale: st
         </div>
         <div className="order-3 min-w-0">
           <label className="block text-xs text-white/70">
-            <span className="flex items-center justify-between gap-3"><span suppressHydrationWarning>{sub ? new Intl.DateTimeFormat(locale, { weekday: "long", hour: "2-digit", minute: "2-digit" }).format(when) : "…"}</span>{shift !== 0 && <button type="button" onClick={() => setShift(0)} className="rounded-full border border-white/25 px-3 py-1">{t.now}</button>}</span>
-            <input type="range" min={-12} max={12} step={0.25} value={shift} onChange={(e) => setShift(Number(e.target.value))} aria-label={t.hours} className="mt-2 w-full accent-[#C6A15B]" />
+            <span className="flex items-center justify-between gap-3"><span suppressHydrationWarning>{sub ? new Intl.DateTimeFormat(locale, { weekday: "long", hour: "2-digit", minute: "2-digit" }).format(when) : "…"}</span>{shift !== 0 && <button type="button" onClick={() => { p.stop(); setShift(0); }} className="rounded-full border border-white/25 px-3 py-1">{t.now}</button>}</span>
+            <input type="range" min={-12} max={12} step={0.25} value={shift} onChange={(e) => { p.stop(); setShift(Number(e.target.value)); }} aria-label={t.hours} className="mt-2 w-full accent-[#C6A15B]" />
           </label>
+          <PlayBar p={p} className="mt-2" />
           {mine && place && <p className="mt-4 border-l-2 border-[#9fe8c5] pl-3 text-sm">{place.name}: <span className="font-mono">{Math.round(mine.alt)}°</span> · {mine.alt > 5 ? t.high : mine.alt < -5 ? t.none : mine.up ? t.rising : t.setting}</p>}
           <p className="mt-6 text-sm font-medium text-[#F3CF7A]">{t.rising}</p>{chips(near(true), "#F3CF7A")}
           <p className="mt-5 text-sm font-medium text-[#E58AA8]">{t.setting}</p>{chips(near(false), "#E58AA8")}

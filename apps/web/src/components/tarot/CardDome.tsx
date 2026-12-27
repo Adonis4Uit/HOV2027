@@ -1,5 +1,6 @@
 "use client";
 // New idea 65 (22/12): the hall of the 78 cards. You stand in the middle, the cards are all around; turn with the finger, tap one and it comes to you.
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -103,7 +104,7 @@ export function CardDome({ app = false }: { app?: boolean }) {
         <div aria-live="polite" className={cn("border-t border-white/10 bg-black/30 px-5 py-5 md:px-8", !a && "text-center")}>
           {a && n ? (
             <div key={n} className="animate-[hov-fade-in_.4s_both]">
-              <p className="font-display text-2xl leading-tight">{a.title[lang]}{a.name[lang] !== a.title[lang] && <span className="text-white/60"> · {a.name[lang]}</span>}</p>
+              <p className="font-display text-2xl leading-tight"><CardName t={a.full[lang]} /></p>
               <p className="mt-1 text-[14px] text-[#E8C27A]">{a.keywords[lang].slice(0, 3).join(" · ")}</p>
               <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-white/85">{a.style[lang]}</p>
               <div className="mt-4 flex flex-wrap items-center gap-2">

@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -100,7 +101,7 @@ export function CardDiary() {
       {ret && (
         <section className="rounded-3xl border border-[color:var(--app-gold)]/40 bg-[color:var(--app-gold)]/[0.07] p-5">
           <p className="font-display text-2xl leading-tight">{t("back.title")}</p>
-          <p className="mt-2 text-[15px] leading-relaxed">{t("back.lead", { title: ret.title[lang], n: stats.back![1] })}</p>
+          <p className="mt-2 text-[15px] leading-relaxed">{t("back.lead", { title: ret.full[lang], n: stats.back![1] })}</p>
           <dl className="mt-4 space-y-3 text-[15px] leading-relaxed"><div><dt className="text-[color:var(--app-gold)]">{t("back.gift")}</dt><dd>{ret.style[lang]}</dd></div><div><dt className="text-[color:var(--app-gold)]">{t("back.shadow")}</dt><dd>{ret.shadow[lang]}</dd></div></dl>
           <p className="mt-4 text-[15px] leading-relaxed opacity-80">{t("back.ask")}</p>
         </section>
@@ -113,7 +114,7 @@ export function CardDiary() {
             {a ? (
               <>
                 <p className="font-mono text-[11px] text-[color:var(--app-gold)]">{a.numeral}</p>
-                <p className="font-display text-2xl leading-tight">{a.title[lang]}</p>
+                <p className="font-display text-2xl leading-tight"><CardName t={a.full[lang]} /></p>
                 <p className="mt-2 text-sm leading-relaxed opacity-75">{a.style[lang]}</p>
               </>
             ) : (
@@ -149,7 +150,7 @@ export function CardDiary() {
                 <li key={n} className="grid grid-cols-[2.5rem_1fr_2rem] items-center gap-3 text-sm">
                   <span className="font-mono text-xs text-[color:var(--app-gold)]">{arcanum(n).numeral}</span>
                   <span className="min-w-0">
-                    <span className="block truncate">{arcanum(n).title[lang]}</span>
+                    <span className="block truncate"><CardName t={arcanum(n).full[lang]} /></span>
                     <span className="mt-1 block h-1.5 rounded-full bg-white/10"><span className="block h-full rounded-full bg-[color:var(--app-gold)]" style={{ width: `${(v.n / stats.top[0]![1].n) * 100}%` }} /></span>
                   </span>
                   <span className="text-right font-mono text-xs">{v.n}</span>
@@ -157,14 +158,14 @@ export function CardDiary() {
               ))}
             </ul>
           )}
-          {stats.best && <p className="mt-4 rounded-2xl border border-[color:var(--app-gold)]/40 p-4 text-sm leading-relaxed">{t("bestCard", { card: arcanum(stats.best[0]).title[lang] })}</p>}
+          {stats.best && <p className="mt-4 rounded-2xl border border-[color:var(--app-gold)]/40 p-4 text-sm leading-relaxed">{t("bestCard", { card: arcanum(stats.best[0]).full[lang] })}</p>}
         </Gated>
       </section>
 
       {bookOn && rows && rows.length > 0 && (
         <DiaryBook
           labels={{ title: tb("title"), open: tb("open"), close: tb("close"), prev: tb("prev"), next: tb("next"), empty: tb("empty"), page: tb.raw("page") as string }}
-          pages={rows.slice(0, 120).map((r) => { const c = arcanum(r.card); return { day: r.day, date: new Date(`${r.day}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" }), title: c.title[lang], numeral: c.mark ?? c.numeral, image: typeof c.image === "string" ? c.image : c.image.src, mood: r.mood ? MOODS[r.mood - 1]! : "", note: r.note }; })}
+          pages={rows.slice(0, 120).map((r) => { const c = arcanum(r.card); return { day: r.day, date: new Date(`${r.day}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" }), title: c.full[lang], numeral: c.mark ?? c.numeral, image: typeof c.image === "string" ? c.image : c.image.src, mood: r.mood ? MOODS[r.mood - 1]! : "", note: r.note }; })}
         />
       )}
 
@@ -175,7 +176,7 @@ export function CardDiary() {
             {rows.slice(0, 40).map((r) => (
               <li key={r.day} className="flex items-start gap-3 py-3 text-sm">
                 <span className="w-16 shrink-0 text-xs opacity-60">{new Date(`${r.day}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "short" })}</span>
-                <span className="min-w-0 flex-1"><span className="font-display text-base">{arcanum(r.card).title[lang]}</span>{r.note && <span className="mt-0.5 block text-xs leading-relaxed opacity-70">{r.note}</span>}</span>
+                <span className="min-w-0 flex-1"><span className="font-display text-base"><CardName t={arcanum(r.card).full[lang]} /></span>{r.note && <span className="mt-0.5 block text-xs leading-relaxed opacity-70">{r.note}</span>}</span>
                 <span className="shrink-0 text-lg">{r.mood ? MOODS[r.mood - 1] : ""}</span>
               </li>
             ))}

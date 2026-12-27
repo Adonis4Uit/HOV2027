@@ -1,3 +1,4 @@
+import { CardName } from "@/components/matrix/CardName";
 import { TableSheet } from "@/components/live/TableSheet";
 import { tarotFaces } from "@/lib/brain/tarot-read";
 import { sheetOf, sheetPdf, tableOf } from "@/lib/live-sheet";
@@ -110,9 +111,9 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
   }
   if (m && show("matrix")) {
     out.push(`## ${t("sections.matrix")}`);
-    for (const k of POINTS) { const a = arcanum(m[k]); card({ img: a.image, k: `${tm(`${k}.title`)} · ${a.numeral}`, t: a.title[lang] === a.name[lang] ? a.title[lang] : `${a.name[lang]} (${a.title[lang]})`, text: arcTexts[a.n]?.[saysOf("classic", k)[0]] ?? "", m: [tm(`${k}.text`), `${tsd("couture")}: ${a.style[lang]} ${a.shadow[lang]}`, a.keywords[lang].join(" · ")] }); }
+    for (const k of POINTS) { const a = arcanum(m[k]); card({ img: a.image, k: `${tm(`${k}.title`)} · ${a.numeral}`, t: a.full[lang], text: arcTexts[a.n]?.[saysOf("classic", k)[0]] ?? "", m: [tm(`${k}.text`), `${tsd("couture")}: ${a.style[lang]} ${a.shadow[lang]}`, a.keywords[lang].join(" · ")] }); }
     out.push(`## ${t("sections.purposes")}`);
-    for (const k of PURPOSES) { const a = arcanum(m[k]); card({ img: purposeImgs[k as keyof typeof purposeImgs], k: `${t(`purposes.${k}.title`)} · ${a.numeral}`, t: a.name[lang], text: arcTexts[a.n]?.purpose ?? "", m: [t(`purposes.${k}.text`), `${tsd("couture")}: ${a.style[lang]}`] }); }
+    for (const k of PURPOSES) { const a = arcanum(m[k]); card({ img: purposeImgs[k as keyof typeof purposeImgs], k: `${t(`purposes.${k}.title`)} · ${a.numeral}`, t: a.full[lang], text: arcTexts[a.n]?.purpose ?? "", m: [t(`purposes.${k}.text`), `${tsd("couture")}: ${a.style[lang]}`] }); }
   }
   if (nums && show("numerology")) {
     out.push(`## ${t("sections.numerology")}`);
@@ -126,7 +127,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
     ...(chart ? (["venus", "sun", "moon", "ascendant"] as const).map((k) => { const pos = k === "ascendant" ? chart!.ascendant : chart![k]; return pos ? [tp(k), ts(pos.sign as Sign)] : null; }) : []),
     nums?.lifePath != null && [tn("lifePath.title"), String(nums.lifePath)],
   ].filter(Boolean) as [string, string][];
-  const covers = m ? (["core", "personality", "love"] as const).map((k) => ({ img: url(arcanum(m[k]).image), label: arcanum(m[k]).title[lang] })).filter((c, i, l) => l.findIndex((q) => q.img === c.img) === i) : [];
+  const covers = m ? (["core", "personality", "love"] as const).map((k) => ({ img: url(arcanum(m[k]).image), label: arcanum(m[k]).full[lang] })).filter((c, i, l) => l.findIndex((q) => q.img === c.img) === i) : [];
   const ui = await getUiMedia(), writer = r.written_by && r.body ? (((await supabase.from("staff_cards" as never).select(STAFF_COLS).eq("user_id", r.written_by).eq("shown", true).maybeSingle()).data as StaffCard | null) ?? null) : null;
 
   return (
@@ -208,7 +209,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                   <div className="relative aspect-[2/3] overflow-hidden rounded-md"><DeckFace n={a.n} sizes="120px" /></div>
                   <div>
                     <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{tm(`${k}.title`)} · {a.numeral}</p>
-                    <p className="mt-1 font-display text-2xl">{a.name[lang]} <span className="text-base text-muted italic">({a.title[lang]})</span></p>
+                    <p className="mt-1 font-display text-2xl"><CardName t={a.full[lang]} /></p>
                     <p className="mt-2 text-sm text-muted">{tm(`${k}.text`)}</p>
                     <p className="mt-3 text-[16px] leading-relaxed">{arcTexts[a.n]?.[saysOf("classic", k)[0]]}</p>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted"><b className="font-medium text-ink">{t("shadow")}:</b> {arcTexts[a.n]?.minus}</p>
@@ -228,7 +229,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
                     <Image src={purposeImgs[k as keyof typeof purposeImgs]} alt="" fill sizes="104px" className="object-cover" />
                   </div>
                   <div>
-                    <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`purposes.${k}.title`)} · {a.numeral} {a.name[lang]}</p>
+                    <p className="text-[11px] tracking-[0.19em] text-gold uppercase">{t(`purposes.${k}.title`)} · {a.numeral} {a.full[lang]}</p>
                     <p className="mt-2 text-sm text-muted">{t(`purposes.${k}.text`)}</p>
                     <p className="mt-2 text-[16px] leading-relaxed">{arcTexts[a.n]?.purpose}</p>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted"><b className="font-medium text-ink">{tsd("couture")}:</b> {a.style[lang]}</p>

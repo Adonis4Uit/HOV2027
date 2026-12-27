@@ -1,5 +1,6 @@
 "use client";
 // New idea I6 (23/12): a card in twelve pieces. Two taps swap two pieces; when it is whole, the card speaks.
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -29,7 +30,7 @@ export function CardPuzzle() {
       <div>
         <h2 className="font-display text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[0.98]">{t("title")}</h2>
         <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">{t("lead")}</p>
-        {won ? <div aria-live="polite" className="mt-6 animate-[hov-fade-in_.6s_both] border-l-2 border-gold pl-5"><p className="text-[14px] text-gold">{t("won", { n: moves })}</p><p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p><p className="mt-2 max-w-md text-[16px] leading-relaxed">{a.style[lang]}</p></div> : <p className="mt-6 text-[16px]">{t("moves", { n: moves })} · {t("placed", { n: tiles.filter((v, i) => v === i).length })}</p>}
+        {won ? <div aria-live="polite" className="mt-6 animate-[hov-fade-in_.6s_both] border-l-2 border-gold pl-5"><p className="text-[14px] text-gold">{t("won", { n: moves })}</p><p className="mt-1 font-display text-2xl leading-tight"><CardName t={a.full[lang]} /></p><p className="mt-2 max-w-md text-[16px] leading-relaxed">{a.style[lang]}</p></div> : <p className="mt-6 text-[16px]">{t("moves", { n: moves })} · {t("placed", { n: tiles.filter((v, i) => v === i).length })}</p>}
         <button type="button" onClick={deal} className="mt-6 min-h-12 rounded-full border border-ink px-7 text-[15px] hover:bg-ink hover:text-bg">{won ? t("again") : t("other")}</button>
       </div>
     </div>

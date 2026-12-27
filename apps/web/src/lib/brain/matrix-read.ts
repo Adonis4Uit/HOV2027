@@ -1,3 +1,4 @@
+import { getSettings } from "@/lib/settings";
 import "server-only";
 /**
  * The brain of the house, chapter 3: the Destiny Matrix (N67/N71, 25/12/2026). It composes a whole reading from the arcana of a
@@ -38,9 +39,9 @@ export function cleanMatrix(v: unknown): MatrixFacts | null {
 
 export async function readMatrix(f: MatrixFacts, couture: boolean, lang: Lang): Promise<Sheet> {
   const at = { locale: lang };
-  const [{ arcanum }, energies, say, r, adv, patch, together] = await Promise.all([getOracleHelpers(), getEnergies(), getTranslations({ ...at, namespace: "SheetSay" }), getTranslations({ ...at, namespace: "SheetSay.arc" }), getTranslations({ ...at, namespace: "MatrixPro.energy" }), lorePatches("arclore"), togetherIn(lang)]);
+  const [{ arcanum }, energies, say, r, adv, patch, together, { features }] = await Promise.all([getOracleHelpers(), getEnergies(), getTranslations({ ...at, namespace: "SheetSay" }), getTranslations({ ...at, namespace: "SheetSay.arc" }), getTranslations({ ...at, namespace: "MatrixPro.energy" }), lorePatches("arclore"), togetherIn(lang), getSettings()]);
   const side = couture ? "couture" : "classic", plan = couture ? COUTURE : CLASSIC, img = (n: number) => { const i = arcanum(n).image; return typeof i === "string" ? i : i.src; };
-  const name = (n: number) => arcanum(n)[couture ? "title" : "name"][lang];
+  const name = (n: number) => arcanum(n)[couture && features.fashionClassicNames === false ? "title" : "full"][lang];
   const g = (n: number, k: string): string => {
     const e = energies[n]!;
     if (k === "style") return arcanum(n).style[lang];

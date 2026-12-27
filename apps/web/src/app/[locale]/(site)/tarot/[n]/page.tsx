@@ -74,16 +74,15 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
         <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 hov-x pt-6 pb-12 md:grid-cols-[minmax(0,300px)_1fr] md:pt-10 md:pb-16">
           <div className="relative mx-auto aspect-[2/3] w-56 overflow-hidden rounded-2xl shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)] ring-1 ring-[#C6A15B]/40 md:w-full">
             <DeckFace n={k} sizes="300px" priority />
-            <CardOpen n={k} name={a.name[lang]} />
+            <CardOpen n={k} name={a.full[lang]} />
           </div>
           <div className="min-w-0">
             <PageTitle
               tone="dark"
               up={["tarot"]}
               kicker={<span className="font-mono text-sm tracking-[0.3em]"><DeckText n={k} field="numeral" /> · {k}</span>}
-              title={a.name[lang]}
+              title={<DeckText n={k} field="title" />}
             />
-            <p className="mt-3 font-display text-2xl text-[#C6A15B] italic"><DeckText n={k} field="title" hideSame /></p>
             <p className="mt-5 flex flex-wrap gap-2">{a.keywords[lang].map((w) => <span key={w} className="rounded-full border border-white/20 px-3 py-1 text-[11px] tracking-[0.14em] uppercase">{w}</span>)}</p>
             <div className="mt-6 flex items-center gap-2">{a.palette.map((c) => <span key={c} className="h-9 w-9 rounded-full ring-1 ring-white/20" style={{ background: c }} title={c} />)}</div>
             <SaveCard n={k} className="mt-7" />
@@ -127,8 +126,8 @@ export default async function ArcanumPage({ params }: { params: Promise<{ locale
           </section>
         )}
         <section className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-8">
-          <Link href={`/tarot/${prev}`} className="inline-flex min-h-11 max-w-[48%] items-center gap-2 rounded-full border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase hover:border-ink"><span aria-hidden>←</span> <span className="truncate">{o.arcanum(prev).numeral} · {o.arcanum(prev).name[lang]}</span></Link>
-          <Link href={`/tarot/${next}`} className="inline-flex min-h-11 max-w-[48%] items-center gap-2 rounded-full border border-hairline px-4 text-[11px] tracking-[0.16em] uppercase hover:border-ink"><span className="truncate">{o.arcanum(next).numeral} · {o.arcanum(next).name[lang]}</span> <span aria-hidden>→</span></Link>
+          <Link href={`/tarot/${prev}`} className="inline-flex min-h-11 max-w-[48%] items-center gap-2 rounded-full border border-hairline px-5 py-2 text-[15px] leading-tight hover:border-ink"><span aria-hidden>←</span> <span>{o.arcanum(prev).numeral} · <DeckText n={prev} field="title" /></span></Link>
+          <Link href={`/tarot/${next}`} className="inline-flex min-h-11 max-w-[48%] items-center gap-2 rounded-full border border-hairline px-5 py-2 text-[15px] leading-tight hover:border-ink"><span className="text-right">{o.arcanum(next).numeral} · <DeckText n={next} field="title" /></span> <span aria-hidden>→</span></Link>
         </section>
         <section className="flex flex-col items-start gap-4 rounded-[28px] border border-hairline p-6 md:flex-row md:items-center md:justify-between md:p-10">
           <p className="max-w-xl font-display text-2xl leading-tight">{t("cta")}</p>

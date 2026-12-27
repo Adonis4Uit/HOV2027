@@ -43,7 +43,7 @@ export function reportVisuals(o: GenOrder, pageLocale: string, _signs: Record<st
   }
   const pts = (calc.points ?? null) as Record<string, number> | null;
   const centre = pts?.E ?? (typeof calc.destinyMatrixCentre === "number" ? calc.destinyMatrixCentre : null);
-  if (centre) facts.push({ k: "centre", label: t.centre, value: `${ARCANA[(centre - 1) % 22]?.numeral ?? centre} · ${ARCANA[(centre - 1) % 22]?.title[lang] ?? ""}` });
+  if (centre) facts.push({ k: "centre", label: t.centre, value: `${ARCANA[(centre - 1) % 22]?.numeral ?? centre} · ${ARCANA[(centre - 1) % 22]?.full[lang] ?? ""}` });
   facts.push({ k: "report", label: t.report, value: kicker || o.title || o.product });
   // The Venus sign of the person (House of Venus is about Venus), just before «Written on», which stays last.
   if (date) {
@@ -59,7 +59,7 @@ export function reportVisuals(o: GenOrder, pageLocale: string, _signs: Record<st
     const v = Number(n);
     if (!Number.isFinite(v) || v < 1 || cards.some((c) => c.n === v) || cards.length >= 3) return;
     const a = ARCANA[(v - 1) % 22]!;
-    cards.push({ n: v, label, title: `${a.numeral} · ${a.title[lang]}`, img: imgOf(v) });
+    cards.push({ n: v, label, title: `${a.numeral} · ${a.full[lang]}`, img: imgOf(v) });
   };
   if (pts) { add(pts.E, t.centre); add(pts.A, t.personality); add(pts.B, t.talent); }
   else {
@@ -99,7 +99,7 @@ export function reportPics(o: GenOrder, pageLocale: string, ui: Record<string, s
   const sunPic = () => sun && add(emblems[sun], t.sunIn.replace("{s}", SIGN_NAMES[lg][sun] ?? sun));
   const elPic = () => sun && add(ui[`element.${ELEMENT_OF[sun]}`], t.element.replace("{e}", t.el[ELEMENT_OF[sun]!]));
   const num = (n: unknown) => { const v = Number(n); if ([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33].includes(v)) add(ui[`number.${v}`], t.number.replace("{n}", String(v))); };
-  const arc = (n: unknown) => { const v = Number(n); if (Number.isFinite(v) && v >= 1) { const a = ARCANA[(v - 1) % 22]!; add(imgOf(v), `${a.numeral} · ${a.title[pickLang(lg)]}`); } };
+  const arc = (n: unknown) => { const v = Number(n); if (Number.isFinite(v) && v >= 1) { const a = ARCANA[(v - 1) % 22]!; add(imgOf(v), `${a.numeral} · ${a.full[pickLang(lg)]}`); } };
   const k = o.product;
   if (/love|couple|baby/.test(k)) { add(ui["planet.venus"], t.venus); sunPic(); elPic(); add(ui["planet.moon"], t.moon); }
   else if (/numer|first_letter|year|name|number/.test(k)) { num(calc.lifePath ?? (date ? numerology(date).lifePath : null)); num(calc.expression ?? calc.destiny); num(calc.soulUrge ?? calc.soul); num(calc.personalYear); sunPic(); }

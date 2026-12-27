@@ -2,6 +2,7 @@
 // D31 (switch «familyMatrix»): up to six people around a table. An energy a person has at least twice is there to give; one that is missing
 // from all 18 points is received from whoever has it. Works for one person too: what is to spare, what is looked for, which branch weighs more.
 // Names and dates stay in this browser (localStorage «hov.family»): they belong to other people and are never sent.
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useState } from "react";
 import { useBirth } from "@/components/auth/useBirth";
@@ -44,8 +45,8 @@ export function FamilyMatrix({ app }: { app?: boolean }) {
   const common = n > 1 ? ALL.filter((k) => people.every((p) => p.c[k])) : [], nobody = ALL.filter((k) => people.every((p) => !p.c[k]));
   const Card = ({ k, note, dir }: { k: number; note?: string; dir: "b" | "s" }) => (
     <li className={cn("grid grid-cols-[3.4rem_minmax(0,1fr)] items-start gap-4 border-t py-4", line)}>
-      {app ? <MiniCard c={{ n: k }} sizes="70px" /> : <Link href={`/tarot/${k}`} aria-label={t("card", { n: k, name: arcanum(k).title[lang] })} className="rounded-[8px]"><MiniCard c={{ n: k }} sizes="70px" alt={false} /></Link>}
-      <div className="min-w-0"><p className="font-display text-[1.35rem] leading-tight">{k} · {arcanum(k).title[lang]}</p><p className="mt-1 text-[16.5px] leading-relaxed opacity-90">{t(`e.${k}.${dir}` as "e.1.b")}</p>{note && <p className="mt-1 text-[15px] text-gold">{note}</p>}</div>
+      {app ? <MiniCard c={{ n: k }} sizes="70px" /> : <Link href={`/tarot/${k}`} aria-label={t("card", { n: k, name: arcanum(k).full[lang] })} className="rounded-[8px]"><MiniCard c={{ n: k }} sizes="70px" alt={false} /></Link>}
+      <div className="min-w-0"><p className="font-display text-[1.35rem] leading-tight">{k} · <CardName t={arcanum(k).full[lang]} /></p><p className="mt-1 text-[16.5px] leading-relaxed opacity-90">{t(`e.${k}.${dir}` as "e.1.b")}</p>{note && <p className="mt-1 text-[15px] text-gold">{note}</p>}</div>
     </li>);
   /** One row for each energy, with everyone it goes to (or comes from). */
   const rows = (dir: "out" | "in") => ALL.map((k) => ({ k, with: people.flatMap((p, i) => ((dir === "out" ? flow(s, i) : flow(i, s)).includes(k) ? [say(p)] : [])) })).filter((r) => r.with.length).sort((a, b) => b.with.length - a.with.length).slice(0, 5);
@@ -111,7 +112,7 @@ export function FamilyMatrix({ app }: { app?: boolean }) {
         <section>
           <h2 className={H2}>{t("all")}</h2>
           <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-            {(() => { const k = arcana(people.reduce((x, p) => x + p.m.core, 0)); return <div><MiniCard c={{ n: k }} sizes="260px" className="max-w-[230px]" /><p className="mt-5 text-[16px] opacity-80">{t("houseCard")}</p><p className="font-display text-[1.9rem] leading-tight">{k} · {arcanum(k).title[lang]}</p><p className="mt-2 text-[17px] leading-relaxed opacity-90">{t(`e.${k}.b` as "e.1.b")}</p></div>; })()}
+            {(() => { const k = arcana(people.reduce((x, p) => x + p.m.core, 0)); return <div><MiniCard c={{ n: k }} sizes="260px" className="max-w-[230px]" /><p className="mt-5 text-[16px] opacity-80">{t("houseCard")}</p><p className="font-display text-[1.9rem] leading-tight">{k} · <CardName t={arcanum(k).full[lang]} /></p><p className="mt-2 text-[17px] leading-relaxed opacity-90">{t(`e.${k}.b` as "e.1.b")}</p></div>; })()}
             <div className="grid gap-12 sm:grid-cols-2">{([["same", common, "sameNo", "", "b"], ["none", nobody, "noneNo", "noneX", "s"]] as const).map(([k, l, no, x, dir]) => <div key={k}><h3 className="font-display text-[1.7rem] leading-tight">{t(k)}</h3>{x && l.length > 0 && <p className="mt-2 text-[16px] leading-relaxed opacity-80">{t(x)}</p>}{l.length ? <ul className={cn("mt-4 border-b", line)}>{l.slice(0, 4).map((e) => <Card key={e} k={e} dir={dir} />)}</ul> : <p className="mt-3 text-[16.5px] leading-relaxed opacity-85">{t(no)}</p>}</div>)}</div>
           </div>
         </section>)}

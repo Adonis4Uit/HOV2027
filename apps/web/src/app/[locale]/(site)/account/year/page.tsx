@@ -47,7 +47,7 @@ export default async function YearPage({ params, searchParams }: { params: Promi
   const look = (yy: number) => {
     if (!birth) return null;
     const c = arcanum(yearArcanum(birth, yy)), p = personalCycles(birth, new Date(yy, 5, 1)).year, m = meaning(p);
-    return { year: yy, card: c.n, title: c.title[lang], style: c.style[lang], numeral: c.mark ?? c.numeral, personal: p, word: m.title[lang], essence: m.essence[lang] };
+    return { year: yy, card: c.n, title: c.full[lang], style: c.style[lang], numeral: c.mark ?? c.numeral, personal: p, word: m.title[lang], essence: m.essence[lang] };
   };
   return (
     <div className="space-y-6">

@@ -1,3 +1,4 @@
+import { CardName } from "@/components/matrix/CardName";
 import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { DeckFace } from "@/components/matrix/DeckBits";
@@ -39,7 +40,7 @@ export default async function EnergiesPage({ params }: { params: Promise<{ local
               <DeckFace n={a.n} sizes="(min-width:1024px) 200px, 45vw" />
               <span className="absolute top-2 left-2 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 font-display text-lg text-white backdrop-blur">{a.n}</span>
             </div>
-            <p className="mt-3 font-display text-lg leading-tight">{a.name[l]}</p>
+            <p className="mt-3 font-display text-lg leading-tight"><CardName t={a.full[l]} /></p>
             <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{en[a.n]!.plus[l]}</p>
           </Link>
         ))}

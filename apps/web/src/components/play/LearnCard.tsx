@@ -1,5 +1,6 @@
 "use client";
 // New idea 23 (23/12): one card of the 78 a day, with a small test of the ones already learned. The list stays on this device, only for who starts.
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -30,7 +31,7 @@ export function LearnCard() {
   return (
     <div className="grid overflow-hidden rounded-[22px] border border-hairline md:grid-cols-[minmax(0,300px)_minmax(0,1fr)]">
       <div className="grid place-items-center bg-[radial-gradient(75%_65%_at_50%_40%,#4a2b45,#120b18)] p-7">
-        {(q ?? a) && <img key={test ? `t${test.n}` : card} {...lightImg(src(q ?? a), 230)} alt={test && pick === null ? t("which") : (q ?? a)!.title[lang]} className="aspect-[2/3] w-[210px] animate-[hov-fade-in_.5s_both] rounded-xl object-cover shadow-[0_26px_50px_-14px_#000] ring-1 ring-[#E8C27A]/60" />}
+        {(q ?? a) && <img key={test ? `t${test.n}` : card} {...lightImg(src(q ?? a), 230)} alt={test && pick === null ? t("which") : (q ?? a)!.full[lang]} className="aspect-[2/3] w-[210px] animate-[hov-fade-in_.5s_both] rounded-xl object-cover shadow-[0_26px_50px_-14px_#000] ring-1 ring-[#E8C27A]/60" />}
       </div>
       <div className="flex flex-col justify-center p-6 md:p-10">
         <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1]">{t("title")}</h2>
@@ -40,13 +41,13 @@ export function LearnCard() {
           <div className="mt-6">
             <p className="font-display text-xl">{t("which")}</p>
             <ul className="mt-3 space-y-2">{test.opts.map((n) => { const o = arcanum(n), good = n === test.n; return <li key={n}><button type="button" disabled={pick !== null} onClick={() => { setPick(n); setScore((v) => ({ good: v.good + (good ? 1 : 0), all: v.all + 1 })); }} className={cn("min-h-12 w-full rounded-xl border px-4 py-2 text-left text-[16px] leading-snug transition-colors", pick === null ? "border-hairline hover:border-gold" : good ? "border-emerald-600 bg-emerald-600/10" : n === pick ? "border-red-600 bg-red-600/10" : "border-hairline opacity-60")}>{o.keywords[lang].slice(0, 3).join(" · ")}</button></li>; })}</ul>
-            {pick !== null && <p aria-live="polite" className="mt-4 text-[16px]"><b className="font-medium">{pick === test.n ? t("right") : t("wrong")}</b> {q.title[lang]}. {q.style[lang]}</p>}
+            {pick !== null && <p aria-live="polite" className="mt-4 text-[16px]"><b className="font-medium">{pick === test.n ? t("right") : t("wrong")}</b> <CardName t={q.full[lang]} />. {q.style[lang]}</p>}
             <div className="mt-4 flex flex-wrap gap-2">{pick !== null && <button type="button" onClick={ask} className="min-h-12 rounded-full bg-ink px-6 text-[15px] text-bg">{t("again")}</button>}<button type="button" onClick={() => setTest(null)} className="min-h-12 rounded-full border border-hairline px-6 text-[15px]">{t("back")}</button>{score.all > 0 && <span className="self-center text-[15px] text-muted">{score.good} / {score.all}</span>}</div>
           </div>
         ) : a ? (
           <div className="mt-6">
             <p className="text-[14px] text-gold">{done ? t("done") : t("today")}</p>
-            <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
+            <p className="mt-1 font-display text-2xl leading-tight"><CardName t={a.full[lang]} /></p>
             <p className="mt-1 text-[15px] text-muted">{a.keywords[lang].join(" · ")}</p>
             <p className="mt-3 max-w-xl text-[16px] leading-relaxed">{a.style[lang]}</p>
             <div className="mt-5 flex flex-wrap gap-2">

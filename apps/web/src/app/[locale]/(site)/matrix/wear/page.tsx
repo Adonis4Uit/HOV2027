@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SiteDeck } from "@/components/matrix/OracleProvider";
+import { FashionNames, SiteDeck } from "@/components/matrix/OracleProvider";
 import { MatrixWear } from "@/components/matrix-deep/MatrixWear";
 import { wearPieces } from "@/lib/wear-pieces";
 import { NextPages } from "@/components/ui/NextPages";
@@ -24,7 +24,7 @@ export default async function MatrixWearPage({ params }: { params: Promise<{ loc
   return (
     <>
       <div className="mx-auto max-w-[1200px] hov-x pt-6 md:pt-10">
-        <SiteDeck><MatrixWear pieces={await wearPieces(locale)} /></SiteDeck>
+        <SiteDeck><FashionNames><MatrixWear pieces={await wearPieces(locale)} /></FashionNames></SiteDeck>
       </div>
       <NextPages page="quiz" here="/matrix/wear" />
     </>

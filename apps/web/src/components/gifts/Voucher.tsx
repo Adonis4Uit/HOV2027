@@ -1,6 +1,7 @@
 "use client";
 // D6 (switch «cardVoucher»): the gift voucher with a card of the tarot. The ticket is the same for who makes it (/gifts/voucher) and for who receives it
 // (/gift/<code>). Until the payments are on, the page sends a request (house_requests «voucher»): the team answers and makes the code in Admin › Discounts.
+import { CardName } from "@/components/matrix/CardName";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -28,7 +29,7 @@ export function VoucherTicket({ d, className }: { d: TicketData; className?: str
           <p className="text-[16px] text-[#E3C98F]">House of Venus</p>
           <p className="mt-3 font-display text-[clamp(3rem,13cqw,5.4rem)] leading-[0.9]">{fmt.number(d.value, { style: "currency", currency: "PLN", maximumFractionDigits: 0 })}</p>
           <dl className="mt-7 flex flex-wrap gap-x-12 gap-y-4">{([["to", d.to], ["from", d.from]] as const).map(([k, v]) => v?.trim() ? <div key={k} className="min-w-0"><dt className="text-[15px] opacity-65">{g(k)}</dt><dd className="mt-0.5 font-display text-[26px] leading-tight [overflow-wrap:anywhere]">{v}</dd></div> : null)}</dl>
-          <p className="mt-8 border-t border-white/15 pt-6 font-display text-[23px] leading-snug">{name({ n: d.card })}. <span className="text-[#E3C98F] italic">{t(key)}</span></p>
+          <p className="mt-8 border-t border-white/15 pt-6 font-display text-[23px] leading-snug"><CardName t={name({ n: d.card })} />. <span className="text-[#E3C98F] italic">{t(key)}</span></p>
           {d.message?.trim() && <p className="mt-5 text-[17px] leading-relaxed whitespace-pre-line [overflow-wrap:anywhere] opacity-90">{d.message}</p>}
           {d.code ? <div className="mt-8"><p className="text-[15px] opacity-65">{g("code")}</p><p className="mt-1 text-[clamp(1.35rem,6cqw,1.9rem)] tracking-[0.08em] text-[#E3C98F]">{d.code}</p><p className="mt-3 max-w-md text-[15.5px] leading-relaxed opacity-75">{g("how")}{d.until ? ` ${g("until", { date: fmt.dateTime(new Date(d.until), { dateStyle: "long" }) })}` : ""}</p></div> : d.note && <p className="mt-8 text-[15.5px] opacity-65">{d.note}</p>}
         </div>

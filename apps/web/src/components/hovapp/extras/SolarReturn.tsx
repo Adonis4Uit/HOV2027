@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { ELEMENT_OF, type Sign } from "@hov/astro/zodiac";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -110,7 +111,7 @@ export function SolarReturn() {
           <ArcanumCard a={a} lang={lang} sizes="110px" />
           <div className="min-w-0">
             <p className="text-[11px] tracking-[0.19em] text-[color:var(--app-gold)] uppercase">{t("cardTitle")} · {t("py", { n: info.py })}</p>
-            <p className="mt-1 font-display text-2xl leading-tight">{a.title[lang]}</p>
+            <p className="mt-1 font-display text-2xl leading-tight"><CardName t={a.full[lang]} /></p>
             <p className="mt-2 text-sm leading-relaxed opacity-80">{a.style[lang]}</p>
             <p className="mt-2 text-sm leading-relaxed opacity-80">{t(`pyText.${info.py > 9 ? 9 : info.py}`)}</p>
           </div>

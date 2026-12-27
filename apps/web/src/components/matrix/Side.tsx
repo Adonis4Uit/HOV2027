@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { saysOf, type ArcTexts, type PointName, type Side } from "@/lib/matrix-side";
 import { pickLang, type Lang } from "@/lib/tarot";
 import { track } from "@/lib/track";
-import { useOracle } from "./OracleProvider";
+import { FashionNames, useOracle } from "./OracleProvider";
 
 /** N92: life or clothes. One choice for the whole page: the point touched, the chapters, the year, love, the couple and the long reading follow it. */
 type Box = { side: Side; set: (s: Side) => void; /** The fashion side can be chosen here. */ wear: boolean };
@@ -15,7 +15,7 @@ export const useSide = () => useContext(Ctx);
 export function SideProvider({ initial = "classic", wear = true, children }: { initial?: Side; wear?: boolean; children: ReactNode }) {
   const [side, setSide] = useState<Side>(initial);
   const v = useMemo<Box>(() => ({ side: wear || initial === "couture" ? side : "classic", wear, set: (s) => { setSide(s); track(`side.${s}`); } }), [side, wear, initial]);
-  return <Ctx.Provider value={v}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={v}><FashionNames on={v.side === "couture"}>{children}</FashionNames></Ctx.Provider>;
 }
 
 const kept = new Map<Lang, Promise<ArcTexts>>();

@@ -1,3 +1,4 @@
+import { CardName } from "@/components/matrix/CardName";
 import { ELEMENT_OF, SIGNS, type Element, type Sign } from "@hov/astro/zodiac";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
@@ -120,7 +121,7 @@ export async function SignDeepDive({ sign, signIn, locale }: { sign: Sign; signI
             <div>
               <p className="text-[11px] tracking-[0.28em] text-muted uppercase">{t("tarotKicker")}</p>
               <p className="mt-3 font-mono text-[11px] tracking-[0.24em] text-gold">{arcanum.numeral} · {arcanum.name[lang]}</p>
-              <p className="mt-2 font-display text-3xl leading-tight">{arcanum.title[lang]}</p>
+              <p className="mt-2 font-display text-3xl leading-tight"><CardName t={arcanum.full[lang]} /></p>
               <p className="mt-3 text-sm leading-relaxed text-muted">{arcanum.style[lang]}</p>
               <p className="mt-5 text-[11px] tracking-[0.19em] uppercase group-hover:text-gold">{t("tarotOpen")} →</p>
             </div>

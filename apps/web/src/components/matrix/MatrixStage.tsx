@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -267,7 +268,7 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
           <ArcanumCard a={card} lang={lang} className="w-24 lg:mx-auto lg:w-44" sizes="176px" />
           <div className="min-w-0">
             <p className="text-[11px] tracking-[0.22em] text-[#C6A15B] uppercase">{sel.length <= 2 ? `${sel} · ` : ""}{t(`roles.${role}.title`)}</p>
-            <h3 className="mt-1 font-display text-2xl leading-tight">{card.numeral} · {card.name[lang]}</h3>
+            <h3 className="mt-1 font-display text-2xl leading-tight">{card.numeral} · <CardName t={card.full[lang]} /></h3>
             <p className="mt-1 text-[12px] text-white/55">{card.keywords[lang].join(" · ")}</p>
             <div className="mt-2 flex gap-1.5">{card.palette.map((c) => <span key={c} className="h-4 w-4 rounded-full ring-1 ring-white/15" style={{ background: c }} />)}</div>
           </div>
@@ -282,7 +283,7 @@ export function MatrixStage({ m, date, lang, sel, onSel, onClose }: { m: ProMatr
         {now && (
           <p className="mt-5 rounded-2xl border border-[#C6A15B]/40 bg-[#C6A15B]/10 p-3 text-[13px] leading-snug">
             <span className="block text-[11px] tracking-[0.19em] text-[#C6A15B] uppercase">{t("ageNow", { age: age! })}</span>
-            {now.n} · {arcanum(now.n).name[lang]} — {t(`energy.${now.n}.light`)}
+            {now.n} · <CardName t={arcanum(now.n).full[lang]} /> — {t(`energy.${now.n}.light`)}
           </p>
         )}
         <p className="mt-5 text-[11px] text-white/40">{t("stageHint")}</p>

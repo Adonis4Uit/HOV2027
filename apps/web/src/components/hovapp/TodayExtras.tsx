@@ -34,7 +34,7 @@ export function TodayExtras({ sky, question }: { sky: TodaySky; question?: Today
       {on.voice && <VoiceReading sky={sky} myVenus={myVenus} />}
       {on.alert && <VenusChange sky={sky} />}
       {on.shop && <LunarToday sky={sky} />}
-      {on.perfume && <VenusPerfume sign={myVenus ?? sky.venus.sign} dark />}
+      {on.perfume && <VenusPerfume sign={myVenus ?? sky.venus.sign} whose={myVenus ? "mine" : "now"} dark />}
     </div>
   );
 }

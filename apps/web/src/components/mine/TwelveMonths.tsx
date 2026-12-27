@@ -1,6 +1,7 @@
 "use client";
 // Idea 30 of N48 (switch «twelveMonths»): the energy of the next twelve months from the Destiny Matrix (arcanum of the year + number of the month) with one
 // advice each, and the personal month of numerology. To the calendar of the phone (.ics) or in a PDF. On /matrix and in the app (/hovapp/months).
+import { CardName } from "@/components/matrix/CardName";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { BornForm, H2, lineOf, useBorn } from "@/components/cycles/kit";
@@ -45,14 +46,14 @@ export function TwelveMonths({ app, page }: { app?: boolean; /** On its own page
         {!cur || b.edit ? <BornForm b={b} button={t("go")} dateOnly /> : null}
         {cur && <div className="mt-9 grid items-center gap-7 border-t border-white/12 pt-9 sm:grid-cols-[minmax(130px,220px)_minmax(0,1fr)] sm:gap-10">
           <div className="w-[46%] sm:w-full"><MiniCard c={{ n: cur.card }} sizes="220px" /></div>
-          <div className="min-w-0"><p className="text-[16.5px] text-white/75">{t("now")}: {mon(cur)}</p><p className="mt-2 font-display text-[clamp(2rem,5.6vw,3.2rem)] leading-[1]">{name({ n: cur.card })}</p><p className="mt-4 max-w-xl text-[17.5px] leading-relaxed text-white/85">{light(cur)}</p><p className="mt-4 max-w-xl font-display text-[1.6rem] leading-snug text-[#E8CB8F]">{advice(cur)}</p>{two(cur).length > 0 && <dl className="mt-5 grid max-w-2xl gap-x-9 gap-y-4 border-t border-white/12 pt-5 sm:grid-cols-2">{two(cur).map((r) => <div key={r.k}><dt className="text-[15.5px] text-white/70">{t(r.k)}</dt><dd className="mt-1 text-[17px] leading-relaxed">{r.s}</dd></div>)}</dl>}<p className="mt-4 text-[16px] text-white/75">{pm(cur)}</p>
+          <div className="min-w-0"><p className="text-[16.5px] text-white/75">{t("now")}: {mon(cur)}</p><p className="mt-2 font-display text-[clamp(2rem,5.6vw,3.2rem)] leading-[1]"><CardName t={name({ n: cur.card })} /></p><p className="mt-4 max-w-xl text-[17.5px] leading-relaxed text-white/85">{light(cur)}</p><p className="mt-4 max-w-xl font-display text-[1.6rem] leading-snug text-[#E8CB8F]">{advice(cur)}</p>{two(cur).length > 0 && <dl className="mt-5 grid max-w-2xl gap-x-9 gap-y-4 border-t border-white/12 pt-5 sm:grid-cols-2">{two(cur).map((r) => <div key={r.k}><dt className="text-[15.5px] text-white/70">{t(r.k)}</dt><dd className="mt-1 text-[17px] leading-relaxed">{r.s}</dd></div>)}</dl>}<p className="mt-4 text-[16px] text-white/75">{pm(cur)}</p>
             {!b.edit && <button type="button" onClick={() => b.setEdit(true)} className="mt-4 inline-flex min-h-12 items-center text-[16px] text-[#E8CB8F] underline underline-offset-[6px]">{tb("change")}</button>}</div>
         </div>}
       </div>
       {list && <>
         <h3 className={cn(H2, "mt-14 md:mt-20")}>{t("next")}</h3>
         <ol className="mt-7 grid gap-x-14 md:grid-cols-2">
-          {list.slice(1).map((x) => <li key={`${x.y}-${x.m}`} className={cn("grid grid-cols-[72px_minmax(0,1fr)] gap-5 border-t py-6 sm:grid-cols-[92px_minmax(0,1fr)]", line)}><MiniCard c={{ n: x.card }} alt={false} sizes="92px" className="self-start" /><div className="min-w-0"><p className="text-[15.5px] opacity-75 first-letter:uppercase">{mon(x)}</p><p className="mt-0.5 font-display text-[1.55rem] leading-tight">{name({ n: x.card })}</p><p className="mt-2 text-[16.5px] leading-relaxed">{advice(x)}</p>{two(x).map((r) => <p key={r.k} className="mt-1.5 text-[16px] leading-relaxed"><span className="opacity-70">{t(r.k)}</span> {r.s}</p>)}<p className="mt-1.5 text-[15px] opacity-70">{pm(x)}</p></div></li>)}
+          {list.slice(1).map((x) => <li key={`${x.y}-${x.m}`} className={cn("grid grid-cols-[72px_minmax(0,1fr)] gap-5 border-t py-6 sm:grid-cols-[92px_minmax(0,1fr)]", line)}><MiniCard c={{ n: x.card }} alt={false} sizes="92px" className="self-start" /><div className="min-w-0"><p className="text-[15.5px] opacity-75 first-letter:uppercase">{mon(x)}</p><p className="mt-0.5 font-display text-[1.55rem] leading-tight"><CardName t={name({ n: x.card })} /></p><p className="mt-2 text-[16.5px] leading-relaxed">{advice(x)}</p>{two(x).map((r) => <p key={r.k} className="mt-1.5 text-[16px] leading-relaxed"><span className="opacity-70">{t(r.k)}</span> {r.s}</p>)}<p className="mt-1.5 text-[15px] opacity-70">{pm(x)}</p></div></li>)}
         </ol>
         <div className="mt-8 flex flex-wrap gap-3"><button type="button" onClick={ics} className={cn(act, line)}><Icon name="star" className="h-4 w-4 text-gold" />{t("ics")}</button><button type="button" onClick={() => void pdf()} className={cn(act, line)}><Icon name="upload" className="h-4 w-4 rotate-180 text-gold" />{t("pdf")}</button></div>
         <p className="mt-5 max-w-2xl text-[15px] leading-relaxed opacity-70">{t("how")}</p>

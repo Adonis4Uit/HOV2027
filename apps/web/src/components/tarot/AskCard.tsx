@@ -41,7 +41,7 @@ export function AskCard({ talk }: { talk: CardTalk }) {
           <button type="button" onClick={draw} className="mt-5 min-h-12 w-full rounded-full bg-[#C9A46A] px-6 text-[15px] text-[#1A0A14] hover:bg-[#d8b67e]">{n ? t("again") : t("draw")}</button>
         </div>
         <div className={cn("flex min-w-0 flex-col", !a && "md:justify-center md:pb-16")}>
-          <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] leading-[0.98]">{a ? a.name[lang] : t("title")}</h2>
+          <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] leading-[0.98]">{a ? a.full[lang] : t("title")}</h2>
           {!a && <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-white/80">{t("lead")}</p>}
           {a && <>
             <div aria-live="polite" className="mt-5 space-y-5">{log.map((x) => <div key={x.id} className="hov-two-in"><p className="text-[15px] text-[#E3C287]">{x.q}</p><p className="mt-1.5 max-w-xl text-[17px] leading-relaxed"><span className="text-white/65">{t(`openers.${x.k}`)}</span> {say(x.k)}</p></div>)}</div>

@@ -4,6 +4,7 @@
  * energy page, its root number 1–9 / 11 / 22, the digits it is made of, the angel text when it is a known sequence,
  * and the Matrix of the date when it is a date. Texts: messages › NumberSearch, Angel; energies from Admin › Oracle.
  */
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -72,12 +73,12 @@ export function NumberSearch({ energies, start = "" }: { energies: Record<number
           <div className="grid grid-cols-[110px_1fr] items-center gap-5 md:block">
             <Link href={`/matrix/energy/${r.arc}`} className="group block w-full md:max-w-[220px]">
               <div className="relative aspect-[2/3] overflow-hidden rounded-lg shadow-[0_24px_50px_-26px_rgba(0,0,0,.6)] transition group-hover:-translate-y-1">
-                <CardImage src={arcanum(r.arc).image} alt={arcanum(r.arc).name[l]} sizes="220px" />
+                <CardImage src={arcanum(r.arc).image} alt={arcanum(r.arc).full[l]} sizes="220px" />
               </div>
             </Link>
             <div className="min-w-0 md:mt-3 md:text-center">
               <p className="text-[11px] tracking-[0.18em] text-gold uppercase">{t("cardOf", { n: shown })}</p>
-              <p className="mt-1 font-display text-2xl leading-tight md:text-xl">{arcanum(r.arc).name[l]}</p>
+              <p className="mt-1 font-display text-2xl leading-tight md:text-xl"><CardName t={arcanum(r.arc).full[l]} /></p>
               <p className="mt-1 text-[11px] tracking-[0.18em] text-muted uppercase">{t("energy")} {r.arc}</p>
               <p className="mt-2 text-xs leading-relaxed text-muted">{t("cardWhy")}</p>
               <Link href="/matrix" className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-[11px] tracking-[0.14em] uppercase underline-offset-4 hover:text-gold hover:underline">{t("yourCard")} <Icon name="arrow" className="h-3.5 w-3.5" /></Link>

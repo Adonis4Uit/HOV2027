@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import type { Sign } from "@hov/astro/zodiac";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -39,9 +40,9 @@ export function WidgetView({ at, ...made }: Now & { at?: string }) {
         <section>
           <h1 className="font-display text-[2rem] leading-tight">{t("cardT")}</h1>
           <div className="mt-4 grid grid-cols-[132px_1fr] items-center gap-5 sm:grid-cols-[170px_1fr]">
-            <div className="relative aspect-[2/3] overflow-hidden rounded-[12px] border border-[color:var(--app-gold)]/50 bg-white/[0.04]">{a && <CardImage src={a.image} alt={a.title[lang]} sizes="170px" />}</div>
+            <div className="relative aspect-[2/3] overflow-hidden rounded-[12px] border border-[color:var(--app-gold)]/50 bg-white/[0.04]">{a && <CardImage src={a.image} alt={a.full[lang]} sizes="170px" />}</div>
             <div className="min-w-0">
-              {a && <><h2 className="font-display text-[1.7rem] leading-tight text-[color:var(--app-glow)]">{a.title[lang]}</h2><p className="mt-2 text-[16px] leading-relaxed text-[color:var(--app-ink)]/80">{a.style[lang]}</p></>}
+              {a && <><h2 className="font-display text-[1.7rem] leading-tight text-[color:var(--app-glow)]"><CardName t={a.full[lang]} /></h2><p className="mt-2 text-[16px] leading-relaxed text-[color:var(--app-ink)]/80">{a.style[lang]}</p></>}
             </div>
           </div>
         </section>

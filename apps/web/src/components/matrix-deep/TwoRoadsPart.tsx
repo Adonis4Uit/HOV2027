@@ -1,5 +1,6 @@
 "use client";
 // F34 (switch «matrixTwoRoads»): two choices put side by side; each part of the Matrix says which one it is for. No AI, nothing leaves the browser.
+import { CardName } from "@/components/matrix/CardName";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { GOLD_BTN, H2, lineOf } from "@/components/mine/kit";
@@ -34,7 +35,7 @@ export function TwoRoadsPart({ x, m, app }: PartProps) {
         <h3 className="max-w-3xl font-display text-[clamp(1.8rem,4.6vw,2.9rem)] leading-[1.08] text-balance [overflow-wrap:anywhere]">{res.win ? t("win", { name: name((res.win - 1) as 0 | 1) }) : t("even")}</h3>
         <div className="mt-7 flex h-2.5 overflow-hidden rounded-full bg-white/12" aria-hidden><span style={{ width: `${(res.a / (res.a + res.b || 1)) * 100}%`, background: tone[0] }} /><span className="ml-auto" style={{ width: `${(res.b / (res.a + res.b || 1)) * 100}%`, background: tone[1] }} /></div>
         <div className="mt-9 grid gap-x-12 gap-y-10 md:grid-cols-2">{([1, 2] as const).map((s) => <section key={s} className="min-w-0"><h4 className="font-display text-[1.6rem] leading-tight [overflow-wrap:anywhere]" style={{ color: tone[s - 1] }}>{name((s - 1) as 0 | 1)}</h4>
-          {of(s).length ? <ul className="mt-4">{of(s).map((v) => <li key={v.k} className="grid grid-cols-[58px_minmax(0,1fr)] gap-4 border-t border-white/14 py-4"><DoorCard n={v.n} app={app} sizes="70px" /><div className="min-w-0"><p className="text-[15.5px] text-white/70">{role(ROLE[v.k])}</p><p className="font-display text-[1.25rem] leading-tight">{arc.name(v.n)}</p><p className="mt-1.5 text-[16.5px] leading-snug">{why(v)}</p></div></li>)}</ul> : <p className="mt-3 text-[16.5px] text-white/70">{t("none")}</p>}</section>)}</div>
+          {of(s).length ? <ul className="mt-4">{of(s).map((v) => <li key={v.k} className="grid grid-cols-[58px_minmax(0,1fr)] gap-4 border-t border-white/14 py-4"><DoorCard n={v.n} app={app} sizes="70px" /><div className="min-w-0"><p className="text-[15.5px] text-white/70">{role(ROLE[v.k])}</p><p className="font-display text-[1.25rem] leading-tight"><CardName t={arc.name(v.n)} /></p><p className="mt-1.5 text-[16.5px] leading-snug">{why(v)}</p></div></li>)}</ul> : <p className="mt-3 text-[16.5px] text-white/70">{t("none")}</p>}</section>)}</div>
         {of(0).length > 0 && <p className="mt-6 border-t border-white/14 pt-6 text-[16.5px] leading-relaxed text-white/80">{t("silent", { list: fmt.list(of(0).map((v) => role(ROLE[v.k])), { type: "conjunction" }) })}</p>}
         {heard && <p className="mt-6 border-t border-white/14 pt-6 font-display text-[clamp(1.3rem,3vw,1.7rem)] leading-snug">{t("mind", { point: role(ROLE[heard.k]), wants: x.arc[heard.n]!.wa!.replace(/[.]$/, "") })}</p>}
       </div>}

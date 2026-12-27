@@ -4,6 +4,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PlayMark } from "@/components/ui/PlayMark";
+import { type Pace, PaceButtons, RATE } from "@/components/ui/Player";
 import { cn } from "@/lib/cn";
 
 const D = Math.PI / 180;
@@ -30,7 +31,7 @@ export function RetroLoop() {
   const tb = useTranslations("Astrology.bodies");
   const [k, setK] = useState<Key>("Mercury");
   const [n, setN] = useState(N / 2);
-  const [play, setPlay] = useState(false);
+  const [play, setPlay] = useState(false), [pace, setPace] = useState<Pace>(1);
   const box = useRef<HTMLDivElement>(null);
   const pos = useRef(N / 2);
   pos.current = n;
@@ -50,13 +51,13 @@ export function RetroLoop() {
     let raf = 0, last = 0;
     const go = (now: number) => {
       const dt = last ? Math.min(60, now - last) : 16; last = now;
-      const v = Math.min(N, pos.current + dt / 42);
+      const v = Math.min(N, pos.current + (dt / 42) * RATE[pace]);
       pos.current = v; setN(v);
       if (v < N) raf = requestAnimationFrame(go); else setPlay(false);
     };
     raf = requestAnimationFrame(go);
     return () => cancelAnimationFrame(raf);
-  }, [play, k]);
+  }, [play, k, pace]);
   // It starts by itself the first time it is seen.
   useEffect(() => {
     const el = box.current;
@@ -108,6 +109,7 @@ export function RetroLoop() {
         <button type="button" aria-label={play ? t("stop") : t("play")} onClick={() => { if (!play && n >= N) { pos.current = 0; setN(0); } setPlay((v) => !v); }} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 hover:border-[#C9A46A]"><PlayMark on={play} /></button>
         <input type="range" min={0} max={N} value={i} aria-label={t("slider")} onChange={(e) => { setPlay(false); setN(Number(e.target.value)); }} className="h-9 min-w-0 flex-1 accent-[#C6A15B]" />
       </div>
+      <PaceButtons pace={pace} setPace={setPace} className="mt-2" />
       <p className={cn("mt-2 min-h-12 text-[15px] leading-relaxed", retro ? "text-[#F0A9C0]" : "text-[#E3C27E]")}>{retro ? (k === "Mars" ? t("backOuter") : t("backInner", { planet: tb(k) })) : t("forward", { planet: tb(k) })}</p>
       <p className="text-[12px] text-[#EDE6DA]/50">{t("note")}</p>
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import { PhotoButtons } from "@/components/ui/PhotoButtons";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -231,7 +232,7 @@ export function MoodBoards() {
           {add === "card" && (
             <ul className={cn(tile, "grid grid-cols-4 gap-2 p-3")}>
               {arcana.map((a) => (
-                <li key={a.n}><button type="button" onClick={() => void addItem("card", String(a.n))} className="block w-full text-center"><img src={imgSrc(a.image)} alt="" className="aspect-[2/3] w-full rounded-lg object-cover" /><span className="mt-1 block truncate text-[11px]">{a.name[lang]}</span></button></li>
+                <li key={a.n}><button type="button" onClick={() => void addItem("card", String(a.n))} className="block w-full text-center"><img src={imgSrc(a.image)} alt="" className="aspect-[2/3] w-full rounded-lg object-cover" /><span className="mt-1 block truncate text-[11px]"><CardName t={a.full[lang]} /></span></button></li>
               ))}
             </ul>
           )}
@@ -255,7 +256,7 @@ export function MoodBoards() {
                 return (
                   <li key={it.id} className={cn(tile, "break-inside-avoid overflow-hidden")}>
                     {it.kind === "piece" && p && <SiteLink keep href={`/shop/${p.slug}`} className="block"><img src={pImg(p)} alt="" className="aspect-[4/5] w-full object-cover" /><span className="block p-2 text-[11px] leading-snug">{nameOf(p)}</span></SiteLink>}
-                    {it.kind === "card" && a && <div><img src={imgSrc(a.image)} alt="" className="aspect-[2/3] w-full object-cover" /><span className="block p-2 text-center text-[11px]">{a.numeral} · {a.name[lang]}</span></div>}
+                    {it.kind === "card" && a && <div><img src={imgSrc(a.image)} alt="" className="aspect-[2/3] w-full object-cover" /><span className="block p-2 text-center text-[11px]">{a.numeral} · <CardName t={a.full[lang]} /></span></div>}
                     {it.kind === "image" && <img src={it.ref} alt="" className="w-full object-cover" />}
                     {it.kind === "color" && <div className="flex aspect-square items-end p-3" style={{ background: it.ref }}><span className="rounded-full bg-black/40 px-2 py-0.5 text-[11px] text-white">{it.note || it.ref}</span></div>}
                     {(it.kind === "quote" || it.kind === "note") && <p className="p-4 font-display text-lg leading-snug italic">“{it.ref}”</p>}

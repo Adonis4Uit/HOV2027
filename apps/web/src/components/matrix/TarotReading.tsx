@@ -1,4 +1,5 @@
 "use client";
+import { CardName } from "@/components/matrix/CardName";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -28,14 +29,14 @@ function shuffled(n: number) {
 
 function Flip({ a, back, flipped, lang, onOpen, delay = 0, ratio = 2 / 3, classic = false }: { a: Arcanum | null; back?: string | null; flipped: boolean; lang: "en" | "pl" | "it"; onOpen?: () => void; delay?: number; ratio?: number; classic?: boolean }) {
   return (
-    <button type="button" onClick={onOpen} disabled={!flipped} style={{ aspectRatio: ratio }} className="group relative w-full [perspective:1200px]" aria-label={a && flipped ? a.title[lang] : undefined}>
+    <button type="button" onClick={onOpen} disabled={!flipped} style={{ aspectRatio: ratio }} className="group relative w-full [perspective:1200px]" aria-label={a && flipped ? a.full[lang] : undefined}>
       <span
         className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(.2,.8,.2,1)] [transform-style:preserve-3d]"
         style={{ transform: flipped ? "rotateY(180deg)" : "none", transitionDelay: `${delay}ms` }}
       >
         <span className="absolute inset-0 [backface-visibility:hidden]"><CardBack src={back} /></span>
         <span className="absolute inset-0 overflow-hidden rounded-[9px] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.7)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          {a && <CardImage src={a.image} alt={a.title[lang]} sizes="(min-width: 768px) 260px, 40vw" fit={classic ? "contain" : "cover"} className={classic ? "bg-[#F3EEE6]" : undefined} />}
+          {a && <CardImage src={a.image} alt={a.full[lang]} sizes="(min-width: 768px) 260px, 40vw" fit={classic ? "contain" : "cover"} className={classic ? "bg-[#F3EEE6]" : undefined} />}
           <span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 group-hover:opacity-100 [background:linear-gradient(115deg,transparent_35%,rgba(255,236,190,0.45)_50%,transparent_65%)]" />
         </span>
       </span>
@@ -218,8 +219,8 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen?: (a: Arca
                     <p className="mt-3 text-[11px] tracking-[0.19em] text-[#C6A15B] uppercase">{positions[i]}</p>
                     {a && revealed > i && (
                       <>
-                        <p className="mt-1 animate-[hov-fade_0.8s_both] font-display text-lg leading-tight">{a.title[lang]}</p>
-                        <p className="mt-0.5 animate-[hov-fade_0.8s_both] font-mono text-[11px] tracking-[0.16em] text-white/50 uppercase">{a.mark ?? a.numeral}{a.title[lang] !== a.name[lang] ? ` · ${a.name[lang]}` : ""}</p>
+                        <p className="mt-1 animate-[hov-fade_0.8s_both] font-display text-lg leading-tight"><CardName t={a.full[lang]} /></p>
+                        <p className="mt-0.5 animate-[hov-fade_0.8s_both] font-mono text-[11px] tracking-[0.16em] text-white/50 uppercase">{a.mark ?? a.numeral}</p>
                       </>
                     )}
                   </div>
@@ -235,7 +236,7 @@ export function TarotReading({ onOpen, signs, gate, after }: { onOpen?: (a: Arca
             <div className="space-y-8">
               {cards.map((a, i) => (
                 <div key={a.n} className="grid gap-4 md:grid-cols-[180px_1fr]">
-                  <p className="text-[11px] tracking-[0.22em] text-[#C6A15B] uppercase">{positions[i]} · {a.mark ?? a.numeral}<span className="mt-1 block tracking-[0.12em] text-white/60 normal-case">{a.title[lang]}</span></p>
+                  <p className="text-[11px] tracking-[0.22em] text-[#C6A15B] uppercase">{positions[i]} · {a.mark ?? a.numeral}<span className="mt-1 block tracking-[0.12em] text-white/60 normal-case"><CardName t={a.full[lang]} /></span></p>
                   <div>
                     <p className="font-display text-2xl leading-snug">{a.style[lang]}</p>
                     <p className="mt-2 text-sm text-white/55"><span className="text-[11px] tracking-[0.16em] uppercase">{t("shadow")}</span> · {a.shadow[lang]}</p>

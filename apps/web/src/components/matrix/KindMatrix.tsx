@@ -1,5 +1,6 @@
 "use client";
 // Ideas 39 and 40 (22/12): the matrix of a child (words for the parents) and of a business or a brand. Three points are enough here.
+import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { DeckFace } from "@/components/matrix/DeckBits";
@@ -37,7 +38,7 @@ export function KindMatrix({ app }: { app?: boolean }) {
           {three.map(([k, n, set], i) => (
             <li key={k} style={{ animationDelay: `${i * 110}ms` }} className="flex animate-[hov-fade-in_.6s_both] gap-4 rounded-[20px] border border-hairline p-4 md:p-5">
               <span className="relative block aspect-[2/3] w-[92px] shrink-0 self-start overflow-hidden rounded-lg ring-1 ring-gold/50"><DeckFace n={n} sizes="92px" /></span>
-              <div className="min-w-0"><p className="text-[13px] text-gold">{t(`${kind}.${k}`)}</p><p className="mt-1 font-display text-xl leading-tight">{arcanum(n).title[lang]}</p><p className="mt-2 text-[15px] leading-relaxed">{t(`${set}.${n}` as "gift.1")}</p></div>
+              <div className="min-w-0"><p className="text-[13px] text-gold">{t(`${kind}.${k}`)}</p><p className="mt-1 font-display text-xl leading-tight"><CardName t={arcanum(n).full[lang]} /></p><p className="mt-2 text-[15px] leading-relaxed">{t(`${set}.${n}` as "gift.1")}</p></div>
             </li>
           ))}
         </ol>

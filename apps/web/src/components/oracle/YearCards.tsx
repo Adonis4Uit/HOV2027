@@ -1,5 +1,6 @@
 "use client";
 // C25 (switch «yearCards»): twelve cards drawn at the turn of the year. They lie face down; each month its own can be turned, and gets one line of notes.
+import { CardName } from "@/components/matrix/CardName";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -50,7 +51,7 @@ export function YearCards({ app }: { app?: boolean }) {
           <div className="min-w-0" aria-live="polite">
             <h2 className={H2}>{t("now", { month: month(sel) })}</h2>
             {!up ? <button type="button" onClick={() => void flip()} className={cn(GOLD_BTN, "mt-7")}>{t("turnNow")}</button> : <div className="animate-[hov-fade-in_.6s_.2s_both]">
-              <p className="mt-3 text-[17px] text-gold">{name({ n })}</p>
+              <p className="mt-3 text-[17px] text-gold"><CardName t={name({ n })} /></p>
               <p className="mt-5 font-display text-[clamp(1.6rem,4.4vw,2.4rem)] leading-[1.14] text-balance">{t(`c.${n}` as "c.1")}</p>
               <dl className="mt-7 grid gap-x-10 gap-y-5 text-[17px] leading-relaxed lg:grid-cols-2"><div><dt className="text-[15.5px] text-gold">{t("wear")}</dt><dd>{a.style[lang]}</dd></div><div><dt className="text-[15.5px] text-gold">{t("trap")}</dt><dd>{a.shadow[lang]}</dd></div></dl>
               {again.length > 1 && <p className={cn("mt-6 border-t pt-5 text-[17px] leading-relaxed", line)}>{t("twice", { months: f.list(again.map((m) => month(m)), { type: "conjunction" }) })}</p>}
