@@ -2,6 +2,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { useFeature } from "@/components/ui/SiteUi";
 import { cn } from "@/lib/cn";
 import { deckRatio, isClassic } from "@/lib/decks";
 import { pickLang } from "@/lib/tarot";
@@ -17,6 +18,7 @@ export function DeckChooser({ className }: { className?: string }) {
   const t = useTranslations("Tarot");
   const { decks, deck, setDeck, old } = useOracle();
   const lang = pickLang(useLocale());
+  const page = useFeature("deckPage");
   const [done, setDone] = useState(false);
   useEffect(() => { if (!done) return; const id = setTimeout(() => setDone(false), 3200); return () => clearTimeout(id); }, [done, deck?.slug]);
   if (decks.length < 2) return null;
@@ -41,6 +43,7 @@ export function DeckChooser({ className }: { className?: string }) {
           })}
         </div>
         <p role="status" className={cn("mt-4 text-sm text-gold transition-opacity duration-500", done ? "opacity-100" : "opacity-0")}>{deck ? t(old ? "pickDone" : "doneHere", { deck: nameOf(deck) ?? "" }) : ""}</p>
+        {page && <Link href="/tarot/decks" className="mt-1 inline-flex min-h-11 items-center text-[16px] text-ink underline decoration-gold underline-offset-4">{t("seeDecks")}</Link>}
       </div>
     </section>
   );

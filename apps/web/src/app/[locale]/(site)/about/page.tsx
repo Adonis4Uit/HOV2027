@@ -45,7 +45,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <header className="relative overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]">
         <CosmicBackdrop wheel="left" />
         <HeroBackSlot />
-        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-10 hov-x pt-10 pb-20 md:pt-16 md:pb-28">
+        <div className="relative mx-auto grid max-w-[1440px] grid-cols-12 items-center gap-x-6 gap-y-10 hov-x pt-10 lg:gap-x-10 pb-20 md:pt-16 md:pb-28">
           <div className="col-span-12 lg:col-span-6">
             <p className="hov-rise text-[11px] tracking-[0.32em] text-[#C9A46A] uppercase">{t("kicker")}</p>
             <h1 className="mt-6 font-display hov-h1-cover">

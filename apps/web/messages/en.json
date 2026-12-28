@@ -1633,10 +1633,11 @@
     "pickNote": "The deck you choose changes the cards on this page and on the whole House of Venus site. We remember it on this device.",
     "pickDone": "The cards of the whole site now come from «{deck}».",
     "pickHere": "Your choice also changes the cards across the site.",
-    "noteHere": "The deck you choose changes the cards of this page, the list of the 22 Major Arcana and the page of each card. The Minor Arcana stay in the House of Venus deck.",
+    "noteHere": "The deck you choose changes the cards of this page, the lists of the 22 Major and the 56 Minor Arcana and the page of each card.",
     "doneHere": "The cards of this page now come from «{deck}».",
     "readHere": "Your choice counts for this reading only.",
-    "everywhere": "A deck for the whole site: in your account settings"
+    "everywhere": "A deck for the whole site: in your account settings",
+    "seeDecks": "See every deck and its cards"
   },
   "Numerology": {
     "metaTitle": "Numerology of Venus",
@@ -13279,7 +13280,8 @@
     "back": "Back to the House of Venus cards",
     "done": "From now on you see the cards of «{deck}».",
     "fail": "The deck works on this device but was not saved in your account. Try again in a moment.",
-    "one": "Only one deck is available now: House of Venus."
+    "one": "Only one deck is available now: House of Venus.",
+    "seeDecks": "See every deck and its cards"
   },
   "VenusPage": {
     "nav": {

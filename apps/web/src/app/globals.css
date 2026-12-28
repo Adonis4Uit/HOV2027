@@ -1387,3 +1387,14 @@ html[data-knows] [data-sign-wait] > * { visibility: hidden; }
 .hov-fan { transform: translateX(-50%) translateX(calc(var(--k) * 30%)) translateY(calc(var(--k) * var(--k) * 2.4%)) rotate(calc(var(--k) * 6deg)); transform-origin: 50% 120%; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
 .group:hover .hov-fan, .group:focus-visible .hov-fan { transform: translateX(-50%) translateX(calc(var(--k) * 50%)) translateY(calc(var(--k) * var(--k) * 2.8% - 5%)) rotate(calc(var(--k) * 9deg)); }
 @media (prefers-reduced-motion: reduce) { .hov-fan { transition: none; } }
+
+/* N98: the picture of the tool behind the title of its page, in the HOV APP (components/hovapp/AppBackdrop.tsx). */
+.hov-app-back { opacity: .62; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 30%, transparent 96%); mask-image: linear-gradient(to bottom, #000 0, #000 30%, transparent 96%); animation: hov-app-back 1.1s ease-out; }
+.hov-app-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(6 5 12 / .18), rgb(6 5 12 / .18)), radial-gradient(95% 58% at 50% 46%, rgb(6 5 12 / .46), transparent); }
+.hov-app-back:has(~ main .hov-open-pic) { display: none; }
+@media (min-width: 1024px) {
+  .hov-app-back { opacity: .8; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 34%, transparent 96%), linear-gradient(to left, #000 36%, transparent 96%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 0, #000 34%, transparent 96%), linear-gradient(to left, #000 36%, transparent 96%); mask-composite: intersect; }
+  .hov-app-back::after { background: rgb(6 5 12 / .3); }
+}
+@keyframes hov-app-back { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hov-app-back { animation: none; } }

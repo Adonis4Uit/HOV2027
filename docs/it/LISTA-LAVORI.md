@@ -1,7 +1,7 @@
 # House of Venus — lista dei lavori
 
 > Aggiornata durante e alla fine di ogni sessione (regole 15 e 17 di CLAUDE.md). Le idee stanno in `docs/it/IDEE.md`, il messaggio per
-> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 27/12/2026, sera, sessione 41.
+> riprendere in `docs/it/RIPRESA.md`. Ultimo aggiornamento: 28/12/2026, primo pomeriggio, sessione 41.
 
 
 
@@ -14,6 +14,10 @@
 - [x] Mazzi nuovi da 78 carte: Liberty, Porcellana, Servizio fotografico · pagina «I mazzi» nel sito e nell'HOV APP · confronto tra mazzi con tutte e 78
 - [x] 120 foto nuove, una per ogni strumento (riquadri del sito e dell'HOV APP) e 12 pagine che non avevano la foto di apertura
 - [x] 11 copertine nuove per le pagine che usavano la foto di un'altra pagina · foto di apertura per parole, dieci case di moda, percorsi, lettere e macchie
+- [x] HOV APP: dietro il titolo di ogni strumento la foto tenue del suo riquadro (opzione «Foto dietro il titolo»)
+- [x] Giro del sito sul telefono (36 pagine): «Chi siamo» aveva il testo tagliato a destra; nomi dei segni tagliati in «Dodici Veneri»; copertine nuove centrate sul soggetto; scritta sopra il disegno nella carta di Giove
+- [x] Salotto: la stanza «La maison» ora si chiama «Novità di House of Venus» (regola 21)
+- [x] Mazzi antichi (Rider–Waite–Smith, Marsiglia, Sola-Busca) sempre interi, mai tagliati · link «Guarda tutti i mazzi» dove si sceglie il mazzo
 - [ ] Altre immagini utili (icone, amministrazione, HOV APP): da proporre guardando le pagine
 - [ ] Lavori rimasti (N93, N96, mai iniziati), tranne ❔ e in pausa
 - [x] Lunedì 28/12: hov-monday e hov-links sono partiti da soli e hanno finito bene

@@ -4,6 +4,7 @@ import { Unclear } from "@/components/ui/Unclear";
 import { PageNote } from "@/components/mine/PageNote";
 import { MyFace } from "@/components/ui/Face";
 import { useLocale, useTranslations } from "next-intl";
+import { AppBackdrop } from "./AppBackdrop";
 import { AppInstall } from "./AppInstall";
 import { Suspense, type CSSProperties } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -133,6 +134,7 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       <TapMark kind={brand.fx.tap} />
       <AppSystem />
       <Suspense fallback={null}><PromoRunner /></Suspense>
+      <AppBackdrop />
 
       <main key={path} data-enter={brand.fx.enter} data-scrollfx={brand.fx.scroll} className={cn("hov-page mx-auto px-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]", path.startsWith("/hovapp/admin") ? "max-w-6xl" : "max-w-3xl", desk && (["/hovapp", "/hovapp/more"].includes(path) ? "lg:max-w-[1160px] lg:px-8" : "lg:max-w-[960px] lg:px-8"), desk && "lg:pb-20")}>
         <AreaGate>{children}<PageNote app /><Unclear app /></AreaGate>

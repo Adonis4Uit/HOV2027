@@ -121,7 +121,7 @@ export default async function GuideIndex({ params }: { params: Promise<{ locale:
                 <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 transition duration-500 group-hover:scale-110 group-hover:border-[#C9A46A]/60 group-hover:bg-[#C9A46A]/10">
                   <SignGlyph sign={s} large className="h-7 w-7 text-[#C9A46A]" />
                 </span>
-                <span className="max-w-full truncate font-mono text-[11px] tracking-[0.09em] uppercase">{signs[s]}</span>
+                <span className="max-w-full text-[13px] sm:text-[14px]">{signs[s]}</span>
               </Link>
             ))}
           </div>

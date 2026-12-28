@@ -5,6 +5,8 @@ import { CardImage } from "@/components/matrix/CardImage";
 import { useOracle } from "@/components/matrix/OracleProvider";
 import { CardBack } from "@/components/matrix/CardBack";
 import { deckRatio, isClassic, withDeck, type Deck } from "@/lib/decks";
+import { useFeature } from "@/components/ui/SiteUi";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { pickLang } from "@/lib/tarot";
 
@@ -15,6 +17,7 @@ const FACES = [3, 17];
 export function TarotDeckChoice({ app = false }: { app?: boolean }) {
   const t = useTranslations("DeckChoice"), lang = pickLang(useLocale());
   const { decks, siteDeck, setSiteDeck, plain } = useOracle();
+  const page = useFeature("deckPage");
   const [open, setOpen] = useState<string | null>(null), [said, setSaid] = useState<"" | "ok" | "no">("");
   if (decks.length < 2) return <p className="text-[15px] text-muted">{t("one")}</p>;
   const nameOf = (d: Deck) => d.name[lang] || d.name.en || d.slug, shown = open ?? siteDeck?.slug;
@@ -42,6 +45,7 @@ export function TarotDeckChoice({ app = false }: { app?: boolean }) {
       </div>
       <div className="mt-6 flex min-h-12 flex-wrap items-center gap-4">
         {siteDeck?.slug !== decks[0]?.slug && <button type="button" onClick={() => void pick(decks[0]!)} className={cn("min-h-11 rounded-full border px-5 text-[15px]", app ? "border-white/25" : "border-hairline hover:border-gold")}>{t("back")}</button>}
+        {page && <Link href={app ? "/hovapp/decks" : "/tarot/decks"} className="inline-flex min-h-11 items-center text-[16px] underline decoration-[#C9A46A] underline-offset-4">{t("seeDecks")}</Link>}
         <p role="status" className="text-[15px]">{said === "ok" && siteDeck ? t("done", { deck: nameOf(siteDeck) }) : said === "no" ? t("fail") : ""}</p>
       </div>
     </div>

@@ -18,6 +18,8 @@ const GEN = `${SITE_URL}/gen`;
 export const PAGE_HERO_KEYS = ["astrology", "matrix", "numerology", "tarot", "readings", "gifts", "scanner", "drops", "shop", "journal", "auth", "mirror", "social", "calculator", "account", "checkout", "newsletter", "venus", "warsaw"] as const;
 /** Pages that borrowed the cover of another page until 28/12/2026 (N98): now each has its own, /gen/hero/<key>.jpg. */
 export const COVER_KEYS = ["calculators", "energies", "matrixcouture", "numberscouture", "chart", "chartcouture", "tarotcouture", "numbers", "reports", "help", "zine"] as const;
+/** Where the subject of these covers stands (from the left): on a phone the picture is cut there. */
+export const COVER_FOCUS: Record<(typeof COVER_KEYS)[number], number> = { calculators: 84, energies: 78, matrixcouture: 80, numberscouture: 84, chart: 80, chartcouture: 84, tarotcouture: 80, numbers: 84, reports: 58, help: 54, zine: 36 };
 export const PLANET_KEYS = ["venus", "mars", "mercury", "sun", "moon", "jupiter", "saturn", "earth", "ascendant"] as const;
 export const NUMBER_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "11", "22", "33"] as const;
 export const MOON_KEYS = ["0", "1", "2", "3", "4", "5", "6", "7"] as const;

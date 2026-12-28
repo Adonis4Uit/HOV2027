@@ -1,11 +1,14 @@
 "use client";
 import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
-import { isReadyCard, localCard } from "@/lib/decks";
+import { CLASSIC_DECKS, isReadyCard, localCard } from "@/lib/decks";
 import { cn } from "@/lib/cn";
 import { placeholderFor } from "@/lib/tarot";
 
 const idOf = (s: StaticImageData | string) => (typeof s === "string" ? s : s.src);
+
+/** The old decks are narrower and print their own frame: always the whole card, on its paper, also where the place has the shape of our cards. */
+const whole = (id: string) => CLASSIC_DECKS.some((d) => id.includes(`/decks/${d}/`));
 
 /**
  * A tarot card face, with the small copy if the large one fails. When the deck changes the old picture must go at once:
@@ -39,7 +42,7 @@ export function CardImage({ src, alt, sizes, className, fit = "cover", priority 
         placeholder={swapped ? "empty" : placeholderFor(s)}
         onLoad={() => setLoaded(id)}
         onError={() => setFailed(src)}
-        className={cn(fit === "contain" ? "object-contain" : "object-cover", className, swapped && (loaded === id ? "hov-card-in" : "opacity-0"))}
+        className={cn(fit === "contain" || whole(id) ? "object-contain" : "object-cover", whole(id) && "bg-[#F3EEE6]", className, swapped && (loaded === id ? "hov-card-in" : "opacity-0"))}
       />
     </>
   );

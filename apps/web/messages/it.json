@@ -1633,10 +1633,11 @@
     "pickNote": "Il mazzo scelto cambia le carte in questa pagina e in tutto il sito House of Venus. Lo ricordiamo su questo dispositivo.",
     "pickDone": "Ora le carte di tutto il sito sono del mazzo «{deck}».",
     "pickHere": "La scelta cambia anche le carte in tutto il sito.",
-    "noteHere": "Il mazzo scelto cambia le carte di questa pagina, la lista dei 22 Arcani Maggiori e la pagina di ogni carta. Gli Arcani Minori restano con il mazzo House of Venus.",
+    "noteHere": "Il mazzo scelto cambia le carte di questa pagina, gli elenchi dei 22 Arcani Maggiori e dei 56 minori e la pagina di ogni carta.",
     "doneHere": "Ora le carte di questa pagina sono del mazzo «{deck}».",
     "readHere": "La scelta vale solo per questa lettura.",
-    "everywhere": "Un mazzo per tutto il sito: nelle impostazioni del tuo account"
+    "everywhere": "Un mazzo per tutto il sito: nelle impostazioni del tuo account",
+    "seeDecks": "Guarda tutti i mazzi e le loro carte"
   },
   "Numerology": {
     "metaTitle": "Numerologia di Venere",
@@ -13279,7 +13280,8 @@
     "back": "Torna alle carte House of Venus",
     "done": "Da adesso vedi le carte del mazzo «{deck}».",
     "fail": "Il mazzo è attivo su questo dispositivo, ma non è stato salvato nel tuo account. Riprova tra poco.",
-    "one": "Adesso è disponibile un solo mazzo: House of Venus."
+    "one": "Adesso è disponibile un solo mazzo: House of Venus.",
+    "seeDecks": "Guarda tutti i mazzi e le loro carte"
   },
   "VenusPage": {
     "nav": {

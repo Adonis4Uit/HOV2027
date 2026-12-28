@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { pageVideoOf, type PageVideoPage } from "@/lib/page-videos";
 import { getSettings } from "@/lib/settings";
+import { COVER_FOCUS } from "@/lib/site-media";
 import { PageVideo } from "./PageVideo";
 import { HeroBack } from "./HeroBack";
 import { Tilt } from "./Tilt";
@@ -39,6 +40,7 @@ export async function PageHero({
   page?: PageVideoPage;
 }) {
   const center = align === "center";
+  const own = typeof image === "string" ? /\/hero\/([a-z]+)\.jpg$/.exec(image)?.[1] : undefined, spot = COVER_FOCUS[own as keyof typeof COVER_FOCUS] as number | undefined;
   const st = await getSettings();
   const video = page ? pageVideoOf(st.pageVideos, page, st.videoSet) : null;
   const back = st.features.heroBack !== false;
@@ -47,7 +49,7 @@ export async function PageHero({
     <header className={cn("relative isolate overflow-hidden bg-[#0C0B0D] text-[#EDE6DA]", className)}>
       {tilt && <Tilt />}
       <div aria-hidden className={cn("absolute inset-0 -z-10", tilt && "hov-px")}>
-        <Image src={image} alt="" fill preload sizes="100vw" quality={75} className="hov-kenburns object-cover opacity-75" style={{ objectPosition: focus }} />
+        <Image src={image} alt="" fill preload sizes="100vw" quality={75} className={cn("hov-kenburns object-cover opacity-75", spot !== undefined && "object-[var(--spot)_50%] md:object-center")} style={spot !== undefined ? ({ "--spot": `${spot}%` } as React.CSSProperties) : { objectPosition: focus }} />
         {video && <PageVideo src={video.src} focus={video.focus} opacity={video.opacity} />}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0C0B0D] via-[#0C0B0D]/55 to-[#0C0B0D]/25" />
         <div className={cn("absolute inset-0", center ? "bg-[radial-gradient(ellipse_at_center,rgba(12,11,13,.55),transparent_70%)]" : "bg-gradient-to-r from-[#0C0B0D]/85 via-[#0C0B0D]/35 to-transparent")} />

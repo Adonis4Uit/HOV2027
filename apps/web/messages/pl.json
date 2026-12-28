@@ -1633,10 +1633,11 @@
     "pickNote": "Wybrana talia zmienia karty na tej stronie i na całej stronie House of Venus. Zapamiętamy ją na tym urządzeniu.",
     "pickDone": "Karty całej strony są teraz z talii «{deck}».",
     "pickHere": "Wybór zmienia też karty w całej witrynie.",
-    "noteHere": "Wybrana talia zmienia karty na tej stronie, listę 22 Arkanów Wielkich i stronę każdej karty. Arkana Mniejsze zostają w talii House of Venus.",
+    "noteHere": "Wybrana talia zmienia karty na tej stronie, listy 22 Arkanów Wielkich i 56 Arkanów Małych oraz stronę każdej karty.",
     "doneHere": "Karty tej strony są teraz z talii «{deck}».",
     "readHere": "Wybór dotyczy tylko tego czytania.",
-    "everywhere": "Talia dla całej witryny: w ustawieniach konta"
+    "everywhere": "Talia dla całej witryny: w ustawieniach konta",
+    "seeDecks": "Zobacz wszystkie talie i ich karty"
   },
   "Numerology": {
     "metaTitle": "Numerologia Wenus",
@@ -13279,7 +13280,8 @@
     "back": "Wróć do kart House of Venus",
     "done": "Od teraz widzisz karty «{deck}».",
     "fail": "Talia działa na tym urządzeniu, ale nie zapisała się na koncie. Spróbuj ponownie za chwilę.",
-    "one": "Teraz dostępna jest jedna talia: House of Venus."
+    "one": "Teraz dostępna jest jedna talia: House of Venus.",
+    "seeDecks": "Zobacz wszystkie talie i ich karty"
   },
   "VenusPage": {
     "nav": {

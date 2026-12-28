@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "app-head-pics", date: "2026-12-28", area: "app", page: "/hovapp/saved", admin: "/admin/options#t-app", toggle: { set: "feature", key: "appHeadPics" },
+    title: l("Zdjęcie za tytułem w HOV APP", "A picture behind the title in the HOV APP", "Una foto dietro il titolo nell'HOV APP"),
+    what: l("Każde narzędzie aplikacji otwiera się z delikatnym zdjęciem swojego kafelka za tytułem.", "Every tool of the app opens with the soft picture of its tile behind the title.", "Ogni strumento dell'app si apre con la foto del suo riquadro, tenue, dietro il titolo."),
+    where: l("HOV APP › Więcej › dowolne narzędzie. W panelu: Opcje › HOV APP.", "HOV APP › More › any tool. In the dashboard: Options › HOV APP.", "HOV APP › Altro › qualsiasi strumento. In amministrazione: Opzioni › HOV APP.") },
   { id: "own-covers", date: "2026-12-28", area: "site", page: "/matrix/energy", admin: "/admin/media?v=img&g=pages",
     title: l("Własna okładka dla każdej strony", "Its own cover for every page", "Una copertina propria per ogni pagina"),
     what: l("Jedenaście stron pożyczało zdjęcie od innej strony. Teraz mają swoje: kalkulatory, 22 energie, liczby, raporty, karta urodzenia, strony Couture, pomoc i zine. Swoje zdjęcia dostały też „Dlaczego to słowo”, „Dziesięć domów”, ścieżki, listy i plamy.", "Eleven pages borrowed the picture of another page. Now they have their own: calculators, the 22 energies, numbers, reports, birth chart, the Couture pages, help and the zine. The words, the ten houses, the paths, the letters and the stains have a picture too.", "Undici pagine usavano la foto di un'altra. Ora hanno la loro: calcolatori, 22 energie, numeri, report, carta natale, pagine Couture, aiuto e zine. Anche parole, dieci case di moda, percorsi, lettere e macchie hanno una foto."),
