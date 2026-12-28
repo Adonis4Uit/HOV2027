@@ -1,5 +1,5 @@
 /**
- * «Explore»: the tiles that tie the house together. On every hub page (Venus, a Venus sign, Astrology, Numerology,
+ * «Explore»: the tiles that tie the site together. On every hub page (Venus, a Venus sign, Astrology, Numerology,
  * Matrix, Tarot, Horoscope, Planets) the visitor always sees where to go next: the group of the page first, then the
  * other groups. Pictures come from the site images (Admin › Images and video), so the owner can change them.
  * A section switched off in Admin › Sections disappears from here too; the whole block follows the switch «hubTiles».
@@ -50,26 +50,29 @@ export async function HubTiles({ hub, here, sign, className }: { hub: Hub; /** T
               {gi === 0 && <span className="rounded-full border border-gold/40 px-2 py-0.5 text-[11px] tracking-[0.11em] text-gold uppercase">{t("here")}</span>}
             </div>
             {/* The page's own group: a grid. The others: a sideways strip on phones, one row of six on computers. */}
-            <ul className={cn(gi === 0 ? "grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4" : "hov-bleed hov-x flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6")}>
+            {gi === 0 && list.length > 11 && <input type="checkbox" id={`hub-all-${hub}`} className="peer sr-only sm:hidden" />}
+            <ul className={cn(gi === 0 ? "peer-checked:[&>li]:block grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4" : "hov-bleed hov-x flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6")}>
               {(gi === 0 ? list : list.slice(0, 6)).map((x, i) => {
                 const big = gi === 0 && i === 0;
                 // On phones the last tile of the first grid fills the row when it would be alone.
                 const lone = gi === 0 && i === list.length - 1 && (list.length - 1) % 2 === 1;
                 return (
-                  <li key={x.k} className={cn(big && "col-span-2 row-span-2", lone && "col-span-2 md:col-span-1", gi > 0 && "w-[44%] shrink-0 snap-start sm:w-auto")}>
+                  <li key={x.k} className={cn(big && "col-span-2 row-span-2", lone && "col-span-2 md:col-span-1", gi === 0 && list.length > 11 && i > 8 && "max-sm:hidden", gi > 0 && "w-[44%] shrink-0 snap-start sm:w-auto")}>
                     <Link href={x.href} className="group relative flex h-full min-h-[150px] flex-col justify-end overflow-hidden rounded-2xl bg-ink text-white">
                       <Image src={x.img} alt="" fill sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 17vw, 50vw"} className="object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-95" />
-                      <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                       <span className={cn("relative p-4", big && "md:p-6")}>
-                        <span className={cn("block font-display leading-tight", big ? "text-2xl md:text-3xl" : "text-lg")}>{t(`t.${x.k}.n`, { sign: signName })}</span>
-                        <span className={cn("mt-1 block text-xs leading-snug text-white/75", !big && "line-clamp-2")}>{t(`t.${x.k}.d`, { sign: signName })}</span>
-                        <span className="mt-2 inline-block text-[11px] tracking-[0.18em] text-[#E3C27E] uppercase transition group-hover:translate-x-1">{t("go")} →</span>
+                        <span className={cn("block font-display leading-tight", big ? "text-2xl md:text-3xl" : "text-[1.2rem]")}>{t(`t.${x.k}.n`, { sign: signName })}</span>
+                        <span className={cn("mt-1 block text-[15px] leading-snug text-white/80", !big && "max-sm:hidden sm:line-clamp-2")}>{t(`t.${x.k}.d`, { sign: signName })}</span>
+                        <span className="mt-2 inline-block text-[11px] tracking-[0.18em] max-sm:hidden text-[#E3C27E] uppercase transition group-hover:translate-x-1">{t("go")} →</span>
                       </span>
                     </Link>
                   </li>
                 );
               })}
             </ul>
+            {/* Phones: nine tiles first, all of them with a tap. */}
+            {gi === 0 && list.length > 11 && <label htmlFor={`hub-all-${hub}`} className="mt-4 flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-hairline px-6 text-[16px] peer-checked:hidden peer-focus-visible:ring-2 peer-focus-visible:ring-gold sm:hidden">{t("all", { n: list.length })}</label>}
           </div>
         );
       })}

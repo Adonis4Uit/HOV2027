@@ -10339,7 +10339,8 @@
         "d": "La storia e le 78 carte di ogni mazzo."
       }
     },
-    "next": "Continua da qui"
+    "next": "Continua da qui",
+    "all": "Mostra tutti ({n})"
   },
   "VenusSystem": {
     "title": "Il sistema di Venere",

@@ -10339,7 +10339,8 @@
         "d": "The story and the 78 cards of every deck."
       }
     },
-    "next": "Go on from here"
+    "next": "Go on from here",
+    "all": "Show all ({n})"
   },
   "VenusSystem": {
     "title": "Venus's system",

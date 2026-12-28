@@ -18,6 +18,7 @@
 - [x] Giro del sito sul telefono (36 pagine): «Chi siamo» aveva il testo tagliato a destra; nomi dei segni tagliati in «Dodici Veneri»; copertine nuove centrate sul soggetto; scritta sopra il disegno nella carta di Giove
 - [x] Salotto: la stanza «La maison» ora si chiama «Novità di House of Venus» (regola 21)
 - [x] Mazzi antichi (Rider–Waite–Smith, Marsiglia, Sola-Busca) sempre interi, mai tagliati · link «Guarda tutti i mazzi» dove si sceglie il mazzo
+- [x] «Esplora House of Venus» sul telefono: nove riquadri e «Mostra tutti», foto più visibili
 - [ ] Altre immagini utili (icone, amministrazione, HOV APP): da proporre guardando le pagine
 - [ ] Lavori rimasti (N93, N96, mai iniziati), tranne ❔ e in pausa
 - [x] Lunedì 28/12: hov-monday e hov-links sono partiti da soli e hanno finito bene

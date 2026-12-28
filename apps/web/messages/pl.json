@@ -10339,7 +10339,8 @@
         "d": "Historia i 78 kart każdej talii."
       }
     },
-    "next": "Co dalej"
+    "next": "Co dalej",
+    "all": "Pokaż wszystkie ({n})"
   },
   "VenusSystem": {
     "title": "System Wenus",

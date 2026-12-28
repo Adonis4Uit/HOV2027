@@ -22,6 +22,10 @@ export type NewsItem = {
 const l = (pl: string, en: string, it: string): L3 => ({ pl, en, it });
 
 const ALL: NewsItem[] = [
+  { id: "hub-short", date: "2026-12-28", area: "site", page: "/tarot/after",
+    title: l("Krótszy „Odkryj House of Venus” na telefonie", "A shorter «Explore House of Venus» on the phone", "«Esplora House of Venus» più corto sul telefono"),
+    what: l("Na telefonie widać dziewięć kafelków ze zdjęciem i przycisk „Pokaż wszystkie”. Wcześniej było ich ponad czterdzieści.", "On the phone nine tiles with their picture show, and a button «Show all». Before there were more than forty.", "Sul telefono si vedono nove riquadri con la loro foto e il pulsante «Mostra tutti». Prima erano più di quaranta."),
+    where: l("Na dole stron tarota, liczb, astrologii i Wenus.", "At the bottom of the tarot, numbers, astrology and Venus pages.", "In fondo alle pagine di tarocchi, numeri, astrologia e Venere.") },
   { id: "app-head-pics", date: "2026-12-28", area: "app", page: "/hovapp/saved", admin: "/admin/options#t-app", toggle: { set: "feature", key: "appHeadPics" },
     title: l("Zdjęcie za tytułem w HOV APP", "A picture behind the title in the HOV APP", "Una foto dietro il titolo nell'HOV APP"),
     what: l("Każde narzędzie aplikacji otwiera się z delikatnym zdjęciem swojego kafelka za tytułem.", "Every tool of the app opens with the soft picture of its tile behind the title.", "Ogni strumento dell'app si apre con la foto del suo riquadro, tenue, dietro il titolo."),
