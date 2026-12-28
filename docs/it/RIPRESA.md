@@ -56,10 +56,15 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 
-4) A CHE PUNTO SIAMO (28/12, primo pomeriggio, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
+4) A CHE PUNTO SIAMO (28/12, sera, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
 - Finite le idee F (37) e G (49, tutte tranne G39): dettagli in HANDOFF, N90–N97. Le ultime: tavolo dal vivo a pagamento e in
   evidenza, pagina di Kaja (/readers/kaja, è lei l'astrologa), film della lettura, 13 pagine nuove tra astrologia, Venere, numeri e
   tarocchi, cartellini con QR, pacco, entrata dei capi, aiuti per il Journal, «Guarda con i loro occhi», Sentinella, biglietti.
+- N100 (28/12, dalle 19:10): tavolo dal vivo (scheda grande di chi si siede con foto e nome, avvisi che portano nel punto giusto,
+  «sta scrivendo», telecamera accanto alla voce, provati con due persone simulate), app 1.0.5, foto accanto al titolo di ogni pagina
+  dell'account, icone disegnate al posto delle emoji, schede interne dell'amministrazione controllate.
+  IN ATTESA: il database `supabase/sql/2026-12-28_n100_gone_photos.sql` (foto di chi chiude l'account). File inviato, finestra scaduta.
+  Quando scrivo «fatto» o «manda»: controllare che esista la tabella `gone_people`, oppure rimandare subito la finestra.
 - N99 (28/12, dalle 13:40): 29 copertine nuove dei pannelli da scegliere («Cambia foto» sulla copertina o Admin › Immagini › Copertine dei
   pannelli; amministrazione con il logo in ottone, le altre come prima), niente immagini eliminate, Telegram da zero in Admin › Guide e nei
   documenti, comandi nuovi del bot, mazzi Schizzo d'atelier e Barocco rosa attivi, amministrazione guardata dal vivo in Chrome.

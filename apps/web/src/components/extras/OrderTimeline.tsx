@@ -21,15 +21,16 @@ export function OrderTimeline({ status, labels, deliverOn }: { status: string; l
         {STEPS.map(([st], i) => (
           <li key={st} className="min-w-0">
             <span className={cn("block h-1 rounded-full", at >= i ? "bg-gold" : "bg-ink/10")} />
-            <span className={cn("mt-2 block truncate text-[11px] tracking-[0.11em] uppercase", at >= i ? "text-ink" : "text-muted")}>{labels[st]}</span>
+            <span className={cn("mt-2 block text-[13px] leading-snug [overflow-wrap:anywhere] sm:text-[15px]", at >= i ? "text-ink" : "text-muted")}>{labels[st]}</span>
           </li>
         ))}
       </ol>
     );
   const pct = (at / (STEPS.length - 1)) * 100;
   return (
-    <div className="px-6 pt-6">
-      <div className="relative mx-4 h-10">
+    <div className="px-3 pt-6 sm:px-6">
+      {/* The four circles stand exactly over their four words. */}
+      <div className="relative mx-[12.5%] h-10">
         <span className="absolute top-1/2 right-0 left-0 h-[2px] -translate-y-1/2 rounded-full bg-ink/10" />
         <span className="absolute top-1/2 left-0 h-[2px] -translate-y-1/2 rounded-full bg-gold transition-[width] duration-[1600ms] ease-out motion-safe:animate-[hov-grow_1.6s_ease-out]" style={{ width: `${pct}%` }} />
         {STEPS.map(([st, icon], i) => (
@@ -41,10 +42,10 @@ export function OrderTimeline({ status, labels, deliverOn }: { status: string; l
       </div>
       <ol className="mt-1 grid grid-cols-4 gap-1 text-center">
         {STEPS.map(([st], i) => (
-          <li key={st} className={cn("min-w-0 truncate px-0.5 text-[11px] tracking-[0.10em] uppercase", at >= i ? "text-ink" : "text-muted")}>{labels[st]}</li>
+          <li key={st} className={cn("min-w-0 px-0.5 text-[13px] leading-snug text-balance [overflow-wrap:anywhere] sm:text-[15px]", at >= i ? "text-ink" : "text-muted")}>{labels[st]}</li>
         ))}
       </ol>
-      <p className="mt-3 text-center text-xs text-muted">{t(`now.${STEPS[at]![0]}`)}{deliverOn ? ` · ${t("gift", { date: new Date(`${deliverOn}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long" }) })}` : ""}</p>
+      <p className="mt-3 text-center text-[15px] leading-relaxed text-muted">{t(`now.${STEPS[at]![0]}`)}{deliverOn ? ` · ${t("gift", { date: new Date(`${deliverOn}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long" }) })}` : ""}</p>
     </div>
   );
 }

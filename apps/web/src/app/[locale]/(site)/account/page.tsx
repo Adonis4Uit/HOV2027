@@ -245,7 +245,7 @@ export default async function AccountOverview({ params, searchParams }: { params
         {set.sections.readings && (
           <Link href="/readings" className="group relative isolate col-span-2 flex min-h-32 items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#100a0c] p-6 text-[#F5EEE1] md:min-h-40 md:p-8 lg:col-span-4">
             {accPics && <span aria-hidden className="absolute inset-y-0 right-0 -z-10 w-[62%] [mask-image:linear-gradient(90deg,transparent,#000_62%)] md:w-[46%]"><Image src={mediaPic(uiPics, "tile.readings")!} alt="" fill sizes="(min-width: 768px) 420px, 60vw" className="object-cover opacity-80 transition-transform duration-1000 group-hover:scale-105" /></span>}
-            <span className="max-w-[70%]">
+            <span className="max-w-[58%] md:max-w-[70%]">
               <span className="block text-[15px] text-[#E8C27A]">{t("overview.deepKicker")}</span>
               <span className="mt-2 block font-display text-2xl italic">{t("overview.deepTitle")}</span>
             </span>
@@ -288,7 +288,7 @@ export default async function AccountOverview({ params, searchParams }: { params
       {yearOn && (
         <Link href={`/account/year?y=${recapYear}`} className="group relative isolate flex min-h-32 items-center justify-between gap-5 overflow-hidden rounded-[18px] bg-[linear-gradient(120deg,#3b1d2c,#0C0B0D_70%)] p-6 text-[#F5EEE1] md:min-h-40 md:p-8 xl:col-span-2">
           {accPics && <span aria-hidden className="absolute inset-y-0 right-0 -z-10 w-[62%] [mask-image:linear-gradient(90deg,transparent,#000_62%)] md:w-[46%]"><Image src={mediaPic(uiPics, "tile.year")!} alt="" fill sizes="(min-width: 768px) 420px, 60vw" className="object-cover opacity-80 transition-transform duration-1000 group-hover:scale-105" /></span>}
-          <span className="max-w-[72%]"><span className="block font-display text-3xl leading-tight">{tyr("title", { year: recapYear })}</span><span className="mt-1 block text-sm text-[#F5EEE1]/75">{tyr("banner")}</span></span>
+          <span className="max-w-[56%] md:max-w-[72%]"><span className="block font-display text-3xl leading-tight">{tyr("title", { year: recapYear })}</span><span className="mt-1 block text-sm text-[#F5EEE1]/75">{tyr("banner")}</span></span>
           <Icon name="arrow" className="h-5 w-5 shrink-0 text-[#E3C98F] transition-transform group-hover:translate-x-1" />
         </Link>
       )}
