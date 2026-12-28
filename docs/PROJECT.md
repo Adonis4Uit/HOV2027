@@ -292,6 +292,8 @@ and `docs/HANDOFF.md` session 29.
   (`ffmpeg -an -vf scale='min(1280,iw)':-2 -c:v libx264 -crf 24 -preset slow -movflags +faststart`) and name it in `lib/hero-videos.ts`.
 
 ## Cards of the house and the playroom (23/12, session 39)
+- **Decks (28/12/2026)**: 12 decks with 78 cards, `FULL_DECKS` in `lib/minor.ts` (a deck goes there only when its files are on the server), stories in `lib/deck-stories.ts`, page `/tarot/decks`. The new ones (liberty, porcelain, editorial, marseille, sola-busca) have their majors there too: `hd/01.webp…22.webp`, `hd/back.webp`. Switch `minorsVenus` (off): minors only from the Venus deck.
+- **Tiles (28/12/2026)**: `lib/tile-pics.ts`: 120 pictures `gen/tiles/<key>.jpg` (lower-case names only: the importer refuses capitals), which tool shows which, for the site (`SITE_TILE`, `tilePicsNow`) and the app (`appPic`, `useAppPic`). Switch `tilePics`.
 - **The 56 minor arcana** are files on the site server, not in the repository: `~/hov-files/public/decks/venus/` (`<suit>-NN.webp` 420 px, `hd/` 960 px), address `/files/decks/venus/…`. The 1909 ones stay in `decks/rws/` for who chooses that deck (`lib/minor.ts`).
 - **Playroom**: `components/play/*`, each a section of its own that works on the site and in the app; `PlayRoom.tsx` (`ROOM`) is the wall of tiles of `/hovapp/play`. A new game = a component, a line in `ROOM`, a name in `PageNav`, a switch in `lib/features.ts`, a line in the app page.
 - **Printing from the dashboard**: `lib/admin-print.ts` (labels with QR 70 × 37 mm, sheet of a piece), texts in `lib/admin-print-text.ts`.

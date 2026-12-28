@@ -1,9 +1,9 @@
+import { InnerHead } from "@/components/ui/InnerHead";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LettersRoom } from "@/components/journal/LettersRoom";
 import { publishedLetters } from "@/lib/reader-letters";
-import { BackLink } from "@/components/ui/BackLink";
 import { NextPages } from "@/components/ui/NextPages";
 import { pageMeta } from "@/lib/page-meta";
 import { pageOn } from "@/lib/places";
@@ -22,13 +22,11 @@ export default async function LettersPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const s = await getSettings("reader-letters");
   if (!s.sections.journal || !pageOn("/journal/letters", s.features, s.placeOff)) notFound();
-  const [t, j, list] = await Promise.all([getTranslations("ReaderLetters"), getTranslations("Journal"), publishedLetters(locale)]);
+  const [t, list] = await Promise.all([getTranslations("ReaderLetters"), publishedLetters(locale)]);
   return (
     <>
-      <div className="mx-auto max-w-[1200px] hov-x pt-6 md:pt-10">
-        <BackLink href="/journal">{j("kicker")}</BackLink>
-        <h1 className="mt-8 max-w-4xl font-display text-[clamp(2.9rem,9vw,5.6rem)] leading-[0.93] text-balance">{t("title")}</h1>
-        <p className="mt-6 mb-12 max-w-xl text-[18px] leading-relaxed opacity-85 md:mb-16">{t("lead")}</p>
+      <InnerHead pic="tile.letters" width="mid" up={["journal"]} title={t("title")} lead={t("lead")} />
+      <div className="mx-auto max-w-[1200px] hov-x pt-4 pb-10 md:pt-6">
         <LettersRoom list={list} />
       </div>
       <NextPages page="journal" here="/journal/letters" />

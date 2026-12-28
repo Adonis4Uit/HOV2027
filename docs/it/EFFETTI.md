@@ -20,8 +20,10 @@ Inglese: [../EFFECTS.md](../EFFECTS.md)
 - Se una pagina è lenta o il link porta altrove, la copertura si riapre da sola: non resta mai chiusa.
 
 ## Mazzi dei tarocchi
-**Regola della casa:** in tutto il sito ci sono le carte House of Venus. Il mazzo scelto nella pagina Tarocchi o all'inizio di una lettura vale solo
-in quella pagina, e mai per l'elenco con tutte le carte (gli altri mazzi non le hanno tutte).
+**Regola:** in tutto il sito ci sono le carte House of Venus. Il mazzo scelto nella pagina Tarocchi o all'inizio di una lettura vale solo
+in quella pagina.
+**Dal 28/12/2026 ogni mazzo ha 78 carte**, quindi anche i 56 arcani minori sono quelli del mazzo scelto. La vecchia regola (minori solo dal mazzo Venus) è un'opzione
+spenta: Admin › Opzioni › Tarocchi › «Arcani minori solo dal mazzo Venus». La pagina con tutti i mazzi e le loro carte: Tarocchi › I mazzi (`/tarot/decks`).
 
 - **Per chi ha un account:** Account › Impostazioni › Tarocchi (app: Io). Il mazzo toccato si apre a ventaglio con tre carte. Resta nell'account.
 - **Modo di prima:** Admin › Oracolo › Mazzi › «Old system method». Il mazzo scelto in un punto cambia tutto il sito, come prima del 23/12.

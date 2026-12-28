@@ -7,7 +7,9 @@ import { VideoManager } from "@/components/admin/VideoManager";
 import { PageHead } from "@/components/admin/ui";
 import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
-import { MEDIA_SLOTS, SIGN_KEYS } from "@/lib/site-media";
+import { APP_ITEMS } from "@/lib/app-catalog";
+import { appPic, SITE_TILE } from "@/lib/tile-pics";
+import { COVER_KEYS, MEDIA_SLOTS, SIGN_KEYS } from "@/lib/site-media";
 import { normalizeMediaDefaults } from "@/lib/media-defaults";
 import { getSettings } from "@/lib/settings";
 
@@ -47,6 +49,12 @@ export default async function AdminMedia({ params, searchParams }: { params: Pro
   if (v === "img") {
     const ts = await getTranslations("Signs"), tr = await getTranslations();
     const opens = Object.fromEntries(Object.entries({ "open-images": "ImageSpread", "open-buy": "BuyOrNot", "open-season": "SeasonSpread", "open-travel": "TripMode", "open-day": "DayWhen", "open-year": "YearCards", "open-change": "SeasonChange", "open-family": "FamilyMatrix", "open-home": "HomeNumber" }).map(([k, n]) => [k, tr(`${n}.title` as "ImageSpread.title")]));
+    // Every other opening and every tile is called like the tool that shows it.
+    const names: Record<string, string> = {}, say = (pic: string | undefined, key: string) => { const k = pic?.replace(".", "-"); if (k && !names[k] && tr.has(key as "Hub.go")) names[k] = String(tr.raw(key as "Hub.go")).replace(/\s*\{\w+\}/g, ""); };
+    for (const x of APP_ITEMS) { const [ns, k] = x.t.split("."); say(appPic(x.key), ns === "tools" ? `HovApp.today.tools.${k}.title` : ns === "more" ? `Extras.app.more.${k}.t` : `AppHub.items.${k}.t`); }
+    for (const [k, pic] of Object.entries(SITE_TILE)) say(pic, `Hub.t.${k}.n`);
+    const covers: Record<(typeof COVER_KEYS)[number], string> = { calculators: "calculators", energies: "energies", matrixcouture: "matrixCouture", numberscouture: "numbersCouture", chart: "birthChart", chartcouture: "chartCouture", tarotcouture: "tarotCouture", numbers: "numbers", reports: "reports", help: "help", zine: "zine" };
+    for (const [k, v] of Object.entries(covers)) if (tr.has(`Hub.t.${v}.n` as "Hub.go")) names[k] = tr(`Hub.t.${v}.n` as "Hub.go");
     const { data } = await supabase.from("site_media").select("key, url");
     const dr = await getDrafts(), overrides = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
     for (const [k, u] of Object.entries(dr?.media ?? {})) { if (u) overrides[k] = u; else delete overrides[k]; }
@@ -56,7 +64,7 @@ export default async function AdminMedia({ params, searchParams }: { params: Pro
         <PageHead title={d.media.title} lead={d.media.lead} />
         {tabs}
         <MediaOptimizer locale={locale} />
-        <MediaManager slots={MEDIA_SLOTS} overrides={overrides} signNames={{ ...Object.fromEntries(SIGN_KEYS.map((s) => [s, ts(s)])), ...opens }} d={d} defaults={normalizeMediaDefaults(dr?.setting.media_defaults ?? def?.value)} />
+        <MediaManager slots={MEDIA_SLOTS} overrides={overrides} signNames={{ ...Object.fromEntries(SIGN_KEYS.map((s) => [s, ts(s)])), ...names, ...opens }} d={d} defaults={normalizeMediaDefaults(dr?.setting.media_defaults ?? def?.value)} />
       </>
     );
   }

@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { NEXT_DEFAULT, NEXT_SPARE, TILE_HREF, type NextPage, type TileKey } from "@/lib/page-look";
 import { getSettings } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
-import { openTiles, tilePictures } from "./tiles";
+import { openTiles, tilePicsNow } from "./tiles";
 
 /** Pages whose text sits in the middle width: the tiles keep the same edges. */
 const MID: NextPage[] = ["together", "compare", "auctions", "care", "looks", "birthday", "documents", "podcast", "news", "quiz", "calculators"];
@@ -28,7 +28,7 @@ export async function NextPages({ page, here, tight, className }: { page: NextPa
   for (const k of NEXT_SPARE) if (list.length < Math.min(max, 3) && !list.includes(k) && free(k)) list.push(k);
   if (!list.length) return null;
   const [t, im] = await Promise.all([getTranslations("Hub"), getSiteImages()]);
-  const pics = tilePictures(im);
+  const pics = await tilePicsNow(im);
   const simple = cfg.look === "simple";
   return (
     <nav data-noprint aria-labelledby="next-pages" className={cn("hov-x mx-auto pb-8", MID.includes(page) ? "max-w-[1200px]" : "max-w-[1440px]", tight ? "pt-2" : "pt-14 md:pt-20", className)}>

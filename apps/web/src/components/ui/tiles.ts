@@ -4,11 +4,25 @@ import { TILE_KEYS, type TileKey } from "@/lib/page-look";
 import type { SectionKey } from "@/lib/sections";
 import { getSettings } from "@/lib/settings";
 import { getZine } from "@/lib/zine-server";
-import type { getSiteImages } from "@/lib/site-media";
+import { getUiMedia, type getSiteImages } from "@/lib/site-media";
+import { SITE_URL } from "@/lib/site-url";
+import { mediaPic, SITE_TILE } from "@/lib/tile-pics";
 
 export const imgSrc = (x: unknown): string => (typeof x === "string" ? x : (x as { src?: string })?.src ?? "");
 
 /** The picture of every tile, taken from the site images (Admin › Images and video), so the owner can change them. */
+/** …and, with the switch `tilePics`, the own picture of the tool (lib/tile-pics). On the pages of a sign its garments and its capsule stay those of the sign. */
+export async function tilePicsNow(im: Awaited<ReturnType<typeof getSiteImages>>, sign?: string): Promise<Record<TileKey, string>> {
+  const pics = tilePictures(im, sign ?? "libra"), [s, ui] = await Promise.all([getSettings(), getUiMedia()]);
+  if (s.features.tilePics === false) return pics;
+  for (const [k, v] of Object.entries(SITE_TILE)) {
+    if (!(k in pics) || (sign && (k === "wardrobe" || k === "birthday"))) continue;
+    const src = mediaPic(ui, v);
+    if (src) pics[k as TileKey] = src.startsWith("/gen/") ? `${SITE_URL}${src}` : src;
+  }
+  return pics;
+}
+
 export function tilePictures(im: Awaited<ReturnType<typeof getSiteImages>>, sign = "libra"): Record<TileKey, string> {
   const P = im.pages as Record<string, string>;
   const pl = im.planets as Record<string, string>;

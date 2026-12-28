@@ -20,7 +20,7 @@ export default async function LivePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations("Live");
   return (
     <div>
-      <InnerHead up={["readings"]} title={t("title")} lead={t("lead")} />
+      <InnerHead pic="tile.question" up={["readings"]} title={t("title")} lead={t("lead")} />
       <div className="mx-auto max-w-[1440px] hov-x py-12 md:py-16"><LiveAsk /></div>
       <HubTiles hub="sky" here="/live" />
     </div>

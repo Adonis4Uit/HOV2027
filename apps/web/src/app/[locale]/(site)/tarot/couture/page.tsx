@@ -36,7 +36,7 @@ export default async function CouturePage({ params }: { params: Promise<{ locale
   const items = [...(s.tarotRooms.couture.on ? ["room-door"] : []), "daily", "table", "week", ...(on("themeSpreads") ? ["themes"] : []), ...(on("twoCards") ? ["two"] : []), ...(on("nightSpread") ? ["night"] : []), "celtic-cross", "rooms"], box = "mx-auto max-w-[1440px] scroll-mt-32 hov-x pt-20 md:pt-28";
   return (
     <HouseDeck>
-      <PageHero page="tarotCouture" image={images.pages.tarot} align="center" kicker={t("title1") + " " + t("title2")} title1="Tarot" title2="Couture" lead={t("lead")}>
+      <PageHero page="tarotCouture" image={images.covers.tarotcouture} align="center" kicker={t("title1") + " " + t("title2")} title1="Tarot" title2="Couture" lead={t("lead")}>
         <Link href="/matrix" className={heroBtnGhost}>{t("toMatrix")} →</Link>
       </PageHero>
       <OracleNav current="/tarot/couture" />

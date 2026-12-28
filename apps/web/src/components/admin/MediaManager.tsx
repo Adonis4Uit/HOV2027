@@ -136,7 +136,7 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
         {pending && <span className="absolute inset-0 m-auto h-6 w-6 animate-spin rounded-full border-2 border-white border-t-transparent" />}
       </div>
       <figcaption className="space-y-2 p-3">
-        <p className="truncate text-sm font-medium capitalize">{label}</p>
+        <p className="truncate text-sm font-medium first-letter:uppercase">{label}</p>
         <div className="flex gap-1.5">
           <button type="button" disabled={pending} onClick={() => file.current?.click()} className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md bg-[#17151A] text-xs text-white disabled:opacity-50 dark:bg-[#C6A15B] dark:text-black">
             <Icon name="upload" className="h-3.5 w-3.5" /> {t.replace}

@@ -57,7 +57,7 @@ export default async function AuctionsPage({ params }: { params: Promise<{ local
   return (
     <>
     <div>
-      <ExtrasHead up={["shop"]} kicker={t("kicker")} title={t("pageTitle")} lead={t("lead")} />
+      <ExtrasHead pic="tile.auctions" up={["shop"]} kicker={t("kicker")} title={t("pageTitle")} lead={t("lead")} />
       {s.features.neonSign !== false && <div className="mx-auto max-w-[1200px] hov-x"><NeonSign ends={running[0]?.ends_at ?? null} labels={{ off: tn("off"), live: tn("live"), last: tn("last") }} /></div>}
       <section className="mx-auto max-w-[1200px] hov-x">
         {live.length ? <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{live.map((r) => card(r, true))}</div> : <EmptyBox icon="star" title={t("none")} />}

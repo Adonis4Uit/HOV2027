@@ -31,7 +31,7 @@ export default async function EnergiesPage({ params }: { params: Promise<{ local
   const [en, oracle, imgs] = await Promise.all([getEnergies(), getOracle(), getSiteImages()]);
   return (
     <>
-      <PageHero image={imgs.pages.matrix} align="center" kicker={t("kicker")} title1={t("idxTitle")} lead={t("lead")} />
+      <PageHero image={imgs.covers.energies} align="center" kicker={t("kicker")} title1={t("idxTitle")} lead={t("lead")} />
       <OracleNav current="/matrix/energy" />
       <section className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 hov-x py-14 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
         {oracle.arcana.map((a) => (

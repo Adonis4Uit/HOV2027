@@ -21,7 +21,8 @@ Italian: [it/EFFETTI.md](it/EFFETTI.md)
 
 ## Tarot decks
 **Rule of the house:** the whole site shows the House of Venus cards. The deck picked on the Tarot page or at the start of a reading counts only
-on that page, and never for the list with all the cards (the other decks do not have them all).
+on that page, and never for the list with all the cards.
+**Since 28/12/2026 every deck has 78 cards**, so the 56 minor arcana too are those of the chosen deck. The old rule is an option, off: Admin › Options › Tarot. All the decks: `/tarot/decks`.
 
 - **For a member:** Account › Settings › Tarot (app: Me). The deck tapped opens like a fan with three cards. It is kept in the account.
 - **Old way:** Admin › Oracle › Decks › «Old system method». The deck chosen anywhere then changes the whole site, as before 23/12.

@@ -6,6 +6,8 @@ import { Icon } from "@/components/icons/Icon";
 import { useSiteUi } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { areaOf } from "@/lib/app-areas";
+import { mediaPic } from "@/lib/tile-pics";
+import { useAppPic } from "./useAppPic";
 import { APP_CATS, APP_ITEMS, type AppCat, type AppItem } from "@/lib/app-catalog";
 import { cn } from "@/lib/cn";
 import { FEATURES_DEFAULT } from "@/lib/features";
@@ -23,7 +25,7 @@ export function useAppItems(): ShownItem[] {
   const tt = useTranslations("HovApp.today.tools");
   const tm = useTranslations("Extras.app.more");
   const th = useTranslations("AppHub.items");
-  const ta = useTranslations("HovApp.area.badge");
+  const ta = useTranslations("HovApp.area.badge"), ppic = useAppPic();
   return useMemo(() => {
     const f = ui.features ?? FEATURES_DEFAULT;
     const out: ShownItem[] = [];
@@ -37,10 +39,10 @@ export function useAppItems(): ShownItem[] {
       const [ns, k] = x.t.split(".") as [string, string];
       const title = ns === "tools" ? tt(`${k}.title` as "tarot.title") : ns === "more" ? tm(`${k}.t` as "rituals.t") : th(`${k}.t` as "fitting.t");
       const text = ns === "tools" ? tt(`${k}.text` as "tarot.text") : ns === "more" ? tm(`${k}.s` as "rituals.s") : th(`${k}.s` as "fitting.s");
-      out.push({ ...x, title, text, badge: mode === "open" || mode === "account" ? undefined : ta(mode), pic: x.img ? ui.media?.[x.img] : undefined });
+      out.push({ ...x, title, text, badge: mode === "open" || mode === "account" ? undefined : ta(mode), pic: ppic(x.key) ?? mediaPic(ui.media, x.img) });
     }
     return out;
-  }, [ui.features, ui.placeOff, ui.media, areas, tt, tm, th, ta]);
+  }, [ui.features, ui.placeOff, ui.media, areas, tt, tm, th, ta, ppic]);
 }
 
 /** A big card with a picture, for the highlighted features. */
@@ -126,7 +128,7 @@ export function AppExploreBlock() {
 
 /** HOV APP › More (now «Explore»): search, highlighted features, then every feature room by room. */
 export function AppHubView() {
-  const t = useTranslations("AppHub");
+  const t = useTranslations("AppHub"), ppic = useAppPic();
   const items = useAppItems();
   const ui = useSiteUi();
   const [q, setQ] = useState("");
@@ -147,7 +149,7 @@ export function AppHubView() {
       </label>
       {found ? (
         found.length ? (
-          <div className="hov-app-tiles grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">{found.map((x) => <AppTile key={x.key} href={x.href} icon={x.icon} title={x.title} text={x.text} external={x.site} badge={x.badge} />)}</div>
+          <div className="hov-app-tiles grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">{found.map((x) => <AppTile key={x.key} href={x.href} icon={x.icon} title={x.title} text={x.text} external={x.site} pic={ppic(x.key)} badge={x.badge} />)}</div>
         ) : (
           <p className="py-10 text-center text-sm text-[color:var(--app-ink)]/55">{t("none")}</p>
         )
@@ -185,7 +187,7 @@ export function AppHubView() {
                   </span>
                 </div>
                 <div className="hov-app-tiles grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
-                  {list.map((x, i) => <AppTile key={x.key} href={x.href} icon={x.icon} title={x.title} text={x.text} external={x.site} badge={x.badge} style={{ animation: `hov-app-in .5s ${i * 40}ms backwards` }} />)}
+                  {list.map((x, i) => <AppTile key={x.key} href={x.href} icon={x.icon} title={x.title} text={x.text} external={x.site} pic={ppic(x.key)} badge={x.badge} style={{ animation: `hov-app-in .5s ${i * 40}ms backwards` }} />)}
                 </div>
               </section>
             );

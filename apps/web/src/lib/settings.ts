@@ -196,6 +196,8 @@ export type SiteSettings = {
   ai: AiSettings;
   /** AI generators: reports the AI writes on demand, free or paid (Admin › AI › Generators). */
   gen: GenSettings;
+  /** The reports as saved: for the editors of the dashboard (with the AI switched off `gen.on` is false for everyone, and saving it would leave them off). */
+  genSaved: GenSettings;
   deep: DeepSettings;
   lab: LabSettings;
   plus: VenusPlus;
@@ -303,6 +305,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   vision: VISION_DEFAULT,
   ai: AI_DEFAULT,
   gen: GEN_DEFAULT,
+  genSaved: GEN_DEFAULT,
   deep: DEEP_DEFAULT,
   lab: LAB_DEFAULT,
   plus: PLUS_DEFAULT,
@@ -425,6 +428,7 @@ async function readSettings(): Promise<SiteSettings> {
       vision: normalizeVision(m.vision),
       ai: normalizeAi(m.ai),
       gen: normalizeGen(m.ai_gen),
+      genSaved: normalizeGen(m.ai_gen),
       /** Deep readings: prompts, models, limits (Admin › AI › Deep readings). Never passed to public pages. */
       deep: normalizeDeep(m.ai_deep),
       lab: normalizeLab(m.lab),

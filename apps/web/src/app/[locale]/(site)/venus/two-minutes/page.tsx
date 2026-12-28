@@ -24,7 +24,7 @@ export default async function TwoMinutesPage({ params }: { params: Promise<{ loc
   const p = d.pics;
   return (
     <>
-      <InnerHead up={["venus"]} title={t("title")} lead={t("lead")} width="mid" />
+      <InnerHead pic="tile.twominutes" up={["venus"]} title={t("title")} lead={t("lead")} width="mid" />
       <div className="mx-auto max-w-[1200px] hov-x pt-6"><TwoMinutes pics={[p.libra.look, p.taurus.portrait, p.leo.look, p.capricorn.look, p.gemini.look, p.pisces.look, p.scorpio.still, p.cancer.look]} /></div>
       <NextPages page="quiz" here="/venus/two-minutes" />
     </>

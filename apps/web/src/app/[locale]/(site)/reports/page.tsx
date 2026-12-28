@@ -37,7 +37,7 @@ export default async function ReportsPage({ params }: { params: Promise<{ locale
   const why = [["calculator", "a", "ab"], ["edit", "b", "bb"], ["heart", "c", "cb"]] as const;
   return (
     <>
-      <PageHero image={imgs.pages.readings} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")}>
+      <PageHero image={imgs.covers.reports} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")}>
         <Link href="/account/reports" className="inline-flex min-h-12 items-center gap-2 border border-white/40 px-6 text-[11px] tracking-[0.24em] text-white uppercase backdrop-blur-sm hover:bg-white/10"><Icon name="journal" className="h-4 w-4" />{t("mine")}</Link>
       </PageHero>
       <OracleNav current="/reports" />

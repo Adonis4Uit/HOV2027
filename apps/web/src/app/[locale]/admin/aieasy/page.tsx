@@ -23,7 +23,7 @@ export default async function AdminAiEasy({ params, searchParams }: { params: Pr
   return (
     <>
       <PageHead title={(d.nav as Record<string, string>).aieasy ?? "AI made simple"} lead={LEAD[locale] ?? LEAD.en} />
-      <AiEasy gen={s.gen} ai={s.ai} startTab={sp.tab} startOrder={sp.o} />
+      <AiEasy gen={s.genSaved} ai={s.ai} startTab={sp.tab} startOrder={sp.o} />
     </>
   );
 }

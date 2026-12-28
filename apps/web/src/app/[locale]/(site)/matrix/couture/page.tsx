@@ -34,7 +34,7 @@ export default async function MatrixCouturePage({ params }: { params: Promise<{ 
   const items = ["sheet", "pair", "wardrobe", "rooms"].filter((k) => k !== "sheet" || s.readingRooms.matrix.couture.on);
   return (
     <>
-      <PageHero page="matrixCouture" image={images.pages.matrix} align="center" kicker="House of Venus" title1={words[0]!} title2={words.slice(1).join(" ")} lead={t("text")} />
+      <PageHero page="matrixCouture" image={images.covers.matrixcouture} align="center" kicker="House of Venus" title1={words[0]!} title2={words.slice(1).join(" ")} lead={t("text")} />
       <OracleNav current="/matrix/couture" />
       {f.pageNav !== false && <SignChapterNav items={items.map((id) => ({ id, label: tn(id as "sheet") }))} />}
       {s.readingRooms.matrix.couture.on && <div className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24"><SheetRoom about="matrix" couture rooms={s.readingRooms} other={s.readingRooms.matrix.classic.on} gates={s.appPlans.gates} /></div>}

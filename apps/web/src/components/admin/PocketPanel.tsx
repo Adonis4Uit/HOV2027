@@ -8,7 +8,7 @@ export async function PocketPanel({ locale }: { locale: string }) {
   const count = { count: "exact" as const, head: true };
   const [send, qs, rq, sold] = await Promise.all([
     orders ? supabase.from("orders").select("id", count).eq("status", "paid").not("is_test", "is", true) : null,
-    answers ? supabase.from("page_feedback").select("id", count).eq("status", "open") : null,
+    answers ? supabase.from("page_feedback").select("id", count).eq("status", "open").is("passage" as never, null) : null,
     answers ? supabase.from("house_requests").select("id", count).eq("status", "open") : null,
     orders ? supabase.from("orders").select("total, currency, fx_rate, created_at").in("status", ["paid", "shipped", "delivered"]).not("is_test", "is", true).gte("created_at", from).limit(2000) : null,
   ]);

@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { getSettings } from "@/lib/settings";
 import { getUiMedia } from "@/lib/site-media";
 import { Trail, type Crumb } from "./Trail";
+import { headPic } from "@/lib/tile-pics";
 
 /** Pages above, by name: address and label (Nav.*) in one word. */
 const UP = { home: "/", shop: "/shop", venus: "/venus", astrology: "/astrology", planets: "/astrology/planets", houses: "/astrology/houses", horoscope: "/horoscope", tarot: "/tarot", journal: "/journal", zine: "/zine", salon: "/salon", help: "/help", readings: "/readings", extra: "/extra", atelier: "/atelier" } as const;
@@ -34,7 +35,7 @@ type Glow = { bg?: string; /** One or more CSS gradients behind the text. */ lig
  * Admin › Images › Openings on the right of a dark band (phone: above the title). Switch: Features › headPics.
  */
 export async function InnerHead({ width = "full", glow: own, aside, asideWidth = "auto", className, extra, pic, ...head }: { pic?: string; width?: keyof typeof WIDTH; glow?: Glow; aside?: React.ReactNode; asideWidth?: string; className?: string; /** Decoration of the dark band. */ extra?: React.ReactNode } & Omit<Parameters<typeof PageTitle>[0], "tone" | "className">) {
-  const src = pic && !aside && (await getSettings()).features.headPics !== false ? (await getUiMedia())[`open.${pic}`] : undefined;
+  const src = pic && !aside && (await getSettings()).features.headPics !== false ? headPic(await getUiMedia(), pic) : undefined;
   const glow = own ?? (src ? { bg: "#0F0A10", light: "radial-gradient(60% 90% at 70% 0%, rgba(122,30,78,.35), transparent 70%)" } : undefined);
   const box = (
     <div className={cn("hov-x mx-auto", WIDTH[width], src ? "relative pb-12 max-md:-mt-8 md:flex md:min-h-[clamp(340px,34vw,470px)] md:flex-col md:justify-center md:pt-8 md:pb-14 [&>div]:md:max-w-[56%]" : glow ? "relative pt-6 pb-12 md:pt-8 md:pb-16" : "pt-6 pb-10 md:pt-8", !!aside && "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_var(--hov-aside)]", className)} style={aside ? ({ "--hov-aside": asideWidth } as React.CSSProperties) : undefined}>

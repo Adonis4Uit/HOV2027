@@ -45,7 +45,7 @@ export default async function HousesPage({ params, searchParams }: { params: Pro
   });
   return (
     <div>
-      <InnerHead
+      <InnerHead pic="tile.twelve"
         up={["astrology"]}
         kicker={t("kicker")}
         title={t("title")}

@@ -58,7 +58,7 @@ export default async function ComparePage({ params, searchParams }: { params: Pr
   );
   return (
     <>
-      <InnerHead width="mid" up={["shop"]} title={t("title")} lead={t("lead")} />
+      <InnerHead pic="tile.compare" width="mid" up={["shop"]} title={t("title")} lead={t("lead")} />
       <div className="hov-x mx-auto max-w-[1200px]">
       <form method="get" className="grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto]">
         {select("a", a)}

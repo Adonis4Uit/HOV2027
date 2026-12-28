@@ -8,6 +8,7 @@ import { MEDIA, VENUS_PORTRAITS } from "./media";
 import { createPublicClient } from "./supabase/public";
 import { SITE_URL } from "./site-url";
 import { homeUrls } from "./home-url";
+import { TILE_PIC_KEYS } from "./tile-pics";
 import { MODERN_PATHS, normalizeMediaDefaults, pathOf, SERVER_ONLY, setOf, SET_PATHS } from "./media-defaults";
 
 export type Img = StaticImageData | string;
@@ -15,6 +16,8 @@ export type Img = StaticImageData | string;
 /** The house pictures: /gen follows «Use the files from» (server or Supabase copy). */
 const GEN = `${SITE_URL}/gen`;
 export const PAGE_HERO_KEYS = ["astrology", "matrix", "numerology", "tarot", "readings", "gifts", "scanner", "drops", "shop", "journal", "auth", "mirror", "social", "calculator", "account", "checkout", "newsletter", "venus", "warsaw"] as const;
+/** Pages that borrowed the cover of another page until 28/12/2026 (N98): now each has its own, /gen/hero/<key>.jpg. */
+export const COVER_KEYS = ["calculators", "energies", "matrixcouture", "numberscouture", "chart", "chartcouture", "tarotcouture", "numbers", "reports", "help", "zine"] as const;
 export const PLANET_KEYS = ["venus", "mars", "mercury", "sun", "moon", "jupiter", "saturn", "earth", "ascendant"] as const;
 export const NUMBER_KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "11", "22", "33"] as const;
 export const MOON_KEYS = ["0", "1", "2", "3", "4", "5", "6", "7"] as const;
@@ -65,6 +68,7 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...SIGN_KEYS.map((s) => ({ group: "stills", key: `still.${s}`, label: s, original: GUIDE_STILLS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "oracle", key: `oracle.${s}`, label: s, original: ORACLE_CARDS[s]! })),
   ...SIGN_KEYS.map((s) => ({ group: "emblems", key: `emblem.${s}`, label: s, original: EMBLEMS[s] })),
+  ...COVER_KEYS.map((k) => ({ group: "pages", key: `page.${k}`, label: k, original: `${GEN}/hero/${k}.jpg` as unknown as Img })),
   ...PAGE_HERO_KEYS.map((k) => ({ group: "pages", key: `page.${k}`, label: k, original: gen("hero", k) })),
   ...PLANET_KEYS.map((k) => ({ group: "planets", key: `planet.${k}`, label: k, original: gen("planets", k) })),
   ...PURPOSE_KEYS.map((k) => ({ group: "purposes", key: `purpose.${k}`, label: k, original: gen("readings", k) })),
@@ -81,6 +85,7 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...DECOR_KEYS.map((k) => ({ group: "decor", key: `decor.${k}`, label: k, original: decorSrc(k) })),
   ...APP_KEYS.map((k) => ({ group: "app", key: `app.${k}`, label: k, original: gen("app", k) })),
   ...OPEN_KEYS.map((k) => ({ group: "openings", key: `open.${k}`, label: `open-${k}`, original: `${GEN}/openings/${k}.jpg` as unknown as Img })),
+  ...TILE_PIC_KEYS.map((k) => ({ group: "tiles", key: `tile.${k}`, label: `tile-${k}`, original: `${GEN}/tiles/${k}.jpg` as unknown as Img })),
   ...DESK_KEYS.map((k) => ({ group: "desks", key: `desk.${k}`, label: `desk-${k}`, original: `${GEN}/desk/${k}.jpg` as unknown as Img })),
   ...LAB_KEYS.map((k) => ({ group: "lab", key: `lab.${k}`, label: k, original: gen("lab", k) })),
 ] as { group: string; key: string; label: string; original: Img; modern?: string; d3?: string }[]).map((s) => ({ ...s, ...(MODERN_PATHS[s.key] ? { modern: `${GEN}/${MODERN_PATHS[s.key]}` } : {}), ...(SET_PATHS.d3[s.key] ? { d3: `${GEN}/${SET_PATHS.d3[s.key]}` } : {}) }));
@@ -99,6 +104,8 @@ export async function getUiMedia(): Promise<Record<string, string>> {
   put("app", APP_KEYS, "app");
   put("lab", LAB_KEYS, "lab");
   OPEN_KEYS.forEach((k) => (out[`open.${k}`] = o[`open.${k}`] || `${GEN}/openings/${k}.jpg`));
+  // The tiles: only the own uploads (the ready file is known by its name, `mediaPic`), so the list sent to the browser stays short.
+  TILE_PIC_KEYS.forEach((k) => { const own = o[`tile.${k}`]; if (own) out[`tile.${k}`] = own; });
   DESK_KEYS.forEach((k) => (out[`desk.${k}`] = o[`desk.${k}`] || `${GEN}/desk/${k}.jpg`));
   DECOR_KEYS.forEach((k) => (out[`decor.${k}`] = o[`decor.${k}`] || decorSrc(k)));
   EXTRA_KEYS.forEach((k) => (out[`extra.${k}`] = o[`extra.${k}`] || `${GEN}/extra/${k}.jpg`));
@@ -177,6 +184,7 @@ export async function getSiteImages() {
     register: (o["page.register"] || o["portrait.taurus"] || VENUS_PORTRAITS.taurus) as Img,
     password: (o["page.password"] || o["portrait.pisces"] || VENUS_PORTRAITS.pisces) as Img,
     pages: Object.fromEntries(PAGE_HERO_KEYS.map((k) => [k, o[`page.${k}`] || gen("hero", k)])) as Record<PageHeroKey, string>,
+    covers: Object.fromEntries(COVER_KEYS.map((k) => [k, o[`page.${k}`] || `${GEN}/hero/${k}.jpg`])) as Record<(typeof COVER_KEYS)[number], string>,
     planets: Object.fromEntries(PLANET_KEYS.map((k) => [k, o[`planet.${k}`] || gen("planets", k)])) as Record<PlanetKey, string>,
     purposes: Object.fromEntries(PURPOSE_KEYS.map((k) => [k, o[`purpose.${k}`] || gen("readings", k)])) as Record<(typeof PURPOSE_KEYS)[number], string>,
     drops: Object.fromEntries(SIGN_KEYS.map((k) => [k, (o[`drop.${k}`] || DROP_CAPSULES[k] || gen("drops", k)) as Img])) as Record<(typeof SIGN_KEYS)[number], Img>,

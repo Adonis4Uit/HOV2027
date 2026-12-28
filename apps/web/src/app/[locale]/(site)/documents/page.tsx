@@ -26,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const lead = (b: string) => (b.split("\n").find((l) => l.startsWith("^ ")) ?? b.split("\n").find((l) => l && !l.startsWith("#")) ?? "").replace(/^\^ /, "").replace(/\*\*|\[|\]\([^)]*\)/g, "").slice(0, 150);
   return (
     <>
-      <InnerHead width="mid" up={["help"]} kicker={t("kicker")} title={t("hub")} lead={t("hubLead")} />
+      <InnerHead pic="tile.documents" width="mid" up={["help"]} kicker={t("kicker")} title={t("hub")} lead={t("hubLead")} />
       <section className="hov-x mx-auto max-w-[1200px]">
       <ul className="grid gap-4 md:grid-cols-2" data-stagger>
         {docs.map((d) => (

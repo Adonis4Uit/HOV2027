@@ -43,7 +43,7 @@ export async function FrontPage({ locale }: { locale: string }) {
     db.from("piece_questions").select("id", { count: "exact", head: true }).eq("status", "new"),
     db.from("contact_messages").select("id", { count: "exact", head: true }).eq("status", "open"),
     db.from("reader_letters").select("id", { count: "exact", head: true }).eq("status", "new"),
-    db.from("page_feedback").select("id", { count: "exact", head: true }).eq("status", "open"),
+    db.from("page_feedback").select("id", { count: "exact", head: true }).eq("status", "open").is("passage" as never, null),
     boss ? db.from("site_checks" as never).select("bad, done_at").not("done_at", "is", null).order("id", { ascending: false }).limit(1).maybeSingle() : none,
     boss ? db.from("site_links" as never).select("dead").not("done_at", "is", null).order("id", { ascending: false }).limit(1).maybeSingle() : none,
     boss ? db.from("client_errors").select("id", { count: "exact", head: true }).gte("at", since(1)) : none,

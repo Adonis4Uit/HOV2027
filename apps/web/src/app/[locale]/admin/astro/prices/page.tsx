@@ -24,7 +24,7 @@ export default async function AdminReadingPrices({ params }: { params: Promise<{
   return (
     <>
       <PageHead title={t.title} lead={t.lead} action={<Link href="/admin/astro" className={btnGhost}><Icon name="arrow" className="h-4 w-4 rotate-180" /> {t.back}</Link>} />
-      <PriceBook plans={s.appPlansSaved} hand={s.readingPrices} gen={s.gen} rate={s.fx.eur_pln} names={d.readings.kinds} />
+      <PriceBook plans={s.appPlansSaved} hand={s.readingPrices} gen={s.genSaved} rate={s.fx.eur_pln} names={d.readings.kinds} />
       <div className="mt-6"><BookAdmin cfg={s.book} rate={s.fx.eur_pln} /></div>
     </>
   );

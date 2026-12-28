@@ -30,7 +30,7 @@ export default async function ZineArchive({ params }: { params: Promise<{ locale
   const [latest, ...rest] = issues;
   return (
     <>
-      <PageHero page="zine" image={latest?.cover || (await getSiteImages()).hero} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
+      <PageHero page="zine" image={latest?.cover || (await getSiteImages()).covers.zine} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={t("lead")} />
       <div className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
         {!latest ? (
           <EmptyBox icon="journal" title={t("empty")} />

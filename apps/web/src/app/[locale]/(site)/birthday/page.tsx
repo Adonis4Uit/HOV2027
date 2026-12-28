@@ -38,7 +38,7 @@ export default async function BirthdayPage({ params, searchParams }: { params: P
   if (!settings.features.birthdaySurprise) notFound();
   const t = await getTranslations("Extras.birthday");
   const { supabase, user, profile } = await getSession();
-  const head = <ExtrasHead icon="gift" kicker={t("kicker")} title={t("title")} lead={t("lead")} />;
+  const head = <ExtrasHead pic="tile.birthday" icon="gift" kicker={t("kicker")} title={t("title")} lead={t("lead")} />;
   if (!user)
     return (
       <div className="pb-24">

@@ -33,7 +33,7 @@ export function DeckShow({ app }: { app?: boolean }) {
   return (
     <div ref={top} className="scroll-mt-28">
       {cur ? <One key={cur.slug} d={cur} lang={lang} face={(n) => face(cur, n)} mine={siteDeck?.slug === cur.slug} onUse={() => use(cur)} onBack={() => show(null)} others={decks.filter((d) => d !== cur)} onOther={show} app={app} /> : <>
-        <h1 className="max-w-4xl font-display text-[clamp(2.8rem,8vw,5.4rem)] leading-[0.94] text-balance">{t("title")}</h1>
+        <h1 className="max-w-4xl font-display text-[clamp(2.8rem,8vw,5.4rem)] leading-[1.02] text-balance">{t("title")}</h1>
         <p className="mt-5 max-w-2xl text-[18px] leading-relaxed opacity-80">{t("lead", { n: decks.length })}</p>
         {([["ours", ours], ["old", old]] as const).map(([k, list]) => list.length > 0 && (
           <section key={k} aria-labelledby={`decks-${k}`} className="mt-14 md:mt-20">
@@ -77,7 +77,7 @@ function One({ d, lang, face, mine, onUse, onBack, others, onOther, app }: { d: 
       <button type="button" onClick={onBack} className="-ml-1 inline-flex min-h-12 items-center gap-3 text-[16.5px]"><Icon name="arrow" className="h-4 w-4 rotate-180" />{t("all")}</button>
       <div className="mt-3 grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
         <div className="min-w-0">
-          <h1 className="font-display text-[clamp(2.7rem,7vw,5rem)] leading-[0.95] text-balance">{d.name[lang] || d.name.en}</h1>
+          <h1 className="font-display text-[clamp(2.7rem,7vw,5rem)] leading-[1.02] text-balance">{d.name[lang] || d.name.en}</h1>
           {st && <p className="mt-4 text-[17px] text-gold">{st.year} · {st.by[lang]}</p>}
           <p className="mt-5 max-w-xl text-[18px] leading-relaxed">{st?.story[lang] || d.description[lang]}</p>
           {st && <dl className="mt-7 max-w-xl">{([["look", st.look], ["good", st.good]] as const).map(([k, x]) => <div key={k} className={cn("border-t py-4", line)}><dt className="text-[15.5px] opacity-65">{t(k)}</dt><dd className="mt-1 text-[17px] leading-relaxed">{x[lang]}</dd></div>)}</dl>}

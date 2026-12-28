@@ -25,7 +25,7 @@ export default async function NumbersPage({ params, searchParams }: { params: Pr
   const [en, imgs] = await Promise.all([getEnergies(), getSiteImages()]);
   return (
     <>
-      <PageHero image={imgs.pages.numerology} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")} />
+      <PageHero image={imgs.covers.numbers} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")} />
       <OracleNav current="/numbers" />
       <section className="hov-x py-14 md:py-20">
         <NumberSearch energies={en} start={(sp.n ?? "").slice(0, 40)} />

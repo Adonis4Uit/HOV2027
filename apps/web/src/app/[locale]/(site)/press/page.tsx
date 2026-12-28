@@ -28,7 +28,7 @@ export default async function PressPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations("Press"), mail = s.contact.email, copy = { copy: t("copy"), done: t("copied") };
   return (
     <>
-      <ExtrasHead up={["home"]} icon="journal" kicker={t("kicker")} title={t("title")} lead={t("lead")}>
+      <ExtrasHead pic="tile.press" up={["home"]} icon="journal" kicker={t("kicker")} title={t("title")} lead={t("lead")}>
         {mail && <a href={`mailto:${mail}?subject=${encodeURIComponent(t("subject"))}`} className="inline-flex min-h-12 items-center rounded-full bg-ink px-7 text-[15px] text-bg">{t("write")}</a>}
       </ExtrasHead>
       <div className="mx-auto max-w-[1200px] space-y-16 hov-x pb-24">

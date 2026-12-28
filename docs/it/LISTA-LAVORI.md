@@ -9,12 +9,16 @@
 - **28/12, 10:30 (Adonis):** la regola «dove compaiono i minori si vede solo il mazzo Venus» resta come interruttore del pannello ma **spenta**: ora ogni mazzo ha i suoi 56 minori, quindi in letture, stese e pagine si vedono sempre quelli del mazzo scelto.
 > Parole sue: «fai tutto quello che devi fare e genera immagini e quant'altro sfruttando a costo 0 gli unlimited… nuovi mazzi tarocchi, completare con gli arcani minori i mazzi già esistenti (quelli classici prendi gli originali come hai fatto con gli arcani principali) e via dicendo… Più finisci i lavori che devi fare o idee da completare o mai iniziate (a parte indecisi e/o in pausa per ora).»
 > Cambia la regola 11: da oggi i 56 minori li possiamo fare anche noi (solo modelli senza limiti).
-- [ ] Mazzi classici: i 56 arcani minori con le carte ORIGINALI di pubblico dominio
-- [ ] Mazzi disegnati da noi: i 56 arcani minori con i modelli senza limiti
-- [ ] Mazzi nuovi
-- [ ] Immagini, sfondi, riquadri e icone che mancano nel sito, nella HOV APP e nell'amministrazione
+- [x] Mazzi classici con le carte ORIGINALI di pubblico dominio, tutte e 78: Marsiglia (Jean Dodal, 1701–1715) e Sola-Busca (1491); il Rider–Waite–Smith le aveva già
+- [x] Mazzi disegnati da noi: 56 arcani minori per Noir Déco, Celeste, Angeli, Barocco rosa, Schizzo d'atelier (gli ultimi due mazzi restano spenti, come prima)
+- [x] Mazzi nuovi da 78 carte: Liberty, Porcellana, Servizio fotografico · pagina «I mazzi» nel sito e nell'HOV APP · confronto tra mazzi con tutte e 78
+- [x] 120 foto nuove, una per ogni strumento (riquadri del sito e dell'HOV APP) e 12 pagine che non avevano la foto di apertura
+- [x] 11 copertine nuove per le pagine che usavano la foto di un'altra pagina · foto di apertura per parole, dieci case di moda, percorsi, lettere e macchie
+- [ ] Altre immagini utili (icone, amministrazione, HOV APP): da proporre guardando le pagine
 - [ ] Lavori rimasti (N93, N96, mai iniziati), tranne ❔ e in pausa
-- [ ] Lunedì 28/12: controllare hov-monday e hov-links
+- [x] Lunedì 28/12: hov-monday e hov-links sono partiti da soli e hanno finito bene
+- [x] Corretto: con l'IA spenta per emergenza, salvare i report o i prezzi dall'amministrazione li lasciava spenti anche dopo
+- [x] Corretto: i segnali «Non ho capito» non si contano più tra le domande senza risposta
 
 ## N97 · 27/12/2026, 16:03 · Profumo giusto, animazioni con play, doppio nome delle carte (8 schermate dal telefono)
 - [x] Il profumo mostra sempre il segno di chi guarda (nella pagina Venere usciva quello della Venere di oggi, Scorpione, a chi ha Venere in Capricorno); controllare tutti i profumi in tutte le pagine

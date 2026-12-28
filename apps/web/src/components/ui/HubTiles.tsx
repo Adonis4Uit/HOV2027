@@ -11,7 +11,7 @@ import { getSettings } from "@/lib/settings";
 import { getSiteImages } from "@/lib/site-media";
 import { TILE_HREF, type TileKey } from "@/lib/page-look";
 import { cn } from "@/lib/cn";
-import { imgSrc, openTiles, tilePictures } from "./tiles";
+import { imgSrc, openTiles, tilePicsNow } from "./tiles";
 
 export type Hub = "venus" | "sky" | "numbers" | "readings";
 type Tile = { k: string; href: string; img: string };
@@ -28,7 +28,7 @@ export async function HubTiles({ hub, here, sign, className }: { hub: Hub; /** T
   const [s, im, t, ts, on] = await Promise.all([getSettings(), getSiteImages(), getTranslations("Hub"), getTranslations("Signs"), openTiles()]);
   const signName = sign ? ts(sign as "aries") : "";
   if ((s.features as Record<string, boolean>).hubTiles === false) return null;
-  const pics = tilePictures(im, sign && sign in im.emblems ? sign : "libra");
+  const pics = await tilePicsNow(im, sign && sign in im.emblems ? sign : undefined);
   const order: Hub[] = [hub, ...(["venus", "sky", "numbers", "readings"] as Hub[]).filter((h) => h !== hub)];
   const tiles = (h: Hub): Tile[] => [
     ...(h === "venus" && sign && on("shop") ? [{ k: "shopSign", href: `/shop?venus=${sign}`, img: imgSrc(im.looks[sign as keyof typeof im.looks]) }] : []),

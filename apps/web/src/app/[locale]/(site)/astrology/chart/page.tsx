@@ -30,7 +30,7 @@ export default async function BirthChartPage({ params }: { params: Promise<{ loc
   const items = ([["sheet", room.classic.on], ["parts", parts.length > 0], ["rooms", links.length > 0]] as const).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
     <>
-      <PageHero page="birthChart" image={images.pages.astrology} align="center" kicker="House of Venus" title1={words[0]!} title2={words.slice(1).join(" ")} lead={t("text")} />
+      <PageHero page="birthChart" image={images.covers.chart} align="center" kicker="House of Venus" title1={words[0]!} title2={words.slice(1).join(" ")} lead={t("text")} />
       <OracleNav current="/astrology/chart" />
       {s.features.pageNav !== false && <SignChapterNav items={items} />}
       {room.classic.on && <div className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24"><SheetRoom about="sky" rooms={s.readingRooms} other={room.couture.on && pageOn("/astrology/chart/couture", s.features, s.placeOff)} gates={s.appPlans.gates} /></div>}

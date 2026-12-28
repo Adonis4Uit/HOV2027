@@ -43,7 +43,7 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
   const list = ITEMS.filter((_, i) => on[i]);
   return (
     <>
-      <PageHero image={(await getSiteImages()).pages.calculator} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")} />
+      <PageHero image={(await getSiteImages()).covers.calculators} align="center" kicker={t("kicker")} title1={t("title")} lead={t("lead")} />
       <OracleNav current="/calculators" />
       <section className="mx-auto grid max-w-[1200px] gap-4 hov-x py-14 sm:grid-cols-2 md:py-20 lg:grid-cols-3">
         {list.map(([k, href, ic, , paid]) => (

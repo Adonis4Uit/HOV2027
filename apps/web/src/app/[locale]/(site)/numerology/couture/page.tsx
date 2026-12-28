@@ -32,7 +32,7 @@ export default async function NumbersCouturePage({ params }: { params: Promise<{
   const items = ["sheet", "wardrobe", "rooms"].filter((k) => k !== "sheet" || s.readingRooms.number.couture.on);
   return (
     <>
-      <PageHero page="numbersCouture" image={images.pages.numerology} align="center" kicker="House of Venus" title1={words[0]!} title2={words.slice(1).join(" ")} lead={t("text")} />
+      <PageHero page="numbersCouture" image={images.covers.numberscouture} align="center" kicker="House of Venus" title1={words[0]!} title2={words.slice(1).join(" ")} lead={t("text")} />
       <OracleNav current="/numerology/couture" />
       {f.pageNav !== false && <SignChapterNav items={items.map((id) => ({ id, label: tn(id as "sheet") }))} />}
       {s.readingRooms.number.couture.on && <div className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24"><SheetRoom about="number" couture rooms={s.readingRooms} other={s.readingRooms.number.classic.on} gates={s.appPlans.gates} /></div>}

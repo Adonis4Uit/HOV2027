@@ -24,7 +24,7 @@ export default async function AdminReports({ params }: { params: Promise<{ local
   return (
     <>
       <PageHead title={(d.nav as Record<string, string>).reports ?? "HOV reports"} lead={LEAD[locale] ?? LEAD.en} />
-      <GenManager initial={s.gen} banner={ui["report.banner"]} />
+      <GenManager initial={s.genSaved} banner={ui["report.banner"]} />
     </>
   );
 }

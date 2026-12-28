@@ -35,7 +35,7 @@ export default async function AspectPage({ params }: P) {
   const pics = { [x.a]: ui[`planet.${x.a}`], [x.b]: ui[`planet.${x.b}`] };
   return (
     <div>
-      <InnerHead
+      <InnerHead pic="aspects"
         up={["astrology", { href: "/astrology/aspects", label: t("kicker") }]}
         kicker={`${t(`a.${x.kind}.name`)} · ${DEG[x.kind]}°`}
         title={t("name", { a: nm(x.a), asp: t(`a.${x.kind}.link`), b: nm(x.b) })}

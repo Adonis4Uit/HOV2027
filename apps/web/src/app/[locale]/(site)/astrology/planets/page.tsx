@@ -33,7 +33,7 @@ export default async function PlanetsPage({ params }: { params: Promise<{ locale
   const board = (await getTranslations("Scenes2")).raw("board") as Record<string, string>;
   return (
     <div>
-      <InnerHead
+      <InnerHead pic="tile.planets"
         up={["astrology"]}
         kicker={t("kicker")}
         title={t("title")}

@@ -47,7 +47,7 @@ export default async function EnergyPage({ params }: { params: Promise<{ locale:
   const blocks: [string, string, string][] = [["heart", t("love"), e.love[l]], ["chart", t("money"), e.money[l]], ["moon", t("body"), e.body[l]]];
   return (
     <>
-      <PageHero image={imgs.pages.matrix} align="center" kicker={`${t("kicker")} · ${t("arcanum")} ${a.numeral}`} title1={t("title", { n: k })} title2={a.full[l]} lead={e.plus[l]}>
+      <PageHero image={imgs.covers.energies} align="center" kicker={`${t("kicker")} · ${t("arcanum")} ${a.numeral}`} title1={t("title", { n: k })} title2={a.full[l]} lead={e.plus[l]}>
         <Link href="/matrix" className={heroBtn}><Icon name="matrix" className="h-4 w-4" />{t("calc")}</Link>
         <Link href="/matrix/energy" className={heroBtnGhost}>{t("all")}</Link>
       </PageHero>

@@ -38,7 +38,7 @@ export default async function HelpPage({ params }: { params: Promise<{ locale: s
       {seo.structured && (
         <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: cats.flatMap((c) => c.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } }))) }} />
       )}
-      <PageHero page="help" image={(await getSiteImages()).hero} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={say(help.intro, locale) || t("lead")} />
+      <PageHero page="help" image={(await getSiteImages()).covers.help} kicker={t("kicker")} title1={t("title1")} title2={t("title2")} lead={say(help.intro, locale) || t("lead")} />
       <div className="mx-auto max-w-[1440px] hov-x py-14 md:py-20">
         {settings.features.siteTour !== false && <p className="mb-8 text-center"><TourButton className="min-h-12 rounded-full border border-gold px-7 text-[15px] transition-colors hover:bg-gold/15" /></p>}
         <HelpCentre

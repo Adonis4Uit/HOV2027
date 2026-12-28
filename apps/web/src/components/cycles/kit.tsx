@@ -6,7 +6,8 @@ import { Children, useEffect, useId, useRef, useState } from "react";
 import { rememberBirth, useBirth } from "@/components/auth/useBirth";
 import { CityField } from "@/components/calculator/CityField";
 import { Icon } from "@/components/icons/Icon";
-import { useUiMedia } from "@/components/ui/SiteUi";
+import { useSiteUi } from "@/components/ui/SiteUi";
+import { mediaPic } from "@/lib/tile-pics";
 import { type Born, okBirth } from "@/lib/born";
 import { cn } from "@/lib/cn";
 import { moonFace } from "@/lib/moon-face";
@@ -57,7 +58,7 @@ export function BornForm({ b, button, dateOnly, extra }: { b: Hook; button: stri
 export function Night({ b, title, lead, button, dateOnly, art, children: kids, extra, pic, glow = "#3a1230" }: { b: Hook; /** A picture of Admin › Images › Openings, while there is only the form. */ pic?: string; extra?: React.ReactNode; title: string; lead: string; button: string; dateOnly?: boolean; art?: React.ReactNode; glow?: string; /** The result: replaces title and form. */ children?: React.ReactNode }) {
   // Two empty results are a list, and a list is never empty for React: count what is really there, or the form disappears.
   const children = Children.toArray(kids).length ? kids : null;
-  const t = useTranslations("Born"), form = <BornForm b={b} button={button} dateOnly={dateOnly} extra={extra} />, src = useUiMedia(`open.${pic}`), side = !!pic && !!src && !children;
+  const t = useTranslations("Born"), form = <BornForm b={b} button={button} dateOnly={dateOnly} extra={extra} />, src = mediaPic(useSiteUi().media, pic?.startsWith("tile.") ? pic : `open.${pic}`), side = !!pic && !!src && !children;
   return (
     <div className={cn("relative overflow-hidden rounded-[26px] text-[#F3E9DD]", !side && "p-6 sm:p-10 lg:p-14")} style={{ background: `radial-gradient(120% 90% at 85% 0%, ${glow} 0%, #160d14 60%)` }}>
       {side && <div aria-hidden className="hov-open-pic relative aspect-[5/4] w-full sm:aspect-[2/1] lg:absolute lg:top-0 lg:right-0 lg:aspect-auto lg:h-full lg:max-h-[900px] lg:w-[46%]"><Image src={src} alt="" fill priority sizes="(min-width: 1280px) 552px, (min-width: 1024px) 46vw, 100vw" className="object-cover" /></div>}

@@ -30,7 +30,7 @@ export default async function ChartCouturePage({ params }: { params: Promise<{ l
   const items = ([["sheet", room.couture.on], ["parts", parts.length > 0], ["rooms", links.length > 0]] as const).filter(([, on]) => on).map(([id]) => ({ id, label: tn(id) }));
   return (
     <>
-      <PageHero page="chartCouture" image={images.pages.astrology} align="center" kicker="House of Venus" title1={words[0]!} title2={words.slice(1).join(" ")} lead={t("text")} />
+      <PageHero page="chartCouture" image={images.covers.chartcouture} align="center" kicker="House of Venus" title1={words[0]!} title2={words.slice(1).join(" ")} lead={t("text")} />
       <OracleNav current="/astrology/chart/couture" />
       {s.features.pageNav !== false && <SignChapterNav items={items} />}
       {room.couture.on && <div className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24"><SheetRoom about="sky" couture rooms={s.readingRooms} other={room.classic.on && pageOn("/astrology/chart", s.features, s.placeOff)} gates={s.appPlans.gates} /></div>}

@@ -7,6 +7,7 @@ import { Fragment, useEffect, useState } from "react";
 import { ELEMENT_OF, SIGNS, type Sign } from "@hov/astro/zodiac";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { AppTile } from "./AppTile";
+import { useAppPic } from "./useAppPic";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { MoonGlyph } from "@/components/sky/MoonGlyph";
 import { Link } from "@/i18n/navigation";
@@ -37,6 +38,7 @@ const BODY_ICON: Record<string, IconName> = { Sun: "sun", Moon: "moon", Venus: "
 
 /** Today in the app: Venus in the sky, your sky, the card of the day, what to wear and what comes next. */
 export function TodayView({ sky: made, question, line }: { sky: TodaySky; question?: TodayQuestion; /** The sky in one line (C16). */ line?: { words: string; because: string } | null }) {
+  const appPic = useAppPic();
   const sky = useLiveSky<TodaySky>(made, made.at, (m, now) => {
     const s = m.skyNow(now), v = m.venusNow(now), moon = s.planets.find((p) => p.body === "Moon")!;
     return {
@@ -205,7 +207,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
 {/* Tools */}
       <section className="hov-app-tools grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
         {([["/hovapp/oracle#tarot", "tarot", "tarot"], ["/hovapp/oracle#matrix", "matrix", "matrix"], ["/hovapp/oracle#numbers", "numbers", "numerology"], ["/hovapp/venus", "compat", "heart"], ["/hovapp/scanner", "scanner", "eye"], ["/hovapp/me#readings", "readings", "reading"]] as [string, string, IconName][]).map(([href, k, icon], i) => (
-          <AppTile key={k} href={href} icon={icon} title={t(`tools.${k}.title`)} text={t(`tools.${k}.text`)} style={{ animation: `hov-app-in .6s ${i * 60}ms backwards` }} />
+          <AppTile key={k} href={href} icon={icon} title={t(`tools.${k}.title`)} text={t(`tools.${k}.text`)} pic={appPic(k)} style={{ animation: `hov-app-in .6s ${i * 60}ms backwards` }} />
         ))}
       </section>
 </>

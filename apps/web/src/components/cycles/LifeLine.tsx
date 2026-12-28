@@ -26,7 +26,7 @@ export function LifeLine({ app }: { app?: boolean }) {
   const copy = async () => { if (!ev) return; try { await navigator.clipboard.writeText([t("title"), ...ev.map((e) => `${when(e)}: ${t(`e.${e.key}.n`)}`)].join("\n")); setOk(true); window.setTimeout(() => setOk(false), 1800); } catch { /* blocked */ } };
   return (
     <div className="space-y-16 md:space-y-24">
-      <Night b={b} title={t("title")} lead={t("lead")} button={t("go")} dateOnly glow="#3f2d12">
+      <Night b={b} title={t("title")} lead={t("lead")} button={t("go")} dateOnly pic="tile.life" glow="#3f2d12">
         {b.born && (!ev ? <p role="status" className="mt-6 min-h-40 text-[18px] text-white/80">{t("draw")}</p> : <div className="mt-6" aria-live="polite">
           {star ? <div className="flex items-start gap-5"><Who who={star.who} className="mt-1 h-14 w-14 text-[27px] sm:h-[4.4rem] sm:w-[4.4rem] sm:text-[34px]" /><div className="min-w-0"><p className="text-[16.5px] text-[#E8CB8F]">{t(live ? "nowT" : "nextT")}</p><p className="mt-1 font-display text-[clamp(2.3rem,7.4vw,4.2rem)] leading-[0.98] text-balance">{t(`e.${star.key}.n`)}</p><p className="mt-3 text-[17px] text-white/80">{when(star)}</p><p className="mt-3 max-w-2xl text-[18px] leading-relaxed text-white/90">{t(`e.${star.key}.d`)}</p></div></div>
             : <p className="max-w-2xl font-display text-[clamp(2.1rem,6.4vw,3.6rem)] leading-tight">{t("doneT")}</p>}

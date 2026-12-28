@@ -29,7 +29,7 @@ export default async function LooksPage({ params }: { params: Promise<{ locale: 
   return (
     <>
     <div>
-      <ExtrasHead up={["salon"]} icon="star" kicker={t("kicker")} title={t("title")} lead={t("lead")} />
+      <ExtrasHead pic="tile.looks" up={["salon"]} icon="star" kicker={t("kicker")} title={t("title")} lead={t("lead")} />
       <LooksRoom week={week} prev={prevWeek(week)} month={`${now.getFullYear()}-${mm}`} challenge={challengeOf(`${now.getFullYear()}-${mm}`, locale, s.extras)} />
     </div>
       <NextPages page="looks" here="/looks" />
