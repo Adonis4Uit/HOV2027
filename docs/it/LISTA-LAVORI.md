@@ -5,6 +5,16 @@
 
 
 
+## N98 · 28/12/2026, 09:37 · Tutto quello che resta, tante immagini senza costo, mazzi nuovi e minori dei mazzi esistenti
+> Parole sue: «fai tutto quello che devi fare e genera immagini e quant'altro sfruttando a costo 0 gli unlimited… nuovi mazzi tarocchi, completare con gli arcani minori i mazzi già esistenti (quelli classici prendi gli originali come hai fatto con gli arcani principali) e via dicendo… Più finisci i lavori che devi fare o idee da completare o mai iniziate (a parte indecisi e/o in pausa per ora).»
+> Cambia la regola 11: da oggi i 56 minori li possiamo fare anche noi (solo modelli senza limiti).
+- [ ] Mazzi classici: i 56 arcani minori con le carte ORIGINALI di pubblico dominio
+- [ ] Mazzi disegnati da noi: i 56 arcani minori con i modelli senza limiti
+- [ ] Mazzi nuovi
+- [ ] Immagini, sfondi, riquadri e icone che mancano nel sito, nella HOV APP e nell'amministrazione
+- [ ] Lavori rimasti (N93, N96, mai iniziati), tranne ❔ e in pausa
+- [ ] Lunedì 28/12: controllare hov-monday e hov-links
+
 ## N97 · 27/12/2026, 16:03 · Profumo giusto, animazioni con play, doppio nome delle carte (8 schermate dal telefono)
 - [x] Il profumo mostra sempre il segno di chi guarda (nella pagina Venere usciva quello della Venere di oggi, Scorpione, a chi ha Venere in Capricorno); controllare tutti i profumi in tutte le pagine
 - [x] «Che cosa vedo stasera»: il cielo parte da solo, lento e in circolo; tasti play, pausa e velocità; dall'amministrazione si può spegnere la partenza da sola
