@@ -2,6 +2,7 @@
 /** N91b: the ways in for whoever works with us: the administration (only administrators) and one door for every panel the person has. Same names and colours as in Admin, Panels of the team. */
 import { useLocale } from "next-intl";
 import Image from "next/image";
+import { focusOf } from "@/lib/media-picks";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -89,12 +90,13 @@ export function DoorCards({ className, app }: { className?: string; /** In HOV A
   return <section aria-label={title} className={className}><LiveLit card className="mb-3" />{main && <ul className={cn("grid", all.length > 0 && "mb-3")}><DoorCard d={main} i={0} /></ul>}{all.length > 0 && <Fold place="account" title={title} count={doors.length} gear={() => setGear(true)} className="rounded-[18px] border border-hairline p-1.5"><ul className={cn("grid gap-3 p-1.5 pt-0", !app && doors.length > 1 && "sm:grid-cols-2", !app && doors.length > 2 && "xl:grid-cols-3")}>{doors.map((d, i) => <DoorCard key={d.key} d={d} i={i} />)}</ul></Fold>}{gear && <Chooser doors={every} onClose={() => setGear(false)} />}</section>;
 }
 function DoorCard({ d, i }: { d: Door; i: number }) {
-  const pic = useUiMedia(`desk.${d.key}`);
+  const pic = useUiMedia(`desk.${d.key}`), wide = d.key === "admin";
   return (
     <li className="hov-two-in" style={{ animationDelay: `${i * 70}ms` }}>
-      <Link href={d.href} className="group relative flex h-full min-h-52 flex-col justify-end overflow-hidden rounded-[22px] text-[#FBF3E8] md:min-h-60" style={{ background: d.color }}>
-        {pic && <Image src={pic} alt="" fill sizes="(min-width: 1280px) 420px, (min-width: 640px) 50vw, 100vw" className="object-cover object-[78%_50%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />}
-        <span aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(to top, ${d.color} 8%, ${d.color}D9 42%, ${d.color}26 82%)` }} />
+      <Link href={d.href} className={cn("group relative flex h-full min-h-52 flex-col justify-end overflow-hidden rounded-[22px] text-[#FBF3E8] md:min-h-60", wide && "min-h-68 md:min-h-[19rem]")} style={{ background: d.color }}>
+        {pic && <Image src={pic} alt="" fill sizes="(min-width: 1280px) 420px, (min-width: 640px) 50vw, 100vw" style={{ objectPosition: focusOf(pic, "78% 50%") }} className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04] motion-reduce:transition-none" />}
+        {/* The wide card of the administration keeps its picture (and the logo in it) clear: the words stand on a low shade. */}
+        <span aria-hidden className="absolute inset-0" style={{ background: wide ? `linear-gradient(to top, ${d.color} 4%, ${d.color}CC 24%, ${d.color}00 52%)` : `linear-gradient(to top, ${d.color} 8%, ${d.color}D9 42%, ${d.color}26 82%)` }} />
         <span className="relative flex items-end gap-4 p-5 md:p-6"><span className="min-w-0 flex-1"><span className="block font-display text-[1.65rem] leading-[1.08] text-balance">{d.name}</span><span className="mt-1.5 block text-[15.5px] leading-snug text-[#FBF3E8]/90">{d.text}</span></span><Icon name="arrow" className="mb-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" /></span>
       </Link>
     </li>

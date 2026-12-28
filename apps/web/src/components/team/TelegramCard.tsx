@@ -3,8 +3,10 @@
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useToast } from "@/components/admin/Toaster";
+import { TelegramCommands } from "@/components/admin/TelegramGuide";
 import { Icon } from "@/components/icons/Icon";
 import { ChatIcon } from "@/components/icons/SocialIcons";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { setSetting } from "@/lib/save-setting";
 import { tgBot, tgDo, tgLink, tgMe, tgSet, type TgBot, type TgCfg, type TgMe } from "@/lib/telegram";
@@ -27,6 +29,7 @@ const T = {
     l("BotFather da Ci token. Wklej go tylko w Supabase, w sekretach funkcji, pod nazwą TELEGRAM_BOT_TOKEN. Nigdy tutaj ani na czacie.", "BotFather gives you a token. Paste it only in Supabase, in the secrets of the functions, with the name TELEGRAM_BOT_TOKEN. Never here, never in a chat.", "BotFather ti dà un token. Incollalo solo in Supabase, nei segreti delle funzioni, con il nome TELEGRAM_BOT_TOKEN. Mai qui e mai in una chat."),
     l("Wróć tutaj i naciśnij «Sprawdź».", "Come back here and press «Check».", "Torna qui e premi «Controlla»."),
   ],
+  guide: l("Przewodnik krok po kroku", "Step-by-step guide", "Guida passo per passo"), cmds: l("Co mogę napisać do bota", "What I can write to the bot", "Che cosa posso scrivere al bot"),
   secrets: l("Otwórz sekrety w Supabase", "Open the secrets in Supabase", "Apri i segreti in Supabase"), check: l("Sprawdź", "Check", "Controlla"), prep: l("Przygotuj bota", "Get the bot ready", "Prepara il bot"),
   prepT: l("Bot {n} istnieje. Jedno naciśnięcie i zacznie odpowiadać.", "The bot {n} exists. One press and it starts to answer.", "Il bot {n} c'è. Un tocco e comincia a rispondere."), ready: l("Bot {n} działa", "The bot {n} is working", "Il bot {n} funziona"), readyT: l("Bot gotowy", "The bot is ready", "Bot pronto"),
   wrong: l("Telegram nie rozpoznaje tego tokenu. Skopiuj go jeszcze raz z BotFathera.", "Telegram does not recognise this token. Copy it again from BotFather.", "Telegram non riconosce questo token. Copialo di nuovo da BotFather."), none: l("Usługa jeszcze nie odpowiada. Spróbuj za chwilę.", "The service does not answer yet. Try again in a moment.", "Il servizio non risponde ancora. Riprova fra poco."),
@@ -59,6 +62,7 @@ export function TelegramCard({ cfg, className }: { /** Only in the administratio
     <section className={cn("rounded-[20px] border border-current/15 px-6 py-6", className)}>
       <h2 className="flex items-center gap-3.5 font-display text-[1.6rem] leading-tight"><span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#1F6F9A] text-white"><ChatIcon on="telegram" className="h-5.5 w-5.5" /></span>{t(T.t)}</h2>
       <p className="mt-3 max-w-3xl text-[16px] leading-relaxed opacity-80">{t(cfg ? T.d : T.dDesk)}</p>
+      {cfg && <p className="mt-4"><Link href="/admin/guides/telegram" className={LINE}><Icon name="journal" className="h-4.5 w-4.5" />{t(T.guide)}</Link></p>}
       {go && (
         <div className="mt-5">
           {me.linked ? <><p className="flex items-center gap-2.5 text-[16.5px]"><span aria-hidden className={cn("h-3 w-3 shrink-0 rounded-full", me.active ? "bg-emerald-500" : "bg-current/30")} />{t(me.active ? T.on : T.off, me.name || t(T.you))}</p>
@@ -66,6 +70,7 @@ export function TelegramCard({ cfg, className }: { /** Only in the administratio
           : <><div className="flex flex-wrap items-center gap-3">{open ? <a href={open} target="_blank" rel="noopener noreferrer" className={FULL}><ChatIcon on="telegram" className="h-4.5 w-4.5" />{t(T.again)}</a> : <button type="button" disabled={busy} onClick={() => void link()} className={FULL}><ChatIcon on="telegram" className="h-4.5 w-4.5" />{t(T.link)}</button>}</div>{open && <p role="status" className="hov-two-in mt-3 max-w-xl text-[16px] leading-relaxed">{t(T.now)}</p>}</>}
         </div>
       )}
+      {go && me.linked && <details className="group mt-6 border-t border-current/15"><summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[16.5px]">{t(T.cmds)}<Icon name="plus" className="h-5 w-5 shrink-0 transition-transform group-open:rotate-45" /></summary><TelegramCommands className="mb-4" /></details>}
       {set && (
         <div className={cn(go && "mt-7 border-t border-current/15 pt-6")}>
           {bot?.ready && bot.hooked ? <p className="flex items-center gap-2.5 text-[16px]"><Icon name="check" className="h-4.5 w-4.5 text-emerald-600 dark:text-emerald-400" />{t(T.ready, name)}</p>

@@ -1,3 +1,4 @@
+import { normalizeMediaPicks } from "@/lib/media-picks";
 import { getDrafts } from "@/lib/drafts";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MediaOptimizer } from "@/components/admin/MediaOptimizer";
@@ -58,13 +59,13 @@ export default async function AdminMedia({ params, searchParams }: { params: Pro
     const { data } = await supabase.from("site_media").select("key, url");
     const dr = await getDrafts(), overrides = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
     for (const [k, u] of Object.entries(dr?.media ?? {})) { if (u) overrides[k] = u; else delete overrides[k]; }
-    const { data: def } = await supabase.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle();
+    const { data: sets } = await supabase.from("site_settings").select("key, value").in("key", ["media_defaults", "media_picks"]), def = sets?.find((x) => x.key === "media_defaults"), picks = normalizeMediaPicks(sets?.find((x) => x.key === "media_picks")?.value);
     return (
       <>
         <PageHead title={d.media.title} lead={d.media.lead} />
         {tabs}
         <MediaOptimizer locale={locale} />
-        <MediaManager slots={MEDIA_SLOTS} overrides={overrides} signNames={{ ...Object.fromEntries(SIGN_KEYS.map((s) => [s, ts(s)])), ...names, ...opens }} d={d} defaults={normalizeMediaDefaults(dr?.setting.media_defaults ?? def?.value)} />
+        <MediaManager picks={picks} slots={MEDIA_SLOTS} overrides={overrides} signNames={{ ...Object.fromEntries(SIGN_KEYS.map((s) => [s, ts(s)])), ...names, ...opens }} d={d} defaults={normalizeMediaDefaults(dr?.setting.media_defaults ?? def?.value)} />
       </>
     );
   }

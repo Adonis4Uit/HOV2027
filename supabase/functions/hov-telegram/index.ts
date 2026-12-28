@@ -4,7 +4,8 @@
 //  POST { op: "send", ids }     ← the database (trigger telegram_send on `notifications`, header x-hov-key): new notices of the team.
 //  POST { op: "setup" }         ← an administrator («Get the bot ready»): tells Telegram where to write and which commands exist.
 //  POST { op: "test" }          ← a member of the team («Try it now»): one message in her own chat.
-//  POST (from Telegram)         ← /start CODE links the chat, /waiting, /pause, /resume, /stop. Known by a secret only Telegram and this function have.
+//  POST (from Telegram)         ← /start CODE links the chat, then /today, /waiting, /money, /visits, /panel, /test, /pause, /resume, /language, /stop, /help (N99).
+//                                 Everything only reads: from Telegram nobody can change the site. Known by a secret only Telegram and this function have.
 //
 // The token of the bot lives only in the secrets of the functions (TELEGRAM_BOT_TOKEN): never in the code, never in a setting, never in a log.
 // Messages say what happened and open the right page. Names and questions of clients stay out of Telegram unless «detail» is on in the setting `telegram`.
@@ -27,7 +28,16 @@ const page = (l: L, href: string | null) => (href && /^https:\/\//.test(href) ? 
 const TX: Record<string, Record<L, string>> = {
   open: { pl: "Otwórz", en: "Open", it: "Apri" },
   sit: { pl: "Usiądź przy stole", en: "Sit at the table", it: "Siediti al tavolo" },
-  linked: { pl: "Gotowe, {n}. Tutaj dostaniesz powiadomienia zespołu House of Venus.\n\n/waiting kto czeka teraz\n/pause przerwa\n/resume włącz z powrotem\n/stop odłącz ten czat", en: "Done, {n}. The notices for the House of Venus team will arrive here.\n\n/waiting who is waiting now\n/pause take a break\n/resume switch them on again\n/stop disconnect this chat", it: "Fatto, {n}. Gli avvisi per il team di House of Venus arrivano qui.\n\n/waiting chi aspetta adesso\n/pause fai una pausa\n/resume riattiva gli avvisi\n/stop scollega questa chat" },
+  linked: { pl: "Gotowe, {n}. Od teraz piszę do Ciebie, gdy na houseofvenus.pl coś się dzieje.\n\n{h}", en: "Done, {n}. From now on I write to you when something happens on houseofvenus.pl.\n\n{h}", it: "Fatto, {n}. Da adesso ti scrivo quando succede qualcosa su houseofvenus.pl.\n\n{h}" },
+  help: { pl: "Dotknij polecenia:", en: "Touch a command:", it: "Tocca un comando:" },
+  calm: { pl: "Nic nie czeka. Wszystko zrobione.", en: "Nothing is waiting. All done.", it: "Niente in attesa. Tutto fatto." },
+  head: { pl: "Co czeka teraz:", en: "What is waiting now:", it: "Che cosa aspetta adesso:" },
+  notyou: { pl: "Te liczby widzi tylko administracja.", en: "Only the administration sees these numbers.", it: "Questi numeri li vede solo l'amministrazione." },
+  money: { pl: "Opłacone zamówienia (bez testowych)\nDziś: {a}\n7 dni: {b}\n30 dni: {c}", en: "Paid orders (test ones left out)\nToday: {a}\n7 days: {b}\n30 days: {c}", it: "Ordini pagati (senza quelli di prova)\nOggi: {a}\n7 giorni: {b}\n30 giorni: {c}" },
+  visits: { pl: "Odwiedziny\nDziś: {a} osób, {b} stron\n7 dni: {c} osób, {d} stron", en: "Visits\nToday: {a} people, {b} pages\n7 days: {c} people, {d} pages", it: "Visite\nOggi: {a} persone, {b} pagine\n7 giorni: {c} persone, {d} pagine" },
+  go: { pl: "Dokąd?", en: "Where to?", it: "Dove andiamo?" },
+  tongue: { pl: "W jakim języku mam pisać?\n/polski\n/english\n/italiano", en: "In which language shall I write?\n/polski\n/english\n/italiano", it: "In che lingua ti scrivo?\n/polski\n/english\n/italiano" },
+  spoken: { pl: "Dobrze, od teraz po polsku.", en: "Good, English from now on.", it: "Va bene, da adesso in italiano." },
   old: { pl: "Ten link już wygasł. Wróć do panelu i naciśnij «Połącz Telegram» jeszcze raz.", en: "This link has expired. Go back to the panel and press «Connect Telegram» again.", it: "Questo link è scaduto. Torna nel pannello e premi di nuovo «Collega Telegram»." },
   who: { pl: "To bot dla zespołu House of Venus. Połączysz go w swoim panelu, przyciskiem «Połącz Telegram».", en: "This bot is for the House of Venus team. You connect it from your panel, with the button «Connect Telegram».", it: "Questo bot è per il team di House of Venus. Si collega dal tuo pannello, con il pulsante «Collega Telegram»." },
   stop: { pl: "Odłączone. Nic więcej tu nie przyjdzie.", en: "Disconnected. Nothing else will arrive here.", it: "Scollegato. Qui non arriva più nulla." },
@@ -40,10 +50,34 @@ const TX: Record<string, Record<L, string>> = {
   test: { pl: "Działa! Tak będą wyglądać powiadomienia House of Venus.", en: "It works! This is how the House of Venus notices will look.", it: "Funziona! Così arrivano gli avvisi di House of Venus." },
 };
 const CMDS: Record<L, [string, string][]> = {
-  pl: [["waiting", "Kto czeka teraz przy stole"], ["pause", "Wstrzymaj powiadomienia"], ["resume", "Włącz je z powrotem"], ["stop", "Odłącz ten czat"]],
-  en: [["waiting", "Who is waiting at the table"], ["pause", "Pause the notices"], ["resume", "Switch them on again"], ["stop", "Disconnect this chat"]],
-  it: [["waiting", "Chi aspetta adesso al tavolo"], ["pause", "Metti in pausa gli avvisi"], ["resume", "Riattivali"], ["stop", "Scollega questa chat"]],
+  pl: [["today", "Co czeka teraz: zamówienia, czytania, pytania"], ["waiting", "Kto czeka przy stole na żywo"], ["money", "Ile sprzedaliśmy"], ["visits", "Ile osób odwiedziło stronę"], ["panel", "Przyciski do paneli i strony"], ["test", "Wyślij mi próbne powiadomienie"], ["pause", "Wstrzymaj powiadomienia"], ["resume", "Włącz je z powrotem"], ["language", "Zmień język"], ["stop", "Odłącz ten czat"], ["help", "Wszystkie polecenia"]],
+  en: [["today", "What is waiting: orders, readings, questions"], ["waiting", "Who is waiting at the live table"], ["money", "How much we have sold"], ["visits", "How many people visited the site"], ["panel", "Buttons to the panels and the site"], ["test", "Send me a trial notice"], ["pause", "Pause the notices"], ["resume", "Switch them on again"], ["language", "Change language"], ["stop", "Disconnect this chat"], ["help", "All the commands"]],
+  it: [["today", "Che cosa aspetta: ordini, letture, domande"], ["waiting", "Chi aspetta al tavolo dal vivo"], ["money", "Quanto abbiamo venduto"], ["visits", "Quante persone hanno visitato il sito"], ["panel", "Pulsanti per i pannelli e il sito"], ["test", "Mandami un avviso di prova"], ["pause", "Metti in pausa gli avvisi"], ["resume", "Riattivali"], ["language", "Cambia lingua"], ["stop", "Scollega questa chat"], ["help", "Tutti i comandi"]],
 };
+const helpText = (l: L) => `${TX.help[l]}\n${CMDS[l].map(([c, d]) => `/${c} ${d}`).join("\n")}`;
+type Need = "reader" | "moderator" | "shop" | "content";
+const ROLE: Record<string, Need> = { astrologer: "reader", moderator: "moderator", shop_manager: "shop", editor: "content" };
+const may = (p: Person | null, n: Need) => !!p && (p.role === "admin" || ROLE[p.role] === n || !!p.desks?.includes(n));
+/** What can be waiting, for whom, and the page that opens. */
+const WAITS: { need: Need; table: string; f: (q: any) => any; to: string; n: Record<L, string> }[] = [
+  { need: "reader", table: "live_tables", f: (q) => q.eq("kind", "reader").eq("status", "wait"), to: "/desk/reader/live", n: { pl: "Czekają przy stole", en: "Waiting at the table", it: "Aspettano al tavolo" } },
+  { need: "reader", table: "readings", f: (q) => q.eq("status", "paid").or("body.is.null,body.eq."), to: "/desk/reader/queue", n: { pl: "Czytania do napisania", en: "Readings to write", it: "Letture da scrivere" } },
+  { need: "shop", table: "orders", f: (q) => q.eq("status", "paid").not("is_test", "is", true), to: "/desk/shop/orders", n: { pl: "Zamówienia do wysłania", en: "Orders to send", it: "Ordini da spedire" } },
+  { need: "shop", table: "orders", f: (q) => q.eq("status", "pending").not("is_test", "is", true), to: "/desk/shop/orders", n: { pl: "Zamówienia czekają na płatność", en: "Orders waiting for the payment", it: "Ordini in attesa di pagamento" } },
+  { need: "shop", table: "withdrawals", f: (q) => q.eq("status", "new"), to: "/desk/shop/orders", n: { pl: "Nowe zwroty", en: "New returns", it: "Nuovi resi" } },
+  { need: "shop", table: "piece_questions", f: (q) => q.eq("status", "new"), to: "/desk/shop/products?tab=questions", n: { pl: "Pytania o rzeczy", en: "Questions about the pieces", it: "Domande sui capi" } },
+  { need: "moderator", table: "contact_messages", f: (q) => q.eq("status", "open"), to: "/desk/moderator/inbox", n: { pl: "Wiadomości bez odpowiedzi", en: "Messages without an answer", it: "Messaggi senza risposta" } },
+  { need: "moderator", table: "house_requests", f: (q) => q.eq("status", "open"), to: "/desk/moderator/inbox", n: { pl: "Prośby klientek", en: "Clients' requests", it: "Richieste delle clienti" } },
+  { need: "moderator", table: "reviews", f: (q) => q.eq("status", "pending"), to: "/desk/moderator/community", n: { pl: "Opinie do zatwierdzenia", en: "Reviews to approve", it: "Recensioni da approvare" } },
+  { need: "moderator", table: "reports", f: (q) => q.eq("status", "open"), to: "/desk/moderator/community", n: { pl: "Zgłoszenia", en: "Reports", it: "Segnalazioni" } },
+];
+const PLACES: { need?: Need | "admin"; to: string; n: Record<L, string> }[] = [
+  { need: "admin", to: "/admin", n: { pl: "Administracja", en: "Administration", it: "Amministrazione" } }, { need: "admin", to: "/admin/today", n: { pl: "Dziś", en: "Today", it: "Oggi" } },
+  { need: "reader", to: "/desk/reader", n: { pl: "Astrologia i tarot", en: "Astrology and tarot", it: "Astrologia e tarocchi" } }, { need: "shop", to: "/desk/shop", n: { pl: "Sklep", en: "Shop", it: "Negozio" } },
+  { need: "moderator", to: "/desk/moderator", n: { pl: "Klientki i Salon", en: "Clients and Salon", it: "Clienti e Salotto" } }, { need: "content", to: "/desk/content", n: { pl: "Treści", en: "Contents", it: "Contenuti" } },
+  { to: "", n: { pl: "Strona", en: "The site", it: "Il sito" } },
+];
+const warsaw = (back: number) => new Date(Date.now() - back * 86_400_000).toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
 const ABOUT: Record<L, string> = { pl: "Powiadomienia dla zespołu House of Venus.", en: "Notices for the House of Venus team.", it: "Avvisi per il team di House of Venus." };
 
 type Reply<T> = { ok: boolean; result?: T; error_code?: number; description?: string; parameters?: { retry_after?: number } };
@@ -151,20 +185,44 @@ async function heard(u: Update) {
     if (!c || !inTeam(p)) return void (await message(chat.id, TX.old[l]));
     const g = lang(c.lang), name = (m.from?.username ? `@${m.from.username}` : m.from?.first_name ?? "").slice(0, 60);
     const { error } = await db.from("staff_telegram").upsert({ user_id: p!.id, chat: chat.id, name, lang: g, active: true, linked_at: new Date().toISOString() });
-    return void (await message(chat.id, error ? TX.old[g] : TX.linked[g].replace("{n}", (p!.full_name ?? "").split(" ")[0] || name)));
+    return void (await message(chat.id, error ? TX.old[g] : TX.linked[g].replace("{n}", (p!.full_name ?? "").split(" ")[0] || name).replace("{h}", helpText(g))));
   }
   if (!mine.length) return void (await message(chat.id, TX.who[l]));
   if (cmd === "stop") { await db.from("staff_telegram").delete().eq("chat", chat.id); return void (await message(chat.id, TX.stop[l])); }
   if (cmd === "pause" || cmd === "resume") { await db.from("staff_telegram").update({ active: cmd === "resume" }).eq("chat", chat.id); return void (await message(chat.id, TX[cmd][l])); }
+  const tongue = ({ polski: "pl", english: "en", italiano: "it" } as Record<string, L>)[cmd];
+  if (tongue) { await db.from("staff_telegram").update({ lang: tongue }).eq("chat", chat.id); return void (await message(chat.id, `${TX.spoken[tongue]}\n\n${helpText(tongue)}`)); }
+  if (cmd === "language") return void (await message(chat.id, TX.tongue[l]));
+  const people = await Promise.all(mine.map((x) => person(x.user_id))), team = people.filter(inTeam), boss = team.some((p) => p!.role === "admin");
+  // Whoever has left the team no longer gets an answer.
+  if (!team.length) { await db.from("staff_telegram").delete().eq("chat", chat.id); return void (await message(chat.id, TX.stop[l])); }
+  if (cmd === "test") return void (await message(chat.id, TX.test[l], { reply_markup: button(TX.open[l], page(l, "/desk")) }));
+  if (cmd === "today") {
+    const list = WAITS.filter((w) => team.some((p) => may(p, w.need))), n = await Promise.all(list.map(async (w) => (await w.f(db.from(w.table).select("*", { count: "exact", head: true }))).count ?? 0));
+    const some = list.map((w, i) => ({ ...w, c: n[i]! })).filter((w) => w.c > 0);
+    if (!some.length) return void (await message(chat.id, TX.calm[l], { reply_markup: button(TX.open[l], page(l, boss ? "/admin/today" : "/desk")) }));
+    return void (await message(chat.id, [TX.head[l], ...some.map((w) => `${w.n[l]}: ${w.c}`)].join("\n"), { reply_markup: { inline_keyboard: some.slice(0, 8).map((w) => [{ text: `${w.n[l]} (${w.c})`, url: page(l, w.to) }]) } }));
+  }
+  if (cmd === "panel") return void (await message(chat.id, TX.go[l], { reply_markup: { inline_keyboard: PLACES.filter((x) => !x.need || (x.need === "admin" ? boss : team.some((p) => may(p, x.need as Need)))).map((x) => [{ text: x.n[l], url: `${SITE}/${l}${x.to}` }]) } }));
+  if ((cmd === "money" || cmd === "visits") && !boss) return void (await message(chat.id, TX.notyou[l]));
+  if (cmd === "money") {
+    const { data: o } = await db.from("orders").select("total, currency, created_at, status").in("status", ["paid", "shipped", "delivered", "completed"]).not("is_test", "is", true).gte("created_at", new Date(Date.now() - 31 * 86_400_000).toISOString()).limit(2000);
+    const rows = (o ?? []) as { total: number; currency: string; created_at: string }[], sum = (from: string) => { const by: Record<string, number> = {}; for (const x of rows) if (new Date(x.created_at).toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" }) >= from) by[x.currency || "PLN"] = (by[x.currency || "PLN"] ?? 0) + Number(x.total); return Object.entries(by).map(([c, v]) => `${v.toFixed(2)} ${c}`).join(" + ") || "0"; };
+    return void (await message(chat.id, TX.money[l].replace("{a}", sum(warsaw(0))).replace("{b}", sum(warsaw(6))).replace("{c}", sum(warsaw(29))), { reply_markup: button(TX.open[l], page(l, "/admin/orders")) }));
+  }
+  if (cmd === "visits") {
+    const { data: v } = await db.from("site_stats").select("day, kind, n").in("kind", ["view", "visit"]).gte("day", warsaw(6)), rows = (v ?? []) as { day: string; kind: string; n: number }[], t = warsaw(0);
+    const sum = (k: string, d?: string) => String(rows.filter((x) => x.kind === k && (!d || x.day === d)).reduce((a, x) => a + x.n, 0));
+    return void (await message(chat.id, TX.visits[l].replace("{a}", sum("visit", t)).replace("{b}", sum("view", t)).replace("{c}", sum("visit")).replace("{d}", sum("view")), { reply_markup: button(TX.open[l], page(l, "/admin/stats")) }));
+  }
   if (cmd === "waiting") {
-    const people = await Promise.all(mine.map((x) => person(x.user_id)));
-    if (!people.some((p) => inTeam(p) && (["admin", "astrologer"].includes(p!.role) || p!.desks?.includes("reader")))) return void (await message(chat.id, TX.noread[l]));
+    if (!team.some((p) => may(p, "reader"))) return void (await message(chat.id, TX.noread[l]));
     const { data: t } = await db.from("live_tables").select("code, status, at").eq("kind", "reader").in("status", ["wait", "ask"]).order("created_at").limit(50);
     const all = (t ?? []) as { code: string; status: string; at: string | null }[], now = all.filter((x) => x.status === "wait" && (!x.at || Date.parse(x.at) < Date.now() + 45 * 60_000)), asks = all.filter((x) => x.status === "ask");
     if (!now.length && !asks.length) return void (await message(chat.id, TX.none[l]));
     return void (await message(chat.id, [now.length && TX.waiting[l].replace("{n}", String(now.length)), asks.length && TX.asks[l].replace("{n}", String(asks.length))].filter(Boolean).join("\n"), { reply_markup: button(now.length === 1 ? TX.sit[l] : TX.open[l], page(l, now.length === 1 ? `/desk/reader/live?t=${now[0].code}` : "/desk/reader/live")) }));
   }
-  await message(chat.id, TX.linked[l].split("\n\n")[1]);
+  await message(chat.id, helpText(l));
 }
 
 const tried = new Map<string, number>();

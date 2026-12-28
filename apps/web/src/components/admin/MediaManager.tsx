@@ -5,6 +5,8 @@ import { useRef, useState, useTransition } from "react";
 import { Icon } from "@/components/icons/Icon";
 import { useRouter } from "@/i18n/navigation";
 import { saveMedia } from "@/lib/actions/admin";
+import type { MediaPicks } from "@/lib/media-picks";
+import { PictureChoices } from "./PictureChoices";
 import { setSetting } from "@/lib/save-setting";
 import { setsOf, type MediaDefaults, type MediaPick, type MediaSet } from "@/lib/media-defaults";
 import type { AdminDict } from "@/lib/admin-i18n";
@@ -27,7 +29,7 @@ const X = {
 } as const;
 
 /** Every editorial image, grouped; each can be replaced by an upload or returned to the original. */
-export function MediaManager({ slots, overrides, signNames, d, defaults, plain }: { /** Only the pictures, without the choice of the set for the whole site. */ plain?: boolean; slots: Slot[]; overrides: Record<string, string>; signNames: Record<string, string>; d: AdminDict; defaults: MediaDefaults }) {
+export function MediaManager({ slots, overrides, signNames, d, defaults, plain, picks }: { /** Chosen ready pictures and the ones used before (N99). */ picks?: MediaPicks; /** Only the pictures, without the choice of the set for the whole site. */ plain?: boolean; slots: Slot[]; overrides: Record<string, string>; signNames: Record<string, string>; d: AdminDict; defaults: MediaDefaults }) {
   const t = d.media;
   const router = useRouter();
   const toast = useToast();
@@ -76,15 +78,15 @@ export function MediaManager({ slots, overrides, signNames, d, defaults, plain }
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
         {slots.filter((s) => s.group === g).map((s) => (
-          <Tile key={s.key} slot={s} url={def.custom ? overrides[s.key] : undefined} label={signNames[s.label] ?? s.label.replace(/^[a-z]+(?= \d$)/, (k) => signNames[k] ?? k)} d={d} pin={def.slots[s.key]} site={def.pick} saving={saving} onPin={(v) => { const slots2 = { ...def.slots }; if (v) slots2[s.key] = v; else delete slots2[s.key]; saveDef({ ...def, slots: slots2 }); }} />
+          <Tile key={s.key} slot={s} url={def.custom ? overrides[s.key] : undefined} chosen={picks?.pick[s.key]} old={picks?.old[s.key]} label={signNames[s.label] ?? s.label.replace(/^[a-z]+(?= \d$)/, (k) => signNames[k] ?? k)} d={d} pin={def.slots[s.key]} site={def.pick} saving={saving} onPin={(v) => { const slots2 = { ...def.slots }; if (v) slots2[s.key] = v; else delete slots2[s.key]; saveDef({ ...def, slots: slots2 }); }} />
         ))}
       </div>
     </div>
   );
 }
 
-function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; url?: string; label: string; d: AdminDict; pin?: MediaSet; site: MediaPick; saving: boolean; onPin: (v: MediaSet | null) => void }) {
-  const t = d.media;
+function Tile({ slot, url: own, chosen, old, label, d, pin, site, saving, onPin }: { chosen?: string; old?: string[]; slot: Slot; url?: string; label: string; d: AdminDict; pin?: MediaSet; site: MediaPick; saving: boolean; onPin: (v: MediaSet | null) => void }) {
+  const t = d.media, url = chosen ?? own;
   const router = useRouter();
   const file = useRef<HTMLInputElement>(null);
   const [pending, start] = useTransition();
@@ -126,7 +128,7 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
   };
   return (
     <figure className="overflow-hidden rounded-xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.03]">
-      <div className={cn("relative isolate aspect-[3/4] overflow-hidden bg-[#0C0B0D] [contain:paint]", (slot.key === "hero" || slot.group === "pages") && "aspect-[4/3]", (slot.group === "planets" || slot.group === "emblems") && "aspect-square")}>
+      <div className={cn("relative isolate aspect-[3/4] overflow-hidden bg-[#0C0B0D] [contain:paint]", (slot.key === "hero" || slot.group === "pages" || slot.group === "desks") && "aspect-[4/3]", (slot.group === "planets" || slot.group === "emblems") && "aspect-square")}>
         <Image src={src} alt="" fill sizes="240px" aria-hidden className="scale-110 transform-gpu object-cover opacity-40 blur-xl will-change-transform" />
         <SourceBadge src={src} />
         <Image src={src} alt="" fill sizes="240px" onError={() => { if (src !== slot.original) setBad(String(want)); }} className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
@@ -151,6 +153,7 @@ function Tile({ slot, url, label, d, pin, site, saving, onPin }: { slot: Slot; u
             </button>
           )}
         </div>
+        <PictureChoices slot={slot.key} first={typeof slot.original === "string" ? slot.original : slot.original.src} now={typeof src === "string" ? src : src.src} old={old} />
         {avail.length > 1 && (
           <div className="flex rounded-md border border-black/10 p-0.5 text-[10px] dark:border-white/15">
             {([[null, t.defSite], ["d1", "1"], ["d2", "2"], ["d3", "3"]] as const).filter(([v]) => !v || avail.includes(v)).map(([v, l]) => (

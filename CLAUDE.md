@@ -88,3 +88,5 @@ done and what comes next) before touching anything.
     answers): never «the house», «our house», «la casa», «la maison», «dom», «nasz dom» to mean the brand. The word house / casa / dom stays only for a real home, for another
     fashion house («casa di moda», «dom mody») and for the 12 astrological houses; there say «astrological house» / «casa astrologica» / «dom astrologiczny» wherever it could be
     taken for the brand. For the AI the rule is `BRAND_RULE` in `apps/web/src/lib/gen-policy.ts`.
+22. **Nothing made is ever deleted (owner's rule, 28/12/2026, 13:40).** Every picture generated for House of Venus stays as a choice, also when another takes its place: ready
+    alternatives go in `MEDIA_ALTS` (`lib/media-picks.ts`, covers of the panels in `lib/desk-alts.ts`), a replaced picture stays in `media_picks.old`. The first picture is always one of the choices.

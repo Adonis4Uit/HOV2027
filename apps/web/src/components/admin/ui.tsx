@@ -2,8 +2,9 @@ import { cn } from "@/lib/cn";
 
 export function PageHead({ title, lead, action }: { title: string; lead?: string; action?: React.ReactNode }) {
   return (
-    <header className="mb-8 flex flex-col gap-4 max-md:items-start md:flex-row md:items-end md:justify-between">
-      <div>
+    <header className="mb-8 flex flex-col gap-4 max-md:items-start md:flex-row md:flex-wrap md:items-end md:justify-between">
+      {/* Many buttons go on a line of their own instead of squeezing the title. */}
+      <div className="min-w-0 md:flex-1 md:basis-[22rem]">
         <h1 className="font-display text-4xl leading-none tracking-[-0.01em] md:text-5xl">{title}</h1>
         {lead && <p className="mt-3 text-sm text-black/50 dark:text-white/50">{lead}</p>}
       </div>

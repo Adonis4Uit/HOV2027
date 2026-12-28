@@ -8,7 +8,7 @@ import sharp from "sharp";
 
 const SITE = process.env.SITE || "https://houseofvenus.pl", OUT = process.env.OUT || "look-out", ONLY = process.env.ONLY?.split(",");
 const SOME = ["", "/shop", "/tarot", "/matrix", "/numerology", "/calculators", "/astrology", "/readings", "/account"];
-const ALL = [...SOME, "/venus", "/horoscope", "/today", "/reports", "/journal", "/looks", "/atelier", "/gifts", "/gift", "/scanner", "/care", "/help", "/about", "/legal", "/extra", "/salon", "/whats-new", "/venus-quiz", "/wardrobe", "/documents"];
+const ALL = [...SOME, "/venus", "/horoscope", "/today", "/reports", "/journal", "/looks", "/atelier", "/gifts", "/scanner", "/care", "/help", "/about", "/legal", "/extra", "/salon", "/whats-new", "/venus-quiz", "/wardrobe", "/documents"];
 const PAGES = [...ALL.map((p) => `/pl${p}`), ...SOME.map((p) => `/it${p}`), ...SOME.slice(0, 5).map((p) => `/en${p}`)].filter((p) => !ONLY || ONLY.includes(p));
 const SIZES = [[390, 844], [1280, 800]], TALL = 6000;
 
@@ -47,6 +47,8 @@ const PAUSE = "*,*::before,*::after{animation:none!important;transition:none!imp
 
 await mkdir(OUT, { recursive: true });
 const before = await readFile(`${OUT}/report.json`, "utf8").then(JSON.parse).catch(() => null), had = new Map((before?.pages ?? []).map((x) => [`${x.p}@${x.w}`, x]));
+// A 404 is right for a page switched off in the dashboard: not in the sitemap and already closed the week before.
+const listed = new Set([...(await fetch(`${SITE}/sitemap.xml`).then((r) => r.text()).catch(() => "")).matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1].replace(/\/$/, "")));
 const browser = await chromium.launch(), pages = [], keep = new Set(["report.json", "README.md", ".git"]);
 for (const [w, h] of SIZES) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 700, reducedMotion: "reduce", colorScheme: "light", locale: "pl-PL", timezoneId: "Europe/Warsaw" });
@@ -56,7 +58,7 @@ for (const [w, h] of SIZES) {
     page.on("pageerror", (e) => { if (errs.length < 3) errs.push(String(e.message).slice(0, 120)); });
     try {
       const r = await page.goto(SITE + p, { waitUntil: "load", timeout: 60000 });
-      if (!r || r.status() >= 400) row.problems.push({ k: "status", t: String(r?.status() ?? "?") });
+      if (r?.status() === 404 && !listed.has(p) && !had.get(id)?.img) row.off = true; else if (!r || r.status() >= 400) row.problems.push({ k: "status", t: String(r?.status() ?? "?") });
       else {
         await page.addStyleTag({ content: PAUSE }); await page.waitForTimeout(1800);
         // Pictures and blocks that appear while scrolling must be there.

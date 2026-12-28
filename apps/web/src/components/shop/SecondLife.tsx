@@ -2,7 +2,7 @@
 // no promise on a single piece (EU rules on environmental claims, in force from 27/9/2026). Figures checked in the sources on 23/12/2026.
 import { getTranslations } from "next-intl/server";
 
-const EURIC = "https://circulareconomy.europa.eu/platform/en/node/7127", UU = "https://research-portal.uu.nl/en/publications/do-we-save-the-environment-by-buying-second-hand-clothes-the-envi/", WRAP = "https://transition-pathways.europa.eu/textiles/library-and-support-resources/wrap-report-publishes-results-calculating-displacement-rates";
+const EURIC = "https://circulareconomy.europa.eu/platform/en/node/7127", UU = "https://research-portal.uu.nl/en/publications/do-we-save-the-environment-by-buying-second-hand-clothes-the-envi/", WRAP = "https://www.wrap.ngo/resources/report/displacement-rates-untangled";
 const FACTS = [["co2", EURIC], ["water", EURIC], ["climate", UU], ["buy", WRAP]] as const;
 
 export async function SecondLife({ className }: { className?: string }) {

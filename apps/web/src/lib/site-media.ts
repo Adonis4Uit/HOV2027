@@ -1,3 +1,4 @@
+import { normalizeMediaPicks } from "./media-picks";
 import { readDrafts } from "@/lib/draft-keys";
 import { cache } from "react";
 import type { StaticImageData } from "next/image";
@@ -150,7 +151,7 @@ async function genExisting(sb: ReturnType<typeof createPublicClient>): Promise<S
 export const getMediaOverrides = cache(async function getMediaOverrides(): Promise<Record<string, string>> {
   try {
     const sb = createPublicClient();
-    const [{ data }, { data: def }] = await Promise.all([sb.from("site_media").select("key, url"), sb.from("site_settings").select("value").eq("key", "media_defaults").maybeSingle()]);
+    const [{ data }, { data: sets }] = await Promise.all([sb.from("site_media").select("key, url"), sb.from("site_settings").select("key, value").in("key", ["media_defaults", "media_picks"])]), def = sets?.find((x) => x.key === "media_defaults"), picks = normalizeMediaPicks(sets?.find((x) => x.key === "media_picks")?.value).pick;
     const own = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
     const dr = await readDrafts(), d = normalizeMediaDefaults(dr?.setting.media_defaults ?? def?.value);
     if (dr) for (const [k, u] of Object.entries(dr.media)) { if (u) { own[k] = u; d.custom = true; } else delete own[k]; }
@@ -163,7 +164,7 @@ export const getMediaOverrides = cache(async function getMediaOverrides(): Promi
     const modern = Object.fromEntries([...keys].filter((k) => !own[k]).map((k) => [k, pick(k)]).filter(([, p]) => !!p).map(([k, p]) => [k, `${GEN}/${p}`]));
     // «Default 4»: the owner's saved set wins over the built-in sets (slots it doesn't have fall back to «1»).
     const d4 = d.pick === "d4" ? Object.fromEntries(Object.entries(d.d4 ?? {}).filter(([k]) => !own[k] && !d.slots[k])) : {};
-    return homeUrls({ ...modern, ...d4, ...own });
+    return homeUrls({ ...modern, ...d4, ...own, ...picks });
   } catch {
     return {};
   }

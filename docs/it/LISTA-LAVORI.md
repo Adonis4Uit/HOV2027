@@ -5,6 +5,15 @@
 
 
 
+## N99 · 28/12/2026, 13:40 · Sfondi nuovi dell'amministrazione, mazzi attivati, Telegram spiegato da zero
+> Adonis è entrato col suo account in Chrome sul computer: posso guardare l'amministrazione e l'account dal vivo.
+- [x] Attivare i mazzi Schizzo d'atelier e Barocco rosa
+- [ ] Amministrazione: sfondi alternativi più belli, uno anche con il logo e la scritta House of Venus. Quello di oggi resta come scelta
+- [ ] Altri pannelli (astrologia, negozio, account, Venus Studio…): altre immagini da scegliere; quelle di oggi restano predefinite
+- [x] Regola: le immagini create non si eliminano mai, restano sempre come scelta, anche quando se ne mette un'altra
+- [ ] Telegram: guida per chi parte da zero, passo per passo, con tutti i comandi e quello che si può fare. Dentro il sito (amministrazione) e come documento
+- [ ] Pannelli dell'amministrazione guardati dal vivo (chiaro e scuro, telefono e computer)
+
 ## N98 · 28/12/2026, 09:37 · Tutto quello che resta, tante immagini senza costo, mazzi nuovi e minori dei mazzi esistenti
 - **28/12, 10:30 (Adonis):** la regola «dove compaiono i minori si vede solo il mazzo Venus» resta come interruttore del pannello ma **spenta**: ora ogni mazzo ha i suoi 56 minori, quindi in letture, stese e pagine si vedono sempre quelli del mazzo scelto.
 > Parole sue: «fai tutto quello che devi fare e genera immagini e quant'altro sfruttando a costo 0 gli unlimited… nuovi mazzi tarocchi, completare con gli arcani minori i mazzi già esistenti (quelli classici prendi gli originali come hai fatto con gli arcani principali) e via dicendo… Più finisci i lavori che devi fare o idee da completare o mai iniziate (a parte indecisi e/o in pausa per ora).»

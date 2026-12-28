@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { SITE_URL } from "@/lib/site-url";
+import { CoverPick } from "@/components/admin/PictureChoices";
 import { DeskSky } from "@/components/desk/DeskSky";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -29,7 +31,7 @@ const T = {
   it: { hi: "Ciao", calm: "Niente in attesa", calmT: "Tutto fatto. Comincia da quello che preferisci.", todo: "Ti aspetta", start: "Apri", note: "Un messaggio da House of Venus" },
 };
 
-export function DeskHome({ desk, todo, lang, name, cover }: { cover?: string; desk: MyDesk; todo: Record<string, number>; lang: keyof L3; name: string }) {
+export function DeskHome({ desk, todo, lang, name, cover, own, old }: { /** The choice of the cover, for whoever may change pictures. */ own?: boolean; old?: string[]; cover?: string; desk: MyDesk; todo: Record<string, number>; lang: keyof L3; name: string }) {
   const t = T[lang], has = new Set(desk.items.map((i) => i.id)), lines = LINES[desk.id].filter((x) => has.has(x.need) && (todo[x.k] ?? 0) > 0);
   return (
     <div>
@@ -41,6 +43,7 @@ export function DeskHome({ desk, todo, lang, name, cover }: { cover?: string; de
           {desk.id === "reader" && <DeskSky lang={lang} />}
           {lines[0] && <p className="hov-two-in mt-6" style={{ animationDelay: "180ms" }}><Link href={`/desk/${desk.id}/${lines[0].to}`} className="group inline-flex min-h-13 items-center gap-3 rounded-full bg-[#E8C27A] px-6 text-[16.5px] font-medium text-[#1A0A14] transition-[filter] hover:brightness-110"><span>{lines[0].name[lang]}: {todo[lines[0].k]}</span><Icon name="arrow" className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" /></Link></p>}
         </div>
+        {own && cover && <CoverPick slot={`desk.${desk.id}`} first={`${SITE_URL}/gen/desk/${desk.id}.jpg`} now={cover} old={old} className="absolute top-3 right-3 z-10 sm:top-5 sm:right-5" />}
       </header>
       {desk.note && <div className="mt-8 max-w-2xl rounded-[22px] bg-[var(--desk)] px-6 py-5 text-[#FBF3E8]"><p className="text-[15px] text-[#E8C27A]">{t.note}</p><p className="mt-1.5 text-[17px] leading-relaxed whitespace-pre-line">{desk.note}</p></div>}
       <h2 className="mt-12 font-display text-[1.9rem] leading-tight">{lines.length ? t.todo : t.calm}</h2>

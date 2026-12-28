@@ -9,6 +9,7 @@ import { cleanFlaws, type Flaw } from "@/lib/flaws";
 import { OCCASIONS } from "@/lib/catalog";
 import type { Deck } from "@/lib/decks";
 import { revalidatePath } from "next/cache";
+import { keepOld, normalizeMediaPicks, okPicture } from "@/lib/media-picks";
 import { LANGS3, sayL3 } from "@/lib/l3";
 import { normalizeTrials } from "@/lib/trials";
 import { cleanPieceI18n, mainLang, type PieceI18n } from "@/lib/piece-i18n";
@@ -515,6 +516,11 @@ export async function saveMedia(key: string, url: string | null): Promise<Result
   if (!/^[a-z0-9_.-]{1,60}$/.test(key)) return { ok: false, error: "key" };
   if (url && !/^(\/media\/|https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/)/.test(url)) return { ok: false, error: "url" };
   if (g.role === "admin" && (await draftOn())) { const bad = await putDraft(g.supabase, g.user.id, "media", key, "", url); return bad ? { ok: false, error: bad } : { ok: true }; }
+  // What was there before stays among the choices of this picture (N99), and the new one wins over a choice made earlier.
+  const [{ data: was }, { data: mp }] = await Promise.all([g.supabase.from("site_media").select("url").eq("key", key).maybeSingle(), g.supabase.from("site_settings").select("value").eq("key", "media_picks").maybeSingle()]);
+  let picks = normalizeMediaPicks(mp?.value);
+  for (const u of [picks.pick[key], was?.url as string | undefined]) if (u && u !== url) picks = keepOld(picks, key, u);
+  if (picks.pick[key] || was?.url) { const { [key]: _gone, ...pick } = picks.pick; await g.supabase.from("site_settings").upsert({ key: "media_picks", value: { ...picks, pick } }); }
   const { error } = url
     ? await g.supabase.from("site_media").upsert({ key, url, updated_at: new Date().toISOString() })
     : await g.supabase.from("site_media").delete().eq("key", key);
@@ -525,6 +531,19 @@ export async function saveMedia(key: string, url: string | null): Promise<Result
     const v = (def?.value ?? {}) as { custom?: boolean };
     if (v.custom === false) await g.supabase.from("site_settings").upsert({ key: "media_defaults", value: { ...v, custom: true } });
   }
+  refresh();
+  return { ok: true };
+}
+
+/** N99: one of the ready pictures (or one used before) for a slot; null = the first one. Nothing is deleted, and «Custom» stays as it is. */
+export async function pickMedia(key: string, url: string | null): Promise<Result> {
+  const g = await guard("media");
+  if (!g.ok) return { ok: false, error: "forbidden" };
+  if (!/^[a-z0-9_.-]{1,60}$/.test(key)) return { ok: false, error: "key" };
+  if (url && !okPicture(url)) return { ok: false, error: "url" };
+  const { data } = await g.supabase.from("site_settings").select("value").eq("key", "media_picks").maybeSingle(), p = normalizeMediaPicks(data?.value), { [key]: _gone, ...rest } = p.pick;
+  const { error } = await g.supabase.from("site_settings").upsert({ key: "media_picks", value: { ...p, pick: url ? { ...rest, [key]: url } : rest } });
+  if (error) return { ok: false, error: error.message };
   refresh();
   return { ok: true };
 }
