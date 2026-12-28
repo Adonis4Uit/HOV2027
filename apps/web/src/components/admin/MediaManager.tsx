@@ -134,7 +134,7 @@ function Tile({ slot, url: own, chosen, old, label, d, pin, site, saving, onPin 
         <Image src={src} alt="" fill sizes="240px" onError={() => { if (src !== slot.original) setBad(String(want)); }} className={cn("object-contain transition", pending && "opacity-40")} placeholder={typeof src === "string" ? "empty" : "blur"} />
         <ZoomButton images={[typeof src === "string" ? src : src.src]} className="absolute top-2 right-2" />
         <button type="button" onClick={() => setInfo(true)} aria-label="Info" title="Info" className="absolute top-2 right-11 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/55 font-serif text-sm text-white italic backdrop-blur hover:bg-[#B08D57] hover:text-black">i</button>
-        {url && <span className="absolute top-2 left-2 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">{t.custom}</span>}
+        {own && !chosen && <span className="absolute top-2 left-2 rounded bg-[#B08D57] px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-black uppercase">{t.custom}</span>}
         {pending && <span className="absolute inset-0 m-auto h-6 w-6 animate-spin rounded-full border-2 border-white border-t-transparent" />}
       </div>
       <figcaption className="space-y-2 p-3">
@@ -147,7 +147,7 @@ function Tile({ slot, url: own, chosen, old, label, d, pin, site, saving, onPin 
           <button type="button" disabled={pending} onClick={() => setLib(true)} title={libText} aria-label={libText} className="flex h-8 w-9 items-center justify-center rounded-md border border-black/10 dark:border-white/15">
             <Icon name="dashboard" className="h-3.5 w-3.5" />
           </button>
-          {url && (
+          {own && !chosen && (
             <button type="button" disabled={pending} onClick={() => start(async () => done(await saveMedia(slot.key, null)))} className="h-8 rounded-md border border-black/10 px-2 text-xs dark:border-white/15">
               {t.reset}
             </button>

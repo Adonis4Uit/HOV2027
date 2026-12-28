@@ -8,11 +8,11 @@
 ## N99 · 28/12/2026, 13:40 · Sfondi nuovi dell'amministrazione, mazzi attivati, Telegram spiegato da zero
 > Adonis è entrato col suo account in Chrome sul computer: posso guardare l'amministrazione e l'account dal vivo.
 - [x] Attivare i mazzi Schizzo d'atelier e Barocco rosa
-- [ ] Amministrazione: sfondi alternativi più belli, uno anche con il logo e la scritta House of Venus. Quello di oggi resta come scelta
-- [ ] Altri pannelli (astrologia, negozio, account, Venus Studio…): altre immagini da scegliere; quelle di oggi restano predefinite
+- [x] Amministrazione: sfondi alternativi più belli, uno anche con il logo e la scritta House of Venus. Quello di oggi resta come scelta
+- [x] Altri pannelli (astrologia, negozio, account, Venus Studio…): altre immagini da scegliere; quelle di oggi restano predefinite
 - [x] Regola: le immagini create non si eliminano mai, restano sempre come scelta, anche quando se ne mette un'altra
-- [ ] Telegram: guida per chi parte da zero, passo per passo, con tutti i comandi e quello che si può fare. Dentro il sito (amministrazione) e come documento
-- [ ] Pannelli dell'amministrazione guardati dal vivo (chiaro e scuro, telefono e computer)
+- [x] Telegram: guida per chi parte da zero, passo per passo, con tutti i comandi e quello che si può fare. Dentro il sito (amministrazione) e come documento
+- [x] Pannelli dell'amministrazione guardati dal vivo (chiaro e scuro, telefono e computer): 56 pagine dell'amministrazione e 34 dell'account a misura di telefono, niente fuori posto; sistemati titolo dei Capi, testata sul telefono, menu dei pannelli
 
 ## N98 · 28/12/2026, 09:37 · Tutto quello che resta, tante immagini senza costo, mazzi nuovi e minori dei mazzi esistenti
 - **28/12, 10:30 (Adonis):** la regola «dove compaiono i minori si vede solo il mazzo Venus» resta come interruttore del pannello ma **spenta**: ora ogni mazzo ha i suoi 56 minori, quindi in letture, stese e pagine si vedono sempre quelli del mazzo scelto.

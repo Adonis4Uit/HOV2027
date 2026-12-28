@@ -4,6 +4,10 @@ Fashion magazine + boutique of 1-of-1 vintage and couture pieces, driven by the 
 Domain **houseofvenus.pl** (set on the Node site in hPanel on 2026-12-15, DNS propagating);
 test URL https://august-olivedrab-shark-11.hostingersite.com.
 
+- **Pictures to choose from (N99):** `lib/media-picks.ts` (setting `media_picks` {pick, old}; ready alternatives `MEDIA_ALTS`, today the covers of the panels in `lib/desk-alts.ts`, files `/gen/desk/<name>-<n>.jpg`). A pick wins over an upload and does not depend on «Custom»; `saveMedia` and `pickMedia` (lib/actions/admin.ts) keep every replaced picture in `old`. UI: `components/admin/PictureChoices.tsx` on the covers and in every tile of Admin › Images. Nothing made is ever deleted.
+- **Covers and tiles (N98):** `COVER_KEYS`/`TILE_PIC_KEYS` in `lib/site-media.ts`, `components/ui/HubTiles.tsx` (9 tiles on a phone, then «Show all»), `AppBackdrop` behind the titles of the HOV APP.
+- **Telegram (N95, N99):** function `hov-telegram` (commands only read), text of the guide in `lib/telegram-guide.ts`, page Admin › Guides › Telegram, documents written by `node scripts/telegram-doc.mjs`.
+
 ## Stack
 - Monorepo pnpm + Turborepo, Node 22. `apps/web`: Next.js 16 (Turbopack, `src/proxy.ts` instead of
   middleware), React 19, Tailwind 4, next-intl 4 (`pl` default, `en`, `it`, prefix always),

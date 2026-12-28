@@ -76,7 +76,7 @@ export default async function AdminOverview({ params, searchParams }: { params: 
           <h1 className="hov-two-in font-display text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.02] text-balance">{`${o.title}, ${(profile?.full_name ?? "").split(" ")[0] || ""}`.replace(/, $/, "")}</h1>
           <p className="hov-two-in mt-3 max-w-xl text-[16px] leading-relaxed text-[#FBF3E8]/85" style={{ animationDelay: "90ms" }}>{o.lead}</p>
         </div>
-        {allowed("media") && <CoverPick slot="desk.admin" first={`${SITE_URL}/gen/desk/admin.jpg`} now={cover} old={old} className="absolute top-3 right-3 z-10 sm:top-4 sm:right-4" />}
+        {allowed("media") && <CoverPick slot="desk.admin" first={`${SITE_URL}/gen/desk/admin.jpg`} now={cover} old={old} className="absolute top-3 left-3 z-10 lg:top-auto lg:right-4 lg:bottom-4 lg:left-auto" />}
       </header>
       {settings.features.pocketPanel !== false && <PocketPanel locale={locale} />}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:flex xl:flex-wrap xl:[&>*]:min-w-0 xl:[&>*]:shrink-0 xl:[&>*]:grow xl:[&>*]:basis-[23%]">

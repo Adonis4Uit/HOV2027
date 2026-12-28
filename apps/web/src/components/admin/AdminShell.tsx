@@ -233,8 +233,8 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
           <button type="button" onClick={() => setOpen(true)} aria-label="Menu" className="p-1">
             <Icon name="menu" className="h-6 w-6" />
           </button>
-          <p className="font-display text-lg">House of Venus · {d.brand}</p>
-          <div className="ml-auto flex items-center gap-1.5">{help && <PageHelp sec={sec} name={d.nav[sec] ?? sec} />}{cfg.favs && <FavStar favs={favs} save={saveFavs} lang={L} />}<AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} compact keys={false} /><AdminBell lang={lang} /></div>
+          <p className="min-w-0 flex-1 truncate font-display text-lg">House of Venus</p>
+          <div className="flex shrink-0 items-center gap-1.5">{help && <PageHelp sec={sec} name={d.nav[sec] ?? sec} />}{cfg.favs && <FavStar favs={favs} save={saveFavs} lang={L} />}<AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} compact keys={false} /><AdminBell lang={lang} /></div>
         </header>
         {desk && (
           <header className="sticky top-0 z-30 hidden h-16 items-center gap-4 border-b border-black/[0.06] bg-[#F6F3EE]/92 px-10 backdrop-blur lg:flex dark:border-white/10 dark:bg-[#0E0D10]/92">
@@ -257,7 +257,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
       <VaultHost />
       <PromptPickerHost />
         <main className="hov-admin-main mx-auto max-w-[1400px] min-w-0 px-4 py-8 md:px-10 md:py-10 2xl:max-w-[1560px]">
-          <div className={cn("mb-6 flex justify-end", desk && "lg:hidden")}><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} keys={!desk} /></div>
+          <div className={cn("mb-6 hidden justify-end lg:flex", desk && "lg:hidden")}><AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} keys={!desk} /></div>
           {!stop && <TeamHere />}
           {stop ? null : children}
         </main>

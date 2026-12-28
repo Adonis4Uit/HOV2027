@@ -76,8 +76,10 @@ export function DeskShell({ desks, admin, lang, user, notices, children }: { des
           <div className="px-6 pt-7 pb-5"><Mark className="h-9 w-auto text-[#E8C27A]" /><p className="mt-5 font-display text-[1.75rem] leading-[1.05] text-balance">{now.name}</p><p className="mt-2 truncate text-[15px] opacity-75">{user}</p></div>
           <nav aria-label={t.menu} className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 pb-4">
             {items.map((i) => { const on = ready && at === i.id; return <Link key={i.id} href={i.href} aria-current={on ? "page" : undefined} className={cn("flex min-h-12 items-center gap-3 rounded-2xl px-3.5 text-[16px] leading-tight transition-colors", on ? "bg-white text-[var(--desk)]" : "hover:bg-white/10")}><Icon name={i.icon} className="h-5 w-5 shrink-0" /><span className="min-w-0 flex-1">{i.name}</span>{count(i.n)}</Link>; })}
+            {/* On a low screen the tools of this panel come first, the other panels follow while scrolling. */}
+            <div className="!mt-5 border-t border-white/15 pt-4">{others}</div>
           </nav>
-          <div className="space-y-2 border-t border-white/15 px-3 py-4">{others}{foot}</div>
+          <div className="border-t border-white/15 px-3 py-3">{foot}</div>
         </aside>
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 bg-[var(--desk)] px-4 text-[#FBF3E8] lg:hidden"><Mark className="h-7 w-auto shrink-0 text-[#E8C27A]" /><p className="min-w-0 flex-1 truncate font-display text-[1.3rem] leading-tight">{now.name}</p><ThemeToggle labels={{ light: t.light, dark: t.dark }} className="h-11 w-11" /></header>
         <div className="hidden justify-end px-10 pt-5 lg:flex"><ThemeToggle labels={{ light: t.light, dark: t.dark }} className="h-11 w-11 text-ink" /></div>

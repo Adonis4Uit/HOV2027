@@ -1,3 +1,4 @@
+import { DESKS } from "@/lib/desks";
 import { normalizeMediaPicks } from "@/lib/media-picks";
 import { getDrafts } from "@/lib/drafts";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -56,6 +57,10 @@ export default async function AdminMedia({ params, searchParams }: { params: Pro
     for (const [k, pic] of Object.entries(SITE_TILE)) say(pic, `Hub.t.${k}.n`);
     const covers: Record<(typeof COVER_KEYS)[number], string> = { calculators: "calculators", energies: "energies", matrixcouture: "matrixCouture", numberscouture: "numbersCouture", chart: "birthChart", chartcouture: "chartCouture", tarotcouture: "tarotCouture", numbers: "numbers", reports: "reports", help: "help", zine: "zine" };
     for (const [k, v] of Object.entries(covers)) if (tr.has(`Hub.t.${v}.n` as "Hub.go")) names[k] = tr(`Hub.t.${v}.n` as "Hub.go");
+    const k3 = (locale === "en" || locale === "it" ? locale : "pl") as "pl" | "en" | "it";
+    for (const [k, x] of Object.entries(DESKS)) names[`desk-${k}`] = x.name[k3];
+    const n3 = { pl: 0, en: 1, it: 2 }[k3], more = { admin: ["Administracja", "Administration", "Amministrazione"], table: ["Stół na żywo", "Live table", "Tavolo dal vivo"], room: ["Pokój stołu na żywo", "Room of the live table", "Stanza del tavolo dal vivo"], door: ["Drzwi do stołu na żywo", "Door of the live table", "Porta del tavolo dal vivo"] };
+    for (const [k, x] of Object.entries(more)) names[`desk-${k}`] = x[n3]!;
     const { data } = await supabase.from("site_media").select("key, url");
     const dr = await getDrafts(), overrides = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
     for (const [k, u] of Object.entries(dr?.media ?? {})) { if (u) overrides[k] = u; else delete overrides[k]; }

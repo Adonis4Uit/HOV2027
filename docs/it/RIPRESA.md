@@ -18,7 +18,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Connettori da usare (mai token in chat): GitHub, Supabase, Hostinger, Higgsfield, Unsplash, Resend.
 
 2) DA LEGGERE PRIMA DI TOCCARE QUALSIASI COSA (in quest'ordine)
-- CLAUDE.md (regole fisse, 21).
+- CLAUDE.md (regole fisse, 22: la 22 dice che nessuna immagine fatta si elimina mai).
 - docs/PROJECT.md (anche la parte «The world of Venus and the portrait»), poi docs/HANDOFF.md: leggi bene «Session 41»
   (in fondo), scorri la 40.
 - docs/it/LISTA-LAVORI.md (la parte «ADESSO» in cima e l'elenco numerato), docs/it/IDEE.md, questo docs/it/RIPRESA.md.
@@ -38,7 +38,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   tutte e due le cose: il file con SendUserFile e i passi a mano (link diretto, Run, che cosa deve apparire), e subito la finestra.
 - Funzioni edge: si pubblicano come «stub» che importa il file da raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit
   completo>/supabase/functions/<nome>/index.ts, dopo il push. Oggi: hov-gen v25, hov-ask v8,
-  hov-ai v26, hov-vision v18, hov-deep v19, hov-mail v25, hov-social v11, hov-links v1, hov-telegram v1 (senza token); i commit esatti sono in HANDOFF.
+  hov-ai v26, hov-vision v18, hov-deep v19, hov-mail v25, hov-social v11, hov-links v1, hov-telegram v2 (commit 6d5d683c, senza token); i commit esatti sono in HANDOFF.
 - Immagini: mai l'indirizzo di Supabase nel codice, sempre /gen/… (piano gratuito: 5 GB di traffico al mese).
 - Prezzi: sempre <Price pln eur />, che segue la moneta scelta da chi visita.
 - Pagina nuova: la lista dei file da toccare è in PROJECT.md e HANDOFF (places, features, option-topics, app-catalog,
@@ -60,6 +60,9 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Finite le idee F (37) e G (49, tutte tranne G39): dettagli in HANDOFF, N90–N97. Le ultime: tavolo dal vivo a pagamento e in
   evidenza, pagina di Kaja (/readers/kaja, è lei l'astrologa), film della lettura, 13 pagine nuove tra astrologia, Venere, numeri e
   tarocchi, cartellini con QR, pacco, entrata dei capi, aiuti per il Journal, «Guarda con i loro occhi», Sentinella, biglietti.
+- N99 (28/12, dalle 13:40): 29 copertine nuove dei pannelli da scegliere («Cambia foto» sulla copertina o Admin › Immagini › Copertine dei
+  pannelli; amministrazione con il logo in ottone, le altre come prima), niente immagini eliminate, Telegram da zero in Admin › Guide e nei
+  documenti, comandi nuovi del bot, mazzi Schizzo d'atelier e Barocco rosa attivi, amministrazione guardata dal vivo in Chrome.
 - N98 (28/12): tutti i mazzi hanno 78 carte (classici con le originali di pubblico dominio), mazzi nuovi, pagina «I mazzi»
   (/tarot/decks); 120 foto per i riquadri degli strumenti, 11 copertine nuove, foto dietro i titoli nella HOV APP; controllo
   automatico di 308 pagine. Tutto con i modelli illimitati, zero crediti (110,13). L'interruttore minorsVenus è spento.
@@ -78,7 +81,7 @@ f. Dopo il 15 gennaio controlla l'uso di Supabase (tolleranza fino al 22 gennaio
 Le idee con ❔ in docs/it/IDEE.md non si iniziano e non si ripropongono. ADOStudio AI, manichino e camerino 3D sono in pausa.
 
 6) COSE CHE DEVO FARE IO (ricordamele)
-- Bot Telegram: crearlo seguendo docs/it/TELEGRAM.md (il token va solo nei segreti di Supabase).
+- Bot Telegram: crearlo seguendo Admin › Guide › Telegram da zero (uguale a docs/it/TELEGRAM.md) (il token va solo nei segreti di Supabase).
 - Prima dell'apertura vera: conto (IBAN) e telefono per BLIK in Impostazioni › Pagamento.
 - Partita IVA (NIP / REGON) e telefono nelle Impostazioni, poi Stripe e Furgonetka per il vero (per le prove non servono).
 - Togliere i 15 capi di prova e spegnere l'avviso «negozio in prova» PRIMA di collegare Google Merchant Center e Pinterest.
