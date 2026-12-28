@@ -12611,7 +12611,7 @@
     "login": "Sign in",
     "draw": "The card of today",
     "cards": "{n, plural, one {# card} other {# cards}}",
-    "mood": "average mood {face}",
+    "mood": "average mood",
     "next": "The next seven days",
     "quiet": "A quiet sky: no changes this week.",
     "diary": "Open the diary",
@@ -25471,7 +25471,9 @@
       "answer": "Answer",
       "stop": "Hang up",
       "mute": "Mute me",
-      "unmute": "Unmute me"
+      "unmute": "Unmute me",
+      "nameCam": "Voice and video",
+      "noteCam": "Microphone and camera open only when you decide, and each person opens her own. Voice and pictures travel straight between the two of you: nothing is recorded."
     },
     "leaveQ": "Are you leaving the table?",
     "leaveT": "You can come back for a whole day: the cards stay as they are.",
@@ -25551,7 +25553,8 @@
       "moon": "Moon",
       "stars": "Star dust",
       "mist": "Mist",
-      "glow": "Moonlight"
+      "glow": "Moonlight",
+      "sound": "Sound of the notices"
     },
     "extra": {
       "name": "One more card",
@@ -25666,6 +25669,38 @@
     "duo": {
       "t": "We are two",
       "x": "The second person gets a link and sees the same cards."
+    },
+    "eye": "looking at: {c}",
+    "news": {
+      "line": "{n} wrote to you",
+      "card": "{n} wrote about: {c}",
+      "yes": "{n}: clear",
+      "more": "{n} would like to know more",
+      "back": "{n} is back at the table",
+      "round": "{n} opened a new question",
+      "deck": "{n} shuffles and chooses the cards for you",
+      "deckYou": "{n} gave you the deck",
+      "writes": "{n} is writing",
+      "next": "{n} has moved on to: {c}",
+      "nextW": "{n} is already writing about: {c}"
+    },
+    "join": {
+      "t": "{n} is at the table with you",
+      "reader": "At the table with you, reading your cards now.",
+      "host": "At the table with you now.",
+      "ok": "Let us begin"
+    },
+    "cam": {
+      "on": "Turn the camera on",
+      "off": "Turn the camera off",
+      "turn": "Switch to the other camera",
+      "start": "Call with video too",
+      "answer": "Answer with video too",
+      "bad": "The camera does not open. Allow the site to use it in the settings of your browser, or close the program that is using it.",
+      "me": "Your picture",
+      "onlyMe": "This is how you are seen",
+      "large": "Make it larger",
+      "small": "Make it smaller"
     }
   },
   "MatrixFrom": {

@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/icons/Icon";
 import { NumInput } from "@/components/ui/NumInput";
 import { useLocale } from "next-intl";
 import { useMemo, useState } from "react";
@@ -226,7 +227,7 @@ export function CommunityManager({ reports, reviews, rooms, members, threads, qu
             {shownMembers.map((m) => (
               <li key={m.id} className={cn("flex flex-wrap items-center gap-3 py-3 text-sm", m.banned && "opacity-60")}>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate"><b>{m.display_name}</b> <span className="font-mono text-xs opacity-60">@{m.handle}</span>{!m.visible && " · 🔒"}</span>
+                  <span className="block truncate"><b>{m.display_name}</b> <span className="font-mono text-xs opacity-60">@{m.handle}</span>{!m.visible && <> · <Icon name="lock" className="inline-block h-3.5 w-3.5 align-[-2px]" /></>}</span>
                   <span className="block text-[11px] opacity-55">{m.venus_sign ? `♀ ${m.venus_sign} · ` : ""}{t("joined")} {new Date(m.created_at).toLocaleDateString(lang)} · {threads.filter((th) => th.author_id === m.id).length} {t("sThreads").toLowerCase()}</span>
                 </span>
                 <a href={`/u/${m.handle}`} target="_blank" className={cn(btnGhost, "h-8 text-xs")}>{t("page")} ↗</a>
@@ -257,14 +258,14 @@ export function CommunityManager({ reports, reviews, rooms, members, threads, qu
               <li key={th.id} className={cn("py-3 text-sm", th.hidden && "opacity-50")}>
                 <div className="flex flex-wrap items-start gap-2">
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">{th.pinned && "📌 "}{th.locked && "🔒 "}{th.title}</span>
+                    <span className="block truncate font-medium">{th.pinned && <Icon name="pin" className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]" />}{th.locked && <Icon name="lock" className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]" />}{th.title}</span>
                     <span className="block truncate text-[11px] opacity-55">{roomName(th.category_id)} · {memberName(th.author_id)} · {th.reply_count} · {new Date(th.last_post_at).toLocaleDateString(lang)}</span>
                   </span>
                   <a href={`/salon/t/${th.id}`} target="_blank" className={cn(btnGhost, "h-8 text-xs")}>{t("open")} ↗</a>
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <button type="button" aria-pressed={th.pinned} className={cn(btnGhost, "h-8 text-xs", th.pinned && "border-[#B08D57] bg-[#B08D57]/15")} onClick={() => run(sb.from("forum_threads").update({ pinned: !th.pinned }).eq("id", th.id))}>📌 {t("pin")}</button>
-                  <button type="button" aria-pressed={th.locked} className={cn(btnGhost, "h-8 text-xs", th.locked && "border-[#B08D57] bg-[#B08D57]/15")} onClick={() => run(sb.from("forum_threads").update({ locked: !th.locked }).eq("id", th.id))}>🔒 {t("lock")}</button>
+                  <button type="button" aria-pressed={th.pinned} className={cn(btnGhost, "h-8 text-xs", th.pinned && "border-[#B08D57] bg-[#B08D57]/15")} onClick={() => run(sb.from("forum_threads").update({ pinned: !th.pinned }).eq("id", th.id))}><Icon name="pin" className="h-3.5 w-3.5" /> {t("pin")}</button>
+                  <button type="button" aria-pressed={th.locked} className={cn(btnGhost, "h-8 text-xs", th.locked && "border-[#B08D57] bg-[#B08D57]/15")} onClick={() => run(sb.from("forum_threads").update({ locked: !th.locked }).eq("id", th.id))}><Icon name="lock" className="h-3.5 w-3.5" /> {t("lock")}</button>
                   <button type="button" className={cn(btnGhost, "h-8 text-xs")} onClick={() => run(sb.from("forum_threads").update({ hidden: !th.hidden }).eq("id", th.id))}>{th.hidden ? t("unhide") : t("hide")}</button>
                   <select aria-label={t("move")} value={th.category_id} onChange={(e) => run(sb.from("forum_threads").update({ category_id: e.target.value }).eq("id", th.id))} className={cn(inputClass, "h-8 w-auto py-0 text-xs")}>
                     {rooms.map((r) => <option key={r.id} value={r.id}>→ {r.name[lang] ?? r.name.en ?? r.slug}</option>)}
@@ -287,7 +288,7 @@ function ReviewCard({ r, t, run }: { r: Review; t: (k: K) => string; run: (p: Pr
     <Card>
       <div className="flex items-center justify-between gap-2">
         <Stars n={r.rating} />
-        <span className="text-xs opacity-60">{r.is_sample ? `🧪 ${r.sample_name}` : ""} {r.verified ? "✓" : ""} {new Date(r.created_at).toLocaleDateString()}</span>
+        <span className="text-xs opacity-60">{r.is_sample ? `${r.sample_name} ·` : ""} {r.verified ? "✓" : ""} {new Date(r.created_at).toLocaleDateString()}</span>
       </div>
       {r.title && <p className="mt-2 font-medium">{r.title}</p>}
       {r.body && <p className="mt-1 text-sm opacity-75">{r.body}</p>}

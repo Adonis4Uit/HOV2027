@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icons/Icon";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getFormatter, setRequestLocale } from "next-intl/server";
@@ -75,7 +76,7 @@ export default async function AdminOrder({ params }: { params: Promise<{ locale:
           </div>
           {o.deliver_on && (
             <Card title={({ pl: "Prezent: dostawa na dzień", en: "Gift: deliver on", it: "Regalo: consegna il giorno" } as Record<string, string>)[locale] ?? "Gift: deliver on"}>
-              <p className="flex items-center gap-2 text-sm font-medium">🎁 {new Date(`${o.deliver_on}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+              <p className="flex items-center gap-2 text-sm font-medium"><Icon name="gift" className="h-4 w-4" />{new Date(`${o.deliver_on}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
             </Card>
           )}
           {from && (

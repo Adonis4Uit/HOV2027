@@ -1,4 +1,5 @@
 "use client";
+import { Mood } from "@/components/icons/Mood";
 import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -15,7 +16,7 @@ import { DiaryBook } from "./DiaryBook";
 import { Flip3D } from "./Flip3D";
 
 type Entry = { id?: string; day: string; card: number; mood: number | null; note: string | null };
-const MOODS = ["😞", "😕", "😐", "🙂", "😍"];
+const MOODS = [1, 2, 3, 4, 5];
 
 /** Card diary: one card a day with your mood and a line of notes; statistics for Premium (or credits). */
 export function CardDiary() {
@@ -127,7 +128,7 @@ export function CardDiary() {
             <p className="text-sm">{t("mood")}</p>
             <div className="flex gap-2">
               {MOODS.map((m, i) => (
-                <button key={m} type="button" disabled={busy} onClick={() => void save({ mood: i + 1 })} aria-pressed={mine?.mood === i + 1} aria-label={t(`moods.${i + 1}`)} className={cn("flex h-12 w-12 items-center justify-center rounded-full border text-2xl transition-transform", mine?.mood === i + 1 ? "scale-110 border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/20" : "border-white/15")}>{m}</button>
+                <button key={m} type="button" disabled={busy} onClick={() => void save({ mood: i + 1 })} aria-pressed={mine?.mood === i + 1} aria-label={t(`moods.${i + 1}`)} className={cn("flex h-12 w-12 items-center justify-center rounded-full border text-2xl transition-transform", mine?.mood === i + 1 ? "scale-110 border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/20" : "border-white/15")}><Mood n={m} className="h-7 w-7" /></button>
               ))}
             </div>
             <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} rows={3} placeholder={t("notePh")} className="w-full rounded-2xl border border-white/15 bg-transparent p-4 text-sm focus:border-[color:var(--app-gold)] focus:outline-none" />
@@ -142,7 +143,7 @@ export function CardDiary() {
           <div className="mt-3 grid grid-cols-3 gap-2 text-center">
             <div className="rounded-2xl border border-white/10 p-3"><p className="font-display text-3xl">{stats.total}</p><p className="text-[11px] tracking-[0.09em] uppercase opacity-70">{t("total")}</p></div>
             <div className="rounded-2xl border border-white/10 p-3"><p className="font-display text-3xl">{stats.streak}</p><p className="text-[11px] tracking-[0.09em] uppercase opacity-70">{t("streak")}</p></div>
-            <div className="rounded-2xl border border-white/10 p-3"><p className="font-display text-3xl">{stats.avg ? MOODS[Math.round(stats.avg) - 1] : "–"}</p><p className="text-[11px] tracking-[0.09em] uppercase opacity-70">{t("avgMood")}</p></div>
+            <div className="rounded-2xl border border-white/10 p-3"><p className="flex h-9 items-center justify-center font-display text-3xl">{stats.avg ? <Mood n={stats.avg} className="h-8 w-8 text-[color:var(--app-gold)]" label={t(`moods.${Math.round(stats.avg)}`)} /> : "–"}</p><p className="text-[11px] tracking-[0.09em] uppercase opacity-70">{t("avgMood")}</p></div>
           </div>
           {stats.top.length > 0 && (
             <ul className="mt-4 space-y-2">
@@ -165,7 +166,7 @@ export function CardDiary() {
       {bookOn && rows && rows.length > 0 && (
         <DiaryBook
           labels={{ title: tb("title"), open: tb("open"), close: tb("close"), prev: tb("prev"), next: tb("next"), empty: tb("empty"), page: tb.raw("page") as string }}
-          pages={rows.slice(0, 120).map((r) => { const c = arcanum(r.card); return { day: r.day, date: new Date(`${r.day}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" }), title: c.full[lang], numeral: c.mark ?? c.numeral, image: typeof c.image === "string" ? c.image : c.image.src, mood: r.mood ? MOODS[r.mood - 1]! : "", note: r.note }; })}
+          pages={rows.slice(0, 120).map((r) => { const c = arcanum(r.card); return { day: r.day, date: new Date(`${r.day}T12:00:00`).toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" }), title: c.full[lang], numeral: c.mark ?? c.numeral, image: typeof c.image === "string" ? c.image : c.image.src, mood: r.mood ? t(`moods.${r.mood}`) : "", note: r.note }; })}
         />
       )}
 
@@ -177,7 +178,7 @@ export function CardDiary() {
               <li key={r.day} className="flex items-start gap-3 py-3 text-sm">
                 <span className="w-16 shrink-0 text-xs opacity-60">{new Date(`${r.day}T12:00:00`).toLocaleDateString(locale, { day: "numeric", month: "short" })}</span>
                 <span className="min-w-0 flex-1"><span className="font-display text-base"><CardName t={arcanum(r.card).full[lang]} /></span>{r.note && <span className="mt-0.5 block text-xs leading-relaxed opacity-70">{r.note}</span>}</span>
-                <span className="shrink-0 text-lg">{r.mood ? MOODS[r.mood - 1] : ""}</span>
+                {r.mood && <Mood n={r.mood} className="h-6 w-6 shrink-0 text-[color:var(--app-gold)]" label={t(`moods.${r.mood}`)} />}
               </li>
             ))}
           </ul>

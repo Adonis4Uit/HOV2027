@@ -28,6 +28,7 @@ export function Atmosphere({ cfg, mine, set }: { cfg: LiveCfg; mine: MyScene; se
         <p className="font-display text-[1.35rem] leading-tight">{t("scene.name")}</p><p className="mt-1 text-[15.5px] leading-snug text-white/75">{t("scene.t")}</p>
         <ul className="mt-4 grid grid-cols-3 gap-2.5">{cfg.offer.map((id) => <li key={id}><button type="button" aria-pressed={mine.id === id} onClick={() => set({ ...mine, id })} className="w-full text-center"><SceneTile id={id} className={cn("h-20 rounded-[14px] ring-2 transition-shadow", mine.id === id ? "ring-[#E8C27A]" : "ring-white/15 hover:ring-white/45")} /><span className="mt-1.5 block text-[15px] leading-tight">{t(`scene.${id}`)}</span></button></li>)}</ul>
         {cfg.move && <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-[16px]"><input type="checkbox" checked={mine.move} onChange={(e) => set({ ...mine, move: e.target.checked })} className="h-5 w-5 accent-[#C9A46A]" />{t("scene.move")}</label>}
+        {cfg.help.news && <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-[16px]"><input type="checkbox" checked={mine.sound !== false} onChange={(e) => set({ ...mine, sound: e.target.checked })} className="h-5 w-5 accent-[#C9A46A]" />{t("scene.sound")}</label>}
       </div>}
     </div>
   );

@@ -7,6 +7,7 @@
  * everything: pictures with zoom, video, audio, PDF, text and code in an editor (save with Ctrl+S; code is read only).
  * Settings (start folder, remember the last view) are kept in this browser, with «back to default».
  */
+import { Icon } from "@/components/icons/Icon";
 import { useLocale } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -213,11 +214,11 @@ export function FileExplorer() {
       <header className="flex shrink-0 flex-wrap items-center gap-2 border-b border-white/10 px-3 py-2">
         <a href={`/${loc}/admin/files`} className="text-[10px] tracking-[0.24em] text-[#C6A15B] uppercase">← {T.back[L]}</a>
         <h1 className="mr-2 font-display text-xl">{T.title[L]}</h1>
-        <button type="button" onClick={() => setShowTree((s) => !s)} className={btn} aria-pressed={showTree}>☰ {T.tree[L]}</button>
+        <button type="button" onClick={() => setShowTree((s) => !s)} className={btn} aria-pressed={showTree}><Icon name="menu" className="h-4 w-4" /> {T.tree[L]}</button>
         <div className="hov-noscrollbar order-last flex w-full min-w-0 basis-full touch-pan-x gap-1 overflow-x-auto overscroll-x-contain rounded-full border border-white/10 p-0.5 lg:order-none lg:w-auto lg:flex-1 lg:basis-auto">
           {SOURCES.map((s) => <button key={s} type="button" onClick={() => go(s, "")} className={pill(v.source === s)}>{T.sources[s][L]}</button>)}
         </div>
-        <button type="button" onClick={() => setShowSet((s) => !s)} className={btn} aria-expanded={showSet}>⚙ {T.settings[L]}</button>
+        <button type="button" onClick={() => setShowSet((s) => !s)} className={btn} aria-expanded={showSet}><Icon name="settings" className="h-4 w-4" /> {T.settings[L]}</button>
       </header>
 
       {showSet && (
@@ -264,7 +265,7 @@ export function FileExplorer() {
           <button type="button" className={btn} onClick={() => setSel(new Set(files.map((f) => f.path)))}>{T.all[L]}</button>
           <button type="button" className={btn} onClick={() => void copyLinks(chosen)}>⧉ {T.links[L]}</button>
           {v.source !== "code" && <button type="button" className={btn} onClick={zip}>⇩ {T.zip[L]}</button>}
-          {(v.source === "media" || v.source === "social") && <button type="button" className={btn} onClick={() => void trash([...sel])}>🗑 {T.trash[L]}</button>}
+          {(v.source === "media" || v.source === "social") && <button type="button" className={btn} onClick={() => void trash([...sel])}><Icon name="trash" className="h-4 w-4" /> {T.trash[L]}</button>}
           {canWrite && <button type="button" className={cn(btn, "border-red-400/50 text-red-300")} onClick={() => void remove([...sel])}>✕ {T.del[L]}</button>}
         </div>
       )}
@@ -283,7 +284,7 @@ export function FileExplorer() {
 
         {/* Items */}
         <main className="min-w-0 flex-1 overflow-y-auto p-3">
-          {v.source === "code" && <p className="mb-3 rounded-xl border border-white/10 px-3 py-2 text-[12px] text-white/60">🔒 {T.readOnly[L]}</p>}
+          {v.source === "code" && <p className="mb-3 rounded-xl border border-white/10 px-3 py-2 text-[12px] text-white/60"><Icon name="lock" className="inline-block h-3.5 w-3.5 align-[-2px]" /> {T.readOnly[L]}</p>}
           {busy && !data ? <p className="p-6 text-white/50">{T.loading[L]}</p> : !dirs.length && !files.length ? <p className="p-6 text-white/50">{T.empty[L]}</p> : v.mode === "grid" ? (
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2">
               {dirs.map((d) => (
@@ -479,7 +480,7 @@ function Viewer({ L, source, f, onClose, list, onPick }: { L: Loc; source: Sourc
         ))}
         {k === "other" && <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center text-white/60"><span className="font-mono text-4xl">{ICON.other}</span><p>{T.noPreview[L]}</p>{u && <a href={u} download={f.name} className="rounded-full bg-[#C6A15B] px-5 py-2 text-[13px] text-[#0C0B0D]">{T.download[L]}</a>}</div>}
       </div>
-      {k === "text" && ro && <p className="shrink-0 border-t border-white/10 px-3 py-1.5 text-[11px] text-white/50">🔒 {T.readOnly[L]}</p>}
+      {k === "text" && ro && <p className="shrink-0 border-t border-white/10 px-3 py-1.5 text-[11px] text-white/50"><Icon name="lock" className="inline-block h-3.5 w-3.5 align-[-2px]" /> {T.readOnly[L]}</p>}
     </div>
   );
 }

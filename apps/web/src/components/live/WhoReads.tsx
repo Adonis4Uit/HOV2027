@@ -32,10 +32,11 @@ function Card({ r, here, onClose }: { r: R; here: boolean; onClose: () => void }
 }
 
 /** In the header: the face, who it is, and the way to know more. */
-export function WhoReads({ v, here, writing, open: may }: { v: LiveView; here: boolean; writing: boolean; /** Allowed by the administration. */ open: boolean }) {
+export function WhoReads({ v, here, writing, open: may, greet = true, ask = 0 }: { /** The small greeting; not needed when the large one is on (LiveNews). */ greet?: boolean; /** Grows when the card is asked for from elsewhere. */ ask?: number; v: LiveView; here: boolean; writing: boolean; /** Allowed by the administration. */ open: boolean }) {
   const t = useTranslations("LiveTable"), r = v.reader, [open, setOpen] = useState(false), [hello, setHello] = useState(false), over = v.status === "done" || v.status === "closed";
   // The greeting: once for each table, and never on a table that is over.
-  useEffect(() => { if (!r || !may || !here || over) return; try { if (sessionStorage.getItem(MET) === v.code) return; sessionStorage.setItem(MET, v.code); } catch { /* storage closed: it comes again, no harm */ } setHello(true); const id = setTimeout(() => setHello(false), 11000); return () => clearTimeout(id); }, [!!r, may, here, over, v.code]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!r || !may || !here || over || !greet) return; try { if (sessionStorage.getItem(MET) === v.code) return; sessionStorage.setItem(MET, v.code); } catch { /* storage closed: it comes again, no harm */ } setHello(true); const id = setTimeout(() => setHello(false), 11000); return () => clearTimeout(id); }, [!!r, may, here, over, v.code]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ask) setOpen(true); }, [ask]);
   if (!r) return null;
   const face = <StaffFace c={r} className={cn("h-full w-full ring-2 transition-shadow duration-500", writing ? "ring-[#E8C27A]" : "ring-white/20")} />;
   return (<>

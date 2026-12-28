@@ -1,5 +1,6 @@
 "use client";
 // «One diary» (old idea 81, 22/12): notes of the cards, readings, reports, saved looks and orders on one thread, month by month.
+import { Mood } from "@/components/icons/Mood";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -12,9 +13,8 @@ import { supabaseBrowser } from "@/lib/supabase/client";
 import { pickLang } from "@/lib/tarot";
 
 type Kind = "card" | "reading" | "report" | "deep" | "save" | "order";
-type Row = { id: string; kind: Kind; at: string; title: string; text?: string | null; href?: string };
+type Row = { id: string; kind: Kind; at: string; title: string; text?: string | null; href?: string; mood?: number };
 const ICON: Record<Kind, IconName> = { card: "tarot", reading: "reading", report: "journal", deep: "star", save: "eye", order: "orders" };
-const FACE = ["", "😞", "😕", "😐", "🙂", "😍"];
 
 export function LifeDiary() {
   const t = useTranslations("LifeDiary");
@@ -42,7 +42,7 @@ export function LifeDiary() {
   const rows = useMemo<Row[]>(() => {
     if (!raw) return [];
     const s = (v: unknown) => String(v ?? ""), out: Row[] = [];
-    for (const r of raw.card) { const n = Number(r.card), a = Number.isFinite(n) && n > 0 ? arcanum(n) : null; out.push({ id: `c${r.id}`, kind: "card", at: `${s(r.day)}T12:00:00`, title: `${a?.full[lang] ?? t("k.card")}${r.mood ? ` ${FACE[Number(r.mood)] ?? ""}` : ""}`, text: r.note as string | null }); }
+    for (const r of raw.card) { const n = Number(r.card), a = Number.isFinite(n) && n > 0 ? arcanum(n) : null; out.push({ id: `c${r.id}`, kind: "card", at: `${s(r.day)}T12:00:00`, title: a?.full[lang] ?? t("k.card"), mood: Number(r.mood) || 0, text: r.note as string | null }); }
     for (const r of raw.reading) out.push({ id: `r${r.id}`, kind: "reading", at: s(r.created_at), title: tr(`${r.kind}.title` as "complete.title"), href: `/readings/view/${r.id}` });
     for (const r of raw.report) out.push({ id: `g${r.id}`, kind: "report", at: s(r.created_at), title: s(r.title) || t("k.report"), href: `/hovapp/reports/${r.id}` });
     for (const r of raw.deep) out.push({ id: `d${r.id}`, kind: "deep", at: s(r.created_at), title: s(r.title) || t("k.deep"), href: "/hovapp/me" });
@@ -71,7 +71,7 @@ export function LifeDiary() {
               <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[color:var(--app-gold)]/60 bg-[color:var(--app-bg)] text-[color:var(--app-gold)]"><Icon name={ICON[r.kind]} className="h-5 w-5" /></span>
               <span className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
                 <span className="block text-[13px] opacity-60">{fmt.dateTime(d, { day: "numeric", month: "short" })} · {t(`k.${r.kind}`)}</span>
-                <span className="mt-0.5 block font-display text-lg leading-snug">{r.title}</span>
+                <span className="mt-0.5 block font-display text-lg leading-snug">{r.title}{!!r.mood && <Mood n={r.mood} className="ml-2 inline-block h-5 w-5 align-[-3px] text-[color:var(--app-gold)]" />}</span>
                 {r.text && <span className="mt-1 block text-[15px] leading-relaxed whitespace-pre-line opacity-80">{r.text}</span>}
               </span>
             </span>

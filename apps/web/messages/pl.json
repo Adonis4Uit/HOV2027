@@ -12611,7 +12611,7 @@
     "login": "Zaloguj się",
     "draw": "Dzisiejsza karta",
     "cards": "{n, plural, one {# karta} few {# karty} many {# kart} other {# karty}}",
-    "mood": "średni nastrój {face}",
+    "mood": "średni nastrój",
     "next": "Następne siedem dni",
     "quiet": "Spokojne niebo: żadnych zmian w tym tygodniu.",
     "diary": "Otwórz dziennik",
@@ -25471,7 +25471,9 @@
       "answer": "Odbierz",
       "stop": "Rozłącz",
       "mute": "Wycisz mnie",
-      "unmute": "Włącz mikrofon"
+      "unmute": "Włącz mikrofon",
+      "nameCam": "Głos i wideo",
+      "noteCam": "Mikrofon i kamera włączają się tylko wtedy, gdy tego chcesz, i każda osoba włącza swoje. Głos i obraz idą prosto między Wami: nic się nie nagrywa."
     },
     "leaveQ": "Odchodzisz od stołu?",
     "leaveT": "Możesz wrócić przez cały dzień: karty zostaną tak, jak są.",
@@ -25551,7 +25553,8 @@
       "moon": "Księżyc",
       "stars": "Gwiezdny pył",
       "mist": "Mgła",
-      "glow": "Blask księżyca"
+      "glow": "Blask księżyca",
+      "sound": "Dźwięk powiadomień"
     },
     "extra": {
       "name": "Dodatkowa karta",
@@ -25666,6 +25669,38 @@
     "duo": {
       "t": "Siadamy we dwoje",
       "x": "Druga osoba dostaje link i widzi te same karty."
+    },
+    "eye": "patrzy na: {c}",
+    "news": {
+      "line": "{n} pisze do Ciebie",
+      "card": "{n}, nowe słowa: {c}",
+      "yes": "{n}: jasne",
+      "more": "{n} chce wiedzieć więcej",
+      "back": "{n} znów jest przy stole",
+      "round": "{n} otwiera nowe pytanie",
+      "deck": "{n} tasuje i wybiera karty dla Ciebie",
+      "deckYou": "{n} oddaje Ci talię",
+      "writes": "{n} pisze",
+      "next": "{n} jest już przy karcie: {c}",
+      "nextW": "{n} pisze już o karcie: {c}"
+    },
+    "join": {
+      "t": "{n} jest przy stole z Tobą",
+      "reader": "Jest przy stole z Tobą i teraz czyta Twoje karty.",
+      "host": "Jest teraz przy stole z Tobą.",
+      "ok": "Zaczynamy"
+    },
+    "cam": {
+      "on": "Włącz kamerę",
+      "off": "Wyłącz kamerę",
+      "turn": "Przełącz na drugą kamerę",
+      "start": "Zadzwoń też z wideo",
+      "answer": "Odbierz też z wideo",
+      "bad": "Kamera się nie włącza. Pozwól stronie jej używać w ustawieniach przeglądarki albo zamknij program, który z niej korzysta.",
+      "me": "Twój obraz",
+      "onlyMe": "Tak Cię widać",
+      "large": "Powiększ",
+      "small": "Zmniejsz"
     }
   },
   "MatrixFrom": {

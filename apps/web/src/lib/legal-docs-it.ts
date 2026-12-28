@@ -20,6 +20,7 @@ Per qualsiasi domanda sui dati scrivi a {{email}}{{phone_line}}. Non abbiamo nom
 - **Contatti**: i messaggi che ci mandi e le nostre risposte.
 - **Newsletter**: indirizzo e-mail e la registrazione del consenso.
 - **Notifiche sul telefono** (solo se le accendi): l'indirizzo tecnico del browser, il nome del dispositivo e gli orari dei tuoi promemoria.
+- **Voce e telecamera al tavolo dal vivo** (solo se le accendi): suono e immagini passano direttamente tra i dispositivi delle due persone, cifrati. Non passano dal nostro server, non li registriamo e non li conserviamo; per il collegamento ogni dispositivo conosce l'indirizzo IP dell'altro.
 - **Dati tecnici**: indirizzo IP e informazioni sul browser nei log del server (sicurezza) e, se sei d'accordo, statistiche anonime delle visite. Dettagli nell'[Informativa cookie](/cookies).
 
 Fornire i dati è facoltativo, ma senza alcuni non possiamo concludere o eseguire il contratto (senza indirizzo non possiamo spedire un pacco).

@@ -21,9 +21,9 @@ export type NewTable = { name?: string; wish?: string; pair?: boolean };
 export type LiveState = { n: number; spread?: string; deck?: string; pool: "22" | "78" | "56"; topic?: string; q?: string; rev: boolean; names?: { host?: string; guest?: string }; cards: LiveCard[]; ready?: boolean; /** Whose hands shuffle and draw. */ hands?: "host" | "reader"; /** Planned minutes. */ mins?: number; /** Cards beyond the spread, places from 50. */ extra?: LiveExtra[]; /** The questions already answered at this table. */ past?: LivePast[] };
 export type LiveExtra = { p: number; of?: number; why?: string };
 export type LivePast = { n: number; spread?: string; deck?: string; topic?: string; q?: string; cards: LiveCard[]; extra?: LiveExtra[] };
-export type LiveView = { id: string; code: string; kind: "reader" | "two"; status: "pay" | "wait" | "open" | "done" | "closed"; /** What is to be paid for this table (null for whoever reads for free). */ pay?: { id: string; n: number; status: "pending" | "paid"; pln: number; eur: number; points: number; method: string | null; test: boolean } | null; /** Two people with the same reader (switch «liveDuo»). */ pair?: boolean; /** Whoever reads is away until then. */ back?: string | null; room: string; side: Side; lang: Lang; state: LiveState; at: string | null; created: string; closed: string | null; reading: string | null; guest_in: boolean; reader: Pick<StaffCard, "name" | "photo" | "titles" | "bio" | "slug"> | null; lines: LiveLine[]; key: string; /** The person who reads opened this table herself, to try it. */ own?: boolean; opened?: string | null; /** Private notes, only in the reader's seat. */ note?: string | null; now?: string };
+export type LiveView = { id: string; code: string; kind: "reader" | "two"; status: "pay" | "wait" | "open" | "done" | "closed"; /** What is to be paid for this table (null for whoever reads for free). */ pay?: { id: string; n: number; status: "pending" | "paid"; pln: number; eur: number; points: number; method: string | null; test: boolean } | null; /** Two people with the same reader (switch «liveDuo»). */ pair?: boolean; /** Whoever reads is away until then. */ back?: string | null; room: string; side: Side; lang: Lang; state: LiveState; at: string | null; created: string; closed: string | null; reading: string | null; guest_in: boolean; reader: Pick<StaffCard, "name" | "photo" | "titles" | "bio" | "slug"> | null; lines: LiveLine[]; key: string; /** The person who reads opened this table herself, to try it. */ own?: boolean; opened?: string | null; /** Private notes, only in the reader's seat. */ note?: string | null; /** The picture of the client, only in the reader's seat. */ face?: string | null; now?: string };
 export type LiveRow = { code: string; kind: "reader" | "two"; status: LiveView["status"] | "ask"; /** Whether it is paid. */ pay?: "pending" | "paid" | "cancelled" | "refunded" | null; /** Who was asked for by name (only in the panel). */ wish?: string | null; at: string | null; opened?: string | null; by?: string | null; note?: boolean | null; created: string; closed: string | null; reading: string | null; lang: Lang; q: string | null; cards: number; who: string | null; client: string | null; mine: boolean; test: boolean };
-export type LiveMsg = { k: "sync" | "typing" | "here" } | { k: "hand"; x: number; y: number } | { k: "step"; s: string } | { k: "card"; p: number } | { k: "voice"; on: boolean; echo?: boolean } | { k: "rtc"; d: unknown };
+export type LiveMsg = { k: "sync" | "here" } | { /** `p`: the card the words are about. */ k: "typing"; p?: number } | { /** What the client is looking at. */ k: "eye"; p: number } | { k: "cam"; on: boolean } | { k: "hand"; x: number; y: number } | { k: "step"; s: string } | { k: "card"; p: number } | { k: "voice"; on: boolean; echo?: boolean } | { k: "rtc"; d: unknown };
 
 const KEY = (code: string) => `hov.live.${code}`;
 export const kept = (code: string) => { try { return localStorage.getItem(KEY(code)); } catch { return null; } };
@@ -63,7 +63,7 @@ export type LiveTools = { spreads: { id: string; room: "classic" | "couture"; na
 
 /** `as`: the seat is asked for by the page, never guessed from the browser: «reader» only in the panel, «client» everywhere else. */
 export function useLive(code: string, name?: string, on = true, as: "reader" | "client" = "client") {
-  const [v, setV] = useState<LiveView | null>(null), [gone, setGone] = useState<"" | "none" | "full" | "net" | "desk">(""), [linked, setLinked] = useState(false), [seen, setSeen] = useState(0), [typing, setTyping] = useState(0), [step, setStep] = useState(""), [spot, setSpot] = useState<number | null>(null);
+  const [v, setV] = useState<LiveView | null>(null), [gone, setGone] = useState<"" | "none" | "full" | "net" | "desk">(""), [linked, setLinked] = useState(false), [seen, setSeen] = useState(0), [typing, setTyping] = useState(0), [step, setStep] = useState(""), [spot, setSpot] = useState<number | null>(null), [eye, setEye] = useState<number | null>(null), [pen, setPen] = useState<number | null>(null);
   const at = useRef<LiveView | null>(null), ch = useRef<RealtimeChannel | null>(null), ear = useRef<((m: LiveMsg) => void) | null>(null), hand = useRef<((x: number, y: number) => void) | null>(null);
   const put = useCallback((x: LiveView) => { const n = { ...x, key: at.current?.key ?? x.key }; at.current = n; setV(n); }, []);
   const join = useCallback(async () => {
@@ -81,14 +81,14 @@ export function useLive(code: string, name?: string, on = true, as: "reader" | "
   }, [put, send]);
   useEffect(() => { if (on) void join(); }, [join, on]);
   // A new question: the steps of the other hand start again.
-  const turn = v?.state.past?.length ?? 0; useEffect(() => { setStep(""); setSpot(null); }, [turn]);
+  const turn = v?.state.past?.length ?? 0; useEffect(() => { setStep(""); setSpot(null); setEye(null); }, [turn]);
   // A reading handed over stays on the table until somebody closes it.
   const room = v?.room, over = v?.status === "closed" || (v?.status === "done" && v.kind === "two");
   useEffect(() => {
     if (!room) return; const sb = supabaseBrowser(), c = sb.channel(`live-${room}`, { config: { broadcast: { self: false } } }); ch.current = c;
     c.on("broadcast", { event: "m" }, ({ payload }) => {
       const m = payload as LiveMsg; setSeen(Date.now());
-      if (m.k === "sync") { setTyping(0); void pull(); } else if (m.k === "typing") setTyping(Date.now()); else if (m.k === "hand") hand.current?.(m.x, m.y); else if (m.k === "step") setStep(m.s); else if (m.k === "card") setSpot(m.p); else if (m.k !== "here") ear.current?.(m);
+      if (m.k === "sync") { setTyping(0); void pull(); } else if (m.k === "typing") { setTyping(Date.now()); setPen(m.p ?? null); } else if (m.k === "eye") setEye(m.p); else if (m.k === "hand") hand.current?.(m.x, m.y); else if (m.k === "step") setStep(m.s); else if (m.k === "card") setSpot(m.p); else if (m.k !== "here") ear.current?.(m);
     }).subscribe((s) => { const on = s === "SUBSCRIBED"; setLinked(on); if (on) { send({ k: "sync" }); void pull(); } });
     return () => { ch.current = null; setLinked(false); void sb.removeChannel(c); };
   }, [room, pull, send]);
@@ -98,7 +98,7 @@ export function useLive(code: string, name?: string, on = true, as: "reader" | "
   }, [room, over, linked, pull, send]);
   // «Here» and «writing» fade by themselves.
   const [now, setNow] = useState(0); useEffect(() => { if (!room) return; const id = window.setInterval(() => setNow(Date.now()), 2000); return () => clearInterval(id); }, [room]);
-  return { v, pull, gone, join, act, send, hand, ear, step, spot, here: seen > 0 && now - seen < 22_000, writing: typing > 0 && now - typing < 5000 };
+  return { v, pull, gone, join, act, send, hand, ear, step, spot, eye, /** The card the other person is writing about. */ pen, here: seen > 0 && now - seen < 22_000, writing: typing > 0 && now - typing < 5000 };
 }
 
 /** The spread for two people (F24): three cards each, one row before every one of them, and one card in the middle for both. Mine are always the near ones. */

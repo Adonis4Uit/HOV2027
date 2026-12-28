@@ -6,11 +6,11 @@ import { FILMS, type LiveCfg, type SceneId, sceneOf } from "@/lib/live-cfg";
 import { cn } from "@/lib/cn";
 
 const KEY = "hov.live.scene";
-export type MyScene = { id: SceneId; move: boolean };
+export type MyScene = { id: SceneId; move: boolean; /** The two notes of a notice (N100). */ sound?: boolean };
 /** The background of this person: her own choice when the administration lets people choose, otherwise the one of the house style. */
 export function useScene(cfg: LiveCfg): [MyScene, (x: MyScene) => void] {
-  const own = cfg.offer.length > 1, [m, setM] = useState<MyScene>({ id: cfg.scene, move: cfg.move });
-  useEffect(() => { if (!own) return; try { const x = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<MyScene> | null, id = sceneOf(x?.id); if (id && cfg.offer.includes(id)) setM({ id, move: x?.move !== false && cfg.move }); } catch { /* storage closed */ } }, [own, cfg]);
+  const own = cfg.offer.length > 1, [m, setM] = useState<MyScene>({ id: cfg.scene, move: cfg.move, sound: true });
+  useEffect(() => { if (!own) return; try { const x = JSON.parse(localStorage.getItem(KEY) ?? "null") as Partial<MyScene> | null, id = sceneOf(x?.id); if (id && cfg.offer.includes(id)) setM({ id, move: x?.move !== false && cfg.move, sound: x?.sound !== false }); } catch { /* storage closed */ } }, [own, cfg]);
   return [m, (x) => { setM(x); try { localStorage.setItem(KEY, JSON.stringify(x)); } catch { /* storage closed */ } }];
 }
 /** Less movement asked for, or data saving. */

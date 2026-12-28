@@ -49,7 +49,7 @@ export function JournalList({ rows, covers, statusLabels }: { rows: JournalRow[]
   }, [rows, q, status, sort, loc, now]);
   const badge = (a: JournalRow) => {
     const st = stateOf(a);
-    return <StatusBadge status={st === "scheduled" ? "pending" : a.status} label={st === "scheduled" ? `⏱ ${t.scheduled}` : (statusLabels[a.status] ?? a.status)} />;
+    return <StatusBadge status={st === "scheduled" ? "pending" : a.status} label={st === "scheduled" ? t.scheduled : (statusLabels[a.status] ?? a.status)} />;
   };
   const langs = (a: JournalRow) => (
     <span className="flex gap-1.5 text-[10px] uppercase">

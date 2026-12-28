@@ -104,7 +104,7 @@ export function ProductCard({
         )}
         {p.fastShip && !p.sold && labels.fastShip && (
           <NotAway>
-          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] tracking-[0.09em] text-white uppercase backdrop-blur">⚡ {labels.fastShip}</span>
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[11px] tracking-[0.09em] text-white uppercase backdrop-blur"><Icon name="bolt" className="h-3.5 w-3.5" />{labels.fastShip}</span>
           </NotAway>
         )}
         {/* Why it resonates: slides up on hover. */}

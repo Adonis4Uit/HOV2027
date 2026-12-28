@@ -12611,7 +12611,7 @@
     "login": "Accedi",
     "draw": "La carta di oggi",
     "cards": "{n, plural, one {# carta} other {# carte}}",
-    "mood": "umore medio {face}",
+    "mood": "umore medio",
     "next": "I prossimi sette giorni",
     "quiet": "Cielo tranquillo: nessun cambiamento questa settimana.",
     "diary": "Apri il diario",
@@ -25471,7 +25471,9 @@
       "answer": "Rispondi",
       "stop": "Riaggancia",
       "mute": "Silenziami",
-      "unmute": "Riattiva il microfono"
+      "unmute": "Riattiva il microfono",
+      "nameCam": "Voce e video",
+      "noteCam": "Microfono e telecamera si aprono solo quando lo decidi tu, e ognuno accende i suoi. Voce e immagini passano direttamente tra voi due: niente viene registrato."
     },
     "leaveQ": "Lasci il tavolo?",
     "leaveT": "Puoi tornare per un giorno intero: le carte restano come sono.",
@@ -25551,7 +25553,8 @@
       "moon": "Luna",
       "stars": "Polvere di stelle",
       "mist": "Nebbia",
-      "glow": "Luce di luna"
+      "glow": "Luce di luna",
+      "sound": "Suono degli avvisi"
     },
     "extra": {
       "name": "Una carta in più",
@@ -25666,6 +25669,38 @@
     "duo": {
       "t": "Siamo in due",
       "x": "La seconda persona riceve un link e vede le stesse carte."
+    },
+    "eye": "guarda: {c}",
+    "news": {
+      "line": "{n} ti ha scritto",
+      "card": "{n} ha scritto su: {c}",
+      "yes": "{n}: chiaro",
+      "more": "{n} vuole saperne di più",
+      "back": "{n} è di nuovo al tavolo",
+      "round": "{n} ha aperto una nuova domanda",
+      "deck": "{n} mescola e sceglie le carte per te",
+      "deckYou": "{n} ti ha dato il mazzo",
+      "writes": "{n} sta scrivendo",
+      "next": "{n} è già a: {c}",
+      "nextW": "{n} scrive già di: {c}"
+    },
+    "join": {
+      "t": "{n} è al tavolo con te",
+      "reader": "È al tavolo con te e legge le tue carte, adesso.",
+      "host": "È al tavolo con te, adesso.",
+      "ok": "Cominciamo"
+    },
+    "cam": {
+      "on": "Accendi la telecamera",
+      "off": "Spegni la telecamera",
+      "turn": "Passa all'altra telecamera",
+      "start": "Chiama anche con il video",
+      "answer": "Rispondi anche con il video",
+      "bad": "La telecamera non si apre. Permetti al sito di usarla nelle impostazioni del browser, oppure chiudi il programma che la sta usando.",
+      "me": "La tua immagine",
+      "onlyMe": "Ti vede così",
+      "large": "Ingrandisci",
+      "small": "Rimpicciolisci"
     }
   },
   "MatrixFrom": {

@@ -20,15 +20,15 @@ export async function GET(req: Request) {
   for (let i = 0; i < 13; i++) {
     const n = nextPhase(0, from);
     const f = nextPhase(180, from);
-    ev.push({ uid: `new-${n.toISOString()}`, start: n, title: `🌑 ${t("new", { sign: ts(toZodiac(eclipticLongitude("Moon", n)).sign) })}`, desc: t("newDesc") });
-    ev.push({ uid: `full-${f.toISOString()}`, start: f, title: `🌕 ${t("full", { sign: ts(toZodiac(eclipticLongitude("Moon", f)).sign) })}`, desc: t("fullDesc") });
+    ev.push({ uid: `new-${n.toISOString()}`, start: n, title: `${t("new", { sign: ts(toZodiac(eclipticLongitude("Moon", n)).sign) })}`, desc: t("newDesc") });
+    ev.push({ uid: `full-${f.toISOString()}`, start: f, title: `${t("full", { sign: ts(toZodiac(eclipticLongitude("Moon", f)).sign) })}`, desc: t("fullDesc") });
     from = new Date(Math.max(n.getTime(), f.getTime()) + 86_400_000);
   }
   let v = now;
   for (let i = 0; i < 12; i++) {
     const x = ingresses(v, ["Venus"])[0];
     if (!x || Date.parse(x.date) - now.getTime() > 400 * 86_400_000) break;
-    ev.push({ uid: `venus-${x.date}`, start: new Date(x.date), title: `♀ ${t("venus", { sign: ts(x.sign) })}`, desc: t("venusDesc") });
+    ev.push({ uid: `venus-${x.date}`, start: new Date(x.date), title: `${t("venus", { sign: ts(x.sign) })}`, desc: t("venusDesc") });
     v = new Date(Date.parse(x.date) + 2 * 86_400_000);
   }
   for (const b of ["Mercury", "Venus", "Mars"] as const) {

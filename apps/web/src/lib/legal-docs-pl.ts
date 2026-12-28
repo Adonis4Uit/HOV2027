@@ -20,6 +20,7 @@ W sprawach danych osobowych napisz do nas: {{email}}{{phone_line}}. Nie wyznaczy
 - **Kontakt**: treść wiadomości, które do nas wysyłasz, i nasze odpowiedzi.
 - **Newsletter**: adres e-mail i informacja o zgodzie.
 - **Powiadomienia na telefonie** (tylko jeśli je włączysz): adres techniczny przeglądarki, nazwa urządzenia i godziny Twoich przypomnień.
+- **Głos i kamera przy stole na żywo** (tylko jeśli je włączysz): dźwięk i obraz idą prosto między urządzeniami obu osób, zaszyfrowane. Nie przechodzą przez nasz serwer, nie nagrywamy ich ani nie przechowujemy; do połączenia każde urządzenie poznaje adres IP drugiego.
 - **Dane techniczne**: adres IP i informacje o przeglądarce w dziennikach serwera (bezpieczeństwo), a za Twoją zgodą także anonimowe statystyki odwiedzin. Szczegóły w [Polityce cookies](/cookies).
 
 Podanie danych jest dobrowolne, ale bez niektórych nie możemy zawrzeć ani wykonać umowy (np. bez adresu nie wyślemy paczki).

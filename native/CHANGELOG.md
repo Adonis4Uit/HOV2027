@@ -3,6 +3,13 @@
 One version for the Android app («HOV Venus App») and the computer app («House of Venus»), from `native/VERSION`.
 The pages are the live site: everything new on houseofvenus.pl is already in the apps without a new version.
 
+## 1.0.5
+**EN** — **Voice and camera at the live table, also in the Android app.** The app may now ask for the microphone (before, only the browser
+could): at the live table you talk, and if you like you also see each other. Nothing opens by itself and nothing is recorded. The computer
+apps are unchanged (they already could).
+**IT** — **Voce e telecamera al tavolo dal vivo, anche nell'app Android.** Adesso l'app può chiedere il microfono (prima solo il browser):
+al tavolo dal vivo si parla e, se si vuole, ci si vede. Niente si apre da solo e niente viene registrato. Le app per computer non cambiano.
+
 ## 1.0.4
 **EN** — **Tiles for the phone's screen.** Two widgets for Android: «Card and Moon of the day» (your card, its name, the sign and phase of the
 Moon) and «Moon of the day». They change by themselves, also without a network, in Polish, English or Italian. In the app: Me › My Venus

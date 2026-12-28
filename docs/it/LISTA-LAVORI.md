@@ -5,6 +5,20 @@
 
 
 
+## N100 · 28/12/2026, 19:10 · Tavolo dal vivo: chi entra, avvisi dentro il tavolo, webcam
+> Adonis ha provato il tavolo con due account (lui cliente dal telefono, «Adonis Admin» astrologo dal computer). La lettura #5001 era di prova ed è conclusa.
+- [x] Quando l'astrologo entra, alla cliente esce un avviso grande con foto e nome («… si è unito»). Oggi si vedeva «House of Venus» invece del nome di chi legge
+- [x] Controllare che tutto funzioni anche quando chi legge non ha nome o foto impostati
+- [x] Quando l'altro scrive, risponde, chiede «dimmi di più» o fa una domanda: avviso in alto che si tocca e porta lì, qualcosa che si illumina (telefono e computer, da tutte e due le parti)
+- [x] «Sta scrivendo…» e tutto molto dal vivo
+- [x] Oltre alla voce anche la webcam: riquadro piccolo che non copre, fotocamera davanti sul telefono e pulsante per girarla
+- [x] Prova con due persone
+- [ ] Continuare con quello che resta: schede interne dell'amministrazione, tema scuro, guida per Immagini, voci di aiuto, foto da togliere quando si chiude un account
+- [ ] Girando per account e sito: icone mancanti, emoji da sostituire, immagini che mancano (solo modelli senza limiti)
+- [x] Trovato provando: quando chi legge inviava il testo di una carta e andava avanti, alla cliente la carta cambiava subito e il testo non si vedeva. Adesso resta il tempo di leggerlo, con un pulsante «… è già a: …»
+- [x] App Android 1.0.5: può chiedere il microfono (prima la voce al tavolo non poteva partire dall'app)
+- Da provare (Adonis): voce e telecamera tra telefono e computer su due reti diverse (dal mio computer ho potuto provarle solo con una telecamera finta); girare la telecamera del telefono
+
 ## N99 · 28/12/2026, 13:40 · Sfondi nuovi dell'amministrazione, mazzi attivati, Telegram spiegato da zero
 > Adonis è entrato col suo account in Chrome sul computer: posso guardare l'amministrazione e l'account dal vivo.
 - [x] Attivare i mazzi Schizzo d'atelier e Barocco rosa

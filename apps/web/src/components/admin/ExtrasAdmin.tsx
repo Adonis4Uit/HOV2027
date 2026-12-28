@@ -57,7 +57,7 @@ const T = {
   currency: { pl: "Waluta", en: "Currency", it: "Valuta" },
   startsAt: { pl: "Początek", en: "Starts", it: "Inizio" },
   endsAt: { pl: "Koniec", en: "Ends", it: "Fine" },
-  flash24: { pl: "⚡ Aukcja błyskawiczna: od teraz przez 24 godziny", en: "⚡ Flash auction: from now for 24 hours", it: "⚡ Asta lampo: da adesso per 24 ore" },
+  flash24: { pl: "Aukcja błyskawiczna: od teraz przez 24 godziny", en: "Flash auction: from now for 24 hours", it: "Asta lampo: da adesso per 24 ore" },
   extend: { pl: "Dogrywka (min, gdy ktoś licytuje na końcu)", en: "Extra time (min, when someone bids at the end)", it: "Recupero (min, se qualcuno rilancia alla fine)" },
   saveDraft: { pl: "Zapisz jako szkic", en: "Save as draft", it: "Salva come bozza" },
   saveLive: { pl: "Zapisz i opublikuj", en: "Save and publish", it: "Salva e pubblica" },

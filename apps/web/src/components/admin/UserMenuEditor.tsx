@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "@/components/icons/Icon";
 import { NumInput } from "@/components/ui/NumInput";
 import { useState, useTransition } from "react";
 import { useRouter } from "@/i18n/navigation";
@@ -109,7 +110,7 @@ export function UserMenuEditor({ initial, locale, texts }: { initial: UserMenu; 
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="w-6 text-center font-mono text-xs text-black/40 dark:text-white/40">{i + 1}</span>
                   <button type="button" onClick={() => setOpen((o) => (o === x.id ? null : x.id))} className={cn("min-w-0 flex-1 truncate text-left text-sm font-medium", !x.visible && "opacity-40")}>
-                    {umLabel(x, locale, tx) || x.href} <span className="text-xs font-normal text-black/45 dark:text-white/45">· {t.styles[x.style]}{x.custom ? ` · ${t.custom}` : ""}{x.mobile ? " · 📱" : ""}{x.staff ? " · ★" : ""}</span> <span className="text-xs">{open === x.id ? "▴" : "▾"}</span>
+                    {umLabel(x, locale, tx) || x.href} <span className="text-xs font-normal text-black/45 dark:text-white/45">· {t.styles[x.style]}{x.custom ? ` · ${t.custom}` : ""}{x.mobile ? <> · <Icon name="phone" className="inline-block h-3.5 w-3.5 align-[-2px]" /></> : ""}{x.staff ? " · ★" : ""}</span> <span className="text-xs">{open === x.id ? "▴" : "▾"}</span>
                   </button>
                   <button type="button" aria-label={t.up} disabled={i === 0} onClick={() => move(i, i - 1)} className="h-9 w-9 rounded-md border border-black/10 disabled:opacity-30 dark:border-white/15">↑</button>
                   <button type="button" aria-label={t.down} disabled={i === m.items.length - 1} onClick={() => move(i, i + 1)} className="h-9 w-9 rounded-md border border-black/10 disabled:opacity-30 dark:border-white/15">↓</button>
