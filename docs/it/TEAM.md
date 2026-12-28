@@ -51,6 +51,14 @@ Interruttori (Admin › Funzioni): «Tavolo dal vivo», «Tavolo dal vivo: chied
 - La cliente vede chi legge: la foto della scheda del team, oppure l'immagine o l'emblema del profilo, con un riquadro «chi ti legge le carte».
 - I quattro interruttori sono in Admin › Astro, Num, Matrix & Tarot › Il tavolo dal vivo › Durante la lettura.
 
+### Chi si siede, avvisi e telecamera (28/12/2026)
+- Quando una delle due persone si siede, all'altra esce una **scheda grande con la foto e il nome**. Senza foto si vede l'iniziale; senza scheda del team vale il nome del profilo.
+- **Avvisi in alto**: chi ha scritto, chi ha scritto su una carta, «Chiaro», «Dimmi di più», una nuova domanda, una carta in più, chi è tornato. Toccali: portano proprio lì e il punto si illumina. Anche la scheda «Dialogo» si illumina finché c'è qualcosa da leggere. Il suono si spegne sotto l'icona della luna.
+- **Sta scrivendo**: tre puntini nel dialogo e sotto il nome. Chi legge vede anche quale carta sta guardando la cliente.
+- Quando invii il testo di una carta, alla cliente resta il tempo di leggerlo; un pulsante le dice a quale carta sei già arrivata.
+- **Voce e video**: icona del microfono › «Chiama» oppure «Chiama anche con il video». Ognuno accende solo la propria telecamera. Sul telefono le immagini sono una striscia bassa sotto l'intestazione (toccala per ingrandirla) e c'è il pulsante per passare alla fotocamera posteriore; sul computer un piccolo riquadro che si sposta con la mano, si ingrandisce e si riduce. Niente viene registrato.
+- Interruttori: Admin › Astro, Num, Matrix & Tarot › Il tavolo dal vivo › Durante la lettura.
+
 ### Il tavolo a pagamento (27/12/2026)
 - Il prezzo è in Admin › Astro › Tavolo dal vivo: soldi, punti Venus, prezzo per due persone. All'inizio 149 PLN oppure 447 punti. Tu e il team non pagate mai.
 - La cliente vede il costo prima di cominciare e, se glielo permetti, sceglie tra soldi e punti Venus. In Admin › Impostazioni, «Pagamenti», decidi per ogni cosa: **punti e soldi** oppure **solo soldi**.

@@ -51,6 +51,14 @@ Switches (Admin › Features): «Live table», «Live table: asking for a time»
 - The client sees who is reading: the photo of the staff card, or else the profile picture or emblem of the account, with a card «who is reading».
 - The four switches are in Admin › Astro, Num, Matrix & Tarot › Live table › During the reading.
 
+### Who sits down, notices and camera (28/12/2026)
+- When one of the two sits down, the other sees a **large card with the face and the name**. Without a photo the initial shows; without a team card the name of the profile is used.
+- **Notices at the top**: a new message, words about a card, «Clear», «Tell me more», a new question, one more card, who is back. Touch one: it takes you there and the place lights up. The «Talk» tab glows too while there is something to read. The sound is turned off under the moon icon.
+- **Writing**: three dots in the talk and under the name. Whoever reads also sees which card the client is looking at.
+- When you send the text of a card, the client keeps it on screen for the time it takes to read; a button tells her which card you have moved on to.
+- **Voice and video**: microphone icon › «Call» or «Call with video too». Each person turns on only her own camera. On a phone the pictures are a low strip under the header (touch it to enlarge) with a button for the rear camera; on a computer a small square moved by hand, larger or smaller. Nothing is recorded.
+- Switches: Admin › Astro, Num, Matrix & Tarot › The live table › During the reading.
+
 ### The paid table (27/12/2026)
 - The price is in Admin › Astro › Live table: money, Venus points, price for two people. To begin with, 149 PLN or 447 points. You and the team never pay.
 - The client sees the cost before she starts and, if you allow it, chooses between money and Venus points. In Admin › Settings, «Payments», you decide for each thing: **points and money** or **money only**.

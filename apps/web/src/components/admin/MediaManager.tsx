@@ -28,6 +28,14 @@ const X = {
   pl: { d4: "Domyślny 4 · twój", d4Save: "Zapisz obecne zdjęcia jako Domyślny 4", d4H: "Zapisuje zdjęcia, które strona pokazuje teraz (z wgranymi), jako twój własny zestaw: możesz do niego wrócić kiedy chcesz, nawet po zmianie wszystkiego.", d3: "Domyślny 3 · nowoczesny klasyk", mix: "Mix", mixH: "Każde zdjęcie bierze jeden z trzech zestawów (zawsze ten sam dla tego zdjęcia).", custom: "Własne", customH: "Włączone: wgrane zdjęcia mają pierwszeństwo. Wyłączone: wszystko wraca do wybranego zestawu (wgrane zostają zapisane). Włącza się samo, gdy wgrasz zdjęcie." },
 } as const;
 
+/** One sentence for each group: where its pictures are seen (N100). */
+const WHAT: Partial<Record<string, { pl: string; en: string; it: string }>> = {
+  tiles: { pl: "Zdjęcia narzędzi: na kafelkach w «Odkryj» i na stronach zbiorczych, za tytułem narzędzia w HOV APP i w łuku przy tytule stron konta. Format pionowy 4:5, najważniejsze w środku.", en: "The pictures of the tools: on the tiles of «Explore» and of the collecting pages, behind the title in the HOV APP and in the arch beside the title of the account pages. Upright, 4:5, with the subject in the middle.", it: "Le foto degli strumenti: sui riquadri di «Esplora» e delle pagine raccolta, dietro il titolo nell'HOV APP e nell'arco accanto al titolo delle pagine dell'account. In verticale, 4:5, con il soggetto al centro." },
+  pages: { pl: "Duże zdjęcie na górze każdej strony. Format poziomy, najlepiej 16:9: po lewej stoi tytuł, więc tam zostaw spokojne miejsce.", en: "The large picture at the top of each page. Wide, best 16:9: the title stands on the left, so keep that side quiet.", it: "La foto grande in cima a ogni pagina. In orizzontale, meglio 16:9: a sinistra c'è il titolo, quindi lascia quel lato tranquillo." },
+  openings: { pl: "Zdjęcie, którym otwiera się strona narzędzia (obok tytułu na komputerze, nad nim na telefonie).", en: "The picture that opens the page of a tool (beside the title on a computer, above it on a phone).", it: "La foto con cui si apre la pagina di uno strumento (accanto al titolo sul computer, sopra sul telefono)." },
+  desks: { pl: "Okładki paneli zespołu i stołu na żywo. Pod każdą są gotowe zdjęcia do wyboru; żadne nie znika.", en: "The covers of the team panels and of the live table. Under each there are ready pictures to choose from; none is ever lost.", it: "Le copertine dei pannelli del team e del tavolo dal vivo. Sotto ognuna ci sono foto pronte tra cui scegliere; nessuna va persa." },
+  empty: { pl: "Małe zdjęcia tam, gdzie lista jest jeszcze pusta.", en: "Small pictures where a list is still empty.", it: "Piccole foto dove un elenco è ancora vuoto." },
+};
 /** Every editorial image, grouped; each can be replaced by an upload or returned to the original. */
 export function MediaManager({ slots, overrides, signNames, d, defaults, plain, picks }: { /** Chosen ready pictures and the ones used before (N99). */ picks?: MediaPicks; /** Only the pictures, without the choice of the set for the whole site. */ plain?: boolean; slots: Slot[]; overrides: Record<string, string>; signNames: Record<string, string>; d: AdminDict; defaults: MediaDefaults }) {
   const t = d.media;
@@ -43,7 +51,7 @@ export function MediaManager({ slots, overrides, signNames, d, defaults, plain, 
       router.refresh();
     });
   };
-  const x = X[useLocale() as keyof typeof X] ?? X.en;
+  const loc = useLocale(), locale: "pl" | "en" | "it" = loc === "pl" || loc === "it" ? loc : "en", x = X[locale] ?? X.en;
   const groups = [...new Set(slots.map((s) => s.group))];
   const asked = useSearchParams().get("g") ?? "", [g, setG] = useState(groups.includes(asked) ? asked : groups[0]!);
   return (
@@ -76,6 +84,7 @@ export function MediaManager({ slots, overrides, signNames, d, defaults, plain, 
           );
         })}
       </div>
+      {WHAT[g] && <p className="max-w-[68ch] text-[15px] leading-relaxed text-black/65 dark:text-white/65">{WHAT[g]![locale]}</p>}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
         {slots.filter((s) => s.group === g).map((s) => (
           <Tile key={s.key} slot={s} url={def.custom ? overrides[s.key] : undefined} chosen={picks?.pick[s.key]} old={picks?.old[s.key]} label={signNames[s.label] ?? s.label.replace(/^[a-z]+(?= \d$)/, (k) => signNames[k] ?? k)} d={d} pin={def.slots[s.key]} site={def.pick} saving={saving} onPin={(v) => { const slots2 = { ...def.slots }; if (v) slots2[s.key] = v; else delete slots2[s.key]; saveDef({ ...def, slots: slots2 }); }} />

@@ -8,6 +8,8 @@ export const TILE_PIC_KEYS = [
   "venus", "compat", "sky3d", "moon", "returns", "twominutes", "lilith", "animal", "pet", "starmap", "flower", "tonight", "birthchart", "chartcouture", "ruler", "evening", "hours", "empty", "sidereal", "transits", "chapter", "goddesses", "line", "feast", "venus-mars", "life", "mercury", "mars",
   "uniform", "mending", "fabrictouch", "pairings", "work", "secrets", "cabin", "guest", "styles", "rituals", "audio", "stains", "question", "vintage", "paths", "words", "houses", "letters", "looks", "auctions", "care", "birthday",
   "compare", "documents", "quiz", "velvet", "tradein", "hunt", "calculators", "energies", "help", "members", "daywhen", "press", "planets", "twelve", "today", "horoscope", "datenight", "shipping",
+  // The headings of the account (N100).
+  "orders", "profile", "passports", "wishlist", "sizes", "certificates", "messages", "community", "club", "addresses", "devices", "reminders", "privacy", "trash", "settings", "skytime",
 ] as const;
 export type TilePic = (typeof TILE_PIC_KEYS)[number];
 

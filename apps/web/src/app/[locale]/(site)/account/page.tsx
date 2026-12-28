@@ -11,7 +11,8 @@ import { Panel, StatusBadge } from "@/components/account/ui";
 import { ReferralCard } from "@/components/account/ReferralCard";
 import { Icon, ZODIAC_ICONS, type IconName } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
-import { getSiteImages, ph } from "@/lib/site-media";
+import { getSiteImages, getUiMedia, ph } from "@/lib/site-media";
+import { mediaPic } from "@/lib/tile-pics";
 import { pointTexts } from "@/lib/brain/matrix-points";
 import { saysOf } from "@/lib/matrix-side";
 import { destinyMatrix, numerology } from "@/lib/numerology";
@@ -67,6 +68,7 @@ export default async function AccountOverview({ params, searchParams }: { params
   const core = matrix ? arcanum(matrix.core) : null;
   const money = (n: number, c: string) => fmt.number(Number(n), { style: "currency", currency: c, maximumFractionDigits: 0 });
 
+  const accPics = set.features.accountPics !== false, uiPics = await getUiMedia();
   // «My year» invites from December to the end of January.
   const today = new Date(), mon = today.getMonth();
   const recapYear = mon === 0 ? today.getFullYear() - 1 : today.getFullYear();
@@ -241,9 +243,10 @@ export default async function AccountOverview({ params, searchParams }: { params
           </Link>
         ))}
         {set.sections.readings && (
-          <Link href="/readings" className="col-span-2 flex items-center justify-between gap-4 rounded-2xl bg-ink p-6 text-bg transition-colors hover:bg-plum md:p-8 lg:col-span-4">
-            <span>
-              <span className="block text-[11px] tracking-[0.19em] text-bg/60 uppercase">{t("overview.deepKicker")}</span>
+          <Link href="/readings" className="group relative isolate col-span-2 flex min-h-32 items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#100a0c] p-6 text-[#F5EEE1] md:min-h-40 md:p-8 lg:col-span-4">
+            {accPics && <span aria-hidden className="absolute inset-y-0 right-0 -z-10 w-[62%] [mask-image:linear-gradient(90deg,transparent,#000_62%)] md:w-[46%]"><Image src={mediaPic(uiPics, "tile.readings")!} alt="" fill sizes="(min-width: 768px) 420px, 60vw" className="object-cover opacity-80 transition-transform duration-1000 group-hover:scale-105" /></span>}
+            <span className="max-w-[70%]">
+              <span className="block text-[15px] text-[#E8C27A]">{t("overview.deepKicker")}</span>
               <span className="mt-2 block font-display text-2xl italic">{t("overview.deepTitle")}</span>
             </span>
             <Icon name="arrow" className="h-5 w-5 shrink-0" />
@@ -283,8 +286,9 @@ export default async function AccountOverview({ params, searchParams }: { params
         <DoorCards className="xl:col-span-2" />
       )}
       {yearOn && (
-        <Link href={`/account/year?y=${recapYear}`} className="group flex items-center justify-between gap-5 rounded-[18px] bg-[linear-gradient(120deg,#3b1d2c,#0C0B0D_70%)] p-6 text-[#F5EEE1] md:p-8 xl:col-span-2">
-          <span><span className="block font-display text-3xl leading-tight">{tyr("title", { year: recapYear })}</span><span className="mt-1 block text-sm text-[#F5EEE1]/75">{tyr("banner")}</span></span>
+        <Link href={`/account/year?y=${recapYear}`} className="group relative isolate flex min-h-32 items-center justify-between gap-5 overflow-hidden rounded-[18px] bg-[linear-gradient(120deg,#3b1d2c,#0C0B0D_70%)] p-6 text-[#F5EEE1] md:min-h-40 md:p-8 xl:col-span-2">
+          {accPics && <span aria-hidden className="absolute inset-y-0 right-0 -z-10 w-[62%] [mask-image:linear-gradient(90deg,transparent,#000_62%)] md:w-[46%]"><Image src={mediaPic(uiPics, "tile.year")!} alt="" fill sizes="(min-width: 768px) 420px, 60vw" className="object-cover opacity-80 transition-transform duration-1000 group-hover:scale-105" /></span>}
+          <span className="max-w-[72%]"><span className="block font-display text-3xl leading-tight">{tyr("title", { year: recapYear })}</span><span className="mt-1 block text-sm text-[#F5EEE1]/75">{tyr("banner")}</span></span>
           <Icon name="arrow" className="h-5 w-5 shrink-0 text-[#E3C98F] transition-transform group-hover:translate-x-1" />
         </Link>
       )}

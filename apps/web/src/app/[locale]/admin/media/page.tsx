@@ -1,3 +1,4 @@
+import { ACCOUNT_PICS } from "@/lib/account-pics";
 import { DESKS } from "@/lib/desks";
 import { normalizeMediaPicks } from "@/lib/media-picks";
 import { getDrafts } from "@/lib/drafts";
@@ -55,6 +56,7 @@ export default async function AdminMedia({ params, searchParams }: { params: Pro
     const names: Record<string, string> = {}, say = (pic: string | undefined, key: string) => { const k = pic?.replace(".", "-"); if (k && !names[k] && tr.has(key as "Hub.go")) names[k] = String(tr.raw(key as "Hub.go")).replace(/\s*\{\w+\}/g, ""); };
     for (const x of APP_ITEMS) { const [ns, k] = x.t.split("."); say(appPic(x.key), ns === "tools" ? `HovApp.today.tools.${k}.title` : ns === "more" ? `Extras.app.more.${k}.t` : `AppHub.items.${k}.t`); }
     for (const [k, pic] of Object.entries(SITE_TILE)) say(pic, `Hub.t.${k}.n`);
+    for (const [k, pic] of Object.entries(ACCOUNT_PICS)) say(`tile.${pic}`, `Account.nav.${k}`);
     const covers: Record<(typeof COVER_KEYS)[number], string> = { calculators: "calculators", energies: "energies", matrixcouture: "matrixCouture", numberscouture: "numbersCouture", chart: "birthChart", chartcouture: "chartCouture", tarotcouture: "tarotCouture", numbers: "numbers", reports: "reports", help: "help", zine: "zine" };
     for (const [k, v] of Object.entries(covers)) if (tr.has(`Hub.t.${v}.n` as "Hub.go")) names[k] = tr(`Hub.t.${v}.n` as "Hub.go");
     const k3 = (locale === "en" || locale === "it" ? locale : "pl") as "pl" | "en" | "it";

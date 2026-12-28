@@ -14,6 +14,9 @@
 - [x] Oltre alla voce anche la webcam: riquadro piccolo che non copre, fotocamera davanti sul telefono e pulsante per girarla
 - [x] Prova con due persone
 - [ ] Continuare con quello che resta: schede interne dell'amministrazione, tema scuro, guida per Immagini, voci di aiuto, foto da togliere quando si chiude un account
+- [x] Account: una foto accanto al titolo di ogni pagina (16 nuove, senza crediti), foto nei due riquadri scuri della panoramica, icone disegnate al posto delle emoji (umori, spedizione veloce, regalo, amministrazione)
+- [x] Admin › Immagini: una frase per ogni gruppo dice dove si vedono le foto
+- [ ] Foto di chi chiude l'account tolte dal magazzino la notte stessa: codice pronto, **aspetta il database** (`supabase/sql/2026-12-28_n100_gone_photos.sql`, inviato il 28/12 sera; la finestra è scaduta senza risposta)
 - [ ] Girando per account e sito: icone mancanti, emoji da sostituire, immagini che mancano (solo modelli senza limiti)
 - [x] Trovato provando: quando chi legge inviava il testo di una carta e andava avanti, alla cliente la carta cambiava subito e il testo non si vedeva. Adesso resta il tempo di leggerlo, con un pulsante «… è già a: …»
 - [x] App Android 1.0.5: può chiedere il microfono (prima la voce al tavolo non poteva partire dall'app)

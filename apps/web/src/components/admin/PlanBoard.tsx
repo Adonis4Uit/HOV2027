@@ -44,7 +44,7 @@ export type PlanMoment = { id: string; at: string; name: string };
 type Props = { initial: Planned[]; pieces: PickPiece[]; categories: { slug: string; label: string }[]; features: { key: string; label: string; on: boolean }[]; campaigns: { slug: string; title: string; on: boolean }[]; letters: { id: string; title: string }[]; moments: PlanMoment[]; boss: boolean; shop: boolean; letter?: string };
 
 const chip = (on: boolean) => cn("inline-flex min-h-10 items-center rounded-full border px-4 text-left text-sm leading-tight transition", on ? "border-[#17151A] bg-[#17151A] text-white dark:border-[#C6A15B] dark:bg-[#C6A15B] dark:text-black" : "border-black/15 text-black/70 hover:border-[#B08D57] dark:border-white/20 dark:text-white/70");
-const quick = "inline-flex min-h-9 items-center rounded-full bg-black/[0.05] px-3 text-[13px] leading-tight hover:bg-[#B08D57]/20 dark:bg-white/10";
+const quick = "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-black/[0.05] px-3 text-[13px] leading-tight hover:bg-[#B08D57]/20 dark:bg-white/10";
 
 /** Admin › Plan (idea B42, switch «planAhead»): sales, pieces, the strip, features, campaigns and Letters that start and end by themselves. */
 export function PlanBoard({ initial, pieces, categories, features, campaigns, letters, moments, boss, shop, letter }: Props) {
@@ -112,7 +112,7 @@ export function PlanBoard({ initial, pieces, categories, features, campaigns, le
             <div role="group" aria-label={t.what}><p className="mb-2 text-[15px]">{t.what}</p><div className="flex flex-wrap gap-2">{can.map((w) => <button key={w} type="button" aria-pressed={what === w} onClick={() => pick(w)} className={chip(what === w)}>{t.w[w]}</button>)}</div><p className="mt-3 max-w-prose text-[15px] leading-relaxed text-black/65 dark:text-white/65">{t.lead[what]}</p></div>
 
             {what === "sale" && <>
-              <Field label={t.percent}><span className="flex items-center gap-2"><input inputMode="numeric" value={pct} onChange={(e) => setPct(e.target.value.replace(/\D/g, "").slice(0, 2))} className={cn(inputClass, "!w-24 text-lg")} /><span className="text-lg">%</span>{[10, 20, 30, 50].map((n) => <button key={n} type="button" className={quick} onClick={() => setPct(String(n))}>{n}</button>)}</span></Field>
+              <Field label={t.percent}><span className="flex flex-wrap items-center gap-2"><input inputMode="numeric" value={pct} onChange={(e) => setPct(e.target.value.replace(/\D/g, "").slice(0, 2))} className={cn(inputClass, "!w-24 text-lg")} /><span className="text-lg">%</span>{[10, 20, 30, 50].map((n) => <button key={n} type="button" className={quick} onClick={() => setPct(String(n))}>{n}</button>)}</span></Field>
               <div role="group" aria-label={t.to}><p className="mb-2 text-[15px]">{t.to}</p><div className="flex flex-wrap gap-2">{([["all", t.all], ["cat", t.cat], ["ids", t.chosen]] as const).map(([k, n]) => <button key={k} type="button" aria-pressed={scope === k} onClick={() => setScope(k)} className={chip(scope === k)}>{n}</button>)}</div></div>
               {scope === "cat" && <div className="flex flex-wrap gap-2">{categories.map((c) => <button key={c.slug} type="button" aria-pressed={cat === c.slug} onClick={() => setCat(c.slug)} className={chip(cat === c.slug)}>{c.label}</button>)}</div>}
               {scope === "ids" && <PiecePick pieces={pool.filter((p) => p.sale === null)} value={ids} onChange={setIds} />}
