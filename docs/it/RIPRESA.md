@@ -51,15 +51,18 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Higgsfield (regola del 27/12): PRIMA di ogni generazione controlla dal connettore che cosa è gratis adesso (balance e
   models_explore con unlim: true). Immagini solo con i modelli illimitati (use_unlim: true: Seedream 5 Pro, Nano Banana Pro,
   GPT Image 2.6…) o con le Soul gratis (use_free_gens: true). I crediti si usano solo per i video (kling3_0 std 5 s senza
-  audio, 7,5 crediti) e solo dopo avermelo detto. I 56 arcani minori li genero io.
+  audio, 7,5 crediti) e solo dopo avermelo detto. I 56 arcani minori puoi farli anche tu (28/12). Massimo 2 generazioni insieme.
 - Dagli altri siti si prendono solo idee, mai testi o immagini.
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 
-4) A CHE PUNTO SIAMO (27/12, sera, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
+4) A CHE PUNTO SIAMO (28/12, primo pomeriggio, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
 - Finite le idee F (37) e G (49, tutte tranne G39): dettagli in HANDOFF, N90–N97. Le ultime: tavolo dal vivo a pagamento e in
   evidenza, pagina di Kaja (/readers/kaja, è lei l'astrologa), film della lettura, 13 pagine nuove tra astrologia, Venere, numeri e
   tarocchi, cartellini con QR, pacco, entrata dei capi, aiuti per il Journal, «Guarda con i loro occhi», Sentinella, biglietti.
+- N98 (28/12): tutti i mazzi hanno 78 carte (classici con le originali di pubblico dominio), mazzi nuovi, pagina «I mazzi»
+  (/tarot/decks); 120 foto per i riquadri degli strumenti, 11 copertine nuove, foto dietro i titoli nella HOV APP; controllo
+  automatico di 308 pagine. Tutto con i modelli illimitati, zero crediti (110,13). L'interruttore minorsVenus è spento.
 - SPENTI, li accendo io: «Com'è andata?» (afterCare), tavolo per due (liveDuo), tutta la sezione «Sartoria» (non facciamo sartoria).
 - Regola: ogni cosa a pagamento ha la scelta «punti e soldi» o «solo soldi» (Admin › Impostazioni, Pagamenti). Niente giochi, quiz
   o cose futili. Il marchio è solo «House of Venus», mai «la casa».
@@ -68,7 +71,7 @@ NON provato (serve il mio accesso o il mio telefono): le righe «Da provare» in
 5) COSA FARE (in ordine) — sempre sito e HOV APP insieme
 a. Correggi quello che non va nelle mie prove (punto 4).
 b. Migliorie «di testa tua» senza stravolgere (N93): transizioni professionali, immagini mancanti, pannelli al buio.
-c. Lunedì 28/12: controlla che siano partiti hov-monday e hov-links.
+c. hov-monday e hov-links: partiti bene lunedì 28/12, niente da fare.
 d. Da decidere insieme: accesso con impronta o viso, musica di sottofondo, giorno di riposo nella serie.
 e. Stripe in prova e Furgonetka (N54): IN PAUSA finché non creo i due account.
 f. Dopo il 15 gennaio controlla l'uso di Supabase (tolleranza fino al 22 gennaio 2027).
@@ -80,7 +83,7 @@ Le idee con ❔ in docs/it/IDEE.md non si iniziano e non si ripropongono. ADOStu
 - Partita IVA (NIP / REGON) e telefono nelle Impostazioni, poi Stripe e Furgonetka per il vero (per le prove non servono).
 - Togliere i 15 capi di prova e spegnere l'avviso «negozio in prova» PRIMA di collegare Google Merchant Center e Pinterest.
 - Copiare il vault sul server; scegliere il tipo di Gemini in Costi; provare le app native (1.0.4); rileggere i testi
-  polacchi e italiani dei capi; nuovo abbonamento Higgsfield quando i crediti stanno per finire (174 il 24/12).
+  polacchi e italiani dei capi; nuovo abbonamento Higgsfield quando i crediti stanno per finire (110 il 28/12).
 - Decidere se rendere privato il repository (ATTENZIONE: le funzioni edge leggono il codice da raw.githubusercontent.com, con
   il repo privato smetterebbero di funzionare: prima vanno ripubblicate intere).
 

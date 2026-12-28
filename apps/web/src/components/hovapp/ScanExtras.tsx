@@ -418,7 +418,7 @@ function PaletteShop({ season, hasScan, pieces }: { season: Season; hasScan: boo
                 <span className="absolute top-2 right-2">{sw(x.h, "h-5 w-5")}</span>
               </span>
               <span className="block p-2.5">
-                <span className="block truncate font-display text-base leading-tight">{x.title}</span>
+                <span className="line-clamp-2 font-display text-base leading-tight">{x.title}</span>
                 <span className="block font-mono text-[11px] text-[color:var(--app-ink)]/70">{x.price}</span>
               </span>
             </SiteLink>

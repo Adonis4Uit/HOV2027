@@ -31,6 +31,7 @@ export const PLACES = [
   { id: "matrix", group: "site", name: l("Matryca", "Matrix", "Matrice"), route: "/matrix" },
   { id: "matrix-couture", group: "site", name: l("Matryca › Matryca Couture", "Matrix › Matrix Couture", "Matrice › Matrice Couture"), route: "/matrix/couture" },
   { id: "matrix-five", group: "site", name: l("Matryca › Matryca w pięciu zdaniach", "Matrix › The matrix in five sentences", "Matrice › La matrice in cinque frasi"), route: "/matrix/five" },
+  { id: "reader", group: "site", name: l("Strona osoby, która czyta", "The page of whoever reads the cards", "La pagina di chi legge le carte"), route: "/readers/[slug]", link: "/tarot/live" },
   { id: "tarot-decks", group: "site", name: l("Tarot › Talie", "Tarot › The decks", "Tarocchi › I mazzi"), route: "/tarot/decks" },
   { id: "tarot-memories", group: "site", name: l("Tarot › Karta i fotografia", "Tarot › A card, a photograph", "Tarocchi › Una carta, una fotografia"), route: "/tarot/memories" },
   { id: "matrix-plain", group: "site", name: l("Matryca › Portret charakteru, bez magii", "Matrix › A portrait of character, without magic", "Matrice › Un ritratto del carattere, senza magia"), route: "/matrix/plain" },

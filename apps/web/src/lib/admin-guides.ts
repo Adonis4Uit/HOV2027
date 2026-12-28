@@ -109,9 +109,9 @@ export const GUIDES: Guide[] = [
     title: { pl: "Wyrocznia i talie tarota", en: "Oracle and tarot decks", it: "Oracolo e mazzi di tarocchi" },
     intro: { pl: "Karty, liczby i talie używane w Matrycy, tarocie i odczytach.", en: "Cards, numbers and decks used in the Matrix, tarot and readings.", it: "Carte, numeri e mazzi usati in Matrice, tarocchi e letture." },
     steps: {
-      pl: ["Talie: domyślna jest na stronie; maksymalnie 3 aktywne do wyboru w losowaniach.", "Kliknij kartę, aby zobaczyć ją w pełnym rozmiarze.", "Tarot: obraz i znaczenia każdej karty w trzech językach.", "Liczby: teksty numerologii."],
-      en: ["Decks: the default shows on the site; up to 3 active decks can be chosen in draws.", "Click a card to see it full size.", "Tarot: image and meanings of each card in three languages.", "Numbers: the numerology texts."],
-      it: ["Mazzi: il predefinito appare sul sito; fino a 3 attivi si possono scegliere nelle estrazioni.", "Clicca una carta per vederla a tutto schermo.", "Tarocchi: immagine e significati di ogni carta in tre lingue.", "Numeri: i testi della numerologia."],
+      pl: ["Talie: domyślna widoczna jest na stronie; aktywne można wybrać w każdym odczycie (ile, ustawiasz po prawej). Każda talia ma 78 kart.", "Kliknij kartę, aby zobaczyć ją w pełnym rozmiarze.", "Tarot: obraz i znaczenia każdej karty w trzech językach.", "Liczby: teksty numerologii."],
+      en: ["Decks: the default shows on the site; the active ones can be chosen in every reading (choose how many on the right). Every deck has 78 cards.", "Click a card to see it full size.", "Tarot: image and meanings of each card in three languages.", "Numbers: the numerology texts."],
+      it: ["Mazzi: il predefinito appare sul sito; quelli attivi si possono scegliere in ogni lettura (quanti, lo decidi a destra). Ogni mazzo ha 78 carte.", "Clicca una carta per vederla a tutto schermo.", "Tarocchi: immagine e significati di ogni carta in tre lingue.", "Numeri: i testi della numerologia."],
     },
   },
   {

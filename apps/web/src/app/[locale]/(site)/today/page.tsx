@@ -95,8 +95,8 @@ export default async function TodayPage({ params }: { params: Promise<{ locale: 
                     <li key={p.slug}>
                       <Link href={`/shop/${p.slug}`} className="group block">
                         <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-[#0C0B0D]">{productImage(p) && <Image src={productImage(p)!} alt={p.title} fill sizes="140px" className="object-cover transition duration-700 group-hover:scale-105" />}</span>
-                        <span className="mt-2 block truncate text-xs">{p.title}</span>
-                        <span className="block text-[11px] text-muted">{prices[p.slug]}</span>
+                        <span className="mt-2 line-clamp-2 text-[13px] leading-snug">{p.title}</span>
+                        <span className="mt-0.5 block text-[13px] text-muted">{prices[p.slug]}</span>
                       </Link>
                     </li>
                   ))}
