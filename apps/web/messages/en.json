@@ -7245,6 +7245,10 @@
         "mending": {
           "t": "Beautiful mending",
           "s": "Mending made to be seen."
+        },
+        "decks": {
+          "t": "The decks",
+          "s": "The story and the 78 cards of every deck."
         }
       }
     },
@@ -10328,6 +10332,10 @@
       "mending": {
         "n": "Beautiful mending",
         "d": "Mending made to be seen."
+      },
+      "deckPage": {
+        "n": "The decks",
+        "d": "The story and the 78 cards of every deck."
       }
     },
     "next": "Go on from here"
@@ -25618,7 +25626,8 @@
       "see": "Who is it",
       "now": "Reading your cards right now",
       "meet": "At the table with you",
-      "by": "The words you read here are sent to you by this person, now."
+      "by": "The words you read here are sent to you by this person, now.",
+      "page": "See the full page"
     },
     "info": "meaning and ready texts",
     "pay": {
@@ -27606,5 +27615,29 @@
     "title": "Your parcel before it left",
     "lead": "This is how it was packed.",
     "alt": "Photo of the parcel"
+  },
+  "DeckPage": {
+    "metaTitle": "The tarot decks",
+    "metaDescription": "All the tarot decks of House of Venus: from the Sola-Busca of 1491 to our own. The story, the look and the 78 cards of each.",
+    "title": "Choose the cards that speak your language",
+    "lead": "{n, plural, one {We have # deck.} other {We have # decks.}} The meanings are the same, the voice changes. Open a deck, look at its cards and decide which one you want to read with.",
+    "ours": "Our decks",
+    "oursText": "Drawn for House of Venus. You will find them only here.",
+    "old": "The old originals",
+    "oldText": "Real cards from museums and libraries, photographed as they survived: with stains and the marks of hands.",
+    "open": "See the cards",
+    "mine": "This is your deck",
+    "all": "All the decks",
+    "look": "How it looks",
+    "good": "When to reach for it",
+    "use": "Use this deck everywhere",
+    "useText": "From then on every card on the site comes from this deck. You can change it whenever you like.",
+    "mineText": "All the cards on the site now come from this deck.",
+    "read": "Lay it out now",
+    "cards": "The cards",
+    "major": "Major arcana",
+    "only22": "This deck has only the 22 major arcana.",
+    "back": "The back",
+    "others": "The other decks"
   }
 }

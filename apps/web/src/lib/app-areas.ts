@@ -85,6 +85,7 @@ export const AREA_DEFS = [
   { key: "colours", path: "/hovapp/colours", label: { pl: "Moje kolory", en: "My colours", it: "I miei colori" } },
   { key: "continue", path: "/hovapp/continue", label: { pl: "Kontynuuj na komputerze", en: "Continue on the computer", it: "Continua sul computer" } },
   { key: "five", path: "/hovapp/five", label: { pl: "Matryca w pięciu zdaniach", en: "The matrix in five sentences", it: "La matrice in cinque frasi" } },
+  { key: "decks", path: "/hovapp/decks", label: { pl: "Talie", en: "The decks", it: "I mazzi" } },
   { key: "memories", path: "/hovapp/memories", label: { pl: "Karta i fotografia", en: "A card, a photograph", it: "Una carta, una fotografia" } },
   { key: "mplain", path: "/hovapp/plain-portrait", label: { pl: "Portret charakteru, bez magii", en: "A portrait of character, without magic", it: "Un ritratto del carattere, senza magia" } },
   { key: "mpeople", path: "/hovapp/arc-people", label: { pl: "Rozpoznaj arkan w ludziach", en: "Recognise an arcanum in people", it: "Riconoscere un arcano nelle persone" } },

@@ -7245,6 +7245,10 @@
         "mending": {
           "t": "Piękna naprawa",
           "s": "Naprawa, która zostaje na widoku."
+        },
+        "decks": {
+          "t": "Talie",
+          "s": "Historia i 78 kart każdej talii."
         }
       }
     },
@@ -10328,6 +10332,10 @@
       "mending": {
         "n": "Piękna naprawa",
         "d": "Naprawa, która zostaje na widoku."
+      },
+      "deckPage": {
+        "n": "Talie",
+        "d": "Historia i 78 kart każdej talii."
       }
     },
     "next": "Co dalej"
@@ -25618,7 +25626,8 @@
       "see": "Kto to jest",
       "now": "Teraz czyta Twoje karty",
       "meet": "Przy stole siedzi z Tobą",
-      "by": "Słowa, które tu czytasz, wysyła Ci ta osoba, teraz."
+      "by": "Słowa, które tu czytasz, wysyła Ci ta osoba, teraz.",
+      "page": "Zobacz jej stronę"
     },
     "info": "znaczenie i gotowe teksty",
     "pay": {
@@ -27606,5 +27615,29 @@
     "title": "Twoja paczka przed wysyłką",
     "lead": "Tak ją zapakowano.",
     "alt": "Zdjęcie paczki"
+  },
+  "DeckPage": {
+    "metaTitle": "Talie tarota",
+    "metaDescription": "Wszystkie talie tarota House of Venus: od Sola-Busca z 1491 roku po nasze własne. Historia, wygląd i 78 kart każdej z nich.",
+    "title": "Wybierz karty, które mówią Twoim językiem",
+    "lead": "{n, plural, one {Mamy # talię.} few {Mamy # talie.} other {Mamy # talii.}} Znaczenia są te same, zmienia się głos. Otwórz talię, obejrzyj jej karty i zdecyduj, z którą chcesz czytać.",
+    "ours": "Nasze talie",
+    "oursText": "Narysowane dla House of Venus. Znajdziesz je tylko tutaj.",
+    "old": "Dawne oryginały",
+    "oldText": "Prawdziwe karty z muzeów i bibliotek, sfotografowane tak, jak przetrwały: z plamami i śladami rąk.",
+    "open": "Zobacz karty",
+    "mine": "To jest Twoja talia",
+    "all": "Wszystkie talie",
+    "look": "Jak wygląda",
+    "good": "Kiedy po nią sięgnąć",
+    "use": "Używaj tej talii wszędzie",
+    "useText": "Od tej chwili każda karta na stronie będzie z tej talii. Zmienisz ją, kiedy zechcesz.",
+    "mineText": "Wszystkie karty na stronie są teraz z tej talii.",
+    "read": "Rozłóż ją teraz",
+    "cards": "Karty",
+    "major": "Arcana Większe",
+    "only22": "Ta talia ma tylko 22 Arcana Większe.",
+    "back": "Tył karty",
+    "others": "Pozostałe talie"
   }
 }

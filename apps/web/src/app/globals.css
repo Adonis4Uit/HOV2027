@@ -1382,3 +1382,8 @@ html[data-knows] [data-sign-wait] > * { visibility: hidden; }
 .hov-col { animation: hov-col .8s cubic-bezier(.2,.8,.2,1) backwards; }
 @keyframes hov-col { from { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) { .hov-col { animation: none; } }
+
+/* N98, «The decks»: five cards open like a fan */
+.hov-fan { transform: translateX(-50%) translateX(calc(var(--k) * 30%)) translateY(calc(var(--k) * var(--k) * 2.4%)) rotate(calc(var(--k) * 6deg)); transform-origin: 50% 120%; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.group:hover .hov-fan, .group:focus-visible .hov-fan { transform: translateX(-50%) translateX(calc(var(--k) * 50%)) translateY(calc(var(--k) * var(--k) * 2.8% - 5%)) rotate(calc(var(--k) * 9deg)); }
+@media (prefers-reduced-motion: reduce) { .hov-fan { transition: none; } }

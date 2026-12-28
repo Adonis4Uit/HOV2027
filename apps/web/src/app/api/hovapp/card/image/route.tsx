@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { withDeck } from "@/lib/decks";
+import { deckRatio, withDeck } from "@/lib/decks";
 import { getOracle } from "@/lib/oracle";
 import { arcanumIn } from "@/lib/tarot";
 
@@ -28,7 +28,7 @@ export async function GET(req: Request) {
   // ?v=card: the card alone, for the widget of the Android app (native/android, HomeWidgets.java).
   if (u.searchParams.get("v") === "card") return data ? new Response(Buffer.from(data.slice(data.indexOf(",") + 1), "base64"), { headers: { "Content-Type": data.slice(5, data.indexOf(";")), "Cache-Control": "public, max-age=86400" } }) : new Response("card", { status: 502 });
   if (!data) return Response.redirect(new URL("/brand/hovapp-512.png", "https://houseofvenus.pl"), 302);
-  const ch = 456, cw = Math.round(ch * (deck?.slug === "rws" ? 0.57 : 2 / 3));
+  const ch = 456, cw = Math.round(ch * (deckRatio(deck)));
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", background: "linear-gradient(120deg,#0A0710 0%,#2A0B1D 48%,#120D18 100%)" }}>

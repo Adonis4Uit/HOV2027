@@ -170,6 +170,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/tarot/year", "star", l("Dwanaście kart, dwanaście miesięcy", "Twelve cards, twelve months", "Dodici carte, dodici mesi")),
     c("/tarot/court", "users", l("Dwory to ludzie", "Courts are people", "Le corti sono persone")),
     c("/tarot/notebook", "journal", l("Mój zeszyt kart", "My card notebook", "Il mio quaderno delle carte")),
+    c("/tarot/decks", "tarot", l("Talie", "The decks", "I mazzi")),
     c("/tarot/memories", "tarot", l("Karta i fotografia", "A card, a photograph", "Una carta, una fotografia")),
     c("/tarot/fool", "journal", l("Dwadzieścia jeden pytań Głupca", "The Fool's twenty-one questions", "Le ventuno domande del Matto")),
     c("/my-book", "reading", l("Moja książka", "My book", "Il mio libro")),

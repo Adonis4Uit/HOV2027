@@ -33,11 +33,25 @@ export function parseMinor(slug: string): { suit: Suit; rank: number } | null {
 }
 
 /** The 1909 Rider–Waite–Smith cards (public domain, scans from Wikimedia Commons), in the site's own file storage. */
-const file = (deck: "venus" | "rws", s: Suit, r: number, small: boolean) => `/files/decks/${deck}/${small ? "" : "hd/"}${s}-${String(r).padStart(2, "0")}.webp`;
+const file = (deck: string, s: Suit, r: number, small: boolean) => `/files/decks/${deck}/${small ? "" : "hd/"}${s}-${String(r).padStart(2, "0")}.webp`;
 /** The house's own cards (made by the owner, on the site since 23/12), 2:3. */
 export const minorImage = (s: Suit, r: number, small = false) => file("venus", s, r, small);
 /** The 1909 cards, for who chooses the Rider–Waite–Smith deck. */
 export const minorClassic = (s: Suit, r: number, small = false) => file("rws", s, r, small);
+
+/** The ready decks whose 56 minor cards are files of the site, `/files/decks/<slug>/` (small) and `/files/decks/<slug>/hd/` (N98, 28/12/2026). */
+export const FULL_DECKS = ["venus", "rws", "marseille", "sola-busca", "noir-deco", "celeste", "angels", "rose-baroque", "atelier-sketch", "liberty", "porcelain", "editorial"];
+/** «Minors only from the Venus deck» (feature `minorsVenus`, off since 28/12/2026, when every deck got its own 56): on, the 56 minor cards are ours whatever deck is chosen. Set by lib/settings (server) and by the OracleProvider (browser). */
+let onlyVenus = false;
+export const setMinorsVenus = (v: boolean) => { onlyVenus = v; };
+/** Has this ready deck its own 56 minor cards to show? */
+export const hasMinors = (slug: string) => slug === "venus" || (!onlyVenus && FULL_DECKS.includes(slug));
+/** The picture of a minor card in the chosen deck: the one put in the dashboard, else the deck's own, else ours (`fallback` = ours after the changes of the dashboard). */
+export function deckMinor(deck: { slug: string; cards?: Record<string, string> | null } | null | undefined, s: Suit, r: number, fallback?: string | null, small = true): string {
+  const put = onlyVenus && deck?.slug !== "venus" ? undefined : deck?.cards?.[String(23 + SUITS.indexOf(s) * 14 + r - 1)];
+  if (put) return small && put.startsWith("/files/decks/") ? put.replace("/hd/", "/") : put;
+  return deck && deck.slug !== "venus" && hasMinors(deck.slug) ? file(deck.slug, s, r, small) : fallback || minorImage(s, r, small);
+}
 
 /** Golden Dawn decans: cards 2–10 each hold ten degrees of a sign, with a ruling planet. */
 type Planet = "Sun" | "Moon" | "Mercury" | "Venus" | "Mars" | "Jupiter" | "Saturn";

@@ -72,6 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("numerology") && settings.features.numbersCouture !== false) paths.push({ p: "/numerology/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixCouture !== false) paths.push({ p: "/matrix/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.deckPage !== false) paths.push({ p: "/tarot/decks", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.cardPhotos !== false) paths.push({ p: "/tarot/memories", prio: 0.7, freq: "monthly" });
   if (on("matrix") && settings.features.plainPortrait !== false) paths.push({ p: "/matrix/plain", prio: 0.7, freq: "monthly" });
   if (on("matrix") && settings.features.arcPeople !== false) paths.push({ p: "/matrix/people", prio: 0.7, freq: "monthly" });

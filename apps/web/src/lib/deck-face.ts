@@ -1,6 +1,6 @@
 import type { Deck } from "./decks";
 import { RWS_HD } from "./decks";
-import { minorClassic, minorImage, minorName, RANKS, SUITS, type Suit } from "./minor";
+import { deckMinor, FULL_DECKS, minorImage, minorName, RANKS, SUITS, type Suit } from "./minor";
 import { ARCANA, type Lang } from "./tarot";
 
 /** The 78 pictures of a deck as the dashboard sees them: 1–22 majors, 23–78 minors. An own deck has only what was put in it. */
@@ -10,7 +10,7 @@ type Patches = Record<string, unknown>;
 const own = (p: Patches, k: string) => (p[k] as { image?: string } | undefined)?.image;
 export function faceOf(deck: Pick<Deck, "slug" | "cards" | "builtin">, n: number, patches: Patches): string | null {
   const put = deck.cards?.[String(n)], m = suitOf(n);
-  if (m) return put || (deck.slug === "rws" ? minorClassic(m.suit, m.rank) : deck.slug === "venus" ? own(patches, `tarot.${m.suit}-${m.rank}`) || minorImage(m.suit, m.rank) : null);
+  if (m) return put || (deck.slug === "venus" ? own(patches, `tarot.${m.suit}-${m.rank}`) || minorImage(m.suit, m.rank) : FULL_DECKS.includes(deck.slug) ? deckMinor(deck, m.suit, m.rank, null, false) : null);
   if (deck.slug === "rws" && deck.cards?.[`_${n}`] === undefined) return RWS_HD[n] ?? put ?? null;
   if (put) return put;
   if (deck.slug !== "venus") return null;

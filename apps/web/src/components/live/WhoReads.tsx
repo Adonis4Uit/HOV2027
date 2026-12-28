@@ -7,13 +7,13 @@ import { Icon } from "@/components/icons/Icon";
 import { StaffFace } from "@/components/team/Staff";
 import { cn } from "@/lib/cn";
 import type { LiveView } from "@/lib/live";
-import { bioOf, titlesOf } from "@/lib/staff";
+import { bioOf, pageOf, titlesOf } from "@/lib/staff";
 
 type R = NonNullable<LiveView["reader"]>;
 const MET = "hov.live.met";
 
 function Card({ r, here, onClose }: { r: R; here: boolean; onClose: () => void }) {
-  const t = useTranslations("LiveTable"), lang = useLocale(), shut = useRef<HTMLButtonElement>(null), end = useRef(onClose), titles = titlesOf(r, lang), bio = bioOf(r, lang); end.current = onClose;
+  const t = useTranslations("LiveTable"), lang = useLocale(), shut = useRef<HTMLButtonElement>(null), end = useRef(onClose), titles = titlesOf(r, lang), bio = bioOf(r, lang), page = pageOf(r); end.current = onClose;
   useEffect(() => { shut.current?.focus({ preventScroll: true }); const k = (e: KeyboardEvent) => { if (e.key === "Escape") end.current(); }, o = document.body.style.overflow; document.addEventListener("keydown", k); document.body.style.overflow = "hidden"; return () => { document.removeEventListener("keydown", k); document.body.style.overflow = o; }; }, []);
   return createPortal(
     <div className="hov-sheet-veil fixed inset-0 z-[130] grid items-end bg-black/70 sm:place-items-center sm:p-6" onClick={onClose}>
@@ -25,6 +25,7 @@ function Card({ r, here, onClose }: { r: R; here: boolean; onClose: () => void }
         {!!titles.length && <p className="mt-2 text-[16.5px] leading-snug text-[#E8C27A]">{titles.join(" · ")}</p>}
         {here && <p className="mt-3 flex items-center justify-center gap-2.5 text-[16px]"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-[#6FCF97]" />{t("who.now")}</p>}
         {bio && <p className="mt-5 text-[17px] leading-relaxed whitespace-pre-line text-white/90">{bio}</p>}
+        {page && <a href={`/${lang}${page}`} target="_blank" rel="noopener" className="mt-5 inline-flex min-h-12 items-center text-[17px] text-[#E8C27A] underline underline-offset-[6px]">{t("who.page")}</a>}
         <p className="mt-5 text-[16px] leading-relaxed text-white/75">{t("who.by")}</p>
       </div>
     </div>, document.body);

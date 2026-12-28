@@ -8,6 +8,7 @@ import { setSetting } from "@/lib/save-setting";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { cn } from "@/lib/cn";
 import { isFull, type Deck } from "@/lib/decks";
+import { deckMinor, minorName, RANKS, SUIT, SUITS } from "@/lib/minor";
 import { ARCANA, placeholderFor } from "@/lib/tarot";
 import { DeckCheck } from "./DeckCheck";
 import { DeckSigns } from "./DeckSigns";
@@ -24,7 +25,7 @@ import { SourceBadge } from "./SourceBadge";
 const LANGS = ["pl", "en", "it"] as const;
 const blank: Deck = { slug: "", name: { pl: "", en: "", it: "" }, description: { pl: "", en: "", it: "" }, cover: null, back: null, cards: {}, builtin: false, active: false, is_default: false, sort: 100 };
 
-/** Tarot decks: default, up to three active, covers, backs and the 22 cards of each. */
+/** Tarot decks: default, up to three active, covers, backs and all the cards of each. */
 export function DecksManager({ decks, d, limit = 3, patches = {} }: { decks: Deck[]; d: AdminDict; limit?: number; patches?: Record<string, unknown> }) {
   const t = d.oracle;
   const [sel, setSel] = useState<string>(decks[0]?.slug ?? "__new");
@@ -121,6 +122,12 @@ function DeckForm({ deck, d, onCreated }: { deck: Deck; d: AdminDict; onCreated:
               })}
             </div>
           )}
+          {/* The 56 minor cards, when the deck has them: a look at each one, large. */}
+          {deck.builtin && isFull(deck) && SUITS.map((x) => { const all = RANKS.map((r) => deckMinor(deck, x, r, null, false)); return (
+            <div key={x}>
+              <p className="mb-2 text-sm text-black/60 dark:text-white/60">{SUIT[x].name[lng]}</p>
+              <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8 2xl:grid-cols-11">{RANKS.map((r, k) => { const src = deckMinor(deck, x, r); return <button key={r} type="button" onClick={() => lightbox(all, k)} title={minorName(x, r)[lng]} aria-label={minorName(x, r)[lng]} className="group relative aspect-[2/3] cursor-zoom-in overflow-hidden rounded bg-[#1A1320]"><Image src={src} alt="" fill unoptimized sizes="120px" className="object-cover transition duration-500 group-hover:scale-105" /></button>; })}</div>
+            </div>); })}
           {deck.slug === "venus" ? <p className="border-t border-black/10 pt-4 text-xs text-black/55 dark:border-white/10 dark:text-white/55">{NAMES_T.house[lng]}</p> : <CardNames value={v.titles ?? {}} onChange={(titles) => setV({ ...v, titles })} lng={lng} />}
         </div>
       </Card>

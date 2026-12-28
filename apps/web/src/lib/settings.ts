@@ -24,6 +24,7 @@ import { normalizePodcast, PODCAST_DEFAULT, type Podcast } from "./podcast";
 import { normalizePlus, PLUS_DEFAULT, type VenusPlus } from "./venus-plus";
 import { MENU_GROUPS_DEFAULT, normalizeMenuGroups, type MenuGroups } from "./menu-groups";
 import { setMatrixSchool } from "./matrix-pro";
+import { setMinorsVenus } from "./minor";
 import { MM_DEFAULT, normalizeMobileMenu, type MobileMenuCfg } from "./mobile-menu";
 import { LEGAL_DEFAULT, normalizeLegal, type LegalSettings } from "./legal";
 import { normalizePageVideos, type PageVideos } from "./page-videos";
@@ -366,6 +367,7 @@ async function readSettings(): Promise<SiteSettings> {
     const venusTraits = normalizeTraits(m.venus_traits);
     setTints(tintsOf(venusTraits));
     setMatrixSchool((m.features as Record<string, unknown> | undefined)?.matrixFamily !== false);
+    setMinorsVenus((m.features as Record<string, unknown> | undefined)?.minorsVenus === true);
     return aiGate({
       shopEnabled: m.shop_enabled !== false,
       announcement: (m.announcement as Announcement) ?? DEFAULT_SETTINGS.announcement,

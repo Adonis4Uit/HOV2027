@@ -3,7 +3,8 @@ import { useFeature } from "@/components/ui/SiteUi";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { isReadyCard, withDeck, type Deck } from "@/lib/decks";
+import { isFull, isReadyCard, withDeck, type Deck } from "@/lib/decks";
+import { setMinorsVenus } from "@/lib/minor";
 import { applyNumberPatches, meaningIn, NUMBERS } from "@/lib/numbers";
 import type { OracleData, OraclePatches } from "@/lib/oracle";
 import { supabaseBrowser } from "@/lib/supabase/client";
@@ -15,7 +16,7 @@ import { applyArcanaPatches, ARCANA, arcanumIn } from "@/lib/tarot";
  *    (Settings › Tarot: kept in the account and on this device);
  *  - the deck picked at the top of the tarot page changes the whole tarot room: every card of that page, the list of the 22 major arcana and the page of
  *    each card (owner, 24/12); picked in a reading elsewhere it changes only that page;
- *  - the tools with all 78 cards keep the deck of the site (SiteDeck): the 56 minor arcana exist only in the house deck.
+ *  - the tools with all 78 cards keep the deck of the site (SiteDeck) when the picked one has only the 22 major arcana.
  * «Old system method» (feature `deckOldSystem`, off): the deck picked on a page changes the whole site, as before.
  */
 type Ctx = OracleData & { deck: Deck | undefined; setDeck: (slug: string) => void; /** The deck of the whole site, and how to change it (account). */ siteDeck: Deck | undefined; setSiteDeck: (slug: string | null) => Promise<boolean>; /** The arcana without any deck on them. */ plain: OracleData["arcana"]; old: boolean };
@@ -29,7 +30,7 @@ const room = (p: string) => p.replace(/^(.*\/tarot)\/[^/]+\/?$/, "$1");
 
 /** Hands the edited deck, number meanings and the visitor's chosen tarot deck to the Oracle pages. */
 export function OracleProvider({ patches, decks, old = false, children }: { patches: OraclePatches; decks: Deck[]; old?: boolean; children: React.ReactNode }) {
-  const path = usePathname(), { user } = useAuth();
+  const path = usePathname(), { user } = useAuth(); setMinorsVenus(useFeature("minorsVenus"));
   const value = useMemo<OracleData>(() => ({ arcana: applyArcanaPatches(patches.tarot), numbers: applyNumberPatches(patches.nums), decks }), [patches, decks]);
   const [slug, setSlug] = useState<string | null>(null), [own, setOwn] = useState<string | null>(null), [here, setHere] = useState<{ slug: string; path: string } | null>(null);
   const saved = (user?.user_metadata as { tarot_deck?: string | null } | undefined)?.tarot_deck;
@@ -69,7 +70,7 @@ export function OracleProvider({ patches, decks, old = false, children }: { patc
 /** Around the tools with all 78 cards: they keep the deck of the site even when the page shows another one. */
 export function SiteDeck({ children }: { children: React.ReactNode }) {
   const o = useContext(C);
-  const ctx = useMemo<Ctx>(() => (o.deck === o.siteDeck ? o : { ...o, deck: o.siteDeck, arcana: withDeck(o.plain, o.siteDeck) }), [o]);
+  const ctx = useMemo<Ctx>(() => (o.deck === o.siteDeck || isFull(o.deck) ? o : { ...o, deck: o.siteDeck, arcana: withDeck(o.plain, o.siteDeck) }), [o]);
   return <C.Provider value={ctx}>{children}</C.Provider>;
 }
 

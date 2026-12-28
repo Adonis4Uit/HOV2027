@@ -44,6 +44,7 @@ These data are missing in the panel today and block real sales:
 | Timeline and tracking link | Account › Orders and HOV APP |
 | Saved addresses and pick-up points | Account › Addresses, offered at the checkout |
 | Returns step by step | Account › Orders and Admin › Legal › Withdrawals |
+| Paying with Venus points (live table, readings, «My book») | Admin › Settings › Payment: a price in points for each thing, or «money only»; also later from Account › Readings |
 | Tests with fake money | test accounts: they will never touch Stripe or a carrier |
 
 ## The life of an order

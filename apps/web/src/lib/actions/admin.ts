@@ -544,7 +544,7 @@ export async function savePage(p: { slug: string; title: Record<string, string>;
 
 // Tarot decks ------------------
 export type DeckInput = { slug: string; name: Record<string, string>; description: Record<string, string>; cover: string | null; back: string | null; cards: Record<string, string>; titles?: Deck["titles"]; active: boolean; sort: number };
-const okUrl = (u: unknown) => typeof u === "string" && (u.startsWith("/media/") || /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\//.test(u));
+const okUrl = (u: unknown) => typeof u === "string" && (u.startsWith("/media/") || u.startsWith("/files/decks/") || /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\//.test(u));
 
 export async function saveDeck(d: DeckInput): Promise<Result> {
   const g = await guard("oracle");

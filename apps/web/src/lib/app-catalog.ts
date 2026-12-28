@@ -45,6 +45,7 @@ export const APP_ITEMS: AppItem[] = [
   { key: "homeNumber", cat: "oracle", href: "/hovapp/home-number", icon: "numerology", t: "more.homeNumber", feature: "homeNumber", img: "open.home", star: true },
   { key: "months", cat: "oracle", href: "/hovapp/months", icon: "matrix", t: "more.months", feature: "twelveMonths", img: "kind.matrix", star: true },
   { key: "five", cat: "oracle", href: "/hovapp/five", icon: "matrix", t: "more.five", feature: "matrixFive", img: "kind.matrix", star: true },
+  { key: "decks", cat: "oracle", href: "/hovapp/decks", icon: "tarot", t: "more.decks", feature: "deckPage", img: "kind.tarot", star: true },
   { key: "memories", cat: "oracle", href: "/hovapp/memories", icon: "tarot", t: "more.memories", feature: "cardPhotos", img: "decor.letters", star: true },
   { key: "mplain", cat: "oracle", href: "/hovapp/plain-portrait", icon: "matrix", t: "more.mplain", feature: "plainPortrait", img: "decor.letters", star: true },
   { key: "mpeople", cat: "oracle", href: "/hovapp/arc-people", icon: "matrix", t: "more.mpeople", feature: "arcPeople", img: "decor.letters", star: true },

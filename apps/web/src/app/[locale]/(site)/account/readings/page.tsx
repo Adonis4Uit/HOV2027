@@ -3,6 +3,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { MemoryBox } from "@/components/account/MemoryBox";
 import { PaymentInstructions } from "@/components/account/PaymentInstructions";
 import { StatusBadge } from "@/components/account/ui";
+import { PointsPay } from "@/components/pay/PointsPay";
 import { TestPay } from "@/components/sim/TestPay";
 import { Icon } from "@/components/icons/Icon";
 import { Link } from "@/i18n/navigation";
@@ -58,6 +59,7 @@ export default async function MyReadingsPage({ params }: { params: Promise<{ loc
             {r.status === "pending" && (
               <div className="mt-5">
                 <PaymentInstructions payment={settings.payment} reference={`HOV-R${r.number}`} amount={amount} />
+                <PointsPay kind="reading" id={r.id} pln={Number(settings.readingPrices[r.kind as keyof typeof settings.readingPrices]?.PLN ?? 0)} item={r.kind} uid={user?.id} className="mt-4" />
                 <TestPay kind="reading" id={r.id} title={`HOV-R${r.number}`} className="mt-4" />
               </div>
             )}

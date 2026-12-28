@@ -15,6 +15,8 @@ import { saysOf } from "@/lib/matrix-side";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { PaymentInstructions } from "@/components/account/PaymentInstructions";
 import { Icon, ZODIAC_ICONS } from "@/components/icons/Icon";
+import { PointsPay } from "@/components/pay/PointsPay";
+import { TestPay } from "@/components/sim/TestPay";
 import { PrintButton } from "@/components/readings/PrintButton";
 import { ReadingPdfButton } from "@/components/readings/ReadingPdfButton";
 import { VoicePlayer } from "@/components/readings/VoicePlayer";
@@ -69,6 +71,8 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
         {r.status === "pending" && (
           <div className="mt-8 text-left">
             <PaymentInstructions payment={settings.payment} reference={`HOV-R${r.number}`} amount={fmt.number(Number(r.price), { style: "currency", currency: r.currency, maximumFractionDigits: 0 })} />
+            {r.user_id === user.id && <PointsPay kind="reading" id={r.id} pln={Number(settings.readingPrices[r.kind as keyof typeof settings.readingPrices]?.PLN ?? 0)} item={r.kind} uid={user.id} className="mt-4" />}
+            {r.user_id === user.id && <TestPay kind="reading" id={r.id} title={`HOV-R${r.number}`} className="mt-4" />}
           </div>
         )}
       </section>

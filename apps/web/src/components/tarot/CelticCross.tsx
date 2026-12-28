@@ -8,7 +8,7 @@ import { useOracle } from "@/components/matrix/OracleProvider";
 import { KeepReading } from "@/components/mine/KeepReading";
 import { cn } from "@/lib/cn";
 import { isClassic } from "@/lib/decks";
-import { minorClassic, RANKS, SUITS } from "@/lib/minor";
+import { deckMinor, RANKS, SUITS } from "@/lib/minor";
 import { useFeature } from "@/components/ui/SiteUi";
 import { pickLang, type Arcanum } from "@/lib/tarot";
 
@@ -53,7 +53,7 @@ export function CelticCross() {
   const same = (x: string) => ({ pl: x, en: x, it: x });
   const arcanum = (n: number): Arcanum => {
     if (n <= 22) return major(n);
-    const i = n - 23, m = minor?.[i], pic = m && rws ? minorClassic(SUITS[Math.floor(i / 14)]!, RANKS[i % 14]!, true) : m?.[1] ?? "";
+    const i = n - 23, m = minor?.[i], pic = m ? deckMinor(deck, SUITS[Math.floor(i / 14)]!, RANKS[i % 14]!, m[1]) : "";
     return { n, numeral: "", image: pic, name: same(m?.[0] ?? "…"), title: same(m?.[0] ?? "…"), full: same(m?.[0] ?? "…"), style: same(m?.[3] ?? ""), shadow: same(m?.[4] ?? ""), keywords: { pl: [], en: [], it: [], [lang]: m?.[2] ?? [] } as unknown as Arcanum["keywords"], palette: ["#6E2340", "#C6A15B", "#F3ECE0"] };
   };
   const label = (a: Arcanum) => (a.numeral ? `${a.numeral} · ${a.full[lang]}` : a.full[lang]);

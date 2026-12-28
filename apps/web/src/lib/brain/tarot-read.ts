@@ -5,7 +5,7 @@ import "server-only";
  * Sources: tarot-classic.json (78 cards for life), tarot-cross.json (crossings), minor-texts.json and lib/tarot.ts (the cards read for style). Changes made in the
  * dashboard: site_content «classic.<1–78>» here, «tarot.*» for names, pictures and style.
  */
-import { SUIT, SUITS, minorBase, minorClassic, minorImage, minorName, minorPatches, minorSlug } from "./minor-kit";
+import { SUIT, SUITS, minorBase, deckMinor, minorName, minorPatches, minorSlug } from "./minor-kit";
 import { ARCANUM_SKY, isFull, withDeck } from "../decks";
 import { getOracle } from "../oracle";
 import { getSettings } from "../settings";
@@ -125,7 +125,7 @@ export async function readTarot(o: { room: Room; spread: string; topic: Topic; d
     const m = minorOf(n);
     if (m) {
       const slug = minorSlug(m.suit, m.rank), p = mp[slug], b = minorBase(m.suit, m.rank, l);
-      const own = p?.name?.[l]?.trim(), base = minorName(m.suit, m.rank)[l]; return { name: own && own !== base ? `${own} (${base})` : base, call: own || base, mark: "", img: deck?.cards?.[String(n)] || (deck?.slug === "rws" ? minorClassic(m.suit, m.rank, true) : p?.image || minorImage(m.suit, m.rank, true)), kw: p?.keywords?.[l]?.length ? p.keywords[l]! : b.keywords, style: p?.style?.[l]?.trim() || b.style, shadow: p?.shadow?.[l]?.trim() || b.shadow, palette: [...SUIT[m.suit].palette], page: `/tarot/${slug}` };
+      const own = p?.name?.[l]?.trim(), base = minorName(m.suit, m.rank)[l]; return { name: own && own !== base ? `${own} (${base})` : base, call: own || base, mark: "", img: deckMinor(deck, m.suit, m.rank, p?.image), kw: p?.keywords?.[l]?.length ? p.keywords[l]! : b.keywords, style: p?.style?.[l]?.trim() || b.style, shadow: p?.shadow?.[l]?.trim() || b.shadow, palette: [...SUIT[m.suit].palette], page: `/tarot/${slug}` };
     }
     const a = majors.find((x) => x.n === n)!, one = couture && features.fashionClassicNames === false;
     return { name: one ? a.title[l] : a.full[l], call: a.title[l], mark: a.mark ?? a.numeral, img: typeof a.image === "string" ? a.image : a.image.src, kw: a.keywords[l], style: a.style[l], shadow: a.shadow[l], palette: [...a.palette], page: `/tarot/${n}` };
@@ -220,7 +220,7 @@ export async function tarotFaces(room: Room, deckSlug: string, l: Lang, only?: n
   const [oracle, mp, { features }] = await Promise.all([getOracle(), minorPatches(), getSettings()]), deck = room === "couture" ? oracle.decks.find((d) => d.slug === "venus") : oracle.decks.find((d) => d.slug === deckSlug) ?? oracle.decks[0], majors = withDeck(oracle.arcana, deck), full = isFull(deck);
   return Array.from({ length: full ? 78 : 22 }, (_, i) => i + 1).filter((n) => !only || n === only).map((n) => {
     const m = minorOf(n);
-    if (m) { const p = mp[minorSlug(m.suit, m.rank)]; const own = p?.name?.[l]?.trim(), base = minorName(m.suit, m.rank)[l]; return { n, name: own && own !== base ? `${own} (${base})` : base, img: deck?.cards?.[String(n)] || (deck?.slug === "rws" ? minorClassic(m.suit, m.rank, true) : p?.image || minorImage(m.suit, m.rank, true)) }; }
+    if (m) { const p = mp[minorSlug(m.suit, m.rank)]; const own = p?.name?.[l]?.trim(), base = minorName(m.suit, m.rank)[l]; return { n, name: own && own !== base ? `${own} (${base})` : base, img: deckMinor(deck, m.suit, m.rank, p?.image) }; }
     const a = majors.find((x) => x.n === n)!; return { n, name: room === "couture" && features.fashionClassicNames === false ? a.title[l] : a.full[l], img: typeof a.image === "string" ? a.image : a.image.src };
   });
 }

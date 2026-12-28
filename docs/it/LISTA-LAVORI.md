@@ -6,6 +6,7 @@
 
 
 ## N98 · 28/12/2026, 09:37 · Tutto quello che resta, tante immagini senza costo, mazzi nuovi e minori dei mazzi esistenti
+- **28/12, 10:30 (Adonis):** la regola «dove compaiono i minori si vede solo il mazzo Venus» resta come interruttore del pannello ma **spenta**: ora ogni mazzo ha i suoi 56 minori, quindi in letture, stese e pagine si vedono sempre quelli del mazzo scelto.
 > Parole sue: «fai tutto quello che devi fare e genera immagini e quant'altro sfruttando a costo 0 gli unlimited… nuovi mazzi tarocchi, completare con gli arcani minori i mazzi già esistenti (quelli classici prendi gli originali come hai fatto con gli arcani principali) e via dicendo… Più finisci i lavori che devi fare o idee da completare o mai iniziate (a parte indecisi e/o in pausa per ora).»
 > Cambia la regola 11: da oggi i 56 minori li possiamo fare anche noi (solo modelli senza limiti).
 - [ ] Mazzi classici: i 56 arcani minori con le carte ORIGINALI di pubblico dominio

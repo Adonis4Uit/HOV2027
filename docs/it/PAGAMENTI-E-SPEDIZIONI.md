@@ -44,6 +44,7 @@ Questi dati oggi mancano nel pannello e bloccano la vendita vera:
 | Linea del tempo e link per seguire il pacco | Account › Ordini e HOV APP |
 | Indirizzi e punti di ritiro salvati | Account › Indirizzi, proposti alla cassa |
 | Resi passo per passo | Account › Ordini e Admin › Legale › Recessi |
+| Pagare con i punti Venere (tavolo dal vivo, letture, «Il mio libro») | Admin › Impostazioni › Pagamenti: un prezzo in punti per ogni cosa, oppure «solo soldi»; si paga anche più tardi da Account › Letture |
 | Prove con soldi finti | account di prova: non toccheranno mai Stripe né il corriere |
 
 ## La vita di un ordine

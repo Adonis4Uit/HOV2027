@@ -228,6 +228,7 @@ sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
+deckPage|tool|choose|tarot|tarot-decks app-decks
 cardPhotos|tool|upload tap save|tarot|tarot-memories app-memories
 plainPortrait|tool|birth choose|matrix|matrix-plain app-plain-portrait
 arcPeople|tool|choose type|matrix|matrix-people app-arc-people

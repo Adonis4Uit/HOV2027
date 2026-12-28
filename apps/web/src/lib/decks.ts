@@ -1,6 +1,7 @@
 import { homeUrl } from "./home-url";
 import { createPublicClient } from "./supabase/public";
 import { bothNames } from "./both-names";
+import { hasMinors } from "./minor";
 import type { Arcanum } from "./tarot";
 
 /** A tarot deck: the house deck, the 1909 classic, or one made in the dashboard. */
@@ -43,7 +44,7 @@ export function pickable(decks: Deck[], limit = MAX_ACTIVE_DECKS) {
 }
 
 /** A deck of 78: the two ready ones, and an own deck whose 56 minor cards are all there (E9). The minors live in `cards` too, as 23–78. */
-export const isFull = (deck?: Pick<Deck, "slug" | "cards"> | null) => !deck || ["venus", "rws"].includes(deck.slug) || Array.from({ length: 56 }, (_, i) => deck.cards?.[String(i + 23)]).every(Boolean);
+export const isFull = (deck?: Pick<Deck, "slug" | "cards"> | null) => !deck || hasMinors(deck.slug) || Array.from({ length: 56 }, (_, i) => deck.cards?.[String(i + 23)]).every(Boolean);
 
 /** The house deck: the only one whose cards carry the house names («The Atelier», «The Silk Veil»…). */
 export const isHouse = (deck?: { slug: string } | null) => !deck || deck.slug === "venus";
@@ -51,6 +52,8 @@ export const isHouse = (deck?: { slug: string } | null) => !deck || deck.slug ==
 export const isPrinted = (deck?: { slug: string; builtin?: boolean } | null) => !!deck && !isHouse(deck) && (deck.builtin === true || CLASSIC_DECKS.includes(deck.slug));
 /** Numbers printed on the ready decks (1909 order): Justice is XI, Strength VIII, the Fool 0. */
 const PRINTED_MARK: Record<number, string> = { 8: "XI", 11: "VIII", 22: "0" };
+/** The two older decks keep the old order (Justice VIII, Strength XI), like the site: nothing to change but the Fool, who has no number in Marseille and a 0 in the Sola-Busca. */
+const OLD_ORDER: Record<string, Record<number, string>> = { marseille: { 22: "" }, "sola-busca": { 22: "0" } };
 
 /** The chosen deck laid over the arcana: its pictures, the names of its cards and the numbers printed on them. */
 export function withDeck(arcana: Arcanum[], deck: Deck | undefined): Arcanum[] {
@@ -62,7 +65,7 @@ export function withDeck(arcana: Arcanum[], deck: Deck | undefined): Arcanum[] {
     const base = house ? a.title : a.name;
     const title = { pl: own?.pl?.trim() || base.pl, en: own?.en?.trim() || base.en, it: own?.it?.trim() || base.it };
     const image = (deck.slug === "rws" && deck.cards?.[`_${a.n}`] === undefined ? RWS_HD[a.n] : undefined) ?? deck.cards?.[String(a.n)] ?? a.image;
-    return { ...a, title, full: bothNames(title, a.name), image, mark: printed ? PRINTED_MARK[a.n] : undefined };
+    return { ...a, title, full: bothNames(title, a.name), image, mark: printed ? (OLD_ORDER[deck.slug] ?? PRINTED_MARK)[a.n] : undefined };
   });
 }
 
@@ -79,16 +82,17 @@ export const ARCANUM_SKY: Record<number, { sign?: string; planet?: string; eleme
 };
 
 /** Classic decks print their own frame and English name: show them whole, never with the house caption. */
-export const CLASSIC_DECKS = ["rws"];
+export const CLASSIC_DECKS = ["rws", "marseille", "sola-busca"];
 export const isClassic = (deck?: { slug: string } | null) => !!deck && CLASSIC_DECKS.includes(deck.slug);
-/** Card proportions per deck (width / height). The 1909 cards are narrower than the house cards. */
-export const deckRatio = (deck?: { slug: string } | null) => (deck?.slug === "rws" ? 0.57 : 2 / 3);
+/** Card proportions per deck (width / height). The old cards are narrower than our own. */
+const RATIO: Record<string, number> = { rws: 0.57, marseille: 0.545, "sola-busca": 0.54 };
+export const deckRatio = (deck?: { slug: string } | null) => RATIO[deck?.slug ?? ""] ?? 2 / 3;
 
 /** The 1909 Rider–Waite–Smith cards (public domain, scans from Wikimedia Commons), kept on our own site since 22/12:
  * the files follow the numbers printed on the cards (8 = Strength, 11 = Justice). */
 const rwsFile = (n: number) => String(n === 8 ? 11 : n === 11 ? 8 : n).padStart(2, "0");
 export const RWS_HD: Record<number, string> = Object.fromEntries(Array.from({ length: 22 }, (_, i) => [i + 1, `/media/decks/rws/hd/${rwsFile(i + 1)}.webp`]));
 /** The smaller copy, used when the large one cannot be loaded. */
-export const localCard = (src: string) => (src.startsWith("/media/decks/rws/hd/") ? src.replace("/hd/", "/") : null);
+export const localCard = (src: string) => (src.startsWith("/media/decks/rws/hd/") || src.startsWith("/files/decks/") && src.includes("/hd/") ? src.replace("/hd/", "/") : null);
 /** Ready files of our own: sent as they are, without waiting for the image optimiser. */
-export const isReadyCard = (src: unknown): src is string => typeof src === "string" && src.startsWith("/media/decks/");
+export const isReadyCard = (src: unknown): src is string => typeof src === "string" && (src.startsWith("/media/decks/") || src.startsWith("/files/decks/"));

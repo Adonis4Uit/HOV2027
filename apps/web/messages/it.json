@@ -7245,6 +7245,10 @@
         "mending": {
           "t": "Il rammendo bello",
           "s": "Una riparazione che si fa vedere."
+        },
+        "decks": {
+          "t": "I mazzi",
+          "s": "La storia e le 78 carte di ogni mazzo."
         }
       }
     },
@@ -10328,6 +10332,10 @@
       "mending": {
         "n": "Il rammendo bello",
         "d": "Una riparazione che si fa vedere."
+      },
+      "deckPage": {
+        "n": "I mazzi",
+        "d": "La storia e le 78 carte di ogni mazzo."
       }
     },
     "next": "Continua da qui"
@@ -25618,7 +25626,8 @@
       "see": "Guarda chi è",
       "now": "Sta leggendo le tue carte adesso",
       "meet": "Al tavolo con te",
-      "by": "Le parole che leggi qui te le manda questa persona, adesso."
+      "by": "Le parole che leggi qui te le manda questa persona, adesso.",
+      "page": "Vedi la sua pagina"
     },
     "info": "significato e testi pronti",
     "pay": {
@@ -27606,5 +27615,29 @@
     "title": "Il tuo pacco prima della spedizione",
     "lead": "Ecco come è stato preparato.",
     "alt": "Foto del pacco"
+  },
+  "DeckPage": {
+    "metaTitle": "I mazzi di tarocchi",
+    "metaDescription": "Tutti i mazzi di tarocchi di House of Venus: dal Sola-Busca del 1491 ai nostri. La storia, l'aspetto e le 78 carte di ognuno.",
+    "title": "Scegli le carte che parlano la tua lingua",
+    "lead": "{n, plural, one {Abbiamo # mazzo.} other {Abbiamo # mazzi.}} I significati sono gli stessi, cambia la voce. Apri un mazzo, guarda le sue carte e decidi con quale vuoi leggere.",
+    "ours": "I nostri mazzi",
+    "oursText": "Disegnati per House of Venus. Li trovi solo qui.",
+    "old": "Gli originali antichi",
+    "oldText": "Carte vere di musei e biblioteche, fotografate come sono arrivate fino a noi: con le macchie e i segni delle mani.",
+    "open": "Guarda le carte",
+    "mine": "Questo è il tuo mazzo",
+    "all": "Tutti i mazzi",
+    "look": "Com'è",
+    "good": "Quando sceglierlo",
+    "use": "Usa questo mazzo ovunque",
+    "useText": "Da quel momento ogni carta del sito sarà di questo mazzo. Lo cambi quando vuoi.",
+    "mineText": "Adesso tutte le carte del sito sono di questo mazzo.",
+    "read": "Stendilo adesso",
+    "cards": "Le carte",
+    "major": "Arcani maggiori",
+    "only22": "Questo mazzo ha solo i 22 arcani maggiori.",
+    "back": "Il dorso",
+    "others": "Gli altri mazzi"
   }
 }
