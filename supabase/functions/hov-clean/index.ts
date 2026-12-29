@@ -6,6 +6,13 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 
+/** Photographs sent to the stylist: one folder for each order, inside the folder of the person. */
+// deno-lint-ignore no-explicit-any
+async function wardrobe(db: any, id: string): Promise<[string, string][]> {
+  const { data } = await db.storage.from("style-photos").list(id, { limit: 200 });
+  return ((data ?? []) as { name: string }[]).map((f) => ["style-photos", `${id}/${f.name}`]);
+}
+
 Deno.serve(async (req) => {
   const { data: key } = await db.rpc("mail_secret", { p_name: "hov_mail_key" });
   if (!key || req.headers.get("x-hov-key") !== key) return Response.json({ error: "key" }, { status: 401 });
@@ -19,7 +26,7 @@ Deno.serve(async (req) => {
     const { data: u, error: ue } = await db.auth.admin.getUserById(id);
     if (u?.user || (ue && ue.status !== 404)) continue; // still there, or we do not know: nothing is touched
     let n = 0, bad = false;
-    for (const [bucket, folder] of [["avatars", id], ["memories", id], ["media", `looks/${id}`], ["media", `reviews/${id}`]] as const) {
+    for (const [bucket, folder] of [["avatars", id], ["memories", id], ["media", `looks/${id}`], ["media", `reviews/${id}`], ...(await wardrobe(db, id))] as [string, string][]) {
       const { data: files, error } = await db.storage.from(bucket).list(folder, { limit: 1000 });
       if (error) { bad = true; continue; }
       const names = (files ?? []).filter((f) => f.id).map((f) => `${folder}/${f.name}`);

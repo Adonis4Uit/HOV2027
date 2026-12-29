@@ -15,6 +15,7 @@ W sprawach danych osobowych napisz do nas: {{email}}{{phone_line}}. Nie wyznaczy
 - **Konto**: adres e-mail, hasło (zapisane w formie zaszyfrowanej, nie znamy go), imię lub pseudonim, zdjęcie profilowe, jeśli je dodasz, język i ustawienia.
 - **Zamówienia**: imię i nazwisko, adres dostawy, telefon, historia zamówień, dane do faktury (jeśli o nią poprosisz), informacja o płatności (samych danych karty nie widzimy: obsługuje je operator płatności).
 - **Odczyty i raporty**: dane, które podajesz, by przygotować odczyt astrologiczny, tarota, numerologii lub raport AI, np. data, godzina i miejsce urodzenia, imię, pytanie lub temat.
+- **Konsultacje stylu**: ankieta, zdjęcia Twoich ubrań i Twoje, punkty Twojego nieba i Matrycy, terminy spotkań oraz wiadomości ze stylistką. Zdjęcia leżą w prywatnym miejscu: widzisz je Ty i zespół, który pracuje nad zamówieniem.
 - **Społeczność (Salon)**: wpisy, komentarze, zdjęcia, oceny i wiadomości, które publikujesz.
 - **Zdjęcia Twoich ubrań i skaner** (tylko jeśli z nich korzystasz): kolory odczytujemy na Twoim urządzeniu. Gdy prosisz o rozpoznanie ubrania albo swojej pory kolorystycznej, zdjęcie trafia raz do dostawcy modelu czytającego obrazy i nie przechowujemy go; w szafie zostaje tylko mała miniatura, którą zapisujesz.
 - **Kontakt**: treść wiadomości, które do nas wysyłasz, i nasze odpowiedzi.
@@ -64,6 +65,7 @@ Niektórzy dostawcy mają siedzibę lub serwery poza EOG (np. w USA). Wtedy dane
 - zamówienia i faktury: 5 lat od końca roku, w którym powstał obowiązek podatkowy;
 - reklamacje i odstąpienia: do upływu terminów przedawnienia roszczeń;
 - odczyty i raporty: dopóki masz konto lub do czasu, gdy je usuniesz;
+- konsultacje stylu ze zdjęciami i wiadomościami: dopóki masz konto; zdjęcia możesz usunąć przed wysłaniem ankiety, a później napisz do nas;
 - pogłębione odczyty z pytaniami: kopia odczytu i pytań jest dostępna dla naszego zespołu przez najwyżej 60 dni, do kontroli jakości i błędów, potem usuwa się sama;
 - newsletter i inne zgody: do wycofania zgody;
 - powiadomienia na telefonie: do ich wyłączenia lub gdy przeglądarka przestanie odpowiadać;
@@ -135,6 +137,7 @@ Serwis prowadzi **{{company}}**, {{address}}, NIP {{nip}}{{regon_line}}, e-mail 
 - **Konsument**: osoba fizyczna kupująca poza działalnością gospodarczą. Te same prawa co konsument (odstąpienie, niezgodność z umową) ma przedsiębiorca jednoosobowy, dla którego zakup nie ma charakteru zawodowego.
 - **Rzeczy**: odzież i dodatki, w większości **używane (z drugiej ręki)**, czasem nowe. Stan każdej rzeczy opisujemy na karcie produktu.
 - **Odczyty**: indywidualne odczyty astrologiczne, tarota i numerologii przygotowywane przez osobę z naszego zespołu.
+- **Konsultacje stylu i Pełna Matryca**: opinia stylistki o Twojej szafie, online, u Ciebie w domu albo w sklepach, razem z lookbookiem; oraz pakiet cyfrowy ze wszystkimi treściami Matrycy.
 - **Raporty AI i treści cyfrowe**: teksty i pliki PDF przygotowywane automatycznie przez modele sztucznej inteligencji na podstawie podanych danych.
 - **Konto**, **HOV APP**, **Salon**: darmowe konto użytkownika, aplikacja i przestrzeń społeczności.
 
@@ -172,6 +175,8 @@ Wysyłamy na adresy w Polsce i w Unii Europejskiej. Czas, sposoby i koszty dosta
 2. Raporty AI oraz inne treści oznaczone jako tworzone przez AI powstają automatycznie: mogą zawierać nieścisłości. Odczyty przygotowuje człowiek, czasem z pomocą narzędzi.
 3. Termin przygotowania podajemy przy ofercie. Gotowy odczyt lub raport znajdziesz na koncie i w e-mailu (także w PDF).
 4. Musisz mieć co najmniej 16 lat; zamawiając odczyt dla innej osoby, upewnij się, że zgadza się na podanie jej danych.
+5. Konsultacja stylu zaczyna się, gdy wyślesz ankietę. Termin i miejsce ustalamy na Twoim koncie. Opinia o stylu jest poradą: to Ty decydujesz, co zostawić, sprzedać lub kupić, a sklepy odwiedzane wspólnie sprzedają we własnym imieniu.
+6. Pełna Matryca to treść cyfrowa: otwiera się na koncie zaraz po płatności, za Twoją zgodą.
 
 ## 10. Prawo odstąpienia od umowy (14 dni)
 

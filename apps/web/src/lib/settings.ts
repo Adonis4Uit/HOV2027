@@ -10,6 +10,7 @@ import { MEMBER_LOOK, type MemberLook, normalizeMemberLook } from "@/lib/my-look
 import { normalizePay, PAY_DEFAULT, type PayRule, pointsOn } from "./pay-rule";
 import { LIVE_DEFAULT, type LiveCfg, normalizeLive } from "./live-cfg";
 import { LIVE_PHRASES_DEFAULT, type LivePhrasesCfg, normalizeLivePhrases } from "./live-phrases";
+import { normalizeStyle, STYLE_DEFAULT, type StyleCfg } from "./arc-cfg";
 import { BOOK_DEFAULT, type BookCfg, normalizeBook } from "./book-cfg";
 import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type AccountJoinCfg, BAG_MAIL, type BagMail, CLUB_GIFTS, type ClubGiftsCfg, LOOK_PRICE, type LookPrice, normalizeAccountJoin, normalizeBagMail, normalizeClubGifts, normalizeLookPrice, normalizePointGifts, POINT_GIFTS, type PointGiftsCfg } from "./perks";
 import { DELICATE_DEFAULT, normalizeDelicate, type DelicateCfg } from "./delicate";
@@ -216,6 +217,8 @@ export type SiteSettings = {
   accountJoin: AccountJoinCfg;
   /** «My book»: paid or free, price, offer with dates (lib/book). */
   book: BookCfg;
+  /** The Matrix pack and the consultations of style: prices, what is free (lib/arc-cfg). */
+  style: StyleCfg;
   /** The live table: background, minutes, hours that can be asked for (lib/live-cfg). */
   live: LiveCfg;
   /** After a reading: days before «how did it go?», hours for one more question (the database reads the same). */
@@ -325,6 +328,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   pointGifts: POINT_GIFTS,
   accountJoin: ACCOUNT_JOIN,
   book: BOOK_DEFAULT,
+  style: STYLE_DEFAULT,
   live: LIVE_DEFAULT,
   after: { days: 2, hours: 24 },
   livePhrases: LIVE_PHRASES_DEFAULT,
@@ -453,6 +457,7 @@ async function readSettings(): Promise<SiteSettings> {
       pointGifts: normalizePointGifts(m.point_gifts),
       accountJoin: normalizeAccountJoin(m.account_join),
       book: normalizeBook(m.book),
+      style: normalizeStyle(m.style),
       live: normalizeLive(m.live),
       after: normalizeAfter(m.after),
       livePhrases: normalizeLivePhrases(m.live_phrases),

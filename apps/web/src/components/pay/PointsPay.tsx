@@ -18,7 +18,7 @@ export function usePoints(uid?: string) {
   return [n, load] as const;
 }
 
-export function PointsPay({ kind, id, pln, cost: fixed, item, uid, dark, onPaid, className }: { kind: "live" | "reading" | "book"; id: string; /** The price in złoty, when the points are not already known. */ pln?: number; cost?: number; /** Which own price in points applies (astral, matrix…). */ item?: string; uid?: string; dark?: boolean; /** Otherwise the page is read again. */ onPaid?: () => void; className?: string }) {
+export function PointsPay({ kind, id, pln, cost: fixed, item, uid, dark, onPaid, className }: { kind: "live" | "reading" | "book" | "style"; id: string; /** The price in złoty, when the points are not already known. */ pln?: number; cost?: number; /** Which own price in points applies (astral, matrix…). */ item?: string; uid?: string; dark?: boolean; /** Otherwise the page is read again. */ onPaid?: () => void; className?: string }) {
   const t = useTranslations("Pay"), rule = usePayRule(), cost = fixed ?? pointsCost(rule, kind, pln ?? 0, item), [have, load] = usePoints(uid), [ok, setOk] = useState(false), [st, setSt] = useState<"" | "wait" | "consent" | "few" | "bad">(""), cid = useId(), router = useRouter();
   if (!cost || !uid) return null;
   const few = have !== null && have < cost;

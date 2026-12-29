@@ -117,3 +117,4 @@ with keys `tarot_rooms` and `reading_rooms`.
 To be chosen together.
 
 - **29/12/2026 (N102):** gestures after a reading, five families by the suit that speaks most (`lib/live-keep.ts`); story of a camel coat, from the fibre to the care (`lib/piece-month.ts`).
+- **29/12/2026 (N103):** the style of the 22 arcana (`arc-style.json`: palette, patterns, fabrics, clothes, jewellery, bags, shoes, watch, yes/no, ten occasions, make-up, hair, ten pieces), the codes of the year, 28 programs in light and shadow; the story of a person from nine points (`lib/arc-person.ts`); quality of six fabrics and which Venuses mind it most.

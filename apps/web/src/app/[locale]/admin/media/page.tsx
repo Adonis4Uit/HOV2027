@@ -12,6 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { APP_ITEMS } from "@/lib/app-catalog";
 import { appPic, SITE_TILE } from "@/lib/tile-pics";
+import { ARC_PARTS } from "@/lib/arc-cfg";
 import { COVER_KEYS, MEDIA_SLOTS, SIGN_KEYS } from "@/lib/site-media";
 import { normalizeMediaDefaults } from "@/lib/media-defaults";
 import { getSettings } from "@/lib/settings";
@@ -63,6 +64,9 @@ export default async function AdminMedia({ params, searchParams }: { params: Pro
     for (const [k, x] of Object.entries(DESKS)) names[`desk-${k}`] = x.name[k3];
     const n3 = { pl: 0, en: 1, it: 2 }[k3], more = { admin: ["Administracja", "Administration", "Amministrazione"], table: ["Stół na żywo", "Live table", "Tavolo dal vivo"], room: ["Pokój stołu na żywo", "Room of the live table", "Stanza del tavolo dal vivo"], door: ["Drzwi do stołu na żywo", "Door of the live table", "Porta del tavolo dal vivo"] };
     for (const [k, x] of Object.entries(more)) names[`desk-${k}`] = x[n3]!;
+    // N103: «7 · Office», «7 · piece 3», «7 · hair, front».
+    const part = (x: string) => (x.startsWith("top") ? `${["rzecz", "piece", "capo"][n3]} ${x.slice(3)}` : tr.has(`ArcStyle.o.${x}` as "Hub.go") ? tr(`ArcStyle.o.${x}` as "Hub.go") : ({ look: ["ogólna", "general", "generale"], board: ["tkaniny i kolory", "fabrics and colours", "tessuti e colori"], day: ["makijaż dzienny", "day make-up", "trucco giorno"], evening: ["makijaż wieczorowy", "evening make-up", "trucco sera"], front: ["włosy z przodu", "hair, front", "capelli davanti"], back: ["włosy z tyłu", "hair, back", "capelli dietro"] } as Record<string, string[]>)[x]?.[n3] ?? x);
+    for (let i = 1; i <= 22; i++) for (const x of ARC_PARTS) names[`arc-${i}-${x}`] = `${i} · ${part(x)}`;
     const { data } = await supabase.from("site_media").select("key, url");
     const dr = await getDrafts(), overrides = Object.fromEntries((data ?? []).map((r) => [r.key, r.url as string]));
     for (const [k, u] of Object.entries(dr?.media ?? {})) { if (u) overrides[k] = u; else delete overrides[k]; }

@@ -5,6 +5,23 @@
 
 
 
+## N103 — Le richieste di Kaja (29/12/2026, 18:50): Matrice, arcani e moda, consulenze di guardaroba
+> Fonti: messaggi di Kaja (12 schermate) + paulinalipska.pl (consulenze di guardaroba) + matrixdestiny.io (guida alla Matrice) + TikTok (il centro e il punto del ritratto mostrano lo stile). «Fai tutti i packshot possibili», generazione illimitata. Pagamenti in fase di prova, tutto modificabile dal pannello.
+
+- [ ] K1 (immagini in arrivo: arcani 1–12 pronti) · Packshot generale per ognuno dei 22 arcani (capi, borsa, scarpe, gioielli, orologio, colori, tessuti) con titolo ARCANO n
+- [ ] K2 · Dieci packshot per ogni arcano secondo l'occasione (ufficio, caffè, amiche, sera, appuntamento, weekend, viaggio, cerimonia, casa, passeggiata)
+- [x] K3 · Per ogni arcano: palette, fantasie, tessuti, tipi di capo, gioielli, borse, scarpe, orologio; che cosa portare e che cosa evitare
+- [ ] K4 · Trucco e capelli per ogni arcano, su una modella, moderni (di oggi)
+- [ ] K5 · I dieci capi più desiderati del guardaroba di ogni arcano, anche in packshot
+- [x] K6 · Nella Matrice: tocca un punto e si legge che cos'è (ritratto, talento, centro, madre, padre, coda karmica, amore, soldi…) e il look di quel numero; per la moda contano il punto del RITRATTO e il CENTRO
+- [x] K7 · Ogni energia in positivo e in negativo
+- [x] K8 · Previsione dell'anno: energia dell'età + punto opposto = codice dell'anno; anche per la coppia
+- [x] K9 · I programmi della Matrice (combinazioni di tre numeri), in positivo e in negativo
+- [x] K10 · Tante informazioni sulla Matrice per chi vuole studiarla: una parte gratis, il resto in un pacchetto a pagamento; il discorso generale sulla persona nella versione a pagamento
+- [x] K11 · Consulenze: guardaroba online (foto + parere), guardaroba insieme, shopping insieme a Kaja; look personale da Venere, Ascendente, Medio Cielo e dai punti della Matrice (ritratto e centro)
+- [x] K12 · Tessuti di qualità (lana, lino, cotone, seta…): quali segni ci tengono di più e come riconoscerli
+- [x] K13 · Prezzi, testi e interruttori nel pannello; acquisto di prova, e-mail e notifiche per tutto
+
 ## N102 · 29/12/2026, 10:41 · Le 47 idee H approvate («bello fatto bene, fai tutto»)
 > H8 creata ma spenta. H35 accesa con un esempio sui capi che ci sono. H9 e H10 con una vera biblioteca dei tarocchi. Non nominate (❔, non cominciare): H7, H13, H17, H18, H23, H24, H26, H27, H34, H37, H40, H47, H52.
 - [x] H1 · ⭐ Prova audio e video prima di sedersi: volume, microfono, telecamera e connessione, con tre spunte verdi
@@ -16,7 +33,7 @@
 - [x] H8 · ⭐ La lettura scritta a mano: stampata su carta bella, con busta e sigillo, spedita
 - [x] H9 · ⭐ La pagina delle coppie di carte: che cosa dicono due carte vicine, tutte le combinazioni dei Maggiori
 - [x] H10 · Una carta in tre lingue e in tre epoche (Settecento, Novecento, oggi)
-- [ ] H11 · La stesa della settimana, uguale per tutte, da commentare nel Salotto
+- [x] H11 · La stesa della settimana, uguale per tutte, da commentare nel Salotto
 - [x] H12 · La carta da tenere sulla scrivania: formato da stampare e piegare
 - [x] H14 · Il mazzo che ti assomiglia: tre immagini da scegliere e il mazzo giusto
 - [x] H15 · ⭐ Il tuo mese in una pagina: tre date buone, una da prendere con calma e il perché, dal tuo tema

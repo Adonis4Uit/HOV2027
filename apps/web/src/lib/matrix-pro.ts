@@ -15,6 +15,7 @@
  *   age line: A at 0, F 10, B 20, G 30, C 40, H 50, D 60, I 70 (back to A at 80); between two of them the middle
  *   (5 years) is their sum, then the quarters and eighths the same way: one arcanum every 1¼ years.
  */
+import type { YearCode } from "./arc-cfg";
 import { arcana, yearArcanum } from "./numerology";
 
 export const OUTER = ["A", "B", "C", "D"] as const;
@@ -160,4 +161,27 @@ export function ageOn(date: string, on = new Date()): number {
   let a = on.getFullYear() - y;
   if (on.getMonth() + 1 < mo || (on.getMonth() + 1 === mo && on.getDate() < d)) a--;
   return Math.max(0, a);
+}
+
+/**
+ * The code of a year (N103): the energy of the age on the ring (what happens), the point opposite, forty years away (why it happens), and their
+ * sum (what it leaves). It changes on the birthday.
+ */
+export function yearCode(m: ProMatrix, age: number): YearCode {
+  const line = ageLine(m), what = ageAt(line, age).now.n, why = ageAt(line, age + 40).now.n;
+  return { age, what, why, sum: arcana(what + why) };
+}
+/** Two people: the outcomes of both years together. */
+export const pairYear = (a: YearCode, b: YearCode) => arcana(a.sum + b.sum);
+
+/** Every group of three neighbouring numbers of the drawing (the middle one is the sum of the other two), with the point it starts from. */
+export function triples(m: ProMatrix): { k: ProKey; n: [number, number, number] }[] {
+  const T: [ProKey, ProKey, ProKey][] = [["A", "A1", "A2"], ["B", "B1", "B2"], ["C", "C1", "C2"], ["D", "D1", "D2"], ["F", "F1", "F2"], ["G", "G1", "G2"], ["H", "H1", "H2"], ["I", "I1", "I2"], ["A2", "A3", "E"], ["B2", "B3", "E"], ["C2", "C3", "E"], ["D2", "D3", "E"], ["C2", "money", "balance"], ["D2", "love", "balance"], ["B", "sky", "D"], ["A", "earth", "C"], ["sky", "personal", "earth"], ["F", "male", "H"], ["G", "female", "I"], ["male", "social", "female"], ["personal", "spiritual", "social"], ["social", "planetary", "spiritual"]];
+  return T.map((x) => ({ k: x[0], n: [m[x[0]], m[x[1]], m[x[2]]] }));
+}
+/** The programs a Matrix carries: a program is the same three numbers, whatever end one reads them from. */
+export function programsOf<P extends { k: number[] }>(m: ProMatrix, all: P[]): { p: P; at: ProKey[] }[] {
+  const key = (x: number[]) => [...x].sort((a, b) => a - b).join("-"), have = new Map<string, ProKey[]>();
+  for (const x of triples(m)) have.set(key(x.n), [...(have.get(key(x.n)) ?? []), x.k]);
+  return all.filter((p) => have.has(key(p.k))).map((p) => ({ p, at: have.get(key(p.k))! }));
 }

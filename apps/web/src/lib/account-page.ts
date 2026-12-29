@@ -22,6 +22,7 @@ export const ACCOUNT_TABS: { href: string; key: string; icon: IconName; group: A
   { href: "/account/wishlist", key: "wishlist", icon: "heart", group: "shop" },
   { href: "/account/size", key: "size", icon: "atelier", group: "shop" },
   { href: "/account/style", key: "style", icon: "journal", group: "shop" },
+  { href: "/account/style-consult", key: "consult", icon: "star", group: "shop" },
   { href: "/account/colours", key: "colours", icon: "venus", group: "shop" },
   { href: "/account/certificates", key: "certificates", icon: "shield", group: "shop" },
   { href: "/account/messages", key: "messages", icon: "mail", group: "people" },

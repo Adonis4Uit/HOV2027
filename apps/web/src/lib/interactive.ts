@@ -239,6 +239,12 @@ sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
+styleConsult|tool|birth choose|matrix|consultations app-stylist
+matrixPrograms|tool|birth choose|matrix|matrix-programs app-programs
+yearCode|tool|birth choose|matrix|matrix-year-code app-year-code
+matrixPack|tool|tap|matrix|matrix-style app-arc-style
+matrixPoints|tool|tap|matrix|matrix-style app-arc-style
+arcStyle|tool|birth tap|matrix|matrix-style app-arc-style
 deckMatch|tool|choose|tarot|tarot-match app-deck-match
 deskCard|tool|choose type|tarot|tarot-desk-card app-desk-card
 weekSpread|tool|tap type|tarot|tarot-week app-week-spread

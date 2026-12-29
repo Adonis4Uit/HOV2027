@@ -15,6 +15,7 @@ Per qualsiasi domanda sui dati scrivi a {{email}}{{phone_line}}. Non abbiamo nom
 - **Account**: indirizzo e-mail, password (salvata cifrata: non la conosciamo), nome o nickname, foto del profilo se la aggiungi, lingua e impostazioni.
 - **Ordini**: nome e cognome, indirizzo di consegna, telefono, storico degli ordini, dati per la fattura (se la chiedi), stato del pagamento (i dati della carta non li vediamo: li gestisce l'operatore di pagamento).
 - **Letture e report**: i dati che ci dai per preparare una lettura astrologica, dei tarocchi, di numerologia o un report IA, per esempio data, ora e luogo di nascita, un nome, una domanda o un tema.
+- **Consulenze di stile**: il questionario, le foto dei vestiti e tue, i punti del tuo cielo e della Matrice, le date dell'incontro e i messaggi con la stilista. Le foto stanno in uno spazio privato: le vedi tu e il team che lavora al tuo ordine.
 - **Community (Salotto)**: post, commenti, foto, valutazioni e messaggi che pubblichi.
 - **Foto dei tuoi vestiti e scanner** (solo se li usi): i colori si leggono sul tuo dispositivo. Quando chiedi di riconoscere il capo o la stagione dei colori, la foto viene inviata una volta al fornitore del modello che legge le immagini e non la conserviamo; nell'armadio resta solo la piccola anteprima che salvi tu.
 - **Contatti**: i messaggi che ci mandi e le nostre risposte.
@@ -64,6 +65,7 @@ Alcuni fornitori hanno sede o server fuori dal SEE (per esempio negli USA). I da
 - ordini e fatture: 5 anni dalla fine dell'anno in cui è sorto l'obbligo fiscale;
 - reclami e recessi: fino alla prescrizione dei diritti;
 - letture e report: finché hai l'account o finché non li elimini;
+- consulenze di stile, con foto e messaggi: finché hai l'account; le foto puoi toglierle prima di mandare il questionario, dopo scrivici;
 - letture approfondite con domande: una copia della lettura e delle domande resta visibile al nostro team per 60 giorni al massimo, per controllare qualità ed errori, poi si cancella da sola;
 - newsletter e altri consensi: fino alla revoca;
 - notifiche sul telefono: finché non le spegni, o quando il browser non risponde più;
@@ -135,6 +137,7 @@ Il sito è gestito da **{{company}}**, {{address}}, partita IVA (NIP) {{nip}}{{r
 - **Consumatore**: persona fisica che acquista fuori dalla propria attività. Una ditta individuale che acquista qualcosa che non riguarda la sua professione ha gli stessi diritti (recesso, difetto di conformità).
 - **Capi**: abbigliamento e accessori, per lo più **usati (di seconda mano)**, a volte nuovi. Lo stato di ogni capo è descritto nella sua scheda.
 - **Letture**: letture personali di astrologia, tarocchi e numerologia preparate da una persona del nostro team.
+- **Consulenze di stile e Matrice completa**: il parere di una stilista sul tuo armadio, online, a casa tua o nei negozi, con un lookbook; e il pacchetto digitale con tutti i contenuti della Matrice.
 - **Report IA e contenuti digitali**: testi e file PDF preparati automaticamente da modelli di intelligenza artificiale con i dati che fornisci.
 - **Account**, **HOV APP**, **Salotto**: l'account gratuito, l'app e lo spazio della community.
 
@@ -172,6 +175,8 @@ Spediamo in Polonia e nell'Unione europea. Tempi, modalità e costi sono in [Spe
 2. I report IA e gli altri contenuti segnalati come creati con l'IA sono prodotti automaticamente e possono contenere imprecisioni. Le letture sono preparate da una persona, a volte con l'aiuto di strumenti.
 3. Il tempo di preparazione è indicato nell'offerta. La lettura o il report finito sono nel tuo account e in un'e-mail (anche in PDF).
 4. Devi avere almeno 16 anni; se ordini una lettura per un'altra persona, assicurati che sia d'accordo a fornire i suoi dati.
+5. Una consulenza di stile comincia quando mandi il questionario. Data e luogo si concordano nell'account. Un parere di stile è un consiglio: decidi tu che cosa tenere, vendere o comprare, e i negozi visitati insieme vendono per conto proprio.
+6. La Matrice completa è un contenuto digitale: si apre nell'account subito dopo il pagamento, con il tuo consenso.
 
 ## 10. Diritto di recesso (14 giorni)
 

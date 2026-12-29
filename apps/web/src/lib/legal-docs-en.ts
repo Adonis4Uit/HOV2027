@@ -15,6 +15,7 @@ For anything about your data, write to {{email}}{{phone_line}}. We have not appo
 - **Account**: e-mail address, password (stored encrypted: we never know it), first name or nickname, profile photo if you add one, language and settings.
 - **Orders**: name, delivery address, phone, order history, invoice details (if you ask for an invoice), payment status (we never see card details: the payment operator handles them).
 - **Readings and reports**: the data you give us to prepare an astrology, tarot, numerology reading or an AI report, such as date, time and place of birth, a name, a question or topic.
+- **Style consultations**: the survey, photographs of your clothes and of you, the points of your sky and of the Matrix, the dates of the meeting and the messages with the stylist. The photographs are kept in a private place: you see them, and so does the team working on your order.
 - **Community (Salon)**: posts, comments, photos, ratings and messages you publish.
 - **Photos of your clothes and scanner** (only if you use them): the colours are read on your device. When you ask to recognise a piece or your colour season, the photo is sent once to the provider of the model that reads images and we don't keep it; the wardrobe keeps only the small preview you save.
 - **Contact**: the messages you send us and our replies.
@@ -64,6 +65,7 @@ Some providers are based or have servers outside the EEA (for example in the USA
 - orders and invoices: 5 years from the end of the year in which the tax obligation arose;
 - complaints and withdrawals: until the limitation periods for claims expire;
 - readings and reports: as long as you have an account or until you delete them;
+- style consultations, with photographs and messages: as long as you have an account; you can remove photographs before sending the survey, afterwards write to us;
 - in-depth readings with questions: a copy of the reading and of the questions stays visible to our team for at most 60 days, to check quality and errors, then it is deleted by itself;
 - newsletter and other consents: until you withdraw consent;
 - phone notifications: until you switch them off, or the browser stops answering;
@@ -135,6 +137,7 @@ The site is run by **{{company}}**, {{address}}, tax ID (NIP) {{nip}}{{regon_lin
 - **Consumer**: an individual buying outside a business. A sole trader buying something that is not part of their profession has the same rights as a consumer (withdrawal, lack of conformity).
 - **Pieces**: clothing and accessories, mostly **pre-owned (second-hand)**, sometimes new. We describe the condition of each piece on its product page.
 - **Readings**: personal astrology, tarot and numerology readings prepared by a person on our team.
+- **Style consultations and the whole Matrix**: a stylist's opinion on your wardrobe, online, at your home or in the shops, with a lookbook; and the digital pack with all the contents of the Matrix.
 - **AI reports and digital content**: texts and PDF files prepared automatically by artificial intelligence models from the data you give.
 - **Account**, **HOV APP**, **Salon**: the free user account, the app and the community space.
 
@@ -172,6 +175,8 @@ We ship to addresses in Poland and the European Union. Times, methods and costs 
 2. AI reports and other content labelled as made with AI are produced automatically and may contain inaccuracies. Readings are prepared by a person, sometimes with the help of tools.
 3. We state the preparation time with the offer. The finished reading or report is in your account and in an e-mail (also as PDF).
 4. You must be at least 16; when ordering a reading for someone else, make sure they agree to their data being given.
+5. A style consultation begins when you send the survey. Date and place are agreed in your account. An opinion on style is advice: you decide what to keep, sell or buy, and the shops visited together sell on their own behalf.
+6. The whole Matrix is digital content: it opens in your account right after payment, with your consent.
 
 ## 10. Right of withdrawal (14 days)
 

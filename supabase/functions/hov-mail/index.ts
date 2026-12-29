@@ -235,6 +235,19 @@ async function onEvent(event: string, ref: string) {
     return send({ kind, to, locale, vars: { name: p?.full_name, gender: p?.gender, url, reading: { number: r.number, kind: r.kind, price: Number(r.price), currency: r.currency, forName: (r.subject as { name?: string } | null)?.name ?? null, bank: { iban: b.iban, holder: b.holder, blik: b.blik_phone, note: b.note } } }, ref });
   }
 
+  // The stylist and the Matrix pack (N103): the reference is «order id:moment».
+  if (kind === "style") {
+    const [id, state] = ref.split(":") as [string, string | undefined];
+    const { data: o } = await db.from("style_orders").select("id, number, kind, status, user_id, email, lang, at, place").eq("id", id).maybeSingle();
+    if (!o) throw new Error("style_order_not_found");
+    if (o.status !== "paid") return { skipped: true };
+    const { data: p } = o.user_id ? await db.from("profiles").select("email, locale, full_name, gender").eq("id", o.user_id).maybeSingle() : { data: null };
+    const to = (o.email as string | null) || p?.email;
+    if (!to) throw new Error("no_email");
+    const locale = pickLocale(o.lang, p?.locale), when = o.at ? new Date(o.at).toLocaleString(locale, { timeZone: "Europe/Warsaw", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " (Warszawa)" : null;
+    return send({ kind, to, locale, ref: `${id}:${state ?? "paid"}`, vars: { name: p?.full_name, gender: (p?.gender ?? null) as MailVars["gender"], url: o.kind === "pack" ? `${SITE}/${locale}/matrix/style` : `${SITE}/${locale}/account/style-consult?o=${o.id}`, style: { number: o.number, kind: o.kind, state: state ?? "paid", when, place: o.place } } });
+  }
+
   if (kind === "withdrawal_received") {
     const { data: w } = await db.from("withdrawals").select("id, kind, order_ref, name, email, items, user_id, created_at").eq("id", ref).maybeSingle();
     if (!w) throw new Error("withdrawal_not_found");

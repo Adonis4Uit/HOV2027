@@ -117,3 +117,4 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 Da scegliere insieme.
 
 - **29/12/2026 (N102):** i gesti dopo una lettura, cinque famiglie secondo il seme che parla di più (`lib/live-keep.ts`); la storia di un cappotto cammello, dalla fibra alla cura (`lib/piece-month.ts`).
+- **29/12/2026 (N103):** lo stile dei 22 arcani (`arc-style.json`: tavolozza, fantasie, tessuti, capi, gioielli, borse, scarpe, orologio, sì/no, dieci occasioni, trucco, capelli, dieci capi), i codici dell'anno, 28 programmi in luce e in ombra; il racconto di una persona da nove punti (`lib/arc-person.ts`); la qualità di sei tessuti e quali Veneri ci badano di più.

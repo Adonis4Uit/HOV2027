@@ -2,6 +2,7 @@ import "server-only";
 import { createPublicClient } from "../supabase/public";
 import { ARCANA, type Lang } from "../tarot";
 import { minorName, SUITS } from "./minor-kit";
+import ARCS from "./arc-style.json";
 import LORE from "./number-lore.json";
 import { matrixDeep } from "./matrix-deep";
 import { matrixMore } from "./matrix-points";
@@ -103,6 +104,14 @@ export function brainSheets(): BrainSheet[] {
   for (const [k, name] of Object.entries(MORE_NAME)) add(`more-${k}`, "matrix", name, Object.entries(matrixMore).map(([n, v]) => [[n], v[k]!]), ([n]) => nm(Number(n)));
   add("deep-say", "matrix", t("Zdania, które łączą", "The sentences that join", "Le frasi che uniscono"), walk(matrixDeep.say, []));
   add("deep-days", "matrix", t("Dwadzieścia dwa dni", "Twenty-two days", "Ventidue giorni"), walk(matrixDeep.days, []), ([a, b]) => with3(t(`Dzień ${a}`, `Day ${a}`, `Giorno ${a}`), b === "t" ? t("tytuł", "title", "titolo") : t("zadanie", "task", "compito")));
+  // N103: the style of the arcana, the codes of the years and the programs.
+  const STY = ARCS as unknown as { arc: Record<string, object>; year: Record<string, object>; prog: { k: number[]; n: T }[] }, STYLE_NAME: Record<string, T> = {
+    w: t("Trzy słowa", "Three words", "Tre parole"), l: t("Myśl stylu", "The idea of the style", "L'idea dello stile"), p: t("Kolor", "Colour", "Colore"), pat: t("Wzory", "Patterns", "Fantasie"), fab: t("Tkaniny", "Fabrics", "Tessuti"), clo: t("Ubrania", "Clothes", "Capi"), jew: t("Biżuteria", "Jewellery", "Gioielli"),
+    bag: t("Torebki", "Bags", "Borse"), sho: t("Buty", "Shoes", "Scarpe"), wat: t("Zegarek", "Watch", "Orologio"), mak: t("Makijaż", "Make-up", "Trucco"), hai: t("Włosy", "Hair", "Capelli"), yes: t("Nosić", "To wear", "Da indossare"), no: t("Unikać", "To avoid", "Da evitare"), top: t("Dziesięć rzeczy", "Ten pieces", "Dieci capi"), o: t("Okazja", "Occasion", "Occasione"),
+  };
+  for (let n = 1; n <= 22; n++) add(`style-${n}`, "matrix", with3(t("Styl", "Style", "Stile"), nm(n)), walk(STY.arc[n], []), ([a, b]) => (b ? with3(STYLE_NAME[a!] ?? words(a!), words(b)) : (STYLE_NAME[a!] ?? words(a!))));
+  add("style-year", "matrix", t("Kod roku", "The code of the year", "Il codice dell'anno"), walk(STY.year, []), ([a, b]) => with3(nm(Number(a)), b === "a" ? t("co się dzieje", "what happens", "che cosa succede") : t("co zostaje", "what it leaves", "che cosa lascia")));
+  add("style-prog", "matrix", t("Programy Matrycy", "The programs of the Matrix", "I programmi della Matrice"), walk(STY.prog, []), ([a, b]) => with3(words(STY.prog[Number(a) - 1]!.k.join("-")), ({ n: t("nazwa", "name", "nome"), p: t("w świetle", "in the light", "in luce"), m: t("w cieniu", "in the shadow", "in ombra") } as Record<string, T>)[b!] ?? words(b!)));
   for (const [k, name] of Object.entries(NUM_NAME)) add(`num-${k}`, "number", name, walk(numberDeep[k], []));
   return (all = out);
 }

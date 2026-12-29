@@ -9,7 +9,7 @@ type Page = ComponentType<{ params: Promise<never>; searchParams: Promise<never>
 const as = (f: () => Promise<{ default: unknown }>) => async () => (await f()).default as Page;
 /** The tools of the administration that a panel can hold: the same page, drawn inside the panel. `*` = one thing opened by its number. */
 const TOOLS: Record<string, () => Promise<Page>> = {
-  readings: as(() => import("../../../admin/readings/page")), guides: as(() => import("../../../admin/guides/page")), community: as(() => import("../../../admin/community/page")), inbox: as(() => import("../../../admin/inbox/page")),
+  readings: as(() => import("../../../admin/readings/page")), style: as(() => import("../../../admin/style/page")), guides: as(() => import("../../../admin/guides/page")), community: as(() => import("../../../admin/community/page")), inbox: as(() => import("../../../admin/inbox/page")),
   help: as(() => import("../../../admin/help/page")), users: as(() => import("../../../admin/users/page")), "users/*": as(() => import("../../../admin/users/[id]/page")), newsletter: as(() => import("../../../admin/newsletter/page")),
   orders: as(() => import("../../../admin/orders/page")), "orders/*": as(() => import("../../../admin/orders/[id]/page")), products: as(() => import("../../../admin/products/page")), "products/new": as(() => import("../../../admin/products/new/page")),
   "orders/notebook": as(() => import("../../../admin/orders/notebook/page")), "products/series": as(() => import("../../../admin/products/series/page")), "guides/start": as(() => import("../../../admin/guides/start/page")),

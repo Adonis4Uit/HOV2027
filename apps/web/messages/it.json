@@ -987,7 +987,8 @@
       "privacy": "La mia privacy",
       "tarot": "Letture dei tarocchi",
       "matrix": "Matrice e numeri",
-      "found": "Le mie scoperte"
+      "found": "Le mie scoperte",
+      "consult": "Stilista"
     },
     "planets": {
       "sun": "Sole",
@@ -1577,7 +1578,16 @@
       "reading": "Ordina la lettura",
       "app": "Apri nella HOV APP"
     },
-    "proCta": "Matrice Pro completa"
+    "proCta": "Matrice Pro completa",
+    "lookOf": {
+      "title": "Lo stile di questo numero",
+      "textA": "È il punto che gli altri vedono per primo: veste le foto, i colloqui e gli inizi.",
+      "textE": "È il tuo centro: con questi capi non fingi di essere nessun altro.",
+      "text": "Colori, tessuti e look per ogni occasione.",
+      "open": "Guarda tutto lo stile",
+      "light": "In luce",
+      "shadow": "In ombra"
+    }
   },
   "Tarot": {
     "metaTitle": "I Tarocchi di Venere",
@@ -7347,6 +7357,22 @@
         "labels": {
           "t": "Il dizionario delle etichette",
           "s": "Composizione, simboli e marche: come leggere quello che è cucito dentro."
+        },
+        "arcstyle": {
+          "t": "Lo stile del tuo arcano",
+          "s": "Palette, abiti, trucco e dieci occasioni per ogni numero."
+        },
+        "yearcode": {
+          "t": "Il codice del tuo anno",
+          "s": "Tre numeri: che cosa, perché e che cosa lascia."
+        },
+        "mprog": {
+          "t": "I programmi della Matrice",
+          "s": "Terne di numeri su amore, famiglia e lavoro."
+        },
+        "stylist": {
+          "t": "Stilista e consulenze",
+          "s": "Armadio online o a casa, acquisti insieme, look."
         }
       }
     },
@@ -8342,7 +8368,11 @@
     "deepText": "Il report Matrice Pro scrive di tutte le tue posizioni, non solo di un'energia.",
     "arcanum": "Arcano",
     "search": "Il significato di qualsiasi numero",
-    "copy": "Copia l'affermazione"
+    "copy": "Copia l'affermazione",
+    "family": "Famiglia",
+    "ask": "Una domanda per te",
+    "styleT": "Come si veste questa energia",
+    "styleGo": "Guarda il suo stile"
   },
   "NumberSearch": {
     "metaTitle": "Il significato di un numero: una data, un'ora, il numero di casa",
@@ -10526,6 +10556,22 @@
       "labelBook": {
         "n": "Il dizionario delle etichette",
         "d": "Composizione, simboli e marche: come leggere quello che è cucito dentro."
+      },
+      "arcStyle": {
+        "n": "Lo stile del tuo arcano",
+        "d": "Palette, abiti, trucco e dieci occasioni per ogni numero."
+      },
+      "yearCode": {
+        "n": "Il codice del tuo anno",
+        "d": "Tre numeri: che cosa, perché e che cosa lascia."
+      },
+      "matrixPrograms": {
+        "n": "I programmi della Matrice",
+        "d": "Terne di numeri su amore, famiglia e lavoro."
+      },
+      "styleConsult": {
+        "n": "Stilista e consulenze",
+        "d": "Armadio online o a casa, acquisti insieme, look."
       }
     },
     "next": "Continua da qui",
@@ -27157,7 +27203,26 @@
         "x": "Cuciture, fodera e margini. Un margine largo vuol dire che chi ha cucito pensava agli anni."
       }
     },
-    "care": "Come lavare e conservare"
+    "care": "Come lavare e conservare",
+    "goodT": "La buona qualità, sull'etichetta e in mano",
+    "goodX": "Sei cose che un negozio dovrebbe saper dire. Se non le sa, ci pensano le dita.",
+    "good": {
+      "silk": "Il peso in momme: 16–19 per una camicia, da 22 in su per un vestito che deve scivolare.",
+      "wool": "Più la fibra è fine, più è gentile: sotto i 19,5 micron il merino non pizzica. Per un cappotto è meglio più grossa e fitta.",
+      "linen": "Fibra lunga e un peso che si sente: circa 150–180 g/m² per una camicia, da 200 per i pantaloni.",
+      "cashmere": "Due fili ritorti insieme (2-ply) e una maglia elastica. Quello troppo peloso sulla gruccia fa i pallini per primo.",
+      "cotton": "Fibra lunga: pima, egiziano, sea island. Una T-shirt da 160 g/m² non è trasparente e tiene le cuciture.",
+      "velvet": "Pelo fitto su seta o cotone. Piega il tessuto: se si vede il fondo, si consumerà presto."
+    },
+    "whoT": "Chi guarda di più la qualità",
+    "who": {
+      "a": "Venere in Toro, Vergine e Capricorno",
+      "aX": "Prima toccano, poi guardano il prezzo. Meglio un cappotto di lana per dieci anni che tre per una stagione.",
+      "b": "Venere in Cancro, Leone, Bilancia e Scorpione",
+      "bX": "Sentono la qualità in un solo tessuto del cuore: seta, velluto, cashmere. Il resto può essere più semplice.",
+      "c": "Venere in Ariete, Gemelli, Sagittario, Acquario e Pesci",
+      "cX": "Comprano con gli occhi e con il movimento. A loro serve una regola: leggere la composizione prima di provare, almeno il 70% di fibra naturale."
+    }
   },
   "VenusDetail": {
     "today": "Oggi cerca questo su un capo",
@@ -29701,5 +29766,384 @@
         "x": "I marchi dei magazzini C&A. Capi semplici, a volte ottimi: guarda la composizione, non il nome."
       }
     ]
+  },
+  "ArcStyle": {
+    "metaTitle": "Lo stile del tuo arcano: abiti, colori, trucco",
+    "metaDescription": "I ventidue arcani della Matrice del Destino sulla gruccia: palette, tessuti, dieci look per occasione, trucco, capelli e dieci capi per l'armadio.",
+    "metaOne": "Lo stile dell'arcano {n}: {name}",
+    "lookOf": "{name}: il look generale",
+    "boardOf": "{name}: colori, tessuti e gioielli",
+    "palette": "Palette",
+    "madeOf": "Di che cosa è fatto questo stile",
+    "m": {
+      "pat": "Fantasie",
+      "fab": "Tessuti",
+      "clo": "Capi",
+      "jew": "Gioielli",
+      "bag": "Borse",
+      "sho": "Scarpe",
+      "wat": "Orologio"
+    },
+    "yes": "Indossa",
+    "no": "Evita",
+    "occT": "Dieci occasioni",
+    "occX": "Look già pronti, con scarpe, borsa e gioielli. Scegli il giorno per cui ti vesti.",
+    "o": {
+      "office": "Per il lavoro",
+      "coffee": "Per un caffè",
+      "friends": "Con gli amici",
+      "night": "Una serata fuori",
+      "date": "Per un appuntamento",
+      "weekend": "Una gita fuori porta",
+      "travel": "In viaggio",
+      "ceremony": "Matrimonio e cerimonia",
+      "home": "In casa",
+      "city": "A passeggio in città"
+    },
+    "faceT": "Trucco e capelli",
+    "f": {
+      "day": "Trucco da giorno",
+      "evening": "Trucco da sera",
+      "front": "I capelli davanti",
+      "back": "I capelli dietro"
+    },
+    "makeup": "Trucco",
+    "hair": "Capelli",
+    "topT": "I dieci capi che il tuo armadio cerca",
+    "topX": "Dal più importante. Il resto dello stile si sistema intorno a loro.",
+    "piece": "Il capo {n}, nella Matrice completa",
+    "shop": "I capi di questi colori in negozio",
+    "plus": "In luce",
+    "minus": "In ombra",
+    "inPack": "Nella Matrice completa",
+    "lockedNote": "Le immagini mostrano capi d'esempio: conta lo stile più del singolo pezzo.",
+    "others": "Altri arcani",
+    "all": "Tutti i 22",
+    "hub": {
+      "title": "Lo stile della tua Matrice",
+      "lead": "Due numeri decidono un armadio: il ritratto, cioè quello che gli altri vedono per primo, e il centro, dove ti senti a tuo agio. Scrivi la data e li vedi tutti e due sulla gruccia.",
+      "go": "Mostra il mio stile",
+      "p": {
+        "A": "Ritratto: come ti vedono gli altri",
+        "E": "Centro: dove ti senti te"
+      },
+      "px": {
+        "A": "Per i primi incontri, le foto e il lavoro con la gente.",
+        "E": "Per tutti i giorni e per le decisioni importanti."
+      },
+      "next": {
+        "A": "Ora il mio centro",
+        "E": "Ora il mio ritratto"
+      },
+      "bad": "Non sono riuscito a caricare lo stile.",
+      "again": "Riprova",
+      "allT": "Ventidue stili",
+      "allX": "Ogni arcano ha la sua palette, i suoi tessuti e il suo armadio. Puoi guardare anche quelli degli altri."
+    }
+  },
+  "MatrixPack": {
+    "title": "La Matrice completa",
+    "lead": "Le basi sono per tutti. Qui c'è tutto il resto: per la tua data e per qualsiasi altra tu scriva.",
+    "occ": "Dieci look per occasione per ognuno dei 22 arcani",
+    "top": "La lista completa dei dieci capi per l'armadio",
+    "beauty": "Trucco da sera e pettinature",
+    "programs": "Tutti i programmi della Matrice, in luce e in ombra",
+    "years": "I codici dei prossimi dodici anni",
+    "couple": "Il codice dell'anno in comune, per la coppia",
+    "buy": "Apri la Matrice completa",
+    "person": "Il racconto completo di te, in nove capitoli"
+  },
+  "StylePay": {
+    "net": "Non sono riuscito a caricare il prezzo.",
+    "again": "Riprova",
+    "off": "Questo servizio al momento è chiuso.",
+    "free": "Gratis",
+    "signIn": "Accedi per acquistare",
+    "how": "Come pagare",
+    "waitT": "L'ordine aspetta il pagamento",
+    "wait": "Quando il pagamento arriva ricevi un avviso e un'e-mail, e tutto si apre nel tuo account.",
+    "drop": "Annulla l'ordine",
+    "consentPack": "Accetto che i contenuti digitali si aprano subito e capisco che, una volta aperti, perdo il diritto di recesso.",
+    "consentService": "Accetto che il servizio cominci prima dei 14 giorni e capisco che, una volta concluso del tutto, perdo il diritto di recesso.",
+    "buying": "Un momento…",
+    "e": {
+      "consent": "Prima spunta la casella qui sopra.",
+      "many": "Oggi ci sono già stati molti ordini da questo account. Riprova domani.",
+      "err": "Qualcosa non ha funzionato. Riprova."
+    }
+  },
+  "YearCode": {
+    "metaTitle": "Il codice del tuo anno: tre numeri della Matrice",
+    "metaDescription": "L'energia della tua età, il punto dall'altra parte della Matrice e la loro somma: che cosa succede quest'anno, perché e che cosa ne resta. Anche in due.",
+    "title": "Il codice del tuo anno",
+    "lead": "Ogni età ha il suo numero sul cerchio della Matrice. Di fronte ce n'è un altro, e la loro somma dice come finirà l'anno.",
+    "go": "Calcola il mio anno",
+    "age": "{n, plural, one {# anno} other {# anni}}",
+    "sumIs": "Il codice di quest'anno è {n}, {name}.",
+    "yearsT": "Anni",
+    "k": {
+      "what": "Che cosa succede",
+      "why": "Perché succede",
+      "sum": "Che cosa lascia"
+    },
+    "h": {
+      "what": "L'energia dei {a} anni sul cerchio della Matrice.",
+      "why": "Il punto dall'altra parte, a {b} anni: la lezione che quest'anno tocca.",
+      "sum": "La somma dei due numeri qui sopra."
+    },
+    "shut": "L'anno in corso si legge gratis. Gli anni dopo sono nella Matrice completa.",
+    "twoT": "Quest'anno in due",
+    "twoX": "La somma dei vostri due codici è il codice dell'anno della coppia. Dice che cosa vivrete insieme.",
+    "twoDate": "Data di nascita dell'altra persona",
+    "twoShut": "La lettura del codice in comune è nella Matrice completa.",
+    "twoWait": "Scrivi l'altra data e il risultato compare qui.",
+    "howT": "Come si calcola",
+    "how": {
+      "1": "Il cerchio della Matrice dura ottant'anni. Parte dal ritratto e cambia numero più o meno ogni quindici mesi.",
+      "2": "Di fronte a ogni età c'è quella distante quarant'anni. Quel punto dice da dove viene ciò che stai vivendo.",
+      "3": "Somma i due numeri. Se il risultato supera 22, somma le sue cifre. Il codice cambia il giorno del compleanno."
+    },
+    "note": "La Matrice descrive il clima di un anno, non sentenze. Per salute, soldi e questioni legali rivolgiti a chi è del mestiere.",
+    "bad": "Non sono riuscito a caricare i testi.",
+    "again": "Riprova"
+  },
+  "Programs": {
+    "metaTitle": "I programmi della Matrice del Destino: luce e ombra",
+    "metaDescription": "Tre numeri vicini fanno un programma: amore, famiglia, lavoro, soldi. Guarda quali porta la tua Matrice e come sono in luce e in ombra.",
+    "title": "I programmi della tua Matrice",
+    "lead": "Quando tre numeri precisi stanno vicini, insieme raccontano una sola storia: d'amore, di famiglia, di lavoro o di soldi.",
+    "go": "Trova i miei programmi",
+    "count": "{n, plural, one {Hai # programma} other {Hai # programmi}}",
+    "countX": "Ognuno ha due lati. L'ombra non è una condanna: è il punto dove la stessa forza non ha ancora trovato la strada.",
+    "none": "Nessuno dei programmi con un nome",
+    "noneX": "È frequente e non è affatto peggio: i tuoi numeri parlano uno per uno. Leggili nella Matrice.",
+    "found": "qui: {where}",
+    "at": {
+      "A": "ritratto",
+      "B": "talento",
+      "C": "vita materiale",
+      "D": "compito karmico",
+      "F": "linea del padre",
+      "H": "linea del padre",
+      "G": "linea della madre",
+      "I": "linea della madre",
+      "C2": "linea dei soldi",
+      "D2": "linea dell'amore",
+      "sky": "scopo personale",
+      "personal": "scopo spirituale",
+      "male": "scopo tra la gente",
+      "social": "scopo per il mondo",
+      "other": "altri punti della Matrice"
+    },
+    "b": {
+      "love": "Amore",
+      "family": "Famiglia",
+      "work": "Lavoro",
+      "money": "Soldi",
+      "soul": "La strada"
+    },
+    "light": "In luce",
+    "shadow": "In ombra",
+    "shut": "Leggilo nella Matrice completa",
+    "whatT": "Che cos'è un programma",
+    "what1": "Nella Matrice il numero al centro è la somma dei due vicini. Alcune di queste terne tornano in molte persone con una storia simile, e col tempo hanno preso un nome.",
+    "what2": "Un programma non è un destino. Mostra un tema che ama tornare finché non viene notato. Per questo si leggono sempre tutti e due i lati.",
+    "allT": "Tutti i {n} programmi",
+    "allK": "Tutti",
+    "filter": "Tema",
+    "bad": "Non sono riuscito a caricare i testi.",
+    "again": "Riprova"
+  },
+  "Consult": {
+    "metaTitle": "Consulenze di stile: armadio, acquisti, look",
+    "metaDescription": "Revisione dell'armadio online o a casa tua, acquisti insieme e un look personale costruito su Venere, Ascendente, Medio Cielo e Matrice.",
+    "title": "Una stilista che conosce il tuo cielo",
+    "lead": "Lavoriamo sui vestiti che hai già e su cinque punti della tua data. Prima guarda da dove partiremmo.",
+    "go": "Mostra i miei cinque punti",
+    "fiveT": "Partiamo da questi cinque punti",
+    "fiveX": "Venere dice che cosa ti piace, l'Ascendente come entri in una stanza, il Medio Cielo come ti vesti per il lavoro. Due numeri della Matrice completano il quadro.",
+    "five": {
+      "venus": "Venere: il gusto",
+      "asc": "Ascendente: la prima impressione",
+      "mc": "Medio Cielo: lavoro e immagine",
+      "A": "Matrice: il ritratto",
+      "E": "Matrice: il centro"
+    },
+    "needTime": "servono ora e luogo",
+    "have": "Hai {n, plural, one {# consulenza} other {# consulenze}} nel tuo account",
+    "waysT": "Quattro modi di lavorare",
+    "hours": "{n, plural, one {# ora} other {# ore}}",
+    "days": "lookbook entro {n, plural, one {# giorno lavorativo} other {# giorni lavorativi}}",
+    "anywhere": "online",
+    "free": "Gratis",
+    "choose": "Scegli",
+    "k": {
+      "online": {
+        "t": "Armadio online",
+        "d": "Mandi le foto dei tuoi vestiti e accanto a ognuno ti diciamo se resta, con che cosa sta bene e che cosa lasciare andare. Poi ci vediamo in video.",
+        "i1": "Un parere accanto a ogni foto",
+        "i2": "Una videochiamata con la stilista",
+        "i3": "Un lookbook con i look pronti e la lista di ciò che manca"
+      },
+      "home": {
+        "t": "L'armadio, a casa tua",
+        "d": "Veniamo da te e apriamo l'armadio insieme. Provi, componiamo i look sul posto, e i capi si dividono tra quelli che restano, da sistemare e da dare via.",
+        "i1": "Tutto l'armadio, capo per capo",
+        "i2": "Prove e foto dei look",
+        "i3": "Lookbook e lista degli acquisti"
+      },
+      "shopping": {
+        "t": "Acquisti insieme",
+        "d": "Andiamo insieme nei negozi dove ci sono i tuoi colori e i tuoi tagli. Il giro si prepara prima, così provi soltanto quello che ha senso.",
+        "i1": "Un giro pensato per il tuo stile e il tuo budget",
+        "i2": "La stilista accanto a te in camerino",
+        "i3": "La lista dei posti e dei capi per cui tornare"
+      },
+      "look": {
+        "t": "Un look personale",
+        "d": "Abiti, trucco e pettinatura in un solo lookbook, partendo da Venere, Ascendente, Medio Cielo e dal ritratto e centro della Matrice. Senza incontro, tutto per iscritto.",
+        "i1": "I tuoi colori, tagli e tessuti",
+        "i2": "Trucco e capelli per il giorno e la sera",
+        "i3": "Dieci capi da cui cominciare"
+      }
+    },
+    "orderT": "Prenota una consulenza",
+    "order": "Prenota",
+    "s": {
+      "1": "Dopo il pagamento si apre un breve questionario. Aggiungi fino a {photos} foto dei tuoi vestiti e di te.",
+      "2": "Ti proponiamo delle date e tu ne scegli una.",
+      "3": "Lavoriamo insieme, e il lookbook compare nel tuo account dopo {days} giorni lavorativi.",
+      "4": "Per altri {support} giorni puoi scrivere alla stilista."
+    },
+    "q": {
+      "who": {
+        "t": "Chi vede le mie foto?",
+        "d": "Solo tu e la persona che segue la tua consulenza. Puoi cancellare ogni foto quando vuoi."
+      },
+      "photos": {
+        "t": "Come faccio le foto?",
+        "d": "Il capo sulla gruccia o sul letto, vicino a una finestra, con la luce del giorno. Due foto tue a figura intera, davanti e di lato, aiutano molto."
+      },
+      "move": {
+        "t": "Posso cambiare data?",
+        "d": "Sì. Scegli un'altra delle date proposte oppure scrivi alla stilista dentro il tuo ordine."
+      },
+      "shop": {
+        "t": "Devo comprare da House of Venus?",
+        "d": "No. La lista di ciò che manca indica capi giusti per te, da qualunque parte vengano. Prima si usa quello che è già nell'armadio."
+      }
+    }
+  },
+  "StyleMine": {
+    "title": "La mia stilista",
+    "lead": "Questionario, foto, date, messaggi e lookbook in un solo posto.",
+    "bad": "Non sono riuscito a caricare le consulenze.",
+    "again": "Riprova",
+    "none": "Non hai ancora nessuna consulenza. Guarda come possiamo lavorare sul tuo armadio.",
+    "see": "Guarda le consulenze",
+    "which": "Le tue consulenze",
+    "number": "Ordine STYLE-{n}",
+    "unpaid": "Aspettiamo il pagamento. Quando arriva, qui si apre il questionario.",
+    "how": "Come pagare",
+    "refunded": "Questo ordine è stato rimborsato.",
+    "stepsT": "Fasi",
+    "st": {
+      "form": "Questionario",
+      "dates": "Date",
+      "set": "Incontro",
+      "work": "Al lavoro",
+      "done": "Lookbook"
+    },
+    "askT": "Raccontaci di te",
+    "askX": "Bastano poche parole. Quello che scrivi si salva da solo.",
+    "a": {
+      "life": "Com'è una tua settimana normale? Lavoro, casa, uscite.",
+      "love": "Con che cosa ti senti benissimo?",
+      "hate": "Che cosa non vuoi indossare, nemmeno se va di moda?",
+      "body": "Che cosa ti piace mettere in risalto e che cosa preferisci lasciare in pace?",
+      "size": "Altezza, taglia e numero di scarpe",
+      "budget": "Budget per la stagione e negozi che ti piacciono",
+      "goal": "Che cosa deve cambiare dopo questa consulenza?"
+    },
+    "birth": "Per calcolare i tuoi cinque punti serve la data di nascita.",
+    "birthGo": "Completa il profilo",
+    "photoT": "Foto",
+    "photoX": "Fino a {n} foto: vestiti, scarpe, borse e tu a figura intera. Puoi mandarne più di una alla volta.",
+    "sending": "Invio la foto {a} di {b}…",
+    "drop": "Elimina la foto",
+    "kind": "Che cos'è?",
+    "note": "Una nota breve",
+    "p": {
+      "dress": "Vestito",
+      "top": "Parte sopra",
+      "bottom": "Pantaloni, gonna",
+      "coat": "Cappotto, giacca",
+      "shoes": "Scarpe",
+      "bag": "Borsa",
+      "jewel": "Gioiello",
+      "me": "Io"
+    },
+    "private": "Le foto sono private: le vedi tu e la persona che segue la consulenza. Spariscono insieme all'account.",
+    "sendAll": "Manda alla stilista",
+    "saveAll": "Salva le modifiche",
+    "close": "Chiudi senza salvare",
+    "editAll": "Questionario e foto ({n})",
+    "waitDates": "Abbiamo il tuo questionario. La stilista presto proporrà delle date e riceverai un avviso.",
+    "pickT": "Scegli la data",
+    "pickX": "Gli orari sono già sul tuo orologio.",
+    "setT": "Ci vediamo",
+    "other": "Cambia data",
+    "working": "La stilista sta lavorando al tuo lookbook. Ti avvisiamo quando è pronto.",
+    "talkT": "Messaggi",
+    "until": "Puoi scrivere fino al {d}.",
+    "e": {
+      "err": "Qualcosa non ha funzionato. Riprova.",
+      "photo": "Una delle foto non è partita. Prova con JPG o PNG.",
+      "full": "Queste sono tutte le foto che ci stanno."
+    },
+    "talk": {
+      "none": "Scrivi pure, se abbiamo dimenticato qualcosa.",
+      "noneTeam": "Ancora nessun messaggio.",
+      "stylist": "Stilista",
+      "client": "Cliente",
+      "closed": "Il tempo per le domande è finito. Puoi sempre prenotare una nuova consulenza.",
+      "label": "Il tuo messaggio",
+      "send": "Invia",
+      "late": "Il tempo per le domande è finito.",
+      "err": "Il messaggio non è partito. Riprova."
+    },
+    "book": {
+      "title": "Il tuo lookbook",
+      "looks": "Look dal tuo armadio",
+      "keep": "Che cosa resta",
+      "change": "Che cosa cambia",
+      "pieces": "Capo per capo",
+      "v": {
+        "yes": "Resta",
+        "maybe": "Dopo una modifica",
+        "no": "È ora di salutarlo"
+      },
+      "missing": "Che cosa cercare",
+      "see": "Guarda"
+    }
+  },
+  "PersonSpeech": {
+    "title": "Il racconto di te",
+    "lead": "Nove punti della Matrice in un solo ritratto: come ti vedono, a che cosa torni, da dove arrivano soldi e amore, e che cosa si ripete in famiglia.",
+    "light": "Quando sei nella tua luce",
+    "shadow": "Quando arriva l'ombra",
+    "more": "Altri {n} capitoli su di te",
+    "go": "Guarda che cosa c'è nella Matrice completa",
+    "k": {
+      "seen": "Come ti vedono gli altri",
+      "centre": "A che cosa torni sempre",
+      "talent": "I doni di partenza",
+      "love": "Amore",
+      "money": "Soldi",
+      "karma": "La coda karmica",
+      "father": "La linea del padre",
+      "mother": "La linea della madre",
+      "purpose": "A che cosa serve tutto questo"
+    }
   }
 }

@@ -13,6 +13,7 @@ import { MatrixChapters } from "./MatrixChapters";
 import { ALL_POINTS as ALL, MatrixPanel } from "./MatrixPanel";
 import { SideButtons, sideOf, useSide } from "./Side";
 import type { SheetSlot } from "./NumerologyExperience";
+import { useSiteUi } from "@/components/ui/SiteUi";
 import { SheetBand } from "@/components/sheet/SheetBand";
 import { sheetWho } from "@/lib/sheet";
 import { useScrollToResult } from "@/lib/useScrollToResult";
@@ -20,7 +21,7 @@ import { useScrollToResult } from "@/lib/useScrollToResult";
 const FREE: MatrixPointKey[] = ["core", "personality", "talent"];
 
 export function MatrixExperience({ unlockAll: all = false, sheet }: { /** HOV app: Premium or credits open every point. */ unlockAll?: boolean; sheet?: SheetSlot } = {}) {
-  const unlockAll = all || !!sheet;
+  const free = (useSiteUi().features as Record<string, boolean>).matrixPoints !== false, unlockAll = all || !!sheet || free;
   const t = useTranslations("Matrix"), tr = useTranslations("SheetRoom.human");
   const { side, set, wear } = useSide(), couture = side === "couture", { wear: wearCfg, cfg, ...rest } = sheet ?? ({ other: false } as SheetSlot), cur = couture ? wearCfg : cfg, [bandRef, toBand] = useScrollToResult<HTMLDivElement>();
   const params = useSearchParams();

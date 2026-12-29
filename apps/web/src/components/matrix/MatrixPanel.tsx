@@ -7,6 +7,8 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import type { Matrix, MatrixPointKey } from "@/lib/numerology";
 import { pickLang } from "@/lib/tarot";
+import { LookOf } from "@/components/arcstyle/LookOf";
+import { PersonSpeech } from "@/components/arcstyle/PersonSpeech";
 import { ArcanumCard } from "./ArcanumCard";
 import { matrixPro, type ProKey } from "@/lib/matrix-pro";
 import { BASIC, MatrixMap } from "./MatrixFull";
@@ -60,6 +62,8 @@ export function MatrixPanel({ date, m, sel: outer, onSel, locked = NONE, app, pr
           </div>
         </div>
       </div>
+      {!locked.has(sel) && <LookOf n={m[sel]} point={sel} app={app} className="mt-14 md:mt-20" />}
+      <PersonSpeech date={date} app={app} className="mt-14 md:mt-20" />
     </div>
   );
 }

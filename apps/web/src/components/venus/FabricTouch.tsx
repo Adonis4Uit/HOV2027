@@ -33,6 +33,9 @@ export function FabricTouch(d: RoomData) {
           </div>
         </div>
       </section>
+      {/* N103: what to ask for in a good cloth, and which Venuses mind most. */}
+      <section><h2 className={H2}>{t("goodT")}</h2><p className="mt-3 max-w-2xl text-[17.5px] leading-relaxed opacity-85">{t("goodX")}</p><dl className="mt-7 grid gap-x-14 md:grid-cols-2">{ORDER.map((k) => <div key={k} className={cn("border-t py-5", line)}><dt className="font-display text-[1.6rem] leading-tight">{t(`f.${k}.n`)}</dt><dd className="mt-1.5 text-[17px] leading-relaxed">{t(`good.${k}`)}</dd></div>)}</dl></section>
+      <section><h2 className={H2}>{t("whoT")}</h2><dl className="mt-7">{(["a", "b", "c"] as const).map((k) => <div key={k} className={cn("grid gap-x-12 gap-y-2 border-t py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]", line)}><dt className="text-[19px] leading-snug text-gold">{t(`who.${k}`)}</dt><dd className="text-[17.5px] leading-relaxed">{t(`who.${k}X`)}</dd></div>)}</dl></section>
       <section><h2 className={H2}>{t("handsT")}</h2><p className="mt-3 max-w-2xl text-[17.5px] leading-relaxed opacity-85">{t("handsX")}</p><ol className="mt-7 grid gap-x-14 md:grid-cols-2">{(["1", "2", "3", "4"] as const).map((k) => <li key={k} className={cn("border-t py-6", line)}><h3 className="font-display text-[1.45rem] leading-tight">{t(`h.${k}.t`)}</h3><p className="mt-2 text-[17px] leading-relaxed">{t(`h.${k}.x`)}</p></li>)}</ol>
         <Link href={d.app ? "/hovapp/stains" : "/care"} className="mt-4 inline-flex min-h-12 items-center gap-2.5 text-[16.5px] text-gold underline underline-offset-[6px]">{t("care")}<Icon name="arrow" className="h-4 w-4" /></Link></section>
     </div>

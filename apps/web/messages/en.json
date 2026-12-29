@@ -987,7 +987,8 @@
       "privacy": "My privacy",
       "tarot": "Tarot readings",
       "matrix": "Matrix and numbers",
-      "found": "My discoveries"
+      "found": "My discoveries",
+      "consult": "Stylist"
     },
     "planets": {
       "sun": "Sun",
@@ -1577,7 +1578,16 @@
       "reading": "Order the reading",
       "app": "Open in the HOV APP"
     },
-    "proCta": "Full Matrix Pro"
+    "proCta": "Full Matrix Pro",
+    "lookOf": {
+      "title": "The style of this number",
+      "textA": "This is the point people see first: it dresses photographs, conversations and beginnings.",
+      "textE": "This is your centre: in these clothes you pretend to be nobody else.",
+      "text": "Colours, fabrics and outfits by occasion.",
+      "open": "See the whole style",
+      "light": "In the light",
+      "shadow": "In the shadow"
+    }
   },
   "Tarot": {
     "metaTitle": "The Venus Tarot",
@@ -7347,6 +7357,22 @@
         "labels": {
           "t": "The dictionary of labels",
           "s": "Composition, symbols and brands: how to read what is sewn into the seam."
+        },
+        "arcstyle": {
+          "t": "The style of your arcanum",
+          "s": "Palette, clothes, make-up and ten occasions for every number."
+        },
+        "yearcode": {
+          "t": "The code of your year",
+          "s": "Three numbers: what, why and what it leaves."
+        },
+        "mprog": {
+          "t": "The programs of the Matrix",
+          "s": "Threes of numbers about love, family and work."
+        },
+        "stylist": {
+          "t": "Stylist and consultations",
+          "s": "Wardrobe online or at home, shopping together, a look."
         }
       }
     },
@@ -8342,7 +8368,11 @@
     "deepText": "The Matrix Pro report writes about all your positions, not only one energy.",
     "arcanum": "Arcanum",
     "search": "The meaning of any number",
-    "copy": "Copy the affirmation"
+    "copy": "Copy the affirmation",
+    "family": "Family",
+    "ask": "A question for you",
+    "styleT": "How this energy dresses",
+    "styleGo": "See its style"
   },
   "NumberSearch": {
     "metaTitle": "The meaning of a number: a date, a time, a house number",
@@ -10526,6 +10556,22 @@
       "labelBook": {
         "n": "The dictionary of labels",
         "d": "Composition, symbols and brands: how to read what is sewn into the seam."
+      },
+      "arcStyle": {
+        "n": "The style of your arcanum",
+        "d": "Palette, clothes, make-up and ten occasions for every number."
+      },
+      "yearCode": {
+        "n": "The code of your year",
+        "d": "Three numbers: what, why and what it leaves."
+      },
+      "matrixPrograms": {
+        "n": "The programs of the Matrix",
+        "d": "Threes of numbers about love, family and work."
+      },
+      "styleConsult": {
+        "n": "Stylist and consultations",
+        "d": "Wardrobe online or at home, shopping together, a look."
       }
     },
     "next": "Go on from here",
@@ -27157,7 +27203,26 @@
         "x": "Seams, lining and spare fabric. A wide seam allowance means somebody sewed with the years in mind."
       }
     },
-    "care": "How to wash and store"
+    "care": "How to wash and store",
+    "goodT": "Good quality, on the label and in the hand",
+    "goodX": "Six things a shop should be able to tell you. If it cannot, your fingers will.",
+    "good": {
+      "silk": "Weight in momme: 16–19 for a blouse, 22 and more for a dress that should flow.",
+      "wool": "The finer the fibre, the gentler: under 19.5 microns merino does not itch. For a coat, thicker and densely woven is better.",
+      "linen": "Long fibre and a clear weight: about 150–180 g/m² for a shirt, from 200 for trousers.",
+      "cashmere": "Two threads twisted together (2-ply) and a springy knit. The one that is too fluffy on the hanger pills first.",
+      "cotton": "Long staple: Pima, Egyptian, Sea Island. A T-shirt from 160 g/m² does not show through and keeps its seams.",
+      "velvet": "Dense pile on silk or cotton. Fold the cloth: if you see the ground, it will wear out soon."
+    },
+    "whoT": "Who looks at quality most closely",
+    "who": {
+      "a": "Venus in Taurus, Virgo and Capricorn",
+      "aX": "They touch first and read the price later. One wool coat for ten years, rather than three for a season.",
+      "b": "Venus in Cancer, Leo, Libra and Scorpio",
+      "bX": "They feel quality in one favourite cloth: silk, velvet, cashmere. The rest may be plainer.",
+      "c": "Venus in Aries, Gemini, Sagittarius, Aquarius and Pisces",
+      "cX": "They buy with the eyes and with movement. One rule helps them: read the composition before trying on, at least 70% natural fibre."
+    }
   },
   "VenusDetail": {
     "today": "Today look for this on a garment",
@@ -29701,5 +29766,384 @@
         "x": "The own labels of C&A stores. Ordinary clothes, sometimes surprisingly good: look at the composition, not the name."
       }
     ]
+  },
+  "ArcStyle": {
+    "metaTitle": "The style of your arcanum: clothes, colours, make-up",
+    "metaDescription": "The twenty-two arcana of the Destiny Matrix on a hanger: palette, fabrics, ten outfits by occasion, make-up, hair and ten pieces for the wardrobe.",
+    "metaOne": "The style of arcanum {n}: {name}",
+    "lookOf": "{name}: the general look",
+    "boardOf": "{name}: colours, fabrics and jewellery",
+    "palette": "Palette",
+    "madeOf": "What this style is made of",
+    "m": {
+      "pat": "Patterns",
+      "fab": "Fabrics",
+      "clo": "Clothes",
+      "jew": "Jewellery",
+      "bag": "Bags",
+      "sho": "Shoes",
+      "wat": "Watch"
+    },
+    "yes": "Wear",
+    "no": "Avoid",
+    "occT": "Ten occasions",
+    "occX": "Finished outfits with shoes, bag and jewellery. Choose the day you are dressing for.",
+    "o": {
+      "office": "For work",
+      "coffee": "For a coffee",
+      "friends": "With friends",
+      "night": "Night out",
+      "date": "For a date",
+      "weekend": "A day out of town",
+      "travel": "Travelling",
+      "ceremony": "Wedding and ceremony",
+      "home": "At home",
+      "city": "A walk in the city"
+    },
+    "faceT": "Make-up and hair",
+    "f": {
+      "day": "Make-up for the day",
+      "evening": "Make-up for the evening",
+      "front": "The hair from the front",
+      "back": "The hair from the back"
+    },
+    "makeup": "Make-up",
+    "hair": "Hair",
+    "topT": "Ten pieces your wardrobe is looking for",
+    "topX": "The most important first. The rest of the style falls into place around them.",
+    "piece": "Piece {n}, in the whole Matrix",
+    "shop": "Pieces in these colours in the shop",
+    "plus": "In the light",
+    "minus": "In the shadow",
+    "inPack": "In the whole Matrix",
+    "lockedNote": "The pictures show clothes as examples: the style matters more than any one piece.",
+    "others": "Other arcana",
+    "all": "All 22",
+    "hub": {
+      "title": "The style in your Matrix",
+      "lead": "Two numbers decide a wardrobe: the portrait, which is what people see first, and the centre, where you feel at ease. Give the date and see both on a hanger.",
+      "go": "Show my style",
+      "p": {
+        "A": "Portrait: how people see you",
+        "E": "Centre: where you feel like yourself"
+      },
+      "px": {
+        "A": "For first meetings, photographs and work with people.",
+        "E": "For every day and for important decisions."
+      },
+      "next": {
+        "A": "Now my centre",
+        "E": "Now my portrait"
+      },
+      "bad": "The style could not be loaded.",
+      "again": "Try again",
+      "allT": "Twenty-two styles",
+      "allX": "Every arcanum has its own palette, its own fabrics and its own wardrobe. Have a look at other people's too."
+    }
+  },
+  "MatrixPack": {
+    "title": "The whole Matrix",
+    "lead": "The basics are for everybody. Here is all the rest: for your date and for any other you type.",
+    "occ": "Ten outfits by occasion for each of the 22 arcana",
+    "top": "The full list of ten pieces for the wardrobe",
+    "beauty": "Evening make-up and hairstyles",
+    "programs": "Every program of the Matrix, in light and in shadow",
+    "years": "The codes of the next twelve years",
+    "couple": "The shared code of the year for a couple",
+    "buy": "Open the whole Matrix",
+    "person": "The whole story of you, in nine chapters"
+  },
+  "StylePay": {
+    "net": "The price could not be loaded.",
+    "again": "Try again",
+    "off": "This service is closed at the moment.",
+    "free": "Free",
+    "signIn": "Sign in to buy",
+    "how": "How to pay",
+    "waitT": "The order is waiting for the payment",
+    "wait": "When the payment arrives you get a notice and an e-mail, and everything opens in your account.",
+    "drop": "Cancel the order",
+    "consentPack": "I agree that the digital content is opened at once and I understand that, once opened, I lose the right of withdrawal.",
+    "consentService": "I agree that the service begins before 14 days have passed and I understand that, once it is fully done, I lose the right of withdrawal.",
+    "buying": "One moment…",
+    "e": {
+      "consent": "First tick the box above.",
+      "many": "There were already many orders from this account today. Try tomorrow.",
+      "err": "Something did not work. Try again."
+    }
+  },
+  "YearCode": {
+    "metaTitle": "The code of your year: three numbers of the Matrix",
+    "metaDescription": "The energy of your age, the point on the other side of the Matrix and their sum: what happens this year, why, and what it leaves. For two as well.",
+    "title": "The code of your year",
+    "lead": "Every age has its number on the circle of the Matrix. Another stands opposite, and their sum says how the year will end.",
+    "go": "Work out my year",
+    "age": "{n, plural, one {# year old} other {# years old}}",
+    "sumIs": "The code of this year is {n}, {name}.",
+    "yearsT": "Years",
+    "k": {
+      "what": "What happens",
+      "why": "Why it happens",
+      "sum": "What it leaves"
+    },
+    "h": {
+      "what": "The energy of the age of {a} on the circle of the Matrix.",
+      "why": "The point on the other side, at the age of {b}: the lesson this year touches.",
+      "sum": "The sum of the two numbers before."
+    },
+    "shut": "The present year is free to read. The years after it are in the whole Matrix.",
+    "twoT": "This year for two",
+    "twoX": "The sum of your two codes is the code of the year for the couple. It says what you will live through together.",
+    "twoDate": "The other person's date of birth",
+    "twoShut": "The reading of the shared code is in the whole Matrix.",
+    "twoWait": "Type the other date and the result appears here.",
+    "howT": "How it is worked out",
+    "how": {
+      "1": "The circle of the Matrix is eighty years long. It begins at the portrait and changes number about every fifteen months.",
+      "2": "Opposite every age is the age forty years away. That point says where what you are living comes from.",
+      "3": "Add the two numbers. If the result is more than 22, add its digits. The code changes on your birthday."
+    },
+    "note": "The Matrix describes the weather of a year, not verdicts. Decisions about health, money and law belong with somebody who knows the field.",
+    "bad": "The texts could not be loaded.",
+    "again": "Try again"
+  },
+  "Programs": {
+    "metaTitle": "The programs of the Destiny Matrix: light and shadow",
+    "metaDescription": "Three numbers side by side make a program: love, family, work, money. See which ones your Matrix carries and how they look in light and in shadow.",
+    "title": "The programs of your Matrix",
+    "lead": "When three particular numbers stand side by side, together they tell one story: about love, family, work or money.",
+    "go": "Find my programs",
+    "count": "{n, plural, one {You carry # program} other {You carry # programs}}",
+    "countX": "Each has two sides. The shadow is not a verdict but the place where the same strength has not found its way yet.",
+    "none": "None of the named programs",
+    "noneX": "That is common and by no means worse: your numbers speak one by one. Read them in the Matrix.",
+    "found": "here: {where}",
+    "at": {
+      "A": "portrait",
+      "B": "talent",
+      "C": "material life",
+      "D": "karmic task",
+      "F": "the father's line",
+      "H": "the father's line",
+      "G": "the mother's line",
+      "I": "the mother's line",
+      "C2": "the money line",
+      "D2": "the love line",
+      "sky": "personal purpose",
+      "personal": "spiritual purpose",
+      "male": "purpose among people",
+      "social": "purpose for the world",
+      "other": "other places of the Matrix"
+    },
+    "b": {
+      "love": "Love",
+      "family": "Family",
+      "work": "Work",
+      "money": "Money",
+      "soul": "The path"
+    },
+    "light": "In the light",
+    "shadow": "In the shadow",
+    "shut": "Read it in the whole Matrix",
+    "whatT": "What a program is",
+    "what1": "In the Matrix the number in the middle is the sum of the two beside it. Some of these threes come back in many people with a similar story, and in time they were given names.",
+    "what2": "A program is not fate. It shows a theme that likes to come back until it is noticed. That is why both sides should always be read.",
+    "allT": "All {n} programs",
+    "allK": "All",
+    "filter": "Theme",
+    "bad": "The texts could not be loaded.",
+    "again": "Try again"
+  },
+  "Consult": {
+    "metaTitle": "Consultations of style: wardrobe, shopping, look",
+    "metaDescription": "A review of your wardrobe online or at your home, shopping together, and a personal look built on Venus, Ascendant, Midheaven and Matrix.",
+    "title": "A stylist who knows your sky",
+    "lead": "We work with the clothes you already own and with five points of your date. See first where we would start from.",
+    "go": "Show my five points",
+    "fiveT": "We start from these five points",
+    "fiveX": "Venus says what you like, the Ascendant how you enter a room, the Midheaven how you dress for work. Two numbers of the Matrix complete the picture.",
+    "five": {
+      "venus": "Venus: taste",
+      "asc": "Ascendant: the first impression",
+      "mc": "Midheaven: work and public image",
+      "A": "Matrix: the portrait",
+      "E": "Matrix: the centre"
+    },
+    "needTime": "give hour and place",
+    "have": "You have {n, plural, one {# consultation} other {# consultations}} in your account",
+    "waysT": "Four ways of working",
+    "hours": "{n, plural, one {# hour} other {# hours}}",
+    "days": "lookbook within {n, plural, one {# working day} other {# working days}}",
+    "anywhere": "online",
+    "free": "Free",
+    "choose": "Choose",
+    "k": {
+      "online": {
+        "t": "Wardrobe online",
+        "d": "You send photographs of your clothes and beside each one we say whether it stays, what goes with it and what to let go. Then we meet on video.",
+        "i1": "A word beside every photograph",
+        "i2": "A video conversation with the stylist",
+        "i3": "A lookbook of ready outfits and the list of what is missing"
+      },
+      "home": {
+        "t": "Your wardrobe, at your home",
+        "d": "We come to you and open the wardrobe together. You try things on, we build outfits on the spot, and the clothes sort themselves into keep, alter and pass on.",
+        "i1": "The whole wardrobe, piece by piece",
+        "i2": "Trying on, and photographs of the outfits",
+        "i3": "A lookbook and a shopping list"
+      },
+      "shopping": {
+        "t": "Shopping together",
+        "d": "We go together to the shops that carry your colours and cuts. The route is planned beforehand, so you try on only what makes sense.",
+        "i1": "A route planned for your style and budget",
+        "i2": "The stylist beside you in the fitting room",
+        "i3": "A list of places and pieces worth going back for"
+      },
+      "look": {
+        "t": "A personal look",
+        "d": "Clothes, make-up and hair in one lookbook, drawn from Venus, Ascendant, Midheaven and from the portrait and centre of the Matrix. No meeting, all in writing.",
+        "i1": "Your colours, cuts and fabrics",
+        "i2": "Make-up and hair for day and evening",
+        "i3": "Ten pieces to begin with"
+      }
+    },
+    "orderT": "Order a consultation",
+    "order": "Order",
+    "s": {
+      "1": "After the payment a short survey opens. You add up to {photos} photographs of your clothes and of yourself.",
+      "2": "We propose dates and you choose one.",
+      "3": "We work together, and the lookbook appears in your account after {days} working days.",
+      "4": "For another {support} days you can write to the stylist."
+    },
+    "q": {
+      "who": {
+        "t": "Who sees my photographs?",
+        "d": "Only you and the person who follows your consultation. You can delete any photograph at any time."
+      },
+      "photos": {
+        "t": "How should I take them?",
+        "d": "The piece on a hanger or on the bed, near a window, in daylight. Two full-length pictures of yourself, front and side, help a great deal."
+      },
+      "move": {
+        "t": "Can I change the date?",
+        "d": "Yes. Choose another of the proposed dates, or write to the stylist inside your order."
+      },
+      "shop": {
+        "t": "Do I have to buy from House of Venus?",
+        "d": "No. The list of what is missing points to pieces that suit you, wherever they come from. First we use what already hangs in the wardrobe."
+      }
+    }
+  },
+  "StyleMine": {
+    "title": "My stylist",
+    "lead": "Survey, photographs, dates, messages and lookbook in one place.",
+    "bad": "The consultations could not be loaded.",
+    "again": "Try again",
+    "none": "You have no consultations yet. See how we could work on your wardrobe.",
+    "see": "See the consultations",
+    "which": "Your consultations",
+    "number": "Order STYLE-{n}",
+    "unpaid": "We are waiting for the payment. When it arrives, the survey opens here.",
+    "how": "How to pay",
+    "refunded": "This order has been refunded.",
+    "stepsT": "Steps",
+    "st": {
+      "form": "Survey",
+      "dates": "Dates",
+      "set": "Meeting",
+      "work": "At work",
+      "done": "Lookbook"
+    },
+    "askT": "Tell us about yourself",
+    "askX": "A few words each are enough. What you type is kept by itself.",
+    "a": {
+      "life": "What does an ordinary week look like? Work, home, going out.",
+      "love": "What do you feel wonderful in?",
+      "hate": "What will you not wear, however fashionable?",
+      "body": "What do you like to show, and what would you rather leave alone?",
+      "size": "Height, size of clothes and shoes",
+      "budget": "Budget for the season and the shops you like",
+      "goal": "What should change after this consultation?"
+    },
+    "birth": "To work out your five points we need your date of birth.",
+    "birthGo": "Complete your profile",
+    "photoT": "Photographs",
+    "photoX": "Up to {n} photographs: clothes, shoes, bags, and you at full length. You can send several at once.",
+    "sending": "Sending photograph {a} of {b}…",
+    "drop": "Delete the photograph",
+    "kind": "What is it?",
+    "note": "A short note",
+    "p": {
+      "dress": "Dress",
+      "top": "Top",
+      "bottom": "Trousers, skirt",
+      "coat": "Coat, jacket",
+      "shoes": "Shoes",
+      "bag": "Bag",
+      "jewel": "Jewellery",
+      "me": "Me"
+    },
+    "private": "The photographs are private: you see them and so does the person who follows the consultation. They disappear with the account.",
+    "sendAll": "Send to the stylist",
+    "saveAll": "Save the changes",
+    "close": "Close without saving",
+    "editAll": "Survey and photographs ({n})",
+    "waitDates": "We have your survey. The stylist will soon propose dates and you will be told.",
+    "pickT": "Choose a date",
+    "pickX": "The times are shown on your own clock.",
+    "setT": "See you",
+    "other": "Change the date",
+    "working": "The stylist is working on your lookbook. We will tell you when it is ready.",
+    "talkT": "Messages",
+    "until": "You can write until {d}.",
+    "e": {
+      "err": "Something did not work. Try again.",
+      "photo": "One of the photographs could not be sent. Try JPG or PNG.",
+      "full": "That is as many photographs as there is room for."
+    },
+    "talk": {
+      "none": "Write to us if we have forgotten something.",
+      "noneTeam": "No messages yet.",
+      "stylist": "Stylist",
+      "client": "Client",
+      "closed": "The time for questions is over. You can always order a new consultation.",
+      "label": "Your message",
+      "send": "Send",
+      "late": "The time for questions is over.",
+      "err": "The message did not go. Try again."
+    },
+    "book": {
+      "title": "Your lookbook",
+      "looks": "Outfits from your wardrobe",
+      "keep": "What stays",
+      "change": "What changes",
+      "pieces": "Piece by piece",
+      "v": {
+        "yes": "It stays",
+        "maybe": "After an alteration",
+        "no": "Time to say goodbye"
+      },
+      "missing": "What to look for",
+      "see": "See"
+    }
+  },
+  "PersonSpeech": {
+    "title": "The story of you",
+    "lead": "Nine points of the Matrix in one portrait: how you are seen, what you return to, where money and love come from, and what repeats in the family.",
+    "light": "When you are in your light",
+    "shadow": "When the shadow comes in",
+    "more": "{n} more chapters about you",
+    "go": "See what the whole Matrix holds",
+    "k": {
+      "seen": "How others see you",
+      "centre": "What you always return to",
+      "talent": "The gifts you start with",
+      "love": "Love",
+      "money": "Money",
+      "karma": "The karmic tail",
+      "father": "The father's line",
+      "mother": "The mother's line",
+      "purpose": "What it is all for"
+    }
   }
 }

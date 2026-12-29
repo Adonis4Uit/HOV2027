@@ -76,6 +76,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("tarot") && settings.features.pairPages !== false) for (let i = 1; i < 22; i++) for (let j = i + 1; j <= 22; j++) paths.push({ p: `/tarot/pairs/${i}-${j}`, prio: 0.4, freq: "yearly" });
   if (on("astrology") && settings.features.sunDegree !== false) for (let i = 1; i <= 360; i++) paths.push({ p: `/astrology/degree/${i}`, prio: 0.3, freq: "yearly" });
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
+  if (settings.features.styleConsult !== false) paths.push({ p: "/consultations", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.matrixPrograms !== false) paths.push({ p: "/matrix/programs", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.yearCode !== false) paths.push({ p: "/matrix/year-code", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.arcStyle !== false) paths.push({ p: "/matrix/style", prio: 0.8, freq: "monthly" }, ...Array.from({ length: 22 }, (_, i) => ({ p: `/matrix/style/${i + 1}`, prio: 0.6, freq: "monthly" as const })));
   if (on("tarot") && settings.features.deckMatch !== false) paths.push({ p: "/tarot/match", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.deskCard !== false) paths.push({ p: "/tarot/desk-card", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.weekSpread !== false) paths.push({ p: "/tarot/week", prio: 0.7, freq: "monthly" });

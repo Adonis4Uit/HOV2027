@@ -24,6 +24,8 @@ export const KINDS = [
   "welcome", "newsletter_welcome",
   "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled",
   "reading_received", "reading_ready",
+  // The stylist and the Matrix pack (N103): paid, dates proposed, meeting arranged, lookbook ready
+  "style",
   // HOV APP (credits and Premium confirmed)
   "app_order_paid",
   // A new 1-of-1 piece for the member's Venus (opt-in alert)
@@ -45,7 +47,7 @@ export type Kind = (typeof KINDS)[number];
 
 export const GROUPS: { id: "account" | "house" | "campaign"; kinds: Kind[] }[] = [
   { id: "account", kinds: ["signup", "recovery", "magiclink", "email_change_new", "email_change_current", "reauthentication", "invite", "password_changed", "email_changed", "security_notice", "account_join_code", "account_joined"] },
-  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "app_order_paid", "venus_match", "bag_reminder", "similar_confirm", "similar_arrived", "monday_letter", "withdrawal_received"] },
+  { id: "house", kinds: ["welcome", "newsletter_welcome", "order_reserved", "order_paid", "order_shipped", "order_delivered", "order_cancelled", "reading_received", "reading_ready", "style", "app_order_paid", "venus_match", "bag_reminder", "similar_confirm", "similar_arrived", "monday_letter", "withdrawal_received"] },
   { id: "campaign", kinds: ["house_letter", "newsletter"] },
 ];
 
@@ -75,6 +77,8 @@ export type MailVars = {
     tracking?: string | null;
     bank?: { iban?: string; holder?: string; blik?: string; note?: string } | null;
   };
+  /** Consultations of style and the Matrix pack. */
+  style?: { number: number | string; kind: string; state: string; when?: string | null; place?: string | null };
   reading?: { number: number | string; kind: string; price: number; currency: string; forName?: string | null; bank?: { iban?: string; holder?: string; blik?: string; note?: string } | null };
   /** HOV APP order: credits bought, or Premium for some months. */
   app?: { number: number | string; kind: string; credits?: number; months?: number; amount: number; balance?: number | null; until?: string | null };
@@ -292,6 +296,7 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
     en: (v) => ({ subject: `${readingLabel(v.reading?.kind ?? "", "en")} · order R-${v.reading?.number}`, pre: "We begin reading your sky.", kicker: `Reading R-${v.reading?.number}`, title: "Your sky", italic: "is in our hands.", text: `${cap(hi(v, "en"))}thank you for ordering: ${readingLabel(v.reading?.kind ?? "", "en")}. Once the payment is in, the reading opens in your profile and we will write to you.`, button: "My readings" }),
     it: (v) => ({ subject: `${readingLabel(v.reading?.kind ?? "", "it")} · ordine R-${v.reading?.number}`, pre: "Cominciamo a leggere il tuo cielo.", kicker: `Lettura R-${v.reading?.number}`, title: "Il tuo cielo", italic: "è nelle nostre mani.", text: `${cap(hi(v, "it"))}grazie per l'ordine: ${readingLabel(v.reading?.kind ?? "", "it")}. Appena arriva il pagamento, la lettura si apre nel tuo profilo e ti scriviamo.`, button: "Le mie letture" }),
   },
+  style: { pl: (v) => styleCopy(v, "pl"), en: (v) => styleCopy(v, "en"), it: (v) => styleCopy(v, "it") },
   withdrawal_received: {
     pl: (v) => ({ subject: `Otrzymaliśmy Twoje odstąpienie od umowy · ${v.withdrawal?.number ?? ""}`, pre: "Potwierdzenie otrzymania oświadczenia.", kicker: `Odstąpienie ${v.withdrawal?.number ?? ""}`, title: "Otrzymaliśmy", italic: "Twoje oświadczenie.", text: `${cap(hi(v, "pl"))}potwierdzamy otrzymanie oświadczenia o odstąpieniu od umowy. Jeśli dotyczy ono rzeczy, odeślij ją w ciągu 14 dni; pieniądze zwrócimy w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą płatności.`, button: "Moje zamówienia", small: "To potwierdzenie na trwałym nośniku. Pytania? Odpowiedz na tę wiadomość." }),
     en: (v) => ({ subject: `We received your withdrawal from the contract · ${v.withdrawal?.number ?? ""}`, pre: "Confirmation that your notice arrived.", kicker: `Withdrawal ${v.withdrawal?.number ?? ""}`, title: "We received", italic: "your notice.", text: `${cap(hi(v, "en"))}we confirm that we received your notice of withdrawal from the contract. If it concerns a piece, send it back within 14 days; we refund you within 14 days of receiving the notice, by the same payment method.`, button: "My orders", small: "This is your confirmation on a durable medium. Questions? Reply to this e-mail." }),
@@ -340,6 +345,47 @@ const C: Record<Kind, Record<Locale, CopyFn>> = {
   },
 };
 
+const STYLE_WHAT: Record<string, Record<Locale, string>> = {
+  pack: { pl: "Pełna Matryca", en: "The whole Matrix", it: "La Matrice completa" },
+  online: { pl: "Szafa online", en: "Wardrobe online", it: "Armadio online" },
+  home: { pl: "Szafa u Ciebie w domu", en: "Your wardrobe, at your home", it: "L'armadio, a casa tua" },
+  shopping: { pl: "Wspólne zakupy", en: "Shopping together", it: "Acquisti insieme" },
+  look: { pl: "Osobisty wizerunek", en: "A personal look", it: "Un look personale" },
+};
+/** The letters of the stylist (N103): one kind, four moments. */
+function styleCopy(v: MailVars, l: Locale): Copy {
+  const x = v.style, what = STYLE_WHAT[x?.kind ?? "online"]?.[l] ?? "", nr = `STYLE-${x?.number ?? ""}`, h = cap(hi(v, l)), pack = x?.kind === "pack", state = pack ? "pack" : x?.state === "dates" || x?.state === "set" || x?.state === "ready" ? x.state : "paid", when = x?.when ? `<b>${esc(x.when)}</b>` : "", place = x?.place ? ` ${esc(x.place)}.` : "";
+  const T: Record<string, Record<Locale, [string, string, string, string, string, string]>> = {
+    pack: {
+      pl: ["Pełna Matryca jest otwarta", "Wszystkie okazje, fryzury, programy i kody lat.", "Pełna Matryca", "jest otwarta.", `${h}na Twoim koncie otworzyły się wszystkie okazje i rzeczy każdego arkanum, programy Twojej daty i kody kolejnych lat, także dla dwojga.`, "Otwórz Matrycę"],
+      en: ["The whole Matrix is open", "Every occasion, hairstyle, program and code of the years.", "The whole Matrix", "is open.", `${h}every occasion and piece of each arcanum, the programs of your date and the codes of the coming years are now open in your account, for two people as well.`, "Open the Matrix"],
+      it: ["La Matrice completa è aperta", "Tutte le occasioni, le pettinature, i programmi e i codici degli anni.", "La Matrice completa", "è aperta.", `${h}nel tuo account si sono aperti tutte le occasioni e i capi di ogni arcano, i programmi della tua data e i codici dei prossimi anni, anche per la coppia.`, "Apri la Matrice"],
+    },
+    paid: {
+      pl: [`${what} · zamówienie ${nr}`, "Zaczynamy od krótkiej ankiety.", "Zaczynamy", "od Twojej szafy.", `${h}płatność dotarła: <b>${what}</b>. Na Twoim koncie czeka krótka ankieta i miejsce na zdjęcia ubrań. Gdy ją wyślesz, stylistka zabierze się do pracy.`, "Wypełnij ankietę"],
+      en: [`${what} · order ${nr}`, "We begin with a short survey.", "We begin", "with your wardrobe.", `${h}your payment has arrived: <b>${what}</b>. A short survey is waiting in your account, with room for photographs of your clothes. Once you send it, the stylist gets to work.`, "Fill in the survey"],
+      it: [`${what} · ordine ${nr}`, "Si comincia da un breve questionario.", "Cominciamo", "dal tuo armadio.", `${h}il pagamento è arrivato: <b>${what}</b>. Nel tuo account c'è un breve questionario, con lo spazio per le foto dei vestiti. Quando lo mandi, la stilista si mette al lavoro.`, "Compila il questionario"],
+    },
+    dates: {
+      pl: ["Wybierz termin spotkania ze stylistką", "Kilka propozycji czeka na Twoim koncie.", "Wybierz", "swój termin.", `${h}stylistka przeczytała Twoją ankietę i proponuje kilka terminów. Wybierz ten, który Ci pasuje.`, "Zobacz terminy"],
+      en: ["Choose the date with your stylist", "A few proposals are waiting in your account.", "Choose", "your date.", `${h}your stylist has read the survey and proposes a few dates. Choose the one that suits you.`, "See the dates"],
+      it: ["Scegli la data con la stilista", "Qualche proposta ti aspetta nell'account.", "Scegli", "la tua data.", `${h}la stilista ha letto il questionario e propone alcune date. Scegli quella che ti va bene.`, "Guarda le date"],
+    },
+    set: {
+      pl: ["Spotkanie ze stylistką umówione", x?.when ?? "", "Do", "zobaczenia.", `${h}widzimy się: ${when}.${place} Termin i miejsce znajdziesz też na swoim koncie, tam możesz go zmienić.`, "Otwórz zamówienie"],
+      en: ["Your meeting with the stylist is arranged", x?.when ?? "", "See", "you soon.", `${h}we meet on ${when}.${place} You find date and place in your account too, and you can change it there.`, "Open the order"],
+      it: ["L'incontro con la stilista è fissato", x?.when ?? "", "A", "presto.", `${h}ci vediamo: ${when}.${place} Trovi data e luogo anche nel tuo account, e lì puoi cambiarla.`, "Apri l'ordine"],
+    },
+    ready: {
+      pl: ["Twój lookbook jest gotowy", "Co zostaje, co zmienić, czego szukać.", "Twój lookbook", "jest gotowy.", `${h}stylistka skończyła pracę nad Twoją szafą. W lookbooku są gotowe zestawy, opinie przy zdjęciach i lista rzeczy, których warto szukać.`, "Otwórz lookbook"],
+      en: ["Your lookbook is ready", "What stays, what changes, what to look for.", "Your lookbook", "is ready.", `${h}the stylist has finished working on your wardrobe. The lookbook holds ready outfits, a word beside each photograph and the list of what is worth looking for.`, "Open the lookbook"],
+      it: ["Il tuo lookbook è pronto", "Che cosa resta, che cosa cambia, che cosa cercare.", "Il tuo lookbook", "è pronto.", `${h}la stilista ha finito di lavorare sul tuo armadio. Nel lookbook ci sono i look già pronti, un parere accanto a ogni foto e la lista di ciò che vale la pena cercare.`, "Apri il lookbook"],
+    },
+  };
+  const c = T[state]![l];
+  return { subject: c[0], pre: c[1], kicker: `${what} · ${nr}`, title: c[2], italic: c[3], text: c[4], button: c[5], small: { pl: "Pytania? Odpowiedz na tę wiadomość.", en: "Questions? Reply to this e-mail.", it: "Domande? Rispondi a questa email." }[l] };
+}
+
 function hl(v: MailVars, l: Locale): Copy {
   const n = v.letter, plain = (n?.text ?? "").trim(), unsub = esc(v.unsub || `${SITE}/${l}/account/settings`);
   return {
@@ -384,7 +430,7 @@ function defaultHref(kind: Kind, l: Locale, site: string): string {
   const m: Partial<Record<Kind, string>> = {
     welcome: "/calculator", newsletter_welcome: "/shop", order_delivered: "/shop", order_cancelled: "/shop",
     order_reserved: "/account/orders", order_paid: "/account/orders", order_shipped: "/account/orders",
-    reading_received: "/account/readings", reading_ready: "/account/readings", app_order_paid: "/hovapp/me", venus_match: "/shop", similar_arrived: "/shop", monday_letter: "/astrology/one-line", withdrawal_received: "/account/orders", password_changed: "/account", security_notice: "/account",
+    reading_received: "/account/readings", reading_ready: "/account/readings", style: "/account/style-consult", app_order_paid: "/hovapp/me", venus_match: "/shop", similar_arrived: "/shop", monday_letter: "/astrology/one-line", withdrawal_received: "/account/orders", password_changed: "/account", security_notice: "/account",
   };
   return `${site}/${l}${m[kind] ?? "/account"}`;
 }
@@ -658,6 +704,7 @@ export const KIND_NAMES: Record<Kind, Record<Locale, string>> = {
   order_cancelled: { pl: "Anulowane", en: "Cancelled", it: "Annullato" },
   reading_received: { pl: "Czytanie zamówione", en: "Reading ordered", it: "Lettura ordinata" },
   reading_ready: { pl: "Czytanie gotowe", en: "Reading ready", it: "Lettura pronta" },
+  style: { pl: "Stylistka: płatność, terminy, spotkanie, lookbook", en: "Stylist: payment, dates, meeting, lookbook", it: "Stilista: pagamento, date, incontro, lookbook" },
   venus_match: { pl: "Venus match: nowa rzecz dla twojej Wenus", en: "Venus match: a new piece for your Venus", it: "Venus match: un nuovo capo per la tua Venere" },
   bag_reminder: { pl: "Torba, która czeka (za zgodą)", en: "The bag that waits (with consent)", it: "La borsa che aspetta (con consenso)" },
   similar_confirm: { pl: "Podobna rzecz: potwierdzenie adresu", en: "A similar piece: confirm the address", it: "Un capo simile: conferma dell'indirizzo" },

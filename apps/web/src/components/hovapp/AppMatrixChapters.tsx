@@ -1,4 +1,7 @@
 "use client";
+import { useSiteUi } from "@/components/ui/SiteUi";
+import { LookOf } from "@/components/arcstyle/LookOf";
+import { PersonSpeech } from "@/components/arcstyle/PersonSpeech";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -53,6 +56,7 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
   const [shown, setShown] = useState("");
   const [open, setOpen] = useState<string | null>("self");
   const [all, setAll] = useState(false);
+  const open22 = all || (useSiteUi().features as Record<string, boolean>).matrixPoints !== false;
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [sel, setSel] = useState<MatrixPointKey>("core");
@@ -69,7 +73,7 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
   useEffect(() => { if (!sheet) return; const w = sheetWho(); if (w) { setDate(w.date); setShown(w.date); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const who = useMemo(() => ({ date: shown, name: "" }), [shown]);
   const m = useMemo(() => (shown ? destinyMatrix(shown) : null), [shown]), pro = useMemo(() => (shown ? matrixPro(shown) : null), [shown]), [lit, setLit] = useState<ProKey[]>([]), at = (Object.keys(BASIC) as ProKey[]).find((k) => BASIC[k] === sel);
-  const locked = useMemo(() => new Set<MatrixPointKey>(all ? [] : CHAPTERS.filter((c) => !c.free).flatMap((c) => c.points)), [all]);
+  const locked = useMemo(() => new Set<MatrixPointKey>(open22 ? [] : CHAPTERS.filter((c) => !c.free).flatMap((c) => c.points)), [open22]);
   const pay = async () => {
     setBusy(true);
     setMsg("");
@@ -118,15 +122,17 @@ export function AppMatrixChapters({ cost, sheet }: { cost: number; sheet?: Sheet
           <div key={shown} className="animate-[hov-app-in_.6s_backwards] rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgb(var(--app-tint)/.35),rgb(var(--app-deep)/.65))] p-5">
             <div className="flex items-center justify-between">
               <p className="text-[11px] tracking-[0.24em] text-[color:var(--app-gold)] uppercase">{t("mapKicker")}</p>
-              <p className="text-[11px] tracking-[0.13em] text-[color:var(--app-ink)]/55 uppercase">{t("openCount", { n: all ? CHAPTERS.length : CHAPTERS.filter((c) => c.free).length, total: CHAPTERS.length })}</p>
+              <p className="text-[11px] tracking-[0.13em] text-[color:var(--app-ink)]/55 uppercase">{t("openCount", { n: open22 ? CHAPTERS.length : CHAPTERS.filter((c) => c.free).length, total: CHAPTERS.length })}</p>
             </div>
             <div className="-mx-3 mt-3 text-[color:var(--app-ink)]"><MatrixMap date={shown} m={m} selected={sel} onSelect={jump} locked={new Set(DIAGRAM.filter((k) => locked.has(k)))} lit={lit} />{at && !locked.has(sel) && <div className="px-3"><WhereFrom m={pro!} k={at} date={shown} app onLight={setLit} className="mt-3" /></div>}</div>
-            <p className="mt-1 text-center text-[11px] text-[color:var(--app-ink)]/50">{t("mapHint")}</p>
+            <p className="mt-1 text-center text-[15px] text-[color:var(--app-ink)]/65">{t("mapHint")}</p>
           </div>
+          {!locked.has(sel) && <LookOf n={m[sel]} point={sel} app className="pt-8" />}
+          <PersonSpeech date={shown} app className="pt-10" />
 
           <ol className="space-y-3">
             {CHAPTERS.map((c, i) => {
-              const isOpen = open === c.key, isLocked = !c.free && !all;
+              const isOpen = open === c.key, isLocked = !c.free && !open22;
               const nums = c.year ? [yearArcanum(shown, year), yearArcanum(shown, year + 1)] : c.points.map((k) => m[k]);
               return (
                 <li key={c.key} id={`mx-${c.key}`} className={cn("scroll-mt-36 overflow-hidden rounded-3xl border transition-colors duration-300", isOpen ? "border-[color:var(--app-gold)]/50 bg-white/[0.05]" : "border-white/10 bg-white/[0.03]")} style={{ animation: `hov-app-in .6s ${i * 50}ms backwards` }}>

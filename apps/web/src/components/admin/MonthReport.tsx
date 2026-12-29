@@ -1,5 +1,7 @@
 "use client";
 // Admin › Statistics: the report of the month as a PDF (idea E30). The rows are read with the rights of who is signed in; the text is made by lib/month-report.ts.
+import type { StyleKind } from "@/lib/arc-cfg";
+import { STYLE_NAMES } from "./style-names";
 import { useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 import { Markdown } from "@/lib/markdown";
@@ -28,13 +30,14 @@ export function MonthReport({ eur, usd, subs, reports, readings }: { eur: number
     try {
       const db = supabaseBrowser(), [from, to] = monthRange(month), prev = new Date(from.getFullYear(), from.getMonth() - 1, 1), A = from.toISOString(), B = to.toISOString(), P = prev.toISOString(), day = (d: Date) => d.toLocaleDateString("sv-SE"), done = ["paid", "shipped", "delivered", "refunded"], last = new Date(+to - 1);
       const stats = async () => { const out: MonthData["stats"] = []; for (let i = 0; i < 40000; i += 1000) { const { data, error } = await db.from("site_stats").select("day, kind, key, n").gte("day", day(from)).lte("day", day(last)).order("day").order("kind").order("key").range(i, i + 999); if (error) throw new Error(error.message); out.push(...((data ?? []) as MonthData["stats"])); if ((data?.length ?? 0) < 1000) break; } return out; };
-      const [st, o, r, g, a, bk, was, src, pcs, us, deep, ai, wait, fail] = await Promise.all([
+      const [st, o, r, g, a, bk, sy, was, src, pcs, us, deep, ai, wait, fail] = await Promise.all([
         stats(),
         db.from("orders").select("status, currency, total, fx_rate, created_at, is_test, order_items(title, price, product_id)").in("status", done).gte("created_at", P).lt("created_at", B).limit(5000),
         db.from("readings").select("kind, status, currency, price, fx_rate, created_at, is_test").in("status", done).gte("created_at", P).lt("created_at", B).limit(5000),
         db.from("gen_orders").select("product, status, currency, price, paid_at, is_test").in("method", ["transfer", "blik"]).not("paid_at", "is", null).gte("paid_at", P).lt("paid_at", B).limit(5000),
         db.from("app_orders").select("kind, credits, currency, amount, amount_pln, fx_rate, paid_at, is_test").eq("status", "paid").gte("paid_at", P).lt("paid_at", B).limit(5000),
         db.from("book_orders" as never).select("kind, status, currency, price, paid_at, is_test").in("status", ["paid", "refunded"]).not("paid_at", "is", null).gte("paid_at", P).lt("paid_at", B).limit(5000),
+        db.from("style_orders" as never).select("kind, status, currency, price, paid_at, is_test").in("status", ["paid", "refunded"]).not("paid_at", "is", null).gte("paid_at", P).lt("paid_at", B).limit(5000),
         db.from("site_stats").select("n").eq("kind", "visit").gte("day", day(prev)).lt("day", day(from)).limit(1000),
         db.from("piece_sources" as never).select("product_id, cost, currency").limit(5000), db.from("products").select("slug, title, status, created_at").limit(3000),
         db.from("profiles").select("id", { count: "exact", head: true }).gte("created_at", A).lt("created_at", B), db.from("app_deep_readings").select("id", { count: "exact", head: true }).gte("created_at", A).lt("created_at", B),
@@ -56,6 +59,7 @@ export function MonthReport({ eur, usd, subs, reports, readings }: { eur: number
       for (const x of (a!.data ?? []) as { kind: string; credits: number; currency: string | null; amount: number | null; amount_pln: number | null; fx_rate: unknown; paid_at: string; is_test: boolean }[]) if (!x.is_test || test) rows.push({ at: x.paid_at, kind: "app", name: x.kind === "credits" ? `${x.credits} Venus Point` : "Premium", pln: Number(x.amount_pln) || Number(x.amount) * rate({ currency: x.currency ?? "PLN", fx_rate: x.fx_rate }), refunded: false });
       // «My book»: counted with the reports; without its table the report still comes out.
       for (const x of (bk!.data ?? []) as { kind: string; status: string; currency: string; price: number; paid_at: string; is_test: boolean }[]) if (!x.is_test || test) rows.push({ at: x.paid_at, kind: "report", name: T[x.kind === "gift" ? "bookGift" : "book"][L], pln: Number(x.price) * rate(x), refunded: x.status === "refunded" });
+      for (const x of (sy!.data ?? []) as { kind: StyleKind; status: string; currency: string; price: number; paid_at: string; is_test: boolean }[]) if (!x.is_test || test) rows.push({ at: x.paid_at, kind: "report", name: STYLE_NAMES[x.kind][L], pln: Number(x.price) * rate(x), refunded: x.status === "refunded" });
       const inside = (x: Row) => Date.parse(x.at) >= +from;
       const made = monthReport({
         month, test, sales: rows.filter(inside), before: { sales: rows.filter((x) => !inside(x)), visits: ((was!.data ?? []) as { n: number }[]).reduce((s, x) => s + x.n, 0) }, stats: st,

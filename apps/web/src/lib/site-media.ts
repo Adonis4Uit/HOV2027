@@ -10,6 +10,7 @@ import { createPublicClient } from "./supabase/public";
 import { SITE_URL } from "./site-url";
 import { homeUrls } from "./home-url";
 import { TILE_PIC_KEYS } from "./tile-pics";
+import { ARC_PARTS, arcPic, arcSlot } from "./arc-cfg";
 import { MODERN_PATHS, normalizeMediaDefaults, pathOf, SERVER_ONLY, setOf, SET_PATHS } from "./media-defaults";
 
 export type Img = StaticImageData | string;
@@ -88,6 +89,7 @@ export const MEDIA_SLOTS: { group: string; key: string; label: string; original:
   ...DECOR_KEYS.map((k) => ({ group: "decor", key: `decor.${k}`, label: k, original: decorSrc(k) })),
   ...APP_KEYS.map((k) => ({ group: "app", key: `app.${k}`, label: k, original: gen("app", k) })),
   ...OPEN_KEYS.map((k) => ({ group: "openings", key: `open.${k}`, label: `open-${k}`, original: `${GEN}/openings/${k}.jpg` as unknown as Img })),
+  ...Array.from({ length: 22 }, (_, i) => ARC_PARTS.map((x) => ({ group: "arcana", key: arcSlot(i + 1, x), label: `arc-${i + 1}-${x}`, original: arcPic(i + 1, x) as unknown as Img }))).flat(),
   ...TILE_PIC_KEYS.map((k) => ({ group: "tiles", key: `tile.${k}`, label: `tile-${k}`, original: `${GEN}/tiles/${k}.jpg` as unknown as Img })),
   ...DESK_KEYS.map((k) => ({ group: "desks", key: `desk.${k}`, label: `desk-${k}`, original: `${GEN}/desk/${k}.jpg` as unknown as Img })),
   ...LAB_KEYS.map((k) => ({ group: "lab", key: `lab.${k}`, label: k, original: gen("lab", k) })),
