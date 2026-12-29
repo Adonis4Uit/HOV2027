@@ -115,3 +115,5 @@ with keys `tarot_rooms` and `reading_rooms`.
 ## Next chapters
 
 To be chosen together.
+
+- **29/12/2026 (N102):** gestures after a reading, five families by the suit that speaks most (`lib/live-keep.ts`); story of a camel coat, from the fibre to the care (`lib/piece-month.ts`).

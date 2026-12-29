@@ -81,9 +81,9 @@ async function help(uid: string, b: Record<string, unknown>) {
 
 /** N94: one line of the live table in another language. The line is read from the table itself, with the key of who sits there; the translation is kept beside it, so it is made once. */
 async function tableLine(uid: string, b: Record<string, unknown>) {
-  const id = String(b.table ?? ""), key = String(b.key ?? ""), line = Number(b.line), to = ["pl", "en", "it"].includes(String(b.lang)) ? String(b.lang) : "";
+  const id = String(b.table ?? ""), key = String(b.key ?? ""), /** H3: words said aloud at the table, translated as they come and never kept. */ said = typeof b.text === "string" ? b.text.trim().slice(0, 400) : "", line = said ? 0 : Number(b.line), to = ["pl", "en", "it"].includes(String(b.lang)) ? String(b.lang) : "";
   if (![id, key].every((x) => /^[0-9a-f-]{36}$/.test(x)) || !Number.isInteger(line) || !to) return json({ ok: false, error: "id" }, 400);
-  const { data: v } = await db.rpc("live_get", { p_id: id, p_key: key }), l = (v as { lines?: { id: number; body: string; tr?: Record<string, string> | null }[] } | null)?.lines?.find((x) => x.id === line);
+  const { data: v } = await db.rpc("live_get", { p_id: id, p_key: key }), l = said && v ? { id: 0, body: said, tr: null as Record<string, string> | null } : (v as { lines?: { id: number; body: string; tr?: Record<string, string> | null }[] } | null)?.lines?.find((x) => x.id === line);
   if (!l) return json({ ok: false, error: "id" });
   if (l.tr?.[to]) return json({ ok: true, text: l.tr[to] });
   const day = new Date(); day.setUTCHours(0, 0, 0, 0);
@@ -106,7 +106,7 @@ async function tableLine(uid: string, b: Record<string, unknown>) {
       const text = r.text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
       // Something much shorter or longer than the line is not its translation.
       if (r.cut || !text || (l.body.length > 40 && (text.length < l.body.length * 0.4 || text.length > l.body.length * 2.6 + 80))) throw new Error("not a translation");
-      await Promise.all([db.rpc("live_line_tr", { p_line: line, p_lang: to, p_text: text }), db.from("vision_calls").insert({ ...log, ms: Date.now() - t0, ok: true, tokens_in: r.tin, tokens_out: r.tout, real_model: r.real })]).then(() => {}, () => {});
+      await Promise.all([said ? null : db.rpc("live_line_tr", { p_line: line, p_lang: to, p_text: text }), db.from("vision_calls").insert({ ...log, ms: Date.now() - t0, ok: true, tokens_in: r.tin, tokens_out: r.tout, real_model: r.real })]).then(() => {}, () => {});
       return json({ ok: true, text });
     } catch (e) { await db.from("vision_calls").insert({ ...log, ms: Date.now() - t0, ok: false, error: String((e as Error).message ?? e).slice(0, 160) }).then(() => {}, () => {}); }
   }

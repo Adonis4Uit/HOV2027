@@ -1,5 +1,6 @@
 import { PauseNote } from "@/components/mine/MondayAndPause";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SearchMineTop } from "@/components/account/SearchMineTop";
 import { AccountNav } from "@/components/account/AccountNav";
 import { AccountHeader } from "@/components/account/AccountHeader";
 import { redirect } from "@/i18n/navigation";
@@ -72,7 +73,7 @@ export default async function AccountLayout({ children, params }: { children: Re
         <aside className="hov-noscrollbar min-w-0 lg:sticky lg:top-[calc(var(--hov-header-h)+1.25rem)] lg:max-h-[calc(100dvh-var(--hov-header-h)-2.5rem)] lg:self-start lg:overflow-y-auto lg:rounded-2xl">
           <AccountNav hide={hide} />
         </aside>
-        <div className="min-w-0 pb-10">{children}</div>
+        <div className="min-w-0 pb-10"><SearchMineTop />{children}</div>
       </div>
     </section>
   );

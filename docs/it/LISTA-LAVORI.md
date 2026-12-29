@@ -7,13 +7,13 @@
 
 ## N102 · 29/12/2026, 10:41 · Le 47 idee H approvate («bello fatto bene, fai tutto»)
 > H8 creata ma spenta. H35 accesa con un esempio sui capi che ci sono. H9 e H10 con una vera biblioteca dei tarocchi. Non nominate (❔, non cominciare): H7, H13, H17, H18, H23, H24, H26, H27, H34, H37, H40, H47, H52.
-- [ ] H1 · ⭐ Prova audio e video prima di sedersi: volume, microfono, telecamera e connessione, con tre spunte verdi
-- [ ] H2 · ⭐ Riassunto dopo la lettura: una pagina con carte, tre frasi chiave e un gesto da fare, pronta quando il tavolo si chiude
-- [ ] H3 · Sottotitoli dal vivo: chi legge parla e la cliente legge le parole, anche nella sua lingua
-- [ ] H4 · Sposta l'appuntamento: la cliente sceglie da sola un altro orario, fino a un limite deciso da Adonis
-- [ ] H5 · Lista d'attesa: se si libera un posto, avvisa chi lo voleva
-- [ ] H6 · Pacchetto di tre letture a prezzo unico, da usare entro sei mesi
-- [ ] H8 · ⭐ La lettura scritta a mano: stampata su carta bella, con busta e sigillo, spedita
+- [x] H1 · ⭐ Prova audio e video prima di sedersi: volume, microfono, telecamera e connessione, con tre spunte verdi
+- [x] H2 · ⭐ Riassunto dopo la lettura: una pagina con carte, tre frasi chiave e un gesto da fare, pronta quando il tavolo si chiude
+- [x] H3 · Sottotitoli dal vivo: chi legge parla e la cliente legge le parole, anche nella sua lingua
+- [x] H4 · Sposta l'appuntamento: la cliente sceglie da sola un altro orario, fino a un limite deciso da Adonis
+- [x] H5 · Lista d'attesa: se si libera un posto, avvisa chi lo voleva
+- [x] H6 · Pacchetto di tre letture a prezzo unico, da usare entro sei mesi
+- [x] H8 · ⭐ La lettura scritta a mano: stampata su carta bella, con busta e sigillo, spedita
 - [x] H9 · ⭐ La pagina delle coppie di carte: che cosa dicono due carte vicine, tutte le combinazioni dei Maggiori
 - [x] H10 · Una carta in tre lingue e in tre epoche (Settecento, Novecento, oggi)
 - [ ] H11 · La stesa della settimana, uguale per tutte, da commentare nel Salotto
@@ -32,17 +32,17 @@
 - [x] H31 · Vestirsi per qualcuno che ami: la sua Venere e la tua, senza copiarsi
 - [x] H32 · La stanza della tua Venere: colori, luci e tessuti per la camera da letto
 - [x] H33 · Dieci occasioni difficili (primo giorno di lavoro, cerimonia, addio), spiegate per segno
-- [ ] H35 · ⭐ La storia di un capo in quattro foto: come è arrivato, com'è fatto, il dettaglio, indossato
-- [ ] H36 · ⭐ Fai una proposta: la cliente offre un prezzo; accetti, rifiuti o rispondi con il tuo
-- [ ] H38 · Le misure con un foglio A4: come misurare un capo a casa e confrontarlo con il nostro
-- [ ] H39 · Mi piace, ma in un'altra taglia: raccoglie le richieste, così sai che cosa cercare ai mercati
-- [ ] H41 · Il capo del mese raccontato: una pagina lunga e bella per un solo pezzo
-- [ ] H42 · ⭐ Ricerca dentro il mio account: letture, report, capi e note in una casella sola
-- [ ] H43 · ⭐ Il mio archivio in una cartella: letture, report e certificati scaricati tutti insieme
-- [ ] H44 · Senza connessione: carta del giorno, ultime letture e passaporto anche in aereo
-- [ ] H45 · Scrivi parlando: diario e note a voce, trasformati in testo
-- [ ] H46 · La settimana in una striscia: sette giorni con Luna, numero e carta
-- [ ] H48 · Grandezza del testo pagina per pagina, ricordata per ogni dispositivo
+- [x] H35 · ⭐ La storia di un capo in quattro foto: come è arrivato, com'è fatto, il dettaglio, indossato
+- [x] H36 · ⭐ Fai una proposta: la cliente offre un prezzo; accetti, rifiuti o rispondi con il tuo
+- [x] H38 · Le misure con un foglio A4: come misurare un capo a casa e confrontarlo con il nostro
+- [x] H39 · Mi piace, ma in un'altra taglia: raccoglie le richieste, così sai che cosa cercare ai mercati
+- [x] H41 · Il capo del mese raccontato: una pagina lunga e bella per un solo pezzo
+- [x] H42 · ⭐ Ricerca dentro il mio account: letture, report, capi e note in una casella sola
+- [x] H43 · ⭐ Il mio archivio in una cartella: letture, report e certificati scaricati tutti insieme
+- [x] H44 · Senza connessione: carta del giorno, ultime letture e passaporto anche in aereo
+- [x] H45 · Scrivi parlando: diario e note a voce, trasformati in testo
+- [x] H46 · La settimana in una striscia: sette giorni con Luna, numero e carta
+- [x] H48 · Grandezza del testo pagina per pagina, ricordata per ogni dispositivo
 - [ ] H49 · ⭐ Pagine salvate dalle altre: articoli e capi più salvati della settimana
 - [ ] H50 · Il club del libro di Venere: un libro al mese, tre domande e una discussione
 - [ ] H51 · Chiedi alla redazione: una domanda di stile alla settimana diventa un articolo

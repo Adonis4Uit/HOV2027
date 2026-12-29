@@ -7323,6 +7323,14 @@
         "hardDays": {
           "t": "Difficult occasions",
           "s": "Ten days when nobody knows what to wear."
+        },
+        "pieceMonth": {
+          "t": "The piece of the month",
+          "s": "One piece told from the fibre to the evening."
+        },
+        "pocket": {
+          "t": "In your pocket",
+          "s": "The card of the day, your last texts and your passport, also without internet."
         }
       }
     },
@@ -10482,6 +10490,10 @@
       "hardDays": {
         "n": "Difficult occasions",
         "d": "Ten days when nobody knows what to wear."
+      },
+      "pieceMonth": {
+        "n": "The piece of the month",
+        "d": "One piece told from the fibre to the evening."
       }
     },
     "next": "Go on from here",
@@ -28954,5 +28966,332 @@
     "not": "What not to wear",
     "shop": "Pieces for your Venus",
     "closet": "Look in your wardrobe"
+  },
+  "LiveKeep": {
+    "title": "What to take with you",
+    "gesture": "One gesture",
+    "do": "I will do it",
+    "done": "Done",
+    "share": "Send it to yourself",
+    "copied": "Copied"
+  },
+  "LiveCheck": {
+    "title": "A minute before the table",
+    "lead": "Check the sound, the microphone, the camera and the connection. Nothing is recorded or sent.",
+    "start": "Check",
+    "close": "Close",
+    "ear": "Sound",
+    "earT": "We will play three notes.",
+    "earAsk": "Can you hear them?",
+    "earOk": "You hear well.",
+    "earBad": "Turn the volume up, switch off silent mode and check that the headphones are connected to this device.",
+    "yes": "Yes",
+    "no": "No",
+    "play": "Play",
+    "again": "Again",
+    "mic": "Microphone",
+    "micT": "The browser will ask for your permission.",
+    "micGo": "Turn the microphone on",
+    "micSay": "Say a few words: the bar should move.",
+    "micOk": "We can hear you.",
+    "denied": "The browser did not give access. Touch the padlock beside the address and allow the microphone or the camera.",
+    "cam": "Camera",
+    "camT": "You don't need it. At the table you turn it on only if you want.",
+    "camGo": "Show the picture",
+    "camOk": "This is how the other person sees you. It works best with the lamp in front of you, not behind.",
+    "net": "Connection",
+    "netT": "Checking…",
+    "netOk": "Good: an answer after {n} ms.",
+    "netBad": "The connection is weak. Move closer to the router or stop other films and downloads.",
+    "note": "Three green marks are enough: sound, microphone and connection.",
+    "ready": "Everything is ready. See you at the table."
+  },
+  "LiveSubs": {
+    "start": "Live subtitles",
+    "stop": "Stop the subtitles",
+    "speak": "The language you speak",
+    "hint": "You speak and {n} reads your words. The browser's own service turns the voice into text.",
+    "listening": "Listening…",
+    "bad": "The browser cannot turn the voice into text. Check the permission for the microphone.",
+    "show": "Show the subtitles",
+    "hide": "Hide the subtitles",
+    "mine": "In my language"
+  },
+  "LiveDates": {
+    "move": "Move it",
+    "moved": "Moved",
+    "moveT": "Another day, another hour",
+    "moveX": "You can move it {n, plural, one {once more} other {# more times}}, up to {h} hours before.",
+    "moveGo": "Move the meeting",
+    "tooLate": "There are less than {h} hours left: the meeting can no longer be moved from here. Write to us and we will find a way.",
+    "tooMany": "This meeting has already been moved {n, plural, one {once} other {# times}}. Write to us and we will find a way.",
+    "when": "That hour has just gone. Choose another one.",
+    "state": "This meeting can no longer be changed.",
+    "bad": "It did not work. Try again.",
+    "none": "There are no free hours now.",
+    "wait": "One moment…",
+    "keep": "Leave it as it is",
+    "day": "Day",
+    "hour": "Hour (Warsaw)",
+    "listT": "No hour suits you?",
+    "listX": "Leave us the days and the time. When a place frees up, you will get a notice.",
+    "listOpen": "Tell me",
+    "listGo": "Put me on the list",
+    "onList": "We will tell you",
+    "onListX": "We are looking for a place: {d}, {p}.",
+    "anyDay": "any day",
+    "days": "Which days",
+    "daysX": "None chosen: every day is fine.",
+    "time": "Time of day",
+    "part": {
+      "any": "at any time",
+      "morning": "in the morning",
+      "afternoon": "in the afternoon",
+      "evening": "in the evening"
+    },
+    "who": "With whom",
+    "anyone": "Anybody",
+    "back": "Back",
+    "change": "Change",
+    "off": "Take me off the list",
+    "pack": {
+      "title": "{n, plural, one {# reading} other {# readings}} at one price",
+      "lead": "You pay once and sit at the table when you like, within {m, plural, one {# month} other {# months}}.",
+      "save": "{x} less than one by one",
+      "open": "Buy them together",
+      "pay": "Pay by bank transfer",
+      "points": "{n, plural, one {# Venus point} other {# Venus points}}",
+      "later": "Not now",
+      "consent": "I agree that the readings may start before 14 days have passed. Readings already used are not refunded; for the unused ones we give the money back within 14 days of the purchase.",
+      "have": "{n, plural, one {You have # reading left} other {You have # readings left}}",
+      "haveX": "The next table takes one of them and you pay nothing. Valid until {d}.",
+      "waitT": "We are waiting for the transfer",
+      "waitX": "When the money arrives you get a notice and the readings are ready.",
+      "drop": "I changed my mind",
+      "e": {
+        "consent": "Tick the consent first.",
+        "credits": "You don't have enough Venus points.",
+        "already": "You already have readings to use.",
+        "bad": "It did not work. Try again."
+      }
+    }
+  },
+  "HandLetter": {
+    "title": "This reading, written by hand",
+    "lead": "We copy it in ink on fine paper and send it in an envelope closed with a seal.",
+    "open": "Ask for the letter",
+    "go": "Order and pay",
+    "going": "One moment…",
+    "later": "Not now",
+    "f": {
+      "name": "First and last name",
+      "street": "Street and number",
+      "zip": "Postcode",
+      "city": "City",
+      "country": "Country"
+    },
+    "note": "A few words for whoever writes (if you like)",
+    "notePh": "For example: it is a gift, please dedicate it to Anna.",
+    "consent": "I know the letter is made to order, only for me: once the writing begins it cannot be returned.",
+    "track": "Tracking number: {x}",
+    "st": {
+      "pending": "We are waiting for the transfer",
+      "paid": "The paper is ready",
+      "writing": "Your letter is being written",
+      "sent": "Your letter is on its way"
+    },
+    "stx": {
+      "pending": "We start writing when the money arrives.",
+      "paid": "The writing begins in the next few days.",
+      "writing": "Then the ink has to dry and the seal to harden.",
+      "sent": "Look in your letterbox for an envelope with a seal."
+    },
+    "e": {
+      "consent": "Tick the consent first.",
+      "address": "Fill in the name, the street and the city.",
+      "already": "This letter has already been asked for.",
+      "bad": "It did not work. Try again."
+    }
+  },
+  "PieceTale": {
+    "title": "A story in four photos",
+    "lead": "From the box it arrived in to the day somebody put it on.",
+    "k": {
+      "arrived": "How it arrived",
+      "made": "How it is made",
+      "detail": "The detail",
+      "worn": "Worn"
+    }
+  },
+  "PieceMonth": {
+    "of": "The piece of the month, {m}",
+    "read": "Read the story",
+    "see": "See the piece",
+    "seeSold": "See what it was like",
+    "sold": "It has already found its person",
+    "past": "Past months"
+  },
+  "SheetMeasure": {
+    "open": "Measure from a photo, with a sheet of A4",
+    "title": "Measure from a photo",
+    "bad": "This photo cannot be opened. Try another one.",
+    "corners": "Move the four points onto the corners of the sheet. Under your finger you see it larger.",
+    "choose": "Touch the measure you want to take.",
+    "points": "{k}: move the two points to the edges of the garment.",
+    "alt": "Your photo of the garment with the sheet",
+    "point": "Point {n}, move it with the arrow keys",
+    "next": "The sheet is right",
+    "land": "The sheet lies sideways",
+    "port": "The sheet stands upright",
+    "use": "Use these measures",
+    "back": "Correct the sheet",
+    "other": "Another photo",
+    "close": "I will type them in",
+    "note": "The photo stays on your device. Lying flat, the error is usually about a centimetre.",
+    "how": [
+      "Lay the garment flat, fastened, on the floor or on a bed.",
+      "Put a plain sheet of A4 on it, all of it in view.",
+      "Take the photo from above, with the whole garment inside."
+    ]
+  },
+  "PieceOffer": {
+    "title": "Propose your price",
+    "signIn": "To propose a price you need an account: the answer arrives there.",
+    "login": "Sign in",
+    "lead": "Every piece is the only one, but we are glad to listen. If we agree, the price is yours for {d, plural, one {one day} other {# days}}.",
+    "mine": "Your price",
+    "note": "Two words from you (you can skip it)",
+    "send": "Send the offer",
+    "going": "Sending…",
+    "st": {
+      "open": "waiting for our answer",
+      "counter": "we have a price for you",
+      "yes": "agreed"
+    },
+    "open": "Your offer: {p}",
+    "wait": "We answer in person. You will see it in your notices too.",
+    "counter": "We can come down to {p}",
+    "until": "This price waits until {d}.",
+    "take": "I agree",
+    "yes": "Agreed: {p}",
+    "yesX": "Enter this code in your bag. The piece waits for you until {d}.",
+    "no": "Not this time",
+    "dead": "This price has expired",
+    "again": "Propose again",
+    "drop": "Withdraw the offer",
+    "copy": "Copy",
+    "copied": "Copied",
+    "e": {
+      "low": "That is too low. Move the slider a little higher.",
+      "high": "That is not below the price.",
+      "already": "You already have an offer for this piece.",
+      "times": "Those were all the tries for this piece.",
+      "gone": "This piece is no longer free.",
+      "late": "This price has expired.",
+      "blocked": "This account cannot send offers.",
+      "bad": "It did not work. Try again."
+    }
+  },
+  "SizeWish": {
+    "open": "I like it, but in another size",
+    "signIn": "Sign in and we will keep your size and let you know.",
+    "login": "Sign in",
+    "lead": "There is only one of it, so we cannot order another size. We will take yours on the list, though, when we go to the markets.",
+    "size": "Your size",
+    "note": "Anything else?",
+    "notePh": "For example: darker is fine too",
+    "go": "Put it on the list",
+    "going": "Saving…",
+    "kept": "We are looking for size {s} for you.",
+    "change": "Change",
+    "drop": "Remove",
+    "bad": "It could not be saved. Try again."
+  },
+  "SearchMine": {
+    "label": "Search your account",
+    "ph": "A word, a card, a fabric…",
+    "clear": "Clear",
+    "reading": "Looking through your things…",
+    "none": "Nothing like that here. Try a shorter word.",
+    "n": "{n, plural, one {# result} other {# results}}",
+    "k": {
+      "bought": "Your piece",
+      "wish": "In your wishlist",
+      "closet": "In your wardrobe",
+      "order": "Order",
+      "reading": "Reading",
+      "report": "Report"
+    }
+  },
+  "MyArchive": {
+    "title": "Everything in one folder",
+    "lead": "Reports, readings, certificates and your notes, each one a PDF. The folder is made on your device and stays only with you.",
+    "what": "What you take",
+    "look": "Gathering your documents…",
+    "empty": "Nothing here yet. Your first reading, report or note will open this folder.",
+    "p": {
+      "reports": "Reports",
+      "readings": "Readings",
+      "certs": "Certificates",
+      "notes": "My notes"
+    },
+    "go": "Download the folder",
+    "making": "Preparing {n} of {all}",
+    "stop": "Stop",
+    "done": "Done. The folder is among your downloads.",
+    "part": "The folder is ready, but {n, plural, one {one text} other {# texts}} could not be added.",
+    "bad": "It did not work. Try again.",
+    "cert": {
+      "title": "Certificate of the piece",
+      "date": "Bought",
+      "fabric": "Fabric",
+      "era": "Era",
+      "origin": "Origin",
+      "condition": "Condition",
+      "measures": "Measurements",
+      "link": "The digital certificate, always valid:"
+    }
+  },
+  "Pocket": {
+    "title": "In your pocket",
+    "lead": "The card of the day, your last texts and your passport. They open on a plane and in the underground too.",
+    "card": "Today's card",
+    "cardGo": "Open the oracle",
+    "passport": "Your passport",
+    "passportNo": "The passport is made from your date and place of birth.",
+    "passportGo": "Add them in your profile.",
+    "login": "Sign in.",
+    "pos": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "venus": "Venus",
+      "ascendant": "Ascendant"
+    },
+    "texts": "The last texts written for you",
+    "textsNo": "Your readings and reports will stay here as soon as they are written.",
+    "textsLogin": "Sign in and your last readings and reports will stay on this phone.",
+    "note": "The copy is renewed once a day, when there is internet, and goes away when you sign out."
+  },
+  "Speak": {
+    "start": "Say it aloud",
+    "stop": "Stop",
+    "listen": "Listening…",
+    "who": "Your browser turns the voice into text. We record nothing.",
+    "mic": "The browser did not allow the microphone. Turn it on in the settings of the page.",
+    "net": "Writing by voice needs the internet."
+  },
+  "WeekStrip": {
+    "title": "Your week",
+    "moon": "Moon in {sign}",
+    "theMoon": "In the sky",
+    "number": "Your number",
+    "card": "Card",
+    "needBirth": "Add your date of birth to see your number"
+  },
+  "PageText": {
+    "title": "Text size on this page",
+    "less": "Smaller text",
+    "more": "Larger text",
+    "now": "Size {n} of 4"
   }
 }

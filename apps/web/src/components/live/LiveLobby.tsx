@@ -10,6 +10,10 @@ import type { LiveCfg } from "@/lib/live-cfg";
 import type { LivePrice } from "@/lib/live-server";
 import { TablePrice } from "./TablePrice";
 import { AskTime, IcsButton } from "./AskTime";
+import { MoveTime, PackCard, WaitList } from "./LobbyPlus";
+import { SoundCheck } from "./SoundCheck";
+import { type PackPrice, useLiveExtra } from "@/lib/live-extra";
+import type { Payment } from "@/lib/settings";
 import { ROOM_BTN, ROOM_GHOST } from "@/components/tarot-room/kit";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { appSignIn } from "@/components/hovapp/Gate";
@@ -21,10 +25,11 @@ import { track } from "@/lib/track";
 
 const field = "min-h-13 w-full rounded-[16px] border border-white/25 bg-black/25 px-4 text-[17px] outline-none placeholder:text-white/50 focus:border-[#C9A46A]";
 /** The door of the live tables: with one of us, or with somebody of yours (F24). */
-export function LiveLobby({ team, reader, two, app, cfg, ask, price }: { cfg: LiveCfg; price: LivePrice; /** Switch «liveAsk»: a day and an hour can be asked for. */ ask?: boolean; team: StaffCard[]; reader: boolean; two: boolean; app?: boolean }) {
+export function LiveLobby({ team, reader, two, app, cfg, ask, price, payment }: { payment: Payment; cfg: LiveCfg; price: LivePrice; /** Switch «liveAsk»: a day and an hour can be asked for. */ ask?: boolean; team: StaffCard[]; reader: boolean; two: boolean; app?: boolean }) {
   const t = useTranslations("LiveTable"), loc = useLocale(), lang = pickLang(loc), { user, profile } = useAuth(), router = useRouter(), path = usePathname(), base = app ? "/hovapp/live" : "/tarot/live";
   const [q, setQ] = useState(""), [q2, setQ2] = useState(""), [me, setMe] = useState(""), [busy, setBusy] = useState(""), [bad, setBad] = useState(""), [rows, setRows] = useState<LiveRow[]>([]), [sure, setSure] = useState(""), room = useUiMedia("desk.room"), mayPair = useFeature("liveDuo"), [pair, setPair] = useState(false), [who, setWho] = useState(""), load = () => void liveMine().then(setRows), now = team.filter(atTable), first = (profile?.full_name ?? "").trim().split(/\s+/)[0] ?? "";
   useEffect(() => { if (user) void liveMine().then(setRows); }, [user]);
+  const { x: more, load: again } = useLiveExtra(!!user && reader), waits = useFeature("liveWaitlist"), pack = more?.pack.on ? more.pack : null;
   // From the page of whoever reads: «?with=kaja».
   useEffect(() => { const w = new URLSearchParams(location.search).get("with"), c = w ? team.find((x) => x.slug === w) : null; if (c) setWho(c.user_id); }, [team]);
   const go = async (k: "reader" | "two") => {
@@ -37,7 +42,7 @@ export function LiveLobby({ team, reader, two, app, cfg, ask, price }: { cfg: Li
     <div className="space-y-6 md:space-y-8">
       {!!open.length && <ul className="divide-y divide-current/12 border-y border-current/12">{open.map((r) => { const plan = r.status === "ask" || !!(r.at && Date.parse(r.at) > Date.now()); return (
         <li key={r.code} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4"><span className="min-w-0 flex-1 basis-60 text-[17px] leading-snug">{t(r.kind === "two" ? "two.name" : "withUs")}<span className="mt-0.5 block text-[15.5px] opacity-75">{r.pay === "pending" ? t("pay.row") + (r.at ? ` · ${when(r.at)}` : "") : r.status === "ask" ? t("ask.wait", { d: r.at ? when(r.at) : "" }) : r.at ? t("booked", { d: when(r.at) }) : when(r.created)}{r.by && ` · ${r.by}`}</span></span>
-          <span className="flex flex-wrap items-center gap-x-5 text-[16px]">{r.status !== "ask" && r.at && plan && <IcsButton at={r.at} code={r.code} base={base} mins={cfg.mins || 45} />}{r.kind === "reader" && plan && <button type="button" onClick={() => void drop(r.code)} className="min-h-11 underline underline-offset-4">{t(sure === r.code ? "ask.sure" : "ask.cancel")}</button>}{r.status !== "ask" && <Link href={`${base}/${r.code}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{t(r.pay === "pending" ? "pay.go" : "resume")}</Link>}</span></li>); })}</ul>}
+          <span className="flex flex-wrap items-center gap-x-5 text-[16px]">{r.status !== "ask" && r.at && plan && <IcsButton at={r.at} code={r.code} base={base} mins={cfg.mins || 45} />}{r.kind === "reader" && plan && <button type="button" onClick={() => void drop(r.code)} className="min-h-11 underline underline-offset-4">{t(sure === r.code ? "ask.sure" : "ask.cancel")}</button>}{r.kind === "reader" && plan && r.at && r.pay !== "pending" && more && <MoveTime code={r.code} at={r.at} x={more} days={cfg.ask.days} onDone={() => { load(); void again(); }} />}{r.status !== "ask" && <Link href={`${base}/${r.code}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{t(r.pay === "pending" ? "pay.go" : "resume")}</Link>}</span></li>); })}</ul>}
       {reader && <section className="relative overflow-hidden rounded-[28px] bg-[#170b14] text-[#F3E9DD] [color-scheme:dark]"><div aria-hidden className="hov-desk-pic relative h-52 sm:h-64 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[72%]">{room && <Image src={room} alt="" fill priority sizes="(min-width: 1024px) 70vw, 100vw" className="hov-desk-zoom object-cover object-[62%_50%]" />}</div><div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(90deg,#170b14_24%,rgba(23,11,20,.62)_58%,rgba(23,11,20,.5))] lg:block" /><div className="relative -mt-10 grid gap-10 p-6 pt-0 sm:p-10 sm:pt-0 lg:mt-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:p-14">
         <div><h2 className="font-display text-[clamp(2rem,6vw,3.6rem)] leading-[1] text-balance">{t("withUs")}</h2><p className="mt-4 max-w-xl text-[17.5px] leading-relaxed text-white/85">{t("withUsT")}</p>{cfg.note[lang3] && <p className="mt-3 max-w-xl text-[16.5px] leading-relaxed text-[#E8C27A]">{cfg.note[lang3]}</p>}
           <TablePrice price={pair ? { ...price, ...price.pair } : price} className="mt-6" />
@@ -49,6 +54,8 @@ export function LiveLobby({ team, reader, two, app, cfg, ask, price }: { cfg: Li
         <div>{now.length ? <><p className="mb-3 text-[16.5px]">{t("nowAt")}</p><div className="space-y-3">{now.map((c) => <StaffPanel key={c.user_id} c={c} lang={loc} className="border-white/25 bg-[#170b14]/75 backdrop-blur-sm">{pageOf(c, app) && <Link href={pageOf(c, app)!} className="mt-3 inline-flex min-h-11 items-center text-[16px] underline underline-offset-4">{t("page")}</Link>}</StaffPanel>)}</div></> : <div className="rounded-[24px] border border-white/25 bg-[#170b14]/75 p-6 backdrop-blur-sm"><p className="font-display text-[1.45rem] leading-tight">{t("nobody")}</p><p className="mt-2 text-[16.5px] leading-relaxed text-white/85">{t("nobodyT")}</p><Link href={"/readings"} className={cn(ROOM_GHOST, "mt-5")}>{t("written")}</Link>{team.some((c) => pageOf(c, app)) && <p className="mt-6 border-t border-white/15 pt-4 text-[16px]">{t("whoReads")} {team.filter((c) => pageOf(c, app)).map((c, i) => <span key={c.user_id}>{i > 0 && ", "}<Link href={pageOf(c, app)!} className="underline underline-offset-4 hover:text-[#E8C27A]">{c.name}</Link></span>)}</p>}</div>}</div>
       </div>
         {ask && <AskTime team={team} reader={who || undefined} pair={pair} cfg={cfg} q={q} name={first} lang={lang} signed={!!user} onDone={load} />}
+        {user && more && ((ask && waits) || pack || more.mine) && <div className="relative grid gap-x-14 gap-y-12 border-t border-white/15 bg-[#170b14]/70 px-6 py-9 sm:px-10 lg:grid-cols-2 lg:px-14">{ask && waits && <WaitList mine={more.wait} team={team} uid={user.id} onDone={() => void again()} />}{(pack || more.mine) && <PackCard price={(pack ?? { on: false }) as PackPrice} mine={more.mine} payment={payment} onDone={() => void again()} />}</div>}
+        <SoundCheck />
       </section>}
       {two && <section className="grid gap-8 rounded-[28px] border border-current/15 p-6 sm:p-10 lg:grid-cols-2 lg:gap-14 lg:p-14">
         <div><h2 className="font-display text-[clamp(2rem,6vw,3.6rem)] leading-[1] text-balance">{t("two.name")}</h2><p className="mt-4 max-w-xl text-[17.5px] leading-relaxed opacity-85">{t("two.t")}</p></div>

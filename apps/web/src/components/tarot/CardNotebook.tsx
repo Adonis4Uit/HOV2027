@@ -1,5 +1,6 @@
 "use client";
 // E57 (switch «cardNotebook»): the notebook of who studies: one's own meanings beside those of House of Venus, for the 78 cards, with search, filters and a PDF to print.
+import { Speak } from "@/components/ui/Speak";
 import { CardName } from "@/components/matrix/CardName";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -39,7 +40,7 @@ export function NoteFields({ h, dark }: { h: ReturnType<typeof useNote>; dark?: 
   return (
     <div className="space-y-5">
       <label className="block"><span className={lab}>{t("words")}</span><input value={h.v.w ?? ""} maxLength={WORDS} disabled={!h.items} onChange={(e) => h.set({ w: e.target.value })} onBlur={() => void h.save()} placeholder={t("wordsPh")} className="mt-2 block min-h-12 w-full rounded-[12px] border-0 bg-[#FBF5EA] px-4 text-[17px] text-[#2A1A20] ring-1 ring-[#2A1A20]/12 outline-none placeholder:text-[#2A1A20]/45 focus-visible:ring-2 focus-visible:ring-[#A97F3F]" /></label>
-      {(["u", "r"] as const).map((k) => <label key={k} className="block"><span className={lab}>{t(k === "u" ? "up" : "rev")}</span><textarea rows={k === "u" ? 5 : 3} maxLength={MAX} disabled={!h.items} value={h.v[k] ?? ""} onChange={(e) => h.set({ [k]: e.target.value })} onBlur={() => void h.save()} placeholder={t(k === "u" ? "upPh" : "revPh")} className={FIELD} style={PAPER} /></label>)}
+      {(["u", "r"] as const).map((k) => <label key={k} className="block"><span className={lab}>{t(k === "u" ? "up" : "rev")}</span><textarea rows={k === "u" ? 5 : 3} maxLength={MAX} disabled={!h.items} value={h.v[k] ?? ""} onChange={(e) => h.set({ [k]: e.target.value })} onBlur={() => void h.save()} placeholder={t(k === "u" ? "upPh" : "revPh")} className={FIELD} style={PAPER} /><Speak value={h.v[k] ?? ""} max={MAX} onText={(v) => h.set({ [k]: v })} /></label>)}
       <p role="status" className={cn("min-h-6 text-[15px]", dark ? "text-[#2A1A20]/70" : "opacity-70")}>{h.state === "ok" ? t("kept") : h.state === "bad" ? tm("failed") : ""}</p>
     </div>
   );

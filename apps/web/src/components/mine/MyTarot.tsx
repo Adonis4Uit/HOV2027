@@ -1,5 +1,6 @@
 "use client";
 /** N91 (switch «tarotLog»): Account › My tarot readings and its HOV APP twin. Every reading made in the two reading rooms: found, opened again with its paid texts, noted, printed, thrown away. */
+import { Speak } from "@/components/ui/Speak";
 import dynamic from "next/dynamic";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -144,7 +145,7 @@ function NoteForm({ value, line, onSave, onCancel }: { value: string; line: stri
   const t = useTranslations("MyTarot"), [v, setV] = useState(value);
   return (
     <form className="mt-4" onSubmit={(e) => { e.preventDefault(); onSave(v.trim()); }}>
-      <label><span className="sr-only">{t("note")}</span><textarea autoFocus value={v} rows={4} maxLength={2000} placeholder={t("notePh")} onChange={(e) => setV(e.target.value)} className={cn("block w-full rounded-[16px] border bg-transparent px-5 py-4 text-[16.5px] leading-relaxed outline-none focus:border-[#C9A46A]", line)} /></label>
+      <label><span className="sr-only">{t("note")}</span><textarea autoFocus value={v} rows={4} maxLength={2000} placeholder={t("notePh")} onChange={(e) => setV(e.target.value)} className={cn("block w-full rounded-[16px] border bg-transparent px-5 py-4 text-[16.5px] leading-relaxed outline-none focus:border-[#C9A46A]", line)} /><Speak value={v} max={2000} onText={setV} /></label>
       <div className="mt-3 flex flex-wrap gap-3"><button type="submit" className="min-h-11 rounded-full bg-[#C9A46A] px-6 text-[15.5px] text-[#1A0A14]">{t("noteSave")}</button><button type="button" onClick={onCancel} className="min-h-11 px-2 text-[15.5px] underline decoration-[#C9A46A] underline-offset-[6px]">{t("cancel")}</button></div>
     </form>
   );

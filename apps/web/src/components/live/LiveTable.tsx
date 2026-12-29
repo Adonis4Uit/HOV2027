@@ -1,4 +1,6 @@
 "use client";
+import { CaptionBand, CaptionDesk } from "./Subtitles";
+import { useCaptions, useSubs } from "@/lib/live-subs";
 import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -113,6 +115,8 @@ function Table({ v, act, send, live, spreads, decks, leave, tools, app, cfg, moo
   const goTo = (x: { id: string; to?: "talk" | number; line?: number }) => { news.drop(x.id); if (x.to === undefined) return; if (typeof x.to === "number") { setBoard(false); moveTo(x.to); } setJump({ n: Date.now(), to: x.to, line: x.line }); if (x.line) lightLine(x.line, true); };
   const talking = live.writing && live.pen === null, eye = mine === "reader" && !two && up && !over ? live.eye : null;
   useEffect(() => { if (mine === "host" && !two && up && live.here) send({ k: "eye", p: look }); }, [look, up, live.here]); // eslint-disable-line react-hooks/exhaustive-deps
+  // H3: what is said aloud, as words.
+  const cap = useCaptions(send), { list: said, hear } = useSubs(), sub = live.subs; useEffect(() => { sub.current = hear; return () => { sub.current = null; }; }, [sub, hear]); const mum = cap.stop; useEffect(() => { if (over && cap.on) mum(); }, [over, cap.on, mum]);
   const hang = voice.stop; useEffect(() => { if (v.status === "closed") hang(); }, [v.status, hang]);
   return (
     <>
@@ -127,6 +131,7 @@ function Table({ v, act, send, live, spreads, decks, leave, tools, app, cfg, moo
       </header>
       {film && <Cam voice={voice} other={them} />}
       {!two && !recap && <p className={cn("relative z-20 shrink-0 border-y border-white/12 bg-black/25 px-4 py-2 text-center text-[15px] leading-snug text-[#F1DDB4] sm:px-6", film && "max-lg:hidden")}>{mine === "reader" ? t("seat.reader", { n: v.reader?.name || t("reader") }) : t("seat.host", { n: names.host })}{v.own && ` ${t("seat.own")}`}</p>}
+      {!two && !over && sat && (mine === "reader" ? <CaptionDesk cap={cap} name={names.host} /> : <CaptionBand v={v} list={said} />)}
       {mine === "reader" && !two && !recap && <Before v={v} />}
       {recap ? <div className="relative z-10 flex min-h-0 flex-1 flex-col bg-[#120911]/72"><Recap v={v} client={names.host} here={live.here} leave={leave} app={app} onShut={() => act("shut")} talk={<AfterTalk {...{ v, act, send }} other={other} />} notes={mine === "reader" ? <details className="group mx-auto mt-10 max-w-2xl rounded-[20px] bg-white/7 text-left"><summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 text-[17px] [&::-webkit-details-marker]:hidden">{t("recap.notes")}<Icon name="plus" className="h-5 w-5 transition-transform group-open:rotate-45" /></summary><Notes v={v} act={act} L={lang} /></details> : null} /></div>
       : <div className={cn("relative z-10 flex min-h-0 flex-1 flex-col", (words || toolsOn) && "lg:grid", mine === "reader" ? "lg:grid-cols-[minmax(0,1fr)_minmax(420px,36rem)] 2xl:grid-cols-[minmax(0,1fr)_31rem_23rem]" : explained ? "lg:grid-cols-[minmax(0,1fr)_minmax(320px,24rem)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(340px,27rem)]")}>

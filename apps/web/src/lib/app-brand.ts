@@ -87,7 +87,7 @@ export const appTabName = (set: string, key: AppTabKey) => (FULL_SETS.includes(s
 export type AppTab = { key: AppTabKey; on: boolean; label: L3; icon: string; img: string };
 
 /** Blocks of the app's first screen (Today), in order. */
-export const APP_HOME_KEYS = ["venusNow", "myVenus", "banner", "explore", "yourSky", "card", "wear", "passports", "next", "tools"] as const;
+export const APP_HOME_KEYS = ["venusNow", "myVenus", "banner", "explore", "yourSky", "week", "card", "wear", "passports", "next", "tools"] as const;
 export type AppHomeKey = (typeof APP_HOME_KEYS)[number];
 export type AppHomeBlock = { key: AppHomeKey; on: boolean };
 export const APP_HOME_LABEL: Record<AppHomeKey, L3> = {
@@ -96,6 +96,7 @@ export const APP_HOME_LABEL: Record<AppHomeKey, L3> = {
   banner: L("Baner skanerów i przymierzalni", "Scanners and fitting room band", "Banda scanner e camerino"),
   explore: L("Odkrywaj: pokoje aplikacji i wyróżnione funkcje", "Explore: the app's rooms and highlighted features", "Esplora: le stanze dell'app e le funzioni in evidenza"),
   yourSky: L("Twoje niebo dziś", "Your sky today", "Il tuo cielo oggi"),
+  week: L("Tydzień na pasku", "The week in a strip", "La settimana in una striscia"),
   card: L("Karta dnia", "Card of the day", "Carta del giorno"),
   wear: L("Co założyć", "What to wear", "Cosa indossare"),
   passports: L("Zapisane paszporty i urodziny", "Saved passports and birthdays", "Passaporti salvati e compleanni"),

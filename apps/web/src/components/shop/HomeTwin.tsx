@@ -4,6 +4,9 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { parseMeasures } from "@/lib/lab";
 import { track } from "@/lib/track";
+import dynamic from "next/dynamic";
+import { useFeature } from "@/components/ui/SiteUi";
+const SheetMeasure = dynamic(() => import("./SheetMeasure").then((m) => m.SheetMeasure), { ssr: false });
 
 // The piece beside a garment of the visitor's own wardrobe: the surest way to choose a size in second-hand clothes. Everything is measured flat; the notes stay on the device.
 const KEYS = ["shoulders", "bust", "waist", "hips", "length", "sleeve"] as const;
@@ -25,7 +28,7 @@ function outline(v: Flat, low: boolean): { d: string; w: number; h: number } {
 
 export function HomeTwin({ measurements, title, className }: { measurements: string | null | undefined; title: string; className?: string }) {
   const t = useTranslations("HomeTwin"), id = useId(), piece = useMemo(() => flatOf(measurements), [measurements]), keys = KEYS.filter((k) => piece[k]);
-  const [list, setList] = useState<Mine[]>([]), [on, setOn] = useState(""), [open, setOpen] = useState(false), [f, setF] = useState<{ name: string; v: Partial<Record<Key, string>> }>({ name: "", v: {} }), [bad, setBad] = useState(false);
+  const [list, setList] = useState<Mine[]>([]), [on, setOn] = useState(""), [open, setOpen] = useState(false), [f, setF] = useState<{ name: string; v: Partial<Record<Key, string>> }>({ name: "", v: {} }), [bad, setBad] = useState(false), sheetOn = useFeature("sheetMeasure"), tm = useTranslations("SheetMeasure"), [sheet, setSheet] = useState(false);
   useEffect(() => { const x = load(); setList(x); setOn(x.find((i) => keys.some((k) => i.v[k]))?.id ?? ""); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (keys.length < 2) return null;
   const cur = list.find((x) => x.id === on), low = !piece.shoulders && !piece.bust, keep = (x: Mine[]) => { setList(x); try { localStorage.setItem(STORE, JSON.stringify(x)); } catch { /* full */ } };
@@ -61,6 +64,7 @@ export function HomeTwin({ measurements, title, className }: { measurements: str
       {open && <form onSubmit={save} className="hov-two-in mt-6">
         <label htmlFor={`${id}n`} className="block text-[16px]">{t("name")}<input id={`${id}n`} maxLength={40} value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder={t("nameHint")} className={box} /></label>
         <p className="mt-5 text-[16px] leading-relaxed text-muted">{t("how")}</p>
+        {sheetOn && (sheet ? <SheetMeasure keys={keys} name={(k) => t(`k.${k as Key}`)} onClose={() => setSheet(false)} onDone={(v) => { setBad(false); setF((o) => ({ ...o, v: { ...o.v, ...Object.fromEntries(Object.entries(v).map(([k, n]) => [k, String(n)])) } })); setSheet(false); }} /> : <button type="button" onClick={() => setSheet(true)} className="mt-4 inline-flex min-h-12 items-center rounded-full border border-gold/70 px-5 text-left text-[16px] leading-tight transition-colors hover:bg-gold/12">{tm("open")}</button>)}
         <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-4">{keys.map((k) => <label key={k} className="block text-[16px]">{t(`k.${k}`)}<span className="relative block"><input inputMode="decimal" value={f.v[k] ?? ""} onChange={(e) => { setBad(false); setF({ ...f, v: { ...f.v, [k]: e.target.value.replace(/[^\d.,]/g, "").slice(0, 5) } }); }} aria-describedby={`${id}${k}`} className={cn(box, "pr-12")} /><span aria-hidden className="absolute top-1/2 right-4 -translate-y-1/2 text-[15px] text-muted">cm</span></span><span id={`${id}${k}`} className="mt-1.5 block text-[14px] leading-snug text-muted">{t(`h.${k}`)}</span></label>)}</div>
         {bad && <p role="alert" className="mt-4 text-[16px]">{t("bad")}</p>}
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"><button type="submit" className="inline-flex min-h-13 items-center rounded-full bg-ink px-7 text-[17px] text-bg transition-colors hover:bg-plum">{t("compare")}</button><button type="button" onClick={() => { setOpen(false); if (!on) setOn(list[0]?.id ?? ""); }} className={txt}>{t("cancel")}</button></div>

@@ -1,5 +1,6 @@
 "use client";
 // D43: «a note for you» at the end of every page worth coming back to, in the site and in the HOV APP. Seen only by who wrote it.
+import { Speak } from "@/components/ui/Speak";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -16,7 +17,7 @@ export function NoteForm({ at, title, start = "", onDone, dark }: { at: string; 
   return (
     <form onSubmit={(e) => { e.preventDefault(); void write(at, v, title).then((ok) => { if (ok && v.trim() && !start) track("note.write"); setBad(!ok); if (ok) onDone(!!v.trim()); }); }}>
       <label htmlFor={id} className="sr-only">{t("label")}</label>
-      <textarea ref={box} id={id} rows={4} maxLength={NOTE_MAX} value={v} onChange={(e) => setV(e.target.value)} placeholder={t("ph")} className={cn("w-full rounded-2xl border bg-transparent p-4 text-[17px] leading-relaxed outline-none focus:border-[#C9A46A]", dark ? "border-white/25" : "border-current/25")} />
+      <textarea ref={box} id={id} rows={4} maxLength={NOTE_MAX} value={v} onChange={(e) => setV(e.target.value)} placeholder={t("ph")} className={cn("w-full rounded-2xl border bg-transparent p-4 text-[17px] leading-relaxed outline-none focus:border-[#C9A46A]", dark ? "border-white/25" : "border-current/25")} /><Speak value={v} max={NOTE_MAX} onText={setV} />
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2"><button type="submit" className="min-h-12 rounded-full bg-[#C9A46A] px-7 text-[16.5px] text-[#1A0A14]">{t("save")}</button><button type="button" onClick={() => onDone(!!start)} className="min-h-12 text-[16.5px] underline decoration-[#C9A46A] underline-offset-[6px]">{t("cancel")}</button></div>
       {bad && <p role="alert" className="mt-3 text-[16px]">{t("bad")}</p>}
     </form>

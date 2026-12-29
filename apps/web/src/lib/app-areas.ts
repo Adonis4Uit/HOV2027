@@ -141,6 +141,8 @@ export const AREA_DEFS = [
   { key: "mercury", path: "/hovapp/mercury", label: { pl: "Twój Merkury", en: "Your Mercury", it: "Il tuo Mercurio" } },
   { key: "mars", path: "/hovapp/mars", label: { pl: "Twój Mars", en: "Your Mars", it: "Il tuo Marte" } },
   { key: "uniform", path: "/hovapp/uniform", label: { pl: "Uniform Twojej Wenus", en: "The uniform of your Venus", it: "La divisa della tua Venere" } },
+  { key: "pocket", path: "/hovapp/pocket", label: { pl: "W kieszeni", en: "In your pocket", it: "In tasca" } },
+  { key: "pieceMonth", path: "/hovapp/piece-month", label: { pl: "Rzecz miesiąca", en: "The piece of the month", it: "Il capo del mese" } },
   { key: "hardDays", path: "/hovapp/occasions", label: { pl: "Trudne okazje", en: "Difficult occasions", it: "Le occasioni difficili" } },
   { key: "venusBedroom", path: "/hovapp/bedroom", label: { pl: "Sypialnia Twojej Wenus", en: "The bedroom of your Venus", it: "La camera della tua Venere" } },
   { key: "dressFor", path: "/hovapp/dress-for", label: { pl: "Dla kogoś, kogo kochasz", en: "For someone you love", it: "Vestirsi per chi ami" } },

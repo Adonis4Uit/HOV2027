@@ -147,6 +147,7 @@ goodDates|tool|choose|numbers|numerology#dates app-oracle#dates
 coupleNumbers|tool|type|numbers|numerology#couple
 shopWindow|3d|auto drag|shop|shop
 homeTwin|tool|type|shop|piece
+sheetMeasure|tool|camera drag|shop|piece
 wishBalance|3d|tap|shop|piece
 quickLook|tool|tap|shop|shop
 buyBar|tool|tap|shop|piece
@@ -195,6 +196,8 @@ wordWhy|tool|tap|journal|journal fashion-words app-words
 houseStories|tool|tap audio|journal|journal fashion-houses app-houses
 readerLetters|tool|type|journal|journal reader-letters app-letters
 rereadLater|tool|type|tarot|reading-after#again app-after#again
+liveCheck|tool|tap mic|tarot|live app-live
+liveSubs|tool|mic|tarot|live app-live
 liveTable|tool|tap choose mic type|tarot|live app-live tarot
 liveAsk|tool|choose type|tarot|live app-live
 fourHands|tool|tap choose type|tarot|live app-live
@@ -290,6 +293,9 @@ drawnSpreads|tool|choose|tarot|tarot tarot-couture app-oracle
 otherQuestion|tool|choose|tarot|tarot tarot-couture app-oracle
 foolRoad|tool|tap type choose|tarot|tarot-fool app-fool
 foundAll|tool|choose type|account|acc-found app-found
+searchMine|tool|type|account|account
+weekStrip|tool|tap|account|account app
+speakNote|tool|mic|account|account
 myBookAccount|tool|choose|account|my-book app-my-book
 myBook|tool|birth choose|account|my-book app-my-book
 giftPage|tool|birth type|matrix|for-you app-for-you

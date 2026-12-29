@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { LIVE_DEFAULT, type LiveCfg, normalizeLive, SCENES, type SceneId } from "@/lib/live-cfg";
 import { setSetting } from "@/lib/save-setting";
 import { LiveOrders } from "./LiveOrders";
+import { LivePlus } from "./LivePlus";
 import { L3Field } from "./L3Field";
 import { l, soft, useL } from "./studio/kit";
 import { useToast } from "./Toaster";
@@ -17,6 +18,10 @@ import { btnGhost, btnPrimary, Card, inputClass } from "./ui";
 
 const NAME: Record<SceneId, ReturnType<typeof l>> = { velvet: l("Aksamit", "Velvet", "Velluto"), candles: l("Świece", "Candles", "Candele"), incense: l("Kadzidło", "Incense", "Incenso"), moon: l("Księżyc", "Moon", "Luna"), stars: l("Gwiezdny pył", "Star dust", "Polvere di stelle"), mist: l("Mgła", "Mist", "Nebbia"), glow: l("Blask księżyca", "Moonlight", "Luce di luna") };
 const T = {
+  pk: l("Kilka czytań w jednej cenie", "Some readings at one price", "Più letture a un prezzo"), pkT: l("Klientka płaci raz, a każdy stół bierze jedno czytanie. Jeśli stół zamknie się przed pierwszą kartą, czytanie wraca do puli.", "The client pays once and every table takes one reading. If a table closes before the first card, the reading goes back.", "La cliente paga una volta e ogni tavolo prende una lettura. Se il tavolo si chiude prima della prima carta, la lettura torna disponibile."), pkOn: l("Można kupić kilka czytań razem", "Some readings can be bought together", "Si possono comprare più letture insieme"),
+  pkF: { n: l("Ile czytań", "How many readings", "Quante letture"), months: l("Do wykorzystania w ciągu miesięcy", "To be used within months", "Da usare entro mesi"), pln: l("Cena w złotych (0 = suma minus 15%)", "Price in złoty (0 = the sum less 15%)", "Prezzo in złoty (0 = la somma meno il 15%)"), eur: l("Cena w euro (0 = kurs dnia)", "Price in euro (0 = rate of the day)", "Prezzo in euro (0 = cambio del giorno)") },
+  sh: l("Przenoszenie terminu", "Moving a meeting", "Spostare un appuntamento"), shT: l("Klientka sama wybiera inny wolny dzień i godzinę. Osoba, która czyta, dostaje powiadomienie.", "The client chooses another free day and hour by herself. Whoever reads gets a notice.", "La cliente sceglie da sola un altro giorno e un'altra ora liberi. Chi legge riceve un avviso."), shF: { hours: l("Najpóźniej ile godzin przed", "At the latest, how many hours before", "Al più tardi quante ore prima"), times: l("Ile razy", "How many times", "Quante volte") },
+  ha: l("Czytanie napisane ręcznie", "The reading written by hand", "La lettura scritta a mano"), haT: l("Na pięknym papierze, w kopercie z pieczęcią, pocztą. Na razie wyłączone: włącza się w Opcjach.", "On fine paper, in an envelope with a seal, by post. For now it is off: it is turned on in Options.", "Su carta pregiata, in una busta con il sigillo, per posta. Per ora è spenta: si accende nelle Opzioni."), sw: l("Opcje tarota i stołu", "Options of tarot and of the table", "Opzioni di tarocchi e tavolo"),
   price: l("Cena stołu", "Price of the table", "Prezzo del tavolo"), priceT: l("Płaci się, zanim otworzą się karty. Zespół nigdy nie płaci. Gdy stół zamknie się przed pierwszą kartą, wszystko wraca.", "It is paid before the cards open. The team never pays. If the table closes before the first card, everything goes back.", "Si paga prima di aprire le carte. Il team non paga mai. Se il tavolo si chiude prima della prima carta, torna tutto indietro."), paid: l("Stół jest płatny", "The table is paid", "Il tavolo è a pagamento"), pln: l("Cena w złotych", "Price in złoty", "Prezzo in złoty"), eur: l("Cena w euro (puste = kurs dnia)", "Price in euro (empty = rate of the day)", "Prezzo in euro (vuoto = cambio del giorno)"), pairPln: l("Cena dla dwojga w złotych (puste = ta sama)", "Price for two in złoty (empty = the same)", "Prezzo per due in złoty (vuoto = uguale)"), points: l("Punkty Wenus: przyjmować czy nie", "Venus Points: accept them or not", "Punti Venus: accettarli o no"),
   bg: l("Tło stołu", "Background of the table", "Sfondo del tavolo"), bgT: l("Dotknij, żeby zobaczyć na podglądzie i ustawić jako domyślne. Tło jest zawsze ciemne w środku, gdzie leżą karty.", "Touch one to see it in the preview and make it the default. The background is always dark in the middle, where the cards lie.", "Toccane uno per vederlo nell'anteprima e renderlo predefinito. Al centro, dove stanno le carte, lo sfondo è sempre scuro."), def: l("Domyślne", "Default", "Predefinito"), can: l("Do wyboru przy stole", "Can be chosen at the table", "Si può scegliere al tavolo"), one: l("Z jednym tłem do wyboru przycisk nastroju znika.", "With only one to choose, the atmosphere button disappears.", "Con un solo sfondo a scelta il pulsante dell'atmosfera sparisce."),
   level: l("Ile tła widać", "How much of it is seen", "Quanto si vede"), move: l("Ruchome tło", "Moving background", "Sfondo animato"), moveT: l("Kto na urządzeniu ogranicza animacje albo oszczędza dane, zawsze widzi nieruchomy obraz.", "Whoever limits animations or saves data on her device always sees a still picture.", "Chi sul dispositivo riduce le animazioni o risparmia dati vede sempre l'immagine ferma."),
@@ -31,7 +36,7 @@ const T = {
 const DAY = (loc: string, i: number) => new Date(Date.UTC(2026, 10, 1 + i)).toLocaleDateString(loc, { weekday: "short", timeZone: "UTC" });
 
 export function LiveAdmin({ cfg, after }: { cfg: LiveCfg; after: { days: number; hours: number } }) {
-  const L = useL(), loc = useLocale(), toast = useToast(), router = useRouter(), [busy, start] = useTransition(), [v, setV] = useState(cfg), put = (x: Partial<LiveCfg>) => setV({ ...v, ...x }), ask = (x: Partial<LiveCfg["ask"]>) => setV({ ...v, ask: { ...v.ask, ...x } });
+  const L = useL(), loc = useLocale(), toast = useToast(), router = useRouter(), [busy, start] = useTransition(), [v, setV] = useState(cfg), put = (x: Partial<LiveCfg>) => setV({ ...v, ...x }), pack = (x: Partial<LiveCfg["price"]["pack"]>) => setV({ ...v, price: { ...v.price, pack: { ...v.price.pack, ...x } } }), ask = (x: Partial<LiveCfg["ask"]>) => setV({ ...v, ask: { ...v.ask, ...x } });
   const save = (x: LiveCfg) => start(async () => { const n = normalizeLive(x), r = await setSetting("live", n); if (r.ok) { setV(n); toast(T.saved[L]); router.refresh(); } else toast(r.error, "error"); });
   const lab = "block text-[14.5px] text-black/65 dark:text-white/65", inp = cn(inputClass, "mt-1.5 block w-full"), tick = "h-5 w-5 shrink-0 accent-[#1C1B1A] dark:accent-[#C9A46A]";
   return (
@@ -42,7 +47,18 @@ export function LiveAdmin({ cfg, after }: { cfg: LiveCfg; after: { days: number;
         {v.price.on && <div className="mt-3 grid gap-4 sm:grid-cols-3">{(["pln", "eur", "pairPln"] as const).map((k) => <label key={k} className={lab}>{T[k][L]}<input type="number" inputMode="decimal" min={0} value={v.price[k] || ""} onChange={(e) => put({ price: { ...v.price, [k]: Math.max(0, Number(e.target.value) || 0) } })} className={inp} /></label>)}</div>}
         <Link href="/admin/settings#pay" className="mt-4 inline-flex min-h-11 items-center text-[15.5px] underline underline-offset-4">{T.points[L]}</Link>
       </Card>
+      <Card>
+        <h2 className="font-display text-2xl">{T.pk[L]}</h2><p className={cn("mt-2 max-w-3xl", soft)}>{T.pkT[L]}</p>
+        <label className="mt-4 flex min-h-12 cursor-pointer items-center gap-3 text-[16px] leading-snug"><input type="checkbox" checked={v.price.pack.on} onChange={(e) => pack({ on: e.target.checked })} className={tick} />{T.pkOn[L]}</label>
+        {v.price.pack.on && <div className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{([["n", 2, 12], ["months", 1, 24], ["pln", 0, 99999], ["eur", 0, 99999]] as const).map(([k, a, b]) => <label key={k} className={lab}>{T.pkF[k][L]}<NumInput value={v.price.pack[k]} min={a} max={b} onChange={(e) => pack({ [k]: Number(e.target.value) || 0 })} className={inp} /></label>)}</div>}
+        <h2 className="mt-9 font-display text-2xl">{T.sh[L]}</h2><p className={cn("mt-2 max-w-3xl", soft)}>{T.shT[L]}</p>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">{([["hours", 168], ["times", 10]] as const).map(([k, b]) => <label key={k} className={lab}>{T.shF[k][L]}<NumInput value={v.shift[k]} min={1} max={b} onChange={(e) => put({ shift: { ...v.shift, [k]: Number(e.target.value) || 1 } })} className={inp} /></label>)}</div>
+        <h2 className="mt-9 font-display text-2xl">{T.ha[L]}</h2><p className={cn("mt-2 max-w-3xl", soft)}>{T.haT[L]}</p>
+        <div className="mt-3 grid gap-4 sm:grid-cols-2">{(["pln", "eur"] as const).map((k) => <label key={k} className={lab}>{T[k][L]}<NumInput value={v.hand[k]} min={0} max={99999} onChange={(e) => put({ hand: { ...v.hand, [k]: Number(e.target.value) || 0 } })} className={inp} /></label>)}</div>
+        <Link href="/admin/options#t-tarot" className="mt-4 inline-flex min-h-11 items-center text-[15.5px] underline underline-offset-4">{T.sw[L]}</Link>
+      </Card>
       <LiveOrders />
+      <LivePlus />
       <Card>
         <h2 className="font-display text-2xl">{T.bg[L]}</h2><p className={cn("mt-2 max-w-3xl", soft)}>{T.bgT[L]}</p>
         <div className="mt-5 grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">

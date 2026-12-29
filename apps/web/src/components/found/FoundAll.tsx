@@ -13,7 +13,7 @@ import { pickLang } from "@/lib/tarot";
 import { track } from "@/lib/track";
 
 const GROUPS = Object.keys(FOUND_GROUPS) as FoundGroup[], PAGE = 40;
-const AT: Record<FoundKind, [site: string, app: string]> = {
+export const FOUND_AT: Record<FoundKind, [site: string, app: string]> = {
   tarot: ["/account/tarot", "/hovapp/tarot"], reading: ["/tarot/after", "/hovapp/after"], season: ["/tarot/season", "/hovapp/season"], number: ["/numerology/diary", "/hovapp/numbers"], transit: ["/astrology/diary", "/hovapp/transits"], note: ["/account/saved", "/hovapp/saved"], cardnote: ["/tarot/notebook", "/hovapp/notebook"],
   answer: ["/tarot/answers", "/hovapp/answers"], court: ["/tarot/court", "/hovapp/court"], day_when: ["/numerology/day-when", "/hovapp/day"], fool: ["/tarot/fool", "/hovapp/fool"], mdays: ["/matrix/days", "/hovapp/matrix-days"], maloud: ["/matrix/days", "/hovapp/matrix-days"], mthen: ["/matrix/days", "/hovapp/matrix-days"], dreamnum: ["/numerology/dreams", "/hovapp/number-dreams"], cycle: ["/numerology/past", "/hovapp/number-past"],
   cardphoto: ["/tarot/memories", "/hovapp/memories"], evening: ["/astrology/evening", "/hovapp/evening"],
@@ -27,7 +27,7 @@ export function FoundAll({ app }: { app?: boolean }) {
   const title = (x: Found) => x.title || (x.n && x.n.length < 5 && !x.cards ? "" : x.n && x.k === "day_when" ? fmt.dateTime(new Date(`${x.n}T12:00:00`), { day: "numeric", month: "long", year: "numeric" }) : x.n) || (x.cards?.length ? x.cards.map(name).join(" · ") : "") || t(`k.${x.k}`);
   const hit = finder(q), found = useMemo(() => (list ?? []).filter((x) => (!g || groupOf(x.k) === g) && (!hit || hit([x.title, x.text, x.n, t(`k.${x.k}`), ...(x.cards ?? []).flatMap((c) => [name(c), arcanum(c.n).name[lang]])].filter(Boolean).join(" ")))), [list, g, q]); // eslint-disable-line react-hooks/exhaustive-deps
   const months: [string, Found[]][] = []; for (const x of found.slice(0, max)) { const m = fmt.dateTime(new Date(x.at), { month: "long", year: "numeric" }); if (months.at(-1)?.[0] === m) months.at(-1)![1].push(x); else months.push([m, [x]]); }
-  const href = (x: Found) => { const [s, a] = AT[x.k]; if (x.k === "report" && x.to) return `${app ? "/hovapp" : "/account"}/reports/${x.to}`; if (x.k === "note" && x.to?.startsWith("/")) return x.to; return app ? a : s; }, here = app ? "/hovapp/found" : "/account/found";
+  const href = (x: Found) => { const [s, a] = FOUND_AT[x.k]; if (x.k === "report" && x.to) return `${app ? "/hovapp" : "/account"}/reports/${x.to}`; if (x.k === "note" && x.to?.startsWith("/")) return x.to; return app ? a : s; }, here = app ? "/hovapp/found" : "/account/found";
   if (!list) return <div aria-hidden className="h-72 animate-pulse rounded-[26px] bg-current/5" />;
   if (!list.length) return <div className={cn("rounded-[26px] border p-8 sm:p-12", line)}><h2 className="max-w-xl font-display text-[clamp(1.8rem,5vw,2.7rem)] leading-[1.05] text-balance">{t(bad ? "bad" : "empty")}</h2>{!bad && <p className="mt-4 max-w-xl text-[17.5px] leading-relaxed opacity-85">{t("emptyX")}</p>}<div className="mt-7">{bad ? <button type="button" onClick={() => void again()} className={GOLD_BTN}>{t("retry")}</button> : <Link href={app ? "/hovapp/oracle" : "/tarot"} className={GOLD_BTN}>{t("begin")}</Link>}</div>{!signed && <Kept signed={signed} where="device" app={app} here={here} className="mt-6" />}</div>;
   return (

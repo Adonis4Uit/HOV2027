@@ -1,6 +1,7 @@
 "use client";
 // Idea 26: guided questions of the matrix. Eleven points, two questions each, with the member's own energy in that point;
 // the answers go in matrix_notes, which only she can read (row security), and can be edited, deleted and printed.
+import { Speak } from "@/components/ui/Speak";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -98,7 +99,7 @@ export function MatrixDiary({ app }: { app?: boolean }) {
               </div>
             </div>
             <p className="mt-6 font-display text-[clamp(1.35rem,2.6vw,1.8rem)] leading-snug">{question}</p>
-            <textarea rows={5} value={text} maxLength={3000} aria-label={question} placeholder={t("placeholder")} onChange={(e) => { setDraft((d) => ({ ...d, [slot]: e.target.value })); if (state !== "busy") setState(""); }} className={cn("mt-4 w-full resize-y rounded-2xl border px-4 py-3 text-[16px] leading-relaxed outline-none focus:border-gold", line, app ? "bg-black/25" : "bg-bg")} />
+            <textarea rows={5} value={text} maxLength={3000} aria-label={question} placeholder={t("placeholder")} onChange={(e) => { setDraft((d) => ({ ...d, [slot]: e.target.value })); if (state !== "busy") setState(""); }} className={cn("mt-4 w-full resize-y rounded-2xl border px-4 py-3 text-[16px] leading-relaxed outline-none focus:border-gold", line, app ? "bg-black/25" : "bg-bg")} /><Speak value={text} max={3000} onText={(v) => { setDraft((d) => ({ ...d, [slot]: v })); if (state !== "busy") setState(""); }} />
             {!uid ? <p className={cn("mt-3 text-[15px] leading-relaxed", mute)}>{t("signIn")} <Link href={app ? "/hovapp/login?next=/hovapp/oracle" : "/login?next=/matrix"} className="border-b border-current text-gold">{t("login")}</Link></p>
               : <p aria-live="polite" className={cn("mt-3 min-h-6 text-[15px]", state === "failed" ? "text-red-600 dark:text-red-300" : mute)}>{state === "saved" ? t("saved") : state === "failed" ? t("failed") : t("private")}</p>}
             <div className="mt-3 flex flex-wrap gap-3">

@@ -8,7 +8,7 @@ export type NextLook = "pictures" | "simple";
 
 /** Every page that can be suggested at the bottom of another one: address of each tile (names in the messages, Hub.t). */
 export const TILE_HREF = {
-  shop: "/shop", drops: "/drops", sold: "/shop/sold", compare: "/shop/compare", colours: "/shop/colours", auctions: "/auctions", looks: "/looks", gifts: "/gifts", care: "/care", tradein: "/trade-in", velvet: "/velvet", hunt: "/hunt",
+  shop: "/shop", drops: "/drops", pieceMonth: "/shop/month", sold: "/shop/sold", compare: "/shop/compare", colours: "/shop/colours", auctions: "/auctions", looks: "/looks", gifts: "/gifts", care: "/care", tradein: "/trade-in", velvet: "/velvet", hunt: "/hunt",
   passport: "/calculator", signs: "/venus", quiz: "/venus-quiz", wardrobe: "/wardrobe", fitting: "/fitting", scanner: "/scanner", birthday: "/birthday", icons: "/astrology/icons", dateNight: "/date-night", together: "/astrology/together",
   astrology: "/astrology", today: "/today", horoscope: "/horoscope", planets: "/astrology/planets", houses: "/astrology/houses", calendar: "/astrology/calendar", glossary: "/astrology/glossary",
   tarotCouture: "/tarot/couture", numbersCouture: "/numerology/couture", matrixCouture: "/matrix/couture", tarotLibrary: "/tarot/library", season: "/tarot/season", after: "/tarot/after", live: "/tarot/live", numberDiary: "/numerology/diary",
@@ -25,6 +25,7 @@ const isTile = (k: unknown): k is TileKey => typeof k === "string" && k in TILE_
 /** The inner pages with «Go on from here» and what each one suggests. The detail pages follow their list (e.g. every auction → «auctions»). */
 export const NEXT_DEFAULT = {
   shop: ["looks", "colours", "gifts", "care"],
+  pieceMonth: ["shop", "care", "looks", "journal"],
   sold: ["shop", "drops", "gifts", "tradein"],
   compare: ["shop", "care", "colours", "gifts"],
   colours: ["scanner", "shop", "passport", "wardrobe"],

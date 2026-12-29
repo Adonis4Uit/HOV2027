@@ -21,6 +21,7 @@ For anything about your data, write to {{email}}{{phone_line}}. We have not appo
 - **Newsletter**: e-mail address and the record of your consent.
 - **Phone notifications** (only if you switch them on): the technical address of the browser, the name of the device and the hours of your reminders.
 - **Voice and camera at the live table** (only if you switch them on): sound and pictures travel straight between the devices of the two people, encrypted. They do not pass through our server, we neither record nor keep them; to connect, each device learns the IP address of the other.
+- **Voice turned into text** (subtitles at the live table and dictated notes, only if you turn them on): it is done by the speech service of your browser, for example Google's or Apple's, which may receive the sound under its own rules. Only the text reaches us; the subtitles are not kept.
 - **Technical data**: IP address and browser information in the server logs (security), and, if you agree, anonymous visit statistics. Details in the [Cookie policy](/cookies).
 
 Giving data is voluntary, but without some of it we cannot make or perform a contract (without an address we cannot ship a parcel).

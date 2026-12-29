@@ -24,6 +24,7 @@ import { getSession } from "@/lib/supabase/server";
 import { pickLang } from "@/lib/tarot";
 import type { Sign } from "@hov/astro/zodiac";
 import { VenusPortal } from "@/components/account/VenusPortal";
+import { WeekStrip } from "@/components/account/WeekStrip";
 import { YourDay } from "@/components/account/YourDay";
 import { MarkdownPdfButton } from "@/components/ui/MarkdownPdfButton";
 
@@ -122,6 +123,7 @@ export default async function AccountOverview({ params, searchParams }: { params
       </Panel>
     ),
     day: birth && venus && <div className="xl:col-span-2"><YourDay venus={venus} birthDate={birth} /></div>,
+    week: set.features.weekStrip !== false && <WeekStrip birth={birth} className="xl:col-span-2" />,
     reports: (gens.length > 0 || (set.gen.on && set.sections.reports)) && (
       <Panel title={t("overview.lastReports")} action={<Link href={gens.length ? "/account/reports" : "/reports"} className="text-[11px] tracking-[0.16em] text-muted uppercase hover:text-ink">{gens.length ? t("seeAll") : tg("discover")}</Link>}>
         {gens.length ? (

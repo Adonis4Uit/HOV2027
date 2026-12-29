@@ -9,7 +9,10 @@ import { bagOf } from "@/lib/bag-item";
 import { GoldThread } from "@/components/shop/GoldThread";
 import { WishBalance } from "@/components/shop/WishBalance";
 import { BuyAsk } from "@/components/oracle/BuyOrNot";
-import { MakeOffer } from "@/components/shop/MakeOffer";
+import { PieceOffer } from "@/components/shop/PieceOffer";
+import { PieceTale } from "@/components/shop/PieceTale";
+import { SizeWish } from "@/components/shop/SizeWish";
+import { taleOf } from "@/lib/tale";
 import { PricePerWear } from "@/components/shop/PricePerWear";
 import { FabricPicker } from "@/components/shop/FabricStage";
 import { CareSheet } from "@/components/care/CareSheet";
@@ -270,6 +273,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                 </a>
               )}
             </div>
+            {p.id && p.tale !== undefined && siteSettings.features.sizeWish !== false && siteSettings.shopEnabled && <SizeWish id={p.id} slug={p.slug} size={p.size} />}
             {(lab.measures || lab.scent) && (
               <div className="mt-6 space-y-3">
                 {lab.measures && <MeasureMatch measurements={p.measurements} />}
@@ -280,12 +284,12 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             {siteSettings.features.fabric3d !== false && cloth && <FabricPicker fold className="mt-6" list={[cloth]} names={{ [cloth]: tcare(`f.${cloth}.name`) }} labels={{ hint: tf("hint"), touch: tf("touch"), close: tf("close") }} />}
             <TrackView item={{ slug: p.slug, title: p.title, image: typeof image === "string" ? image : (image?.src ?? null), price: pln.format(p.price), pln: p.price, eur: p.priceEur }} />
 
-            {!p.sold && (siteSettings.features.pricePerWear !== false || siteSettings.features.wishBalance !== false || siteSettings.features.buyOrNot !== false || siteSettings.features.makeOffer) && (
+            {!p.sold && (siteSettings.features.pricePerWear !== false || siteSettings.features.wishBalance !== false || siteSettings.features.buyOrNot !== false || siteSettings.features.makeOffer || siteSettings.features.pieceOffer !== false) && (
               <div className="mt-8 border-b border-hairline">
                 {siteSettings.features.pricePerWear !== false && <PricePerWear pln={p.price} eur={p.priceEur} />}
                 {siteSettings.features.wishBalance !== false && <WishBalance />}
                 {siteSettings.features.buyOrNot !== false && siteSettings.sections.tarot && <BuyAsk />}
-                {siteSettings.features.makeOffer && !p.reserved && siteSettings.shopEnabled && <MakeOffer slug={p.slug} title={p.title} pln={p.price} eur={p.priceEur} />}
+                {(siteSettings.features.makeOffer || siteSettings.features.pieceOffer !== false) && p.id && !p.reserved && siteSettings.shopEnabled && <PieceOffer id={p.id} old={siteSettings.features.makeOffer === true} slug={p.slug} title={p.title} pln={p.price} eur={p.priceEur} />}
               </div>
             )}
             <dl className="mt-10 border-t border-hairline">
@@ -316,6 +320,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
       {!p.sold && !p.reserved && siteSettings.shopEnabled && <BuyBar item={bagOf(p)} />}
       {marks && <FlawLens flaws={p.flaws!} cover={typeof image === "string" ? image : (image?.src ?? null)} title={p.title} locale={locale} />}
 
+      {siteSettings.features.pieceTale !== false && <PieceTale tale={taleOf(p.slug, p.tale)} title={p.title} />}
       {siteSettings.features.goldThread !== false && siteSettings.features.pieceStory !== false && (p.story?.timeline ?? []).filter((x) => x.text?.trim()).length > 1 && <section className="mx-auto max-w-[1440px] hov-x pt-20 md:pt-28"><GoldThread stops={p.story!.timeline!} /></section>}
       {hasStory(p.story) && <PieceStoryBlock story={p.story} title={p.title} />}
 

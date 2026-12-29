@@ -13,6 +13,7 @@ import { priceFormatter, productCardLabels, signNames } from "@/lib/i18n-helpers
 import { ShopWindow } from "@/components/shop/ShopWindow";
 import { productImage } from "@/lib/media";
 import { ShowcaseStrip } from "@/components/shop/ShowcaseStrip";
+import { MonthBanner } from "@/components/shop/MonthStory";
 import { PieceOfDay } from "@/components/shop/PieceOfDay";
 import { BackOnRail } from "@/components/shop/BackOnRail";
 import { FlashAuction } from "@/components/shop/FlashAuction";
@@ -68,6 +69,7 @@ export default async function ShopPage({ params }: { params: Promise<{ locale: s
       {st.features.shopWindow !== false && <ShopWindow pieces={week} labels={{ title: tsw("title"), lead: tsw("lead"), open: tsw("open"), close: tsw("close") }} className="mx-auto mb-14 max-w-[1200px] hov-x" />}
       <ShowcaseStrip className="mx-auto mb-12 max-w-[1440px] hov-x" />
       <PieceOfDay locale={locale} className="mx-auto mb-12 max-w-[1440px] hov-x" />
+      {st.features.pieceMonth !== false && st.shopEnabled && st.pieceMonth.now && <MonthBanner m={st.pieceMonth.now} className="mx-auto mb-14 max-w-[1440px] hov-x" />}
       {st.features.backOnRail !== false && <BackOnRail locale={locale} className="mx-auto mb-16 max-w-[1440px] hov-x" />}
       <div id="pieces" className="scroll-mt-20" />
       <ShopBrowser

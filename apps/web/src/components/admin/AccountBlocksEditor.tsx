@@ -12,6 +12,7 @@ type L3 = { pl: string; en: string; it: string };
 const B: Record<AccountBlockKey, L3> = {
   todo: { pl: "Do zrobienia teraz (tylko gdy coś czeka)", en: "To do now (only when something waits)", it: "Da fare adesso (solo se c'è qualcosa)" },
   day: { pl: "Twój dzień", en: "Your day", it: "Il tuo giorno" },
+  week: { pl: "Tydzień na pasku", en: "The week in a strip", it: "La settimana in una striscia" },
   reports: { pl: "Ostatnie raporty", en: "Latest reports", it: "Ultimi report" },
   orders: { pl: "Ostatnie zamówienia", en: "Latest orders", it: "Ultimi ordini" },
   astro: { pl: "Twoje niebo", en: "Your sky", it: "Il tuo cielo" },

@@ -1,4 +1,5 @@
 "use client";
+import { Speak } from "@/components/ui/Speak";
 import { DelicateNote, useDelicate } from "@/components/ui/Delicate";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -33,7 +34,7 @@ export function RoomSetup({ room, spreads, decks, deck, setDeck, v, set, only22,
         <div className="min-w-0 space-y-10">
           <div>
             <label htmlFor="room-q" className="font-display text-[1.6rem] leading-tight">{t(`${room}.q`)}</label>
-            <textarea id="room-q" rows={3} maxLength={240} value={v.q} placeholder={t(`${room}.ph`)} onChange={(e) => set({ q: e.target.value.replace(/\n/g, " ") })} className="mt-3 block w-full resize-none rounded-[18px] border border-white/25 bg-black/25 p-4 text-[18px] leading-relaxed outline-none placeholder:text-white/45 focus:border-[#C9A46A]" />
+            <textarea id="room-q" rows={3} maxLength={240} value={v.q} placeholder={t(`${room}.ph`)} onChange={(e) => set({ q: e.target.value.replace(/\n/g, " ") })} className="mt-3 block w-full resize-none rounded-[18px] border border-white/25 bg-black/25 p-4 text-[18px] leading-relaxed outline-none placeholder:text-white/45 focus:border-[#C9A46A]" /><Speak value={v.q} max={240} onText={(q) => set({ q: q.replace(/\n/g, " ") })} />
             {dl.kind && <DelicateNote kind={dl.kind} dark other={dl.stop} className="mt-4" />}
             <p className="mt-2 text-[15px] text-white/65">{t("qNote")}</p>
             {cfg.helpQ && !dl.stop && <AskHelp room={room} spreads={spreads} full={big} ai={cfg.helpAi} onPick={(r) => set({ q: r.q, ...(r.spread ? { spread: r.spread } : {}) })} />}

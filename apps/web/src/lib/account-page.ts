@@ -41,7 +41,7 @@ export const accountTab = (path: string) =>
   ACCOUNT_TABS.filter((x) => (x.href === "/account" ? path === x.href : path === x.href || path.startsWith(`${x.href}/`))).sort((a, b) => b.href.length - a.href.length)[0] ?? ACCOUNT_TABS[0]!;
 
 // The blocks of the overview: order and visibility from Admin › Sections (site_settings «account_page»).
-export const ACCOUNT_BLOCK_KEYS = ["todo", "day", "reports", "orders", "astro", "transits", "tiles", "points", "referral"] as const;
+export const ACCOUNT_BLOCK_KEYS = ["todo", "day", "week", "reports", "orders", "astro", "transits", "tiles", "points", "referral"] as const;
 export type AccountBlockKey = (typeof ACCOUNT_BLOCK_KEYS)[number];
 export type AccountBlock = { key: AccountBlockKey; visible: boolean };
 export const ACCOUNT_BLOCKS_DEFAULT: AccountBlock[] = ACCOUNT_BLOCK_KEYS.map((key) => ({ key, visible: true }));

@@ -1,5 +1,6 @@
 "use client";
 // Idea 25 of N48 (switch «cameTrue»): the readings she kept. After thirty days each one asks if it went that way; the answers make a small count.
+import { Speak } from "@/components/ui/Speak";
 import { CardName } from "@/components/matrix/CardName";
 import { useFormatter, useTranslations } from "next-intl";
 import { useId, useState } from "react";
@@ -66,7 +67,7 @@ function Again({ r, app, ours, onSave }: { r: R; app?: boolean; ours?: Record<nu
         <p className="font-display text-[1.5rem] leading-tight text-[#E3C98F]">{t("today")}</p><p className="mt-1 text-[15.5px] text-white/70">{d.again && !edit ? t("againDone", { date: day(d.again.at) }) : day(new Date())}</p>
         {ours && <dl className="mt-5">{d.cards.slice(0, 10).map((c, i) => ours[c.n] && <div key={i} className="border-t border-white/15 py-3.5"><dt className="text-[17px] text-[#E3C98F]"><CardName t={name(c)} /></dt><dd className="mt-1 text-[16.5px] leading-relaxed text-white/85">{ours[c.n]![c.rev ? 1 : 0]}</dd></div>)}</dl>}
         {edit ? <><label htmlFor={id} className="mt-5 block font-display text-[1.45rem] leading-snug text-balance">{t("againQ")}</label>
-          <textarea id={id} rows={5} maxLength={1500} value={note} placeholder={t("againPh")} onChange={(e) => setNote(e.target.value)} className="mt-4 block w-full rounded-2xl bg-[#FBF5EA] p-4 text-[17px] leading-relaxed text-[#2A1A20] outline-none placeholder:text-[#2A1A20]/50 focus:ring-2 focus:ring-[#C9A46A]" />
+          <textarea id={id} rows={5} maxLength={1500} value={note} placeholder={t("againPh")} onChange={(e) => setNote(e.target.value)} className="mt-4 block w-full rounded-2xl bg-[#FBF5EA] p-4 text-[17px] leading-relaxed text-[#2A1A20] outline-none placeholder:text-[#2A1A20]/50 focus:ring-2 focus:ring-[#C9A46A]" /><Speak value={note} max={1500} onText={setNote} />
           <button type="button" disabled={!note.trim()} onClick={() => void save()} className={cn(GOLD_BTN, "mt-5 disabled:opacity-45")}>{t("againSave")}</button>{bad && <p role="alert" className="mt-3 text-[16px]">{tm("failed")}</p>}</>
           : <><p className="mt-5 rounded-2xl bg-[#FBF5EA] p-5 text-[17.5px] leading-relaxed whitespace-pre-line text-[#2A1A20]">{d.again?.note}</p><button type="button" onClick={() => setEdit(true)} className="mt-3 min-h-12 text-[16px] underline underline-offset-[6px] hover:text-[#E3C98F]">{t("againEdit")}</button></>}
       </div>
@@ -92,7 +93,7 @@ function Told({ r, app, open, onSave, onDrop }: { r: R; app?: boolean; open?: bo
         <p className="font-display text-[1.6rem] leading-tight">{t("ask")}</p>
         <div role="group" aria-label={t("ask")} className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">{ANSWERS.map((k) => <button key={k} type="button" aria-pressed={ans === k} onClick={() => setAns(k)} className={cn("min-h-13 rounded-full border px-6 text-[16.5px] transition-colors", ans === k ? "border-[#C9A46A] bg-[#C9A46A] text-[#1A0A14]" : cn(line, "hover:border-[#C9A46A]"))}>{t(k)}</button>)}</div>
         <label htmlFor={id} className="mt-6 block text-[15px] opacity-75">{t("note")}</label>
-        <textarea id={id} rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} className={cn("mt-2 block w-full rounded-2xl border bg-transparent p-4 text-[17px] leading-relaxed outline-none focus:border-[#C9A46A]", app ? "border-white/25" : "border-ink/25")} />
+        <textarea id={id} rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} className={cn("mt-2 block w-full rounded-2xl border bg-transparent p-4 text-[17px] leading-relaxed outline-none focus:border-[#C9A46A]", app ? "border-white/25" : "border-ink/25")} /><Speak value={note} max={1000} onText={setNote} />
         <button type="button" disabled={!ans} onClick={() => void save()} className={cn(GOLD_BTN, "mt-5")}>{t("save")}</button>
         {bad && <p role="alert" className="mt-3 text-[16px]">{tm("failed")}</p>}
       </div>}

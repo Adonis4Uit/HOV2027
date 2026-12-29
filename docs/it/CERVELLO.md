@@ -115,3 +115,5 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 ## Prossimi capitoli
 
 Da scegliere insieme.
+
+- **29/12/2026 (N102):** i gesti dopo una lettura, cinque famiglie secondo il seme che parla di più (`lib/live-keep.ts`); la storia di un cappotto cammello, dalla fibra alla cura (`lib/piece-month.ts`).

@@ -9,6 +9,7 @@ import { PageHead } from "@/components/admin/ui";
 import { Link } from "@/i18n/navigation";
 import { cleanDocs } from "@/lib/docs";
 import { cleanFlaws } from "@/lib/flaws";
+import { cleanTale } from "@/lib/tale";
 import { getAdmin } from "@/lib/admin";
 import { getSettings } from "@/lib/settings";
 import { getCategories, categoryLabel } from "@/lib/categories";
@@ -31,7 +32,7 @@ export default async function EditProduct({ params }: { params: Promise<{ locale
     tone: data.tone, note: n(data.note), images: data.images ?? [], status: data.status, is_new: data.is_new, fast_ship: !!data.fast_ship, occasions: data.occasions ?? [], sort: data.sort,
     sale_price: data.sale_price == null ? null : Number(data.sale_price), sale_price_eur: data.sale_price_eur == null ? null : Number(data.sale_price_eur), sale_ends_at: data.sale_ends_at ?? null, sale_starts_at: data.sale_starts_at ?? null, sale_label: data.sale_label ?? null,
     velvet: !!data.velvet, velvet_code: data.velvet_code ?? null, velvet_signs: data.velvet_signs ?? [], velvet_until: data.velvet_until ?? null,
-    story: data.story ?? null, audio_url: data.audio_url ?? null, flaws: cleanFlaws(data.flaws), i18n: data.i18n ?? { lang: "en" },
+    story: data.story ?? null, audio_url: data.audio_url ?? null, flaws: cleanFlaws(data.flaws), ...((data as { tale?: unknown }).tale !== undefined && { tale: cleanTale((data as { tale?: unknown }).tale) }), i18n: data.i18n ?? { lang: "en" },
   };
   const st = await getSettings(), book = role === "admin" && st.features.supplierBook !== false;
   const [src, sup] = book ? await Promise.all([supabase.from("piece_sources" as never).select("supplier_id, cost, currency, bought_on, note, docs").eq("product_id", id).maybeSingle(), supabase.from("suppliers" as never).select("id, name").order("name")]) : [null, null], from = src?.data as unknown as Source | null;

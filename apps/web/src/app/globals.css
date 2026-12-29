@@ -735,6 +735,10 @@ main .lg\:mb-40{margin-bottom:7rem}
 html[data-text="1"] { font-size: 112.5%; }
 html[data-text="2"] { font-size: 125%; }
 html[data-text="3"] { font-size: 140%; }
+/* H48: the size chosen for one page wins over the general one (lib/page-size.ts). */
+html[data-page-text="1"] { font-size: 112.5%; }
+html[data-page-text="2"] { font-size: 125%; }
+html[data-page-text="3"] { font-size: 140%; }
 /* D40 «in short» (components/layout/ReadLevel.tsx): long paragraphs close at three lines, a tap opens them. */
 html[data-level="short"] p[data-long]:not([data-open]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; cursor: pointer; }
 html[data-level="short"] p[data-long]:not([data-open]):hover { text-decoration: underline dotted currentColor 1px; text-underline-offset: 5px; }

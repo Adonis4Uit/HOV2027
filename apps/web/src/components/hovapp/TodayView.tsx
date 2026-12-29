@@ -1,4 +1,6 @@
 "use client";
+import { WeekStrip } from "@/components/account/WeekStrip";
+import { PocketKeeper } from "@/components/mine/Pocket";
 import { Say } from "@/components/mine/Voice";
 import { lightImg } from "@/lib/light-img";
 import { SiteBanner } from "./SiteBanner";
@@ -160,6 +162,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
       )}
 </>
     ),
+    week: <WeekStrip app />,
     card: <DailyCard seed={birth.date || "guest"} />,
     wear: (
       <>
@@ -216,6 +219,7 @@ export function TodayView({ sky: made, question, line }: { sky: TodaySky; questi
   return (
     <div className="hov-app-cols space-y-6">
       <SinceLast app />
+      <PocketKeeper />
       {line && <Link href="/hovapp/line" data-wide className="block px-1 py-3"><span className="text-[15px] text-[#E8CB8F]">{line.because}</span><span className="mt-1.5 block font-display text-[clamp(1.9rem,8.4vw,2.7rem)] leading-[1.06] text-balance">{line.words}</span></Link>}
       {brand.home.filter((b) => b.on).map((b) => <Fragment key={b.key}>{blocks[b.key]}</Fragment>)}
       <TodayExtras sky={sky} question={question} />

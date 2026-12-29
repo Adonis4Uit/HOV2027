@@ -10,6 +10,7 @@ import type { LivePast, LiveView } from "@/lib/live";
 import { sheetOf } from "@/lib/live-sheet";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { track } from "@/lib/track";
+import { KeepThree } from "./KeepThree";
 import { TableSheet } from "./TableSheet";
 
 export function Recap({ v, client, here, onShut, leave, app, notes, talk }: { v: LiveView; /** How the client is called. */ client: string; here: boolean; onShut: () => Promise<string | null>; leave: string; app?: boolean; notes?: React.ReactNode; talk?: React.ReactNode }) {
@@ -31,6 +32,7 @@ export function Recap({ v, client, here, onShut, leave, app, notes, talk }: { v:
           {reader && !closed && <p className="mt-4 inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-[15.5px]"><span aria-hidden className={cn("h-2.5 w-2.5 rounded-full", here ? "bg-[#6FCF97]" : "bg-white/40")} />{t(here ? "recap.sees" : "recap.away", { n: client })}</p>}
         </header>
         <div lang={v.lang} className="mt-12">{ok ? <TableSheet rounds={rounds} dark /> : <p role="status" className="animate-pulse py-16 text-center text-[17px]">{t("coming")}</p>}</div>
+        {ok && v.reading && <KeepThree rounds={rounds} id={v.reading} lang={v.lang} dark className="mt-14" />}
         <footer className="mt-14 border-t border-white/15 pt-8">
           <div className="flex flex-wrap justify-center gap-3">
             <Link href={`/readings/view/${v.reading}`} target={closed ? undefined : "_blank"} className={closed ? ROOM_BTN : ROOM_GHOST}>{t(reader ? "recap.openR" : "openIt")}</Link>

@@ -21,6 +21,7 @@ import { normalizeVintage, type VintagePlaces } from "./vintage-places";
 import { normalizeReadingPaths, type ReadingPaths } from "./reading-paths-set";
 import { normalizePageLook, PAGE_LOOK_DEFAULT, type PageLook } from "./page-look";
 import { normalizePodcast, PODCAST_DEFAULT, type Podcast } from "./podcast";
+import { MONTH_DEFAULT, normalizeMonth, type PieceMonthCfg } from "./piece-month";
 import { normalizePlus, PLUS_DEFAULT, type VenusPlus } from "./venus-plus";
 import { MENU_GROUPS_DEFAULT, normalizeMenuGroups, type MenuGroups } from "./menu-groups";
 import { setMatrixSchool } from "./matrix-pro";
@@ -202,6 +203,8 @@ export type SiteSettings = {
   lab: LabSettings;
   plus: VenusPlus;
   podcast: Podcast;
+  /** H41: the piece of the month told in full. */ pieceMonth: PieceMonthCfg;
+  /** H36: offers for a piece: the least accepted (% of the price), how long an agreed price lasts, how many tries. */ offers: { min: number; days: number; per: number };
   /** The two tarot reading rooms (Admin › Tarot rooms). */ tarotRooms: TarotRooms; /** Rooms of numerology and Matrix (N67). */ readingRooms: SheetRooms;
   /** Cosmic Hold (Admin › Venus Lab): members keep a piece aside for some hours. */
   hold: { enabled: boolean; hours: number; max: number };
@@ -310,6 +313,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   lab: LAB_DEFAULT,
   plus: PLUS_DEFAULT,
   podcast: PODCAST_DEFAULT,
+  pieceMonth: MONTH_DEFAULT,
+  offers: { min: 70, days: 2, per: 3 },
   tarotRooms: ROOMS_DEFAULT,
   readingRooms: SHEET_DEFAULT,
   hold: { enabled: true, hours: 24, max: 1 },
@@ -354,6 +359,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
 /** Site-wide switches, read on the server (cached, refreshed when the admin saves). */
 /** All the settings. With a place (lib/places.ts), the tools switched off only there are already off in the answer. */
+const int = (v: unknown, a: number, b: number, d: number) => (Number.isFinite(Number(v)) && v !== null && v !== undefined ? Math.min(b, Math.max(a, Math.round(Number(v)))) : d);
+const normalizeOffers = (v: unknown) => { const o = (v ?? {}) as Record<string, unknown>; return { min: int(o.min, 10, 95, 70), days: int(o.days, 1, 14, 2), per: int(o.per, 1, 10, 3) }; };
 export async function getSettings(place?: PlaceId): Promise<SiteSettings> {
   const s = await readSettings();
   if (!place || !s.placeOff.length) return s;
@@ -434,6 +441,8 @@ async function readSettings(): Promise<SiteSettings> {
       lab: normalizeLab(m.lab),
       plus: normalizePlus(m.venus_plus),
       podcast: normalizePodcast(m.podcast),
+      pieceMonth: normalizeMonth(m.piece_month),
+      offers: normalizeOffers(m.offers),
       tarotRooms: normalizeRooms(m.tarot_rooms),
       readingRooms: normalizeSheets(m.reading_rooms),
       hold: normalizeHold(m.hold),

@@ -1,3 +1,4 @@
+import { PageText } from "@/components/ui/PageText";
 import { pageMeta } from "@/lib/page-meta";
 import { NextPages } from "@/components/ui/NextPages";
 import { getSettings, sectionOn } from "@/lib/settings";
@@ -97,6 +98,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
         <p className="hov-rise mt-8 font-mono text-[11px] tracking-[0.19em] text-muted uppercase [animation-delay:300ms]">
           {a.author}{a.published_at ? ` · ${fmt.dateTime(new Date(a.published_at), { dateStyle: "long" })}` : ""} · {t("minutes", { n: minutesOf(a, locale) })}
         </p>
+        <PageText className="mt-6" />
       </header>
       {cover && (
         <div className="mx-auto mt-14 max-w-[1200px] hov-x">

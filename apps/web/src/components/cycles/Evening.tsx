@@ -1,5 +1,6 @@
 "use client";
 // G47 (switch «eveningPage»): the page of the evening: tomorrow's Moon, a question that closes the day, one thing to let go. A line can stay, only for her.
+import { Speak } from "@/components/ui/Speak";
 import { eclipticLongitude, moonPhase } from "@hov/astro";
 import { SIGNS } from "@hov/astro/zodiac";
 import { useFormatter, useTranslations } from "next-intl";
@@ -44,7 +45,7 @@ export function Evening({ signsIn, app }: { signsIn: Record<string, string>; app
       </section>
       {s && <section className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <div><h2 className="text-[17px] text-gold">{t("askT")}</h2><p className="mt-3 font-display text-[clamp(1.8rem,4.8vw,2.9rem)] leading-[1.12] text-balance">{t(`q.${q}`)}</p>
-          <label className="mt-7 block"><span className="text-[16.5px]">{t("write")}</span><textarea rows={5} maxLength={1200} disabled={!mine.items} value={text} onChange={(e) => { setX(e.target.value); setState(""); }} className={cn("mt-2.5 block w-full resize-y rounded-[18px] border bg-transparent px-5 py-4 text-[17.5px] leading-relaxed outline-none focus:border-gold", line)} /></label>
+          <label className="mt-7 block"><span className="text-[16.5px]">{t("write")}</span><textarea rows={5} maxLength={1200} disabled={!mine.items} value={text} onChange={(e) => { setX(e.target.value); setState(""); }} className={cn("mt-2.5 block w-full resize-y rounded-[18px] border bg-transparent px-5 py-4 text-[17.5px] leading-relaxed outline-none focus:border-gold", line)} /><Speak value={text} max={1200} onText={(v) => { setX(v); setState(""); }} /></label>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2"><button type="button" disabled={!mine.items || x === null} onClick={() => void save()} className={cn(GOLD_BTN, "disabled:opacity-50")}>{t("keep")}</button><p role="status" className="text-[16px]">{state === "ok" ? t("kept") : state === "bad" ? t("bad") : ""}</p></div>
           <Kept signed={mine.signed} where={mine.where} app={app} here={app ? "/hovapp/evening" : "/astrology/evening"} className="mt-5" /></div>
         <div className={cn("border-t pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12", line)}><h2 className="font-display text-[1.9rem] leading-tight">{t("letT")}</h2><p className="mt-4 text-[18px] leading-relaxed">{t(`p.${s.phase}.x`)}</p><h2 className="mt-10 font-display text-[1.9rem] leading-tight">{t("doT")}</h2><p className="mt-4 text-[18px] leading-relaxed">{t(`d.${s.n % 7}`)}</p></div>

@@ -1,4 +1,7 @@
+import { PageText } from "@/components/ui/PageText";
 import { CardName } from "@/components/matrix/CardName";
+import { KeepThree } from "@/components/live/KeepThree";
+import { HandLetter } from "@/components/readings/HandLetter";
 import { TableSheet } from "@/components/live/TableSheet";
 import { tarotFaces } from "@/lib/brain/tarot-read";
 import { sheetOf, sheetPdf, tableOf } from "@/lib/live-sheet";
@@ -148,6 +151,7 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
         <p className="mt-4 overflow-hidden font-display text-[clamp(11px,3.55vw,1.25rem)] text-ellipsis whitespace-nowrap italic">{[subject.name, born, subject.city].filter(Boolean).join(" · ")}</p>
         {Number(r.price) === 0 && <p className="mt-5 text-[17px]"><Icon name="gift" className="mr-2 inline-block h-5 w-5 align-[-3px] text-gold" />{t("giftLine")}</p>}
         <div className="relative mt-8 flex flex-wrap items-start justify-center gap-3 print:hidden">
+          <PageText />
           <PrintButton label={t("print")} />
           <ReadingPdfButton
             title={t(`kinds.${r.kind}.title`)} kicker={t("pdf.kicker", { n: r.number })} subtitle={[subject.name, born, subject.city].filter(Boolean).join(" · ")} lang={locale} file={`house-of-venus-reading-${r.number}`}
@@ -169,12 +173,13 @@ export default async function ReadingView({ params }: { params: Promise<{ locale
 
       {rounds && settings.features.readingFilm !== false && <ReadingFilm rounds={rounds} film={filmOf(rounds, (r.subject as { film?: unknown }).film, lay!.map((x) => [...x.cards].sort((a, b) => a.p - b.p).map((c) => (c as { t?: number }).t)))} backs={backs} scene={settings.live.scene} reader={writer?.name} lang={told} />}
       {(r as { body?: string | null }).body && (
-        rounds ? <section lang={told} className="mx-auto mt-12 max-w-4xl"><TableSheet rounds={rounds} /></section> : <section className="mx-auto mt-14 max-w-2xl">
+        rounds ? <section lang={told} className="mx-auto mt-12 max-w-4xl"><TableSheet rounds={rounds} /><KeepThree rounds={rounds} id={r.id} lang={told} className="mt-16" /></section> : <section className="mx-auto mt-14 max-w-2xl">
           <ReportBody text={(r as { body: string }).body} />
         </section>
       )}
 
       {writer && <aside className="mx-auto mt-12 max-w-2xl break-inside-avoid"><p className="mb-3 text-[16px] text-muted">{t("byWho")}</p><StaffPanel c={writer} lang={lang}>{pageOf(writer) && <Link href={pageOf(writer)!} className="mt-4 inline-flex min-h-11 items-center text-[16px] underline underline-offset-4 hover:text-gold print:hidden">{t("herPage")}</Link>}</StaffPanel></aside>}
+      {r.body && mineNow && settings.features.handLetter === true && <HandLetter id={r.id} payment={settings.payment} className="mx-auto mt-12 max-w-3xl" />}
       {r.body && mineNow && <AfterReading id={r.id} first={after} say={settings.features.afterCare !== false || !!after?.said_at} ask={settings.features.oneMore !== false && !after?.q && !!r.body_at && Date.parse(r.body_at) + settings.after.hours * 3600_000 > Date.now()} until={r.body_at ? new Date(Date.parse(r.body_at) + settings.after.hours * 3600_000).toISOString() : undefined} />}
 
       {chart && (

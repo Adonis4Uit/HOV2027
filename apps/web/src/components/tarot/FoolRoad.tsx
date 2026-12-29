@@ -1,5 +1,6 @@
 "use client";
 // E41 (switch «foolRoad»): the Fool walks past the twenty-one Major Arcana, each card asks one question; the answers become a booklet to read, download and keep.
+import { Speak } from "@/components/ui/Speak";
 import { CardName } from "@/components/matrix/CardName";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -73,7 +74,7 @@ export function FoolRoad({ road, app }: { road: FoolStop[]; app?: boolean }) {
             <p className="text-[16.5px] text-[#E8CB8F]">{t("stop", { n: now, card: name(now) })}</p>
             <p className="mt-4 max-w-2xl text-[18px] leading-relaxed text-white/85">{stop.scene}</p>
             <label htmlFor="fool-answer" className="mt-7 block max-w-2xl font-display text-[clamp(1.75rem,4.8vw,2.7rem)] leading-[1.08] text-balance">{stop.ask}</label>
-            <textarea id="fool-answer" rows={6} maxLength={MAX} value={text} onChange={(e) => { setText(e.target.value); setState(""); }} placeholder={t("here")} className="mt-6 block w-full resize-y rounded-[14px] border-0 px-5 py-3 text-[18px] leading-[36px] text-[#2A1A20] shadow-[0_24px_50px_-26px_rgba(0,0,0,.9)] outline-none placeholder:text-[#2A1A20]/45 focus-visible:ring-2 focus-visible:ring-[#C9A46A]" style={{ background: "repeating-linear-gradient(#FBF5EA 0 35px, #d9c8ac 35px 36px)", backgroundPosition: "0 12px", backgroundAttachment: "local" }} />
+            <textarea id="fool-answer" rows={6} maxLength={MAX} value={text} onChange={(e) => { setText(e.target.value); setState(""); }} placeholder={t("here")} className="mt-6 block w-full resize-y rounded-[14px] border-0 px-5 py-3 text-[18px] leading-[36px] text-[#2A1A20] shadow-[0_24px_50px_-26px_rgba(0,0,0,.9)] outline-none placeholder:text-[#2A1A20]/45 focus-visible:ring-2 focus-visible:ring-[#C9A46A]" style={{ background: "repeating-linear-gradient(#FBF5EA 0 35px, #d9c8ac 35px 36px)", backgroundPosition: "0 12px", backgroundAttachment: "local" }} /><Speak value={text} max={MAX} onText={(v) => { setText(v); setState(""); }} />
             <div className="mt-3 flex min-h-8 flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[15.5px] text-white/65"><button type="button" aria-expanded={push} onClick={() => setPush(!push)} className="min-h-11 text-[#E8CB8F] underline underline-offset-[6px]">{t("help")}</button><span role="status">{state === "ok" ? t("kept") : state === "bad" ? tm("failed") : text.length > MAX - 300 ? t("left", { n: MAX - text.length }) : ""}</span></div>
             {push && <p className="hov-rise mt-1 max-w-2xl text-[17px] leading-relaxed text-white/90">{stop.push}</p>}
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"><button type="button" onClick={() => void on()} className={GOLD_BTN}>{t(now === ALL ? "end" : text.trim() ? "on" : "skip")}<Icon name="arrow" className="h-4 w-4" /></button>{now > 1 && <button type="button" onClick={() => go(now - 1)} className="min-h-12 text-[16.5px] underline underline-offset-[6px]">{t("back")}</button>}</div>

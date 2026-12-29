@@ -7323,6 +7323,14 @@
         "hardDays": {
           "t": "Trudne okazje",
           "s": "Dziesięć dni, w których nie wiadomo, co włożyć."
+        },
+        "pieceMonth": {
+          "t": "Rzecz miesiąca",
+          "s": "Jedna rzecz opowiedziana od włókna do wieczoru."
+        },
+        "pocket": {
+          "t": "W kieszeni",
+          "s": "Karta dnia, ostatnie teksty i paszport, także bez internetu."
         }
       }
     },
@@ -10482,6 +10490,10 @@
       "hardDays": {
         "n": "Trudne okazje",
         "d": "Dziesięć dni, w których nie wiadomo, co włożyć."
+      },
+      "pieceMonth": {
+        "n": "Rzecz miesiąca",
+        "d": "Jedna rzecz opowiedziana od włókna do wieczoru."
       }
     },
     "next": "Co dalej",
@@ -28954,5 +28966,332 @@
     "not": "Czego nie wkładać",
     "shop": "Rzeczy dla Twojej Wenus",
     "closet": "Zajrzyj do swojej szafy"
+  },
+  "LiveKeep": {
+    "title": "Co zabrać ze sobą",
+    "gesture": "Jeden gest",
+    "do": "Zrobię to",
+    "done": "Zrobione",
+    "share": "Wyślij sobie",
+    "copied": "Skopiowane"
+  },
+  "LiveCheck": {
+    "title": "Minuta przed stołem",
+    "lead": "Sprawdź dźwięk, mikrofon, kamerę i połączenie. Nic nie jest nagrywane ani wysyłane.",
+    "start": "Sprawdź",
+    "close": "Zamknij",
+    "ear": "Dźwięk",
+    "earT": "Zagramy trzy nuty.",
+    "earAsk": "Słychać je?",
+    "earOk": "Słychać dobrze.",
+    "earBad": "Podnieś głośność, wyłącz tryb cichy i sprawdź, czy słuchawki są połączone z tym urządzeniem.",
+    "yes": "Tak",
+    "no": "Nie",
+    "play": "Zagraj",
+    "again": "Jeszcze raz",
+    "mic": "Mikrofon",
+    "micT": "Przeglądarka zapyta o zgodę.",
+    "micGo": "Włącz mikrofon",
+    "micSay": "Powiedz kilka słów: pasek powinien się poruszać.",
+    "micOk": "Słyszymy Cię.",
+    "denied": "Przeglądarka nie dała dostępu. Dotknij kłódki obok adresu strony i zezwól na mikrofon albo kamerę.",
+    "cam": "Kamera",
+    "camT": "Nie jest potrzebna. Przy stole włączasz ją tylko, jeśli chcesz.",
+    "camGo": "Pokaż obraz",
+    "camOk": "Tak zobaczy Cię druga osoba. Najlepiej z lampą przed sobą, nie za plecami.",
+    "net": "Połączenie",
+    "netT": "Sprawdzamy…",
+    "netOk": "Dobre: odpowiedź po {n} ms.",
+    "netBad": "Połączenie jest słabe. Podejdź bliżej routera albo wyłącz inne filmy i pobierania.",
+    "note": "Trzy zielone znaki wystarczą: dźwięk, mikrofon i połączenie.",
+    "ready": "Wszystko gotowe. Do zobaczenia przy stole."
+  },
+  "LiveSubs": {
+    "start": "Napisy na żywo",
+    "stop": "Wyłącz napisy",
+    "speak": "Język, którym mówisz",
+    "hint": "Mówisz, a {n} czyta Twoje słowa. Głos na tekst zamienia usługa przeglądarki.",
+    "listening": "Słucham…",
+    "bad": "Przeglądarka nie może zamienić głosu na tekst. Sprawdź zgodę na mikrofon.",
+    "show": "Pokaż napisy",
+    "hide": "Ukryj napisy",
+    "mine": "W moim języku"
+  },
+  "LiveDates": {
+    "move": "Przenieś",
+    "moved": "Przeniesione",
+    "moveT": "Inny dzień, inna godzina",
+    "moveX": "Możesz przenieść termin jeszcze {n, plural, one {# raz} few {# razy} other {# razy}}, najpóźniej {h} godz. przed spotkaniem.",
+    "moveGo": "Przenieś termin",
+    "tooLate": "Do spotkania zostało mniej niż {h} godz.: teraz terminu nie można już przenieść samodzielnie. Napisz do nas, znajdziemy sposób.",
+    "tooMany": "Ten termin był już przeniesiony {n, plural, one {# raz} few {# razy} other {# razy}}. Napisz do nas, znajdziemy sposób.",
+    "when": "Ta godzina właśnie zniknęła. Wybierz inną.",
+    "state": "Tego terminu nie da się już zmienić.",
+    "bad": "Nie udało się. Spróbuj jeszcze raz.",
+    "none": "Teraz nie ma wolnych godzin.",
+    "wait": "Chwila…",
+    "keep": "Zostaw, jak jest",
+    "day": "Dzień",
+    "hour": "Godzina (Warszawa)",
+    "listT": "Żadna godzina nie pasuje?",
+    "listX": "Zostaw nam dni i porę. Gdy zwolni się miejsce, dostaniesz powiadomienie.",
+    "listOpen": "Powiadom mnie",
+    "listGo": "Zapisz mnie na listę",
+    "onList": "Damy Ci znać",
+    "onListX": "Szukamy miejsca: {d}, {p}.",
+    "anyDay": "dowolny dzień",
+    "days": "Które dni",
+    "daysX": "Bez wyboru: każdy dzień jest dobry.",
+    "time": "Pora",
+    "part": {
+      "any": "o każdej porze",
+      "morning": "rano",
+      "afternoon": "po południu",
+      "evening": "wieczorem"
+    },
+    "who": "Z kim",
+    "anyone": "Bez różnicy",
+    "back": "Wróć",
+    "change": "Zmień",
+    "off": "Zdejmij mnie z listy",
+    "pack": {
+      "title": "{n, plural, one {# czytanie} few {# czytania} other {# czytań}} w jednej cenie",
+      "lead": "Płacisz raz i siadasz do stołu wtedy, kiedy chcesz, w ciągu {m, plural, one {# miesiąca} other {# miesięcy}}.",
+      "save": "{x} mniej niż osobno",
+      "open": "Kup razem",
+      "pay": "Zapłać przelewem",
+      "points": "{n, plural, one {# punkt} few {# punkty} other {# punktów}} Wenus",
+      "later": "Nie teraz",
+      "consent": "Zgadzam się, żeby czytania zaczęły się przed upływem 14 dni. Za wykorzystane czytania nie ma zwrotu, za niewykorzystane w ciągu 14 dni od zakupu zwracamy pieniądze.",
+      "have": "{n, plural, one {Masz jeszcze # czytanie} few {Masz jeszcze # czytania} other {Masz jeszcze # czytań}}",
+      "haveX": "Następny stół weźmie jedno z nich i nic nie zapłacisz. Ważne do {d}.",
+      "waitT": "Czekamy na przelew",
+      "waitX": "Gdy pieniądze wpłyną, dostaniesz powiadomienie i czytania będą gotowe.",
+      "drop": "Rezygnuję",
+      "e": {
+        "consent": "Zaznacz najpierw zgodę.",
+        "credits": "Masz za mało punktów Wenus.",
+        "already": "Masz już czytania do wykorzystania.",
+        "bad": "Nie udało się. Spróbuj jeszcze raz."
+      }
+    }
+  },
+  "HandLetter": {
+    "title": "To czytanie napisane ręcznie",
+    "lead": "Przepiszemy je atramentem na pięknym papierze i wyślemy w kopercie zamkniętej pieczęcią.",
+    "open": "Poproś o list",
+    "go": "Zamawiam i płacę",
+    "going": "Chwila…",
+    "later": "Nie teraz",
+    "f": {
+      "name": "Imię i nazwisko",
+      "street": "Ulica i numer",
+      "zip": "Kod pocztowy",
+      "city": "Miasto",
+      "country": "Kraj"
+    },
+    "note": "Kilka słów dla osoby, która pisze (jeśli chcesz)",
+    "notePh": "Na przykład: to prezent, proszę o dedykację dla Ani.",
+    "consent": "Wiem, że list powstaje na zamówienie, tylko dla mnie: gdy zacznie się pisanie, nie można go zwrócić.",
+    "track": "Numer przesyłki: {x}",
+    "st": {
+      "pending": "Czekamy na przelew",
+      "paid": "Papier jest gotowy",
+      "writing": "Twój list powstaje",
+      "sent": "Twój list jest w drodze"
+    },
+    "stx": {
+      "pending": "Zaczniemy pisać, gdy pieniądze wpłyną.",
+      "paid": "Pisanie zaczyna się w najbliższych dniach.",
+      "writing": "Potem atrament musi wyschnąć, a pieczęć stwardnieć.",
+      "sent": "Szukaj w skrzynce koperty z pieczęcią."
+    },
+    "e": {
+      "consent": "Zaznacz najpierw zgodę.",
+      "address": "Uzupełnij imię, ulicę i miasto.",
+      "already": "O ten list już ktoś poprosił.",
+      "bad": "Nie udało się. Spróbuj jeszcze raz."
+    }
+  },
+  "PieceTale": {
+    "title": "Historia w czterech zdjęciach",
+    "lead": "Od pudełka, w którym przyjechała, do dnia, w którym ktoś ją założył.",
+    "k": {
+      "arrived": "Jak przyjechała",
+      "made": "Jak jest zrobiona",
+      "detail": "Szczegół",
+      "worn": "Na sobie"
+    }
+  },
+  "PieceMonth": {
+    "of": "Rzecz miesiąca, {m}",
+    "read": "Przeczytaj opowieść",
+    "see": "Zobacz tę rzecz",
+    "seeSold": "Zobacz, jaka była",
+    "sold": "Znalazła już swoją osobę",
+    "past": "Poprzednie miesiące"
+  },
+  "SheetMeasure": {
+    "open": "Zmierz ze zdjęcia, z kartką A4",
+    "title": "Zmierz ze zdjęcia",
+    "bad": "Tego zdjęcia nie da się otworzyć. Spróbuj z innym.",
+    "corners": "Przesuń cztery punkty na rogi kartki. Pod palcem widać powiększenie.",
+    "choose": "Dotknij wymiaru, który chcesz zmierzyć.",
+    "points": "{k}: przesuń dwa punkty na brzegi ubrania.",
+    "alt": "Twoje zdjęcie ubrania z kartką",
+    "point": "Punkt {n}, przesuwasz go strzałkami",
+    "next": "Kartka się zgadza",
+    "land": "Kartka leży poziomo",
+    "port": "Kartka leży pionowo",
+    "use": "Użyj tych wymiarów",
+    "back": "Popraw kartkę",
+    "other": "Inne zdjęcie",
+    "close": "Wpiszę je ręcznie",
+    "note": "Zdjęcie zostaje na Twoim urządzeniu. Na płasko pomyłka to zwykle około centymetra.",
+    "how": [
+      "Rozłóż ubranie płasko, zapięte, na podłodze albo na łóżku.",
+      "Połóż na nim zwykłą kartkę A4, całą widoczną.",
+      "Zrób zdjęcie z góry, tak żeby zmieściło się całe ubranie."
+    ]
+  },
+  "PieceOffer": {
+    "title": "Zaproponuj swoją cenę",
+    "signIn": "Żeby zaproponować cenę, potrzebujesz konta: tam przyjdzie odpowiedź.",
+    "login": "Zaloguj się",
+    "lead": "Każda rzecz jest jedna, ale chętnie słuchamy. Jeśli się zgodzimy, cena jest Twoja przez {d, plural, one {jeden dzień} few {# dni} other {# dni}}.",
+    "mine": "Twoja cena",
+    "note": "Dwa słowa od Ciebie (możesz pominąć)",
+    "send": "Wyślij propozycję",
+    "going": "Wysyłam…",
+    "st": {
+      "open": "czekamy z odpowiedzią",
+      "counter": "mamy dla Ciebie cenę",
+      "yes": "uzgodniona"
+    },
+    "open": "Twoja propozycja: {p}",
+    "wait": "Odpowiadamy osobiście. Damy Ci znać także w powiadomieniach.",
+    "counter": "Możemy zejść do {p}",
+    "until": "Ta cena czeka do: {d}.",
+    "take": "Zgadzam się",
+    "yes": "Zgoda: {p}",
+    "yesX": "Wpisz ten kod w koszyku. Rzecz czeka na Ciebie do: {d}.",
+    "no": "Tym razem nie możemy",
+    "dead": "Ta cena już wygasła",
+    "again": "Zaproponuj jeszcze raz",
+    "drop": "Wycofuję propozycję",
+    "copy": "Kopiuj",
+    "copied": "Skopiowany",
+    "e": {
+      "low": "To za mało. Przesuń suwak trochę wyżej.",
+      "high": "Ta kwota nie jest niższa od ceny.",
+      "already": "Masz już jedną propozycję dla tej rzeczy.",
+      "times": "To już wszystkie próby dla tej rzeczy.",
+      "gone": "Ta rzecz nie jest już wolna.",
+      "late": "Ta cena już wygasła.",
+      "blocked": "To konto nie może wysyłać propozycji.",
+      "bad": "Nie udało się. Spróbuj jeszcze raz."
+    }
+  },
+  "SizeWish": {
+    "open": "Podoba mi się, ale w innym rozmiarze",
+    "signIn": "Zaloguj się, a zapiszemy Twój rozmiar i damy Ci znać.",
+    "login": "Zaloguj się",
+    "lead": "Ta rzecz jest jedna, więc nie zamówimy jej w innym rozmiarze. Weźmiemy jednak Twój na listę, gdy ruszymy na targi.",
+    "size": "Twój rozmiar",
+    "note": "Coś jeszcze?",
+    "notePh": "Na przykład: może być ciemniejszy",
+    "go": "Zapisz na listę",
+    "going": "Zapisuję…",
+    "kept": "Szukamy dla Ciebie rozmiaru {s}.",
+    "change": "Zmień",
+    "drop": "Usuń",
+    "bad": "Nie udało się zapisać. Spróbuj jeszcze raz."
+  },
+  "SearchMine": {
+    "label": "Szukaj na swoim koncie",
+    "ph": "Słowo, karta, tkanina…",
+    "clear": "Wyczyść",
+    "reading": "Zaglądam do Twoich rzeczy…",
+    "none": "Nic takiego tu nie ma. Spróbuj krótszego słowa.",
+    "n": "{n, plural, one {# wynik} few {# wyniki} other {# wyników}}",
+    "k": {
+      "bought": "Twoja rzecz",
+      "wish": "Na liście życzeń",
+      "closet": "W szafie",
+      "order": "Zamówienie",
+      "reading": "Czytanie",
+      "report": "Raport"
+    }
+  },
+  "MyArchive": {
+    "title": "Wszystko w jednym folderze",
+    "lead": "Raporty, czytania, certyfikaty i Twoje notatki, każde jako PDF. Folder powstaje na Twoim urządzeniu i zostaje tylko u Ciebie.",
+    "what": "Co zabierasz",
+    "look": "Zbieram Twoje dokumenty…",
+    "empty": "Jeszcze nic tu nie ma. Pierwsze czytanie, raport albo notatka otworzy ten folder.",
+    "p": {
+      "reports": "Raporty",
+      "readings": "Czytania",
+      "certs": "Certyfikaty",
+      "notes": "Moje notatki"
+    },
+    "go": "Pobierz folder",
+    "making": "Przygotowuję {n} z {all}",
+    "stop": "Zatrzymaj",
+    "done": "Gotowe. Folder jest w pobranych plikach.",
+    "part": "Folder jest gotowy, ale {n, plural, one {jednego tekstu} few {# tekstów} other {# tekstów}} nie udało się dodać.",
+    "bad": "Nie udało się. Spróbuj jeszcze raz.",
+    "cert": {
+      "title": "Certyfikat rzeczy",
+      "date": "Kupiona",
+      "fabric": "Tkanina",
+      "era": "Epoka",
+      "origin": "Pochodzenie",
+      "condition": "Stan",
+      "measures": "Wymiary",
+      "link": "Certyfikat cyfrowy, ważny zawsze:"
+    }
+  },
+  "Pocket": {
+    "title": "W kieszeni",
+    "lead": "Karta dnia, ostatnie teksty i paszport. Otwierają się także w samolocie i w metrze.",
+    "card": "Karta na dziś",
+    "cardGo": "Otwórz wyrocznię",
+    "passport": "Twój paszport",
+    "passportNo": "Paszport powstaje z daty i miejsca urodzenia.",
+    "passportGo": "Uzupełnij je w profilu.",
+    "login": "Zaloguj się.",
+    "pos": {
+      "sun": "Słońce",
+      "moon": "Księżyc",
+      "venus": "Wenus",
+      "ascendant": "Ascendent"
+    },
+    "texts": "Ostatnie teksty dla Ciebie",
+    "textsNo": "Tu zostaną Twoje czytania i raporty, gdy tylko powstaną.",
+    "textsLogin": "Zaloguj się, a ostatnie czytania i raporty zostaną w tym telefonie.",
+    "note": "Kopia odnawia się raz dziennie, gdy jest internet, i znika przy wylogowaniu."
+  },
+  "Speak": {
+    "start": "Powiedz na głos",
+    "stop": "Koniec",
+    "listen": "Słucham…",
+    "who": "Głos zamienia na tekst Twoja przeglądarka. Niczego nie nagrywamy.",
+    "mic": "Przeglądarka nie dała dostępu do mikrofonu. Włącz go w ustawieniach strony.",
+    "net": "Do pisania głosem potrzebny jest internet."
+  },
+  "WeekStrip": {
+    "title": "Twój tydzień",
+    "moon": "Księżyc w znaku {sign}",
+    "theMoon": "Na niebie",
+    "number": "Twoja liczba",
+    "card": "Karta",
+    "needBirth": "Dodaj datę urodzenia, a pojawi się Twoja liczba"
+  },
+  "PageText": {
+    "title": "Wielkość tekstu na tej stronie",
+    "less": "Mniejszy tekst",
+    "more": "Większy tekst",
+    "now": "Wielkość {n} z 4"
   }
 }

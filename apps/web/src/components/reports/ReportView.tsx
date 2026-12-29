@@ -3,6 +3,7 @@
  * One report of the member (gen_orders row): follows the writing (the page reads the row again every few seconds),
  * shows the text with its "## " headings, saves it as PDF, copies or shares it, and asks for a review when ready.
  */
+import { PageText } from "@/components/ui/PageText";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useFeature } from "@/components/ui/SiteUi";
 import { ReportListen } from "./ReportListen";
@@ -255,7 +256,8 @@ export function ReportView({ id, initial, app = false, kicker, aiLabel = true, b
 
       {o.status === "ready" && o.body && (
         <>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <PageText />
             <button type="button" className={btn} disabled={pdfBusy} onClick={async () => { setPdfBusy(true); try { await reportPdf(o, kicker, locale, banner, signs, look, look?.inText === false ? [] : pics); } finally { setPdfBusy(false); } }}><Icon name="upload" className="h-4 w-4 rotate-180" />{pdfBusy ? "…" : t("pdf")}</button>
             <button type="button" className={btn} disabled={pdfBusy} onClick={async () => {
               // «Print»: the same pages as the PDF (cover, every fact, the cards, the pictures), opened to print; the plain

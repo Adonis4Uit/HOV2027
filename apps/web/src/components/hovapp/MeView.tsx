@@ -1,4 +1,6 @@
 "use client";
+import { MyArchive } from "@/components/account/MyArchive";
+import { SearchMine } from "@/components/account/SearchMine";
 import { FacePicker } from "@/components/account/FacePicker";
 import { MyFace } from "@/components/ui/Face";
 import { VoiceChoice } from "@/components/mine/Voice";
@@ -94,6 +96,7 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, c
           <div className="mt-5"><FacePicker app /></div>
         </details>
       )}
+      <SearchMine app />
       <AppTodo />
       <Badges />
       <WidgetLink />
@@ -118,6 +121,7 @@ export function MeView({ plans, readings, pay, moonSign: made, at, memberLook, c
       <MyAccount contact={contact} />
       <InviteCard />
       <DeepShelf />
+      <MyArchive app />
 
       {/* Readings */}
       <section id="readings" className="scroll-mt-24">

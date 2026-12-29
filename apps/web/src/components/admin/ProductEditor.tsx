@@ -18,6 +18,7 @@ import { PhotoFill } from "./PhotoFill";
 import { PhotoVerdict } from "./PhotoCheck";
 import { PriceHint } from "./PriceHint";
 import { FlawCard } from "./FlawCard";
+import { TaleCard } from "./TaleCard";
 import { MendSheet } from "./MendSheet";
 import { PieceStoryCard } from "./PieceStoryCard";
 import { PieceTextsCard } from "./PieceTextsCard";
@@ -233,6 +234,7 @@ export function ProductEditor({
         <VelvetCard p={p} set={set} />
         <PieceStoryCard p={p} set={set} />
         {mending && p.id && <MendSheet product={p.id} />}
+        {p.tale && <TaleCard p={p} set={(v) => set("tale", v)} ai={!narrow} />}
         <FlawCard p={p} set={(v) => set("flaws", v)} ai={!narrow} />
 
         <Card title={t.sShop}>

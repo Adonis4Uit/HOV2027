@@ -85,6 +85,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/for-you", "gift", l("Podaruj stronę", "Give a page", "Regala una pagina")),
     c("/auctions", "chart", l("Aukcje", "Auctions", "Aste")),
     c("/trade-in", "bag", l("Oddaj rzecz", "Trade in", "Dai indietro un capo")),
+    c("/shop/month", "star", l("Rzecz miesiąca", "The piece of the month", "Il capo del mese"), { shopOnly: true }),
     c("/shop/sold", "sold", l("Już sprzedane", "Already sold", "Già venduti")),
   ], { shopOnly: true }),
   m("astrology", "/astrology", "star", l("Astrologia", "Astrology", "Astrologia"), [

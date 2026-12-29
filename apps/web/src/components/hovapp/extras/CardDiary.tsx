@@ -1,4 +1,5 @@
 "use client";
+import { Speak } from "@/components/ui/Speak";
 import { Mood } from "@/components/icons/Mood";
 import { CardName } from "@/components/matrix/CardName";
 import { useLocale, useTranslations } from "next-intl";
@@ -131,7 +132,7 @@ export function CardDiary() {
                 <button key={m} type="button" disabled={busy} onClick={() => void save({ mood: i + 1 })} aria-pressed={mine?.mood === i + 1} aria-label={t(`moods.${i + 1}`)} className={cn("flex h-12 w-12 items-center justify-center rounded-full border text-2xl transition-transform", mine?.mood === i + 1 ? "scale-110 border-[color:var(--app-gold)] bg-[color:var(--app-gold)]/20" : "border-white/15")}><Mood n={m} className="h-7 w-7" /></button>
               ))}
             </div>
-            <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} rows={3} placeholder={t("notePh")} className="w-full rounded-2xl border border-white/15 bg-transparent p-4 text-sm focus:border-[color:var(--app-gold)] focus:outline-none" />
+            <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} rows={3} placeholder={t("notePh")} className="w-full rounded-2xl border border-white/15 bg-transparent p-4 text-sm focus:border-[color:var(--app-gold)] focus:outline-none" /><Speak value={note} max={500} onText={setNote} />
             <button type="button" disabled={busy} onClick={() => void save({ note })} className="flex min-h-11 w-full items-center justify-center rounded-full bg-[color:var(--app-gold)] px-5 text-[11px] tracking-[0.16em] text-[color:var(--app-bg)] uppercase disabled:opacity-60">{busy ? "…" : t("save")}</button>
           </div>
         )}

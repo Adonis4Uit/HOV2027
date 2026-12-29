@@ -1,5 +1,6 @@
 "use client";
 // H28 (switch «arcLetter»): once a year, on the birthday, the arcanum at the centre of the Matrix writes a letter in the first person.
+import { Speak } from "@/components/ui/Speak";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Night, useBorn } from "@/components/cycles/kit";
@@ -40,7 +41,7 @@ export function ArcLetter({ app }: { app?: boolean }) {
         {open && <div className="mt-7 flex flex-wrap items-center justify-center gap-4"><PrintButton className="h-13 border-white/30 text-[15px] tracking-normal normal-case" /><button type="button" onClick={() => setOpen(false)} className="min-h-12 text-[16px] text-[#E8CB8F] underline underline-offset-[6px]">{t("fold")}</button></div>}
       </div>}
       {m && days && open && <section className={cn("grid gap-x-14 gap-y-6 border-t pt-10 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]", line)}><h2 className={H2}>{t("replyT")}</h2><div><p className="max-w-2xl text-[17.5px] leading-relaxed">{t("replyX")}</p>
-        <textarea rows={5} maxLength={1500} value={text} aria-label={t("replyT")} onChange={(e) => { setText(e.target.value); setSaid(""); }} className={cn("mt-5 block w-full max-w-2xl resize-y rounded-2xl border bg-transparent px-4 py-3 text-[17.5px] leading-relaxed", line)} />
+        <textarea rows={5} maxLength={1500} value={text} aria-label={t("replyT")} onChange={(e) => { setText(e.target.value); setSaid(""); }} className={cn("mt-5 block w-full max-w-2xl resize-y rounded-2xl border bg-transparent px-4 py-3 text-[17.5px] leading-relaxed", line)} /><Speak value={text} max={1500} onText={(v) => { setText(v); setSaid(""); }} />
         <button type="button" disabled={!text.trim()} onClick={() => void put(ref, { a: text.trim().slice(0, 1500) }).then((ok) => { setSaid(ok ? "ok" : "no"); if (ok) track("arcletter.reply"); })} className="mt-4 inline-flex min-h-14 items-center rounded-full bg-[#7A1E4E] px-8 text-[17px] text-white disabled:opacity-50">{t("keep")}</button>
         {said && <p role="status" className="mt-3 text-[16px]">{said === "ok" ? t("kept") : tm("failed")}</p>}<Kept signed={signed} where={where} app={app} here={app ? "/hovapp/arc-letter" : "/matrix/letter"} className="mt-3" />
         {older.length > 0 && <ul className="mt-8">{older.map((i) => <li key={i.ref} className={cn("border-t py-5", line)}><p className="font-display text-[1.4rem]">{i.ref}</p><p className="mt-1 text-[17px] leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]">{i.data.a}</p></li>)}</ul>}</div></section>}

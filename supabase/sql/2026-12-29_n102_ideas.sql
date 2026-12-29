@@ -1,4 +1,4 @@
--- House of Venus · N102 (29/12/2026): the database step for the ideas H2–H6, H8, H11, H35–H39, H49–H51, H55, H58.
+-- House of Venus · N102 (29/12/2026): the database step for the ideas H2–H6, H8, H11, H35–H39, H49–H51, H55, H58, H59.
 -- New tables and columns, nothing is deleted. Safe to run twice.
 
 -- 1. Answers in the Salon: also under the spread of the week («2026-W53-spread») and in the book club («2027-M01-q1»).
@@ -111,7 +111,7 @@ begin
 end $f$;
 
 create or replace function public.live_move(p_code text, p_at timestamptz) returns jsonb language plpgsql security definer set search_path to '' as $f$
-declare u uuid := auth.uid(); t public.live_tables; m jsonb := coalesce((select value -> 'move' from public.site_settings where key = 'live'), '{}'::jsonb); v_hours int := greatest(1, coalesce((m ->> 'hours')::int, 24)); v_times int := greatest(1, coalesce((m ->> 'times')::int, 2)); v_who text; v_when text; v_was text;
+declare u uuid := auth.uid(); t public.live_tables; m jsonb := coalesce((select value -> 'shift' from public.site_settings where key = 'live'), '{}'::jsonb); v_hours int := greatest(1, coalesce((m ->> 'hours')::int, 24)); v_times int := greatest(1, coalesce((m ->> 'times')::int, 2)); v_who text; v_when text; v_was text;
 begin
   if u is null then raise exception 'auth_required'; end if;
   if not public.feature_on('liveMove') then raise exception 'off'; end if;
@@ -130,7 +130,7 @@ end $f$;
 
 -- What the lobby needs to know in one call: how much can still be moved, her three readings, her place on the waiting list.
 create or replace function public.live_extra() returns jsonb language plpgsql stable security definer set search_path to '' as $f$
-declare u uuid := auth.uid(); m jsonb := coalesce((select value -> 'move' from public.site_settings where key = 'live'), '{}'::jsonb);
+declare u uuid := auth.uid(); m jsonb := coalesce((select value -> 'shift' from public.site_settings where key = 'live'), '{}'::jsonb);
 begin
   return jsonb_build_object('move', jsonb_build_object('on', public.feature_on('liveMove'), 'hours', greatest(1, coalesce((m ->> 'hours')::int, 24)), 'times', greatest(1, coalesce((m ->> 'times')::int, 2))),
     'moved', coalesce((select jsonb_object_agg(code, moved) from public.live_tables where host = u and kind = 'reader' and status in ('ask','wait')), '{}'::jsonb), 'pack', public.live_pack_price(),
@@ -321,21 +321,45 @@ begin
     from (select (now() at time zone 'Europe/Warsaw')::date - k d from generate_series(0, least(90, greatest(1, p_days)) - 1) k) g) x), '[]'::jsonb);
 end $f$;
 
--- 6. Joining two accounts: the new tables follow.
+-- 6. How fast the pages open on real phones: only sums by page and by week, nothing about who visits.
+create table if not exists public.page_speed (
+  week date not null, path text not null, dev text not null check (dev in ('phone','desktop')), n int not null default 0, lcp bigint not null default 0, slow int not null default 0, ttfb bigint not null default 0, inp bigint not null default 0, cls numeric not null default 0, kb bigint not null default 0, what jsonb not null default '{}', primary key (week, path, dev));
+alter table public.page_speed enable row level security;
+drop policy if exists "speed: team" on public.page_speed; create policy "speed: team" on public.page_speed for select to authenticated using ((select public.is_staff()));
+create or replace function public.speed_mark(p jsonb) returns void language plpgsql security definer set search_path to '' as $f$
+declare d date := date_trunc('week', now() at time zone 'Europe/Warsaw')::date; v_path text := left(regexp_replace(coalesce(p ->> 'path', ''), '[?#].*$', ''), 120); v_dev text := case when p ->> 'dev' = 'phone' then 'phone' else 'desktop' end; v_lcp int := least(60000, greatest(0, coalesce((p ->> 'lcp')::numeric, 0)))::int; v_what text := case when p ->> 'what' in ('image','text','video') then p ->> 'what' else 'other' end;
+begin
+  if not public.feature_on('speedWatch') or v_path !~ '^/' or v_lcp = 0 then return; end if;
+  if (select count(*) from public.page_speed where week = d) > 3000 and not exists (select 1 from public.page_speed where week = d and path = v_path and dev = v_dev) then return; end if;
+  insert into public.page_speed as s (week, path, dev, n, lcp, slow, ttfb, inp, cls, kb, what)
+  values (d, v_path, v_dev, 1, v_lcp, case when v_lcp > 2500 then 1 else 0 end, least(60000, greatest(0, coalesce((p ->> 'ttfb')::numeric, 0)))::int, least(10000, greatest(0, coalesce((p ->> 'inp')::numeric, 0)))::int, least(5, greatest(0, coalesce((p ->> 'cls')::numeric, 0))), least(100000, greatest(0, coalesce((p ->> 'kb')::numeric, 0)))::int, jsonb_build_object(v_what, 1))
+  on conflict (week, path, dev) do update set n = s.n + 1, lcp = s.lcp + excluded.lcp, slow = s.slow + excluded.slow, ttfb = s.ttfb + excluded.ttfb, inp = s.inp + excluded.inp, cls = s.cls + excluded.cls, kb = s.kb + excluded.kb, what = jsonb_set(s.what, array[v_what], to_jsonb(coalesce((s.what ->> v_what)::int, 0) + 1));
+end $f$;
+create or replace function public.speed_weekly() returns void language plpgsql security definer set search_path to '' as $f$
+declare r record; d date := date_trunc('week', now() at time zone 'Europe/Warsaw')::date - 7;
+begin
+  delete from public.page_speed where week < d - 180;
+  if not public.feature_on('speedWatch') then return; end if;
+  select path, lcp / n ms, n into r from public.page_speed where week = d and dev = 'phone' and n >= 3 order by lcp / n desc limit 1;
+  if found and r.ms > 2500 then perform public.admin_event('site_check', r.path || ' · ' || round(r.ms / 1000.0, 1) || ' s', '/admin/speed'); end if;
+end $f$;
+select cron.schedule('hov-speed', '35 6 * * 1', 'select public.speed_weekly()');
+
+-- 7. Joining two accounts: the new tables follow.
 do $do$ declare d text := pg_get_functiondef('public.account_join_tables()'::regprocedure); begin
   if d not like '%live_packs%' then execute replace(d, '(''contact_messages'', ''user_id'', '''')', '(''contact_messages'', ''user_id'', ''''), (''live_packs'', ''user_id'', ''readings''), (''live_waits'', ''user_id'', ''''), (''hand_letters'', ''user_id'', ''readings''), (''piece_offers'', ''user_id'', ''requests''), (''size_wishes'', ''user_id'', ''wishes''), (''editor_questions'', ''user_id'', ''requests''), (''client_words'', ''user_id'', '''')'); end if;
 end $do$;
 
--- 7. Who can call what.
+-- 8. Who can call what.
 do $do$ declare f text; begin
-  foreach f in array array['live_pack_price()','live_pack_buy(text,text,boolean)','live_pack_do(uuid,text)','live_move(text,timestamptz)','live_extra()','hand_letter_price()','hand_letter_ask(uuid,jsonb,text,text,text,boolean)','hand_letter_do(uuid,text,text)','shop_team()','editor_team()','offer_rules()','offer_make(uuid,numeric,text,text)','offer_do(uuid,text,numeric,text)','most_saved(int,int)','word_ask(uuid,text,text,text,text)','word_answer(uuid,boolean,text)','shop_days(int)'] loop
+  foreach f in array array['live_pack_price()','live_pack_buy(text,text,boolean)','live_pack_do(uuid,text)','live_move(text,timestamptz)','live_extra()','hand_letter_price()','hand_letter_ask(uuid,jsonb,text,text,text,boolean)','hand_letter_do(uuid,text,text)','shop_team()','editor_team()','offer_rules()','offer_make(uuid,numeric,text,text)','offer_do(uuid,text,numeric,text)','most_saved(int,int)','word_ask(uuid,text,text,text,text)','word_answer(uuid,boolean,text)','shop_days(int)','speed_mark(jsonb)'] loop
     execute format('revoke all on function public.%s from public, anon', f); execute format('grant execute on function public.%s to authenticated, service_role', f); end loop;
-  foreach f in array array['live_pack_price()','offer_rules()','most_saved(int,int)','shop_team()','editor_team()'] loop execute format('grant execute on function public.%s to anon', f); end loop;
-  foreach f in array array['live_freed()','editor_question_out()','live_charge(public.live_tables)','live_shut()'] loop execute format('revoke all on function public.%s from public, anon, authenticated', f); end loop;
+  foreach f in array array['live_pack_price()','offer_rules()','most_saved(int,int)','shop_team()','editor_team()','speed_mark(jsonb)'] loop execute format('grant execute on function public.%s to anon', f); end loop;
+  foreach f in array array['live_freed()','editor_question_out()','live_charge(public.live_tables)','live_shut()','speed_weekly()'] loop execute format('revoke all on function public.%s from public, anon, authenticated', f); end loop;
 end $do$;
-grant select on public.live_packs, public.hand_letters, public.piece_offers to authenticated;
+grant select on public.page_speed, public.live_packs, public.hand_letters, public.piece_offers to authenticated;
 grant select, insert, update, delete on public.live_waits, public.size_wishes, public.client_words, public.editor_questions to authenticated;
 grant select on public.editor_questions, public.client_words to anon;
 notify pgrst, 'reload schema';
 
-select 'OK: database aggiornato' as risultato, (select count(*) from information_schema.tables where table_schema = 'public' and table_name in ('live_packs','live_waits','hand_letters','piece_offers','size_wishes','editor_questions','client_words')) as tabelle_nuove;
+select 'OK: database aggiornato' as risultato, (select count(*) from information_schema.tables where table_schema = 'public' and table_name in ('live_packs','live_waits','hand_letters','piece_offers','size_wishes','editor_questions','client_words','page_speed')) as tabelle_nuove;

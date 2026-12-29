@@ -83,7 +83,7 @@ export function ImageUploader({ value, onChange, folder, labels, max = 12 }: { v
       }}
       className={cn("rounded-lg transition", over && "bg-[#B08D57]/10 ring-2 ring-[#B08D57] ring-offset-4 ring-offset-white dark:ring-offset-[#17151A]")}
     >
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+      <div className={max === 1 ? "grid max-w-[15rem] grid-cols-1 gap-3" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5"}>
         {value.map((src, i) => (
           <div
             key={src}
