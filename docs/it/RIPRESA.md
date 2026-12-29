@@ -66,7 +66,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   Database accettato il 29/12.
 - N101 (29/12): etichette leggibili in tutto il sito e nella HOV APP (opzione «Etichette leggibili»), freccia indietro in tutte le pagine interne dell'app,
   stanze vuote con la foto, intestazioni sistemate; link controllati, zero rotti. 60 idee nuove H1–H60 proposte.
-- N102 (29/12, 10:41): 47 idee H approvate, elenco con le caselle in LISTA-LAVORI.md (N102). H8 creata ma spenta, H35 accesa con un esempio. «Bello fatto bene, fai tutto.»
+- N102 (29/12, 10:41): 47 idee H approvate, elenco con le caselle in LISTA-LAVORI.md (N102). H8 creata ma spenta, H35 accesa con un esempio. «Bello fatto bene, fai tutto.» Tutti i blocchi A–H scritti e inviati il 29/12 (A–C 3fe9eaca, D–F bfd779c1, G–H d5bba7ec). MANCA SOLO il database: file supabase/sql/2026-12-29_n102_ideas.sql, inviato più volte e non ancora applicato. Quando dice «manda» = apply_migration n102_ideas SUBITO; quando dice «fatto» = controllare tabelle e funzioni, poi SPREAD_TALK = true in lib/week-talk.ts, spuntare H11, pubblicare.
 - N99 (28/12, dalle 13:40): 29 copertine nuove dei pannelli da scegliere («Cambia foto» sulla copertina o Admin › Immagini › Copertine dei
   pannelli; amministrazione con il logo in ottone, le altre come prima), niente immagini eliminate, Telegram da zero in Admin › Guide e nei
   documenti, comandi nuovi del bot, mazzi Schizzo d'atelier e Barocco rosa attivi, amministrazione guardata dal vivo in Chrome.
