@@ -7,7 +7,10 @@ import { SITE_URL } from "./site-url";
 
 const GEN = `${SITE_URL}/gen`;
 /** Slot → the ready alternatives, besides its first picture. */
-export const MEDIA_ALTS: Record<string, string[]> = Object.fromEntries(Object.entries(DESK_ALTS).map(([k, n]) => [`desk.${k}`, Array.from({ length: n }, (_, i) => `${GEN}/desk/${k}-${i + 1}.jpg`)]));
+export const MEDIA_ALTS: Record<string, string[]> = { ...Object.fromEntries(Object.entries(DESK_ALTS).map(([k, n]) => [`desk.${k}`, Array.from({ length: n }, (_, i) => `${GEN}/desk/${k}-${i + 1}.jpg`)])),
+  // N103: other packshots of the arcana that were made (first tries, second versions).
+  ...Object.fromEntries(([[3, ["office", "coffee", "night", "weekend", "day", "evening", "front", "back"]], [13, Array.from({ length: 10 }, (_, i) => `top${i + 1}`)], [20, ["ceremony", "home", "city", "board"]]] as [number, string[]][]).flatMap(([a, l]) => l.map((p) => [`arc.${a}.${p}`, [`${GEN}/arcana/${a}/alt/${p}.jpg`]] as const))),
+};
 
 /** Where the subject of a cover stands (object-position), so that a low band never cuts the sign. */
 const FOCUS: Record<string, string> = { "desk/admin-1": "90% 18%", "desk/admin-2": "90% 42%", "desk/admin-3": "90% 38%" };

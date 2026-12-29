@@ -8,11 +8,11 @@
 ## N103 — Le richieste di Kaja (29/12/2026, 18:50): Matrice, arcani e moda, consulenze di guardaroba
 > Fonti: messaggi di Kaja (12 schermate) + paulinalipska.pl (consulenze di guardaroba) + matrixdestiny.io (guida alla Matrice) + TikTok (il centro e il punto del ritratto mostrano lo stile). «Fai tutti i packshot possibili», generazione illimitata. Pagamenti in fase di prova, tutto modificabile dal pannello.
 
-- [ ] K1 (immagini in arrivo: arcani 1–12 pronti) · Packshot generale per ognuno dei 22 arcani (capi, borsa, scarpe, gioielli, orologio, colori, tessuti) con titolo ARCANO n
-- [ ] K2 · Dieci packshot per ogni arcano secondo l'occasione (ufficio, caffè, amiche, sera, appuntamento, weekend, viaggio, cerimonia, casa, passeggiata)
+- [x] K1 · Packshot generale per ognuno dei 22 arcani (capi, borsa, scarpe, gioielli, orologio, colori, tessuti) con titolo ARCANO n
+- [x] K2 · Dieci packshot per ogni arcano secondo l'occasione (ufficio, caffè, amiche, sera, appuntamento, weekend, viaggio, cerimonia, casa, passeggiata)
 - [x] K3 · Per ogni arcano: palette, fantasie, tessuti, tipi di capo, gioielli, borse, scarpe, orologio; che cosa portare e che cosa evitare
-- [ ] K4 · Trucco e capelli per ogni arcano, su una modella, moderni (di oggi)
-- [ ] K5 · I dieci capi più desiderati del guardaroba di ogni arcano, anche in packshot
+- [x] K4 · Trucco e capelli per ogni arcano, su una modella, moderni (di oggi)
+- [x] K5 · I dieci capi più desiderati del guardaroba di ogni arcano, anche in packshot
 - [x] K6 · Nella Matrice: tocca un punto e si legge che cos'è (ritratto, talento, centro, madre, padre, coda karmica, amore, soldi…) e il look di quel numero; per la moda contano il punto del RITRATTO e il CENTRO
 - [x] K7 · Ogni energia in positivo e in negativo
 - [x] K8 · Previsione dell'anno: energia dell'età + punto opposto = codice dell'anno; anche per la coppia
