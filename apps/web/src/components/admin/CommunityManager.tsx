@@ -12,6 +12,9 @@ import type { WeekQuestions } from "@/lib/week-question";
 import { useFeature } from "@/components/ui/SiteUi";
 import { PersonStory } from "./PersonStory";
 import { useToast } from "./Toaster";
+import type { BookClub } from "@/lib/book-club";
+import { BookClubEditor } from "./BookClubEditor";
+import { ClientWords } from "./ClientWords";
 import { WeekQuestionCard } from "./WeekQuestionCard";
 import { btnDanger, btnGhost, btnPrimary, Card, inputClass, textareaClass } from "./ui";
 
@@ -83,11 +86,11 @@ const T = {
 type K = keyof typeof T;
 const TABLE: Record<string, string> = { thread: "forum_threads", post: "forum_posts", wall: "wall_posts", review: "reviews", profile: "community_profiles", answer: "week_answers" };
 
-export function CommunityManager({ reports, reviews, rooms, members, threads, questions, weeks }: { reports: Report[]; reviews: Review[]; rooms: Category[]; members: Member[]; threads: Thread[]; questions: WeekQuestions; weeks: { week: string; dates: string }[] }) {
+export function CommunityManager({ reports, reviews, rooms, members, threads, questions, weeks, books, ai = true, first }: { books: BookClub; ai?: boolean; /** ?tab= of the address. */ first?: string; reports: Report[]; reviews: Review[]; rooms: Category[]; members: Member[]; threads: Thread[]; questions: WeekQuestions; weeks: { week: string; dates: string }[] }) {
   const lang = (useLocale() as keyof L3) ?? "en";
   const t = (k: K) => T[k][lang] ?? T[k].en;
-  const [tab, setTab] = useState<"overview" | "reports" | "reviews" | "rooms" | "members" | "content" | "question">(reports.some((r) => r.status === "open") ? "reports" : "overview");
-  const story = useFeature("personStory");
+  const [tab, setTab] = useState<"overview" | "reports" | "reviews" | "rooms" | "members" | "content" | "question" | "books" | "words">(first === "books" || first === "words" || first === "question" || first === "reviews" || first === "reports" ? first : reports.some((r) => r.status === "open") ? "reports" : "overview");
+  const story = useFeature("personStory"), useBooks = useFeature("bookClub"), useWords = useFeature("clientWords");
   const [mq, setMq] = useState("");
   const [mf, setMf] = useState<"all" | "banned" | "private" | "nosign">("all");
   const [tq, setTq] = useState("");
@@ -136,6 +139,8 @@ export function CommunityManager({ reports, reviews, rooms, members, threads, qu
     ["members", t("members"), members.length],
     ["content", t("content"), threads.length],
     ["question", t("question"), 0],
+    ...(useBooks ? [["books", { pl: "Klub książki", en: "Book club", it: "Club del libro" }[lang] ?? "Book club", 0] as [typeof tab, string, number]] : []),
+    ...(useWords ? [["words", { pl: "Słowa klientek", en: "Words of the clients", it: "Parole delle clienti" }[lang] ?? "Words", 0] as [typeof tab, string, number]] : []),
   ];
   return (
     <div>
@@ -147,6 +152,8 @@ export function CommunityManager({ reports, reviews, rooms, members, threads, qu
         ))}
       </div>
 
+      {tab === "books" && <BookClubEditor set={books} ai={ai} />}
+      {tab === "words" && <ClientWords ai={ai} />}
       {tab === "question" && <WeekQuestionCard set={questions} weeks={weeks} />}
 
       {tab === "reports" && (

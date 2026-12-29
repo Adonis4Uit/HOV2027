@@ -31,5 +31,4 @@ export async function weekSpreads(l: Lang, fmt: Fmt, n = 4): Promise<WeekSpreadD
   return out;
 }
 
-/** The answers below the spread need the database step of N102 (week_answers accepts «<week>-spread»). */
-export const SPREAD_TALK = false;
+export { SPREAD_TALK } from "./week-talk";

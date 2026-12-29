@@ -12,6 +12,7 @@ const TOOLS: Record<string, () => Promise<Page>> = {
   readings: as(() => import("../../../admin/readings/page")), guides: as(() => import("../../../admin/guides/page")), community: as(() => import("../../../admin/community/page")), inbox: as(() => import("../../../admin/inbox/page")),
   help: as(() => import("../../../admin/help/page")), users: as(() => import("../../../admin/users/page")), "users/*": as(() => import("../../../admin/users/[id]/page")), newsletter: as(() => import("../../../admin/newsletter/page")),
   orders: as(() => import("../../../admin/orders/page")), "orders/*": as(() => import("../../../admin/orders/[id]/page")), products: as(() => import("../../../admin/products/page")), "products/new": as(() => import("../../../admin/products/new/page")),
+  "orders/notebook": as(() => import("../../../admin/orders/notebook/page")), "products/series": as(() => import("../../../admin/products/series/page")), "guides/start": as(() => import("../../../admin/guides/start/page")),
   offers: as(() => import("../../../admin/offers/page")), "products/month": as(() => import("../../../admin/products/month/page")),
   "products/steps": as(() => import("../../../admin/products/steps/page")), "products/tags": as(() => import("../../../admin/products/tags/page")),
   "products/market": as(() => import("../../../admin/products/market/page")), "products/photos": as(() => import("../../../admin/products/photos/page")), "products/still": as(() => import("../../../admin/products/still/page")),

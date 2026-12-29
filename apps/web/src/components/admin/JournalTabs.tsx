@@ -3,8 +3,8 @@ import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 
-const T = { pl: ["Artykuły", "Ścieżki czytania", "Vintage blisko Ciebie", "Słowo i historia tygodnia", "Listy klientek", "O co pytają", "Pomysły"], en: ["Posts", "Reading paths", "Vintage near you", "Word and story of the week", "Letters from clients", "What clients ask", "Ideas"], it: ["Articoli", "Percorsi di lettura", "Vintage vicino a te", "Parola e storia della settimana", "Lettere delle clienti", "Cosa chiedono", "Idee"] };
-const KEYS = ["posts", "paths", "vintage", "week", "letters", "asked", "ideas"];
+const T = { pl: ["Artykuły", "Ścieżki czytania", "Vintage blisko Ciebie", "Słowo i historia tygodnia", "Listy klientek", "O co pytają", "Pomysły", "Pytania"], en: ["Posts", "Reading paths", "Vintage near you", "Word and story of the week", "Letters from clients", "What clients ask", "Ideas", "Questions"], it: ["Articoli", "Percorsi di lettura", "Vintage vicino a te", "Parola e storia della settimana", "Lettere delle clienti", "Cosa chiedono", "Idee", "Domande"] };
+const KEYS = ["posts", "paths", "vintage", "week", "letters", "asked", "ideas", "questions"];
 /** Admin › Journal: the posts, the reading paths, the guide to vintage in Poland (#paths, #vintage, #week, #letters and #asked open their own part, as ?tab= does). */
 export function JournalTabs({ parts }: { parts: React.ReactNode[] }) {
   const loc = useLocale() as keyof typeof T, [i, setI] = useState(0);

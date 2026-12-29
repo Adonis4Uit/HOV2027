@@ -43,6 +43,7 @@ import { SiteUiProvider } from "@/components/ui/SiteUi";
 import { SearchPalette } from "@/components/search/SearchPalette";
 import { PushKeeper } from "@/components/notifications/PushKeeper";
 import { MyLook } from "@/components/layout/MyLook";
+import { SpeedMark } from "@/components/ui/SpeedMark";
 import { PageTextKeeper } from "@/components/ui/PageText";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import type { Metadata } from "next";
@@ -134,7 +135,7 @@ export default async function SiteLayout({ children, params }: { children: React
       <LevelKeeper />
       <HoldMenu />
       <SignsHost />
-      <PageTextKeeper /><MyLook allowed={settings.memberLook} />
+      <SpeedMark /><PageTextKeeper /><MyLook allowed={settings.memberLook} />
       {settings.features.phonePush !== false && <PushKeeper />}
       {settings.features.welcomeVenus !== false && settings.sections.venus && <WelcomeVenus />}
       {settings.features.siteTour !== false && <SiteTour />}

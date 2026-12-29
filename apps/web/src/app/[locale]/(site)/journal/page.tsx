@@ -15,6 +15,8 @@ import { Glossary } from "@/components/journal/Glossary";
 import { JournalWeekStrip } from "@/components/journal/JournalWeekStrip";
 import { publishedLetters } from "@/lib/reader-letters";
 import { houseOfWeek, wordOfWeek } from "@/lib/why";
+import { JournalRooms } from "@/components/journal/JournalRooms";
+import { mostSaved } from "@/lib/most-saved";
 import { JournalDoors } from "@/components/journal/JournalDoors";
 import { pageOn } from "@/lib/places";
 import { pathsFor } from "@/lib/reading-paths";
@@ -129,6 +131,8 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
       <section className="mx-auto mt-24 max-w-[1440px] hov-x">
         <JournalBrowser items={items} labels={{ search: t("search"), all: t("all"), minutes: t("minutes", { n: "{n}" }), noResults: t("noResults"), saved: ta("savedList") }} />
       </section>
+
+      <JournalRooms saved={pageOn("/journal/loved", stgs.features, stgs.placeOff) ? await mostSaved(locale) : null} ask={pageOn("/journal/ask", stgs.features, stgs.placeOff)} labels={pageOn("/journal/labels", stgs.features, stgs.placeOff)} shop={stgs.shopEnabled !== false} />
 
       {stgs.features.iconsJournal !== false && <StyleIconsBlock journal sign={venusNow} allOn={stgs.plus.tools.icons} className="mt-32" />}
 

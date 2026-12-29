@@ -1,3 +1,4 @@
+import { EditorQuestions } from "@/components/admin/EditorQuestions";
 import { IdeasStore } from "@/components/admin/IdeasStore";
 import { setRequestLocale } from "next-intl/server";
 import { JournalList, type JournalRow } from "@/components/admin/JournalList";
@@ -41,6 +42,7 @@ export default async function AdminJournal({ params }: { params: Promise<{ local
         <ReaderLettersCard key="e" on={set.features.readerLetters !== false} ai={!isScopeRole(role)} />,
         <AskedTopics key="f" ai={!isScopeRole(role)} />,
         set.features.ideasStore !== false ? <IdeasStore key="g" ai={!isScopeRole(role)} /> : null,
+        set.features.askEditors !== false ? <EditorQuestions key="h" ai={!isScopeRole(role)} /> : null,
       ]} />
     </>
   );

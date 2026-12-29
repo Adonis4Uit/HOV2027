@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Icon, type IconName } from "@/components/icons/Icon";
 import { Avatar } from "@/components/salon/Avatar";
+import { BookTeaser } from "@/components/salon/BookTeaser";
 import { WeekTeaser } from "@/components/salon/WeekTeaser";
 import { SalonJoin } from "@/components/salon/SalonJoin";
 import { PageHero } from "@/components/ui/PageHero";
@@ -59,6 +60,7 @@ export default async function Salon({ params, searchParams }: { params: Promise<
         )}
       </PageHero>
       {!q && <WeekTeaser locale={locale} img={(await getUiMedia())["decor.salon-room"]} />}
+      {!q && <BookTeaser locale={locale} />}
 
       <section className="mx-auto max-w-[1440px] hov-x pt-16 md:pt-24">
         <div className="flex items-end justify-between gap-4">

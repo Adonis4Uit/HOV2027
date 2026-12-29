@@ -105,7 +105,7 @@ La tua scelta è salvata nel cookie hov_consent per 12 mesi e una prova anonima 
 
 - **Necessari**: accesso, borsa, lingua, tema, la registrazione della tua scelta. Senza di loro il sito non funziona, quindi non richiedono consenso.
 - **Preferenze**: ricordiamo il paese per mostrarti i prezzi nella valuta giusta.
-- **Statistiche**: statistiche proprie di House of Venus, senza Google e senza identificativi personali; il server conserva solo i totali giornalieri.
+- **Statistiche**: statistiche proprie di House of Venus, senza Google e senza identificativi personali; il server conserva solo i totali giornalieri e, per ogni pagina, il tempo medio di apertura.
 - **Contenuti esterni**: post e video di Instagram e TikTok. Si caricano solo dopo il consenso; quei servizi salvano allora i propri file secondo le loro regole.
 - **Marketing**: al momento non usiamo file pubblicitari.
 

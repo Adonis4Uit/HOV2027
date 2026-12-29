@@ -105,7 +105,7 @@ Twoją decyzję zapisujemy w pliku hov_consent na 12 miesięcy, a anonimowy dow�
 
 - **Niezbędne**: logowanie, koszyk, język, motyw, zapis Twojej decyzji. Bez nich serwis nie działa, dlatego nie wymagają zgody.
 - **Preferencje**: pamiętamy Twój kraj, by od razu pokazać ceny w odpowiedniej walucie.
-- **Statystyki**: własne statystyki House of Venus, bez Google i bez identyfikatora osoby; serwer zapisuje tylko dzienne sumy.
+- **Statystyki**: własne statystyki House of Venus, bez Google i bez identyfikatora osoby; serwer zapisuje tylko dzienne sumy, a dla każdej strony także średni czas otwierania.
 - **Treści zewnętrzne**: posty i filmy z Instagrama i TikToka. Ładują się dopiero po zgodzie; wtedy te serwisy zapisują własne pliki zgodnie ze swoimi zasadami.
 - **Marketing**: obecnie nie używamy plików reklamowych.
 

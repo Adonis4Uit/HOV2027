@@ -43,17 +43,17 @@
 - [x] H45 · Scrivi parlando: diario e note a voce, trasformati in testo
 - [x] H46 · La settimana in una striscia: sette giorni con Luna, numero e carta
 - [x] H48 · Grandezza del testo pagina per pagina, ricordata per ogni dispositivo
-- [ ] H49 · ⭐ Pagine salvate dalle altre: articoli e capi più salvati della settimana
-- [ ] H50 · Il club del libro di Venere: un libro al mese, tre domande e una discussione
-- [ ] H51 · Chiedi alla redazione: una domanda di stile alla settimana diventa un articolo
-- [ ] H53 · Il dizionario delle etichette: marche, composizioni e simboli sui capi di una volta
-- [ ] H54 · ⭐ Che cosa manca a questa pagina: foto, traduzioni o descrizione per Google
-- [ ] H55 · ⭐ Il quaderno del negozio: ogni giorno vendite, letture e messaggi in tre righe
-- [ ] H56 · Foto in serie: carichi venti foto e il pannello le divide per capo
-- [ ] H57 · Il calcolatore dei mercati: spese, acquisti e quanto vendere per rientrare
-- [ ] H58 · Le parole delle clienti: le frasi più belle di recensioni e messaggi, con il permesso
-- [ ] H59 · Prova di velocità sul telefono: una volta alla settimana, quali pagine sono lente e perché
-- [ ] H60 · ⭐ Il manuale per chi arriva: mezz'ora per una nuova persona del team, secondo il ruolo
+- [x] H49 · ⭐ Pagine salvate dalle altre: articoli e capi più salvati della settimana
+- [x] H50 · Il club del libro di Venere: un libro al mese, tre domande e una discussione
+- [x] H51 · Chiedi alla redazione: una domanda di stile alla settimana diventa un articolo
+- [x] H53 · Il dizionario delle etichette: marche, composizioni e simboli sui capi di una volta
+- [x] H54 · ⭐ Che cosa manca a questa pagina: foto, traduzioni o descrizione per Google
+- [x] H55 · ⭐ Il quaderno del negozio: ogni giorno vendite, letture e messaggi in tre righe
+- [x] H56 · Foto in serie: carichi venti foto e il pannello le divide per capo
+- [x] H57 · Il calcolatore dei mercati: spese, acquisti e quanto vendere per rientrare
+- [x] H58 · Le parole delle clienti: le frasi più belle di recensioni e messaggi, con il permesso
+- [x] H59 · Prova di velocità sul telefono: una volta alla settimana, quali pagine sono lente e perché
+- [x] H60 · ⭐ Il manuale per chi arriva: mezz'ora per una nuova persona del team, secondo il ruolo
 
 ## N101 · 29/12/2026, 10:13 · Continuare, richieste Supabase, 60 idee, finire quello che è rimasto
 - [x] Richieste Supabase in sospeso: era una sola, accettata e controllata

@@ -4,7 +4,8 @@ import { SaleSources } from "@/components/admin/SaleSources";
 import { MonthReport } from "@/components/admin/MonthReport";
 import { NoAccess } from "@/components/admin/NoAccess";
 import { StatsSwitch } from "@/components/admin/StatsSwitch";
-import { Card, PageHead } from "@/components/admin/ui";
+import { btnGhost, Card, PageHead } from "@/components/admin/ui";
+import { Link } from "@/i18n/navigation";
 import { getAdmin } from "@/lib/admin";
 import { gl } from "@/lib/gen";
 import { getSettings } from "@/lib/settings";
@@ -72,7 +73,7 @@ export default async function AdminStats({ params, searchParams }: { params: Pro
   const enabled = (setting?.value as { enabled?: boolean } | null)?.enabled !== false;
   return (
     <>
-      <PageHead title={t.title} lead={t.lead} />
+      <PageHead title={t.title} lead={t.lead} action={set.features.speedWatch !== false && <Link href="/admin/speed" className={btnGhost}>{({ pl: "Szybkość stron", en: "Speed of the pages", it: "Velocità delle pagine" } as Record<string, string>)[locale] ?? "Speed of the pages"}</Link>} />
       <div className="mb-6 flex flex-wrap items-center gap-2">
         <span className="text-xs opacity-60">{t.range}:</span>
         {[[1, t.today], [7, t.week], [30, t.month], [90, t.quarter]].map(([n, l]) => (

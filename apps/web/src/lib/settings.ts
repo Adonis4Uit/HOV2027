@@ -15,6 +15,7 @@ import { normalizeSignFeast, SIGN_FEAST, type SignFeastCfg, ACCOUNT_JOIN, type A
 import { DELICATE_DEFAULT, normalizeDelicate, type DelicateCfg } from "./delicate";
 import { AWAY_DEFAULT, dayAfter, normalizeAway, type AwayCfg } from "./away";
 import { normalizeCampaigns, type Campaign } from "./campaigns";
+import { type BookClub, normalizeBookClub } from "./book-club";
 import { normalizeWeekQuestions, type WeekQuestions } from "./week-question";
 import { normalizeJournalWeek, type JournalWeek } from "./why";
 import { normalizeVintage, type VintagePlaces } from "./vintage-places";
@@ -251,7 +252,7 @@ export type SiteSettings = {
   /** Public page of the novelties (Admin › What's new). */
   clientNews: ClientNews;
   campaigns: Campaign[];
-  /** The questions of the week the house wrote itself (Admin › Salon). */ weekQuestions: WeekQuestions;
+  /** The questions of the week the house wrote itself (Admin › Salon). */ weekQuestions: WeekQuestions; /** The books of the club written by the team (Admin › Salon › Book club). */ bookClub: BookClub;
   /** Help on WhatsApp and Messenger, with its hours. */ chatHelp: ChatHelp; /** Holiday mode. */ away: AwayCfg; /** Delicate questions. */ delicate: DelicateCfg;
   /** The entrance page for Instagram (/links). */ linksPage: LinksPage;
   /** Vintage near you: hidden, corrected and added places (Admin › Journal). */ vintagePlaces: VintagePlaces;
@@ -345,7 +346,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   venusTraits: TRAITS_DEFAULT,
   clientNews: CLIENT_NEWS_DEFAULT,
   campaigns: [],
-  weekQuestions: { own: {} },
+  weekQuestions: { own: {} }, bookClub: { own: {} },
   away: AWAY_DEFAULT,
   delicate: DELICATE_DEFAULT,
   chatHelp: CHAT_DEFAULT,
@@ -385,7 +386,7 @@ async function readSettings(): Promise<SiteSettings> {
       shipping: { ...DEFAULT_SETTINGS.shipping, ...((m.shipping as Shipping) ?? {}) },
       payment: { ...DEFAULT_SETTINGS.payment, ...((m.payment as Payment) ?? {}) },
       fx: { ...DEFAULT_SETTINGS.fx, ...((m.fx as Fx) ?? {}), eur_pln: Number((m.fx as Fx)?.eur_pln) || DEFAULT_SETTINGS.fx.eur_pln },
-      weekQuestions: normalizeWeekQuestions(m.week_questions),
+      weekQuestions: normalizeWeekQuestions(m.week_questions), bookClub: normalizeBookClub(m.book_club),
       away: normalizeAway(m.away_mode),
       delicate: normalizeDelicate(m.delicate),
       chatHelp: withAway(normalizeChatHelp(m.chat_help), normalizeAway(m.away_mode)),

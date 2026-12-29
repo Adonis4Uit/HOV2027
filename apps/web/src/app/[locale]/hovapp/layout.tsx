@@ -1,5 +1,6 @@
 import { NoticeProvider } from "@/components/ui/Notices";
 import { MyLook } from "@/components/layout/MyLook";
+import { SpeedMark } from "@/components/ui/SpeedMark";
 import { PageTextKeeper } from "@/components/ui/PageText";
 import { ScrollHints } from "@/components/layout/ScrollHints";
 import { MotionRoot } from "@/components/motion/MotionRoot";
@@ -69,7 +70,7 @@ export default async function HovAppLayout({ children, params }: { children: Rea
     <SiteUiProvider value={{ pay: settings.pay, emergency: settings.emergency, tints: tintsOf(settings.venusTraits), oauth: settings.authProviders, zodiacStyle: settings.zodiacStyle, sections: settings.sections, mobileNav: settings.mobileNav, emblems, planets: imgs.planets, media: uiMedia, features: settings.features, placeOff: settings.placeOff, delicate: settings.delicate }}>
       <OracleProvider patches={oracle.patches} decks={oracle.decks} old={settings.features.deckOldSystem === true}>
         <NoticeProvider config={settings.notices}>
-        <PageTextKeeper /><MyLook allowed={settings.memberLook} />
+        <SpeedMark /><PageTextKeeper /><MyLook allowed={settings.memberLook} />
         {settings.features.phonePush !== false && <PushKeeper app />}
       {settings.features.homeWidget !== false && <WidgetSync />}
         {settings.features.sinceLast !== false && <VisitKeeper />}

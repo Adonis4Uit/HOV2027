@@ -84,3 +84,10 @@ In the menu of the profile, in the account and in the administration the panels 
 
 ## For developers
 `lib/team.ts` (roles), `lib/desks.ts` + `lib/desk-server.ts` (panels, setting `desks`), `app/[locale]/desk/**`, `components/desk/**`, `components/admin/{StaffEditor,DesksManager}.tsx`, `lib/staff.ts`, table `staff_cards`. Live table: `lib/live.ts` (Realtime broadcast `live-<room>`, polling 9 s / 3 s without the channel), `lib/live-voice.ts` (WebRTC, STUN only), `components/live/**`, `lib/live-cfg.ts` (setting `live`), `components/admin/LiveAdmin.tsx`, SQL functions `live_*` in `supabase/sql/2026-12-26_n90_panel_live.sql`, version two in `2026-12-27_n94_live_two.sql`. N94: `components/live/{Stage,Recap,TableSheet,Translate,Draft,Words}.tsx`, `lib/live-{sheet,draft,phrases,phrase-names}.ts` (setting `live_phrases`), `lib/door-prefs.ts` (`admin_prefs.doors`, rpc `live_calls`).
+
+## Somebody new: the first half hour (29/12/2026)
+Admin › Guides › **The first half hour**: five steps by role (cards, shop, writing, Salon, administration), each with its time, what to do and how to know it is done. The ticks stay in the account of who does it. It can be printed.
+
+**Questions, books and words of the clients:** Admin › Journal › Questions (answer in a few lines or make an article of it) · Admin › Salon › Book club (own book for any month, otherwise House of Venus proposes one) · Admin › Salon › Words of the clients (choose a sentence, ask for permission; it reaches the Home only after her «yes», and she can take it back from Account › Privacy › My words).
+
+**What is missing on this page:** on the site, «Correct this page» › «What is missing»: photos, translations, description for Google, each with its button.

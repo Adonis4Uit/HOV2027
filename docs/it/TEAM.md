@@ -81,3 +81,10 @@ Admin › Controllo › **Sentinella**: ogni ora controlla visite, errori, e-mai
 
 ## I tuoi pannelli: chiusi, e dove vuoi tu
 Nel menu del profilo, nell'account e in amministrazione i pannelli stanno in una riga chiusa, «I tuoi pannelli». Aprila e premi la rotella: per ogni posto togli la spunta a quelli che non vuoi vedere lì. Vale solo per te. Quando qualcuno chiede o ha in corso una lettura dal vivo, il Pannello Astrologia compare comunque, illuminato, con «Lettura richiesta» o «Lettura in corso».
+
+## Chi arriva: la prima mezz'ora (29/12/2026)
+Admin › Guide › **La prima mezz'ora**: cinque passi secondo il ruolo (carte, negozio, scrittura, Salotto, amministrazione), ognuno con il tempo, che cosa fare e come capire che è fatto. Le spunte restano nell'account di chi li fa. Si può stampare.
+
+**Domande, libri e parole delle clienti:** Admin › Journal › Domande (rispondi in poche righe o fanne un articolo) · Admin › Salotto › Club del libro (un libro tuo per ogni mese, altrimenti lo propone House of Venus) · Admin › Salotto › Parole delle clienti (scegli una frase, chiedi il permesso; arriva nella Home solo dopo il suo «sì», e può toglierla da Account › Privacy › Le mie parole).
+
+**Che cosa manca a questa pagina:** sul sito, «Correggi questa pagina» › «Che cosa manca»: foto, traduzioni, descrizione per Google, ognuna con il suo pulsante.

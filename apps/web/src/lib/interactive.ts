@@ -195,6 +195,9 @@ readingPaths|tool|tap|journal|journal article reading-paths app-paths
 wordWhy|tool|tap|journal|journal fashion-words app-words
 houseStories|tool|tap audio|journal|journal fashion-houses app-houses
 readerLetters|tool|type|journal|journal reader-letters app-letters
+labelBook|tool|type choose|journal|journal-labels app-labels
+askEditors|tool|type mic|journal|journal-ask app-ask
+bookClub|tool|choose type|journal|salon-books app-books
 rereadLater|tool|type|tarot|reading-after#again app-after#again
 liveCheck|tool|tap mic|tarot|live app-live
 liveSubs|tool|mic|tarot|live app-live

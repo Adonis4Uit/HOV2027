@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FlashAuction } from "@/components/shop/FlashAuction";
 import { InstallStrip } from "@/components/home/InstallStrip";
+import { ClientVoices } from "@/components/home/ClientVoices";
 import { Arrivals } from "@/components/home/Arrivals";
 import { AtelierBand } from "@/components/home/AtelierBand";
 import { HomeOracle } from "@/components/home/HomeOracle";
@@ -113,6 +114,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {home.filter((b) => b.visible && on(b.key)).map((b) => (
         <Fragment key={b.key}>{blocks[b.key]}{b.key === "hero" && hello && <HomeHello />}{b.key === "hero" && <StartBand />}{b.key === "hero" && <SinceLast />}{b.key === "hero" && <FlashAuction locale={locale} className="mx-auto max-w-[1440px] hov-x pt-6" />}</Fragment>
       ))}
+      <ClientVoices />
       {hovApp.banner && <HovAppBanner image={hovApp.bannerImage || undefined} />}
     </>
   );

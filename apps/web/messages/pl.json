@@ -7331,6 +7331,22 @@
         "pocket": {
           "t": "W kieszeni",
           "s": "Karta dnia, ostatnie teksty i paszport, także bez internetu."
+        },
+        "loved": {
+          "t": "Zapisane przez inne",
+          "s": "Artykuły i rzeczy, które w tym tygodniu zapisywano najczęściej."
+        },
+        "books": {
+          "t": "Klub książki Wenus",
+          "s": "Jedna książka na miesiąc i trzy pytania."
+        },
+        "ask": {
+          "t": "Zapytaj redakcję",
+          "s": "Jedno pytanie o styl w tygodniu staje się artykułem."
+        },
+        "labels": {
+          "t": "Słownik metek",
+          "s": "Skład, symbole i marki: jak czytać to, co wszyto w szew."
         }
       }
     },
@@ -10494,6 +10510,22 @@
       "pieceMonth": {
         "n": "Rzecz miesiąca",
         "d": "Jedna rzecz opowiedziana od włókna do wieczoru."
+      },
+      "mostSaved": {
+        "n": "Zapisane przez inne",
+        "d": "Artykuły i rzeczy, które w tym tygodniu zapisywano najczęściej."
+      },
+      "bookClub": {
+        "n": "Klub książki Wenus",
+        "d": "Jedna książka na miesiąc i trzy pytania."
+      },
+      "askEditors": {
+        "n": "Zapytaj redakcję",
+        "d": "Jedno pytanie o styl w tygodniu staje się artykułem."
+      },
+      "labelBook": {
+        "n": "Słownik metek",
+        "d": "Skład, symbole i marki: jak czytać to, co wszyto w szew."
       }
     },
     "next": "Co dalej",
@@ -22657,7 +22689,11 @@
     "sunRising": "Słońce i Ascendent",
     "letters": "Listy klientek",
     "maisons": "Dziesięć domów, dziesięć historii",
-    "words": "Dlaczego to słowo"
+    "words": "Dlaczego to słowo",
+    "mostSaved": "Zapisane przez inne",
+    "bookClub": "Klub książki Wenus",
+    "askEditors": "Zapytaj redakcję",
+    "labelBook": "Słownik metek"
   },
   "Flaws": {
     "kicker": "Bez niespodzianek",
@@ -29293,5 +29329,377 @@
     "less": "Mniejszy tekst",
     "more": "Większy tekst",
     "now": "Wielkość {n} z 4"
+  },
+  "MostSaved": {
+    "title": "Zapisane przez inne",
+    "lead": "Strony i rzeczy, które w tym tygodniu najczęściej trafiały do zapisanych.",
+    "articles": "Do czytania",
+    "pieces": "Do patrzenia",
+    "none": "Lista rodzi się z pierwszych zapisów.",
+    "noneX": "Dotknij serca przy rzeczy albo zakładki przy artykule: tu pojawi się to, co wraca najczęściej.",
+    "how": "Liczymy tylko, ile razy coś zapisano. Nikt nie widzi, kto to zrobił.",
+    "all": "Zobacz wszystkie",
+    "metaTitle": "Najczęściej zapisywane w tym tygodniu",
+    "metaDescription": "Artykuły i rzeczy z drugiej ręki, które klientki House of Venus zapisywały najczęściej w tym tygodniu."
+  },
+  "BookClub": {
+    "title": "Klub książki Wenus",
+    "lead": "Jedna książka na miesiąc, trzy pytania i rozmowa bez pośpiechu.",
+    "three": "Trzy pytania",
+    "shelf": "Półka klubu",
+    "where": "Szukaj jej w bibliotece albo w antykwariacie: książki też lubią drugie życie.",
+    "metaTitle": "Klub książki Wenus",
+    "metaDescription": "Co miesiąc jedna książka o ubraniach, miłości, gwiazdach albo pamięci i trzy pytania do rozmowy."
+  },
+  "AskEditors": {
+    "title": "Zapytaj redakcję",
+    "lead": "Jedno pytanie o styl w tygodniu staje się artykułem. Może to będzie Twoje.",
+    "wait": "Chwila…",
+    "sign": "Zaloguj się, a odpowiedź znajdzie Cię na koncie i w powiadomieniu.",
+    "signIn": "Zaloguj się",
+    "yours": "Twoje pytanie",
+    "ph": "Mam marynarkę po mamie, za szeroką w ramionach. Jak ją nosić, żeby wyglądała na wybraną, a nie na pożyczoną?",
+    "name": "Podpis",
+    "nameX": "Może to być samo imię. Bez podpisu też można.",
+    "send": "Wyślij pytanie",
+    "busy": "Wysyłam…",
+    "sent": "Dziękujemy. Czytamy wszystkie, w środy wybieramy jedno.",
+    "bad": "Nie udało się wysłać. Spróbuj za chwilę.",
+    "many": "Masz już trzy pytania z tego tygodnia. Kolejne wyślij za kilka dni.",
+    "how": "Jak to działa",
+    "step": {
+      "1": "Piszesz o jednej rzeczy, jednej okazji albo jednym kłopocie.",
+      "2": "Wybrane pytanie staje się artykułem w Journalu.",
+      "3": "Na inne odpowiadamy tutaj, krótko i na temat."
+    },
+    "mine": "Twoje pytania",
+    "st": {
+      "new": "Czeka na przeczytanie",
+      "chosen": "Wybrane: powstaje artykuł",
+      "answered": "Jest odpowiedź"
+    },
+    "drop": "Wycofaj",
+    "answers": "Odpowiedzi redakcji",
+    "read": "Czytaj: {title}",
+    "metaTitle": "Pytania o styl do redakcji",
+    "metaDescription": "Zadaj redakcji House of Venus pytanie o styl i ubrania z drugiej ręki. Jedno w tygodniu staje się artykułem."
+  },
+  "LabelRoom": {
+    "title": "Słownik metek",
+    "lead": "Co mówi kawałek tasiemki wszyty w szew: z czego, skąd i mniej więcej kiedy.",
+    "label": "Wpisz to, co czytasz na metce",
+    "ph": "Schurwolle, Tergal, CC41…",
+    "clear": "Wyczyść",
+    "parts": "Rozdziały",
+    "all": "Wszystko",
+    "p": {
+      "fibres": "Skład",
+      "clues": "Znaki i wskazówki",
+      "marks": "Marki"
+    },
+    "x": {
+      "fibres": "Ta sama tkanina ma dziesięć nazw. Pod nazwą, w kolorze: jak wygląda na metkach z innych krajów i jak nazywały ją fabryki.",
+      "clues": "Symbole prania i drobiazgi, po których można poznać wiek rzeczy.",
+      "marks": "Nazwy, które wracają na naszych wieszakach i na targach."
+    },
+    "none": "Tego jeszcze nie ma w słowniku.",
+    "noneGo": "Zapytaj redakcję",
+    "metaTitle": "Słownik metek: skład, symbole i marki",
+    "metaDescription": "Schurwolle, Tergal, CC41, trzy liczby zamiast rozmiaru: jak czytać metki na ubraniach z drugiej ręki."
+  },
+  "MyWords": {
+    "title": "Moje słowa",
+    "lead": "To zdanie spodobało nam się tak bardzo, że chcielibyśmy pokazać je na stronie. Decydujesz Ty i zawsze możesz zmienić zdanie.",
+    "wait": "Chwila…",
+    "none": "Teraz o nic nie prosimy.",
+    "name": "Jak podpisać",
+    "nameX": "Samo imię, inicjał albo nic: puste pole znaczy bez podpisu.",
+    "yes": "Tak, możecie zacytować",
+    "no": "Nie, dziękuję",
+    "stop": "Usuń ze strony",
+    "st": {
+      "asked": "Czekamy na Twoją odpowiedź.",
+      "yes": "To zdanie jest teraz na stronie.",
+      "no": "Tego zdania nie pokazujemy."
+    },
+    "bad": "Nie udało się zapisać. Spróbuj za chwilę."
+  },
+  "ClientVoices": {
+    "title": "Ich słowami",
+    "anon": "Klientka",
+    "translated": "tłumaczenie"
+  },
+  "LabelBook": {
+    "fibres": [
+      {
+        "n": "Wełna",
+        "a": "wool, laine, Wolle, lana, villa",
+        "x": "Ciepła, sprężysta, sama się odświeża na powietrzu. „Virgin wool” znaczy: przędza po raz pierwszy użyta."
+      },
+      {
+        "n": "Żywa wełna",
+        "a": "laine vierge, Schurwolle, lana virgen, pure new wool",
+        "x": "Z owcy prosto do przędzy, nie z odzysku. Na metkach z lat 70. i 80. to znak lepszej rzeczy."
+      },
+      {
+        "n": "Kaszmir",
+        "a": "cachemire, Kaschmir, cachemir",
+        "x": "Podszerstek kóz. Szukaj procentu: „z kaszmirem” może znaczyć tylko pięć na sto."
+      },
+      {
+        "n": "Moher",
+        "a": "mohair, Mohär, WM",
+        "x": "Włos kozy angorskiej, z połyskiem i puszkiem. Przechowuj go złożony, nie na wieszaku."
+      },
+      {
+        "n": "Angora",
+        "a": "angora, WA",
+        "x": "Włos królika angorskiego. Bardzo ciepły i lekki; gubi włoski, więc lubi chłód i spokój."
+      },
+      {
+        "n": "Alpaka",
+        "a": "alpaga, Alpaka, WP",
+        "x": "Miękka jak kaszmir, mocniejsza, z naturalnym połyskiem. Rzadko się mechaci."
+      },
+      {
+        "n": "Wielbłądzia wełna",
+        "a": "poil de chameau, Kamelhaar, pelo de camello",
+        "x": "Płaszcze w kolorze karmelu biorą nazwę stąd, ale nie każdy „camel” ma w składzie wielbłąda: czasem to tylko kolor."
+      },
+      {
+        "n": "Bawełna",
+        "a": "coton, Baumwolle, algodón, bavlna, CO",
+        "x": "Oddycha i lubi wodę. Stare, grube bawełny często są mocniejsze od nowych."
+      },
+      {
+        "n": "Len",
+        "a": "lin, Leinen, lino, len, LI",
+        "x": "Gniecie się, bo jest prawdziwy. Z każdym praniem mięknie i zyskuje połysk."
+      },
+      {
+        "n": "Jedwab",
+        "a": "soie, Seide, seda, hedvábí, SE",
+        "x": "Nitka jest chłodna, potem od razu ciepła w dłoni. „Art silk” na starej metce to nie jedwab, tylko wiskoza."
+      },
+      {
+        "n": "Wiskoza",
+        "a": "rayon, Viskose, Zellwolle, Kunstseide, artificial silk, art silk, sztuczny jedwab, raion, CV, VI",
+        "x": "Włókno z celulozy, lejące się i chłodne. Mokre jest słabsze: pierz delikatnie i nie wykręcaj."
+      },
+      {
+        "n": "Cupro",
+        "a": "Bemberg, cuprammonium, CU",
+        "x": "Podszewka lepszych marynarek i płaszczy: gładka jak jedwab, a oddycha."
+      },
+      {
+        "n": "Octan",
+        "a": "acétate, Acetat, Tricel, Arnel, triacetate, triacetat, CA, CTA",
+        "x": "Pięknie szeleści w sukniach wieczorowych. Zmywacz do paznokci go rozpuszcza: uważaj."
+      },
+      {
+        "n": "Poliester",
+        "a": "Trevira, Diolen, Dacron, Terylene, Crimplene, Tergal, Terital, Elana, polyestere, PL, PES",
+        "x": "Każdy kraj miał własną nazwę: Trevira w Niemczech, Terylene w Anglii, Tergal we Francji, Terital we Włoszech, Elana w Polsce."
+      },
+      {
+        "n": "Poliamid",
+        "a": "nylon, Perlon, Lilion, Rilsan, stilon, polyamide, Polyamid, PA",
+        "x": "Perlon to niemiecka metka, Lilion włoska, stilon polska. Cienkie koszule i halki z tych lat schną w godzinę."
+      },
+      {
+        "n": "Akryl",
+        "a": "Orlon, Dralon, Courtelle, Leacril, anilana, acrylique, Polyacryl, PC, PAN",
+        "x": "Udaje wełnę: lekki i kolorowy. Anilana to polska nazwa. Nie lubi żelazka."
+      },
+      {
+        "n": "Elastan",
+        "a": "Lycra, Spandex, élasthanne, Elasthan, EA, EL",
+        "x": "Dwa, trzy procent wystarczą, by rzecz wracała do kształtu. Ciepło suszarki go niszczy."
+      },
+      {
+        "n": "Lureks",
+        "a": "Lurex, metallic, fil métallisé, Metallfaser, fibra metallizzata, ME",
+        "x": "Cienka metalizowana nitka, która błyszczy w swetrach i sukniach. Prasuj przez ściereczkę albo wcale."
+      },
+      {
+        "n": "Skóra",
+        "a": "cuir, Leder, cuero, kůže, genuine leather, vera pelle, vero cuoio, nappa, suede, Velours, zamsz, daim",
+        "x": "„Vera pelle” i „genuine leather” to skóra, „vero cuoio” to zwykle podeszwa. „PU” albo „similpelle” to imitacja."
+      }
+    ],
+    "clues": [
+      {
+        "n": "Balia z wodą",
+        "a": "washing, pranie, lavaggio, 30, 40",
+        "x": "Pranie w wodzie. Liczba to najwyższa temperatura, dłoń znaczy pranie ręczne, kreska pod spodem: łagodnie, przekreślona: bez wody."
+      },
+      {
+        "n": "Trójkąt",
+        "a": "bleach, wybielanie, candeggio",
+        "x": "Wybielanie. Pusty: wolno, z dwiema kreskami: tylko bez chloru, przekreślony: nigdy."
+      },
+      {
+        "n": "Żelazko z kropkami",
+        "a": "ironing, prasowanie, stiratura, 110, 150, 200",
+        "x": "Jedna kropka to 110 stopni, dwie 150, trzy 200. Bez pewności zaczynaj od jednej, po lewej stronie."
+      },
+      {
+        "n": "Koło z literą",
+        "a": "P, F, W, dry clean, nettoyage à sec, chemische Reinigung, czyszczenie chemiczne, lavaggio a secco",
+        "x": "Pralnia. P i F mówią, jakiego środka użyć, W to profesjonalne czyszczenie na mokro. Pokaż metkę w pralni: oni to czytają."
+      },
+      {
+        "n": "Kwadrat",
+        "a": "drying, suszenie, asciugatura, tumble dry",
+        "x": "Suszenie. Z kołem w środku: suszarka bębnowa. Pozioma kreska: na płasko, pionowa: na sznurku."
+      },
+      {
+        "n": "Brak składu na metce",
+        "a": "no label, bez składu",
+        "x": "W Europie skład zaczęto podawać powszechnie w latach 70. Gdy go nie ma, a szwy są staranne, rzecz może być starsza."
+      },
+      {
+        "n": "Zwinięty kłębek wełny",
+        "a": "Woolmark, Pure New Wool, pura lana vergine, Wollsiegel",
+        "x": "Znak Woolmark istnieje od 1964 roku: rzecz, która go nosi, nie jest wcześniejsza."
+      },
+      {
+        "n": "Made in West Germany",
+        "a": "Made in Western Germany, W. Germany, RFN",
+        "x": "Do zjednoczenia w 1990 roku. Dobra wskazówka przy marynarkach i płaszczach."
+      },
+      {
+        "n": "Made in Czechoslovakia, Yugoslavia, USSR",
+        "a": "ČSSR, SFRJ, CCCP",
+        "x": "Kraje, których nie ma już na mapie: rzecz powstała najpóźniej na początku lat 90."
+      },
+      {
+        "n": "CC41",
+        "a": "utility, Civilian Clothing 1941",
+        "x": "Dwa ząbkowane C na brytyjskiej odzieży z czasów racjonowania, od 1941 do początku lat 50."
+      },
+      {
+        "n": "RN i numer",
+        "a": "Registered Number, WPL",
+        "x": "Numer rejestrowy amerykańskiego producenta, używany od lat 50. Można sprawdzić, do kogo należał."
+      },
+      {
+        "n": "Metka związku ILGWU",
+        "a": "ILGWU, union made, AFL-CIO",
+        "x": "Znak amerykańskiego związku krawcowych, wszywany w ubrania do 1995 roku. Rysunek zmieniał się co kilkanaście lat."
+      },
+      {
+        "n": "Trzy liczby, np. 164/92/96",
+        "a": "rozmiar, size, taglia, PRL, wzrost",
+        "x": "Polski rozmiar z tamtych lat: wzrost, obwód biustu i bioder w centymetrach. Najuczciwsza metka, jaką znamy."
+      },
+      {
+        "n": "Rozmiary 42, 38, 36, 10, 6",
+        "a": "rozmiar, size, taglia, conversion, S, M",
+        "x": "Ta sama osoba: 42 we Włoszech, 38 we Francji i w Polsce, 36 w Niemczech, 10 w Anglii, 6 w Ameryce. Starsze rzeczy bywają o rozmiar mniejsze."
+      },
+      {
+        "n": "Zamek błyskawiczny",
+        "a": "zipper, zamek, lampo, metal, nylon",
+        "x": "Metalowy przeważa do końca lat 60., potem przychodzi nylonowy. Metalowy w nowej rzeczy to wybór, w starej to wskazówka."
+      },
+      {
+        "n": "Numer pisany ręcznie",
+        "a": "couture, bespoke, na miarę, su misura",
+        "x": "Tasiemka z numerem albo nazwiskiem: rzecz uszyta na miarę. Sprawdź wewnętrzną kieszeń marynarki, tam bywa też data."
+      }
+    ],
+    "marks": [
+      {
+        "n": "Moda Polska",
+        "a": "Warszawa, Warsaw, Varsavia",
+        "x": "Warszawski dom mody założony w 1958 roku: kolekcje z myślą o Paryżu i tkaniny lepsze niż gdzie indziej. Zamknięty w 1998."
+      },
+      {
+        "n": "Telimena",
+        "a": "Łódź",
+        "x": "Łódzki dom mody z tradycją dobrego krawiectwa. Szukaj kostiumów i sukienek z wełny."
+      },
+      {
+        "n": "Cepelia",
+        "a": "Polska, Poland, Polonia, folk",
+        "x": "Od 1949 roku sztuka ludowa w ubraniach: hafty, wełniane kilimy, lniane koszule. Każda rzecz wyszła z czyichś rąk."
+      },
+      {
+        "n": "Hoffland",
+        "a": "Barbara Hoff, Warszawa, Junior",
+        "x": "Projekty Barbary Hoff dla młodych, sprzedawane w warszawskich domach towarowych. Proste, sprytne, poszukiwane."
+      },
+      {
+        "n": "Wólczanka",
+        "a": "Łódź, koszule, shirts, camicie",
+        "x": "Koszule z Łodzi, od 1948 roku. Stare egzemplarze mają gęstą bawełnę i porządne kołnierzyki."
+      },
+      {
+        "n": "Biba",
+        "a": "Londyn, London, Londra, Barbara Hulanicki",
+        "x": "Londyńska marka z lat 1964–1975, stworzona przez Barbarę Hulanicki, urodzoną w Warszawie. Czarno-złota metka jest często podrabiana."
+      },
+      {
+        "n": "St Michael",
+        "a": "Marks & Spencer, M&S",
+        "x": "Własna marka domów Marks & Spencer, używana do 2000 roku. Solidna codzienność: swetry, płaszcze, koszule."
+      },
+      {
+        "n": "Burberrys",
+        "a": "Burberry, trencz, trench",
+        "x": "Z literą „s” na końcu: trencz sprzed 1999 roku, gdy marka skróciła nazwę do Burberry."
+      },
+      {
+        "n": "Aquascutum",
+        "a": "Londyn, London, Londra",
+        "x": "Płaszcze od deszczu od 1851 roku. Nazwa znaczy po łacinie „tarcza przed wodą”."
+      },
+      {
+        "n": "Jaeger",
+        "a": "Londyn, London, Londra",
+        "x": "Od 1884 roku wełna i wielbłądzia sierść. Kobiece marynarki z lat 80. trzymają fason do dziś."
+      },
+      {
+        "n": "Laura Ashley",
+        "a": "Walia, Wales, Galles",
+        "x": "Od 1953 roku. Kwiatowe bawełny i długie suknie jak z ogrodu; najczęściej szukane są te z metką „Made in Wales”."
+      },
+      {
+        "n": "Max Mara",
+        "a": "Reggio Emilia",
+        "x": "Założona w 1951 roku. Płaszcze z wielbłądziej wełny i kaszmiru: skład na metce mówi prawie wszystko."
+      },
+      {
+        "n": "Krizia",
+        "a": "Mediolan, Milan, Milano, Mariuccia Mandelli",
+        "x": "Założona w 1954 roku przez Mariuccię Mandelli. Plisy i zwierzęta na swetrach, każdej kolekcji inne."
+      },
+      {
+        "n": "Missoni",
+        "a": "Varese, dzianina, knitwear, maglieria",
+        "x": "Od 1953 roku dzianiny w zygzaki. Prawdziwy wzór jest utkany z nitek, nigdy nadrukowany."
+      },
+      {
+        "n": "Escada",
+        "a": "Monachium, Munich, Monaco di Baviera",
+        "x": "Bawarska marka z końca lat 70.: odważne kolory, złote guziki, bardzo dobre wykończenie."
+      },
+      {
+        "n": "Marimekko",
+        "a": "Helsinki",
+        "x": "Od 1951 roku wielkie wzory na bawełnie. Nazwa wzoru i rok bywają wydrukowane na brzegu tkaniny."
+      },
+      {
+        "n": "Diane von Furstenberg",
+        "a": "DVF, wrap dress, sukienka kopertowa, abito a portafoglio",
+        "x": "Kopertowa sukienka z dżerseju z 1974 roku. Na tych pierwszych jest podpis projektantki."
+      },
+      {
+        "n": "Canda, Yessica, Clockhouse",
+        "a": "C&A",
+        "x": "Własne marki domów C&A. Zwykłe rzeczy, czasem zaskakująco dobre: patrz na skład, nie na nazwę."
+      }
+    ]
   }
 }

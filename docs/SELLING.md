@@ -48,3 +48,10 @@ The piece leaves the site at once. Below are the sales of today and their total.
 - **The way to the shop** (Admin › Pieces): washed, checked, measured, photographed, published. The pieces waiting longest are on top. The same steps are in the card of every draft.
 - **Tags with a QR code** (Admin › Pieces › Tags): choose the pieces, the size and the colour, then Print. Thick paper, scale 100%, two sides flipped on the long edge. The code opens the page of the piece.
 - **The parcel** (inside a paid order): list to tick, how to fold that kind of piece, estimated size and weight, which Paczkomat box is enough, photos of the piece and of the closed parcel. The client sees the photos only if you tick it. The list is changed with «Change the list».
+
+## Photos, notebook, market, speed (29/12/2026)
+- **Photos in series** (Admin › Pieces › Photos in series): choose up to eighty photos taken one piece after another. The panel divides them by the hour of the shot and the colour. «Fewer groups» and «More groups» divide again; touch a photo to move it, remove it, make it the cover or divide there. Every group becomes a draft, or joins a piece you choose. Nothing leaves the phone before «Save».
+- **The notebook of the shop** (Admin › Orders): every day in three sentences. Add a line of your own under a day (only you see it). «Copy the week» puts seven days in the clipboard.
+- **How much to sell** (Admin › Pieces › Market mode, below): stand, travel, food, average price and cost. It says after how many pieces you break even. The cost is suggested only to administrators who filled in «What it cost».
+- **How fast the pages are** (Admin › Figures › Speed): measured by visitors who accepted statistics, only on the first page of a visit. Up to 2.5 seconds is good. On Monday morning a notice tells you if something is slow.
+- **Offers and sizes asked for** (Admin › Pieces › Offers): answer on the same day; the rules (lowest price, days) are in the third tab.

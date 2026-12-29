@@ -7331,6 +7331,22 @@
         "pocket": {
           "t": "In your pocket",
           "s": "The card of the day, your last texts and your passport, also without internet."
+        },
+        "loved": {
+          "t": "Saved by the others",
+          "s": "The articles and pieces saved most this week."
+        },
+        "books": {
+          "t": "The Venus book club",
+          "s": "One book a month and three questions."
+        },
+        "ask": {
+          "t": "Ask the editors",
+          "s": "One question of style a week becomes an article."
+        },
+        "labels": {
+          "t": "The dictionary of labels",
+          "s": "Composition, symbols and brands: how to read what is sewn into the seam."
         }
       }
     },
@@ -10494,6 +10510,22 @@
       "pieceMonth": {
         "n": "The piece of the month",
         "d": "One piece told from the fibre to the evening."
+      },
+      "mostSaved": {
+        "n": "Saved by the others",
+        "d": "The articles and pieces saved most this week."
+      },
+      "bookClub": {
+        "n": "The Venus book club",
+        "d": "One book a month and three questions."
+      },
+      "askEditors": {
+        "n": "Ask the editors",
+        "d": "One question of style a week becomes an article."
+      },
+      "labelBook": {
+        "n": "The dictionary of labels",
+        "d": "Composition, symbols and brands: how to read what is sewn into the seam."
       }
     },
     "next": "Go on from here",
@@ -22657,7 +22689,11 @@
     "sunRising": "Sun and Ascendant",
     "letters": "Letters from clients",
     "maisons": "Ten houses, ten stories",
-    "words": "Why this word"
+    "words": "Why this word",
+    "mostSaved": "Saved by the others",
+    "bookClub": "The Venus book club",
+    "askEditors": "Ask the editors",
+    "labelBook": "The dictionary of labels"
   },
   "Flaws": {
     "kicker": "No surprises",
@@ -29293,5 +29329,377 @@
     "less": "Smaller text",
     "more": "Larger text",
     "now": "Size {n} of 4"
+  },
+  "MostSaved": {
+    "title": "Saved by the others",
+    "lead": "The pages and pieces kept most often this week.",
+    "articles": "To read",
+    "pieces": "To look at",
+    "none": "The list is born from the first saves.",
+    "noneX": "Touch the heart beside a piece or the bookmark beside an article: what comes back most often will appear here.",
+    "how": "We only count how many times something was saved. Nobody sees by whom.",
+    "all": "See them all",
+    "metaTitle": "Most saved this week",
+    "metaDescription": "The articles and pre-owned pieces the clients of House of Venus saved most this week."
+  },
+  "BookClub": {
+    "title": "The Venus book club",
+    "lead": "One book a month, three questions and an unhurried conversation.",
+    "three": "Three questions",
+    "shelf": "The shelf of the club",
+    "where": "Look for it in a library or a second-hand bookshop: books like a second life too.",
+    "metaTitle": "The Venus book club",
+    "metaDescription": "Every month one book about clothes, love, the stars or memory, and three questions to talk about."
+  },
+  "AskEditors": {
+    "title": "Ask the editors",
+    "lead": "One question of style a week becomes an article. It may be yours.",
+    "wait": "One moment…",
+    "sign": "Sign in, and the answer will find you in your account and in a notice.",
+    "signIn": "Sign in",
+    "yours": "Your question",
+    "ph": "I have my mother's jacket, too wide in the shoulders. How do I wear it so that it looks chosen and not borrowed?",
+    "name": "Signature",
+    "nameX": "A first name is enough. No signature is fine too.",
+    "send": "Send the question",
+    "busy": "Sending…",
+    "sent": "Thank you. We read them all and choose one on Wednesdays.",
+    "bad": "It could not be sent. Try again in a moment.",
+    "many": "You already have three questions this week. Send the next one in a few days.",
+    "how": "How it works",
+    "step": {
+      "1": "You write about one piece, one occasion or one trouble.",
+      "2": "The chosen question becomes an article in the Journal.",
+      "3": "We answer the others here, briefly and to the point."
+    },
+    "mine": "Your questions",
+    "st": {
+      "new": "Waiting to be read",
+      "chosen": "Chosen: an article is on its way",
+      "answered": "Answered"
+    },
+    "drop": "Withdraw",
+    "answers": "The editors' answers",
+    "read": "Read: {title}",
+    "metaTitle": "Questions of style for the editors",
+    "metaDescription": "Ask the editors of House of Venus a question about style and pre-owned clothes. One a week becomes an article."
+  },
+  "LabelRoom": {
+    "title": "The dictionary of labels",
+    "lead": "What a scrap of ribbon in the seam can tell: of what, from where, and roughly when.",
+    "label": "Write what you read on the label",
+    "ph": "Schurwolle, Tergal, CC41…",
+    "clear": "Clear",
+    "parts": "Chapters",
+    "all": "Everything",
+    "p": {
+      "fibres": "Composition",
+      "clues": "Signs and clues",
+      "marks": "Brands"
+    },
+    "x": {
+      "fibres": "The same cloth has ten names. Below the name, in colour: how it looks on labels from other countries and what the factories called it.",
+      "clues": "Washing symbols, and the small things that tell the age of a piece.",
+      "marks": "Names that come back on our rails and at the markets."
+    },
+    "none": "This is not in the dictionary yet.",
+    "noneGo": "Ask the editors",
+    "metaTitle": "The dictionary of labels: composition, symbols and brands",
+    "metaDescription": "Schurwolle, Tergal, CC41, three numbers instead of a size: how to read the labels of pre-owned clothes."
+  },
+  "MyWords": {
+    "title": "My words",
+    "lead": "We liked this sentence so much that we would like to show it on the site. You decide, and you can change your mind at any time.",
+    "wait": "One moment…",
+    "none": "We are not asking for anything right now.",
+    "name": "How to sign it",
+    "nameX": "A first name, an initial or nothing: an empty field means no signature.",
+    "yes": "Yes, you may quote it",
+    "no": "No, thank you",
+    "stop": "Take it off the site",
+    "st": {
+      "asked": "We are waiting for your answer.",
+      "yes": "This sentence is now on the site.",
+      "no": "We are not showing this sentence."
+    },
+    "bad": "It could not be saved. Try again in a moment."
+  },
+  "ClientVoices": {
+    "title": "In their words",
+    "anon": "A client",
+    "translated": "translated"
+  },
+  "LabelBook": {
+    "fibres": [
+      {
+        "n": "Wool",
+        "a": "wool, laine, Wolle, lana, villa",
+        "x": "Warm and springy, it freshens up by itself in the air. “Virgin wool” means yarn used for the first time."
+      },
+      {
+        "n": "Virgin wool",
+        "a": "laine vierge, Schurwolle, lana virgen, pure new wool",
+        "x": "From the sheep straight to the yarn, never recycled. On labels of the 70s and 80s it marks the better piece."
+      },
+      {
+        "n": "Cashmere",
+        "a": "cachemire, Kaschmir, cachemir",
+        "x": "The undercoat of goats. Look for the percentage: “with cashmere” may mean only five in a hundred."
+      },
+      {
+        "n": "Mohair",
+        "a": "mohair, Mohär, WM",
+        "x": "The hair of the Angora goat, glossy and fluffy. Keep it folded, not on a hanger."
+      },
+      {
+        "n": "Angora",
+        "a": "angora, WA",
+        "x": "The hair of the Angora rabbit. Very warm and light; it sheds, so it likes cool and quiet."
+      },
+      {
+        "n": "Alpaca",
+        "a": "alpaga, Alpaka, WP",
+        "x": "Soft as cashmere, stronger, with a natural sheen. It seldom pills."
+      },
+      {
+        "n": "Camel hair",
+        "a": "poil de chameau, Kamelhaar, pelo de camello",
+        "x": "Caramel coats take their name from it, but not every “camel” has camel inside: sometimes it is only the colour."
+      },
+      {
+        "n": "Cotton",
+        "a": "coton, Baumwolle, algodón, bavlna, CO",
+        "x": "It breathes and likes water. Old, thick cottons are often stronger than new ones."
+      },
+      {
+        "n": "Linen",
+        "a": "lin, Leinen, lino, len, LI",
+        "x": "It creases because it is real. With every wash it grows softer and glossier."
+      },
+      {
+        "n": "Silk",
+        "a": "soie, Seide, seda, hedvábí, SE",
+        "x": "Cool at first, then at once warm in the hand. “Art silk” on an old label is not silk but viscose."
+      },
+      {
+        "n": "Viscose",
+        "a": "rayon, Viskose, Zellwolle, Kunstseide, artificial silk, art silk, sztuczny jedwab, raion, CV, VI",
+        "x": "A fibre from cellulose, fluid and cool. Wet, it is weaker: wash gently and never wring."
+      },
+      {
+        "n": "Cupro",
+        "a": "Bemberg, cuprammonium, CU",
+        "x": "The lining of better jackets and coats: smooth as silk, and it breathes."
+      },
+      {
+        "n": "Acetate",
+        "a": "acétate, Acetat, Tricel, Arnel, triacetate, triacetat, CA, CTA",
+        "x": "It rustles beautifully in evening dresses. Nail polish remover dissolves it: take care."
+      },
+      {
+        "n": "Polyester",
+        "a": "Trevira, Diolen, Dacron, Terylene, Crimplene, Tergal, Terital, Elana, polyestere, PL, PES",
+        "x": "Every country had its own name: Trevira in Germany, Terylene in England, Tergal in France, Terital in Italy, Elana in Poland."
+      },
+      {
+        "n": "Polyamide (nylon)",
+        "a": "nylon, Perlon, Lilion, Rilsan, stilon, polyamide, Polyamid, PA",
+        "x": "Perlon is a German label, Lilion an Italian one, stilon a Polish one. The fine shirts and slips of those years dry in an hour."
+      },
+      {
+        "n": "Acrylic",
+        "a": "Orlon, Dralon, Courtelle, Leacril, anilana, acrylique, Polyacryl, PC, PAN",
+        "x": "It imitates wool: light and colourful. Anilana is its Polish name. It dislikes the iron."
+      },
+      {
+        "n": "Elastane",
+        "a": "Lycra, Spandex, élasthanne, Elasthan, EA, EL",
+        "x": "Two or three per cent are enough to bring a piece back to its shape. The heat of a dryer ruins it."
+      },
+      {
+        "n": "Lurex",
+        "a": "Lurex, metallic, fil métallisé, Metallfaser, fibra metallizzata, ME",
+        "x": "A thin metallised thread that shines in jumpers and dresses. Iron it through a cloth, or not at all."
+      },
+      {
+        "n": "Leather",
+        "a": "cuir, Leder, cuero, kůže, genuine leather, vera pelle, vero cuoio, nappa, suede, Velours, zamsz, daim",
+        "x": "“Vera pelle” and “genuine leather” are leather, “vero cuoio” is usually the sole. “PU” or “similpelle” is an imitation."
+      }
+    ],
+    "clues": [
+      {
+        "n": "The washtub",
+        "a": "washing, pranie, lavaggio, 30, 40",
+        "x": "Washing in water. The number is the highest temperature, a hand means wash by hand, a line below means gently, crossed out means no water."
+      },
+      {
+        "n": "The triangle",
+        "a": "bleach, wybielanie, candeggio",
+        "x": "Bleaching. Empty: allowed; with two lines: only without chlorine; crossed out: never."
+      },
+      {
+        "n": "The iron with dots",
+        "a": "ironing, prasowanie, stiratura, 110, 150, 200",
+        "x": "One dot is 110 degrees, two 150, three 200. When in doubt begin with one, on the wrong side."
+      },
+      {
+        "n": "The circle with a letter",
+        "a": "P, F, W, dry clean, nettoyage à sec, chemische Reinigung, czyszczenie chemiczne, lavaggio a secco",
+        "x": "The cleaner's. P and F say which solvent to use, W is professional wet cleaning. Show them the label: they can read it."
+      },
+      {
+        "n": "The square",
+        "a": "drying, suszenie, asciugatura, tumble dry",
+        "x": "Drying. With a circle inside: tumble dryer. A flat line: dry flat; an upright one: on the line."
+      },
+      {
+        "n": "No composition on the label",
+        "a": "no label, bez składu",
+        "x": "In Europe the composition became common in the 70s. When it is missing and the seams are careful, the piece may be older."
+      },
+      {
+        "n": "The skein of wool",
+        "a": "Woolmark, Pure New Wool, pura lana vergine, Wollsiegel",
+        "x": "The Woolmark sign has existed since 1964: a piece that carries it is no earlier."
+      },
+      {
+        "n": "Made in West Germany",
+        "a": "Made in Western Germany, W. Germany, RFN",
+        "x": "Until reunification in 1990. A good clue for jackets and coats."
+      },
+      {
+        "n": "Made in Czechoslovakia, Yugoslavia, USSR",
+        "a": "ČSSR, SFRJ, CCCP",
+        "x": "Countries no longer on the map: the piece was made in the early 90s at the latest."
+      },
+      {
+        "n": "CC41",
+        "a": "utility, Civilian Clothing 1941",
+        "x": "Two notched Cs on British clothes of the rationing years, from 1941 to the early 50s."
+      },
+      {
+        "n": "RN and a number",
+        "a": "Registered Number, WPL",
+        "x": "The registration of an American maker, used since the 50s. You can look up whose it was."
+      },
+      {
+        "n": "The ILGWU union label",
+        "a": "ILGWU, union made, AFL-CIO",
+        "x": "The sign of the American garment workers' union, sewn in until 1995. The drawing changed every decade or two."
+      },
+      {
+        "n": "Three numbers, such as 164/92/96",
+        "a": "rozmiar, size, taglia, PRL, wzrost",
+        "x": "A Polish size of those years: height, bust and hips in centimetres. The most honest label we know."
+      },
+      {
+        "n": "Sizes 42, 38, 36, 10, 6",
+        "a": "rozmiar, size, taglia, conversion, S, M",
+        "x": "The same person: 42 in Italy, 38 in France and Poland, 36 in Germany, 10 in England, 6 in America. Older pieces tend to run a size smaller."
+      },
+      {
+        "n": "The zip",
+        "a": "zipper, zamek, lampo, metal, nylon",
+        "x": "Metal prevails until the late 60s, then nylon arrives. In a new piece metal is a choice, in an old one a clue."
+      },
+      {
+        "n": "A number written by hand",
+        "a": "couture, bespoke, na miarę, su misura",
+        "x": "A ribbon with a number or a name: a piece made to measure. Look in the inside pocket of a jacket, where there may be a date too."
+      }
+    ],
+    "marks": [
+      {
+        "n": "Moda Polska",
+        "a": "Warszawa, Warsaw, Varsavia",
+        "x": "The Warsaw fashion house founded in 1958: collections with Paris in mind and better cloth than anywhere else. Closed in 1998."
+      },
+      {
+        "n": "Telimena",
+        "a": "Łódź",
+        "x": "A fashion house from Łódź with a tradition of good tailoring. Look for suits and wool dresses."
+      },
+      {
+        "n": "Cepelia",
+        "a": "Polska, Poland, Polonia, folk",
+        "x": "Folk art in clothes since 1949: embroidery, woollen weaves, linen shirts. Every piece came out of somebody's hands."
+      },
+      {
+        "n": "Hoffland",
+        "a": "Barbara Hoff, Warszawa, Junior",
+        "x": "Barbara Hoff's designs for young people, sold in the department stores of Warsaw. Simple, clever, sought after."
+      },
+      {
+        "n": "Wólczanka",
+        "a": "Łódź, koszule, shirts, camicie",
+        "x": "Shirts from Łódź, since 1948. Old ones have dense cotton and proper collars."
+      },
+      {
+        "n": "Biba",
+        "a": "Londyn, London, Londra, Barbara Hulanicki",
+        "x": "The London label of 1964–1975 created by Barbara Hulanicki, who was born in Warsaw. The black and gold tag is often copied."
+      },
+      {
+        "n": "St Michael",
+        "a": "Marks & Spencer, M&S",
+        "x": "The own label of Marks & Spencer, used until 2000. Solid everyday clothes: jumpers, coats, shirts."
+      },
+      {
+        "n": "Burberrys",
+        "a": "Burberry, trencz, trench",
+        "x": "With an “s” at the end: a trench from before 1999, when the brand shortened its name to Burberry."
+      },
+      {
+        "n": "Aquascutum",
+        "a": "Londyn, London, Londra",
+        "x": "Rain coats since 1851. In Latin the name means “water shield”."
+      },
+      {
+        "n": "Jaeger",
+        "a": "Londyn, London, Londra",
+        "x": "Wool and camel hair since 1884. The women's jackets of the 80s still hold their shape."
+      },
+      {
+        "n": "Laura Ashley",
+        "a": "Walia, Wales, Galles",
+        "x": "Since 1953. Flowered cottons and long garden dresses; the most wanted carry “Made in Wales”."
+      },
+      {
+        "n": "Max Mara",
+        "a": "Reggio Emilia",
+        "x": "Founded in 1951. Coats in camel hair and cashmere: the composition on the label says almost everything."
+      },
+      {
+        "n": "Krizia",
+        "a": "Mediolan, Milan, Milano, Mariuccia Mandelli",
+        "x": "Founded in 1954 by Mariuccia Mandelli. Pleats, and an animal on the jumpers, a new one for each collection."
+      },
+      {
+        "n": "Missoni",
+        "a": "Varese, dzianina, knitwear, maglieria",
+        "x": "Zigzag knits since 1953. The real pattern is made of threads, never printed."
+      },
+      {
+        "n": "Escada",
+        "a": "Monachium, Munich, Monaco di Baviera",
+        "x": "The Bavarian brand of the late 70s: bold colours, gold buttons, very good finishing."
+      },
+      {
+        "n": "Marimekko",
+        "a": "Helsinki",
+        "x": "Large prints on cotton since 1951. The name of the pattern and the year are often printed on the edge of the cloth."
+      },
+      {
+        "n": "Diane von Furstenberg",
+        "a": "DVF, wrap dress, sukienka kopertowa, abito a portafoglio",
+        "x": "The jersey wrap dress of 1974. The first ones carry the designer's signature."
+      },
+      {
+        "n": "Canda, Yessica, Clockhouse",
+        "a": "C&A",
+        "x": "The own labels of C&A stores. Ordinary clothes, sometimes surprisingly good: look at the composition, not the name."
+      }
+    ]
   }
 }

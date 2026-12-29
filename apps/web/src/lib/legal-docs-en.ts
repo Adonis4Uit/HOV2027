@@ -105,7 +105,7 @@ Your choice is saved in the hov_consent cookie for 12 months, and an anonymous p
 
 - **Necessary**: login, bag, language, theme, the record of your choice. The site does not work without them, so they need no consent.
 - **Preferences**: we remember your country to show prices in the right currency.
-- **Statistics**: House of Venus' own statistics, without Google and without any personal identifier; the server keeps only daily totals.
+- **Statistics**: House of Venus' own statistics, without Google and without any personal identifier; the server keeps only daily totals and, for each page, the average time it takes to open.
 - **Outside content**: Instagram and TikTok posts and videos. They load only after consent; those services then save their own files under their own rules.
 - **Marketing**: we do not use advertising files at the moment.
 

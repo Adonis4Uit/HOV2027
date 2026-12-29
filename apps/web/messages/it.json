@@ -7331,6 +7331,22 @@
         "pocket": {
           "t": "In tasca",
           "s": "La carta del giorno, gli ultimi testi e il passaporto, anche senza internet."
+        },
+        "loved": {
+          "t": "Salvati dalle altre",
+          "s": "Gli articoli e i capi più salvati della settimana."
+        },
+        "books": {
+          "t": "Il club del libro di Venere",
+          "s": "Un libro al mese e tre domande."
+        },
+        "ask": {
+          "t": "Chiedi alla redazione",
+          "s": "Una domanda di stile alla settimana diventa un articolo."
+        },
+        "labels": {
+          "t": "Il dizionario delle etichette",
+          "s": "Composizione, simboli e marche: come leggere quello che è cucito dentro."
         }
       }
     },
@@ -10494,6 +10510,22 @@
       "pieceMonth": {
         "n": "Il capo del mese",
         "d": "Un capo raccontato dalla fibra alla sera."
+      },
+      "mostSaved": {
+        "n": "Salvati dalle altre",
+        "d": "Gli articoli e i capi più salvati della settimana."
+      },
+      "bookClub": {
+        "n": "Il club del libro di Venere",
+        "d": "Un libro al mese e tre domande."
+      },
+      "askEditors": {
+        "n": "Chiedi alla redazione",
+        "d": "Una domanda di stile alla settimana diventa un articolo."
+      },
+      "labelBook": {
+        "n": "Il dizionario delle etichette",
+        "d": "Composizione, simboli e marche: come leggere quello che è cucito dentro."
       }
     },
     "next": "Continua da qui",
@@ -22657,7 +22689,11 @@
     "sunRising": "Sole e Ascendente",
     "letters": "Le lettere delle clienti",
     "maisons": "Dieci case, dieci storie",
-    "words": "Il perché di una parola"
+    "words": "Il perché di una parola",
+    "mostSaved": "Salvati dalle altre",
+    "bookClub": "Il club del libro di Venere",
+    "askEditors": "Chiedi alla redazione",
+    "labelBook": "Il dizionario delle etichette"
   },
   "Flaws": {
     "kicker": "Senza sorprese",
@@ -29293,5 +29329,377 @@
     "less": "Testo più piccolo",
     "more": "Testo più grande",
     "now": "Grandezza {n} di 4"
+  },
+  "MostSaved": {
+    "title": "Salvati dalle altre",
+    "lead": "Le pagine e i capi che questa settimana sono stati salvati di più.",
+    "articles": "Da leggere",
+    "pieces": "Da guardare",
+    "none": "La lista nasce dai primi salvataggi.",
+    "noneX": "Tocca il cuore accanto a un capo o il segnalibro accanto a un articolo: qui compare ciò che torna più spesso.",
+    "how": "Contiamo solo quante volte una cosa è stata salvata. Nessuno vede da chi.",
+    "all": "Vedi tutto",
+    "metaTitle": "I più salvati della settimana",
+    "metaDescription": "Gli articoli e i capi di seconda mano che le clienti di House of Venus hanno salvato di più questa settimana."
+  },
+  "BookClub": {
+    "title": "Il club del libro di Venere",
+    "lead": "Un libro al mese, tre domande e una conversazione senza fretta.",
+    "three": "Tre domande",
+    "shelf": "Lo scaffale del club",
+    "where": "Cercalo in biblioteca o tra i libri usati: anche ai libri piace una seconda vita.",
+    "metaTitle": "Il club del libro di Venere",
+    "metaDescription": "Ogni mese un libro su vestiti, amore, stelle o memoria, e tre domande per parlarne."
+  },
+  "AskEditors": {
+    "title": "Chiedi alla redazione",
+    "lead": "Una domanda di stile alla settimana diventa un articolo. Potrebbe essere la tua.",
+    "wait": "Un attimo…",
+    "sign": "Accedi, così la risposta ti trova nel tuo account e con un avviso.",
+    "signIn": "Accedi",
+    "yours": "La tua domanda",
+    "ph": "Ho una giacca di mia madre, troppo larga di spalle. Come la metto perché sembri scelta e non prestata?",
+    "name": "Firma",
+    "nameX": "Basta il nome. Va bene anche senza firma.",
+    "send": "Invia la domanda",
+    "busy": "Invio…",
+    "sent": "Grazie. Le leggiamo tutte e il mercoledì ne scegliamo una.",
+    "bad": "Non è partita. Riprova tra poco.",
+    "many": "Hai già tre domande di questa settimana. La prossima mandala tra qualche giorno.",
+    "how": "Come funziona",
+    "step": {
+      "1": "Scrivi di un capo, di un'occasione o di un problema.",
+      "2": "La domanda scelta diventa un articolo del Journal.",
+      "3": "Alle altre rispondiamo qui, in poche righe."
+    },
+    "mine": "Le tue domande",
+    "st": {
+      "new": "In attesa di lettura",
+      "chosen": "Scelta: sta nascendo un articolo",
+      "answered": "C'è la risposta"
+    },
+    "drop": "Ritira",
+    "answers": "Le risposte della redazione",
+    "read": "Leggi: {title}",
+    "metaTitle": "Domande di stile alla redazione",
+    "metaDescription": "Fai alla redazione di House of Venus una domanda di stile e capi di seconda mano. Una alla settimana diventa un articolo."
+  },
+  "LabelRoom": {
+    "title": "Il dizionario delle etichette",
+    "lead": "Che cosa racconta un pezzetto di nastro nella cucitura: di che cosa, da dove e più o meno quando.",
+    "label": "Scrivi quello che leggi sull'etichetta",
+    "ph": "Schurwolle, Tergal, CC41…",
+    "clear": "Cancella",
+    "parts": "Capitoli",
+    "all": "Tutto",
+    "p": {
+      "fibres": "Composizione",
+      "clues": "Segni e indizi",
+      "marks": "Marche"
+    },
+    "x": {
+      "fibres": "Lo stesso tessuto ha dieci nomi. Sotto il nome, a colori: come compare sulle etichette di altri paesi e come lo chiamavano le fabbriche.",
+      "clues": "I simboli del lavaggio e i dettagli che dicono l'età di un capo.",
+      "marks": "Nomi che tornano sui nostri appendini e ai mercati."
+    },
+    "none": "Questo nel dizionario ancora non c'è.",
+    "noneGo": "Chiedi alla redazione",
+    "metaTitle": "Il dizionario delle etichette: composizione, simboli e marche",
+    "metaDescription": "Schurwolle, Tergal, CC41, tre numeri al posto della taglia: come leggere le etichette dei capi di seconda mano."
+  },
+  "MyWords": {
+    "title": "Le mie parole",
+    "lead": "Questa frase ci è piaciuta tanto che vorremmo mostrarla sul sito. Decidi tu, e puoi cambiare idea quando vuoi.",
+    "wait": "Un attimo…",
+    "none": "In questo momento non chiediamo niente.",
+    "name": "Come firmarla",
+    "nameX": "Solo il nome, un'iniziale o niente: il campo vuoto vuol dire senza firma.",
+    "yes": "Sì, potete citarla",
+    "no": "No, grazie",
+    "stop": "Togliete la frase dal sito",
+    "st": {
+      "asked": "Aspettiamo la tua risposta.",
+      "yes": "Questa frase ora è sul sito.",
+      "no": "Questa frase non la mostriamo."
+    },
+    "bad": "Non siamo riusciti a salvare. Riprova tra poco."
+  },
+  "ClientVoices": {
+    "title": "Con le loro parole",
+    "anon": "Una cliente",
+    "translated": "tradotto"
+  },
+  "LabelBook": {
+    "fibres": [
+      {
+        "n": "Lana",
+        "a": "wool, laine, Wolle, lana, villa",
+        "x": "Calda ed elastica, all'aria si rinfresca da sola. «Vergine» vuol dire filata per la prima volta."
+      },
+      {
+        "n": "Lana vergine",
+        "a": "laine vierge, Schurwolle, lana virgen, pure new wool",
+        "x": "Dalla pecora al filato, senza recupero. Sulle etichette degli anni '70 e '80 distingue il capo migliore."
+      },
+      {
+        "n": "Cashmere",
+        "a": "cachemire, Kaschmir, cachemir",
+        "x": "Il sottopelo delle capre. Guarda la percentuale: «con cashmere» può voler dire solo cinque su cento."
+      },
+      {
+        "n": "Mohair",
+        "a": "mohair, Mohär, WM",
+        "x": "Il pelo della capra d'Angora, lucido e soffice. Si conserva piegato, non appeso."
+      },
+      {
+        "n": "Angora",
+        "a": "angora, WA",
+        "x": "Il pelo del coniglio d'Angora. Caldissimo e leggero; perde pelo, quindi ama il fresco e la calma."
+      },
+      {
+        "n": "Alpaca",
+        "a": "alpaga, Alpaka, WP",
+        "x": "Morbida come il cashmere, più resistente, con una lucentezza naturale. Fa pochi pallini."
+      },
+      {
+        "n": "Cammello",
+        "a": "poil de chameau, Kamelhaar, pelo de camello",
+        "x": "I cappotti color caramello prendono il nome da qui, ma non ogni «cammello» lo contiene: a volte è solo il colore."
+      },
+      {
+        "n": "Cotone",
+        "a": "coton, Baumwolle, algodón, bavlna, CO",
+        "x": "Respira e ama l'acqua. I vecchi cotoni spessi spesso sono più robusti di quelli nuovi."
+      },
+      {
+        "n": "Lino",
+        "a": "lin, Leinen, lino, len, LI",
+        "x": "Si stropiccia perché è vero. A ogni lavaggio diventa più morbido e lucido."
+      },
+      {
+        "n": "Seta",
+        "a": "soie, Seide, seda, hedvábí, SE",
+        "x": "Fredda al primo tocco, poi subito calda in mano. «Art silk» su una vecchia etichetta non è seta, è viscosa."
+      },
+      {
+        "n": "Viscosa",
+        "a": "rayon, Viskose, Zellwolle, Kunstseide, artificial silk, art silk, sztuczny jedwab, raion, CV, VI",
+        "x": "Fibra dalla cellulosa, fluida e fresca. Bagnata è più debole: lavala con delicatezza e non strizzarla."
+      },
+      {
+        "n": "Cupro",
+        "a": "Bemberg, cuprammonium, CU",
+        "x": "La fodera delle giacche e dei cappotti migliori: liscia come la seta, e respira."
+      },
+      {
+        "n": "Acetato",
+        "a": "acétate, Acetat, Tricel, Arnel, triacetate, triacetat, CA, CTA",
+        "x": "Fruscia benissimo negli abiti da sera. L'acetone per le unghie lo scioglie: attenzione."
+      },
+      {
+        "n": "Poliestere",
+        "a": "Trevira, Diolen, Dacron, Terylene, Crimplene, Tergal, Terital, Elana, polyestere, PL, PES",
+        "x": "Ogni paese aveva il suo nome: Trevira in Germania, Terylene in Inghilterra, Tergal in Francia, Terital in Italia, Elana in Polonia."
+      },
+      {
+        "n": "Poliammide (nylon)",
+        "a": "nylon, Perlon, Lilion, Rilsan, stilon, polyamide, Polyamid, PA",
+        "x": "Perlon è un'etichetta tedesca, Lilion italiana, stilon polacca. Le camicie e le sottovesti sottili di quegli anni asciugano in un'ora."
+      },
+      {
+        "n": "Acrilico",
+        "a": "Orlon, Dralon, Courtelle, Leacril, anilana, acrylique, Polyacryl, PC, PAN",
+        "x": "Imita la lana: leggero e colorato. Anilana è il nome polacco. Non ama il ferro da stiro."
+      },
+      {
+        "n": "Elastan",
+        "a": "Lycra, Spandex, élasthanne, Elasthan, EA, EL",
+        "x": "Bastano il due o il tre per cento perché il capo torni in forma. Il calore dell'asciugatrice lo rovina."
+      },
+      {
+        "n": "Lurex",
+        "a": "Lurex, metallic, fil métallisé, Metallfaser, fibra metallizzata, ME",
+        "x": "Un filo sottile metallizzato che brilla in maglie e abiti. Si stira con un panno sopra, o per niente."
+      },
+      {
+        "n": "Pelle",
+        "a": "cuir, Leder, cuero, kůže, genuine leather, vera pelle, vero cuoio, nappa, suede, Velours, zamsz, daim",
+        "x": "«Vera pelle» e «genuine leather» sono pelle, «vero cuoio» di solito è la suola. «PU» o «similpelle» è un'imitazione."
+      }
+    ],
+    "clues": [
+      {
+        "n": "La vaschetta",
+        "a": "washing, pranie, lavaggio, 30, 40",
+        "x": "Lavaggio in acqua. Il numero è la temperatura massima, la mano vuol dire a mano, la riga sotto con delicatezza, la croce niente acqua."
+      },
+      {
+        "n": "Il triangolo",
+        "a": "bleach, wybielanie, candeggio",
+        "x": "Candeggio. Vuoto: si può; con due righe: solo senza cloro; barrato: mai."
+      },
+      {
+        "n": "Il ferro con i puntini",
+        "a": "ironing, prasowanie, stiratura, 110, 150, 200",
+        "x": "Un puntino 110 gradi, due 150, tre 200. Nel dubbio comincia da uno, al rovescio."
+      },
+      {
+        "n": "Il cerchio con la lettera",
+        "a": "P, F, W, dry clean, nettoyage à sec, chemische Reinigung, czyszczenie chemiczne, lavaggio a secco",
+        "x": "La lavanderia. P e F dicono quale solvente usare, W è il lavaggio professionale ad acqua. Mostra l'etichetta: loro la sanno leggere."
+      },
+      {
+        "n": "Il quadrato",
+        "a": "drying, suszenie, asciugatura, tumble dry",
+        "x": "Asciugatura. Con un cerchio dentro: asciugatrice. Riga orizzontale: in piano; verticale: appeso."
+      },
+      {
+        "n": "Nessuna composizione",
+        "a": "no label, bez składu",
+        "x": "In Europa la composizione è diventata comune negli anni '70. Se manca e le cuciture sono curate, il capo può essere più vecchio."
+      },
+      {
+        "n": "Il gomitolo di lana",
+        "a": "Woolmark, Pure New Wool, pura lana vergine, Wollsiegel",
+        "x": "Il marchio Woolmark esiste dal 1964: un capo che lo porta non è precedente."
+      },
+      {
+        "n": "Made in West Germany",
+        "a": "Made in Western Germany, W. Germany, RFN",
+        "x": "Fino alla riunificazione del 1990. Un buon indizio per giacche e cappotti."
+      },
+      {
+        "n": "Made in Czechoslovakia, Yugoslavia, USSR",
+        "a": "ČSSR, SFRJ, CCCP",
+        "x": "Paesi che non sono più sulla mappa: il capo è al massimo dei primi anni '90."
+      },
+      {
+        "n": "CC41",
+        "a": "utility, Civilian Clothing 1941",
+        "x": "Due C dentellate sui capi britannici degli anni del razionamento, dal 1941 ai primi anni '50."
+      },
+      {
+        "n": "RN e un numero",
+        "a": "Registered Number, WPL",
+        "x": "Il numero di registro di un produttore americano, in uso dagli anni '50. Si può cercare di chi era."
+      },
+      {
+        "n": "L'etichetta sindacale ILGWU",
+        "a": "ILGWU, union made, AFL-CIO",
+        "x": "Il segno del sindacato americano delle sarte, cucito nei capi fino al 1995. Il disegno cambiava ogni dieci o vent'anni."
+      },
+      {
+        "n": "Tre numeri, per esempio 164/92/96",
+        "a": "rozmiar, size, taglia, PRL, wzrost",
+        "x": "Una taglia polacca di quegli anni: altezza, seno e fianchi in centimetri. L'etichetta più sincera che conosciamo."
+      },
+      {
+        "n": "Taglie 42, 38, 36, 10, 6",
+        "a": "rozmiar, size, taglia, conversion, S, M",
+        "x": "La stessa persona: 42 in Italia, 38 in Francia e in Polonia, 36 in Germania, 10 in Inghilterra, 6 in America. I capi più vecchi vestono spesso una taglia in meno."
+      },
+      {
+        "n": "La cerniera",
+        "a": "zipper, zamek, lampo, metal, nylon",
+        "x": "Quella di metallo domina fino a fine anni '60, poi arriva il nylon. In un capo nuovo il metallo è una scelta, in uno vecchio un indizio."
+      },
+      {
+        "n": "Un numero scritto a mano",
+        "a": "couture, bespoke, na miarę, su misura",
+        "x": "Un nastrino con un numero o un nome: un capo su misura. Guarda nella tasca interna della giacca, a volte c'è anche la data."
+      }
+    ],
+    "marks": [
+      {
+        "n": "Moda Polska",
+        "a": "Warszawa, Warsaw, Varsavia",
+        "x": "La casa di moda di Varsavia nata nel 1958: collezioni con Parigi in mente e tessuti migliori che altrove. Chiusa nel 1998."
+      },
+      {
+        "n": "Telimena",
+        "a": "Łódź",
+        "x": "Casa di moda di Łódź con una tradizione di buona sartoria. Cerca tailleur e abiti di lana."
+      },
+      {
+        "n": "Cepelia",
+        "a": "Polska, Poland, Polonia, folk",
+        "x": "Dal 1949 l'arte popolare nei vestiti: ricami, tessuti di lana, camicie di lino. Ogni capo è uscito dalle mani di qualcuno."
+      },
+      {
+        "n": "Hoffland",
+        "a": "Barbara Hoff, Warszawa, Junior",
+        "x": "I modelli di Barbara Hoff per i giovani, venduti nei grandi magazzini di Varsavia. Semplici, furbi, ricercati."
+      },
+      {
+        "n": "Wólczanka",
+        "a": "Łódź, koszule, shirts, camicie",
+        "x": "Camicie di Łódź, dal 1948. Quelle vecchie hanno cotone fitto e colletti fatti bene."
+      },
+      {
+        "n": "Biba",
+        "a": "Londyn, London, Londra, Barbara Hulanicki",
+        "x": "Il marchio londinese degli anni 1964–1975, creato da Barbara Hulanicki, nata a Varsavia. L'etichetta nera e oro è spesso imitata."
+      },
+      {
+        "n": "St Michael",
+        "a": "Marks & Spencer, M&S",
+        "x": "Il marchio dei magazzini Marks & Spencer, usato fino al 2000. Capi di tutti i giorni, solidi: maglie, cappotti, camicie."
+      },
+      {
+        "n": "Burberrys",
+        "a": "Burberry, trencz, trench",
+        "x": "Con la «s» finale: un trench di prima del 1999, quando il marchio ha accorciato il nome in Burberry."
+      },
+      {
+        "n": "Aquascutum",
+        "a": "Londyn, London, Londra",
+        "x": "Impermeabili dal 1851. In latino il nome vuol dire «scudo contro l'acqua»."
+      },
+      {
+        "n": "Jaeger",
+        "a": "Londyn, London, Londra",
+        "x": "Dal 1884 lana e cammello. Le giacche da donna degli anni '80 tengono ancora la linea."
+      },
+      {
+        "n": "Laura Ashley",
+        "a": "Walia, Wales, Galles",
+        "x": "Dal 1953. Cotoni a fiori e abiti lunghi da giardino; i più cercati hanno scritto «Made in Wales»."
+      },
+      {
+        "n": "Max Mara",
+        "a": "Reggio Emilia",
+        "x": "Nata nel 1951. Cappotti in cammello e cashmere: la composizione sull'etichetta dice quasi tutto."
+      },
+      {
+        "n": "Krizia",
+        "a": "Mediolan, Milan, Milano, Mariuccia Mandelli",
+        "x": "Fondata nel 1954 da Mariuccia Mandelli. Plissé e animali sulle maglie, diversi a ogni collezione."
+      },
+      {
+        "n": "Missoni",
+        "a": "Varese, dzianina, knitwear, maglieria",
+        "x": "Dal 1953 maglie a zigzag. Il disegno vero è fatto di fili, mai stampato."
+      },
+      {
+        "n": "Escada",
+        "a": "Monachium, Munich, Monaco di Baviera",
+        "x": "Il marchio bavarese di fine anni '70: colori decisi, bottoni dorati, finiture ottime."
+      },
+      {
+        "n": "Marimekko",
+        "a": "Helsinki",
+        "x": "Dal 1951 grandi disegni sul cotone. Il nome della fantasia e l'anno sono spesso stampati sul bordo della stoffa."
+      },
+      {
+        "n": "Diane von Furstenberg",
+        "a": "DVF, wrap dress, sukienka kopertowa, abito a portafoglio",
+        "x": "L'abito a portafoglio in jersey del 1974. I primi portano la firma della stilista."
+      },
+      {
+        "n": "Canda, Yessica, Clockhouse",
+        "a": "C&A",
+        "x": "I marchi dei magazzini C&A. Capi semplici, a volte ottimi: guarda la composizione, non il nome."
+      }
+    ]
   }
 }

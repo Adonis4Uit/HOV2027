@@ -48,3 +48,10 @@ Il capo sparisce subito dal sito. Sotto vedi le vendite di oggi e il totale. Uno
 - **La strada verso il negozio** (Admin › Prodotti): lavato, controllato, misurato, fotografato, pubblicato. In cima trovi i capi fermi da più tempo. Gli stessi passi sono nella scheda di ogni bozza.
 - **Cartellini con codice QR** (Admin › Prodotti › Cartellini): scegli i capi, la misura e il colore, poi Stampa. Carta spessa, scala 100%, fronte e retro con rilegatura sul lato lungo. Il codice apre la pagina del capo.
 - **Il pacco** (dentro l'ordine pagato): elenco da spuntare, come piegare quel tipo di capo, misure e peso stimati, quale Paczkomat basta, foto del capo e del pacco chiuso. Le foto le vede la cliente solo se lo spunti tu. L'elenco si cambia con «Modifica l'elenco».
+
+## Foto, quaderno, mercato, velocità (29/12/2026)
+- **Foto in serie** (Admin › Prodotti › Foto in serie): scegli fino a ottanta foto fatte un capo dopo l'altro. Il pannello le divide per ora dello scatto e colore. «Meno gruppi» e «Più gruppi» dividono di nuovo; tocca una foto per spostarla, toglierla, metterla in copertina o dividere lì. Ogni gruppo diventa una bozza o si aggiunge a un capo che scegli. Niente lascia il telefono prima di «Salva».
+- **Il quaderno del negozio** (Admin › Ordini): ogni giorno in tre frasi. Sotto un giorno puoi scrivere una riga tua (la vedi solo tu). «Copia la settimana» mette sette giorni negli appunti.
+- **Quanto bisogna vendere** (Admin › Prodotti › Modalità mercatino, in basso): banco, viaggio, pasti, prezzo e costo medio. Ti dice dopo quanti capi vai in pari. Il costo è suggerito solo agli amministratori che hanno compilato «Quanto è costato».
+- **La velocità delle pagine** (Admin › Statistiche › Velocità): la misurano le persone che hanno accettato le statistiche, solo sulla prima pagina della visita. Fino a 2,5 secondi va bene. Il lunedì mattina un avviso dice se qualcosa è lento.
+- **Proposte e taglie richieste** (Admin › Prodotti › Proposte): rispondi in giornata; le regole (prezzo minimo, giorni) sono nella terza scheda.
