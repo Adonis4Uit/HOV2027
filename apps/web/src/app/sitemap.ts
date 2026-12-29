@@ -77,6 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("astrology") && settings.features.sunDegree !== false) for (let i = 1; i <= 360; i++) paths.push({ p: `/astrology/degree/${i}`, prio: 0.3, freq: "yearly" });
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
   if (settings.features.styleConsult !== false) paths.push({ p: "/consultations", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.matrixPack !== false) paths.push({ p: "/matrix/complete", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixPrograms !== false) paths.push({ p: "/matrix/programs", prio: 0.7, freq: "monthly" });
   if (on("matrix") && settings.features.yearCode !== false) paths.push({ p: "/matrix/year-code", prio: 0.7, freq: "monthly" });
   if (on("matrix") && settings.features.arcStyle !== false) paths.push({ p: "/matrix/style", prio: 0.8, freq: "monthly" }, ...Array.from({ length: 22 }, (_, i) => ({ p: `/matrix/style/${i + 1}`, prio: 0.6, freq: "monthly" as const })));

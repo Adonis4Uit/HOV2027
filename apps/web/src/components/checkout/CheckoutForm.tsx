@@ -112,7 +112,7 @@ export function CheckoutForm({ shipping, payment, initial, gift = null }: { ship
           {payment.iban ? <p>{t("pay.transfer")}: <span className="font-mono">{payment.iban}</span> · {payment.holder}</p> : <p className="text-muted">{t("pay.soon")}</p>}
           {payment.blik_phone && <p>{t("pay.blik")}: <span className="font-mono">{payment.blik_phone}</span></p>}
           {payment.note && <p className="text-muted">{payment.note}</p>}
-          <TestPay kind="order" id={done.id} title={`HOV-${done.number}`} className="pt-3" />
+          <TestPay kind="order" id={done.id} title={`HOV-${done.number}`} to="/account/orders" className="pt-3" />
         </div>
       </div>
     );

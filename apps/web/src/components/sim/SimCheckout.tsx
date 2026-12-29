@@ -111,7 +111,7 @@ export function SimCheckout({
             {method === "transfer" && <p className={cn("text-sm leading-relaxed", muted)}>{t("transferText")}</p>}
             <p className={cn("text-[11px] leading-relaxed", muted)}>{t("noReal")}</p>
             <div className="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" className={ghost} onClick={() => setStep("method")}>← {t("back")}</button>
+              <button type="button" className={cn(ghost, "mt-5 h-12")} onClick={() => setStep("method")}>← {t("back")}</button>
               <button type="button" disabled={method === "blik" && code.length < 6} className={cn(main, "mt-0")} onClick={() => setStep("confirm")}>{t("pay")}</button>
             </div>
           </div>
@@ -145,7 +145,7 @@ export function SimCheckout({
             <span className={cn("mx-auto flex h-16 w-16 animate-[hov-pop_.6s_ease-out] items-center justify-center rounded-full border-2 text-2xl", res.ok ? "border-emerald-500 text-emerald-500" : "border-amber-500 text-amber-500")}>{res.ok ? "✓" : "!"}</span>
             <p className="mt-4 font-display text-2xl">{t(`result.${["success", "declined", "pending", "insufficient", "state"].includes(res.outcome) ? res.outcome : "error"}`)}</p>
             {typeof res.balance === "number" && <p className={cn("mt-2 text-xs", muted)}>{t("balance")}: <span className="font-mono">{money(res.balance, (res.currency as "PLN" | "EUR") ?? currency)}</span></p>}
-            <button type="button" className={main} onClick={onClose}>{t("close")}</button>
+            <button type="button" className={main} onClick={onClose}>{t(res.ok && onDone ? "go" : "close")}</button>
           </div>
         )}
       </div>

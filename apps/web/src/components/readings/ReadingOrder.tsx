@@ -11,7 +11,7 @@ import { CityField, type CityOption } from "@/components/calculator/CityField";
 import { Icon } from "@/components/icons/Icon";
 import { useFeature, useSiteUi } from "@/components/ui/SiteUi";
 import { QuestionHints } from "@/components/mine/RightQuestion";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { orderReading } from "@/lib/actions/shop";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { PointsPay } from "@/components/pay/PointsPay";
@@ -44,7 +44,7 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
   const tc = useTranslations("Calculator.form");
   const tp = useTranslations("Checkout.pay");
   const fmt = useFormatter();
-  const locale = useLocale(), router = useRouter();
+  const locale = useLocale();
   const { user, profile } = useAuth();
   const { currency } = useBag();
   const { media } = useSiteUi();
@@ -193,9 +193,9 @@ export function ReadingOrder({ prices, payment, initialKind, money, single }: { 
             {payment.iban ? <p className="mt-1">{tp("transfer")}: <span className="font-mono break-all">{payment.iban}</span> · {payment.holder}</p> : <p className="mt-2 text-muted">{tp("soon")}</p>}
             {payment.blik_phone && <p className="mt-1">{tp("blik")}: <span className="font-mono">{payment.blik_phone}</span></p>}
             {payment.note && <p className="mt-2 text-xs text-muted">{payment.note}</p>}
-            <TestPay kind="reading" id={done.id} title={`HOV-R${done.number}`} className="pt-4" />
+            <TestPay kind="reading" id={done.id} title={`HOV-R${done.number}`} to={`/readings/view/${done.id}`} className="pt-4" />
           </div>
-          <PointsPay kind="reading" id={done.id} pln={Number(prices[kind]?.PLN ?? 0)} item={kind} uid={user?.id} onPaid={() => router.push("/account/readings")} className="mt-5 text-left" />
+          <PointsPay kind="reading" id={done.id} pln={Number(prices[kind]?.PLN ?? 0)} item={kind} uid={user?.id} to={`/readings/view/${done.id}`} className="mt-5 text-left" />
         </div>
         <Timeline active={1} />
         <div className="mt-10 flex flex-wrap justify-center gap-3">

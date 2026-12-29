@@ -6362,7 +6362,9 @@
     },
     "payTest": "Zapłać (test)",
     "testNote": "Konto testowe: płacisz pieniędzmi na niby, krok po kroku jak naprawdę.",
-    "intro": "To próba płatności: wybierz metodę i przejdź kroki jak przy prawdziwym zakupie. Płacisz wirtualnymi pieniędzmi z salda testowego."
+    "intro": "To próba płatności: wybierz metodę i przejdź kroki jak przy prawdziwym zakupie. Płacisz wirtualnymi pieniędzmi z salda testowego.",
+    "go": "Dalej",
+    "opening": "Już otwieram…"
   },
   "Extras": {
     "pulse": {
@@ -7373,6 +7375,10 @@
         "stylist": {
           "t": "Stylistka i konsultacje",
           "s": "Szafa online albo w domu, wspólne zakupy, wizerunek."
+        },
+        "mwhole": {
+          "t": "Pełna Matryca",
+          "s": "Dziewięć rozdziałów, dwanaście lat, wszystkie programy"
         }
       }
     },
@@ -29851,7 +29857,14 @@
     "years": "Kody dwunastu najbliższych lat",
     "couple": "Wspólny kod roku dla pary",
     "buy": "Otwórz pełną Matrycę",
-    "person": "Cała opowieść o Tobie w dziewięciu rozdziałach"
+    "person": "Cała opowieść o Tobie w dziewięciu rozdziałach",
+    "openT": "Twoja pełna Matryca jest otwarta",
+    "openX": "Dziewięć rozdziałów o Tobie, dwanaście lat, programy i stylizacje czekają w jednym miejscu.",
+    "openGo": "Wejdź do pełnej Matrycy",
+    "barT": "Pełna Matryca",
+    "barX": "9 rozdziałów o Tobie · 12 lat · wszystkie programy · 10 okazji dla każdego arkanum",
+    "barGo": "Zobacz, co otwiera",
+    "once": "Jedna opłata, bez abonamentu."
   },
   "StylePay": {
     "net": "Nie udało się wczytać ceny.",
@@ -30145,5 +30158,58 @@
       "mother": "Linia matki",
       "purpose": "Po co to wszystko"
     }
+  },
+  "WholeMatrix": {
+    "metaTitle": "Pełna Matryca: całe Twoje odczytanie",
+    "metaDescription": "Dziewięć rozdziałów o Tobie, kody dwunastu lat, programy w świetle i w cieniu oraz stylizacje Twoich dwóch arkanów, w jednym miejscu.",
+    "title": "Twoja pełna Matryca",
+    "lead": "Wpisz datę urodzenia, a całe odczytanie ułoży się tutaj, rozdział po rozdziale.",
+    "go": "Otwórz moje odczytanie",
+    "thanks": "Płatność przyjęta. Wszystko jest już otwarte.",
+    "big": "Portret {a}, środek {e}",
+    "index": "Spis rozdziałów",
+    "c": {
+      "speech": "Opowieść o Tobie",
+      "look": "Jak się ubierać",
+      "years": "Dwanaście lat",
+      "programs": "Twoje programy",
+      "couple": "We dwoje"
+    },
+    "lookX": "Portret ubiera pierwsze wrażenie, środek ubiera codzienność. W każdym jest dziesięć okazji, dziesięć rzeczy do szafy, makijaż i włosy.",
+    "lookGo": "Otwórz stylizacje",
+    "yearsX": "Kod każdego roku: co się dzieje i co po nim zostaje.",
+    "now": "teraz",
+    "coupleX": "Dodaj datę drugiej osoby i przeczytaj wspólny kod roku.",
+    "coupleGo": "Policz nasz rok",
+    "print": "Drukuj albo zapisz PDF",
+    "cmpT": "Co jest za darmo, a co w pełnej",
+    "cmpFree": "Za darmo",
+    "cmpFull": "Pełna",
+    "r": {
+      "speech": "Opowieść o Tobie",
+      "years": "Kody lat",
+      "couple": "Rok we dwoje",
+      "programs": "Programy w świetle i w cieniu",
+      "occ": "Okazje dla każdego arkanum",
+      "top": "Rzeczy do szafy"
+    },
+    "f": {
+      "speech": "2 rozdziały",
+      "years": "{n, plural, one {# rok} few {# lata} other {# lat}}",
+      "couple": "sam numer",
+      "programs": "{n} z 28",
+      "occ": "{n} z 10",
+      "top": "{n} z 10"
+    },
+    "w": {
+      "speech": "9 rozdziałów",
+      "years": "12 lat",
+      "couple": "numer i odczytanie",
+      "programs": "wszystkie 28",
+      "occ": "10, dla 22 arkanów",
+      "top": "10, dla 22 arkanów"
+    },
+    "bad": "Nie udało się wczytać tekstów.",
+    "again": "Spróbuj ponownie"
   }
 }

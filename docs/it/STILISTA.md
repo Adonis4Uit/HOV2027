@@ -24,4 +24,6 @@ Pannello › **Stilista** (anche nel pannello della lettrice):
 - Immagini: Admin › Immagini › «Stile dei 22 arcani». Testi: Biblioteca delle letture.
 
 ## Provarlo adesso
+Usa un account di prova che non sia del team: chi è del team vede già tutto aperto. Dopo il pagamento la Matrice completa (`/matrix/complete`) o la consulenza si aprono da sole.
+
 Con un account di prova ordina una consulenza o il pacchetto e premi il pulsante dei soldi finti. E-mail, avvisi, campanella del team e ordine nel pannello funzionano come con i soldi veri. Le prove si archiviano e si svuotano in Admin › Controllo › Prove.

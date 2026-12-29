@@ -1,7 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "@/i18n/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "./SimCheckout";
 
@@ -9,12 +9,15 @@ import { SimCheckout, type SimMethod, type SimOutcome, type SimResult } from "./
  * Site: for a TEST account (Admin › Settings › Test mode), a pending order or reading can be paid with play money,
  * through the same steps as a real payment. Shows nothing for everybody else.
  */
-export function TestPay({ kind, id, title, onPaid, className }: { kind: "order" | "reading" | "book" | "live" | "style"; id: string; title: string; onPaid?: () => void; className?: string }) {
+export function TestPay({ kind, id, title, onPaid, to, className }: { kind: "order" | "reading" | "book" | "live" | "style"; id: string; title: string; onPaid?: () => void; /** Where the thing that has been paid lives: the page opens by itself. */ to?: string; className?: string }) {
   const t = useTranslations("SimPay");
   const [rec, setRec] = useState<{ status: string; total: number; currency: "PLN" | "EUR"; test: boolean } | null>(null);
   const [wallet, setWallet] = useState<{ pln: number; eur: number } | null>(null);
   const [open, setOpen] = useState(false);
-  const router = useRouter();
+  const router = useRouter(), paid = useRef<"" | "wait" | "done">(""), late = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // The result stays on screen a moment, then the person is taken to what she has bought (at once if she closes the window).
+  const finish = () => { if (paid.current !== "wait") return; paid.current = "done"; clearTimeout(late.current); setOpen(false); if (onPaid) onPaid(); else if (to) router.push(to); else router.refresh(); };
+  useEffect(() => () => clearTimeout(late.current), []);
 
   const load = useCallback(async () => {
     const sb = supabaseBrowser();
@@ -53,8 +56,8 @@ export function TestPay({ kind, id, title, onPaid, className }: { kind: "order" 
         <SimCheckout
           tone="site" title={title} amount={rec.total} currency={rec.currency} balance={wallet}
           onPay={pay}
-          onDone={(r) => { if (r.ok) { if (onPaid) onPaid(); } void load(); }}
-          onClose={() => { setOpen(false); if (!onPaid) router.refresh(); }}
+          onDone={(r) => { if (r.ok) { paid.current = "wait"; late.current = setTimeout(finish, 2600); } void load(); }}
+          onClose={() => { if (paid.current === "wait") return finish(); setOpen(false); if (!onPaid) router.refresh(); }}
         />
       )}
     </div>

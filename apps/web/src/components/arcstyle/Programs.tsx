@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { matrixPro, programsOf } from "@/lib/matrix-pro";
 import type { Payment } from "@/lib/settings";
 import { usePrograms } from "./hooks";
-import { PackGate } from "./PackGate";
+import { PackBar, PackGate } from "./PackGate";
 
 const H = "font-display text-[clamp(2.1rem,5.2vw,3.4rem)] leading-[1.02] text-balance", KINDS = ["love", "family", "work", "money", "soul"] as const;
 export function ProgramsPage({ list, payment, app }: { /** Names only, from the server. */ list: Program[]; payment: Payment; app?: boolean }) {
@@ -27,6 +27,7 @@ export function ProgramsPage({ list, payment, app }: { /** Names only, from the 
       <Night b={b} title={t("title")} lead={t("lead")} button={t("go")} dateOnly glow="#3b1430" pic="tile.programs">
         {mine ? <><p className="mt-5 font-display text-[clamp(2.3rem,7vw,4.2rem)] leading-[1] text-balance">{mine.length ? t("count", { n: mine.length }) : t("none")}</p><p className="mt-4 max-w-xl text-[18px] leading-relaxed text-white/85">{t(mine.length ? "countX" : "noneX")}</p></> : undefined}
       </Night>
+      <PackBar app={app} />
       {!!mine?.length && <ul className="hov-two-in">{mine.map((x) => <Row key={x.p.k.join("-")} p={x.p} at={x.at} />)}</ul>}
       {q.bad && <p role="alert" className="text-[17px]">{t("bad")} <button type="button" onClick={q.again} className="underline underline-offset-[6px] hover:text-gold">{t("again")}</button></p>}
       <section><h2 className={H}>{t("whatT")}</h2><div className="mt-5 grid gap-x-14 gap-y-5 text-[18px] leading-relaxed md:grid-cols-2"><p>{t("what1")}</p><p>{t("what2")}</p></div></section>

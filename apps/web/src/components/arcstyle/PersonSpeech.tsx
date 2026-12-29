@@ -28,7 +28,7 @@ export function PersonSpeech({ date, app, className }: { date: string; app?: boo
       {shut.length > 0 && <div className={cn("border-t pt-8", line)}>
         <p className="font-display text-[1.75rem] leading-tight">{t("more", { n: shut.length })}</p>
         <ul className="mt-5 grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">{shut.map((x) => <li key={x.k} className="flex items-center gap-3 text-[17px]"><Icon name="lock" className="h-4 w-4 shrink-0 text-gold" />{t(`k.${x.k as "seen"}`)}</li>)}</ul>
-        <Link href={`${app ? "/hovapp/arc-style" : "/matrix/style"}#pack`} className="mt-7 inline-flex min-h-12 items-center gap-2.5 text-[17.5px] text-gold underline underline-offset-[6px]">{t("go")}<Icon name="arrow" className="h-4 w-4" /></Link>
+        <Link href={`${app ? "/hovapp/matrix-complete" : "/matrix/complete"}#pack`} className="mt-7 inline-flex min-h-12 items-center gap-2.5 text-[17.5px] text-gold underline underline-offset-[6px]">{t("go")}<Icon name="arrow" className="h-4 w-4" /></Link>
       </div>}
     </section>
   );

@@ -24,4 +24,6 @@ Dashboard › **Stylist** (also in the reader's panel):
 - Pictures: Admin › Images › «Style of the 22 arcana». Texts: Library of the readings.
 
 ## Trying it now
+Use a test account that is not in the team: the team sees everything open. After the payment the whole Matrix (`/matrix/complete`) or the consultation opens by itself.
+
 With a test account order a consultation or the pack and press the play-money button. E-mails, notices, the team's bell and the order in the dashboard work as with real money. Trials are kept and emptied in Admin › Control › Trials.

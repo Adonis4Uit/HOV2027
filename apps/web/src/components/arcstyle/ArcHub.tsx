@@ -10,7 +10,7 @@ import type { Payment } from "@/lib/settings";
 import { track } from "@/lib/track";
 import { ArcStyle, Shot } from "./ArcStyle";
 import { useArcStyle } from "./hooks";
-import { PackGate } from "./PackGate";
+import { PackBar, PackGate } from "./PackGate";
 
 type Wall = { n: number; name: string; words: string; img: string; hex: string[] }[];
 export function ArcHub({ wall, payment, app }: { wall: Wall; payment: Payment; app?: boolean }) {
@@ -25,6 +25,7 @@ export function ArcHub({ wall, payment, app }: { wall: Wall; payment: Payment; a
           </button>
         ))}</div> : undefined}
       </Night>
+      <PackBar app={app} />
 
       {m && n && <div id="mine" className="scroll-mt-28 space-y-16 md:space-y-24">
         {q.v ? <ArcStyle key={n} d={q.v} app={app} kicker={t(`p.${side}`)} level={2} /> : q.bad ? <p role="alert" className="text-[17px]">{t("bad")} <button type="button" onClick={q.again} className="underline underline-offset-[6px] hover:text-gold">{t("again")}</button></p> : <div aria-hidden className="grid gap-9 lg:grid-cols-2"><div className={cn("aspect-[4/5] animate-pulse rounded-[26px] border", line)} /><div className={cn("h-72 animate-pulse rounded-[26px] border", line)} /></div>}

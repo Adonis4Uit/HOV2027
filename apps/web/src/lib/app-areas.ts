@@ -95,6 +95,7 @@ export const AREA_DEFS = [
   { key: "continue", path: "/hovapp/continue", label: { pl: "Kontynuuj na komputerze", en: "Continue on the computer", it: "Continua sul computer" } },
   { key: "five", path: "/hovapp/five", label: { pl: "Matryca w pięciu zdaniach", en: "The matrix in five sentences", it: "La matrice in cinque frasi" } },
   { key: "stylist", path: "/hovapp/stylist", label: { pl: "Stylistka i konsultacje", en: "Stylist and consultations", it: "Stilista e consulenze" } },
+  { key: "mwhole", path: "/hovapp/matrix-complete", label: { pl: "Pełna Matryca", en: "The whole Matrix", it: "La Matrice completa" } },
   { key: "mprog", path: "/hovapp/programs", label: { pl: "Programy Matrycy", en: "The programs of the Matrix", it: "I programmi della Matrice" } },
   { key: "yearcode", path: "/hovapp/year-code", label: { pl: "Kod Twojego roku", en: "The code of your year", it: "Il codice del tuo anno" } },
   { key: "arcstyle", path: "/hovapp/arc-style", label: { pl: "Styl Twojego arkanum", en: "The style of your arcanum", it: "Lo stile del tuo arcano" } },

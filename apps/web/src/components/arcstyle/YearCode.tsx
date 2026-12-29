@@ -11,7 +11,7 @@ import { ageOn, matrixPro, pairYear, yearCode } from "@/lib/matrix-pro";
 import type { Payment } from "@/lib/settings";
 import { track } from "@/lib/track";
 import { useYear } from "./hooks";
-import { PackGate } from "./PackGate";
+import { PackBar, PackGate } from "./PackGate";
 
 const H = "font-display text-[clamp(2.1rem,5.2vw,3.4rem)] leading-[1.02] text-balance";
 export function YearCodePage({ payment, free, app }: { payment: Payment; /** Years read without the pack. */ free: number; app?: boolean }) {
@@ -28,6 +28,7 @@ export function YearCodePage({ payment, free, app }: { payment: Payment; /** Yea
           <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-[clamp(3rem,11vw,6.2rem)] leading-[0.95] tabular-nums"><span>{y.what}</span><span className="text-white/45">+</span><span>{y.why}</span><span className="text-white/45">=</span><span className="text-[#E8CB8F]">{y.sum}</span></p>
           <p className="mt-4 max-w-xl text-[18px] leading-relaxed text-white/85">{t("sumIs", { n: y.sum, name: name(y.sum) })}</p></> : undefined}
       </Night>
+      <PackBar app={app} />
 
       {y && <>
         <section>
@@ -43,7 +44,7 @@ export function YearCodePage({ payment, free, app }: { payment: Payment; /** Yea
           {q.bad && <p role="alert" className="mt-6 text-[17px]">{t("bad")} <button type="button" onClick={q.again} className="underline underline-offset-[6px] hover:text-gold">{t("again")}</button></p>}
         </section>
 
-        <section className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <section id="two" className="grid scroll-mt-28 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div><h2 className={H}>{t("twoT")}</h2><p className="mt-4 text-[17.5px] leading-relaxed opacity-85">{t("twoX")}</p>
             <label className="mt-6 block max-w-xs text-[16px]">{t("twoDate")}<input type="date" min="1920-01-01" max={new Date().toISOString().slice(0, 10)} value={other} onChange={(e) => setOther(e.target.value)} className={cn("mt-2 block h-14 w-full rounded-xl border bg-transparent px-4 text-[17px] outline-none focus:border-gold", app ? "border-white/25 [color-scheme:dark]" : "border-ink/25 dark:[color-scheme:dark]")} /></label></div>
           {o && two ? <div className="hov-two-in"><p className="font-display text-[clamp(2.6rem,8vw,4.6rem)] leading-none tabular-nums">{years[0]!.sum} <span className="opacity-40">+</span> {o.sum} <span className="opacity-40">=</span> <span className="text-gold">{two}</span></p>

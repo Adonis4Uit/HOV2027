@@ -59,8 +59,8 @@ export default async function MyReadingsPage({ params }: { params: Promise<{ loc
             {r.status === "pending" && (
               <div className="mt-5">
                 <PaymentInstructions payment={settings.payment} reference={`HOV-R${r.number}`} amount={amount} />
-                <PointsPay kind="reading" id={r.id} pln={Number(settings.readingPrices[r.kind as keyof typeof settings.readingPrices]?.PLN ?? 0)} item={r.kind} uid={user?.id} className="mt-4" />
-                <TestPay kind="reading" id={r.id} title={`HOV-R${r.number}`} className="mt-4" />
+                <PointsPay kind="reading" id={r.id} pln={Number(settings.readingPrices[r.kind as keyof typeof settings.readingPrices]?.PLN ?? 0)} item={r.kind} uid={user?.id} to={`/readings/view/${r.id}`} className="mt-4" />
+                <TestPay kind="reading" id={r.id} title={`HOV-R${r.number}`} to={`/readings/view/${r.id}`} className="mt-4" />
               </div>
             )}
           </li>

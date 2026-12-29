@@ -6362,7 +6362,9 @@
     },
     "payTest": "Paga (prova)",
     "testNote": "Account di prova: paghi con soldi finti, passo per passo come per davvero.",
-    "intro": "È una prova di pagamento: scegli un metodo e segui i passi come in un acquisto vero. Paghi con i soldi finti del tuo saldo di prova."
+    "intro": "È una prova di pagamento: scegli un metodo e segui i passi come in un acquisto vero. Paghi con i soldi finti del tuo saldo di prova.",
+    "go": "Continua",
+    "opening": "Apro subito…"
   },
   "Extras": {
     "pulse": {
@@ -7373,6 +7375,10 @@
         "stylist": {
           "t": "Stilista e consulenze",
           "s": "Armadio online o a casa, acquisti insieme, look."
+        },
+        "mwhole": {
+          "t": "La Matrice completa",
+          "s": "Nove capitoli, dodici anni, tutti i programmi"
         }
       }
     },
@@ -29851,7 +29857,14 @@
     "years": "I codici dei prossimi dodici anni",
     "couple": "Il codice dell'anno in comune, per la coppia",
     "buy": "Apri la Matrice completa",
-    "person": "Il racconto completo di te, in nove capitoli"
+    "person": "Il racconto completo di te, in nove capitoli",
+    "openT": "La tua Matrice completa è aperta",
+    "openX": "Nove capitoli su di te, dodici anni, i programmi e i look ti aspettano in un posto solo.",
+    "openGo": "Vai alla Matrice completa",
+    "barT": "La Matrice completa",
+    "barX": "9 capitoli su di te · 12 anni · tutti i programmi · 10 occasioni per ogni arcano",
+    "barGo": "Guarda che cosa apre",
+    "once": "Un solo pagamento, nessun abbonamento."
   },
   "StylePay": {
     "net": "Non sono riuscito a caricare il prezzo.",
@@ -30145,5 +30158,58 @@
       "mother": "La linea della madre",
       "purpose": "A che cosa serve tutto questo"
     }
+  },
+  "WholeMatrix": {
+    "metaTitle": "La Matrice completa: tutta la tua lettura",
+    "metaDescription": "Nove capitoli su di te, i codici di dodici anni, i programmi in luce e in ombra e i look dei tuoi due arcani, in un posto solo.",
+    "title": "La tua Matrice completa",
+    "lead": "Scrivi la data di nascita e tutta la lettura si apre qui, capitolo per capitolo.",
+    "go": "Apri la mia lettura",
+    "thanks": "Pagamento ricevuto. Ora è tutto aperto.",
+    "big": "Ritratto {a}, centro {e}",
+    "index": "I capitoli",
+    "c": {
+      "speech": "Il racconto di te",
+      "look": "Come vestirti",
+      "years": "Dodici anni",
+      "programs": "I tuoi programmi",
+      "couple": "In due"
+    },
+    "lookX": "Il ritratto veste la prima impressione, il centro veste tutti i giorni. In ognuno: dieci occasioni, dieci capi per l'armadio, trucco e capelli.",
+    "lookGo": "Apri i look",
+    "yearsX": "Il codice di ogni anno: che cosa succede e che cosa ne resta.",
+    "now": "adesso",
+    "coupleX": "Aggiungi la data dell'altra persona e leggi il codice che avete in comune quest'anno.",
+    "coupleGo": "Calcola il nostro anno",
+    "print": "Stampa o salva in PDF",
+    "cmpT": "Che cosa è gratis e che cosa c'è nella completa",
+    "cmpFree": "Gratis",
+    "cmpFull": "Completa",
+    "r": {
+      "speech": "Il racconto di te",
+      "years": "Codici degli anni",
+      "couple": "L'anno in due",
+      "programs": "Programmi in luce e in ombra",
+      "occ": "Occasioni per ogni arcano",
+      "top": "Capi per l'armadio"
+    },
+    "f": {
+      "speech": "2 capitoli",
+      "years": "{n, plural, one {# anno} other {# anni}}",
+      "couple": "solo il numero",
+      "programs": "{n} su 28",
+      "occ": "{n} su 10",
+      "top": "{n} su 10"
+    },
+    "w": {
+      "speech": "9 capitoli",
+      "years": "12 anni",
+      "couple": "numero e lettura",
+      "programs": "tutti i 28",
+      "occ": "10, per 22 arcani",
+      "top": "10, per 22 arcani"
+    },
+    "bad": "Non sono riuscito a caricare i testi.",
+    "again": "Riprova"
   }
 }

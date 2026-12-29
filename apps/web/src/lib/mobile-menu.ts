@@ -134,6 +134,7 @@ export const MM_TREE_DEFAULT: MMItem[] = [
     c("/matrix/couture", "matrix", l("Matryca Couture", "Matrix Couture", "Matrice Couture")),
     c("/matrix/five", "matrix", l("Matryca w pięciu zdaniach", "The matrix in five sentences", "La matrice in cinque frasi")),
     c("/consultations", "matrix", l("Stylistka i konsultacje", "Stylist and consultations", "Stilista e consulenze")),
+    c("/matrix/complete", "matrix", l("Pełna Matryca", "The whole Matrix", "La Matrice completa")),
     c("/matrix/programs", "matrix", l("Programy Matrycy", "The programs of the Matrix", "I programmi della Matrice")),
     c("/matrix/year-code", "matrix", l("Kod Twojego roku", "The code of your year", "Il codice del tuo anno")),
     c("/matrix/style", "matrix", l("Styl Twojego arkanum", "The style of your arcanum", "Lo stile del tuo arcano")),

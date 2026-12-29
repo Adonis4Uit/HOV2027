@@ -6362,7 +6362,9 @@
     },
     "payTest": "Pay (test)",
     "testNote": "Test account: you pay with play money, step by step as for real.",
-    "intro": "This is a test payment: choose a method and follow the steps as in a real purchase. You pay with the play money of your test balance."
+    "intro": "This is a test payment: choose a method and follow the steps as in a real purchase. You pay with the play money of your test balance.",
+    "go": "Continue",
+    "opening": "Opening it now…"
   },
   "Extras": {
     "pulse": {
@@ -7373,6 +7375,10 @@
         "stylist": {
           "t": "Stylist and consultations",
           "s": "Wardrobe online or at home, shopping together, a look."
+        },
+        "mwhole": {
+          "t": "The whole Matrix",
+          "s": "Nine chapters, twelve years, every program"
         }
       }
     },
@@ -29851,7 +29857,14 @@
     "years": "The codes of the next twelve years",
     "couple": "The shared code of the year for a couple",
     "buy": "Open the whole Matrix",
-    "person": "The whole story of you, in nine chapters"
+    "person": "The whole story of you, in nine chapters",
+    "openT": "Your whole Matrix is open",
+    "openX": "Nine chapters about you, twelve years, the programs and the outfits wait in one place.",
+    "openGo": "Go to the whole Matrix",
+    "barT": "The whole Matrix",
+    "barX": "9 chapters about you · 12 years · every program · 10 occasions for each arcanum",
+    "barGo": "See what it opens",
+    "once": "One payment, no subscription."
   },
   "StylePay": {
     "net": "The price could not be loaded.",
@@ -30145,5 +30158,58 @@
       "mother": "The mother's line",
       "purpose": "What it is all for"
     }
+  },
+  "WholeMatrix": {
+    "metaTitle": "The whole Matrix: your complete reading",
+    "metaDescription": "Nine chapters about you, the codes of twelve years, the programs in light and in shadow and the outfits of your two arcana, in one place.",
+    "title": "Your whole Matrix",
+    "lead": "Type the date of birth and the whole reading opens here, chapter by chapter.",
+    "go": "Open my reading",
+    "thanks": "Payment received. Everything is open now.",
+    "big": "Portrait {a}, centre {e}",
+    "index": "Chapters",
+    "c": {
+      "speech": "The story of you",
+      "look": "How to dress",
+      "years": "Twelve years",
+      "programs": "Your programs",
+      "couple": "As a couple"
+    },
+    "lookX": "The portrait dresses the first impression, the centre dresses every day. In each one: ten occasions, ten pieces for the wardrobe, make-up and hair.",
+    "lookGo": "Open the outfits",
+    "yearsX": "The code of each year: what happens and what it leaves.",
+    "now": "now",
+    "coupleX": "Add the other person's date and read the code you share this year.",
+    "coupleGo": "Work out our year",
+    "print": "Print or save as PDF",
+    "cmpT": "What is free and what is in the whole one",
+    "cmpFree": "Free",
+    "cmpFull": "Whole",
+    "r": {
+      "speech": "The story of you",
+      "years": "Codes of the years",
+      "couple": "The year as a couple",
+      "programs": "Programs in light and shadow",
+      "occ": "Occasions for each arcanum",
+      "top": "Pieces for the wardrobe"
+    },
+    "f": {
+      "speech": "2 chapters",
+      "years": "{n, plural, one {# year} other {# years}}",
+      "couple": "the number only",
+      "programs": "{n} of 28",
+      "occ": "{n} of 10",
+      "top": "{n} of 10"
+    },
+    "w": {
+      "speech": "9 chapters",
+      "years": "12 years",
+      "couple": "number and reading",
+      "programs": "all 28",
+      "occ": "10, for 22 arcana",
+      "top": "10, for 22 arcana"
+    },
+    "bad": "The texts could not be loaded.",
+    "again": "Try again"
   }
 }

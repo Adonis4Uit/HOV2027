@@ -5,6 +5,12 @@
 
 
 
+## N104 — Pagamenti e Matrice completa (29/12/2026, 23:30)
+- [x] Dopo il pagamento si apre da sola la cosa comprata (Matrice, consulenza, lettura, libro, ordine)
+- [x] Pagina nuova «La Matrice completa» (/matrix/complete, anche HOV APP) con tutto dentro e il confronto gratis / completa
+- [x] Offerta da 99 zł molto più visibile: striscia in alto e riquadro scuro e oro
+- [ ] Da provare (Adonis): con un account di prova CHE NON SIA del team (chi è del team vede già tutto aperto) comprare Matrice, lettura, libro e un capo
+
 ## N103 — Le richieste di Kaja (29/12/2026, 18:50): Matrice, arcani e moda, consulenze di guardaroba
 > Fonti: messaggi di Kaja (12 schermate) + paulinalipska.pl (consulenze di guardaroba) + matrixdestiny.io (guida alla Matrice) + TikTok (il centro e il punto del ritratto mostrano lo stile). «Fai tutti i packshot possibili», generazione illimitata. Pagamenti in fase di prova, tutto modificabile dal pannello.
 

@@ -28,6 +28,9 @@ export function BookGate({ books, kind, seal, max, payment, app, uid, here, line
   const { price: p, list, bad, load } = books, [ok, setOk] = useState(false), [method, setMethod] = useState<"transfer" | "blik">("transfer"), [wait, setWait] = useState(false), [err, setErr] = useState("");
   const mine = pickBook(list, kind, seal, max), open = mine ? null : (list.find((x) => x.status === "pending" && x.kind === kind) ?? null);
   useEffect(() => { setErr(""); setOk(false); }, [kind]);
+  // Just paid: the book is made at once, without another button to look for.
+  const [now, setNow] = useState(false), paidNow = () => { setNow(true); void load(); };
+  useEffect(() => { if (now && mine && can && !busy) { setNow(false); onMake(mine); } }, [now, mine, can, busy]); // eslint-disable-line react-hooks/exhaustive-deps
   if (bad && !p) return <p role="alert" className="mt-8 text-[17px]">{b("net")} <button type="button" onClick={() => void load()} className="underline underline-offset-[6px] hover:text-gold">{b("again")}</button></p>;
   if (!p || !books.ready) return <div aria-hidden className={cn("mt-8 h-44 animate-pulse rounded-[22px] border", line)} />;
   if (mine) {
@@ -45,13 +48,13 @@ export function BookGate({ books, kind, seal, max, payment, app, uid, here, line
       <div className={cn("hov-two-in mt-8 rounded-[22px] border p-6 sm:p-7", line)}>
         <p className="font-display text-[1.7rem] leading-tight">{b("waitT")}</p>
         <p className="mt-2 max-w-xl text-[16.5px] leading-relaxed opacity-80">{b("wait")}</p>
-        {open.is_test ? <TestPay key={open.id} kind="book" id={open.id} title={t("title")} onPaid={() => void load()} className="mt-5" /> : (
+        {open.is_test ? <TestPay key={open.id} kind="book" id={open.id} title={t("title")} onPaid={paidNow} className="mt-5" /> : (
           <dl className="mt-5 grid gap-x-8 gap-y-3 text-[16.5px] sm:grid-cols-2">
             {([[tp("amount"), money], [tp("reference"), `BOOK-${open.number}`], ...(payment.iban ? [[tp("transfer"), `${payment.iban} · ${payment.holder}`]] : []), ...(payment.blik_phone ? [[tp("blik"), payment.blik_phone]] : [])] as [string, string][]).map(([k, v]) => <div key={k} className="min-w-0"><dt className="text-[15px] opacity-70">{k}</dt><dd className="[overflow-wrap:anywhere]">{v}</dd></div>)}
             {!payment.iban && !payment.blik_phone && <p className="sm:col-span-2 opacity-80">{tp("soon")}</p>}
           </dl>
         )}
-        <PointsPay kind="book" id={open.id} pln={p.pln} uid={uid} onPaid={() => void load()} className="mt-5" />
+        <PointsPay kind="book" id={open.id} pln={p.pln} uid={uid} onPaid={paidNow} className="mt-5" />
       </div>
     );
   }

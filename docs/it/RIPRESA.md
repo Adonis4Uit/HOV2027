@@ -1,6 +1,6 @@
 # Messaggio per riprendere (da incollare in un nuovo account Claude)
 
-> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 27/12/2026, sera.
+> Aggiornato alla fine di ogni sessione. Ultimo: sessione 41, 29/12/2026, notte.
 > Il sito online è l'ultimo commit di `main`: tutto pubblicato, niente lasciato a metà.
 
 ```
@@ -37,13 +37,13 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   (`apply_migration`), così io la accetto. Mandala SUBITO, come prima cosa del turno: la finestra dura 2 minuti. Se scade non rilanciarla finché non rispondo. SQL salvato in supabase/sql/. SEMPRE
   tutte e due le cose: il file con SendUserFile e i passi a mano (link diretto, Run, che cosa deve apparire), e subito la finestra.
 - Funzioni edge: si pubblicano come «stub» che importa il file da raw.githubusercontent.com/Adonis4Uit/HOV2027/<commit
-  completo>/supabase/functions/<nome>/index.ts, dopo il push. Oggi: hov-gen v25, hov-ask v8,
-  hov-ai v26, hov-vision v18, hov-deep v19, hov-mail v25, hov-social v11, hov-links v1, hov-telegram v2 (commit 6d5d683c, senza token); i commit esatti sono in HANDOFF.
+  completo>/supabase/functions/<nome>/index.ts, dopo il push. Oggi: hov-gen v25, hov-ask v9,
+  hov-ai v26, hov-vision v18, hov-deep v19, hov-mail v26, hov-clean v4, hov-social v11, hov-links v1, hov-telegram v2 (commit 6d5d683c, senza token); i commit esatti sono in HANDOFF.
 - Immagini: mai l'indirizzo di Supabase nel codice, sempre /gen/… (piano gratuito: 5 GB di traffico al mese).
 - Prezzi: sempre <Price pln eur />, che segue la moneta scelta da chi visita.
 - Pagina nuova: la lista dei file da toccare è in PROJECT.md e HANDOFF (places, features, option-topics, app-catalog,
   PAGES in api/hovapp/pack/route.ts, sitemap, venus-world, astro-hub, interactive, whats-new).
-- App native: versione in native/VERSION (oggi 1.0.4), sempre +0.0.1.
+- App native: versione in native/VERSION (oggi 1.0.5), sempre +0.0.1.
 - Mai nominare l'IA nelle funzioni per le clienti (si dice «Report di HOV»).
 - Tutto modificabile dalla dashboard, con «torna al predefinito», e con un interruttore. Rispetta gli interruttori che ho
   spento io.
@@ -56,7 +56,7 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - Ogni novità va in apps/web/src/lib/whats-new.ts (Admin › Novità).
 - Quello che non hai potuto provare dal vivo, dillo.
 
-4) A CHE PUNTO SIAMO (28/12, sera, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
+4) A CHE PUNTO SIAMO (29/12, notte, sessione 41). Tutto pubblicato, niente codice lasciato a metà.
 - Finite le idee F (37) e G (49, tutte tranne G39): dettagli in HANDOFF, N90–N97. Le ultime: tavolo dal vivo a pagamento e in
   evidenza, pagina di Kaja (/readers/kaja, è lei l'astrologa), film della lettura, 13 pagine nuove tra astrologia, Venere, numeri e
   tarocchi, cartellini con QR, pacco, entrata dei capi, aiuti per il Journal, «Guarda con i loro occhi», Sentinella, biglietti.
@@ -66,7 +66,11 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   Database accettato il 29/12.
 - N101 (29/12): etichette leggibili in tutto il sito e nella HOV APP (opzione «Etichette leggibili»), freccia indietro in tutte le pagine interne dell'app,
   stanze vuote con la foto, intestazioni sistemate; link controllati, zero rotti. 60 idee nuove H1–H60 proposte.
-- N102 (29/12, 10:41): 47 idee H approvate, elenco con le caselle in LISTA-LAVORI.md (N102). H8 creata ma spenta, H35 accesa con un esempio. «Bello fatto bene, fai tutto.» Tutti i blocchi A–H scritti e inviati il 29/12 (A–C 3fe9eaca, D–F bfd779c1, G–H d5bba7ec). MANCA SOLO il database: file supabase/sql/2026-12-29_n102_ideas.sql, inviato più volte e non ancora applicato. Quando dice «manda» = apply_migration n102_ideas SUBITO; quando dice «fatto» = controllare tabelle e funzioni, poi SPREAD_TALK = true in lib/week-talk.ts, spuntare H11, pubblicare.
+- N102 (29/12, 10:41): 47 idee H approvate, elenco con le caselle in LISTA-LAVORI.md (N102). H8 creata ma spenta, H35 accesa con un esempio. «Bello fatto bene, fai tutto.» Tutti i blocchi A–H scritti e inviati il 29/12 (A–C 3fe9eaca, D–F bfd779c1, G–H d5bba7ec). Database applicato, tutto online.
+- N103 (29/12, 18:50): richieste di Kaja, tutte online. Stile dei 22 arcani con 572 foto (/matrix/style), codice dell'anno, programmi, consulenze
+  di stile (/consultations), pannello /admin/style, guida STILISTA.md. Database applicato.
+- N104 (29/12, 23:30): pagina «La Matrice completa» (/matrix/complete), dopo ogni pagamento si apre da sola la cosa comprata, offerta più visibile.
+  Attenzione: chi è del team vede tutto aperto anche senza pagare; per provare serve un account di prova che non sia del team.
 - N99 (28/12, dalle 13:40): 29 copertine nuove dei pannelli da scegliere («Cambia foto» sulla copertina o Admin › Immagini › Copertine dei
   pannelli; amministrazione con il logo in ottone, le altre come prima), niente immagini eliminate, Telegram da zero in Admin › Guide e nei
   documenti, comandi nuovi del bot, mazzi Schizzo d'atelier e Barocco rosa attivi, amministrazione guardata dal vivo in Chrome.
