@@ -14,6 +14,7 @@ import { CardDome } from "@/components/tarot/CardDome";
 import { MinorGallery } from "@/components/tarot/MinorGallery";
 import { HistoryLine, Schools, Situations } from "@/components/tarot-room/LibraryMore";
 import { PairFinder, RoomLinks, SpreadBook, SymbolList } from "@/components/tarot-room/LibraryParts";
+import { LibraryHall } from "@/components/tarot-room/LibraryHall";
 import { HubTiles } from "@/components/ui/HubTiles";
 import { InnerHead } from "@/components/ui/InnerHead";
 import { brainFix } from "@/lib/brain/fix";
@@ -50,6 +51,7 @@ export default async function LibraryPage({ params }: { params: Promise<{ locale
       <InnerHead pic="library" up={["tarot"]} title={t("lib.title")} lead={t("lib.lead")} glow={{ light: "radial-gradient(50% 60% at 82% 20%, rgba(201,164,106,.28), transparent 70%)" }} />
       <OracleNav current="/tarot/library" />
       <SignChapterNav items={items.map((id) => ({ id, label: tn(id as "daily") }))} />
+      <LibraryHall s={s} />
       <section id="arcana" className={box}><h2 className={H2}>{t("lib.arcana")}</h2><p className={LEAD}>{t("lib.arcanaText")}</p><ArcanaGallery /></section>
       <section id="minor" className={box}><h2 className={H2}>{tmi("all")}</h2><p className={`${LEAD} mb-8`}>{tmi("lead")}</p><SiteDeck><MinorGallery cards={faces} lang={lang} lead={Object.fromEntries(SUITS.map((x) => [x, tmi(`suit.${x}`)])) as Record<Suit, string>} /></SiteDeck></section>
       {rooms.length > 0 && <section id="spreads" className={box}><h2 className={H2}>{t("lib.spreads")}</h2><p className={`${LEAD} mb-10`}>{t("lib.spreadsText")}</p><SpreadBook rooms={rooms} /></section>}

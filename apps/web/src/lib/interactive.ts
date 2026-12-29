@@ -211,6 +211,11 @@ jupiterYear|tool|birth live|sky|jupiter app-jupiter
 birthChart|tool|birth choose|sky|astrology-chart app-chart
 chartCouture|tool|birth choose|sky|astrology-chart-couture app-chart-couture
 chartRuler|tool|birth|sky|ruler app-ruler
+hourFinder|tool|birth choose|sky|hour-finder app-hour-finder
+sunDegree|tool|birth tap|sky|sun-degree app-degree
+peopleMoons|tool|birth type tap|sky|people-moons app-people-moons
+retroPages|tool|birth choose|sky|retrograde app-retrograde
+skyMonth|tool|birth|sky|sky-month app-sky-month
 eveningPage|tool|type save|sky|evening app-evening
 generations|tool|birth tap|sky|generations app-generations
 homeAway|tool|birth|sky|home-away app-home-away
@@ -228,6 +233,14 @@ sunRising|tool|birth choose|sky|astrology-sun-rising app-sun-rising
 numbersCouture|tool|birth choose|numbers|numbers-couture app-numbers-couture
 matrixCouture|tool|birth choose|matrix|matrix-couture app-matrix-couture
 matrixFive|tool|birth save|matrix|matrix-five app-five
+deckMatch|tool|choose|tarot|tarot-match app-deck-match
+deskCard|tool|choose type|tarot|tarot-desk-card app-desk-card
+weekSpread|tool|tap type|tarot|tarot-week app-week-spread
+threeAges|tool|tap|tarot|tarot-ages app-ages
+pairPages|tool|tap type|tarot|tarot-pairs app-pairs
+arcLetter|tool|birth tap type|matrix|matrix-letter app-arc-letter
+matrixAloud|tool|birth tap|matrix|matrix-aloud app-matrix-aloud
+nineRibbon|tool|birth drag|numbers|numerology-nine app-nine
 deckPage|tool|choose|tarot|tarot-decks app-decks
 cardPhotos|tool|upload tap save|tarot|tarot-memories app-memories
 plainPortrait|tool|birth choose|matrix|matrix-plain app-plain-portrait
@@ -292,6 +305,11 @@ lifeLine|tool|birth live|sky|astrology-life-line app-life
 mercuryWrites|tool|birth choose live|sky|astrology-mercury app-mercury
 marsAnger|tool|birth choose drag live|sky|astrology-mars app-mars
 venusUniform|tool|choose live|venus|venus-uniform app-uniform
+hardDays|tool|tap choose|venus|venus-occasions app-occasions
+venusBedroom|tool|tap choose|venus|venus-bedroom app-bedroom
+dressFor|tool|tap choose|venus|venus-dress-for app-dress-for
+faceLines|tool|tap choose|venus|venus-necklines app-necklines
+fivePieces|tool|tap choose|venus|venus-five-pieces app-five-pieces
 mendVenus|tool|choose|venus|venus-mending app-mending
 venusDetail|tool|live|venus|venus app-venus
 venusTouch|tool|choose tap|venus|venus-fabrics app-fabrics

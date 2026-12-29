@@ -47,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const f = settings.features;
     for (const [k, p] of [["marsAnger", "mars"], ["mercuryWrites", "mercury"]] as const) if (f[k] !== false) paths.push(...SIGNS.map((s) => ({ p: `/astrology/${p}/${s}`, prio: 0.6, freq: "monthly" as const })));
     if (f.moonSign !== false) paths.push({ p: "/astrology/moon", prio: 0.7, freq: "monthly" }, ...SIGNS.map((s) => ({ p: `/astrology/moon/${s}`, prio: 0.6, freq: "monthly" as const })));
-    for (const [k, p] of [["planetReturns", "returns"], ["tonightSky", "tonight"], ["jupiterYear", "jupiter"], ["birthChart", "chart"], ["chartCouture", "chart/couture"], ["worldMap", "world"], ["moonReturn", "moon-return"], ["yearHouse", "year-house"], ["homeAway", "home-away"], ["generations", "generations"], ["eveningPage", "evening"], ["chartRuler", "ruler"], ["planetHours", "hours"], ["emptyHouses", "empty-houses"], ["siderealVenus", "sidereal"], ["lilithChiron", "lilith"], ["chineseVenus", "chinese"], ["petChart", "pet"], ["starMap", "star-map"], ["birthFlower", "flower"]] as const) if (f[k] !== false) paths.push({ p: `/astrology/${p}`, prio: 0.6, freq: "monthly" });
+    for (const [k, p] of [["planetReturns", "returns"], ["tonightSky", "tonight"], ["jupiterYear", "jupiter"], ["birthChart", "chart"], ["chartCouture", "chart/couture"], ["worldMap", "world"], ["moonReturn", "moon-return"], ["yearHouse", "year-house"], ["homeAway", "home-away"], ["generations", "generations"], ["eveningPage", "evening"], ["skyMonth", "month"], ["retroPages", "retrograde"], ["peopleMoons", "moons"], ["sunDegree", "degree"], ["hourFinder", "hour"], ["chartRuler", "ruler"], ["planetHours", "hours"], ["emptyHouses", "empty-houses"], ["siderealVenus", "sidereal"], ["lilithChiron", "lilith"], ["chineseVenus", "chinese"], ["petChart", "pet"], ["starMap", "star-map"], ["birthFlower", "flower"]] as const) if (f[k] !== false) paths.push({ p: `/astrology/${p}`, prio: 0.6, freq: "monthly" });
   }
   paths.push({ p: "/astrology/calendar", prio: 0.5, freq: "weekly" });
   paths.push({ p: "/astrology/icons", prio: 0.4, freq: "monthly" });
@@ -71,7 +71,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("astrology") && settings.features.sunRising !== false) paths.push(...allPairs().map((x) => ({ p: `/astrology/sun-rising/${x}`, prio: 0.6, freq: "monthly" as const })));
   if (on("numerology") && settings.features.numbersCouture !== false) paths.push({ p: "/numerology/couture", prio: 0.8, freq: "monthly" });
   if (on("matrix") && settings.features.matrixCouture !== false) paths.push({ p: "/matrix/couture", prio: 0.8, freq: "monthly" });
+  if (on("astrology") && settings.features.retroPages !== false) for (const x of ["mercury", "venus", "mars"]) paths.push({ p: `/astrology/retrograde/${x}`, prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.pairPages !== false) for (let i = 1; i < 22; i++) for (let j = i + 1; j <= 22; j++) paths.push({ p: `/tarot/pairs/${i}-${j}`, prio: 0.4, freq: "yearly" });
+  if (on("astrology") && settings.features.sunDegree !== false) for (let i = 1; i <= 360; i++) paths.push({ p: `/astrology/degree/${i}`, prio: 0.3, freq: "yearly" });
   if (on("matrix") && settings.features.matrixFive !== false) paths.push({ p: "/matrix/five", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.deckMatch !== false) paths.push({ p: "/tarot/match", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.deskCard !== false) paths.push({ p: "/tarot/desk-card", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.weekSpread !== false) paths.push({ p: "/tarot/week", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.threeAges !== false) paths.push({ p: "/tarot/ages", prio: 0.7, freq: "monthly" });
+  if (on("tarot") && settings.features.pairPages !== false) paths.push({ p: "/tarot/pairs", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.arcLetter !== false) paths.push({ p: "/matrix/letter", prio: 0.7, freq: "monthly" });
+  if (on("matrix") && settings.features.matrixAloud !== false) paths.push({ p: "/matrix/aloud", prio: 0.7, freq: "monthly" });
+  if (on("numerology") && settings.features.nineRibbon !== false) paths.push({ p: "/numerology/nine", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.deckPage !== false) paths.push({ p: "/tarot/decks", prio: 0.7, freq: "monthly" });
   if (on("tarot") && settings.features.cardPhotos !== false) paths.push({ p: "/tarot/memories", prio: 0.7, freq: "monthly" });
   if (on("matrix") && settings.features.plainPortrait !== false) paths.push({ p: "/matrix/plain", prio: 0.7, freq: "monthly" });
@@ -116,6 +127,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (on("astrology") && settings.features.mercuryWrites !== false) paths.push({ p: "/astrology/mercury", prio: 0.7, freq: "monthly" });
   if (on("astrology") && settings.features.marsAnger !== false) paths.push({ p: "/astrology/mars", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusUniform !== false) paths.push({ p: "/venus/uniform", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.hardDays !== false) paths.push({ p: "/venus/occasions", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.venusBedroom !== false) paths.push({ p: "/venus/bedroom", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.dressFor !== false) paths.push({ p: "/venus/dress-for", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.faceLines !== false) paths.push({ p: "/venus/necklines", prio: 0.7, freq: "monthly" });
+  if (on("venus") && settings.features.fivePieces !== false) paths.push({ p: "/venus/five-pieces", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.mendVenus !== false) paths.push({ p: "/venus/mending", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusTouch !== false) paths.push({ p: "/venus/fabrics", prio: 0.7, freq: "monthly" });
   if (on("venus") && settings.features.venusPairings !== false) paths.push({ p: "/venus/pairings", prio: 0.7, freq: "monthly" });

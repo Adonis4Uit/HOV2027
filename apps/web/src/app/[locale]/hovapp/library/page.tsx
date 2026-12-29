@@ -1,3 +1,4 @@
+import { LibraryHall } from "@/components/tarot-room/LibraryHall";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppMinor } from "@/components/hovapp/AppMinor";
@@ -29,6 +30,7 @@ export default async function AppLibrary({ params }: { params: Promise<{ locale:
   return (
     <div className="space-y-20">
       <header><h1 className="font-display text-[clamp(2.6rem,10vw,4.4rem)] leading-[0.95]">{t("lib.title")}</h1><p className="mt-4 max-w-xl text-[17px] leading-relaxed opacity-80">{t("lib.lead")}</p></header>
+      <LibraryHall app s={s} />
       {f.cardDome !== false && <section id="dome" className="scroll-mt-24"><SiteDeck><CardDome app /></SiteDeck></section>}
       {f.appMinor !== false && <section id="minor" className="scroll-mt-24"><SiteDeck><AppMinor cards={cards} lang={lang} /></SiteDeck></section>}
       {rooms.length > 0 && <section id="spreads" className="scroll-mt-24"><h2 className={H2}>{t("lib.spreads")}</h2><p className={P}>{t("lib.spreadsText")}</p><SpreadBook app rooms={rooms} /></section>}

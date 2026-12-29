@@ -6,10 +6,11 @@ import { useEffect } from "react";
 import { appSignIn } from "@/components/hovapp/Gate";
 import { CardImage } from "@/components/matrix/CardImage";
 import { useFullDeck } from "@/components/tarot/useFullDeck";
-import { useUiMedia } from "@/components/ui/SiteUi";
+import { useSiteUi, useUiMedia } from "@/components/ui/SiteUi";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { pickLang } from "@/lib/tarot";
+import { mediaPic } from "@/lib/tile-pics";
 
 export { GOLD_BTN, INPUT, lineOf } from "@/components/cycles/kit";
 export { H2 } from "@/components/cycles/look";
@@ -23,7 +24,7 @@ export const SEEN: Record<string, string> = { images: "50% 52%", buy: "45% 30%",
  * it fills the right side. `wide` = what is inside needs the whole width: the picture stays beside the title only.
  */
 export function Opening({ title, lead, glow = "#3a1230", art, pic, wide, children }: { title: string; lead: string; glow?: string; art?: React.ReactNode; pic?: string; wide?: boolean; children?: React.ReactNode }) {
-  const src = useUiMedia(`open.${pic}`), side = !!pic && !!src;
+  const own = useUiMedia(`open.${pic}`), { media } = useSiteUi(), src = pic?.startsWith("tile.") ? mediaPic(media, pic) : own, side = !!pic && !!src;
   const text = <><h1 className="max-w-3xl font-display text-[clamp(2.7rem,8.5vw,5rem)] leading-[0.95] text-balance">{title}</h1>
     <p className="mt-5 max-w-xl text-[17.5px] leading-relaxed text-white/80">{lead}</p></>;
   return (

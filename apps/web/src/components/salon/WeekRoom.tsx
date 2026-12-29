@@ -23,10 +23,11 @@ const MAX = 600, link = "min-h-11 text-[15.5px] underline decoration-[#C9A46A] u
 const table = () => supabaseBrowser().from("week_answers" as never) as unknown as ReturnType<ReturnType<typeof supabaseBrowser>["from"]>;
 
 /** Idea 42 of N48: one question a week for the whole Salon. Everybody reads, a member answers once, a heart for the answers one likes. */
-export function WeekRoom({ weeks, app, img }: { weeks: WeekQ[]; app?: boolean; img?: string | null }) {
+export function WeekRoom({ weeks, app, img, kicker, here: at }: { weeks: WeekQ[]; app?: boolean; img?: string | null; /** Inside another page (the spread of the week, the book club): its own small line, and a second-level title. */ kicker?: string; /** Where to come back after signing in. */ here?: string }) {
+  const Title = kicker ? "h2" : "h1";
   const t = useTranslations("WeekQuestion"), { user, profile, loading } = useAuth(), uid = user?.id ?? null, staff = ["admin", "moderator"].includes(String(profile?.role ?? ""));
   const [i, setI] = useState(0), [list, setList] = useState<Answer[] | null>(null), [hearts, setHearts] = useState<{ user_id: string; target_id: string }[]>([]), [me, setMe] = useState<Me | undefined>(undefined), [top, setTop] = useState(false), [bad, setBad] = useState(false);
-  const w = weeks[i]!, here = app ? "/hovapp/question" : "/salon/question";
+  const w = weeks[i]!, here = at ?? (app ? "/hovapp/question" : "/salon/question");
   const load = useCallback(async () => {
     const { data, error } = await table().select("*, author:community_profiles(handle, display_name, avatar_url, venus_sign)").eq("week", w.week).order("created_at", { ascending: false }).limit(300);
     if (error) { setBad(true); return setList([]); }
@@ -52,8 +53,8 @@ export function WeekRoom({ weeks, app, img }: { weeks: WeekQ[]; app?: boolean; i
         {img && <img src={img} alt="" className="absolute inset-y-0 right-0 h-full w-full object-cover opacity-45 [mask-image:linear-gradient(to_left,#000_10%,transparent_85%)] md:w-2/3 md:opacity-60" />}
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(90%_120%_at_0%_0%,rgba(110,35,64,.55),transparent_60%)]" />
         <div className="relative p-6 pt-8 sm:p-10 lg:p-14">
-          <p className="text-[16.5px] text-[#E7CB93]">{t("kicker")}, <span className="whitespace-nowrap">{w.dates}</span></p>
-          <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.3rem,7.4vw,4.9rem)] leading-[1] text-balance">{w.q}</h1>
+          <p className="text-[16.5px] text-[#E7CB93]">{kicker ?? t("kicker")}, <span className="whitespace-nowrap">{w.dates}</span></p>
+          <Title className={cn("mt-4 max-w-4xl font-display leading-[1.02] text-balance", kicker ? "text-[clamp(2rem,5.4vw,3.6rem)]" : "text-[clamp(2.3rem,7.4vw,4.9rem)]")}>{w.q}</Title>
           <div className="mt-8 max-w-2xl">
             {i > 0 && !mine ? <p className="text-[17px] text-white/80">{t("past")}</p>
               : loading || me === undefined || !list ? <p role="status" className="min-h-14 text-[16.5px] text-white/65">{t("wait")}</p>

@@ -106,6 +106,12 @@ with keys `tarot_rooms` and `reading_rooms`.
 
 * 27/12/2026: people (N96). In `matrix-deep.json`, for each of the 22 arcana: how somebody like that behaves (`pb`), what hurts them (`ph`), how to talk to them (`ps`). 66 texts in three languages; used by /matrix/people and by the texts of the points.
 
+* 29/12/2026: sky and numbers (N102, block A). The 360 degrees of the zodiac (`sun-degree.ts`), Mercury, Venus and Mars retrograde sign by sign (`retro.ts`), the Moons of the people around you, the questions that find the hour of birth, the ribbon of nine years, the Matrix told aloud and a first-person letter from each of the 22 arcana.
+
+* 29/12/2026: the tarot in three ages (N102, block B). `tarot-ages.ts`: what was said of each of the 22 arcana in the 1700s and in 1909, beside today's meaning. Each of the 231 pairs has its own page.
+
+* 29/12/2026: Venus at home and out (N102, block C). `venus-five.ts`: seven looks from five pieces by element, what each Venus notices in someone she loves, how two elements meet, the bedroom of every sign. `face-lines.ts`: six faces and ten necklines. `venus-occasions.ts`: ten difficult occasions by element and by sign.
+
 ## Next chapters
 
 To be chosen together.

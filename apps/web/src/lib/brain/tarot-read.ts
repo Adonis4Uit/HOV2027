@@ -69,7 +69,7 @@ export const revWay = (n: number, way: Way, l: Lang, p?: ClassicPatch) => (way =
 export const toneWay = (n: number, rev: boolean, way: Way) => (!rev || way === "contrary" ? toneOf(n, rev) : toneOf(n, false) * (way === "inner" ? 0.6 : 0.45));
 const SIGN_EL: Record<string, string> = { aries: "fire", leo: "fire", sagittarius: "fire", taurus: "earth", virgo: "earth", capricorn: "earth", gemini: "air", libra: "air", aquarius: "air", cancer: "water", scorpio: "water", pisces: "water" };
 const PLANET_EL: Record<string, string> = { sun: "fire", mars: "fire", jupiter: "fire", moon: "water", venus: "earth", mercury: "air", saturn: "earth" };
-const elementOf = (n: number) => { const m = minorOf(n); if (m) return SUIT[m.suit].element as string; const s = ARCANUM_SKY[n]!; return s.element ?? (s.sign ? SIGN_EL[s.sign] : PLANET_EL[s.planet!])!; };
+export const elementOf = (n: number) => { const m = minorOf(n); if (m) return SUIT[m.suit].element as string; const s = ARCANUM_SKY[n]!; return s.element ?? (s.sign ? SIGN_EL[s.sign] : PLANET_EL[s.planet!])!; };
 
 /** The subject read in the question, when the visitor did not choose one. */
 const WORDS: [Topic, RegExp][] = [

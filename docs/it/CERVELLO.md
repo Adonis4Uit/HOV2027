@@ -106,6 +106,12 @@ Si salvano nella tabella `site_content` con le chiavi `numlore.<n>`, `arclore.<1
 
 * 27/12/2026: le persone (N96). In `matrix-deep.json`, per ognuno dei 22 arcani: come si comporta chi gli somiglia (`pb`), che cosa lo ferisce (`ph`), come parlargli (`ps`). 66 testi in tre lingue; li usano /matrix/people e i testi dei punti.
 
+* 29/12/2026: il cielo e i numeri (N102, blocco A). I 360 gradi dello zodiaco (`sun-degree.ts`), Mercurio, Venere e Marte retrogradi segno per segno (`retro.ts`), le lune delle persone care, le domande per trovare l'ora di nascita, il nastro dei nove anni, la Matrice raccontata a voce e la lettera di ognuno dei 22 arcani in prima persona.
+
+* 29/12/2026: i tarocchi in tre epoche (N102, blocco B). `tarot-ages.ts`: che cosa si diceva di ognuno dei 22 arcani nel Settecento e nel 1909, accanto al significato di oggi. Le 231 coppie hanno ognuna la sua pagina.
+
+* 29/12/2026: Venere in casa e fuori (N102, blocco C). `venus-five.ts`: sette look da cinque capi per elemento, che cosa nota ogni Venere in chi ama, come si incontrano due elementi, la camera di ogni segno. `face-lines.ts`: sei visi e dieci scolli. `venus-occasions.ts`: dieci occasioni difficili per elemento e per segno.
+
 ## Prossimi capitoli
 
 Da scegliere insieme.

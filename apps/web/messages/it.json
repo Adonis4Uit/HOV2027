@@ -7251,6 +7251,78 @@
         "decks": {
           "t": "I mazzi",
           "s": "La storia e le 78 carte di ogni mazzo."
+        },
+        "skymonth": {
+          "t": "Il tuo mese in una pagina",
+          "s": "Tre giorni buoni, uno da prendere con calma, e il perché."
+        },
+        "retrograde": {
+          "t": "I pianeti retrogradi",
+          "s": "Mercurio, Venere e Marte: le date e che cosa toccano nel tuo tema."
+        },
+        "pmoons": {
+          "t": "Chi ti calma e chi ti accende",
+          "s": "Le Lune delle persone vicine accanto alla tua."
+        },
+        "sundegree": {
+          "t": "Il grado del tuo Sole",
+          "s": "Uno dei 360, con una pagina tutta sua."
+        },
+        "hourfinder": {
+          "t": "Non so a che ora sono nato",
+          "s": "Sette domande che restringono le ore."
+        },
+        "nnine": {
+          "t": "Il nastro dei nove anni",
+          "s": "Tutto il tuo tempo su un nastro da scorrere."
+        },
+        "maloud": {
+          "t": "La Matrice che parla",
+          "s": "Tocchi un punto e ascolti."
+        },
+        "mletter": {
+          "t": "La lettera del tuo arcano",
+          "s": "Una volta all'anno, al compleanno, in prima persona."
+        },
+        "tpairs": {
+          "t": "Le coppie di carte",
+          "s": "Che cosa dicono due carte vicine: 231 pagine."
+        },
+        "tages": {
+          "t": "Una carta, tre epoche",
+          "s": "Settecento, 1909 e oggi, uno accanto all'altro."
+        },
+        "tweek": {
+          "t": "La stesa della settimana",
+          "s": "Tre carte uguali per tutti, e se ne parla nel Salotto."
+        },
+        "tdesk": {
+          "t": "La carta da scrivania",
+          "s": "Da stampare e piegare."
+        },
+        "tmatch": {
+          "t": "Il mazzo che ti somiglia",
+          "s": "Tre immagini e sai con quale leggere."
+        },
+        "fivePieces": {
+          "t": "Cinque capi, sette look",
+          "s": "Una settimana con quello che hai già."
+        },
+        "faceLines": {
+          "t": "Il viso e gli scolli",
+          "s": "Scolli, orecchini e occhiali, senza foto."
+        },
+        "dressFor": {
+          "t": "Vestirsi per chi ami",
+          "s": "La tua Venere e la sua."
+        },
+        "venusBedroom": {
+          "t": "La camera della tua Venere",
+          "s": "Colori, luce, tessuti."
+        },
+        "hardDays": {
+          "t": "Le occasioni difficili",
+          "s": "Dieci giorni in cui non sai che cosa mettere."
         }
       }
     },
@@ -10338,6 +10410,78 @@
       "deckPage": {
         "n": "I mazzi",
         "d": "La storia e le 78 carte di ogni mazzo."
+      },
+      "skyMonth": {
+        "n": "Il tuo mese in una pagina",
+        "d": "Tre giorni buoni, uno da prendere con calma, e il perché."
+      },
+      "retroPages": {
+        "n": "I pianeti retrogradi",
+        "d": "Mercurio, Venere e Marte: le date e che cosa toccano nel tuo tema."
+      },
+      "peopleMoons": {
+        "n": "Chi ti calma e chi ti accende",
+        "d": "Le Lune delle persone vicine accanto alla tua."
+      },
+      "sunDegree": {
+        "n": "Il grado del tuo Sole",
+        "d": "Uno dei 360, con una pagina tutta sua."
+      },
+      "hourFinder": {
+        "n": "Non so a che ora sono nato",
+        "d": "Sette domande che restringono le ore."
+      },
+      "nineRibbon": {
+        "n": "Il nastro dei nove anni",
+        "d": "Tutto il tuo tempo su un nastro da scorrere."
+      },
+      "matrixAloud": {
+        "n": "La Matrice che parla",
+        "d": "Tocchi un punto e ascolti."
+      },
+      "arcLetter": {
+        "n": "La lettera del tuo arcano",
+        "d": "Una volta all'anno, al compleanno, in prima persona."
+      },
+      "pairPages": {
+        "n": "Le coppie di carte",
+        "d": "Che cosa dicono due carte vicine: 231 pagine."
+      },
+      "threeAges": {
+        "n": "Una carta, tre epoche",
+        "d": "Settecento, 1909 e oggi, uno accanto all'altro."
+      },
+      "weekSpread": {
+        "n": "La stesa della settimana",
+        "d": "Tre carte uguali per tutti, e se ne parla nel Salotto."
+      },
+      "deskCard": {
+        "n": "La carta da scrivania",
+        "d": "Da stampare e piegare."
+      },
+      "deckMatch": {
+        "n": "Il mazzo che ti somiglia",
+        "d": "Tre immagini e sai con quale leggere."
+      },
+      "fivePieces": {
+        "n": "Cinque capi, sette look",
+        "d": "Una settimana con quello che hai già."
+      },
+      "faceLines": {
+        "n": "Il viso e gli scolli",
+        "d": "Scolli, orecchini e occhiali, senza foto."
+      },
+      "dressFor": {
+        "n": "Vestirsi per chi ami",
+        "d": "La tua Venere e la sua."
+      },
+      "venusBedroom": {
+        "n": "La camera della tua Venere",
+        "d": "Colori, luce, tessuti."
+      },
+      "hardDays": {
+        "n": "Le occasioni difficili",
+        "d": "Dieci giorni in cui non sai che cosa mettere."
       }
     },
     "next": "Continua da qui",
@@ -23264,6 +23408,22 @@
       "title": "Le stesse carte, un'altra domanda",
       "text": "Le carte restano sul tavolo. Scegli un ambito e le rileggiamo.",
       "now": "Ora leggiamo: {t}."
+    },
+    "hall": {
+      "title": "Le sale della biblioteca",
+      "lead": "Da dove vuoi cominciare?",
+      "cards": "Le 78 carte",
+      "cardsX": "Il significato di ognuna, dritta e rovesciata.",
+      "spreads": "Le stese",
+      "spreadsX": "Che cosa chiede ogni posto.",
+      "symbols": "I simboli",
+      "symbolsX": "I segni nascosti nei disegni.",
+      "history": "La storia",
+      "historyX": "Da gioco di corte a dialogo con te.",
+      "situations": "Le situazioni",
+      "situationsX": "Che cosa succede e quali carte ne parlano.",
+      "decks": "I mazzi",
+      "decksX": "Chi li ha disegnati e per chi."
     }
   },
   "Levels": {
@@ -27679,5 +27839,1120 @@
     "only22": "Questo mazzo ha solo i 22 arcani maggiori.",
     "back": "Il dorso",
     "others": "Gli altri mazzi"
+  },
+  "SkyMonth": {
+    "metaTitle": "Il tuo mese: tre giorni buoni e uno da prendere con calma",
+    "metaDescription": "Trenta giorni di cielo letti sul tuo tema natale: quando fissare un incontro, quando comprare, quando rallentare e perché.",
+    "title": "Il tuo mese in una pagina",
+    "lead": "Tre giorni buoni e uno da prendere con calma. Li calcoliamo dal tuo tema natale per i prossimi trenta giorni.",
+    "go": "Mostrami il mese",
+    "open": "{n, plural, one {Un giorno buono} other {# giorni buoni}}. Il primo è {d}.",
+    "quiet": "Un mese tranquillo, senza grandi date",
+    "quietX": "Nessun pianeta veloce tocca con forza il tuo tema. È un buon momento per le cose che si fanno un po' alla volta.",
+    "strip": "Trentuno giorni: l'altezza della barra dice quanto è forte il giorno",
+    "goodKey": "giorno buono",
+    "careKey": "giorno da prendere con calma",
+    "listT": "I giorni da segnare",
+    "good": "Giorno buono",
+    "care": "Con calma",
+    "ics": "Giorno buono ({body}) · House of Venus",
+    "meet": "{body} passa su {point}.",
+    "help": "{body} sostiene {point}.",
+    "press": "{body} preme su {point}.",
+    "howT": "Come lo calcoliamo",
+    "how": "Per ognuno dei trentuno giorni guardiamo dove sono Sole, Mercurio, Venere, Marte, Giove e Saturno e se formano un angolo esatto con i punti del tuo tema. Venere e Giove aggiungono punti, Marte e Saturno ne tolgono. Scegliamo giorni distanti tra loro, per non cadere tre volte sulla stessa cosa. È un'indicazione, non un verdetto: un appuntamento importante resta importante anche in un giorno qualsiasi.",
+    "rough": "Senza ora e città di nascita lasciamo fuori l'Ascendente, e la Luna può spostarsi di qualche grado.",
+    "body": {
+      "Sun": "Il Sole",
+      "Mercury": "Mercurio",
+      "Venus": "Venere",
+      "Mars": "Marte",
+      "Jupiter": "Giove",
+      "Saturn": "Saturno"
+    },
+    "mine": {
+      "Sun": "il tuo Sole",
+      "Moon": "la tua Luna",
+      "Mercury": "il tuo Mercurio",
+      "Venus": "la tua Venere",
+      "Mars": "il tuo Marte",
+      "Asc": "il tuo Ascendente"
+    },
+    "where": {
+      "Sun": "Riguarda chi sei e che cosa vuoi.",
+      "Moon": "Riguarda l'umore, la casa e le persone vicine.",
+      "Mercury": "Riguarda conversazioni, messaggi e documenti.",
+      "Venus": "Riguarda l'amore, l'aspetto e il piacere.",
+      "Mars": "Riguarda l'energia e le cose per cui lotti.",
+      "Asc": "Riguarda la prima impressione e il corpo."
+    },
+    "do": {
+      "Sun": "Fatti vedere. Fissa il colloquio, telefona per una cosa tua, entra in una stanza dove non ti conoscono.",
+      "Mercury": "Scrivi quello che rimandi. Le parole vengono facili e la risposta arriva presto.",
+      "Venus": "Un giorno per un appuntamento, le foto, il parrucchiere o un acquisto che deve durare anni.",
+      "Jupiter": "Chiedi più di quanto chiedi di solito. Un aumento, un viaggio, un sì: oggi le porte si aprono di più."
+    },
+    "slow": {
+      "Saturn": "Le cose vanno più lente e sembrano più pesanti. Fanne una, fino in fondo, e sposta il resto senza sensi di colpa.",
+      "Mars": "È facile avere fretta o rispondere male. Prima di scrivere con rabbia, fai due passi. Non partire all'ultimo minuto.",
+      "none": "Non succede niente di brutto, ma niente ti aiuta. Tieni questo giorno per mettere in ordine, finire gli arretrati e andare a letto presto."
+    },
+    "weak": "È il cielo più tranquillo del mese: nessun pianeta tocca i tuoi punti."
+  },
+  "PeopleMoons": {
+    "metaTitle": "Chi ti calma e chi ti accende: le Lune delle persone vicine",
+    "metaDescription": "La tua Luna accanto a quelle delle persone che ami: con chi riposi, chi ti sveglia e di che cosa ha bisogno ognuno.",
+    "title": "Chi ti calma e chi ti accende",
+    "lead": "La Luna dice di che cosa ha bisogno una persona per sentirsi al sicuro. Metti la tua accanto a quelle delle persone della tua vita.",
+    "go": "Mostra la mia Luna",
+    "yours": "La tua Luna è in {sign}",
+    "youNeed": "Per calmarti hai bisogno di:",
+    "needs": "{name} ha bisogno di:",
+    "moonIn": "Luna in {sign}",
+    "orIn": "(oppure in {sign}, secondo l'ora)",
+    "calmT": "Con loro riposi",
+    "calmX": "Le vostre Lune parlano una lingua simile. Potete stare insieme anche in silenzio.",
+    "calm0": "Per ora non c'è nessuno.",
+    "fireT": "Loro ti svegliano",
+    "fireX": "Le vostre Lune vogliono cose diverse. A volte si alza la voce, ma non ci si annoia mai.",
+    "fire0": "Per ora non c'è nessuno.",
+    "addT": "Aggiungi la prima persona",
+    "addMore": "Aggiungi qualcun altro",
+    "addX": "Le persone dei tuoi passaporti sono già in lista. Qui puoi aggiungere qualcuno solo per ora: non salviamo niente.",
+    "addGuest": "Scrivi un nome e una data di nascita. Restano solo in questa pagina e spariscono quando la chiudi.",
+    "passports": "I miei passaporti",
+    "name": "Nome",
+    "date": "Data di nascita",
+    "add": "Aggiungi",
+    "fair": "La Luna cambia segno ogni due giorni e mezzo. Quando non sappiamo l'ora, diciamo che il risultato può essere un segno accanto.",
+    "m": {
+      "same": {
+        "t": "come allo specchio",
+        "x": "Lo stesso segno lunare. Capite l'umore l'uno dell'altro senza parole, ma quando avete entrambi una brutta giornata nessuno tiene l'ombrello.",
+        "d": "Decidete chi oggi fa la parte di chi è calmo."
+      },
+      "near": {
+        "t": "accanto, ma diverso",
+        "x": "Segni vicini: quello che dà pace a uno, l'altro lo sta ancora scoprendo. Prima irrita un po', poi insegna.",
+        "d": "Chiedi: «di che cosa hai bisogno adesso?». La risposta ti sorprenderà."
+      },
+      "talk": {
+        "t": "buona conversazione",
+        "x": "Segni che si sostengono. Con questa persona è facile ridere e raccontare la giornata.",
+        "d": "Una passeggiata e un caffè funzionano meglio di un discorso serio a tavola."
+      },
+      "spark": {
+        "t": "scintille",
+        "x": "I vostri bisogni stanno ad angolo retto. Questa persona ti tira giù dal letto e fuori dalle abitudini, a volte con troppa energia.",
+        "d": "Prima si mangia, poi si parla. Le liti a stomaco vuoto valgono doppio."
+      },
+      "calm": {
+        "t": "casa",
+        "x": "Lo stesso elemento. Con questa persona il respiro rallenta da solo e non devi spiegare niente.",
+        "d": "Chiamala quando la giornata è stata troppo lunga. E dille che ti aiuta."
+      },
+      "far": {
+        "t": "un altro mondo",
+        "x": "Non avete in comune né l'elemento né il ritmo. Quello che per te è ovvio, qui va detto a voce.",
+        "d": "I piccoli riti aiutano più dei grandi discorsi: lo stesso caffè, la stessa ora."
+      },
+      "mirror": {
+        "t": "attrazione",
+        "x": "Segni opposti. Questa persona ha quello che manca a te, e viceversa. Per questo un giorno incanta e un altro stanca.",
+        "d": "Non correggetevi a vicenda. Dividetevi quello che ognuno sa fare bene."
+      }
+    },
+    "need": {
+      "aries": "movimento, e che qualcosa finalmente cominci.",
+      "taurus": "calore, buon cibo e orari sempre uguali.",
+      "gemini": "parole, novità e la libertà di cambiare idea.",
+      "cancer": "un angolo proprio e persone che ricordano.",
+      "leo": "attenzione, risate e un complimento sincero.",
+      "virgo": "ordine e qualcuno che apprezza le piccole cose.",
+      "libra": "una voce gentile e cose belle intorno.",
+      "scorpio": "la verità, anche difficile, e una porta chiusa.",
+      "sagittarius": "spazio, progetti e una finestra aperta.",
+      "capricorn": "regole chiare e la sensazione che oggi qualcosa sia riuscito.",
+      "aquarius": "libertà e persone che non chiedono ogni momento «che cos'hai».",
+      "pisces": "silenzio, musica e qualcuno che si sieda accanto."
+    }
+  },
+  "SunDegree": {
+    "metaTitle": "Il grado esatto del tuo Sole: uno dei 360",
+    "metaDescription": "Una pagina per ognuno dei 360 gradi del Sole: che cosa vuol dire il tuo, che sfumatura ha e chi è nato sotto lo stesso.",
+    "title": "Il grado del tuo Sole",
+    "lead": "Un segno ha trenta gradi, e tu ne hai uno. Due persone dello stesso segno possono stare sulla soglia e in fondo.",
+    "go": "Trova il mio grado",
+    "name": "{sign}, grado {n}",
+    "page": "La pagina di questo grado, da mandare",
+    "isYours": "Questo è il tuo grado.",
+    "mine": "Trova il mio",
+    "near": "I gradi vicini",
+    "decan1": "I primi dieci gradi",
+    "decan2": "Il centro del segno",
+    "decan3": "Gli ultimi dieci gradi",
+    "pure": "Qui il segno è puro, senza aggiunte.",
+    "tint": "Questa parte del segno è sfumata da {sign}.",
+    "voiceT": "La voce sottile: {sign}",
+    "twinsT": "Nati sotto lo stesso grado",
+    "noTwins": "Nella nostra lista di persone famose non c'è nessuno. Il posto è libero.",
+    "howT": "Da dove viene",
+    "how": "Il Sole si sposta di circa un grado al giorno. Leggiamo il grado su tre livelli: il passo (dal primo al trentesimo, cioè dalla soglia alla fine del segno), il decano (dieci gradi sfumati da un segno dello stesso elemento) e la dodicesima parte, la più piccola, di due gradi e mezzo. Decani e dodicesime parti li conoscevano già gli astrologi ellenistici. I testi sono nostri.",
+    "step": {
+      "1": {
+        "t": "Sulla soglia",
+        "x": "Qui tutto succede per la prima volta. Hai il coraggio di chi non sa ancora che una cosa è difficile."
+      },
+      "2": {
+        "t": "Il primo passo",
+        "x": "Parti prima che gli altri si vestano. Poi impari per strada, ed è quello che ti riesce meglio."
+      },
+      "3": {
+        "t": "La propria voce",
+        "x": "Sai presto che cosa vuoi dire. È più difficile aspettare che l'altro finisca la frase."
+      },
+      "4": {
+        "t": "Quattro pareti",
+        "x": "Costruisci dalle basi: ordine, abitudine, un tetto. Sulla tua parola ci si può fare una casa."
+      },
+      "5": {
+        "t": "La finestra aperta",
+        "x": "Quello che funziona già ti annoia. Hai bisogno di aria per pensare bene."
+      },
+      "6": {
+        "t": "La tavola apparecchiata",
+        "x": "Le persone stanno bene con te e restano più del previsto. Ricordati anche del tuo piatto."
+      },
+      "7": {
+        "t": "Il cassetto chiuso",
+        "x": "Hai cose di cui non parli, ed è un tuo diritto. Dai fiducia piano, e per molto tempo."
+      },
+      "8": {
+        "t": "Il peso in mano",
+        "x": "Senti quanto pesano e quanto costano davvero le cose. Per questo sprechi di rado le forze."
+      },
+      "9": {
+        "t": "L'inquadratura larga",
+        "x": "Vedi l'insieme quando gli altri guardano un dettaglio. A volte bisogna ricordarti scarpe e chiavi."
+      },
+      "10": {
+        "t": "La prima curva",
+        "x": "Stai nel punto in cui il segno cambia colore. Sai ricominciare senza rimpiangere il vecchio piano."
+      },
+      "11": {
+        "t": "La luce di lato",
+        "x": "Noti quello che gli altri saltano: un tono di voce, una cucitura storta, una risposta in ritardo."
+      },
+      "12": {
+        "t": "Il passo lento",
+        "x": "Non ti piace la fretta degli altri. Quello che fai al tuo ritmo dura anni."
+      },
+      "13": {
+        "t": "Il cappotto tolto",
+        "x": "Sai salutare quello che non ti sta più. A chi ti vuole bene a volte serve più tempo."
+      },
+      "14": {
+        "t": "Due bicchieri",
+        "x": "Mescoli cose che non stavano insieme finché ci stanno. Anche le persone."
+      },
+      "15": {
+        "t": "Esattamente al centro",
+        "x": "È il cuore del segno: tutto quello che se ne dice, in te si sente di più. Pregi e difetti."
+      },
+      "16": {
+        "t": "La tazza incrinata",
+        "x": "La vita ti ha cambiato i piani più di una volta. Da allora sai che cosa si ripara e che cosa no."
+      },
+      "17": {
+        "t": "La luce di notte",
+        "x": "Quando agli altri manca la speranza, tu ne hai ancora un po' da parte. Non devi darla via tutta."
+      },
+      "18": {
+        "t": "Un'eco",
+        "x": "Ricordi profumi, date e chi ha detto che cosa. I sogni ti dicono più delle previsioni."
+      },
+      "19": {
+        "t": "Pieno sole",
+        "x": "È difficile non notarti. Splendi di più quando non controlli chi guarda."
+      },
+      "20": {
+        "t": "La seconda curva",
+        "x": "Qui il segno matura. A una certa età sentirai la chiamata di qualcosa messo da parte tanto tempo fa."
+      },
+      "21": {
+        "t": "La mappa intera",
+        "x": "Colleghi cose che stanno in stanze diverse. Sai finire bene quello che hanno cominciato altri."
+      },
+      "22": {
+        "t": "La tasca vuota",
+        "x": "Sai viaggiare leggero: senza etichette e senza scuse. Le cose migliori ti sono successe fuori programma."
+      },
+      "23": {
+        "t": "L'ago preciso",
+        "x": "Lavori a una cosa finché è giusta. Impara anche la parola «basta»."
+      },
+      "24": {
+        "t": "La casa calda",
+        "x": "Ti occupi di persone, piante e faccende altrui. Accetta l'aiuto quando finalmente qualcuno te lo offre."
+      },
+      "25": {
+        "t": "Il fondo del pozzo",
+        "x": "Vai più a fondo di quanto si usi in una conversazione. Così trovi l'acqua dove gli altri vedono pietra."
+      },
+      "26": {
+        "t": "Il ponte in comune",
+        "x": "Ottieni di più con qualcuno accanto. Scegli persone che portano la loro metà."
+      },
+      "27": {
+        "t": "Il buon consiglio",
+        "x": "Chiedono il tuo parere prima di chiedere a un esperto. Sii breve: ti ascoltano più di quanto credi."
+      },
+      "28": {
+        "t": "Prima dell'alba",
+        "x": "Senti il cambiamento prima che succeda. Impara a distinguere un presentimento dalla stanchezza."
+      },
+      "29": {
+        "t": "L'ultima pagina",
+        "x": "In te il segno ha detto quasi tutto, e lo dice forte. Una vecchia tristezza e una grande saggezza siedono qui sulla stessa sedia."
+      },
+      "30": {
+        "t": "Tra due mondi",
+        "x": "Hai già un piede nel segno dopo. Capisci tutte e due le parti, e per questo non è facile descriverti."
+      }
+    },
+    "sign": {
+      "aries": "Cominci, difendi, dici il primo «sì». La rabbia ti passa più in fretta della paura degli altri.",
+      "taurus": "Ti tieni a ciò che è vero: il gusto, il tatto, la parola data. Non ti si può spostare, solo convincere.",
+      "gemini": "Pensi parlando. Hai due opinioni su tutto, e tutte e due sono interessanti.",
+      "cancer": "Ricordi e proteggi. Prima senti l'umore di una stanza, poi ti ci siedi.",
+      "leo": "Dai calore e ti piace che qualcuno se ne accorga. Vicino a te le persone raddrizzano la schiena.",
+      "virgo": "Ripari il mondo un pezzo alla volta. La tua cura si vede in quello che fai, non nelle parole.",
+      "libra": "Cerchi la proporzione: in una frase, in un vestito, in una lite. La scelta più difficile è il pranzo.",
+      "scorpio": "La superficie non ti basta. Ami poche persone, ma del tutto.",
+      "sagittarius": "Hai bisogno di un orizzonte e di un senso. Dici la verità con un sorriso, a volte troppo presto.",
+      "capricorn": "Sali con calma e non lo annunci. Hai un umorismo asciutto, e ottimo.",
+      "aquarius": "Vedi come le cose potrebbero essere diverse. Ami le persone, meglio se con un po' di spazio.",
+      "pisces": "Senti senza una pelle che protegge. Per questo capisci così bene la musica, gli animali e il silenzio degli altri."
+    },
+    "tone": {
+      "aries": "Aggiunge fretta e coraggio fresco.",
+      "taurus": "Aggiunge pazienza e fiuto per le cose che durano.",
+      "gemini": "Aggiunge curiosità e lingua leggera.",
+      "cancer": "Aggiunge memoria e tenerezza per i propri cari.",
+      "leo": "Aggiunge luce e il bisogno di essere visti.",
+      "virgo": "Aggiunge precisione e occhio per i dettagli.",
+      "libra": "Aggiunge grazia e voglia di accordo.",
+      "scorpio": "Aggiunge profondità e ostinazione nel cercare la verità.",
+      "sagittarius": "Aggiunge slancio e la fiducia che andrà bene.",
+      "capricorn": "Aggiunge ambizione e una calma costanza.",
+      "aquarius": "Aggiunge indipendenza e l'idea che nessuno aveva avuto.",
+      "pisces": "Aggiunge immaginazione e un cuore morbido."
+    },
+    "voice": {
+      "aries": "Sotto sotto qualcosa in te dice: «vai per primo». In pochi sanno quanto in fretta sai decidere.",
+      "taurus": "Sotto sotto cerchi pace e una buona sedia. Anche le tue tempeste vogliono tornare per cena.",
+      "gemini": "Sotto sotto c'è sempre una conversazione. Anche in silenzio metti in fila le frasi.",
+      "cancer": "Sotto sotto c'è una casa, e qualcuno per cui fai tutto questo.",
+      "leo": "Sotto sotto c'è un bambino che vuole mostrare un disegno. Mostralo, ogni tanto.",
+      "virgo": "Sotto sotto qualcuno in te fa una lista e controlla tutto in silenzio.",
+      "libra": "Sotto sotto ti chiedi se sta bene anche l'altra persona.",
+      "scorpio": "Sotto sotto niente è tiepido. Vedi più di quanto dici.",
+      "sagittarius": "Sotto sotto hai una valigia pronta e una grande domanda.",
+      "capricorn": "Sotto sotto hai un piano per dieci anni, e non lo dici a nessuno.",
+      "aquarius": "Sotto sotto stai un po' in disparte e guardi come funziona tutto.",
+      "pisces": "Sotto sotto scorre una musica, e la tristezza di altri che nessuno ti ha raccontato."
+    }
+  },
+  "HourFinder": {
+    "metaTitle": "Non sai l'ora di nascita? Sette domande sull'Ascendente",
+    "metaDescription": "Sette domande su di te restringono l'Ascendente possibile e mostrano le ore in cui puoi essere nato, quel giorno e in quella città.",
+    "title": "A che ora può essere cominciato il tuo giorno",
+    "lead": "Nessuno ricorda più l'ora e nei documenti non c'è? L'Ascendente si vede da come entri in una stanza. Rispondi a sette domande e restringiamo le ore.",
+    "date": "Data di nascita",
+    "city": "Città di nascita",
+    "cityP": "Inizia a scrivere il nome",
+    "cityNone": "Non abbiamo questa città. Prova con una più grande lì vicino.",
+    "askT": "Sette domande su di te",
+    "askX": "Pensa a come ti vedono gli sconosciuti, non a come vorresti sembrare. Puoi saltare una domanda che non ti convince.",
+    "q": {
+      "room": {
+        "q": "Entri in una stanza piena di sconosciuti",
+        "a": "Mi si vede e mi si sente subito",
+        "b": "Mi siedo con calma e aspetto il momento",
+        "c": "Dopo un minuto parlo già con qualcuno",
+        "d": "Prima sento l'atmosfera, poi parlo"
+      },
+      "pace": {
+        "q": "Come ti muovi?",
+        "a": "In fretta, verso una meta",
+        "b": "Con sicurezza, e non sopporto chi mi mette fretta",
+        "c": "Un po' così e un po' cosà, cambio ritmo"
+      },
+      "seen": {
+        "q": "Che cosa dicono di te dopo il primo incontro?",
+        "a": "Una persona misteriosa, dolce o sensibile",
+        "b": "Una persona piena di energia, allegra o coraggiosa",
+        "c": "Una persona gentile, sveglia e curata",
+        "d": "Una persona seria, concreta o «unica nel suo genere»"
+      },
+      "dress": {
+        "q": "Che cosa ti metti senza pensarci?",
+        "a": "Un colore scuro, un taglio semplice, niente di troppo",
+        "b": "Qualcosa di morbido, comodo, bello da toccare",
+        "c": "Qualcosa che si nota: colore, scarpe, gioielli",
+        "d": "Mescolo gli stili e mi piace la leggerezza"
+      },
+      "anger": {
+        "q": "Quando qualcuno ti fa arrabbiare",
+        "a": "Esplodo e dopo un attimo ho già dimenticato",
+        "b": "Sto in silenzio, ma ricordo a lungo",
+        "c": "Devo parlarne, subito",
+        "d": "Me ne vado, metto in ordine o piango di nascosto"
+      },
+      "child": {
+        "q": "Che bambino ricordano di te?",
+        "a": "Mai fermo, dappertutto",
+        "b": "Tranquillo, allegro, senza problemi",
+        "c": "Serio, attento, un po' troppo grande",
+        "d": "Sensibile o con un mondo tutto suo, al centro o in disparte"
+      },
+      "shy": {
+        "q": "Quanto sanno di te dopo un'ora?",
+        "a": "Quasi niente, e non se ne accorgono neanche",
+        "b": "Parecchio, non mi dà fastidio",
+        "c": "Quello che in quel momento era interessante"
+      }
+    },
+    "partQ": "Qualcuno ricorda che momento era?",
+    "part": {
+      "no": "Non si sa",
+      "night": "Notte (0–6)",
+      "morning": "Mattina (6–12)",
+      "afternoon": "Pomeriggio (12–18)",
+      "evening": "Sera (18–24)"
+    },
+    "resT": "Le più probabili",
+    "needDate": "Scrivi data e città in cima alla pagina: le ore dipendono da loro.",
+    "needMore": "{n, plural, one {Ancora una risposta e mostriamo il primo risultato.} other {Ancora # risposte e mostriamo il primo risultato.}}",
+    "asc": "Ascendente: {sign}",
+    "hours": "Le ore di quel giorno",
+    "use": "Usa le {h}",
+    "usedB": "In uso: {h}",
+    "keepX": "Le {h} sono il centro di quell'intervallo. Possiamo usarle nelle altre pagine finché non trovi l'ora vera.",
+    "keep": "Usa quest'ora",
+    "kept": "Fatto. Le altre pagine la conoscono già; puoi cambiarla sempre con «Cambia i dati».",
+    "howT": "Quanto è sicuro",
+    "how1": "Quanto una chiacchierata con un'amica attenta. Gli astrologi la chiamano rettifica e di solito controllano anche le date della vita. Noi restringiamo: di ventiquattro ore ne restano tre o quattro.",
+    "how2": "L'ora vera spesso è nell'estratto completo dell'atto di nascita, nel libretto sanitario o in ospedale. Vale la pena chiedere prima di indovinare.",
+    "a": {
+      "aries": "Entri per primo e chiedi dopo. Gli altri vedono in te il movimento.",
+      "taurus": "Voce calma, gesti lenti, un bel tessuto. Vicino a te c'è più silenzio.",
+      "gemini": "Le mani parlano insieme a te. Sembri più giovane della tua età.",
+      "cancer": "Un viso dolce e occhi attenti. Prima controlli che sia sicuro.",
+      "leo": "Capelli, portamento, sorriso: è difficile non vederti.",
+      "virgo": "In ordine, con discrezione, con attenzione. Vedi la briciola prima che cada.",
+      "libra": "Gentilezza e belle proporzioni. La gente dice: «che persona piacevole».",
+      "scorpio": "Uno sguardo che resta. Parli poco, e funziona.",
+      "sagittarius": "Passo lungo e risata forte. Sembra sempre che tu stia per prendere un treno.",
+      "capricorn": "Serietà, un buon cappotto, una battuta lasciata cadere.",
+      "aquarius": "Qualcosa in te non va d'accordo con il resto, e per questo si ricorda.",
+      "pisces": "Sguardo dolce, un po' altrove. Gli sconosciuti ti raccontano la loro vita."
+    }
+  },
+  "NineRibbon": {
+    "metaTitle": "Il ciclo di nove anni: i tuoi anni su un nastro",
+    "metaDescription": "Il tuo anno personale dalla nascita ai novanta: scorri il nastro, guarda che cosa chiede quest'anno e che cosa ha portato lo stesso anno nove anni fa.",
+    "title": "Il nastro dei nove anni",
+    "lead": "Gli anni tornano a ritmo di nove: cominci, costruisci, cambi, chiudi. Guarda tutto il tuo tempo insieme e scorrilo con un dito.",
+    "go": "Srotola il mio nastro",
+    "ribbon": "Il nastro degli anni",
+    "youAre": "{y}: sei nell'anno numero {n}",
+    "then": "{y}, a {age} anni: era l'anno numero {n}",
+    "willBe": "{y}, a {age} anni: sarà l'anno numero {n}",
+    "cycle": "Questo ciclo: {a}–{b}",
+    "prev": "L'anno prima",
+    "next1": "L'anno dopo",
+    "yearL": "{y}, anno personale {n}, {age} anni",
+    "today": "oggi",
+    "age": "{n, plural, one {# anno} other {# anni}}",
+    "h": {
+      "d": "Che cosa fare",
+      "e": "Che cosa non forzare",
+      "w": "Che cosa mettere"
+    },
+    "backT": "Una domanda alla memoria",
+    "backX": "Tocca un anno passato con lo stesso numero e ricorda che cosa succedeva. Spesso si ripete il tema, non il fatto.",
+    "howT": "Come lo calcoliamo",
+    "how": "Sommiamo giorno e mese di nascita ({d}) alle cifre del {y} e riduciamo il risultato a una sola cifra: {n}. Contiamo da gennaio a dicembre. Qualcuno sente il cambio solo al compleanno, e va bene anche così.",
+    "y": {
+      "1": {
+        "t": "L'anno del primo passo",
+        "x": "Cominciano nove anni nuovi. Quello che semini adesso tornerà molte volte, quindi scegli con coraggio, e poche cose.",
+        "d": "Fai una cosa per la prima volta: un corso, un trasloco, un'attività tua, la tua firma.",
+        "e": "Non aspettare che siano tutti d'accordo. Non lo saranno.",
+        "w": "Un colore forte e un taglio semplice. Qualcosa che ti fa venire voglia di uscire.",
+        "q": "Che cosa è cominciato nove anni fa? E che cosa di quello è ancora con te?"
+      },
+      "2": {
+        "t": "L'anno in due",
+        "x": "Il ritmo rallenta. Crescono radici, conversazioni e legami, e i risultati ancora non si vedono.",
+        "d": "Ascolta, accordati, cerca qualcuno con cui fare coppia: in amore, al lavoro, nello studio.",
+        "e": "Non accelerare quello che deve maturare. Non contare i favori.",
+        "w": "Tessuti morbidi, perle, un completo invece di un solo pezzo forte.",
+        "q": "Chi c'era accanto a te? Hai fatto in tempo a dirle grazie?"
+      },
+      "3": {
+        "t": "L'anno in cui ti si sente",
+        "x": "Tornano la gioia e la leggerezza. Persone, inviti, idee: di tutto ce n'è di più, anche le distrazioni.",
+        "d": "Scrivi, canta, esibisciti, pubblica. Mostra a qualcuno quello che tieni nel cassetto.",
+        "e": "Non dire di sì a tutto. Tre cose finite fanno più piacere di dieci cominciate.",
+        "w": "Una fantasia, il colore, orecchini grandi. Vestiti che cominciano da soli una conversazione.",
+        "q": "Di che cosa ridevi di più allora? Quando è stata l'ultima volta?"
+      },
+      "4": {
+        "t": "L'anno del muratore",
+        "x": "Meno fuochi d'artificio, più mattoni. Quello che sistemi adesso reggerà il resto del ciclo.",
+        "d": "Salute, documenti, risparmi, lavori in casa. Cose noiose che danno pace.",
+        "e": "Non cercare scorciatoie. Quest'anno riportano tutte all'inizio.",
+        "w": "Lana buona, scarpe ben fatte, una giacca che dura anni. Compra una volta, e bene.",
+        "q": "Che cosa hai costruito allora che sta ancora in piedi? Che cosa andrebbe rinforzato?"
+      },
+      "5": {
+        "t": "L'anno della finestra aperta",
+        "x": "Il centro del ciclo, e una corrente d'aria. Cambia l'indirizzo, il lavoro, la testa o i capelli. A volte tutto insieme.",
+        "d": "Viaggia, prova, parla con gli sconosciuti. Di' di sì a qualcosa che non era in programma.",
+        "e": "Non scappare da quello che basta aggiustare.",
+        "w": "Qualcosa che nessuno si aspetta da te. Cose leggere da mettere in valigia.",
+        "q": "Quale cambiamento ti ha sorpreso allora? Era buono o solo rumoroso?"
+      },
+      "6": {
+        "t": "L'anno della casa e di Venere",
+        "x": "Il sei è il numero di Venere. Torni alle persone: famiglia, amore, cura, la tavola insieme.",
+        "d": "Sistema la casa, fai pace con qualcuno, prenditi cura di te come di un ospite.",
+        "e": "Non portare tutti sulle spalle. La cura fatta per dovere diventa presto amara.",
+        "w": "Seta, rame, verde, un anello che era di qualcuno di famiglia.",
+        "q": "Chi amavi di più allora? A chi lo dici oggi?"
+      },
+      "7": {
+        "t": "L'anno del silenzio",
+        "x": "Il mondo si allontana un po', e va bene. È un anno per studiare, leggere e camminare a lungo senza meta.",
+        "d": "Impara una cosa sola, ma a fondo. Fai i controlli. Spegni il telefono una sera alla settimana.",
+        "e": "Non prendere la solitudine per un fallimento. E non chiudere la porta a chiave.",
+        "w": "Blu scuro, cachemire, niente che faccia rumore.",
+        "q": "Che cosa hai capito allora in solitudine? È ancora vero?"
+      },
+      "8": {
+        "t": "L'anno del raccolto",
+        "x": "Torna quello che hai dato e fatto in sette anni. Soldi, riconoscimento, responsabilità: tutto pesa di più.",
+        "d": "Tratta, firma, chiedi quanto vale. Fai piani per anni.",
+        "e": "Non confondere quanto vali con il saldo del conto.",
+        "w": "Un cappotto o un completo tagliato benissimo. Oro, poco e vero.",
+        "q": "Per che cosa ti hanno apprezzato allora? E che cosa ti è riuscito senza che nessuno lo dicesse?"
+      },
+      "9": {
+        "t": "L'anno dei saluti",
+        "x": "Il ciclo si chiude. Se ne va quello che ha finito il suo lavoro, e fa spazio. A volte è triste e leggero insieme.",
+        "d": "Regala, chiudi, perdona, metti in ordine. Finisci la frase che resta in sospeso da anni.",
+        "e": "Non cominciare per forza qualcosa di nuovo. Arriverà da solo a gennaio.",
+        "w": "Le cose da salutare come si deve: mettile un'ultima volta, poi vendile o regalale.",
+        "q": "Che cosa hai dovuto lasciare allora? Che cosa è arrivato al suo posto?"
+      }
+    }
+  },
+  "MatrixAloud": {
+    "metaTitle": "La Matrice che parla: tocca un punto e ascolta",
+    "metaDescription": "La tua Matrice del destino letta ad alta voce, un punto alla volta. Tocchi un numero, si accende sul disegno e si racconta.",
+    "title": "La Matrice che parla",
+    "lead": "Tocca un numero: si racconta a voce e intanto si accende sul disegno. Puoi ascoltare a occhi chiusi, o mentre lavi i piatti.",
+    "go": "Apri la mia Matrice",
+    "hint": "Tocca un punto del disegno, oppure ascolta tutto dall'inizio alla fine.",
+    "all": "Ascolta tutto",
+    "stop": "Ferma",
+    "speed": "Velocità",
+    "noVoice": "Questo dispositivo non ha una voce in questa lingua. Puoi leggere i testi qui e aggiungere la voce nelle impostazioni del telefono, alla voce «Sintesi vocale».",
+    "change": "Cambia la data",
+    "howT": "Di chi è la voce",
+    "how1": "Parla la voce del tuo dispositivo. Non mandiamo e non registriamo niente, e dopo la prima apertura funziona anche senza internet.",
+    "how2": "I testi sono gli stessi della pagina della Matrice, nella versione che parla della vita. Gli undici punti durano circa dieci minuti."
+  },
+  "ArcLetter": {
+    "metaTitle": "La lettera del tuo arcano: una volta all'anno, in prima persona",
+    "metaDescription": "L'arcano al centro della tua Matrice ti scrive una volta all'anno, al compleanno. Puoi rispondere e rileggere la risposta l'anno dopo.",
+    "title": "La lettera del tuo arcano",
+    "lead": "Al centro della tua Matrice abita la carta che ti conosce da più tempo. Una volta all'anno, al compleanno, ti scrive.",
+    "go": "Ritira la lettera",
+    "open": "Apri la lettera",
+    "fold": "Ripiega la lettera",
+    "from": "Da: {name}",
+    "dated": "Scritta il {d}",
+    "name": "Come deve chiamarti? (facoltativo)",
+    "dear": "{name},",
+    "hello": "Ciao, sono di nuovo io.",
+    "guest": "Quest'anno abbiamo un ospite in casa. Si chiama {name}.",
+    "guestSame": "Quest'anno non c'è nessun ospite. Siamo soltanto tu e io, e per questo tutto si sentirà di più.",
+    "bye": "Ci rivediamo al prossimo compleanno.",
+    "replyT": "Rispondi",
+    "replyX": "Bastano poche frasi. Tra un anno, insieme alla nuova lettera, ti faremo rileggere quello che scrivi oggi.",
+    "keep": "Conserva la risposta",
+    "kept": "Conservata fino al prossimo compleanno.",
+    "nextT": "La prossima lettera",
+    "nextX": "Arriverà il {d}. L'ospite di quell'anno sarà {name}.",
+    "ics": "La lettera del mio arcano · House of Venus",
+    "change": "Cambia la data",
+    "l": {
+      "1": {
+        "a": "Vedo quante cose hai «quasi pronte». Le mani sanno come finirle, è solo la testa che vuole controllare ancora una volta gli attrezzi. Sono tutti sul tavolo. C'erano già un anno fa.",
+        "b": "Ti chiedo una cosa sola: prima di raccontare un'idea nuova, trasformala in qualcosa che si può tenere in mano.",
+        "c": "E non dire che hai fortuna. Non è fortuna. Ti vedo lavorare."
+      },
+      "2": {
+        "a": "Quante cose sai da tempo e non le dici a nessuno. Ti capisco. Anch'io sto seduta tra due colonne e taccio di mestiere.",
+        "b": "Ti chiedo solo che almeno una persona senta quello che pensi davvero. Un segreto che non conosce nessuno diventa un peso.",
+        "c": "I tuoi presentimenti erano giusti. Li ho contati."
+      },
+      "3": {
+        "a": "Innaffi tutti. Vedo i fiori sui balconi degli altri e il tuo vaso, un po' secco, vicino alla finestra.",
+        "b": "Quest'anno comincia da te, e senza chiedere scusa. L'abbondanza che salta casa tua è solo stanchezza.",
+        "c": "Stai maturando benissimo. Lo dico io, che di giardini me ne intendo."
+      },
+      "4": {
+        "a": "Tieni insieme tutto: conti, scadenze, persone. È tanto che nessuno ti chiede se quel trono è comodo. Non lo è, lo so.",
+        "b": "Quest'anno metti una cosa nelle mani di un altro e non correggerla. Il muro reggerà.",
+        "c": "La sicurezza che dai agli altri spetta anche a te."
+      },
+      "5": {
+        "a": "Le persone vengono da te con le domande, e tu rispondi bene, anche quando dentro hai la stessa domanda.",
+        "b": "Quest'anno siediti dall'altra parte del tavolo. Trova qualcuno che ne sa di più e lasciati insegnare.",
+        "c": "Le regole che difendi sono buone. Tre non ti servono più. Sai quali."
+      },
+      "6": {
+        "a": "Siamo di nuovo a un bivio, vero? Tutte e due le strade sono belle, per questo è difficile. Quando scegli, ti dispiace sempre per l'altra.",
+        "b": "Ti prego, quest'anno scegli una cosa con il cuore e dillo ad alta voce, prima di fare l'elenco dei pro e dei contro.",
+        "c": "Sai amare in un modo che scalda le persone. Tienine un po' anche per te."
+      },
+      "7": {
+        "a": "Corri. Mi piace, in fondo ho i cavalli. Ma vedo che uno tira verso il lavoro e l'altro verso casa, e le redini sono una sola coppia.",
+        "b": "Quest'anno fermati un momento dopo ogni vittoria, anche solo per una cena. Altrimenti non ti accorgi di averla già in mano.",
+        "c": "Ci arriveremo. Non ne ho mai dubitato."
+      },
+      "8": {
+        "a": "Pesi le parole prima di dirle e ricordi ogni ingiustizia, anche quelle di anni fa. Quest'anno ti sono riusciti bene alcuni «no» difficili.",
+        "b": "Chiudi una vecchia causa senza sentenza. Non perché hai torto. Perché i fascicoli occupano spazio.",
+        "c": "Con te usi una misura più severa che con gli altri. Anche questo è ingiusto."
+      },
+      "9": {
+        "a": "Stiamo bene insieme in silenzio. Vedo la lampada, i libri e il telefono girato sul tavolo. Quante cose hai capito quest'anno senza testimoni.",
+        "b": "Ti chiedo di prendere quella lampada e di portarla in mezzo agli altri. La luce in una stanza chiusa scalda solo i muri.",
+        "c": "La solitudine scelta è una ricchezza. L'altra non è obbligatoria."
+      },
+      "10": {
+        "a": "Eh, quest'anno ha girato. Un giorno in cima, un altro con i capelli nell'acqua. Però guarda: ogni volta esci un po' più vicino al centro.",
+        "b": "Quando arriva l'occasione, e arriverà spettinata e nel momento sbagliato, non chiederle di ripassare.",
+        "c": "Per i giorni brutti ho una frase sola: girerà anche questo."
+      },
+      "11": {
+        "a": "Ho visto che sai stringere i denti e sorridere nello stesso momento. La tua forza è silenziosa, per questo la scambiano spesso per calma.",
+        "b": "Quest'anno non devi domare niente. Accarezza il leone invece di tenergli chiusa la bocca. La rabbia che può parlare non morde.",
+        "c": "Chiedi aiuto prima che sia indispensabile. Anche questo è coraggio."
+      },
+      "12": {
+        "a": "Aspetti. So com'è, sto appeso così da secoli. Da qui si vedono cose che chi corre non vedrà mai.",
+        "b": "Controlla solo una cosa: è ancora pazienza o è già un sacrificio che nessuno ti ha chiesto?",
+        "c": "Il nodo è lento. Lo è sempre stato."
+      },
+      "13": {
+        "a": "Non avere paura della mia firma. Sono io che ogni anno ti aiuto a portare fuori quello che è finito. Quest'anno ce n'era parecchio, e te la sei cavata bene.",
+        "b": "Ne è rimasta una su cui esiti. Ringraziala e lasciala andare. Un campo deve essere vuoto perché ci cresca qualcosa.",
+        "c": "Dopo di me viene sempre la primavera. Controlla sul calendario."
+      },
+      "14": {
+        "a": "Mescoli caldo e freddo, lavoro e vita, le cose degli altri e le tue. Da fuori sembra calma, ma io so quanta precisione ci vuole.",
+        "b": "Quest'anno concediti un'esagerazione. Un calice da cui non è mai caduta una goccia forse è troppo piccolo.",
+        "c": "Il tempo lavora per te. Versa piano."
+      },
+      "15": {
+        "a": "Guarda un po', apri una mia lettera senza che ti tremino le mani. Mi piaci per l'appetito: di vita, di persone, di cose belle e un po' troppo care.",
+        "b": "Guarda la catena che hai al collo. Si sfila dalla testa. Di' da che cosa vuoi uscire quest'anno, ed esci davvero.",
+        "c": "Il piacere non è un peccato. L'obbligo sì."
+      },
+      "16": {
+        "a": "Quest'anno qualcosa è venuto giù, lo ammetto. Ma guarda che cosa è caduto: niente che fosse vero.",
+        "b": "Di' quell'unica verità che tieni sotto chiave. Se la dici tu, io non dovrò venire con il fulmine.",
+        "c": "Dall'alto, dopo un temporale, si vede lontanissimo."
+      },
+      "17": {
+        "a": "C'ero, in quelle sere in cui sembrava che non guardasse nessuno. Ho acceso quello che avevo. Meno male che ogni tanto alzi la testa.",
+        "b": "Quest'anno non tenere il sogno nel cassetto del «prima o poi». Dimmi una data, anche approssimativa. Alle stelle piacciono le cose precise.",
+        "c": "Dai speranza alle persone solo per il fatto di esserci. Tieni due brocche per te."
+      },
+      "18": {
+        "a": "Conosco le tue notti meglio dei tuoi giorni. So quali paure sono vecchie e hanno solo cambiato vestito.",
+        "b": "Quando quest'anno qualcosa ti spaventa di notte, aspetta il mattino per rispondere. Di giorno il lupo spesso è un cane.",
+        "c": "Scrivi i sogni. Ti scrivo anche lì."
+      },
+      "19": {
+        "a": "Sono contento di scaldarti di nuovo. Quest'anno ha avuto giorni luminosi, e vedo che ti hanno insegnato a scusarti un po' meno per la gioia.",
+        "b": "Non devi splendere ogni giorno. Tramonto anch'io. Prenditi delle sere senza spettacolo.",
+        "c": "Quando ridi davvero, nella stanza fa più caldo. Si può misurare."
+      },
+      "20": {
+        "a": "Ti chiamo da un po'. So che mi senti, perché proprio allora ti fai un tè e cambi discorso.",
+        "b": "Quest'anno rispondi. Quella cosa che ti attira non è troppo tardi, né troppo piccola, né troppo buffa.",
+        "c": "Perdona la persona che eri. Ha fatto quello che sapeva fare."
+      },
+      "21": {
+        "a": "Guarda quante cose si sono chiuse. Balli dentro una corona che qualcuno ha intrecciato per anni, e quel qualcuno sei tu.",
+        "b": "Quest'anno fai spazio a qualcosa di più grande del solito cortile: un'altra lingua, un altro paese, un'altra tavola.",
+        "c": "Pronto non vuol dire finito. Vuol dire che puoi mostrarlo."
+      },
+      "22": {
+        "a": "Ehi. Cammino un po' davanti a te, con il fagotto e il cane. Quest'anno hai saltato qualche volta senza rete e, guarda, non è successo niente.",
+        "b": "Ti chiedo solo di mettere nel fagotto qualcosa da mangiare e il numero di qualcuno che ti vuole bene. Alla libertà piace avere un posto dove tornare.",
+        "c": "Lascia che ridano. Noi siamo già dietro la curva."
+      }
+    },
+    "g": {
+      "1": "Ha portato gli attrezzi, quindi comincia prima che si raffreddino.",
+      "2": "Parla poco e sente tutto. Falle una domanda la sera e troverai la risposta al mattino.",
+      "3": "Tutto quello che tocca cresce. Attenzione, quindi, a che cosa le dai.",
+      "4": "Comincerà mettendo in ordine le carte. Lascialo fare.",
+      "5": "Porterà qualcuno da cui vale la pena imparare.",
+      "6": "Chiederanno che cosa ami davvero, e non accetteranno un «non lo so».",
+      "7": "Aspetta alla porta con il motore acceso. Decidi dove andare.",
+      "8": "Metterà la bilancia sul tavolo. Quello che rimandi andrà sistemato.",
+      "9": "Chiederà silenzio, e un'ora al giorno solo per te.",
+      "10": "Le piacciono le sorprese. Lascia degli spazi vuoti nel calendario.",
+      "11": "Ti insegnerà a parlare più piano e a stare più saldamente in piedi.",
+      "12": "Ti farà rallentare. Non opporti: la vista ne vale la pena.",
+      "13": "Ti aiuterà a svuotare l'armadio, e non parlo solo di vestiti.",
+      "14": "Aggiungerà acqua al vino e calma alle liti.",
+      "15": "Porterà tentazioni in una bella carta. Leggi le scritte piccole.",
+      "16": "Entrerà facendo rumore e sposterà qualcosa. Dopo ci sarà più luce.",
+      "17": "Accenderà una lampada in una stanza dove non entri da tempo.",
+      "18": "Parlerà con i sogni. Prima di credere a una paura, guardala alla luce.",
+      "19": "Spalancherà le finestre. Prepara qualcosa che vale la pena mostrare.",
+      "20": "Squillerà il telefono che aspetti da anni. Rispondi.",
+      "21": "Ti aiuterà a chiudere qualcosa e a festeggiarla come si deve.",
+      "22": "Non ha un piano e sta benissimo così. Fatti prestare un po' della sua leggerezza."
+    }
+  },
+  "RetroPage": {
+    "next": "La prossima volta",
+    "metaTitle": "Mercurio, Venere e Marte retrogradi: le date e il tuo tema",
+    "metaDescription": "Le date esatte in cui Mercurio, Venere e Marte sono retrogradi, che cosa fare, che cosa rimandare e quali punti del tuo tema toccano.",
+    "tabs": "Scegli il pianeta",
+    "name": {
+      "mercury": "Mercurio",
+      "venus": "Venere",
+      "mars": "Marte"
+    },
+    "h": {
+      "do": "Che cosa fare",
+      "no": "Che cosa può aspettare",
+      "wear": "Che cosa mettere"
+    },
+    "now": "Sta succedendo adesso",
+    "was": "L'ultima volta",
+    "dates": "{a} – {b}",
+    "in": "sempre in {sign}",
+    "fromTo": "comincia in {a}, finisce in {b}",
+    "done": "È passato il {n}%",
+    "youT": "Che cosa tocca nel tuo tema",
+    "youLead": "Scrivi la data di nascita e ti diciamo in quale parte della vita questo pianeta torna indietro e quali tuoi punti tocca.",
+    "go": "Guarda nel mio tema",
+    "change": "Cambia i dati di nascita",
+    "houseL": "Torna indietro in questa parte della tua vita: {house}",
+    "noHit": "Questa volta non passa su nessuno dei tuoi punti principali. Lo sentirai più che altro sullo sfondo, nei messaggi e nei piani degli altri.",
+    "rough": "Senza ora e città contiamo le case dal Sole, quindi la parte della vita è approssimativa.",
+    "allT": "Le date",
+    "open": "aperta",
+    "see": "vedi",
+    "whatT": "Il pianeta torna davvero indietro?",
+    "what": "No. Dalla Terra sembra che torni indietro, come un treno sul binario accanto quando lo superiamo. L'astrologia legge queste settimane come un tempo di ritorni: a conversazioni, a persone e a cose lasciate a metà. Non c'è da avere paura. Basta controllare di più e cominciare di meno.",
+    "p": {
+      "mercury": {
+        "t": "Quando Mercurio torna indietro",
+        "x": "Tre o quattro volte l'anno, per tre settimane. Tornano vecchi messaggi, pacchi persi e persone a cui volevi scrivere.",
+        "do": "Rileggi, correggi, telefona invece di scrivere. Fai una copia di foto e documenti. Finisci quello che è rimasto nelle bozze.",
+        "no": "Un contratto che non capisci fino in fondo, un telefono nuovo, un viaggio con la coincidenza stretta. Se devi firmare, leggi due volte.",
+        "wear": "Cose che conosci già e che ti piacciono. È un buon momento per la sarta, meno per gli acquisti di fretta.",
+        "h": {
+          "1": "Parli di te in modo diverso da sei mesi fa. Sistema la biografia, il biglietto da visita, la foto.",
+          "2": "Controlla bollette e abbonamenti dimenticati. Qualcosa di piccolo se ne va ogni mese.",
+          "3": "I messaggi si perdono o arrivano alla persona sbagliata. Conferma orari e indirizzi.",
+          "4": "In casa torna una vecchia conversazione. Questa volta ascolta fino alla fine.",
+          "5": "Qualcuno del passato può scrivere. Rispondi se ne hai voglia, non per educazione.",
+          "6": "Il programma della giornata salta. Lascia mezz'ora libera tra una cosa e l'altra.",
+          "7": "Con chi ti è vicino è facile capirsi male. Chiedi, invece di indovinare.",
+          "8": "Soldi e documenti in comune: guardateli insieme, con calma, davanti a un tè.",
+          "9": "Un viaggio può slittare. Porta un libro e un biglietto che si può cambiare.",
+          "10": "Al lavoro torna una questione chiusa. Per fortuna hai tenuto gli appunti.",
+          "11": "Si fa viva una vecchia compagnia. Basta un incontro per capire se ne vale la pena.",
+          "12": "Sogni tanto e pensi in tondo. La mattina scrivi due righe."
+        }
+      },
+      "venus": {
+        "t": "Quando Venere torna indietro",
+        "x": "Una volta ogni diciannove mesi, per sei settimane. Sparisce dal cielo della sera e ti chiede se ti piace ancora quello che ti piace.",
+        "do": "Torna al vecchio armadio e a una vecchia amicizia. Scrivi che cosa ti piace adesso e che cosa solo per abitudine.",
+        "no": "Un grande cambio di capelli, un acquisto caro fatto d'impulso e una decisione d'amore presa con rabbia.",
+        "wear": "Un vestito del passato che ti sta di nuovo bene. I capi vintage adesso sono a casa loro.",
+        "h": {
+          "1": "Cambia come vuoi apparire. Prima di tagliare i capelli, vivi con l'idea per tre settimane.",
+          "2": "Vedi in modo diverso quanto valgono le cose. Vendi quello che tieni per educazione.",
+          "3": "Tornano messaggi teneri, anche dalla famiglia. Rispondi a uno a mano.",
+          "4": "La casa chiede un angolo più bello. Sposta i mobili prima di comprarne di nuovi.",
+          "5": "Si fa vivo un vecchio amore o una vecchia passione. La passione è più sicura.",
+          "6": "Ogni giorno vuole essere più piacevole: un caffè migliore, una luce migliore, scarpe più comode.",
+          "7": "La coppia controlla su che cosa si regge. Ditevi per che cosa siete grati.",
+          "8": "Torna una questione di soldi in comune o un regalo con una condizione. Mettila in chiaro.",
+          "9": "Ti attira un posto dove una volta stavi bene. Vacci, se puoi.",
+          "10": "Al lavoro conta il fascino, ma non dire di sì a tutto per piacere.",
+          "11": "Vedi quali amicizie sono reciproche. Prenditi cura di quelle due o tre.",
+          "12": "Hai bisogno di silenzio e di bellezza senza testimoni. Basta un museo, per conto tuo."
+        }
+      },
+      "mars": {
+        "t": "Quando Marte torna indietro",
+        "x": "Una volta ogni due anni, per circa dieci settimane. C'è meno forza, e le vecchie liti chiedono di finire davvero.",
+        "do": "Rallenta e migliora la tecnica: nello sport, al lavoro, in cucina. Di' con calma quello che una volta è stato gridato.",
+        "no": "I record, le nuove liti e un trattamento che può aspettare, se il medico dice che può aspettare.",
+        "wear": "Scarpe comode e qualcosa in cui puoi muoverti. Rosso in piccola dose: un foulard, le unghie, una fodera.",
+        "h": {
+          "1": "Hai meno forza del solito, e va bene così. Dormi di più.",
+          "2": "Non litigare per i soldi in fretta. Raccogli le carte e aspetta il momento.",
+          "3": "Le parole sono più taglienti di quanto credi. Il messaggio scritto con rabbia mandalo domani.",
+          "4": "In casa torna la vecchia lite su chi fa che cosa. Fate una lista.",
+          "5": "La voglia di avventura va e viene. Non devi dimostrare niente.",
+          "6": "Il corpo chiede più tecnica, non più sforzo.",
+          "7": "La rabbia verso chi ti è vicino è più vecchia di questa faccenda. Dalle un nome e lasciane andare metà.",
+          "8": "Un debito, una gelosia o un segreto chiede di parlarne. Una volta sola, con sincerità.",
+          "9": "Le discussioni sulle opinioni stancano più del solito. Vai via due giorni in un posto dove nessuno ha ragione.",
+          "10": "Al lavoro non accelerare. Migliora quello che è già fatto, e se ne accorgeranno.",
+          "11": "Un progetto con gli amici si ferma. Chiedi a chi importa davvero.",
+          "12": "La stanchezza senza motivo ha un motivo. Riposa prima che il corpo lo chieda due volte."
+        }
+      }
+    },
+    "pt": {
+      "Sun": {
+        "n": "Tocca il tuo Sole",
+        "x": "Torna la domanda su che cosa vuoi davvero. Non rispondere subito."
+      },
+      "Moon": {
+        "n": "Tocca la tua Luna",
+        "x": "L'umore cambia e tornano i ricordi. Trattati come tratteresti una buona amica."
+      },
+      "Mercury": {
+        "n": "Tocca il tuo Mercurio",
+        "x": "Stai ripensando a qualcosa. Prendi appunti: la seconda idea è migliore della prima."
+      },
+      "Venus": {
+        "n": "Tocca la tua Venere",
+        "x": "Cambia il tuo gusto, o chi vuoi vicino. Datti tempo per vedere che cosa resta."
+      },
+      "Mars": {
+        "n": "Tocca il tuo Marte",
+        "x": "L'energia va e viene. Fai meno, ma fallo bene."
+      },
+      "Asc": {
+        "n": "Tocca il tuo Ascendente",
+        "x": "Gli altri noteranno un cambiamento in te prima che tu lo dica."
+      }
+    },
+    "mt": {
+      "mercury": "Mercurio retrogrado: le date e che cosa tocca nel tuo tema",
+      "venus": "Venere retrograda: le date e che cosa tocca nel tuo tema",
+      "mars": "Marte retrogrado: le date e che cosa tocca nel tuo tema"
+    }
+  },
+  "PairPages": {
+    "metaTitle": "Le coppie di carte dei tarocchi",
+    "metaDescription": "Che cosa dicono due carte vicine: tutte le 231 coppie degli Arcani Maggiori, ognuna con la sua pagina.",
+    "title": "Due carte vicine",
+    "lead": "Una carta cambia tono quando accanto ce n'è un'altra. Qui ci sono tutte le coppie degli Arcani Maggiori: 231, ognuna con la sua pagina.",
+    "find": "Cerca una coppia o una parola",
+    "findP": "Luna, amore, lavoro…",
+    "pick": "Scegli prima una carta",
+    "beside": "{name} e le altre ventuno",
+    "found": "{n, plural, one {# coppia trovata} other {# coppie trovate}}",
+    "none": "Nessuna coppia così. Prova con una parola sola, per esempio il nome di una carta.",
+    "tie": {
+      "same": "Stesso elemento: le due carte parlano con una voce sola e si rafforzano.",
+      "friend": "Gli elementi vanno d'accordo, quindi una carta aiuta l'altra.",
+      "foe": "Gli elementi si scontrano: questa coppia chiede di trovare una via di mezzo.",
+      "none": "Gli elementi non si aiutano e non si ostacolano: ogni carta resta se stessa."
+    },
+    "orderT": "Quale viene per prima",
+    "orderX": "La prima carta è la situazione, la seconda suggerisce che cosa farne. Se le scambi, il consiglio cambia.",
+    "first": "Prima: {name}",
+    "answers": "Risponde {name}:",
+    "lifeT": "Nella vita",
+    "thirdT": "La terza carta, nascosta",
+    "thirdX": "{a} + {b} = {n}, cioè la carta numero {m}. Mostra dove va questa coppia.",
+    "wearT": "Che cosa mettere",
+    "more": "Altre coppie",
+    "book": "Tutte le coppie"
+  },
+  "ThreeAges": {
+    "metaTitle": "Una carta in tre epoche",
+    "metaDescription": "Ognuno dei 22 Arcani Maggiori nel Settecento, nel 1909 e oggi, con i nomi in quattro lingue.",
+    "title": "Una carta, tre epoche",
+    "lead": "Lo stesso nome, e ogni volta una storia diversa. Scegli una carta e guarda come l'hanno vista in trecento anni.",
+    "tongue": {
+      "pl": "In polacco",
+      "en": "In inglese",
+      "it": "In italiano",
+      "fr": "Sulla carta antica"
+    },
+    "age": {
+      "then": {
+        "t": "Settecento",
+        "x": "Il mazzo marsigliese, xilografia"
+      },
+      "book": {
+        "t": "1909",
+        "x": "Pamela Colman Smith e A. E. Waite, Londra"
+      },
+      "today": {
+        "t": "Oggi",
+        "x": "Il mazzo di House of Venus"
+      }
+    },
+    "page": "La pagina completa di questa carta",
+    "decks": "Tutti i mazzi",
+    "sources": "Come lo sappiamo: le xilografie di Jean Dodal di Lione (Bibliothèque nationale de France), il saggio di Antoine Court de Gébelin sui tarocchi nell'ottavo volume del «Monde primitif» (1781) e «The Pictorial Key to the Tarot» di A. E. Waite (1910). I testi di questa pagina sono nostri."
+  },
+  "WeekSpread": {
+    "metaTitle": "La stesa della settimana",
+    "metaDescription": "Tre carte per questa settimana, uguali per tutti, e se ne parla nel Salotto.",
+    "title": "La stesa della settimana",
+    "lead": "Tre carte, uguali per tutti. Girale e poi leggi che cosa ci vedono gli altri.",
+    "place": {
+      "comes": "Che cosa arriva",
+      "asks": "Che cosa chiede",
+      "wear": "Che cosa mettere"
+    },
+    "turn": "Gira la carta",
+    "turnAll": "Girale tutte",
+    "fabric": "Per questa settimana:",
+    "page": "Di più su questa carta",
+    "talkT": "Che cosa ci vedi in queste carte?",
+    "pastT": "Le settimane passate",
+    "thisWeek": "Questa settimana",
+    "how": "Non le sceglie nessuno, nemmeno noi: le carte escono dal numero della settimana e cambiano il lunedì."
+  },
+  "DeskCard": {
+    "metaTitle": "La carta da scrivania",
+    "metaDescription": "Stampa la tua carta dei tarocchi, piega il foglio e mettila sulla scrivania.",
+    "title": "La carta da scrivania",
+    "lead": "Stampi un foglio, lo pieghi e la carta ti sta accanto. La frase puoi scriverla come vuoi.",
+    "card": "La carta",
+    "words": "La frase sul foglio",
+    "back": "Torna alla nostra frase",
+    "format": "Formato",
+    "f": {
+      "tent": "In piedi, piegata a metà",
+      "four": "Quattro cartoncini",
+      "mark": "Tre segnalibri"
+    },
+    "paper": "Sfondo",
+    "p": {
+      "cream": "Crema",
+      "night": "Notte",
+      "rose": "Rosa"
+    },
+    "sheet": "Un foglio A4, come esce dalla stampante",
+    "how": {
+      "tent": {
+        "1": "Stampa su carta rigida, da 200 g in su, senza margini se la stampante lo permette.",
+        "2": "Piega lungo la linea tratteggiata, con la stampa all'esterno.",
+        "3": "Aprila un po' e mettila in piedi. La carta si vede da tutti e due i lati."
+      },
+      "four": {
+        "1": "Stampa su carta un po' spessa.",
+        "2": "Taglia lungo le linee tratteggiate.",
+        "3": "Una la tieni, tre le regali."
+      },
+      "mark": {
+        "1": "Stampa su carta rigida e taglia lungo le linee.",
+        "2": "Fai un buco nel cerchietto in alto.",
+        "3": "Infila un nastro o un ritaglio di seta."
+      }
+    }
+  },
+  "DeckMatch": {
+    "metaTitle": "Quale mazzo ti somiglia?",
+    "metaDescription": "Tre scelte tra immagini e sai con quale mazzo di tarocchi vuoi leggere.",
+    "title": "Il mazzo che ti somiglia",
+    "lead": "Tre volte la stessa carta in mazzi diversi. Tocca l'immagine su cui ti fermi più a lungo.",
+    "few": "Per questa pagina servono almeno tre mazzi. Torna presto.",
+    "step": "Scelta {n} di 3",
+    "ask": {
+      "0": "La Stella: quale brilla per te?",
+      "1": "L'Imperatrice: accanto a quale ti siederesti?",
+      "2": "La Luna: in quale notte entri?"
+    },
+    "choose": "Scegli l'immagine {n}",
+    "back": "Annulla l'ultima scelta",
+    "yours": "Il tuo mazzo è",
+    "use": "Leggi con questo mazzo",
+    "inUse": "Da ora leggi con questo mazzo in tutto il sito.",
+    "see": "Guarda tutte le carte",
+    "again": "Ricomincia"
+  },
+  "FivePieces": {
+    "metaTitle": "L'armadio di cinque capi",
+    "metaDescription": "Cinque capi che hai e sette look per la settimana, letti con la tua Venere.",
+    "title": "Cinque capi, sette look",
+    "lead": "Scegli due sopra, due sotto e uno strato tra quello che hai già nell'armadio. La settimana viene da sé.",
+    "ring": "La tua Venere",
+    "pickT": "I tuoi cinque capi",
+    "pickX": "Tocca una gruccia e cambia il capo o il colore.",
+    "what": "Quale capo",
+    "colour": "Che colore",
+    "shade": "Colore {n}",
+    "keep": "Tieni questi cinque",
+    "kept": "Salvati. La prossima volta li ritrovi qui.",
+    "closet": "Apri il mio armadio",
+    "weekT": "La tua settimana",
+    "weekX": "Ogni giorno un abbinamento diverso, e un consiglio da Venere in {sign}.",
+    "eighth": "C'è anche un ottavo abbinamento.",
+    "eighthX": "Lo lasciamo a te, per un giorno in cui non vuoi consigli.",
+    "shop": "Un sesto capo? Guarda che cosa va bene per la tua Venere"
+  },
+  "FaceLines": {
+    "metaTitle": "Il viso e le scollature",
+    "metaDescription": "La forma del viso e gli scolli, gli orecchini e gli occhiali che gli stanno bene. Senza mandare foto.",
+    "title": "Il tuo viso e gli scolli",
+    "lead": "Scegli la forma più vicina alla tua e prova gli scolli sul disegno. Non ti chiediamo foto.",
+    "faceT": "Che forma vedi allo specchio?",
+    "faceX": "Raccogli i capelli e guarda dove il viso è più largo: fronte, guance o mandibola.",
+    "face": {
+      "oval": {
+        "n": "Ovale",
+        "x": "Più lungo che largo, mento morbido."
+      },
+      "round": {
+        "n": "Tondo",
+        "x": "Guance larghe, quasi un cerchio."
+      },
+      "square": {
+        "n": "Quadrato",
+        "x": "Fronte e mandibola larghe uguali."
+      },
+      "heart": {
+        "n": "A cuore",
+        "x": "Fronte larga, mento stretto."
+      },
+      "long": {
+        "n": "Allungato",
+        "x": "Molto più lungo che largo."
+      },
+      "diamond": {
+        "n": "A diamante",
+        "x": "Più largo sugli zigomi."
+      }
+    },
+    "skin": "Carnagione del disegno",
+    "cloth": "Colore del capo",
+    "tone": "Tonalità {n}",
+    "neckT": "Lo scollo",
+    "neck": {
+      "v": "A V",
+      "round": "Tondo",
+      "boat": "A barca",
+      "square": "Quadrato",
+      "roll": "Collo alto",
+      "halter": "All'americana",
+      "sweet": "A cuore",
+      "shirt": "Camicia aperta",
+      "cowl": "Ad acqua",
+      "off": "Spalle scoperte"
+    },
+    "mark": {
+      "best": "il migliore per te",
+      "also": "va bene anche questo",
+      "less": "più difficile"
+    },
+    "earT": "Gli orecchini",
+    "ear": {
+      "stud": "A bottone",
+      "hoop": "Cerchi",
+      "drop": "Gocce",
+      "long": "Fili lunghi"
+    },
+    "eyeT": "Gli occhiali",
+    "eye": {
+      "round": "Tondi",
+      "square": "Quadrati",
+      "cat": "Occhio di gatto",
+      "pilot": "Da aviatore"
+    },
+    "noteT": "Un consiglio, non un divieto",
+    "note": "Se ami uno scollo che abbiamo segnato come più difficile, mettilo e cambia orecchini o pettinatura: bastano due linee per far tornare tutto.",
+    "shop": "Guarda i capi nello shop"
+  },
+  "DressFor": {
+    "metaTitle": "Vestirsi per chi ami",
+    "metaDescription": "La tua Venere e la sua: che cosa nota, come rispondere con un vestito e restare te.",
+    "title": "Vestirsi per chi ami",
+    "lead": "Non per travestirti. Per dire qualcosa nella lingua di quella persona, restando te.",
+    "mine": "La tua Venere",
+    "theirs": "La sua Venere",
+    "theirsX": "Scegli il segno, o una persona dai tuoi passaporti. Non lo conosci? Basta la data di nascita:",
+    "find": "trova la sua Venere",
+    "both": "Venere: tu in {a}, l'altra persona in {b}",
+    "h": {
+      "see": "Che cosa nota",
+      "give": "Come rispondere",
+      "not": "Che cosa non fare"
+    },
+    "lookT": "Il tuo look, un suo colore",
+    "lookX": "È tutto tuo tranne l'ultimo capo, che porta un colore di Venere in {sign}. Accanto, le due tinte in cui le vostre palette si avvicinano di più.",
+    "ruleT": "Tre regole",
+    "rule": {
+      "1": "Una cosa per l'altra persona, il resto per te. Due sono già un travestimento.",
+      "2": "Mai qualcosa in cui non puoi respirare, correre o ridere.",
+      "3": "Digli che è per lui, o per lei. Metà del regalo sta in quella frase."
+    }
+  },
+  "VenusRoom": {
+    "metaTitle": "La camera della tua Venere",
+    "metaDescription": "Colori, luci e tessuti della camera per ogni segno di Venere.",
+    "title": "La camera della tua Venere",
+    "lead": "È la prima stanza che vedi al mattino. Ecco i suoi colori, la luce, i tessuti e una cosa da portare via.",
+    "ring": "La tua Venere",
+    "drawing": "Disegno di una camera nei colori di Venere in {sign}",
+    "part": {
+      "0": "Parete",
+      "1": "Lenzuola",
+      "2": "Legno e coperta",
+      "3": "Tende e testiera"
+    },
+    "on": "Accendi la lampada",
+    "off": "Spegni la lampada",
+    "for": "Come riposa Venere in {sign}",
+    "h": {
+      "light": "La luce",
+      "cloth": "I tessuti",
+      "thing": "Una cosa da aggiungere",
+      "out": "Una cosa da portare via"
+    },
+    "tonight": "Fallo stasera",
+    "note": "Per ridipingere c'è tempo: comincia dalla luce e da una federa.",
+    "evening": "La Luna di domani, prima di dormire"
+  },
+  "HardDays": {
+    "metaTitle": "Le occasioni difficili",
+    "metaDescription": "Dieci giorni in cui non si sa che cosa mettere, e la risposta della tua Venere.",
+    "title": "Dieci occasioni difficili",
+    "lead": "Il primo giorno di lavoro, un addio, una cena senza compagnia. Giorni in cui il vestito deve aiutare e non intralciare.",
+    "ring": "La tua Venere",
+    "which": "Che cosa ti aspetta?",
+    "yours": "Per Venere in {sign}",
+    "not": "Che cosa non mettere",
+    "shop": "I capi per la tua Venere",
+    "closet": "Guarda nel tuo armadio"
   }
 }

@@ -7251,6 +7251,78 @@
         "decks": {
           "t": "The decks",
           "s": "The story and the 78 cards of every deck."
+        },
+        "skymonth": {
+          "t": "Your month on one page",
+          "s": "Three good days, one to take slowly, and why."
+        },
+        "retrograde": {
+          "t": "Planets in retrograde",
+          "s": "Mercury, Venus and Mars: the dates and what they stir in you."
+        },
+        "pmoons": {
+          "t": "Who calms you, who sets you alight",
+          "s": "The Moons of the people close to you beside yours."
+        },
+        "sundegree": {
+          "t": "The degree of your Sun",
+          "s": "One of 360, with a page of its own."
+        },
+        "hourfinder": {
+          "t": "I do not know my time of birth",
+          "s": "Seven questions that narrow the hours."
+        },
+        "nnine": {
+          "t": "The ribbon of nine years",
+          "s": "All your time on a ribbon you can scroll."
+        },
+        "maloud": {
+          "t": "The Matrix that speaks",
+          "s": "Touch a point and listen."
+        },
+        "mletter": {
+          "t": "A letter from your arcanum",
+          "s": "Once a year, on your birthday, in the first person."
+        },
+        "tpairs": {
+          "t": "Pairs of cards",
+          "s": "What two neighbouring cards say: 231 pages."
+        },
+        "tages": {
+          "t": "One card, three ages",
+          "s": "The 1700s, 1909 and today, side by side."
+        },
+        "tweek": {
+          "t": "The spread of the week",
+          "s": "Three cards for everybody and the talk in the Salon."
+        },
+        "tdesk": {
+          "t": "A card for your desk",
+          "s": "To print and fold."
+        },
+        "tmatch": {
+          "t": "The deck that resembles you",
+          "s": "Three pictures and you know which one to read with."
+        },
+        "fivePieces": {
+          "t": "Five pieces, seven looks",
+          "s": "A week out of what you own."
+        },
+        "faceLines": {
+          "t": "Your face and necklines",
+          "s": "Necklines, earrings and glasses, no photo."
+        },
+        "dressFor": {
+          "t": "For someone you love",
+          "s": "Your Venus and theirs."
+        },
+        "venusBedroom": {
+          "t": "The bedroom of your Venus",
+          "s": "Colours, light, fabrics."
+        },
+        "hardDays": {
+          "t": "Difficult occasions",
+          "s": "Ten days when nobody knows what to wear."
         }
       }
     },
@@ -10338,6 +10410,78 @@
       "deckPage": {
         "n": "The decks",
         "d": "The story and the 78 cards of every deck."
+      },
+      "skyMonth": {
+        "n": "Your month on one page",
+        "d": "Three good days, one to take slowly, and why."
+      },
+      "retroPages": {
+        "n": "Planets in retrograde",
+        "d": "Mercury, Venus and Mars: the dates and what they stir in you."
+      },
+      "peopleMoons": {
+        "n": "Who calms you, who sets you alight",
+        "d": "The Moons of the people close to you beside yours."
+      },
+      "sunDegree": {
+        "n": "The degree of your Sun",
+        "d": "One of 360, with a page of its own."
+      },
+      "hourFinder": {
+        "n": "I do not know my time of birth",
+        "d": "Seven questions that narrow the hours."
+      },
+      "nineRibbon": {
+        "n": "The ribbon of nine years",
+        "d": "All your time on a ribbon you can scroll."
+      },
+      "matrixAloud": {
+        "n": "The Matrix that speaks",
+        "d": "Touch a point and listen."
+      },
+      "arcLetter": {
+        "n": "A letter from your arcanum",
+        "d": "Once a year, on your birthday, in the first person."
+      },
+      "pairPages": {
+        "n": "Pairs of cards",
+        "d": "What two neighbouring cards say: 231 pages."
+      },
+      "threeAges": {
+        "n": "One card, three ages",
+        "d": "The 1700s, 1909 and today, side by side."
+      },
+      "weekSpread": {
+        "n": "The spread of the week",
+        "d": "Three cards for everybody and the talk in the Salon."
+      },
+      "deskCard": {
+        "n": "A card for your desk",
+        "d": "To print and fold."
+      },
+      "deckMatch": {
+        "n": "The deck that resembles you",
+        "d": "Three pictures and you know which one to read with."
+      },
+      "fivePieces": {
+        "n": "Five pieces, seven looks",
+        "d": "A week out of what you own."
+      },
+      "faceLines": {
+        "n": "Your face and necklines",
+        "d": "Necklines, earrings and glasses, no photo."
+      },
+      "dressFor": {
+        "n": "For someone you love",
+        "d": "Your Venus and theirs."
+      },
+      "venusBedroom": {
+        "n": "The bedroom of your Venus",
+        "d": "Colours, light, fabrics."
+      },
+      "hardDays": {
+        "n": "Difficult occasions",
+        "d": "Ten days when nobody knows what to wear."
       }
     },
     "next": "Go on from here",
@@ -23264,6 +23408,22 @@
       "title": "The same cards, another question",
       "text": "The cards stay on the table. Choose a part of life and we read them again.",
       "now": "Now reading: {t}."
+    },
+    "hall": {
+      "title": "The rooms of the library",
+      "lead": "Where would you like to begin?",
+      "cards": "The 78 cards",
+      "cardsX": "The meaning of each, upright and reversed.",
+      "spreads": "The spreads",
+      "spreadsX": "What each place asks.",
+      "symbols": "The symbols",
+      "symbolsX": "The signs hidden in the drawings.",
+      "history": "The history",
+      "historyX": "From a court game to a talk with yourself.",
+      "situations": "Situations",
+      "situationsX": "What is going on and which cards speak of it.",
+      "decks": "The decks",
+      "decksX": "Who drew them and for whom."
     }
   },
   "Levels": {
@@ -27679,5 +27839,1120 @@
     "only22": "This deck has only the 22 major arcana.",
     "back": "The back",
     "others": "The other decks"
+  },
+  "SkyMonth": {
+    "metaTitle": "Your month: three good days and one to take slowly",
+    "metaDescription": "Thirty days of sky read on your birth chart: when to book a meeting, when to buy, when to slow down and why.",
+    "title": "Your month on one page",
+    "lead": "Three good days and one to take slowly. We work them out from your birth chart for the next thirty days.",
+    "go": "Show my month",
+    "open": "{n, plural, one {One good day} other {# good days}}. The first is {d}.",
+    "quiet": "A calm month, without big dates",
+    "quietX": "No fast planet touches your chart strongly. A good time for things done little by little.",
+    "strip": "Thirty-one days: the height of the bar says how strong a day is",
+    "goodKey": "good day",
+    "careKey": "day to take slowly",
+    "listT": "Days to write down",
+    "good": "Good day",
+    "care": "Take it slowly",
+    "ics": "Good day ({body}) · House of Venus",
+    "meet": "{body} passes over {point}.",
+    "help": "{body} supports {point}.",
+    "press": "{body} presses on {point}.",
+    "howT": "How we work it out",
+    "how": "For each of the thirty-one days we check where the Sun, Mercury, Venus, Mars, Jupiter and Saturn stand, and whether they make an exact angle with the points of your chart. Venus and Jupiter add points, Mars and Saturn take them away. We pick days that are apart from each other, so as not to land on the same thing three times. It is a hint, not a verdict: an important date stays important on an ordinary day too.",
+    "rough": "Without the time and city of birth we leave out the Ascendant, and the Moon can be a few degrees off.",
+    "body": {
+      "Sun": "The Sun",
+      "Mercury": "Mercury",
+      "Venus": "Venus",
+      "Mars": "Mars",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn"
+    },
+    "mine": {
+      "Sun": "your Sun",
+      "Moon": "your Moon",
+      "Mercury": "your Mercury",
+      "Venus": "your Venus",
+      "Mars": "your Mars",
+      "Asc": "your Ascendant"
+    },
+    "where": {
+      "Sun": "It is about who you are and what you want.",
+      "Moon": "It is about mood, home and the people close to you.",
+      "Mercury": "It is about conversations, messages and papers.",
+      "Venus": "It is about love, looks and pleasure.",
+      "Mars": "It is about energy and what you fight for.",
+      "Asc": "It is about first impressions and the body."
+    },
+    "do": {
+      "Sun": "Let yourself be seen. Book the meeting, make the call on your own behalf, walk into a room where nobody knows you.",
+      "Mercury": "Write what you keep putting off. Words come easily and the answer comes quickly.",
+      "Venus": "A day for a date, photographs, the hairdresser, or a purchase meant to last for years.",
+      "Jupiter": "Ask for more than you usually do. A raise, a trip, a yes: doors open wider today."
+    },
+    "slow": {
+      "Saturn": "Things go slower and feel heavier. Do one, all the way, and move the rest without guilt.",
+      "Mars": "A sharp word and haste come easily. Before you answer in anger, go for a walk. Do not leave at the last minute.",
+      "none": "Nothing bad happens; nothing helps either. Keep this day for tidying, for what is overdue, and for an early night."
+    },
+    "weak": "It is the quietest sky of the month: no planet touches your points then."
+  },
+  "PeopleMoons": {
+    "metaTitle": "Who calms you and who sets you alight: the Moons of the people close to you",
+    "metaDescription": "Your Moon beside the Moons of the people you love: with whom you rest, who wakes you up, and what each of them needs.",
+    "title": "Who calms you, who sets you alight",
+    "lead": "The Moon says what a person needs to feel safe. Put yours beside the Moons of the people in your life.",
+    "go": "Show my Moon",
+    "yours": "Your Moon is in {sign}",
+    "youNeed": "To calm down, you need:",
+    "needs": "{name} needs:",
+    "moonIn": "Moon in {sign}",
+    "orIn": "(or in {sign}, depending on the hour)",
+    "calmT": "With them you rest",
+    "calmX": "Your Moons speak a similar language. You can be silent together.",
+    "calm0": "Nobody here for now.",
+    "fireT": "They wake you up",
+    "fireX": "Your Moons want different things. It can get loud, never dull.",
+    "fire0": "Nobody here for now.",
+    "addT": "Add the first person",
+    "addMore": "Add someone else",
+    "addX": "The people in your passports are already on the list. Here you can add someone just for now: we save nothing.",
+    "addGuest": "Write a name and a date of birth. They stay only on this page and go when you close it.",
+    "passports": "My passports",
+    "name": "Name",
+    "date": "Date of birth",
+    "add": "Add",
+    "fair": "The Moon changes sign every two and a half days. When we do not know the hour, we say the result may be one sign off.",
+    "m": {
+      "same": {
+        "t": "like a mirror",
+        "x": "The same sign of the Moon. You read each other's moods without words, but when both of you have a bad day nobody holds the umbrella.",
+        "d": "Agree who is the calm one today."
+      },
+      "near": {
+        "t": "next door, yet different",
+        "x": "Neighbouring signs: what gives one of you peace, the other is only discovering. It irritates a little, then it teaches.",
+        "d": "Ask: “what do you need now?”. The answer will surprise you."
+      },
+      "talk": {
+        "t": "good talk",
+        "x": "Signs that support each other. With this person it is easy to laugh and easy to tell the day.",
+        "d": "A walk and a coffee work better than a serious sit-down."
+      },
+      "spark": {
+        "t": "sparks",
+        "x": "Your needs stand at a right angle. This person pulls you out of bed and out of habits, sometimes too briskly.",
+        "d": "First food, then talk. Quarrels on an empty stomach count double."
+      },
+      "calm": {
+        "t": "home",
+        "x": "The same element. With this person your breath slows by itself and nothing has to be explained.",
+        "d": "Call this person when the day was too long. And say that it helps."
+      },
+      "far": {
+        "t": "another world",
+        "x": "You share neither element nor pace. What is obvious to you has to be said aloud here.",
+        "d": "Small rituals help more than big talks: the same coffee, the same hour."
+      },
+      "mirror": {
+        "t": "attraction",
+        "x": "Opposite signs. This person has what you lack, and the other way round. That is why it delights one day and tires the next.",
+        "d": "Do not correct each other. Share out what each of you does well."
+      }
+    },
+    "need": {
+      "aries": "movement, and for something to begin at last.",
+      "taurus": "warmth, good food and a steady hour of the day.",
+      "gemini": "talk, news and room to change your mind.",
+      "cancer": "a corner of one's own and people who remember.",
+      "leo": "attention, laughter and one honest compliment.",
+      "virgo": "order, and someone who notices small things.",
+      "libra": "a gentle voice and beautiful surroundings.",
+      "scorpio": "the truth, even a hard one, and a closed door.",
+      "sagittarius": "space, plans and an open window.",
+      "capricorn": "clear rules and the feeling that something worked today.",
+      "aquarius": "freedom, and people who do not keep asking “what's wrong”.",
+      "pisces": "silence, music and someone who sits down beside."
+    }
+  },
+  "SunDegree": {
+    "metaTitle": "The exact degree of your Sun: one of 360",
+    "metaDescription": "A page for each of the 360 degrees of the Sun: what yours means, what shade it has and who was born under the same one.",
+    "title": "The degree of your Sun",
+    "lead": "A sign has thirty degrees, and you have one. Two people of the same sign can stand on its doorstep and at its far end.",
+    "go": "Find my degree",
+    "name": "{sign}, degree {n}",
+    "page": "The page of this degree, to share",
+    "isYours": "This is your degree.",
+    "mine": "Find mine",
+    "near": "Neighbouring degrees",
+    "decan1": "The first ten degrees",
+    "decan2": "The middle of the sign",
+    "decan3": "The last ten degrees",
+    "pure": "Here the sign is at its purest, with nothing mixed in.",
+    "tint": "This part of the sign is tinted by {sign}.",
+    "voiceT": "The quiet voice: {sign}",
+    "twinsT": "Born under the same degree",
+    "noTwins": "Nobody among the well-known people on our list. The place is free.",
+    "howT": "Where this comes from",
+    "how": "The Sun moves about one degree a day. We read the degree on three levels: the step (from the first to the thirtieth, from the doorstep to the end of the sign), the decan (ten degrees tinted by a sign of the same element) and the twelfth part, the smallest, two and a half degrees each. Decans and twelfth parts were already known to Hellenistic astrologers. The texts are our own.",
+    "step": {
+      "1": {
+        "t": "On the doorstep",
+        "x": "Everything here is a first. You have the courage of those who do not yet know a thing is hard."
+      },
+      "2": {
+        "t": "The first step",
+        "x": "You set off before the others are dressed. Then you learn on the way, which is what you do best."
+      },
+      "3": {
+        "t": "One's own voice",
+        "x": "You know early what you want to say. It is harder to wait until someone finishes their sentence."
+      },
+      "4": {
+        "t": "Four walls",
+        "x": "You build from the ground: order, habit, a roof. A house could stand on your word."
+      },
+      "5": {
+        "t": "An open window",
+        "x": "What already works bores you. You need a draught to think clearly."
+      },
+      "6": {
+        "t": "A laid table",
+        "x": "People feel good around you and stay longer than they meant to. Remember your own plate too."
+      },
+      "7": {
+        "t": "A closed drawer",
+        "x": "You have matters you do not speak about, and that is your right. You give trust slowly and for a long time."
+      },
+      "8": {
+        "t": "Weight in the hand",
+        "x": "You sense what things really weigh and cost. So you seldom spend your strength for nothing."
+      },
+      "9": {
+        "t": "The wide shot",
+        "x": "You see the whole when others look at a detail. Sometimes you need reminding about shoes and keys."
+      },
+      "10": {
+        "t": "The first bend",
+        "x": "You stand where the sign changes colour. You can begin again without regretting the old plan."
+      },
+      "11": {
+        "t": "Light from the side",
+        "x": "You notice what others pass by: a tone of voice, a crooked seam, a late answer."
+      },
+      "12": {
+        "t": "A slow step",
+        "x": "You do not like being rushed. What you do at your own pace lasts for years."
+      },
+      "13": {
+        "t": "The coat taken off",
+        "x": "You know how to say goodbye to what no longer fits. Those close to you sometimes need longer."
+      },
+      "14": {
+        "t": "Two glasses",
+        "x": "You mix things that did not go together until they do. People too."
+      },
+      "15": {
+        "t": "Exactly in the middle",
+        "x": "This is the heart of the sign: everything said about it is louder in you. Virtues and faults."
+      },
+      "16": {
+        "t": "A cracked cup",
+        "x": "Life has changed your plans more than once. Since then you know what can be mended and what cannot."
+      },
+      "17": {
+        "t": "A light at night",
+        "x": "When others run out of hope, you still have some in store. You do not have to give it all away."
+      },
+      "18": {
+        "t": "An echo",
+        "x": "You remember scents, dates and who said what. Dreams tell you more than forecasts."
+      },
+      "19": {
+        "t": "Full sun",
+        "x": "It is hard not to notice you. You shine best when you do not check who is looking."
+      },
+      "20": {
+        "t": "The second bend",
+        "x": "Here the sign matures. At a certain age you will hear the call of something long put on a shelf."
+      },
+      "21": {
+        "t": "The whole map",
+        "x": "You connect facts from different rooms. You are good at finishing what others began."
+      },
+      "22": {
+        "t": "An empty pocket",
+        "x": "You know how to travel light: no label, no apologies. The best things happened to you off the plan."
+      },
+      "23": {
+        "t": "A precise needle",
+        "x": "You keep at a thing until it is right. Learn the word “enough” too."
+      },
+      "24": {
+        "t": "A warm house",
+        "x": "You look after people, plants and other people's matters. Accept help when someone finally offers it."
+      },
+      "25": {
+        "t": "The bottom of the well",
+        "x": "You go deeper than polite conversation allows. So you find water where others see stone."
+      },
+      "26": {
+        "t": "A shared bridge",
+        "x": "You achieve most with someone at your side. Choose people who carry their half."
+      },
+      "27": {
+        "t": "Good advice",
+        "x": "They ask your opinion before they ask an expert. Keep it short: they listen more closely than you think."
+      },
+      "28": {
+        "t": "Before sunrise",
+        "x": "You feel a change before it happens. Learn to tell a hunch from tiredness."
+      },
+      "29": {
+        "t": "The last page",
+        "x": "In you the sign has said almost everything, and says it strongly. An old sadness and great wisdom share one chair here."
+      },
+      "30": {
+        "t": "Between worlds",
+        "x": "One foot already stands in the next sign. You understand both sides, and so you are not easily described."
+      }
+    },
+    "sign": {
+      "aries": "You begin, defend, say the first “yes”. Your anger passes faster than other people's fear.",
+      "taurus": "You hold on to what is real: taste, touch, a word given. You cannot be moved, only convinced.",
+      "gemini": "You think by talking. You have two opinions on everything, and both are interesting.",
+      "cancer": "You remember and shelter. First you sense the mood of a room, only then do you sit down in it.",
+      "leo": "You give warmth and like it to be noticed. People stand straighter around you.",
+      "virgo": "You mend the world piece by piece. Your care shows in what is done, not in words.",
+      "libra": "You look for proportion: in a sentence, an outfit, a dispute. The hardest choice is lunch.",
+      "scorpio": "The surface does not satisfy you. You love few people, but completely.",
+      "sagittarius": "You need a horizon and a meaning. You tell the truth with a smile, sometimes too early.",
+      "capricorn": "You climb calmly and do not announce it. Your humour is dry and very good.",
+      "aquarius": "You see how it could be otherwise. You love people, preferably with a little space.",
+      "pisces": "You feel without a protective skin. That is why you understand music, animals and other people's silence."
+    },
+    "tone": {
+      "aries": "It adds haste and fresh courage.",
+      "taurus": "It adds patience and a sense for things that last.",
+      "gemini": "It adds curiosity and a light tongue.",
+      "cancer": "It adds memory and tenderness for one's own.",
+      "leo": "It adds radiance and the need to be noticed.",
+      "virgo": "It adds precision and an eye for detail.",
+      "libra": "It adds grace and a wish for agreement.",
+      "scorpio": "It adds depth and stubbornness in getting to the truth.",
+      "sagittarius": "It adds breadth and the belief that it will work out.",
+      "capricorn": "It adds ambition and calm persistence.",
+      "aquarius": "It adds independence and the idea nobody else had.",
+      "pisces": "It adds imagination and a soft heart."
+    },
+    "voice": {
+      "aries": "Underneath, something in you says: “go first”. Few people know how fast you can decide.",
+      "taurus": "Underneath you look for peace and a good chair. Even your storms want to be home for dinner.",
+      "gemini": "Underneath a conversation is going on. Even in silence you are arranging sentences.",
+      "cancer": "Underneath there is a home, and someone you do it all for.",
+      "leo": "Underneath there is a child who wants to show a drawing. Show it sometimes.",
+      "virgo": "Underneath, someone in you keeps a list and quietly checks everything.",
+      "libra": "Underneath you ask whether the other person is well too.",
+      "scorpio": "Underneath nothing is lukewarm. You see more than you say.",
+      "sagittarius": "Underneath you keep a packed suitcase and a big question.",
+      "capricorn": "Underneath you have a ten-year plan and tell nobody about it.",
+      "aquarius": "Underneath you stand a little aside and watch how it all works.",
+      "pisces": "Underneath there is music, and other people's sadness nobody told you about."
+    }
+  },
+  "HourFinder": {
+    "metaTitle": "Do not know your time of birth? Seven questions about the Ascendant",
+    "metaDescription": "Seven questions about you narrow down the possible Ascendant and show the hours in which you could have been born, on that day and in that city.",
+    "title": "At what hour could your day have begun",
+    "lead": "Nobody remembers the hour, and the papers do not say? The Ascendant shows in how you walk into a room. Answer seven questions and we will narrow the hours.",
+    "date": "Date of birth",
+    "city": "City of birth",
+    "cityP": "Start writing the name",
+    "cityNone": "We do not have this city. Try a larger one nearby.",
+    "askT": "Seven questions about you",
+    "askX": "Think of how strangers see you, not of how you would like to look. You can skip a question that does not fit.",
+    "q": {
+      "room": {
+        "q": "You walk into a room full of strangers",
+        "a": "I am seen and heard at once",
+        "b": "I sit down calmly and wait for my moment",
+        "c": "Within a minute I am talking to someone",
+        "d": "First I sense the mood, then I speak"
+      },
+      "pace": {
+        "q": "How do you move?",
+        "a": "Fast, towards a goal",
+        "b": "Steadily, and I dislike being rushed",
+        "c": "Now one way, now another: I change rhythm"
+      },
+      "seen": {
+        "q": "What do people say after meeting you once?",
+        "a": "A mysterious, gentle or sensitive person",
+        "b": "A person with energy, cheerful or bold",
+        "c": "A polite, bright, well-kept person",
+        "d": "Serious, practical or “one of a kind”"
+      },
+      "dress": {
+        "q": "What do you put on without thinking?",
+        "a": "A dark colour, a simple cut, nothing extra",
+        "b": "Something soft, comfortable, pleasant to touch",
+        "c": "Something that shows: colour, shoes, jewellery",
+        "d": "I mix styles and like lightness"
+      },
+      "anger": {
+        "q": "When someone makes you angry",
+        "a": "I flare up and forget it a moment later",
+        "b": "I go quiet, and remember for long",
+        "c": "I have to talk about it, at once",
+        "d": "I leave, tidy up or cry quietly"
+      },
+      "child": {
+        "q": "What child do they remember?",
+        "a": "Never still, everywhere at once",
+        "b": "Calm, cheerful, no trouble",
+        "c": "Serious, watchful, a little too grown-up",
+        "d": "Sensitive or with a world of its own, at the centre or on the side"
+      },
+      "shy": {
+        "q": "How much do they know after an hour of talk?",
+        "a": "Almost nothing, and they do not even notice",
+        "b": "Quite a lot, it does not bother me",
+        "c": "As much as happened to be interesting"
+      }
+    },
+    "partQ": "Does anybody remember the time of day?",
+    "part": {
+      "no": "Nobody knows",
+      "night": "Night (0–6)",
+      "morning": "Morning (6–12)",
+      "afternoon": "Afternoon (12–18)",
+      "evening": "Evening (18–24)"
+    },
+    "resT": "The most likely",
+    "needDate": "Write the date and the city at the top of the page: the hours depend on them.",
+    "needMore": "{n, plural, one {One more answer and we will show the first result.} other {# more answers and we will show the first result.}}",
+    "asc": "Ascendant: {sign}",
+    "hours": "Hours of that day",
+    "use": "Use {h}",
+    "usedB": "In use: {h}",
+    "keepX": "{h} is the middle of that span. We can use it on the other pages until you find the real one.",
+    "keep": "Use this hour",
+    "kept": "Done. The other pages know it now; you can always change it with “Change the details”.",
+    "howT": "How sure is this",
+    "how1": "As sure as a talk with an attentive friend. Astrologers call it rectification and usually check dates from a life too. We narrow it down: of twenty-four hours, three or four remain.",
+    "how2": "The real hour is often in the full copy of the birth certificate, the child's health booklet or at the hospital. It is worth asking before guessing.",
+    "a": {
+      "aries": "You go in first and ask later. People see movement in you.",
+      "taurus": "A calm voice, a slow gesture, a lovely fabric. It is quieter around you.",
+      "gemini": "Your hands talk along with you. You look younger than you are.",
+      "cancer": "A soft face and watchful eyes. First you check that it is safe.",
+      "leo": "Hair, posture, smile: hard to miss.",
+      "virgo": "Neat, discreet, attentive. You see the crumb before it falls.",
+      "libra": "Politeness and good proportions. People say: “how nice”.",
+      "scorpio": "A look that stays. You say little, and it works.",
+      "sagittarius": "A long stride and a loud laugh. You look as if a train were about to leave.",
+      "capricorn": "Seriousness, a good coat, a joke dropped in passing.",
+      "aquarius": "Something about you does not match the rest, and so it is remembered.",
+      "pisces": "A gentle gaze, a little elsewhere. Strangers tell you their life story."
+    }
+  },
+  "NineRibbon": {
+    "metaTitle": "The nine-year cycle: your years on one ribbon",
+    "metaDescription": "Your personal year from birth to ninety: scroll the ribbon, see what this year asks and what the same one brought nine years ago.",
+    "title": "The ribbon of nine years",
+    "lead": "Years return in a rhythm of nine: you begin, build, change, close. See all your time at once and scroll it with a finger.",
+    "go": "Unroll my ribbon",
+    "ribbon": "The ribbon of the years",
+    "youAre": "{y}: you are in year number {n}",
+    "then": "{y}, age {age}: that was year number {n}",
+    "willBe": "{y}, age {age}: this will be year number {n}",
+    "cycle": "This cycle: {a}–{b}",
+    "prev": "The year before",
+    "next1": "The year after",
+    "yearL": "{y}, personal year {n}, age {age}",
+    "today": "today",
+    "age": "{n, plural, one {# year old} other {# years old}}",
+    "h": {
+      "d": "What to do",
+      "e": "What not to force",
+      "w": "What to wear"
+    },
+    "backT": "A question for your memory",
+    "backX": "Touch an earlier year with the same number and recall what was happening. What repeats is often the theme, not the event.",
+    "howT": "How we work it out",
+    "how": "We add the day and month of birth ({d}) to the digits of {y} and reduce the result to a single digit: {n}. We count from January to December. Some people feel the change only on their birthday, and that is fine too.",
+    "y": {
+      "1": {
+        "t": "The year of the first step",
+        "x": "A new nine years begins. What you sow now will come back to you many times, so choose boldly, and few things.",
+        "d": "Do one thing for the first time: a course, a move, a business, your own signature.",
+        "e": "Do not wait for everybody to agree. They will not.",
+        "w": "One strong colour and a simple cut. Something that makes you want to leave the house.",
+        "q": "What began nine years ago? And what of it is still with you today?"
+      },
+      "2": {
+        "t": "The year of two",
+        "x": "The pace slows. Roots, talks and bonds grow, and the results do not show yet.",
+        "d": "Listen, agree, look for a partner: in love, at work, in learning.",
+        "e": "Do not hurry what has to ripen. Do not count favours.",
+        "w": "Soft fabrics, pearls, a set rather than one strong piece.",
+        "q": "Who was beside you then? Did you manage to say thank you?"
+      },
+      "3": {
+        "t": "The year you are heard",
+        "x": "Joy and a light head come back. People, invitations, ideas: more of everything, distraction too.",
+        "d": "Write, sing, perform, publish. Show someone what lies in the drawer.",
+        "e": "Do not say yes to everything. Three things finished please more than ten begun.",
+        "w": "A pattern, colour, big earrings. Clothes that start a conversation by themselves.",
+        "q": "What made you laugh most back then? When was the last time?"
+      },
+      "4": {
+        "t": "The builder's year",
+        "x": "Fewer fireworks, more bricks. What you set in place now will hold the rest of the cycle.",
+        "d": "Health, papers, savings, repairs. Boring things that give peace.",
+        "e": "Do not look for shortcuts. This year they all lead back to the start.",
+        "w": "Honest wool, good shoes, a jacket for years. Buy once, and well.",
+        "q": "What did you build then that still stands? What could do with strengthening?"
+      },
+      "5": {
+        "t": "The year of the open window",
+        "x": "The middle of the cycle, and a draught. The address changes, or the job, the mind, the hair. Sometimes all at once.",
+        "d": "Travel, try, talk to strangers. Say yes to something that was not in the plan.",
+        "e": "Do not run from what only needs mending.",
+        "w": "Something nobody expects of you. Light things for the suitcase.",
+        "q": "What change surprised you then? Was it good, or only loud?"
+      },
+      "6": {
+        "t": "The year of home and Venus",
+        "x": "Six is the number of Venus. You return to people: family, love, care, a shared table.",
+        "d": "Arrange the home, make peace with someone, look after yourself as you would a guest.",
+        "e": "Do not carry everyone. Care out of duty soon tastes bitter.",
+        "w": "Silk, copper, green, a ring that belonged to someone in the family.",
+        "q": "Whom did you love most then? Who hears it from you today?"
+      },
+      "7": {
+        "t": "The quiet year",
+        "x": "The world steps back a little, and that is good. A year of study, reading and long walks without a goal.",
+        "d": "Learn one thing truly in depth. Have your check-ups. Switch the phone off one evening a week.",
+        "e": "Do not take solitude for failure. And do not lock the door.",
+        "w": "Navy, cashmere, nothing that rustles.",
+        "q": "What did you come to understand alone? Is it still true?"
+      },
+      "8": {
+        "t": "The harvest year",
+        "x": "What you gave and did for seven years comes back. Money, recognition, responsibility: it all weighs more.",
+        "d": "Negotiate, sign, ask for what it is worth. Make plans for years.",
+        "e": "Do not confuse your worth with your balance.",
+        "w": "A beautifully cut coat or suit. Gold, little and real.",
+        "q": "What were you praised for then? And what did you achieve without anyone's praise?"
+      },
+      "9": {
+        "t": "The year of goodbyes",
+        "x": "The cycle closes. What has done its work leaves and makes room. It can be sad and light at once.",
+        "d": "Give away, close, forgive, tidy. Finish the sentence that has been hanging for years.",
+        "e": "Do not force something new. It will come by itself in January.",
+        "w": "Things you want to part with well: wear them one last time, then sell or give them away.",
+        "q": "What did you have to part with then? What came in its place?"
+      }
+    }
+  },
+  "MatrixAloud": {
+    "metaTitle": "The Matrix that speaks: touch a point and listen",
+    "metaDescription": "Your Destiny Matrix read aloud, point after point. Touch a number: it lights up on the drawing and tells its story.",
+    "title": "The Matrix that speaks",
+    "lead": "Touch a number and it will tell you about itself aloud, while it lights up on the drawing. You can listen with your eyes closed, or while washing up.",
+    "go": "Open my Matrix",
+    "hint": "Touch a point of the drawing, or listen to the whole from beginning to end.",
+    "all": "Listen to the whole",
+    "stop": "Stop",
+    "speed": "Pace",
+    "noVoice": "This device has no voice in this language. You can read the texts here, and add a voice in the phone's settings, under “Speech”.",
+    "change": "Change the date",
+    "howT": "Whose voice it is",
+    "how1": "It is the voice of your device. We send nothing and record nothing, and after the first opening it works without internet too.",
+    "how2": "The texts are the same as on the Matrix page, in the version about life. The eleven points take about ten minutes."
+  },
+  "ArcLetter": {
+    "metaTitle": "A letter from your arcanum: once a year, in the first person",
+    "metaDescription": "The arcanum at the centre of your Matrix writes to you once a year, on your birthday. You can write back and read your answer a year later.",
+    "title": "A letter from your arcanum",
+    "lead": "At the centre of your Matrix lives the card that has known you longest. Once a year, on your birthday, it writes a letter.",
+    "go": "Collect the letter",
+    "open": "Open the letter",
+    "fold": "Fold the letter",
+    "from": "From: {name}",
+    "dated": "Written on {d}",
+    "name": "How should it call you? (optional)",
+    "dear": "{name},",
+    "hello": "Hello, it is me again.",
+    "guest": "This year we have a guest in the house. The name is {name}.",
+    "guestSame": "There is no guest this year. It is just you and me, and so everything will be louder.",
+    "bye": "See you on your next birthday.",
+    "replyT": "Write back",
+    "replyX": "A few sentences are enough. In a year, with the new letter, we will show you what you write today.",
+    "keep": "Keep my answer",
+    "kept": "Kept until your next birthday.",
+    "nextT": "The next letter",
+    "nextX": "It will come on {d}. The guest of that year will be {name}.",
+    "ics": "The letter from my arcanum · House of Venus",
+    "change": "Change the date",
+    "l": {
+      "1": {
+        "a": "I see how many things you have lying “almost ready”. Your hands know how to finish them; only your head wants to check the tools once more. They are all on the table. They were there a year ago.",
+        "b": "I ask one thing: before you tell anyone a new idea, turn it into something that can be held.",
+        "c": "And do not say you are lucky. It is not luck. I can see you working."
+      },
+      "2": {
+        "a": "So many things you have known for a long time and told nobody. I understand. I too sit between two columns and am silent by profession.",
+        "b": "I only ask that at least one person hears what you really think. A secret nobody knows becomes a weight.",
+        "c": "Your hunches were right. I have counted them."
+      },
+      "3": {
+        "a": "You water everyone. I see flowers on other people's balconies, and your own pot, a little dry, by the window.",
+        "b": "This year begin with yourself, and without apologising. Abundance that passes your own house by is only tiredness.",
+        "c": "You are ripening beautifully. I say so, and I know gardens."
+      },
+      "4": {
+        "a": "You hold it all together: bills, deadlines, people. It is long since anyone asked whether that throne is comfortable. It is not, I know.",
+        "b": "This year put one thing in someone else's hands, and do not correct it afterwards. The wall will hold.",
+        "c": "The safety you give to others is due to you too."
+      },
+      "5": {
+        "a": "People come to you with questions, and you answer well, even when you carry the same question inside.",
+        "b": "This year sit on the other side of the table. Find someone who knows more, and let yourself be taught.",
+        "c": "The rules you defend are good. Three of them no longer serve you. You know which."
+      },
+      "6": {
+        "a": "We are at a crossroads again, aren't we? Both roads are lovely, that is why it is hard. When you choose, you always miss the other one.",
+        "b": "Please, this year choose one thing with your heart and say so aloud, before you start a list of pros and cons.",
+        "c": "You know how to love so that people grow warmer. Turn a little of it inwards."
+      },
+      "7": {
+        "a": "You race. I like it, I do have horses. But I see one pulling towards work and the other towards home, and there is only one set of reins.",
+        "b": "This year stop for a moment after every victory, if only for one dinner. Otherwise you will not notice that you have arrived.",
+        "c": "We will get there. I never doubted it."
+      },
+      "8": {
+        "a": "You weigh words before you say them, and remember every injustice, even from years ago. This year a few hard “no”s came out well.",
+        "b": "Close one old case without a verdict. Not because you are wrong. Because the files take up room.",
+        "c": "You keep a stricter measure for yourself than for others. That is unjust too."
+      },
+      "9": {
+        "a": "We get on well in silence. I see the lamp, the books and the phone face down on the table. So many things you understood this year without witnesses.",
+        "b": "I ask you to take that lamp and go out with it among people. Light in a closed room warms only the walls.",
+        "c": "Solitude by choice is wealth. The other kind is not compulsory."
+      },
+      "10": {
+        "a": "Oh, how this year turned. Up one day, hair in the water the next. Notice, though, that each time you come out a little closer to the centre.",
+        "b": "When the chance comes, and it will come uncombed and at the wrong time, do not ask it to call back later.",
+        "c": "For bad days I have one sentence for you: this too will turn."
+      },
+      "11": {
+        "a": "I have seen you clench your teeth and smile at the same time. Your strength is quiet, which is why they so often take it for calm.",
+        "b": "This year you do not have to tame anything. Stroke the lion instead of holding its jaws. Anger that is allowed to speak does not bite.",
+        "c": "Ask for help before it is necessary. That is courage too."
+      },
+      "12": {
+        "a": "You are waiting. I know what it is like, I have hung like this for centuries. From here you see things that people who run never will.",
+        "b": "Check just one thing: is it still patience, or already a sacrifice nobody asked for?",
+        "c": "The knot is loose. It always was."
+      },
+      "13": {
+        "a": "Do not be afraid of my signature. It is I who help you every year to carry out what has ended. There was plenty this year, and you did well.",
+        "b": "One thing remains that you hesitate over. Thank it and let go. A field has to be empty for something to come up.",
+        "c": "After me there is always spring. Check the calendar."
+      },
+      "14": {
+        "a": "You mix warm with cold, work with life, other people's with your own. From outside it looks like calm; I know how much precision it takes.",
+        "b": "This year allow yourself one excess. A cup from which nothing has ever spilled is perhaps too small.",
+        "c": "Time is on your side. Keep pouring slowly."
+      },
+      "15": {
+        "a": "Well, you open a letter from me with steady hands. I like you for your appetite: for life, for people, for things lovely and slightly too expensive.",
+        "b": "Look at the chain around your neck. It comes off over the head. Say what you want to sign off from this year, and really do it.",
+        "c": "Pleasure is not a sin. Compulsion is."
+      },
+      "16": {
+        "a": "A few things came down this year, I admit. Notice what fell, though: nothing that was real.",
+        "b": "Say the one truth you keep under lock. If you say it freely, I will not have to come with lightning.",
+        "c": "From the top, after a storm, you can see very far."
+      },
+      "17": {
+        "a": "I was with you on the evenings when it seemed nobody was looking. I lit what I had. It is good that you sometimes look up.",
+        "b": "This year do not keep the dream in the “someday” drawer. Tell me a date, even a rough one. Stars like specifics.",
+        "c": "You give people hope simply by being there. Keep two jugs for yourself."
+      },
+      "18": {
+        "a": "I know your nights better than your days. I know which fears are old and have only changed clothes.",
+        "b": "When something frightens you after dark this year, wait until morning to answer. In daylight the wolf often turns out to be a dog.",
+        "c": "Write down your dreams. I write to you there too."
+      },
+      "19": {
+        "a": "I am glad to warm you again. This year had bright days, and I see it taught you to apologise a little less for joy.",
+        "b": "You do not have to shine every day. Even I set. Agree with yourself on evenings without a performance.",
+        "c": "When you really laugh, the room gets warmer. It can be measured."
+      },
+      "20": {
+        "a": "I have been calling you for some time. I know you hear, because that is when you make tea and change the subject.",
+        "b": "This year, answer. The thing you are drawn to is not too late, too small or too silly.",
+        "c": "Forgive your earlier self. It did what it could."
+      },
+      "21": {
+        "a": "Look how much has come full circle. You dance inside a wreath someone wove for years, and that someone is you.",
+        "b": "This year make room for something larger than the old yard: another language, another country, another table.",
+        "c": "Ready does not mean over. It means you can show it."
+      },
+      "22": {
+        "a": "Hey. I walk a little ahead of you, with my bundle and the dog. This year you jumped without a net a few times and, look, nothing happened.",
+        "b": "I only ask that the bundle holds something to eat and the number of someone close. Freedom likes to have a place to return to.",
+        "c": "Let them laugh. We are already round the bend."
+      }
+    },
+    "g": {
+      "1": "He has brought tools, so begin before they cool.",
+      "2": "She says little and hears a lot. Ask her in the evening and you will find the answer in the morning.",
+      "3": "Everything she touches grows. So mind what you hand her.",
+      "4": "He will begin by putting the papers in order. Let him.",
+      "5": "He will bring someone worth learning from.",
+      "6": "They will ask what you really love, and “I don't know” will not do.",
+      "7": "He waits at the door with the engine running. Decide where to.",
+      "8": "She will put scales on the table. What you postpone will have to be settled.",
+      "9": "He will ask for silence, and for one hour a day just for you.",
+      "10": "It likes surprises. Leave empty spaces in the calendar.",
+      "11": "She will teach you to speak more softly and stand more firmly.",
+      "12": "He will make you slow down. Do not fight it, the view is worth it.",
+      "13": "It will help you clear the wardrobe, and I do not mean only clothes.",
+      "14": "It will add water to the wine and calm to the quarrels.",
+      "15": "He will bring temptations in pretty paper. Read the small print.",
+      "16": "It will come in loudly and move something. Afterwards there will be more light.",
+      "17": "It will light a lamp in a room you have not entered for a long time.",
+      "18": "It will speak in dreams. Before you believe a fear, check it in the light.",
+      "19": "It will throw the windows open. Have something ready that is worth showing.",
+      "20": "The telephone you have waited for will ring. Pick it up.",
+      "21": "It will help you bring something to a close, and celebrate it properly.",
+      "22": "He has no plan and feels fine about it. Borrow some of his lightness."
+    }
+  },
+  "RetroPage": {
+    "next": "The next time",
+    "metaTitle": "Mercury, Venus and Mars retrograde: the dates and your chart",
+    "metaDescription": "The exact dates when Mercury, Venus and Mars are retrograde, what to do, what to leave for later, and which points of your chart they touch.",
+    "tabs": "Choose the planet",
+    "name": {
+      "mercury": "Mercury",
+      "venus": "Venus",
+      "mars": "Mars"
+    },
+    "h": {
+      "do": "What helps",
+      "no": "What can wait",
+      "wear": "What to wear"
+    },
+    "now": "Happening now",
+    "was": "The last time",
+    "dates": "{a} – {b}",
+    "in": "in {sign} all the way",
+    "fromTo": "from {a} to {b}",
+    "done": "{n}% has passed",
+    "youT": "What it stirs in you",
+    "youLead": "Give your date of birth and we will say in which part of life this planet turns back, and which of your points it touches.",
+    "go": "Check my chart",
+    "change": "Change the birth details",
+    "houseL": "It turns back in this part of your life: {house}",
+    "noHit": "This time it does not pass over any of your main points. You will feel it in the background, in other people's messages and plans.",
+    "rough": "Without the time and city we count the houses from the Sun, so the part of life is approximate.",
+    "allT": "The dates",
+    "open": "open",
+    "see": "see",
+    "whatT": "Does the planet really go backwards?",
+    "what": "No. From the Earth it seems to turn back, like a train on the next track when we overtake it. Astrology reads these weeks as a time of returns: to conversations, to people and to things left half done. There is nothing to fear. Just check more and begin less.",
+    "p": {
+      "mercury": {
+        "t": "When Mercury turns back",
+        "x": "Three or four times a year, for three weeks. Old messages come back, and lost parcels, and people you meant to write to.",
+        "do": "Read again, correct, call instead of writing. Back up photographs and papers. Finish what sits in the drafts.",
+        "no": "A contract you do not fully understand, a new phone, a trip with a tight connection. If you must sign, read it twice.",
+        "wear": "Things you already know and like. A good time for alterations and a bad one for hurried shopping.",
+        "h": {
+          "1": "You speak of yourself differently than six months ago. Fix the bio, the card, the photograph.",
+          "2": "Check the bills and forgotten subscriptions. Something small leaks every month.",
+          "3": "Messages get lost or go to the wrong place. Confirm times and addresses.",
+          "4": "At home an old conversation comes back. This time listen to the end.",
+          "5": "Someone from the past may write. Answer if you feel like it, not out of politeness.",
+          "6": "The plan of the day slips. Leave half an hour free between things.",
+          "7": "A misunderstanding with someone close comes easily. Ask instead of guessing.",
+          "8": "Shared money and papers: go through them together, calmly, over tea.",
+          "9": "A trip may be moved. Take a book and a ticket that can be changed.",
+          "10": "At work a closed matter comes back. Good thing you kept notes.",
+          "11": "An old circle of friends gets in touch. One meeting is enough to know if it is worth it.",
+          "12": "You dream a lot and think in circles. Write two lines in the morning."
+        }
+      },
+      "venus": {
+        "t": "When Venus turns back",
+        "x": "Once every nineteen months, for six weeks. She leaves the evening sky and asks whether you still like what you like.",
+        "do": "Go back to the old wardrobe and an old friendship. Write down what you like now, and what only out of habit.",
+        "no": "A big change of hair, an expensive purchase on impulse, and a decision about a relationship made in anger.",
+        "wear": "Something from the past that fits again. Vintage pieces are at home now.",
+        "h": {
+          "1": "How you want to look is changing. Before you cut your hair, live with the idea for three weeks.",
+          "2": "You see differently what things are worth. Sell what stays out of politeness.",
+          "3": "Tender messages come back, from family too. Answer one by hand.",
+          "4": "The home asks for a prettier corner. Move the furniture before buying new.",
+          "5": "An old love or an old passion gets in touch. The passion is the safer one.",
+          "6": "Every day wants to be nicer: better coffee, better light, better shoes.",
+          "7": "A relationship checks what it stands on. Tell each other what you are grateful for.",
+          "8": "A matter of shared money, or a gift with a condition, comes back. Make it clear.",
+          "9": "You are drawn to a place where it was once good. Go, if you can.",
+          "10": "At work charm counts, but do not agree to everything in order to be liked.",
+          "11": "You see which friendships go both ways. Look after those two or three.",
+          "12": "You need quiet and beauty without witnesses. A museum on your own is enough."
+        }
+      },
+      "mars": {
+        "t": "When Mars turns back",
+        "x": "Once every two years, for about ten weeks. There is less strength, and old quarrels ask to be ended at last.",
+        "do": "Slow down and work on how you do things: in sport, at work, in the kitchen. Say calmly what was once shouted.",
+        "no": "Records, new disputes, and a treatment that can wait and that your doctor says can wait.",
+        "wear": "Comfortable shoes and something you can move in. Red in a small dose: a scarf, nails, a lining.",
+        "h": {
+          "1": "You have less strength than usual, and that is fine. Sleep longer.",
+          "2": "Do not fight about money in a hurry. Gather the papers and wait for your moment.",
+          "3": "Words are sharper than you think. Send tomorrow the message written in anger.",
+          "4": "At home the old quarrel about chores returns. Make a list.",
+          "5": "The wish for adventure comes and goes. You do not have to prove anything.",
+          "6": "The body asks for better technique, not more effort.",
+          "7": "The anger at someone close is older than this matter. Name it and let half of it go.",
+          "8": "A debt, a jealousy or a secret asks for a talk. One, and honest.",
+          "9": "Arguments about opinions tire you more than usual. Go away for two days to a place where nobody is right.",
+          "10": "At work do not speed up. Improve what is already done, and it will be noticed.",
+          "11": "A shared plan with friends stalls. Ask who really cares about it.",
+          "12": "Tiredness without a reason has a reason. Rest before the body asks twice."
+        }
+      }
+    },
+    "pt": {
+      "Sun": {
+        "n": "It touches your Sun",
+        "x": "The question of what you really want returns. Do not answer at once."
+      },
+      "Moon": {
+        "n": "It touches your Moon",
+        "x": "The mood shifts and memories come back. Treat yourself as you would a good friend."
+      },
+      "Mercury": {
+        "n": "It touches your Mercury",
+        "x": "You are thinking something through again. Take notes: the second opinion is better than the first."
+      },
+      "Venus": {
+        "n": "It touches your Venus",
+        "x": "Your taste is changing, or whom you want close. Give yourself time to see what stays."
+      },
+      "Mars": {
+        "n": "It touches your Mars",
+        "x": "Energy comes and goes. Do less, and do it well."
+      },
+      "Asc": {
+        "n": "It touches your Ascendant",
+        "x": "People will notice a change in you before you announce it."
+      }
+    },
+    "mt": {
+      "mercury": "Mercury retrograde: the dates and what it stirs in your chart",
+      "venus": "Venus retrograde: the dates and what it stirs in your chart",
+      "mars": "Mars retrograde: the dates and what it stirs in your chart"
+    }
+  },
+  "PairPages": {
+    "metaTitle": "Pairs of tarot cards",
+    "metaDescription": "What two neighbouring cards say: all 231 pairs of the Major Arcana, each with its own page.",
+    "title": "Two cards side by side",
+    "lead": "A card changes its tone when another lies beside it. Here are all the pairs of the Major Arcana: 231, each with a page of its own.",
+    "find": "Look for a pair or a word",
+    "findP": "Moon, love, work…",
+    "pick": "Choose one card first",
+    "beside": "{name} and the other twenty-one",
+    "found": "{n, plural, one {# pair found} other {# pairs found}}",
+    "none": "No such pair. Try a single word, for example the name of a card.",
+    "tie": {
+      "same": "The same element: the two cards speak with one voice and strengthen each other.",
+      "friend": "The elements get along, so one card helps the other.",
+      "foe": "The elements clash: this pair asks you to find a sensible middle.",
+      "none": "The elements neither help nor hinder: each card stays itself."
+    },
+    "orderT": "Which one comes first",
+    "orderX": "The first card is the situation, the second suggests what to do with it. Swap them and the advice changes.",
+    "first": "First: {name}",
+    "answers": "{name} answers:",
+    "lifeT": "In life",
+    "thirdT": "The third, hidden card",
+    "thirdX": "{a} + {b} = {n}, which gives card number {m}. It shows where this pair is heading.",
+    "wearT": "What to wear",
+    "more": "Other pairs",
+    "book": "All the pairs"
+  },
+  "ThreeAges": {
+    "metaTitle": "One card in three ages",
+    "metaDescription": "Each of the 22 Major Arcana in the 1700s, in 1909 and today, with its names in four languages.",
+    "title": "One card, three ages",
+    "lead": "The same name and each time a different story. Choose a card and see how it has been looked at for three hundred years.",
+    "tongue": {
+      "pl": "Polish",
+      "en": "English",
+      "it": "Italian",
+      "fr": "On the old card"
+    },
+    "age": {
+      "then": {
+        "t": "The 1700s",
+        "x": "The Marseille deck, a woodcut"
+      },
+      "book": {
+        "t": "1909",
+        "x": "Pamela Colman Smith and A. E. Waite, London"
+      },
+      "today": {
+        "t": "Today",
+        "x": "The House of Venus deck"
+      }
+    },
+    "page": "The full page of this card",
+    "decks": "All the decks",
+    "sources": "How we know: the woodcuts of Jean Dodal of Lyon (Bibliothèque nationale de France), Antoine Court de Gébelin's essay on the tarot in volume eight of «Le Monde primitif» (1781) and A. E. Waite's «The Pictorial Key to the Tarot» (1910). The texts on this page are our own."
+  },
+  "WeekSpread": {
+    "metaTitle": "The spread of the week",
+    "metaDescription": "Three cards for this week, the same for everybody, and the talk in the Salon.",
+    "title": "The spread of the week",
+    "lead": "Three cards, the same for everybody. Turn them over, then read what others see in them.",
+    "place": {
+      "comes": "What is coming",
+      "asks": "What it asks",
+      "wear": "What to wear"
+    },
+    "turn": "Turn the card",
+    "turnAll": "Turn them all",
+    "fabric": "For this week:",
+    "page": "More about the card",
+    "talkT": "What do you see in these cards?",
+    "pastT": "The weeks before",
+    "thisWeek": "This week",
+    "how": "Nobody chooses them, not even us: the cards come from the number of the week and change on Monday."
+  },
+  "DeskCard": {
+    "metaTitle": "A card for your desk",
+    "metaDescription": "Print your tarot card, fold the sheet and stand it on your desk.",
+    "title": "A card for your desk",
+    "lead": "You print one sheet, fold it, and the card stands beside you. You can write the sentence your own way.",
+    "card": "The card",
+    "words": "The sentence on the sheet",
+    "back": "Back to our sentence",
+    "format": "Format",
+    "f": {
+      "tent": "Standing, folded in half",
+      "four": "Four small cards",
+      "mark": "Three bookmarks"
+    },
+    "paper": "Background",
+    "p": {
+      "cream": "Cream",
+      "night": "Night",
+      "rose": "Rose"
+    },
+    "sheet": "An A4 sheet, as it leaves the printer",
+    "how": {
+      "tent": {
+        "1": "Print on stiff paper, 200 g or more, borderless if your printer can.",
+        "2": "Fold along the dashed line, printed side out.",
+        "3": "Open it a little and stand it up. The card shows on both sides."
+      },
+      "four": {
+        "1": "Print on heavier paper.",
+        "2": "Cut along the dashed lines.",
+        "3": "Keep one, give three away."
+      },
+      "mark": {
+        "1": "Print on stiff paper and cut along the lines.",
+        "2": "Punch a hole in the circle at the top.",
+        "3": "Thread a ribbon or a scrap of silk through it."
+      }
+    }
+  },
+  "DeckMatch": {
+    "metaTitle": "Which deck resembles you?",
+    "metaDescription": "Three choices between pictures and you know which tarot deck you want to read with.",
+    "title": "The deck that resembles you",
+    "lead": "Three times the same card in different decks. Point to the picture you stay with the longest.",
+    "few": "This page needs at least three decks. Come back soon.",
+    "step": "Choice {n} of 3",
+    "ask": {
+      "0": "The Star: which one shines for you?",
+      "1": "The Empress: beside which one would you sit?",
+      "2": "The Moon: which night do you step into?"
+    },
+    "choose": "Choose picture {n}",
+    "back": "Undo the last choice",
+    "yours": "Your deck is",
+    "use": "Read with this deck",
+    "inUse": "From now on you read with this deck everywhere on the site.",
+    "see": "See all its cards",
+    "again": "Start again"
+  },
+  "FivePieces": {
+    "metaTitle": "A wardrobe of five pieces",
+    "metaDescription": "Five things you own and seven outfits for the week, read with your Venus.",
+    "title": "Five pieces, seven looks",
+    "lead": "Choose two tops, two bottoms and one layer from what already hangs in your wardrobe. The week falls into place.",
+    "ring": "Your Venus",
+    "pickT": "Your five pieces",
+    "pickX": "Touch a hanger and change the piece or its colour.",
+    "what": "Which piece",
+    "colour": "Which colour",
+    "shade": "Colour {n}",
+    "keep": "Keep these five",
+    "kept": "Saved. You will find them here next time.",
+    "closet": "Open my wardrobe",
+    "weekT": "Your week",
+    "weekX": "A different pairing every day, and one hint from Venus in {sign}.",
+    "eighth": "There is an eighth pairing too.",
+    "eighthX": "We leave it to you, for a day when you want no advice.",
+    "shop": "A sixth piece? See what suits your Venus"
+  },
+  "FaceLines": {
+    "metaTitle": "Your face and necklines",
+    "metaDescription": "The shape of your face and the necklines, earrings and glasses that suit it. No photo needed.",
+    "title": "Your face and necklines",
+    "lead": "Choose the shape closest to yours and try the necklines on the drawing. We do not ask for a photo.",
+    "faceT": "Which shape do you see in the mirror?",
+    "faceX": "Tie your hair back and look where your face is widest: forehead, cheeks or jaw.",
+    "face": {
+      "oval": {
+        "n": "Oval",
+        "x": "Longer than wide, a gentle chin."
+      },
+      "round": {
+        "n": "Round",
+        "x": "Wide cheeks, almost a circle."
+      },
+      "square": {
+        "n": "Square",
+        "x": "Forehead and jaw of the same width."
+      },
+      "heart": {
+        "n": "Heart",
+        "x": "Wide forehead, narrow chin."
+      },
+      "long": {
+        "n": "Long",
+        "x": "Clearly longer than wide."
+      },
+      "diamond": {
+        "n": "Diamond",
+        "x": "Widest at the cheekbones."
+      }
+    },
+    "skin": "Skin on the drawing",
+    "cloth": "Colour of the garment",
+    "tone": "Shade {n}",
+    "neckT": "Neckline",
+    "neck": {
+      "v": "V-neck",
+      "round": "Round",
+      "boat": "Boat neck",
+      "square": "Square",
+      "roll": "Roll neck",
+      "halter": "Halter",
+      "sweet": "Sweetheart",
+      "shirt": "Open shirt",
+      "cowl": "Cowl",
+      "off": "Off the shoulder"
+    },
+    "mark": {
+      "best": "best for you",
+      "also": "suits you too",
+      "less": "harder to wear"
+    },
+    "earT": "Earrings",
+    "ear": {
+      "stud": "Studs",
+      "hoop": "Hoops",
+      "drop": "Drops",
+      "long": "Long threads"
+    },
+    "eyeT": "Glasses",
+    "eye": {
+      "round": "Round",
+      "square": "Square",
+      "cat": "Cat eye",
+      "pilot": "Aviator"
+    },
+    "noteT": "A hint, not a ban",
+    "note": "If you love a neckline we marked as harder, wear it and change the earrings or your hair: two lines are enough to bring everything together.",
+    "shop": "See the pieces in the shop"
+  },
+  "DressFor": {
+    "metaTitle": "Dressing for someone you love",
+    "metaDescription": "Your Venus and theirs: what they notice, how to answer with an outfit and stay yourself.",
+    "title": "Dressing for someone you love",
+    "lead": "Not to dress up as someone else. To say something in that person's language while staying yourself.",
+    "mine": "Your Venus",
+    "theirs": "Their Venus",
+    "theirsX": "Choose the sign, or a person from your passports. You do not know it? A date of birth is enough:",
+    "find": "find their Venus",
+    "both": "Venus: you in {a}, they in {b}",
+    "h": {
+      "see": "What they notice",
+      "give": "How to answer",
+      "not": "What not to do"
+    },
+    "lookT": "Your outfit, one of their colours",
+    "lookX": "Everything is yours except the last piece: it wears a colour of Venus in {sign}. Beside it, the two shades where your palettes come closest.",
+    "ruleT": "Three rules",
+    "rule": {
+      "1": "One thing for them, the rest for you. Two is already a costume.",
+      "2": "Never anything you cannot breathe, run or laugh in.",
+      "3": "Say that it is for them. Half the gift is in that sentence."
+    }
+  },
+  "VenusRoom": {
+    "metaTitle": "The bedroom of your Venus",
+    "metaDescription": "Colours, light and fabrics of the bedroom for every Venus sign.",
+    "title": "The bedroom of your Venus",
+    "lead": "It is the first room you see in the morning. Here are its colours, light, fabrics and one thing to carry out.",
+    "ring": "Your Venus",
+    "drawing": "Drawing of a bedroom in the colours of Venus in {sign}",
+    "part": {
+      "0": "Wall",
+      "1": "Linen",
+      "2": "Wood and blanket",
+      "3": "Curtains and headboard"
+    },
+    "on": "Light the lamp",
+    "off": "Turn the lamp off",
+    "for": "How Venus in {sign} rests",
+    "h": {
+      "light": "Light",
+      "cloth": "Fabrics",
+      "thing": "One thing to add",
+      "out": "One thing to carry out"
+    },
+    "tonight": "Do this tonight",
+    "note": "Painting can wait: begin with the light and one pillowcase.",
+    "evening": "Tomorrow's Moon, before sleep"
+  },
+  "HardDays": {
+    "metaTitle": "Difficult occasions",
+    "metaDescription": "Ten days when nobody knows what to wear, and the answer of your Venus.",
+    "title": "Ten difficult occasions",
+    "lead": "The first day at work, a farewell, dinner on your own. Days when clothes should help and not get in the way.",
+    "ring": "Your Venus",
+    "which": "What is ahead of you?",
+    "yours": "For Venus in {sign}",
+    "not": "What not to wear",
+    "shop": "Pieces for your Venus",
+    "closet": "Look in your wardrobe"
   }
 }
