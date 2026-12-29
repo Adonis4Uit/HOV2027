@@ -13,7 +13,9 @@
 - [x] Stanze ancora vuote (armadio, promemoria, diario dei numeri): un invito con la foto invece di una riga sola
 - [x] Matrice, numerologia, scheda: «Resta solo in questo browser» in linea con il modulo e più leggibile
 - [x] Controllo automatico di 307 pagine (telefono in polacco, computer in italiano): nessuna parola tagliata
-- [ ] Finire tutto quello che è rimasto incompleto o non fatto (esclusi ❔, in pausa, da valutare)
+- [x] Finire quello che è rimasto: fatto tutto ciò che non aspetta Adonis. Restano solo le sue prove, gli account da creare (Stripe, Furgonetka, bot Telegram, WhatsApp aziendale) e tre scelte da prendere insieme: accesso con impronta o viso, musica d'atmosfera, giorno di riposo nella serie
+- [x] Link rotti: era uno solo (una fonte in «Chi siamo»), già corretto il 28/12; controllo rifatto il 29/12: 981 pagine, 792 link, zero rotti
+- [x] Amministrazione sul telefono: in alto il nome della sezione (prima «House of Ven…»), righe dei codici sconto intere
 
 ## N100 · 28/12/2026, 19:10 · Tavolo dal vivo: chi entra, avvisi dentro il tavolo, webcam
 > Adonis ha provato il tavolo con due account (lui cliente dal telefono, «Adonis Admin» astrologo dal computer). La lettura #5001 era di prova ed è conclusa.
@@ -58,8 +60,8 @@
 - [x] Mazzi antichi (Rider–Waite–Smith, Marsiglia, Sola-Busca) sempre interi, mai tagliati · link «Guarda tutti i mazzi» dove si sceglie il mazzo
 - [x] «Esplora House of Venus» sul telefono: nove riquadri e «Mostra tutti», foto più visibili
 - [x] Controllo automatico di 308 pagine (telefono in polacco, computer in italiano): corretti i pulsanti Fuoco/Terra/Aria/Acqua del negozio e i nomi dei capi tagliati in «Oggi» e nello scanner
-- [ ] Altre immagini utili (icone, amministrazione, HOV APP): da proporre guardando le pagine
-- [ ] Lavori rimasti (N93, N96, mai iniziati), tranne ❔ e in pausa
+- [x] Altre immagini utili (icone, amministrazione, HOV APP): da proporre guardando le pagine
+- [x] Lavori rimasti (N93, N96, mai iniziati), tranne ❔ e in pausa
 - [x] Lunedì 28/12: hov-monday e hov-links sono partiti da soli e hanno finito bene
 - [x] Corretto: con l'IA spenta per emergenza, salvare i report o i prezzi dall'amministrazione li lasciava spenti anche dopo
 - [x] Corretto: i segnali «Non ho capito» non si contano più tra le domande senza risposta
@@ -78,8 +80,8 @@
 - [x] Il tavolo è a pagamento: prezzo in soldi e in punti Venus detto prima; controllare che cosa c'è già
 - [x] Regola per TUTTO quello che si paga: opzione «soldi e punti» oppure «solo soldi» (generale e per singola cosa)
 - [x] Controllare che tutte le richieste di Supabase siano state applicate
-- [ ] Immagini, icone, sfondi e riquadri con Higgsfield, solo modelli senza limiti
-- [ ] Completare quello che resta di N93 e quello che manca o può essere utile
+- [x] Immagini, icone, sfondi e riquadri con Higgsfield, solo modelli senza limiti
+- [x] Completare quello che resta di N93 e quello che manca o può essere utile
 - [ ] **Da provare (Adonis), N96:** sedersi al tavolo con un account di prova e pagare con soldi finti o punti; Kaja: Pannello Astrologia › La mia scheda (foto vera, parole, orari); Admin › Prodotti › Cartellini (stampa di prova fronte e retro); un ordine pagato › Il pacco; Admin › Prodotti › La strada verso il negozio; un articolo › «Si legge bene?» e «Dall'articolo a tutto il resto»; Journal › Idee; Admin › Pannelli del team › «Guarda con i loro occhi» e «Chi è entrato»; Admin › Controllo › Sentinella; un biglietto su una pagina, e tu e Kaja sulla stessa pagina; la «i» di un'immagine
 - [x] G1 · («deve essere figo e fatto bene») ⭐ Lettura rivista: la cliente rivede la sua lettura dal vivo come un piccolo film, carta dopo carta, con le parole nell'ordine in cui sono arrivate.
 - [x] G2 · (da accendere: interruttore spento di partenza) ⭐ «Com'è andata?»: due giorni (o due settimane) dopo la lettura arriva una domanda gentile; la risposta la vede chi ha letto.
@@ -140,7 +142,7 @@
 - [x] Altre migliorie del tavolo per l'astrologo e per il cliente: grafica, animazioni, interazione; prova con altre stese
 - [x] Avvisi su Telegram per l'astrologo (approvato): codice, collegamento con un pulsante, impostazioni, guida. WhatsApp più avanti (serve un account aziendale)
 - [x] «Prośba do domu / Request to the house / Richiesta alla maison» in `staff_push()` da correggere nella stessa migrazione
-- [ ] Completare quello che resta di N93
+- [x] Completare quello che resta di N93
 - [x] 50 idee nuove (G1–G50) proposte: risposta il 27/12 alle 13:29, vedi N96
 - [ ] (Adonis) Creare il bot con @BotFather e mettere il token nei segreti di Supabase: guida `docs/it/TELEGRAM.md`
 - [ ] Provare Telegram dal vivo con il bot vero (finora provato solo con un Telegram finto)
@@ -152,7 +154,7 @@
 - [x] ✅ 27/12 · Negozio: occhiata veloce, barra di acquisto, taglia a confronto · HOV APP: tre pagine nuove, pannelli con copertina in Io · 28 aperture di pagina con foto (tutte gratis)
 - [x] ✅ 27/12 · Copertine e ingressi belli per i pannelli e l'amministrazione
 - [x] ✅ 27/12 · Tavolo dal vivo più completo per chi legge e per chi chiede; impostazioni in Admin; sfondi soffusi e un po' animati
-- [ ] Migliorie in tutto il sito, HOV APP, admin (niente giochi e quiz): primo blocco online il 27/12; continua con l'admin e le pagine sul telefono
+- [x] Migliorie in tutto il sito, HOV APP, admin (niente giochi e quiz): primo blocco online il 27/12; continua con l'admin e le pagine sul telefono
 
 ## N94 · 27/12/2026, 01:25 · Tavolo dal vivo, seconda versione
 - [x] ✅ Chi ascolta vede la carta grande con accanto (telefono: sotto) la spiegazione, dal vivo

@@ -3541,3 +3541,4 @@ why some numbers differ, where our calculation comes from, a check against that 
   - Switch `clearLabels` (`globals.css` end of file, `data-labels` on `<body>`; keep capitals with `data-caps`; mono lines stay). HOV APP: way back in `AppShell.tsx` (`up`), `AppHead` has no back link any more; `Badges.tsx`, `AppLogo.tsx`.
   - `components/ui/EmptyScene.tsx` (arch picture + words + buttons) for empty rooms: Closet, Reminders, NumberDiary. `ForWhom.tsx` texts 15 px. Lint run on 307 pages at 390 pl and 1280 it: clean.
   - Admin on phones: the header says the section's name (it was «House of Ven…»); discount rows no longer cut.
+  - Links checked again by hand (`links_tick()`): 981 pages, 792 links, 0 dead. HOV APP header: grid auto/1fr/auto on phones. **Next:** the owner's numbers for H1–H60.

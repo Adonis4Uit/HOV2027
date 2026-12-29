@@ -48,7 +48,7 @@ export function Reminders({ off = [], phone = true }: { /** Kinds whose feature 
         <p className="text-[14px] leading-relaxed opacity-70">{t(phone ? "bellPhone" : "bell")} {t("tz", { tz: tz.replace(/_/g, " ") })}.</p>
       </form>
       <div>
-        {rows && !rows.length && <EmptyScene pic="reminders" title={t("none")} />}
+        {rows && !rows.length && <EmptyScene pic="hours" title={t("none")} />}
         <ul className="divide-y divide-current/10">{rows?.map((r) => (
           <li key={r.id} className="flex items-center gap-4 py-4">
             <span className={cn("font-display text-3xl tabular-nums", !r.is_on && "opacity-40")}>{r.at_time.slice(0, 5)}</span>

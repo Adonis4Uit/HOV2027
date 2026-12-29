@@ -64,7 +64,9 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
   «sta scrivendo», telecamera accanto alla voce, provati con due persone simulate), app 1.0.5, foto accanto al titolo di ogni pagina
   dell'account, icone disegnate al posto delle emoji, schede interne dell'amministrazione controllate.
   Database accettato il 29/12.
-- N101 (29/12): 60 idee nuove H1–H60 in attesa di risposta (docs/it/IDEE.md).
+- N101 (29/12): etichette leggibili in tutto il sito e nella HOV APP (opzione «Etichette leggibili»), freccia indietro in tutte le pagine interne dell'app,
+  stanze vuote con la foto, intestazioni sistemate; link controllati, zero rotti. 60 idee nuove H1–H60 in attesa di risposta (docs/it/IDEE.md):
+  quando Adonis risponde con i numeri, segnarli in IDEE.md e LISTA-LAVORI.md e cominciare.
 - N99 (28/12, dalle 13:40): 29 copertine nuove dei pannelli da scegliere («Cambia foto» sulla copertina o Admin › Immagini › Copertine dei
   pannelli; amministrazione con il logo in ottone, le altre come prima), niente immagini eliminate, Telegram da zero in Admin › Guide e nei
   documenti, comandi nuovi del bot, mazzi Schizzo d'atelier e Barocco rosa attivi, amministrazione guardata dal vivo in Chrome.

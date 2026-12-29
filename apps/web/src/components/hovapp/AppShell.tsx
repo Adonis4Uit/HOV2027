@@ -119,9 +119,9 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       {desk && <AppRail tabs={tabs.map((x) => ({ href: APP_TAB_HREF[x.key], label: label(x), on: active(APP_TAB_HREF[x.key]), icon: <TabGlyph tab={x} set={look.icons} className="h-5 w-5" /> }))} />}
       <header className={cn("sticky top-0 z-40 pt-[env(safe-area-inset-top)]", look.header === "solid" ? "border-b border-white/10 bg-[color:var(--app-panel)]" : "border-b border-white/5 bg-[color:var(--app-bg)]/70 backdrop-blur-xl")}>
         {center ? (
-          <div className={cn("mx-auto grid h-16 max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4", desk && "lg:max-w-[1160px] lg:px-8")}>
+          <div className={cn("mx-auto grid h-16 max-w-3xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 px-4 sm:grid-cols-[1fr_auto_1fr]", desk && "lg:max-w-[1160px] lg:px-8")}>
             <span className="flex min-w-0 items-center gap-2">{back}{premium && <span className={up ? "max-sm:hidden" : "contents"}>{premium}</span>}</span>
-            <Link href="/hovapp" aria-label={t("name")} className={cn("block min-w-0 overflow-hidden", desk && "lg:invisible")}><AppLogo compact /></Link>
+            <Link href="/hovapp" aria-label={t("name")} className={cn("block min-w-0 justify-self-center overflow-hidden", desk && "lg:invisible")}><AppLogo compact /></Link>
             <span className="flex items-center justify-end gap-2">{more}{adminLink}{me}</span>
           </div>
         ) : (
