@@ -1411,3 +1411,7 @@ html[data-knows] [data-sign-wait] > * { visibility: hidden; }
 }
 @keyframes hov-app-back { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hov-app-back { animation: none; } }
+
+/* Clear labels (switch «clearLabels», Admin › Options › Look): the tiny capitals above titles and on buttons become ordinary letters
+   one can read. The words take no more room than before: larger, but without the wide spacing. Mono lines (header, prices) stay. */
+[data-labels="clear"] .uppercase:is(.text-\[8\.5px\], .text-\[9px\], .text-\[9\.5px\], .text-\[10px\], .text-\[10\.5px\], .text-\[11px\], .text-\[11\.5px\], .text-\[12px\], .text-xs):not(.font-mono, [data-caps], [data-caps] *) { font-size: 13.5px; letter-spacing: .01em; text-transform: none; }

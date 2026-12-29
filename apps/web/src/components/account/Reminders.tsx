@@ -1,5 +1,6 @@
 "use client";
 // Account › Reminders (idea 42): what, at what time, on which days. The database clock (cron hov-reminders) puts them in the bell.
+import { EmptyScene } from "@/components/ui/EmptyScene";
 import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -47,7 +48,7 @@ export function Reminders({ off = [], phone = true }: { /** Kinds whose feature 
         <p className="text-[14px] leading-relaxed opacity-70">{t(phone ? "bellPhone" : "bell")} {t("tz", { tz: tz.replace(/_/g, " ") })}.</p>
       </form>
       <div>
-        {rows && !rows.length && <p className="font-display text-2xl leading-snug opacity-80">{t("none")}</p>}
+        {rows && !rows.length && <EmptyScene pic="reminders" title={t("none")} />}
         <ul className="divide-y divide-current/10">{rows?.map((r) => (
           <li key={r.id} className="flex items-center gap-4 py-4">
             <span className={cn("font-display text-3xl tabular-nums", !r.is_on && "opacity-40")}>{r.at_time.slice(0, 5)}</span>

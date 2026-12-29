@@ -65,7 +65,7 @@ export function MatrixExperience({ unlockAll: all = false, sheet }: { /** HOV ap
 
   return (
     <div>
-      <ForWhomBar fw={fw} className="mx-auto mb-6 max-w-xl" />
+      <ForWhomBar fw={fw} className="mx-auto mb-6 max-w-2xl" />
       <form
         className="mx-auto max-w-2xl space-y-6"
         onSubmit={(e) => {

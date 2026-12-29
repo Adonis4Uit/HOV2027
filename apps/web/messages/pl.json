@@ -4869,7 +4869,8 @@
         "net": "Brak połączenia: spróbuj ponownie."
       }
     },
-    "toSite": "Butik"
+    "toSite": "Butik",
+    "backUp": "Wróć"
   },
   "Fitting": {
     "metaTitle": "Przymierzalnia 3D",
@@ -13943,7 +13944,7 @@
     "sure": "Usunąć to ubranie z szafy?",
     "save": "Zapisz",
     "cancel": "Anuluj",
-    "empty": "Szafa jest jeszcze pusta. Dodaj sukienkę albo górę, dół i buty, a ułożymy pierwszy strój.",
+    "empty": "Dodaj sukienkę albo górę, dół i buty: ułożymy pierwszy strój.",
     "few": "Do stroju brakuje jeszcze: {what}.",
     "needBody": "sukienki albo góry i dołu",
     "bought": "Z Twoich zakupów",
@@ -14268,7 +14269,8 @@
       "colour": "Kolor",
       "rest": "Najdłużej nienoszone",
       "noColour": "bez koloru"
-    }
+    },
+    "emptyT": "Szafa czeka na pierwszą rzecz"
   },
   "Remind": {
     "title": "Przypomnienia",

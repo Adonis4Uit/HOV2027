@@ -6,6 +6,7 @@ import type { Sign } from "@hov/astro/zodiac";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { appSignIn } from "@/components/hovapp/Gate";
 import { Link } from "@/i18n/navigation";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 import { useFeature } from "@/components/ui/SiteUi";
 import { CareSheet } from "@/components/care/CareSheet";
 import { fabricOf } from "@/lib/fabrics";
@@ -81,7 +82,7 @@ export function Closet({ sky, signsIn, tab: tab0 = "today", app }: { app?: boole
       <div className="flex flex-wrap items-center gap-2">{(["today", "all", "care"] as const).map((k) => <button key={k} type="button" aria-pressed={tab === k} onClick={() => setTab(k)} className={chip(tab === k)}>{t(`tabs.${k}`)}{k === "care" && due.length > 0 && <span className="ml-2 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[12px] text-black">{due.length}</span>}</button>)}<div className="flex flex-wrap gap-2 sm:ml-auto">{snapOn && <button type="button" onClick={() => { setNote(""); setSnap(true); }} className="min-h-11 rounded-full bg-[#C9A46A] px-5 text-[15px] text-[#1A1210]">{t("snap.open")}</button>}<button type="button" onClick={() => setDraft(NEW_PIECE)} className="min-h-11 rounded-full border border-gold px-5 text-[15px]">{t("add")}</button></div></div>
       {note && <p role="status" className="mt-4 text-[16px]">{note}</p>}
       {msg && <p role="alert" className="mt-4 text-[15px] text-red-600 dark:text-red-300">{msg}</p>}
-      {!items.length ? <p className="mt-10 max-w-lg font-display text-2xl leading-snug">{t("empty")}</p> : tab === "today" ? (
+      {!items.length ? <EmptyScene pic="closet" className="mt-8" title={t("emptyT")} text={t("empty")} /> : tab === "today" ? (
         <div className="mt-8">
           <div className="flex flex-wrap items-center gap-2 text-[15px]"><span className="opacity-70">{t("for")}</span>{(["cold", "mild", "warm"] as const).map((f) => <button key={f} type="button" aria-pressed={feel === f} onClick={() => setFeel(f)} className={chip(feel === f)}>{t(`feel.${f}`)}</button>)}<select aria-label={t("occasions")} value={occ} onChange={(e) => setOcc(e.target.value)} className="h-11 rounded-full border border-current/20 bg-transparent px-4 text-[15px] [&>option]:text-black"><option value="">{t("any")}</option>{[...CLOSET_OCCASIONS, ...new Set(items.flatMap((x) => x.occasions).filter((o) => !(CLOSET_OCCASIONS as readonly string[]).includes(o)))].map((o) => <option key={o} value={o}>{occName(o)}</option>)}</select></div>
           {!look ? <p className="mt-8 text-[17px]">{t("few", { what: missing.join(", ") || t("needBody") })}</p> : (

@@ -16,7 +16,7 @@ export function AppLogo({ size = "md", className, compact }: { size?: "md" | "lg
   const sub = say3(brand.sub, locale) || t("logoSub");
   const big = size === "lg";
   return (
-    <span className={cn("flex items-center", big ? "gap-4" : "gap-2.5", className)}>
+    <span className={cn("flex min-w-0 items-center", big ? "gap-4" : "gap-2.5", className)}>
       <span className={cn("relative flex shrink-0 flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_22%,var(--app-orb1),var(--app-orb2)_55%,var(--app-orb3))] shadow-[0_0_22px_rgb(var(--app-halo)/.55),inset_0_1px_0_rgba(255,255,255,.35)] ring-1 ring-white/25", big ? "h-20 w-20 rounded-[1.5rem]" : compact ? "h-8 w-8 rounded-[0.7rem]" : "h-10 w-10 rounded-[0.85rem]")}>
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(140deg,rgba(255,255,255,.35),transparent_38%)]" />
         {logo ? (
@@ -31,7 +31,7 @@ export function AppLogo({ size = "md", className, compact }: { size?: "md" | "lg
       </span>
       <span className="min-w-0 leading-none">
         <span className={cn("block truncate font-display tracking-[0.06em]", big ? "text-4xl" : compact ? "text-[15px]" : "text-[19px] max-[429px]:text-[17px] max-[429px]:tracking-[0.02em]")}>{top}</span>
-        {sub && <span className={cn("block truncate tracking-[0.34em] text-[color:var(--app-gold)] uppercase", big ? "mt-2 text-[11px]" : compact ? "mt-1 text-[10px]" : "mt-1 text-[10px] max-[429px]:tracking-[0.12em]")}>{sub}</span>}
+        {sub && <span data-caps="" className={cn("block truncate tracking-[0.34em] text-[color:var(--app-gold)] uppercase", big ? "mt-2 text-[11px]" : compact ? "mt-1 text-[10px] max-[429px]:text-[9px] max-[429px]:tracking-[0.1em]" : "mt-1 text-[10px] max-[429px]:tracking-[0.12em]")}>{sub}</span>}
       </span>
     </span>
   );

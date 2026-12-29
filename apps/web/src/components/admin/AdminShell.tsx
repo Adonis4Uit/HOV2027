@@ -233,7 +233,7 @@ export function AdminShell({ sections, d: dict, cfg = ADMIN_NAV_DEFAULT, lang, u
           <button type="button" onClick={() => setOpen(true)} aria-label="Menu" className="p-1">
             <Icon name="menu" className="h-6 w-6" />
           </button>
-          <p className="min-w-0 flex-1 truncate font-display text-lg">House of Venus</p>
+          <p className="min-w-0 flex-1 truncate font-display text-lg"><span className="max-[419px]:hidden">House of Venus</span><span className="min-[420px]:hidden">{sec === "overview" ? "HOV" : d.nav[sec] ?? "HOV"}</span></p>
           <div className="flex shrink-0 items-center gap-1.5">{help && <PageHelp sec={sec} name={d.nav[sec] ?? sec} />}{cfg.favs && <FavStar favs={favs} save={saveFavs} lang={L} />}<AdminCommand sections={sections} nav={d.nav} icons={ICONS} lang={lang} compact keys={false} /><AdminBell lang={lang} /></div>
         </header>
         {desk && (

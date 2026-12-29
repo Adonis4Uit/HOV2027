@@ -3536,3 +3536,8 @@ why some numbers differ, where our calculation comes from, a check against that 
   - **28/12, ~21:00:** 46 addresses of inner admin tabs checked live at 390 px (23 in dark): fixed the quick percentages of `PlanBoard.tsx` and `color-scheme` of native fields in dark. Help «?» for `ailive`, `reports-ai`. Native 1.0.5 released. `hov-clean` v3 = stub at `2ec50389`. Commits `c8d6616c`, `2ec50389`.
   - **28/12, ~21:30:** account pictures seen live at 390 and 1568 px (light): fine; text of the two dark tiles narrower on phones. Options has a new subject «Journal and reading» (`lib/option-topics.ts`). Zodiac signs drawn on canvases already ask for the plain glyph: nothing to fix. **Next:** the owner's «fatto» for `n100_gone_photos`, his trial of voice and camera on two networks.
   - Order steps (`OrderTimeline.tsx`): words whole and exactly under their circles, seen at 390 and 1200 px.
+
+- **29/12 10:13, N101 (owner):** «send the pending Supabase requests, 60 new ideas at once, finish everything incomplete (not the excluded, paused, to be decided)». Migration `n100_gone_photos` applied through the window (table, trigger, cron checked). Ideas H1–H60 in `docs/it/IDEE.md`.
+  - Switch `clearLabels` (`globals.css` end of file, `data-labels` on `<body>`; keep capitals with `data-caps`; mono lines stay). HOV APP: way back in `AppShell.tsx` (`up`), `AppHead` has no back link any more; `Badges.tsx`, `AppLogo.tsx`.
+  - `components/ui/EmptyScene.tsx` (arch picture + words + buttons) for empty rooms: Closet, Reminders, NumberDiary. `ForWhom.tsx` texts 15 px. Lint run on 307 pages at 390 pl and 1280 it: clean.
+  - Admin on phones: the header says the section's name (it was «House of Ven…»); discount rows no longer cut.

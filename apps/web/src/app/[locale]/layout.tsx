@@ -41,7 +41,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [{ siteTheme }, messages, timeZone] = await Promise.all([getSettings(), getMessages(), getTimeZone()]);
+  const [{ siteTheme, features }, messages, timeZone] = await Promise.all([getSettings(), getMessages(), getTimeZone()]);
   const drafting = (await draftMine()) ? (await draftRows()).length : -1;
   const texts = i18nVersion(locale, messages as Record<string, unknown>);
   const skinCss = themeCss(siteTheme);
@@ -63,7 +63,7 @@ export default async function LocaleLayout({
         {/* Reading comfort chosen by the visitor (text size, contrast, calm motion…), applied before the first paint. */}
         <script dangerouslySetInnerHTML={{ __html: `try{var c=JSON.parse(localStorage.getItem("hov.comfort")||"{}"),h=document.documentElement;if(c.size)h.setAttribute("data-text",c.size);if(c.contrast)h.setAttribute("data-contrast","1");if(c.readable)h.setAttribute("data-readable","1");if(c.links)h.setAttribute("data-links","1");if(c.spacing)h.setAttribute("data-spacing","1");if(c.motion){h.setAttribute("data-calm","1");var m=window.matchMedia;window.matchMedia=function(q){if(/prefers-reduced-motion:\\s*reduce/.test(q))return{matches:true,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}};return m.call(window,q)}}}catch(e){}` }} />
       </head>
-      <body>
+      <body data-labels={features.clearLabels === false ? undefined : "clear"}>
         <I18nProvider locale={locale} v={texts} timeZone={timeZone}>
           <ShellGuard />
           <AdminBack />

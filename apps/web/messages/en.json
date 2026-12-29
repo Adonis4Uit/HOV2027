@@ -4869,7 +4869,8 @@
         "net": "No connection: try again."
       }
     },
-    "toSite": "The boutique"
+    "toSite": "The boutique",
+    "backUp": "Back"
   },
   "Fitting": {
     "metaTitle": "3D fitting room",
@@ -13943,7 +13944,7 @@
     "sure": "Remove this piece from the wardrobe?",
     "save": "Save",
     "cancel": "Cancel",
-    "empty": "The wardrobe is still empty. Add a dress, or a top, a bottom and shoes, and we will put together the first outfit.",
+    "empty": "Add a dress, or a top, a bottom and shoes, and we will put the first outfit together.",
     "few": "For an outfit we still need: {what}.",
     "needBody": "a dress, or a top and a bottom",
     "bought": "From your purchases",
@@ -14268,7 +14269,8 @@
       "colour": "Colour",
       "rest": "Longest unworn",
       "noColour": "no colour"
-    }
+    },
+    "emptyT": "The wardrobe is waiting for its first piece"
   },
   "Remind": {
     "title": "Reminders",

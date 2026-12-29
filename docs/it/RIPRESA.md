@@ -63,8 +63,8 @@ telefono). Ogni testo del sito e della dashboard esiste in polacco (predefinito)
 - N100 (28/12, dalle 19:10): tavolo dal vivo (scheda grande di chi si siede con foto e nome, avvisi che portano nel punto giusto,
   «sta scrivendo», telecamera accanto alla voce, provati con due persone simulate), app 1.0.5, foto accanto al titolo di ogni pagina
   dell'account, icone disegnate al posto delle emoji, schede interne dell'amministrazione controllate.
-  IN ATTESA: il database `supabase/sql/2026-12-28_n100_gone_photos.sql` (foto di chi chiude l'account). File inviato, finestra scaduta.
-  Quando scrivo «fatto» o «manda»: controllare che esista la tabella `gone_people`, oppure rimandare subito la finestra.
+  Database accettato il 29/12.
+- N101 (29/12): 60 idee nuove H1–H60 in attesa di risposta (docs/it/IDEE.md).
 - N99 (28/12, dalle 13:40): 29 copertine nuove dei pannelli da scegliere («Cambia foto» sulla copertina o Admin › Immagini › Copertine dei
   pannelli; amministrazione con il logo in ottone, le altre come prima), niente immagini eliminate, Telegram da zero in Admin › Guide e nei
   documenti, comandi nuovi del bot, mazzi Schizzo d'atelier e Barocco rosa attivi, amministrazione guardata dal vivo in Chrome.

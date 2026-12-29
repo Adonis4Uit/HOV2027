@@ -1,5 +1,6 @@
 "use client";
 // Idea 28 of N48 (switch «numberDiary»): every 11:11 noted, with its hour. After a few of them the diary shows which one comes back, when and how often.
+import { EmptyScene } from "@/components/ui/EmptyScene";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/icons/Icon";
@@ -46,7 +47,7 @@ export function NumberDiary({ app }: { app?: boolean }) {
         {items && <Kept signed={signed} where={where} app={app} here={app ? "/hovapp/numbers" : "/numerology/diary"} className="mt-1" />}
       </Opening>
 
-      {items && !list.length && <p className="max-w-xl text-[17px] leading-relaxed"><span className="block font-display text-[1.7rem] leading-tight">{t("empty")}</span><span className="mt-2 block opacity-85">{t("emptyText")}</span></p>}
+      {items && !list.length && <EmptyScene pic="numberdiary" title={t("empty")} text={t("emptyText")} />}
 
       {says && <section><h2 className={H2}>{t("says", { n: says })}</h2><NumberSays n={says} className="mt-5 max-w-3xl" /></section>}
 

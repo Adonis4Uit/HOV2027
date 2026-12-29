@@ -51,7 +51,7 @@ export function SocialFeed({ posts, labels }: { posts: SocialPost[]; labels: Fee
                   {p.pinned && <span className="rounded-full bg-[#C9A46A] px-2.5 py-1 text-[11px] tracking-[0.09em] text-black uppercase">{labels.pinned}</span>}
                   {(p.media?.length ?? 0) > 1 && <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] tracking-[0.09em] text-black uppercase">{labels.carousel} · {p.media!.length}</span>}
                 </span>
-                {isMotion(p) && <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur transition-transform duration-500 group-hover:scale-110">▶</span>}
+                {isMotion(p) && <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur transition-transform duration-500 group-hover:scale-110">▶︎</span>}
                 {p.title && <p className="absolute inset-x-0 bottom-0 p-4 font-display text-xl leading-tight text-white">{p.title}</p>}
               </div>
               {(p.caption || p.posted_at) && (

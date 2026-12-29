@@ -4869,7 +4869,8 @@
         "net": "Nessuna connessione: riprova."
       }
     },
-    "toSite": "La boutique"
+    "toSite": "La boutique",
+    "backUp": "Indietro"
   },
   "Fitting": {
     "metaTitle": "Camerino 3D",
@@ -13943,7 +13944,7 @@
     "sure": "Togliere questo capo dall'armadio?",
     "save": "Salva",
     "cancel": "Annulla",
-    "empty": "L'armadio è ancora vuoto. Aggiungi un abito, oppure un sopra, un sotto e le scarpe, e componiamo il primo outfit.",
+    "empty": "Aggiungi un abito, oppure un sopra, un sotto e le scarpe: componiamo il primo outfit.",
     "few": "Per un outfit mancano ancora: {what}.",
     "needBody": "un abito, oppure un sopra e un sotto",
     "bought": "Dai tuoi acquisti",
@@ -14268,7 +14269,8 @@
       "colour": "Colore",
       "rest": "Fermi da più tempo",
       "noColour": "senza colore"
-    }
+    },
+    "emptyT": "L'armadio aspetta il primo capo"
   },
   "Remind": {
     "title": "Promemoria",

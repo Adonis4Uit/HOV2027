@@ -81,6 +81,14 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4"><path fill="currentColor" d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z" opacity=".9" /></svg>
     </Link>
   );
+  // Every inner page has its way back in the same place (never a dead end): the page above it, or «Explore».
+  const parts = path.split("/").filter(Boolean), roots = new Set([...Object.values(APP_TAB_HREF), "/hovapp", "/hovapp/me", "/hovapp/more"]);
+  const up = roots.has(path) || !path.startsWith("/hovapp/") ? null : parts.length > 2 ? `/${parts.slice(0, -1).join("/")}` : "/hovapp/more";
+  const back = up && (
+    <Link href={up} aria-label={t("backUp")} title={t("backUp")} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-[color:var(--app-ink)]/85 transition-colors hover:border-[color:var(--app-gold)] hover:text-[color:var(--app-glow)]">
+      <svg viewBox="0 0 24 24" aria-hidden className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+    </Link>
+  );
   const adminLink = isAdmin && (
     <Link href="/hovapp/admin" aria-label="Admin" className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[color:var(--app-gold)]/40 text-[color:var(--app-glow)]", path.startsWith("/hovapp/admin") && "bg-[color:var(--app-gold)]/20")}>
       <Icon name="shield" className="h-4 w-4" />
@@ -112,15 +120,15 @@ function Shell({ children, fontClass }: { children: React.ReactNode; fontClass?:
       <header className={cn("sticky top-0 z-40 pt-[env(safe-area-inset-top)]", look.header === "solid" ? "border-b border-white/10 bg-[color:var(--app-panel)]" : "border-b border-white/5 bg-[color:var(--app-bg)]/70 backdrop-blur-xl")}>
         {center ? (
           <div className={cn("mx-auto grid h-16 max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-4", desk && "lg:max-w-[1160px] lg:px-8")}>
-            <span className="flex min-w-0 items-center gap-2">{premium}</span>
-            <Link href="/hovapp" aria-label={t("name")} className={cn("min-w-0", desk && "lg:invisible")}><AppLogo compact /></Link>
+            <span className="flex min-w-0 items-center gap-2">{back}{premium && <span className={up ? "max-sm:hidden" : "contents"}>{premium}</span>}</span>
+            <Link href="/hovapp" aria-label={t("name")} className={cn("block min-w-0 overflow-hidden", desk && "lg:invisible")}><AppLogo compact /></Link>
             <span className="flex items-center justify-end gap-2">{more}{adminLink}{me}</span>
           </div>
         ) : (
           <div className={cn("mx-auto flex h-16 max-w-3xl items-center justify-between gap-2 px-5", desk && "lg:max-w-[1160px] lg:px-8")}>
-            <Link href="/hovapp" aria-label={t("name")} className={cn("min-w-0", desk && "lg:invisible")}><AppLogo /></Link>
+            <div className="flex min-w-0 items-center gap-2.5">{back}<Link href="/hovapp" aria-label={t("name")} className={cn("block min-w-0 overflow-hidden", desk && "lg:invisible")}><AppLogo /></Link></div>
             <div className="flex shrink-0 items-center gap-2">
-              {premium}
+              {premium && <span className={up ? "max-sm:hidden" : "contents"}>{premium}</span>}
               {more}
               {adminLink}
               {me}

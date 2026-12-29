@@ -77,7 +77,7 @@ export function DiscountsManager({ rows, referral, savedLabel, errorLabel, canSe
                       {!r.active && <span className="rounded bg-black/5 px-1.5 py-0.5 text-[10px] font-normal uppercase dark:bg-white/10">{t.inactive}</span>}
                       {expired && <span className="rounded bg-black/5 px-1.5 py-0.5 text-[10px] font-normal uppercase dark:bg-white/10">{t.expired}</span>}
                     </p>
-                    <p className="mt-0.5 truncate text-xs text-black/50 dark:text-white/50">
+                    <p className="mt-1 text-[14px] leading-snug text-black/60 dark:text-white/60">
                       {r.owner_name && <>{t.owner_of} {r.owner_name} · </>}
                       {r.only_name && <>{t.for_} {r.only_name} · </>}
                       {r.uses}{r.max_uses ? `/${r.max_uses}` : ""} {t.uses} · {r.saved} zł {t.saved}

@@ -89,7 +89,7 @@ export function WeeklyAudio({ rate, at, ...made }: Week & { rate: number; at?: s
           <div className="flex items-end gap-1" aria-hidden>{Array.from({ length: 14 }, (_, i) => <span key={i} className={cn("w-1.5 rounded-full bg-[color:var(--app-gold)] transition-all", state === "play" ? "animate-[hov-eq_1s_ease-in-out_infinite]" : "")} style={{ height: `${10 + ((i * 7) % 23)}px`, animationDelay: `${i * 0.07}s` }} />)}</div>
           <div className="flex flex-wrap justify-center gap-2">
             {state !== "play" ? (
-              <button type="button" onClick={() => (state === "pause" ? (window.speechSynthesis.resume(), setState("play")) : speak())} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[color:var(--app-gold)] px-7 text-[11px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">▶ {state === "pause" ? t("resume") : t("play")}</button>
+              <button type="button" onClick={() => (state === "pause" ? (window.speechSynthesis.resume(), setState("play")) : speak())} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[color:var(--app-gold)] px-7 text-[11px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">▶︎ {state === "pause" ? t("resume") : t("play")}</button>
             ) : (
               <button type="button" onClick={() => { window.speechSynthesis.pause(); setState("pause"); }} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[color:var(--app-gold)] px-7 text-[11px] tracking-[0.2em] text-[color:var(--app-bg)] uppercase">❚❚ {t("pause")}</button>
             )}

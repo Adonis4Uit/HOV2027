@@ -63,7 +63,7 @@ export function Badges() {
         <p className="shrink-0 text-right text-[11px] tracking-[0.13em] text-[color:var(--app-ink)]/60 uppercase">{t("streak", { n: days })}</p>
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-[color:var(--app-gold)] transition-all duration-700" style={{ width: `${(n / BADGES.length) * 100}%` }} /></div>
-      <ul className="mt-5 grid grid-cols-4 gap-3 sm:grid-cols-6">
+      <ul className="mt-6 grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-6">
         {BADGES.map((b) => {
           const ok = has(b.key);
           return (
@@ -73,7 +73,7 @@ export function Badges() {
                   <Icon name={b.icon as IconName} className="h-6 w-6" />
                   {!ok && <span className="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/70"><Icon name="lock" className="h-3 w-3" /></span>}
                 </span>
-                <span className={cn("line-clamp-2 text-[11px] leading-tight tracking-[0.06em] uppercase", ok ? "text-[color:var(--app-ink)]" : "text-[color:var(--app-ink)]/45")}>{t(`b.${b.key}.name`)}</span>
+                <span className={cn("text-[14px] leading-tight text-balance", ok ? "text-[color:var(--app-ink)]" : "text-[color:var(--app-ink)]/65")}>{t(`b.${b.key}.name`)}</span>
               </button>
             </li>
           );

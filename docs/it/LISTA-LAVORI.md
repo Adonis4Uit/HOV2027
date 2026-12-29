@@ -5,6 +5,16 @@
 
 
 
+## N101 · 29/12/2026, 10:13 · Continuare, richieste Supabase, 60 idee, finire quello che è rimasto
+- [x] Richieste Supabase in sospeso: era una sola, accettata e controllata
+- [x] 60 idee nuove (H1–H60) proposte: in `docs/it/IDEE.md`, aspettano la risposta
+- [x] «Etichette leggibili»: le circa 1.600 scritte minuscole in maiuscolo (sopra i titoli, sui pulsanti) ora più grandi e in lettere normali; opzione per tornare come prima
+- [x] HOV APP: freccia indietro in tutte le pagine interne, nome che non copre più le icone nell'intestazione, traguardi con le parole intere
+- [x] Stanze ancora vuote (armadio, promemoria, diario dei numeri): un invito con la foto invece di una riga sola
+- [x] Matrice, numerologia, scheda: «Resta solo in questo browser» in linea con il modulo e più leggibile
+- [x] Controllo automatico di 307 pagine (telefono in polacco, computer in italiano): nessuna parola tagliata
+- [ ] Finire tutto quello che è rimasto incompleto o non fatto (esclusi ❔, in pausa, da valutare)
+
 ## N100 · 28/12/2026, 19:10 · Tavolo dal vivo: chi entra, avvisi dentro il tavolo, webcam
 > Adonis ha provato il tavolo con due account (lui cliente dal telefono, «Adonis Admin» astrologo dal computer). La lettura #5001 era di prova ed è conclusa.
 - [x] Quando l'astrologo entra, alla cliente esce un avviso grande con foto e nome («… si è unito»). Oggi si vedeva «House of Venus» invece del nome di chi legge
@@ -18,7 +28,7 @@
 - [x] App 1.0.5 pubblicata (APK, Windows, Linux)
 - [x] Account: una foto accanto al titolo di ogni pagina (16 nuove, senza crediti), foto nei due riquadri scuri della panoramica, icone disegnate al posto delle emoji (umori, spedizione veloce, regalo, amministrazione)
 - [x] Admin › Immagini: una frase per ogni gruppo dice dove si vedono le foto
-- [ ] Foto di chi chiude l'account tolte dal magazzino la notte stessa: codice pronto, **aspetta il database** (`supabase/sql/2026-12-28_n100_gone_photos.sql`, inviato il 28/12 sera; la finestra è scaduta senza risposta)
+- [x] Foto di chi chiude l'account tolte dal magazzino la notte stessa (database accettato il 29/12 alle 10:13)
 - [x] Girando per account e sito: icone mancanti, emoji da sostituire, immagini che mancano (solo modelli senza limiti)
 - [x] Trovato provando: quando chi legge inviava il testo di una carta e andava avanti, alla cliente la carta cambiava subito e il testo non si vedeva. Adesso resta il tempo di leggerlo, con un pulsante «… è già a: …»
 - [x] App Android 1.0.5: può chiedere il microfono (prima la voce al tavolo non poteva partire dall'app)

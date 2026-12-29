@@ -13,6 +13,87 @@
 32 pagina eventi e dirette con iscrizione · 39 accesso con impronta o viso.
 Approvate il 24/12 alle 20:05: **43 carta del giorno con notifica** (N45) e **16 «cosa è cambiato»** (N46).
 
+## 60 idee del 29/12 (chieste alle 10:13): in attesa di risposta
+Niente giochi, quiz o 3D. ⭐ = consigliate da Claude.
+
+**Tavolo dal vivo e letture**
+- H1. ⭐ Prova audio e video prima di sedersi: volume, microfono, telecamera e connessione, con tre spunte verdi
+- H2. ⭐ Riassunto dopo la lettura: una pagina con carte, tre frasi chiave e un gesto da fare, pronta quando il tavolo si chiude
+- H3. Sottotitoli dal vivo: chi legge parla e la cliente legge le parole, anche nella sua lingua
+- H4. Sposta l'appuntamento: la cliente sceglie da sola un altro orario, fino a un limite deciso da Adonis
+- H5. Lista d'attesa: se si libera un posto, avvisa chi lo voleva
+- H6. Pacchetto di tre letture a prezzo unico, da usare entro sei mesi
+- H7. Lascia un ringraziamento a chi legge, in denaro o in Venus Points
+- H8. ⭐ La lettura scritta a mano: stampata su carta bella, con busta e sigillo, spedita
+
+**Tarocchi**
+- H9. ⭐ La pagina delle coppie di carte: che cosa dicono due carte vicine, tutte le combinazioni dei Maggiori
+- H10. Una carta in tre lingue e in tre epoche (Settecento, Novecento, oggi)
+- H11. La stesa della settimana, uguale per tutte, da commentare nel Salotto
+- H12. La carta da tenere sulla scrivania: formato da stampare e piegare
+- H13. Le carte del lavoro: ogni carta letta solo per colloqui, contratti e colleghi
+- H14. Il mazzo che ti assomiglia: tre immagini da scegliere e il mazzo giusto
+
+**Astrologia**
+- H15. ⭐ Il tuo mese in una pagina: tre date buone, una da prendere con calma e il perché, dal tuo tema
+- H16. ⭐ Mercurio, Venere e Marte retrogradi: una pagina per ognuno, con le date e che cosa toccano nel tuo tema
+- H17. Il cielo di un luogo: città e giorno, che cosa sorge e che cosa tramonta
+- H18. Le stagioni della tua vita: ogni sette anni un capitolo, con Saturno e Giove
+- H19. Chi ti calma e chi ti accende: le Lune delle persone nei tuoi passaporti, accanto alla tua
+- H20. Il grado del tuo Sole: una pagina per ognuno dei 360 gradi
+- H21. Rimetti a posto l'ora di nascita: domande sulla tua vita che restringono le ore possibili
+
+**Numerologia e Matrice**
+- H22. ⭐ Il calendario dei nove: il ciclo personale di nove anni su un nastro da scorrere
+- H23. Il numero della tua firma: come cambia con uno o due nomi
+- H24. Le date importanti a confronto: nozze, trasloco, lavoro nuovo
+- H25. ⭐ La Matrice spiegata a voce: tocchi un punto e lo ascolti, mentre si illumina
+- H26. La Matrice di una casa o di un viaggio, dalla data in cui comincia
+- H27. Che cosa cambia al prossimo compleanno: l'arcano di oggi e quello che arriva
+- H28. La lettera del tuo arcano: ti scrive in prima persona, una volta all'anno
+
+**Venere e stile**
+- H29. ⭐ La valigetta dei cinque capi: con cinque cose che hai già, sette look secondo la tua Venere
+- H30. Il tuo viso e i tuoi scolli: colletti, orecchini e occhiali, senza caricare foto
+- H31. Vestirsi per qualcuno che ami: la sua Venere e la tua, senza copiarsi
+- H32. La stanza della tua Venere: colori, luci e tessuti per la camera da letto
+- H33. Dieci occasioni difficili (primo giorno di lavoro, cerimonia, addio), spiegate per segno
+- H34. Una fotografia al mese: lo stesso specchio, la stessa luce, e dopo un anno vedi come cambia il tuo stile
+
+**Negozio**
+- H35. ⭐ La storia di un capo in quattro foto: come è arrivato, com'è fatto, il dettaglio, indossato
+- H36. ⭐ Fai una proposta: la cliente offre un prezzo; accetti, rifiuti o rispondi con il tuo
+- H37. Appuntamento in video con il capo: dieci minuti per vederlo dal vivo
+- H38. Le misure con un foglio A4: come misurare un capo a casa e confrontarlo con il nostro
+- H39. Mi piace, ma in un'altra taglia: raccoglie le richieste, così sai che cosa cercare ai mercati
+- H40. La busta sorpresa: accessori scelti sulla sua Venere, a prezzo fisso
+- H41. Il capo del mese raccontato: una pagina lunga e bella per un solo pezzo
+
+**Account e HOV APP**
+- H42. ⭐ Ricerca dentro il mio account: letture, report, capi e note in una casella sola
+- H43. ⭐ Il mio archivio in una cartella: letture, report e certificati scaricati tutti insieme
+- H44. Senza connessione: carta del giorno, ultime letture e passaporto anche in aereo
+- H45. Scrivi parlando: diario e note a voce, trasformati in testo
+- H46. La settimana in una striscia: sette giorni con Luna, numero e carta
+- H47. Le persone a cui tengo: compleanno, Venere, taglia e idee regalo già viste
+- H48. Grandezza del testo pagina per pagina, ricordata per ogni dispositivo
+
+**Salotto e Journal**
+- H49. ⭐ Pagine salvate dalle altre: articoli e capi più salvati della settimana
+- H50. Il club del libro di Venere: un libro al mese, tre domande e una discussione
+- H51. Chiedi alla redazione: una domanda di stile alla settimana diventa un articolo
+- H52. Cammina con noi: una passeggiata per Varsavia tra vetrine, sartorie e mercati
+- H53. Il dizionario delle etichette: marche, composizioni e simboli sui capi di una volta
+
+**Amministrazione**
+- H54. ⭐ Che cosa manca a questa pagina: foto, traduzioni o descrizione per Google
+- H55. ⭐ Il quaderno del negozio: ogni giorno vendite, letture e messaggi in tre righe
+- H56. Foto in serie: carichi venti foto e il pannello le divide per capo
+- H57. Il calcolatore dei mercati: spese, acquisti e quanto vendere per rientrare
+- H58. Le parole delle clienti: le frasi più belle di recensioni e messaggi, con il permesso
+- H59. Prova di velocità sul telefono: una volta alla settimana, quali pagine sono lente e perché
+- H60. ⭐ Il manuale per chi arriva: mezz'ora per una nuova persona del team, secondo il ruolo
+
 ## 50 idee del 27/12 (ore 12:20)
 
 Numeri di QUESTA lista, preceduti da **G**. ⭐ = consigliate da Claude. **Risposta del 27/12, 13:29**: tutte approvate tranne G39 (❔), in lavorazione con N96.
